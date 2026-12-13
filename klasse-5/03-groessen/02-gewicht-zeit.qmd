@@ -1,0 +1,95 @@
+---
+title: "Gewichte und Zeit"
+description: "Masseneinheiten (t, kg, g, mg) und Zeiteinheiten umrechnen, Zeitspannen berechnen."
+engine: markdown
+---
+
+::: {.merke}
+**Gewicht (Masse)**
+
+$1\,\text{t} = 1\,000\,\text{kg}$ $\quad 1\,\text{kg} = 1\,000\,\text{g}$ $\quad 1\,\text{g} = 1\,000\,\text{mg}$
+
+Hier ist der Umrechnungsfaktor immer $1\,000$.
+:::
+
+::: {.merke}
+**Zeit**
+
+$1\,\text{d} = 24\,\text{h}$ $\quad 1\,\text{h} = 60\,\text{min}$ $\quad 1\,\text{min} = 60\,\text{s}$
+
+Achtung: Bei der Zeit wird **nicht** mit 10, 100 oder 1 000 umgerechnet!
+:::
+
+::: {.beispiel}
+Ein Film beginnt um 18:45 Uhr und dauert $1\,\text{h}\ 50\,\text{min}$.
+18:45 → 19:00 sind $15\,\text{min}$, dann bleiben $1\,\text{h}\ 35\,\text{min}$ → **20:35 Uhr**.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Rechne um.
+
+```{math-exercise}
+#| label: k5-groe-zeit-1
+#| field-labels: g, kg, mg
+$3\,\text{kg} =$ _[3000] g
+$5\,\text{t} =$ _[5000] kg
+$2\,\text{g} =$ _[2000] mg
+```
+
+::: {.hint}
+Bei allen drei Schritten ist der Faktor $1\,000$.
+:::
+
+::: {.solution}
+$3\,000\,\text{g}$, $5\,000\,\text{kg}$, $2\,000\,\text{mg}$.
+:::
+
+**Aufgabe 2:** Rechne in Minuten bzw. Sekunden um.
+
+```{math-exercise}
+#| label: k5-groe-zeit-2
+#| field-labels: 3 h, 4 min, 2 h 15 min
+$3\,\text{h} =$ _[180] min
+$4\,\text{min} =$ _[240] s
+$2\,\text{h}\ 15\,\text{min} =$ _[135] min
+```
+
+::: {.hint}
+$1\,\text{h} = 60\,\text{min}$, also $3\,\text{h} = 3 \cdot 60\,\text{min}$.
+:::
+
+::: {.solution}
+$180\,\text{min}$; $240\,\text{s}$; $120 + 15 = 135\,\text{min}$.
+:::
+
+**Aufgabe 3:** Die Schule beginnt um 7:55 Uhr und endet um 13:10 Uhr. Wie lange dauert der Schultag? Gib Stunden und Minuten an.
+
+```{math-exercise}
+#| label: k5-groe-zeit-3
+#| field-labels: h, min
+_[5] h _[15] min
+```
+
+::: {.hint}
+Rechne in Schritten: 7:55 → 8:00 → 13:00 → 13:10.
+:::
+
+::: {.solution}
+$5\,\text{min} + 5\,\text{h} + 10\,\text{min} = 5\,\text{h}\ 15\,\text{min}$.
+:::
+
+**Aufgabe 4:** Ein Paket wiegt $2\,\text{kg}\ 350\,\text{g}$, ein zweites $1\,\text{kg}\ 800\,\text{g}$. Wie viel Gramm wiegen beide zusammen?
+
+```{math-exercise}
+#| label: k5-groe-zeit-4
+zusammen: _[4150] g
+```
+
+::: {.hint}
+Rechne zuerst beide Pakete in Gramm um: $2\,350\,\text{g}$ und $1\,800\,\text{g}$.
+:::
+
+::: {.solution}
+$2\,350\,\text{g} + 1\,800\,\text{g} = 4\,150\,\text{g}$ (das sind $4\,\text{kg}\ 150\,\text{g}$).
+:::

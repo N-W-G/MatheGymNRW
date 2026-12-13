@@ -1,0 +1,90 @@
+---
+title: "Runden und Überschlagen"
+description: "Zahlen sinnvoll runden und Ergebnisse mit einem Überschlag kontrollieren."
+engine: markdown
+---
+
+Oft braucht man keine genaue Zahl: „Etwa 83 000 Menschen waren im Stadion.“ Dann wird **gerundet**.
+
+::: {.merke}
+**So rundest du**, zum Beispiel auf Tausender:
+
+1. Markiere die Rundungsstelle (hier die Tausenderstelle).
+2. Schau auf die Ziffer **rechts** daneben:
+   - $0, 1, 2, 3, 4$ → **abrunden**: Rundungsstelle bleibt.
+   - $5, 6, 7, 8, 9$ → **aufrunden**: Rundungsstelle wird um 1 größer.
+3. Alle Stellen rechts davon werden $0$.
+
+$83\,\underline{4}96 \approx 83\,000$ (auf Tausender, weil rechts eine 4 steht)
+:::
+
+Mit einem **Überschlag** prüfst du, ob ein Ergebnis ungefähr stimmen kann: $398 \cdot 21 \approx 400 \cdot 20 = 8\,000$.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Runde $83\,496$ auf Zehner, auf Hunderter und auf Zehntausender.
+
+```{math-exercise}
+#| label: k5-nat-runden-1
+#| field-labels: Zehner, Hunderter, Zehntausender
+auf Zehner: _[83500]
+auf Hunderter: _[83500]
+auf Zehntausender: _[80000]
+```
+
+::: {.hint}
+Auf Zehner: Die Einerziffer ist 6, also aufrunden. Aus 9 Zehnern werden 10 Zehner – das ist ein Hunderter mehr.
+:::
+
+::: {.solution}
+Zehner: $83\,500$ (6 → aufrunden, 9 Zehner + 1 = 10 Zehner). Hunderter: $83\,500$ (rechts eine 9). Zehntausender: $80\,000$ (rechts eine 3).
+:::
+
+**Aufgabe 2:** Runde $2\,749\,512$ auf Millionen und auf Hunderttausender.
+
+```{math-exercise}
+#| label: k5-nat-runden-2
+#| field-labels: Millionen, Hunderttausender
+auf Millionen: __[3000000]
+auf Hunderttausender: __[2700000]
+```
+
+::: {.hint}
+Auf Millionen entscheidet die Hunderttausenderziffer (7). Auf Hunderttausender entscheidet die Zehntausenderziffer (4).
+:::
+
+::: {.solution}
+Millionen: $3\,000\,000$. Hunderttausender: $2\,700\,000$.
+:::
+
+**Aufgabe 3:** Mache einen Überschlag für $612 + 289 + 103$, indem du jede Zahl auf Hunderter rundest.
+
+```{math-exercise}
+#| label: k5-nat-runden-3
+Überschlag: _[1000]
+```
+
+::: {.hint}
+$612 \approx 600$, $289 \approx 300$, $103 \approx 100$.
+:::
+
+::: {.solution}
+$600 + 300 + 100 = 1\,000$. (Genau: $1\,004$.)
+:::
+
+**Aufgabe 4:** Welche **kleinste** und welche **größte** natürliche Zahl ergibt auf Hunderter gerundet $4\,700$?
+
+```{math-exercise}
+#| label: k5-nat-runden-4
+#| field-labels: kleinste, größte
+kleinste: _[4650]
+größte: _[4749]
+```
+
+::: {.hint}
+Ab welcher Zahl wird auf $4\,700$ **auf**gerundet? Bis zu welcher Zahl wird auf $4\,700$ **ab**gerundet?
+:::
+
+::: {.solution}
+Von $4\,650$ (aufrunden) bis $4\,749$ (abrunden) ergibt sich $4\,700$. $4\,750$ würde schon $4\,800$ ergeben.
+:::

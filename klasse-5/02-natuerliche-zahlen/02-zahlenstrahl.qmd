@@ -1,0 +1,93 @@
+---
+title: "Zahlenstrahl und Vergleichen"
+description: "Zahlen am Zahlenstrahl ablesen, ordnen und mit < und > vergleichen."
+engine: markdown
+---
+
+Am **Zahlenstrahl** stehen die Zahlen der Größe nach geordnet: Je weiter rechts, desto größer. Wichtig ist die **Einteilung**: Wie viel ist ein Teilstrich wert?
+
+```{=html}
+<svg viewBox="0 0 520 70" width="520" role="img" aria-label="Zahlenstrahl von 0 bis 100 in Zehnerschritten, Pfeil A bei 30, Pfeil B bei 70">
+  <g font-size="13" fill="#2b3648" stroke="#2b3648">
+    <line x1="20" y1="35" x2="505" y2="35"/><polygon points="510,35 500,30 500,40" stroke="none"/>
+    <g>
+      <line x1="20" y1="27" x2="20" y2="43"/><line x1="65" y1="30" x2="65" y2="40"/><line x1="110" y1="30" x2="110" y2="40"/><line x1="155" y1="30" x2="155" y2="40"/><line x1="200" y1="30" x2="200" y2="40"/>
+      <line x1="245" y1="27" x2="245" y2="43"/><line x1="290" y1="30" x2="290" y2="40"/><line x1="335" y1="30" x2="335" y2="40"/><line x1="380" y1="30" x2="380" y2="40"/><line x1="425" y1="30" x2="425" y2="40"/><line x1="470" y1="27" x2="470" y2="43"/>
+    </g>
+    <g stroke="none" text-anchor="middle"><text x="20" y="60">0</text><text x="245" y="60">50</text><text x="470" y="60">100</text>
+      <text x="155" y="18" fill="#3b5bdb" font-weight="700">A↓</text><text x="335" y="18" fill="#c2255c" font-weight="700">B↓</text></g>
+  </g>
+</svg>
+```
+
+::: {.merke}
+- Bestimme zuerst die **Schrittweite**: Abstand zweier beschrifteter Zahlen geteilt durch die Anzahl der Abschnitte dazwischen.
+- $a < b$ heißt „$a$ ist **kleiner** als $b$“ – $a$ liegt links von $b$.
+- $a > b$ heißt „$a$ ist **größer** als $b$“. Merkhilfe: Die Spitze zeigt zur kleineren Zahl.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Zwischen $0$ und $50$ liegen am Zahlenstrahl oben 5 Abschnitte. Wie groß ist ein Schritt? Welche Zahlen zeigen die Pfeile A und B?
+
+```{math-exercise}
+#| label: k5-nat-strahl-1
+#| field-labels: Schritt, A, B
+ein Schritt: _[10]
+A: _[30]
+B: _[70]
+```
+
+::: {.hint}
+$50 : 5 = 10$. A steht beim 3. Teilstrich nach der 0.
+:::
+
+::: {.solution}
+Ein Schritt ist $10$. A zeigt auf $30$, B auf $70$.
+:::
+
+**Aufgabe 2:** Ein Zahlenstrahl geht von $2\,000$ bis $3\,000$ und ist in $4$ gleiche Abschnitte geteilt. Welche Zahl steht beim ersten Teilstrich nach $2\,000$?
+
+```{math-exercise}
+#| label: k5-nat-strahl-2
+Zahl: _[2250]
+```
+
+::: {.hint}
+Der Abstand $1\,000$ wird in 4 Teile geteilt.
+:::
+
+::: {.solution}
+$1\,000 : 4 = 250$, also $2\,000 + 250 = 2\,250$.
+:::
+
+**Aufgabe 3:** Ordne der Größe nach, beginne mit der **kleinsten** Zahl: $40\,404$; $4\,440$; $40\,044$; $44\,004$.
+
+```{math-exercise}
+#| label: k5-nat-strahl-3
+#| field-labels: 1., 2., 3., 4.
+_[4440] < _[40044] < _[40404] < _[44004]
+```
+
+::: {.hint}
+Vergleiche zuerst die Anzahl der Stellen. Bei gleich vielen Stellen vergleichst du von links Ziffer für Ziffer.
+:::
+
+::: {.solution}
+$4\,440 < 40\,044 < 40\,404 < 44\,004$
+:::
+
+**Aufgabe 4:** Welche Zahl liegt genau in der Mitte zwischen $380$ und $520$?
+
+```{math-exercise}
+#| label: k5-nat-strahl-4
+Mitte: _[450]
+```
+
+::: {.hint}
+Der Abstand ist $520 - 380 = 140$. Die Hälfte davon gehst du von $380$ aus weiter.
+:::
+
+::: {.solution}
+$140 : 2 = 70$, $380 + 70 = 450$.
+:::

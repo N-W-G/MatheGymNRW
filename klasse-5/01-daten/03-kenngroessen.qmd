@@ -1,0 +1,91 @@
+---
+title: "Mittelwert, Median und Spannweite"
+description: "Daten mit Kenngrößen zusammenfassen: arithmetisches Mittel, Median, Minimum, Maximum und Spannweite."
+engine: markdown
+---
+
+Manchmal willst du eine ganze Datenreihe mit **einer** Zahl beschreiben. Dafür gibt es **Kenngrößen**.
+
+Beispiel: Sechs Kinder sind beim Weitsprung so weit gesprungen (in dm): $28,\ 31,\ 25,\ 34,\ 31,\ 37$.
+
+::: {.merke}
+- **Minimum** und **Maximum**: kleinster und größter Wert. Hier $25$ und $37$.
+- **Spannweite** = Maximum − Minimum. Hier $37 - 25 = 12$.
+- **Arithmetisches Mittel** (Durchschnitt): alle Werte addieren und durch die Anzahl teilen.
+  Hier $(28 + 31 + 25 + 34 + 31 + 37) : 6 = 186 : 6 = 31$.
+- **Median** (Zentralwert): Werte der Größe nach ordnen, der Wert **in der Mitte** ist der Median.
+  Bei einer **geraden** Anzahl liegt die Mitte zwischen zwei Werten: Dann nimmst du deren Mittelwert.
+  Geordnet: $25,\ 28,\ \mathbf{31},\ \mathbf{31},\ 34,\ 37$ → Median $= 31$.
+:::
+
+Kommazahlen kannst du mit Komma oder mit Punkt eingeben.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Die Noten in einem Test: $2,\ 3,\ 1,\ 4,\ 2,\ 3,\ 2$. Bestimme Minimum, Maximum und Spannweite.
+
+```{math-exercise}
+#| label: k5-daten-kenn-1
+#| field-labels: Minimum, Maximum, Spannweite
+Minimum: _[1]
+Maximum: _[4]
+Spannweite: _[3]
+```
+
+::: {.hint}
+Die Spannweite ist der Abstand zwischen dem größten und dem kleinsten Wert.
+:::
+
+::: {.solution}
+Minimum $1$, Maximum $4$, Spannweite $4 - 1 = 3$.
+:::
+
+**Aufgabe 2:** Berechne das arithmetische Mittel der Noten aus Aufgabe 1.
+
+```{math-exercise}
+#| label: k5-daten-kenn-2
+#| mode: numeric
+#| decplaces: 2
+Mittelwert (auf zwei Nachkommastellen gerundet): _[17/7]
+```
+
+::: {.hint}
+Summe: $2 + 3 + 1 + 4 + 2 + 3 + 2$. Teile durch die Anzahl der Noten. Runde auf zwei Stellen nach dem Komma.
+:::
+
+::: {.solution}
+Summe $17$, Anzahl $7$: $17 : 7 \approx 2{,}43$.
+:::
+
+**Aufgabe 3:** Bestimme den Median der Noten aus Aufgabe 1.
+
+```{math-exercise}
+#| label: k5-daten-kenn-3
+Median: _[2]
+```
+
+::: {.hint}
+Ordne zuerst: $1,\ 2,\ 2,\ 2,\ 3,\ 3,\ 4$. Welcher Wert steht genau in der Mitte?
+:::
+
+::: {.solution}
+Bei 7 Werten ist der 4. Wert die Mitte: $1,\ 2,\ 2,\ \mathbf{2},\ 3,\ 3,\ 4$. Der Median ist $2$.
+:::
+
+**Aufgabe 4:** Taschengeld pro Woche (in €) von acht Kindern: $5,\ 3,\ 10,\ 4,\ 6,\ 5,\ 3,\ 4$. Bestimme Median und Mittelwert.
+
+```{math-exercise}
+#| label: k5-daten-kenn-4
+#| mode: numeric
+#| field-labels: Median, Mittelwert
+Median: _[4.5] €
+Mittelwert: _[5] €
+```
+
+::: {.hint}
+Geordnet: $3,\ 3,\ 4,\ 4,\ 5,\ 5,\ 6,\ 10$. Bei 8 Werten liegt die Mitte zwischen dem 4. und dem 5. Wert.
+:::
+
+::: {.solution}
+Median: zwischen $4$ und $5$, also $4{,}5$ €. Mittelwert: $40 : 8 = 5$ €. Der eine große Wert $10$ zieht den Mittelwert nach oben, den Median aber kaum.
+:::

@@ -1,0 +1,89 @@
+---
+title: "Längen und Maßstab"
+description: "Längeneinheiten umrechnen und mit dem Maßstab rechnen."
+engine: markdown
+---
+
+Eine **Größe** besteht aus **Maßzahl** und **Einheit**: $3\,\text{km}$, $25\,\text{cm}$.
+
+::: {.merke}
+**Längeneinheiten**
+
+$1\,\text{km} = 1\,000\,\text{m}$ $\quad 1\,\text{m} = 10\,\text{dm}$ $\quad 1\,\text{dm} = 10\,\text{cm}$ $\quad 1\,\text{cm} = 10\,\text{mm}$
+
+Beim Umrechnen in eine **kleinere** Einheit wird die Maßzahl **größer** (mal), in eine **größere** Einheit wird sie **kleiner** (geteilt).
+:::
+
+::: {.merke}
+**Maßstab** $1 : 25\,000$ bedeutet: $1\,\text{cm}$ auf der Karte sind $25\,000\,\text{cm} = 250\,\text{m}$ in Wirklichkeit.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Rechne um.
+
+```{math-exercise}
+#| label: k5-groe-laenge-1
+#| field-labels: m, cm, mm
+$4\,\text{km} =$ _[4000] m
+$3\,\text{m} =$ _[300] cm
+$7\,\text{cm} =$ _[70] mm
+```
+
+::: {.hint}
+Von km nach m: mal $1\,000$. Von m nach cm: mal $100$ (m → dm → cm).
+:::
+
+::: {.solution}
+$4\,000\,\text{m}$, $300\,\text{cm}$, $70\,\text{mm}$.
+:::
+
+**Aufgabe 2:** Schreibe in der angegebenen Einheit. Kommazahlen kannst du mit Komma eingeben.
+
+```{math-exercise}
+#| label: k5-groe-laenge-2
+#| mode: numeric
+#| field-labels: m, km, cm
+$250\,\text{cm} =$ _[2.5] m
+$3\,500\,\text{m} =$ _[3.5] km
+$4\,\text{m}\ 5\,\text{cm} =$ _[405] cm
+```
+
+::: {.hint}
+$100\,\text{cm} = 1\,\text{m}$, also sind $250\,\text{cm}$ zweieinhalb Meter. Achtung bei $4\,\text{m}\ 5\,\text{cm}$: Das sind nicht $45\,\text{cm}$!
+:::
+
+::: {.solution}
+$2{,}5\,\text{m}$; $3{,}5\,\text{km}$; $400\,\text{cm} + 5\,\text{cm} = 405\,\text{cm}$.
+:::
+
+**Aufgabe 3:** Auf einer Wanderkarte mit dem Maßstab $1 : 50\,000$ ist ein Weg $6\,\text{cm}$ lang. Wie lang ist er in Wirklichkeit?
+
+```{math-exercise}
+#| label: k5-groe-laenge-3
+Länge: _[3] km
+```
+
+::: {.hint}
+$6\,\text{cm} \cdot 50\,000 = 300\,000\,\text{cm}$. Rechne das in km um: $100\,000\,\text{cm} = 1\,\text{km}$.
+:::
+
+::: {.solution}
+$300\,000\,\text{cm} = 3\,000\,\text{m} = 3\,\text{km}$.
+:::
+
+**Aufgabe 4:** Ein Modellauto im Maßstab $1 : 20$ ist $22\,\text{cm}$ lang. Wie lang ist das echte Auto in Metern?
+
+```{math-exercise}
+#| label: k5-groe-laenge-4
+#| mode: numeric
+Länge: _[4.4] m
+```
+
+::: {.hint}
+Das echte Auto ist 20-mal so lang wie das Modell.
+:::
+
+::: {.solution}
+$22\,\text{cm} \cdot 20 = 440\,\text{cm} = 4{,}4\,\text{m}$.
+:::

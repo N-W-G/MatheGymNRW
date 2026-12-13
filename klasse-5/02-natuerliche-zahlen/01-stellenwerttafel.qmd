@@ -1,0 +1,87 @@
+---
+title: "Stellenwerttafel und große Zahlen"
+description: "Zahlen in der Stellenwerttafel lesen und schreiben, Millionen und Milliarden."
+engine: markdown
+---
+
+Unsere Zahlen sind im **Zehnersystem** geschrieben: Jede Stelle ist zehnmal so viel wert wie die Stelle rechts daneben. In der **Stellenwerttafel** siehst du, was jede Ziffer bedeutet.
+
+| Mrd | HMio | ZMio | Mio | HT | ZT | T | H | Z | E |
+|---|---|---|---|---|---|---|---|---|---|
+|   |   | 4 | 7 | 0 | 3 | 2 | 5 | 0 | 8 |
+
+Die Zahl heißt **47 032 508**: siebenundvierzig Millionen zweiunddreißigtausendfünfhundertacht.
+
+::: {.merke}
+- Große Zahlen schreibt man in **Dreierpäckchen** von rechts: $47\,032\,508$.
+- $1$ Tausend $= 1\,000$, $1$ Million $= 1\,000$ Tausend $= 1\,000\,000$, $1$ Milliarde $= 1\,000$ Millionen.
+- Eine **0** bedeutet: An dieser Stelle ist nichts. Sie darf nicht weggelassen werden.
+:::
+
+Im Eingabefeld kannst du große Zahlen mit oder ohne Leerzeichen zwischen den Dreierpäckchen schreiben.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Welchen Wert hat die Ziffer **3** in $47\,032\,508$?
+
+```{math-exercise}
+#| label: k5-nat-stelle-1
+Wert der Ziffer 3: _[30000]
+```
+
+::: {.hint}
+Lies in der Tabelle ab, in welcher Spalte die 3 steht. ZT heißt Zehntausender.
+:::
+
+::: {.solution}
+Die 3 steht bei den Zehntausendern, sie ist also $30\,000$ wert.
+:::
+
+**Aufgabe 2:** Schreibe als Zahl: *zwei Millionen vierhunderttausendsechzig*.
+
+```{math-exercise}
+#| label: k5-nat-stelle-2
+Zahl: __[2400060]
+```
+
+::: {.hint}
+Trage in die Stellenwerttafel ein: 2 bei Mio, 4 bei HT, 6 bei Z. Alle anderen Stellen sind 0.
+:::
+
+::: {.solution}
+$2\,400\,060$
+:::
+
+**Aufgabe 3:** Wie viele Tausender sind eine Million? Und wie viele Millionen sind eine Milliarde?
+
+```{math-exercise}
+#| label: k5-nat-stelle-3
+#| field-labels: Tausender, Millionen
+1 Million = _[1000] Tausender
+1 Milliarde = _[1000] Millionen
+```
+
+::: {.hint}
+Zwischen T und Mio liegen in der Tabelle drei Stellen.
+:::
+
+::: {.solution}
+Jeweils $1\,000$: Eine Million hat $1\,000$ Tausender, eine Milliarde $1\,000$ Millionen.
+:::
+
+**Aufgabe 4:** Bilde aus den Ziffern $7,\ 0,\ 4,\ 9,\ 1$ (jede genau einmal) die **größte** und die **kleinste** fünfstellige Zahl.
+
+```{math-exercise}
+#| label: k5-nat-stelle-4
+#| field-labels: größte, kleinste
+größte Zahl: _[97410]
+kleinste Zahl: _[10479]
+```
+
+::: {.hint}
+Für die größte Zahl kommt die größte Ziffer nach vorne. Bei der kleinsten Zahl darf die 0 nicht vorne stehen – sonst wäre die Zahl nur vierstellig.
+:::
+
+::: {.solution}
+Größte: $97\,410$. Kleinste: $10\,479$ (die 1 vorne, dann die 0).
+:::

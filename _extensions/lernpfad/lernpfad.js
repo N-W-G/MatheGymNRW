@@ -629,6 +629,26 @@
     note.timer = setTimeout(() => note.remove(), 6000);
   }, true);
 
+  // math-exercise erwartet Dezimalpunkte. Auf deutschen Seiten wird „2,5“ vor dem Prüfen zu „2.5“ und
+  // „2 400 060“ zu „2400060“ (nicht bei mode: set, dort trennt das Komma die Elemente).
+  function decimalComma(cell) {
+    if (lang !== 'de' || !cell || cell.dataset.mode === 'set') return;
+    for (const inp of cell.querySelectorAll('input, textarea')) {
+      let v = inp.value.trim();
+      // Tausendertrennung „2 400 060“ / „2.400.060“ entfernen (nur bei ganzen Zahlen in Dreiergruppen)
+      if (/^-?\d{1,3}([ .  ]\d{3})+$/.test(v)) v = v.replace(/[ .  ]/g, '');
+      v = v.replace(/(\d),(?=\d)/g, '$1.');
+      if (v !== inp.value) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('.math-check-btn');
+    if (b) decimalComma(b.closest('.math-exercise-cell'));
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.closest) decimalComma(e.target.closest('.math-exercise-cell'));
+  }, true);
+
   function openHelp(c, item) {
     const r = rec(c.id);
     if (item.kind === 'hint') {
