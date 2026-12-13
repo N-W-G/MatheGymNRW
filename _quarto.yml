@@ -151,7 +151,11 @@ website:
       contents:
         - klasse-12/index.qmd
         - klasse-12/00-grundlagen/index.qmd
-        - klasse-12/01-optimierung/index.qmd
+        - section: "1 · Optimierungsprobleme"
+          href: klasse-12/01-optimierung/index.qmd
+          contents:
+            - klasse-12/01-optimierung/01-extremwertaufgaben.qmd
+            - klasse-12/01-optimierung/02-mit-parametern.qmd
         - klasse-12/02-steckbrief/index.qmd
         - klasse-12/03-bestand/index.qmd
         - klasse-12/04-integral/index.qmd

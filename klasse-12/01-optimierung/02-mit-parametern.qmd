@@ -1,0 +1,52 @@
+---
+title: "Optimierung mit Parametern"
+description: "Extremwertaufgaben, deren Ergebnis von einem Parameter abhängt (Leistungskurs)."
+engine: markdown
+niveau: lk
+---
+
+Im Leistungskurs enthalten Optimierungsaufgaben oft einen **Parameter**, zum Beispiel eine allgemeine Länge $a$ statt einer festen Zahl. Man rechnet genauso wie sonst und behandelt den Parameter beim Ableiten wie eine Konstante. Das Ergebnis ist dann ein Term mit dem Parameter.
+
+::: {.merke}
+Bei einer **Funktionenschar** $f_a$ wird nach $x$ abgeleitet; $a$ bleibt stehen. Am Ende prüfst du, für welche Werte von $a$ das Ergebnis sinnvoll ist (z. B. im Definitionsbereich liegt).
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Einem gleichschenkligen Dreieck mit der Grundseite $2a$ und der Höhe $h$ wird ein Rechteck einbeschrieben, dessen eine Seite auf der Grundseite liegt. Die halbe Rechteckbreite sei $x$, dann ist die Rechteckhöhe $h\left(1 - \frac{x}{a}\right)$.
+
+Für welches $x$ wird der Flächeninhalt des Rechtecks maximal, und wie groß ist er?
+
+```{math-exercise}
+#| label: k12-opt-param-1
+#| vars: x, a, h
+#| field-labels: x, A_max
+Maximum bei $x =$ __[a/2]
+größter Flächeninhalt: __[a*h/2]
+```
+
+::: {.hint}
+$A(x) = 2x \cdot h\left(1 - \frac xa\right) = 2hx - \frac{2h}{a}x^2$.
+:::
+
+::: {.solution}
+$A'(x) = 2h - \frac{4h}{a}x = 0 \Rightarrow x = \frac a2$. Dann $A = a \cdot h \cdot \frac12 = \frac{ah}{2}$ – genau die Hälfte der Dreiecksfläche.
+:::
+
+**Aufgabe 2:** Gegeben ist die Schar $f_a(x) = x^2 - 2ax + 3$ mit $a \in \mathbb{R}$. Bestimme die Extremstelle in Abhängigkeit von $a$ und den zugehörigen Funktionswert.
+
+```{math-exercise}
+#| label: k12-opt-param-2
+#| vars: a
+#| field-labels: x_E, f_a(x_E)
+Extremstelle $x_E =$ __[a]
+Funktionswert $f_a(x_E) =$ __[3 - a**2]
+```
+
+::: {.hint}
+$f_a'(x) = 2x - 2a$.
+:::
+
+::: {.solution}
+$f_a'(x) = 2x - 2a = 0 \Rightarrow x = a$; $f_a''(x) = 2 > 0$ → Tiefpunkt. $f_a(a) = a^2 - 2a^2 + 3 = 3 - a^2$.
+:::

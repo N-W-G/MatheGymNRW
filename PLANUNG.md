@@ -274,6 +274,6 @@ Im LK kommt hier zusätzlich ein Parameter dazu …
 
 ## 7. Stand der Umsetzung
 - [x] Planung geschrieben (13.12.2026)
-- [ ] Gerüst
-- [ ] Klasse 5
-- [ ] GK/LK-Mechanik
+- [x] Gerüst (Startseite mit Klassenwahl, 9 Klassen, 79 Module, Seitenleisten, Workflow) – headless getestet
+- [x] GK/LK-Mechanik – Beispiel `klasse-12/01-optimierung` (GK-Lektion mit `.lk-blick`, LK-Lektion), headless getestet
+- [ ] Klasse 5 (begonnen: `01-daten/01-strichlisten`)
