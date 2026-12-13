@@ -1,0 +1,104 @@
+---
+title: "Kreisumfang und Kreisfläche"
+description: "Mit der Zahl π Umfang und Flächeninhalt von Kreisen berechnen."
+engine: markdown
+---
+
+::: {.merke}
+- **Umfang**: $u = 2\pi r = \pi d$
+- **Flächeninhalt**: $A = \pi r^2$
+- $\pi \approx 3{,}14159$ ist irrational. Rechne mit der $\pi$-Taste oder $3{,}14$ (dann Ergebnis runden).
+:::
+
+Runde auf eine Nachkommastelle – kleine Rundungsabweichungen (z. B. mit $\pi \approx 3{,}14$) werden toleriert.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ein Kreis hat den Radius $5\,\text{cm}$. Berechne Umfang und Fläche.
+
+```{math-exercise}
+#| label: k9-kreis-uf-1
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: u, A
+$u \approx$ _[31.4] cm
+$A \approx$ _[78.5] cm²
+```
+
+::: {.hint}
+$u = 2 \cdot \pi \cdot 5$, $A = \pi \cdot 25$.
+:::
+
+::: {.solution}
+$u \approx 31{,}4\,\text{cm}$, $A \approx 78{,}5\,\text{cm}^2$.
+:::
+
+**Aufgabe 2:** Ein Fahrradreifen hat $70\,\text{cm}$ Durchmesser. Wie weit rollt er bei einer Umdrehung? Wie viele Umdrehungen für $1\,\text{km}$ (ganze Zahl, aufgerundet)?
+
+```{math-exercise}
+#| label: k9-kreis-uf-2
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Umfang, Umdrehungen
+eine Umdrehung: _[2.2] m
+Umdrehungen: _[455]
+```
+
+::: {.hint}
+$u = \pi \cdot 0{,}7\,\text{m}$.
+:::
+
+::: {.solution}
+$u \approx 2{,}20\,\text{m}$; $1000 : 2{,}199 \approx 454{,}7 \to 455$.
+:::
+
+**Aufgabe 3:** Ein Kreis hat den Umfang $50\,\text{cm}$. Wie groß ist sein Radius?
+
+```{math-exercise}
+#| label: k9-kreis-uf-3
+#| mode: numeric
+#| tolerance: 0.1
+$r \approx$ _[8.0] cm
+```
+
+::: {.hint}
+$r = \frac{u}{2\pi}$.
+:::
+
+::: {.solution}
+$r \approx 7{,}96 \approx 8{,}0\,\text{cm}$.
+:::
+
+**Aufgabe 4:** Eine Pizza mit $30\,\text{cm}$ Durchmesser kostet $9\,€$, eine mit $40\,\text{cm}$ kostet $14\,€$. Wie viel cm² Pizza bekommt man jeweils pro Euro? (ganze Zahlen)
+
+```{math-exercise}
+#| label: k9-kreis-uf-4
+#| mode: numeric
+#| tolerance: 1
+#| field-labels: klein, groß
+kleine: _[79] cm²/€
+große: _[90] cm²/€
+```
+
+::: {.hint}
+Fläche: $\pi \cdot 15^2$ bzw. $\pi \cdot 20^2$.
+:::
+
+::: {.solution}
+$707 : 9 \approx 79$; $1257 : 14 \approx 90$ – die große lohnt sich mehr.
+:::
+
+**Aufgabe 5:** ⭐ Verdoppelt man den Radius eines Kreises, wird die Fläche wie viel-mal so groß?
+
+```{math-exercise}
+#| label: k9-kreis-uf-5
+_[4]-mal
+```
+
+::: {.hint}
+$\pi (2r)^2 = ?$
+:::
+
+::: {.solution}
+$4\pi r^2$: viermal so groß.
+:::

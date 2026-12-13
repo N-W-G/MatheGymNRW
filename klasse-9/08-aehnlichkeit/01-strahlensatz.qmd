@@ -1,0 +1,92 @@
+---
+title: "Ähnlichkeit und Strahlensätze"
+description: "Vergrößern, verkleinern und Längen mit Strahlensätzen berechnen."
+engine: markdown
+---
+
+::: {.merke}
+- Zwei Figuren sind **ähnlich**, wenn alle Längen mit demselben **Faktor $k$** vergrößert/verkleinert sind und die Winkel gleich bleiben.
+- Flächen ändern sich mit $k^2$, Volumen mit $k^3$.
+- **Strahlensatz**: Werden zwei Strahlen von Parallelen geschnitten, gilt $\frac{SA}{SA'} = \frac{SB}{SB'} = \frac{AB}{A'B'}$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ein Foto ($10\,\text{cm} \times 15\,\text{cm}$) wird mit $k = 3$ vergrößert. Neue Maße und wie viel-mal so groß ist die Fläche?
+
+```{math-exercise}
+#| label: k9-aehnl-1
+#| field-labels: Breite, Höhe, Fläche
+Breite: _[30] cm
+Höhe: _[45] cm
+Fläche: _[9]-mal
+```
+
+::: {.hint}
+Fläche mit $k^2$.
+:::
+
+::: {.solution}
+$30 \times 45$, Fläche $9$-mal so groß.
+:::
+
+**Aufgabe 2:** Ein $1{,}8\,\text{m}$ großer Mensch wirft einen $2{,}4\,\text{m}$ langen Schatten, ein Baum gleichzeitig einen $16\,\text{m}$ langen. Wie hoch ist der Baum?
+
+```{math-exercise}
+#| label: k9-aehnl-2
+_[12] m
+```
+
+::: {.hint}
+$\frac{h}{16} = \frac{1{,}8}{2{,}4}$.
+:::
+
+::: {.solution}
+$h = 16 \cdot 0{,}75 = 12\,\text{m}$.
+:::
+
+**Aufgabe 3:** Strahlensatz: $SA = 4$, $SA' = 10$, $AB = 3$ (cm), $AB \parallel A'B'$. Wie lang ist $A'B'$?
+
+```{math-exercise}
+#| label: k9-aehnl-3
+#| mode: numeric
+_[7.5] cm
+```
+
+::: {.hint}
+$k = \frac{10}{4} = 2{,}5$.
+:::
+
+::: {.solution}
+$3 \cdot 2{,}5 = 7{,}5\,\text{cm}$.
+:::
+
+**Aufgabe 4:** Eine Landkarte hat den Maßstab $1 : 25\,000$. Ein See ist auf der Karte $4\,\text{cm}^2$ groß. Wie groß in Wirklichkeit (in Hektar)?
+
+```{math-exercise}
+#| label: k9-aehnl-4
+_[25] ha
+```
+
+::: {.hint}
+$1\,\text{cm}$ auf der Karte sind $250\,\text{m}$, also $1\,\text{cm}^2$ sind $62\,500\,\text{m}^2$.
+:::
+
+::: {.solution}
+$4 \cdot 62\,500 = 250\,000\,\text{m}^2 = 25\,\text{ha}$.
+:::
+
+**Aufgabe 5:** ⭐ Ein Würfel aus Schokolade ($2\,\text{cm}$ Kante) wiegt $8\,\text{g}$. Wie schwer ist ein ähnlicher Würfel mit $6\,\text{cm}$ Kante?
+
+```{math-exercise}
+#| label: k9-aehnl-5
+_[216] g
+```
+
+::: {.hint}
+$k = 3$, Volumen mit $k^3$.
+:::
+
+::: {.solution}
+$8 \cdot 27 = 216\,\text{g}$.
+:::

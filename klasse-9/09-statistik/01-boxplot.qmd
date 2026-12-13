@@ -1,0 +1,112 @@
+---
+title: "Quartile und Boxplots"
+description: "Daten mit Median, Quartilen und Boxplot beschreiben und vergleichen."
+engine: markdown
+---
+
+::: {.merke}
+- **Median** (Zentralwert) teilt die geordneten Daten in zwei Hälften.
+- **Unteres Quartil** $q_1$ = Median der unteren Hälfte, **oberes Quartil** $q_3$ = Median der oberen Hälfte.
+- **Boxplot**: Minimum – $q_1$ – Median – $q_3$ – Maximum. In der Box liegt die mittlere Hälfte der Daten.
+- **Quartilsabstand** $q_3 - q_1$ – unempfindlich gegen Ausreißer.
+:::
+
+::: {.beispiel}
+Daten: 2, 4, 5, 7, 8, 9, 12, 15 → Median $\frac{7 + 8}{2} = 7{,}5$; untere Hälfte 2, 4, 5, 7 → $q_1 = 4{,}5$; obere 8, 9, 12, 15 → $q_3 = 10{,}5$.
+:::
+
+```{=html}
+<svg viewBox="0 0 440 80" width="440" role="img" aria-label="Boxplot zum Beispiel">
+  <g stroke="#3b5bdb" stroke-width="2.5" fill="#e7ecfb">
+    <line x1="40" y1="35" x2="99" y2="35"/><rect x="99" y="15" width="156" height="40"/><line x1="195" y1="15" x2="195" y2="55" stroke="#e8590c"/>
+    <line x1="255" y1="35" x2="400" y2="35"/><line x1="40" y1="22" x2="40" y2="48"/><line x1="400" y1="22" x2="400" y2="48"/>
+  </g>
+  <g font-size="12" fill="#2b3648" text-anchor="middle"><text x="40" y="72">2</text><text x="99" y="72">4,5</text><text x="195" y="72">7,5</text><text x="255" y="72">10,5</text><text x="400" y="72">15</text></g>
+</svg>
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Daten: 3, 5, 6, 8, 10, 11, 14. Bestimme Median, $q_1$ und $q_3$.
+
+```{math-exercise}
+#| label: k9-stat-box-1
+#| field-labels: Median, q1, q3
+Median: _[8]
+$q_1$: _[5]
+$q_3$: _[11]
+```
+
+::: {.hint}
+Bei 7 Werten ist der 4. der Median; untere Hälfte 3, 5, 6.
+:::
+
+::: {.solution}
+Median 8, $q_1 = 5$, $q_3 = 11$.
+:::
+
+**Aufgabe 2:** Quartilsabstand und Spannweite für die Daten aus Aufgabe 1?
+
+```{math-exercise}
+#| label: k9-stat-box-2
+#| field-labels: Quartilsabstand, Spannweite
+Quartilsabstand: _[6]
+Spannweite: _[11]
+```
+
+::: {.hint}
+$q_3 - q_1$; Max − Min.
+:::
+
+::: {.solution}
+6 und 11.
+:::
+
+**Aufgabe 3:** Zu den Daten 3, 5, 6, 8, 10, 11, 14 kommt der Wert 90 hinzu. Wie ändern sich Mittelwert und Median? Gib beide neuen Werte an.
+
+```{math-exercise}
+#| label: k9-stat-box-3
+#| mode: numeric
+#| field-labels: Mittelwert, Median
+Mittelwert: _[18.375]
+Median: _[9]
+```
+
+::: {.hint}
+8 Werte, Summe $57 + 90 = 147$.
+:::
+
+::: {.solution}
+Mittelwert springt von $\approx 8{,}1$ auf $18{,}375$, der Median nur von 8 auf $\frac{8 + 10}{2} = 9$.
+:::
+
+**Aufgabe 4:** Im Beispiel-Boxplot oben: Wie viel Prozent der Daten liegen ungefähr in der Box?
+
+```{math-exercise}
+#| label: k9-stat-box-4
+_[50] %
+```
+
+::: {.hint}
+Von $q_1$ bis $q_3$.
+:::
+
+::: {.solution}
+Die mittleren $50\,\%$.
+:::
+
+**Aufgabe 5:** ⭐ Klasse A: Median 2,5 und Quartilsabstand 1,0 in der Mathenote. Klasse B: Median 2,5 und Quartilsabstand 2,5. In welcher Klasse sind die Noten **einheitlicher**? (A oder B)
+
+```{math-exercise}
+#| label: k9-stat-box-5
+#| mode: string_ci
+__[A]
+```
+
+::: {.hint}
+Kleiner Quartilsabstand = Daten liegen eng beieinander.
+:::
+
+::: {.solution}
+In **A**.
+:::

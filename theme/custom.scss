@@ -111,3 +111,6 @@ body.docked #quarto-content.page-layout-full main.content { padding-left: 2.25re
 
 // „Python ist bereit.“ betrifft hier nur die Prüf-Engine im Hintergrund – nicht anzeigen
 .ctm-python-status { display: none; }
+
+/* Inline-Grafiken in Lektionen nie breiter als die Spalte */
+main svg[role="img"] { max-width: 100%; height: auto; }

@@ -1,0 +1,97 @@
+---
+title: "Prisma und Zylinder"
+description: "Volumen und Oberfläche von Prismen und Zylindern."
+engine: markdown
+---
+
+::: {.merke}
+- **Prisma**: $V = G \cdot h$ ($G$ = Grundfläche), $O = 2G + M$ (Mantel = Umfang der Grundfläche mal Höhe).
+- **Zylinder**: $V = \pi r^2 h$, $\;O = 2\pi r^2 + 2\pi r h$.
+:::
+
+Ergebnisse auf ganze Zahlen runden; kleine Rundungsabweichungen werden toleriert.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ein Prisma hat ein rechtwinkliges Dreieck als Grundfläche (Katheten $6\,\text{cm}$ und $8\,\text{cm}$) und ist $10\,\text{cm}$ hoch. Volumen?
+
+```{math-exercise}
+#| label: k9-prisma-1
+_[240] cm³
+```
+
+::: {.hint}
+$G = \frac12 \cdot 6 \cdot 8$.
+:::
+
+::: {.solution}
+$24 \cdot 10 = 240\,\text{cm}^3$.
+:::
+
+**Aufgabe 2:** Eine Dose ist $12\,\text{cm}$ hoch und hat $4\,\text{cm}$ Radius. Volumen in cm³ und ml?
+
+```{math-exercise}
+#| label: k9-prisma-2
+#| mode: numeric
+#| tolerance: 1%
+_[603] cm³
+```
+
+::: {.hint}
+$\pi \cdot 16 \cdot 12$.
+:::
+
+::: {.solution}
+$\approx 603\,\text{cm}^3 = 603\,\text{ml}$.
+:::
+
+**Aufgabe 3:** Wie viel Blech braucht man für diese Dose (Oberfläche)?
+
+```{math-exercise}
+#| label: k9-prisma-3
+#| mode: numeric
+#| tolerance: 1%
+_[402] cm²
+```
+
+::: {.hint}
+$2\pi \cdot 16 + 2\pi \cdot 4 \cdot 12$.
+:::
+
+::: {.solution}
+$\approx 100{,}5 + 301{,}6 \approx 402\,\text{cm}^2$.
+:::
+
+**Aufgabe 4:** Ein Swimmingpool (Zylinder) hat $3\,\text{m}$ Durchmesser und ist $1{,}2\,\text{m}$ hoch gefüllt. Wie viele Liter Wasser sind drin?
+
+```{math-exercise}
+#| label: k9-prisma-4
+#| mode: numeric
+#| tolerance: 1%
+_[8482] Liter
+```
+
+::: {.hint}
+$r = 1{,}5\,\text{m}$; $1\,\text{m}^3 = 1000$ Liter.
+:::
+
+::: {.solution}
+$\pi \cdot 2{,}25 \cdot 1{,}2 \approx 8{,}482\,\text{m}^3 \approx 8\,482$ Liter.
+:::
+
+**Aufgabe 5:** ⭐ Ein Zylinder soll $1$ Liter fassen und $10\,\text{cm}$ hoch sein. Welchen Radius braucht er? (1 Nachkommastelle)
+
+```{math-exercise}
+#| label: k9-prisma-5
+#| mode: numeric
+#| tolerance: 0.1
+_[5.6] cm
+```
+
+::: {.hint}
+$\pi r^2 \cdot 10 = 1000$.
+:::
+
+::: {.solution}
+$r = \sqrt{\frac{100}{\pi}} \approx 5{,}6\,\text{cm}$.
+:::

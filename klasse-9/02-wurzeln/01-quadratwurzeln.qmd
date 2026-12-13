@@ -1,0 +1,98 @@
+---
+title: "Quadratwurzeln und irrationale Zahlen"
+description: "Wurzeln berechnen, abschätzen und vereinfachen."
+engine: markdown
+---
+
+::: {.merke}
+- $\sqrt{a}$ ist die **nicht-negative** Zahl, die mit sich selbst multipliziert $a$ ergibt: $\sqrt{81} = 9$.
+- Aus negativen Zahlen gibt es keine (reelle) Quadratwurzel.
+- $\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$, z. B. $\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2}$.
+- Zahlen wie $\sqrt2 = 1{,}41421\ldots$ sind **irrational**: unendlich viele Nachkommastellen ohne Periode.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne ohne Taschenrechner.
+
+```{math-exercise}
+#| label: k9-wurzel-q-1
+#| mode: numeric
+#| field-labels: a, b, c
+a) $\sqrt{144} =$ _[12]
+b) $\sqrt{0{,}25} =$ _[0.5]
+c) $\sqrt{\frac{9}{16}} =$ _[3/4]
+```
+
+::: {.hint}
+c) Wurzel aus Zähler und Nenner.
+:::
+
+::: {.solution}
+a) 12 b) 0,5 c) $\frac34$
+:::
+
+**Aufgabe 2:** Zwischen welchen ganzen Zahlen liegt $\sqrt{50}$?
+
+```{math-exercise}
+#| label: k9-wurzel-q-2
+#| field-labels: untere, obere
+zwischen _[7] und _[8]
+```
+
+::: {.hint}
+$7^2 = 49$.
+:::
+
+::: {.solution}
+$7 < \sqrt{50} < 8$.
+:::
+
+**Aufgabe 3:** Vereinfache: $\sqrt{18}$ – schreibe als $k\sqrt{2}$. Wie groß ist $k$?
+
+```{math-exercise}
+#| label: k9-wurzel-q-3
+$k =$ _[3]
+```
+
+::: {.hint}
+$18 = 9 \cdot 2$.
+:::
+
+::: {.solution}
+$3\sqrt2$.
+:::
+
+**Aufgabe 4:** Ein quadratisches Grundstück hat $625\,\text{m}^2$. Wie lang ist eine Seite, wie lang der Zaun drumherum?
+
+```{math-exercise}
+#| label: k9-wurzel-q-4
+#| field-labels: Seite, Zaun
+Seite: _[25] m
+Zaun: _[100] m
+```
+
+::: {.hint}
+$\sqrt{625}$.
+:::
+
+::: {.solution}
+$25\,\text{m}$; $100\,\text{m}$.
+:::
+
+**Aufgabe 5:** ⭐ Berechne $\sqrt{2} \cdot \sqrt{8}$ und $\sqrt{3} \cdot \sqrt{27}$.
+
+```{math-exercise}
+#| label: k9-wurzel-q-5
+#| field-labels: a, b
+a) _[4]
+b) _[9]
+```
+
+::: {.hint}
+Unter eine Wurzel schreiben: $\sqrt{16}$.
+:::
+
+::: {.solution}
+a) $\sqrt{16} = 4$ b) $\sqrt{81} = 9$
+:::

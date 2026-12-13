@@ -1,0 +1,101 @@
+---
+title: "Der Satz des Pythagoras"
+description: "Im rechtwinkligen Dreieck fehlende Seiten berechnen."
+engine: markdown
+---
+
+```{=html}
+<svg viewBox="0 0 300 190" width="300" role="img" aria-label="Rechtwinkliges Dreieck mit Katheten a, b und Hypotenuse c">
+  <path d="M40 160 L240 160 L40 30 Z" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/>
+  <path d="M40 140 L60 140 L60 160" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <g font-size="16" fill="#2b3648" font-style="italic"><text x="130" y="182">b</text><text x="18" y="100">a</text><text x="148" y="88">c</text></g>
+</svg>
+```
+
+::: {.merke}
+In jedem **rechtwinkligen** Dreieck gilt: Die Quadrate über den **Katheten** (den Seiten am rechten Winkel) ergeben zusammen das Quadrat über der **Hypotenuse** (der längsten Seite, gegenüber dem rechten Winkel):
+
+$$a^2 + b^2 = c^2$$
+
+Kathete gesucht: $a = \sqrt{c^2 - b^2}$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne die Hypotenuse $c$.
+
+```{math-exercise}
+#| label: k9-pyth-satz-1
+#| field-labels: a, b
+a) $a = 3$, $b = 4$: $c =$ _[5]
+b) $a = 5$, $b = 12$: $c =$ _[13]
+```
+
+::: {.hint}
+$c = \sqrt{a^2 + b^2}$.
+:::
+
+::: {.solution}
+a) $\sqrt{25} = 5$ b) $\sqrt{169} = 13$
+:::
+
+**Aufgabe 2:** Hypotenuse $c = 10\,\text{cm}$, Kathete $a = 6\,\text{cm}$. Wie lang ist $b$?
+
+```{math-exercise}
+#| label: k9-pyth-satz-2
+$b =$ _[8] cm
+```
+
+::: {.hint}
+$b^2 = 100 - 36$.
+:::
+
+::: {.solution}
+$\sqrt{64} = 8\,\text{cm}$.
+:::
+
+**Aufgabe 3:** Wie lang ist die Diagonale eines Rechtecks mit den Seiten $8\,\text{cm}$ und $15\,\text{cm}$?
+
+```{math-exercise}
+#| label: k9-pyth-satz-3
+_[17] cm
+```
+
+::: {.hint}
+Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke.
+:::
+
+::: {.solution}
+$\sqrt{64 + 225} = \sqrt{289} = 17\,\text{cm}$.
+:::
+
+**Aufgabe 4:** Eine $5\,\text{m}$ lange Leiter steht $1{,}4\,\text{m}$ von einer Wand entfernt. Wie hoch reicht sie? (auf 2 Nachkommastellen)
+
+```{math-exercise}
+#| label: k9-pyth-satz-4
+#| mode: numeric
+_[4.80] m
+```
+
+::: {.hint}
+Die Leiter ist die Hypotenuse.
+:::
+
+::: {.solution}
+$\sqrt{25 - 1{,}96} = \sqrt{23{,}04} = 4{,}8\,\text{m}$.
+:::
+
+**Aufgabe 5:** ⭐ Ein Fernseher wird mit „55 Zoll“ beworben – das ist die Diagonale. Der Bildschirm ist 48 Zoll breit. Wie hoch ist er ungefähr? (auf ganze Zoll gerundet)
+
+```{math-exercise}
+#| label: k9-pyth-satz-5
+_[27] Zoll
+```
+
+::: {.hint}
+$h = \sqrt{55^2 - 48^2}$.
+:::
+
+::: {.solution}
+$\sqrt{3025 - 2304} = \sqrt{721} \approx 26{,}9 \approx 27$ Zoll.
+:::

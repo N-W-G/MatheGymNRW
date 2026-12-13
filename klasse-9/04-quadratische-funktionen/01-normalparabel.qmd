@@ -1,0 +1,109 @@
+---
+title: "Normalparabel und Scheitelpunktform"
+description: "Wie a, d und e die Parabel f(x) = a(x − d)² + e verändern."
+engine: markdown
+---
+
+::: {.merke}
+- Die **Normalparabel** ist der Graph von $f(x) = x^2$, Scheitelpunkt $S(0 \mid 0)$.
+- **Scheitelpunktform**: $f(x) = a(x - d)^2 + e$ mit Scheitelpunkt $S(d \mid e)$.
+  - $d$ verschiebt nach rechts/links (Achtung: $(x - 3)^2$ → 3 nach **rechts**),
+  - $e$ verschiebt nach oben/unten,
+  - $a$ streckt ($|a| > 1$), staucht ($|a| < 1$) oder spiegelt ($a < 0$, nach unten geöffnet).
+:::
+
+Öffne **Parameter** und verändere $a$, $d$ und $e$. Unter **Werte durchgehen** kannst du den Punkt über die Parabel wandern lassen.
+
+```{plotter}
+#| bereich: -6, 6, -5, 9
+#| hoehe: 380
+#| parameter: f
+f(x) = 0,5(x - 1)^2 - 2
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Gib den Scheitelpunkt an: $f(x) = (x - 4)^2 + 1$.
+
+```{math-exercise}
+#| label: k9-quad-np-1
+#| field-labels: x, y
+$S($_[4]$\mid$_[1]$)$
+```
+
+::: {.hint}
+$S(d \mid e)$.
+:::
+
+::: {.solution}
+$S(4 \mid 1)$.
+:::
+
+**Aufgabe 2:** Scheitelpunkt von $g(x) = -2(x + 3)^2 + 5$? Ist die Parabel nach oben oder unten geöffnet?
+
+```{math-exercise}
+#| label: k9-quad-np-2
+#| mode: string_ci
+#| field-labels: x, y, Öffnung
+$S($_[-3]$\mid$_[5]$)$
+Öffnung: __[unten]
+```
+
+::: {.hint}
+$(x + 3) = (x - (-3))$.
+:::
+
+::: {.solution}
+$S(-3 \mid 5)$, nach unten geöffnet ($a < 0$).
+:::
+
+**Aufgabe 3:** Die Normalparabel wird um 2 nach links und 3 nach unten verschoben. Gib die Funktionsgleichung an.
+
+```{math-exercise}
+#| label: k9-quad-np-3
+#| vars: x
+$f(x) =$ __[(x + 2)^2 - 3]
+```
+
+::: {.hint}
+Links heißt $+2$ in der Klammer.
+:::
+
+::: {.solution}
+$f(x) = (x + 2)^2 - 3$.
+:::
+
+**Aufgabe 4:** Berechne für $f(x) = (x - 1)^2 - 4$: $f(3)$ und die beiden Nullstellen.
+
+```{math-exercise}
+#| label: k9-quad-np-4
+#| field-labels: f(3), x1, x2
+$f(3) =$ _[0]
+$x_1 =$ _[-1]
+$x_2 =$ _[3]
+```
+
+::: {.hint}
+$(x - 1)^2 = 4 \Rightarrow x - 1 = \pm 2$.
+:::
+
+::: {.solution}
+$f(3) = 0$; $x = -1$ oder $x = 3$.
+:::
+
+**Aufgabe 5:** ⭐ Ein Ball fliegt auf der Bahn $h(x) = -0{,}2(x - 5)^2 + 6$ ($x$, $h$ in m). Wie hoch fliegt er maximal, und in welcher Entfernung?
+
+```{math-exercise}
+#| label: k9-quad-np-5
+#| field-labels: Höhe, x
+max. Höhe: _[6] m
+bei $x =$ _[5] m
+```
+
+::: {.hint}
+Der Scheitelpunkt ist der höchste Punkt.
+:::
+
+::: {.solution}
+$S(5 \mid 6)$: $6\,\text{m}$ hoch bei $5\,\text{m}$.
+:::

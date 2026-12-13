@@ -267,16 +267,46 @@ website:
       collapse-level: 1
       contents:
         - klasse-9/index.qmd
-        - klasse-9/00-grundlagen/index.qmd
-        - klasse-9/01-pythagoras/index.qmd
-        - klasse-9/02-wurzeln/index.qmd
-        - klasse-9/03-kreis/index.qmd
-        - klasse-9/04-quadratische-funktionen/index.qmd
-        - klasse-9/05-quadratische-gleichungen/index.qmd
-        - klasse-9/06-prisma-zylinder/index.qmd
-        - klasse-9/07-potenzen/index.qmd
-        - klasse-9/08-aehnlichkeit/index.qmd
-        - klasse-9/09-statistik/index.qmd
+        - section: "Grundlagen"
+          href: klasse-9/00-grundlagen/index.qmd
+          contents:
+            - klasse-9/00-grundlagen/01-lineare-funktionen-lgs.qmd
+        - section: "1 · Satz des Pythagoras"
+          href: klasse-9/01-pythagoras/index.qmd
+          contents:
+            - klasse-9/01-pythagoras/01-satz.qmd
+        - section: "2 · Wurzeln und reelle Zahlen"
+          href: klasse-9/02-wurzeln/index.qmd
+          contents:
+            - klasse-9/02-wurzeln/01-quadratwurzeln.qmd
+        - section: "3 · Kreis"
+          href: klasse-9/03-kreis/index.qmd
+          contents:
+            - klasse-9/03-kreis/01-umfang-flaeche.qmd
+        - section: "4 · Quadratische Funktionen"
+          href: klasse-9/04-quadratische-funktionen/index.qmd
+          contents:
+            - klasse-9/04-quadratische-funktionen/01-normalparabel.qmd
+        - section: "5 · Quadratische Gleichungen"
+          href: klasse-9/05-quadratische-gleichungen/index.qmd
+          contents:
+            - klasse-9/05-quadratische-gleichungen/01-pq-formel.qmd
+        - section: "6 · Prismen, Zylinder, Pyramiden"
+          href: klasse-9/06-prisma-zylinder/index.qmd
+          contents:
+            - klasse-9/06-prisma-zylinder/01-volumen.qmd
+        - section: "7 · Potenzen"
+          href: klasse-9/07-potenzen/index.qmd
+          contents:
+            - klasse-9/07-potenzen/01-potenzgesetze.qmd
+        - section: "8 · Ähnlichkeit"
+          href: klasse-9/08-aehnlichkeit/index.qmd
+          contents:
+            - klasse-9/08-aehnlichkeit/01-strahlensatz.qmd
+        - section: "9 · Statistik kritisch lesen"
+          href: klasse-9/09-statistik/index.qmd
+          contents:
+            - klasse-9/09-statistik/01-boxplot.qmd
     - id: klasse-10
       title: "Klasse 10"
       style: docked
