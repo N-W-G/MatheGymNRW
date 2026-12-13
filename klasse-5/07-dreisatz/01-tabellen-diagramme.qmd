@@ -14,6 +14,17 @@ Oft hängt eine Größe von einer anderen ab: Je mehr Brötchen du kaufst, desto
 Bei vielen Alltagszusammenhängen gilt: **Doppelt so viel** von der einen Größe → **doppelt so viel** von der anderen. Dreimal so viel → dreimal so viel. Daran erkennst du, wie du die Tabelle fortsetzen kannst.
 :::
 
+Im Diagramm wird aus der Tabelle eine Linie: Jeder Punkt zeigt eine Anzahl und den passenden Preis. Öffne **Werte durchgehen** und zieh den Punkt – du siehst, wie der Preis mit der Anzahl wächst.
+
+```{plotter}
+#| bereich: -0.5, 10.5, -0.5, 4.5
+#| hoehe: 340
+#| bearbeiten: false
+#| skizze: false
+#| werte: p
+p(x) = 0,4x
+```
+
 ## Deine Aufgaben
 
 **Aufgabe 1:** Wie viel kosten $7$ Brötchen, wie viel $10$?

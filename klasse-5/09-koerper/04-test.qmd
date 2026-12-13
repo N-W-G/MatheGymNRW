@@ -1,0 +1,75 @@
+---
+title: "Test: Körper"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Körper erkennen (3 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-1
+#| thema: klasse-5/09-koerper/01-koerperformen
+#| field-labels: Ecken, Kanten, Flächen
+Quadratische Pyramide
+
+Ecken: _[5]
+Kanten: _[8]
+Flächen: _[5]
+```
+
+::: {.solution}
+5 Ecken, 8 Kanten, 5 Flächen.
+:::
+
+**Aufgabe 2 – Netz (2 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-2
+#| thema: klasse-5/09-koerper/02-netze
+#| field-labels: Quadrate, Fläche
+Ein Würfel hat die Kantenlänge $5\,\text{cm}$.
+
+Wie viele Quadrate hat sein Netz? _[6]
+Fläche des Netzes: _[150] cm²
+```
+
+::: {.solution}
+6 Quadrate; $6 \cdot 25 = 150\,\text{cm}^2$.
+:::
+
+**Aufgabe 3 – Quader (2 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-3
+#| thema: klasse-5/09-koerper/03-quader-volumen
+#| field-labels: V, O
+Ein Quader ist $8\,\text{cm}$ lang, $5\,\text{cm}$ breit und $3\,\text{cm}$ hoch.
+
+Volumen: _[120] cm³
+Oberfläche: _[158] cm²
+```
+
+::: {.solution}
+$V = 120\,\text{cm}^3$; $O = 2 \cdot 40 + 2 \cdot 24 + 2 \cdot 15 = 158\,\text{cm}^2$.
+:::
+
+**Aufgabe 4 – Aquarium (2 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-4
+#| thema: klasse-5/09-koerper/03-quader-volumen
+#| field-labels: Höhe, Liter
+Ein Aquarium ist $60\,\text{cm}$ lang, $30\,\text{cm}$ breit und $40\,\text{cm}$ hoch. Es wird bis $5\,\text{cm}$ unter den Rand gefüllt.
+
+Wasserhöhe: _[35] cm
+Wassermenge: _[63] Liter
+```
+
+::: {.solution}
+$40 - 5 = 35\,\text{cm}$; $60 \cdot 30 \cdot 35 = 63\,000\,\text{cm}^3 = 63$ Liter.
+:::
+
+:::

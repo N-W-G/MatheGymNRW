@@ -1,0 +1,76 @@
+---
+title: "Test: Brüche begreifen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Anteile (3 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-1
+#| thema: klasse-5/08-brueche/01-anteile
+#| mode: exact
+#| field-labels: Paul, Ida, Rest
+Eine Tafel Schokolade hat 24 Stücke. Paul isst 6, Ida 8 Stücke.
+
+Pauls Anteil (gekürzt): _[1/4]
+Idas Anteil (gekürzt): _[1/3]
+Rest (gekürzt): _[5/12]
+```
+
+::: {.solution}
+$\frac{6}{24} = \frac14$, $\frac{8}{24} = \frac13$, Rest $\frac{10}{24} = \frac{5}{12}$.
+:::
+
+**Aufgabe 2 – Bruchteile (3 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-2
+#| thema: klasse-5/08-brueche/02-bruchteile-von-groessen
+#| field-labels: a, b, c
+a) $\frac{3}{4}$ von $48\,€$: _[36] €
+b) $\frac{2}{5}$ von $1\,\text{kg}$: _[400] g
+c) $\frac{7}{10}$ von $1\,\text{m}$: _[70] cm
+```
+
+::: {.solution}
+a) $36\,€$ b) $400\,\text{g}$ c) $70\,\text{cm}$
+:::
+
+**Aufgabe 3 – Vom Teil zum Ganzen (2 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-3
+#| thema: klasse-5/08-brueche/02-bruchteile-von-groessen
+#| field-labels: ein Fünftel, ganze Klasse
+$\frac{3}{5}$ einer Klasse sind 18 Kinder.
+
+$\frac15$ der Klasse: _[6] Kinder
+ganze Klasse: _[30] Kinder
+```
+
+::: {.solution}
+$18 : 3 = 6$; $6 \cdot 5 = 30$.
+:::
+
+**Aufgabe 4 – Bruch als Quotient (2 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-4
+#| thema: klasse-5/08-brueche/03-bruch-als-quotient
+#| mode: numeric
+#| field-labels: Bruch, Kommazahl
+4 Liter Tee werden gerecht auf 5 Thermoskannen verteilt.
+
+als Bruch: _[4/5] Liter
+als Kommazahl: _[0.8] Liter
+```
+
+::: {.solution}
+$4 : 5 = \frac45 = 0{,}8$ Liter.
+:::
+
+:::

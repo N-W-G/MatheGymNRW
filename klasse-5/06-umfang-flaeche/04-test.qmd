@@ -1,0 +1,76 @@
+---
+title: "Test: Umfang und Flächeninhalt"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Einheiten (3 P.)**
+
+```{math-exercise}
+#| label: k5-flaeche-test-1
+#| thema: klasse-5/06-umfang-flaeche/01-flaecheneinheiten
+#| mode: numeric
+#| field-labels: a, b, c
+a) $6\,\text{m}^2 =$ _[600] dm²
+b) $2\,\text{ha} =$ _[20000] m²
+c) $450\,\text{mm}^2 =$ _[4.5] cm²
+```
+
+::: {.solution}
+a) $600$ b) $20\,000$ c) $4{,}5$
+:::
+
+**Aufgabe 2 – Rechteck (3 P.)**
+
+```{math-exercise}
+#| label: k5-flaeche-test-2
+#| thema: klasse-5/06-umfang-flaeche/02-rechteck
+#| mode: numeric
+#| field-labels: u, A, Quadratseite
+Ein Rechteck ist $12\,\text{cm}$ lang und $7\,\text{cm}$ breit.
+
+Umfang: _[38] cm
+Flächeninhalt: _[84] cm²
+Seite eines Quadrats mit gleichem Umfang: _[9.5] cm
+```
+
+::: {.solution}
+$u = 24 + 14 = 38$; $A = 84$; $38 : 4 = 9{,}5\,\text{cm}$.
+:::
+
+**Aufgabe 3 – Zusammengesetzte Figur (2 P.)**
+
+```{math-exercise}
+#| label: k5-flaeche-test-3
+#| thema: klasse-5/06-umfang-flaeche/03-dreiecke-zusammengesetzt
+#| field-labels: Fläche, Umfang
+Ein Garten besteht aus einem Rechteck $10\,\text{m} \times 6\,\text{m}$, aus dem in einer Ecke ein Quadrat $3\,\text{m} \times 3\,\text{m}$ für einen Schuppen herausgenommen ist.
+
+Gartenfläche: _[51] m²
+Umfang des Gartens: _[32] m
+```
+
+::: {.solution}
+$60 - 9 = 51\,\text{m}^2$. Der Umfang ändert sich durch die herausgenommene Ecke nicht: $2 \cdot 10 + 2 \cdot 6 = 32\,\text{m}$.
+:::
+
+**Aufgabe 4 – Dreieck (2 P.)**
+
+```{math-exercise}
+#| label: k5-flaeche-test-4
+#| thema: klasse-5/06-umfang-flaeche/03-dreiecke-zusammengesetzt
+#| field-labels: Dreieck, Rechteck
+Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten $9\,\text{cm}$ und $8\,\text{cm}$.
+
+Flächeninhalt: _[36] cm²
+Fläche des Rechtecks aus zwei solchen Dreiecken: _[72] cm²
+```
+
+::: {.solution}
+$9 \cdot 8 : 2 = 36$; Rechteck $72\,\text{cm}^2$.
+:::
+
+:::

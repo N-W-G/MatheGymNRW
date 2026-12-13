@@ -1,0 +1,77 @@
+---
+title: "Test: Zusammenhänge und Dreisatz"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Tabelle (3 P.)**
+
+```{math-exercise}
+#| label: k5-dreisatz-test-1
+#| thema: klasse-5/07-dreisatz/01-tabellen-diagramme
+#| mode: numeric
+#| field-labels: 1, 6, 10
+3 Hefte kosten $2{,}40\,€$.
+
+1 Heft: _[0.80] €
+6 Hefte: _[4.80] €
+10 Hefte: _[8] €
+```
+
+::: {.solution}
+$2{,}40 : 3 = 0{,}80$; $4{,}80$; $8{,}00\,€$.
+:::
+
+**Aufgabe 2 – Dreisatz (2 P.)**
+
+```{math-exercise}
+#| label: k5-dreisatz-test-2
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| field-labels: 100 km, 450 km
+Ein Auto verbraucht auf $300\,\text{km}$ $18$ Liter.
+
+auf $100\,\text{km}$: _[6] Liter
+auf $450\,\text{km}$: _[27] Liter
+```
+
+::: {.solution}
+$18 : 3 = 6$; $6 \cdot 4{,}5 = 27$ Liter.
+:::
+
+**Aufgabe 3 – Rückwärts (2 P.)**
+
+```{math-exercise}
+#| label: k5-dreisatz-test-3
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| mode: numeric
+#| field-labels: 1 Karte, Anzahl
+5 Kinokarten kosten $42{,}50\,€$.
+
+1 Karte: _[8.50] €
+Wie viele Karten bekommt man für $68\,€$? _[8]
+```
+
+::: {.solution}
+$42{,}50 : 5 = 8{,}50\,€$; $68 : 8{,}50 = 8$ Karten.
+:::
+
+**Aufgabe 4 – Grundgebühr (2 P.)**
+
+```{math-exercise}
+#| label: k5-dreisatz-test-4
+#| thema: klasse-5/07-dreisatz/01-tabellen-diagramme
+#| field-labels: 4 h, Stunden
+Ein Fahrradverleih kostet $5\,€$ Grundgebühr und $3\,€$ pro Stunde.
+
+4 Stunden: _[17] €
+Wie viele Stunden für $26\,€$? _[7]
+```
+
+::: {.solution}
+$5 + 12 = 17\,€$; $(26 - 5) : 3 = 7$ Stunden.
+:::
+
+:::

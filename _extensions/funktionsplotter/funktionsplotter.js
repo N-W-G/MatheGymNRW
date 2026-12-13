@@ -422,8 +422,11 @@
       if (par) buildParams(F, par, card);
       const walkSec = card.querySelector('.fp-sec[data-key$="-walk"]');
       const walkBox = card.querySelector('.fp-walk');
-      walkSec.addEventListener('toggle', () => { if (walkSec.open) startWalk(F, walkBox); else stopWalk(F); });
-      if (walkSec.open) setTimeout(() => startWalk(F, walkBox));
+      walkSec.addEventListener('toggle', () => {
+        if (!walkSec.isConnected) return;   // Karte wurde inzwischen neu gezeichnet
+        if (walkSec.open) startWalk(F, walkBox); else stopWalk(F);
+      });
+      if (walkSec.open) setTimeout(() => { if (walkSec.isConnected) startWalk(F, walkBox); });
       return card;
     }
     function buildParams(F, box, card) {
@@ -505,7 +508,9 @@
 
     // ---------- Werte durchgehen
     function startWalk(F, box) {
-      if (F.walk || !F.visible) { if (!F.visible) box.innerHTML = '<p class="fp-empty">Funktion ist ausgeblendet.</p>'; return; }
+      if (F.walk && F.walk.box === box) return;
+      if (F.walk) stopWalk(F);
+      if (!F.visible) { if (!F.visible) box.innerHTML = '<p class="fp-empty">Funktion ist ausgeblendet.</p>'; return; }
       const bbx = board.getBoundingBox();
       const x0 = Math.max(bbx[0], Math.min(bbx[2], 1));
       const glider = board.create('glider', [x0, F.eval(x0), F.curve], { name: '', size: 6, strokeColor: F.color, fillColor: '#fff', strokeWidth: 3, highlight: false, showInfobox: false });
@@ -541,7 +546,7 @@
       range.addEventListener('input', () => moveTo(parseFloat(range.value)));
       txt.addEventListener('change', () => { const v = parseFloat(txt.value.replace(',', '.').replace('−', '-')); if (Number.isFinite(v)) moveTo(v); });
       glider.on('drag', refresh);
-      F.walk = { objs: [glider, lx, ly, px, py, tx, ty], refresh };
+      F.walk = { objs: [glider, lx, ly, px, py, tx, ty], refresh, box };
       refresh();
     }
     function stopWalk(F) {

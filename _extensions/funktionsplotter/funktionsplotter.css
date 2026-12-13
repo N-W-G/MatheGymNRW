@@ -1,5 +1,5 @@
 /* Funktionsplotter */
-.fp-plotter { --fp-radius: 12px; --fp-border: rgba(0, 0, 0, .12); margin: 1.25rem 0 1.75rem; border: 1px solid var(--fp-border); border-radius: var(--fp-radius); background: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, .07); overflow: hidden; color: #212529; }
+.fp-plotter { container: fp / inline-size; --fp-radius: 12px; --fp-border: rgba(0, 0, 0, .12); margin: 1.25rem 0 1.75rem; border: 1px solid var(--fp-border); border-radius: var(--fp-radius); background: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, .07); overflow: hidden; color: #212529; }
 .fp-plotter i { font-family: "Times New Roman", serif; font-size: 1.08em; }
 
 /* Werkzeugleiste */
@@ -71,7 +71,7 @@
 html.fp-noscroll, html.fp-noscroll body { overflow: hidden; }
 
 /* schmal (Handy): Seitenleiste unter dem Graphen */
-@media (max-width: 760px) {
+@container fp (max-width: 700px) {
   .fp-main { flex-direction: column; }
   .fp-main { align-items: stretch; }
   .fp-side { flex-basis: auto; max-width: none; border-left: none; border-top: 1px solid var(--fp-border); max-height: 45vh !important; }

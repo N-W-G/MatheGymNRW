@@ -1,0 +1,77 @@
+---
+title: "Test: Geometrische Grundbegriffe"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Begriffe (3 P.)**
+
+```{math-exercise}
+#| label: k5-geo-test-1
+#| thema: klasse-5/05-geometrie-grundbegriffe/01-strecke-gerade
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Hat einen Anfangspunkt und kein Ende: __[Strahl]
+b) Bildet mit einer anderen Geraden einen rechten Winkel: __[senkrecht]
+c) Viereck mit vier gleich langen Seiten und vier rechten Winkeln: __[Quadrat]
+```
+
+::: {.solution}
+a) Strahl b) senkrecht (orthogonal) c) Quadrat
+:::
+
+**Aufgabe 2 – Koordinaten (4 P.)**
+
+```{math-exercise}
+#| label: k5-geo-test-2
+#| thema: klasse-5/05-geometrie-grundbegriffe/03-koordinatensystem
+#| field-labels: D x, D y, AB, BC
+$A(1 \mid 2)$, $B(6 \mid 2)$, $C(6 \mid 5)$ sind Ecken eines Rechtecks $ABCD$.
+
+$D$: x = _[1]
+$D$: y = _[5]
+Länge $\overline{AB}$: _[5]
+Länge $\overline{BC}$: _[3]
+```
+
+::: {.solution}
+$D(1 \mid 5)$; $|\overline{AB}| = 5$, $|\overline{BC}| = 3$.
+:::
+
+**Aufgabe 3 – Abstände (2 P.)**
+
+```{math-exercise}
+#| label: k5-geo-test-3
+#| thema: klasse-5/05-geometrie-grundbegriffe/02-parallel-senkrecht
+#| field-labels: g-k, Punkt-h
+Die Geraden $g$, $h$, $k$ sind parallel. $g$ und $h$ haben $2\,\text{cm}$ Abstand, $h$ und $k$ haben $5\,\text{cm}$ Abstand, $h$ liegt zwischen $g$ und $k$.
+
+Abstand $g$–$k$: _[7] cm
+Abstand eines Punktes auf $k$ zu $h$: _[5] cm
+```
+
+::: {.solution}
+$2 + 5 = 7\,\text{cm}$; parallele Geraden haben überall denselben Abstand: $5\,\text{cm}$.
+:::
+
+**Aufgabe 4 – Vierecke (3 P.)**
+
+```{math-exercise}
+#| label: k5-geo-test-4
+#| thema: klasse-5/05-geometrie-grundbegriffe/04-vierecke
+#| field-labels: Quadrat, Rechteck, Raute
+Wie viele Symmetrieachsen?
+
+Quadrat: _[4]
+Rechteck (kein Quadrat): _[2]
+Raute (kein Quadrat): _[2]
+```
+
+::: {.solution}
+Quadrat 4, Rechteck 2 (Mittellinien), Raute 2 (Diagonalen).
+:::
+
+:::

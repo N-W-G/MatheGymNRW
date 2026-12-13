@@ -340,5 +340,8 @@ Notenschlüssel bestätigt. „Überarbeite alles und füge überall schon etwas
       Handy-Layout; frei nutzbar unter ☰ → Funktionsplotter
 - [ ] Plotter als Aufgabentyp („Zeichne …“ automatisch geprüft)
 - [ ] Feedback-Runde 1, Rest: 9 Avatar · 11 mehr Aufgaben je Lektion
-- [ ] Tests für alle Themenfelder von Klasse 5 (bisher: 04-rechnen) und Eingangstests für Klasse 6–13
+- [x] Phase A: Klasse 5 – 6–7 Aufgaben je Lektion (inkl. Sachaufgabe + ⭐ Knobelaufgabe), Plotter im Dreisatz,
+      Test für jedes Themenfeld; alles headless geprüft (`tools/loesungen-pruefen.js`, `tools/test-pruefen.js`)
+- [ ] Phase B: erste Lektion in jedem leeren Themenfeld Kl. 6–13
+- [ ] Eingangstests für Klasse 6–13
 - [ ] Ähnliche Aufgaben (`ai-feedback: similar`)

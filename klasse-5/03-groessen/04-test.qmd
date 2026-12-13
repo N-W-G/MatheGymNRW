@@ -1,0 +1,77 @@
+---
+title: "Test: Größen und Einheiten"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Umrechnen (6 P.)**
+
+```{math-exercise}
+#| label: k5-groe-test-1
+#| thema: klasse-5/03-groessen/01-laengen
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) $4\,\text{km} =$ _[4000] m
+b) $350\,\text{cm} =$ _[3.5] m
+c) $2\,\text{kg}\ 300\,\text{g} =$ _[2300] g
+d) $3\,\text{h}\ 20\,\text{min} =$ _[200] min
+e) $5\,€\ 7\,\text{ct} =$ _[5.07] €
+f) $0{,}8\,\text{t} =$ _[800] kg
+```
+
+::: {.solution}
+a) $4\,000$ b) $3{,}5$ c) $2\,300$ d) $200$ e) $5{,}07$ f) $800$
+:::
+
+**Aufgabe 2 – Maßstab (2 P.)**
+
+```{math-exercise}
+#| label: k5-groe-test-2
+#| thema: klasse-5/03-groessen/01-laengen
+#| field-labels: Wirklichkeit, Karte
+Maßstab $1 : 50\,000$. Auf der Karte $6\,\text{cm}$.
+
+in Wirklichkeit: _[3] km
+Wie viele cm auf der Karte sind $10\,\text{km}$? _[20] cm
+```
+
+::: {.solution}
+$6 \cdot 50\,000 = 300\,000\,\text{cm} = 3\,\text{km}$; $10\,\text{km} = 1\,000\,000\,\text{cm}$, $: 50\,000 = 20\,\text{cm}$.
+:::
+
+**Aufgabe 3 – Zeitspannen (2 P.)**
+
+```{math-exercise}
+#| label: k5-groe-test-3
+#| thema: klasse-5/03-groessen/02-gewicht-zeit
+#| field-labels: Stunden, Minuten
+Ein Zug fährt um 9:47 Uhr ab und kommt um 12:15 Uhr an. Wie lange dauert die Fahrt?
+
+_[2] h _[28] min
+```
+
+::: {.solution}
+9:47 → 11:47 sind 2 h, 11:47 → 12:15 sind 28 min.
+:::
+
+**Aufgabe 4 – Einkauf (3 P.)**
+
+```{math-exercise}
+#| label: k5-groe-test-4
+#| thema: klasse-5/03-groessen/03-geld-komma
+#| mode: numeric
+#| field-labels: zusammen, Rückgeld
+Brot $2{,}35\,€$, Käse $3{,}89\,€$, Milch $1{,}19\,€$. Bezahlt wird mit $10\,€$.
+
+zusammen: _[7.43] €
+Rückgeld: _[2.57] €
+```
+
+::: {.solution}
+$2{,}35 + 3{,}89 + 1{,}19 = 7{,}43\,€$; $10 - 7{,}43 = 2{,}57\,€$.
+:::
+
+:::
