@@ -1,0 +1,210 @@
+project:
+  type: website
+  output-dir: _site
+  # Erzeugt course.json (Klassen, Module, Lektionen, Aufgaben) aus den .qmd-Dateien
+  pre-render: scripts/build_course.py
+  resources:
+    - course.json
+  render:
+    - "*.qmd"
+    - "!README.md"
+    - "!CLAUDE.md"
+    - "!PLANUNG.md"
+
+lang: de
+
+website:
+  title: "Mathe NRW"
+  description: "Mathe am Gymnasium in NRW, Klasse 5 bis 13 – Schritt für Schritt üben, direkt im Browser."
+  site-url: "https://n-w-g.github.io/MatheGymNRW/"
+  repo-url: "https://github.com/N-W-G/MatheGymNRW"
+  page-navigation: true
+  bread-crumbs: false
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      # lernpfad.js ersetzt den Text durch die gewählte Klasse; index.html leitet zur gespeicherten Klasse weiter
+      - text: "Meine Klasse"
+        href: index.qmd
+      - text: "Klasse wechseln"
+        href: index.qmd#wahl
+      - text: "Fortschritt"
+        href: fortschritt.qmd
+    right:
+      # Wird von lernpfad.js mit Serie / XP / Fortschrittsbalken befüllt
+      - text: "&nbsp;"
+        href: fortschritt.qmd
+  # SIDEBAR-START (von scripts/sidebar.py erzeugt – nicht von Hand ändern)
+  sidebar:
+    - id: klasse-5
+      title: "Klasse 5"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-5/index.qmd
+        - klasse-5/00-grundlagen/index.qmd
+        - section: "1 · Daten sammeln und darstellen"
+          href: klasse-5/01-daten/index.qmd
+          contents:
+            - klasse-5/01-daten/01-strichlisten.qmd
+        - klasse-5/02-natuerliche-zahlen/index.qmd
+        - klasse-5/03-groessen/index.qmd
+        - klasse-5/04-rechnen/index.qmd
+        - klasse-5/05-geometrie-grundbegriffe/index.qmd
+        - klasse-5/06-umfang-flaeche/index.qmd
+        - klasse-5/07-dreisatz/index.qmd
+        - klasse-5/08-brueche/index.qmd
+        - klasse-5/09-koerper/index.qmd
+    - id: klasse-6
+      title: "Klasse 6"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-6/index.qmd
+        - klasse-6/00-grundlagen/index.qmd
+        - klasse-6/01-teiler/index.qmd
+        - klasse-6/02-ganze-zahlen/index.qmd
+        - klasse-6/03-quader/index.qmd
+        - klasse-6/04-bruchdarstellungen/index.qmd
+        - klasse-6/05-addieren/index.qmd
+        - klasse-6/06-winkel-symmetrie/index.qmd
+        - klasse-6/07-multiplizieren/index.qmd
+        - klasse-6/08-daten/index.qmd
+        - klasse-6/09-zahlenfolgen/index.qmd
+        - klasse-6/10-abbildungen/index.qmd
+    - id: klasse-7
+      title: "Klasse 7"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-7/index.qmd
+        - klasse-7/00-grundlagen/index.qmd
+        - klasse-7/01-zuordnungen/index.qmd
+        - klasse-7/02-prozente/index.qmd
+        - klasse-7/03-winkel-dreiecke/index.qmd
+        - klasse-7/04-rationale-zahlen/index.qmd
+        - klasse-7/05-terme/index.qmd
+        - klasse-7/06-gleichungen/index.qmd
+        - klasse-7/07-wahrscheinlichkeit/index.qmd
+    - id: klasse-8
+      title: "Klasse 8"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-8/index.qmd
+        - klasse-8/00-grundlagen/index.qmd
+        - klasse-8/01-mehrstufig/index.qmd
+        - klasse-8/02-dreiecke-vierecke/index.qmd
+        - klasse-8/03-lineare-funktionen/index.qmd
+        - klasse-8/04-lgs/index.qmd
+        - klasse-8/05-bruchgleichungen/index.qmd
+        - klasse-8/06-zinsen/index.qmd
+    - id: klasse-9
+      title: "Klasse 9"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-9/index.qmd
+        - klasse-9/00-grundlagen/index.qmd
+        - klasse-9/01-pythagoras/index.qmd
+        - klasse-9/02-wurzeln/index.qmd
+        - klasse-9/03-kreis/index.qmd
+        - klasse-9/04-quadratische-funktionen/index.qmd
+        - klasse-9/05-quadratische-gleichungen/index.qmd
+        - klasse-9/06-prisma-zylinder/index.qmd
+        - klasse-9/07-potenzen/index.qmd
+        - klasse-9/08-aehnlichkeit/index.qmd
+        - klasse-9/09-statistik/index.qmd
+    - id: klasse-10
+      title: "Klasse 10"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-10/index.qmd
+        - klasse-10/00-grundlagen/index.qmd
+        - klasse-10/01-kegel-kugel/index.qmd
+        - klasse-10/02-exponentialfunktionen/index.qmd
+        - klasse-10/03-trigonometrie/index.qmd
+        - klasse-10/04-kosinussatz/index.qmd
+        - klasse-10/05-bedingte-wahrscheinlichkeit/index.qmd
+        - klasse-10/06-sinusfunktionen/index.qmd
+        - klasse-10/07-modellieren/index.qmd
+    - id: klasse-11
+      title: "Klasse 11"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-11/index.qmd
+        - klasse-11/00-grundlagen/index.qmd
+        - klasse-11/01-vektoren/index.qmd
+        - klasse-11/02-funktionen/index.qmd
+        - klasse-11/03-transformationen/index.qmd
+        - klasse-11/04-ableitung/index.qmd
+        - klasse-11/05-kurvendiskussion/index.qmd
+        - klasse-11/06-geraden/index.qmd
+    - id: klasse-12
+      title: "Klasse 12"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-12/index.qmd
+        - klasse-12/00-grundlagen/index.qmd
+        - klasse-12/01-optimierung/index.qmd
+        - klasse-12/02-steckbrief/index.qmd
+        - klasse-12/03-bestand/index.qmd
+        - klasse-12/04-integral/index.qmd
+        - klasse-12/05-skalarprodukt/index.qmd
+        - klasse-12/06-ebenen/index.qmd
+        - klasse-12/07-abstaende/index.qmd
+        - klasse-12/08-wahrscheinlichkeit/index.qmd
+    - id: klasse-13
+      title: "Klasse 13"
+      style: docked
+      collapse-level: 1
+      contents:
+        - klasse-13/index.qmd
+        - klasse-13/00-grundlagen/index.qmd
+        - klasse-13/01-binomialverteilung/index.qmd
+        - klasse-13/02-konfidenzintervalle/index.qmd
+        - klasse-13/03-normalverteilung/index.qmd
+        - klasse-13/04-e-funktion/index.qmd
+        - klasse-13/05-ableitungsregeln/index.qmd
+        - klasse-13/06-umkehrfunktionen/index.qmd
+        - klasse-13/07-modellieren/index.qmd
+        - klasse-13/08-koerper/index.qmd
+  # SIDEBAR-ENDE
+  page-footer:
+    center: "Aufgaben werden direkt im Browser geprüft. Dein Fortschritt wird nur in diesem Browser gespeichert. Reihenfolge der Themen nach dem Beispiel-Lehrplan von QUA-LiS NRW – an deiner Schule kann sie abweichen."
+
+format:
+  html:
+    theme:
+      light: [morph, theme/custom.scss]
+    toc: true
+    toc-title: "Auf dieser Seite"
+    smooth-scroll: true
+    link-external-newwindow: true
+
+filters:
+  - lernpfad        # zuerst (siehe _extensions/lernpfad/_extension.yml)
+  - ctm-assessment
+
+lernpfad:
+  key: mathe-nrw
+  progress: fortschritt.html
+  ranks: ["Zahlenneuling", "Rechenprofi", "Termtüftler", "Formelfuchs", "Beweisheld", "Mathe-Ass"]
+
+math-exercise:
+  feedback: true
+
+# KI-Feedback: Lernende tragen im Zahnrad ihren eigenen API-Schlüssel ein
+# (nie einen Schlüssel hier eintragen, das Rendern bricht dann ab).
+ai-feedback:
+  mode: api
+  storage: local
+  base-url: https://api.anthropic.com/v1   # vorausgefüllt, im Zahnrad änderbar
+  model: claude-haiku-5-5
+  policy-files: feedback.yml
+  policy: mathe-schule

@@ -1,0 +1,92 @@
+---
+title: "Strichlisten und Häufigkeiten"
+description: "Daten sammeln, mit Strichlisten zählen und Häufigkeiten in Tabellen eintragen."
+engine: markdown
+---
+
+Wenn du etwas zählen willst – zum Beispiel, wie die Kinder deiner Klasse zur Schule kommen –, schreibst du zuerst einfach alle Antworten auf. Das ist eine **Urliste**:
+
+> Bus, Fahrrad, zu Fuß, Bus, Auto, Bus, Fahrrad, zu Fuß, Bus, Fahrrad, Bus, Auto
+
+So ist sie noch unübersichtlich. Übersichtlicher wird es mit einer **Strichliste**: Für jede Antwort machst du einen Strich. Jeder fünfte Strich wird quer durch die vier vorigen gezogen (hier: ~~IIII~~). So kannst du in Fünferbündeln schnell zählen.
+
+| Verkehrsmittel | Strichliste | Häufigkeit |
+|---|---|---|
+| Bus | ~~IIII~~ | 5 |
+| Fahrrad | III | 3 |
+| zu Fuß | II | 2 |
+| Auto | II | 2 |
+
+::: {.merke}
+Die **Häufigkeit** gibt an, wie oft ein Wert vorkommt. Zählst du alle Häufigkeiten zusammen, erhältst du die **Anzahl aller Daten** – hier $5 + 3 + 2 + 2 = 12$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Lies die Tabelle oben. Wie viele Kinder kommen mit dem Fahrrad?
+
+```{math-exercise}
+#| label: k5-daten-strich-1
+Anzahl der Kinder mit dem Fahrrad: _[3]
+```
+
+::: {.hint}
+Schau in die Zeile „Fahrrad“ und dort in die Spalte „Häufigkeit“.
+:::
+
+::: {.solution}
+In der Zeile „Fahrrad“ stehen drei Striche, also kommen **3** Kinder mit dem Fahrrad.
+:::
+
+**Aufgabe 2:** In einer Klasse wurde nach dem Lieblingsobst gefragt. Die Urliste lautet:
+
+> Apfel, Banane, Apfel, Erdbeere, Banane, Apfel, Kiwi, Erdbeere, Apfel, Banane, Apfel, Erdbeere, Apfel
+
+Zähle mit einer Strichliste. Wie oft wurde jedes Obst genannt?
+
+```{math-exercise}
+#| label: k5-daten-strich-2
+#| field-labels: Apfel, Banane, Erdbeere, Kiwi
+Apfel: _[6]
+Banane: _[3]
+Erdbeere: _[3]
+Kiwi: _[1]
+```
+
+::: {.hint}
+Geh die Liste von vorne nach hinten durch und mach für jedes Wort einen Strich in der passenden Zeile. Streich die Wörter ab, die du schon gezählt hast.
+:::
+
+::: {.solution}
+Apfel kommt **6**-mal vor, Banane **3**-mal, Erdbeere **3**-mal und Kiwi **1**-mal. Zur Kontrolle: $6 + 3 + 3 + 1 = 13$, und die Urliste hat 13 Einträge.
+:::
+
+**Aufgabe 3:** Wie viele Kinder wurden in Aufgabe 2 insgesamt befragt?
+
+```{math-exercise}
+#| label: k5-daten-strich-3
+Anzahl aller befragten Kinder: _[13]
+```
+
+::: {.hint}
+Addiere alle Häufigkeiten aus Aufgabe 2.
+:::
+
+::: {.solution}
+$6 + 3 + 3 + 1 = 13$. Es wurden **13** Kinder befragt.
+:::
+
+**Aufgabe 4:** Eine Strichliste zeigt bei „Hund“ drei volle Fünferbündel und noch zwei einzelne Striche. Wie oft wurde „Hund“ genannt?
+
+```{math-exercise}
+#| label: k5-daten-strich-4
+Häufigkeit von „Hund“: _[17]
+```
+
+::: {.hint}
+Ein Fünferbündel steht für 5 Striche. Drei Bündel sind also $3 \cdot 5$ Striche.
+:::
+
+::: {.solution}
+$3 \cdot 5 + 2 = 15 + 2 = 17$. „Hund“ wurde **17**-mal genannt.
+:::

@@ -1,0 +1,140 @@
+# Erfolge – werden von lernpfad.js ausgewertet.
+# rule-Typen:
+#   solved: n          n Aufgaben gelöst (gesamt, alle Klassen)
+#   module: <klasse/modul>  alle Aufgaben eines Moduls gelöst, z. B. klasse-5/01-daten
+#   track: <klasse>    alle Aufgaben einer Klasse gelöst (im GK ohne LK-Aufgaben)
+#   first-try: n       n Aufgaben beim ersten Versuch gelöst
+#   no-help: n         n Aufgaben ohne Hinweis/Lösung gelöst
+#   comeback: n        eine Aufgabe nach mind. n Fehlversuchen doch gelöst
+#   streak: n          an n Tagen in Folge geübt
+#   xp: n              n XP gesammelt
+#   hour: [von, bis]   eine Aufgabe zwischen von:00 und bis:00 Uhr gelöst
+# secret: true -> Titel/Beschreibung bleiben bis zum Freischalten verborgen
+
+- id: erste-aufgabe
+  icon: "👋"
+  title: "Los geht's!"
+  description: "Löse deine erste Aufgabe."
+  rule: { solved: 1 }
+
+- id: zehn
+  icon: "🔥"
+  title: "Warmgerechnet"
+  description: "Löse 10 Aufgaben."
+  rule: { solved: 10 }
+
+- id: fuenfzig
+  icon: "🏃"
+  title: "Im Flow"
+  description: "Löse 50 Aufgaben."
+  rule: { solved: 50 }
+
+- id: hundert
+  icon: "💯"
+  title: "Hundert!"
+  description: "Löse 100 Aufgaben."
+  rule: { solved: 100 }
+
+- id: treffsicher
+  icon: "🎯"
+  title: "Treffsicher"
+  description: "Löse 5 Aufgaben beim ersten Versuch."
+  rule: { first-try: 5 }
+
+- id: ohne-spicken
+  icon: "🧠"
+  title: "Ohne Spicken"
+  description: "Löse 20 Aufgaben ohne Hinweis und ohne Lösung."
+  rule: { no-help: 20 }
+
+- id: drangeblieben
+  icon: "💪"
+  title: "Drangeblieben"
+  description: "Löse eine Aufgabe, nachdem du dich dreimal vertan hast."
+  rule: { comeback: 3 }
+
+- id: drei-tage
+  icon: "📅"
+  title: "Dranbleiben"
+  description: "Übe an 3 Tagen in Folge."
+  rule: { streak: 3 }
+
+- id: woche
+  icon: "🗓️"
+  title: "Eine ganze Woche"
+  description: "Übe an 7 Tagen in Folge."
+  rule: { streak: 7 }
+
+- id: xp-500
+  icon: "⭐"
+  title: "Sternensammler"
+  description: "Sammle 500 XP."
+  rule: { xp: 500 }
+
+- id: nachteule
+  icon: "🦉"
+  title: "Nachteule"
+  description: "Löse eine Aufgabe nach 22 Uhr."
+  rule: { hour: [22, 24] }
+  secret: true
+
+- id: fruehaufsteher
+  icon: "🌅"
+  title: "Frühaufsteher"
+  description: "Löse eine Aufgabe vor 7 Uhr morgens."
+  rule: { hour: [4, 7] }
+  secret: true
+
+- id: klasse-5-komplett
+  icon: "🎓"
+  title: "Klasse 5 geschafft"
+  description: "Löse alle Aufgaben von Klasse 5."
+  rule: { track: klasse-5 }
+
+- id: klasse-6-komplett
+  icon: "🎓"
+  title: "Klasse 6 geschafft"
+  description: "Löse alle Aufgaben von Klasse 6."
+  rule: { track: klasse-6 }
+
+- id: klasse-7-komplett
+  icon: "🎓"
+  title: "Klasse 7 geschafft"
+  description: "Löse alle Aufgaben von Klasse 7."
+  rule: { track: klasse-7 }
+
+- id: klasse-8-komplett
+  icon: "🎓"
+  title: "Klasse 8 geschafft"
+  description: "Löse alle Aufgaben von Klasse 8."
+  rule: { track: klasse-8 }
+
+- id: klasse-9-komplett
+  icon: "🎓"
+  title: "Klasse 9 geschafft"
+  description: "Löse alle Aufgaben von Klasse 9."
+  rule: { track: klasse-9 }
+
+- id: klasse-10-komplett
+  icon: "🎓"
+  title: "Klasse 10 geschafft"
+  description: "Löse alle Aufgaben von Klasse 10."
+  rule: { track: klasse-10 }
+
+- id: klasse-11-komplett
+  icon: "🎓"
+  title: "Klasse 11 geschafft"
+  description: "Löse alle Aufgaben von Klasse 11."
+  rule: { track: klasse-11 }
+
+- id: klasse-12-komplett
+  icon: "🎓"
+  title: "Klasse 12 geschafft"
+  description: "Löse alle Aufgaben von Klasse 12."
+  rule: { track: klasse-12 }
+
+- id: klasse-13-komplett
+  icon: "🎓"
+  title: "Klasse 13 geschafft"
+  description: "Löse alle Aufgaben von Klasse 13."
+  rule: { track: klasse-13 }
