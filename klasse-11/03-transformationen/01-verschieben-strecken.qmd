@@ -1,0 +1,108 @@
+---
+title: "Graphen verschieben, strecken, spiegeln"
+description: "Wie a, b, c, d den Graphen von a · f(b(x − c)) + d verändern."
+engine: markdown
+---
+
+::: {.merke}
+Aus dem Graphen von $f$ entsteht der Graph von $g(x) = a \cdot f(b(x - c)) + d$ durch:
+
+- $d$: Verschiebung in **y-Richtung**,
+- $c$: Verschiebung in **x-Richtung** (Achtung: $x - 2$ → nach **rechts**),
+- $a$: **Streckung** in y-Richtung (bei $a < 0$ zusätzlich Spiegelung an der x-Achse),
+- $b$: **Streckung** in x-Richtung mit Faktor $\frac{1}{b}$.
+:::
+
+Hier ist $g$ eine Transformation von $f(x) = x^3$. Verändere $a$, $c$ und $d$ unter **Parameter**.
+
+```{plotter}
+#| bereich: -4, 5, -6, 6
+#| hoehe: 360
+#| skizze: false
+#| parameter: g
+f(x) = x^3
+g(x) = a*(x - c)^3 + d | a = 0.5, c = 1, d = 2
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Der Graph von $f(x) = x^2$ wird um 3 nach rechts und 1 nach unten verschoben. Funktionsterm?
+
+```{math-exercise}
+#| label: k11-trans-1
+#| vars: x
+$g(x) =$ __[(x - 3)^2 - 1]
+```
+
+::: {.hint}
+Rechts → $x - 3$.
+:::
+
+::: {.solution}
+$g(x) = (x - 3)^2 - 1$.
+:::
+
+**Aufgabe 2:** Welche Transformation macht aus $f(x) = 2^x$ den Graphen $g(x) = -2^x$? Schreibe *x-Achse* oder *y-Achse* (Spiegelung an …).
+
+```{math-exercise}
+#| label: k11-trans-2
+#| mode: string_ci
+__[x-Achse]
+```
+
+::: {.hint}
+Jeder y-Wert wechselt das Vorzeichen.
+:::
+
+::: {.solution}
+Spiegelung an der x-Achse.
+:::
+
+**Aufgabe 3:** $f(x) = \sin(x)$ hat die Periode $2\pi$. Welche Periode hat $g(x) = \sin(3x)$? (Vielfaches von $\pi$)
+
+```{math-exercise}
+#| label: k11-trans-3
+#| mode: numeric
+#| tolerance: 0.01
+_[0.6667] $\pi$
+```
+
+::: {.hint}
+Streckung in x-Richtung mit Faktor $\frac13$.
+:::
+
+::: {.solution}
+$\frac{2\pi}{3}$.
+:::
+
+**Aufgabe 4:** Der Graph von $f(x) = x^3$ hat den Wendepunkt $(0 \mid 0)$. Wo liegt er bei $g(x) = 0{,}5(x - 1)^3 + 2$?
+
+```{math-exercise}
+#| label: k11-trans-4
+#| field-labels: x, y
+$($_[1]$\mid$_[2]$)$
+```
+
+::: {.hint}
+Der Punkt wird mitverschoben.
+:::
+
+::: {.solution}
+$(1 \mid 2)$.
+:::
+
+**Aufgabe 5:** ⭐ $g(x) = f(-x)$. An welcher Achse wird der Graph von $f$ gespiegelt? (*x-Achse* oder *y-Achse*)
+
+```{math-exercise}
+#| label: k11-trans-5
+#| mode: string_ci
+__[y-Achse]
+```
+
+::: {.hint}
+Jeder x-Wert wechselt das Vorzeichen.
+:::
+
+::: {.solution}
+An der y-Achse.
+:::

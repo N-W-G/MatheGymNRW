@@ -1,0 +1,78 @@
+---
+title: "Funktionen und Gleichungen aus der Sek I"
+description: "Wiederholung: lineare, quadratische und Exponentialfunktionen, Gleichungen lösen."
+engine: markdown
+---
+
+Die Einführungsphase baut auf allem auf, was du zu Funktionen kennst. Diese Aufgaben zeigen dir, ob du sicher bist.
+
+::: {.merke}
+- linear $f(x) = mx + b$, quadratisch $f(x) = a(x - d)^2 + e$, exponentiell $f(x) = a \cdot b^x$
+- Nullstellen: $f(x) = 0$ lösen; quadratisch mit pq-Formel oder Ausklammern.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Gerade durch $(1 \mid 4)$ und $(3 \mid 10)$?
+
+```{math-exercise}
+#| label: k11-grund-fg-1
+#| vars: x
+$f(x) =$ __[3*x + 1]
+```
+
+::: {.hint}
+$m = \frac{10 - 4}{3 - 1}$.
+:::
+
+::: {.solution}
+$m = 3$, $b = 1$.
+:::
+
+**Aufgabe 2:** Nullstellen von $f(x) = x^2 - x - 6$ (kleinere zuerst).
+
+```{math-exercise}
+#| label: k11-grund-fg-2
+#| field-labels: x1, x2
+$x_1 =$ _[-2]
+$x_2 =$ _[3]
+```
+
+::: {.hint}
+pq-Formel mit $p = -1$, $q = -6$.
+:::
+
+::: {.solution}
+$0{,}5 \pm 2{,}5$.
+:::
+
+**Aufgabe 3:** Löse: $2^x = 32$.
+
+```{math-exercise}
+#| label: k11-grund-fg-3
+$x =$ _[5]
+```
+
+::: {.hint}
+$32 = 2^?$
+:::
+
+::: {.solution}
+$x = 5$.
+:::
+
+**Aufgabe 4:** Bringe $f(x) = x^2 - 6x + 11$ in Scheitelpunktform: Scheitel?
+
+```{math-exercise}
+#| label: k11-grund-fg-4
+#| field-labels: x, y
+$S($_[3]$\mid$_[2]$)$
+```
+
+::: {.hint}
+Quadratische Ergänzung: $x^2 - 6x + 9 + 2$.
+:::
+
+::: {.solution}
+$(x - 3)^2 + 2$.
+:::

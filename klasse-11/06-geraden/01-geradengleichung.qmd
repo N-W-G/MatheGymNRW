@@ -1,0 +1,94 @@
+---
+title: "Geraden im Raum"
+description: "Parameterform einer Geraden, Punktprobe."
+engine: markdown
+---
+
+::: {.merke}
+Eine Gerade im Raum wird durch einen **Stützvektor** $\vec p$ (Ortsvektor eines Punktes) und einen **Richtungsvektor** $\vec u$ beschrieben:
+
+$$g: \vec x = \vec p + r \cdot \vec u, \quad r \in \mathbb{R}$$
+
+**Punktprobe**: Liegt $Q$ auf $g$? Setze $\vec q = \vec p + r\vec u$ und prüfe, ob **ein** $r$ alle drei Gleichungen erfüllt.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Gerade durch $A(1 \mid 0 \mid 2)$ und $B(3 \mid 4 \mid 2)$: Richtungsvektor $\overrightarrow{AB}$?
+
+```{math-exercise}
+#| label: k11-ger-1
+#| field-labels: u1, u2, u3
+_[2], _[4], _[0]
+```
+
+::: {.hint}
+Spitze minus Fuß.
+:::
+
+::: {.solution}
+$\vec u = (2, 4, 0)$.
+:::
+
+**Aufgabe 2:** $g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r\begin{pmatrix}2\\4\\0\end{pmatrix}$. Welcher Punkt gehört zu $r = 3$?
+
+```{math-exercise}
+#| label: k11-ger-2
+#| field-labels: x, y, z
+$($_[7]$\mid$_[12]$\mid$_[2]$)$
+```
+
+::: {.hint}
+$1 + 3 \cdot 2$, …
+:::
+
+::: {.solution}
+$(7 \mid 12 \mid 2)$.
+:::
+
+**Aufgabe 3:** Liegt $Q(5 \mid 8 \mid 2)$ auf $g$ aus Aufgabe 2? Gib $r$ an.
+
+```{math-exercise}
+#| label: k11-ger-3
+$r =$ _[2]
+```
+
+::: {.hint}
+$1 + 2r = 5$; prüfe die anderen Koordinaten.
+:::
+
+::: {.solution}
+$r = 2$ passt in allen drei Zeilen.
+:::
+
+**Aufgabe 4:** Liegt $R(3 \mid 4 \mid 5)$ auf $g$? (*ja* oder *nein*)
+
+```{math-exercise}
+#| label: k11-ger-4
+#| mode: string_ci
+__[nein]
+```
+
+::: {.hint}
+z-Koordinate ist immer 2.
+:::
+
+::: {.solution}
+nein.
+:::
+
+**Aufgabe 5:** ⭐ Wo durchstößt $h: \vec x = \begin{pmatrix}2\\1\\4\end{pmatrix} + s\begin{pmatrix}1\\1\\-2\end{pmatrix}$ die $xy$-Ebene ($z = 0$)?
+
+```{math-exercise}
+#| label: k11-ger-5
+#| field-labels: x, y, z
+$($_[4]$\mid$_[3]$\mid$_[0]$)$
+```
+
+::: {.hint}
+$4 - 2s = 0$.
+:::
+
+::: {.solution}
+$s = 2$: $(4 \mid 3 \mid 0)$.
+:::

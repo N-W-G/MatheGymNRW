@@ -351,13 +351,34 @@ website:
       collapse-level: 1
       contents:
         - klasse-11/index.qmd
-        - klasse-11/00-grundlagen/index.qmd
-        - klasse-11/01-vektoren/index.qmd
-        - klasse-11/02-funktionen/index.qmd
-        - klasse-11/03-transformationen/index.qmd
-        - klasse-11/04-ableitung/index.qmd
-        - klasse-11/05-kurvendiskussion/index.qmd
-        - klasse-11/06-geraden/index.qmd
+        - section: "Grundlagen"
+          href: klasse-11/00-grundlagen/index.qmd
+          contents:
+            - klasse-11/00-grundlagen/01-funktionen-gleichungen.qmd
+        - section: "1 · Vektoren im Raum"
+          href: klasse-11/01-vektoren/index.qmd
+          contents:
+            - klasse-11/01-vektoren/01-punkte-vektoren.qmd
+        - section: "2 · Eigenschaften von Funktionen"
+          href: klasse-11/02-funktionen/index.qmd
+          contents:
+            - klasse-11/02-funktionen/01-potenzfunktionen.qmd
+        - section: "3 · Transformationen"
+          href: klasse-11/03-transformationen/index.qmd
+          contents:
+            - klasse-11/03-transformationen/01-verschieben-strecken.qmd
+        - section: "4 · Änderungsraten und Ableitung"
+          href: klasse-11/04-ableitung/index.qmd
+          contents:
+            - klasse-11/04-ableitung/01-mittlere-momentane.qmd
+        - section: "5 · Funktionen untersuchen"
+          href: klasse-11/05-kurvendiskussion/index.qmd
+          contents:
+            - klasse-11/05-kurvendiskussion/01-extrempunkte.qmd
+        - section: "6 · Geraden im Raum"
+          href: klasse-11/06-geraden/index.qmd
+          contents:
+            - klasse-11/06-geraden/01-geradengleichung.qmd
     - id: klasse-12
       title: "Klasse 12"
       style: docked

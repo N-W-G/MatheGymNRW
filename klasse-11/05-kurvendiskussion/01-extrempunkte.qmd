@@ -1,0 +1,100 @@
+---
+title: "Monotonie und Extrempunkte"
+description: "Hoch- und Tiefpunkte mit der Ableitung finden."
+engine: markdown
+---
+
+::: {.merke}
+- $f'(x) > 0$: $f$ steigt; $\;f'(x) < 0$: $f$ fällt.
+- **Notwendige Bedingung** für einen Extrempunkt: $f'(x_E) = 0$.
+- **Hinreichend**: $f'$ wechselt das Vorzeichen (von $+$ nach $-$: **Hochpunkt**, von $-$ nach $+$: **Tiefpunkt**) – oder: $f''(x_E) < 0$ → Hochpunkt, $f''(x_E) > 0$ → Tiefpunkt.
+:::
+
+```{plotter}
+#| bereich: -3, 4, -6, 6
+#| hoehe: 340
+#| skizze: false
+f(x) = x^3 - 3x^2 + 2
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Bestimme die Extremstellen von $f(x) = x^3 - 3x^2 + 2$ (siehe Plotter).
+
+```{math-exercise}
+#| label: k11-kd-ext-1
+#| field-labels: HP, TP
+Hochpunkt bei $x =$ _[0]
+Tiefpunkt bei $x =$ _[2]
+```
+
+::: {.hint}
+$f'(x) = 3x^2 - 6x = 3x(x - 2)$.
+:::
+
+::: {.solution}
+$x = 0$ (HP), $x = 2$ (TP).
+:::
+
+**Aufgabe 2:** Berechne die y-Werte der Extrempunkte aus Aufgabe 1.
+
+```{math-exercise}
+#| label: k11-kd-ext-2
+#| field-labels: HP, TP
+HP: $y =$ _[2]
+TP: $y =$ _[-2]
+```
+
+::: {.hint}
+Einsetzen in $f$.
+:::
+
+::: {.solution}
+$H(0 \mid 2)$, $T(2 \mid -2)$.
+:::
+
+**Aufgabe 3:** Scheitelpunkt von $f(x) = -x^2 + 6x - 5$ mit Ableitung?
+
+```{math-exercise}
+#| label: k11-kd-ext-3
+#| field-labels: x, y
+$($_[3]$\mid$_[4]$)$
+```
+
+::: {.hint}
+$f'(x) = -2x + 6 = 0$.
+:::
+
+::: {.solution}
+$x = 3$, $f(3) = 4$.
+:::
+
+**Aufgabe 4:** Wo steigt $f(x) = x^2 - 4x$? Für $x >$ ?
+
+```{math-exercise}
+#| label: k11-kd-ext-4
+$x >$ _[2]
+```
+
+::: {.hint}
+$f'(x) = 2x - 4 > 0$.
+:::
+
+::: {.solution}
+Für $x > 2$.
+:::
+
+**Aufgabe 5:** ⭐ $f(x) = x^3 + 3x$. Wie viele Extrempunkte hat $f$?
+
+```{math-exercise}
+#| label: k11-kd-ext-5
+_[0]
+```
+
+::: {.hint}
+$f'(x) = 3x^2 + 3$ – kann das 0 werden?
+:::
+
+::: {.solution}
+$3x^2 + 3 > 0$ immer: keine Extrempunkte, $f$ steigt überall.
+:::
