@@ -272,6 +272,17 @@ Im LK kommt hier zusätzlich ein Parameter dazu …
 - Sinussatz ist nicht im KLP (nur Kosinussatz) – weglassen oder als Zusatz?
 - GitHub Pages im Repo einschalten: Settings → Pages → Source „GitHub Actions“ (muss Noah machen).
 
+## 6a. Idee: Funktionsplotter im GeoGebra-Stil (Wunsch Noah, 13.12.2026, noch nicht entschieden)
+
+Eigene Komponente auf Basis des schon eingebundenen `jsxgraphcore.js`, nutzbar in Lektionen und als Aufgabe:
+
+- Eingabefeld für Funktionen (`f(x) = 2x + 1`, `x^2 - 3`), mehrere Graphen gleichzeitig, Vollbild-Knopf (PC und Handy).
+- **Freihand-Skizze**: mit Maus/Finger einen Graphen grob zeichnen → passende Funktionsart wird erkannt
+  (linear, quadratisch, …, kleinster Fehler), Koeffizienten auf „schöne“ Werte gerundet, Graph rastet ein.
+- **Parameter-Knopf** am Graphen: Seitenleiste zeigt die Form (`m·x + b`, `a(x−d)² + e`, …) mit Schiebereglern.
+- **x-Regler**: Punkt (x | f(x)) wird auf dem Graphen hervorgehoben, gestrichelte Linien zur x- und y-Achse.
+- Später als Aufgabentyp: „Zeichne eine Gerade mit Steigung 2“ → automatisch prüfbar.
+
 ## 7. Stand der Umsetzung
 - [x] Planung geschrieben (13.12.2026)
 - [x] Gerüst (Startseite mit Klassenwahl, 9 Klassen, 79 Module, Seitenleisten, Workflow) – headless getestet
