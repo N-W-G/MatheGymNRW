@@ -1,0 +1,118 @@
+---
+title: "Zufallsgrößen und Erwartungswert"
+description: "Wahrscheinlichkeitsverteilungen, Erwartungswert und faire Spiele."
+engine: markdown
+---
+
+::: {.merke}
+- Eine **Zufallsgröße** $X$ ordnet jedem Ergebnis eine Zahl zu (z. B. den Gewinn).
+- **Erwartungswert**: $E(X) = x_1 \cdot P(X = x_1) + x_2 \cdot P(X = x_2) + \ldots$ – der Mittelwert auf lange Sicht.
+- Ein Spiel ist **fair**, wenn der Erwartungswert des Gewinns $0$ ist.
+- **Varianz** $V(X) = \sum (x_i - E(X))^2 \cdot P(X = x_i)$, **Standardabweichung** $\sigma = \sqrt{V(X)}$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Bei einem Glücksspiel gewinnt man mit Wahrscheinlichkeit $0{,}2$ genau $10\,€$, mit $0{,}3$ genau $2\,€$, sonst nichts. Der Einsatz ist $3\,€$. Erwartungswert des **Gewinns** (Auszahlung minus Einsatz)?
+
+```{math-exercise}
+#| label: k12-wkt-1
+#| mode: numeric
+_[-0.4] €
+```
+
+::: {.hint}
+$E(\text{Auszahlung}) = 0{,}2 \cdot 10 + 0{,}3 \cdot 2$.
+:::
+
+::: {.solution}
+$2{,}6 - 3 = -0{,}40\,€$: Auf Dauer verliert man 40 ct pro Spiel.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Beim selben Spiel (0,2 → $10\,€$, 0,3 → $2\,€$) ist der Einsatz $e$. Für welchen Einsatz ist das Spiel fair? Berechne außerdem die Standardabweichung der Auszahlung (2 Nachkommastellen).
+
+*Unterschied zum GK:* Zusätzlich zum Erwartungswert wird die Streuung (Varianz/Standardabweichung) betrachtet, die im LK verbindlich ist.
+
+```{math-exercise}
+#| label: k12-wkt-1-lk
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Einsatz, sigma
+fairer Einsatz: _[2.6] €
+$\sigma \approx$ _[3.8] €
+```
+
+::: {.hint}
+$V = (10 - 2{,}6)^2 \cdot 0{,}2 + (2 - 2{,}6)^2 \cdot 0{,}3 + (0 - 2{,}6)^2 \cdot 0{,}5$.
+:::
+
+::: {.solution}
+Fair bei $e = 2{,}60\,€$. $V = 10{,}952 + 0{,}108 + 3{,}38 = 14{,}44$, $\sigma = \sqrt{14{,}44} = 3{,}80\,€$.
+:::
+:::
+
+**Aufgabe 2:** Ein fairer Würfel: Erwartungswert der Augenzahl?
+
+```{math-exercise}
+#| label: k12-wkt-2
+#| mode: numeric
+_[3.5]
+```
+
+::: {.hint}
+$\frac{1 + 2 + \ldots + 6}{6}$.
+:::
+
+::: {.solution}
+$3{,}5$.
+:::
+
+**Aufgabe 3:** Bei einer Tombola gibt es 100 Lose: 1 Hauptgewinn ($50\,€$), 4 Gewinne zu $10\,€$, der Rest Nieten. Ein Los kostet $1\,€$. Erwartungswert des Gewinns pro Los?
+
+```{math-exercise}
+#| label: k12-wkt-3
+#| mode: numeric
+_[-0.1] €
+```
+
+::: {.hint}
+$E(\text{Auszahlung}) = \frac{50 + 40}{100}$.
+:::
+
+::: {.solution}
+$0{,}90 - 1 = -0{,}10\,€$.
+:::
+
+**Aufgabe 4:** Zweimal Münzwurf, $X$ = Anzahl Kopf. Gib $P(X = 1)$ und $E(X)$ an.
+
+```{math-exercise}
+#| label: k12-wkt-4
+#| mode: numeric
+#| field-labels: P, E
+$P(X = 1) =$ _[0.5]
+$E(X) =$ _[1]
+```
+
+::: {.hint}
+Ergebnisse KK, KZ, ZK, ZZ.
+:::
+
+::: {.solution}
+$0{,}5$ und $0 \cdot 0{,}25 + 1 \cdot 0{,}5 + 2 \cdot 0{,}25 = 1$.
+:::
+
+**Aufgabe 5:** ⭐ Ein Spiel: Würfeln, bei einer 6 gewinnt man $a$ Euro, sonst verliert man $1\,€$. Für welches $a$ ist das Spiel fair?
+
+```{math-exercise}
+#| label: k12-wkt-5
+$a =$ _[5] €
+```
+
+::: {.hint}
+$\frac16 a - \frac56 = 0$.
+:::
+
+::: {.solution}
+$a = 5\,€$.
+:::

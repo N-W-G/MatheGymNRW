@@ -1,0 +1,114 @@
+---
+title: "Ebenen im Raum"
+description: "Parameter- und Koordinatenform einer Ebene, Spurpunkte."
+engine: markdown
+---
+
+::: {.merke}
+- **Parameterform**: $E: \vec x = \vec p + r\vec u + s\vec v$ (Stützvektor, zwei Spannvektoren).
+- **Koordinatenform**: $E: ax + by + cz = d$; der **Normalenvektor** $\vec n = (a, b, c)$ steht senkrecht auf $E$.
+- **Spurpunkte**: Schnittpunkte mit den Achsen, z. B. x-Achse: $y = z = 0$ setzen.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Die Ebene $E: 2x + y - z = 4$. Liegt $P(1 \mid 3 \mid 1)$ in $E$? Berechne die linke Seite.
+
+```{math-exercise}
+#| label: k12-ebene-1
+_[4]
+```
+
+::: {.hint}
+$2 + 3 - 1$.
+:::
+
+::: {.solution}
+$4 = 4$: $P$ liegt in $E$.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Für welches $a$ liegt der Punkt $P(1 \mid 3 \mid 1)$ in der Ebene $E_a: ax + y - z = 4$? Für welches $a$ ist $E_a$ parallel zur z-Achse? (Gib für die zweite Frage $0$ ein, wenn kein $a$ passt.)
+
+*Unterschied zum GK:* Ebenenschar mit Parameter – Lage in Abhängigkeit von $a$ untersuchen.
+
+```{math-exercise}
+#| label: k12-ebene-1-lk
+#| field-labels: P, parallel
+$P \in E_a$ für $a =$ _[2]
+parallel zur z-Achse für $a =$ _[0]
+```
+
+::: {.hint}
+Parallel zur z-Achse heißt: $\vec n \cdot (0, 0, 1) = 0$.
+:::
+
+::: {.solution}
+$a + 3 - 1 = 4 \Rightarrow a = 2$. $\vec n \cdot \vec e_3 = -1 \ne 0$ für jedes $a$: kein $a$ passt (Eingabe 0).
+:::
+:::
+
+**Aufgabe 2:** Spurpunkte von $E: 2x + 3y + 6z = 12$ (gib die Achsenabschnitte an).
+
+```{math-exercise}
+#| label: k12-ebene-2
+#| field-labels: x, y, z
+x: _[6]
+y: _[4]
+z: _[2]
+```
+
+::: {.hint}
+x-Achse: $2x = 12$.
+:::
+
+::: {.solution}
+$S_x(6|0|0)$, $S_y(0|4|0)$, $S_z(0|0|2)$.
+:::
+
+**Aufgabe 3:** Normalenvektor von $E: x - 4y + 2z = 7$?
+
+```{math-exercise}
+#| label: k12-ebene-3
+#| field-labels: n1, n2, n3
+_[1], _[-4], _[2]
+```
+
+::: {.hint}
+Koeffizienten ablesen.
+:::
+
+::: {.solution}
+$(1, -4, 2)$.
+:::
+
+**Aufgabe 4:** Bestimme $d$, sodass $A(2 \mid 0 \mid 1)$ in $E: 3x + y + z = d$ liegt.
+
+```{math-exercise}
+#| label: k12-ebene-4
+$d =$ _[7]
+```
+
+::: {.hint}
+Einsetzen.
+:::
+
+::: {.solution}
+$6 + 0 + 1 = 7$.
+:::
+
+**Aufgabe 5:** ⭐ Wo schneidet die Gerade $\vec x = (0,0,0) + t(1,1,1)$ die Ebene $x + y + z = 6$?
+
+```{math-exercise}
+#| label: k12-ebene-5
+#| field-labels: x, y, z
+$($_[2]$\mid$_[2]$\mid$_[2]$)$
+```
+
+::: {.hint}
+$t + t + t = 6$.
+:::
+
+::: {.solution}
+$t = 2$.
+:::

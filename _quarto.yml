@@ -385,19 +385,43 @@ website:
       collapse-level: 1
       contents:
         - klasse-12/index.qmd
-        - klasse-12/00-grundlagen/index.qmd
+        - section: "Grundlagen"
+          href: klasse-12/00-grundlagen/index.qmd
+          contents:
+            - klasse-12/00-grundlagen/01-ableiten-kurvendiskussion.qmd
         - section: "1 · Optimierungsprobleme"
           href: klasse-12/01-optimierung/index.qmd
           contents:
             - klasse-12/01-optimierung/01-extremwertaufgaben.qmd
             - klasse-12/01-optimierung/02-mit-parametern.qmd
-        - klasse-12/02-steckbrief/index.qmd
-        - klasse-12/03-bestand/index.qmd
-        - klasse-12/04-integral/index.qmd
-        - klasse-12/05-skalarprodukt/index.qmd
-        - klasse-12/06-ebenen/index.qmd
-        - klasse-12/07-abstaende/index.qmd
-        - klasse-12/08-wahrscheinlichkeit/index.qmd
+        - section: "2 · Funktionen aus Bedingungen"
+          href: klasse-12/02-steckbrief/index.qmd
+          contents:
+            - klasse-12/02-steckbrief/01-bedingungen.qmd
+        - section: "3 · Von der Änderungsrate zum Bestand"
+          href: klasse-12/03-bestand/index.qmd
+          contents:
+            - klasse-12/03-bestand/01-rekonstruktion.qmd
+        - section: "4 · Integralrechnung"
+          href: klasse-12/04-integral/index.qmd
+          contents:
+            - klasse-12/04-integral/01-stammfunktion.qmd
+        - section: "5 · Skalarprodukt"
+          href: klasse-12/05-skalarprodukt/index.qmd
+          contents:
+            - klasse-12/05-skalarprodukt/01-orthogonalitaet.qmd
+        - section: "6 · Ebenen"
+          href: klasse-12/06-ebenen/index.qmd
+          contents:
+            - klasse-12/06-ebenen/01-ebenengleichungen.qmd
+        - section: "7 · Abstände"
+          href: klasse-12/07-abstaende/index.qmd
+          contents:
+            - klasse-12/07-abstaende/01-punkt-ebene.qmd
+        - section: "8 · Wahrscheinlichkeitsrechnung"
+          href: klasse-12/08-wahrscheinlichkeit/index.qmd
+          contents:
+            - klasse-12/08-wahrscheinlichkeit/01-erwartungswert.qmd
     - id: klasse-13
       title: "Klasse 13"
       style: docked

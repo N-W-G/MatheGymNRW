@@ -1,0 +1,117 @@
+---
+title: "Von der Änderungsrate zum Bestand"
+description: "Aus der Änderungsrate den Bestand rekonstruieren – Flächen unter Graphen."
+engine: markdown
+---
+
+::: {.merke}
+Kennt man die **Änderungsrate** $r(t)$ (z. B. Zufluss in l/min), so ist die **Bestandsänderung** im Zeitraum $[a; b]$ die (orientierte) **Fläche** zwischen Graph und t-Achse.
+
+**Bestand** $=$ Anfangsbestand $+$ Bestandsänderung.
+
+Flächen **unter** der Achse zählen negativ (Abfluss).
+:::
+
+```{plotter}
+#| bereich: -0.5, 6, -1, 12
+#| hoehe: 300
+#| skizze: false
+r(x) = 2x
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** In einen Tank fließt Wasser mit der Rate $r(t) = 2t$ (Liter pro Minute). Wie viel Wasser fließt in den ersten 4 Minuten hinein? (Fläche unter dem Graphen)
+
+```{math-exercise}
+#| label: k12-bestand-1
+_[16] Liter
+```
+
+::: {.hint}
+Die Fläche ist ein Dreieck mit Grundseite 4 und Höhe $r(4) = 8$.
+:::
+
+::: {.solution}
+$\frac12 \cdot 4 \cdot 8 = 16$ Liter.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Die Zuflussrate ist $r(t) = kt$ mit $k > 0$. Nach welcher Zeit $T$ sind $V$ Liter Wasser im (anfangs leeren) Tank? Gib $T$ in Abhängigkeit von $k$ und $V$ an.
+
+*Unterschied zum GK:* Allgemein mit Parametern – das Ergebnis ist ein Term.
+
+```{math-exercise}
+#| label: k12-bestand-1-lk
+#| vars: k, V
+$T =$ __[sqrt(2*V/k)]
+```
+
+::: {.hint}
+Die Fläche bis $T$ ist $\frac12 \cdot T \cdot kT$.
+:::
+
+::: {.solution}
+$\frac{k}{2}T^2 = V \Rightarrow T = \sqrt{\frac{2V}{k}}$. Mit $k = 2$, $V = 16$: $T = 4$.
+:::
+:::
+
+**Aufgabe 2:** Ein Auto fährt 10 s lang mit konstant $20\,\text{m/s}$. Welche Strecke legt es zurück?
+
+```{math-exercise}
+#| label: k12-bestand-2
+_[200] m
+```
+
+::: {.hint}
+Rechteck unter dem Geschwindigkeitsgraphen.
+:::
+
+::: {.solution}
+$200\,\text{m}$.
+:::
+
+**Aufgabe 3:** In einem Becken sind 500 l. Zwei Stunden lang fließen 30 l/h zu, danach eine Stunde lang 50 l/h ab. Wie viel ist dann im Becken?
+
+```{math-exercise}
+#| label: k12-bestand-3
+_[510] Liter
+```
+
+::: {.hint}
+$+60$, dann $-50$.
+:::
+
+::: {.solution}
+$500 + 60 - 50 = 510$ Liter.
+:::
+
+**Aufgabe 4:** Die Rate $r(t) = 4 - t$ (in m³/h). Wie viel fließt im Zeitraum $[0; 4]$ zu?
+
+```{math-exercise}
+#| label: k12-bestand-4
+_[8] m³
+```
+
+::: {.hint}
+Dreieck: Grundseite 4, Höhe 4.
+:::
+
+::: {.solution}
+$8\,\text{m}^3$.
+:::
+
+**Aufgabe 5:** ⭐ Bei $r(t) = 4 - t$: Wie groß ist die Bestandsänderung auf $[0; 6]$?
+
+```{math-exercise}
+#| label: k12-bestand-5
+_[6] m³
+```
+
+::: {.hint}
+Ab $t = 4$ ist die Rate negativ: Dreieck unter der Achse mit Fläche $\frac12 \cdot 2 \cdot 2$.
+:::
+
+::: {.solution}
+$8 - 2 = 6\,\text{m}^3$.
+:::

@@ -1,0 +1,111 @@
+---
+title: "Skalarprodukt und Orthogonalität"
+description: "Senkrechte Vektoren erkennen und Winkel zwischen Vektoren berechnen."
+engine: markdown
+---
+
+::: {.merke}
+- **Skalarprodukt**: $\vec a \cdot \vec b = a_1b_1 + a_2b_2 + a_3b_3$ – das Ergebnis ist eine **Zahl**.
+- $\vec a \perp \vec b \iff \vec a \cdot \vec b = 0$.
+- **Winkel**: $\cos\varphi = \dfrac{\vec a \cdot \vec b}{|\vec a| \cdot |\vec b|}$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne $\vec a \cdot \vec b$ für $\vec a = \begin{pmatrix}1\\2\\3\end{pmatrix}$, $\vec b = \begin{pmatrix}4\\-1\\2\end{pmatrix}$.
+
+```{math-exercise}
+#| label: k12-skalar-1
+_[8]
+```
+
+::: {.hint}
+$a_1b_1 + a_2b_2 + a_3b_3$.
+:::
+
+::: {.solution}
+$4 - 2 + 6 = 8$.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Für welchen Wert von $t$ ist $\vec a = \begin{pmatrix}1\\2\\3\end{pmatrix}$ orthogonal zu $\vec b_t = \begin{pmatrix}t\\-1\\2\end{pmatrix}$?
+
+*Unterschied zum GK:* Ein Parameter wird so bestimmt, dass eine Bedingung erfüllt ist.
+
+```{math-exercise}
+#| label: k12-skalar-1-lk
+$t =$ _[-4]
+```
+
+::: {.hint}
+$\vec a \cdot \vec b_t = t - 2 + 6 = 0$.
+:::
+
+::: {.solution}
+$t = -4$.
+:::
+:::
+
+**Aufgabe 2:** Sind $\begin{pmatrix}2\\1\\-2\end{pmatrix}$ und $\begin{pmatrix}1\\2\\2\end{pmatrix}$ orthogonal? (*ja*/*nein*)
+
+```{math-exercise}
+#| label: k12-skalar-2
+#| mode: string_ci
+__[ja]
+```
+
+::: {.hint}
+$2 + 2 - 4$.
+:::
+
+::: {.solution}
+Skalarprodukt 0: ja.
+:::
+
+**Aufgabe 3:** Winkel zwischen $\begin{pmatrix}1\\0\\0\end{pmatrix}$ und $\begin{pmatrix}1\\1\\0\end{pmatrix}$?
+
+```{math-exercise}
+#| label: k12-skalar-3
+#| mode: numeric
+#| tolerance: 0.1
+_[45]°
+```
+
+::: {.hint}
+$\cos\varphi = \frac{1}{1 \cdot \sqrt2}$.
+:::
+
+::: {.solution}
+$45°$.
+:::
+
+**Aufgabe 4:** Prüfe, ob das Dreieck $A(0 \mid 0 \mid 0)$, $B(4 \mid 0 \mid 0)$, $C(0 \mid 3 \mid 0)$ bei $A$ rechtwinklig ist: $\overrightarrow{AB} \cdot \overrightarrow{AC} =$ ?
+
+```{math-exercise}
+#| label: k12-skalar-4
+_[0]
+```
+
+::: {.hint}
+$(4,0,0) \cdot (0,3,0)$.
+:::
+
+::: {.solution}
+$0$: rechter Winkel bei $A$.
+:::
+
+**Aufgabe 5:** ⭐ Gib einen Vektor $\begin{pmatrix}1\\y\\0\end{pmatrix}$ an, der senkrecht auf $\begin{pmatrix}3\\6\\5\end{pmatrix}$ steht.
+
+```{math-exercise}
+#| label: k12-skalar-5
+#| mode: numeric
+$y =$ _[-0.5]
+```
+
+::: {.hint}
+$3 + 6y = 0$.
+:::
+
+::: {.solution}
+$y = -0{,}5$.
+:::

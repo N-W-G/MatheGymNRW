@@ -1,0 +1,77 @@
+---
+title: "Ableiten und Kurvendiskussion aus der EF"
+description: "Wiederholung: Ableitungsregeln, Extrem- und Wendepunkte, Vektoren."
+engine: markdown
+---
+
+::: {.merke}
+- $(x^n)' = nx^{n-1}$; Extremstellen: $f'(x) = 0$ und Vorzeichenwechsel bzw. $f''(x) \ne 0$.
+- Wendestellen: $f''(x) = 0$ und $f'''(x) \ne 0$.
+- Vektor $\overrightarrow{AB} = \vec b - \vec a$, Betrag $\sqrt{v_1^2 + v_2^2 + v_3^2}$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Leite zweimal ab: $f(x) = x^4 - 2x^3$.
+
+```{math-exercise}
+#| label: k12-grund-ak-1
+#| vars: x
+#| field-labels: f', f''
+$f'(x) =$ __[4*x^3 - 6*x^2]
+$f''(x) =$ __[12*x^2 - 12*x]
+```
+
+::: {.hint}
+Potenzregel zweimal.
+:::
+
+::: {.solution}
+$f' = 4x^3 - 6x^2$, $f'' = 12x^2 - 12x$.
+:::
+
+**Aufgabe 2:** Wendestelle von $f(x) = x^3 - 6x^2 + 1$?
+
+```{math-exercise}
+#| label: k12-grund-ak-2
+$x_W =$ _[2]
+```
+
+::: {.hint}
+$f''(x) = 6x - 12$.
+:::
+
+::: {.solution}
+$x = 2$.
+:::
+
+**Aufgabe 3:** Tiefpunkt von $f(x) = x^2 - 8x + 3$?
+
+```{math-exercise}
+#| label: k12-grund-ak-3
+#| field-labels: x, y
+$T($_[4]$\mid$_[-13]$)$
+```
+
+::: {.hint}
+$f'(x) = 2x - 8$.
+:::
+
+::: {.solution}
+$T(4 \mid -13)$.
+:::
+
+**Aufgabe 4:** $|\overrightarrow{AB}|$ für $A(1 \mid 1 \mid 1)$, $B(3 \mid 3 \mid 2)$?
+
+```{math-exercise}
+#| label: k12-grund-ak-4
+_[3]
+```
+
+::: {.hint}
+$\sqrt{4 + 4 + 1}$.
+:::
+
+::: {.solution}
+$3$.
+:::

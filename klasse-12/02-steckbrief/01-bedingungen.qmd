@@ -1,0 +1,122 @@
+---
+title: "Steckbriefaufgaben"
+description: "Aus Eigenschaften eines Graphen die Funktionsgleichung bestimmen."
+engine: markdown
+---
+
+::: {.merke}
+Gesucht ist eine Funktion mit bestimmten Eigenschaften. Vorgehen:
+
+1. **Ansatz**: allgemeine Funktion passenden Grades, z. B. $f(x) = ax^3 + bx^2 + cx + d$ (4 Unbekannte → 4 Bedingungen).
+2. **Bedingungen übersetzen**:
+   - „geht durch $P(2 \mid 5)$“ → $f(2) = 5$
+   - „Extremum bei $x = 1$“ → $f'(1) = 0$
+   - „Wendepunkt bei $x = 0$“ → $f''(0) = 0$
+   - „achsensymmetrisch“ → nur gerade Exponenten
+3. **LGS lösen** (z. B. Gauß-Verfahren) und **Probe**.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Eine Parabel $f(x) = ax^2 + bx + c$ geht durch $(0 \mid 1)$, $(1 \mid 0)$ und $(2 \mid 3)$. Bestimme $a$, $b$, $c$.
+
+```{math-exercise}
+#| label: k12-steck-1
+#| field-labels: a, b, c
+$a =$ _[2]
+$b =$ _[-3]
+$c =$ _[1]
+```
+
+::: {.hint}
+$f(0) = 1$ liefert sofort $c$. Dann $a + b + 1 = 0$ und $4a + 2b + 1 = 3$.
+:::
+
+::: {.solution}
+$c = 1$; $a + b = -1$, $4a + 2b = 2$ → $a = 2$, $b = -3$.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Eine Parabel $f(x) = ax^2 + bx + c$ geht durch $(0 \mid 1)$ und $(1 \mid 0)$ und hat bei $x = t$ ($t \ne 0{,}5$, $t > 0$) ihren Scheitelpunkt. Bestimme $a$ und $b$ in Abhängigkeit von $t$.
+
+*Unterschied zum GK:* Statt eines dritten festen Punktes ist die Scheitelstelle als Parameter $t$ gegeben – das LGS wird mit Parameter gelöst.
+
+```{math-exercise}
+#| label: k12-steck-1-lk
+#| vars: t
+#| field-labels: a, b
+$a =$ __[1/(2*t - 1)]
+$b =$ __[-2*t/(2*t - 1)]
+```
+
+::: {.hint}
+$c = 1$, $a + b + 1 = 0$, $f'(t) = 2at + b = 0$.
+:::
+
+::: {.solution}
+Aus $b = -2at$: $a - 2at = -1 \Rightarrow a = \frac{1}{2t - 1}$, $b = \frac{-2t}{2t - 1}$. Für $t = 0{,}75$: $a = 2$, $b = -3$ wie im GK.
+:::
+:::
+
+**Aufgabe 2:** Übersetze: „Der Graph von $f$ hat im Punkt $(3 \mid 2)$ einen Hochpunkt.“ Wie viele Bedingungen sind das?
+
+```{math-exercise}
+#| label: k12-steck-2
+_[2]
+```
+
+::: {.hint}
+Punkt liegt auf dem Graphen, und dort ist die Steigung 0.
+:::
+
+::: {.solution}
+$f(3) = 2$ und $f'(3) = 0$: zwei Bedingungen.
+:::
+
+**Aufgabe 3:** Eine zur y-Achse symmetrische Funktion 4. Grades: Wie viele Unbekannte hat der Ansatz $f(x) = ax^4 + bx^2 + c$?
+
+```{math-exercise}
+#| label: k12-steck-3
+_[3]
+```
+
+::: {.hint}
+Ungerade Potenzen fallen weg.
+:::
+
+::: {.solution}
+Drei: $a$, $b$, $c$.
+:::
+
+**Aufgabe 4:** Eine Funktion 3. Grades ist punktsymmetrisch zum Ursprung und hat bei $x = 1$ einen Hochpunkt mit $y = 2$. Ansatz $f(x) = ax^3 + bx$.
+
+```{math-exercise}
+#| label: k12-steck-4
+#| field-labels: a, b
+$a =$ _[-1]
+$b =$ _[3]
+```
+
+::: {.hint}
+$f(1) = a + b = 2$, $f'(1) = 3a + b = 0$.
+:::
+
+::: {.solution}
+$a = -1$, $b = 3$: $f(x) = -x^3 + 3x$.
+:::
+
+**Aufgabe 5:** ⭐ Eine Brücke hat einen parabelförmigen Bogen: Spannweite $40\,\text{m}$ (Fußpunkte bei $x = \pm 20$), Höhe $10\,\text{m}$. Bestimme $a$ in $f(x) = ax^2 + 10$.
+
+```{math-exercise}
+#| label: k12-steck-5
+#| mode: numeric
+$a =$ _[-0.025]
+```
+
+::: {.hint}
+$f(20) = 0$.
+:::
+
+::: {.solution}
+$400a + 10 = 0 \Rightarrow a = -0{,}025$.
+:::
