@@ -1,0 +1,111 @@
+---
+title: "Proportionale Zuordnungen"
+description: "Je mehr, desto mehr – im gleichen Verhältnis: Quotientengleichheit und Graph durch den Ursprung."
+engine: markdown
+---
+
+::: {.merke}
+Eine Zuordnung $x \mapsto y$ ist **proportional**, wenn gilt:
+
+- Zum Doppelten (Dreifachen, Halben …) von $x$ gehört das Doppelte (Dreifache, Halbe …) von $y$.
+- **Quotientengleichheit**: $\frac{y}{x}$ ist immer gleich – der **Proportionalitätsfaktor** $k$. Also $y = k \cdot x$.
+- Der **Graph** ist eine Halbgerade durch den Ursprung $(0 \mid 0)$.
+:::
+
+Im Plotter siehst du $f(x) = k \cdot x$. Öffne **Parameter** und verändere $k$: Die Gerade bleibt immer im Ursprung „festgenagelt“.
+
+```{plotter}
+#| bereich: -1, 8, -1, 12
+#| hoehe: 340
+#| skizze: false
+#| parameter: f
+f(x) = k*x | k = 1.5
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ist die Zuordnung proportional? Schreibe *ja* oder *nein*.
+
+```{math-exercise}
+#| label: k7-zuord-prop-1
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Brötchen → Preis: _[ja]
+b) Alter → Körpergröße: _[nein]
+c) Liter Benzin → Preis: _[ja]
+```
+
+::: {.hint}
+Gilt „doppelt so viel → doppelt so viel“ immer?
+:::
+
+::: {.solution}
+a) ja b) nein (mit 20 ist man nicht doppelt so groß wie mit 10) c) ja
+:::
+
+**Aufgabe 2:** 5 kg Äpfel kosten $12{,}50\,€$. Bestimme den Proportionalitätsfaktor (Preis pro kg) und den Preis für 8 kg.
+
+```{math-exercise}
+#| label: k7-zuord-prop-2
+#| mode: numeric
+#| field-labels: k, 8 kg
+$k =$ _[2.5] €/kg
+8 kg: _[20] €
+```
+
+::: {.hint}
+$k = \frac{12{,}50}{5}$.
+:::
+
+::: {.solution}
+$k = 2{,}50\,€/\text{kg}$; $8 \cdot 2{,}50 = 20\,€$.
+:::
+
+**Aufgabe 3:** Prüfe die Tabelle auf Quotientengleichheit: $x$: 2, 3, 5 → $y$: 7, 10,5, 17,5. Wie groß ist $k$?
+
+```{math-exercise}
+#| label: k7-zuord-prop-3
+#| mode: numeric
+$k =$ _[3.5]
+```
+
+::: {.hint}
+Teile jeweils $y$ durch $x$.
+:::
+
+::: {.solution}
+$7 : 2 = 10{,}5 : 3 = 17{,}5 : 5 = 3{,}5$ – proportional mit $k = 3{,}5$.
+:::
+
+**Aufgabe 4:** Ein Auto fährt mit konstanter Geschwindigkeit in 3 Stunden $240\,\text{km}$. Wie weit kommt es in 5 Stunden? Gib auch die Gleichung $y = k \cdot x$ an.
+
+```{math-exercise}
+#| label: k7-zuord-prop-4
+#| vars: x
+#| field-labels: Strecke, Gleichung
+5 h: _[400] km
+$y =$ __[80*x]
+```
+
+::: {.hint}
+Geschwindigkeit $k = 240 : 3$.
+:::
+
+::: {.solution}
+$k = 80$, $y = 80 \cdot x$; $400\,\text{km}$.
+:::
+
+**Aufgabe 5:** ⭐ Bei einer proportionalen Zuordnung gehört zu $x = 4$ der Wert $y = 6$. Welcher $x$-Wert gehört zu $y = 15$?
+
+```{math-exercise}
+#| label: k7-zuord-prop-5
+$x =$ _[10]
+```
+
+::: {.hint}
+$k = \frac64 = 1{,}5$. Dann $x = y : k$.
+:::
+
+::: {.solution}
+$15 : 1{,}5 = 10$.
+:::

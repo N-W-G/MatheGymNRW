@@ -1,0 +1,100 @@
+---
+title: "Prozentwert, Grundwert, Prozentsatz"
+description: "Die drei Grundaufgaben der Prozentrechnung."
+engine: markdown
+---
+
+::: {.merke}
+| Begriff | Bedeutung | Beispiel |
+|---|---|---|
+| Grundwert $G$ | das Ganze (100 %) | 80 Schüler |
+| Prozentsatz $p\,\%$ | der Anteil in Prozent | 25 % |
+| Prozentwert $W$ | der Teil | 20 Schüler |
+
+$$W = G \cdot \frac{p}{100} \qquad G = \frac{W \cdot 100}{p} \qquad p = \frac{W}{G} \cdot 100$$
+
+Merkhilfe: $1\,\% = \frac{1}{100}$ – erst 1 % ausrechnen, dann hochrechnen (Dreisatz).
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne den Prozentwert.
+
+```{math-exercise}
+#| label: k7-proz-grund-1
+#| mode: numeric
+#| field-labels: a, b, c
+a) 20 % von 350 €: _[70] €
+b) 15 % von 80 kg: _[12] kg
+c) 2,5 % von 1 200: _[30]
+```
+
+::: {.hint}
+$1\,\%$ von 350 ist 3,5.
+:::
+
+::: {.solution}
+a) $70$ b) $12$ c) $30$
+:::
+
+**Aufgabe 2:** 18 von 24 Schülern haben die Hausaufgaben gemacht. Wie viel Prozent sind das?
+
+```{math-exercise}
+#| label: k7-proz-grund-2
+_[75] %
+```
+
+::: {.hint}
+$\frac{18}{24} = \frac34$.
+:::
+
+::: {.solution}
+$75\,\%$.
+:::
+
+**Aufgabe 3:** 30 % der Mitglieder eines Vereins sind Kinder, das sind 45 Kinder. Wie viele Mitglieder hat der Verein?
+
+```{math-exercise}
+#| label: k7-proz-grund-3
+_[150] Mitglieder
+```
+
+::: {.hint}
+$1\,\%$ sind $45 : 30 = 1{,}5$ Mitglieder.
+:::
+
+::: {.solution}
+$1{,}5 \cdot 100 = 150$.
+:::
+
+**Aufgabe 4:** Eine Jacke kostet $80\,€$ und wird um 25 % reduziert. Wie viel spart man, was kostet sie jetzt?
+
+```{math-exercise}
+#| label: k7-proz-grund-4
+#| field-labels: Ersparnis, Preis
+Ersparnis: _[20] €
+neuer Preis: _[60] €
+```
+
+::: {.hint}
+25 % ist ein Viertel.
+:::
+
+::: {.solution}
+$20\,€$ gespart, $60\,€$ neuer Preis.
+:::
+
+**Aufgabe 5:** ⭐ Ein Preis steigt erst um 10 %, dann sinkt er um 10 %. Vorher kostete die Ware $100\,€$. Was kostet sie am Ende?
+
+```{math-exercise}
+#| label: k7-proz-grund-5
+_[99] €
+```
+
+::: {.hint}
+Die 10 % beim Senken werden vom **neuen** Preis ($110\,€$) berechnet!
+:::
+
+::: {.solution}
+$110\,€ - 11\,€ = 99\,€$ – nicht wieder 100!
+:::

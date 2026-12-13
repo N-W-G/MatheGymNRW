@@ -1,0 +1,99 @@
+---
+title: "Terme vereinfachen"
+description: "Gleichartige Terme zusammenfassen und Produkte vereinfachen."
+engine: markdown
+---
+
+::: {.merke}
+- **Gleichartige Terme** (gleiche Variablen mit gleichen Exponenten) kann man zusammenfassen: $3x + 5x = 8x$, aber $3x + 5y$ bleibt.
+- **Produkte**: Zahlen mal Zahlen, Variablen mal Variablen: $3a \cdot 4b = 12ab$, $\;2x \cdot 5x = 10x^2$.
+- Gib Terme z. B. als `8*x` oder `8x` ein.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Fasse zusammen.
+
+```{math-exercise}
+#| label: k7-term-verein-1
+#| vars: x, a, b
+#| field-labels: a, b
+a) $4x + 7x - 2x =$ __[9*x]
+b) $5a + 3b - 2a + b =$ __[3*a + 4*b]
+```
+
+::: {.hint}
+Sortiere nach Variablen.
+:::
+
+::: {.solution}
+a) $9x$ b) $3a + 4b$
+:::
+
+**Aufgabe 2:** Vereinfache.
+
+```{math-exercise}
+#| label: k7-term-verein-2
+#| vars: x, a, b, y
+#| field-labels: a, b, c
+a) $3x \cdot 6 =$ __[18*x]
+b) $2a \cdot 7b =$ __[14*a*b]
+c) $4y \cdot 3y =$ __[12*y^2]
+```
+
+::: {.hint}
+Zahlen und Variablen getrennt multiplizieren.
+:::
+
+::: {.solution}
+a) $18x$ b) $14ab$ c) $12y^2$
+:::
+
+**Aufgabe 3:** Ein Rechteck hat die Seiten $3x$ und $5$. Gib den Umfang und den Flächeninhalt als Term an.
+
+```{math-exercise}
+#| label: k7-term-verein-3
+#| vars: x
+#| field-labels: Umfang, Fläche
+Umfang: __[6*x + 10]
+Fläche: __[15*x]
+```
+
+::: {.hint}
+$u = 2 \cdot 3x + 2 \cdot 5$.
+:::
+
+::: {.solution}
+$u = 6x + 10$, $A = 15x$.
+:::
+
+**Aufgabe 4:** Setze $x = -2$ in $3x^2 - 4x + 1$ ein.
+
+```{math-exercise}
+#| label: k7-term-verein-4
+_[21]
+```
+
+::: {.hint}
+$3 \cdot (-2)^2 = 3 \cdot 4 = 12$.
+:::
+
+::: {.solution}
+$12 + 8 + 1 = 21$.
+:::
+
+**Aufgabe 5:** ⭐ Vereinfache: $2(3x - 1) - (x - 4)$.
+
+```{math-exercise}
+#| label: k7-term-verein-5
+#| vars: x
+__[5*x + 2]
+```
+
+::: {.hint}
+Klammern auflösen: Minus vor der Klammer dreht alle Vorzeichen um.
+:::
+
+::: {.solution}
+$6x - 2 - x + 4 = 5x + 2$.
+:::

@@ -195,14 +195,38 @@ website:
       collapse-level: 1
       contents:
         - klasse-7/index.qmd
-        - klasse-7/00-grundlagen/index.qmd
-        - klasse-7/01-zuordnungen/index.qmd
-        - klasse-7/02-prozente/index.qmd
-        - klasse-7/03-winkel-dreiecke/index.qmd
-        - klasse-7/04-rationale-zahlen/index.qmd
-        - klasse-7/05-terme/index.qmd
-        - klasse-7/06-gleichungen/index.qmd
-        - klasse-7/07-wahrscheinlichkeit/index.qmd
+        - section: "Grundlagen"
+          href: klasse-7/00-grundlagen/index.qmd
+          contents:
+            - klasse-7/00-grundlagen/01-bruchrechnung.qmd
+        - section: "1 · Zuordnungen"
+          href: klasse-7/01-zuordnungen/index.qmd
+          contents:
+            - klasse-7/01-zuordnungen/01-proportional.qmd
+        - section: "2 · Prozentrechnung"
+          href: klasse-7/02-prozente/index.qmd
+          contents:
+            - klasse-7/02-prozente/01-grundaufgaben.qmd
+        - section: "3 · Winkel und Dreiecke"
+          href: klasse-7/03-winkel-dreiecke/index.qmd
+          contents:
+            - klasse-7/03-winkel-dreiecke/01-winkelsumme.qmd
+        - section: "4 · Rationale Zahlen"
+          href: klasse-7/04-rationale-zahlen/index.qmd
+          contents:
+            - klasse-7/04-rationale-zahlen/01-rechnen.qmd
+        - section: "5 · Terme"
+          href: klasse-7/05-terme/index.qmd
+          contents:
+            - klasse-7/05-terme/01-vereinfachen.qmd
+        - section: "6 · Gleichungen"
+          href: klasse-7/06-gleichungen/index.qmd
+          contents:
+            - klasse-7/06-gleichungen/01-umformen.qmd
+        - section: "7 · Zufall und Wahrscheinlichkeit"
+          href: klasse-7/07-wahrscheinlichkeit/index.qmd
+          contents:
+            - klasse-7/07-wahrscheinlichkeit/01-laplace.qmd
     - id: klasse-8
       title: "Klasse 8"
       style: docked

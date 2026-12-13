@@ -1,0 +1,93 @@
+---
+title: "Gleichungen durch Umformen lösen"
+description: "Äquivalenzumformungen: auf beiden Seiten dasselbe tun."
+engine: markdown
+---
+
+::: {.merke}
+Eine Gleichung ist wie eine **Waage im Gleichgewicht**: Was du auf einer Seite tust, musst du auch auf der anderen tun.
+
+$$\begin{aligned} 3x + 5 &= 20 &&\mid -5 \\ 3x &= 15 &&\mid :3 \\ x &= 5 \end{aligned}$$
+
+**Probe**: $3 \cdot 5 + 5 = 20$ ✓
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Löse.
+
+```{math-exercise}
+#| label: k7-gl-umf-1
+#| field-labels: a, b, c
+a) $x + 9 = 23$: $x =$ _[14]
+b) $4x = 36$: $x =$ _[9]
+c) $5x - 7 = 18$: $x =$ _[5]
+```
+
+::: {.hint}
+c) Erst $+7$, dann $:5$.
+:::
+
+::: {.solution}
+a) 14 b) 9 c) 5
+:::
+
+**Aufgabe 2:** Löse: $7x - 4 = 3x + 12$.
+
+```{math-exercise}
+#| label: k7-gl-umf-2
+$x =$ _[4]
+```
+
+::: {.hint}
+Bringe alle $x$ auf eine Seite: $-3x$.
+:::
+
+::: {.solution}
+$4x - 4 = 12 \Rightarrow 4x = 16 \Rightarrow x = 4$.
+:::
+
+**Aufgabe 3:** Löse: $2(x + 3) = 5x - 9$.
+
+```{math-exercise}
+#| label: k7-gl-umf-3
+$x =$ _[5]
+```
+
+::: {.hint}
+Zuerst die Klammer auflösen: $2x + 6$.
+:::
+
+::: {.solution}
+$2x + 6 = 5x - 9 \Rightarrow 15 = 3x \Rightarrow x = 5$.
+:::
+
+**Aufgabe 4:** Löse: $\frac{x}{4} + 3 = 7$.
+
+```{math-exercise}
+#| label: k7-gl-umf-4
+$x =$ _[16]
+```
+
+::: {.hint}
+$-3$, dann $\cdot 4$.
+:::
+
+::: {.solution}
+$\frac x4 = 4 \Rightarrow x = 16$.
+:::
+
+**Aufgabe 5:** ⭐ Denk dir eine Zahl, multipliziere sie mit 3, addiere 7 – du erhältst dasselbe, wie wenn du die Zahl mit 5 multiplizierst und 3 abziehst. Welche Zahl ist es?
+
+```{math-exercise}
+#| label: k7-gl-umf-5
+_[5]
+```
+
+::: {.hint}
+Gleichung: $3x + 7 = 5x - 3$.
+:::
+
+::: {.solution}
+$10 = 2x \Rightarrow x = 5$.
+:::

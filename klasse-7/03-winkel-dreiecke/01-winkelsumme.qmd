@@ -1,0 +1,91 @@
+---
+title: "Winkel an Geraden und Winkelsumme im Dreieck"
+description: "Scheitel-, Neben-, Stufen- und Wechselwinkel; Innenwinkelsumme 180°."
+engine: markdown
+---
+
+::: {.merke}
+- **Nebenwinkel** ergänzen sich zu $180°$, **Scheitelwinkel** sind gleich groß.
+- An geschnittenen **Parallelen** sind **Stufenwinkel** und **Wechselwinkel** gleich groß.
+- **Innenwinkelsumme im Dreieck**: $\alpha + \beta + \gamma = 180°$.
+- Im Viereck ist die Innenwinkelsumme $360°$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** In einem Dreieck sind $\alpha = 48°$ und $\beta = 77°$. Berechne $\gamma$.
+
+```{math-exercise}
+#| label: k7-winkel-summe-1
+$\gamma =$ _[55]°
+```
+
+::: {.hint}
+$180° - 48° - 77°$.
+:::
+
+::: {.solution}
+$\gamma = 55°$.
+:::
+
+**Aufgabe 2:** Zwei Geraden schneiden sich, ein Winkel ist $35°$. Wie groß sind sein Nebenwinkel und sein Scheitelwinkel?
+
+```{math-exercise}
+#| label: k7-winkel-summe-2
+#| field-labels: Nebenwinkel, Scheitelwinkel
+Nebenwinkel: _[145]°
+Scheitelwinkel: _[35]°
+```
+
+::: {.hint}
+Nebenwinkel ergänzen sich zu $180°$.
+:::
+
+::: {.solution}
+$145°$ und $35°$.
+:::
+
+**Aufgabe 3:** Ein gleichschenkliges Dreieck hat an der Spitze den Winkel $40°$. Wie groß sind die beiden Basiswinkel?
+
+```{math-exercise}
+#| label: k7-winkel-summe-3
+je _[70]°
+```
+
+::: {.hint}
+Die Basiswinkel sind gleich groß: $(180° - 40°) : 2$.
+:::
+
+::: {.solution}
+je $70°$.
+:::
+
+**Aufgabe 4:** Ein Viereck hat die Winkel $90°$, $110°$ und $75°$. Wie groß ist der vierte Winkel?
+
+```{math-exercise}
+#| label: k7-winkel-summe-4
+_[85]°
+```
+
+::: {.hint}
+Winkelsumme im Viereck: $360°$.
+:::
+
+::: {.solution}
+$360° - 275° = 85°$.
+:::
+
+**Aufgabe 5:** ⭐ Wie groß ist jeder Innenwinkel in einem regelmäßigen Sechseck? (Tipp: Zerlege das Sechseck vom Mittelpunkt aus in Dreiecke – oder von einer Ecke aus.)
+
+```{math-exercise}
+#| label: k7-winkel-summe-5
+_[120]°
+```
+
+::: {.hint}
+Von einer Ecke aus zerfällt das Sechseck in 4 Dreiecke: Winkelsumme $4 \cdot 180°$.
+:::
+
+::: {.solution}
+$720° : 6 = 120°$.
+:::
