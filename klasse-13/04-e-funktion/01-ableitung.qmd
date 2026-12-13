@@ -1,0 +1,125 @@
+---
+title: "Die natürliche Exponentialfunktion"
+description: "e^x – die Funktion, die ihre eigene Ableitung ist."
+engine: markdown
+---
+
+::: {.merke}
+- $e \approx 2{,}71828$ ist die **Eulersche Zahl**. Für $f(x) = e^x$ gilt: $f'(x) = e^x$.
+- $(e^{kx})' = k \cdot e^{kx}$, $\;(a \cdot e^{kx})' = ak \cdot e^{kx}$.
+- $e^x > 0$ für alle $x$; der **natürliche Logarithmus** $\ln$ ist die Umkehrung: $e^{\ln a} = a$.
+- Gleichungen: $e^{2x} = 5 \Rightarrow 2x = \ln 5 \Rightarrow x = \frac{\ln 5}{2}$.
+:::
+
+```{plotter}
+#| bereich: -4, 3, -1, 8
+#| hoehe: 320
+#| skizze: false
+#| werte: f
+f(x) = e^x
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Leite ab: $f(x) = 3e^{2x}$.
+
+```{math-exercise}
+#| label: k13-efkt-1
+#| vars: x
+$f'(x) =$ __[6*e^(2*x)]
+```
+
+::: {.hint}
+Kettenregel: innere Ableitung 2.
+:::
+
+::: {.solution}
+$6e^{2x}$.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Für $f_k(x) = x \cdot e^{kx}$ ($k \ne 0$): Bestimme die Extremstelle in Abhängigkeit von $k$.
+
+*Unterschied zum GK:* Funktionenschar mit Parameter $k$ und Produktregel.
+
+```{math-exercise}
+#| label: k13-efkt-1-lk
+#| vars: k
+$x_E =$ __[-1/k]
+```
+
+::: {.hint}
+$f_k'(x) = e^{kx}(1 + kx)$.
+:::
+
+::: {.solution}
+$1 + kx = 0 \Rightarrow x = -\frac1k$.
+:::
+:::
+
+**Aufgabe 2:** Löse: $e^x = 20$ (3 Nachkommastellen).
+
+```{math-exercise}
+#| label: k13-efkt-2
+#| mode: numeric
+#| tolerance: 0.002
+$x \approx$ _[2.996]
+```
+
+::: {.hint}
+$x = \ln 20$.
+:::
+
+::: {.solution}
+$\approx 2{,}996$.
+:::
+
+**Aufgabe 3:** Leite ab: $g(x) = 5e^{-0{,}5x}$.
+
+```{math-exercise}
+#| label: k13-efkt-3
+#| vars: x
+__[-2.5*e^(-0.5*x)]
+```
+
+::: {.hint}
+Faktor $-0{,}5$.
+:::
+
+::: {.solution}
+$-2{,}5e^{-0{,}5x}$.
+:::
+
+**Aufgabe 4:** Ein Medikament wird abgebaut: $m(t) = 200e^{-0{,}1t}$ (mg, Stunden). Wie viel ist nach 10 h noch vorhanden (ganze mg)?
+
+```{math-exercise}
+#| label: k13-efkt-4
+#| mode: numeric
+#| tolerance: 0.5
+_[74] mg
+```
+
+::: {.hint}
+$200e^{-1}$.
+:::
+
+::: {.solution}
+$\approx 73{,}6 \approx 74\,\text{mg}$.
+:::
+
+**Aufgabe 5:** ⭐ Halbwertszeit von $m(t) = 200e^{-0{,}1t}$? (2 Nachkommastellen)
+
+```{math-exercise}
+#| label: k13-efkt-5
+#| mode: numeric
+#| tolerance: 0.01
+_[6.93] h
+```
+
+::: {.hint}
+$e^{-0{,}1t} = 0{,}5$.
+:::
+
+::: {.solution}
+$t = \frac{\ln 2}{0{,}1} \approx 6{,}93\,\text{h}$.
+:::

@@ -139,12 +139,18 @@
       case 'par': return `<i>${node.v}</i>`;
       case 'neg': return `−${wrap(node.a, 2)}`;
       case 'pow': return `${wrap(node.a, 4)}<sup>${show(node.b, P)}</sup>`;
-      case 'call': return node.f === 'abs' ? `|${show(node.a, P)}|` : `${node.f === 'wurzel' ? 'sqrt' : node.f}(${show(node.a, P)})`;
+      case 'call':
+        if (node.f === 'abs') return `|${show(node.a, P)}|`;
+        if (node.f === 'exp') return `e<sup>${show(node.a, P)}</sup>`;
+        if (node.f === 'sqrt' || node.f === 'wurzel') return `√(${show(node.a, P)})`;
+        return `${node.f}(${show(node.a, P)})`;
       case 'bin': {
         if (node.op === '*') {
           const dot = node.a.k === 'num' && (node.b.k === 'num' || node.b.k === 'neg') || node.b.k === 'num';
           const gap = dot ? ' · ' : node.b.k === 'call' && node.b.f !== 'abs' ? '\u2009' : '';   // a sin(x), nicht „asin(x)“
-          return `${wrap(node.a, 2)}${gap}${wrap(node.b, 2.5)}`;
+          // führende negative Zahl ohne Klammer: −0,2x statt (−0,2)x
+          const left = node.a.k === 'neg' && node.a.a.k === 'num' ? show(node.a, P) : wrap(node.a, 2);
+          return `${left}${gap}${wrap(node.b, 2.5)}`;
         }
         if (node.op === '/') return `${wrap(node.a, 2)} : ${wrap(node.b, 2.5)}`;
         const right = show(node.b, P);
@@ -332,7 +338,9 @@
       Object.assign(P, startP || {});
       const fn = compile(tree);
       const F = { src: termPart.trim(), tree, P, kind: null };
-      if (!names.length) {
+      // Terme mit e (e^x, exp) nicht in a · bˣ umwandeln – sonst stünde dort 2,72ˣ
+      const hasE = n => !!n && ((n.k === 'const' && n.v === 'e') || (n.k === 'call' && n.f === 'exp') || hasE(n.a) || hasE(n.b));
+      if (!names.length && !hasE(tree)) {
         const rec = recognize(x => fn(x, {}));
         if (rec) { F.kind = rec.kind; F.P = rec.P; }
         // in Scheitelpunktform eingegeben (… (x − d)^2 …)? Dann diese Form behalten

@@ -1,0 +1,120 @@
+---
+title: "Bernoulli-Ketten und Binomialverteilung"
+description: "Wahrscheinlichkeiten für k Treffer bei n unabhängigen Versuchen."
+engine: markdown
+---
+
+::: {.merke}
+Eine **Bernoulli-Kette** der Länge $n$: $n$ unabhängige Versuche mit nur „Treffer“ (Wahrscheinlichkeit $p$) oder „Niete“.
+
+$$P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}$$
+
+- $\binom{n}{k}$ zählt die Pfade mit genau $k$ Treffern.
+- **Erwartungswert** $\mu = n \cdot p$, **Standardabweichung** $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$.
+- Kumuliert: $P(X \le k)$ mit dem Taschenrechner (binomcdf) bzw. Tabelle.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ein Würfel wird 10-mal geworfen. $X$ = Anzahl Sechsen. Berechne $P(X = 2)$ (4 Nachkommastellen).
+
+```{math-exercise}
+#| label: k13-binom-1
+#| mode: numeric
+#| tolerance: 0.0005
+_[0.2907]
+```
+
+::: {.hint}
+$\binom{10}{2} \cdot \left(\frac16\right)^2 \cdot \left(\frac56\right)^8$.
+:::
+
+::: {.solution}
+$45 \cdot \frac{1}{36} \cdot 0{,}2326 \approx 0{,}2907$.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Wie oft muss man mindestens würfeln, damit mit mindestens 90 % Wahrscheinlichkeit mindestens eine Sechs fällt?
+
+*Unterschied zum GK:* Eine „Mindestens-mindestens-mindestens“-Aufgabe: $n$ ist gesucht, über die Gegenwahrscheinlichkeit und Logarithmus.
+
+```{math-exercise}
+#| label: k13-binom-1-lk
+$n \ge$ _[13]
+```
+
+::: {.hint}
+$P(X \ge 1) = 1 - \left(\frac56\right)^n \ge 0{,}9$.
+:::
+
+::: {.solution}
+$\left(\frac56\right)^n \le 0{,}1 \Rightarrow n \ge \frac{\ln 0{,}1}{\ln(5/6)} \approx 12{,}6$, also $n = 13$.
+:::
+:::
+
+**Aufgabe 2:** Berechne $\binom{5}{2}$.
+
+```{math-exercise}
+#| label: k13-binom-2
+_[10]
+```
+
+::: {.hint}
+$\frac{5 \cdot 4}{2 \cdot 1}$.
+:::
+
+::: {.solution}
+$10$.
+:::
+
+**Aufgabe 3:** Eine Münze wird 4-mal geworfen. $P(\text{genau 2-mal Kopf})$?
+
+```{math-exercise}
+#| label: k13-binom-3
+#| mode: numeric
+_[0.375]
+```
+
+::: {.hint}
+$\binom42 \cdot 0{,}5^4$.
+:::
+
+::: {.solution}
+$6 \cdot \frac{1}{16} = 0{,}375$.
+:::
+
+**Aufgabe 4:** Ein Multiple-Choice-Test: 20 Fragen mit je 4 Antworten, man rät. Erwartete Anzahl richtiger Antworten und Standardabweichung (2 Nachkommastellen)?
+
+```{math-exercise}
+#| label: k13-binom-4
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: mu, sigma
+$\mu =$ _[5]
+$\sigma \approx$ _[1.94]
+```
+
+::: {.hint}
+$n = 20$, $p = 0{,}25$.
+:::
+
+::: {.solution}
+$\mu = 5$, $\sigma = \sqrt{3{,}75} \approx 1{,}94$.
+:::
+
+**Aufgabe 5:** ⭐ 5 % der Teile einer Maschine sind defekt. In einer Kiste sind 20 Teile. Wahrscheinlichkeit, dass **kein** Teil defekt ist? (4 Nachkommastellen)
+
+```{math-exercise}
+#| label: k13-binom-5
+#| mode: numeric
+#| tolerance: 0.0005
+_[0.3585]
+```
+
+::: {.hint}
+$0{,}95^{20}$.
+:::
+
+::: {.solution}
+$\approx 0{,}3585$.
+:::

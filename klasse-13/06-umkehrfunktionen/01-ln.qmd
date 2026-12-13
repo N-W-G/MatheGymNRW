@@ -1,0 +1,102 @@
+---
+title: "Umkehrfunktionen und ln"
+description: "Umkehrfunktionen bestimmen, Logarithmusfunktion und ihre Ableitung."
+engine: markdown
+---
+
+::: {.merke}
+- Die **Umkehrfunktion** $\bar f$ macht $f$ rückgängig: $\bar f(f(x)) = x$. Ihr Graph ist die **Spiegelung** an der Geraden $y = x$.
+- Bestimmen: $y = f(x)$ nach $x$ auflösen, dann $x$ und $y$ tauschen.
+- $\ln x$ ist die Umkehrfunktion von $e^x$; $(\ln x)' = \frac1x$ für $x > 0$.
+:::
+
+```{plotter}
+#| bereich: -3, 6, -3, 6
+#| hoehe: 340
+#| skizze: false
+f(x) = e^x
+g(x) = ln(x)
+h(x) = x
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Umkehrfunktion von $f(x) = 2x + 6$?
+
+```{math-exercise}
+#| label: k13-umk-1
+#| vars: x
+$\bar f(x) =$ __[(x - 6)/2]
+```
+
+::: {.hint}
+$y = 2x + 6$ nach $x$ auflösen.
+:::
+
+::: {.solution}
+$\bar f(x) = \frac{x - 6}{2}$.
+:::
+
+**Aufgabe 2:** Umkehrfunktion von $f(x) = e^{x} + 1$?
+
+```{math-exercise}
+#| label: k13-umk-2
+#| vars: x
+$\bar f(x) =$ __[ln(x - 1)]
+```
+
+::: {.hint}
+$y - 1 = e^x$.
+:::
+
+::: {.solution}
+$\ln(x - 1)$, $x > 1$.
+:::
+
+**Aufgabe 3:** Berechne: $\ln(e^3)$ und $e^{\ln 7}$.
+
+```{math-exercise}
+#| label: k13-umk-3
+#| field-labels: ln, e
+_[3]
+_[7]
+```
+
+::: {.hint}
+Sie heben sich auf.
+:::
+
+::: {.solution}
+$3$ und $7$.
+:::
+
+**Aufgabe 4:** Ableitung von $\ln(x)$ bei $x = 4$?
+
+```{math-exercise}
+#| label: k13-umk-4
+#| mode: numeric
+_[0.25]
+```
+
+::: {.hint}
+$\frac1x$.
+:::
+
+::: {.solution}
+$0{,}25$.
+:::
+
+**Aufgabe 5:** ⭐ $(\ln(x^2 + 1))'$ bei $x = 1$?
+
+```{math-exercise}
+#| label: k13-umk-5
+_[1]
+```
+
+::: {.hint}
+Kettenregel: $\frac{2x}{x^2 + 1}$.
+:::
+
+::: {.solution}
+$\frac{2}{2} = 1$.
+:::

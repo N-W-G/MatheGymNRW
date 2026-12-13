@@ -342,6 +342,8 @@ Notenschlüssel bestätigt. „Überarbeite alles und füge überall schon etwas
 - [ ] Feedback-Runde 1, Rest: 9 Avatar · 11 mehr Aufgaben je Lektion
 - [x] Phase A: Klasse 5 – 6–7 Aufgaben je Lektion (inkl. Sachaufgabe + ⭐ Knobelaufgabe), Plotter im Dreisatz,
       Test für jedes Themenfeld; alles headless geprüft (`tools/loesungen-pruefen.js`, `tools/test-pruefen.js`)
-- [ ] Phase B: erste Lektion in jedem leeren Themenfeld Kl. 6–13
+- [x] Phase B: erste Lektion in jedem leeren Themenfeld Kl. 6–13 (Merke, Beispiel, 4–5 Aufgaben inkl. ⭐;
+      Plotter bei Funktionsthemen, LK-Blick mit voller Aufgabe in den GK-Modulen von Kl. 12/13) – 557 Aufgaben, alle headless geprüft
+- [ ] Ausbau Kl. 6–13: weitere Lektionen je Themenfeld und Tests (Grundlage: Bücher, die der User heraussucht)
 - [ ] Eingangstests für Klasse 6–13
 - [ ] Ähnliche Aufgaben (`ai-feedback: similar`)

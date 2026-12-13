@@ -64,3 +64,9 @@ h(x) = m*x + b | m = 0.5, b = -1
 ````
 
 JSXGraph überall nutzen, wo es verdeutlicht (Funktionen, Geometrie, Zahlenstrahl …).
+
+## Prüfen
+
+- `WAIT=7000 node tools/headless-check.mjs <url> tools/loesungen-pruefen.js` – trägt alle Musterlösungen einer Lektion ein, erwartet „Richtig“.
+- `… tools/test-pruefen.js` – füllt einen Test (`.lp-test`) mit den Lösungen, gibt ab (beide Rückfragen), erwartet 100 %.
+- Gerundete Ergebnisse brauchen `#| tolerance:` (absolut oder „1%“), sonst wird nur exakt akzeptiert.

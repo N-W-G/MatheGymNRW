@@ -1,0 +1,112 @@
+---
+title: "Die Normalverteilung"
+description: "Stetige Zufallsgrößen, Gaußsche Glockenkurve, Wahrscheinlichkeiten als Flächen."
+engine: markdown
+---
+
+::: {.merke}
+Viele Messgrößen (Körpergröße, Füllmengen, Messfehler) sind **normalverteilt** mit Mittelwert $\mu$ und Standardabweichung $\sigma$. Die Dichte ist die **Glockenkurve**
+
+$$\varphi_{\mu,\sigma}(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+
+- Wahrscheinlichkeiten sind **Flächen** unter der Kurve: $P(a \le X \le b) = \int_a^b \varphi(x)\,dx$ (Taschenrechner: normalcdf).
+- $P(X = a) = 0$ für jeden einzelnen Wert.
+- Sigma-Regeln wie bei der Binomialverteilung: $P(\mu - \sigma \le X \le \mu + \sigma) \approx 68{,}3\,\%$.
+:::
+
+Verändere $\mu$ (Lage) und $s$ ($\sigma$, Breite) unter **Parameter**. Die Fläche bleibt immer 1.
+
+```{plotter}
+#| bereich: -5, 9, -0.05, 0.5
+#| hoehe: 320
+#| skizze: false
+#| parameter: f
+f(x) = 1/(s*sqrt(2*pi))*exp(-(x-m)^2/(2*s^2)) | m = 2, s = 1
+```
+
+Ergebnisse auf 3 Nachkommastellen.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Füllmenge $X$ einer Flasche: $\mu = 500\,\text{ml}$, $\sigma = 4\,\text{ml}$. In welchem Intervall liegen etwa 68,3 % der Flaschen?
+
+```{math-exercise}
+#| label: k13-nv-1
+#| field-labels: links, rechts
+[_[496]; _[504]] ml
+```
+
+::: {.hint}
+$\mu \pm \sigma$.
+:::
+
+::: {.solution}
+$[496; 504]$.
+:::
+
+**Aufgabe 2:** Wie groß ist $P(X \le 500)$?
+
+```{math-exercise}
+#| label: k13-nv-2
+#| mode: numeric
+_[0.5]
+```
+
+::: {.hint}
+Die Glocke ist symmetrisch um $\mu$.
+:::
+
+::: {.solution}
+$0{,}5$.
+:::
+
+**Aufgabe 3:** Wie groß ist $P(X > 508)$ ungefähr? (Tipp: $\mu + 2\sigma$; 95,4 % liegen innerhalb $\pm 2\sigma$.)
+
+```{math-exercise}
+#| label: k13-nv-3
+#| mode: numeric
+#| tolerance: 0.002
+_[0.023]
+```
+
+::: {.hint}
+Außerhalb: $4{,}6\,\%$, davon die Hälfte oben.
+:::
+
+::: {.solution}
+$\approx 0{,}023$.
+:::
+
+**Aufgabe 4:** Mit dem Taschenrechner: $P(495 \le X \le 505)$?
+
+```{math-exercise}
+#| label: k13-nv-4
+#| mode: numeric
+#| tolerance: 0.002
+_[0.789]
+```
+
+::: {.hint}
+normalcdf(495, 505, 500, 4).
+:::
+
+::: {.solution}
+$\approx 0{,}789$.
+:::
+
+**Aufgabe 5:** ⭐ Welchen Wert hat die Dichte $\varphi$ im Maximum bei $\mu = 0$, $\sigma = 1$? (3 Nachkommastellen)
+
+```{math-exercise}
+#| label: k13-nv-5
+#| mode: numeric
+#| tolerance: 0.001
+_[0.399]
+```
+
+::: {.hint}
+$\frac{1}{\sqrt{2\pi}}$.
+:::
+
+::: {.solution}
+$\approx 0{,}399$.
+:::

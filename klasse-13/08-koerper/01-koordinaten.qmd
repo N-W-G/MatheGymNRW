@@ -1,0 +1,99 @@
+---
+title: "Körper im Koordinatensystem"
+description: "Pyramiden und Quader mit Vektoren untersuchen: Kanten, Winkel, Volumen."
+engine: markdown
+---
+
+::: {.merke}
+- Kantenlängen: Betrag des Verbindungsvektors.
+- Winkel zwischen Kanten: Skalarprodukt.
+- Volumen einer Pyramide: $V = \frac13 G h$; die Höhe ist der Abstand der Spitze von der Grundflächen-Ebene.
+:::
+
+::: {.beispiel}
+Pyramide mit Grundfläche $A(0|0|0)$, $B(4|0|0)$, $C(4|4|0)$, $D(0|4|0)$ und Spitze $S(2|2|6)$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Grundfläche und Höhe der Beispielpyramide?
+
+```{math-exercise}
+#| label: k13-koerper-1
+#| field-labels: G, h
+$G =$ _[16]
+$h =$ _[6]
+```
+
+::: {.hint}
+Quadrat mit Kante 4; Spitze über der xy-Ebene.
+:::
+
+::: {.solution}
+$16$ und $6$.
+:::
+
+**Aufgabe 2:** Volumen der Beispielpyramide?
+
+```{math-exercise}
+#| label: k13-koerper-2
+_[32]
+```
+
+::: {.hint}
+$\frac13 \cdot 16 \cdot 6$.
+:::
+
+::: {.solution}
+$32$.
+:::
+
+**Aufgabe 3:** Länge der Seitenkante $AS$? (2 Nachkommastellen)
+
+```{math-exercise}
+#| label: k13-koerper-3
+#| mode: numeric
+#| tolerance: 0.01
+_[6.63]
+```
+
+::: {.hint}
+$\overrightarrow{AS} = (2, 2, 6)$.
+:::
+
+::: {.solution}
+$\sqrt{44} \approx 6{,}63$.
+:::
+
+**Aufgabe 4:** Mittelpunkt der Kante $BS$?
+
+```{math-exercise}
+#| label: k13-koerper-4
+#| field-labels: x, y, z
+$($_[3]$\mid$_[1]$\mid$_[3]$)$
+```
+
+::: {.hint}
+Koordinaten mitteln.
+:::
+
+::: {.solution}
+$(3 \mid 1 \mid 3)$.
+:::
+
+**Aufgabe 5:** ⭐ Winkel zwischen $\overrightarrow{AB}$ und $\overrightarrow{AS}$? (1 Nachkommastelle)
+
+```{math-exercise}
+#| label: k13-koerper-5
+#| mode: numeric
+#| tolerance: 0.1
+_[72.5]°
+```
+
+::: {.hint}
+$\cos\varphi = \frac{8}{4 \cdot \sqrt{44}}$.
+:::
+
+::: {.solution}
+$\cos\varphi \approx 0{,}3015$, $\varphi \approx 72{,}5°$.
+:::

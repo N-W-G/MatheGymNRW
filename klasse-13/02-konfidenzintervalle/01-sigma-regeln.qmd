@@ -1,0 +1,104 @@
+---
+title: "Sigma-Regeln und Konfidenzintervalle"
+description: "Von der Stichprobe auf die unbekannte Wahrscheinlichkeit schließen."
+engine: markdown
+---
+
+::: {.merke}
+**Sigma-Regeln** (gelten gut, wenn $\sigma > 3$): Mit etwa
+
+- 68,3 % liegt $X$ in $[\mu - \sigma;\, \mu + \sigma]$,
+- 95,4 % in $[\mu - 2\sigma;\, \mu + 2\sigma]$, **95 %** in $[\mu - 1{,}96\sigma;\, \mu + 1{,}96\sigma]$.
+
+**Konfidenzintervall** zum Niveau 95 % für eine unbekannte Wahrscheinlichkeit $p$ bei relativer Häufigkeit $h = \frac{k}{n}$ (Näherung):
+
+$$\left[h - 1{,}96\sqrt{\tfrac{h(1-h)}{n}};\; h + 1{,}96\sqrt{\tfrac{h(1-h)}{n}}\right]$$
+:::
+
+Ergebnisse auf 3 Nachkommastellen; kleine Abweichungen werden toleriert.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** $n = 400$, $p = 0{,}5$. Berechne $\mu$ und $\sigma$.
+
+```{math-exercise}
+#| label: k13-konf-1
+#| field-labels: mu, sigma
+$\mu =$ _[200]
+$\sigma =$ _[10]
+```
+
+::: {.hint}
+$\sigma = \sqrt{400 \cdot 0{,}25}$.
+:::
+
+::: {.solution}
+$200$ und $10$.
+:::
+
+**Aufgabe 2:** In welchem Intervall liegt (aus Aufgabe 1) $X$ mit etwa 95,4 % Wahrscheinlichkeit?
+
+```{math-exercise}
+#| label: k13-konf-2
+#| field-labels: links, rechts
+[_[180]; _[220]]
+```
+
+::: {.hint}
+$\mu \pm 2\sigma$.
+:::
+
+::: {.solution}
+$[180; 220]$.
+:::
+
+**Aufgabe 3:** Bei einer Umfrage unter 1 000 Personen sagen 420 „ja“. Gib das 95-%-Konfidenzintervall für den Anteil an.
+
+```{math-exercise}
+#| label: k13-konf-3
+#| mode: numeric
+#| tolerance: 0.002
+#| field-labels: links, rechts
+[_[0.389]; _[0.451]]
+```
+
+::: {.hint}
+$h = 0{,}42$, $\sqrt{\frac{0{,}42 \cdot 0{,}58}{1000}} \approx 0{,}0156$.
+:::
+
+::: {.solution}
+$0{,}42 \pm 0{,}031$: $[0{,}389; 0{,}451]$.
+:::
+
+**Aufgabe 4:** Wie ändert sich die Breite des Konfidenzintervalls, wenn man $n$ vervierfacht? Sie wird … (Faktor)
+
+```{math-exercise}
+#| label: k13-konf-4
+#| mode: numeric
+_[0.5]
+```
+
+::: {.hint}
+$\sqrt{n}$ steht im Nenner.
+:::
+
+::: {.solution}
+Halbiert: Faktor $0{,}5$.
+:::
+
+**Aufgabe 5:** ⭐ Wie viele Personen muss man mindestens befragen, damit das 95-%-Intervall bei $h \approx 0{,}5$ höchstens $\pm 0{,}02$ breit ist?
+
+```{math-exercise}
+#| label: k13-konf-5
+#| mode: numeric
+#| tolerance: 1
+_[2401]
+```
+
+::: {.hint}
+$1{,}96\sqrt{\frac{0{,}25}{n}} \le 0{,}02$.
+:::
+
+::: {.solution}
+$n \ge \left(\frac{1{,}96 \cdot 0{,}5}{0{,}02}\right)^2 = 2\,401$.
+:::

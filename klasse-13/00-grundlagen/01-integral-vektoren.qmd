@@ -1,0 +1,74 @@
+---
+title: "Integral, Vektoren und Stochastik aus Q1"
+description: "Wiederholung: Stammfunktionen, Ebenen, Erwartungswert."
+engine: markdown
+---
+
+::: {.merke}
+- $\int_a^b f(x)\,dx = F(b) - F(a)$, $\;(x^n) \to \frac{1}{n+1}x^{n+1}$.
+- Ebene $ax + by + cz = d$, Normalenvektor $(a, b, c)$.
+- $E(X) = \sum x_i \cdot P(X = x_i)$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** $\displaystyle\int_0^2 3x^2\,dx =$ ?
+
+```{math-exercise}
+#| label: k13-grund-iv-1
+_[8]
+```
+
+::: {.hint}
+$F(x) = x^3$.
+:::
+
+::: {.solution}
+$8$.
+:::
+
+**Aufgabe 2:** Liegt $(1 \mid 1 \mid 1)$ in $x + y + z = 3$? Linke Seite:
+
+```{math-exercise}
+#| label: k13-grund-iv-2
+_[3]
+```
+
+::: {.hint}
+Einsetzen.
+:::
+
+::: {.solution}
+$3$ – ja.
+:::
+
+**Aufgabe 3:** Skalarprodukt von $(1, 2, 2)$ und $(2, 0, -1)$?
+
+```{math-exercise}
+#| label: k13-grund-iv-3
+_[0]
+```
+
+::: {.hint}
+$2 + 0 - 2$.
+:::
+
+::: {.solution}
+$0$ – orthogonal.
+:::
+
+**Aufgabe 4:** Erwartungswert: $X$ nimmt 0, 1, 2 mit $0{,}25$, $0{,}5$, $0{,}25$ an.
+
+```{math-exercise}
+#| label: k13-grund-iv-4
+#| mode: numeric
+_[1]
+```
+
+::: {.hint}
+$0 + 0{,}5 + 0{,}5$.
+:::
+
+::: {.solution}
+$1$.
+:::

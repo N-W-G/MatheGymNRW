@@ -1,0 +1,125 @@
+---
+title: "Begrenztes Wachstum modellieren"
+description: "Mit e-Funktionen Wachstum mit Sättigungsgrenze beschreiben."
+engine: markdown
+---
+
+::: {.merke}
+**Begrenztes Wachstum** mit Schranke $S$: $B(t) = S - (S - B_0)e^{-kt}$.
+
+- Der Bestand nähert sich $S$, erreicht sie aber nie.
+- Die Wachstumsrate $B'(t) = k(S - B(t))$ ist proportional zum **Sättigungsmanko** $S - B(t)$.
+- Typisch: Abkühlen eines Getränks, Verbreitung eines Produkts.
+:::
+
+```{plotter}
+#| bereich: -1, 25, -50, 1100
+#| hoehe: 320
+#| skizze: false
+#| werte: B
+B(x) = 1000 - 800*e^(-0,2x)
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Eine Population wächst begrenzt: $B(t) = 1000 - 800e^{-0{,}2t}$. Anfangsbestand und Grenze?
+
+```{math-exercise}
+#| label: k13-mod-1
+#| field-labels: B(0), Grenze
+$B(0) =$ _[200]
+Grenze: _[1000]
+```
+
+::: {.hint}
+$e^{-0{,}2t} \to 0$.
+:::
+
+::: {.solution}
+$200$ und $1\,000$.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Für $B_k(t) = 1000 - 800e^{-kt}$: Für welches $k$ ist nach 5 Zeiteinheiten die Hälfte der Grenze (500) erreicht? (3 Nachkommastellen)
+
+*Unterschied zum GK:* Der Wachstumsparameter wird aus einer Bedingung bestimmt – Logarithmus mit Parameter.
+
+```{math-exercise}
+#| label: k13-mod-1-lk
+#| mode: numeric
+#| tolerance: 0.001
+$k \approx$ _[0.094]
+```
+
+::: {.hint}
+$800e^{-5k} = 500$.
+:::
+
+::: {.solution}
+$e^{-5k} = 0{,}625 \Rightarrow k = -\frac{\ln 0{,}625}{5} \approx 0{,}094$.
+:::
+:::
+
+**Aufgabe 2:** Wann erreicht $B(t) = 1000 - 800e^{-0{,}2t}$ den Wert 900? (2 Nachkommastellen)
+
+```{math-exercise}
+#| label: k13-mod-2
+#| mode: numeric
+#| tolerance: 0.01
+_[10.40]
+```
+
+::: {.hint}
+$800e^{-0{,}2t} = 100$.
+:::
+
+::: {.solution}
+$t = \frac{\ln 8}{0{,}2} \approx 10{,}40$.
+:::
+
+**Aufgabe 3:** Wachstumsrate $B'(0)$?
+
+```{math-exercise}
+#| label: k13-mod-3
+_[160]
+```
+
+::: {.hint}
+$B'(t) = 160e^{-0{,}2t}$.
+:::
+
+::: {.solution}
+$160$ pro Zeiteinheit.
+:::
+
+**Aufgabe 4:** Ein Tee hat $90\,°\text{C}$, der Raum $20\,°\text{C}$. $T(t) = 20 + 70e^{-0{,}05t}$ ($t$ in min). Temperatur nach 20 min (1 Nachkommastelle)?
+
+```{math-exercise}
+#| label: k13-mod-4
+#| mode: numeric
+#| tolerance: 0.1
+_[45.8] °C
+```
+
+::: {.hint}
+$70e^{-1}$.
+:::
+
+::: {.solution}
+$20 + 25{,}75 \approx 45{,}8\,°\text{C}$.
+:::
+
+**Aufgabe 5:** ⭐ Gegen welche Temperatur strebt der Tee?
+
+```{math-exercise}
+#| label: k13-mod-5
+_[20] °C
+```
+
+::: {.hint}
+$e^{-0{,}05t} \to 0$.
+:::
+
+::: {.solution}
+Raumtemperatur $20\,°\text{C}$.
+:::

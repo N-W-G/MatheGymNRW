@@ -428,15 +428,42 @@ website:
       collapse-level: 1
       contents:
         - klasse-13/index.qmd
-        - klasse-13/00-grundlagen/index.qmd
-        - klasse-13/01-binomialverteilung/index.qmd
-        - klasse-13/02-konfidenzintervalle/index.qmd
-        - klasse-13/03-normalverteilung/index.qmd
-        - klasse-13/04-e-funktion/index.qmd
-        - klasse-13/05-ableitungsregeln/index.qmd
-        - klasse-13/06-umkehrfunktionen/index.qmd
-        - klasse-13/07-modellieren/index.qmd
-        - klasse-13/08-koerper/index.qmd
+        - section: "Grundlagen"
+          href: klasse-13/00-grundlagen/index.qmd
+          contents:
+            - klasse-13/00-grundlagen/01-integral-vektoren.qmd
+        - section: "1 · Binomialverteilung"
+          href: klasse-13/01-binomialverteilung/index.qmd
+          contents:
+            - klasse-13/01-binomialverteilung/01-bernoulli.qmd
+        - section: "2 · Konfidenzintervalle"
+          href: klasse-13/02-konfidenzintervalle/index.qmd
+          contents:
+            - klasse-13/02-konfidenzintervalle/01-sigma-regeln.qmd
+        - section: "3 · Normalverteilung"
+          href: klasse-13/03-normalverteilung/index.qmd
+          contents:
+            - klasse-13/03-normalverteilung/01-gauss-kurve.qmd
+        - section: "4 · Natürliche Exponentialfunktion"
+          href: klasse-13/04-e-funktion/index.qmd
+          contents:
+            - klasse-13/04-e-funktion/01-ableitung.qmd
+        - section: "5 · Ableitungsregeln"
+          href: klasse-13/05-ableitungsregeln/index.qmd
+          contents:
+            - klasse-13/05-ableitungsregeln/01-produkt-kette.qmd
+        - section: "6 · Umkehrfunktionen"
+          href: klasse-13/06-umkehrfunktionen/index.qmd
+          contents:
+            - klasse-13/06-umkehrfunktionen/01-ln.qmd
+        - section: "7 · Modellieren mit zusammengesetzten Funktionen"
+          href: klasse-13/07-modellieren/index.qmd
+          contents:
+            - klasse-13/07-modellieren/01-begrenztes-wachstum.qmd
+        - section: "8 · Geometrische Körper"
+          href: klasse-13/08-koerper/index.qmd
+          contents:
+            - klasse-13/08-koerper/01-koordinaten.qmd
   # SIDEBAR-ENDE
   page-footer:
     center: "Aufgaben werden direkt im Browser geprüft. Dein Fortschritt wird nur in diesem Browser gespeichert. Reihenfolge der Themen nach dem Beispiel-Lehrplan von QUA-LiS NRW – an deiner Schule kann sie abweichen."
