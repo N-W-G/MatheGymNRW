@@ -1,0 +1,94 @@
+---
+title: "Verschieben und Spiegeln"
+description: "Figuren im Koordinatensystem verschieben und an Achsen spiegeln."
+engine: markdown
+---
+
+::: {.merke}
+- **Verschiebung**: Jeder Punkt wird um dieselbe Strecke in dieselbe Richtung verschoben. „3 nach rechts, 2 nach oben“: $P(1 \mid 1) \to P'(4 \mid 3)$.
+- **Spiegelung an der y-Achse**: x-Koordinate wechselt das Vorzeichen: $P(3 \mid 2) \to P'(-3 \mid 2)$.
+- **Spiegelung an der x-Achse**: y-Koordinate wechselt das Vorzeichen: $P(3 \mid 2) \to P'(3 \mid -2)$.
+- Bild und Original sind **deckungsgleich** (gleich groß und gleich geformt).
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Verschiebe $P(2 \mid -1)$ um 5 nach links und 4 nach oben.
+
+```{math-exercise}
+#| label: k6-abb-vs-1
+#| field-labels: x, y
+$P'($_[-3]$\mid$_[3]$)$
+```
+
+::: {.hint}
+Links: x wird kleiner. Oben: y wird größer.
+:::
+
+::: {.solution}
+$P'(-3 \mid 3)$.
+:::
+
+**Aufgabe 2:** Spiegle $Q(4 \mid 3)$ an der y-Achse und an der x-Achse.
+
+```{math-exercise}
+#| label: k6-abb-vs-2
+#| field-labels: y-Achse x, y-Achse y, x-Achse x, x-Achse y
+an y-Achse: x = _[-4], y = _[3]
+an x-Achse: x = _[4], y = _[-3]
+```
+
+::: {.hint}
+Siehe Merkkasten.
+:::
+
+::: {.solution}
+$(-4 \mid 3)$ und $(4 \mid -3)$.
+:::
+
+**Aufgabe 3:** Ein Punkt wurde an der x-Achse gespiegelt und liegt jetzt bei $(-2 \mid 5)$. Wo lag er vorher?
+
+```{math-exercise}
+#| label: k6-abb-vs-3
+#| field-labels: x, y
+$($_[-2]$\mid$_[-5]$)$
+```
+
+::: {.hint}
+Spiegeln rückgängig machen = noch einmal spiegeln.
+:::
+
+::: {.solution}
+$(-2 \mid -5)$.
+:::
+
+**Aufgabe 4:** Wird ein Rechteck mit dem Flächeninhalt $12\,\text{cm}^2$ verschoben, wie groß ist dann das Bild?
+
+```{math-exercise}
+#| label: k6-abb-vs-4
+_[12] cm²
+```
+
+::: {.hint}
+Verschiebungen ändern weder Form noch Größe.
+:::
+
+::: {.solution}
+$12\,\text{cm}^2$.
+:::
+
+**Aufgabe 5:** ⭐ $P(3 \mid 1)$ wird erst an der y-Achse, dann an der x-Achse gespiegelt. Wo landet er?
+
+```{math-exercise}
+#| label: k6-abb-vs-5
+#| field-labels: x, y
+$($_[-3]$\mid$_[-1]$)$
+```
+
+::: {.hint}
+Beide Vorzeichen wechseln – das ist eine Punktspiegelung am Ursprung!
+:::
+
+::: {.solution}
+$(-3 \mid -1)$.
+:::

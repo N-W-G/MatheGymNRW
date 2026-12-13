@@ -1,0 +1,99 @@
+---
+title: "Kürzen und Erweitern"
+description: "Brüche kürzen und erweitern, ohne ihren Wert zu ändern."
+engine: markdown
+---
+
+$\frac12$ einer Pizza ist genauso viel wie $\frac24$ oder $\frac48$ – nur in mehr Stücke geteilt.
+
+::: {.merke}
+- **Erweitern**: Zähler und Nenner mit derselben Zahl **multiplizieren**: $\frac{3}{4} = \frac{3 \cdot 5}{4 \cdot 5} = \frac{15}{20}$.
+- **Kürzen**: Zähler und Nenner durch dieselbe Zahl **teilen**: $\frac{18}{24} = \frac{18 : 6}{24 : 6} = \frac{3}{4}$.
+- Der Wert des Bruchs ändert sich dabei nicht.
+- **Vollständig gekürzt** ist ein Bruch, wenn Zähler und Nenner keinen gemeinsamen Teiler außer 1 haben.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Kürze vollständig.
+
+```{math-exercise}
+#| label: k6-bruch-kuerzen-1
+#| mode: exact
+#| field-labels: a, b, c
+a) $\frac{12}{16} =$ _[3/4]
+b) $\frac{25}{100} =$ _[1/4]
+c) $\frac{42}{56} =$ _[3/4]
+```
+
+::: {.hint}
+Suche den größten gemeinsamen Teiler: bei c) ist es 14.
+:::
+
+::: {.solution}
+a) $\frac34$ b) $\frac14$ c) $\frac34$
+:::
+
+**Aufgabe 2:** Erweitere auf den Nenner 100.
+
+```{math-exercise}
+#| label: k6-bruch-kuerzen-2
+#| field-labels: a, b, c
+a) $\frac{3}{4} = \frac{\square}{100}$: _[75]
+b) $\frac{7}{20} = \frac{\square}{100}$: _[35]
+c) $\frac{2}{5} = \frac{\square}{100}$: _[40]
+```
+
+::: {.hint}
+Mit welcher Zahl musst du den Nenner multiplizieren, um 100 zu erhalten?
+:::
+
+::: {.solution}
+a) 75 b) 35 c) 40
+:::
+
+**Aufgabe 3:** Mit welcher Zahl wurde gekürzt? $\frac{36}{48} = \frac{3}{4}$
+
+```{math-exercise}
+#| label: k6-bruch-kuerzen-3
+_[12]
+```
+
+::: {.hint}
+$36 : 3$.
+:::
+
+::: {.solution}
+Mit **12**.
+:::
+
+**Aufgabe 4:** In einer Klasse tragen 15 von 25 Kindern eine Brille. Gib den Anteil vollständig gekürzt an.
+
+```{math-exercise}
+#| label: k6-bruch-kuerzen-4
+#| mode: exact
+_[3/5]
+```
+
+::: {.hint}
+$\frac{15}{25}$, beide durch 5.
+:::
+
+::: {.solution}
+$\frac{3}{5}$.
+:::
+
+**Aufgabe 5:** ⭐ Finde einen Bruch mit dem Nenner 30, der denselben Wert hat wie $\frac{4}{6}$. Gib den Zähler an.
+
+```{math-exercise}
+#| label: k6-bruch-kuerzen-5
+Zähler: _[20]
+```
+
+::: {.hint}
+Kürze zuerst: $\frac46 = \frac23$. Dann erweitere auf 30.
+:::
+
+::: {.solution}
+$\frac23 = \frac{20}{30}$.
+:::

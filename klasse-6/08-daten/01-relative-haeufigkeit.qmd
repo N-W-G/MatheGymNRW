@@ -1,0 +1,97 @@
+---
+title: "Relative Häufigkeiten"
+description: "Anteile in Umfragen vergleichen – auch wenn die Gruppen verschieden groß sind."
+engine: markdown
+---
+
+Klasse 6a: 12 von 30 Kindern spielen ein Instrument. Klasse 6b: 10 von 20. Welche Klasse ist „musikalischer“? Die **absolute** Zahl 12 ist größer – aber in 6b spielt die **Hälfte** ein Instrument, in 6a nur $\frac{12}{30} = \frac25$.
+
+::: {.merke}
+**Relative Häufigkeit** $= \dfrac{\text{absolute Häufigkeit}}{\text{Gesamtzahl}}$ – als Bruch, Dezimalzahl oder in Prozent.
+
+$\frac{12}{30} = 0{,}4 = 40\,\%$. Die relativen Häufigkeiten aller Antworten ergeben zusammen $1 = 100\,\%$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Gib die relative Häufigkeit als Dezimalzahl an.
+
+```{math-exercise}
+#| label: k6-daten-rel-1
+#| mode: numeric
+#| field-labels: a, b, c
+a) 6 von 24: _[0.25]
+b) 9 von 20: _[0.45]
+c) 7 von 10: _[0.7]
+```
+
+::: {.hint}
+Teile: a) $6 : 24$.
+:::
+
+::: {.solution}
+a) $0{,}25$ b) $0{,}45$ c) $0{,}7$
+:::
+
+**Aufgabe 2:** In einer Umfrage antworten 50 Kinder. 18 wählen Pizza. Wie viel Prozent sind das?
+
+```{math-exercise}
+#| label: k6-daten-rel-2
+_[36] %
+```
+
+::: {.hint}
+$\frac{18}{50} = \frac{36}{100}$.
+:::
+
+::: {.solution}
+$36\,\%$.
+:::
+
+**Aufgabe 3:** Bei 40 Würfen kam 8-mal eine Sechs. Wie groß ist die relative Häufigkeit der Sechs (als Bruch, gekürzt)?
+
+```{math-exercise}
+#| label: k6-daten-rel-3
+#| mode: exact
+_[1/5]
+```
+
+::: {.hint}
+$\frac{8}{40}$ kürzen.
+:::
+
+::: {.solution}
+$\frac15 = 20\,\%$.
+:::
+
+**Aufgabe 4:** Team A gewann 15 von 25 Spielen, Team B 13 von 20. Gib beide Gewinnquoten in Prozent an.
+
+```{math-exercise}
+#| label: k6-daten-rel-4
+#| field-labels: A, B
+A: _[60] %
+B: _[65] %
+```
+
+::: {.hint}
+Erweitere auf Hundertstel.
+:::
+
+::: {.solution}
+A: $\frac{60}{100} = 60\,\%$, B: $\frac{65}{100} = 65\,\%$ – B war erfolgreicher.
+:::
+
+**Aufgabe 5:** ⭐ In einer Klasse mit 25 Kindern haben $40\,\%$ ein Haustier. Wie viele Kinder sind das?
+
+```{math-exercise}
+#| label: k6-daten-rel-5
+_[10] Kinder
+```
+
+::: {.hint}
+$40\,\% = \frac{40}{100} = \frac25$.
+:::
+
+::: {.solution}
+$\frac25$ von 25 $= 10$ Kinder.
+:::

@@ -1,0 +1,99 @@
+---
+title: "Volumeneinheiten"
+description: "Volumen messen und Volumeneinheiten umrechnen."
+engine: markdown
+---
+
+Wie viel passt in einen Karton? Das **Volumen** misst man in Einheitswürfeln. Ein Würfel mit $1\,\text{cm}$ Kantenlänge hat $1\,\text{cm}^3$.
+
+::: {.merke}
+$1\,\text{cm}^3 = 1\,000\,\text{mm}^3$ $\quad 1\,\text{dm}^3 = 1\,000\,\text{cm}^3$ $\quad 1\,\text{m}^3 = 1\,000\,\text{dm}^3$
+
+Für Flüssigkeiten: $1\,\text{Liter} = 1\,\text{dm}^3$, $\;1\,\text{ml} = 1\,\text{cm}^3$, $\;1\,\text{hl} = 100\,\text{l}$.
+
+Umrechnungszahl bei Volumen: **1 000** (denn $10 \cdot 10 \cdot 10 = 1\,000$).
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Rechne um.
+
+```{math-exercise}
+#| label: k6-quader-vol-1
+#| mode: numeric
+#| field-labels: a, b, c
+a) $4\,\text{dm}^3 =$ _[4000] cm³
+b) $2\,500\,\text{cm}^3 =$ _[2.5] dm³
+c) $3\,\text{m}^3 =$ _[3000] Liter
+```
+
+::: {.hint}
+Faktor 1 000 je Stufe; $1\,\text{Liter} = 1\,\text{dm}^3$.
+:::
+
+::: {.solution}
+a) $4\,000$ b) $2{,}5$ c) $3\,000$
+:::
+
+**Aufgabe 2:** Wie viele Milliliter sind $0{,}75$ Liter?
+
+```{math-exercise}
+#| label: k6-quader-vol-2
+_[750] ml
+```
+
+::: {.hint}
+$1\,\text{l} = 1\,000\,\text{ml}$.
+:::
+
+::: {.solution}
+$750\,\text{ml}$.
+:::
+
+**Aufgabe 3:** Ein Würfel hat $3\,\text{dm}$ Kantenlänge. Wie viele Liter passen hinein?
+
+```{math-exercise}
+#| label: k6-quader-vol-3
+_[27] Liter
+```
+
+::: {.hint}
+$V = 3 \cdot 3 \cdot 3\,\text{dm}^3$.
+:::
+
+::: {.solution}
+$27\,\text{dm}^3 = 27$ Liter.
+:::
+
+**Aufgabe 4:** Eine Badewanne fasst $180$ Liter. Mit einem $10$-Liter-Eimer: Wie oft musst du sie füllen? Wie viele $\text{m}^3$ sind $180$ Liter?
+
+```{math-exercise}
+#| label: k6-quader-vol-4
+#| mode: numeric
+#| field-labels: Eimer, m³
+Eimer: _[18]
+m³: _[0.18]
+```
+
+::: {.hint}
+$1\,\text{m}^3 = 1\,000$ Liter.
+:::
+
+::: {.solution}
+18 Eimer; $0{,}18\,\text{m}^3$.
+:::
+
+**Aufgabe 5:** ⭐ Wie viele Würfel mit $1\,\text{cm}$ Kantenlänge passen in einen Würfel mit $1\,\text{dm}$ Kantenlänge?
+
+```{math-exercise}
+#| label: k6-quader-vol-5
+_[1000]
+```
+
+::: {.hint}
+Wie viele passen an eine Kante? $1\,\text{dm} = 10\,\text{cm}$.
+:::
+
+::: {.solution}
+$10 \cdot 10 \cdot 10 = 1\,000$.
+:::

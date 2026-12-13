@@ -1,0 +1,95 @@
+---
+title: "Zahlenfolgen fortsetzen"
+description: "Muster in Zahlenfolgen erkennen und mit Termen beschreiben."
+engine: markdown
+---
+
+::: {.merke}
+- Bei einer **Zahlenfolge** steckt hinter den Zahlen eine Regel, z. B. „immer $+3$“ oder „immer $\cdot 2$“.
+- Manche Folgen kann man mit einem **Term** beschreiben: Für die Folge $4, 7, 10, 13, \ldots$ gilt: Die $n$-te Zahl ist $3 \cdot n + 1$.
+- So kann man direkt die 100. Zahl berechnen, ohne alle davor aufzuschreiben.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Setze die Folgen fort: die nächsten beiden Zahlen.
+
+```{math-exercise}
+#| label: k6-folgen-fort-1
+#| field-labels: a1, a2, b1, b2, c1, c2
+a) $5, 9, 13, 17,$ _[21], _[25]
+b) $3, 6, 12, 24,$ _[48], _[96]
+c) $1, 4, 9, 16,$ _[25], _[36]
+```
+
+::: {.hint}
+a) $+4$ b) $\cdot 2$ c) Quadratzahlen.
+:::
+
+::: {.solution}
+a) 21, 25 b) 48, 96 c) 25, 36
+:::
+
+**Aufgabe 2:** Die $n$-te Zahl einer Folge ist $5 \cdot n - 2$. Berechne die 1., die 10. und die 100. Zahl.
+
+```{math-exercise}
+#| label: k6-folgen-fort-2
+#| field-labels: 1., 10., 100.
+1.: _[3]
+10.: _[48]
+100.: _[498]
+```
+
+::: {.hint}
+Setze $n = 1$, $n = 10$, $n = 100$ ein.
+:::
+
+::: {.solution}
+$3$; $48$; $498$.
+:::
+
+**Aufgabe 3:** Gib einen Term für die $n$-te Zahl der Folge $6, 8, 10, 12, \ldots$ an.
+
+```{math-exercise}
+#| label: k6-folgen-fort-3
+#| vars: n
+__[2*n + 4]
+```
+
+::: {.hint}
+Die Folge wächst um 2. Vergleiche mit $2 \cdot n$: $2, 4, 6, \ldots$
+:::
+
+::: {.solution}
+$2 \cdot n + 4$.
+:::
+
+**Aufgabe 4:** Wie viele Punkte hat die 7. Figur, wenn die Figuren aus 1, 3, 6, 10, … Punkten bestehen (Dreieckszahlen)?
+
+```{math-exercise}
+#| label: k6-folgen-fort-4
+_[28]
+```
+
+::: {.hint}
+Es kommen nacheinander 2, 3, 4, … Punkte dazu.
+:::
+
+::: {.solution}
+$10 + 5 + 6 + 7 = 28$.
+:::
+
+**Aufgabe 5:** ⭐ Fibonacci-Folge: $1, 1, 2, 3, 5, 8, \ldots$ Jede Zahl ist die Summe der beiden davor. Wie heißt die 10. Zahl?
+
+```{math-exercise}
+#| label: k6-folgen-fort-5
+_[55]
+```
+
+::: {.hint}
+Weiter: 13, 21, 34, …
+:::
+
+::: {.solution}
+$1, 1, 2, 3, 5, 8, 13, 21, 34, 55$.
+:::

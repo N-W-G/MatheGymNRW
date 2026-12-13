@@ -1,0 +1,113 @@
+---
+title: "Winkel messen und benennen"
+description: "Winkelarten erkennen und Winkel berechnen."
+engine: markdown
+---
+
+::: {.merke}
+| Winkelart | Größe |
+|---|---|
+| spitzer Winkel | zwischen $0°$ und $90°$ |
+| rechter Winkel | genau $90°$ |
+| stumpfer Winkel | zwischen $90°$ und $180°$ |
+| gestreckter Winkel | genau $180°$ |
+| überstumpfer Winkel | zwischen $180°$ und $360°$ |
+| Vollwinkel | genau $360°$ |
+:::
+
+```{=html}
+<svg viewBox="0 0 520 110" width="520" role="img" aria-label="Spitzer, rechter und stumpfer Winkel">
+  <g fill="none" stroke="#3b5bdb" stroke-width="2.5">
+    <path d="M20 90 L140 90 M20 90 L120 30"/><path d="M60 90 A40 40 0 0 0 54 70" stroke="#e8590c"/>
+    <path d="M200 90 L320 90 M200 90 L200 10"/><path d="M220 90 L220 70 L200 70" stroke="#e8590c"/>
+    <path d="M400 90 L500 90 M400 90 L340 30"/><path d="M440 90 A40 40 0 0 0 372 62" stroke="#e8590c"/>
+  </g>
+  <g font-size="13" fill="#2b3648"><text x="40" y="108">spitz (ca. 30°)</text><text x="215" y="108">rechter Winkel</text><text x="390" y="108">stumpf (ca. 135°)</text></g>
+</svg>
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Welche Winkelart? Schreibe *spitz*, *recht*, *stumpf*, *gestreckt* oder *überstumpf*.
+
+```{math-exercise}
+#| label: k6-winkel-art-1
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) $45°$: __[spitz]
+b) $120°$: __[stumpf]
+c) $270°$: __[überstumpf]
+d) $180°$: __[gestreckt]
+```
+
+::: {.hint}
+Vergleiche mit $90°$, $180°$ und $360°$.
+:::
+
+::: {.solution}
+a) spitz b) stumpf c) überstumpf d) gestreckt
+:::
+
+**Aufgabe 2:** Zwei Winkel ergänzen sich zu einem gestreckten Winkel. Einer ist $65°$ groß. Wie groß ist der andere?
+
+```{math-exercise}
+#| label: k6-winkel-art-2
+_[115]°
+```
+
+::: {.hint}
+Gestreckter Winkel: $180°$.
+:::
+
+::: {.solution}
+$180° - 65° = 115°$.
+:::
+
+**Aufgabe 3:** Um wie viel Grad dreht sich der Minutenzeiger einer Uhr in 20 Minuten? Und der Stundenzeiger in 2 Stunden?
+
+```{math-exercise}
+#| label: k6-winkel-art-3
+#| field-labels: Minuten, Stunden
+Minutenzeiger: _[120]°
+Stundenzeiger: _[60]°
+```
+
+::: {.hint}
+Eine volle Umdrehung sind $360°$: der Minutenzeiger in 60 min, der Stundenzeiger in 12 h.
+:::
+
+::: {.solution}
+$360° : 3 = 120°$; $360° : 6 = 60°$.
+:::
+
+**Aufgabe 4:** Wie groß ist der kleinere Winkel zwischen den Zeigern um 3 Uhr und um 4 Uhr?
+
+```{math-exercise}
+#| label: k6-winkel-art-4
+#| field-labels: 3 Uhr, 4 Uhr
+3 Uhr: _[90]°
+4 Uhr: _[120]°
+```
+
+::: {.hint}
+Zwischen zwei Ziffern liegen $360° : 12 = 30°$.
+:::
+
+::: {.solution}
+$3 \cdot 30° = 90°$; $4 \cdot 30° = 120°$.
+:::
+
+**Aufgabe 5:** ⭐ Ein Vollwinkel wird in drei Winkel geteilt: Der zweite ist doppelt so groß wie der erste, der dritte dreimal so groß wie der erste. Wie groß ist der erste?
+
+```{math-exercise}
+#| label: k6-winkel-art-5
+_[60]°
+```
+
+::: {.hint}
+Zusammen sind es 6 „Teile“ des ersten Winkels.
+:::
+
+::: {.solution}
+$360° : 6 = 60°$ (dann $120°$ und $180°$).
+:::

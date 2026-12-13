@@ -1,0 +1,101 @@
+---
+title: "Teiler und Vielfache"
+description: "Teiler und Vielfache einer Zahl finden, Teilermengen und Vielfachenmengen."
+engine: markdown
+---
+
+24 Bonbons sollen gerecht verteilt werden, ohne dass etwas übrig bleibt. Das geht an 1, 2, 3, 4, 6, 8, 12 oder 24 Kinder – das sind die **Teiler** von 24.
+
+::: {.merke}
+- $a$ ist ein **Teiler** von $b$, wenn $b : a$ ohne Rest aufgeht. Man schreibt $a \mid b$ (z. B. $6 \mid 24$).
+- Die **Vielfachen** von $a$ sind $a, 2a, 3a, \ldots$ – z. B. Vielfache von 7: $7, 14, 21, 28, \ldots$
+- Teiler findest du paarweise: $24 = 1 \cdot 24 = 2 \cdot 12 = 3 \cdot 8 = 4 \cdot 6$.
+:::
+
+::: {.beispiel}
+$T_{36} = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$ – neun Teiler, weil $6 \cdot 6 = 36$ ein Paar aus zwei gleichen Zahlen ist.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Wie viele Teiler haben die Zahlen?
+
+```{math-exercise}
+#| label: k6-teiler-tv-1
+#| field-labels: 12, 17, 36
+a) 12: _[6]
+b) 17: _[2]
+c) 36: _[9]
+```
+
+::: {.hint}
+Suche Teilerpaare: $12 = 1 \cdot 12 = 2 \cdot 6 = 3 \cdot 4$.
+:::
+
+::: {.solution}
+a) 1, 2, 3, 4, 6, 12 → 6 b) 1, 17 → 2 c) 9 (siehe Beispiel)
+:::
+
+**Aufgabe 2:** Gib das 5. und das 12. Vielfache von 8 an.
+
+```{math-exercise}
+#| label: k6-teiler-tv-2
+#| field-labels: 5., 12.
+5. Vielfaches: _[40]
+12. Vielfaches: _[96]
+```
+
+::: {.hint}
+Das $n$-te Vielfache von 8 ist $n \cdot 8$.
+:::
+
+::: {.solution}
+$40$ und $96$.
+:::
+
+**Aufgabe 3:** Welches ist der größte Teiler von 60, der kleiner als 60 ist? Und der kleinste Teiler größer als 1?
+
+```{math-exercise}
+#| label: k6-teiler-tv-3
+#| field-labels: größter, kleinster
+größter echter Teiler: _[30]
+kleinster Teiler > 1: _[2]
+```
+
+::: {.hint}
+60 ist gerade.
+:::
+
+::: {.solution}
+$30$ und $2$.
+:::
+
+**Aufgabe 4:** Für ein Klassenfoto sollen 28 Kinder in Reihen mit gleich vielen Kindern stehen, mindestens 2 und höchstens 10 pro Reihe. Wie viele Möglichkeiten gibt es?
+
+```{math-exercise}
+#| label: k6-teiler-tv-4
+Möglichkeiten: _[3]
+```
+
+::: {.hint}
+Welche Teiler von 28 liegen zwischen 2 und 10?
+:::
+
+::: {.solution}
+2, 4 und 7 Kinder pro Reihe: **3** Möglichkeiten.
+:::
+
+**Aufgabe 5:** ⭐ Welche Zahl zwischen 1 und 50 hat die meisten Teiler? Gib die Anzahl der Teiler an. (Tipp: Es gibt mehrere mit derselben Anzahl.)
+
+```{math-exercise}
+#| label: k6-teiler-tv-5
+Anzahl Teiler: _[10]
+```
+
+::: {.hint}
+Probiere 36, 48 und 40.
+:::
+
+::: {.solution}
+48 hat 10 Teiler (1, 2, 3, 4, 6, 8, 12, 16, 24, 48) – genauso viele wie keine andere Zahl bis 50.
+:::

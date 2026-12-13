@@ -1,0 +1,97 @@
+---
+title: "Negative Zahlen und Zahlengerade"
+description: "Negative Zahlen am Thermometer und auf der Zahlengeraden."
+engine: markdown
+---
+
+Im Winter zeigt das Thermometer oft Temperaturen unter null: $-5\,°\text{C}$ heißt „5 Grad unter null“. Zahlen mit einem Minuszeichen davor heißen **negative Zahlen**.
+
+::: {.merke}
+- Die **ganzen Zahlen** sind $\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots$
+- Auf der **Zahlengeraden** liegen negative Zahlen links von 0. Je weiter links, desto kleiner: $-7 < -2$.
+- **Gegenzahlen** liegen gleich weit von 0 entfernt: $5$ und $-5$.
+- Der **Betrag** ist der Abstand zur 0: $|-5| = 5$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Welche Zahl ist größer? Gib sie ein.
+
+```{math-exercise}
+#| label: k6-ganz-neg-1
+#| field-labels: a, b, c
+a) $-3$ oder $-8$: _[-3]
+b) $-1$ oder $0$: _[0]
+c) $-12$ oder $4$: _[4]
+```
+
+::: {.hint}
+Auf der Zahlengeraden: Weiter rechts ist größer.
+:::
+
+::: {.solution}
+a) $-3$ b) $0$ c) $4$
+:::
+
+**Aufgabe 2:** Am Morgen sind es $-4\,°\text{C}$, mittags $7\,°\text{C}$. Um wie viel Grad ist es wärmer geworden?
+
+```{math-exercise}
+#| label: k6-ganz-neg-2
+_[11] Grad
+```
+
+::: {.hint}
+Von $-4$ bis $0$ sind es 4 Grad, dann noch bis 7.
+:::
+
+::: {.solution}
+$4 + 7 = 11$ Grad.
+:::
+
+**Aufgabe 3:** Welche Zahl liegt genau in der Mitte zwischen $-6$ und $10$?
+
+```{math-exercise}
+#| label: k6-ganz-neg-3
+_[2]
+```
+
+::: {.hint}
+Der Abstand ist 16, die Hälfte ist 8.
+:::
+
+::: {.solution}
+$-6 + 8 = 2$.
+:::
+
+**Aufgabe 4:** Gib den Betrag an.
+
+```{math-exercise}
+#| label: k6-ganz-neg-4
+#| field-labels: a, b, c
+a) $|-9| =$ _[9]
+b) $|15| =$ _[15]
+c) $|0| =$ _[0]
+```
+
+::: {.hint}
+Der Betrag ist immer der Abstand zur 0 – nie negativ.
+:::
+
+::: {.solution}
+a) 9 b) 15 c) 0
+:::
+
+**Aufgabe 5:** ⭐ Ein Taucher ist bei $-18\,\text{m}$. Er taucht $7\,\text{m}$ auf, dann $12\,\text{m}$ ab. Wo ist er jetzt?
+
+```{math-exercise}
+#| label: k6-ganz-neg-5
+_[-23] m
+```
+
+::: {.hint}
+Auftauchen: nach oben (+), abtauchen: nach unten (−).
+:::
+
+::: {.solution}
+$-18 + 7 - 12 = -23\,\text{m}$.
+:::

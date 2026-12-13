@@ -145,17 +145,50 @@ website:
       collapse-level: 1
       contents:
         - klasse-6/index.qmd
-        - klasse-6/00-grundlagen/index.qmd
-        - klasse-6/01-teiler/index.qmd
-        - klasse-6/02-ganze-zahlen/index.qmd
-        - klasse-6/03-quader/index.qmd
-        - klasse-6/04-bruchdarstellungen/index.qmd
-        - klasse-6/05-addieren/index.qmd
-        - klasse-6/06-winkel-symmetrie/index.qmd
-        - klasse-6/07-multiplizieren/index.qmd
-        - klasse-6/08-daten/index.qmd
-        - klasse-6/09-zahlenfolgen/index.qmd
-        - klasse-6/10-abbildungen/index.qmd
+        - section: "Grundlagen"
+          href: klasse-6/00-grundlagen/index.qmd
+          contents:
+            - klasse-6/00-grundlagen/01-zahlen-rechengesetze.qmd
+        - section: "1 · Teiler und Primzahlen"
+          href: klasse-6/01-teiler/index.qmd
+          contents:
+            - klasse-6/01-teiler/01-teiler-vielfache.qmd
+        - section: "2 · Ganze Zahlen"
+          href: klasse-6/02-ganze-zahlen/index.qmd
+          contents:
+            - klasse-6/02-ganze-zahlen/01-negative-zahlen.qmd
+        - section: "3 · Quader und Würfel"
+          href: klasse-6/03-quader/index.qmd
+          contents:
+            - klasse-6/03-quader/01-volumeneinheiten.qmd
+        - section: "4 · Brüche, Dezimalzahlen, Prozente"
+          href: klasse-6/04-bruchdarstellungen/index.qmd
+          contents:
+            - klasse-6/04-bruchdarstellungen/01-kuerzen-erweitern.qmd
+        - section: "5 · Brüche und Dezimalzahlen addieren und subtrahieren"
+          href: klasse-6/05-addieren/index.qmd
+          contents:
+            - klasse-6/05-addieren/01-gleichnamig.qmd
+        - section: "6 · Winkel und Symmetrie"
+          href: klasse-6/06-winkel-symmetrie/index.qmd
+          contents:
+            - klasse-6/06-winkel-symmetrie/01-winkel.qmd
+        - section: "7 · Brüche und Dezimalzahlen multiplizieren und dividieren"
+          href: klasse-6/07-multiplizieren/index.qmd
+          contents:
+            - klasse-6/07-multiplizieren/01-bruch-mal-zahl.qmd
+        - section: "8 · Daten auswerten"
+          href: klasse-6/08-daten/index.qmd
+          contents:
+            - klasse-6/08-daten/01-relative-haeufigkeit.qmd
+        - section: "9 · Muster und Zahlenfolgen"
+          href: klasse-6/09-zahlenfolgen/index.qmd
+          contents:
+            - klasse-6/09-zahlenfolgen/01-folgen.qmd
+        - section: "10 · Abbildungen"
+          href: klasse-6/10-abbildungen/index.qmd
+          contents:
+            - klasse-6/10-abbildungen/01-verschieben-spiegeln.qmd
     - id: klasse-7
       title: "Klasse 7"
       style: docked

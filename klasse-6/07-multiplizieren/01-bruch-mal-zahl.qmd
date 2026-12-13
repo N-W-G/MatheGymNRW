@@ -1,0 +1,97 @@
+---
+title: "Brüche multiplizieren"
+description: "Bruch mal Zahl und Bruch mal Bruch."
+engine: markdown
+---
+
+::: {.merke}
+- **Bruch mal natürliche Zahl**: Zähler mal Zahl, Nenner bleibt: $\frac{2}{7} \cdot 3 = \frac{6}{7}$.
+- **Bruch mal Bruch**: Zähler mal Zähler, Nenner mal Nenner: $\frac{2}{3} \cdot \frac{4}{5} = \frac{8}{15}$.
+- Vor dem Ausrechnen **kürzen** spart Arbeit: $\frac{3}{4} \cdot \frac{8}{9} = \frac{3 \cdot 8}{4 \cdot 9}$ – kürze 3 gegen 9 und 8 gegen 4: $= \frac{1 \cdot 2}{1 \cdot 3} = \frac{2}{3}$.
+- „$\frac{2}{3}$ **von** …“ heißt „$\frac{2}{3}$ **mal** …“.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne.
+
+```{math-exercise}
+#| label: k6-mult-bruch-1
+#| mode: exact
+#| field-labels: a, b
+a) $\frac{3}{10} \cdot 3 =$ _[9/10]
+b) $\frac{5}{12} \cdot 4 =$ _[5/3]
+```
+
+::: {.hint}
+b) Ergebnis kürzen: $\frac{20}{12}$.
+:::
+
+::: {.solution}
+a) $\frac{9}{10}$ b) $\frac{20}{12} = \frac53$
+:::
+
+**Aufgabe 2:** Berechne und kürze.
+
+```{math-exercise}
+#| label: k6-mult-bruch-2
+#| mode: exact
+#| field-labels: a, b
+a) $\frac{2}{3} \cdot \frac{3}{4} =$ _[1/2]
+b) $\frac{5}{6} \cdot \frac{9}{10} =$ _[3/4]
+```
+
+::: {.hint}
+Vorher kürzen: a) 3 gegen 3, 2 gegen 4.
+:::
+
+::: {.solution}
+a) $\frac{6}{12} = \frac12$ b) $\frac{45}{60} = \frac34$
+:::
+
+**Aufgabe 3:** Wie viel ist $\frac{3}{4}$ von $\frac{2}{5}$ kg?
+
+```{math-exercise}
+#| label: k6-mult-bruch-3
+#| mode: exact
+_[3/10] kg
+```
+
+::: {.hint}
+$\frac34 \cdot \frac25$.
+:::
+
+::: {.solution}
+$\frac{6}{20} = \frac{3}{10}$ kg.
+:::
+
+**Aufgabe 4:** Ein Beet ist $\frac{3}{4}\,\text{m}$ lang und $\frac{2}{3}\,\text{m}$ breit. Wie groß ist der Flächeninhalt?
+
+```{math-exercise}
+#| label: k6-mult-bruch-4
+#| mode: exact
+_[1/2] m²
+```
+
+::: {.hint}
+Länge mal Breite.
+:::
+
+::: {.solution}
+$\frac34 \cdot \frac23 = \frac12\,\text{m}^2$.
+:::
+
+**Aufgabe 5:** ⭐ Wird das Ergebnis größer oder kleiner als 12, wenn man 12 mit $\frac{5}{6}$ multipliziert? Berechne.
+
+```{math-exercise}
+#| label: k6-mult-bruch-5
+_[10]
+```
+
+::: {.hint}
+Mal einem Bruch kleiner als 1 macht kleiner!
+:::
+
+::: {.solution}
+$12 \cdot \frac56 = 10$ – kleiner als 12.
+:::
