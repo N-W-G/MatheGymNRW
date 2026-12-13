@@ -44,3 +44,23 @@ Aufgabenstellung enthalten (Kontext, alle Angaben, Frage), danach optional ein S
 - `#| thema: <klasse/modul>` oder `<klasse/modul/lektion>` je Aufgabe – im Eingangstest Pflicht
   (daraus entstehen die Wiederholungs-Tipps; Themen unter 75 % werden empfohlen).
 - Noten nach Prozent: 1 ≥ 87, 2 ≥ 73, 3 ≥ 59, 4 ≥ 45, 5 ≥ 18, sonst 6 (änderbar über `lernpfad: grades:`).
+
+## Funktionsplotter (`_extensions/funktionsplotter`)
+
+Eigener Baustein (JSXGraph 1.14.2 liegt in `lib/`). Seite braucht `engine: markdown`.
+
+````
+```{plotter}
+#| bereich: -5, 5, -3, 7      # xmin, xmax, ymin, ymax
+#| hoehe: 420
+#| parameter: f               # Parameter-Bereich von f gleich offen
+#| werte: f                   # „Werte durchgehen“ von f gleich offen
+#| skizze: an                 # an = startet im Skizzen-Modus; false = kein Skizzen-Knopf
+#| bearbeiten: false          # Funktionen nicht änderbar (nur Regler/Werte)
+f(x) = 2x + 1
+g(x) = 0,5(x - 2)^2 - 3       # Scheitelpunktform bleibt erhalten
+h(x) = m*x + b | m = 0.5, b = -1
+```
+````
+
+JSXGraph überall nutzen, wo es verdeutlicht (Funktionen, Geometrie, Zahlenstrahl …).

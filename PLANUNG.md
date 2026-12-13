@@ -325,6 +325,10 @@ Grundlage bleiben KLP, QUA-LiS, KMK-Bildungsstandards + Noahs eigene Einschätzu
 - [ ] Klasse 12/13 GK + LK (bisher nur `klasse-12/01-optimierung`)
 - [x] Feedback-Runde 1, Punkte 1–8: Startseite, ☰-Menü, Tastatur, ein Zahnrad, LK-Pop-up vollständig,
       Erfolge je Themenfeld/Inhaltsfeld/Note, Tests mit Note + Eingangstest mit Tipps (Beispiele in Klasse 5)
-- [ ] Feedback-Runde 1, Rest: 10 Funktionsplotter · 9 Avatar · 11 mehr Aufgaben je Lektion
+- [x] Funktionsplotter (§6a/10): Seitenleiste, Gleichung antippen, Parameter-Regler (Normal-/Scheitelpunktform),
+      Werte durchgehen + Wertetabelle, Skizzieren mit Erkennung (linear/quadratisch/exponentiell), Vollbild,
+      Handy-Layout; frei nutzbar unter ☰ → Funktionsplotter
+- [ ] Plotter als Aufgabentyp („Zeichne …“ automatisch geprüft)
+- [ ] Feedback-Runde 1, Rest: 9 Avatar · 11 mehr Aufgaben je Lektion
 - [ ] Tests für alle Themenfelder von Klasse 5 (bisher: 04-rechnen) und Eingangstests für Klasse 6–13
 - [ ] Ähnliche Aufgaben (`ai-feedback: similar`)

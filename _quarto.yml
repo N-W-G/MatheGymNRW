@@ -46,6 +46,9 @@ website:
           - text: "Testergebnisse"
             icon: clipboard-check
             href: tests.qmd
+          - text: "Funktionsplotter"
+            icon: graph-up
+            href: plotter.qmd
           - text: "So funktioniert's"
             icon: info-circle
             href: info.qmd
@@ -264,6 +267,7 @@ format:
 
 filters:
   - lernpfad        # zuerst (siehe _extensions/lernpfad/_extension.yml)
+  - funktionsplotter
   - ctm-assessment
 
 lernpfad:

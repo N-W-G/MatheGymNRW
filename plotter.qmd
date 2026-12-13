@@ -1,0 +1,24 @@
+---
+title: "Funktionsplotter"
+subtitle: "Funktionen zeichnen, Parameter verschieben, Werte ablesen – oder einfach einen Graphen skizzieren."
+toc: false
+page-layout: full
+engine: markdown
+---
+
+```{plotter}
+#| bereich: -6, 6, -4, 8
+#| hoehe: 520
+f(x) = 2x + 1
+g(x) = 0,5(x - 2)^2 - 3
+```
+
+::: {.callout-tip appearance="simple" collapse="true"}
+## So geht's
+
+- **Gleichung antippen** und ändern, z. B. `3x - 2`, `x^2 + 1`, `-0,5(x+1)^2 + 4`, `2^x`, `sin(x)`.
+- **Parameter**: Mit den Reglern veränderst du *m* und *b* (lineare Funktion) oder *a*, *b*, *c* bzw. *a*, *d*, *e* (quadratische Funktion). Bei quadratischen Funktionen kannst du zwischen Normalform und Scheitelpunktform umschalten.
+- **Werte durchgehen**: Zieh den Punkt auf dem Graphen oder den *x*-Regler. Die Hilfslinien zeigen dir *x* und *f(x)* auf den Achsen. Darunter findest du eine Wertetabelle.
+- **✏️ Skizzieren**: Zeichne einen Graphen mit Maus oder Finger. Der Plotter erkennt, ob er linear, quadratisch oder exponentiell ist, und macht daraus eine passende Funktion.
+- **⛶** vergrößert den Plotter, **⌂** stellt die Ansicht zurück, **☰** blendet die Seitenleiste aus. Verschieben mit der Maus, zoomen mit dem Mausrad oder zwei Fingern.
+:::
