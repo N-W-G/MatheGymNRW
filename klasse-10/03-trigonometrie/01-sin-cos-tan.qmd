@@ -1,0 +1,111 @@
+---
+title: "Sinus, Kosinus und Tangens"
+description: "Im rechtwinkligen Dreieck Seiten und Winkel berechnen."
+engine: markdown
+---
+
+```{=html}
+<svg viewBox="0 0 320 190" width="320" role="img" aria-label="Rechtwinkliges Dreieck mit Winkel alpha, Gegenkathete, Ankathete und Hypotenuse">
+  <path d="M30 160 L270 160 L270 40 Z" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/>
+  <path d="M250 160 L250 140 L270 140" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <path d="M75 160 A45 45 0 0 0 70 140" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <g font-size="14" fill="#2b3648"><text x="82" y="152" font-style="italic">α</text><text x="110" y="182">Ankathete</text><text x="276" y="105">Gegen-</text><text x="276" y="121">kathete</text><text x="95" y="88">Hypotenuse</text></g>
+</svg>
+```
+
+::: {.merke}
+$$\sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} \qquad \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} \qquad \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}}$$
+
+Winkel aus einem Seitenverhältnis: mit $\sin^{-1}$, $\cos^{-1}$, $\tan^{-1}$ (Taschenrechner im Gradmodus!).
+:::
+
+Ergebnisse auf eine Nachkommastelle; kleine Abweichungen werden toleriert.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Hypotenuse $10\,\text{cm}$, $\alpha = 30°$. Berechne Gegen- und Ankathete.
+
+```{math-exercise}
+#| label: k10-trig-1
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: GK, AK
+Gegenkathete: _[5] cm
+Ankathete: _[8.7] cm
+```
+
+::: {.hint}
+$10 \cdot \sin 30°$, $10 \cdot \cos 30°$.
+:::
+
+::: {.solution}
+$5\,\text{cm}$; $\approx 8{,}7\,\text{cm}$.
+:::
+
+**Aufgabe 2:** Gegenkathete $7$, Ankathete $7$. Wie groß ist $\alpha$?
+
+```{math-exercise}
+#| label: k10-trig-2
+#| mode: numeric
+#| tolerance: 0.1
+$\alpha =$ _[45]°
+```
+
+::: {.hint}
+$\tan\alpha = 1$.
+:::
+
+::: {.solution}
+$45°$.
+:::
+
+**Aufgabe 3:** Eine Rampe steigt auf $4\,\text{m}$ Länge (waagerecht) um $0{,}5\,\text{m}$ an. Steigungswinkel?
+
+```{math-exercise}
+#| label: k10-trig-3
+#| mode: numeric
+#| tolerance: 0.1
+_[7.1]°
+```
+
+::: {.hint}
+$\tan\alpha = \frac{0{,}5}{4}$.
+:::
+
+::: {.solution}
+$\alpha \approx 7{,}1°$.
+:::
+
+**Aufgabe 4:** Ein Drachen hängt an einer $50\,\text{m}$ langen Schnur, die mit dem Boden $40°$ bildet. Wie hoch ist er (Hand auf $1\,\text{m}$ Höhe)?
+
+```{math-exercise}
+#| label: k10-trig-4
+#| mode: numeric
+#| tolerance: 0.2
+_[33.1] m
+```
+
+::: {.hint}
+$50 \cdot \sin 40° + 1$.
+:::
+
+::: {.solution}
+$\approx 32{,}1 + 1 = 33{,}1\,\text{m}$.
+:::
+
+**Aufgabe 5:** ⭐ Ein Turm wirft einen $30\,\text{m}$ langen Schatten, die Sonne steht $55°$ hoch. Wie hoch ist der Turm?
+
+```{math-exercise}
+#| label: k10-trig-5
+#| mode: numeric
+#| tolerance: 0.2
+_[42.8] m
+```
+
+::: {.hint}
+$\tan 55° = \frac{h}{30}$.
+:::
+
+::: {.solution}
+$h = 30 \cdot \tan 55° \approx 42{,}8\,\text{m}$.
+:::

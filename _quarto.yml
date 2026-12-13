@@ -313,14 +313,38 @@ website:
       collapse-level: 1
       contents:
         - klasse-10/index.qmd
-        - klasse-10/00-grundlagen/index.qmd
-        - klasse-10/01-kegel-kugel/index.qmd
-        - klasse-10/02-exponentialfunktionen/index.qmd
-        - klasse-10/03-trigonometrie/index.qmd
-        - klasse-10/04-kosinussatz/index.qmd
-        - klasse-10/05-bedingte-wahrscheinlichkeit/index.qmd
-        - klasse-10/06-sinusfunktionen/index.qmd
-        - klasse-10/07-modellieren/index.qmd
+        - section: "Grundlagen"
+          href: klasse-10/00-grundlagen/index.qmd
+          contents:
+            - klasse-10/00-grundlagen/01-quadratisch-pythagoras.qmd
+        - section: "1 · Kegel und Kugel"
+          href: klasse-10/01-kegel-kugel/index.qmd
+          contents:
+            - klasse-10/01-kegel-kugel/01-volumen.qmd
+        - section: "2 · Exponentialfunktionen"
+          href: klasse-10/02-exponentialfunktionen/index.qmd
+          contents:
+            - klasse-10/02-exponentialfunktionen/01-wachstum.qmd
+        - section: "3 · Trigonometrie"
+          href: klasse-10/03-trigonometrie/index.qmd
+          contents:
+            - klasse-10/03-trigonometrie/01-sin-cos-tan.qmd
+        - section: "4 · Kosinussatz"
+          href: klasse-10/04-kosinussatz/index.qmd
+          contents:
+            - klasse-10/04-kosinussatz/01-sinus-kosinussatz.qmd
+        - section: "5 · Bedingte Wahrscheinlichkeit"
+          href: klasse-10/05-bedingte-wahrscheinlichkeit/index.qmd
+          contents:
+            - klasse-10/05-bedingte-wahrscheinlichkeit/01-vierfeldertafel.qmd
+        - section: "6 · Sinusfunktionen"
+          href: klasse-10/06-sinusfunktionen/index.qmd
+          contents:
+            - klasse-10/06-sinusfunktionen/01-sinuskurve.qmd
+        - section: "7 · Modellieren mit Funktionen"
+          href: klasse-10/07-modellieren/index.qmd
+          contents:
+            - klasse-10/07-modellieren/01-funktionen-vergleichen.qmd
     - id: klasse-11
       title: "Klasse 11"
       style: docked

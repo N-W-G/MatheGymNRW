@@ -1,0 +1,107 @@
+---
+title: "Vierfeldertafel und bedingte Wahrscheinlichkeit"
+description: "Daten in Vierfeldertafeln ordnen und bedingte Wahrscheinlichkeiten berechnen."
+engine: markdown
+---
+
+::: {.merke}
+In einer **Vierfeldertafel** stehen die Anzahlen (oder Wahrscheinlichkeiten) für zwei Merkmale:
+
+|  | $B$ | $\overline{B}$ | Summe |
+|---|---|---|---|
+| $A$ | $A \cap B$ | $A \cap \overline{B}$ | $A$ |
+| $\overline{A}$ | $\overline{A} \cap B$ | $\overline{A} \cap \overline{B}$ | $\overline{A}$ |
+| Summe | $B$ | $\overline{B}$ | gesamt |
+
+**Bedingte Wahrscheinlichkeit**: $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$ – „Wahrscheinlichkeit für $B$, **wenn** man schon weiß, dass $A$ eingetreten ist“.
+:::
+
+::: {.beispiel}
+200 Schüler: 120 fahren Rad ($R$), davon tragen 90 einen Helm ($H$). Dann ist $P_R(H) = \frac{90}{120} = 0{,}75$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ergänze die Vierfeldertafel: 200 Schüler, 120 Radfahrer, 90 davon mit Helm, insgesamt tragen 100 Schüler (z. B. beim Skaten) Helm.
+
+```{math-exercise}
+#| label: k10-vft-1
+#| field-labels: R ohne H, nicht R mit H, nicht R ohne H
+Radfahrer ohne Helm: _[30]
+Nicht-Radfahrer mit Helm: _[10]
+Nicht-Radfahrer ohne Helm: _[70]
+```
+
+::: {.hint}
+Zeilen- und Spaltensummen müssen passen.
+:::
+
+::: {.solution}
+$120 - 90 = 30$; $100 - 90 = 10$; $80 - 10 = 70$.
+:::
+
+**Aufgabe 2:** Wie groß ist (aus Aufgabe 1) die Wahrscheinlichkeit, dass ein zufällig gewählter Helmträger Radfahrer ist?
+
+```{math-exercise}
+#| label: k10-vft-2
+#| mode: numeric
+_[0.9]
+```
+
+::: {.hint}
+$P_H(R) = \frac{90}{100}$.
+:::
+
+::: {.solution}
+$0{,}9$.
+:::
+
+**Aufgabe 3:** Und dass ein Nicht-Radfahrer einen Helm trägt?
+
+```{math-exercise}
+#| label: k10-vft-3
+#| mode: numeric
+_[0.125]
+```
+
+::: {.hint}
+$\frac{10}{80}$.
+:::
+
+::: {.solution}
+$0{,}125$.
+:::
+
+**Aufgabe 4:** Bei einem Test: 1 % der Menschen haben eine Krankheit. Der Test erkennt 99 % der Kranken, schlägt aber auch bei 2 % der Gesunden an. Von 10 000 Getesteten: Wie viele sind krank und positiv, wie viele gesund und positiv?
+
+```{math-exercise}
+#| label: k10-vft-4
+#| field-labels: krank+, gesund+
+krank & positiv: _[99]
+gesund & positiv: _[198]
+```
+
+::: {.hint}
+100 Kranke, 9 900 Gesunde.
+:::
+
+::: {.solution}
+$99$ und $0{,}02 \cdot 9\,900 = 198$.
+:::
+
+**Aufgabe 5:** ⭐ Wie wahrscheinlich ist man (aus Aufgabe 4) bei positivem Test wirklich krank? (2 Nachkommastellen)
+
+```{math-exercise}
+#| label: k10-vft-5
+#| mode: numeric
+#| tolerance: 0.01
+_[0.33]
+```
+
+::: {.hint}
+$\frac{99}{99 + 198}$.
+:::
+
+::: {.solution}
+$\approx 0{,}33$ – nur jeder Dritte! Das überrascht die meisten.
+:::

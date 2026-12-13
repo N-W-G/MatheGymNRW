@@ -1,0 +1,98 @@
+---
+title: "Pyramide, Kegel und Kugel"
+description: "Volumen von Spitzkörpern und Kugeln berechnen."
+engine: markdown
+---
+
+::: {.merke}
+- **Pyramide** und **Kegel**: $V = \frac13 \cdot G \cdot h$ – genau ein Drittel des passenden Prismas bzw. Zylinders.
+  Kegel: $V = \frac13 \pi r^2 h$.
+- **Kugel**: $V = \frac43 \pi r^3$, $\;O = 4\pi r^2$.
+:::
+
+Ergebnisse runden; kleine Rundungsabweichungen werden toleriert.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Eine quadratische Pyramide hat die Grundkante $6\,\text{cm}$ und die Höhe $10\,\text{cm}$. Volumen?
+
+```{math-exercise}
+#| label: k10-kk-vol-1
+_[120] cm³
+```
+
+::: {.hint}
+$G = 36$.
+:::
+
+::: {.solution}
+$\frac13 \cdot 36 \cdot 10 = 120\,\text{cm}^3$.
+:::
+
+**Aufgabe 2:** Eine Eistüte (Kegel) hat $3\,\text{cm}$ Radius und ist $12\,\text{cm}$ hoch. Wie viel passt hinein? (ganze cm³)
+
+```{math-exercise}
+#| label: k10-kk-vol-2
+#| mode: numeric
+#| tolerance: 1%
+_[113] cm³
+```
+
+::: {.hint}
+$\frac13 \pi \cdot 9 \cdot 12$.
+:::
+
+::: {.solution}
+$36\pi \approx 113\,\text{cm}^3$.
+:::
+
+**Aufgabe 3:** Ein Fußball hat $11\,\text{cm}$ Radius. Volumen in Litern (1 Nachkommastelle) und Oberfläche in cm² (ganze Zahl)?
+
+```{math-exercise}
+#| label: k10-kk-vol-3
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: V, O
+Volumen: _[5.6] Liter
+Oberfläche: _[1521] cm²
+```
+
+::: {.hint}
+$\frac43 \pi \cdot 1331$; $4\pi \cdot 121$.
+:::
+
+::: {.solution}
+$V \approx 5\,575\,\text{cm}^3 \approx 5{,}6\,\text{l}$; $O \approx 1\,521\,\text{cm}^2$.
+:::
+
+**Aufgabe 4:** Ein Zylinder und ein Kegel haben dieselbe Grundfläche und Höhe. Der Zylinder fasst $3$ Liter. Wie viel fasst der Kegel?
+
+```{math-exercise}
+#| label: k10-kk-vol-4
+_[1] Liter
+```
+
+::: {.hint}
+Faktor $\frac13$.
+:::
+
+::: {.solution}
+$1$ Liter.
+:::
+
+**Aufgabe 5:** ⭐ Die Erde hat etwa den Radius $6\,400\,\text{km}$, der Mond $1\,700\,\text{km}$. Wie viele Monde würden ungefähr in die Erde passen (ganze Zahl)?
+
+```{math-exercise}
+#| label: k10-kk-vol-5
+#| mode: numeric
+#| tolerance: 2
+_[53]
+```
+
+::: {.hint}
+Das Verhältnis der Volumen ist $\left(\frac{6400}{1700}\right)^3$ – $\frac43\pi$ kürzt sich weg.
+:::
+
+::: {.solution}
+$3{,}765^3 \approx 53$.
+:::

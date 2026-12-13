@@ -1,0 +1,76 @@
+---
+title: "Quadratisches und Pythagoras auffrischen"
+description: "Wiederholung aus Klasse 9: Parabeln, pq-Formel, Pythagoras, Potenzen."
+engine: markdown
+---
+
+::: {.merke}
+- Scheitelpunktform $f(x) = a(x - d)^2 + e$, Scheitel $S(d \mid e)$.
+- pq-Formel: $x_{1,2} = -\frac p2 \pm \sqrt{\left(\frac p2\right)^2 - q}$.
+- Pythagoras: $a^2 + b^2 = c^2$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Löse: $x^2 - 2x - 8 = 0$ (kleinere Lösung zuerst).
+
+```{math-exercise}
+#| label: k10-grund-q-1
+#| field-labels: x1, x2
+$x_1 =$ _[-2]
+$x_2 =$ _[4]
+```
+
+::: {.hint}
+$1 \pm \sqrt{1 + 8}$.
+:::
+
+::: {.solution}
+$1 \pm 3$.
+:::
+
+**Aufgabe 2:** Scheitelpunkt von $f(x) = 2(x + 1)^2 - 3$?
+
+```{math-exercise}
+#| label: k10-grund-q-2
+#| field-labels: x, y
+$S($_[-1]$\mid$_[-3]$)$
+```
+
+::: {.hint}
+$S(d \mid e)$.
+:::
+
+::: {.solution}
+$S(-1 \mid -3)$.
+:::
+
+**Aufgabe 3:** Katheten $9$ und $12$. Hypotenuse?
+
+```{math-exercise}
+#| label: k10-grund-q-3
+_[15]
+```
+
+::: {.hint}
+$\sqrt{81 + 144}$.
+:::
+
+::: {.solution}
+$15$.
+:::
+
+**Aufgabe 4:** Schreibe $0{,}00042$ als $4{,}2 \cdot 10^n$. $n =$ ?
+
+```{math-exercise}
+#| label: k10-grund-q-4
+_[-4]
+```
+
+::: {.hint}
+Komma 4 Stellen nach rechts.
+:::
+
+::: {.solution}
+$4{,}2 \cdot 10^{-4}$.
+:::

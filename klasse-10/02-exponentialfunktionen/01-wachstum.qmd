@@ -1,0 +1,109 @@
+---
+title: "Exponentielles Wachstum"
+description: "Wachstum mit festem Faktor: f(x) = a · bˣ."
+engine: markdown
+---
+
+::: {.merke}
+- **Lineares Wachstum**: pro Schritt kommt **derselbe Betrag** dazu ($+3, +3, \ldots$).
+- **Exponentielles Wachstum**: pro Schritt wird mit **demselben Faktor** multipliziert ($\cdot 2, \cdot 2, \ldots$).
+- $f(x) = a \cdot b^x$: Anfangswert $a$, Wachstumsfaktor $b$. Bei $p\,\%$ Zunahme ist $b = 1 + \frac{p}{100}$, bei Abnahme $b = 1 - \frac{p}{100}$.
+:::
+
+Vergleiche: $g$ wächst linear, $f$ exponentiell. Wer gewinnt auf lange Sicht? Verändere unter **Parameter** den Wachstumsfaktor.
+
+```{plotter}
+#| bereich: -1, 8, -2, 40
+#| hoehe: 360
+f(x) = 2*1,5^x
+g(x) = 3x + 2
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Eine Bakterienkultur hat 500 Bakterien und verdoppelt sich jede Stunde. Wie viele sind es nach 4 Stunden?
+
+```{math-exercise}
+#| label: k10-exp-w-1
+_[8000]
+```
+
+::: {.hint}
+$500 \cdot 2^4$.
+:::
+
+::: {.solution}
+$500 \cdot 16 = 8\,000$.
+:::
+
+**Aufgabe 2:** Ein Kapital von $1\,000\,€$ wächst jährlich um 3 %. Gib den Wachstumsfaktor und das Kapital nach 10 Jahren an (auf Cent).
+
+```{math-exercise}
+#| label: k10-exp-w-2
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: b, Kapital
+$b =$ _[1.03]
+nach 10 Jahren: _[1343.92] €
+```
+
+::: {.hint}
+$1\,000 \cdot 1{,}03^{10}$.
+:::
+
+::: {.solution}
+$b = 1{,}03$; $\approx 1\,343{,}92\,€$.
+:::
+
+**Aufgabe 3:** Ein Auto verliert jährlich 15 % an Wert. Neupreis $30\,000\,€$. Wert nach 3 Jahren? (ganze Euro)
+
+```{math-exercise}
+#| label: k10-exp-w-3
+#| mode: numeric
+#| tolerance: 2
+_[18424] €
+```
+
+::: {.hint}
+$b = 0{,}85$.
+:::
+
+::: {.solution}
+$30\,000 \cdot 0{,}85^3 \approx 18\,424\,€$.
+:::
+
+**Aufgabe 4:** Linear oder exponentiell? Schreibe *linear* oder *exponentiell*.
+
+```{math-exercise}
+#| label: k10-exp-w-4
+#| mode: string_ci
+#| field-labels: a, b, c
+a) 2, 6, 18, 54: __[exponentiell]
+b) 2, 6, 10, 14: __[linear]
+c) 100, 50, 25, 12,5: __[exponentiell]
+```
+
+::: {.hint}
+Prüfe Differenzen und Quotienten.
+:::
+
+::: {.solution}
+a) $\cdot 3$ b) $+4$ c) $\cdot 0{,}5$
+:::
+
+**Aufgabe 5:** ⭐ Ein Blatt Papier ist $0{,}1\,\text{mm}$ dick. Wie dick wäre es nach 20-maligem Falten (jedes Mal Verdopplung)? In Metern, auf ganze Meter.
+
+```{math-exercise}
+#| label: k10-exp-w-5
+#| mode: numeric
+#| tolerance: 1
+_[105] m
+```
+
+::: {.hint}
+$0{,}1 \cdot 2^{20}\,\text{mm}$.
+:::
+
+::: {.solution}
+$2^{20} = 1\,048\,576$; $\approx 104\,858\,\text{mm} \approx 105\,\text{m}$!
+:::

@@ -143,7 +143,8 @@
       case 'bin': {
         if (node.op === '*') {
           const dot = node.a.k === 'num' && (node.b.k === 'num' || node.b.k === 'neg') || node.b.k === 'num';
-          return `${wrap(node.a, 2)}${dot ? ' · ' : ''}${wrap(node.b, 2.5)}`;
+          const gap = dot ? ' · ' : node.b.k === 'call' && node.b.f !== 'abs' ? '\u2009' : '';   // a sin(x), nicht „asin(x)“
+          return `${wrap(node.a, 2)}${gap}${wrap(node.b, 2.5)}`;
         }
         if (node.op === '/') return `${wrap(node.a, 2)} : ${wrap(node.b, 2.5)}`;
         const right = show(node.b, P);
@@ -645,7 +646,8 @@
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(boardEl.parentElement);
 
     // ---------- Start
-    for (const line of conf.functions || []) {
+    // Lua schreibt eine leere Liste als {} – dann einfach ohne Funktionen starten
+    for (const line of Array.isArray(conf.functions) ? conf.functions : []) {
       const r = addFunc(line);
       if (r instanceof Error) console.warn('[funktionsplotter]', line, r.message);
     }

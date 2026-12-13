@@ -1,0 +1,107 @@
+---
+title: "Mit Funktionen modellieren"
+description: "Den passenden Funktionstyp für eine Situation wählen."
+engine: markdown
+---
+
+::: {.merke}
+| Situation | Funktionstyp |
+|---|---|
+| gleicher Zuwachs pro Schritt | linear $f(x) = mx + b$ |
+| Wurfbahn, Fläche hängt von Länge ab | quadratisch $f(x) = ax^2 + bx + c$ |
+| gleicher Faktor pro Schritt (Prozent) | exponentiell $f(x) = a \cdot b^x$ |
+| wiederkehrend (Tag/Nacht, Gezeiten) | periodisch $f(x) = a\sin(bx) + d$ |
+:::
+
+Tippe auf **Skizzieren** und zeichne einen Verlauf, den du dir vorstellst – der Plotter schlägt dir eine passende Funktion vor.
+
+```{plotter}
+#| bereich: -1, 10, -1, 10
+#| hoehe: 340
+#| skizze: true
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Welcher Typ passt? Schreibe *linear*, *quadratisch*, *exponentiell* oder *periodisch*.
+
+```{math-exercise}
+#| label: k10-mod-1
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) Ein Guthaben wächst jährlich um 2 %: __[exponentiell]
+b) Ein Taxi: Grundpreis + Preis pro km: __[linear]
+c) Wasserstand bei Ebbe und Flut: __[periodisch]
+d) Bremsweg in Abhängigkeit von der Geschwindigkeit: __[quadratisch]
+```
+
+::: {.hint}
+Gleicher Betrag, gleicher Faktor, Wiederholung oder Quadrat?
+:::
+
+::: {.solution}
+a) exponentiell b) linear c) periodisch d) quadratisch
+:::
+
+**Aufgabe 2:** Ein Handytarif A: $5\,€ + 0{,}09\,€$ pro Minute. Tarif B: $15\,€$ Flatrate. Ab wie vielen Minuten ist B günstiger (ganze Minuten)?
+
+```{math-exercise}
+#| label: k10-mod-2
+ab _[112] Minuten
+```
+
+::: {.hint}
+$5 + 0{,}09x > 15$.
+:::
+
+::: {.solution}
+$x > 111{,}1$: ab 112 Minuten.
+:::
+
+**Aufgabe 3:** Eine Stadt hat 50 000 Einwohner und wächst um 2 % pro Jahr. Nach wie vielen ganzen Jahren hat sie erstmals über 60 000 Einwohner?
+
+```{math-exercise}
+#| label: k10-mod-3
+_[10] Jahre
+```
+
+::: {.hint}
+Probiere: $50\,000 \cdot 1{,}02^n$.
+:::
+
+::: {.solution}
+$1{,}02^9 \approx 1{,}195$; $1{,}02^{10} \approx 1{,}219$ → 10 Jahre.
+:::
+
+**Aufgabe 4:** Ein Ball wird geworfen: $h(t) = -5t^2 + 20t + 1$ (Meter, Sekunden). Wann ist er am höchsten, und wie hoch?
+
+```{math-exercise}
+#| label: k10-mod-4
+#| field-labels: t, h
+$t =$ _[2] s
+$h =$ _[21] m
+```
+
+::: {.hint}
+Scheitelpunkt: $t = -\frac{b}{2a}$.
+:::
+
+::: {.solution}
+$t = 2$, $h = 21\,\text{m}$.
+:::
+
+**Aufgabe 5:** ⭐ Tageslänge in Stunden: $L(t) = 12 + 4{,}5\sin\left(\frac{2\pi}{365}(t - 80)\right)$, $t$ = Tag im Jahr. Wie lang ist der längste Tag?
+
+```{math-exercise}
+#| label: k10-mod-5
+#| mode: numeric
+_[16.5] h
+```
+
+::: {.hint}
+$\sin$ ist höchstens 1.
+:::
+
+::: {.solution}
+$12 + 4{,}5 = 16{,}5$ Stunden.
+:::

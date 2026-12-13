@@ -1,0 +1,109 @@
+---
+title: "Die Sinusfunktion"
+description: "Sinus am Einheitskreis, Periode und Amplitude."
+engine: markdown
+---
+
+::: {.merke}
+- Am **Einheitskreis** ist $\sin\alpha$ die y-Koordinate des Punktes zum Winkel $\alpha$.
+- Im **Bogenmaß**: $360° = 2\pi$, $180° = \pi$, $90° = \frac{\pi}{2}$.
+- $f(x) = a \cdot \sin(b \cdot x)$: **Amplitude** $|a|$ (größter Ausschlag), **Periode** $p = \frac{2\pi}{b}$.
+:::
+
+Verändere $a$ und $b$ unter **Parameter** und beobachte Amplitude und Periode.
+
+```{plotter}
+#| bereich: -1, 13, -3.5, 3.5
+#| hoehe: 340
+#| skizze: false
+#| parameter: f
+f(x) = a*sin(b*x) | a = 2, b = 1
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Rechne ins Bogenmaß um (als Vielfaches von $\pi$, gib den Faktor an).
+
+```{math-exercise}
+#| label: k10-sin-1
+#| mode: numeric
+#| field-labels: a, b, c
+a) $180° = $ _[1] $\pi$
+b) $90° =$ _[0.5] $\pi$
+c) $270° =$ _[1.5] $\pi$
+```
+
+::: {.hint}
+$180° = \pi$.
+:::
+
+::: {.solution}
+a) $\pi$ b) $\frac{\pi}{2}$ c) $\frac{3\pi}{2}$
+:::
+
+**Aufgabe 2:** Amplitude und Periode von $f(x) = 3\sin(2x)$? (Periode als Vielfaches von $\pi$)
+
+```{math-exercise}
+#| label: k10-sin-2
+#| mode: numeric
+#| field-labels: Amplitude, Periode
+Amplitude: _[3]
+Periode: _[1] $\pi$
+```
+
+::: {.hint}
+$p = \frac{2\pi}{2}$.
+:::
+
+::: {.solution}
+Amplitude 3, Periode $\pi$.
+:::
+
+**Aufgabe 3:** Wo hat $\sin x$ im Intervall $[0; 2\pi]$ ihren höchsten Punkt? (Vielfaches von $\pi$)
+
+```{math-exercise}
+#| label: k10-sin-3
+#| mode: numeric
+$x =$ _[0.5] $\pi$
+```
+
+::: {.hint}
+Bei $90°$.
+:::
+
+::: {.solution}
+$x = \frac{\pi}{2}$.
+:::
+
+**Aufgabe 4:** Ein Riesenrad hat $20\,\text{m}$ Radius, die Achse ist $22\,\text{m}$ hoch. Wie hoch ist eine Gondel höchstens und mindestens?
+
+```{math-exercise}
+#| label: k10-sin-4
+#| field-labels: max, min
+max: _[42] m
+min: _[2] m
+```
+
+::: {.hint}
+$h(t) = 22 + 20\sin(\ldots)$.
+:::
+
+::: {.solution}
+$42\,\text{m}$ und $2\,\text{m}$.
+:::
+
+**Aufgabe 5:** ⭐ Für welches $b$ hat $\sin(bx)$ die Periode $4\pi$?
+
+```{math-exercise}
+#| label: k10-sin-5
+#| mode: numeric
+$b =$ _[0.5]
+```
+
+::: {.hint}
+$\frac{2\pi}{b} = 4\pi$.
+:::
+
+::: {.solution}
+$b = \frac12$.
+:::
