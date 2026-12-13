@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # laufenden Deploy nie abbrechen, sonst lehnt Pages danach ab
 
 jobs:
   build:
