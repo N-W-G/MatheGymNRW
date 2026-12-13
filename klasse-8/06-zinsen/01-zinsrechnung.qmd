@@ -1,0 +1,94 @@
+---
+title: "Zinsrechnung"
+description: "Jahreszinsen, Monats- und Tageszinsen berechnen."
+engine: markdown
+---
+
+::: {.merke}
+Zinsrechnung ist Prozentrechnung mit neuen Namen: Kapital $K$ (Grundwert), Zinssatz $p\,\%$, Zinsen $Z$ (Prozentwert).
+
+$$Z = K \cdot \frac{p}{100} \qquad \text{für } t \text{ Monate: } Z = K \cdot \frac{p}{100} \cdot \frac{t}{12}$$
+
+Bei Banken gilt oft: 1 Jahr = 360 Tage, 1 Monat = 30 Tage.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne die Jahreszinsen.
+
+```{math-exercise}
+#| label: k8-zins-1
+#| mode: numeric
+#| field-labels: a, b
+a) $2\,000\,€$ zu 3 %: _[60] €
+b) $750\,€$ zu 2,4 %: _[18] €
+```
+
+::: {.hint}
+$K \cdot \frac{p}{100}$.
+:::
+
+::: {.solution}
+a) $60\,€$ b) $18\,€$
+:::
+
+**Aufgabe 2:** Wie viel Zinsen bringen $4\,800\,€$ zu 2,5 % in 5 Monaten?
+
+```{math-exercise}
+#| label: k8-zins-2
+_[50] €
+```
+
+::: {.hint}
+Jahreszinsen: $120\,€$, davon $\frac{5}{12}$.
+:::
+
+::: {.solution}
+$120 \cdot \frac{5}{12} = 50\,€$.
+:::
+
+**Aufgabe 3:** Für ein Kapital gibt es bei 4 % Zinssatz $90\,€$ Jahreszinsen. Wie groß ist das Kapital?
+
+```{math-exercise}
+#| label: k8-zins-3
+_[2250] €
+```
+
+::: {.hint}
+$1\,\%$ sind $22{,}50\,€$.
+:::
+
+::: {.solution}
+$2\,250\,€$.
+:::
+
+**Aufgabe 4:** Ein Kredit über $6\,000\,€$ kostet in einem Jahr $420\,€$ Zinsen. Wie hoch ist der Zinssatz?
+
+```{math-exercise}
+#| label: k8-zins-4
+_[7] %
+```
+
+::: {.hint}
+$p = \frac{Z}{K} \cdot 100$.
+:::
+
+::: {.solution}
+$\frac{420}{6000} = 0{,}07 = 7\,\%$.
+:::
+
+**Aufgabe 5:** ⭐ $1\,000\,€$ werden 2 Jahre zu 5 % angelegt, die Zinsen bleiben auf dem Konto und werden mitverzinst (Zinseszins). Wie viel Geld ist nach 2 Jahren da?
+
+```{math-exercise}
+#| label: k8-zins-5
+#| mode: numeric
+_[1102.50] €
+```
+
+::: {.hint}
+Nach 1 Jahr: $1\,050\,€$. Im 2. Jahr gibt es 5 % von $1\,050\,€$.
+:::
+
+::: {.solution}
+$1\,050 \cdot 1{,}05 = 1\,102{,}50\,€$.
+:::

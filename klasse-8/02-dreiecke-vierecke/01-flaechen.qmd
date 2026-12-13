@@ -1,0 +1,97 @@
+---
+title: "Flächen von Dreieck, Parallelogramm und Trapez"
+description: "Flächeninhalte mit Grundseite und Höhe berechnen."
+engine: markdown
+---
+
+::: {.merke}
+| Figur | Flächeninhalt |
+|---|---|
+| Parallelogramm | $A = g \cdot h$ |
+| Dreieck | $A = \frac12 \cdot g \cdot h$ |
+| Trapez | $A = \frac12 \cdot (a + c) \cdot h$ |
+
+Die **Höhe** steht immer **senkrecht** auf der Grundseite – sie ist nicht die schräge Seite!
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne die Flächeninhalte.
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-1
+#| field-labels: a, b, c
+a) Dreieck, $g = 8\,\text{cm}$, $h = 5\,\text{cm}$: _[20] cm²
+b) Parallelogramm, $g = 7\,\text{cm}$, $h = 4\,\text{cm}$: _[28] cm²
+c) Trapez, $a = 9$, $c = 5$, $h = 4$ (cm): _[28] cm²
+```
+
+::: {.hint}
+Formeln aus dem Merkkasten.
+:::
+
+::: {.solution}
+a) 20 b) 28 c) $\frac12 \cdot 14 \cdot 4 = 28$
+:::
+
+**Aufgabe 2:** Ein Dreieck hat den Flächeninhalt $36\,\text{cm}^2$ und die Grundseite $9\,\text{cm}$. Wie lang ist die Höhe?
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-2
+_[8] cm
+```
+
+::: {.hint}
+$36 = \frac12 \cdot 9 \cdot h$.
+:::
+
+::: {.solution}
+$h = 72 : 9 = 8\,\text{cm}$.
+:::
+
+**Aufgabe 3:** Ein Grundstück hat die Form eines Trapezes: parallele Seiten $40\,\text{m}$ und $30\,\text{m}$, Abstand $25\,\text{m}$. Wie groß ist es? Was kostet es bei $150\,€$ pro m²?
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-3
+#| field-labels: Fläche, Preis
+Fläche: _[875] m²
+Preis: _[131250] €
+```
+
+::: {.hint}
+$\frac12 \cdot 70 \cdot 25$.
+:::
+
+::: {.solution}
+$875\,\text{m}^2$; $131\,250\,€$.
+:::
+
+**Aufgabe 4:** Ein Parallelogramm hat die Seiten $10\,\text{cm}$ und $6\,\text{cm}$, die Höhe auf die lange Seite ist $4{,}8\,\text{cm}$. Wie groß ist die Höhe auf die kurze Seite?
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-4
+_[8] cm
+```
+
+::: {.hint}
+Die Fläche ist gleich, egal welche Seite Grundseite ist: $A = 48\,\text{cm}^2$.
+:::
+
+::: {.solution}
+$48 : 6 = 8\,\text{cm}$.
+:::
+
+**Aufgabe 5:** ⭐ Ein Drachenviereck hat die Diagonalen $e = 12\,\text{cm}$ und $f = 7\,\text{cm}$. Zerlege es in zwei Dreiecke und berechne die Fläche.
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-5
+_[42] cm²
+```
+
+::: {.hint}
+Die Diagonale $e$ ist Grundseite beider Dreiecke, ihre Höhen ergeben zusammen $f$.
+:::
+
+::: {.solution}
+$\frac12 \cdot e \cdot f = 42\,\text{cm}^2$.
+:::

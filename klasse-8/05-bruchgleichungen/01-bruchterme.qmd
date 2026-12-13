@@ -1,0 +1,94 @@
+---
+title: "Bruchterme und Bruchgleichungen"
+description: "Definitionsmenge bestimmen und einfache Bruchgleichungen lösen."
+engine: markdown
+---
+
+::: {.merke}
+- In einem **Bruchterm** steht die Variable im Nenner, z. B. $\frac{3}{x - 2}$.
+- Der Nenner darf **nicht 0** werden: Die **Definitionsmenge** ist hier $D = \mathbb{Q} \setminus \{2\}$.
+- **Bruchgleichung lösen**: mit dem Hauptnenner multiplizieren, lösen, prüfen, ob die Lösung in $D$ liegt.
+:::
+
+::: {.beispiel}
+$\frac{6}{x} = 2 \;\mid \cdot x \;\Rightarrow\; 6 = 2x \;\Rightarrow\; x = 3 \in D$ ✓
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Welche Zahl muss man aus der Definitionsmenge ausschließen?
+
+```{math-exercise}
+#| label: k8-bruchgl-1
+#| field-labels: a, b
+a) $\frac{5}{x + 4}$: _[-4]
+b) $\frac{1}{2x - 6}$: _[3]
+```
+
+::: {.hint}
+Setze den Nenner gleich 0.
+:::
+
+::: {.solution}
+a) $-4$ b) $3$
+:::
+
+**Aufgabe 2:** Löse: $\frac{12}{x} = 4$.
+
+```{math-exercise}
+#| label: k8-bruchgl-2
+$x =$ _[3]
+```
+
+::: {.hint}
+Mal $x$.
+:::
+
+::: {.solution}
+$12 = 4x$, $x = 3$.
+:::
+
+**Aufgabe 3:** Löse: $\frac{10}{x - 1} = 5$.
+
+```{math-exercise}
+#| label: k8-bruchgl-3
+$x =$ _[3]
+```
+
+::: {.hint}
+Mal $(x - 1)$: $10 = 5(x - 1)$.
+:::
+
+::: {.solution}
+$10 = 5x - 5$, $x = 3$.
+:::
+
+**Aufgabe 4:** Löse: $\frac{3}{x} + \frac{1}{2} = 2$.
+
+```{math-exercise}
+#| label: k8-bruchgl-4
+$x =$ _[2]
+```
+
+::: {.hint}
+$\frac3x = \frac32$.
+:::
+
+::: {.solution}
+$x = 2$.
+:::
+
+**Aufgabe 5:** ⭐ Eine Pumpe füllt ein Becken in 6 Stunden, eine zweite in 3 Stunden. Wie lange brauchen beide zusammen? (Tipp: Pro Stunde schafft die erste $\frac16$ des Beckens.)
+
+```{math-exercise}
+#| label: k8-bruchgl-5
+_[2] Stunden
+```
+
+::: {.hint}
+$\frac{t}{6} + \frac{t}{3} = 1$.
+:::
+
+::: {.solution}
+$\frac{t}{6} + \frac{2t}{6} = 1 \Rightarrow t = 2$ Stunden.
+:::

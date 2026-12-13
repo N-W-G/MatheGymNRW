@@ -1,0 +1,111 @@
+---
+title: "Baumdiagramme und Pfadregeln"
+description: "Mehrstufige Zufallsexperimente mit Baumdiagrammen berechnen."
+engine: markdown
+---
+
+Eine Urne enthält 3 rote und 2 blaue Kugeln. Es wird zweimal **mit Zurücklegen** gezogen.
+
+```{=html}
+<svg viewBox="0 0 420 200" width="420" role="img" aria-label="Baumdiagramm zweimal Ziehen mit Zurücklegen">
+  <g stroke="#3b5bdb" stroke-width="2" fill="none">
+    <path d="M20 100 L150 50 M20 100 L150 150 M170 50 L300 22 M170 50 L300 78 M170 150 L300 122 M170 150 L300 178"/>
+  </g>
+  <g font-size="14" fill="#2b3648">
+    <text x="152" y="55">r</text><text x="152" y="155">b</text>
+    <text x="304" y="26">r</text><text x="304" y="82">b</text><text x="304" y="126">r</text><text x="304" y="182">b</text>
+    <text x="70" y="65">3/5</text><text x="70" y="145">2/5</text>
+    <text x="225" y="28">3/5</text><text x="225" y="80">2/5</text><text x="225" y="128">3/5</text><text x="225" y="180">2/5</text>
+    <text x="330" y="26">9/25</text><text x="330" y="82">6/25</text><text x="330" y="126">6/25</text><text x="330" y="182">4/25</text>
+  </g>
+</svg>
+```
+
+::: {.merke}
+- **1. Pfadregel (Produktregel)**: Die Wahrscheinlichkeit eines Pfades ist das **Produkt** der Wahrscheinlichkeiten entlang des Pfades: $P(rr) = \frac35 \cdot \frac35 = \frac{9}{25}$.
+- **2. Pfadregel (Summenregel)**: Gehören mehrere Pfade zu einem Ereignis, werden ihre Wahrscheinlichkeiten **addiert**: $P(\text{verschiedene Farben}) = \frac{6}{25} + \frac{6}{25} = \frac{12}{25}$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne mit dem Baumdiagramm oben.
+
+```{math-exercise}
+#| label: k8-mehr-baum-1
+#| mode: exact
+#| field-labels: a, b
+a) $P(bb) =$ _[4/25]
+b) $P(\text{mindestens eine rote}) =$ _[21/25]
+```
+
+::: {.hint}
+b) Gegenereignis: keine rote, also $bb$.
+:::
+
+::: {.solution}
+a) $\frac{4}{25}$ b) $1 - \frac{4}{25} = \frac{21}{25}$
+:::
+
+**Aufgabe 2:** Eine faire Münze wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit für dreimal Kopf?
+
+```{math-exercise}
+#| label: k8-mehr-baum-2
+#| mode: exact
+_[1/8]
+```
+
+::: {.hint}
+$\frac12 \cdot \frac12 \cdot \frac12$.
+:::
+
+::: {.solution}
+$\frac18$.
+:::
+
+**Aufgabe 3:** Jetzt **ohne Zurücklegen** aus 3 roten und 2 blauen Kugeln: Wie groß ist $P(rr)$?
+
+```{math-exercise}
+#| label: k8-mehr-baum-3
+#| mode: exact
+_[3/10]
+```
+
+::: {.hint}
+Nach der ersten roten Kugel sind noch 2 rote von 4 Kugeln übrig.
+:::
+
+::: {.solution}
+$\frac35 \cdot \frac24 = \frac{6}{20} = \frac{3}{10}$.
+:::
+
+**Aufgabe 4:** Ein Würfel wird zweimal geworfen. Wie wahrscheinlich ist ein Pasch (zwei gleiche Zahlen)?
+
+```{math-exercise}
+#| label: k8-mehr-baum-4
+#| mode: exact
+_[1/6]
+```
+
+::: {.hint}
+6 Pfade mit je $\frac{1}{36}$.
+:::
+
+::: {.solution}
+$6 \cdot \frac{1}{36} = \frac16$.
+:::
+
+**Aufgabe 5:** ⭐ Ein Basketballspieler trifft mit 70 % Wahrscheinlichkeit. Er wirft zweimal. Wie wahrscheinlich trifft er genau einmal? (Dezimalzahl)
+
+```{math-exercise}
+#| label: k8-mehr-baum-5
+#| mode: numeric
+_[0.42]
+```
+
+::: {.hint}
+Treffer–Fehlwurf oder Fehlwurf–Treffer.
+:::
+
+::: {.solution}
+$0{,}7 \cdot 0{,}3 + 0{,}3 \cdot 0{,}7 = 0{,}42$.
+:::

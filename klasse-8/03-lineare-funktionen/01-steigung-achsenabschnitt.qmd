@@ -1,0 +1,111 @@
+---
+title: "Steigung und y-Achsenabschnitt"
+description: "Lineare Funktionen f(x) = mx + b verstehen und am Graphen ablesen."
+engine: markdown
+---
+
+::: {.merke}
+Eine **lineare Funktion** hat die Form $f(x) = m \cdot x + b$. Ihr Graph ist eine **Gerade**.
+
+- $m$ ist die **Steigung**: Gehst du 1 nach rechts, geht es $m$ nach oben (bei $m < 0$ nach unten).
+- $b$ ist der **y-Achsenabschnitt**: Dort schneidet die Gerade die y-Achse, im Punkt $(0 \mid b)$.
+- Steigung aus zwei Punkten: $m = \dfrac{y_2 - y_1}{x_2 - x_1}$ (Steigungsdreieck).
+:::
+
+Probier es aus: Öffne **Parameter** und verändere $m$ und $b$. Mit **Skizzieren** kannst du selbst eine Gerade zeichnen – der Plotter erkennt ihre Gleichung.
+
+```{plotter}
+#| bereich: -6, 6, -5, 7
+#| hoehe: 380
+#| parameter: f
+f(x) = 0,5x + 1
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Lies Steigung und y-Achsenabschnitt ab: $f(x) = -2x + 5$.
+
+```{math-exercise}
+#| label: k8-lin-mb-1
+#| field-labels: m, b
+$m =$ _[-2]
+$b =$ _[5]
+```
+
+::: {.hint}
+Vergleiche mit $m \cdot x + b$.
+:::
+
+::: {.solution}
+$m = -2$, $b = 5$.
+:::
+
+**Aufgabe 2:** Eine Gerade geht durch $A(1 \mid 3)$ und $B(4 \mid 9)$. Bestimme die Steigung und die Funktionsgleichung.
+
+```{math-exercise}
+#| label: k8-lin-mb-2
+#| vars: x
+#| field-labels: m, f(x)
+$m =$ _[2]
+$f(x) =$ __[2*x + 1]
+```
+
+::: {.hint}
+$m = \frac{9 - 3}{4 - 1}$; dann $3 = 2 \cdot 1 + b$.
+:::
+
+::: {.solution}
+$m = 2$, $b = 1$: $f(x) = 2x + 1$.
+:::
+
+**Aufgabe 3:** Berechne für $f(x) = 3x - 4$: den Funktionswert $f(5)$ und die Nullstelle.
+
+```{math-exercise}
+#| label: k8-lin-mb-3
+#| mode: exact
+#| field-labels: f(5), Nullstelle
+$f(5) =$ _[11]
+Nullstelle $x =$ _[4/3]
+```
+
+::: {.hint}
+Nullstelle: $3x - 4 = 0$.
+:::
+
+::: {.solution}
+$f(5) = 11$; $x = \frac43$.
+:::
+
+**Aufgabe 4:** Ein Handytarif kostet $8\,€$ Grundgebühr und $0{,}10\,€$ pro Minute. Gib die Funktion $K(x)$ für die Kosten bei $x$ Minuten an und berechne die Kosten für 120 Minuten.
+
+```{math-exercise}
+#| label: k8-lin-mb-4
+#| vars: x
+#| field-labels: K(x), 120 min
+$K(x) =$ __[0.1*x + 8]
+120 min: _[20] €
+```
+
+::: {.hint}
+$m$ ist der Preis pro Minute, $b$ die Grundgebühr.
+:::
+
+::: {.solution}
+$K(x) = 0{,}1x + 8$; $K(120) = 20\,€$.
+:::
+
+**Aufgabe 5:** ⭐ Die Geraden $f(x) = 2x - 1$ und $g(x) = -x + 5$ schneiden sich. Wo?
+
+```{math-exercise}
+#| label: k8-lin-mb-5
+#| field-labels: x, y
+$S($_[2]$\mid$_[3]$)$
+```
+
+::: {.hint}
+Setze gleich: $2x - 1 = -x + 5$. Zeichne beide in den Plotter oben zur Kontrolle (＋ Funktion).
+:::
+
+::: {.solution}
+$3x = 6$, $x = 2$, $y = 3$.
+:::

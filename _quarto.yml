@@ -233,13 +233,34 @@ website:
       collapse-level: 1
       contents:
         - klasse-8/index.qmd
-        - klasse-8/00-grundlagen/index.qmd
-        - klasse-8/01-mehrstufig/index.qmd
-        - klasse-8/02-dreiecke-vierecke/index.qmd
-        - klasse-8/03-lineare-funktionen/index.qmd
-        - klasse-8/04-lgs/index.qmd
-        - klasse-8/05-bruchgleichungen/index.qmd
-        - klasse-8/06-zinsen/index.qmd
+        - section: "Grundlagen"
+          href: klasse-8/00-grundlagen/index.qmd
+          contents:
+            - klasse-8/00-grundlagen/01-terme-gleichungen.qmd
+        - section: "1 · Mehrstufige Zufallsexperimente"
+          href: klasse-8/01-mehrstufig/index.qmd
+          contents:
+            - klasse-8/01-mehrstufig/01-baumdiagramme.qmd
+        - section: "2 · Dreiecke und Vierecke"
+          href: klasse-8/02-dreiecke-vierecke/index.qmd
+          contents:
+            - klasse-8/02-dreiecke-vierecke/01-flaechen.qmd
+        - section: "3 · Lineare Funktionen"
+          href: klasse-8/03-lineare-funktionen/index.qmd
+          contents:
+            - klasse-8/03-lineare-funktionen/01-steigung-achsenabschnitt.qmd
+        - section: "4 · Lineare Gleichungssysteme"
+          href: klasse-8/04-lgs/index.qmd
+          contents:
+            - klasse-8/04-lgs/01-gleichsetzen-einsetzen.qmd
+        - section: "5 · Bruchterme und Bruchgleichungen"
+          href: klasse-8/05-bruchgleichungen/index.qmd
+          contents:
+            - klasse-8/05-bruchgleichungen/01-bruchterme.qmd
+        - section: "6 · Zinsrechnung"
+          href: klasse-8/06-zinsen/index.qmd
+          contents:
+            - klasse-8/06-zinsen/01-zinsrechnung.qmd
     - id: klasse-9
       title: "Klasse 9"
       style: docked

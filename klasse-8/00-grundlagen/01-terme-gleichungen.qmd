@@ -1,0 +1,74 @@
+---
+title: "Terme und Gleichungen auffrischen"
+description: "Wiederholung aus Klasse 7: Terme vereinfachen, Gleichungen lösen, Prozente."
+engine: markdown
+---
+
+::: {.merke}
+- Gleichartige Terme zusammenfassen: $3x + 2y - x = 2x + 2y$.
+- Gleichungen: auf beiden Seiten dasselbe tun, bis $x$ allein steht.
+- Prozentwert: $W = G \cdot \frac{p}{100}$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Vereinfache: $5x - 3(x - 2)$.
+
+```{math-exercise}
+#| label: k8-grund-tg-1
+#| vars: x
+__[2*x + 6]
+```
+
+::: {.hint}
+Minus vor der Klammer: $-3x + 6$.
+:::
+
+::: {.solution}
+$2x + 6$.
+:::
+
+**Aufgabe 2:** Löse: $4x + 7 = 2x + 19$.
+
+```{math-exercise}
+#| label: k8-grund-tg-2
+$x =$ _[6]
+```
+
+::: {.hint}
+$-2x$, dann $-7$.
+:::
+
+::: {.solution}
+$2x = 12$, $x = 6$.
+:::
+
+**Aufgabe 3:** Wie viel sind 35 % von 240?
+
+```{math-exercise}
+#| label: k8-grund-tg-3
+_[84]
+```
+
+::: {.hint}
+$240 \cdot 0{,}35$.
+:::
+
+::: {.solution}
+$84$.
+:::
+
+**Aufgabe 4:** Berechne: $(-4) \cdot (-6) - 30 : (-5)$.
+
+```{math-exercise}
+#| label: k8-grund-tg-4
+_[30]
+```
+
+::: {.hint}
+$24 - (-6)$.
+:::
+
+::: {.solution}
+$24 + 6 = 30$.
+:::
