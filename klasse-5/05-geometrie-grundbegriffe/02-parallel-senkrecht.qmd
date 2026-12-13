@@ -61,3 +61,48 @@ Gegenüberliegende Seiten eines Rechtecks sind parallel.
 ::: {.solution}
 **2** Paare paralleler Seiten und **4** rechte Winkel.
 :::
+
+**Aufgabe 4:** Wie viele Paare **senkrechter** Kanten treffen sich an einer Ecke eines Quaders? (An jeder Ecke treffen sich 3 Kanten.)
+
+```{math-exercise}
+#| label: k5-geo-par-4
+Paare: _[3]
+```
+
+::: {.hint}
+Nenne die Kanten an einer Ecke Länge, Breite, Höhe. Welche Paare kannst du bilden?
+:::
+
+::: {.solution}
+Länge–Breite, Länge–Höhe, Breite–Höhe: **3** Paare, alle stehen senkrecht aufeinander.
+:::
+
+**Aufgabe 5:** Ein Punkt $P$ hat von der Geraden $g$ den Abstand $4\,\text{cm}$. Die Gerade $h$ ist parallel zu $g$ und geht durch $P$. Welchen Abstand haben $g$ und $h$?
+
+```{math-exercise}
+#| label: k5-geo-par-5
+Abstand: _[4] cm
+```
+
+::: {.hint}
+Parallele Geraden haben überall den gleichen Abstand.
+:::
+
+::: {.solution}
+$4\,\text{cm}$.
+:::
+
+**Aufgabe 6:** ⭐ Knobelaufgabe: Auf einem Zettel sind 5 Geraden gezeichnet, die alle zueinander parallel sind. Eine sechste Gerade steht senkrecht auf der ersten. Wie viele rechte Winkel entstehen insgesamt an den Schnittpunkten?
+
+```{math-exercise}
+#| label: k5-geo-par-6
+rechte Winkel: _[20]
+```
+
+::: {.hint}
+Die sechste Gerade steht auf allen fünf senkrecht. An jedem Schnittpunkt entstehen 4 rechte Winkel.
+:::
+
+::: {.solution}
+$5 \cdot 4 = 20$ rechte Winkel.
+:::

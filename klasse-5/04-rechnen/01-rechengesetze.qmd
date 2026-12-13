@@ -95,3 +95,51 @@ Probiere: $(8 + 4) \cdot 6 - 1$.
 ::: {.solution}
 $(8 + 4) \cdot 6 - 1 = 12 \cdot 6 - 1 = 72 - 1 = 71$.
 :::
+
+**Aufgabe 5:** Rechne geschickt, indem du passende Zahlen zusammenfasst.
+
+```{math-exercise}
+#| label: k5-rechnen-gesetze-5
+#| field-labels: a, b, c
+a) $36 + 18 + 64 + 82 =$ _[200]
+b) $5 \cdot 13 \cdot 20 =$ _[1300]
+c) $250 \cdot 7 \cdot 4 =$ _[7000]
+```
+
+::: {.hint}
+Suche Paare, die zusammen 100 bzw. als Produkt 100 oder 1 000 ergeben.
+:::
+
+::: {.solution}
+a) $(36 + 64) + (18 + 82) = 200$ b) $(5 \cdot 20) \cdot 13 = 1\,300$ c) $(250 \cdot 4) \cdot 7 = 7\,000$
+:::
+
+**Aufgabe 6:** Eine Klasse bestellt für das Sportfest 28 T-Shirts zu je $5\,€$ und 28 Kappen zu je $5\,€$. Rechne mit dem Verteilungsgesetz: Wie viel kostet alles?
+
+```{math-exercise}
+#| label: k5-rechnen-gesetze-6
+Kosten: _[280] €
+```
+
+::: {.hint}
+$28 \cdot 5 + 28 \cdot 5 = 28 \cdot (5 + 5)$.
+:::
+
+::: {.solution}
+$28 \cdot 10 = 280\,€$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Berechne geschickt: $1 + 2 + 3 + \ldots + 20$.
+
+```{math-exercise}
+#| label: k5-rechnen-gesetze-7
+Summe: _[210]
+```
+
+::: {.hint}
+Bilde Paare von außen nach innen: $1 + 20$, $2 + 19$, … Wie viele solcher Paare gibt es?
+:::
+
+::: {.solution}
+Jedes Paar ergibt 21, es gibt 10 Paare: $10 \cdot 21 = 210$. (So soll schon der junge Carl Friedrich Gauß gerechnet haben.)
+:::

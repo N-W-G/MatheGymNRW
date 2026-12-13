@@ -84,3 +84,52 @@ $V = a \cdot b \cdot c$, also $c = V : (a \cdot b)$.
 ::: {.solution}
 $120 : 40 = 3\,\text{dm}$.
 :::
+
+**Aufgabe 5:** Rechne um ($1\,\text{dm}^3 = 1\,000\,\text{cm}^3 = 1$ Liter).
+
+```{math-exercise}
+#| label: k5-koerper-vol-5
+#| field-labels: a, b, c
+a) $3\,\text{dm}^3 =$ _[3000] cm³
+b) $5\,000\,\text{cm}^3 =$ _[5] Liter
+c) $2\,\text{m}^3 =$ _[2000] dm³
+```
+
+::: {.hint}
+Bei Volumeneinheiten ist die Umrechnungszahl 1 000.
+:::
+
+::: {.solution}
+a) $3\,000$ b) $5$ c) $2\,000$
+:::
+
+**Aufgabe 6:** Ein Sandkasten ist $2\,\text{m}$ lang, $1{,}5\,\text{m}$ breit und soll $40\,\text{cm}$ hoch mit Sand gefüllt werden. Wie viele m³ Sand braucht man?
+
+```{math-exercise}
+#| label: k5-koerper-vol-6
+#| mode: numeric
+Sand: _[1.2] m³
+```
+
+::: {.hint}
+$40\,\text{cm} = 0{,}4\,\text{m}$.
+:::
+
+::: {.solution}
+$2 \cdot 1{,}5 \cdot 0{,}4 = 1{,}2\,\text{m}^3$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Wie ändert sich das Volumen eines Würfels, wenn man die Kantenlänge verdoppelt? Das Volumen wird … -mal so groß.
+
+```{math-exercise}
+#| label: k5-koerper-vol-7
+_[8]-mal so groß
+```
+
+::: {.hint}
+Probiere es aus: Kante 1 cm → Volumen 1 cm³. Kante 2 cm → ?
+:::
+
+::: {.solution}
+$2 \cdot 2 \cdot 2 = 8$: Das Volumen wird **8-mal** so groß.
+:::

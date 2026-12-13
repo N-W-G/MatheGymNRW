@@ -90,3 +90,52 @@ Ein Fünferbündel steht für 5 Striche. Drei Bündel sind also $3 \cdot 5$ Stri
 ::: {.solution}
 $3 \cdot 5 + 2 = 15 + 2 = 17$. „Hund“ wurde **17**-mal genannt.
 :::
+
+**Aufgabe 5:** Bei einem Würfelspiel wurde 30-mal gewürfelt. Die Sechs kam 7-mal, die Eins 4-mal, die anderen Zahlen zusammen den Rest. Wie oft kamen die Zahlen 2 bis 5 zusammen?
+
+```{math-exercise}
+#| label: k5-daten-strich-5
+Anzahl: _[19]
+```
+
+::: {.hint}
+Alle Würfe zusammen sind 30. Zieh die Sechsen und Einsen ab.
+:::
+
+::: {.solution}
+$30 - 7 - 4 = 19$.
+:::
+
+**Aufgabe 6:** Wie viele Striche stehen in einer Strichliste für die Häufigkeit 23? Wie viele **Fünferbündel** sind dabei?
+
+```{math-exercise}
+#| label: k5-daten-strich-6
+#| field-labels: Bündel, einzeln
+Fünferbündel: _[4]
+einzelne Striche dazu: _[3]
+```
+
+::: {.hint}
+$23 = 5 + 5 + 5 + 5 + \ldots$
+:::
+
+::: {.solution}
+$23 = 4 \cdot 5 + 3$: vier Fünferbündel und drei einzelne Striche.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: In einer Umfrage wurden 25 Kinder gefragt. Genannt wurden nur „Hund“, „Katze“ und „Pferd“. „Pferd“ kam 4-mal vor, „Hund“ doppelt so oft wie „Katze“. Wie oft wurden „Katze“ und „Hund“ genannt?
+
+```{math-exercise}
+#| label: k5-daten-strich-7
+#| field-labels: Katze, Hund
+Katze: _[7]
+Hund: _[14]
+```
+
+::: {.hint}
+Für Katze und Hund bleiben $25 - 4 = 21$ Stimmen. Hund ist doppelt so oft wie Katze – also teilt man die 21 in 3 gleiche Teile.
+:::
+
+::: {.solution}
+$21 : 3 = 7$ für Katze, Hund $2 \cdot 7 = 14$. Probe: $7 + 14 + 4 = 25$ ✓
+:::

@@ -89,3 +89,51 @@ Geordnet: $3,\ 3,\ 4,\ 4,\ 5,\ 5,\ 6,\ 10$. Bei 8 Werten liegt die Mitte zwische
 ::: {.solution}
 Median: zwischen $4$ und $5$, also $4{,}5$ €. Mittelwert: $40 : 8 = 5$ €. Der eine große Wert $10$ zieht den Mittelwert nach oben, den Median aber kaum.
 :::
+
+**Aufgabe 5:** Weitsprung-Ergebnisse (in m): $3{,}2$; $2{,}8$; $3{,}5$; $3{,}0$; $2{,}5$. Bestimme Spannweite und Median.
+
+```{math-exercise}
+#| label: k5-daten-kenn-5
+#| mode: numeric
+#| field-labels: Spannweite, Median
+Spannweite: _[1] m
+Median: _[3] m
+```
+
+::: {.hint}
+Ordne zuerst der Größe nach. Spannweite = größter − kleinster Wert.
+:::
+
+::: {.solution}
+Geordnet: $2{,}5;\ 2{,}8;\ 3{,}0;\ 3{,}2;\ 3{,}5$. Spannweite $3{,}5 - 2{,}5 = 1\,\text{m}$, Median $3{,}0\,\text{m}$.
+:::
+
+**Aufgabe 6:** Ben hat in vier Tests die Punkte 12, 15, 9 und 16 erreicht. Wie hoch ist sein Mittelwert?
+
+```{math-exercise}
+#| label: k5-daten-kenn-6
+Mittelwert: _[13] Punkte
+```
+
+::: {.hint}
+Alle Werte addieren, dann durch die Anzahl teilen.
+:::
+
+::: {.solution}
+$(12 + 15 + 9 + 16) : 4 = 52 : 4 = 13$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Drei Kinder sind im Mittel 11 Jahre alt. Zwei von ihnen sind 10 und 12 Jahre alt. Wie alt ist das dritte Kind?
+
+```{math-exercise}
+#| label: k5-daten-kenn-7
+Alter: _[11] Jahre
+```
+
+::: {.hint}
+Mittelwert 11 bei drei Kindern heißt: zusammen sind sie $3 \cdot 11$ Jahre alt.
+:::
+
+::: {.solution}
+$3 \cdot 11 = 33$, $33 - 10 - 12 = 11$ Jahre.
+:::

@@ -85,3 +85,36 @@ Die Grundfläche hat 6 Ecken und 6 Kanten. Dazu kommt die Spitze, und von jeder 
 ::: {.solution}
 Ecken: $6 + 1 = 7$. Kanten: $6 + 6 = 12$.
 :::
+
+**Aufgabe 5:** Ein Prisma hat als Grund- und Deckfläche je ein Dreieck. Wie viele Ecken, Kanten und Flächen hat es?
+
+```{math-exercise}
+#| label: k5-koerper-form-5
+#| field-labels: Ecken, Kanten, Flächen
+Ecken: _[6]
+Kanten: _[9]
+Flächen: _[5]
+```
+
+::: {.hint}
+Oben 3 Ecken, unten 3 Ecken; dazu kommen die senkrechten Kanten.
+:::
+
+::: {.solution}
+6 Ecken, 9 Kanten ($3 + 3 + 3$), 5 Flächen (2 Dreiecke, 3 Rechtecke).
+:::
+
+**Aufgabe 6:** ⭐ Knobelaufgabe: Bei vielen Körpern gilt: Ecken + Flächen − Kanten = immer dieselbe Zahl. Rechne es beim Würfel aus.
+
+```{math-exercise}
+#| label: k5-koerper-form-6
+$E + F - K =$ _[2]
+```
+
+::: {.hint}
+Würfel: 8 Ecken, 6 Flächen, 12 Kanten.
+:::
+
+::: {.solution}
+$8 + 6 - 12 = 2$. Das gilt auch für Quader, Pyramide, Prisma … (Eulerscher Polyedersatz).
+:::

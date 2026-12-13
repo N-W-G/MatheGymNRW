@@ -93,3 +93,52 @@ Rechne $1\,350 : 54$. Bleibt ein Rest, braucht man einen Bus mehr.
 ::: {.solution}
 $1\,350 : 54 = 25$ genau, also **25** Busse.
 :::
+
+**Aufgabe 5:** Dividiere schriftlich.
+
+```{math-exercise}
+#| label: k5-rechnen-div-5
+#| field-labels: a, b
+a) $4\,536 : 7 =$ _[648]
+b) $9\,720 : 15 =$ _[648]
+```
+
+::: {.hint}
+Mach die Probe mit der Umkehraufgabe (Malnehmen).
+:::
+
+::: {.solution}
+a) $648$ (Probe $648 \cdot 7 = 4\,536$) b) $648$ (Probe $648 \cdot 15 = 9\,720$)
+:::
+
+**Aufgabe 6:** Für eine Klassenfahrt zahlen 27 Kinder zusammen $3\,618\,€$. Wie viel zahlt jedes Kind?
+
+```{math-exercise}
+#| label: k5-rechnen-div-6
+pro Kind: _[134] €
+```
+
+::: {.hint}
+$3\,618 : 27$. Überschlag: $3\,600 : 30 \approx 120$.
+:::
+
+::: {.solution}
+$3\,618 : 27 = 134\,€$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: 500 Bonbons werden an 23 Kinder verteilt, jedes bekommt gleich viele, so viele wie möglich. Wie viele bekommt jedes Kind, wie viele bleiben übrig?
+
+```{math-exercise}
+#| label: k5-rechnen-div-7
+#| field-labels: pro Kind, Rest
+pro Kind: _[21]
+Rest: _[17]
+```
+
+::: {.hint}
+$23 \cdot 20 = 460$, wie oft passt 23 noch in den Rest?
+:::
+
+::: {.solution}
+$500 : 23 = 21$ Rest $17$ (denn $23 \cdot 21 = 483$).
+:::

@@ -70,3 +70,48 @@ Die Hälfte von $3\,\text{cm}$.
 ::: {.solution}
 $3\,\text{cm} : 2 = 1{,}5\,\text{cm}$.
 :::
+
+**Aufgabe 4:** Ein Quadernetz besteht aus 6 Rechtecken. Der Quader ist $5\,\text{cm}$ lang, $3\,\text{cm}$ breit und $2\,\text{cm}$ hoch. Wie viele Rechtecke der Größe $5\,\text{cm} \times 3\,\text{cm}$ enthält das Netz?
+
+```{math-exercise}
+#| label: k5-koerper-netz-4
+Anzahl: _[2]
+```
+
+::: {.hint}
+Grund- und Deckfläche sind gleich groß.
+:::
+
+::: {.solution}
+**2** (Boden und Deckel).
+:::
+
+**Aufgabe 5:** Ein Würfel hat die Kantenlänge $4\,\text{cm}$. Wie groß ist die Fläche seines Netzes?
+
+```{math-exercise}
+#| label: k5-koerper-netz-5
+Fläche: _[96] cm²
+```
+
+::: {.hint}
+Das Netz besteht aus 6 Quadraten mit je $4 \cdot 4\,\text{cm}^2$.
+:::
+
+::: {.solution}
+$6 \cdot 16 = 96\,\text{cm}^2$.
+:::
+
+**Aufgabe 6:** ⭐ Knobelaufgabe: Ein großer Würfel aus $3 \times 3 \times 3$ kleinen Würfeln wird außen rot angemalt. Wie viele kleine Würfel haben **genau zwei** rote Seiten?
+
+```{math-exercise}
+#| label: k5-koerper-netz-6
+Anzahl: _[12]
+```
+
+::: {.hint}
+Genau zwei rote Seiten haben die Würfel an den Kanten, aber nicht an den Ecken. Der Würfel hat 12 Kanten.
+:::
+
+::: {.solution}
+An jeder der 12 Kanten liegt genau ein solcher Würfel (in der Mitte): **12**.
+:::

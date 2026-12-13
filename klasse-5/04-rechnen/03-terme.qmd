@@ -86,3 +86,51 @@ Term: $50 - (3 \cdot 2 + 12)$.
 ::: {.solution}
 $50 - (6 + 12) = 50 - 18 = 32\,€$.
 :::
+
+**Aufgabe 5:** Berechne den Term. Achte auf die Reihenfolge: Klammern, dann Punkt vor Strich.
+
+```{math-exercise}
+#| label: k5-rechnen-term-5
+#| field-labels: a, b, c
+a) $48 - 3 \cdot (4 + 6) =$ _[18]
+b) $(48 - 3) \cdot 4 + 6 =$ _[186]
+c) $120 : (8 - 2) \cdot 3 =$ _[60]
+```
+
+::: {.hint}
+c) Bei gleichrangigen Rechenzeichen (: und ·) rechnest du von links nach rechts.
+:::
+
+::: {.solution}
+a) $48 - 30 = 18$ b) $45 \cdot 4 + 6 = 186$ c) $120 : 6 \cdot 3 = 20 \cdot 3 = 60$
+:::
+
+**Aufgabe 6:** Ein Kinoticket kostet $9\,€$, ein Getränk $3\,€$. Familie Yilmaz kauft 4 Tickets und 4 Getränke. Welcher Term passt, und was kostet alles? Gib das Ergebnis an.
+
+```{math-exercise}
+#| label: k5-rechnen-term-6
+Kosten: _[48] €
+```
+
+::: {.hint}
+Ein Term ist $4 \cdot (9 + 3)$, ein anderer $4 \cdot 9 + 4 \cdot 3$ – beide ergeben dasselbe.
+:::
+
+::: {.solution}
+$4 \cdot (9 + 3) = 4 \cdot 12 = 48\,€$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Setze in $3 + 4 \cdot 5 - 2$ eine Klammer so, dass das Ergebnis möglichst **groß** wird. Wie groß ist es?
+
+```{math-exercise}
+#| label: k5-rechnen-term-7
+größtes Ergebnis: _[33]
+```
+
+::: {.hint}
+Probiere $(3 + 4) \cdot 5 - 2$, $3 + 4 \cdot (5 - 2)$, …
+:::
+
+::: {.solution}
+$(3 + 4) \cdot 5 - 2 = 33$ ist am größten. (Ohne Klammer: $21$, mit $3 + 4 \cdot (5 - 2)$: $15$.)
+:::

@@ -85,3 +85,52 @@ Für die größte Zahl kommt die größte Ziffer nach vorne. Bei der kleinsten Z
 ::: {.solution}
 Größte: $97\,410$. Kleinste: $10\,479$ (die 1 vorne, dann die 0).
 :::
+
+**Aufgabe 5:** Schreibe als Zahl: drei Millionen vierhundertzwanzigtausendfünfzehn.
+
+```{math-exercise}
+#| label: k5-nat-stelle-5
+Zahl: __[3420015]
+```
+
+::: {.hint}
+Trage die Ziffern in die Stellenwerttafel ein: M | HT ZT T | H Z E.
+:::
+
+::: {.solution}
+$3\,420\,015$
+:::
+
+**Aufgabe 6:** Wie heißt die Zahl, die um 1 größer ist als $999\,999$? Und die um 1 kleiner als $1\,000\,000\,000$?
+
+```{math-exercise}
+#| label: k5-nat-stelle-6
+#| field-labels: Nachfolger, Vorgänger
+Nachfolger von 999 999: __[1000000]
+Vorgänger von 1 Milliarde: __[999999999]
+```
+
+::: {.hint}
+Beim Nachfolger „springen“ alle Neunen auf Null um.
+:::
+
+::: {.solution}
+$1\,000\,000$ (eine Million) und $999\,999\,999$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Bilde aus den Ziffern 4, 0, 7, 2, 9 (jede genau einmal) die größte und die kleinste fünfstellige Zahl.
+
+```{math-exercise}
+#| label: k5-nat-stelle-7
+#| field-labels: größte, kleinste
+größte: __[97420]
+kleinste: __[20479]
+```
+
+::: {.hint}
+Die kleinste Zahl darf nicht mit 0 beginnen!
+:::
+
+::: {.solution}
+Größte: $97\,420$. Kleinste: $20\,479$ (die 0 an die zweite Stelle).
+:::

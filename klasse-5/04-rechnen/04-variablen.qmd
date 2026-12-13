@@ -81,3 +81,54 @@ Mit jedem neuen Quadrat kommen 3 Hölzer dazu. Am Anfang steht ein einzelnes Hol
 ::: {.solution}
 $3 \cdot 10 + 1 = 31$ Hölzer; allgemein $3n + 1$.
 :::
+
+**Aufgabe 5:** Setze $a = 6$ ein und berechne.
+
+```{math-exercise}
+#| label: k5-rechnen-var-5
+#| field-labels: a, b, c
+a) $3 \cdot a + 4 =$ _[22]
+b) $a \cdot a - 10 =$ _[26]
+c) $(a + 4) \cdot 5 =$ _[50]
+```
+
+::: {.hint}
+Ersetze jedes $a$ durch 6. Dann gelten die üblichen Rechenregeln.
+:::
+
+::: {.solution}
+a) $18 + 4 = 22$ b) $36 - 10 = 26$ c) $10 \cdot 5 = 50$
+:::
+
+**Aufgabe 6:** Ein Handyvertrag kostet $10\,€$ Grundgebühr im Monat und $2\,€$ pro Gigabyte. $g$ ist die Anzahl der Gigabyte. Gib einen Term für die Monatskosten an und berechne sie für 5 GB.
+
+```{math-exercise}
+#| label: k5-rechnen-var-6
+#| vars: g
+#| field-labels: Term, 5 GB
+Term: __[10 + 2*g] €
+bei 5 GB: _[20] €
+```
+
+::: {.hint}
+Die Grundgebühr zahlt man immer, dazu für jedes Gigabyte $2\,€$.
+:::
+
+::: {.solution}
+$10 + 2 \cdot g$; für $g = 5$: $10 + 10 = 20\,€$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Streichholz-Quadrate in einer Reihe: Für 1 Quadrat brauchst du 4 Hölzer, für 2 Quadrate 7, für 3 Quadrate 10. Wie viele brauchst du für 20 Quadrate?
+
+```{math-exercise}
+#| label: k5-rechnen-var-7
+Hölzer: _[61]
+```
+
+::: {.hint}
+Mit jedem neuen Quadrat kommen 3 Hölzer dazu. Term: $3 \cdot n + 1$.
+:::
+
+::: {.solution}
+$3 \cdot 20 + 1 = 61$ Hölzer.
+:::

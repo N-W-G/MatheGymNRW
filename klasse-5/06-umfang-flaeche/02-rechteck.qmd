@@ -87,3 +87,51 @@ Rechne zuerst $350\,\text{cm}$ in Meter um.
 ::: {.solution}
 $350\,\text{cm} = 3{,}5\,\text{m}$, $A = 4 \cdot 3{,}5 = 14\,\text{m}^2$.
 :::
+
+**Aufgabe 5:** Ein Rechteck hat den Umfang $30\,\text{cm}$ und ist $9\,\text{cm}$ lang. Wie breit ist es, und welchen Flächeninhalt hat es?
+
+```{math-exercise}
+#| label: k5-flaeche-recht-5
+#| field-labels: Breite, A
+Breite: _[6] cm
+Flächeninhalt: _[54] cm²
+```
+
+::: {.hint}
+Länge + Breite ist der halbe Umfang.
+:::
+
+::: {.solution}
+$30 : 2 = 15$, $15 - 9 = 6\,\text{cm}$; $A = 9 \cdot 6 = 54\,\text{cm}^2$.
+:::
+
+**Aufgabe 6:** Eine Wand ist $5\,\text{m}$ breit und $2{,}5\,\text{m}$ hoch. Darin ist eine Tür ($1\,\text{m} \times 2\,\text{m}$). Wie viele m² müssen gestrichen werden?
+
+```{math-exercise}
+#| label: k5-flaeche-recht-6
+#| mode: numeric
+Fläche: _[10.5] m²
+```
+
+::: {.hint}
+Wand minus Tür.
+:::
+
+::: {.solution}
+$5 \cdot 2{,}5 - 1 \cdot 2 = 12{,}5 - 2 = 10{,}5\,\text{m}^2$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Welche Rechtecke mit ganzzahligen Seiten (in cm) haben den Umfang $20\,\text{cm}$? Welches davon hat den größten Flächeninhalt? Gib den größten Flächeninhalt an.
+
+```{math-exercise}
+#| label: k5-flaeche-recht-7
+größter Flächeninhalt: _[25] cm²
+```
+
+::: {.hint}
+Länge + Breite = 10: $1 \times 9$, $2 \times 8$, $3 \times 7$, …
+:::
+
+::: {.solution}
+$1 \cdot 9 = 9$, $2 \cdot 8 = 16$, $3 \cdot 7 = 21$, $4 \cdot 6 = 24$, $5 \cdot 5 = 25$: Das **Quadrat** hat den größten Flächeninhalt.
+:::

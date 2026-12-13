@@ -311,6 +311,16 @@ Reihenfolge: **erst Extension-Upgrades, dann Inhalte.** JSXGraph überall nutzen
 **Bücher**: Schulbücher/Lizenz-E-Books nicht hochladen (Lizenz erlaubt i. d. R. kein KI-/TDM-Auswerten).
 Grundlage bleiben KLP, QUA-LiS, KMK-Bildungsstandards + Noahs eigene Einschätzung.
 
+## 6b. Auftrag 13.12.2026 abends (Noah)
+
+Notenschlüssel bestätigt. „Überarbeite alles und füge überall schon etwas ein“; ab 14.12. sucht Noah Bücher zum Ausbau.
+
+- **Phase A – Klasse 5 überarbeiten:** je Lektion 6–8 Aufgaben (leicht → schwer, Alltagskontexte),
+  Grafiken/JSXGraph wo es hilft; Test für jedes Themenfeld.
+- **Phase B – überall etwas:** jedes leere Themenfeld (Kl. 6–13) bekommt mindestens die erste Lektion aus §3
+  (Merke, Beispiel, 4–6 Aufgaben mit Hinweis/Lösung); Funktionen-Themen mit Funktionsplotter;
+  Q-Phase mit `.lk-blick` wo sinnvoll. Reihenfolge Klasse 6 → 13, ein Commit je Klasse.
+
 ## 7. Stand der Umsetzung
 - [x] Planung geschrieben (13.12.2026)
 - [x] Gerüst (Startseite mit Klassenwahl, 9 Klassen, 79 Module, Seitenleisten, Workflow) – headless getestet

@@ -98,3 +98,51 @@ Wie oft passt $3$ in $15$?
 ::: {.solution}
 Hund: $15 : 3 = 5$ Kästchen, Katze: $12 : 3 = 4$ Kästchen. (Für den Hamster bräuchtest du $1\tfrac13$ Kästchen – deshalb wählt man die Einteilung so, dass sie zu allen Werten gut passt, z. B. 1 Kästchen für 1 Tier.)
 :::
+
+**Aufgabe 5:** In einem Säulendiagramm steht ein Kästchen für 2 Kinder. Die Säule für „Fußball“ ist 7 Kästchen hoch. Wie viele Kinder mögen Fußball am liebsten?
+
+```{math-exercise}
+#| label: k5-daten-diag-5
+Anzahl: _[14]
+```
+
+::: {.hint}
+Jedes Kästchen zählt doppelt.
+:::
+
+::: {.solution}
+$7 \cdot 2 = 14$ Kinder.
+:::
+
+**Aufgabe 6:** Im Juni wurden 18 Regentage gezählt, im Juli 9, im August 12. Bei einem Diagramm mit „1 Kästchen = 3 Tage“: Wie hoch werden die drei Säulen?
+
+```{math-exercise}
+#| label: k5-daten-diag-6
+#| field-labels: Juni, Juli, August
+Juni: _[6] Kästchen
+Juli: _[3] Kästchen
+August: _[4] Kästchen
+```
+
+::: {.hint}
+Teile jeweils durch 3.
+:::
+
+::: {.solution}
+$18 : 3 = 6$, $9 : 3 = 3$, $12 : 3 = 4$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Ein Diagramm beginnt auf der Hochachse nicht bei 0, sondern bei 100. Die Säule A reicht bis 110, die Säule B bis 120. Im Bild *sieht* Säule B doppelt so hoch aus wie Säule A. Um wie viel ist B in Wirklichkeit größer als A?
+
+```{math-exercise}
+#| label: k5-daten-diag-7
+B ist um _[10] größer als A.
+```
+
+::: {.hint}
+Rechne mit den echten Werten: $120 - 110$.
+:::
+
+::: {.solution}
+B ist nur um $10$ größer ($120$ statt $110$) – das ist längst nicht doppelt so viel. Diagramme, die nicht bei 0 beginnen, können täuschen!
+:::

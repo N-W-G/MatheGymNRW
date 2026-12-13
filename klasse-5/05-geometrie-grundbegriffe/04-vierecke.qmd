@@ -73,3 +73,51 @@ Ein Quadrat erfüllt alle Bedingungen des Rechtecks. Umgekehrt muss ein Rechteck
 ::: {.solution}
 a) ja b) nein (z. B. 2 cm × 5 cm) c) ja – gegenüberliegende Seiten einer Raute sind parallel und gleich lang.
 :::
+
+**Aufgabe 4:** Ein Rechteck hat die Seiten $8\,\text{cm}$ und $5\,\text{cm}$. Wie lang sind alle Seiten zusammen? Wie viele Diagonalen hat es?
+
+```{math-exercise}
+#| label: k5-geo-viereck-4
+#| field-labels: Seiten, Diagonalen
+Seiten zusammen: _[26] cm
+Diagonalen: _[2]
+```
+
+::: {.hint}
+Gegenüberliegende Seiten sind gleich lang.
+:::
+
+::: {.solution}
+$2 \cdot 8 + 2 \cdot 5 = 26\,\text{cm}$; jedes Viereck hat 2 Diagonalen.
+:::
+
+**Aufgabe 5:** Welches Viereck hat zwei Paare gleich langer **benachbarter** Seiten, und seine Diagonalen stehen senkrecht aufeinander? (kein Quadrat, keine Raute)
+
+```{math-exercise}
+#| label: k5-geo-viereck-5
+#| mode: string_ci
+__[Drachenviereck]
+```
+
+::: {.hint}
+Denk an einen Flugdrachen.
+:::
+
+::: {.solution}
+Das **Drachenviereck**.
+:::
+
+**Aufgabe 6:** ⭐ Knobelaufgabe: Wie viele Rechtecke (auch Quadrate) kannst du in einem $2 \times 2$-Gitter aus vier gleichen Kästchen finden?
+
+```{math-exercise}
+#| label: k5-geo-viereck-6
+Anzahl: _[9]
+```
+
+::: {.hint}
+Zähle: einzelne Kästchen, Zweier-Rechtecke waagerecht, Zweier-Rechtecke senkrecht, das ganze Quadrat.
+:::
+
+::: {.solution}
+4 kleine Quadrate + 2 waagerechte + 2 senkrechte Rechtecke + 1 großes Quadrat = **9**.
+:::

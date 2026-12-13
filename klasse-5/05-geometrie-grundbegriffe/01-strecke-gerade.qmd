@@ -74,3 +74,50 @@ $7{,}5\,\text{cm} = 75\,\text{mm}$. Die Hälfte davon …
 ::: {.solution}
 $75\,\text{mm} : 2 = 37{,}5\,\text{mm}$.
 :::
+
+**Aufgabe 4:** Wie viele Strecken kannst du zwischen 5 Punkten zeichnen, von denen keine drei auf einer Geraden liegen?
+
+```{math-exercise}
+#| label: k5-geo-linie-4
+Anzahl: _[10]
+```
+
+::: {.hint}
+Von jedem Punkt gehen 4 Strecken aus. Aber jede Strecke wird dabei doppelt gezählt.
+:::
+
+::: {.solution}
+$5 \cdot 4 : 2 = 10$ Strecken.
+:::
+
+**Aufgabe 5:** Die Punkte $A$, $B$, $C$ liegen in dieser Reihenfolge auf einer Geraden. $|\overline{AB}| = 4\,\text{cm}$ und $|\overline{AC}| = 11\,\text{cm}$. Wie lang ist $\overline{BC}$?
+
+```{math-exercise}
+#| label: k5-geo-linie-5
+$|\overline{BC}| =$ _[7] cm
+```
+
+::: {.hint}
+Zeichne eine Skizze: $B$ liegt zwischen $A$ und $C$.
+:::
+
+::: {.solution}
+$11 - 4 = 7\,\text{cm}$.
+:::
+
+**Aufgabe 6:** ⭐ Knobelaufgabe: Drei Geraden können sich höchstens in wie vielen Punkten schneiden? Und vier Geraden?
+
+```{math-exercise}
+#| label: k5-geo-linie-6
+#| field-labels: drei, vier
+drei Geraden: _[3]
+vier Geraden: _[6]
+```
+
+::: {.hint}
+Jedes Paar von Geraden kann sich höchstens einmal schneiden. Wie viele Paare gibt es?
+:::
+
+::: {.solution}
+3 Geraden: 3 Paare → höchstens 3 Schnittpunkte. 4 Geraden: 6 Paare → höchstens 6.
+:::

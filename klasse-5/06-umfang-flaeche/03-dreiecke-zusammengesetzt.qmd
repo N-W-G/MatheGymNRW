@@ -82,3 +82,33 @@ Ergänzen: Quadrat minus Dreieck.
 ::: {.solution}
 $100 - 4 \cdot 4 : 2 = 100 - 8 = 92\,\text{cm}^2$.
 :::
+
+**Aufgabe 5:** Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten $12\,\text{cm}$ und $5\,\text{cm}$. Berechne den Flächeninhalt.
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-5
+$A =$ _[30] cm²
+```
+
+::: {.hint}
+Halbes Rechteck: $12 \cdot 5 : 2$.
+:::
+
+::: {.solution}
+$60 : 2 = 30\,\text{cm}^2$.
+:::
+
+**Aufgabe 6:** Ein Hausgiebel besteht aus einem Rechteck ($8\,\text{m}$ breit, $3\,\text{m}$ hoch) und darauf einem Dreieck aus zwei rechtwinkligen Dreiecken (je $4\,\text{m}$ breit, $3\,\text{m}$ hoch). Wie groß ist die Giebelfläche?
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-6
+Fläche: _[36] m²
+```
+
+::: {.hint}
+Rechteck $8 \cdot 3$, dazu zweimal $4 \cdot 3 : 2$.
+:::
+
+::: {.solution}
+$24 + 6 + 6 = 36\,\text{m}^2$.
+:::

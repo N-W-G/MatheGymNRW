@@ -59,3 +59,53 @@ Durch jede Ecke und die Mitte der gegenüberliegenden Seite geht eine Achse.
 ::: {.solution}
 **3** Symmetrieachsen.
 :::
+
+**Aufgabe 4:** Wie viele Ecken und Kanten hat ein Würfel?
+
+```{math-exercise}
+#| label: k5-grund-form-4
+#| field-labels: Ecken, Kanten
+Ecken: _[8]
+Kanten: _[12]
+```
+
+::: {.hint}
+Stell dir einen Spielwürfel vor: oben 4 Ecken, unten 4 Ecken.
+:::
+
+::: {.solution}
+8 Ecken, 12 Kanten.
+:::
+
+**Aufgabe 5:** Wie heißt der Körper? Ein Fußball hat die Form einer …, eine Konservendose die Form eines …
+
+```{math-exercise}
+#| label: k5-grund-form-5
+#| mode: string_ci
+#| field-labels: Fußball, Dose
+Fußball: __[Kugel]
+Dose: __[Zylinder]
+```
+
+::: {.hint}
+Die Dose hat oben und unten einen Kreis.
+:::
+
+::: {.solution}
+Kugel und Zylinder.
+:::
+
+**Aufgabe 6:** ⭐ Knobelaufgabe: Wie viele Dreiecke siehst du in einem Quadrat, wenn du **beide** Diagonalen einzeichnest?
+
+```{math-exercise}
+#| label: k5-grund-form-6
+Anzahl: _[8]
+```
+
+::: {.hint}
+Zähle die 4 kleinen Dreiecke in der Mitte – und dann die großen, die je aus zwei kleinen bestehen.
+:::
+
+::: {.solution}
+4 kleine Dreiecke + 4 große (jede Diagonale teilt das Quadrat in 2 Dreiecke) = **8**.
+:::

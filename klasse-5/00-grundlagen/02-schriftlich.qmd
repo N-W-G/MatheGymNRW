@@ -72,3 +72,50 @@ b) $123 \cdot 10 + 123 \cdot 2$.
 ::: {.solution}
 a) $1\,715$ b) $1\,230 + 246 = 1\,476$
 :::
+
+**Aufgabe 4:** Mache zuerst einen Überschlag (auf Hunderter gerundet), dann rechne genau: $389 + 512$.
+
+```{math-exercise}
+#| label: k5-grund-schrift-4
+#| field-labels: Überschlag, genau
+Überschlag: _[900]
+Genau: _[901]
+```
+
+::: {.hint}
+Überschlag: $400 + 500$. Genau: schriftlich untereinander.
+:::
+
+::: {.solution}
+Überschlag $400 + 500 = 900$, genau $901$. Das Ergebnis passt zum Überschlag.
+:::
+
+**Aufgabe 5:** Ein Bauer erntet am Montag $1\,248\,\text{kg}$ Äpfel, am Dienstag $967\,\text{kg}$. Davon verkauft er $1\,580\,\text{kg}$. Wie viel bleibt übrig?
+
+```{math-exercise}
+#| label: k5-grund-schrift-5
+Rest: _[635] kg
+```
+
+::: {.hint}
+Erst addieren, dann subtrahieren.
+:::
+
+::: {.solution}
+$1\,248 + 967 = 2\,215$, $\;2\,215 - 1\,580 = 635\,\text{kg}$.
+:::
+
+**Aufgabe 6:** ⭐ Knobelaufgabe: Finde die fehlende Ziffer: $4\square7 + 285 = 762$. Welche Ziffer steht im Kästchen?
+
+```{math-exercise}
+#| label: k5-grund-schrift-6
+Ziffer: _[7]
+```
+
+::: {.hint}
+Rechne $762 - 285$.
+:::
+
+::: {.solution}
+$762 - 285 = 477$, also steht eine **7** im Kästchen.
+:::

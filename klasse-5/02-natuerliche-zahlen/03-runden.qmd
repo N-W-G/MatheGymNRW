@@ -88,3 +88,53 @@ Ab welcher Zahl wird auf $4\,700$ **auf**gerundet? Bis zu welcher Zahl wird auf 
 ::: {.solution}
 Von $4\,650$ (aufrunden) bis $4\,749$ (abrunden) ergibt sich $4\,700$. $4\,750$ würde schon $4\,800$ ergeben.
 :::
+
+**Aufgabe 5:** Runde $48\,651$ auf Zehner, Hunderter und Tausender.
+
+```{math-exercise}
+#| label: k5-nat-runden-5
+#| field-labels: Zehner, Hunderter, Tausender
+Zehner: _[48650]
+Hunderter: _[48700]
+Tausender: _[49000]
+```
+
+::: {.hint}
+Schau jeweils auf die Ziffer rechts neben der Rundungsstelle: 0–4 abrunden, 5–9 aufrunden.
+:::
+
+::: {.solution}
+$48\,650$; $48\,700$; $49\,000$.
+:::
+
+**Aufgabe 6:** Überschlage: Ein Schulfest hat 487 Besucher, jeder zahlt $3\,€$ Eintritt. Rund wie viel Euro werden eingenommen? (Runde die Besucherzahl auf Hunderter.)
+
+```{math-exercise}
+#| label: k5-nat-runden-6
+Überschlag: _[1500] €
+```
+
+::: {.hint}
+$487 \approx 500$.
+:::
+
+::: {.solution}
+$500 \cdot 3 = 1\,500\,€$ (genau: $1\,461\,€$).
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Eine Zahl wurde auf Hunderter gerundet und ergibt $3\,700$. Welches ist die kleinste und welches die größte Zahl, die das sein kann?
+
+```{math-exercise}
+#| label: k5-nat-runden-7
+#| field-labels: kleinste, größte
+kleinste: _[3650]
+größte: _[3749]
+```
+
+::: {.hint}
+Ab welcher Zahl wird auf $3\,700$ aufgerundet, bis wann abgerundet?
+:::
+
+::: {.solution}
+Von $3\,650$ (aufrunden) bis $3\,749$ (abrunden).
+:::

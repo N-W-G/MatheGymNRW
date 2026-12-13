@@ -94,3 +94,53 @@ Stell dir beide als Teile derselben Tafel Schokolade mit 15 Stücken vor: $\frac
 ::: {.solution}
 $\frac23 = \frac{10}{15}$ und $\frac35 = \frac{9}{15}$, also ist $\frac23$ größer.
 :::
+
+**Aufgabe 5:** Ein Kuchen wird in 12 gleiche Stücke geschnitten. Tim isst 3, Anna 2 Stücke. Welcher Anteil des Kuchens ist noch übrig?
+
+```{math-exercise}
+#| label: k5-bruch-anteil-5
+#| mode: exact
+übrig: _[7/12]
+```
+
+::: {.hint}
+Zähle die übrigen Stücke: $12 - 3 - 2$.
+:::
+
+::: {.solution}
+$\frac{7}{12}$ des Kuchens.
+:::
+
+**Aufgabe 6:** Welcher Bruchteil einer Stunde sind 20 Minuten, welcher 45 Minuten? Gib gekürzt an.
+
+```{math-exercise}
+#| label: k5-bruch-anteil-6
+#| mode: exact
+#| field-labels: 20 min, 45 min
+20 min: _[1/3] h
+45 min: _[3/4] h
+```
+
+::: {.hint}
+Eine Stunde hat 60 Minuten: $\frac{20}{60}$ und $\frac{45}{60}$.
+:::
+
+::: {.solution}
+$\frac{20}{60} = \frac13$, $\frac{45}{60} = \frac34$.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Welcher Bruch liegt genau in der Mitte zwischen $\frac14$ und $\frac12$?
+
+```{math-exercise}
+#| label: k5-bruch-anteil-7
+#| mode: exact
+_[3/8]
+```
+
+::: {.hint}
+Schreibe beide mit dem Nenner 8: $\frac{2}{8}$ und $\frac{4}{8}$.
+:::
+
+::: {.solution}
+Zwischen $\frac28$ und $\frac48$ liegt genau $\frac38$.
+:::

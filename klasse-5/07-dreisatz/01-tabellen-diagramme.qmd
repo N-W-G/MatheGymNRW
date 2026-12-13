@@ -83,3 +83,38 @@ Ist $24$ das Doppelte von $14$?
 ::: {.solution}
 Nein: $2 \cdot 14 = 28 \neq 24$. Die Grundgebühr zahlt man nur einmal, deshalb gilt hier „doppelt so viel → doppelt so viel“ nicht.
 :::
+
+**Aufgabe 5:** Setze die Tabelle fort: Für 2 Liter Saft braucht man 6 Orangen.
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-5
+#| field-labels: 4 Liter, 1 Liter, 5 Liter
+4 Liter: _[12] Orangen
+1 Liter: _[3] Orangen
+5 Liter: _[15] Orangen
+```
+
+::: {.hint}
+Doppelt so viel Saft → doppelt so viele Orangen; halb so viel → halb so viele.
+:::
+
+::: {.solution}
+$12$, $3$, $15$.
+:::
+
+**Aufgabe 6:** ⭐ Knobelaufgabe: Eine Kerze ist $20\,\text{cm}$ lang und brennt pro Stunde $2\,\text{cm}$ ab. Wie lang ist sie nach 6 Stunden? Nach wie vielen Stunden ist sie abgebrannt?
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-6
+#| field-labels: nach 6 h, abgebrannt
+nach 6 h: _[8] cm
+abgebrannt nach: _[10] h
+```
+
+::: {.hint}
+Jede Stunde werden 2 cm abgezogen.
+:::
+
+::: {.solution}
+$20 - 6 \cdot 2 = 8\,\text{cm}$; $20 : 2 = 10$ Stunden.
+:::

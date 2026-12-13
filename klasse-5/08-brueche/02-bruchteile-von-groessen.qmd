@@ -76,3 +76,55 @@ Buch: $24 : 4$. Kino: $24 : 3$. Beides vom ursprünglichen Betrag!
 ::: {.solution}
 Buch $6\,€$, Kino $8\,€$, Rest $24 - 6 - 8 = 10\,€$.
 :::
+
+**Aufgabe 5:** Berechne.
+
+```{math-exercise}
+#| label: k5-bruch-teil-5
+#| field-labels: a, b, c
+a) $\frac{2}{5}$ von $1\,\text{km}$: _[400] m
+b) $\frac{3}{10}$ von $2\,\text{kg}$: _[600] g
+c) $\frac{5}{6}$ von $1\,\text{h}$: _[50] min
+```
+
+::: {.hint}
+Rechne zuerst in die kleinere Einheit um: $1\,\text{km} = 1\,000\,\text{m}$ usw.
+:::
+
+::: {.solution}
+a) $1\,000 : 5 \cdot 2 = 400\,\text{m}$ b) $2\,000 : 10 \cdot 3 = 600\,\text{g}$ c) $60 : 6 \cdot 5 = 50\,\text{min}$
+:::
+
+**Aufgabe 6:** Ein Fahrrad kostet $360\,€$. Im Ausverkauf gibt es $\frac{1}{4}$ Rabatt. Wie viel spart man, und was kostet es dann?
+
+```{math-exercise}
+#| label: k5-bruch-teil-6
+#| field-labels: Ersparnis, Preis
+Ersparnis: _[90] €
+neuer Preis: _[270] €
+```
+
+::: {.hint}
+$\frac14$ von $360\,€$.
+:::
+
+::: {.solution}
+$360 : 4 = 90\,€$ gespart, $270\,€$ neuer Preis.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: Lisa hat schon $\frac{2}{3}$ ihres Buches gelesen, das sind 120 Seiten. Wie viele Seiten hat das Buch, wie viele fehlen noch?
+
+```{math-exercise}
+#| label: k5-bruch-teil-7
+#| field-labels: Buch, Rest
+ganzes Buch: _[180] Seiten
+noch zu lesen: _[60] Seiten
+```
+
+::: {.hint}
+$\frac13$ sind $120 : 2 = 60$ Seiten.
+:::
+
+::: {.solution}
+Das Buch hat $3 \cdot 60 = 180$ Seiten, es fehlen noch $60$.
+:::

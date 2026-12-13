@@ -78,3 +78,51 @@ Eine Flasche kostet $18 : 12 = 1{,}50\,€$. Oder geschickt: Erst auf $4$ Flasch
 ::: {.solution}
 $1{,}50\,€ \cdot 20 = 30\,€$.
 :::
+
+**Aufgabe 5:** 3 kg Kartoffeln kosten $4{,}50\,€$. Wie viel kosten 7 kg?
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-5
+#| mode: numeric
+Preis: _[10.50] €
+```
+
+::: {.hint}
+1 kg kostet $4{,}50 : 3 = 1{,}50\,€$.
+:::
+
+::: {.solution}
+$7 \cdot 1{,}50 = 10{,}50\,€$.
+:::
+
+**Aufgabe 6:** Ein Drucker schafft 45 Seiten in 3 Minuten. Wie viele Seiten schafft er in 10 Minuten? Wie lange braucht er für 120 Seiten?
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-6
+#| field-labels: Seiten, Zeit
+Seiten in 10 min: _[150]
+Zeit für 120 Seiten: _[8] min
+```
+
+::: {.hint}
+In 1 Minute: $45 : 3 = 15$ Seiten.
+:::
+
+::: {.solution}
+$15 \cdot 10 = 150$ Seiten; $120 : 15 = 8$ Minuten.
+:::
+
+**Aufgabe 7:** ⭐ Knobelaufgabe: 4 Kinder brauchen zusammen 6 Tage, um ein großes Puzzle zu legen. Wie lange brauchen 8 Kinder (wenn alle gleich schnell puzzeln)?
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-7
+Tage: _[3]
+```
+
+::: {.hint}
+Vorsicht: Mehr Kinder brauchen **weniger** Zeit! Doppelt so viele Kinder → halb so viel Zeit.
+:::
+
+::: {.solution}
+$6 : 2 = 3$ Tage. (Das ist kein „je mehr, desto mehr“-Zusammenhang – solche lernst du in Klasse 7 genauer kennen.)
+:::
