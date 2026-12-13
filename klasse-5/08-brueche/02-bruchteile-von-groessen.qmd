@@ -1,0 +1,78 @@
+---
+title: "Bruchteile von Größen"
+description: "Bruchteile von Mengen berechnen und vom Teil auf das Ganze schließen."
+engine: markdown
+---
+
+::: {.merke}
+**Bruchteil berechnen**: Teile durch den Nenner, nimm mal den Zähler.
+
+$\frac{3}{4}$ von $20\,€$: $\;20\,€ : 4 = 5\,€$, $\;5\,€ \cdot 3 = 15\,€$.
+
+**Vom Teil zum Ganzen** (rückwärts): $\frac{2}{5}$ sind $12$ Kinder → $\frac15$ sind $6$ Kinder → das Ganze ($\frac55$) sind $30$ Kinder.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne.
+
+```{math-exercise}
+#| label: k5-bruch-teil-1
+#| field-labels: a, b, c
+a) $\frac{1}{3}$ von $27\,\text{kg}$: _[9] kg
+b) $\frac{3}{5}$ von $40\,\text{m}$: _[24] m
+c) $\frac{3}{4}$ von $1\,\text{h}$: _[45] min
+```
+
+::: {.hint}
+Bei c): Rechne $1\,\text{h}$ zuerst in Minuten um.
+:::
+
+::: {.solution}
+a) $27 : 3 = 9\,\text{kg}$ b) $40 : 5 \cdot 3 = 24\,\text{m}$ c) $60 : 4 \cdot 3 = 45\,\text{min}$
+:::
+
+**Aufgabe 2:** Von $600$ Schülerinnen und Schülern einer Schule kommen $\frac{2}{3}$ mit dem Bus. Wie viele sind das?
+
+```{math-exercise}
+#| label: k5-bruch-teil-2
+mit dem Bus: _[400]
+```
+
+::: {.hint}
+$600 : 3 \cdot 2$.
+:::
+
+::: {.solution}
+$600 : 3 = 200$, $200 \cdot 2 = 400$.
+:::
+
+**Aufgabe 3:** $\frac{3}{8}$ einer Strecke sind $15\,\text{km}$. Wie lang ist die ganze Strecke?
+
+```{math-exercise}
+#| label: k5-bruch-teil-3
+ganze Strecke: _[40] km
+```
+
+::: {.hint}
+Rückwärts: $\frac18$ der Strecke sind $15 : 3$ km.
+:::
+
+::: {.solution}
+$\frac18$ sind $5\,\text{km}$, die ganze Strecke ($\frac88$) ist $40\,\text{km}$.
+:::
+
+**Aufgabe 4:** Tom hat $24\,€$. Er gibt $\frac14$ für ein Buch und $\frac13$ für Kino aus. Wie viel Geld bleibt ihm?
+
+```{math-exercise}
+#| label: k5-bruch-teil-4
+Rest: _[10] €
+```
+
+::: {.hint}
+Buch: $24 : 4$. Kino: $24 : 3$. Beides vom ursprünglichen Betrag!
+:::
+
+::: {.solution}
+Buch $6\,€$, Kino $8\,€$, Rest $24 - 6 - 8 = 10\,€$.
+:::

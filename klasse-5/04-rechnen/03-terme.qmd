@@ -1,0 +1,88 @@
+---
+title: "Rechenterme und Fachbegriffe"
+description: "Summe, Differenz, Produkt und Quotient benennen und Rechenausdrücke aufstellen."
+engine: markdown
+---
+
+Ein **Term** ist ein Rechenausdruck wie $3 \cdot (12 - 5)$. Den Namen eines Terms bestimmt die Rechenart, die **zuletzt** ausgeführt wird.
+
+::: {.merke}
+| Rechenart | Term heißt | Teile heißen | Ergebnis heißt |
+|---|---|---|---|
+| $+$ | Summe | Summand + Summand | Wert der Summe |
+| $-$ | Differenz | Minuend − Subtrahend | Wert der Differenz |
+| $\cdot$ | Produkt | Faktor · Faktor | Wert des Produkts |
+| $:$ | Quotient | Dividend : Divisor | Wert des Quotienten |
+:::
+
+::: {.beispiel}
+„Multipliziere die Summe von 4 und 6 mit 3.“ → $(4 + 6) \cdot 3 = 30$. Der Term ist ein **Produkt**, weil zuletzt multipliziert wird.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Berechne den Wert.
+
+```{math-exercise}
+#| label: k5-rechnen-term-1
+#| field-labels: a, b, c
+a) Die Summe von $48$ und $27$: _[75]
+b) Die Differenz von $100$ und $36$: _[64]
+c) Der Quotient von $96$ und $8$: _[12]
+```
+
+::: {.hint}
+Bei Differenz und Quotient kommt es auf die Reihenfolge an: Die zuerst genannte Zahl steht vorne.
+:::
+
+::: {.solution}
+a) $75$ b) $100 - 36 = 64$ c) $96 : 8 = 12$
+:::
+
+**Aufgabe 2:** Welche Rechenart wird **zuletzt** ausgeführt? Schreibe *Summe*, *Differenz*, *Produkt* oder *Quotient*.
+
+```{math-exercise}
+#| label: k5-rechnen-term-2
+#| mode: string_ci
+#| field-labels: a, b
+a) $(12 - 4) \cdot 5$ ist ein __[Produkt]
+b) $12 - 4 \cdot 5$ ist eine __[Differenz]
+```
+
+::: {.hint}
+In a) wird zuerst die Klammer gerechnet. In b) gilt Punkt vor Strich – was kommt also zuletzt?
+:::
+
+::: {.solution}
+a) **Produkt** (zuletzt mal 5) b) **Differenz** (zuerst $4 \cdot 5$, zuletzt minus)
+:::
+
+**Aufgabe 3:** „Dividiere die Differenz von $90$ und $18$ durch $8$.“ Berechne den Wert.
+
+```{math-exercise}
+#| label: k5-rechnen-term-3
+Wert: _[9]
+```
+
+::: {.hint}
+Term: $(90 - 18) : 8$.
+:::
+
+::: {.solution}
+$(90 - 18) : 8 = 72 : 8 = 9$.
+:::
+
+**Aufgabe 4:** Mia kauft $3$ Hefte zu je $2\,€$ und einen Füller für $12\,€$. Sie bezahlt mit $50\,€$. Stelle einen Term auf und berechne das Rückgeld.
+
+```{math-exercise}
+#| label: k5-rechnen-term-4
+Rückgeld: _[32] €
+```
+
+::: {.hint}
+Term: $50 - (3 \cdot 2 + 12)$.
+:::
+
+::: {.solution}
+$50 - (6 + 12) = 50 - 18 = 32\,€$.
+:::

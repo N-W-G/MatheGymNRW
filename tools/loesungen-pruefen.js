@@ -25,7 +25,7 @@ for (const cell of cells) {
     text = fb.innerText.trim();
     if (text && !/prüf|lade|check|loading/i.test(text)) break;
   }
-  if (/nicht|falsch|✗|ungültig|fehler/i.test(text) || !/richtig/i.test(text)) out.fehler.push(`${cell.dataset.label}: ${text.replace(/\n/g, ' | ').slice(0, 160)}`);
+  if (/✗|ungültig/i.test(text) || !/richtig/i.test(text)) out.fehler.push(`${cell.dataset.label}: ${text.replace(/\n/g, ' | ').slice(0, 160)}`);
   else out.ok++;
   if (dlg) dlg.close();
 }

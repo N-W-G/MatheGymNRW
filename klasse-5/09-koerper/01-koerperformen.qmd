@@ -1,0 +1,87 @@
+---
+title: "Körperformen erkennen"
+description: "Würfel, Quader, Pyramide, Zylinder, Kegel und Kugel: Ecken, Kanten und Flächen."
+engine: markdown
+---
+
+::: {.merke}
+| Körper | Flächen | Kanten | Ecken | Beispiel |
+|---|---|---|---|---|
+| Würfel | 6 gleiche Quadrate | 12 | 8 | Spielwürfel |
+| Quader | 6 Rechtecke | 12 | 8 | Schuhkarton |
+| quadratische Pyramide | 1 Quadrat, 4 Dreiecke | 8 | 5 | Pyramiden in Ägypten |
+| Zylinder | 2 Kreise, 1 gekrümmte Fläche | 2 (gekrümmt) | 0 | Konservendose |
+| Kegel | 1 Kreis, 1 gekrümmte Fläche | 1 | 0 (eine Spitze) | Eistüte |
+| Kugel | 1 gekrümmte Fläche | 0 | 0 | Ball |
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Wie heißt der Körper?
+
+```{math-exercise}
+#| label: k5-koerper-form-1
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Eine Getränkedose hat die Form eines __[Zylinder]
+b) Eine Eistüte hat die Form eines __[Kegel]
+c) Ein Spielwürfel hat die Form eines __[Würfel]
+```
+
+::: {.hint}
+Schau in die Tabelle bei „Beispiel“.
+:::
+
+::: {.solution}
+a) Zylinder b) Kegel c) Würfel
+:::
+
+**Aufgabe 2:** Wie viele Ecken, Kanten und Flächen hat ein Quader?
+
+```{math-exercise}
+#| label: k5-koerper-form-2
+#| field-labels: Ecken, Kanten, Flächen
+Ecken: _[8]
+Kanten: _[12]
+Flächen: _[6]
+```
+
+::: {.hint}
+Denk an einen Schuhkarton: oben 4 Ecken, unten 4 Ecken.
+:::
+
+::: {.solution}
+8 Ecken, 12 Kanten, 6 Flächen.
+:::
+
+**Aufgabe 3:** Ein Kantenmodell eines Würfels mit $5\,\text{cm}$ Kantenlänge wird aus Draht gebaut. Wie viel Draht braucht man?
+
+```{math-exercise}
+#| label: k5-koerper-form-3
+Draht: _[60] cm
+```
+
+::: {.hint}
+Ein Würfel hat 12 gleich lange Kanten.
+:::
+
+::: {.solution}
+$12 \cdot 5 = 60\,\text{cm}$.
+:::
+
+**Aufgabe 4:** Eine Pyramide hat als Grundfläche ein **Sechseck**. Wie viele Ecken und wie viele Kanten hat sie?
+
+```{math-exercise}
+#| label: k5-koerper-form-4
+#| field-labels: Ecken, Kanten
+Ecken: _[7]
+Kanten: _[12]
+```
+
+::: {.hint}
+Die Grundfläche hat 6 Ecken und 6 Kanten. Dazu kommt die Spitze, und von jeder Ecke der Grundfläche geht eine Kante zur Spitze.
+:::
+
+::: {.solution}
+Ecken: $6 + 1 = 7$. Kanten: $6 + 6 = 12$.
+:::

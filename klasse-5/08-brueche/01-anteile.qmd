@@ -1,0 +1,96 @@
+---
+title: "Anteile als Brüche"
+description: "Was ein Bruch bedeutet: Zähler, Nenner und Anteile an einem Ganzen."
+engine: markdown
+---
+
+Eine Pizza wird in $8$ gleich große Stücke geteilt. Du isst $3$ davon. Dann hast du $\frac{3}{8}$ der Pizza gegessen.
+
+```{=html}
+<svg viewBox="0 0 120 120" width="120" role="img" aria-label="Kreis in 8 gleiche Stücke geteilt, 3 davon gefärbt">
+  <g stroke="#2b3648" stroke-width="1.5">
+    <path d="M60 60 L60 10 A50 50 0 0 1 95.36 24.64 Z" fill="#ffb84d"/>
+    <path d="M60 60 L95.36 24.64 A50 50 0 0 1 110 60 Z" fill="#ffb84d"/>
+    <path d="M60 60 L110 60 A50 50 0 0 1 95.36 95.36 Z" fill="#ffb84d"/>
+    <circle cx="60" cy="60" r="50" fill="none"/>
+    <line x1="60" y1="60" x2="60" y2="110"/><line x1="60" y1="60" x2="24.64" y2="95.36"/><line x1="60" y1="60" x2="10" y2="60"/><line x1="60" y1="60" x2="24.64" y2="24.64"/><line x1="60" y1="60" x2="95.36" y2="95.36"/>
+  </g>
+</svg>
+```
+
+::: {.merke}
+$$\frac{3}{8} \quad \begin{array}{l} \leftarrow \text{Zähler: so viele Teile werden genommen} \\ \leftarrow \text{Nenner: in so viele gleich große Teile wird das Ganze geteilt} \end{array}$$
+
+- Die Teile müssen **gleich groß** sein.
+- $\frac{8}{8} = 1$ Ganzes. Ein Bruch mit Zähler größer als Nenner ist mehr als ein Ganzes: $\frac{5}{4} = 1\frac14$.
+:::
+
+Brüche gibst du mit Schrägstrich ein: `3/8`.
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Welcher Anteil der Pizza oben ist gefärbt, welcher nicht?
+
+```{math-exercise}
+#| label: k5-bruch-anteil-1
+#| mode: exact
+#| field-labels: gefärbt, nicht gefärbt
+gefärbt: _[3/8]
+nicht gefärbt: _[5/8]
+```
+
+::: {.hint}
+Zähle die gefärbten Stücke. Insgesamt sind es 8 Stücke.
+:::
+
+::: {.solution}
+Gefärbt $\frac38$, nicht gefärbt $\frac58$. Zusammen $\frac88 = 1$.
+:::
+
+**Aufgabe 2:** In einer Klasse sind $28$ Kinder, $12$ davon sind Mädchen. Welcher Anteil der Klasse sind Mädchen? Gib den Anteil als Bruch an.
+
+```{math-exercise}
+#| label: k5-bruch-anteil-2
+#| field-labels: Anteil
+Anteil der Mädchen: _[12/28]
+```
+
+::: {.hint}
+Anteil $= \frac{\text{Teil}}{\text{Ganzes}}$. Das Ganze ist die ganze Klasse.
+:::
+
+::: {.solution}
+$\frac{12}{28}$. Gekürzt (beide durch 4): $\frac37$. Beide Schreibweisen sind richtig.
+:::
+
+**Aufgabe 3:** Eine Stunde hat 60 Minuten. Welcher Bruchteil einer Stunde sind $15$ Minuten? Gib den **gekürzten** Bruch an.
+
+```{math-exercise}
+#| label: k5-bruch-anteil-3
+#| mode: exact
+Anteil: _[1/4]
+```
+
+::: {.hint}
+$\frac{15}{60}$ – wie oft passen 15 Minuten in eine Stunde?
+:::
+
+::: {.solution}
+$\frac{15}{60} = \frac14$, eine Viertelstunde.
+:::
+
+**Aufgabe 4:** Welcher Bruch ist größer: $\frac{2}{3}$ oder $\frac{3}{5}$? Gib den größeren ein.
+
+```{math-exercise}
+#| label: k5-bruch-anteil-4
+#| mode: exact
+größerer Bruch: _[2/3]
+```
+
+::: {.hint}
+Stell dir beide als Teile derselben Tafel Schokolade mit 15 Stücken vor: $\frac23$ sind 10 Stücke, $\frac35$ sind …
+:::
+
+::: {.solution}
+$\frac23 = \frac{10}{15}$ und $\frac35 = \frac{9}{15}$, also ist $\frac23$ größer.
+:::

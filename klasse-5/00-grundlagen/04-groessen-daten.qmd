@@ -1,0 +1,65 @@
+---
+title: "Größen und Daten im Alltag"
+description: "Uhrzeiten, Geldbeträge und einfache Tabellen aus der Grundschule."
+engine: markdown
+---
+
+::: {.merke}
+- $1\,€ = 100\,\text{ct}$, $\;1\,\text{m} = 100\,\text{cm}$, $\;1\,\text{kg} = 1\,000\,\text{g}$, $\;1\,\text{h} = 60\,\text{min}$.
+- Bei Uhrzeiten rechnest du in **Schritten** bis zur vollen Stunde.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ein Hörspiel beginnt um 16:40 Uhr und dauert 35 Minuten. Wann endet es? Gib Stunde und Minute an.
+
+```{math-exercise}
+#| label: k5-grund-alltag-1
+#| field-labels: Stunde, Minute
+_[17] Uhr _[15]
+```
+
+::: {.hint}
+16:40 → 17:00 sind 20 Minuten. Es bleiben noch 15 Minuten.
+:::
+
+::: {.solution}
+17:15 Uhr.
+:::
+
+**Aufgabe 2:** Du kaufst einen Saft für $1\,€\ 20\,\text{ct}$ und eine Brezel für $85\,\text{ct}$. Wie viele Cent kostet beides?
+
+```{math-exercise}
+#| label: k5-grund-alltag-2
+zusammen: _[205] ct
+```
+
+::: {.hint}
+$1\,€\ 20\,\text{ct} = 120\,\text{ct}$.
+:::
+
+::: {.solution}
+$120 + 85 = 205\,\text{ct}$ (also $2\,€\ 5\,\text{ct}$).
+:::
+
+**Aufgabe 3:** In einer Tabelle steht, wie viele Bücher Kinder im Monat gelesen haben: Ali $4$, Ben $2$, Clara $5$, Dana $1$. Wie viele Bücher sind das zusammen, und wer hat am meisten gelesen?
+
+```{math-exercise}
+#| label: k5-grund-alltag-3
+#| field-labels: zusammen
+zusammen: _[12] Bücher
+```
+
+```{math-exercise}
+#| label: k5-grund-alltag-4
+#| mode: string_ci
+am meisten gelesen hat: __[Clara]
+```
+
+::: {.hint}
+Vergleiche die Zahlen: Welche ist am größten?
+:::
+
+::: {.solution}
+$4 + 2 + 5 + 1 = 12$ Bücher; Clara hat mit $5$ am meisten gelesen.
+:::

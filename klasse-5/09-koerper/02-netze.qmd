@@ -1,0 +1,72 @@
+---
+title: "Netze und Schrägbilder"
+description: "Würfel- und Quadernetze erkennen und Schrägbilder verstehen."
+engine: markdown
+---
+
+Schneidest du einen Würfel entlang einiger Kanten auf und klappst ihn flach auseinander, entsteht ein **Netz**. Ein Würfelnetz besteht aus $6$ Quadraten. Nicht jede Anordnung von 6 Quadraten ist ein Netz!
+
+```{=html}
+<svg viewBox="0 0 200 150" width="200" role="img" aria-label="Würfelnetz in Kreuzform mit nummerierten Flächen 1 bis 6">
+  <g font-size="16" text-anchor="middle" fill="#2b3648" stroke="#3b5bdb" stroke-width="2">
+    <rect x="50" y="5" width="45" height="45" fill="#dbe4ff"/><rect x="5" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="50" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="95" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="140" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="50" y="95" width="45" height="45" fill="#dbe4ff"/>
+    <g stroke="none"><text x="72" y="33">1</text><text x="27" y="78">2</text><text x="72" y="78">3</text><text x="117" y="78">4</text><text x="162" y="78">5</text><text x="72" y="123">6</text></g>
+  </g>
+</svg>
+```
+
+::: {.merke}
+- Es gibt genau **11** verschiedene Würfelnetze.
+- Im Netz liegen sich zwei Flächen gegenüber, wenn zwischen ihnen in einer Reihe **genau eine** Fläche liegt.
+- Ein **Schrägbild** zeigt einen Körper räumlich: Kanten nach hinten werden schräg (meist $45°$) und **verkürzt** (auf die Hälfte) gezeichnet. Verdeckte Kanten sind gestrichelt.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Falte das Netz oben in Gedanken zu einem Würfel. Welche Fläche liegt gegenüber von Fläche $3$? Und welche gegenüber von Fläche $2$?
+
+```{math-exercise}
+#| label: k5-koerper-netz-1
+#| field-labels: gegenüber 3, gegenüber 2
+gegenüber von 3: _[5]
+gegenüber von 2: _[4]
+```
+
+::: {.hint}
+In der Reihe $2, 3, 4, 5$: Zwischen $3$ und $5$ liegt genau eine Fläche.
+:::
+
+::: {.solution}
+$3$ liegt gegenüber von $5$, $2$ liegt gegenüber von $4$ (und $1$ gegenüber von $6$).
+:::
+
+**Aufgabe 2:** Bei einem Spielwürfel ergeben gegenüberliegende Augenzahlen immer zusammen $7$. Fläche $1$ im Netz hat die Augenzahl $2$. Welche Augenzahl hat Fläche $6$?
+
+```{math-exercise}
+#| label: k5-koerper-netz-2
+Augenzahl auf Fläche 6: _[5]
+```
+
+::: {.hint}
+Fläche $1$ und Fläche $6$ liegen sich gegenüber.
+:::
+
+::: {.solution}
+$7 - 2 = 5$.
+:::
+
+**Aufgabe 3:** Ein Quader ist $4\,\text{cm}$ lang, $3\,\text{cm}$ breit und $2\,\text{cm}$ hoch. Im Schrägbild wird die Breite (nach hinten) auf die Hälfte verkürzt. Wie lang wird diese Kante gezeichnet?
+
+```{math-exercise}
+#| label: k5-koerper-netz-3
+#| mode: numeric
+gezeichnete Länge: _[1.5] cm
+```
+
+::: {.hint}
+Die Hälfte von $3\,\text{cm}$.
+:::
+
+::: {.solution}
+$3\,\text{cm} : 2 = 1{,}5\,\text{cm}$.
+:::

@@ -15,7 +15,8 @@
   let CONF = {};
   try { CONF = JSON.parse((document.querySelector('meta[name="lernpfad"]') || {}).content || '{}'); } catch (e) { /* Standardwerte */ }
   const KEY = `lernpfad:${CONF.key || 'python-path'}:v1`;
-  const PROGRESS_PAGE = CONF.progress || 'progress.html';
+  // Quarto schreibt .html-Pfade in Metadaten relativ um ("../fortschritt.html") – nur der Dateiname zählt
+  const PROGRESS_PAGE = (CONF.progress || 'progress.html').replace(/^(\.\.?\/)+/, '');
   // Bereiche (z. B. Klassen): gewählter Bereich und Kurs (gk/lk), eigener Schlüssel
   const SEL_KEY = `lernpfad:${CONF.key || 'python-path'}:auswahl`;
   let selection = {};
@@ -56,6 +57,7 @@
       genSettings: 'AI settings', genNeedsApi: 'Choose "Direct API" in the AI settings and enter your API key.',
       genUnavailable: 'AI exercises are not available on this page.', genFailed: 'The AI could not create a working exercise. Please try again.',
       showNav: 'Show navigation', hideNav: 'Hide navigation', showToc: 'Show table of contents', hideToc: 'Hide table of contents',
+      numOnly: 'Please enter the result as a number, not a calculation.',
       soon: 'Coming soon', basics: 'Basics', topics: 'Topics', course: 'Course', gk: 'Basic course', lk: 'Advanced course',
       lkTag: 'LK', lkPeek: 'See how this looks in the advanced course', lkPeekTitle: 'In the advanced course (LK)', lkInline: 'Advanced course (LK)',
       lkClose: 'Close', lkNotCounted: 'Advanced-course exercise – it does not count in the basic course.',
@@ -87,6 +89,7 @@
       genSettings: 'KI-Einstellungen', genNeedsApi: 'Wähle in den KI-Einstellungen „Direct API“ und trage deinen API-Schlüssel ein.',
       genUnavailable: 'KI-Aufgaben sind auf dieser Seite nicht verfügbar.', genFailed: 'Die KI konnte keine funktionierende Aufgabe erstellen. Bitte noch einmal versuchen.',
       showNav: 'Navigation einblenden', hideNav: 'Navigation ausblenden', showToc: 'Inhaltsverzeichnis einblenden', hideToc: 'Inhaltsverzeichnis ausblenden',
+      numOnly: 'Gib das Ergebnis als Zahl ein, nicht als Rechnung.',
       soon: 'Bald verfügbar', basics: 'Grundlagen', topics: 'Themenfelder', course: 'Kurs', gk: 'Grundkurs', lk: 'Leistungskurs',
       lkTag: 'LK', lkPeek: 'So sähe das im LK aus', lkPeekTitle: 'So sähe das im Leistungskurs aus', lkInline: 'LK-Vertiefung',
       lkClose: 'Schließen', lkNotCounted: 'LK-Aufgabe – sie zählt im Grundkurs nicht.',
@@ -641,12 +644,35 @@
       if (v !== inp.value) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
     }
   }
+  // Ist die hinterlegte Antwort eine reine Zahl, muss auch eine Zahl eingegeben werden –
+  // sonst ließe sich z. B. „17+56+83“ statt des Ergebnisses eintragen.
+  const NUM = /^-?\d+(\.\d+)?$/;
+  function onlyNumbers(cell) {
+    if (!cell || cell.dataset.mode === 'set') return true;
+    const bad = [...cell.querySelectorAll('input[data-answer]')].filter(inp =>
+      NUM.test(inp.dataset.answer.trim()) && inp.value.trim() !== '' && !NUM.test(inp.value.trim()));
+    let note = cell.querySelector('.lp-num-note');
+    if (!bad.length) { if (note) note.remove(); return true; }
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'lp-fb-note lp-num-note';
+      note.setAttribute('role', 'status');
+      cell.querySelector('.math-exercise-controls').after(note);
+    }
+    note.textContent = `✏️ ${T.numOnly}`;
+    bad[0].focus();
+    return false;
+  }
+  function beforeCheck(e, cell) {
+    decimalComma(cell);
+    if (!onlyNumbers(cell)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('.math-check-btn');
-    if (b) decimalComma(b.closest('.math-exercise-cell'));
+    if (b) beforeCheck(e, b.closest('.math-exercise-cell'));
   }, true);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && e.target.closest) decimalComma(e.target.closest('.math-exercise-cell'));
+    if (e.key === 'Enter' && e.target.closest && e.target.closest('.math-exercise-cell')) beforeCheck(e, e.target.closest('.math-exercise-cell'));
   }, true);
 
   function openHelp(c, item) {

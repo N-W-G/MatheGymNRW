@@ -1,0 +1,89 @@
+---
+title: "Umfang und Fläche von Rechteck und Quadrat"
+description: "Mit den Formeln für Umfang und Flächeninhalt von Rechteck und Quadrat rechnen."
+engine: markdown
+---
+
+::: {.merke}
+Rechteck mit den Seiten $a$ und $b$:
+
+- **Umfang** (einmal außen herum): $u = 2 \cdot a + 2 \cdot b$
+- **Flächeninhalt**: $A = a \cdot b$
+
+Quadrat mit der Seite $a$: $u = 4 \cdot a$, $\;A = a \cdot a$.
+
+Beide Seiten müssen in **derselben Einheit** stehen!
+:::
+
+::: {.beispiel}
+Rechteck $a = 6\,\text{cm}$, $b = 4\,\text{cm}$: $u = 12 + 8 = 20\,\text{cm}$, $A = 6 \cdot 4 = 24\,\text{cm}^2$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ein Rechteck ist $9\,\text{cm}$ lang und $5\,\text{cm}$ breit. Berechne Umfang und Flächeninhalt.
+
+```{math-exercise}
+#| label: k5-flaeche-recht-1
+#| field-labels: u, A
+$u =$ _[28] cm
+$A =$ _[45] cm²
+```
+
+::: {.hint}
+$u = 2 \cdot 9 + 2 \cdot 5$.
+:::
+
+::: {.solution}
+$u = 18 + 10 = 28\,\text{cm}$, $A = 9 \cdot 5 = 45\,\text{cm}^2$.
+:::
+
+**Aufgabe 2:** Ein Quadrat hat den Umfang $36\,\text{m}$. Wie lang ist eine Seite, und wie groß ist der Flächeninhalt?
+
+```{math-exercise}
+#| label: k5-flaeche-recht-2
+#| field-labels: a, A
+$a =$ _[9] m
+$A =$ _[81] m²
+```
+
+::: {.hint}
+Ein Quadrat hat 4 gleich lange Seiten: $36 : 4$.
+:::
+
+::: {.solution}
+$a = 9\,\text{m}$, $A = 9 \cdot 9 = 81\,\text{m}^2$.
+:::
+
+**Aufgabe 3:** Ein rechteckiger Garten ist $12\,\text{m}$ lang und hat den Flächeninhalt $96\,\text{m}^2$. Wie breit ist er? Wie viel Meter Zaun braucht man, um ihn einzuzäunen?
+
+```{math-exercise}
+#| label: k5-flaeche-recht-3
+#| field-labels: Breite, Zaun
+Breite: _[8] m
+Zaun: _[40] m
+```
+
+::: {.hint}
+$A = a \cdot b$, also $b = A : a$. Der Zaun ist der Umfang.
+:::
+
+::: {.solution}
+$b = 96 : 12 = 8\,\text{m}$, Zaun $= 2 \cdot 12 + 2 \cdot 8 = 40\,\text{m}$.
+:::
+
+**Aufgabe 4:** Ein Zimmer ist $4\,\text{m}$ lang und $350\,\text{cm}$ breit. Wie viele m² Teppich braucht man?
+
+```{math-exercise}
+#| label: k5-flaeche-recht-4
+#| mode: numeric
+Teppich: _[14] m²
+```
+
+::: {.hint}
+Rechne zuerst $350\,\text{cm}$ in Meter um.
+:::
+
+::: {.solution}
+$350\,\text{cm} = 3{,}5\,\text{m}$, $A = 4 \cdot 3{,}5 = 14\,\text{m}^2$.
+:::

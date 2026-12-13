@@ -1,0 +1,84 @@
+---
+title: "Rechtwinklige Dreiecke und zusammengesetzte Figuren"
+description: "Flächen durch Zerlegen und Ergänzen bestimmen."
+engine: markdown
+---
+
+Ein **rechtwinkliges Dreieck** ist genau ein halbes Rechteck: Zeichne die Diagonale in ein Rechteck, dann entstehen zwei gleiche rechtwinklige Dreiecke.
+
+::: {.merke}
+- Rechtwinkliges Dreieck mit den Seiten $a$ und $b$ am rechten Winkel: $A = a \cdot b : 2$.
+- **Zerlegen**: Eine Figur in Rechtecke und Dreiecke aufteilen und die Teilflächen addieren.
+- **Ergänzen**: Die Figur zu einem großen Rechteck ergänzen und die zu viel gezählten Flächen abziehen.
+:::
+
+```{=html}
+<svg viewBox="0 0 220 150" width="220" role="img" aria-label="L-förmige Figur: unten 10 cm breit und 3 cm hoch, links darauf ein 4 cm breiter Teil, Gesamthöhe 8 cm">
+  <g font-size="12" fill="#2b3648">
+    <polygon points="20,20 84,20 84,100 180,100 180,148 20,148" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" transform="translate(0,-10)"/>
+    <text x="40" y="8">4 cm</text><text x="85" y="152">10 cm</text><text x="186" y="118">3 cm</text><text x="0" y="80" transform="rotate(-90 8 80)">8 cm</text>
+  </g>
+</svg>
+```
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten $6\,\text{cm}$ und $8\,\text{cm}$. Wie groß ist der Flächeninhalt?
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-1
+$A =$ _[24] cm²
+```
+
+::: {.hint}
+Das Rechteck mit $6\,\text{cm}$ und $8\,\text{cm}$ hat $48\,\text{cm}^2$. Das Dreieck ist die Hälfte.
+:::
+
+::: {.solution}
+$6 \cdot 8 : 2 = 24\,\text{cm}^2$.
+:::
+
+**Aufgabe 2:** Berechne den Flächeninhalt der L-förmigen Figur oben. Sie ist unten $10\,\text{cm}$ breit und $3\,\text{cm}$ hoch; links sitzt darauf ein $4\,\text{cm}$ breiter Teil, sodass die Figur insgesamt $8\,\text{cm}$ hoch ist.
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-2
+$A =$ _[50] cm²
+```
+
+::: {.hint}
+Zerlege in ein unteres Rechteck ($10 \times 3$) und ein oberes Rechteck ($4 \times 5$). Die Höhe oben ist $8 - 3$.
+:::
+
+::: {.solution}
+$10 \cdot 3 + 4 \cdot 5 = 30 + 20 = 50\,\text{cm}^2$. (Mit Ergänzen: $10 \cdot 8 - 6 \cdot 5 = 80 - 30 = 50\,\text{cm}^2$.)
+:::
+
+**Aufgabe 3:** Und welchen Umfang hat die L-Figur?
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-3
+$u =$ _[36] cm
+```
+
+::: {.hint}
+Geh einmal außen herum: $4 + 5 + 6 + 3 + 10 + 8$. Die fehlenden Längen ergeben sich aus $10 - 4$ und $8 - 3$.
+:::
+
+::: {.solution}
+$4 + 5 + 6 + 3 + 10 + 8 = 36\,\text{cm}$ – genauso viel wie beim Rechteck $10 \times 8$!
+:::
+
+**Aufgabe 4:** Aus einem quadratischen Blatt Papier mit $10\,\text{cm}$ Seitenlänge wird an einer Ecke ein rechtwinkliges Dreieck mit den Seiten $4\,\text{cm}$ und $4\,\text{cm}$ abgeschnitten. Wie groß ist die Restfläche?
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-4
+Restfläche: _[92] cm²
+```
+
+::: {.hint}
+Ergänzen: Quadrat minus Dreieck.
+:::
+
+::: {.solution}
+$100 - 4 \cdot 4 : 2 = 100 - 8 = 92\,\text{cm}^2$.
+:::

@@ -1,0 +1,74 @@
+---
+title: "Arithmetik: Schriftlich rechnen"
+description: "Schriftliches Addieren, Subtrahieren und Multiplizieren aus der Grundschule wiederholen."
+engine: markdown
+---
+
+::: {.merke}
+- **Stellengerecht** untereinander schreiben: Einer unter Einer, Zehner unter Zehner.
+- Von **rechts** nach **links** rechnen, Überträge klein notieren.
+- **Überschlag** zur Kontrolle: $487 + 356 \approx 500 + 350 = 850$.
+:::
+
+::: {.beispiel}
+```
+   4 8 7
+ + 3 5 6
+   1 1
+ -------
+   8 4 3
+```
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Addiere schriftlich.
+
+```{math-exercise}
+#| label: k5-grund-schrift-1
+#| field-labels: a, b
+a) $487 + 356 =$ _[843]
+b) $2\,058 + 3\,976 =$ _[6034]
+```
+
+::: {.hint}
+b) Einer: $8 + 6 = 14$, schreibe 4, Übertrag 1.
+:::
+
+::: {.solution}
+a) $843$ b) $6\,034$
+:::
+
+**Aufgabe 2:** Subtrahiere schriftlich.
+
+```{math-exercise}
+#| label: k5-grund-schrift-2
+#| field-labels: a, b
+a) $702 - 358 =$ _[344]
+b) $5\,000 - 1\,234 =$ _[3766]
+```
+
+::: {.hint}
+Kontrolle mit der Umkehraufgabe: Ergebnis $+ 358$ muss $702$ ergeben.
+:::
+
+::: {.solution}
+a) $344$ (Probe: $344 + 358 = 702$) b) $3\,766$
+:::
+
+**Aufgabe 3:** Multipliziere schriftlich: $245 \cdot 7$ und $123 \cdot 12$.
+
+```{math-exercise}
+#| label: k5-grund-schrift-3
+#| field-labels: a, b
+a) $245 \cdot 7 =$ _[1715]
+b) $123 \cdot 12 =$ _[1476]
+```
+
+::: {.hint}
+b) $123 \cdot 10 + 123 \cdot 2$.
+:::
+
+::: {.solution}
+a) $1\,715$ b) $1\,230 + 246 = 1\,476$
+:::

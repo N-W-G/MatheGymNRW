@@ -1,0 +1,97 @@
+---
+title: "Rechengesetze und vorteilhaftes Rechnen"
+description: "Vertauschungs-, Verbindungs- und Verteilungsgesetz nutzen, um geschickt zu rechnen."
+engine: markdown
+---
+
+Manche Aufgaben werden viel leichter, wenn du die Zahlen geschickt **vertauschst** oder **zusammenfasst**.
+
+::: {.merke}
+- **Vertauschungsgesetz** (Kommutativgesetz): $a + b = b + a$ und $a \cdot b = b \cdot a$
+- **Verbindungsgesetz** (Assoziativgesetz): $(a + b) + c = a + (b + c)$ und $(a \cdot b) \cdot c = a \cdot (b \cdot c)$
+- **Verteilungsgesetz** (Distributivgesetz): $a \cdot (b + c) = a \cdot b + a \cdot c$
+- **Punkt vor Strich**: Mal und Geteilt werden vor Plus und Minus gerechnet. Klammern zuerst.
+
+Für Minus und Geteilt gelten Vertauschungs- und Verbindungsgesetz **nicht**: $10 - 4 \neq 4 - 10$.
+:::
+
+::: {.beispiel}
+$25 \cdot 7 \cdot 4 = 25 \cdot 4 \cdot 7 = 100 \cdot 7 = 700$
+
+$38 + 47 + 62 = (38 + 62) + 47 = 100 + 47 = 147$
+
+$7 \cdot 98 = 7 \cdot (100 - 2) = 700 - 14 = 686$
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Rechne geschickt.
+
+```{math-exercise}
+#| label: k5-rechnen-gesetze-1
+#| field-labels: a, b, c
+a) $17 + 56 + 83 =$ _[156]
+b) $4 \cdot 13 \cdot 25 =$ _[1300]
+c) $2 \cdot 37 \cdot 50 =$ _[3700]
+```
+
+::: {.hint}
+Suche Partner, die zusammen eine „runde“ Zahl ergeben: $17 + 83 = 100$, $4 \cdot 25 = 100$, $2 \cdot 50 = 100$.
+:::
+
+::: {.solution}
+a) $(17 + 83) + 56 = 156$ b) $(4 \cdot 25) \cdot 13 = 1\,300$ c) $(2 \cdot 50) \cdot 37 = 3\,700$
+:::
+
+**Aufgabe 2:** Punkt vor Strich! Berechne.
+
+```{math-exercise}
+#| label: k5-rechnen-gesetze-2
+#| field-labels: a, b, c
+a) $5 + 3 \cdot 4 =$ _[17]
+b) $(5 + 3) \cdot 4 =$ _[32]
+c) $60 - 24 : 6 =$ _[56]
+```
+
+::: {.hint}
+In a) und c) zuerst die Punktrechnung, in b) zuerst die Klammer.
+:::
+
+::: {.solution}
+a) $5 + 12 = 17$ b) $8 \cdot 4 = 32$ c) $60 - 4 = 56$
+:::
+
+**Aufgabe 3:** Nutze das Verteilungsgesetz.
+
+```{math-exercise}
+#| label: k5-rechnen-gesetze-3
+#| field-labels: a, b, c
+a) $6 \cdot 102 =$ _[612]
+b) $9 \cdot 99 =$ _[891]
+c) $13 \cdot 7 + 13 \cdot 3 =$ _[130]
+```
+
+::: {.hint}
+$6 \cdot 102 = 6 \cdot 100 + 6 \cdot 2$. Bei c) kannst du $13$ ausklammern: $13 \cdot (7 + 3)$.
+:::
+
+::: {.solution}
+a) $600 + 12 = 612$ b) $9 \cdot (100 - 1) = 900 - 9 = 891$ c) $13 \cdot 10 = 130$
+:::
+
+**Aufgabe 4:** Setze die Klammer so, dass das Ergebnis stimmt: $\;8 + 4 \cdot 6 - 1 = 71$. Welche Zahl steht in der Klammer **zuerst**, welche **zuletzt**? (Beispiel: $(4 \cdot 6)$ → zuerst 4, zuletzt 6.)
+
+```{math-exercise}
+#| label: k5-rechnen-gesetze-4
+#| field-labels: erste Zahl, letzte Zahl
+erste Zahl in der Klammer: _[8]
+letzte Zahl in der Klammer: _[4]
+```
+
+::: {.hint}
+Probiere: $(8 + 4) \cdot 6 - 1$.
+:::
+
+::: {.solution}
+$(8 + 4) \cdot 6 - 1 = 12 \cdot 6 - 1 = 72 - 1 = 71$.
+:::

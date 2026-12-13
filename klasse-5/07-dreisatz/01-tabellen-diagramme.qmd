@@ -1,0 +1,85 @@
+---
+title: "Zusammenhänge in Tabellen"
+description: "Wie hängt eine Größe von einer anderen ab? Tabellen lesen und fortsetzen."
+engine: markdown
+---
+
+Oft hängt eine Größe von einer anderen ab: Je mehr Brötchen du kaufst, desto mehr bezahlst du. Solche **Zusammenhänge** kannst du in einer **Wertetabelle** darstellen.
+
+| Anzahl Brötchen | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Preis in € | 0,40 | 0,80 | 1,20 | 1,60 | 2,00 |
+
+::: {.merke}
+Bei vielen Alltagszusammenhängen gilt: **Doppelt so viel** von der einen Größe → **doppelt so viel** von der anderen. Dreimal so viel → dreimal so viel. Daran erkennst du, wie du die Tabelle fortsetzen kannst.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Wie viel kosten $7$ Brötchen, wie viel $10$?
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-1
+#| mode: numeric
+#| field-labels: 7 Brötchen, 10 Brötchen
+7 Brötchen: _[2.80] €
+10 Brötchen: _[4.00] €
+```
+
+::: {.hint}
+Ein Brötchen kostet $0{,}40\,€$.
+:::
+
+::: {.solution}
+$7 \cdot 0{,}40 = 2{,}80\,€$, $\;10 \cdot 0{,}40 = 4{,}00\,€$.
+:::
+
+**Aufgabe 2:** Ein Wasserhahn tropft. In $1$ Stunde kommen $3$ Liter zusammen. Wie viele Liter sind es an einem ganzen Tag (24 Stunden), wie viele in einer Woche?
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-2
+#| field-labels: Tag, Woche
+an einem Tag: _[72] Liter
+in einer Woche: _[504] Liter
+```
+
+::: {.hint}
+Ein Tag hat 24 Stunden, eine Woche 7 Tage.
+:::
+
+::: {.solution}
+$24 \cdot 3 = 72$ Liter pro Tag, $7 \cdot 72 = 504$ Liter pro Woche.
+:::
+
+**Aufgabe 3:** Ein Taxi kostet $4\,€$ Grundgebühr und $2\,€$ pro gefahrenem Kilometer. Wie viel kostet eine Fahrt von $5\,\text{km}$, wie viel eine von $10\,\text{km}$?
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-3
+#| field-labels: 5 km, 10 km
+5 km: _[14] €
+10 km: _[24] €
+```
+
+::: {.hint}
+Rechne $4 + 5 \cdot 2$. Die Grundgebühr zahlt man nur einmal.
+:::
+
+::: {.solution}
+$4 + 10 = 14\,€$ und $4 + 20 = 24\,€$.
+:::
+
+**Aufgabe 4:** Kostet die Fahrt über $10\,\text{km}$ doppelt so viel wie die über $5\,\text{km}$? Schreibe *ja* oder *nein*.
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-4
+#| mode: string_ci
+doppelt so teuer? __[nein]
+```
+
+::: {.hint}
+Ist $24$ das Doppelte von $14$?
+:::
+
+::: {.solution}
+Nein: $2 \cdot 14 = 28 \neq 24$. Die Grundgebühr zahlt man nur einmal, deshalb gilt hier „doppelt so viel → doppelt so viel“ nicht.
+:::

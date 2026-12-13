@@ -1,0 +1,65 @@
+---
+title: "Der Bruch als Ergebnis einer Division"
+description: "Drei Pizzen für vier Kinder: Brüche als Ergebnis von Divisionen deuten."
+engine: markdown
+---
+
+$3$ Pizzen werden gerecht an $4$ Kinder verteilt. Jedes Kind bekommt $\frac{3}{4}$ Pizza. Teile dafür jede Pizza in Viertel: Es gibt $12$ Viertel, jedes Kind bekommt $3$ davon.
+
+::: {.merke}
+$$a : b = \frac{a}{b}$$
+
+Der Bruchstrich ist ein **Geteiltzeichen**. $3 : 4 = \frac34$, $\;7 : 2 = \frac72 = 3\frac12$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Schreibe als Bruch.
+
+```{math-exercise}
+#| label: k5-bruch-quot-1
+#| mode: exact
+#| field-labels: a, b
+a) $2 : 5 =$ _[2/5]
+b) $5 : 8 =$ _[5/8]
+```
+
+::: {.hint}
+Die erste Zahl kommt in den Zähler, die zweite in den Nenner.
+:::
+
+::: {.solution}
+a) $\frac25$ b) $\frac58$
+:::
+
+**Aufgabe 2:** $5$ Freunde teilen sich $2$ Tafeln Schokolade gerecht. Welchen Bruchteil einer Tafel bekommt jeder?
+
+```{math-exercise}
+#| label: k5-bruch-quot-2
+#| mode: exact
+Anteil: _[2/5]
+```
+
+::: {.hint}
+$2 : 5$.
+:::
+
+::: {.solution}
+$2 : 5 = \frac25$ Tafel.
+:::
+
+**Aufgabe 3:** $7$ Liter Saft werden auf $4$ Kannen verteilt. Wie viele Liter kommen in jede Kanne? Gib die Antwort als Kommazahl an.
+
+```{math-exercise}
+#| label: k5-bruch-quot-3
+#| mode: numeric
+pro Kanne: _[1.75] Liter
+```
+
+::: {.hint}
+$\frac74 = 1\frac34$. Wie viel ist $\frac34$ Liter als Kommazahl?
+:::
+
+::: {.solution}
+$7 : 4 = 1{,}75$ Liter.
+:::

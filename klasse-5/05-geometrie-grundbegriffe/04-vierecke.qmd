@@ -1,0 +1,75 @@
+---
+title: "Besondere Vierecke"
+description: "Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Drachen an ihren Eigenschaften erkennen."
+engine: markdown
+---
+
+::: {.merke}
+| Viereck | Eigenschaften |
+|---|---|
+| **Quadrat** | 4 gleich lange Seiten, 4 rechte Winkel |
+| **Rechteck** | gegenüberliegende Seiten gleich lang, 4 rechte Winkel |
+| **Raute** | 4 gleich lange Seiten, gegenüberliegende Seiten parallel |
+| **Parallelogramm** | gegenüberliegende Seiten parallel und gleich lang |
+| **Trapez** | (mindestens) ein Paar paralleler Seiten |
+| **Drachenviereck** | zwei Paare gleich langer **benachbarter** Seiten |
+
+Jedes Quadrat ist auch ein Rechteck und eine Raute. Jedes Rechteck ist ein Parallelogramm, jedes Parallelogramm ein Trapez.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Welches Viereck ist gemeint? Gib den **genauesten** Namen an.
+
+```{math-exercise}
+#| label: k5-geo-viereck-1
+#| mode: string_ci
+#| field-labels: a, b, c
+a) 4 gleich lange Seiten, aber keine rechten Winkel: __[Raute]
+b) 4 rechte Winkel, aber nicht alle Seiten gleich lang: __[Rechteck]
+c) Nur zwei Seiten sind parallel, die anderen nicht: __[Trapez]
+```
+
+::: {.hint}
+Vergleiche mit der Tabelle. Bei a): Mit rechten Winkeln wäre es ein Quadrat.
+:::
+
+::: {.solution}
+a) Raute b) Rechteck c) Trapez
+:::
+
+**Aufgabe 2:** Wie viele Symmetrieachsen hat ein Quadrat, wie viele ein (nicht quadratisches) Rechteck?
+
+```{math-exercise}
+#| label: k5-geo-viereck-2
+#| field-labels: Quadrat, Rechteck
+Quadrat: _[4]
+Rechteck: _[2]
+```
+
+::: {.hint}
+Beim Quadrat sind auch die Diagonalen Symmetrieachsen. Falte ein Rechteck aus Papier entlang der Diagonale – passt es aufeinander?
+:::
+
+::: {.solution}
+Quadrat: **4** (2 Mittellinien, 2 Diagonalen). Rechteck: **2** (nur die Mittellinien).
+:::
+
+**Aufgabe 3:** Stimmt die Aussage? Schreibe *ja* oder *nein*.
+
+```{math-exercise}
+#| label: k5-geo-viereck-3
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Jedes Quadrat ist ein Rechteck. __[ja]
+b) Jedes Rechteck ist ein Quadrat. __[nein]
+c) Jede Raute ist ein Parallelogramm. __[ja]
+```
+
+::: {.hint}
+Ein Quadrat erfüllt alle Bedingungen des Rechtecks. Umgekehrt muss ein Rechteck nicht 4 gleich lange Seiten haben.
+:::
+
+::: {.solution}
+a) ja b) nein (z. B. 2 cm × 5 cm) c) ja – gegenüberliegende Seiten einer Raute sind parallel und gleich lang.
+:::

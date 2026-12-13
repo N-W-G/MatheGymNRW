@@ -1,0 +1,76 @@
+---
+title: "Strecke, Strahl und Gerade"
+description: "Die Grundbegriffe der Geometrie unterscheiden und richtig benennen."
+engine: markdown
+---
+
+```{=html}
+<svg viewBox="0 0 520 150" width="520" role="img" aria-label="Strecke AB mit zwei Endpunkten, Strahl mit einem Anfangspunkt, Gerade ohne Endpunkte">
+  <g font-size="14" fill="#2b3648" stroke="#3b5bdb" stroke-width="2">
+    <line x1="30" y1="30" x2="200" y2="30"/><circle cx="30" cy="30" r="3.5" fill="#3b5bdb"/><circle cx="200" cy="30" r="3.5" fill="#3b5bdb"/>
+    <line x1="30" y1="80" x2="250" y2="80"/><circle cx="30" cy="80" r="3.5" fill="#3b5bdb"/><polygon points="258,80 246,74 246,86" fill="#3b5bdb" stroke="none"/>
+    <line x1="10" y1="130" x2="270" y2="130"/><polygon points="2,130 14,124 14,136" fill="#3b5bdb" stroke="none"/><polygon points="278,130 266,124 266,136" fill="#3b5bdb" stroke="none"/>
+    <g stroke="none"><text x="22" y="20">A</text><text x="196" y="20">B</text><text x="300" y="35">Strecke AB: zwei Endpunkte</text>
+    <text x="22" y="70">S</text><text x="300" y="85">Strahl: ein Anfangspunkt</text><text x="300" y="135">Gerade: kein Ende</text></g>
+  </g>
+</svg>
+```
+
+::: {.merke}
+- Eine **Strecke** $\overline{AB}$ hat zwei Endpunkte $A$ und $B$. Sie hat eine **Länge**: $|\overline{AB}|$.
+- Ein **Strahl** (Halbgerade) hat einen Anfangspunkt und geht in eine Richtung unendlich weiter.
+- Eine **Gerade** hat weder Anfang noch Ende.
+- Durch zwei verschiedene Punkte geht **genau eine** Gerade.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Wie heißt die Linie? Schreibe *Strecke*, *Strahl* oder *Gerade*.
+
+```{math-exercise}
+#| label: k5-geo-linie-1
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Sie hat genau zwei Endpunkte: __[Strecke]
+b) Sie hat keinen Anfang und kein Ende: __[Gerade]
+c) Ein Lichtstrahl einer Taschenlampe: __[Strahl]
+```
+
+::: {.hint}
+Die Taschenlampe ist der Anfangspunkt, das Licht geht (gedacht) unendlich weit.
+:::
+
+::: {.solution}
+a) Strecke b) Gerade c) Strahl
+:::
+
+**Aufgabe 2:** Die Punkte $A$, $B$, $C$ und $D$ liegen so, dass keine drei auf einer Geraden liegen. Wie viele verschiedene Strecken kannst du zwischen ihnen zeichnen?
+
+```{math-exercise}
+#| label: k5-geo-linie-2
+Anzahl der Strecken: _[6]
+```
+
+::: {.hint}
+Zähle systematisch: $\overline{AB}, \overline{AC}, \overline{AD}$, dann von $B$ aus nur noch die neuen …
+:::
+
+::: {.solution}
+$\overline{AB}, \overline{AC}, \overline{AD}, \overline{BC}, \overline{BD}, \overline{CD}$ – das sind **6** Strecken.
+:::
+
+**Aufgabe 3:** Die Strecke $\overline{AB}$ ist $7{,}5\,\text{cm}$ lang. Der Punkt $M$ liegt genau in der Mitte. Wie lang ist $\overline{AM}$ in Millimetern?
+
+```{math-exercise}
+#| label: k5-geo-linie-3
+#| mode: numeric
+$|\overline{AM}| =$ _[37.5] mm
+```
+
+::: {.hint}
+$7{,}5\,\text{cm} = 75\,\text{mm}$. Die Hälfte davon …
+:::
+
+::: {.solution}
+$75\,\text{mm} : 2 = 37{,}5\,\text{mm}$.
+:::

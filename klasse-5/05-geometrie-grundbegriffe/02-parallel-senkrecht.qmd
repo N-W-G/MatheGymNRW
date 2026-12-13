@@ -1,0 +1,63 @@
+---
+title: "Parallel und senkrecht"
+description: "Zueinander parallele und senkrechte Geraden erkennen und Abstände bestimmen."
+engine: markdown
+---
+
+::: {.merke}
+- Zwei Geraden sind **senkrecht** (orthogonal) zueinander, wenn sie einen **rechten Winkel** ($90°$) bilden. Man schreibt $g \perp h$.
+- Zwei Geraden sind **parallel**, wenn sie überall denselben Abstand haben und sich nie schneiden. Man schreibt $g \parallel h$.
+- Der **Abstand** eines Punktes von einer Geraden wird immer **senkrecht** gemessen – das ist die kürzeste Verbindung.
+- Mit dem **Geodreieck** zeichnest du Senkrechte (Mittellinie auf die Gerade legen) und Parallelen (Hilfslinien nutzen).
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Die Gerade $g$ ist senkrecht zu $h$, und $h$ ist senkrecht zu $k$. Wie liegen $g$ und $k$ zueinander? Schreibe *parallel* oder *senkrecht*.
+
+```{math-exercise}
+#| label: k5-geo-par-1
+#| mode: string_ci
+$g$ und $k$ sind __[parallel]
+```
+
+::: {.hint}
+Zeichne es: eine waagerechte Gerade $h$, dann zwei senkrechte Geraden dazu.
+:::
+
+::: {.solution}
+Beide stehen senkrecht auf $h$, also sind $g$ und $k$ **parallel**.
+:::
+
+**Aufgabe 2:** Die Geraden $g$ und $h$ sind parallel und haben den Abstand $3\,\text{cm}$. Die Gerade $k$ ist parallel zu $h$ und hat von $h$ den Abstand $5\,\text{cm}$. Wie groß kann der Abstand von $g$ und $k$ sein? Gib beide Möglichkeiten an (kleinere zuerst).
+
+```{math-exercise}
+#| label: k5-geo-par-2
+#| field-labels: kleiner, größer
+_[2] cm oder _[8] cm
+```
+
+::: {.hint}
+$g$ und $k$ können auf **derselben** Seite von $h$ liegen oder auf **verschiedenen** Seiten.
+:::
+
+::: {.solution}
+Gleiche Seite: $5 - 3 = 2\,\text{cm}$. Verschiedene Seiten: $5 + 3 = 8\,\text{cm}$.
+:::
+
+**Aufgabe 3:** Bei einem Rechteck: Wie viele Paare paralleler Seiten gibt es, und wie viele rechte Winkel hat es?
+
+```{math-exercise}
+#| label: k5-geo-par-3
+#| field-labels: parallele Paare, rechte Winkel
+Paare paralleler Seiten: _[2]
+rechte Winkel: _[4]
+```
+
+::: {.hint}
+Gegenüberliegende Seiten eines Rechtecks sind parallel.
+:::
+
+::: {.solution}
+**2** Paare paralleler Seiten und **4** rechte Winkel.
+:::

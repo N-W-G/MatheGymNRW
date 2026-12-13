@@ -1,0 +1,61 @@
+---
+title: "Geometrie: Formen und Körper"
+description: "Ebene Figuren und einfache Körper aus der Grundschule benennen."
+engine: markdown
+---
+
+::: {.merke}
+- **Ebene Figuren**: Dreieck (3 Ecken), Viereck (4 Ecken, z. B. Quadrat, Rechteck), Kreis (keine Ecke).
+- **Körper** sind räumlich: Würfel, Quader, Kugel, Zylinder, Kegel, Pyramide.
+- Eine Figur ist **achsensymmetrisch**, wenn man sie so falten kann, dass beide Hälften genau aufeinanderpassen.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Wie viele Ecken haben die Figuren zusammen: ein Dreieck, ein Quadrat und ein Fünfeck?
+
+```{math-exercise}
+#| label: k5-grund-form-1
+Ecken zusammen: _[12]
+```
+
+::: {.hint}
+$3 + 4 + 5$.
+:::
+
+::: {.solution}
+$3 + 4 + 5 = 12$.
+:::
+
+**Aufgabe 2:** Wie heißt die Figur? Schreibe *Quadrat*, *Rechteck*, *Dreieck* oder *Kreis*.
+
+```{math-exercise}
+#| label: k5-grund-form-2
+#| mode: string_ci
+#| field-labels: a, b
+a) 4 gleich lange Seiten und 4 rechte Winkel: __[Quadrat]
+b) Keine Ecken, überall gleich weit vom Mittelpunkt: __[Kreis]
+```
+
+::: {.hint}
+Ein Rechteck hat auch 4 rechte Winkel, aber nicht unbedingt gleich lange Seiten.
+:::
+
+::: {.solution}
+a) Quadrat b) Kreis
+:::
+
+**Aufgabe 3:** Wie viele Symmetrieachsen hat ein gleichseitiges Dreieck?
+
+```{math-exercise}
+#| label: k5-grund-form-3
+Symmetrieachsen: _[3]
+```
+
+::: {.hint}
+Durch jede Ecke und die Mitte der gegenüberliegenden Seite geht eine Achse.
+:::
+
+::: {.solution}
+**3** Symmetrieachsen.
+:::

@@ -1,0 +1,65 @@
+---
+title: "Flächen vergleichen und Flächeneinheiten"
+description: "Flächen mit Einheitsquadraten messen und Flächeneinheiten umrechnen."
+engine: markdown
+---
+
+Wie groß eine Fläche ist, misst man mit **Einheitsquadraten**: Wie viele Quadrate mit $1\,\text{cm}$ Seitenlänge passen hinein? Ein solches Quadrat hat den Flächeninhalt $1\,\text{cm}^2$ (Quadratzentimeter).
+
+::: {.merke}
+$1\,\text{cm}^2 = 100\,\text{mm}^2$ $\quad 1\,\text{dm}^2 = 100\,\text{cm}^2$ $\quad 1\,\text{m}^2 = 100\,\text{dm}^2$
+
+$1\,\text{a}$ (Ar) $= 100\,\text{m}^2$ $\quad 1\,\text{ha}$ (Hektar) $= 100\,\text{a}$ $\quad 1\,\text{km}^2 = 100\,\text{ha}$
+
+Bei Flächeneinheiten ist der Umrechnungsfaktor **100**, weil ein Quadrat mit $1\,\text{cm}$ Seitenlänge $10 \cdot 10 = 100$ Quadrate mit $1\,\text{mm}$ Seitenlänge enthält.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Rechne um.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-1
+#| field-labels: cm², dm², m²
+$5\,\text{dm}^2 =$ _[500] cm²
+$3\,\text{m}^2 =$ _[30000] cm²
+$800\,\text{dm}^2 =$ _[8] m²
+```
+
+::: {.hint}
+Von m² nach cm² sind es **zwei** Schritte (m² → dm² → cm²), also mal $100 \cdot 100$.
+:::
+
+::: {.solution}
+$500\,\text{cm}^2$; $30\,000\,\text{cm}^2$; $8\,\text{m}^2$.
+:::
+
+**Aufgabe 2:** Ein Bauernhof hat $3\,\text{ha}$ Wiese. Wie viele m² sind das?
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-2
+$3\,\text{ha} =$ __[30000] m²
+```
+
+::: {.hint}
+$1\,\text{ha} = 100\,\text{a} = 100 \cdot 100\,\text{m}^2$.
+:::
+
+::: {.solution}
+$1\,\text{ha} = 10\,000\,\text{m}^2$, also $3\,\text{ha} = 30\,000\,\text{m}^2$.
+:::
+
+**Aufgabe 3:** Eine Figur besteht aus Kästchen mit $1\,\text{cm}^2$: Sie hat $14$ ganze Kästchen und $6$ halbe Kästchen. Wie groß ist ihr Flächeninhalt?
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-3
+Flächeninhalt: _[17] cm²
+```
+
+::: {.hint}
+Zwei halbe Kästchen ergeben zusammen ein ganzes.
+:::
+
+::: {.solution}
+$14 + 6 : 2 = 14 + 3 = 17\,\text{cm}^2$.
+:::

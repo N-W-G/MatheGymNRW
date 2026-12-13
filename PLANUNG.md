@@ -276,4 +276,12 @@ Im LK kommt hier zusätzlich ein Parameter dazu …
 - [x] Planung geschrieben (13.12.2026)
 - [x] Gerüst (Startseite mit Klassenwahl, 9 Klassen, 79 Module, Seitenleisten, Workflow) – headless getestet
 - [x] GK/LK-Mechanik – Beispiel `klasse-12/01-optimierung` (GK-Lektion mit `.lk-blick`, LK-Lektion), headless getestet
-- [ ] Klasse 5 (begonnen: `01-daten/01-strichlisten`)
+- [x] Klasse 5 vollständig: Grundlagen + 9 Themenfelder, 32 Lektionen, 118 Aufgaben; alle Lösungen mit
+      `tools/loesungen-pruefen.js` headless geprüft
+- [x] Eingabehilfen: Dezimalkomma (`3,5`), Tausenderpunkte (`30.000`); bei Zahl-Antworten werden Rechnungen
+      wie `17+56+83` abgelehnt (Hinweis „Gib das Ergebnis als Zahl ein“)
+- [ ] Klasse 6
+- [ ] Klasse 7–10
+- [ ] Klasse 11 (EF)
+- [ ] Klasse 12/13 GK + LK (bisher nur `klasse-12/01-optimierung`)
+- [ ] Ähnliche Aufgaben (`ai-feedback: similar`), JSXGraph-Aufgaben

@@ -44,7 +44,13 @@ website:
       collapse-level: 1
       contents:
         - klasse-5/index.qmd
-        - klasse-5/00-grundlagen/index.qmd
+        - section: "Grundlagen"
+          href: klasse-5/00-grundlagen/index.qmd
+          contents:
+            - klasse-5/00-grundlagen/01-kopfrechnen.qmd
+            - klasse-5/00-grundlagen/02-schriftlich.qmd
+            - klasse-5/00-grundlagen/03-formen.qmd
+            - klasse-5/00-grundlagen/04-groessen-daten.qmd
         - section: "1 · Daten sammeln und darstellen"
           href: klasse-5/01-daten/index.qmd
           contents:
@@ -63,12 +69,43 @@ website:
             - klasse-5/03-groessen/01-laengen.qmd
             - klasse-5/03-groessen/02-gewicht-zeit.qmd
             - klasse-5/03-groessen/03-geld-komma.qmd
-        - klasse-5/04-rechnen/index.qmd
-        - klasse-5/05-geometrie-grundbegriffe/index.qmd
-        - klasse-5/06-umfang-flaeche/index.qmd
-        - klasse-5/07-dreisatz/index.qmd
-        - klasse-5/08-brueche/index.qmd
-        - klasse-5/09-koerper/index.qmd
+        - section: "4 · Rechnen mit System"
+          href: klasse-5/04-rechnen/index.qmd
+          contents:
+            - klasse-5/04-rechnen/01-rechengesetze.qmd
+            - klasse-5/04-rechnen/02-schriftliche-division.qmd
+            - klasse-5/04-rechnen/03-terme.qmd
+            - klasse-5/04-rechnen/04-variablen.qmd
+        - section: "5 · Geometrische Grundbegriffe"
+          href: klasse-5/05-geometrie-grundbegriffe/index.qmd
+          contents:
+            - klasse-5/05-geometrie-grundbegriffe/01-strecke-gerade.qmd
+            - klasse-5/05-geometrie-grundbegriffe/02-parallel-senkrecht.qmd
+            - klasse-5/05-geometrie-grundbegriffe/03-koordinatensystem.qmd
+            - klasse-5/05-geometrie-grundbegriffe/04-vierecke.qmd
+        - section: "6 · Umfang und Flächeninhalt"
+          href: klasse-5/06-umfang-flaeche/index.qmd
+          contents:
+            - klasse-5/06-umfang-flaeche/01-flaecheneinheiten.qmd
+            - klasse-5/06-umfang-flaeche/02-rechteck.qmd
+            - klasse-5/06-umfang-flaeche/03-dreiecke-zusammengesetzt.qmd
+        - section: "7 · Zusammenhänge und Dreisatz"
+          href: klasse-5/07-dreisatz/index.qmd
+          contents:
+            - klasse-5/07-dreisatz/01-tabellen-diagramme.qmd
+            - klasse-5/07-dreisatz/02-dreisatz.qmd
+        - section: "8 · Brüche begreifen"
+          href: klasse-5/08-brueche/index.qmd
+          contents:
+            - klasse-5/08-brueche/01-anteile.qmd
+            - klasse-5/08-brueche/02-bruchteile-von-groessen.qmd
+            - klasse-5/08-brueche/03-bruch-als-quotient.qmd
+        - section: "9 · Körper"
+          href: klasse-5/09-koerper/index.qmd
+          contents:
+            - klasse-5/09-koerper/01-koerperformen.qmd
+            - klasse-5/09-koerper/02-netze.qmd
+            - klasse-5/09-koerper/03-quader-volumen.qmd
     - id: klasse-6
       title: "Klasse 6"
       style: docked

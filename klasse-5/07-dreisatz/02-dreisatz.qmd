@@ -1,0 +1,80 @@
+---
+title: "Der Dreisatz"
+description: "In drei Schritten von einer bekannten Menge über die Einheit zur gesuchten Menge."
+engine: markdown
+---
+
+::: {.merke}
+**Dreisatz** in drei Schritten:
+
+1. Was ist bekannt? $\quad 4$ Hefte kosten $6\,€$.
+2. Auf **eins** schließen (teilen): $\quad 1$ Heft kostet $6\,€ : 4 = 1{,}50\,€$.
+3. Auf die gesuchte Menge schließen (malnehmen): $\quad 7$ Hefte kosten $7 \cdot 1{,}50\,€ = 10{,}50\,€$.
+
+Was du links machst, machst du auch rechts.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** $5$ Kinokarten kosten $40\,€$. Wie viel kostet eine Karte, wie viel kosten $8$ Karten?
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-1
+#| field-labels: 1 Karte, 8 Karten
+1 Karte: _[8] €
+8 Karten: _[64] €
+```
+
+::: {.hint}
+Schritt 2: $40 : 5$.
+:::
+
+::: {.solution}
+$40 : 5 = 8\,€$, $8 \cdot 8 = 64\,€$.
+:::
+
+**Aufgabe 2:** Für $3$ Pfannkuchen braucht man $150\,\text{g}$ Mehl. Wie viel Mehl braucht man für $8$ Pfannkuchen?
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-2
+Mehl: _[400] g
+```
+
+::: {.hint}
+Für einen Pfannkuchen: $150 : 3$.
+:::
+
+::: {.solution}
+$150 : 3 = 50\,\text{g}$, $8 \cdot 50 = 400\,\text{g}$.
+:::
+
+**Aufgabe 3:** Ein Auto fährt mit $6$ Litern Benzin $90\,\text{km}$. Wie weit kommt es mit $40$ Litern?
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-3
+Strecke: _[600] km
+```
+
+::: {.hint}
+Mit 1 Liter: $90 : 6 = 15\,\text{km}$.
+:::
+
+::: {.solution}
+$15\,\text{km} \cdot 40 = 600\,\text{km}$.
+:::
+
+**Aufgabe 4:** $12$ Flaschen Saft kosten $18\,€$. Wie viel kosten $20$ Flaschen?
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-4
+#| mode: numeric
+20 Flaschen: _[30] €
+```
+
+::: {.hint}
+Eine Flasche kostet $18 : 12 = 1{,}50\,€$. Oder geschickt: Erst auf $4$ Flaschen schließen ($18 : 3 = 6\,€$), dann mal 5.
+:::
+
+::: {.solution}
+$1{,}50\,€ \cdot 20 = 30\,€$.
+:::

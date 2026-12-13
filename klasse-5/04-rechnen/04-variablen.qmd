@@ -1,0 +1,83 @@
+---
+title: "Terme mit Variablen"
+description: "Mit Buchstaben als Platzhalter rechnen, Zahlen in Terme einsetzen und Rechenanweisungen umkehren."
+engine: markdown
+---
+
+Ein Buchstabe wie $x$ oder $n$ kann als **Platzhalter** für eine Zahl stehen. So kannst du eine Rechnung allgemein aufschreiben: Ein Kinoticket kostet $8\,€$. Für $n$ Tickets zahlst du $8 \cdot n$ Euro.
+
+::: {.merke}
+- Eine **Variable** ist ein Platzhalter für Zahlen.
+- **Einsetzen**: Für die Variable wird eine Zahl geschrieben, dann wird gerechnet. Für $n = 5$: $8 \cdot 5 = 40$.
+- Zwischen Zahl und Variable darf man den Malpunkt weglassen: $8n = 8 \cdot n$.
+- **Umkehren**: „Ich denke mir eine Zahl, nehme sie mal 4 und addiere 3. Ergebnis 31.“ Rückwärts: $31 - 3 = 28$, $28 : 4 = 7$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Setze ein und berechne den Wert des Terms $3 \cdot x + 5$.
+
+```{math-exercise}
+#| label: k5-rechnen-var-1
+#| field-labels: x = 2, x = 10, x = 0
+für $x = 2$: _[11]
+für $x = 10$: _[35]
+für $x = 0$: _[5]
+```
+
+::: {.hint}
+Für $x = 2$: $3 \cdot 2 + 5$. Punkt vor Strich!
+:::
+
+::: {.solution}
+$6 + 5 = 11$; $30 + 5 = 35$; $0 + 5 = 5$.
+:::
+
+**Aufgabe 2:** Ein Schwimmbad kostet $4\,€$ Eintritt pro Person, dazu kommen einmalig $3\,€$ fürs Parken. Schreibe einen Term für die Kosten einer Familie mit $p$ Personen. Verwende die Variable `p`.
+
+```{math-exercise}
+#| label: k5-rechnen-var-2
+#| vars: p
+Kosten in €: __[4*p + 3]
+```
+
+::: {.hint}
+Jede Person kostet 4 €. Für $p$ Personen also $4 \cdot p$. Dazu kommt das Parken.
+:::
+
+::: {.solution}
+$4 \cdot p + 3$ (oder $4p + 3$).
+:::
+
+**Aufgabe 3:** Ich denke mir eine Zahl, multipliziere sie mit $6$ und subtrahiere $8$. Ich erhalte $46$. Welche Zahl habe ich mir gedacht?
+
+```{math-exercise}
+#| label: k5-rechnen-var-3
+gedachte Zahl: _[9]
+```
+
+::: {.hint}
+Rechne rückwärts mit den Umkehraufgaben: Aus „minus 8“ wird „plus 8“, aus „mal 6“ wird „geteilt durch 6“.
+:::
+
+::: {.solution}
+$46 + 8 = 54$, $54 : 6 = 9$. Probe: $9 \cdot 6 - 8 = 46$ ✓
+:::
+
+**Aufgabe 4:** Streichholzmuster: Für $1$ Quadrat brauchst du $4$ Hölzer, für $2$ Quadrate nebeneinander $7$, für $3$ Quadrate $10$. Wie viele Hölzer brauchst du für $10$ Quadrate? Schreibe auch einen Term für $n$ Quadrate.
+
+```{math-exercise}
+#| label: k5-rechnen-var-4
+#| vars: n
+#| field-labels: 10 Quadrate, n Quadrate
+für 10 Quadrate: _[31]
+für $n$ Quadrate: __[3*n + 1]
+```
+
+::: {.hint}
+Mit jedem neuen Quadrat kommen 3 Hölzer dazu. Am Anfang steht ein einzelnes Holz, an das man immer 3 anlegt.
+:::
+
+::: {.solution}
+$3 \cdot 10 + 1 = 31$ Hölzer; allgemein $3n + 1$.
+:::

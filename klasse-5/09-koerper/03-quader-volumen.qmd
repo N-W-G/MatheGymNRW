@@ -1,0 +1,86 @@
+---
+title: "Volumen und Oberfläche des Quaders"
+description: "Volumen mit Einheitswürfeln messen, Formeln für Volumen und Oberfläche anwenden."
+engine: markdown
+---
+
+Das **Volumen** gibt an, wie viel Platz ein Körper einnimmt. Man misst es mit **Einheitswürfeln**: Ein Würfel mit $1\,\text{cm}$ Kantenlänge hat das Volumen $1\,\text{cm}^3$ (Kubikzentimeter).
+
+::: {.merke}
+Quader mit Länge $a$, Breite $b$, Höhe $c$:
+
+- **Volumen**: $V = a \cdot b \cdot c$
+- **Oberfläche** (alle 6 Rechtecke zusammen): $O = 2 \cdot a \cdot b + 2 \cdot a \cdot c + 2 \cdot b \cdot c$
+
+Würfel mit Kantenlänge $a$: $V = a \cdot a \cdot a$, $\;O = 6 \cdot a \cdot a$.
+:::
+
+::: {.beispiel}
+Quader $5\,\text{cm} \times 3\,\text{cm} \times 2\,\text{cm}$: $V = 30\,\text{cm}^3$, $\;O = 2 \cdot 15 + 2 \cdot 10 + 2 \cdot 6 = 62\,\text{cm}^2$.
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Ein Quader ist $6\,\text{cm}$ lang, $4\,\text{cm}$ breit und $5\,\text{cm}$ hoch. Berechne Volumen und Oberfläche.
+
+```{math-exercise}
+#| label: k5-koerper-vol-1
+#| field-labels: V, O
+$V =$ _[120] cm³
+$O =$ _[148] cm²
+```
+
+::: {.hint}
+$O = 2 \cdot 6 \cdot 4 + 2 \cdot 6 \cdot 5 + 2 \cdot 4 \cdot 5$.
+:::
+
+::: {.solution}
+$V = 6 \cdot 4 \cdot 5 = 120\,\text{cm}^3$, $\;O = 48 + 60 + 40 = 148\,\text{cm}^2$.
+:::
+
+**Aufgabe 2:** Ein Würfel hat die Kantenlänge $3\,\text{cm}$. Berechne Volumen und Oberfläche.
+
+```{math-exercise}
+#| label: k5-koerper-vol-2
+#| field-labels: V, O
+$V =$ _[27] cm³
+$O =$ _[54] cm²
+```
+
+::: {.hint}
+$V = 3 \cdot 3 \cdot 3$, $\;O = 6 \cdot 3 \cdot 3$.
+:::
+
+::: {.solution}
+$V = 27\,\text{cm}^3$, $\;O = 54\,\text{cm}^2$.
+:::
+
+**Aufgabe 3:** Ein Aquarium ist $50\,\text{cm}$ lang, $30\,\text{cm}$ breit und $40\,\text{cm}$ hoch. Wie viele Liter Wasser passen hinein? ($1\,\text{Liter} = 1\,000\,\text{cm}^3$)
+
+```{math-exercise}
+#| label: k5-koerper-vol-3
+Volumen: _[60] Liter
+```
+
+::: {.hint}
+$V = 50 \cdot 30 \cdot 40\,\text{cm}^3$. Teile dann durch $1\,000$.
+:::
+
+::: {.solution}
+$V = 60\,000\,\text{cm}^3 = 60$ Liter.
+:::
+
+**Aufgabe 4:** Eine Kiste hat eine Grundfläche von $8\,\text{dm} \times 5\,\text{dm}$ und ein Volumen von $120\,\text{dm}^3$. Wie hoch ist sie?
+
+```{math-exercise}
+#| label: k5-koerper-vol-4
+Höhe: _[3] dm
+```
+
+::: {.hint}
+$V = a \cdot b \cdot c$, also $c = V : (a \cdot b)$.
+:::
+
+::: {.solution}
+$120 : 40 = 3\,\text{dm}$.
+:::

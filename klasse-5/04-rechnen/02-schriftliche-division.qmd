@@ -1,0 +1,95 @@
+---
+title: "Schriftlich multiplizieren und dividieren"
+description: "Große Zahlen schriftlich multiplizieren und schriftlich durch einstellige und zweistellige Zahlen teilen."
+engine: markdown
+---
+
+::: {.merke}
+**Schriftliche Division** von links nach rechts:
+
+1. Nimm so viele Stellen, bis die Zahl mindestens so groß ist wie der Teiler.
+2. Wie oft passt der Teiler hinein? Schreibe die Ziffer ins Ergebnis.
+3. Multipliziere zurück, subtrahiere, hole die nächste Ziffer herunter.
+4. Wiederhole, bis alle Ziffern verbraucht sind. Was übrig bleibt, ist der **Rest**.
+:::
+
+::: {.beispiel}
+```
+  9 4 2 : 6 = 157
+- 6
+  ---
+  3 4
+- 3 0
+  ---
+    4 2
+  - 4 2
+    ---
+      0
+```
+Probe: $157 \cdot 6 = 942$ ✓
+:::
+
+## Deine Aufgaben
+
+**Aufgabe 1:** Rechne schriftlich.
+
+```{math-exercise}
+#| label: k5-rechnen-div-1
+#| field-labels: a, b
+a) $736 : 4 =$ _[184]
+b) $5\,148 : 9 =$ _[572]
+```
+
+::: {.hint}
+a) $7 : 4 = 1$ Rest $3$, dann $33 : 4 = 8$ Rest $1$, dann $16 : 4 = 4$.
+:::
+
+::: {.solution}
+a) $184$ (Probe: $184 \cdot 4 = 736$) b) $572$ (Probe: $572 \cdot 9 = 5\,148$)
+:::
+
+**Aufgabe 2:** Rechne schriftlich: $347 \cdot 26$.
+
+```{math-exercise}
+#| label: k5-rechnen-div-2
+$347 \cdot 26 =$ _[9022]
+```
+
+::: {.hint}
+$347 \cdot 20 = 6\,940$ und $347 \cdot 6 = 2\,082$. Addiere beides.
+:::
+
+::: {.solution}
+$6\,940 + 2\,082 = 9\,022$.
+:::
+
+**Aufgabe 3:** Teile mit Rest: $1\,000 : 7$.
+
+```{math-exercise}
+#| label: k5-rechnen-div-3
+#| field-labels: Ergebnis, Rest
+$1\,000 : 7 =$ _[142] Rest _[6]
+```
+
+::: {.hint}
+$7 \cdot 142 = 994$. Wie viel fehlt bis $1\,000$?
+:::
+
+::: {.solution}
+$142$ Rest $6$, denn $142 \cdot 7 + 6 = 1\,000$.
+:::
+
+**Aufgabe 4:** $1\,350$ Schülerinnen und Schüler fahren mit Bussen zum Sportfest. In einen Bus passen $54$ Personen. Wie viele Busse werden gebraucht?
+
+```{math-exercise}
+#| label: k5-rechnen-div-4
+Busse: _[25]
+```
+
+::: {.hint}
+Rechne $1\,350 : 54$. Bleibt ein Rest, braucht man einen Bus mehr.
+:::
+
+::: {.solution}
+$1\,350 : 54 = 25$ genau, also **25** Busse.
+:::
