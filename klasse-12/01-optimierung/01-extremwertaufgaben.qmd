@@ -53,7 +53,11 @@ Die Seite an der Mauer ist $60 - 30 = 30\,\text{m}$ lang, der Flächeninhalt $15
 :::
 
 ::: {.lk-blick}
-Im Leistungskurs wird dieselbe Aufgabe oft **allgemein** gestellt: Der Zaun hat die Länge $z$ (mit $z > 0$). Dann hängt das Ergebnis vom Parameter $z$ ab.
+**Aufgabe 1 (LK-Fassung):** Ein Bauer will mit $z$ Metern Zaun ($z > 0$) eine rechteckige Weide an einer langen Mauer abgrenzen. An der Mauer braucht er keinen Zaun. $x$ ist die Länge der beiden Seiten senkrecht zur Mauer.
+
+Stelle die Zielfunktion $A_z(x)$ für den Flächeninhalt auf und bestimme in Abhängigkeit von $z$, für welches $x$ die Fläche maximal wird und wie groß sie dann ist.
+
+*Unterschied zum GK:* Statt der festen Zaunlänge $60\,\text{m}$ wird allgemein mit dem Parameter $z$ gerechnet – das Ergebnis ist ein Term in $z$.
 
 ```{math-exercise}
 #| label: k12-opt-extrem-1-lk

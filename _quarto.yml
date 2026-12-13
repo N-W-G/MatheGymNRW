@@ -24,18 +24,38 @@ website:
     location: navbar
     type: overlay
   navbar:
+    collapse: false
     left:
       # lernpfad.js ersetzt den Text durch die gewählte Klasse; index.html leitet zur gespeicherten Klasse weiter
       - text: "Meine Klasse"
         href: index.qmd
-      - text: "Klasse wechseln"
-        href: index.qmd#wahl
-      - text: "Fortschritt"
-        href: fortschritt.qmd
     right:
       # Wird von lernpfad.js mit Serie / XP / Fortschrittsbalken befüllt
       - text: "&nbsp;"
         href: fortschritt.qmd
+      # ☰-Menü; lernpfad.js setzt es rechts neben die Suche. #einstellungen und #tastenkuerzel öffnen Dialoge.
+      - icon: list
+        aria-label: "Menü"
+        menu:
+          - text: "Klasse wechseln"
+            icon: arrow-left-right
+            href: index.qmd#wahl
+          - text: "Fortschritt und Erfolge"
+            icon: trophy
+            href: fortschritt.qmd
+          - text: "Testergebnisse"
+            icon: clipboard-check
+            href: tests.qmd
+          - text: "So funktioniert's"
+            icon: info-circle
+            href: info.qmd
+          - text: "---"
+          - text: "Einstellungen"
+            icon: gear
+            href: "#einstellungen"
+          - text: "Tastenkürzel"
+            icon: keyboard
+            href: "#tastenkuerzel"
   # SIDEBAR-START (von scripts/sidebar.py erzeugt – nicht von Hand ändern)
   sidebar:
     - id: klasse-5

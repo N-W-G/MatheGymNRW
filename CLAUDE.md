@@ -28,3 +28,8 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 - Keine API-Schlüssel ins Projekt; Lernende tragen ihren eigenen im Zahnrad ein.
 - Headless-Test: `python -m http.server 8771 -d _site`, dann
   `WAIT=7000 node tools/headless-check.mjs <url> <skript.js> [bild.png] [breite]` (der coi-Service-Worker lädt die Seite einmal neu).
+
+## LK-Blick (`::: {.lk-blick}`)
+
+Der Block steht im GK in einem Pop-up, also **ohne** den umgebenden Text: Er muss die **vollständige**
+Aufgabenstellung enthalten (Kontext, alle Angaben, Frage), danach optional ein Satz „Unterschied zum GK: …“.

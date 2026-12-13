@@ -58,6 +58,10 @@
       genUnavailable: 'AI exercises are not available on this page.', genFailed: 'The AI could not create a working exercise. Please try again.',
       showNav: 'Show navigation', hideNav: 'Hide navigation', showToc: 'Show table of contents', hideToc: 'Hide table of contents',
       numOnly: 'Please enter the result as a number, not a calculation.',
+      keysTitle: 'Keyboard shortcuts',
+      keyNext: 'Next', keyPrev: 'Back',
+      keys: [['Enter', 'in an answer field: check · elsewhere: next page'],
+        ['Alt+Shift+→', 'next page'], ['Alt+Shift+←', 'previous page'], ['Esc', 'close window']],
       soon: 'Coming soon', basics: 'Basics', topics: 'Topics', course: 'Course', gk: 'Basic course', lk: 'Advanced course',
       lkTag: 'LK', lkPeek: 'See how this looks in the advanced course', lkPeekTitle: 'In the advanced course (LK)', lkInline: 'Advanced course (LK)',
       lkClose: 'Close', lkNotCounted: 'Advanced-course exercise – it does not count in the basic course.',
@@ -90,6 +94,10 @@
       genUnavailable: 'KI-Aufgaben sind auf dieser Seite nicht verfügbar.', genFailed: 'Die KI konnte keine funktionierende Aufgabe erstellen. Bitte noch einmal versuchen.',
       showNav: 'Navigation einblenden', hideNav: 'Navigation ausblenden', showToc: 'Inhaltsverzeichnis einblenden', hideToc: 'Inhaltsverzeichnis ausblenden',
       numOnly: 'Gib das Ergebnis als Zahl ein, nicht als Rechnung.',
+      keysTitle: 'Tastenkürzel',
+      keyNext: 'Weiter', keyPrev: 'Zurück',
+      keys: [['Enter', 'im Eingabefeld: Antwort prüfen · sonst: weiter zur nächsten Seite'],
+        ['Alt+Shift+→', 'nächste Seite'], ['Alt+Shift+←', 'vorige Seite'], ['Esc', 'Fenster schließen']],
       soon: 'Bald verfügbar', basics: 'Grundlagen', topics: 'Themenfelder', course: 'Kurs', gk: 'Grundkurs', lk: 'Leistungskurs',
       lkTag: 'LK', lkPeek: 'So sähe das im LK aus', lkPeekTitle: 'So sähe das im Leistungskurs aus', lkInline: 'LK-Vertiefung',
       lkClose: 'Schließen', lkNotCounted: 'LK-Aufgabe – sie zählt im Grundkurs nicht.',
@@ -1140,6 +1148,78 @@
     apply();
   }
 
+  // ---------------------------------------------------------------- ☰-Menü, Einstellungen, Tastatur
+  // Ein Navbar-Menü mit dem Symbol „list“ wandert rechts neben die Suche. Einträge mit
+  // href „#einstellungen“ / „#tastenkuerzel“ öffnen Dialoge statt zu navigieren.
+  function setupMenu() {
+    const icon = document.querySelector('.navbar .dropdown-toggle .bi-list');
+    const li = icon && icon.closest('li.dropdown');
+    const search = document.querySelector('.navbar #quarto-search');
+    if (!li) return;
+    document.body.classList.add('lp-has-menu');
+    if (search) {
+      const ul = document.createElement('ul');
+      ul.className = 'navbar-nav lp-menu';
+      ul.appendChild(li);
+      search.after(ul);
+    }
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href$="#einstellungen"], a[href$="#tastenkuerzel"]');
+      if (!a) return;
+      e.preventDefault();
+      if (a.getAttribute('href').endsWith('#einstellungen')) openSettings(); else openKeys();
+    });
+    if (location.hash === '#einstellungen') setTimeout(openSettings, 600);
+  }
+  // Die KI-Einstellungen gibt es nur auf Seiten mit Aufgaben; sonst zur nächsten solchen Seite springen.
+  function openSettings() {
+    if (window.CTMSettings && document.querySelector('.ai-feedback-gear')) { window.CTMSettings.open(); return; }
+    const pages = course ? (track ? track.modules : course.allModules || course.modules).flatMap(g => g.pages) : [];
+    const target = pages.find(pg => pg.exercises.length);
+    if (target) location.href = url(target.path) + '#einstellungen';
+  }
+  function dialog(cls, title, body) {
+    const dlg = document.createElement('dialog');
+    dlg.className = `lp-dialog ${cls}`;
+    dlg.innerHTML = `<div class="lp-dialog-head"><strong>${title}</strong>` +
+      `<button type="button" class="lp-dialog-x" aria-label="${T.lkClose}">✕</button></div><div class="lp-dialog-body">${body}</div>`;
+    dlg.querySelector('.lp-dialog-x').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.appendChild(dlg);
+    dlg.showModal();
+    return dlg;
+  }
+  const K = (k) => k.split('+').map(x => `<kbd>${x}</kbd>`).join(' + ');
+  function openKeys() {
+    dialog('lp-keys', `⌨️ ${T.keysTitle}`, `<table class="table lp-keys-table"><tbody>` +
+      T.keys.map(([k, what]) => `<tr><td>${k.split(' / ').map(K).join(' / ')}</td><td>${what}</td></tr>`).join('') +
+      `</tbody></table>`);
+  }
+  function setupKeys() {
+    const link = (dir) => document.querySelector(`.page-navigation .nav-page-${dir} a`);
+    const next = link('next'), prev = link('previous');
+    if (next) next.title = `${T.keyNext}: Enter · Alt + Shift + →`;
+    if (prev) prev.title = `${T.keyPrev}: Alt + Shift + ←`;
+    document.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.isComposing) return;
+      if (e.altKey && e.shiftKey && !e.ctrlKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        const a = e.key === 'ArrowRight' ? next : prev;
+        if (a) { e.preventDefault(); location.href = a.href; }
+        return;
+      }
+      if (e.key !== 'Enter' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !next) return;
+      const t = e.target;
+      // Enter gehört Eingaben, Knöpfen, Links, Editoren und offenen Dialogen
+      if (t && t.closest && t.closest('input, textarea, select, button, a, summary, [contenteditable], [role="textbox"], .monaco-editor, dialog, .math-exercise-cell, .lp-test')) return;
+      if (document.querySelector('dialog[open]') || document.body.classList.contains('quarto-search-open')) return;
+      e.preventDefault();
+      location.href = next.href;
+    });
+  }
+
+  setupMenu();
+  setupKeys();
   setupLayoutToggles();
   setupExercises();
   setupLkBlocks();

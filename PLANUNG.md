@@ -272,16 +272,44 @@ Im LK kommt hier zusätzlich ein Parameter dazu …
 - Sinussatz ist nicht im KLP (nur Kosinussatz) – weglassen oder als Zusatz?
 - GitHub Pages im Repo einschalten: Settings → Pages → Source „GitHub Actions“ (muss Noah machen).
 
-## 6a. Idee: Funktionsplotter im GeoGebra-Stil (Wunsch Noah, 13.12.2026, noch nicht entschieden)
+## 6a. Feedback-Runde 1 (Noah, 13.12.2026) – verbindlich
 
-Eigene Komponente auf Basis des schon eingebundenen `jsxgraphcore.js`, nutzbar in Lektionen und als Aufgabe:
+Reihenfolge: **erst Extension-Upgrades, dann Inhalte.** JSXGraph überall nutzen, wo es verdeutlicht.
 
-- Eingabefeld für Funktionen (`f(x) = 2x + 1`, `x^2 - 3`), mehrere Graphen gleichzeitig, Vollbild-Knopf (PC und Handy).
-- **Freihand-Skizze**: mit Maus/Finger einen Graphen grob zeichnen → passende Funktionsart wird erkannt
-  (linear, quadratisch, …, kleinster Fehler), Koeffizienten auf „schöne“ Werte gerundet, Graph rastet ein.
-- **Parameter-Knopf** am Graphen: Seitenleiste zeigt die Form (`m·x + b`, `a(x−d)² + e`, …) mit Schiebereglern.
-- **x-Regler**: Punkt (x | f(x)) wird auf dem Graphen hervorgehoben, gestrichelte Linien zur x- und y-Achse.
-- Später als Aufgabentyp: „Zeichne eine Gerade mit Steigung 2“ → automatisch prüfbar.
+**Oberfläche**
+1. Startseite *sehr clean*: nur Titel + die zwei Ausklapp-Blöcke, alles darunter weg.
+2. Navbar: „Klasse wechseln“ raus. Rechts neben der Suche ein **☰-Menü** mit: Klasse wechseln, Fortschritt,
+   Testergebnisse, So funktioniert's, Einstellungen, Tastenkürzel.
+3. **Tastatur**: Enter → nächste Seite (v. a. Modul-Übersichten); Tastenkürzel für vor/zurück,
+   beim Hover über die Pfeile unten angezeigt.
+4. **Zahnrad**: nur eins pro Seite, schönes Symbol (SVG), am besten ins ☰-Menü; die Zahnräder an jeder Aufgabe weg.
+5. **LK-Pop-up**: immer die *ganze* Aufgabenstellung zeigen, nicht nur den geänderten Teil.
+
+**Gamification**
+6. **Deutlich mehr Erfolge**: pro Themenfeld einer für den Einstieg und einer für den Abschluss (automatisch erzeugt),
+   dazu Erfolge für Testnoten.
+7. **Beispieltests** (Klassenarbeit-Stil): große math-exercise-Blöcke ohne Feedback, ohne Hinweise/Lösungen;
+   ein „Abgeben“-Knopf, gesichert durch zwei Rückfragen mit wechselnder Knopf-Reihenfolge (nicht versehentlich
+   klickbar); danach gesperrt, Note + Auswertung, Ergebnis gespeichert (Übersicht im ☰-Menü).
+8. **Eingangstest pro Schuljahr**: gleiche Mechanik, jede Aufgabe einem Themenfeld der Vorjahre zugeordnet →
+   Empfehlung „Wiederhole …“ mit Links.
+9. Nebenidee: kleiner **Helfer-Avatar** mit Sprechblasen (v. a. Klasse 5–7).
+
+**Funktionsplotter** (eigener Baustein, auf `jsxgraphcore.js`)
+10. Graph + **ein-/ausklappbare Seitenleiste** mit den Funktionsgleichungen.
+    - Jede Gleichung antippen → bearbeiten; ausklappbar: **Parameter-Regler** (z. B. m, b bei `m·x + b`).
+    - Ausklappbar: **Funktionswerte durchgehen** – x-Regler, Punkt (x | f(x)) leuchtet am Graphen,
+      gestrichelte Linien zu beiden Achsen; zusätzlich Klick auf den Graphen setzt x.
+    - **Vergrößerbar** (Vollbild) wie die anderen Extension-Fenster, PC und Handy.
+    - **Skizzen-Modus**: Graph grob einzeichnen → Funktionsart erkennen, Koeffizienten runden, einrasten.
+    - später als Aufgabentyp (automatisch geprüft).
+
+**Inhalte (danach)**
+11. Mehr Aufgaben je Lektion (Ziel 6–8, gestuft), weniger trocken: Bilder/Grafiken, Alltagskontexte,
+    JSXGraph wo sinnvoll.
+
+**Bücher**: Schulbücher/Lizenz-E-Books nicht hochladen (Lizenz erlaubt i. d. R. kein KI-/TDM-Auswerten).
+Grundlage bleiben KLP, QUA-LiS, KMK-Bildungsstandards + Noahs eigene Einschätzung.
 
 ## 7. Stand der Umsetzung
 - [x] Planung geschrieben (13.12.2026)
@@ -295,4 +323,6 @@ Eigene Komponente auf Basis des schon eingebundenen `jsxgraphcore.js`, nutzbar i
 - [ ] Klasse 7–10
 - [ ] Klasse 11 (EF)
 - [ ] Klasse 12/13 GK + LK (bisher nur `klasse-12/01-optimierung`)
-- [ ] Ähnliche Aufgaben (`ai-feedback: similar`), JSXGraph-Aufgaben
+- [ ] Feedback-Runde 1 (§6a): 1 Startseite · 2 ☰-Menü · 3 Tastatur · 4 Zahnrad · 5 LK-Pop-up · 6 Erfolge ·
+      7 Tests · 8 Eingangstest · 10 Plotter · 9 Avatar · 11 mehr Aufgaben
+- [ ] Ähnliche Aufgaben (`ai-feedback: similar`)
