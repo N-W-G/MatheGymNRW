@@ -323,6 +323,8 @@ Grundlage bleiben KLP, QUA-LiS, KMK-Bildungsstandards + Noahs eigene Einschätzu
 - [ ] Klasse 7–10
 - [ ] Klasse 11 (EF)
 - [ ] Klasse 12/13 GK + LK (bisher nur `klasse-12/01-optimierung`)
-- [ ] Feedback-Runde 1 (§6a): 1 Startseite · 2 ☰-Menü · 3 Tastatur · 4 Zahnrad · 5 LK-Pop-up · 6 Erfolge ·
-      7 Tests · 8 Eingangstest · 10 Plotter · 9 Avatar · 11 mehr Aufgaben
+- [x] Feedback-Runde 1, Punkte 1–8: Startseite, ☰-Menü, Tastatur, ein Zahnrad, LK-Pop-up vollständig,
+      Erfolge je Themenfeld/Inhaltsfeld/Note, Tests mit Note + Eingangstest mit Tipps (Beispiele in Klasse 5)
+- [ ] Feedback-Runde 1, Rest: 10 Funktionsplotter · 9 Avatar · 11 mehr Aufgaben je Lektion
+- [ ] Tests für alle Themenfelder von Klasse 5 (bisher: 04-rechnen) und Eingangstests für Klasse 6–13
 - [ ] Ähnliche Aufgaben (`ai-feedback: similar`)

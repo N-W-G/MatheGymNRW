@@ -58,6 +58,30 @@
       genUnavailable: 'AI exercises are not available on this page.', genFailed: 'The AI could not create a working exercise. Please try again.',
       showNav: 'Show navigation', hideNav: 'Hide navigation', showToc: 'Show table of contents', hideToc: 'Hide table of contents',
       numOnly: 'Please enter the result as a number, not a calculation.',
+      achOf: (a, b) => `${a} of ${b}`,
+      testTitle: 'Test – like a class exam',
+      testIntro: 'No hints, no solutions, no checking in between. Answer everything and submit at the end – after that nothing can be changed and you get your grade.',
+      entryTitle: 'Entry test',
+      entryIntro: 'Find out what you already know from previous years. After submitting you see which topics to review.',
+      testSubmit: 'Submit test', testNo: 'Keep working', testYes1: 'Submit', testYes2: 'Yes, submit for good',
+      testSure: 'Are you sure?',
+      testConfirm1: 'After submitting you cannot change your answers.',
+      testConfirm2: 'Last question: the test is now graded and locked.',
+      testEmpty: n => `You left ${n} field${n === 1 ? '' : 's'} empty.`,
+      testFilled: (a, b) => `${a} of ${b} fields filled`,
+      testGrading: 'Grading …',
+      testPoints: (a, b) => `${Math.round(a * 10) / 10} / ${b} pts`,
+      testScore: (p, m, pct) => `${p} of ${m} points (${pct} %)`,
+      testBest: (g, pct) => `best result: grade ${g} (${pct} %)`,
+      gradeName: g => `Grade ${g}`,
+      gradeShort: g => `Grade ${g}`,
+      entryDone: 'Entry test graded',
+      testRepeat: 'You should review:',
+      testAllGood: 'Everything is in place!',
+      testRetry: 'Take the test again',
+      testRetryInfo: 'Your answers will be deleted. Your best result is kept.',
+      testCol: 'Test', testBestCol: 'Best result', testLastCol: 'Last', testTries: 'Attempts',
+      testOpen: 'not taken yet', testNone: 'There are no tests for your grades yet.',
       keysTitle: 'Keyboard shortcuts',
       keyNext: 'Next', keyPrev: 'Back',
       keys: [['Enter', 'in an answer field: check · elsewhere: next page'],
@@ -94,6 +118,30 @@
       genUnavailable: 'KI-Aufgaben sind auf dieser Seite nicht verfügbar.', genFailed: 'Die KI konnte keine funktionierende Aufgabe erstellen. Bitte noch einmal versuchen.',
       showNav: 'Navigation einblenden', hideNav: 'Navigation ausblenden', showToc: 'Inhaltsverzeichnis einblenden', hideToc: 'Inhaltsverzeichnis ausblenden',
       numOnly: 'Gib das Ergebnis als Zahl ein, nicht als Rechnung.',
+      achOf: (a, b) => `${a} von ${b}`,
+      testTitle: 'Test – wie eine Klassenarbeit',
+      testIntro: 'Keine Hinweise, keine Lösungen, kein Prüfen zwischendurch. Beantworte alles und gib den Test am Ende ab – danach kannst du nichts mehr ändern und bekommst deine Note.',
+      entryTitle: 'Eingangstest',
+      entryIntro: 'Finde heraus, was du aus den Vorjahren schon sicher kannst. Keine Hilfen, kein Prüfen zwischendurch. Nach der Abgabe siehst du, welche Themen du wiederholen solltest.',
+      testSubmit: 'Test abgeben', testNo: 'Weiter bearbeiten', testYes1: 'Abgeben', testYes2: 'Ja, endgültig abgeben',
+      testSure: 'Ganz sicher?',
+      testConfirm1: 'Nach der Abgabe kannst du deine Antworten nicht mehr ändern.',
+      testConfirm2: 'Letzte Rückfrage: Der Test wird jetzt ausgewertet und gesperrt.',
+      testEmpty: n => `Du hast noch ${n} Feld${n === 1 ? '' : 'er'} leer gelassen.`,
+      testFilled: (a, b) => `${a} von ${b} Feldern ausgefüllt`,
+      testGrading: 'Wird ausgewertet …',
+      testPoints: (a, b) => `${String(Math.round(a * 10) / 10).replace('.', ',')} / ${b} P.`,
+      testScore: (p, m, pct) => `${p} von ${m} Punkten (${pct} %)`,
+      testBest: (g, pct) => `bestes Ergebnis: Note ${g} (${pct} %)`,
+      gradeName: g => `Note ${g} – ${['', 'sehr gut', 'gut', 'befriedigend', 'ausreichend', 'mangelhaft', 'ungenügend'][g]}`,
+      gradeShort: g => `Note ${g}`,
+      entryDone: 'Eingangstest ausgewertet',
+      testRepeat: 'Das solltest du wiederholen:',
+      testAllGood: 'Alles sitzt – du bist bereit für das neue Schuljahr!',
+      testRetry: 'Test noch einmal schreiben',
+      testRetryInfo: 'Deine Antworten werden gelöscht. Dein bestes Ergebnis bleibt gespeichert.',
+      testCol: 'Test', testBestCol: 'Bestes Ergebnis', testLastCol: 'Zuletzt', testTries: 'Versuche',
+      testOpen: 'noch nicht geschrieben', testNone: 'Für deine Klassen gibt es noch keine Tests.',
       keysTitle: 'Tastenkürzel',
       keyNext: 'Weiter', keyPrev: 'Zurück',
       keys: [['Enter', 'im Eingabefeld: Antwort prüfen · sonst: weiter zur nächsten Seite'],
@@ -111,7 +159,7 @@
 
   // ---------------------------------------------------------------- Speicher
   function emptyState() {
-    return { v: 1, ex: {}, days: {}, achievements: {}, visits: {} };
+    return { v: 1, ex: {}, days: {}, achievements: {}, visits: {}, tests: {} };
   }
   function load() {
     try {
@@ -197,7 +245,9 @@
   }
   function stats() {
     const ids = Object.keys(state.ex).filter(isSolved);
-    const xp = ids.reduce((s, id) => s + (state.ex[id].xp || 0), 0);
+    const tests = Object.values(state.tests || {}).filter(t => t.best);
+    const exams = tests.filter(t => t.kind !== 'eingang');
+    const xp = ids.reduce((s, id) => s + (state.ex[id].xp || 0), 0) + tests.reduce((s, t) => s + (t.best.xp || 0), 0);
     let rank = 0;
     RANK_XP.forEach((min, i) => { if (xp >= min) rank = i; });
     return {
@@ -208,6 +258,9 @@
       noHelp: ids.filter(id => state.ex[id].noHelp).length,
       maxComeback: Math.max(0, ...ids.map(id => state.ex[id].attempts - 1)),
       streak: streak(),
+      tests: exams.length,
+      grades: exams.map(t => t.best.grade),
+      entryTests: tests.length - exams.length,
       allPages: course ? [].concat(...course.modules.map(m => m.pages)) : [],
     };
   }
@@ -237,6 +290,15 @@
         const c = count(t ? trackPages(t) : []);
         return c.total > 0 && c.done === c.total;
       }
+      case 'module-start': return count(group('modules', arg)).done > 0;
+      case 'tests': return s.tests >= arg;
+      case 'grade': return s.grades.some(g => g <= arg);
+      case 'grades': return s.grades.filter(g => g <= arg[0]).length >= arg[1];
+      case 'entry-test': return s.entryTests >= arg;
+      case 'field': {
+        const mods = (course.allModules || course.modules).filter(m => m.field === arg[0] && (lkMode || !m.lk));
+        return mods.filter(m => { const c = count(m.pages); return c.total > 0 && c.done === c.total; }).length >= arg[1];
+      }
       case 'hour': return Object.values(state.ex).some(r => r.solved && new Date(r.solved).getHours() >= arg[0] && new Date(r.solved).getHours() < arg[1]);
       default: return false;
     }
@@ -245,7 +307,7 @@
     if (!course) return;
     const s = stats();
     for (const a of course.achievements) {
-      if (state.achievements[a.id] || !ruleMet(a.rule, s)) continue;
+      if (state.achievements[a.id] || (a.lk && !lkMode) || !ruleMet(a.rule, s)) continue;
       state.achievements[a.id] = new Date().toISOString();
       if (announce) { toast(`${a.icon} ${a.title}`, T.achievement, 'achievement'); confetti(); }
     }
@@ -256,6 +318,7 @@
   document.addEventListener('ctm:result', (event) => {
     const d = event.detail || {};
     if (!d.id || d.status === 'invalid' || String(d.id).startsWith('gen:')) return;   // erzeugte Aufgaben zählen nicht
+    if (TEST_IDS.has(d.id)) { testResults[d.id] = d; return; }                        // Test: wird gesammelt ausgewertet
     const lkInfo = exIndex[d.id];
     if (lkInfo && lkInfo.lk && !lkMode) {   // LK-Aufgabe im Grundkurs: lösbar, zählt aber nicht
       if (d.status === 'correct') toast('🎓', T.lkNotCounted, 'xp');
@@ -292,6 +355,7 @@
     let current = null;
     // Aufgaben-Container: py-exercise (.py-exercise-cell) oder eigene Komponenten (.lp-exercise), jeweils mit data-ctm-id
     for (const el of document.querySelectorAll('.py-exercise-cell, .math-exercise-cell, .lp-exercise, .lp-help')) {
+      if (el.closest('.lp-test')) continue;   // Tests haben eigene Regeln (setupTests)
       if (!el.classList.contains('lp-help')) {
         current = { id: el.dataset.ctmId, el, hints: [], solution: null };
         cells.push(current);
@@ -673,6 +737,7 @@
   }
   function beforeCheck(e, cell) {
     decimalComma(cell);
+    if (grading) return;
     if (!onlyNumbers(cell)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }
   document.addEventListener('click', (e) => {
@@ -1008,7 +1073,7 @@
     }
     const ach = document.getElementById('lp-achievements');
     if (ach) {
-      ach.innerHTML = `<div class="lp-ach-grid">${course.achievements.map(a => {
+      const card = (a) => {
         const got = state.achievements[a.id];
         const hidden = a.secret && !got;
         return `<div class="lp-ach ${got ? 'lp-ach-got' : ''}">
@@ -1016,7 +1081,19 @@
           <div><div class="lp-ach-title">${hidden ? T.secret : a.title}</div>
           <div class="lp-muted">${hidden ? T.secretDesc : a.description}</div>
           ${got ? `<div class="lp-ach-date">${new Date(got).toLocaleDateString(lang)}</div>` : ''}</div></div>`;
-      }).join('')}</div>`;
+      };
+      const visible = course.achievements.filter(a => !a.lk || lkMode);
+      const general = visible.filter(a => !a.group);
+      let html = `<div class="lp-ach-grid">${general.map(card).join('')}</div>`;
+      for (const t of course.tracks || []) {
+        const list = visible.filter(a => a.group === t.id);
+        if (!list.some(a => a.id.startsWith('start:'))) continue;   // Klasse ohne Inhalte
+        const got = list.filter(a => state.achievements[a.id]).length;
+        html += `<details class="lp-ach-group"${track && track.id === t.id ? ' open' : ''}>
+          <summary><strong>${t.title}</strong> <span class="lp-muted">${T.achOf(got, list.length)}</span></summary>
+          <div class="lp-ach-grid">${list.map(card).join('')}</div></details>`;
+      }
+      ach.innerHTML = html;
     }
     const data = document.getElementById('lp-data');
     if (data && !data.dataset.ready) {
@@ -1055,6 +1132,10 @@
       else if (!m.solved) { m.attempts = Math.max(m.attempts, r.attempts || 0); m.hints = Math.max(m.hints, r.hints || 0); m.revealed = m.revealed || !!r.revealed; }
     }
     for (const [d, n] of Object.entries(o.days || {})) state.days[d] = Math.max(state.days[d] || 0, n);
+    for (const [id, t] of Object.entries(o.tests || {})) {
+      const m = state.tests[id];
+      if (!m || !m.best || (t.best && t.best.pct > m.best.pct)) state.tests[id] = Object.assign({}, m, t, { n: Math.max(t.n || 0, m && m.n || 0) });
+    }
     for (const [id, t] of Object.entries(o.achievements || {})) if (!state.achievements[id] || t < state.achievements[id]) state.achievements[id] = t;
     save(); checkAchievements(false); refreshAll();
   }
@@ -1109,6 +1190,8 @@
     renderProgressPage();
     renderTrackChooser();
     lkPageNote();
+    renderTestResult();
+    renderTestOverview();
   }
 
   // Andere Tabs derselben Website: Fortschritt live übernehmen
@@ -1146,6 +1229,241 @@
     const right = hasToc ? make('right', 'toc') : null;
     if (!hasToc) document.body.classList.add('lp-no-toc');
     apply();
+  }
+
+  // ---------------------------------------------------------------- Tests (Klassenarbeit / Eingangstest)
+  // Seite mit `::: {.lp-test}`: keine Prüfen-Knöpfe, kein Feedback, keine Hilfen. Am Ende „Test abgeben“
+  // (zwei Rückfragen, Knopf-Reihenfolge zufällig), dann werden alle Aufgaben auf einmal geprüft,
+  // gesperrt und benotet. Ergebnis + Antworten liegen in state.tests[<seitenpfad>].
+  const GRADE_MIN = CONF.grades || [87, 73, 59, 45, 18];   // Mindest-% für die Noten 1–5, darunter 6
+  const GRADE_XP = [0, 60, 50, 40, 30, 15, 5];
+  const gradeOf = pct => { const i = GRADE_MIN.findIndex(m => pct >= m); return i < 0 ? 6 : i + 1; };
+  const testBox = document.querySelector('.lp-test');
+  const testCells = testBox ? [...testBox.querySelectorAll('.math-exercise-cell')] : [];
+  const TEST_IDS = new Set(testCells.map(c => c.dataset.label));
+  const testResults = {};
+  let grading = false;
+  const fieldsOf = cell => [...cell.querySelectorAll('input[data-answer], textarea[data-answer]')];
+
+  function setupTests() {
+    if (!testBox) return;
+    document.body.classList.add('lp-test-page');
+    // Prüfen/Feedback/Enter sind bis zur Abgabe gesperrt
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('.lp-test .math-check-btn, .lp-test .ai-feedback-button');
+      if (b && !grading) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !grading && e.target.closest && e.target.closest('.lp-test .math-exercise-cell')) {
+        e.preventDefault(); e.stopImmediatePropagation();
+      }
+    }, true);
+    const intro = document.createElement('div');
+    intro.className = 'lp-test-intro';
+    testBox.before(intro);
+    const foot = document.createElement('div');
+    foot.className = 'lp-test-footer';
+    foot.innerHTML = `<span class="lp-test-filled"></span>
+      <button type="button" class="btn btn-primary lp-test-submit">📝 ${T.testSubmit}</button>`;
+    testBox.after(foot);
+    foot.querySelector('.lp-test-submit').addEventListener('click', submitTest);
+    testBox.addEventListener('input', updateFilled);
+    const saved = state.tests && state.tests[here];
+    if (saved && saved.last) restoreTest(saved.last); else updateFilled();
+    renderTestIntro();
+  }
+  function renderTestIntro() {
+    const intro = document.querySelector('.lp-test-intro');
+    if (!intro) return;
+    const kind = testKind();
+    intro.innerHTML = testBox.classList.contains('lp-test-graded') ? '' :
+      `<strong>📝 ${kind === 'eingang' ? T.entryTitle : T.testTitle}</strong><br>${kind === 'eingang' ? T.entryIntro : T.testIntro}`;
+  }
+  function testKind() {
+    const info = pageIndex[here];
+    return info && info.page.test ? info.page.test.kind : 'klassenarbeit';
+  }
+  function updateFilled() {
+    const all = testCells.flatMap(fieldsOf);
+    const filled = all.filter(f => f.value.trim()).length;
+    const el = document.querySelector('.lp-test-filled');
+    if (el) el.textContent = T.testFilled(filled, all.length);
+  }
+  async function confirmSubmit() {
+    const empty = testCells.flatMap(fieldsOf).filter(f => !f.value.trim()).length;
+    const yesFirst = Math.random() < 0.5;
+    const ask = (title, body, yesText, yesLeft) => new Promise((resolve) => {
+      const yes = `<button type="button" class="btn btn-outline-danger lp-test-yes" disabled>${yesText}</button>`;
+      const no = `<button type="button" class="btn btn-primary lp-test-no">${T.testNo}</button>`;
+      const dlg = dialog('lp-test-confirm', title, `${body}<div class="lp-test-confirm-btns">${yesLeft ? yes + no : no + yes}</div>`);
+      let ok = false;
+      const yb = dlg.querySelector('.lp-test-yes');
+      setTimeout(() => { yb.disabled = false; }, 1500);       // kein Durchklicken
+      yb.addEventListener('click', () => { ok = true; dlg.close(); });
+      dlg.querySelector('.lp-test-no').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('close', () => resolve(ok));
+      dlg.querySelector('.lp-test-no').focus();
+    });
+    const first = await ask(`📝 ${T.testSubmit}?`,
+      `<p>${T.testConfirm1}</p>${empty ? `<p class="lp-test-warn">⚠️ ${T.testEmpty(empty)}</p>` : ''}`, T.testYes1, yesFirst);
+    if (!first) return false;
+    return ask(`⚠️ ${T.testSure}`, `<p>${T.testConfirm2}</p>`, T.testYes2, !yesFirst);
+  }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function gradeCell(cell) {
+    const id = cell.dataset.label;
+    delete testResults[id];
+    const fb = cell.querySelector('.math-feedback-area');
+    if (fb) fb.innerHTML = '';
+    const btn = cell.querySelector('.math-check-btn');
+    if (btn) btn.click();
+    for (let t = 0; t < 75 && !testResults[id]; t++) await sleep(200);   // höchstens 15 s je Aufgabe
+    const fields = fieldsOf(cell);
+    const marks = fields.map(f => f.classList.contains('math-input-ok') ? 1 : f.classList.contains('math-input-partial') ? 0.5 : 0);
+    if (!fields.length) {   // Aufgabe ohne einzelne Felder: Ergebnis-Ereignis zählt
+      const r = testResults[id] || {};
+      marks.push(r.status === 'correct' ? 1 : Math.max(0, Math.min(1, Number(r.score) || 0)));
+    }
+    return marks;
+  }
+  async function submitTest() {
+    if (!(await confirmSubmit())) return;
+    const btn = document.querySelector('.lp-test-submit');
+    btn.disabled = true;
+    btn.textContent = `⏳ ${T.testGrading}`;
+    grading = true;
+    const attempt = { date: new Date().toISOString(), answers: {}, marks: {} };
+    try {
+      for (const cell of testCells) {
+        attempt.answers[cell.dataset.label] = fieldsOf(cell).map(f => f.value);
+        attempt.marks[cell.dataset.label] = await gradeCell(cell);
+      }
+    } finally { grading = false; }
+    const all = Object.values(attempt.marks).flat();
+    attempt.points = all.reduce((a, b) => a + b, 0);
+    attempt.max = all.length;
+    attempt.pct = attempt.max ? Math.round(1000 * attempt.points / attempt.max) / 10 : 0;
+    const kind = testKind();
+    attempt.grade = gradeOf(attempt.pct);
+    attempt.xp = kind === 'eingang' ? 20 : GRADE_XP[attempt.grade];
+    const t = state.tests[here] = Object.assign({ kind, n: 0 }, state.tests[here]);
+    t.kind = kind;
+    t.n++;
+    t.last = attempt;
+    if (!t.best || attempt.pct > t.best.pct) t.best = { pct: attempt.pct, grade: attempt.grade, xp: attempt.xp, date: attempt.date };
+    state.days[today()] = (state.days[today()] || 0) + 1;
+    save();
+    lockTest(attempt, true);
+    checkAchievements(true);
+    refreshAll();
+    if (attempt.grade <= 2) confetti();
+    document.querySelector('.lp-test-result')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+  function restoreTest(attempt) {
+    for (const cell of testCells) {
+      const vals = attempt.answers[cell.dataset.label] || [];
+      fieldsOf(cell).forEach((f, i) => { f.value = vals[i] || ''; });
+    }
+    lockTest(attempt, false);
+  }
+  function lockTest(attempt, fresh) {
+    testBox.classList.add('lp-test-graded');
+    if (!fresh) testBox.classList.add('lp-test-restored');   // Feedback-Texte gibt es nur direkt nach der Abgabe
+    // „… versuche es noch einmal“ passt nach der Abgabe nicht mehr
+    for (const n of testBox.querySelectorAll('.math-feedback-area div')) n.innerHTML = n.innerHTML.replace(/\s*[–-]\s*(versuche es noch einmal|try again)\.?/gi, '.');
+    for (const cell of testCells) {
+      const marks = attempt.marks[cell.dataset.label] || [];
+      fieldsOf(cell).forEach((f, i) => {
+        f.readOnly = true;
+        f.classList.remove('math-input-ok', 'math-input-partial', 'math-input-wrong', 'math-input-err');
+        f.classList.add(marks[i] === 1 ? 'math-input-ok' : marks[i] > 0 ? 'math-input-partial' : 'math-input-wrong');
+      });
+      const got = marks.reduce((a, b) => a + b, 0);
+      let badge = cell.querySelector('.lp-test-points');
+      if (!badge) { badge = document.createElement('div'); badge.className = 'lp-test-points'; cell.prepend(badge); }
+      badge.textContent = T.testPoints(got, marks.length);
+      badge.classList.toggle('lp-test-points-full', got === marks.length);
+      cell.inert = true;
+    }
+    const foot = document.querySelector('.lp-test-footer');
+    if (foot) {
+      foot.innerHTML = `<button type="button" class="btn btn-outline-secondary lp-test-retry">↻ ${T.testRetry}</button>`;
+      foot.querySelector('.lp-test-retry').addEventListener('click', retryTest);
+    }
+    renderTestIntro();
+    renderTestResult();
+  }
+  function retryTest() {
+    const dlg = dialog('lp-test-confirm', `↻ ${T.testRetry}?`, `<p>${T.testRetryInfo}</p><div class="lp-test-confirm-btns">
+      <button type="button" class="btn btn-outline-secondary lp-test-no">${T.lkClose}</button>
+      <button type="button" class="btn btn-primary lp-test-yes">${T.testRetry}</button></div>`);
+    dlg.querySelector('.lp-test-no').addEventListener('click', () => dlg.close());
+    dlg.querySelector('.lp-test-yes').addEventListener('click', () => {
+      dlg.close();
+      delete state.tests[here].last;
+      save();
+      location.reload();
+    });
+  }
+  function topicLink(topic) {
+    if (!course) return null;
+    const mod = (course.allModules || course.modules).find(m => m.id === topic);
+    if (mod) return { title: mod.title, href: url(mod.path) };
+    const info = pageIndex[topic + '.html'];
+    return info ? { title: info.page.title, href: url(info.page.path) } : null;
+  }
+  function renderTestResult() {
+    if (!testBox || !testBox.classList.contains('lp-test-graded')) return;
+    const t = state.tests[here];
+    if (!t || !t.last) return;
+    const a = t.last;
+    let box = document.querySelector('.lp-test-result');
+    if (!box) { box = document.createElement('div'); box.className = 'lp-test-result'; testBox.before(box); }
+    const kind = testKind();
+    const fmt = n => String(Math.round(n * 10) / 10).replace('.', ',');
+    let html = `<div class="lp-test-grade lp-grade-${a.grade}">${kind === 'eingang' ? `${Math.round(a.pct)}%` : a.grade}</div>
+      <div><div class="lp-test-result-title">${kind === 'eingang' ? T.entryDone : T.gradeName(a.grade)}</div>
+      <div>${T.testScore(fmt(a.points), a.max, fmt(a.pct))}</div>
+      <div class="lp-muted">${new Date(a.date).toLocaleString(lang)}${t.n > 1 ? ` · ${T.testBest(t.best.grade, fmt(t.best.pct))}` : ''}</div>`;
+    // Themen-Auswertung (Eingangstest: Pflicht; Klassenarbeit: wenn Themen angegeben)
+    const items = (pageIndex[here] && pageIndex[here].page.test.items) || [];
+    const per = {};
+    for (const it of items) {
+      if (!it.topic) continue;
+      const m = a.marks[it.id] || [];
+      const p = per[it.topic] = per[it.topic] || { got: 0, max: 0 };
+      p.got += m.reduce((x, y) => x + y, 0); p.max += m.length;
+    }
+    const weak = Object.entries(per).filter(([, p]) => p.max && p.got / p.max < 0.75).sort((x, y) => x[1].got / x[1].max - y[1].got / y[1].max);
+    if (Object.keys(per).length) {
+      html += weak.length
+        ? `<div class="lp-test-tips"><strong>💡 ${T.testRepeat}</strong><ul>${weak.map(([topic, p]) => {
+            const l = topicLink(topic);
+            return `<li>${l ? `<a href="${l.href}">${l.title}</a>` : topic} <span class="lp-muted">(${T.testPoints(p.got, p.max)})</span></li>`;
+          }).join('')}</ul></div>`
+        : `<div class="lp-test-tips">✅ ${T.testAllGood}</div>`;
+    }
+    box.innerHTML = html + '</div>';
+  }
+  function renderTestOverview() {
+    const el = document.getElementById('lp-testresults');
+    if (!el || !course) return;
+    const fmt = n => String(Math.round(n * 10) / 10).replace('.', ',');
+    let html = '';
+    for (const t of course.tracks || []) {
+      const tests = t.modules.flatMap(m => m.pages.filter(pg => pg.test).map(pg => ({ pg, m })));
+      if (!tests.length) continue;
+      html += `<h2>${t.title}</h2><table class="table lp-test-table"><thead><tr><th>${T.testCol}</th><th>${T.testBestCol}</th><th>${T.testLastCol}</th><th>${T.testTries}</th></tr></thead><tbody>` +
+        tests.map(({ pg, m }) => {
+          const r = state.tests[pg.path];
+          const kind = pg.test.kind === 'eingang' ? `🧭 ${T.entryTitle}` : `📝 ${m.short}`;
+          return `<tr><td><a href="${url(pg.path)}">${pg.title}</a><div class="lp-muted">${kind}</div></td>` +
+            (r && r.best ? `<td><span class="lp-grade-pill lp-grade-${r.best.grade}">${pg.test.kind === 'eingang' ? fmt(r.best.pct) + '%' : T.gradeShort(r.best.grade)}</span> <span class="lp-muted">${fmt(r.best.pct)}%</span></td>
+              <td>${r.last ? new Date(r.last.date).toLocaleDateString(lang) : '–'}</td><td>${r.n || 0}</td>`
+              : `<td colspan="3" class="lp-muted">${T.testOpen}</td>`) + '</tr>';
+        }).join('') + '</tbody></table>';
+    }
+    el.innerHTML = html || `<p class="lp-muted">${T.testNone}</p>`;
   }
 
   // ---------------------------------------------------------------- ☰-Menü, Einstellungen, Tastatur
@@ -1222,6 +1540,7 @@
   setupKeys();
   setupLayoutToggles();
   setupExercises();
+  setupTests();
   setupLkBlocks();
   refreshExercises();
   fetch(url('course.json'))

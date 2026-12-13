@@ -33,3 +33,14 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 
 Der Block steht im GK in einem Pop-up, also **ohne** den umgebenden Text: Er muss die **vollständige**
 Aufgabenstellung enthalten (Kontext, alle Angaben, Frage), danach optional ein Satz „Unterschied zum GK: …“.
+
+## Tests (Klassenarbeit / Eingangstest)
+
+- Eigene Lektion, z. B. `klasse-5/04-rechnen/05-test.qmd` (letzte Seite des Themenfelds) bzw.
+  `klasse-N/00-grundlagen/00-eingangstest.qmd` (erste Seite der Grundlagen).
+- Front-Matter `test: klassenarbeit` oder `test: eingang`, dazu `engine: markdown`.
+- Alle Aufgaben in `::: {.lp-test}`; große Blöcke mit mehreren Feldern, Punkte = Anzahl Felder.
+  Nur `.solution` (erscheint nach der Abgabe), keine `.hint`.
+- `#| thema: <klasse/modul>` oder `<klasse/modul/lektion>` je Aufgabe – im Eingangstest Pflicht
+  (daraus entstehen die Wiederholungs-Tipps; Themen unter 75 % werden empfohlen).
+- Noten nach Prozent: 1 ≥ 87, 2 ≥ 73, 3 ≥ 59, 4 ≥ 45, 5 ≥ 18, sonst 6 (änderbar über `lernpfad: grades:`).

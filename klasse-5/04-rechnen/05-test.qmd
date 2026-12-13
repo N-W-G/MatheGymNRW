@@ -1,0 +1,93 @@
+---
+title: "Test: Rechnen mit System"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Geschickt rechnen** (6 P.): Rechne vorteilhaft.
+
+```{math-exercise}
+#| label: k5-rechnen-test-1
+#| thema: klasse-5/04-rechnen/01-rechengesetze
+#| field-labels: a, b, c, d, e, f
+a) $25 + 68 + 75 =$ _[168]
+b) $4 \cdot 17 \cdot 25 =$ _[1700]
+c) $39 + 47 + 61 + 53 =$ _[200]
+d) $8 \cdot 99 =$ _[792]
+e) $15 \cdot 7 + 15 \cdot 3 =$ _[150]
+f) $125 \cdot 19 \cdot 8 =$ _[19000]
+```
+
+::: {.solution}
+a) $(25 + 75) + 68 = 168$ b) $(4 \cdot 25) \cdot 17 = 1\,700$ c) $(39 + 61) + (47 + 53) = 200$ d) $800 - 8 = 792$ e) $15 \cdot 10 = 150$ f) $(125 \cdot 8) \cdot 19 = 19\,000$
+:::
+
+**Aufgabe 2 – Punkt vor Strich und Klammern** (5 P.)
+
+```{math-exercise}
+#| label: k5-rechnen-test-2
+#| thema: klasse-5/04-rechnen/01-rechengesetze
+#| field-labels: a, b, c, d, e
+a) $7 + 3 \cdot 8 =$ _[31]
+b) $(7 + 3) \cdot 8 =$ _[80]
+c) $100 - 36 : 4 =$ _[91]
+d) $(100 - 36) : 4 =$ _[16]
+e) $5 \cdot (12 - 4) + 2 =$ _[42]
+```
+
+::: {.solution}
+a) $7 + 24 = 31$ b) $10 \cdot 8 = 80$ c) $100 - 9 = 91$ d) $64 : 4 = 16$ e) $5 \cdot 8 + 2 = 42$
+:::
+
+**Aufgabe 3 – Schriftlich rechnen** (4 P.)
+
+```{math-exercise}
+#| label: k5-rechnen-test-3
+#| thema: klasse-5/04-rechnen/02-schriftliche-division
+#| field-labels: a, b, c, d
+a) $347 \cdot 26 =$ _[9022]
+b) $5\,736 : 8 =$ _[717]
+c) $2\,184 : 12 =$ _[182]
+d) $608 \cdot 45 =$ _[27360]
+```
+
+::: {.solution}
+a) $6\,940 + 2\,082 = 9\,022$ b) $717$ (Probe: $717 \cdot 8 = 5\,736$) c) $182$ d) $24\,320 + 3\,040 = 27\,360$
+:::
+
+**Aufgabe 4 – Terme aufstellen und berechnen** (4 P.): Schreibe als Term und berechne. Gib nur das Ergebnis ein.
+
+```{math-exercise}
+#| label: k5-rechnen-test-4
+#| thema: klasse-5/04-rechnen/03-terme
+#| field-labels: a, b, c, d
+a) Die Summe aus 48 und 27: _[75]
+b) Das Produkt aus 12 und der Differenz von 20 und 13: _[84]
+c) Der Quotient aus 144 und 6, vermindert um 9: _[15]
+d) Das Doppelte der Summe aus 35 und 15: _[100]
+```
+
+::: {.solution}
+a) $48 + 27 = 75$ b) $12 \cdot (20 - 13) = 84$ c) $144 : 6 - 9 = 15$ d) $2 \cdot (35 + 15) = 100$
+:::
+
+**Aufgabe 5 – Sachaufgabe mit Variablen** (3 P.): Ein Kino-Abend kostet pro Person $8\,€$ Eintritt, dazu kommen für die ganze Gruppe einmal $5\,€$ für Popcorn. $n$ ist die Anzahl der Personen.
+
+```{math-exercise}
+#| label: k5-rechnen-test-5
+#| thema: klasse-5/04-rechnen/04-variablen
+#| vars: n
+#| field-labels: Term, 4 Personen, Personen bei 61 €
+Kosten als Term: __[8*n + 5] €
+Kosten für 4 Personen: _[37] €
+Wie viele Personen, wenn die Gruppe 61 € bezahlt? _[7]
+```
+
+::: {.solution}
+Term: $8 \cdot n + 5$. Für $n = 4$: $32 + 5 = 37\,€$. $61 - 5 = 56$, $56 : 8 = 7$ Personen.
+:::
+
+:::

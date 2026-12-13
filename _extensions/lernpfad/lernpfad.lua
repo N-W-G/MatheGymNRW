@@ -36,6 +36,10 @@ return {
             conf.ranks = {}
             for _, r in ipairs(m.ranks) do table.insert(conf.ranks, pandoc.utils.stringify(r)) end
           end
+          if m.grades then   -- Mindest-Prozent für die Noten 1–5 in Tests
+            conf.grades = {}
+            for _, g in ipairs(m.grades) do table.insert(conf.grades, tonumber(pandoc.utils.stringify(g))) end
+          end
         end
         local json = pandoc.json.encode(conf):gsub("&", "&amp;"):gsub("'", "&#39;")
         quarto.doc.include_text("in-header", "<meta name=\"lernpfad\" content='" .. json .. "'>")

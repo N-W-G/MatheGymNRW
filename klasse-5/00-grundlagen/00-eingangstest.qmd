@@ -1,0 +1,91 @@
+---
+title: "Eingangstest: Was kannst du schon?"
+description: "Grundschulwissen testen und herausfinden, was du wiederholen solltest."
+test: eingang
+engine: markdown
+---
+
+Hier testest du das Wichtigste aus der Grundschule. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest – ganz ohne Note.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Einmaleins und Kopfrechnen**
+
+```{math-exercise}
+#| label: k5-eingang-1
+#| thema: klasse-5/00-grundlagen/01-kopfrechnen
+#| field-labels: a, b, c, d, e, f
+a) $8 \cdot 7 =$ _[56]
+b) $9 \cdot 6 =$ _[54]
+c) $81 : 9 =$ _[9]
+d) $67 + 28 =$ _[95]
+e) $153 - 79 =$ _[74]
+f) $40 \cdot 30 =$ _[1200]
+```
+
+::: {.solution}
+a) $56$ b) $54$ c) $9$ d) $95$ e) $74$ f) $1\,200$
+:::
+
+**Aufgabe 2 – Schriftlich rechnen**
+
+```{math-exercise}
+#| label: k5-eingang-2
+#| thema: klasse-5/00-grundlagen/02-schriftlich
+#| field-labels: a, b, c, d
+a) $3\,476 + 2\,859 =$ _[6335]
+b) $6\,003 - 2\,748 =$ _[3255]
+c) $428 \cdot 6 =$ _[2568]
+d) $214 \cdot 13 =$ _[2782]
+```
+
+::: {.solution}
+a) $6\,335$ b) $3\,255$ c) $2\,568$ d) $2\,140 + 642 = 2\,782$
+:::
+
+**Aufgabe 3 – Formen**
+
+```{math-exercise}
+#| label: k5-eingang-3
+#| thema: klasse-5/00-grundlagen/03-formen
+#| field-labels: Ecken Rechteck, Ecken Dreieck, Achsen Quadrat, Flächen Würfel
+Wie viele Ecken hat ein Rechteck? _[4]
+Wie viele Ecken hat ein Dreieck? _[3]
+Wie viele Symmetrieachsen hat ein Quadrat? _[4]
+Wie viele Flächen hat ein Würfel? _[6]
+```
+
+::: {.solution}
+Rechteck 4 Ecken, Dreieck 3 Ecken, Quadrat 4 Symmetrieachsen (2 Mittellinien, 2 Diagonalen), Würfel 6 Flächen.
+:::
+
+**Aufgabe 4 – Größen im Alltag**
+
+```{math-exercise}
+#| label: k5-eingang-4
+#| thema: klasse-5/00-grundlagen/04-groessen-daten
+#| field-labels: cm, g, min, ct
+$3\,\text{m} =$ _[300] cm
+$2\,\text{kg} =$ _[2000] g
+$1\,\text{h}\ 15\,\text{min} =$ _[75] min
+$4\,€\ 5\,\text{ct} =$ _[405] ct
+```
+
+::: {.solution}
+$300\,\text{cm}$, $2\,000\,\text{g}$, $75\,\text{min}$, $405\,\text{ct}$.
+:::
+
+**Aufgabe 5 – Uhrzeiten**: Der Bus fährt um 7:48 Uhr ab und braucht 27 Minuten bis zur Schule. Wann kommt er an?
+
+```{math-exercise}
+#| label: k5-eingang-5
+#| thema: klasse-5/00-grundlagen/04-groessen-daten
+#| field-labels: Stunde, Minute
+_[8] Uhr _[15]
+```
+
+::: {.solution}
+7:48 → 8:00 sind 12 Minuten, dann noch 15 Minuten: **8:15 Uhr**.
+:::
+
+:::

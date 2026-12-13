@@ -12,6 +12,13 @@ Quelle der Wahrheit sind die .qmd-Dateien selbst:
 LK-Inhalte: `niveau: lk` an Modul oder Lektion, oder Aufgaben innerhalb von `::: {.lk-blick}`.
 Sie zählen im Grundkurs nicht.
 
+Tests: `test: klassenarbeit` oder `test: eingang` im Front-Matter einer Lektion; alle Aufgaben stehen in
+`::: {.lp-test}`. Sie zählen nicht als normale Aufgaben (keine XP je Aufgabe), sondern als Test mit Note.
+`#| thema: klasse-5/04-rechnen` (Modul) oder `#| thema: klasse-5/00-grundlagen/01-kopfrechnen` (Lektion)
+ordnet eine Aufgabe einem Thema zu – im Eingangstest Pflicht, daraus entstehen die Wiederholungs-Tipps.
+
+Erfolge: aus achievements.yml, dazu automatisch je Themenfeld mit Aufgaben „Einstieg“ und „gemeistert“.
+
 Prüft außerdem: jede Aufgabe hat ein eindeutiges Label.
 """
 from __future__ import annotations
@@ -43,9 +50,9 @@ def front_matter(text: str) -> dict:
     return yaml.safe_load(text[3:ende]) or {}
 
 
-def exercises(text: str, datei: Path) -> list[tuple[str, bool]]:
-    """Labels aller Aufgaben-Blöcke einer Seite, mit Merker 'steht in .lk-blick'."""
-    ergebnis: list[tuple[str, bool]] = []
+def exercises(text: str, datei: Path) -> list[tuple[str, bool, str | None]]:
+    """Labels aller Aufgaben-Blöcke einer Seite, mit Merker 'steht in .lk-blick' und Option 'thema'."""
+    ergebnis: list[tuple[str, bool, str | None]] = []
     stapel: list[bool] = []          # offene Divs: True = .lk-blick
     zeilen = text.splitlines()
     i = 0
@@ -53,17 +60,19 @@ def exercises(text: str, datei: Path) -> list[tuple[str, bool]]:
     while i < len(zeilen):
         z = zeilen[i].strip()
         if FENCE.match(z):
-            label = None
+            label = thema = None
             i += 1
             while i < len(zeilen) and zeilen[i].startswith("#|"):
                 m = OPTION.match(zeilen[i])
                 if m and m.group(1) == "label":
                     label = m.group(2).strip("'\"")
+                if m and m.group(1) == "thema":
+                    thema = m.group(2).strip("'\"")
                 i += 1
             if not label:
                 fehler.append(f"{datei.relative_to(ROOT)}: Aufgabe ohne '#| label:' (Zeile {i})")
             else:
-                ergebnis.append((label, any(stapel)))
+                ergebnis.append((label, any(stapel), thema))
             # bis zum Ende des Blocks springen
             while i < len(zeilen) and not zeilen[i].strip().startswith("```"):
                 i += 1
@@ -96,7 +105,20 @@ def seite(datei: Path, modul_meta: dict) -> dict:
     gefunden = exercises(text, datei)
     if gefunden and meta.get("engine") != "markdown":
         fehler.append(f"{datei.relative_to(ROOT)}: Seite mit Aufgaben braucht 'engine: markdown' im Front-Matter")
-    for label, im_blick in gefunden:
+    test = meta.get("test")
+    if test:
+        if test not in ("klassenarbeit", "eingang"):
+            fehler.append(f"{datei.relative_to(ROOT)}: test: muss 'klassenarbeit' oder 'eingang' sein")
+        if not re.search(r"^:{3,}\s*\{[^}]*\.lp-test\b", text, re.M):
+            fehler.append(f"{datei.relative_to(ROOT)}: Testseite braucht einen Block '::: {{.lp-test}}'")
+        items = []
+        for label, _, thema in gefunden:
+            if test == "eingang" and not thema:
+                fehler.append(f"{datei.relative_to(ROOT)}: Eingangstest-Aufgabe '{label}' ohne '#| thema:'")
+            items.append({"id": label, **({"topic": thema} if thema else {})})
+        return {"path": html_pfad(datei), "title": meta.get("title", datei.stem), "exercises": [],
+                "test": {"kind": test, "items": items}}
+    for label, im_blick, _ in gefunden:
         lk = seite_lk or im_blick
         xp = int(meta.get("xp", XP["lk"] if lk else XP[art]))
         eintrag = {"id": label, "xp": xp}
@@ -153,6 +175,24 @@ def klassen() -> list[dict]:
     return sorted(ergebnis, key=lambda k: k["order"])
 
 
+def themen_erfolge(tracks: list[dict]) -> list[dict]:
+    """Je Themenfeld mit Aufgaben zwei Erfolge: erste Aufgabe gelöst / alle gelöst."""
+    erfolge = []
+    for k in tracks:
+        for m in k["modules"]:
+            if not any(s["exercises"] for s in m["pages"]):
+                continue
+            name = f"Grundlagen {k['title']}" if m.get("basics") else m["short"]
+            extra = {"group": k["id"], **({"lk": True} if m.get("lk") else {})}
+            erfolge.append({"id": f"start:{m['id']}", "icon": m["icon"], "title": f"{name}: los geht's",
+                            "description": f"Löse deine erste Aufgabe in „{m['title']}“.",
+                            "rule": {"module-start": m["id"]}, **extra})
+            erfolge.append({"id": f"fertig:{m['id']}", "icon": "🏅", "title": f"{name} gemeistert",
+                            "description": f"Löse alle Aufgaben in „{m['title']}“.",
+                            "rule": {"module": m["id"]}, **extra})
+    return erfolge
+
+
 def main() -> int:
     kurs = {
         "tracks": klassen(),
@@ -168,6 +208,17 @@ def main() -> int:
                         fehler.append(f"Label '{e['id']}' doppelt: {gesehen[e['id']]} und {s['path']}")
                     gesehen[e["id"]] = s["path"]
 
+    # Themen der Tests müssen existieren
+    module_ids = {m["id"] for k in kurs["tracks"] for m in k["modules"]}
+    seiten_ids = {s["path"][:-5] for k in kurs["tracks"] for m in k["modules"] for s in m["pages"]}
+    for k in kurs["tracks"]:
+        for m in k["modules"]:
+            for s in m["pages"]:
+                for it in s.get("test", {}).get("items", []):
+                    if it.get("topic") and it["topic"] not in module_ids | seiten_ids:
+                        fehler.append(f"{s['path']}: thema '{it['topic']}' gibt es nicht")
+
+    kurs["achievements"] += themen_erfolge(kurs["tracks"])
     ach_ids = [a.get("id") for a in kurs["achievements"]]
     if len(ach_ids) != len(set(ach_ids)):
         fehler.append("achievements.yml: doppelte id")

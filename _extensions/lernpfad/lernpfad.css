@@ -320,3 +320,35 @@ body.lp-has-menu .ai-feedback-gear { display: none !important; }
 .lp-dialog-body { padding: 1rem 1.25rem 1.25rem; }
 .lp-keys-table td:first-child { white-space: nowrap; }
 kbd { background: #f1f3f5; color: #343a40; border: 1px solid #ced4da; border-bottom-width: 2px; border-radius: 4px; padding: .05rem .35rem; font-size: .85em; }
+
+/* ---------- Tests (Klassenarbeit / Eingangstest) */
+.lp-test-intro { margin: 1rem 0 1.5rem; padding: .9rem 1.1rem; border-radius: var(--lp-radius); background: #fff4e5; border-left: 4px solid #f08c00; }
+.lp-test-intro:empty { display: none; }
+.lp-test .math-exercise-controls { display: none !important; }            /* nie Prüfen/Feedback/Hilfe */
+.lp-test:not(.lp-test-graded) .math-feedback-area,
+.lp-test.lp-test-restored .math-feedback-area { display: none !important; }
+.lp-test .lp-help { display: none; }
+.lp-test.lp-test-graded .lp-help.lp-solution { display: block; margin: .5rem 0 1.5rem; padding: .7rem 1rem; border-radius: var(--lp-radius); background: #ebfbee; border-left: 4px solid #2f9e44; }
+.lp-test.lp-test-graded .lp-help.lp-solution::before { content: "🔑 Lösung"; display: block; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #2b8a3e; margin-bottom: .25rem; }
+.lp-test .math-exercise-cell { position: relative; }
+.lp-test-points { position: absolute; top: .45rem; right: .7rem; font-size: .8rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; background: #ffe3e3; color: #c92a2a; }
+.lp-test-points-full { background: #d3f9d8; color: #2b8a3e; }
+.lp-test-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; padding: 1rem 1.1rem; border-radius: var(--lp-radius); background: var(--lp-soft, #eef2ff); }
+.lp-test-filled { color: #495057; }
+.lp-test-confirm .lp-dialog-head { background: #fff4e5; }
+.lp-test-confirm-btns { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap; }
+.lp-test-warn { color: #c92a2a; font-weight: 600; }
+.lp-test-result { display: flex; gap: 1.25rem; align-items: flex-start; margin: 1rem 0 1.5rem; padding: 1.1rem 1.3rem; border-radius: var(--lp-radius); background: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, .08); }
+.lp-test-result-title { font-size: 1.25rem; font-weight: 700; }
+.lp-test-grade, .lp-grade-pill { display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; }
+.lp-test-grade { flex: none; min-width: 4.2rem; height: 4.2rem; padding: 0 .5rem; border-radius: 1rem; font-size: 1.9rem; }
+.lp-grade-pill { padding: .1rem .6rem; border-radius: 999px; font-size: .85rem; }
+.lp-grade-1 { background: #2f9e44; } .lp-grade-2 { background: #66a80f; } .lp-grade-3 { background: #f59f00; }
+.lp-grade-4 { background: #f76707; } .lp-grade-5 { background: #e03131; } .lp-grade-6 { background: #a61e4d; }
+.lp-test-tips { margin-top: .7rem; }
+.lp-test-tips ul { margin: .3rem 0 0; }
+
+/* ---------- Erfolge je Klasse */
+.lp-ach-group { margin-top: 1.25rem; border-radius: var(--lp-radius); background: rgba(255, 255, 255, .5); padding: .6rem 1rem; }
+.lp-ach-group > summary { cursor: pointer; padding: .3rem 0; font-size: 1.05rem; }
+.lp-ach-group[open] > summary { margin-bottom: .6rem; }

@@ -9,6 +9,13 @@
 #   streak: n          an n Tagen in Folge geübt
 #   xp: n              n XP gesammelt
 #   hour: [von, bis]   eine Aufgabe zwischen von:00 und bis:00 Uhr gelöst
+#   module-start: <klasse/modul>  mindestens eine Aufgabe eines Moduls gelöst
+#   tests: n           n verschiedene Tests (Klassenarbeiten) geschrieben
+#   grade: g           in einem Test die Note g oder besser
+#   grades: [g, n]     in n verschiedenen Tests die Note g oder besser
+#   entry-test: n      n Eingangstests geschrieben
+#   field: [feld, n]   n Themenfelder eines Inhaltsfelds komplett (z. B. [Geometrie, 3])
+# Je Themenfeld mit Aufgaben erzeugt build_course.py automatisch „… los geht's“ und „… gemeistert“.
 # secret: true -> Titel/Beschreibung bleiben bis zum Freischalten verborgen
 
 - id: erste-aufgabe
@@ -90,51 +97,141 @@
   title: "Klasse 5 geschafft"
   description: "Löse alle Aufgaben von Klasse 5."
   rule: { track: klasse-5 }
+  group: klasse-5
 
 - id: klasse-6-komplett
   icon: "🎓"
   title: "Klasse 6 geschafft"
   description: "Löse alle Aufgaben von Klasse 6."
   rule: { track: klasse-6 }
+  group: klasse-6
 
 - id: klasse-7-komplett
   icon: "🎓"
   title: "Klasse 7 geschafft"
   description: "Löse alle Aufgaben von Klasse 7."
   rule: { track: klasse-7 }
+  group: klasse-7
 
 - id: klasse-8-komplett
   icon: "🎓"
   title: "Klasse 8 geschafft"
   description: "Löse alle Aufgaben von Klasse 8."
   rule: { track: klasse-8 }
+  group: klasse-8
 
 - id: klasse-9-komplett
   icon: "🎓"
   title: "Klasse 9 geschafft"
   description: "Löse alle Aufgaben von Klasse 9."
   rule: { track: klasse-9 }
+  group: klasse-9
 
 - id: klasse-10-komplett
   icon: "🎓"
   title: "Klasse 10 geschafft"
   description: "Löse alle Aufgaben von Klasse 10."
   rule: { track: klasse-10 }
+  group: klasse-10
 
 - id: klasse-11-komplett
   icon: "🎓"
   title: "Klasse 11 geschafft"
   description: "Löse alle Aufgaben von Klasse 11."
   rule: { track: klasse-11 }
+  group: klasse-11
 
 - id: klasse-12-komplett
   icon: "🎓"
   title: "Klasse 12 geschafft"
   description: "Löse alle Aufgaben von Klasse 12."
   rule: { track: klasse-12 }
+  group: klasse-12
 
 - id: klasse-13-komplett
   icon: "🎓"
   title: "Klasse 13 geschafft"
   description: "Löse alle Aufgaben von Klasse 13."
   rule: { track: klasse-13 }
+  group: klasse-13
+
+# ---------- Tests
+- id: erster-test
+  icon: "📝"
+  title: "Bewährungsprobe"
+  description: "Schreibe deinen ersten Test."
+  rule: { tests: 1 }
+
+- id: fuenf-tests
+  icon: "🗂️"
+  title: "Testroutine"
+  description: "Schreibe 5 verschiedene Tests."
+  rule: { tests: 5 }
+
+- id: note-3
+  icon: "👍"
+  title: "Bestanden mit Luft"
+  description: "Schreibe einen Test mit der Note 3 oder besser."
+  rule: { grade: 3 }
+
+- id: note-2
+  icon: "🌟"
+  title: "Richtig gut"
+  description: "Schreibe einen Test mit der Note 2 oder besser."
+  rule: { grade: 2 }
+
+- id: note-1
+  icon: "🥇"
+  title: "Einserkandidat"
+  description: "Schreibe einen Test mit der Note 1."
+  rule: { grade: 1 }
+
+- id: drei-einsen
+  icon: "👑"
+  title: "Serien-Einser"
+  description: "Schreibe in 3 verschiedenen Tests eine 1."
+  rule: { grades: [1, 3] }
+
+- id: eingangstest
+  icon: "🧭"
+  title: "Standort bestimmt"
+  description: "Schreibe einen Eingangstest und finde heraus, was du wiederholen solltest."
+  rule: { entry-test: 1 }
+
+# ---------- Inhaltsfelder (über alle Klassen)
+- id: feld-arithmetik
+  icon: "🔢"
+  title: "Zahlenmeister"
+  description: "Schließe 3 Themenfelder aus Arithmetik/Algebra komplett ab."
+  rule: { field: [Arithmetik/Algebra, 3] }
+
+- id: feld-geometrie
+  icon: "📐"
+  title: "Geometrie-Fan"
+  description: "Schließe 3 Themenfelder aus der Geometrie komplett ab."
+  rule: { field: [Geometrie, 3] }
+
+- id: feld-funktionen
+  icon: "📈"
+  title: "Funktionsprofi"
+  description: "Schließe 3 Themenfelder zu Funktionen komplett ab."
+  rule: { field: [Funktionen, 3] }
+
+- id: feld-stochastik
+  icon: "🎲"
+  title: "Datendetektiv"
+  description: "Schließe 3 Themenfelder aus der Stochastik komplett ab."
+  rule: { field: [Stochastik, 3] }
+
+
+- id: feld-analysis
+  icon: "∫"
+  title: "Analytiker"
+  description: "Schließe 3 Themenfelder aus der Analysis komplett ab."
+  rule: { field: [Analysis, 3] }
+
+- id: feld-anageo
+  icon: "🧊"
+  title: "Raumdenker"
+  description: "Schließe 3 Themenfelder aus der Analytischen Geometrie komplett ab."
+  rule: { field: [Analytische Geometrie, 3] }
