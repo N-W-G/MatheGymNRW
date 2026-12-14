@@ -43,6 +43,8 @@ Aufgabenstellung enthalten (Kontext, alle Angaben, Frage), danach optional ein S
   Nur `.solution` (erscheint nach der Abgabe), keine `.hint`.
 - `#| thema: <klasse/modul>` oder `<klasse/modul/lektion>` je Aufgabe – im Eingangstest Pflicht
   (daraus entstehen die Wiederholungs-Tipps; Themen unter 75 % werden empfohlen).
+- Optional `zeit: <Minuten>` im Front-Matter: Knopf „Uhr starten“, Restzeit unten rechts, bei Ablauf
+  Abgeben ohne Rückfrage oder ohne Limit weiter; die Bearbeitungszeit steht im Ergebnis.
 - Noten nach Prozent: 1 ≥ 87, 2 ≥ 73, 3 ≥ 59, 4 ≥ 45, 5 ≥ 18, sonst 6 (änderbar über `lernpfad: grades:`).
 
 ## Funktionsplotter (`_extensions/funktionsplotter`)

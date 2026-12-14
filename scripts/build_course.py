@@ -117,7 +117,7 @@ def seite(datei: Path, modul_meta: dict) -> dict:
                 fehler.append(f"{datei.relative_to(ROOT)}: Eingangstest-Aufgabe '{label}' ohne '#| thema:'")
             items.append({"id": label, **({"topic": thema} if thema else {})})
         return {"path": html_pfad(datei), "title": meta.get("title", datei.stem), "exercises": [],
-                "test": {"kind": test, "items": items}}
+                "test": {"kind": test, "items": items, **({"time": int(meta["zeit"])} if meta.get("zeit") else {})}}
     for label, im_blick, _ in gefunden:
         lk = seite_lk or im_blick
         xp = int(meta.get("xp", XP["lk"] if lk else XP[art]))

@@ -80,6 +80,11 @@
       testAllGood: 'Everything is in place!',
       testRetry: 'Take the test again',
       testRetryInfo: 'Your answers will be deleted. Your best result is kept.',
+      timeInfo: m => `Time limit: ${m} minutes. Start the clock when you begin – just like in the real exam.`,
+      timeStart: 'Start clock', timeLeft: 'left', timeUpTitle: 'Time is up',
+      timeUpText: 'In the real exam you would have to hand in now.',
+      timeSubmitNow: 'Submit now', timeGoOn: 'Keep working without limit',
+      timeUsed: (u, m) => `Time: ${u} of ${m} min`, timeOver: n => ` (${n} min over)`,
       testCol: 'Test', testBestCol: 'Best result', testLastCol: 'Last', testTries: 'Attempts',
       testOpen: 'not taken yet', testNone: 'There are no tests for your grades yet.',
       keysTitle: 'Keyboard shortcuts',
@@ -140,6 +145,11 @@
       testAllGood: 'Alles sitzt – du bist bereit für das neue Schuljahr!',
       testRetry: 'Test noch einmal schreiben',
       testRetryInfo: 'Deine Antworten werden gelöscht. Dein bestes Ergebnis bleibt gespeichert.',
+      timeInfo: m => `Zeitvorgabe: ${m} Minuten. Starte die Uhr, wenn du anfängst – wie in der echten Prüfung.`,
+      timeStart: 'Uhr starten', timeLeft: 'übrig', timeUpTitle: 'Die Zeit ist um',
+      timeUpText: 'In der echten Prüfung müsstest du jetzt abgeben.',
+      timeSubmitNow: 'Jetzt abgeben', timeGoOn: 'Ohne Zeitlimit weiterschreiben',
+      timeUsed: (u, m) => `Bearbeitungszeit: ${u} von ${m} min`, timeOver: n => ` (${n} min überzogen)`,
       testCol: 'Test', testBestCol: 'Bestes Ergebnis', testLastCol: 'Zuletzt', testTries: 'Versuche',
       testOpen: 'noch nicht geschrieben', testNone: 'Für deine Klassen gibt es noch keine Tests.',
       keysTitle: 'Tastenkürzel',
@@ -1266,18 +1276,72 @@
     foot.innerHTML = `<span class="lp-test-filled"></span>
       <button type="button" class="btn btn-primary lp-test-submit">📝 ${T.testSubmit}</button>`;
     testBox.after(foot);
-    foot.querySelector('.lp-test-submit').addEventListener('click', submitTest);
+    foot.querySelector('.lp-test-submit').addEventListener('click', () => submitTest(false));
     testBox.addEventListener('input', updateFilled);
     const saved = state.tests && state.tests[here];
     if (saved && saved.last) restoreTest(saved.last); else updateFilled();
     renderTestIntro();
+    if (!(saved && saved.last) && saved && saved.timer) runTimer();
+  }
+  // ── Zeitlimit (Front-Matter „zeit: <Minuten>“) ────────────────────────────
+  let timerTick = null;
+  function timeLimit() {
+    const info = pageIndex[here];
+    return info && info.page.test && info.page.test.time ? info.page.test.time : 0;
+  }
+  function startTimer() {
+    const t = state.tests[here] = Object.assign({ kind: testKind(), n: 0 }, state.tests[here]);
+    t.timer = { start: Date.now() };
+    save();
+    renderTestIntro();
+    runTimer();
+  }
+  function runTimer() {
+    const limit = timeLimit();
+    const t = state.tests[here];
+    if (!limit || !t || !t.timer) return;
+    let pill = document.querySelector('.lp-timer');
+    if (!pill) { pill = document.createElement('div'); pill.className = 'lp-timer'; pill.setAttribute('role', 'timer'); document.body.append(pill); }
+    const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const tick = () => {
+      const left = Math.round(limit * 60 - (Date.now() - t.timer.start) / 1000);
+      pill.classList.toggle('lp-timer-low', left > 0 && left <= 300);
+      pill.classList.toggle('lp-timer-over', left <= 0);
+      pill.textContent = left > 0 ? `⏱ ${mmss(left)} ${T.timeLeft}` : `⏱ +${mmss(-left)}`;
+      if (left <= 0 && !t.timer.upSeen) {
+        t.timer.upSeen = true;
+        save();
+        const dlg = dialog('lp-test-confirm', `⏰ ${T.timeUpTitle}`, `<p>${T.timeUpText}</p><div class="lp-test-confirm-btns">
+          <button type="button" class="btn btn-outline-secondary lp-test-no">${T.timeGoOn}</button>
+          <button type="button" class="btn btn-primary lp-test-yes">${T.timeSubmitNow}</button></div>`);
+        dlg.querySelector('.lp-test-no').addEventListener('click', () => dlg.close());
+        dlg.querySelector('.lp-test-yes').addEventListener('click', () => { dlg.close(); submitTest(true); });
+      }
+    };
+    clearInterval(timerTick);
+    tick();
+    timerTick = setInterval(tick, 1000);
+  }
+  function stopTimer() {
+    clearInterval(timerTick);
+    document.querySelector('.lp-timer')?.remove();
   }
   function renderTestIntro() {
     const intro = document.querySelector('.lp-test-intro');
     if (!intro) return;
     const kind = testKind();
-    intro.innerHTML = testBox.classList.contains('lp-test-graded') ? '' :
+    const graded = testBox.classList.contains('lp-test-graded');
+    intro.innerHTML = graded ? '' :
       `<strong>📝 ${kind === 'eingang' ? T.entryTitle : T.testTitle}</strong><br>${kind === 'eingang' ? T.entryIntro : T.testIntro}`;
+    const limit = timeLimit();
+    const t = state.tests && state.tests[here];
+    if (!graded && limit && !(t && t.timer)) {
+      const row = document.createElement('div');
+      row.className = 'lp-timer-start';
+      row.innerHTML = `<span>⏱ ${T.timeInfo(limit)}</span> <button type="button" class="btn btn-sm btn-primary">${T.timeStart}</button>`;
+      row.querySelector('button').addEventListener('click', startTimer);
+      intro.append(row);
+    }
   }
   function testKind() {
     const info = pageIndex[here];
@@ -1313,6 +1377,8 @@
   async function gradeCell(cell) {
     const id = cell.dataset.label;
     delete testResults[id];
+    const inputs = fieldsOf(cell);
+    if (inputs.length && inputs.every(f => !f.value.trim())) return inputs.map(() => 0);   // leer: nicht erst prüfen lassen
     const fb = cell.querySelector('.math-feedback-area');
     if (fb) fb.innerHTML = '';
     const btn = cell.querySelector('.math-check-btn');
@@ -1326,8 +1392,9 @@
     }
     return marks;
   }
-  async function submitTest() {
-    if (!(await confirmSubmit())) return;
+  async function submitTest(timeUp) {
+    if (!timeUp && !(await confirmSubmit())) return;
+    const handedIn = Date.now();
     const btn = document.querySelector('.lp-test-submit');
     btn.disabled = true;
     btn.textContent = `⏳ ${T.testGrading}`;
@@ -1349,6 +1416,9 @@
     const t = state.tests[here] = Object.assign({ kind, n: 0 }, state.tests[here]);
     t.kind = kind;
     t.n++;
+    if (t.timer && timeLimit()) attempt.time = { limit: timeLimit(), used: Math.ceil((handedIn - t.timer.start) / 60000) };
+    delete t.timer;
+    stopTimer();
     t.last = attempt;
     if (!t.best || attempt.pct > t.best.pct) t.best = { pct: attempt.pct, grade: attempt.grade, xp: attempt.xp, date: attempt.date };
     state.days[today()] = (state.days[today()] || 0) + 1;
@@ -1401,6 +1471,7 @@
     dlg.querySelector('.lp-test-yes').addEventListener('click', () => {
       dlg.close();
       delete state.tests[here].last;
+      delete state.tests[here].timer;
       save();
       location.reload();
     });
@@ -1424,6 +1495,7 @@
     let html = `<div class="lp-test-grade lp-grade-${a.grade}">${kind === 'eingang' ? `${Math.round(a.pct)}%` : a.grade}</div>
       <div><div class="lp-test-result-title">${kind === 'eingang' ? T.entryDone : T.gradeName(a.grade)}</div>
       <div>${T.testScore(fmt(a.points), a.max, fmt(a.pct))}</div>
+      ${a.time ? `<div>⏱ ${T.timeUsed(a.time.used, a.time.limit)}${a.time.used > a.time.limit ? T.timeOver(a.time.used - a.time.limit) : ''}</div>` : ''}
       <div class="lp-muted">${new Date(a.date).toLocaleString(lang)}${t.n > 1 ? ` · ${T.testBest(t.best.grade, fmt(t.best.pct))}` : ''}</div>`;
     // Themen-Auswertung (Eingangstest: Pflicht; Klassenarbeit: wenn Themen angegeben)
     const items = (pageIndex[here] && pageIndex[here].page.test.items) || [];
@@ -1551,6 +1623,11 @@
       indexCourse();
       if (here && pageIndex[here]) { state.visits[here] = new Date().toISOString(); save(); }
       lessonHeader();
+      if (testBox) {   // Zeitvorgabe steht erst in course.json
+        renderTestIntro();
+        const s = state.tests && state.tests[here];
+        if (s && s.timer && !s.last) runTimer();
+      }
       checkAchievements(false);
       refreshAll();
     })
