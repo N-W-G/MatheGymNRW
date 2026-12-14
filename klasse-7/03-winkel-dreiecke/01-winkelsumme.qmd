@@ -4,6 +4,124 @@ description: "Scheitel-, Neben-, Stufen- und Wechselwinkel; Innenwinkelsumme 180
 engine: markdown
 ---
 
+## Im Bild
+
+Schneiden sich Geraden, entstehen an jedem Schnittpunkt **vier Winkel**. Viele davon sind gleich groß – und das kannst du ausnutzen: Kennst du **einen** Winkel, kennst du oft **alle**. Die Reiter zeigen dir, welche Winkel zusammengehören und woran du sie erkennst.
+
+::::: {.panel-tabset}
+
+### Nebenwinkel
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 172.9 77.2 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 172.9 77.2" fill="none" stroke="#e8590c" stroke-width="2"/><text x="173.1" y="98" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L169.5 82.1 A34 34 0 0 0 116 110 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M169.5 82.1 A34 34 0 0 0 116 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="139.8" y="90.5" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><text x="150" y="200" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">α + β = 180°</text><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="84" y1="204.2" x2="216" y2="15.8" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
+```
+
+::: {.be-text}
+**Nebenwinkel** liegen **direkt nebeneinander** an einem Schnittpunkt und teilen sich einen Schenkel.
+
+**Erkennungszeichen:** Zusammen bilden sie eine **gerade Linie** – also einen gestreckten Winkel.
+
+$$\alpha + \beta = 180°$$
+
+Beispiel: $\alpha = 55°$ $\Rightarrow$ $\beta = 125°$.
+:::
+::::
+
+### Scheitelwinkel
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 172.9 77.2 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 172.9 77.2" fill="none" stroke="#e8590c" stroke-width="2"/><text x="173.1" y="98" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L110 110 A40 40 0 0 0 127.1 142.8 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M110 110 A40 40 0 0 0 127.1 142.8" fill="none" stroke="#e8590c" stroke-width="2"/><text x="126.9" y="122" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M150 110 L167.2 85.4 A30 30 0 0 0 120 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M167.2 85.4 A30 30 0 0 0 120 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><path d="M150 110 L132.8 134.6 A30 30 0 0 0 180 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M132.8 134.6 A30 30 0 0 0 180 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="150" y="205" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">α = α′</text><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="84" y1="204.2" x2="216" y2="15.8" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
+```
+
+::: {.be-text}
+**Scheitelwinkel** liegen sich am Schnittpunkt **genau gegenüber** – sie berühren sich nur mit der Spitze (dem Scheitel).
+
+**Erkennungszeichen:** Denk an ein **X**: oben und unten bzw. links und rechts.
+
+$$\alpha = \alpha'$$
+
+**Warum?** Beide sind Nebenwinkel desselben grünen Winkels, also $180°$ minus dasselbe.
+:::
+::::
+
+### Stufenwinkel
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 410 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von der Geraden t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M230 70 L264 70 A34 34 0 0 0 246 40 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M264 70 A34 34 0 0 0 246 40" fill="none" stroke="#e8590c" stroke-width="2"/><text x="247.1" y="59.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M176.8 170 L210.8 170 A34 34 0 0 0 192.8 140 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M210.8 170 A34 34 0 0 0 192.8 140" fill="none" stroke="#e8590c" stroke-width="2"/><text x="194" y="159.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M236.8 170 L176.8 170 L230 70 L290 70" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="380" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="380" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="255.8" y1="21.4" x2="151" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M45.8 75 L52.8 70 L45.8 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M45.8 175 L52.8 170 L45.8 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="392" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="392" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="230" cy="70" r="3.5" fill="#2b3648"/><circle cx="176.8" cy="170" r="3.5" fill="#2b3648"/><text x="205" y="238" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Stufenwinkel: α = α′  (F-Figur)</text></g></svg>
+```
+
+::: {.be-text}
+Jetzt zwei **parallele** Geraden $g \parallel h$, die von einer dritten Geraden $t$ geschnitten werden.
+
+**Stufenwinkel** liegen an den beiden Schnittpunkten **an der gleichen Stelle** – z. B. beide „rechts oberhalb“.
+
+**Erkennungszeichen:** Die Schenkel bilden ein **F**. Man kann den einen Winkel entlang von $t$ auf den anderen **schieben**.
+
+$$\alpha = \alpha' \quad (\text{nur wenn } g \parallel h)$$
+:::
+::::
+
+### Wechselwinkel
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 410 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von der Geraden t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M230 70 L214 100 A34 34 0 0 0 264 70 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M214 100 A34 34 0 0 0 264 70" fill="none" stroke="#e8590c" stroke-width="2"/><text x="240.3" y="87.1" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M176.8 170 L192.8 140 A34 34 0 0 0 142.8 170 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M192.8 140 A34 34 0 0 0 142.8 170" fill="none" stroke="#e8590c" stroke-width="2"/><text x="166.5" y="152.9" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M300 70 L230 70 L176.8 170 L106.8 170" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="380" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="380" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="255.8" y1="21.4" x2="151" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M45.8 75 L52.8 70 L45.8 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M45.8 175 L52.8 170 L45.8 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="392" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="392" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="230" cy="70" r="3.5" fill="#2b3648"/><circle cx="176.8" cy="170" r="3.5" fill="#2b3648"/><text x="205" y="238" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Wechselwinkel: α = α′  (Z-Figur)</text></g></svg>
+```
+
+::: {.be-text}
+**Wechselwinkel** liegen **zwischen** den Parallelen, aber auf **verschiedenen Seiten** von $t$ – sie „wechseln“ die Seite.
+
+**Erkennungszeichen:** Die Schenkel bilden ein **Z** (oder ein gespiegeltes Z).
+
+$$\alpha = \alpha' \quad (\text{nur wenn } g \parallel h)$$
+
+**Warum?** $\alpha'$ ist Stufenwinkel zum Scheitelwinkel von $\alpha$.
+:::
+::::
+
+### Alle acht Winkel
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 410 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von der Geraden t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M230 70 L256 70 A26 26 0 0 0 242.2 47 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M256 70 A26 26 0 0 0 242.2 47" fill="none" stroke="#e8590c" stroke-width="2"/><text x="262.6" y="50.4" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1</text><path d="M230 70 L240.3 50.6 A22 22 0 0 0 208 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M240.3 50.6 A22 22 0 0 0 208 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="211.5" y="39.1" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><path d="M230 70 L204 70 A26 26 0 0 0 217.8 93 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M204 70 A26 26 0 0 0 217.8 93" fill="none" stroke="#e8590c" stroke-width="2"/><text x="197.4" y="89.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><path d="M230 70 L219.7 89.4 A22 22 0 0 0 252 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M219.7 89.4 A22 22 0 0 0 252 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="248.5" y="100.9" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4</text><path d="M176.8 170 L202.8 170 A26 26 0 0 0 189 147 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M202.8 170 A26 26 0 0 0 189 147" fill="none" stroke="#e8590c" stroke-width="2"/><text x="209.4" y="150.4" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1′</text><path d="M176.8 170 L187.2 150.6 A22 22 0 0 0 154.8 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M187.2 150.6 A22 22 0 0 0 154.8 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="158.3" y="139.1" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2′</text><path d="M176.8 170 L150.8 170 A26 26 0 0 0 164.6 193 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M150.8 170 A26 26 0 0 0 164.6 193" fill="none" stroke="#e8590c" stroke-width="2"/><text x="144.3" y="189.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3′</text><path d="M176.8 170 L166.5 189.4 A22 22 0 0 0 198.8 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M166.5 189.4 A22 22 0 0 0 198.8 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="195.4" y="200.9" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4′</text><line x1="20" y1="70" x2="380" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="380" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="255.8" y1="21.4" x2="151" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M45.8 75 L52.8 70 L45.8 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M45.8 175 L52.8 170 L45.8 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="392" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="392" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="230" cy="70" r="3.5" fill="#2b3648"/><circle cx="176.8" cy="170" r="3.5" fill="#2b3648"/><text x="205" y="238" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">gleiche Farbe = gleich groß</text></g></svg>
+```
+
+::: {.be-text}
+An zwei geschnittenen Parallelen gibt es **acht Winkel** – aber nur **zwei verschiedene Größen**:
+
+- alle **orangen** Winkel sind gleich groß,
+- alle **grünen** Winkel sind gleich groß,
+- orange + grün $= 180°$.
+
+Beispiel: Ist Winkel $1 = 62°$, dann sind $1, 3, 1', 3'$ je $62°$ und $2, 4, 2', 4'$ je $118°$.
+:::
+::::
+
+### Winkelsumme im Dreieck
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 380 230" width="481" role="img" aria-label="Dreieck mit Parallele zur Grundseite durch C"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="50,200 330,200 205,70" fill="#e7ecfb" fill-opacity="0.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 200 L86 200 A36 36 0 0 0 77.6 176.9 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M86 200 A36 36 0 0 0 77.6 176.9" fill="none" stroke="#e8590c" stroke-width="2"/><text x="70.7" y="192.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M330 200 L305 174.1 A36 36 0 0 0 294 200 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M305 174.1 A36 36 0 0 0 294 200" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="309.8" y="191.4" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><path d="M205 70 L182 89.3 A30 30 0 0 0 225.8 91.6 Z" fill="#ae3ec9" fill-opacity="0.28" stroke="none"/><path d="M182 89.3 A30 30 0 0 0 225.8 91.6" fill="none" stroke="#ae3ec9" stroke-width="2"/><text x="204" y="89" font-size="15" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">γ</text><line x1="20" y1="70" x2="360" y2="70" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/><path d="M205 70 L165 70 A40 40 0 0 0 174.4 95.7 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M165 70 A40 40 0 0 0 174.4 95.7" fill="none" stroke="#e8590c" stroke-width="2"/><text x="156.1" y="87.8" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M205 70 L232.7 98.8 A40 40 0 0 0 245 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M232.7 98.8 A40 40 0 0 0 245 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="252.8" y="90.4" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><text x="350" y="58" font-size="15" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">p</text></g></svg>
+```
+
+::: {.be-text}
+**Warum ergeben die Winkel im Dreieck immer $180°$?**
+
+Zeichne durch $C$ eine Parallele $p$ zur Grundseite.
+
+- Links an $C$ taucht $\alpha$ wieder auf (Wechselwinkel, Z-Figur).
+- Rechts an $C$ taucht $\beta$ wieder auf (Wechselwinkel).
+- $\alpha$, $\gamma$ und $\beta$ liegen an $C$ zusammen auf der **geraden Linie** $p$.
+
+$$\alpha + \beta + \gamma = 180°$$
+:::
+::::
+
+:::::
+
 ::: {.merke}
 - **Nebenwinkel** ergänzen sich zu $180°$, **Scheitelwinkel** sind gleich groß.
 - An geschnittenen **Parallelen** sind **Stufenwinkel** und **Wechselwinkel** gleich groß.

@@ -4,13 +4,46 @@ description: "Im rechtwinkligen Dreieck fehlende Seiten berechnen."
 engine: markdown
 ---
 
+## Im Bild
+
+Der Satz des Pythagoras verbindet die drei Seiten eines **rechtwinkligen** Dreiecks. Kennst du zwei Seiten, kannst du die dritte ausrechnen – ohne zu messen.
+
+::::: {.panel-tabset}
+
+### Seiten benennen
+
+:::: {.bild-erklaerung}
 ```{=html}
-<svg viewBox="0 0 300 190" width="300" role="img" aria-label="Rechtwinkliges Dreieck mit Katheten a, b und Hypotenuse c">
-  <path d="M40 160 L240 160 L40 30 Z" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/>
-  <path d="M40 140 L60 140 L60 160" fill="none" stroke="#e8590c" stroke-width="2"/>
-  <g font-size="16" fill="#2b3648" font-style="italic"><text x="130" y="182">b</text><text x="18" y="100">a</text><text x="148" y="88">c</text></g>
-</svg>
+<svg viewBox="0 0 300 190" width="377" role="img" aria-label="Rechtwinkliges Dreieck mit Katheten a, b und Hypotenuse c"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="40,160 240,160 40,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 160 L58 142 L40 142" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="49.2" cy="150.8" r="2.2" fill="#ae3ec9"/><line x1="40" y1="160" x2="240" y2="160" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="160" x2="40" y2="30" stroke="#e8590c" stroke-width="5" stroke-linecap="round"/><line x1="240" y1="160" x2="40" y2="30" stroke="#3b5bdb" stroke-width="5" stroke-linecap="round"/><text x="140" y="180" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle">b  (Kathete)</text><text x="26" y="95" font-size="16" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="178" y="60" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">c  (Hypotenuse)</text></g></svg>
 ```
+
+::: {.be-text}
+- Die beiden Seiten **am rechten Winkel** heißen **Katheten** ($a$ und $b$).
+- Die Seite **gegenüber dem rechten Winkel** heißt **Hypotenuse** ($c$). Sie ist immer die **längste** Seite.
+
+**Trick:** Finde zuerst den rechten Winkel – die Seite, die ihn **nicht** berührt, ist die Hypotenuse.
+:::
+::::
+
+### Die Quadrate
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 300 280" width="377" role="img" aria-label="Quadrate über den Seiten eines rechtwinkligen Dreiecks mit 9, 16 und 25 Kästchen"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="80,120 140,120 140,180 80,180" fill="#e8590c" fill-opacity="0.2" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><polygon points="140,180 220,180 220,260 140,260" fill="#2b8a3e" fill-opacity="0.2" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round"/><polygon points="220,180 140,120 200,40 280,100" fill="#3b5bdb" fill-opacity="0.15" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="100" y1="120" x2="100" y2="180" stroke="#e8590c" stroke-width="0.8" stroke-linecap="round"/><line x1="80" y1="140" x2="140" y2="140" stroke="#e8590c" stroke-width="0.8" stroke-linecap="round"/><line x1="120" y1="120" x2="120" y2="180" stroke="#e8590c" stroke-width="0.8" stroke-linecap="round"/><line x1="80" y1="160" x2="140" y2="160" stroke="#e8590c" stroke-width="0.8" stroke-linecap="round"/><line x1="160" y1="180" x2="160" y2="260" stroke="#2b8a3e" stroke-width="0.8" stroke-linecap="round"/><line x1="140" y1="200" x2="220" y2="200" stroke="#2b8a3e" stroke-width="0.8" stroke-linecap="round"/><line x1="180" y1="180" x2="180" y2="260" stroke="#2b8a3e" stroke-width="0.8" stroke-linecap="round"/><line x1="140" y1="220" x2="220" y2="220" stroke="#2b8a3e" stroke-width="0.8" stroke-linecap="round"/><line x1="200" y1="180" x2="200" y2="260" stroke="#2b8a3e" stroke-width="0.8" stroke-linecap="round"/><line x1="140" y1="240" x2="220" y2="240" stroke="#2b8a3e" stroke-width="0.8" stroke-linecap="round"/><line x1="204" y1="168" x2="264" y2="88" stroke="#3b5bdb" stroke-width="0.8" stroke-linecap="round"/><line x1="232" y1="164" x2="152" y2="104" stroke="#3b5bdb" stroke-width="0.8" stroke-linecap="round"/><line x1="188" y1="156" x2="248" y2="76" stroke="#3b5bdb" stroke-width="0.8" stroke-linecap="round"/><line x1="244" y1="148" x2="164" y2="88" stroke="#3b5bdb" stroke-width="0.8" stroke-linecap="round"/><line x1="172" y1="144" x2="232" y2="64" stroke="#3b5bdb" stroke-width="0.8" stroke-linecap="round"/><line x1="256" y1="132" x2="176" y2="72" stroke="#3b5bdb" stroke-width="0.8" stroke-linecap="round"/><line x1="156" y1="132" x2="216" y2="52" stroke="#3b5bdb" stroke-width="0.8" stroke-linecap="round"/><line x1="268" y1="116" x2="188" y2="56" stroke="#3b5bdb" stroke-width="0.8" stroke-linecap="round"/><polygon points="140,180 220,180 140,120" fill="#fff" stroke="#2b3648" stroke-width="2.5" stroke-linejoin="round"/><path d="M152 180 L152 168 L140 168" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="146.1" cy="173.9" r="2.2" fill="#ae3ec9"/><text x="110" y="150" font-size="18" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">9</text><text x="180" y="220" font-size="18" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">16</text><text x="215" y="110" font-size="18" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">25</text><text x="150" y="158" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="180" y="192" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">b</text><text x="186" y="158" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">c</text></g></svg>
+```
+
+::: {.be-text}
+Zeichne über jede Seite ein Quadrat und zähle die Kästchen (Dreieck mit $a = 3$, $b = 4$, $c = 5$):
+
+$$\color{#e8590c}{9} + \color{#2b8a3e}{16} = \color{#3b5bdb}{25}$$
+
+Die beiden **Kathetenquadrate** zusammen sind genauso groß wie das **Hypotenusenquadrat**:
+
+$$a^2 + b^2 = c^2$$
+:::
+::::
+
+:::::
 
 ::: {.merke}
 In jedem **rechtwinkligen** Dreieck gilt: Die Quadrate über den **Katheten** (den Seiten am rechten Winkel) ergeben zusammen das Quadrat über der **Hypotenuse** (der längsten Seite, gegenüber dem rechten Winkel):

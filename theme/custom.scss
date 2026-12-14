@@ -114,3 +114,13 @@ body.docked #quarto-content.page-layout-full main.content { padding-left: 2.25re
 
 /* Inline-Grafiken in Lektionen nie breiter als die Spalte */
 main svg[role="img"] { max-width: 100%; height: auto; }
+
+/* Anschauung: Reiter mit Bild links, Erklärung rechts */
+.panel-tabset { margin: 1rem 0 1.5rem; }
+.panel-tabset .nav-tabs { flex-wrap: wrap; border-bottom: 2px solid var(--lp-border); }
+.panel-tabset .nav-tabs .nav-link { padding: .35rem .8rem; font-size: .95rem; }
+.panel-tabset .tab-content { background: var(--lp-surface); border-radius: 0 0 .75rem .75rem; padding: 1rem 1.1rem; box-shadow: var(--lp-shadow); }
+.bild-erklaerung { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+.bild-erklaerung > svg { flex: 0 1 auto; max-width: 100%; height: auto; background: #fff; border-radius: .6rem; padding: .3rem; }
+.bild-erklaerung > .be-text { flex: 1 1 260px; min-width: 0; }
+.bild-erklaerung > .be-text > :last-child { margin-bottom: 0; }

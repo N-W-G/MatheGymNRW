@@ -4,6 +4,78 @@ description: "Vergrößern, verkleinern und Längen mit Strahlensätzen berechne
 engine: markdown
 ---
 
+## Im Bild
+
+Zwei Strahlen gehen vom selben Punkt $S$ aus und werden von zwei **parallelen** Geraden geschnitten. Dann ist die große Figur eine **Vergrößerung** der kleinen – alle Strecken wachsen mit demselben Faktor. Damit kann man Längen berechnen, die man nicht messen kann (Baumhöhe, Flussbreite …).
+
+::::: {.panel-tabset}
+
+### Die Figur
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 370 200" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S und parallelen Strecken AB und A′B′"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="170" x2="281.2" y2="6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="170" x2="360" y2="170" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.7 140.3 L133.8 135.2 L131.2 143.4" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M287.7 96.9 L280.8 91.8 L278.2 100" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="170" r="3.5" fill="#2b3648"/><circle cx="125" cy="108" r="3.5" fill="#2b3648"/><circle cx="258" cy="21.2" r="3.5" fill="#2b3648"/><circle cx="145" cy="170" r="3.5" fill="#2b3648"/><circle cx="306" cy="170" r="3.5" fill="#2b3648"/><text x="24" y="186" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="113" y="96" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="244" y="11.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="145" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="306" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.be-text}
+- $S$ heißt **Zentrum** (Scheitel).
+- Auf dem einen Strahl liegen $A$ und $A'$, auf dem anderen $B$ und $B'$.
+- **Voraussetzung:** $AB \parallel A'B'$ (die Pfeile).
+
+Hier ist der Faktor $k = 2{,}4$: jede Strecke der großen Figur ist $2{,}4$-mal so lang wie die passende der kleinen.
+:::
+::::
+
+### 1. Strahlensatz
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 370 200" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S und parallelen Strecken AB und A′B′"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="170" x2="281.2" y2="6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="170" x2="360" y2="170" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.7 140.3 L133.8 135.2 L131.2 143.4" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M287.7 96.9 L280.8 91.8 L278.2 100" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="30" y1="170" x2="258" y2="21.2" stroke="#e8590c" stroke-width="9" stroke-opacity=".3" stroke-linecap="butt"/><line x1="30" y1="170" x2="125" y2="108" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="170" x2="306" y2="170" stroke="#2b8a3e" stroke-width="9" stroke-opacity=".3" stroke-linecap="butt"/><line x1="30" y1="170" x2="145" y2="170" stroke="#2b8a3e" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="170" r="3.5" fill="#2b3648"/><circle cx="125" cy="108" r="3.5" fill="#2b3648"/><circle cx="258" cy="21.2" r="3.5" fill="#2b3648"/><circle cx="145" cy="170" r="3.5" fill="#2b3648"/><circle cx="306" cy="170" r="3.5" fill="#2b3648"/><text x="24" y="186" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="113" y="96" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="244" y="11.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="145" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="306" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.be-text}
+Vergleiche nur Abschnitte **auf den Strahlen**, jeweils von $S$ aus:
+
+$$\frac{\color{#e8590c}{SA}}{\color{#e8590c}{SA'}} = \frac{\color{#2b8a3e}{SB}}{\color{#2b8a3e}{SB'}}$$
+
+„Kurz zu lang auf dem einen Strahl = kurz zu lang auf dem anderen.“
+:::
+::::
+
+### 2. Strahlensatz
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 370 200" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S und parallelen Strecken AB und A′B′"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="170" x2="281.2" y2="6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="170" x2="360" y2="170" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.7 140.3 L133.8 135.2 L131.2 143.4" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M287.7 96.9 L280.8 91.8 L278.2 100" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="30" y1="170" x2="258" y2="21.2" stroke="#e8590c" stroke-width="9" stroke-opacity=".3" stroke-linecap="butt"/><line x1="30" y1="170" x2="125" y2="108" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#ae3ec9" stroke-width="4" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#ae3ec9" stroke-width="9" stroke-opacity=".35" stroke-linecap="round"/><circle cx="30" cy="170" r="3.5" fill="#2b3648"/><circle cx="125" cy="108" r="3.5" fill="#2b3648"/><circle cx="258" cy="21.2" r="3.5" fill="#2b3648"/><circle cx="145" cy="170" r="3.5" fill="#2b3648"/><circle cx="306" cy="170" r="3.5" fill="#2b3648"/><text x="24" y="186" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="113" y="96" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="244" y="11.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="145" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="306" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.be-text}
+Jetzt kommen die **parallelen Strecken** dazu:
+
+$$\frac{\color{#ae3ec9}{AB}}{\color{#ae3ec9}{A'B'}} = \frac{\color{#e8590c}{SA}}{\color{#e8590c}{SA'}}$$
+
+Wichtig: Die Strahlenabschnitte müssen hier **bei $S$ beginnen**.
+:::
+::::
+
+### Typischer Fehler
+
+:::: {.bild-erklaerung}
+```{=html}
+<svg viewBox="0 0 370 200" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S und parallelen Strecken AB und A′B′"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="170" x2="281.2" y2="6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="170" x2="360" y2="170" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.7 140.3 L133.8 135.2 L131.2 143.4" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M287.7 96.9 L280.8 91.8 L278.2 100" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="125" y1="108" x2="258" y2="21.2" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#ae3ec9" stroke-width="4" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#ae3ec9" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="170" r="3.5" fill="#2b3648"/><circle cx="125" cy="108" r="3.5" fill="#2b3648"/><circle cx="258" cy="21.2" r="3.5" fill="#2b3648"/><circle cx="145" cy="170" r="3.5" fill="#2b3648"/><circle cx="306" cy="170" r="3.5" fill="#2b3648"/><text x="24" y="186" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="113" y="96" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="244" y="11.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="145" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="306" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.be-text}
+**Falsch:** $\dfrac{AB}{A'B'} = \dfrac{SA}{\color{#e03131}{AA'}}$
+
+Die rote Strecke $AA'$ beginnt **nicht** bei $S$. Beim 2. Strahlensatz darfst du nur ganze Strecken ab $S$ verwenden.
+
+(Beim **1.** Strahlensatz dürfen dagegen auch Teilstrecken wie $\frac{SA}{AA'} = \frac{SB}{BB'}$ verglichen werden.)
+:::
+::::
+
+:::::
+
 ::: {.merke}
 - Zwei Figuren sind **ähnlich**, wenn alle Längen mit demselben **Faktor $k$** vergrößert/verkleinert sind und die Winkel gleich bleiben.
 - Flächen ändern sich mit $k^2$, Volumen mit $k^3$.

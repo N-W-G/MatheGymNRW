@@ -321,6 +321,37 @@ Notenschlüssel bestätigt. „Überarbeite alles und füge überall schon etwas
   (Merke, Beispiel, 4–6 Aufgaben mit Hinweis/Lösung); Funktionen-Themen mit Funktionsplotter;
   Q-Phase mit `.lk-blick` wo sinnvoll. Reihenfolge Klasse 6 → 13, ein Commit je Klasse.
 
+## 6c. Anschauung ausbauen (Auftrag 14.12.2026)
+
+Muster: Abschnitt `## Im Bild` vor dem Merke-Kasten – kurzer Einstiegstext, dann
+`::::: {.panel-tabset}` mit je einem Reiter pro Begriff; im Reiter
+`:::: {.bild-erklaerung}` = farbiges SVG links, `::: {.be-text}` mit
+„Erkennungszeichen“/Begründung rechts (auf dem Handy untereinander). CSS in
+`theme/custom.scss`. SVGs werden mit einem Python-Helfer (Winkelbögen, Rechte-
+Winkel-Zeichen, Gleich-lang-Striche, Parallel-Pfeile) berechnet, nicht von Hand.
+
+**Erledigt (14.12.):** K5 parallel/senkrecht, K5 besondere Vierecke (+ Haus der
+Vierecke), K6 Winkelarten + Messen, K6 negative Zahlen, K6 Kürzen/Erweitern,
+K7 Winkel an Geraden (Neben-/Scheitel-/Stufen-/Wechselwinkel, Winkelsumme),
+K8 Flächen herleiten, K9 Pythagoras (Quadrate), K9 Kreis (Umfang abrollen,
+Fläche umlegen), K9 Strahlensätze, K10 Sinus/Kosinus/Tangens (Sicht von α/β).
+
+**Noch offen – Vorschläge nach Nutzen sortiert:**
+1. K7 Gleichungen umformen → **Waage** (beide Seiten gleich behandeln).
+2. K5 Körperformen → Reiter Würfel/Quader/Prisma/Zylinder/Pyramide/Kegel/Kugel mit Schrägbild, Ecken/Kanten/Flächen.
+3. K6 Abbildungen → Reiter Verschiebung/Achsenspiegelung/Punktspiegelung/Drehung im Gitter.
+4. K12 Integral → Rechtecksumme, Flächenbilanz (Flächen unter der x-Achse zählen negativ).
+5. K11/K12 Vektoren, Geraden, Ebenen, Abstände → Schrägbilder im 3D-Koordinatensystem (Stütz-/Richtungsvektor, Lotfußpunkt).
+6. K13 Binomial-/Sigma-Regeln → Histogramme mit markiertem Intervall.
+7. K7 Terme → Algebra-Kacheln; K7 rationale Zahlen → Pfeile auf der Zahlengeraden.
+8. K5/K6 Einheiten → Umrechnungstreppe; 1 cm² = 100 mm² als Gitter; 1 dm³ = 1000 cm³ als Würfel.
+9. K5 Brüche/K6 gleichnamig addieren/Bruch mal Zahl → Streifen- und Kreisbilder.
+10. K6 Teiler → Rechteck-Anordnungen von Plättchen; K6 Zahlenfolgen → Plättchenmuster.
+11. K7 Prozente → 100-%-Streifen (Grundwert/Prozentwert/Prozentsatz); K8 Zinsen → Zinseszins-Säulen.
+12. K9 Prisma/Zylinder, K10 Kegel/Kugel → Schrägbild + Netz; K10 Sinus-/Kosinussatz → allgemeines Dreieck mit Bezeichnungen.
+13. K10 Vierfeldertafel ↔ Baumdiagramm nebeneinander; K7 Laplace → Glücksrad/Würfel.
+14. K11 Extrempunkte → Vorzeichenwechsel von f′ mit Graph darunter; K13 Produkt-/Kettenregel → „innere/äußere Funktion“ farbig.
+
 ## 7. Stand der Umsetzung
 - [x] Planung geschrieben (13.12.2026)
 - [x] Gerüst (Startseite mit Klassenwahl, 9 Klassen, 79 Module, Seitenleisten, Workflow) – headless getestet
