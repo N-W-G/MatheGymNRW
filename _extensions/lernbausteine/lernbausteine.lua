@@ -23,9 +23,19 @@
 --
 --   lernbausteine:
 --     nachschlagen:
---       seite: nachschlagen.html      # Quarto-Seite: ## = Reiter, ### = Eintrag, {ab="9"} = ab Stufe 9
+--       seite: nachschlagen.html      # optional: Quarto-Seite: ## = Reiter, ### = Eintrag, {ab="9"} = ab Stufe 9
 --       stufe: klasse-                # optional: Pfad-Präfix vor der Stufe, z. B. klasse-9/… -> Stufe 9
+--       stufe-name: Klasse            # optional: Wort für die Stufe („Bis Klasse 9“)
 --       titel: Nachschlagen           # optional: Text auf dem Knopf
+--       kapitel: true                 # Reiter „Bisher im Kapitel“ (Standard: an; false = aus)
+--       kapitel-inhalt: .merke        # optional: CSS-Auswahl, was aus früheren Lektionen gezeigt wird
+--                                     #   (ohne: alles vor der ersten Aufgabe)
+--       kapitel-ebenen: 1             # optional: 1 = Lektionen im selben Ordner, 2 = im übergeordneten
+--                                     #   Ordner (z. B. alle Kapitel einer Klasse)
+--       kapitel-titel: Bisher …       # optional: Name des Reiters
+--
+--   „Bisher im Kapitel“ sammelt die vorherigen Lektionen desselben Ordners in der Reihenfolge der
+--   Seitenleiste (ohne index). Front-Matter nachschlagen-kapitel: false schaltet ihn für eine Seite ab.
 --
 --   Im Text: [Hypotenuse]{.begriff} zeigt die Erklärung des gleichnamigen Eintrags (oder ziel="…").
 --   Front-Matter einer Seite: hilfsmittel: keine  -> Leiste bis zur Abgabe eines Tests gesperrt.
@@ -97,9 +107,19 @@ return {
       end
       local ns = lb and lb["nachschlagen"]
       if ns then
+        local function an(v, standard)
+          if v == nil then return standard end
+          local x = pandoc.utils.stringify(v)
+          return not (x == "false" or x == "nein" or x == "no" or x == "aus")
+        end
         local conf = {
-          seite = ns.seite and pandoc.utils.stringify(ns.seite) or "nachschlagen.html",
+          seite = s(ns.seite),
           stufe = s(ns.stufe) or s(lb.stufe),
+          stufeName = s(ns["stufe-name"]),
+          kapitel = an(meta["nachschlagen-kapitel"], an(ns.kapitel, true)),
+          kapitelInhalt = s(ns["kapitel-inhalt"]),
+          kapitelEbenen = s(ns["kapitel-ebenen"]),
+          kapitelTitel = s(ns["kapitel-titel"]),
           titel = ns.titel and pandoc.utils.stringify(ns.titel) or nil,
           hilfsmittel = meta.hilfsmittel and pandoc.utils.stringify(meta.hilfsmittel) or nil,
         }

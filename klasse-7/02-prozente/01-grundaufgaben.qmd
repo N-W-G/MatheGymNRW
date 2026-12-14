@@ -11,7 +11,9 @@ engine: markdown
 | Prozentsatz $p\,\%$ | der Anteil in Prozent | 25 % |
 | Prozentwert $W$ | der Teil | 20 Schüler |
 
-$$W = G \cdot \frac{p}{100} \qquad G = \frac{W \cdot 100}{p} \qquad p = \frac{W}{G} \cdot 100$$
+$$W = G \cdot \frac{p}{100}$$
+$$G = \frac{W \cdot 100}{p}$$
+$$p = \frac{W}{G} \cdot 100$$
 
 Merkhilfe: $1\,\% = \frac{1}{100}$ – erst 1 % ausrechnen, dann hochrechnen (Dreisatz).
 :::

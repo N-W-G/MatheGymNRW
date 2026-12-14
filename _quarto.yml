@@ -501,6 +501,9 @@ lernbausteine:
   stufe: klasse-
   nachschlagen:
     seite: nachschlagen.html
+    kapitel-inhalt: ".merke, .beispiel"
+    kapitel-ebenen: 2                 # Rückblick über die ganze Klasse (Kapitel haben meist nur eine Lektion)
+    kapitel-titel: Bisher in dieser Klasse
 
 lernpfad:
   key: mathe-nrw

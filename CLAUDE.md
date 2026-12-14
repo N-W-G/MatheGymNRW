@@ -72,6 +72,10 @@ $p = -4,\; q = -5$
 - `.schritt`-Blöcke gehen auch direkt in `::: {.solution}` → die Lösung wird schrittweise aufgedeckt.
 - Lange Formeln in Schritten auf mehrere Zeilen verteilen (Handy, 400 px).
 
+**Bisher in dieser Klasse** – erster Reiter der Nachschlage-Leiste: sammelt `.merke`/`.beispiel` aus allen
+früheren Lektionen der Klasse (Reihenfolge der Seitenleiste, neueste zuerst). Einstellungen `kapitel-inhalt`,
+`kapitel-ebenen: 2`, `kapitel-titel` unter `lernbausteine: nachschlagen:`. Merke-Kästen deshalb schmal halten.
+
 **Im Bild** – Abschnitt `## Im Bild` mit Reitern (`panel-tabset`), je Reiter `.bild-erklaerung` mit
 `.ib-beispiele > .ib-bsp` (SVG + `.bsp-cap`, immer 3 Beispiele) und `.be-text`. Blättern ‹ › und
 „✨ Neues Beispiel (KI)“ (nur wenn `window.AIFeedback` da ist) aus `imbild.js`. SVGs erzeugen die Skripte

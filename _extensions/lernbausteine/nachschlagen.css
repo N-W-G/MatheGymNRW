@@ -115,3 +115,15 @@ span.begriff:hover, span.begriff:focus-visible { background: var(--lb-accent-sof
 .ns-refpage section.level3[data-ab]::before {
   content: "ab Kl. " attr(data-ab); float: right; margin-top: .9rem; font-size: .72rem; font-weight: 600; color: var(--lb-muted);
 }
+
+/* „Bisher im Kapitel“ */
+.ns-tabs { scrollbar-width: none; }
+.ns-tabs::-webkit-scrollbar { display: none; }
+.ns-tabs button.ns-tab-chapter:not([aria-selected="true"]) { border-style: dashed; }
+.ns-lesson > summary > span:first-child { font-weight: 600; }
+.ns-body div.sourceCode, .ns-body pre { font-size: .85rem; margin: .4rem 0; }
+.ns-body pre { white-space: pre; overflow-x: auto; }
+.ns-body h2, .ns-body h3 { font-size: 1rem; margin: .8rem 0 .35rem; }
+.ns-body .callout { margin: .5rem 0; }
+.ns-open-lesson { margin: .5rem 0 0; font-size: .88rem; text-align: right; }
+.ns-open-lesson a { text-decoration: none; font-weight: 600; }
