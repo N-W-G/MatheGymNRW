@@ -8,46 +8,137 @@ engine: markdown
 
 Zwei Strahlen gehen vom selben Punkt $S$ aus und werden von zwei **parallelen** Geraden geschnitten. Dann ist die große Figur eine **Vergrößerung** der kleinen – alle Strecken wachsen mit demselben Faktor. Damit kann man Längen berechnen, die man nicht messen kann (Baumhöhe, Flussbreite …).
 
-::::: {.panel-tabset}
+:::::::: {.panel-tabset}
 
 ### Die Figur
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 370 200" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S und parallelen Strecken AB und A′B′"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="170" x2="281.2" y2="6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="170" x2="360" y2="170" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.7 140.3 L133.8 135.2 L131.2 143.4" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M287.7 96.9 L280.8 91.8 L278.2 100" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="170" r="3.5" fill="#2b3648"/><circle cx="125" cy="108" r="3.5" fill="#2b3648"/><circle cx="258" cy="21.2" r="3.5" fill="#2b3648"/><circle cx="145" cy="170" r="3.5" fill="#2b3648"/><circle cx="306" cy="170" r="3.5" fill="#2b3648"/><text x="24" y="186" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="113" y="96" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="244" y="11.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="145" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="306" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="49.1" y1="174" x2="277" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="49.1" y1="174" x2="320.9" y2="174" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="120.9" y1="127.4" x2="147.6" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="221.5" y1="62.1" x2="285.4" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.1 150.8 L132.3 147.2 L131.4 155.8" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M259.3 118.2 L251.5 114.6 L250.6 123.1" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><circle cx="49.1" cy="174" r="3.5" fill="#2b3648"/><circle cx="120.9" cy="127.4" r="3.5" fill="#2b3648"/><circle cx="221.5" cy="62.1" r="3.5" fill="#2b3648"/><circle cx="147.6" cy="174" r="3.5" fill="#2b3648"/><circle cx="285.4" cy="174" r="3.5" fill="#2b3648"/><text x="41.1" y="190" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="112.2" y="114" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="212.7" y="48.7" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="147.6" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="285.4" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
 ```
+
+::: {.bsp-cap}
+**V-Figur:** $A'B'$ ist $2{,}4$-mal so weit von $S$ entfernt wie $AB$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="81.9" y1="173.2" x2="228.3" y2="26.8" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="81.9" y1="173.2" x2="288.1" y2="155.1" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="161.4" y1="93.6" x2="171.6" y2="165.3" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="209.2" y1="45.9" x2="225.3" y2="160.6" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M171.9 131.8 L165.9 125.5 L162 133.2" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M222.6 105.5 L216.7 99.3 L212.7 106.9" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><circle cx="81.9" cy="173.2" r="3.5" fill="#2b3648"/><circle cx="161.4" cy="93.6" r="3.5" fill="#2b3648"/><circle cx="209.2" cy="45.9" r="3.5" fill="#2b3648"/><circle cx="171.6" cy="165.3" r="3.5" fill="#2b3648"/><circle cx="225.3" cy="160.6" r="3.5" fill="#2b3648"/><text x="73.9" y="189.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="150.1" y="82.3" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="197.9" y="34.6" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="171.6" y="183.3" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="225.3" y="178.6" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.bsp-cap}
+Andere Strahlen, Faktor $1{,}6$ – die Parallelen sind entscheidend.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="60.7" y1="174" x2="317.1" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="37.6" y1="69.5" x2="332.4" y2="95.3" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="288.9" y1="42.2" x2="317.1" y2="93.9" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="111.2" y1="144.8" x2="71.8" y2="72.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M308.8 68.3 L301.1 64.6 L300.1 73.1" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M85.7 108.4 L93.4 112.2 L94.5 103.6" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><circle cx="214.9" cy="85" r="3.5" fill="#2b3648"/><circle cx="288.9" cy="42.2" r="3.5" fill="#2b3648"/><circle cx="111.2" cy="144.8" r="3.5" fill="#2b3648"/><circle cx="317.1" cy="93.9" r="3.5" fill="#2b3648"/><circle cx="71.8" cy="72.5" r="3.5" fill="#2b3648"/><text x="206.9" y="101" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="280.9" y="28.4" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="103.2" y="131" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="317.1" y="111.9" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="71.8" y="90.5" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.bsp-cap}
+**X-Figur:** Die Parallelen liegen auf verschiedenen Seiten von $S$. Die Strahlensätze gelten genauso.
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 - $S$ heißt **Zentrum** (Scheitel).
 - Auf dem einen Strahl liegen $A$ und $A'$, auf dem anderen $B$ und $B'$.
 - **Voraussetzung:** $AB \parallel A'B'$ (die Pfeile).
-
-Hier ist der Faktor $k = 2{,}4$: jede Strecke der großen Figur ist $2{,}4$-mal so lang wie die passende der kleinen.
 :::
-::::
+::::::
 
 ### 1. Strahlensatz
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 370 200" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S und parallelen Strecken AB und A′B′"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="170" x2="281.2" y2="6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="170" x2="360" y2="170" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.7 140.3 L133.8 135.2 L131.2 143.4" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M287.7 96.9 L280.8 91.8 L278.2 100" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="30" y1="170" x2="258" y2="21.2" stroke="#e8590c" stroke-width="9" stroke-opacity=".3" stroke-linecap="butt"/><line x1="30" y1="170" x2="125" y2="108" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="170" x2="306" y2="170" stroke="#2b8a3e" stroke-width="9" stroke-opacity=".3" stroke-linecap="butt"/><line x1="30" y1="170" x2="145" y2="170" stroke="#2b8a3e" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="170" r="3.5" fill="#2b3648"/><circle cx="125" cy="108" r="3.5" fill="#2b3648"/><circle cx="258" cy="21.2" r="3.5" fill="#2b3648"/><circle cx="145" cy="170" r="3.5" fill="#2b3648"/><circle cx="306" cy="170" r="3.5" fill="#2b3648"/><text x="24" y="186" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="113" y="96" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="244" y="11.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="145" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="306" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="49.1" y1="174" x2="277" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="49.1" y1="174" x2="320.9" y2="174" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="102" y1="139.7" x2="143.6" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="181.2" y1="88.2" x2="285.4" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M128.3 154.9 L119.7 154.3 L121.9 162.6" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M238.8 129.1 L230.2 128.6 L232.5 136.9" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="49.1" y1="174" x2="181.2" y2="88.2" stroke="#e8590c" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="49.1" y1="174" x2="102" y2="139.7" stroke="#e8590c" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="49.1" y1="174" x2="285.4" y2="174" stroke="#2b8a3e" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="49.1" y1="174" x2="143.6" y2="174" stroke="#2b8a3e" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><text x="67.6" y="144.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><text x="127" y="91.4" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">SA′ = 5</text><text x="96.4" y="203.8" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><text x="214.5" y="203.8" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">SB′ = ?</text><circle cx="49.1" cy="174" r="3.5" fill="#2b3648"/><circle cx="102" cy="139.7" r="3.5" fill="#2b3648"/><circle cx="181.2" cy="88.2" r="3.5" fill="#2b3648"/><circle cx="143.6" cy="174" r="3.5" fill="#2b3648"/><circle cx="285.4" cy="174" r="3.5" fill="#2b3648"/><text x="41.1" y="190" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="93.3" y="126.3" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="172.5" y="74.8" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="143.6" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="285.4" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
 ```
 
+::: {.bsp-cap}
+$\frac{2}{5} = \frac{3}{SB'}$ $\Rightarrow$ $SB' = 3 \cdot \frac52 = 7{,}5$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="69.9" y1="174" x2="246.3" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="69.9" y1="174" x2="300.1" y2="174" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="172.1" y1="88.2" x2="136.6" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="223.2" y1="45.3" x2="170" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M157.8 135.8 L155.9 127.4 L148.6 132" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M200.1 114.3 L198.1 106 L190.8 110.5" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="69.9" y1="174" x2="223.2" y2="45.3" stroke="#e8590c" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="69.9" y1="174" x2="172.1" y2="88.2" stroke="#e8590c" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="69.9" y1="174" x2="170" y2="174" stroke="#2b8a3e" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="69.9" y1="174" x2="136.6" y2="174" stroke="#2b8a3e" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><text x="111.7" y="120.1" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">4</text><text x="179.1" y="44.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">SA′ = 6</text><text x="103.2" y="203.8" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><text x="153.3" y="203.8" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">SB′ = ?</text><circle cx="69.9" cy="174" r="3.5" fill="#2b3648"/><circle cx="172.1" cy="88.2" r="3.5" fill="#2b3648"/><circle cx="223.2" cy="45.3" r="3.5" fill="#2b3648"/><circle cx="136.6" cy="174" r="3.5" fill="#2b3648"/><circle cx="170" cy="174" r="3.5" fill="#2b3648"/><text x="61.9" y="190" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="161.8" y="75.9" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="213" y="33" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="136.6" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="170" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.bsp-cap}
+$\frac{4}{6} = \frac{2}{SB'}$ $\Rightarrow$ $SB' = 3$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="61.2" y1="174" x2="317.5" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="37.6" y1="67.4" x2="332.4" y2="93.2" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="304.6" y1="33.5" x2="284.5" y2="89" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="89.2" y1="157.8" x2="119.3" y2="74.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M298.3 65.7 L295.9 57.5 L288.9 62.3" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M100.6 111.7 L102.9 119.9 L110 115.1" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="218.5" y1="83.2" x2="89.2" y2="157.8" stroke="#e8590c" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="218.5" y1="83.2" x2="304.6" y2="33.5" stroke="#e8590c" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="218.5" y1="83.2" x2="119.3" y2="74.5" stroke="#2b8a3e" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="218.5" y1="83.2" x2="284.5" y2="89" stroke="#2b8a3e" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><text x="268.9" y="71" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><text x="163" y="136.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">4,5</text><text x="254.1" y="56.1" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><text x="171.5" y="48.9" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">?</text><circle cx="218.5" cy="83.2" r="3.5" fill="#2b3648"/><circle cx="304.6" cy="33.5" r="3.5" fill="#2b3648"/><circle cx="89.2" cy="157.8" r="3.5" fill="#2b3648"/><circle cx="284.5" cy="89" r="3.5" fill="#2b3648"/><circle cx="119.3" cy="74.5" r="3.5" fill="#2b3648"/><text x="210.5" y="99.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="296.6" y="19.6" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="81.2" y="144" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="284.5" y="107" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="119.3" y="92.5" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.bsp-cap}
+X-Figur: $\frac{3}{4{,}5} = \frac{2}{SB'}$ $\Rightarrow$ $SB' = 3$
+:::
+::::
+
+:::::
+
 ::: {.be-text}
-Vergleiche nur Abschnitte **auf den Strahlen**, jeweils von $S$ aus:
+Vergleiche Abschnitte **auf den Strahlen**, jeweils von $S$ aus:
 
 $$\frac{\color{#e8590c}{SA}}{\color{#e8590c}{SA'}} = \frac{\color{#2b8a3e}{SB}}{\color{#2b8a3e}{SB'}}$$
 
 „Kurz zu lang auf dem einen Strahl = kurz zu lang auf dem anderen.“
 :::
-::::
+::::::
 
 ### 2. Strahlensatz
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 370 200" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S und parallelen Strecken AB und A′B′"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="170" x2="281.2" y2="6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="170" x2="360" y2="170" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.7 140.3 L133.8 135.2 L131.2 143.4" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M287.7 96.9 L280.8 91.8 L278.2 100" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="30" y1="170" x2="258" y2="21.2" stroke="#e8590c" stroke-width="9" stroke-opacity=".3" stroke-linecap="butt"/><line x1="30" y1="170" x2="125" y2="108" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#ae3ec9" stroke-width="4" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#ae3ec9" stroke-width="9" stroke-opacity=".35" stroke-linecap="round"/><circle cx="30" cy="170" r="3.5" fill="#2b3648"/><circle cx="125" cy="108" r="3.5" fill="#2b3648"/><circle cx="258" cy="21.2" r="3.5" fill="#2b3648"/><circle cx="145" cy="170" r="3.5" fill="#2b3648"/><circle cx="306" cy="170" r="3.5" fill="#2b3648"/><text x="24" y="186" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="113" y="96" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="244" y="11.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="145" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="306" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="49.1" y1="174" x2="277" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="49.1" y1="174" x2="320.9" y2="174" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="148.2" y1="109.7" x2="151.5" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="247.3" y1="45.3" x2="253.9" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M155 144.6 L149.7 137.8 L145 145.1" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M255.8 112.4 L250.4 105.7 L245.8 112.9" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="49.1" y1="174" x2="247.3" y2="45.3" stroke="#e8590c" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="49.1" y1="174" x2="148.2" y2="109.7" stroke="#e8590c" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="148.2" y1="109.7" x2="151.5" y2="174" stroke="#ae3ec9" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="247.3" y1="45.3" x2="253.9" y2="174" stroke="#ae3ec9" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><text x="90.7" y="129.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><text x="183.1" y="54.9" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">SA′ = 6</text><text x="139.7" y="142.3" font-size="13" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><text x="260.8" y="109.1" font-size="13" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-weight="600">?</text><circle cx="49.1" cy="174" r="3.5" fill="#2b3648"/><circle cx="148.2" cy="109.7" r="3.5" fill="#2b3648"/><circle cx="247.3" cy="45.3" r="3.5" fill="#2b3648"/><circle cx="151.5" cy="174" r="3.5" fill="#2b3648"/><circle cx="253.9" cy="174" r="3.5" fill="#2b3648"/><text x="41.1" y="190" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="139.5" y="96.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="238.6" y="31.9" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="151.5" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="253.9" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
 ```
+
+::: {.bsp-cap}
+$\frac{A'B'}{2} = \frac{6}{3}$ $\Rightarrow$ $A'B' = 4$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="64.8" y1="174" x2="254.2" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="64.8" y1="174" x2="305.2" y2="174" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="119.7" y1="131.1" x2="148.4" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="202.1" y1="66.8" x2="273.8" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M139.9 152.3 L131.8 149.2 L131.6 157.8" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M243.8 120.1 L235.7 117.1 L235.5 125.7" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="64.8" y1="174" x2="202.1" y2="66.8" stroke="#e8590c" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="64.8" y1="174" x2="119.7" y2="131.1" stroke="#e8590c" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="119.7" y1="131.1" x2="148.4" y2="174" stroke="#ae3ec9" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="202.1" y1="66.8" x2="273.8" y2="174" stroke="#ae3ec9" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><text x="83.4" y="141.2" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><text x="143.4" y="76.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">SA′ = 5</text><text x="117.7" y="163.5" font-size="13" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-weight="600">1,5</text><text x="249.2" y="112.9" font-size="13" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-weight="600">?</text><circle cx="64.8" cy="174" r="3.5" fill="#2b3648"/><circle cx="119.7" cy="131.1" r="3.5" fill="#2b3648"/><circle cx="202.1" cy="66.8" r="3.5" fill="#2b3648"/><circle cx="148.4" cy="174" r="3.5" fill="#2b3648"/><circle cx="273.8" cy="174" r="3.5" fill="#2b3648"/><text x="56.8" y="190" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="109.9" y="118.5" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="192.2" y="54.1" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="148.4" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="273.8" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.bsp-cap}
+$A'B' = 1{,}5 \cdot \frac52 = 3{,}75$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="61.3" y1="174" x2="317.7" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="37.6" y1="66.8" x2="332.4" y2="92.6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="290.6" y1="41.6" x2="317.7" y2="91.3" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="112.6" y1="144.4" x2="72" y2="69.8" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M310 66.7 L302.2 63 L301.2 71.5" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M86.5 106.9 L94.2 110.6 L95.2 102.1" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="219.4" y1="82.7" x2="112.6" y2="144.4" stroke="#e8590c" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="219.4" y1="82.7" x2="290.6" y2="41.6" stroke="#e8590c" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="290.6" y1="41.6" x2="317.7" y2="91.3" stroke="#ae3ec9" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="112.6" y1="144.4" x2="72" y2="69.8" stroke="#ae3ec9" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><text x="262.3" y="74.9" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><text x="173.3" y="126.2" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><text x="321.4" y="57.1" font-size="13" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-weight="600">2,4</text><text x="80.8" y="113.4" font-size="13" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-weight="600">?</text><circle cx="219.4" cy="82.7" r="3.5" fill="#2b3648"/><circle cx="290.6" cy="41.6" r="3.5" fill="#2b3648"/><circle cx="112.6" cy="144.4" r="3.5" fill="#2b3648"/><circle cx="317.7" cy="91.3" r="3.5" fill="#2b3648"/><circle cx="72" cy="69.8" r="3.5" fill="#2b3648"/><text x="211.4" y="98.7" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="282.6" y="27.8" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="104.6" y="130.5" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="317.7" y="109.3" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="72" y="87.8" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.bsp-cap}
+X-Figur: $A'B' = 2{,}4 \cdot \frac32 = 3{,}6$
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 Jetzt kommen die **parallelen Strecken** dazu:
@@ -56,25 +147,56 @@ $$\frac{\color{#ae3ec9}{AB}}{\color{#ae3ec9}{A'B'}} = \frac{\color{#e8590c}{SA}}
 
 Wichtig: Die Strahlenabschnitte müssen hier **bei $S$ beginnen**.
 :::
-::::
+::::::
 
-### Typischer Fehler
+### Typische Fehler
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 370 200" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S und parallelen Strecken AB und A′B′"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="170" x2="281.2" y2="6" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="170" x2="360" y2="170" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.7 140.3 L133.8 135.2 L131.2 143.4" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M287.7 96.9 L280.8 91.8 L278.2 100" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="125" y1="108" x2="258" y2="21.2" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><line x1="125" y1="108" x2="145" y2="170" stroke="#ae3ec9" stroke-width="4" stroke-linecap="round"/><line x1="258" y1="21.2" x2="306" y2="170" stroke="#ae3ec9" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="170" r="3.5" fill="#2b3648"/><circle cx="125" cy="108" r="3.5" fill="#2b3648"/><circle cx="258" cy="21.2" r="3.5" fill="#2b3648"/><circle cx="145" cy="170" r="3.5" fill="#2b3648"/><circle cx="306" cy="170" r="3.5" fill="#2b3648"/><text x="24" y="186" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="113" y="96" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="244" y="11.2" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="145" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="306" y="188" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="49.1" y1="174" x2="277" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="49.1" y1="174" x2="320.9" y2="174" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="120.9" y1="127.4" x2="147.6" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="221.5" y1="62.1" x2="285.4" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.1 150.8 L132.3 147.2 L131.4 155.8" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M259.3 118.2 L251.5 114.6 L250.6 123.1" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="120.9" y1="127.4" x2="221.5" y2="62.1" stroke="#e03131" stroke-width="5" stroke-opacity="1" stroke-linecap="butt"/><line x1="120.9" y1="127.4" x2="147.6" y2="174" stroke="#ae3ec9" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="221.5" y1="62.1" x2="285.4" y2="174" stroke="#ae3ec9" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><circle cx="49.1" cy="174" r="3.5" fill="#2b3648"/><circle cx="120.9" cy="127.4" r="3.5" fill="#2b3648"/><circle cx="221.5" cy="62.1" r="3.5" fill="#2b3648"/><circle cx="147.6" cy="174" r="3.5" fill="#2b3648"/><circle cx="285.4" cy="174" r="3.5" fill="#2b3648"/><text x="41.1" y="190" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="112.2" y="114" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="212.7" y="48.7" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="147.6" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="285.4" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
 ```
 
-::: {.be-text}
-**Falsch:** $\dfrac{AB}{A'B'} = \dfrac{SA}{\color{#e03131}{AA'}}$
+::: {.bsp-cap}
+**Falsch:** $\frac{AB}{A'B'} = \frac{SA}{\color{#e03131}{AA'}}$ – beim 2. Strahlensatz nur ganze Strecken ab $S$!
+:::
+::::
 
-Die rote Strecke $AA'$ beginnt **nicht** bei $S$. Beim 2. Strahlensatz darfst du nur ganze Strecken ab $S$ verwenden.
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="49.1" y1="174" x2="277" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="49.1" y1="174" x2="320.9" y2="174" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="120.9" y1="127.4" x2="147.6" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="221.5" y1="62.1" x2="310.4" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="49.1" cy="174" r="3.5" fill="#2b3648"/><circle cx="120.9" cy="127.4" r="3.5" fill="#2b3648"/><circle cx="221.5" cy="62.1" r="3.5" fill="#2b3648"/><circle cx="147.6" cy="174" r="3.5" fill="#2b3648"/><circle cx="285.4" cy="174" r="3.5" fill="#2b3648"/><text x="41.1" y="190" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="112.2" y="114" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="212.7" y="48.7" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="147.6" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="285.4" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text><text x="14" y="22" font-size="13" fill="#e03131" text-anchor="start" dominant-baseline="middle">✗ A′B′ ist nicht parallel zu AB</text></g></svg>
+```
 
-(Beim **1.** Strahlensatz dürfen dagegen auch Teilstrecken wie $\frac{SA}{AA'} = \frac{SB}{BB'}$ verglichen werden.)
+::: {.bsp-cap}
+**Falsch:** Sind $AB$ und $A'B'$ **nicht parallel**, gilt kein Strahlensatz.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 370 240" width="468" role="img" aria-label="Strahlensatzfigur mit Zentrum S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="49.1" y1="174" x2="277" y2="26" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="49.1" y1="174" x2="320.9" y2="174" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="120.9" y1="127.4" x2="147.6" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="221.5" y1="62.1" x2="285.4" y2="174" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><path d="M140.1 150.8 L132.3 147.2 L131.4 155.8" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M259.3 118.2 L251.5 114.6 L250.6 123.1" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="49.1" y1="174" x2="120.9" y2="127.4" stroke="#e8590c" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="120.9" y1="127.4" x2="221.5" y2="62.1" stroke="#e8590c" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><line x1="49.1" y1="174" x2="147.6" y2="174" stroke="#2b8a3e" stroke-width="4" stroke-opacity="1" stroke-linecap="butt"/><line x1="147.6" y1="174" x2="285.4" y2="174" stroke="#2b8a3e" stroke-width="9" stroke-opacity="0.35" stroke-linecap="butt"/><circle cx="49.1" cy="174" r="3.5" fill="#2b3648"/><circle cx="120.9" cy="127.4" r="3.5" fill="#2b3648"/><circle cx="221.5" cy="62.1" r="3.5" fill="#2b3648"/><circle cx="147.6" cy="174" r="3.5" fill="#2b3648"/><circle cx="285.4" cy="174" r="3.5" fill="#2b3648"/><text x="41.1" y="190" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">S</text><text x="112.2" y="114" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A</text><text x="212.7" y="48.7" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">A′</text><text x="147.6" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B</text><text x="285.4" y="192" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">B′</text></g></svg>
+```
+
+::: {.bsp-cap}
+**Richtig:** Beim **1.** Strahlensatz dürfen Teilstrecken verglichen werden: $\frac{SA}{AA'} = \frac{SB}{BB'}$.
 :::
 ::::
 
 :::::
+
+::: {.be-text}
+Die drei häufigsten Stolperfallen:
+
+1. Beim **2. Strahlensatz** Teilstrecken wie $AA'$ verwenden.
+2. Den Strahlensatz benutzen, obwohl die Geraden **nicht parallel** sind.
+3. Unsicherheit, ob Teilstrecken erlaubt sind: beim **1.** Strahlensatz ja, beim **2.** nein.
+:::
+::::::
+
+::::::::
 
 ::: {.merke}
 - Zwei Figuren sind **ähnlich**, wenn alle Längen mit demselben **Faktor $k$** vergrößert/verkleinert sind und die Winkel gleich bleiben.

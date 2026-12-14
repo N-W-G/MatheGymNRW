@@ -327,7 +327,15 @@ Muster: Abschnitt `## Im Bild` vor dem Merke-Kasten – kurzer Einstiegstext, da
 `::::: {.panel-tabset}` mit je einem Reiter pro Begriff; im Reiter
 `:::: {.bild-erklaerung}` = farbiges SVG links, `::: {.be-text}` mit
 „Erkennungszeichen“/Begründung rechts (auf dem Handy untereinander). CSS in
-`theme/custom.scss`. SVGs werden mit einem Python-Helfer (Winkelbögen, Rechte-
+`theme/custom.scss`.
+
+**Beispiele (Wunsch Noah 14.12.):** In jedem Reiter liegen **3 Beispiele** mit konkreten
+Zahlen (`.ib-beispiele > .ib-bsp`, je SVG + `.bsp-cap`), durch die man mit ‹ › blättert.
+„✨ Neues Beispiel (KI)“ fragt über die vorhandene KI-Anbindung (eigener Schlüssel im
+Zahnrad) ein weiteres Text-Beispiel ab und hängt es als Nr. 4, 5 … an (Hinweis „bitte
+selbst nachrechnen“). Skript: `_extensions/lernpfad/beispiele.js`. Generatoren:
+`scripts/im_bild_a.py`, `scripts/im_bild_b.py` (+ `scripts/svgkit.py`); neue Lektionen
+nach demselben Muster, immer 3 Beispiele. SVGs werden mit einem Python-Helfer (Winkelbögen, Rechte-
 Winkel-Zeichen, Gleich-lang-Striche, Parallel-Pfeile) berechnet, nicht von Hand.
 
 **Erledigt (14.12.):** K5 parallel/senkrecht, K5 besondere Vierecke (+ Haus der

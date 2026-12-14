@@ -6,16 +6,47 @@ engine: markdown
 
 ## Im Bild
 
-Schneiden sich Geraden, entstehen an jedem Schnittpunkt **vier Winkel**. Viele davon sind gleich groß – und das kannst du ausnutzen: Kennst du **einen** Winkel, kennst du oft **alle**. Die Reiter zeigen dir, welche Winkel zusammengehören und woran du sie erkennst.
+Schneiden sich Geraden, entstehen an jedem Schnittpunkt **vier Winkel**. Viele davon sind gleich groß – und das kannst du ausnutzen: Kennst du **einen** Winkel, kennst du oft **alle**. Die Reiter zeigen, welche Winkel zusammengehören und woran du sie erkennst; mit **‹ ›** blätterst du durch Beispiele mit Zahlen.
 
-::::: {.panel-tabset}
+:::::::: {.panel-tabset}
 
 ### Nebenwinkel
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 172.9 77.2 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 172.9 77.2" fill="none" stroke="#e8590c" stroke-width="2"/><text x="173.1" y="98" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L169.5 82.1 A34 34 0 0 0 116 110 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M169.5 82.1 A34 34 0 0 0 116 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="139.8" y="90.5" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><text x="150" y="200" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">α + β = 180°</text><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="84" y1="204.2" x2="216" y2="15.8" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
+<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 172.9 77.2 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 172.9 77.2" fill="none" stroke="#e8590c" stroke-width="2"/><text x="174.8" y="97.1" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L169.5 82.1 A34 34 0 0 0 116 110 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M169.5 82.1 A34 34 0 0 0 116 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="139.8" y="90.5" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="84" y1="204.2" x2="216" y2="15.8" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
 ```
+
+::: {.bsp-cap}
+$\alpha = 55°$, also $\beta = 180° - 55° = 125°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 184.6 90 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 184.6 90" fill="none" stroke="#e8590c" stroke-width="2"/><text x="204.1" y="95.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L179.4 93 A34 34 0 0 0 116 110 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M179.4 93 A34 34 0 0 0 116 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="144.3" y="88.7" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="50.4" y1="167.5" x2="249.6" y2="52.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
+```
+
+::: {.bsp-cap}
+$\alpha = 30°$, also $\beta = 180° - 30° = 150°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 160.4 71.4 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 160.4 71.4" fill="none" stroke="#e8590c" stroke-width="2"/><text x="172.2" y="93" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L158.8 77.2 A34 34 0 0 0 116 110 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M158.8 77.2 A34 34 0 0 0 116 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="136.6" y="92.5" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="120.2" y1="221.1" x2="179.8" y2="-1.1" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
+```
+
+::: {.bsp-cap}
+$\alpha = 75°$, also $\beta = 180° - 75° = 105°$.
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 **Nebenwinkel** liegen **direkt nebeneinander** an einem Schnittpunkt und teilen sich einen Schenkel.
@@ -23,53 +54,144 @@ Schneiden sich Geraden, entstehen an jedem Schnittpunkt **vier Winkel**. Viele d
 **Erkennungszeichen:** Zusammen bilden sie eine **gerade Linie** – also einen gestreckten Winkel.
 
 $$\alpha + \beta = 180°$$
-
-Beispiel: $\alpha = 55°$ $\Rightarrow$ $\beta = 125°$.
 :::
-::::
+::::::
 
 ### Scheitelwinkel
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 172.9 77.2 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 172.9 77.2" fill="none" stroke="#e8590c" stroke-width="2"/><text x="173.1" y="98" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L110 110 A40 40 0 0 0 127.1 142.8 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M110 110 A40 40 0 0 0 127.1 142.8" fill="none" stroke="#e8590c" stroke-width="2"/><text x="126.9" y="122" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M150 110 L167.2 85.4 A30 30 0 0 0 120 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M167.2 85.4 A30 30 0 0 0 120 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><path d="M150 110 L132.8 134.6 A30 30 0 0 0 180 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M132.8 134.6 A30 30 0 0 0 180 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="150" y="205" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">α = α′</text><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="84" y1="204.2" x2="216" y2="15.8" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
+<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 172.9 77.2 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 172.9 77.2" fill="none" stroke="#e8590c" stroke-width="2"/><text x="174.8" y="97.1" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L110 110 A40 40 0 0 0 127.1 142.8 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M110 110 A40 40 0 0 0 127.1 142.8" fill="none" stroke="#e8590c" stroke-width="2"/><text x="125.2" y="122.9" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M150 110 L167.2 85.4 A30 30 0 0 0 120 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M167.2 85.4 A30 30 0 0 0 120 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><path d="M150 110 L132.8 134.6 A30 30 0 0 0 180 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M132.8 134.6 A30 30 0 0 0 180 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="84" y1="204.2" x2="216" y2="15.8" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
 ```
 
+::: {.bsp-cap}
+$\alpha = 55°$, also auch $\alpha' = 55°$. Die beiden grünen Winkel sind je $180° - 55° = 125°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 184.6 90 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 184.6 90" fill="none" stroke="#e8590c" stroke-width="2"/><text x="204.1" y="95.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L110 110 A40 40 0 0 0 115.4 130 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M110 110 A40 40 0 0 0 115.4 130" fill="none" stroke="#e8590c" stroke-width="2"/><text x="95.9" y="124.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M150 110 L176 95 A30 30 0 0 0 120 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M176 95 A30 30 0 0 0 120 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><path d="M150 110 L124 125 A30 30 0 0 0 180 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M124 125 A30 30 0 0 0 180 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="50.4" y1="167.5" x2="249.6" y2="52.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
+```
+
+::: {.bsp-cap}
+$\alpha = 30°$, also auch $\alpha' = 30°$. Die beiden grünen Winkel sind je $180° - 30° = 150°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 300 220" width="377" role="img" aria-label="Zwei sich schneidende Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M150 110 L190 110 A40 40 0 0 0 160.4 71.4 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M190 110 A40 40 0 0 0 160.4 71.4" fill="none" stroke="#e8590c" stroke-width="2"/><text x="172.2" y="93" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M150 110 L110 110 A40 40 0 0 0 139.6 148.6 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M110 110 A40 40 0 0 0 139.6 148.6" fill="none" stroke="#e8590c" stroke-width="2"/><text x="127.8" y="127" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M150 110 L157.8 81 A30 30 0 0 0 120 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M157.8 81 A30 30 0 0 0 120 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><path d="M150 110 L142.2 139 A30 30 0 0 0 180 110 Z" fill="#2b8a3e" fill-opacity="0.15" stroke="none"/><path d="M142.2 139 A30 30 0 0 0 180 110" fill="none" stroke="#2b8a3e" stroke-width="2"/><line x1="20" y1="110" x2="280" y2="110" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="120.2" y1="221.1" x2="179.8" y2="-1.1" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#2b3648"/></g></svg>
+```
+
+::: {.bsp-cap}
+$\alpha = 75°$, also auch $\alpha' = 75°$. Die beiden grünen Winkel sind je $180° - 75° = 105°$.
+:::
+::::
+
+:::::
+
 ::: {.be-text}
-**Scheitelwinkel** liegen sich am Schnittpunkt **genau gegenüber** – sie berühren sich nur mit der Spitze (dem Scheitel).
+**Scheitelwinkel** liegen sich am Schnittpunkt **genau gegenüber** – sie berühren sich nur mit der Spitze.
 
 **Erkennungszeichen:** Denk an ein **X**: oben und unten bzw. links und rechts.
 
 $$\alpha = \alpha'$$
 
-**Warum?** Beide sind Nebenwinkel desselben grünen Winkels, also $180°$ minus dasselbe.
+**Warum?** Beide sind Nebenwinkel desselben grünen Winkels.
 :::
-::::
+::::::
 
 ### Stufenwinkel
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 410 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von der Geraden t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M230 70 L264 70 A34 34 0 0 0 246 40 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M264 70 A34 34 0 0 0 246 40" fill="none" stroke="#e8590c" stroke-width="2"/><text x="247.1" y="59.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M176.8 170 L210.8 170 A34 34 0 0 0 192.8 140 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M210.8 170 A34 34 0 0 0 192.8 140" fill="none" stroke="#e8590c" stroke-width="2"/><text x="194" y="159.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M236.8 170 L176.8 170 L230 70 L290 70" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="380" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="380" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="255.8" y1="21.4" x2="151" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M45.8 75 L52.8 70 L45.8 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M45.8 175 L52.8 170 L45.8 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="392" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="392" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="230" cy="70" r="3.5" fill="#2b3648"/><circle cx="176.8" cy="170" r="3.5" fill="#2b3648"/><text x="205" y="238" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Stufenwinkel: α = α′  (F-Figur)</text></g></svg>
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L249 70 A34 34 0 0 0 231 40 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M249 70 A34 34 0 0 0 231 40" fill="none" stroke="#e8590c" stroke-width="2"/><text x="232.1" y="59.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M161.8 170 L195.8 170 A34 34 0 0 0 177.8 140 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M195.8 170 A34 34 0 0 0 177.8 140" fill="none" stroke="#e8590c" stroke-width="2"/><text x="179" y="159.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M285 70 L215 70 L161.8 170 L231.8 170" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="240.8" y1="21.4" x2="136" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="246" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="161.8" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Stufenwinkel: α = α′  (F-Figur)</text></g></svg>
 ```
 
-::: {.be-text}
-Jetzt zwei **parallele** Geraden $g \parallel h$, die von einer dritten Geraden $t$ geschnitten werden.
-
-**Stufenwinkel** liegen an den beiden Schnittpunkten **an der gleichen Stelle** – z. B. beide „rechts oberhalb“.
-
-**Erkennungszeichen:** Die Schenkel bilden ein **F**. Man kann den einen Winkel entlang von $t$ auf den anderen **schieben**.
-
-$$\alpha = \alpha' \quad (\text{nur wenn } g \parallel h)$$
+::: {.bsp-cap}
+Beide **rechts oberhalb** ihres Schnittpunkts: $\alpha = 62°$, also $\alpha' = 62°$.
 :::
 ::::
 
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L181 70 A34 34 0 0 0 191 94 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M181 70 A34 34 0 0 0 191 94" fill="none" stroke="#e8590c" stroke-width="2"/><text x="196.5" y="77.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M115 170 L81 170 A34 34 0 0 0 91 194 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M81 170 A34 34 0 0 0 91 194" fill="none" stroke="#e8590c" stroke-width="2"/><text x="96.5" y="177.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M145 70 L215 70 L115 170 L45 170" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="253.9" y1="31.1" x2="76.1" y2="208.9" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261.7" y="23.3" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="115" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Stufenwinkel: α = α′  (F-Figur)</text></g></svg>
+```
+
+::: {.bsp-cap}
+Beide **links unterhalb**: $\alpha = 45°$, also $\alpha' = 45°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L200.6 39.2 A34 34 0 0 0 181 70 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M200.6 39.2 A34 34 0 0 0 181 70" fill="none" stroke="#e8590c" stroke-width="2"/><text x="198.1" y="59.3" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M261.6 170 L247.3 139.2 A34 34 0 0 0 227.6 170 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M247.3 139.2 A34 34 0 0 0 227.6 170" fill="none" stroke="#e8590c" stroke-width="2"/><text x="244.8" y="159.3" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M145 70 L215 70 L261.6 170 L191.6 170" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="191.8" y1="20.2" x2="284.9" y2="219.8" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="187.1" y="10.2" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="261.6" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Stufenwinkel: α = α′  (F-Figur)</text></g></svg>
+```
+
+::: {.bsp-cap}
+Hier ist $t$ andersherum geneigt. Beide **links oberhalb**: $\alpha = \alpha' = 65°$.
+:::
+::::
+
+:::::
+
+::: {.be-text}
+Zwei **parallele** Geraden $g \parallel h$ werden von einer dritten Geraden $t$ geschnitten.
+
+**Stufenwinkel** liegen an den beiden Schnittpunkten **an der gleichen Stelle** – z. B. beide „rechts oberhalb“.
+
+**Erkennungszeichen:** Die Schenkel bilden ein **F** (auch gespiegelt oder auf dem Kopf). Man kann den einen Winkel entlang von $t$ auf den anderen **schieben**.
+
+$$\alpha = \alpha' \quad (\text{nur wenn } g \parallel h)$$
+:::
+::::::
+
 ### Wechselwinkel
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 410 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von der Geraden t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M230 70 L214 100 A34 34 0 0 0 264 70 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M214 100 A34 34 0 0 0 264 70" fill="none" stroke="#e8590c" stroke-width="2"/><text x="240.3" y="87.1" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M176.8 170 L192.8 140 A34 34 0 0 0 142.8 170 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M192.8 140 A34 34 0 0 0 142.8 170" fill="none" stroke="#e8590c" stroke-width="2"/><text x="166.5" y="152.9" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M300 70 L230 70 L176.8 170 L106.8 170" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="380" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="380" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="255.8" y1="21.4" x2="151" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M45.8 75 L52.8 70 L45.8 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M45.8 175 L52.8 170 L45.8 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="392" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="392" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="230" cy="70" r="3.5" fill="#2b3648"/><circle cx="176.8" cy="170" r="3.5" fill="#2b3648"/><text x="205" y="238" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Wechselwinkel: α = α′  (Z-Figur)</text></g></svg>
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L199 100 A34 34 0 0 0 249 70 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M199 100 A34 34 0 0 0 249 70" fill="none" stroke="#e8590c" stroke-width="2"/><text x="225.3" y="87.1" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M161.8 170 L177.8 140 A34 34 0 0 0 127.8 170 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M177.8 140 A34 34 0 0 0 127.8 170" fill="none" stroke="#e8590c" stroke-width="2"/><text x="151.5" y="152.9" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M285 70 L215 70 L161.8 170 L91.8 170" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="240.8" y1="21.4" x2="136" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="246" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="161.8" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Wechselwinkel: α = α′  (Z-Figur)</text></g></svg>
 ```
+
+::: {.bsp-cap}
+$\alpha$ rechts **unter** $g$, $\alpha'$ links **über** $h$ – beide zwischen den Parallelen: je $118°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L181 70 A34 34 0 0 0 191 94 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M181 70 A34 34 0 0 0 191 94" fill="none" stroke="#e8590c" stroke-width="2"/><text x="196.5" y="77.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M115 170 L149 170 A34 34 0 0 0 139 146 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M149 170 A34 34 0 0 0 139 146" fill="none" stroke="#e8590c" stroke-width="2"/><text x="133.5" y="162.3" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M145 70 L215 70 L115 170 L185 170" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="253.9" y1="31.1" x2="76.1" y2="208.9" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261.7" y="23.3" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="115" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Wechselwinkel: α = α′  (Z-Figur)</text></g></svg>
+```
+
+::: {.bsp-cap}
+$\alpha$ links unter $g$, $\alpha'$ rechts über $h$: je $45°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L231 100 A34 34 0 0 0 249 70 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M231 100 A34 34 0 0 0 249 70" fill="none" stroke="#e8590c" stroke-width="2"/><text x="232.1" y="80.3" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M268.2 170 L252.2 140 A34 34 0 0 0 234.2 170 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M252.2 140 A34 34 0 0 0 234.2 170" fill="none" stroke="#e8590c" stroke-width="2"/><text x="251" y="159.7" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α′</text><path d="M285 70 L215 70 L268.2 170 L198.2 170" fill="none" stroke="#e8590c" stroke-width="7" stroke-opacity=".25" stroke-linejoin="round"/><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="189.2" y1="21.4" x2="294" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="184" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="268.2" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Wechselwinkel: α = α′  (Z-Figur)</text></g></svg>
+```
+
+::: {.bsp-cap}
+Andere Neigung, gleiche Regel: $\alpha = \alpha' = 62°$.
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 **Wechselwinkel** liegen **zwischen** den Parallelen, aber auf **verschiedenen Seiten** von $t$ – sie „wechseln“ die Seite.
@@ -80,14 +202,45 @@ $$\alpha = \alpha' \quad (\text{nur wenn } g \parallel h)$$
 
 **Warum?** $\alpha'$ ist Stufenwinkel zum Scheitelwinkel von $\alpha$.
 :::
-::::
+::::::
 
 ### Alle acht Winkel
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 410 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von der Geraden t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M230 70 L256 70 A26 26 0 0 0 242.2 47 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M256 70 A26 26 0 0 0 242.2 47" fill="none" stroke="#e8590c" stroke-width="2"/><text x="262.6" y="50.4" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1</text><path d="M230 70 L240.3 50.6 A22 22 0 0 0 208 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M240.3 50.6 A22 22 0 0 0 208 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="211.5" y="39.1" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><path d="M230 70 L204 70 A26 26 0 0 0 217.8 93 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M204 70 A26 26 0 0 0 217.8 93" fill="none" stroke="#e8590c" stroke-width="2"/><text x="197.4" y="89.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><path d="M230 70 L219.7 89.4 A22 22 0 0 0 252 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M219.7 89.4 A22 22 0 0 0 252 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="248.5" y="100.9" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4</text><path d="M176.8 170 L202.8 170 A26 26 0 0 0 189 147 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M202.8 170 A26 26 0 0 0 189 147" fill="none" stroke="#e8590c" stroke-width="2"/><text x="209.4" y="150.4" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1′</text><path d="M176.8 170 L187.2 150.6 A22 22 0 0 0 154.8 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M187.2 150.6 A22 22 0 0 0 154.8 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="158.3" y="139.1" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2′</text><path d="M176.8 170 L150.8 170 A26 26 0 0 0 164.6 193 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M150.8 170 A26 26 0 0 0 164.6 193" fill="none" stroke="#e8590c" stroke-width="2"/><text x="144.3" y="189.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3′</text><path d="M176.8 170 L166.5 189.4 A22 22 0 0 0 198.8 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M166.5 189.4 A22 22 0 0 0 198.8 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="195.4" y="200.9" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4′</text><line x1="20" y1="70" x2="380" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="380" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="255.8" y1="21.4" x2="151" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M45.8 75 L52.8 70 L45.8 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M45.8 175 L52.8 170 L45.8 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="392" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="392" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="230" cy="70" r="3.5" fill="#2b3648"/><circle cx="176.8" cy="170" r="3.5" fill="#2b3648"/><text x="205" y="238" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">gleiche Farbe = gleich groß</text></g></svg>
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L241 70 A26 26 0 0 0 227.2 47 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M241 70 A26 26 0 0 0 227.2 47" fill="none" stroke="#e8590c" stroke-width="2"/><text x="247.6" y="50.4" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1</text><path d="M215 70 L225.3 50.6 A22 22 0 0 0 193 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M225.3 50.6 A22 22 0 0 0 193 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="196.5" y="39.1" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><path d="M215 70 L189 70 A26 26 0 0 0 202.8 93 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M189 70 A26 26 0 0 0 202.8 93" fill="none" stroke="#e8590c" stroke-width="2"/><text x="182.4" y="89.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><path d="M215 70 L204.7 89.4 A22 22 0 0 0 237 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M204.7 89.4 A22 22 0 0 0 237 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="233.5" y="100.9" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4</text><path d="M161.8 170 L187.8 170 A26 26 0 0 0 174 147 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M187.8 170 A26 26 0 0 0 174 147" fill="none" stroke="#e8590c" stroke-width="2"/><text x="194.4" y="150.4" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1′</text><path d="M161.8 170 L172.2 150.6 A22 22 0 0 0 139.8 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M172.2 150.6 A22 22 0 0 0 139.8 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="143.3" y="139.1" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2′</text><path d="M161.8 170 L135.8 170 A26 26 0 0 0 149.6 193 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M135.8 170 A26 26 0 0 0 149.6 193" fill="none" stroke="#e8590c" stroke-width="2"/><text x="129.3" y="189.6" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3′</text><path d="M161.8 170 L151.5 189.4 A22 22 0 0 0 183.8 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M151.5 189.4 A22 22 0 0 0 183.8 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="180.4" y="200.9" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4′</text><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="240.8" y1="21.4" x2="136" y2="218.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="246" y="11.7" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="161.8" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">gleiche Farbe = gleich groß</text></g></svg>
 ```
+
+::: {.bsp-cap}
+Winkel $1 = 62°$: Alle orangen sind $62°$, alle grünen $180° - 62° = 118°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L241 70 A26 26 0 0 0 233.4 51.6 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M241 70 A26 26 0 0 0 233.4 51.6" fill="none" stroke="#e8590c" stroke-width="2"/><text x="250.1" y="55.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1</text><path d="M215 70 L230.6 54.4 A22 22 0 0 0 193 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M230.6 54.4 A22 22 0 0 0 193 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="201.2" y="36.7" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><path d="M215 70 L189 70 A26 26 0 0 0 196.6 88.4 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M189 70 A26 26 0 0 0 196.6 88.4" fill="none" stroke="#e8590c" stroke-width="2"/><text x="179.9" y="84.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><path d="M215 70 L199.4 85.6 A22 22 0 0 0 237 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M199.4 85.6 A22 22 0 0 0 237 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="228.8" y="103.3" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4</text><path d="M115 170 L141 170 A26 26 0 0 0 133.4 151.6 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M141 170 A26 26 0 0 0 133.4 151.6" fill="none" stroke="#e8590c" stroke-width="2"/><text x="150.1" y="155.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1′</text><path d="M115 170 L130.6 154.4 A22 22 0 0 0 93 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M130.6 154.4 A22 22 0 0 0 93 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="101.2" y="136.7" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2′</text><path d="M115 170 L89 170 A26 26 0 0 0 96.6 188.4 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M89 170 A26 26 0 0 0 96.6 188.4" fill="none" stroke="#e8590c" stroke-width="2"/><text x="79.9" y="184.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3′</text><path d="M115 170 L99.4 185.6 A22 22 0 0 0 137 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M99.4 185.6 A22 22 0 0 0 137 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="128.8" y="203.3" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4′</text><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="253.9" y1="31.1" x2="76.1" y2="208.9" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="261.7" y="23.3" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="115" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">gleiche Farbe = gleich groß</text></g></svg>
+```
+
+::: {.bsp-cap}
+Winkel $1 = 45°$: orange je $45°$, grün je $135°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 420 250" width="520" role="img" aria-label="Zwei parallele Geraden g und h, geschnitten von t"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M215 70 L241 70 A26 26 0 0 0 202 47.5 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M241 70 A26 26 0 0 0 202 47.5" fill="none" stroke="#e8590c" stroke-width="2"/><text x="234" y="37.1" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1</text><path d="M215 70 L204 50.9 A22 22 0 0 0 193 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M204 50.9 A22 22 0 0 0 193 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="183.8" y="52" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><path d="M215 70 L189 70 A26 26 0 0 0 228 92.5 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M189 70 A26 26 0 0 0 228 92.5" fill="none" stroke="#e8590c" stroke-width="2"/><text x="196" y="102.9" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><path d="M215 70 L226 89.1 A22 22 0 0 0 237 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M226 89.1 A22 22 0 0 0 237 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="246.2" y="88" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4</text><path d="M272.7 170 L298.7 170 A26 26 0 0 0 259.7 147.5 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M298.7 170 A26 26 0 0 0 259.7 147.5" fill="none" stroke="#e8590c" stroke-width="2"/><text x="291.7" y="137.1" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1′</text><path d="M272.7 170 L261.7 150.9 A22 22 0 0 0 250.7 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M261.7 150.9 A22 22 0 0 0 250.7 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="241.6" y="152" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">2′</text><path d="M272.7 170 L246.7 170 A26 26 0 0 0 285.7 192.5 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M246.7 170 A26 26 0 0 0 285.7 192.5" fill="none" stroke="#e8590c" stroke-width="2"/><text x="253.7" y="202.9" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">3′</text><path d="M272.7 170 L283.7 189.1 A22 22 0 0 0 294.7 170 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M283.7 189.1 A22 22 0 0 0 294.7 170" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="303.9" y="188" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">4′</text><line x1="20" y1="70" x2="390" y2="70" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="170" x2="390" y2="170" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="187.5" y1="22.4" x2="300.2" y2="217.6" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round"/><path d="M39.2 75 L46.2 70 L39.2 65" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><path d="M39.2 175 L46.2 170 L39.2 165" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><text x="402" y="70" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="402" y="170" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="182" y="12.8" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">t</text><circle cx="215" cy="70" r="3.5" fill="#2b3648"/><circle cx="272.7" cy="170" r="3.5" fill="#2b3648"/><text x="210" y="240" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">gleiche Farbe = gleich groß</text></g></svg>
+```
+
+::: {.bsp-cap}
+Winkel $1 = 120°$: Jetzt sind die **orangen** die stumpfen (je $120°$), die grünen je $60°$.
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 An zwei geschnittenen Parallelen gibt es **acht Winkel** – aber nur **zwei verschiedene Größen**:
@@ -95,17 +248,46 @@ An zwei geschnittenen Parallelen gibt es **acht Winkel** – aber nur **zwei ver
 - alle **orangen** Winkel sind gleich groß,
 - alle **grünen** Winkel sind gleich groß,
 - orange + grün $= 180°$.
-
-Beispiel: Ist Winkel $1 = 62°$, dann sind $1, 3, 1', 3'$ je $62°$ und $2, 4, 2', 4'$ je $118°$.
 :::
-::::
+::::::
 
 ### Winkelsumme im Dreieck
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 380 230" width="481" role="img" aria-label="Dreieck mit Parallele zur Grundseite durch C"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="50,200 330,200 205,70" fill="#e7ecfb" fill-opacity="0.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 200 L86 200 A36 36 0 0 0 77.6 176.9 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M86 200 A36 36 0 0 0 77.6 176.9" fill="none" stroke="#e8590c" stroke-width="2"/><text x="70.7" y="192.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M330 200 L305 174.1 A36 36 0 0 0 294 200 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M305 174.1 A36 36 0 0 0 294 200" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="309.8" y="191.4" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><path d="M205 70 L182 89.3 A30 30 0 0 0 225.8 91.6 Z" fill="#ae3ec9" fill-opacity="0.28" stroke="none"/><path d="M182 89.3 A30 30 0 0 0 225.8 91.6" fill="none" stroke="#ae3ec9" stroke-width="2"/><text x="204" y="89" font-size="15" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">γ</text><line x1="20" y1="70" x2="360" y2="70" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/><path d="M205 70 L165 70 A40 40 0 0 0 174.4 95.7 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M165 70 A40 40 0 0 0 174.4 95.7" fill="none" stroke="#e8590c" stroke-width="2"/><text x="156.1" y="87.8" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M205 70 L232.7 98.8 A40 40 0 0 0 245 70 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M232.7 98.8 A40 40 0 0 0 245 70" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="252.8" y="90.4" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><text x="350" y="58" font-size="15" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">p</text></g></svg>
+<svg viewBox="0 0 360 274.48966131865484" width="455" role="img" aria-label="Dreieck mit Parallele zur Grundseite durch C"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="60,244.5 300,244.5 227.4,45" fill="#e7ecfb" fill-opacity="0.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 244.5 L94 244.5 A34 34 0 0 0 81.9 218.4 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M94 244.5 A34 34 0 0 0 81.9 218.4" fill="none" stroke="#e8590c" stroke-width="2"/><text x="79" y="235.6" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M300 244.5 L288.4 212.5 A34 34 0 0 0 266 244.5 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M288.4 212.5 A34 34 0 0 0 266 244.5" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="282.8" y="232.4" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><path d="M227.4 45 L209.4 66.4 A28 28 0 0 0 237 71.3 Z" fill="#ae3ec9" fill-opacity="0.28" stroke="none"/><path d="M209.4 66.4 A28 28 0 0 0 237 71.3" fill="none" stroke="#ae3ec9" stroke-width="2"/><text x="224.3" y="62.7" font-size="15" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">γ</text><line x1="15" y1="45" x2="345" y2="45" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/><path d="M227.4 45 L187.4 45 A40 40 0 0 0 201.7 75.6 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M187.4 45 A40 40 0 0 0 201.7 75.6" fill="none" stroke="#e8590c" stroke-width="2"/><text x="178.5" y="67.8" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M227.4 45 L241.1 82.6 A40 40 0 0 0 267.4 45 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M241.1 82.6 A40 40 0 0 0 267.4 45" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="271.6" y="76" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><text x="340" y="33" font-size="15" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">p</text></g></svg>
 ```
+
+::: {.bsp-cap}
+$\alpha = 50°$, $\beta = 70°$, $\gamma = 60°$: $\;50° + 70° + 60° = 180°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 360 178.9230484541326" width="455" role="img" aria-label="Dreieck mit Parallele zur Grundseite durch C"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="60,148.9 300,148.9 240,45" fill="#e7ecfb" fill-opacity="0.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 148.9 L94 148.9 A34 34 0 0 0 89.4 131.9 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M94 148.9 A34 34 0 0 0 89.4 131.9" fill="none" stroke="#e8590c" stroke-width="2"/><text x="80.3" y="143.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M300 148.9 L283 119.5 A34 34 0 0 0 266 148.9 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M283 119.5 A34 34 0 0 0 266 148.9" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="281.8" y="138.4" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><path d="M240 45 L215.8 59 A28 28 0 0 0 254 69.2 Z" fill="#ae3ec9" fill-opacity="0.28" stroke="none"/><path d="M215.8 59 A28 28 0 0 0 254 69.2" fill="none" stroke="#ae3ec9" stroke-width="2"/><text x="235.3" y="62.4" font-size="15" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">γ</text><line x1="15" y1="45" x2="345" y2="45" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/><path d="M240 45 L200 45 A40 40 0 0 0 205.4 65 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M200 45 A40 40 0 0 0 205.4 65" fill="none" stroke="#e8590c" stroke-width="2"/><text x="187.8" y="59" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M240 45 L260 79.6 A40 40 0 0 0 280 45 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M260 79.6 A40 40 0 0 0 280 45" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="286.8" y="72" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><text x="340" y="33" font-size="15" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">p</text></g></svg>
+```
+
+::: {.bsp-cap}
+Rechtwinklig: $30° + 60° + 90° = 180°$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 360 166.60649394648902" width="455" role="img" aria-label="Dreieck mit Parallele zur Grundseite durch C"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="60,136.6 300,136.6 190.8,45" fill="#e7ecfb" fill-opacity="0.5" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 136.6 L94 136.6 A34 34 0 0 0 87.9 117.1 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M94 136.6 A34 34 0 0 0 87.9 117.1" fill="none" stroke="#e8590c" stroke-width="2"/><text x="80" y="130.3" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M300 136.6 L274 114.8 A34 34 0 0 0 266 136.6 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M274 114.8 A34 34 0 0 0 266 136.6" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="280.3" y="129.4" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><path d="M190.8 45 L167.9 61.1 A28 28 0 0 0 212.3 63 Z" fill="#ae3ec9" fill-opacity="0.28" stroke="none"/><path d="M167.9 61.1 A28 28 0 0 0 212.3 63" fill="none" stroke="#ae3ec9" stroke-width="2"/><text x="190" y="63" font-size="15" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">γ</text><line x1="15" y1="45" x2="345" y2="45" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/><path d="M190.8 45 L150.8 45 A40 40 0 0 0 158.1 67.9 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M150.8 45 A40 40 0 0 0 158.1 67.9" fill="none" stroke="#e8590c" stroke-width="2"/><text x="139.3" y="61.2" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M190.8 45 L221.5 70.7 A40 40 0 0 0 230.8 45 Z" fill="#2b8a3e" fill-opacity="0.28" stroke="none"/><path d="M221.5 70.7 A40 40 0 0 0 230.8 45" fill="none" stroke="#2b8a3e" stroke-width="2"/><text x="241.6" y="63.5" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">β</text><text x="340" y="33" font-size="15" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">p</text></g></svg>
+```
+
+::: {.bsp-cap}
+Stumpfwinklig: $35° + 40° + 105° = 180°$.
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 **Warum ergeben die Winkel im Dreieck immer $180°$?**
@@ -118,9 +300,9 @@ Zeichne durch $C$ eine Parallele $p$ zur Grundseite.
 
 $$\alpha + \beta + \gamma = 180°$$
 :::
-::::
+::::::
 
-:::::
+::::::::
 
 ::: {.merke}
 - **Nebenwinkel** ergänzen sich zu $180°$, **Scheitelwinkel** sind gleich groß.

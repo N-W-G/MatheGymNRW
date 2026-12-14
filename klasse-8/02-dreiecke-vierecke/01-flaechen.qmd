@@ -6,34 +6,94 @@ engine: markdown
 
 ## Im Bild
 
-Die Flächenformeln musst du nicht auswendig lernen – man kann sie sich **herleiten**, indem man jede Figur in ein **Rechteck** verwandelt. Das Rechteck kennst du schon: $A = \text{Länge} \cdot \text{Breite}$.
+Die Flächenformeln musst du nicht auswendig lernen – man kann sie **herleiten**, indem man jede Figur in ein **Rechteck** verwandelt. Das Rechteck kennst du schon: $A = \text{Länge} \cdot \text{Breite}$. Mit **‹ ›** siehst du jeweils weitere Beispiele mit Zahlen.
 
-::::: {.panel-tabset}
+:::::::: {.panel-tabset}
 
 ### Parallelogramm
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 320 200" width="390" role="img" aria-label="Parallelogramm wird durch Verschieben eines Dreiecks zum Rechteck"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="40,160 110,160 110,60" fill="#e8590c" fill-opacity="0.25" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><polygon points="220,160 290,160 290,60" fill="#e8590c" fill-opacity="0.12" stroke="#e8590c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="40,160 220,160 290,60 110,60" fill="none" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="110" y1="60" x2="110" y2="160" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M122 160 L122 148 L110 148" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="116.1" cy="153.9" r="2.2" fill="#ae3ec9"/><path d="M75 128 Q170 100 250 128" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#pf)"/><defs><marker id="pf" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e8590c"/></marker></defs><text x="130" y="180" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="100" y="110" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text></g></svg>
+<svg viewBox="0 0 246 153" width="320" role="img" aria-label="Parallelogramm wird durch Verschieben eines Dreiecks zum Rechteck"><g font-family="inherit" font-size="15" fill="#2b3648"><defs><marker id="pf1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e8590c"/></marker></defs><polygon points="30,118 74,118 74,30" fill="#e8590c" fill-opacity="0.25" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><polygon points="162,118 206,118 206,30" fill="#e8590c" fill-opacity="0.12" stroke="#e8590c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,118 162,118 206,30 74,30" fill="none" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="74" y1="30" x2="74" y2="118" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M85 118 L85 107 L74 107" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="79.6" cy="112.4" r="2.2" fill="#ae3ec9"/><path d="M59.3 96 Q123.3 66 187.3 96" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#pf1)"/><text x="96" y="136" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 6 cm</text><text x="82" y="64" font-size="14" fill="#ae3ec9" text-anchor="start" dominant-baseline="middle">h = 4 cm</text></g></svg>
 ```
+
+::: {.bsp-cap}
+$A = g \cdot h = 6\,\text{cm} \cdot 4\,\text{cm} = 24\,\text{cm}^2$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 246 131" width="320" role="img" aria-label="Parallelogramm wird durch Verschieben eines Dreiecks zum Rechteck"><g font-family="inherit" font-size="15" fill="#2b3648"><defs><marker id="pf2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e8590c"/></marker></defs><polygon points="30,96 96,96 96,30" fill="#e8590c" fill-opacity="0.25" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><polygon points="140,96 206,96 206,30" fill="#e8590c" fill-opacity="0.12" stroke="#e8590c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,96 140,96 206,30 96,30" fill="none" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="96" y1="30" x2="96" y2="96" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M107 96 L107 85 L96 85" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="101.6" cy="90.4" r="2.2" fill="#ae3ec9"/><path d="M74 79.5 Q127 49.5 180 79.5" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#pf2)"/><text x="85" y="114" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 5 cm</text><text x="104" y="53" font-size="14" fill="#ae3ec9" text-anchor="start" dominant-baseline="middle">h = 3 cm</text></g></svg>
+```
+
+::: {.bsp-cap}
+Stärker geneigt, gleiche Regel: $A = 5 \cdot 3 = 15\,\text{cm}^2$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 257.0 175" width="334" role="img" aria-label="Parallelogramm wird durch Verschieben eines Dreiecks zum Rechteck"><g font-family="inherit" font-size="15" fill="#2b3648"><defs><marker id="pf3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e8590c"/></marker></defs><polygon points="30,140 63,140 63,30" fill="#e8590c" fill-opacity="0.25" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><polygon points="184,140 217,140 217,30" fill="#e8590c" fill-opacity="0.12" stroke="#e8590c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,140 184,140 217,30 63,30" fill="none" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="63" y1="30" x2="63" y2="140" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M74 140 L74 129 L63 129" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="68.6" cy="134.4" r="2.2" fill="#ae3ec9"/><path d="M52 112.5 Q127 82.5 202 112.5" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#pf3)"/><text x="107" y="158" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 7 cm</text><text x="71" y="75" font-size="14" fill="#ae3ec9" text-anchor="start" dominant-baseline="middle">h = 5 cm</text></g></svg>
+```
+
+::: {.bsp-cap}
+$A = 7 \cdot 5 = 35\,\text{cm}^2$ – die schräge Seite spielt keine Rolle.
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 Schneide links das orange Dreieck ab und setze es rechts wieder an: Es entsteht ein **Rechteck** mit Länge $g$ und Breite $h$.
-
-Die Fläche hat sich dabei nicht verändert, also:
 
 $$A = g \cdot h$$
 
 **Achtung:** $h$ ist die **senkrechte** Höhe, nicht die schräge Seite!
 :::
-::::
+::::::
 
 ### Dreieck
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 320 200" width="390" role="img" aria-label="Dreieck ist die Hälfte eines Parallelogramms"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="220,160 290,60 110,60" fill="#dee2e6" fill-opacity="0.6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="40,160 220,160 110,60" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="110" y1="60" x2="110" y2="160" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M122 160 L122 148 L110 148" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="116.1" cy="153.9" r="2.2" fill="#ae3ec9"/><text x="130" y="180" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="100" y="115" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="225" y="100" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">Kopie</text></g></svg>
+<svg viewBox="0 0 246 153" width="320" role="img" aria-label="Dreieck ist die Hälfte eines Parallelogramms"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="162,118 206,30 74,30" fill="#dee2e6" fill-opacity="0.6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,118 162,118 74,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="74" y1="30" x2="74" y2="118" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M85 118 L85 107 L74 107" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="79.6" cy="112.4" r="2.2" fill="#ae3ec9"/><text x="96" y="136" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 6 cm</text><text x="82" y="74" font-size="14" fill="#ae3ec9" text-anchor="start" dominant-baseline="middle">h = 4 cm</text><text x="147.3" y="59.3" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">Kopie</text></g></svg>
 ```
+
+::: {.bsp-cap}
+$A = \tfrac12 \cdot 6\,\text{cm} \cdot 4\,\text{cm} = 12\,\text{cm}^2$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 245 153" width="318" role="img" aria-label="Dreieck ist die Hälfte eines Parallelogramms"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="205,118 205,30 95,30" fill="#dee2e6" fill-opacity="0.6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="95,118 205,118 95,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M106 118 L106 107 L95 107" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="100.6" cy="112.4" r="2.2" fill="#ae3ec9"/><text x="150" y="136" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 5 cm</text><text x="87" y="74" font-size="14" fill="#ae3ec9" text-anchor="end" dominant-baseline="middle">h = 4 cm</text><text x="168.3" y="59.3" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">Kopie</text></g></svg>
+```
+
+::: {.bsp-cap}
+Rechtwinklig: Eine Kathete **ist** die Höhe. $A = \tfrac12 \cdot 5 \cdot 4 = 10\,\text{cm}^2$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 367.0 131" width="477" role="img" aria-label="Dreieck ist die Hälfte eines Parallelogramms"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="206,96 327,30 151,30" fill="#dee2e6" fill-opacity="0.6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,96 206,96 151,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="151" y1="30" x2="151" y2="96" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M162 96 L162 85 L151 85" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="156.6" cy="90.4" r="2.2" fill="#ae3ec9"/><text x="118" y="114" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 8 cm</text><text x="159" y="63" font-size="14" fill="#ae3ec9" text-anchor="start" dominant-baseline="middle">h = 3 cm</text><text x="228" y="52" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">Kopie</text></g></svg>
+```
+
+::: {.bsp-cap}
+Flach und lang: $A = \tfrac12 \cdot 8 \cdot 3 = 12\,\text{cm}^2$
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 Nimm das Dreieck **zweimal**: Die gedrehte Kopie (grau) ergänzt es zu einem **Parallelogramm** mit Grundseite $g$ und Höhe $h$.
@@ -42,41 +102,101 @@ Das Dreieck ist genau die **Hälfte** davon:
 
 $$A = \tfrac12 \cdot g \cdot h$$
 :::
-::::
+::::::
 
 ### Trapez
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 400 210" width="494" role="img" aria-label="Trapez und gedrehte Kopie ergeben ein Parallelogramm"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="340,70 160,70 210,160 290,160" fill="#dee2e6" fill-opacity="0.6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,160 210,160 160,70 80,70" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="80" y1="70" x2="80" y2="160" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M92 160 L92 148 L80 148" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="86.1" cy="153.9" r="2.2" fill="#ae3ec9"/><text x="120" y="178" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="120" y="56" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">c</text><text x="70" y="115" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="255" y="178" font-size="16" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">c</text><text x="260" y="56" font-size="16" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="200" y="195" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">zusammen: Grundseite a + c</text></g></svg>
+<svg viewBox="0 0 313.0 153" width="407" role="img" aria-label="Trapez und gedrehte Kopie ergeben ein Parallelogramm"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="283,30 129,30 184,118 250,118" fill="#dee2e6" fill-opacity="0.6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,118 184,118 129,30 63,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="63" y1="30" x2="63" y2="118" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M74 118 L74 107 L63 107" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="68.6" cy="112.4" r="2.2" fill="#ae3ec9"/><text x="107" y="136" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">a = 7 cm</text><text x="96" y="18" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">c = 3 cm</text><text x="71" y="74" font-size="13" fill="#ae3ec9" text-anchor="start" dominant-baseline="middle">h = 4 cm</text><text x="266.5" y="18" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="156.5" y="136" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">c</text></g></svg>
 ```
 
-::: {.be-text}
-Auch hier hilft eine gedrehte Kopie: Trapez + Kopie ergeben ein **Parallelogramm** mit der Grundseite $a + c$ und der Höhe $h$.
+::: {.bsp-cap}
+$A = \tfrac12 \cdot (7 + 3) \cdot 4 = 20\,\text{cm}^2$
+:::
+::::
 
-Das Trapez ist die Hälfte davon:
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 280.0 131" width="364" role="img" aria-label="Trapez und gedrehte Kopie ergeben ein Parallelogramm"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="250,30 118,30 162,96 250,96" fill="#dee2e6" fill-opacity="0.6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,96 162,96 118,30 30,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M41 96 L41 85 L30 85" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="35.6" cy="90.4" r="2.2" fill="#ae3ec9"/><text x="96" y="114" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">a = 6 cm</text><text x="74" y="18" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">c = 4 cm</text><text x="38" y="63" font-size="13" fill="#ae3ec9" text-anchor="start" dominant-baseline="middle">h = 3 cm</text><text x="250" y="18" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="140" y="114" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">c</text></g></svg>
+```
+
+::: {.bsp-cap}
+Rechtwinkliges Trapez: $A = \tfrac12 \cdot (6 + 4) \cdot 3 = 15\,\text{cm}^2$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 346.0 131" width="450" role="img" aria-label="Trapez und gedrehte Kopie ergeben ein Parallelogramm"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="316,30 140,30 206,96 250,96" fill="#dee2e6" fill-opacity="0.6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="30,96 206,96 140,30 96,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="96" y1="30" x2="96" y2="96" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M107 96 L107 85 L96 85" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="101.6" cy="90.4" r="2.2" fill="#ae3ec9"/><text x="118" y="114" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">a = 8 cm</text><text x="118" y="18" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">c = 2 cm</text><text x="104" y="63" font-size="13" fill="#ae3ec9" text-anchor="start" dominant-baseline="middle">h = 3 cm</text><text x="283" y="18" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="173" y="114" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-style="italic">c</text></g></svg>
+```
+
+::: {.bsp-cap}
+$A = \tfrac12 \cdot (8 + 2) \cdot 3 = 15\,\text{cm}^2$
+:::
+::::
+
+:::::
+
+::: {.be-text}
+Trapez + gedrehte Kopie ergeben ein **Parallelogramm** mit der Grundseite $a + c$ und der Höhe $h$. Das Trapez ist die Hälfte davon:
 
 $$A = \tfrac12 \cdot (a + c) \cdot h$$
 
 Merkhilfe: **Mittelwert** der parallelen Seiten mal Höhe.
 :::
-::::
+::::::
 
 ### Höhe außerhalb
 
-:::: {.bild-erklaerung}
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 320 200" width="390" role="img" aria-label="Stumpfwinkliges Dreieck mit Höhe außerhalb"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="50" y1="160" x2="150" y2="160" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/><polygon points="150,160 290,160 50,60" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="50" y1="60" x2="50" y2="160" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M62 160 L62 148 L50 148" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="56.1" cy="153.9" r="2.2" fill="#ae3ec9"/><text x="220" y="178" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic">g</text><text x="38" y="112" font-size="16" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle" font-style="italic">h</text><text x="100" y="178" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">Verlängerung</text></g></svg>
+<svg viewBox="0 0 279 131" width="363" role="img" aria-label="Stumpfwinkliges Dreieck mit Höhe außerhalb"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="95" y1="96" x2="161" y2="96" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/><polygon points="161,96 249,96 95,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="95" y1="30" x2="95" y2="96" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M106 96 L106 85 L95 85" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="100.6" cy="90.4" r="2.2" fill="#ae3ec9"/><text x="205" y="114" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 4 cm</text><text x="87" y="63" font-size="14" fill="#ae3ec9" text-anchor="end" dominant-baseline="middle">h = 3 cm</text></g></svg>
 ```
+
+::: {.bsp-cap}
+$A = \tfrac12 \cdot 4 \cdot 3 = 6\,\text{cm}^2$ – die Verlängerung zählt **nicht** zu $g$.
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 235 153" width="306" role="img" aria-label="Stumpfwinkliges Dreieck mit Höhe außerhalb"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="95" y1="118" x2="139" y2="118" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/><polygon points="139,118 205,118 95,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="95" y1="30" x2="95" y2="118" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M106 118 L106 107 L95 107" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="100.6" cy="112.4" r="2.2" fill="#ae3ec9"/><text x="172" y="136" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 3 cm</text><text x="87" y="74" font-size="14" fill="#ae3ec9" text-anchor="end" dominant-baseline="middle">h = 4 cm</text></g></svg>
+```
+
+::: {.bsp-cap}
+$A = \tfrac12 \cdot 3 \cdot 4 = 6\,\text{cm}^2$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 323 109" width="420" role="img" aria-label="Stumpfwinkliges Dreieck mit Höhe außerhalb"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="95" y1="74" x2="183" y2="74" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/><polygon points="183,74 293,74 95,30" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="95" y1="30" x2="95" y2="74" stroke="#ae3ec9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M106 74 L106 63 L95 63" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="100.6" cy="68.4" r="2.2" fill="#ae3ec9"/><text x="238" y="92" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle">g = 5 cm</text><text x="87" y="52" font-size="14" fill="#ae3ec9" text-anchor="end" dominant-baseline="middle">h = 2 cm</text></g></svg>
+```
+
+::: {.bsp-cap}
+$A = \tfrac12 \cdot 5 \cdot 2 = 5\,\text{cm}^2$
+:::
+::::
+
+:::::
 
 ::: {.be-text}
 Bei einem **stumpfwinkligen** Dreieck kann die Höhe **außerhalb** liegen.
 
 Dann verlängert man die Grundseite (gestrichelt grau) und fällt das Lot darauf. Die Formel $A = \frac12 \cdot g \cdot h$ gilt trotzdem – mit $g$ = die **echte** Grundseite, **ohne** Verlängerung.
 :::
-::::
+::::::
 
-:::::
+::::::::
 
 ::: {.merke}
 | Figur | Flächeninhalt |
