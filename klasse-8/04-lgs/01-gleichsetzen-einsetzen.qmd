@@ -5,7 +5,7 @@ engine: markdown
 ---
 
 ::: {.merke}
-Ein **lineares Gleichungssystem (LGS)** aus zwei Gleichungen mit $x$ und $y$ hat meistens genau eine Lösung – den **Schnittpunkt** der beiden Geraden.
+Ein **[lineares Gleichungssystem]{.begriff ziel="Lineares Gleichungssystem"} (LGS)** aus zwei Gleichungen mit $x$ und $y$ hat meistens genau eine Lösung – den **Schnittpunkt** der beiden Geraden.
 
 - **Gleichsetzungsverfahren**: beide nach $y$ auflösen, gleichsetzen.
 - **Einsetzungsverfahren**: eine Gleichung nach einer Variablen auflösen, in die andere einsetzen.
@@ -22,6 +22,32 @@ $\;y = 2x + 1$ und $y = -x + 7$ $\Rightarrow$ $2x + 1 = -x + 7$ $\Rightarrow$ $x
 f(x) = 2x + 1
 g(x) = -x + 7
 ```
+
+## Vorgemacht
+
+::: {.schrittweise titel="Additionsverfahren"}
+Löse das Gleichungssystem $\;\text{I: } 2x + 3y = 12\;$ und $\;\text{II: } 4x - 3y = 6$.
+
+::: {.schritt frage="Siehst du eine Variable, die beim Addieren verschwindet?"}
+**Hinschauen:** In I steht $+3y$, in II steht $-3y$. Addiert man beide Gleichungen, fällt $y$ weg.
+
+::: {.warum}
+Passen die Zahlen nicht so schön, multipliziert man vorher eine Gleichung (z. B. mit $2$ oder $-1$), bis sich eine Variable aufhebt.
+:::
+:::
+
+::: {.schritt}
+**I + II:** $\;(2x + 4x) + (3y - 3y) = 12 + 6 \;\Rightarrow\; 6x = 18 \;\Rightarrow\; x = 3$
+:::
+
+::: {.schritt frage="Wie bekommst du jetzt y?"}
+**Einsetzen** in I: $\;2 \cdot 3 + 3y = 12 \;\Rightarrow\; 3y = 6 \;\Rightarrow\; y = 2$
+:::
+
+::: {.schritt}
+**Probe** in II: $\;4 \cdot 3 - 3 \cdot 2 = 12 - 6 = 6$ ✓. Lösung: $x = 3$, $y = 2$ – die Geraden schneiden sich in $(3 \mid 2)$.
+:::
+:::
 
 ## Deine Aufgaben
 

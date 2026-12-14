@@ -46,7 +46,7 @@ return {
         quarto.doc.add_html_dependency({
           name = "lernpfad",
           version = "0.1.0",
-          scripts = { { path = "lernpfad.js", afterBody = true }, { path = "beispiele.js", afterBody = true } },
+          scripts = { { path = "lernpfad.js", afterBody = true } },
           stylesheets = { "lernpfad.css" },
         })
       end

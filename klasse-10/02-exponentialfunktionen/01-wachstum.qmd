@@ -7,7 +7,7 @@ engine: markdown
 ::: {.merke}
 - **Lineares Wachstum**: pro Schritt kommt **derselbe Betrag** dazu ($+3, +3, \ldots$).
 - **Exponentielles Wachstum**: pro Schritt wird mit **demselben Faktor** multipliziert ($\cdot 2, \cdot 2, \ldots$).
-- $f(x) = a \cdot b^x$: Anfangswert $a$, Wachstumsfaktor $b$. Bei $p\,\%$ Zunahme ist $b = 1 + \frac{p}{100}$, bei Abnahme $b = 1 - \frac{p}{100}$.
+- $f(x) = a \cdot b^x$: Anfangswert $a$, [Wachstumsfaktor]{.begriff} $b$. Bei $p\,\%$ Zunahme ist $b = 1 + \frac{p}{100}$, bei Abnahme $b = 1 - \frac{p}{100}$.
 :::
 
 Vergleiche: $g$ wächst linear, $f$ exponentiell. Wer gewinnt auf lange Sicht? Verändere unter **Parameter** den Wachstumsfaktor.
@@ -18,6 +18,33 @@ Vergleiche: $g$ wächst linear, $f$ exponentiell. Wer gewinnt auf lange Sicht? V
 f(x) = 2*1,5^x
 g(x) = 3x + 2
 ```
+
+## Vorgemacht
+
+::: {.schrittweise titel="Wann ist ein Wert erreicht?"}
+$2\,000\,€$ werden mit $4\,\%$ Zinsen pro Jahr angelegt. Nach wie vielen Jahren sind es erstmals mehr als $3\,000\,€$?
+
+::: {.schritt frage="Wie lauten Anfangswert und Wachstumsfaktor?"}
+**Modell aufstellen:** Anfangswert $a = 2\,000$, Wachstumsfaktor $b = 1 + \frac{4}{100} = 1{,}04$:
+$\;f(x) = 2\,000 \cdot 1{,}04^x$
+:::
+
+::: {.schritt}
+**Gleichung:** $\;2\,000 \cdot 1{,}04^x = 3\,000 \;\Rightarrow\; 1{,}04^x = 1{,}5$
+:::
+
+::: {.schritt frage="Wie findest du x ohne Formel?"}
+**Ausprobieren** mit dem Taschenrechner: $\;1{,}04^{10} \approx 1{,}480$ (zu wenig), $\;1{,}04^{11} \approx 1{,}539$ (genug)
+
+::: {.warum}
+Exakt geht es mit dem Logarithmus: $x = \frac{\log 1{,}5}{\log 1{,}04} \approx 10{,}3$. Weil Zinsen nur am Jahresende gutgeschrieben werden, braucht man die nächste ganze Zahl.
+:::
+:::
+
+::: {.schritt}
+**Antwort:** Nach $10$ Jahren sind es $\approx 2\,960{,}49\,€$, nach $11$ Jahren $\approx 3\,078{,}91\,€$ – also nach **11 Jahren**.
+:::
+:::
 
 ## Deine Aufgaben
 

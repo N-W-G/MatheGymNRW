@@ -7,13 +7,38 @@ engine: markdown
 ::: {.merke}
 | Begriff | Bedeutung | Beispiel |
 |---|---|---|
-| Grundwert $G$ | das Ganze (100 %) | 80 Schüler |
+| [Grundwert]{.begriff} $G$ | das Ganze (100 %) | 80 Schüler |
 | Prozentsatz $p\,\%$ | der Anteil in Prozent | 25 % |
 | Prozentwert $W$ | der Teil | 20 Schüler |
 
 $$W = G \cdot \frac{p}{100} \qquad G = \frac{W \cdot 100}{p} \qquad p = \frac{W}{G} \cdot 100$$
 
 Merkhilfe: $1\,\% = \frac{1}{100}$ – erst 1 % ausrechnen, dann hochrechnen (Dreisatz).
+:::
+
+## Vorgemacht
+
+::: {.schrittweise titel="Grundwert gesucht"}
+Bei einer Umfrage antworten $42$ Personen mit „Ja“. Das sind $35\,\%$ aller Befragten. Wie viele Personen wurden befragt?
+
+::: {.schritt frage="Welche Zahl ist der Prozentwert, welche der Prozentsatz – und was ist gesucht?"}
+**Sortieren:** $W = 42$ (der Teil), $\;p = 35$ (Prozent), gesucht ist der Grundwert $G$ (das Ganze, $100\,\%$).
+:::
+
+::: {.schritt}
+**Dreisatz:** $\;35\,\% \;\hat=\; 42$ Personen
+
+$$1\,\% \;\hat=\; 42 : 35 = 1{,}2$$
+$$100\,\% \;\hat=\; 1{,}2 \cdot 100 = 120$$
+
+::: {.warum}
+Erst auf $1\,\%$ herunterrechnen, dann auf $100\,\%$ hoch – das klappt bei jeder Grundaufgabe. Mit Formel: $G = \frac{42 \cdot 100}{35} = 120$.
+:::
+:::
+
+::: {.schritt}
+**Probe:** $35\,\%$ von $120$ sind $120 \cdot 0{,}35 = 42$ ✓ – es wurden $120$ Personen befragt.
+:::
 :::
 
 ## Deine Aufgaben

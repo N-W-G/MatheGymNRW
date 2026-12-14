@@ -333,7 +333,7 @@ Muster: Abschnitt `## Im Bild` vor dem Merke-Kasten – kurzer Einstiegstext, da
 Zahlen (`.ib-beispiele > .ib-bsp`, je SVG + `.bsp-cap`), durch die man mit ‹ › blättert.
 „✨ Neues Beispiel (KI)“ fragt über die vorhandene KI-Anbindung (eigener Schlüssel im
 Zahnrad) ein weiteres Text-Beispiel ab und hängt es als Nr. 4, 5 … an (Hinweis „bitte
-selbst nachrechnen“). Skript: `_extensions/lernpfad/beispiele.js`. Generatoren:
+selbst nachrechnen“). Skript: `_extensions/lernbausteine/imbild.js` (+ `imbild.css`). Generatoren:
 `scripts/im_bild_a.py`, `scripts/im_bild_b.py` (+ `scripts/svgkit.py`); neue Lektionen
 nach demselben Muster, immer 3 Beispiele. SVGs werden mit einem Python-Helfer (Winkelbögen, Rechte-
 Winkel-Zeichen, Gleich-lang-Striche, Parallel-Pfeile) berechnet, nicht von Hand.
@@ -389,7 +389,7 @@ Ziele/Kurzreflexion, Klassenarbeits-Check, Fortschrittsbericht zum Exportieren.
 6. `begriffe` – Glossar mit Tooltips und Begriffsseite (fächerübergreifend).
 **Entscheidung 14.12.:** zwei Pakete statt sechs. `lernbausteine` (fachunabhängig): schrittweise ✅, Nachschlage-Leiste ✅ (`nachschlagen.qmd`, Begriffe per `[…]{.begriff}`)
 (erste Beispiele K7 Gleichungen, K9 pq-Formel, K11 Extrempunkte), Nachschlage-Leiste (Formelsammlung/Spickzettel
-+ Glossar, in Tests sperrbar), „Im Bild“ umziehen. Geometrie-Bausteine eigenständig – Hauptsache ansprechend für SuS.
++ Glossar, in Tests sperrbar), „Im Bild“ umgezogen ✅. „Vorgemacht“ inzwischen in K6 Brüche, K7 Gleichungen + Prozente, K8 LGS, K9 pq, K10 Wachstum, K11 Extrempunkte, K12 Integral, K13 Produkt/Kette. Geometrie-Bausteine eigenständig – Hauptsache ansprechend für SuS.
 Keine eigene Extension: „Heute wiederholen“ und Lernbericht gehören in `lernpfad`; Rückmeldung zu typischen
 Fehlern gehört in `math-exercise` (CTM-Repo, dort vorschlagen).
 

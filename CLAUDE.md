@@ -72,6 +72,12 @@ $p = -4,\; q = -5$
 - `.schritt`-Blöcke gehen auch direkt in `::: {.solution}` → die Lösung wird schrittweise aufgedeckt.
 - Lange Formeln in Schritten auf mehrere Zeilen verteilen (Handy, 400 px).
 
+**Im Bild** – Abschnitt `## Im Bild` mit Reitern (`panel-tabset`), je Reiter `.bild-erklaerung` mit
+`.ib-beispiele > .ib-bsp` (SVG + `.bsp-cap`, immer 3 Beispiele) und `.be-text`. Blättern ‹ › und
+„✨ Neues Beispiel (KI)“ (nur wenn `window.AIFeedback` da ist) aus `imbild.js`. SVGs erzeugen die Skripte
+`scripts/im_bild_a.py`/`im_bild_b.py` mit `scripts/svgkit.py` (`PYTHONPATH=scripts python scripts/im_bild_a.py .`).
+Projekt-Einstellungen `lernbausteine: fach:` (für den KI-Auftrag) und `stufe: klasse-` (Pfad-Präfix).
+
 **Nachschlagen** – Knopf „📖 Nachschlagen“ unten links auf jeder Seite, Inhalt aus `nachschlagen.qmd`:
 `##` = Reiter (Formelsammlung, Glossar), `###` = Eintrag, `{ab="9"}` = ab Klasse 9 (Filter „Bis Klasse N“
 nach Pfad `klasse-N/`). Einträge schmal halten (Leiste ist 460 px breit): eine Formel pro Zeile, keine

@@ -30,7 +30,30 @@
 --   Im Text: [Hypotenuse]{.begriff} zeigt die Erklärung des gleichnamigen Eintrags (oder ziel="…").
 --   Front-Matter einer Seite: hilfsmittel: keine  -> Leiste bis zur Abgabe eines Tests gesperrt.
 --
--- Schritt für Schritt wird nur auf Seiten geladen, die es benutzen; Nachschlagen auf allen Seiten.
+-- 3) Im Bild – Anschauung mit Beispielen zum Durchblättern (+ „Neues Beispiel (KI)“, wenn die Seite
+--    window.AIFeedback hat):
+--
+--   :::::: {.bild-erklaerung}
+--   ::::: {.ib-beispiele}
+--   :::: {.ib-bsp}
+--   <svg …>…</svg>   (oder ein Bild)
+--   ::: {.bsp-cap}
+--   Beschriftung mit konkreten Zahlen
+--   :::
+--   ::::
+--   … weitere .ib-bsp …
+--   :::::
+--   ::: {.be-text}
+--   allgemeine Erklärung
+--   :::
+--   ::::::
+--
+-- Gemeinsame Einstellungen (optional):
+--   lernbausteine:
+--     fach: Mathematik      # für die KI-Beispiele
+--     stufe: klasse-        # Pfad-Präfix vor der Stufe (klasse-9/… -> 9); gilt auch für Nachschlagen
+--
+-- Schritt für Schritt und Im Bild werden nur auf Seiten geladen, die sie benutzen; Nachschlagen auf allen.
 
 local schritte_geladen = false
 
@@ -45,6 +68,19 @@ local function schritte_laden()
   })
 end
 
+local imbild_geladen = false
+
+local function imbild_laden()
+  if imbild_geladen or not quarto.doc.is_format("html") then return end
+  imbild_geladen = true
+  quarto.doc.add_html_dependency({
+    name = "lernbausteine-imbild",
+    version = "0.1.0",
+    scripts = { { path = "imbild.js", afterBody = true } },
+    stylesheets = { "lernbausteine.css", "imbild.css" },
+  })
+end
+
 local function attr_json(tbl)
   return pandoc.json.encode(tbl):gsub("&", "&amp;"):gsub("'", "&#39;")
 end
@@ -54,11 +90,16 @@ return {
     Meta = function(meta)
       if not quarto.doc.is_format("html") then return meta end
       local lb = meta["lernbausteine"]
+      local s = function(v) return v and pandoc.utils.stringify(v) or nil end
+      if lb then
+        quarto.doc.include_text("in-header", "<meta name=\"lernbausteine\" content='" ..
+          attr_json({ fach = s(lb.fach), stufe = s(lb.stufe) }) .. "'>")
+      end
       local ns = lb and lb["nachschlagen"]
       if ns then
         local conf = {
           seite = ns.seite and pandoc.utils.stringify(ns.seite) or "nachschlagen.html",
-          stufe = ns.stufe and pandoc.utils.stringify(ns.stufe) or nil,
+          stufe = s(ns.stufe) or s(lb.stufe),
           titel = ns.titel and pandoc.utils.stringify(ns.titel) or nil,
           hilfsmittel = meta.hilfsmittel and pandoc.utils.stringify(meta.hilfsmittel) or nil,
         }
@@ -76,6 +117,7 @@ return {
   {
     Div = function(div)
       if div.classes:includes("schrittweise") or div.classes:includes("schritt") then schritte_laden() end
+      if div.classes:includes("ib-beispiele") or div.classes:includes("bild-erklaerung") then imbild_laden() end
     end,
   },
 }

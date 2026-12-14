@@ -6,12 +6,42 @@ engine: markdown
 
 ::: {.merke}
 - **Gleichnamige** Brüche (gleicher Nenner): Zähler addieren/subtrahieren, Nenner bleibt: $\frac{2}{7} + \frac{3}{7} = \frac{5}{7}$.
-- **Ungleichnamige** Brüche: zuerst auf einen **gemeinsamen Nenner** bringen (Hauptnenner = kgV der Nenner):
+- **Ungleichnamige** Brüche: zuerst auf einen **gemeinsamen Nenner** bringen ([Hauptnenner]{.begriff} = kgV der Nenner):
   $\frac{1}{4} + \frac{1}{6} = \frac{3}{12} + \frac{2}{12} = \frac{5}{12}$.
 - Ergebnis am Ende kürzen.
 :::
 
 Gib Brüche als `a/b` ein, z. B. `5/12`.
+
+## Vorgemacht
+
+::: {.schrittweise titel="Ungleichnamige Brüche addieren"}
+Berechne $\frac{2}{3} + \frac{3}{4}$.
+
+::: {.schritt frage="Kannst du die Zähler einfach addieren?"}
+**Nenner vergleichen:** $3$ und $4$ sind verschieden – die Brüche sind **ungleichnamig**. Erst gleichnamig machen!
+:::
+
+::: {.schritt frage="Welche Zahl ist durch 3 und durch 4 teilbar – und möglichst klein?"}
+**Hauptnenner suchen:** Vielfache von $4$: $4, 8, 12, \ldots$ – die $12$ ist auch durch $3$ teilbar. Hauptnenner $12$.
+:::
+
+::: {.schritt}
+**Erweitern:** $\;\frac{2}{3} = \frac{2 \cdot 4}{3 \cdot 4} = \frac{8}{12}$ $\;$ und $\;\frac{3}{4} = \frac{3 \cdot 3}{4 \cdot 3} = \frac{9}{12}$
+
+::: {.warum}
+Beim Erweitern bleibt der Wert gleich – du teilst die Stücke nur feiner. $\frac{2}{3}$ einer Pizza sind genauso viel wie $\frac{8}{12}$.
+:::
+:::
+
+::: {.schritt}
+**Zähler addieren**, Nenner bleibt: $\;\frac{8}{12} + \frac{9}{12} = \frac{17}{12}$
+:::
+
+::: {.schritt}
+**Kürzen?** $17$ ist eine Primzahl, also nicht kürzbar. Als gemischte Zahl: $\;\frac{17}{12} = 1\frac{5}{12}$
+:::
+:::
 
 ## Deine Aufgaben
 
