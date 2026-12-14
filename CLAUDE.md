@@ -72,6 +72,13 @@ $p = -4,\; q = -5$
 - `.schritt`-Blöcke gehen auch direkt in `::: {.solution}` → die Lösung wird schrittweise aufgedeckt.
 - Lange Formeln in Schritten auf mehrere Zeilen verteilen (Handy, 400 px).
 
+**Nachschlagen** – Knopf „📖 Nachschlagen“ unten links auf jeder Seite, Inhalt aus `nachschlagen.qmd`:
+`##` = Reiter (Formelsammlung, Glossar), `###` = Eintrag, `{ab="9"}` = ab Klasse 9 (Filter „Bis Klasse N“
+nach Pfad `klasse-N/`). Einträge schmal halten (Leiste ist 460 px breit): eine Formel pro Zeile, keine
+breiten Tabellen, keine `\quad`-Ketten im Fließtext. Im Text: `[Hypotenuse]{.begriff}` → Erklärung beim
+Antippen (Titel muss exakt einem `###` entsprechen, sonst `ziel="…"`). `hilfsmittel: keine` im Front-Matter
+sperrt die Leiste bis zur Abgabe (gesetzt in ZP10 Teil 1 und Abi Teil A).
+
 ## Funktionsplotter (`_extensions/funktionsplotter`)
 
 Eigener Baustein (JSXGraph 1.14.2 liegt in `lib/`). Seite braucht `engine: markdown`.

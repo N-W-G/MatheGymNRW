@@ -49,6 +49,9 @@ website:
           - text: "Funktionsplotter"
             icon: graph-up
             href: plotter.qmd
+          - text: "Formelsammlung und Glossar"
+            icon: book
+            href: nachschlagen.qmd
           - text: "So funktioniert's"
             icon: info-circle
             href: info.qmd
@@ -492,6 +495,11 @@ filters:
   - lernbausteine
   - funktionsplotter
   - ctm-assessment
+
+lernbausteine:
+  nachschlagen:
+    seite: nachschlagen.html
+    stufe: klasse-
 
 lernpfad:
   key: mathe-nrw

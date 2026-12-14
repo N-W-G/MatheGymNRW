@@ -387,7 +387,7 @@ Ziele/Kurzreflexion, Klassenarbeits-Check, Fortschrittsbericht zum Exportieren.
 4. `schrittweise` – Lösungsbeispiele Schritt für Schritt aufdecken, dann mit Lücken (fächerübergreifend).
 5. `hilfsmittel` – Taschenrechner- und Formelsammlungs-Panel, in Tests per `hilfsmittel: keine` gesperrt.
 6. `begriffe` – Glossar mit Tooltips und Begriffsseite (fächerübergreifend).
-**Entscheidung 14.12.:** zwei Pakete statt sechs. `lernbausteine` (fachunabhängig): schrittweise ✅
+**Entscheidung 14.12.:** zwei Pakete statt sechs. `lernbausteine` (fachunabhängig): schrittweise ✅, Nachschlage-Leiste ✅ (`nachschlagen.qmd`, Begriffe per `[…]{.begriff}`)
 (erste Beispiele K7 Gleichungen, K9 pq-Formel, K11 Extrempunkte), Nachschlage-Leiste (Formelsammlung/Spickzettel
 + Glossar, in Tests sperrbar), „Im Bild“ umziehen. Geometrie-Bausteine eigenständig – Hauptsache ansprechend für SuS.
 Keine eigene Extension: „Heute wiederholen“ und Lernbericht gehören in `lernpfad`; Rückmeldung zu typischen
