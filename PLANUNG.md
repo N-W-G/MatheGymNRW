@@ -379,6 +379,17 @@ Alle Aufgaben selbst geschrieben, keine Originale. Zeitlimit (`zeit:` im Front-M
 Selbsteinschätzung mit Abgleich, Lösungsbeispiele mit Ausblenden, Fehler-Rückmeldungen,
 Ziele/Kurzreflexion, Klassenarbeits-Check, Fortschrittsbericht zum Exportieren.
 
+## 6e. Ideen für eigene Extensions (Vorschlag 14.12., noch nicht entschieden)
+
+1. `geobrett` – interaktive Geometrie (JSXGraph): Punkte ziehen, Winkel/Längen live, Konstruktionsaufgaben mit Prüfung (K5–K9).
+2. `zufallslabor` – Würfel/Münze/Urne simulieren, Häufigkeiten → Wahrscheinlichkeit, Galtonbrett, Binomial-Histogramm (K5–K13).
+3. `raum3d` – drehbare 3D-Ansicht für Punkte, Geraden, Ebenen, Körper (K11–K13, Klasse-5-Körper).
+4. `schrittweise` – Lösungsbeispiele Schritt für Schritt aufdecken, dann mit Lücken (fächerübergreifend).
+5. `hilfsmittel` – Taschenrechner- und Formelsammlungs-Panel, in Tests per `hilfsmittel: keine` gesperrt.
+6. `begriffe` – Glossar mit Tooltips und Begriffsseite (fächerübergreifend).
+Keine eigene Extension: „Heute wiederholen“ und Lernbericht gehören in `lernpfad`; Rückmeldung zu typischen
+Fehlern gehört in `math-exercise` (CTM-Repo, dort vorschlagen).
+
 ## 7. Stand der Umsetzung
 - [x] Planung geschrieben (13.12.2026)
 - [x] Gerüst (Startseite mit Klassenwahl, 9 Klassen, 79 Module, Seitenleisten, Workflow) – headless getestet
