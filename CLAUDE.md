@@ -47,6 +47,31 @@ Aufgabenstellung enthalten (Kontext, alle Angaben, Frage), danach optional ein S
   Abgeben ohne Rückfrage oder ohne Limit weiter; die Bearbeitungszeit steht im Ergebnis.
 - Noten nach Prozent: 1 ≥ 87, 2 ≥ 73, 3 ≥ 59, 4 ≥ 45, 5 ≥ 18, sonst 6 (änderbar über `lernpfad: grades:`).
 
+## Lernbausteine (`_extensions/lernbausteine`)
+
+Fachunabhängig (soll auch auf die Python-/LaTeX-Seiten), Filter steht in `_quarto.yml` nach `lernpfad`.
+Lädt seine Skripte nur auf Seiten, die einen Baustein benutzen.
+
+**Schritt für Schritt** – Lösungsbeispiel zum Aufdecken (Abschnitt „## Vorgemacht“ vor „## Deine Aufgaben“):
+
+````
+::: {.schrittweise titel="pq-Formel"}
+Löse $x^2 - 4x - 5 = 0$.            ← außerhalb von .schritt: immer sichtbar
+
+::: {.schritt frage="Wie groß sind p und q?"}   ← frage optional: Denkfrage vor dem Aufdecken
+$p = -4,\; q = -5$
+
+::: {.warum}                         ← optional: aufklappbare Begründung
+…
+:::
+:::
+:::
+````
+
+- Ohne `.schritt`-Blöcke wird jeder Absatz nach dem ersten ein Schritt.
+- `.schritt`-Blöcke gehen auch direkt in `::: {.solution}` → die Lösung wird schrittweise aufgedeckt.
+- Lange Formeln in Schritten auf mehrere Zeilen verteilen (Handy, 400 px).
+
 ## Funktionsplotter (`_extensions/funktionsplotter`)
 
 Eigener Baustein (JSXGraph 1.14.2 liegt in `lib/`). Seite braucht `engine: markdown`.

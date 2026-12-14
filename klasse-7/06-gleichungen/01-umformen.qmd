@@ -12,6 +12,42 @@ $$\begin{aligned} 3x + 5 &= 20 &&\mid -5 \\ 3x &= 15 &&\mid :3 \\ x &= 5 \end{al
 **Probe**: $3 \cdot 5 + 5 = 20$ ✓
 :::
 
+## Vorgemacht
+
+::: {.schrittweise titel="x auf beiden Seiten"}
+Löse $5x + 3 = 2x + 18$.
+
+::: {.schritt frage="Auf beiden Seiten steht ein x. Was willst du zuerst erreichen?"}
+Alle $x$ auf eine Seite bringen: $\;5x + 3 = 2x + 18 \quad \mid -2x$
+
+$$3x + 3 = 18$$
+
+::: {.warum}
+Du ziehst auf **beiden** Seiten $2x$ ab – die Waage bleibt im Gleichgewicht, und rechts steht kein $x$ mehr.
+:::
+:::
+
+::: {.schritt frage="Was stört jetzt noch neben dem 3x?"}
+Die Zahl $+3$ wegbringen: $\;3x + 3 = 18 \quad \mid -3$
+
+$$3x = 15$$
+:::
+
+::: {.schritt}
+Durch die Zahl vor dem $x$ teilen: $\;3x = 15 \quad \mid :3$
+
+$$x = 5$$
+:::
+
+::: {.schritt}
+**Probe** in der Ausgangsgleichung: links $5 \cdot 5 + 3 = 28$, rechts $2 \cdot 5 + 18 = 28$ ✓
+
+::: {.warum}
+Mit der Probe findest du Rechenfehler sofort. Setze immer in die **ursprüngliche** Gleichung ein.
+:::
+:::
+:::
+
 ## Deine Aufgaben
 
 **Aufgabe 1:** Löse.
@@ -44,7 +80,15 @@ Bringe alle $x$ auf eine Seite: $-3x$.
 :::
 
 ::: {.solution}
-$4x - 4 = 12 \Rightarrow 4x = 16 \Rightarrow x = 4$.
+::: {.schritt}
+$7x - 4 = 3x + 12 \quad \mid -3x \;\Rightarrow\; 4x - 4 = 12$
+:::
+::: {.schritt}
+$4x - 4 = 12 \quad \mid +4 \;\Rightarrow\; 4x = 16$
+:::
+::: {.schritt}
+$4x = 16 \quad \mid :4 \;\Rightarrow\; x = 4$. Probe: $7 \cdot 4 - 4 = 24 = 3 \cdot 4 + 12$ ✓
+:::
 :::
 
 **Aufgabe 3:** Löse: $2(x + 3) = 5x - 9$.

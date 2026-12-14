@@ -489,6 +489,7 @@ format:
 
 filters:
   - lernpfad        # zuerst (siehe _extensions/lernpfad/_extension.yml)
+  - lernbausteine
   - funktionsplotter
   - ctm-assessment
 

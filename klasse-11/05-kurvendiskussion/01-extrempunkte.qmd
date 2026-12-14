@@ -17,6 +17,40 @@ engine: markdown
 f(x) = x^3 - 3x^2 + 2
 ```
 
+## Vorgemacht
+
+::: {.schrittweise titel="Extrempunkte bestimmen"}
+Bestimme die Extrempunkte von $f(x) = x^3 - 12x$.
+
+::: {.schritt frage="Was brauchst du, um waagerechte Tangenten zu finden?"}
+**Ableitungen bilden:** $\;f'(x) = 3x^2 - 12,\quad f''(x) = 6x$
+:::
+
+::: {.schritt}
+**Notwendige Bedingung** $f'(x) = 0$: $\;3x^2 - 12 = 0 \;\Rightarrow\; x^2 = 4$, also $x = -2$ oder $x = 2$.
+
+::: {.warum}
+An einem Hoch- oder Tiefpunkt ist die Tangente waagerecht, also die Steigung $0$. Das sind nur **Kandidaten** – auch ein Sattelpunkt hat Steigung $0$.
+:::
+:::
+
+::: {.schritt frage="Woran erkennst du, ob es ein Hoch- oder Tiefpunkt ist?"}
+**Hinreichende Bedingung** mit $f''$:
+$f''(-2) = -12 < 0$ → **Hochpunkt**, $\;f''(2) = 12 > 0$ → **Tiefpunkt**
+
+::: {.warum}
+$f'' < 0$ heißt: Der Graph ist dort rechtsgekrümmt (wie ein Hügel) – also ein Hochpunkt.
+:::
+:::
+
+::: {.schritt}
+**y-Werte** durch Einsetzen in $f$ (nicht in $f'$!):
+$f(-2) = -8 + 24 = 16$, $\;f(2) = 8 - 24 = -16$
+
+**Ergebnis:** $H(-2 \mid 16)$, $\;T(2 \mid -16)$
+:::
+:::
+
 ## Deine Aufgaben
 
 **Aufgabe 1:** Bestimme die Extremstellen von $f(x) = x^3 - 3x^2 + 2$ (siehe Plotter).

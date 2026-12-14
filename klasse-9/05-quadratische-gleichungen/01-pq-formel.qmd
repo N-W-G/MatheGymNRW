@@ -14,6 +14,41 @@ engine: markdown
 
 Bei zwei Lösungen: kleinere zuerst eingeben.
 
+## Vorgemacht
+
+::: {.schrittweise titel="pq-Formel"}
+Löse $x^2 - 4x - 5 = 0$.
+
+::: {.schritt frage="Darf man die pq-Formel hier direkt benutzen?"}
+**Normalform prüfen:** Vor $x^2$ steht eine $1$ und rechts eine $0$ – passt.
+
+::: {.warum}
+Die pq-Formel gilt nur für $x^2 + px + q = 0$. Steht z. B. $2x^2$ da, teilst du zuerst die ganze Gleichung durch $2$.
+:::
+:::
+
+::: {.schritt frage="Wie groß sind p und q?"}
+**$p$ und $q$ ablesen**, mit Vorzeichen: $\;p = -4,\; q = -5$
+:::
+
+::: {.schritt}
+**Einsetzen:**
+$$\begin{aligned} x_{1,2} &= -\frac{-4}{2} \pm \sqrt{(-2)^2 - (-5)} \\ &= 2 \pm \sqrt{4 + 5} = 2 \pm 3 \end{aligned}$$
+
+::: {.warum}
+Unter der Wurzel steht $9 > 0$, also gibt es zwei Lösungen. Achte auf die Klammern bei negativen Zahlen.
+:::
+:::
+
+::: {.schritt}
+**Lösungen:** $x_1 = 2 - 3 = -1$, $\;x_2 = 2 + 3 = 5$
+:::
+
+::: {.schritt}
+**Probe:** $(-1)^2 - 4 \cdot (-1) - 5 = 1 + 4 - 5 = 0$ ✓ und $25 - 20 - 5 = 0$ ✓
+:::
+:::
+
 ## Deine Aufgaben
 
 **Aufgabe 1:** Löse.
