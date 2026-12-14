@@ -370,6 +370,9 @@ Aufgabenbeispiele Teil 1 + Beispiel-Prüfungsteil mit Lehrerunterlagen, Formelsa
 Vorgaben 2027/2028; Abitur: Beispielaufgaben ab 2026 (GK/LK, CAS/WTR), Vorgaben 2027–2029,
 Operatoren, Formelsammlung; IQB-Aufgabenpool-Beispiele (Lizenz unklar). Plan: auf diese
 **verlinken** und **eigene Probeprüfungen im Stil** von ZP10/Abitur schreiben (interaktiv).
+**Umgesetzt 14.12.:** `klasse-10/09-zp10` (Infos, Links, Probe Teil 1 + Teil 2) und `klasse-13/09-abitur`
+(Aufbau ab 2026 laut organisatorischen Vorgaben, Schwerpunkte 2027, Operatoren, Links, Probe GK Teil A + Teil B WTR).
+Alle Aufgaben selbst geschrieben, keine Originale. Offen: weitere Varianten, LK-Probeklausur, Zeitlimit-Option für Tests.
 
 **Lernbegleitung (Ideen, ohne Server/Konten, alles im Browser):** Wiederholungs-Modus
 (verteiltes Üben), Diagnose → Förderempfehlung nach Tests (`thema`), „Ich kann …“-

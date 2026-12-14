@@ -1,0 +1,166 @@
+---
+title: "Probe-Abitur GK: Teil B mit Hilfsmitteln"
+description: "Je eine Aufgabe zu Analysis, Geometrie und Stochastik – mit WTR und Formelsammlung."
+test: klassenarbeit
+engine: markdown
+---
+
+Selbst geschriebene Probeklausur im Stil von Prüfungsteil B des Abiturs (Grundkurs, WTR) – keine Original-Aufgaben.
+**Erlaubt sind ein wissenschaftlicher Taschenrechner und die Formelsammlung.**
+Runde, wenn nichts anderes dasteht, auf zwei Nachkommastellen.
+
+::: {.lp-test}
+
+## Aufgabe B1 – Analysis: Ein Medikament im Blut
+
+Nach der Einnahme eines Medikaments wird seine Konzentration im Blut durch
+$$c(t) = 8t \cdot e^{-0{,}25t}, \qquad t \ge 0,$$
+beschrieben ($t$ in Stunden nach der Einnahme, $c(t)$ in Milligramm pro Liter).
+
+```{math-exercise}
+#| label: k13-abi-b-1
+#| thema: klasse-13/07-modellieren
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a) c(2), b) Zeitpunkt Maximum, b) maximale Konzentration
+a) Konzentration zwei Stunden nach der Einnahme: _[9.70] mg/l
+
+b) Die Konzentration ist am höchsten nach _[4] Stunden; sie beträgt dann _[11.77] mg/l.
+```
+
+::: {.solution}
+a) $c(2) = 16 \cdot e^{-0{,}5} \approx 9{,}70$.
+b) Produktregel: $c'(t) = 8e^{-0{,}25t} + 8t \cdot (-0{,}25)e^{-0{,}25t} = (8 - 2t)\,e^{-0{,}25t}$.
+$c'(t) = 0 \Leftrightarrow t = 4$; $c'$ wechselt dort das Vorzeichen von $+$ nach $-$ → Maximum. $c(4) = 32e^{-1} \approx 11{,}77$.
+:::
+
+```{math-exercise}
+#| label: k13-abi-b-2
+#| thema: klasse-13/07-modellieren
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: c) Zeitpunkt stärkste Abnahme, c) Änderungsrate
+c) Die Konzentration nimmt am stärksten ab nach _[8] Stunden. Die momentane Änderungsrate beträgt dann _[-1.08] mg/l pro Stunde.
+```
+
+::: {.solution}
+Gesucht ist das Minimum von $c'$, also eine Wendestelle von $c$: $c''(t) = (0{,}5t - 4)\,e^{-0{,}25t} = 0 \Leftrightarrow t = 8$
+(Vorzeichenwechsel von $-$ nach $+$, also hat $c'$ dort ein Minimum). $c'(8) = -8e^{-2} \approx -1{,}08$.
+:::
+
+```{math-exercise}
+#| label: k13-abi-b-3
+#| thema: klasse-12/04-integral
+#| mode: numeric
+#| tolerance: 0.01
+d) Berechne die **mittlere** Konzentration in den ersten 12 Stunden: $\bar c = \frac{1}{12}\displaystyle\int_0^{12} c(t)\,dt \approx$ _[8.54] mg/l
+```
+
+::: {.solution}
+Mit dem Taschenrechner (numerisches Integral): $\int_0^{12} c(t)\,dt \approx 102{,}51$, also $\bar c \approx \frac{102{,}51}{12} \approx 8{,}54$.
+
+Ohne Integrierfunktion: Man kann nachweisen, dass $C(t) = -(32t + 128)\,e^{-0{,}25t}$ eine Stammfunktion ist (ableiten mit der Produktregel).
+Dann ist $\int_0^{12} c(t)\,dt = C(12) - C(0) = -512e^{-3} + 128 \approx 102{,}51$.
+:::
+
+```{math-exercise}
+#| label: k13-abi-b-4
+#| thema: klasse-13/07-modellieren
+#| mode: numeric
+#| tolerance: 0.05
+e) Das Medikament wirkt nur, solange die Konzentration mindestens $2$ mg/l beträgt. Nach wie vielen Stunden (nach dem Maximum) fällt sie unter diesen Wert? Nach _[16.84] Stunden (auf zwei Nachkommastellen)
+```
+
+::: {.solution}
+Gesucht ist die Lösung von $8t \cdot e^{-0{,}25t} = 2$ mit $t > 4$. Sie lässt sich nicht nach $t$ umstellen; mit dem
+Taschenrechner (Gleichungslöser oder Wertetabelle) ergibt sich $t \approx 16{,}84$.
+Probe: $c(16{,}8) \approx 2{,}02$, $c(16{,}9) \approx 1{,}98$.
+:::
+
+## Aufgabe B2 – Geometrie: Ein Pyramidenzelt
+
+Ein Zelt hat die Form einer Pyramide mit quadratischer Grundfläche. In einem Koordinatensystem (Einheit: Meter)
+sind die Ecken $A(0 \mid 0 \mid 0)$, $B(6 \mid 0 \mid 0)$, $C(6 \mid 6 \mid 0)$, $D(0 \mid 6 \mid 0)$ und die Spitze $S(3 \mid 3 \mid 4)$.
+
+```{math-exercise}
+#| label: k13-abi-b-5
+#| thema: klasse-12/06-ebenen
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a) Kante AS, b) Koeffizient y, b) Koeffizient z, b) rechte Seite, c) Neigungswinkel
+a) Länge der Zeltstange von $A$ nach $S$: _[5.83] m
+
+b) Die Seitenwand $BCS$ liegt in einer Ebene $E$. Ergänze ihre Koordinatengleichung: $\;4x +$ _[0] $y +$ _[3] $z =$ _[24]
+
+c) Neigungswinkel dieser Seitenwand gegenüber dem Boden: _[53.13] °
+```
+
+::: {.solution}
+a) $|\overrightarrow{AS}| = \sqrt{3^2 + 3^2 + 4^2} = \sqrt{34} \approx 5{,}83$.
+b) $\overrightarrow{BC} = (0 \mid 6 \mid 0)$, $\overrightarrow{BS} = (-3 \mid 3 \mid 4)$. Ein Normalenvektor $\vec n = (a \mid b \mid c)$ muss zu beiden orthogonal sein:
+$6b = 0$ und $-3a + 3b + 4c = 0$, z. B. $\vec n = (4 \mid 0 \mid 3)$. Mit $B$: $4 \cdot 6 = 24$, also $E\colon 4x + 3z = 24$.
+c) Winkel zwischen den Normalenvektoren $(4 \mid 0 \mid 3)$ und $(0 \mid 0 \mid 1)$ des Bodens: $\cos\alpha = \frac{3}{5 \cdot 1} = 0{,}6 \Rightarrow \alpha \approx 53{,}13°$.
+:::
+
+```{math-exercise}
+#| label: k13-abi-b-6
+#| thema: klasse-12/06-ebenen
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: d) x, d) y, d) z
+d) Vom Mittelpunkt $M(3 \mid 3 \mid 0)$ des Bodens wird ein Laserstrahl in Richtung $\vec u = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix}$ ausgesendet.
+In welchem Punkt trifft er die Seitenwand $BCS$? $\;P($_[4.2] $\mid$ _[3] $\mid$ _[2.4]$)$
+```
+
+::: {.solution}
+Gerade: $\vec x = (3 \mid 3 \mid 0) + t\,(1 \mid 0 \mid 2)$. In $E$ einsetzen: $4(3 + t) + 3 \cdot 2t = 24 \Rightarrow 12 + 10t = 24 \Rightarrow t = 1{,}2$.
+Also $P(4{,}2 \mid 3 \mid 2{,}4)$. Der Punkt liegt wirklich auf der Wand (zwischen der Kante $BC$ und der Spitze), denn $0 \le 2{,}4 \le 4$.
+:::
+
+## Aufgabe B3 – Stochastik: Qualitätskontrolle
+
+Eine Maschine stellt Bauteile her; $10\,\%$ davon sind fehlerhaft. Es werden $50$ Bauteile zufällig entnommen.
+$X$ ist die Anzahl der fehlerhaften Bauteile; $X$ wird als binomialverteilt angenommen.
+
+```{math-exercise}
+#| label: k13-abi-b-7
+#| thema: klasse-13/01-binomialverteilung
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: a) P(X=5), b) P(X≤3)
+a) $P(X = 5) \approx$ _[0.1849] (vier Nachkommastellen)
+
+b) $P(X \le 3) \approx$ _[0.2503]
+```
+
+::: {.solution}
+a) $P(X = 5) = \binom{50}{5} \cdot 0{,}1^5 \cdot 0{,}9^{45} \approx 0{,}1849$.
+b) Kumulierte Binomialverteilung (Taschenrechner oder Tabelle): $P(X \le 3) \approx 0{,}2503$.
+:::
+
+```{math-exercise}
+#| label: k13-abi-b-8
+#| thema: klasse-13/01-binomialverteilung
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: c) Erwartungswert, c) Standardabweichung
+c) Erwartungswert $\mu =$ _[5] $\quad$ Standardabweichung $\sigma \approx$ _[2.12]
+```
+
+::: {.solution}
+$\mu = n \cdot p = 50 \cdot 0{,}1 = 5$; $\;\sigma = \sqrt{n \cdot p \cdot (1 - p)} = \sqrt{4{,}5} \approx 2{,}12$.
+:::
+
+```{math-exercise}
+#| label: k13-abi-b-9
+#| thema: klasse-13/01-binomialverteilung
+#| mode: numeric
+d) Wie viele Bauteile muss man **mindestens** prüfen, damit mit einer Wahrscheinlichkeit von mindestens $95\,\%$ wenigstens ein fehlerhaftes dabei ist? _[29]
+```
+
+::: {.solution}
+$P(\text{mind. eins fehlerhaft}) = 1 - 0{,}9^n \ge 0{,}95 \Leftrightarrow 0{,}9^n \le 0{,}05 \Leftrightarrow n \ge \frac{\ln 0{,}05}{\ln 0{,}9} \approx 28{,}4$.
+Also mindestens $29$ Bauteile (Probe: $0{,}9^{28} \approx 0{,}052$, $0{,}9^{29} \approx 0{,}047$).
+:::
+
+:::

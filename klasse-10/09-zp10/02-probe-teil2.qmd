@@ -1,0 +1,135 @@
+---
+title: "Probe-ZP10: Teil 2 mit Hilfsmitteln"
+description: "Drei Aufgaben zu einer Situation: Wertverlust, Pavillon-Dach, Schnelltest."
+test: klassenarbeit
+engine: markdown
+---
+
+Selbst geschriebene Probeprüfung im Stil des zweiten Prüfungsteils der ZP10 – keine Original-Aufgaben.
+**Erlaubt sind Taschenrechner, Formelsammlung, Zirkel und Geodreieck.**
+Runde, wenn nichts anderes dasteht, auf zwei Nachkommastellen.
+
+::: {.lp-test}
+
+### Aufgabe 1 – Wertverlust eines E-Bikes
+
+Ein E-Bike kostet neu $3\,200\,€$. Sein Wert sinkt jedes Jahr um $15\,\%$ des Vorjahreswerts.
+$t$ ist die Zeit in Jahren nach dem Kauf.
+
+```{math-exercise}
+#| label: k10-zp10-t2-1
+#| thema: klasse-10/02-exponentialfunktionen
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a) Wert nach 1 Jahr, b) Wachstumsfaktor, c) Wert nach 5 Jahren
+a) Wert nach einem Jahr: _[2720] €
+
+b) Der Wert lässt sich mit $W(t) = 3\,200 \cdot q^t$ beschreiben. Gib den Wachstumsfaktor an: $q =$ _[0.85]
+
+c) Wert nach fünf Jahren: _[1419.86] €
+```
+
+::: {.solution}
+a) $3\,200 \cdot 0{,}85 = 2\,720\,€$. b) Abnahme um $15\,\%$ heißt $q = 1 - 0{,}15 = 0{,}85$.
+c) $W(5) = 3\,200 \cdot 0{,}85^5 \approx 1\,419{,}86\,€$.
+:::
+
+```{math-exercise}
+#| label: k10-zp10-t2-2
+#| thema: klasse-10/02-exponentialfunktionen
+#| mode: numeric
+d) Nach wie vielen **ganzen** Jahren ist das E-Bike erstmals weniger als $1\,000\,€$ wert? Nach _[8] Jahren
+```
+
+::: {.solution}
+Ausprobieren oder $3\,200 \cdot 0{,}85^t = 1\,000$ lösen: $t = \frac{\log(0{,}3125)}{\log(0{,}85)} \approx 7{,}16$.
+Probe: $W(7) \approx 1\,025{,}85\,€$ (noch darüber), $W(8) \approx 871{,}97\,€$. Also nach **8 Jahren**.
+:::
+
+```{math-exercise}
+#| label: k10-zp10-t2-3
+#| thema: klasse-10/07-modellieren
+#| mode: string_ci
+e) Ein Händler rechnet einfacher: „Das E-Bike verliert jedes Jahr $400\,€$.“ Welches Modell sagt nach fünf Jahren den **höheren** Wert voraus? Schreibe *linear* oder *exponentiell*: _[exponentiell]
+```
+
+::: {.solution}
+Linear: $3\,200 - 5 \cdot 400 = 1\,200\,€$. Exponentiell: $\approx 1\,419{,}86\,€$. Das exponentielle Modell liefert den höheren Wert,
+weil $15\,\%$ eines kleiner werdenden Werts mit der Zeit weniger als $400\,€$ sind.
+:::
+
+### Aufgabe 2 – Ein Pavillon mit Kegeldach
+
+Ein runder Pavillon hat ein kegelförmiges Dach. Der Durchmesser des Dachs beträgt $6\,\text{m}$, die Höhe des Dachs $4\,\text{m}$.
+
+```{math-exercise}
+#| label: k10-zp10-t2-4
+#| thema: klasse-10/01-kegel-kugel
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a) Mantellinie, b) Dachfläche, c) Neigungswinkel, d) Volumen
+a) Länge der Mantellinie $s$ (vom Rand bis zur Spitze): _[5] m
+
+b) Flächeninhalt der Dachfläche (Mantelfläche): _[47.12] m²
+
+c) Neigungswinkel des Dachs gegenüber dem Boden: _[53.13] °
+
+d) Rauminhalt unter dem Dach: _[37.70] m³
+```
+
+::: {.solution}
+a) $r = 3\,\text{m}$, $s = \sqrt{3^2 + 4^2} = 5\,\text{m}$.
+b) $M = \pi r s = 15\pi \approx 47{,}12\,\text{m}^2$.
+c) $\tan\alpha = \frac{4}{3} \Rightarrow \alpha \approx 53{,}13°$.
+d) $V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi \cdot 9 \cdot 4 = 12\pi \approx 37{,}70\,\text{m}^3$.
+:::
+
+```{math-exercise}
+#| label: k10-zp10-t2-5
+#| thema: klasse-10/01-kegel-kugel
+#| mode: numeric
+#| tolerance: 1
+e) Das Dach soll neu mit Stoff bespannt werden. Für Verschnitt rechnet man $10\,\%$ mehr Stoff. Ein Quadratmeter kostet $12{,}50\,€$. Wie teuer ist der Stoff? _[647.95] €
+```
+
+::: {.solution}
+$47{,}12\,\text{m}^2 \cdot 1{,}1 \approx 51{,}84\,\text{m}^2$, $\;51{,}84 \cdot 12{,}50\,€ \approx 647{,}95\,€$.
+:::
+
+### Aufgabe 3 – Ein Schnelltest
+
+Von $10\,000$ Personen haben $2\,\%$ eine bestimmte Krankheit. Ein Schnelltest zeigt bei $95\,\%$ der Kranken
+„positiv“ an. Bei Gesunden zeigt er in $4\,\%$ der Fälle fälschlich „positiv“ an.
+
+```{math-exercise}
+#| label: k10-zp10-t2-6
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a) positiv Getestete, b) krank bei positiv, c) gesund bei negativ
+a) Wie viele der $10\,000$ Personen werden positiv getestet? _[582]
+
+b) Mit welcher Wahrscheinlichkeit ist eine positiv getestete Person wirklich krank? _[32.65] %
+
+c) Mit welcher Wahrscheinlichkeit ist eine negativ getestete Person wirklich gesund? _[99.89] %
+```
+
+::: {.solution}
+Vierfeldertafel: krank $200$ (davon positiv $190$, negativ $10$), gesund $9\,800$ (davon positiv $392$, negativ $9\,408$).
+
+a) $190 + 392 = 582$. b) $\frac{190}{582} \approx 32{,}65\,\%$. c) $\frac{9\,408}{9\,418} \approx 99{,}89\,\%$.
+:::
+
+```{math-exercise}
+#| label: k10-zp10-t2-7
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit
+#| mode: string_ci
+d) Jemand sagt: „Wenn der Test positiv ist, bin ich fast sicher krank.“ Stimmt das? Schreibe *ja* oder *nein*: _[nein]
+```
+
+::: {.solution}
+**Nein.** Nur etwa jede dritte positiv getestete Person ist krank. Weil es so viele Gesunde gibt,
+sind die $4\,\%$ Fehlalarme ($392$ Personen) mehr als die richtig erkannten Kranken ($190$).
+:::
+
+:::

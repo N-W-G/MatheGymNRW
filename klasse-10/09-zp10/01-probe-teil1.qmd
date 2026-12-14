@@ -1,0 +1,166 @@
+---
+title: "Probe-ZP10: Teil 1 ohne Hilfsmittel"
+description: "Kurze Aufgaben aus Klasse 5–10, ohne Taschenrechner und Formelsammlung."
+test: klassenarbeit
+engine: markdown
+---
+
+Selbst geschriebene Probeprüfung im Stil des ersten Prüfungsteils der ZP10 – keine Original-Aufgaben.
+**Erlaubt sind nur Zirkel und Geodreieck.** Rechne auf einem Blatt und trage nur die Ergebnisse ein.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Prozente** (1 P.): Ein Pullover kostet $60\,€$. Er wird um $25\,\%$ reduziert. Wie viel kostet er jetzt?
+
+```{math-exercise}
+#| label: k10-zp10-t1-1
+#| thema: klasse-7/02-prozente
+#| mode: numeric
+Neuer Preis: _[45] €
+```
+
+::: {.solution}
+$25\,\%$ von $60\,€$ sind $15\,€$, also $60\,€ - 15\,€ = 45\,€$ (oder $0{,}75 \cdot 60\,€ = 45\,€$).
+:::
+
+**Aufgabe 2 – Gleichung lösen** (1 P.): Löse $3(x - 2) = x + 8$.
+
+```{math-exercise}
+#| label: k10-zp10-t1-2
+#| thema: klasse-7/06-gleichungen
+#| mode: numeric
+$x =$ _[7]
+```
+
+::: {.solution}
+$3x - 6 = x + 8 \;\Rightarrow\; 2x = 14 \;\Rightarrow\; x = 7$. Probe: $3 \cdot 5 = 15 = 7 + 8$.
+:::
+
+**Aufgabe 3 – Lineare Funktion** (2 P.): Eine Gerade geht durch die Punkte $P(0 \mid -1)$ und $Q(2 \mid 3)$.
+Gib die Funktionsgleichung $f(x) = mx + b$ an.
+
+```{math-exercise}
+#| label: k10-zp10-t1-3
+#| thema: klasse-8/03-lineare-funktionen
+#| mode: numeric
+#| field-labels: m, b
+$m =$ _[2] $\qquad b =$ _[-1]
+```
+
+::: {.solution}
+$b = -1$ (Schnittpunkt mit der $y$-Achse). $m = \frac{3 - (-1)}{2 - 0} = \frac{4}{2} = 2$, also $f(x) = 2x - 1$.
+:::
+
+**Aufgabe 4 – Quadratische Funktion** (4 P.): Gegeben ist $f(x) = (x - 3)^2 - 4$.
+
+```{math-exercise}
+#| label: k10-zp10-t1-4
+#| thema: klasse-9/04-quadratische-funktionen
+#| mode: numeric
+#| field-labels: Scheitel x, Scheitel y, kleinere Nullstelle, größere Nullstelle
+Scheitelpunkt $S($_[3] $\mid$ _[-4]$)$
+
+Nullstellen: $x_1 =$ _[1] (die kleinere) und $x_2 =$ _[5]
+```
+
+::: {.solution}
+Scheitelpunktform ablesen: $S(3 \mid -4)$. Nullstellen: $(x - 3)^2 = 4 \Rightarrow x - 3 = \pm 2 \Rightarrow x_1 = 1,\; x_2 = 5$.
+:::
+
+**Aufgabe 5 – Pythagoras** (1 P.): Ein rechtwinkliges Dreieck hat die Katheten $6\,\text{cm}$ und $8\,\text{cm}$. Wie lang ist die Hypotenuse?
+
+```{math-exercise}
+#| label: k10-zp10-t1-5
+#| thema: klasse-9/01-pythagoras
+#| mode: numeric
+$c =$ _[10] cm
+```
+
+::: {.solution}
+$c^2 = 36 + 64 = 100 \Rightarrow c = 10\,\text{cm}$.
+:::
+
+**Aufgabe 6 – Potenzen** (2 P.): Berechne.
+
+```{math-exercise}
+#| label: k10-zp10-t1-6
+#| thema: klasse-9/07-potenzen
+#| mode: numeric
+#| field-labels: a, b
+a) $2^3 \cdot 2^4 =$ _[128]
+b) $(3 \cdot 10^4) \cdot (2 \cdot 10^{-1}) =$ _[6000]
+```
+
+::: {.solution}
+a) $2^{3+4} = 2^7 = 128$. b) $6 \cdot 10^{4 + (-1)} = 6 \cdot 10^3 = 6\,000$.
+:::
+
+**Aufgabe 7 – Kreis und Zylinder** (2 P.): Gib die Ergebnisse als Vielfaches von $\pi$ an.
+
+```{math-exercise}
+#| label: k10-zp10-t1-7
+#| thema: klasse-9/06-prisma-zylinder
+#| mode: numeric
+#| field-labels: Kreisfläche, Zylindervolumen
+a) Flächeninhalt eines Kreises mit $r = 5\,\text{cm}$: $A =$ _[25] $\pi\,\text{cm}^2$
+b) Volumen eines Zylinders mit $r = 2\,\text{cm}$ und $h = 5\,\text{cm}$: $V =$ _[20] $\pi\,\text{cm}^3$
+```
+
+::: {.solution}
+a) $A = \pi r^2 = 25\pi\,\text{cm}^2$. b) $V = \pi r^2 h = \pi \cdot 4 \cdot 5 = 20\pi\,\text{cm}^3$.
+:::
+
+**Aufgabe 8 – Wahrscheinlichkeit** (1 P.): Eine Münze wird zweimal geworfen. Wie groß ist die Wahrscheinlichkeit, zweimal „Kopf“ zu werfen? (Bruch oder Dezimalzahl)
+
+```{math-exercise}
+#| label: k10-zp10-t1-8
+#| thema: klasse-8/01-mehrstufig
+#| mode: numeric
+$P =$ _[1/4]
+```
+
+::: {.solution}
+Pfadregel: $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.
+:::
+
+**Aufgabe 9 – Wachstum** (1 P.): Eine Bakterienkultur verdoppelt sich jede Stunde. Am Anfang sind es $100$ Bakterien. Wie viele sind es nach $3$ Stunden?
+
+```{math-exercise}
+#| label: k10-zp10-t1-9
+#| thema: klasse-10/02-exponentialfunktionen
+#| mode: numeric
+_[800] Bakterien
+```
+
+::: {.solution}
+$100 \cdot 2^3 = 100 \cdot 8 = 800$.
+:::
+
+**Aufgabe 10 – Trigonometrie** (1 P.): In einem rechtwinkligen Dreieck ist die Hypotenuse $10\,\text{cm}$ lang, ein Winkel beträgt $30°$. Wie lang ist die Gegenkathete dieses Winkels? (Tipp: $\sin 30° = \frac{1}{2}$)
+
+```{math-exercise}
+#| label: k10-zp10-t1-10
+#| thema: klasse-10/03-trigonometrie
+#| mode: numeric
+Gegenkathete: _[5] cm
+```
+
+::: {.solution}
+$\sin 30° = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} \Rightarrow \text{Gegenkathete} = 10 \cdot \frac{1}{2} = 5\,\text{cm}$.
+:::
+
+**Aufgabe 11 – Daten** (2 P.): Gegeben sind die Werte $2,\; 4,\; 4,\; 5,\; 10$.
+
+```{math-exercise}
+#| label: k10-zp10-t1-11
+#| thema: klasse-6/08-daten
+#| mode: numeric
+#| field-labels: Mittelwert, Median
+Arithmetisches Mittel: _[5] $\qquad$ Median: _[4]
+```
+
+::: {.solution}
+Mittel: $\frac{2 + 4 + 4 + 5 + 10}{5} = \frac{25}{5} = 5$. Median: der mittlere der geordneten Werte, also $4$.
+:::
+
+:::
