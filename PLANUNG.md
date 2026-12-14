@@ -360,6 +360,22 @@ Fläche umlegen), K9 Strahlensätze, K10 Sinus/Kosinus/Tangens (Sicht von α/β)
 13. K10 Vierfeldertafel ↔ Baumdiagramm nebeneinander; K7 Laplace → Glücksrad/Würfel.
 14. K11 Extrempunkte → Vorzeichenwechsel von f′ mit Graph darunter; K13 Produkt-/Kettenregel → „innere/äußere Funktion“ farbig.
 
+## 6d. Recherche 14.12.2026: Lernbegleitung und Altklausuren (Vorschlag, noch nicht entschieden)
+
+**Altklausuren:** ZP10 gibt es am G9-Gymnasium seit 2024 (Mathe: Teil 1 ohne, Teil 2 mit
+Hilfsmitteln). Original-Prüfungen ZP10 und Abitur (je 2024–2026) liegen nur im Schul-Login
+der Standardsicherung; dort steht ausdrücklich, dass eine weitergehende Veröffentlichung,
+z. B. auf einer Homepage, nicht zulässig ist → **nicht übernehmen**. Öffentlich: ZP10-GYM
+Aufgabenbeispiele Teil 1 + Beispiel-Prüfungsteil mit Lehrerunterlagen, Formelsammlung,
+Vorgaben 2027/2028; Abitur: Beispielaufgaben ab 2026 (GK/LK, CAS/WTR), Vorgaben 2027–2029,
+Operatoren, Formelsammlung; IQB-Aufgabenpool-Beispiele (Lizenz unklar). Plan: auf diese
+**verlinken** und **eigene Probeprüfungen im Stil** von ZP10/Abitur schreiben (interaktiv).
+
+**Lernbegleitung (Ideen, ohne Server/Konten, alles im Browser):** Wiederholungs-Modus
+(verteiltes Üben), Diagnose → Förderempfehlung nach Tests (`thema`), „Ich kann …“-
+Selbsteinschätzung mit Abgleich, Lösungsbeispiele mit Ausblenden, Fehler-Rückmeldungen,
+Ziele/Kurzreflexion, Klassenarbeits-Check, Fortschrittsbericht zum Exportieren.
+
 ## 7. Stand der Umsetzung
 - [x] Planung geschrieben (13.12.2026)
 - [x] Gerüst (Startseite mit Klassenwahl, 9 Klassen, 79 Module, Seitenleisten, Workflow) – headless getestet
