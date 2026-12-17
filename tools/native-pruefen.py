@@ -44,9 +44,11 @@ def checker_laden():
 
 
 # ---------------------------------------------------------------- HTML lesen (ohne Fremdpakete)
-ZELLE = re.compile(r'<div[^>]*\bclass="math-exercise-cell[^"]*"[^>]*>')
+# Attributwerte dürfen „>“ enthalten (z. B. „3/4 > 1/2“ in data-pool) – deshalb Anführungszeichen beachten
+_A = r'(?:[^>"]|"[^"]*")*'
+ZELLE = re.compile(r'<div\b' + _A + r'\bclass="math-exercise-cell[^"]*"' + _A + r'>')
 ATTR = re.compile(r'([\w-]+)="([^"]*)"')
-EINGABE = re.compile(r'<(?:input|textarea)\b[^>]*\bdata-answer="([^"]*)"[^>]*>')
+EINGABE = re.compile(r'<(?:input|textarea)\b' + _A + r'\bdata-answer="([^"]*)"' + _A + r'>')
 HUELLE = re.compile(r'<div class="zufall-loesungen" data-fuer="([^"]+)">')
 LOESUNG = re.compile(r'<div class="zufall-loesung[^"]*" data-n="(\d+)">')
 GRENZE = re.compile(r'<div class="(?:zufall-loesungen|math-exercise-cell|lp-help)\b|<section\b')

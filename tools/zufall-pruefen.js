@@ -31,7 +31,10 @@ async function pruefe(cell, nr) {
     if (text && !/prüf|lade|check|loading/i.test(text)) break;
   }
   const frage = cell.querySelector('.math-exercise-question')?.innerText.replace(/\s+/g, ' ').slice(0, 80);
-  if (/✗|ungültig/i.test(text) || !/richtig/i.test(text)) out.fehler.push(`${cell.dataset.label} #${nr}: ${frage} → ${text.replace(/\n/g, ' | ').slice(0, 120)}`);
+  // jedes Feld muss als richtig markiert sein (das Wort „Richtig“ allein reicht nicht: bei mehreren Feldern
+  // steht es auch da, wenn ein anderes Feld „nicht in der gesuchten Form“ ist)
+  const nichtOk = [...cell.querySelectorAll('input[data-answer], textarea[data-answer]')].filter(e => !e.classList.contains('math-input-ok')).length;
+  if (nichtOk || /✗|ungültig/i.test(text) || !/richtig/i.test(text)) out.fehler.push(`${cell.dataset.label} #${nr}: ${frage} → ${text.replace(/\n/g, ' | ').slice(0, 120)}`);
   else out.ok++;
   const huelle = document.querySelector(`.zufall-loesungen[data-fuer="${cell.dataset.label}"]`);
   if (huelle) {

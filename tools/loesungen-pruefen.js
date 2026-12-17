@@ -20,12 +20,15 @@ for (const cell of cells) {
   const fb = cell.querySelector('.math-feedback-area');
   cell.querySelector('.math-check-btn').click();
   let text = '';
-  for (let t = 0; t < 120; t++) {
-    await wait(400);
+  for (let t = 0; t < 960; t++) {
+    await wait(50);
     text = fb.innerText.trim();
     if (text && !/prüf|lade|check|loading/i.test(text)) break;
   }
-  if (/✗|ungültig/i.test(text) || !/richtig/i.test(text)) out.fehler.push(`${cell.dataset.label}: ${text.replace(/\n/g, ' | ').slice(0, 160)}`);
+  // jedes Feld muss als richtig markiert sein (das Wort „Richtig“ allein reicht nicht: bei mehreren Feldern
+  // steht es auch da, wenn ein anderes Feld „nicht in der gesuchten Form“ ist)
+  const nichtOk = [...cell.querySelectorAll('input[data-answer], textarea[data-answer]')].filter(e => !e.classList.contains('math-input-ok')).length;
+  if (nichtOk || /✗|ungültig/i.test(text) || !/richtig/i.test(text)) out.fehler.push(`${cell.dataset.label}: ${text.replace(/\n/g, ' | ').slice(0, 160)}`);
   else out.ok++;
   if (dlg) dlg.close();
 }
