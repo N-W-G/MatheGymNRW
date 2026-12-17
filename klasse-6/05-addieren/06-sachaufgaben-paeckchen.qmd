@@ -1,0 +1,382 @@
+---
+title: "Sachaufgaben und Päckchen"
+description: "Bruch- und Dezimalrechnung im Alltag – und zum Schluss gemischte Rechenpäckchen wie im Heft."
+engine: markdown
+---
+
+Jetzt wendest du alles an. Zuerst kommen Geschichten, in denen zusammengezählt wird, dann Geschichten,
+in denen etwas weggenommen wird. Zum Schluss gibt es **Päckchen**: viele Aufgaben auf einmal, erst alle mit Plus,
+dann alle mit Minus.
+
+::: {.merke}
+**Tipps für Sachaufgaben**
+
+1. Lies die Aufgabe und überlege: Kommt etwas **dazu** (plus) oder wird etwas **weggenommen** (minus)?
+2. Schreibe die Rechnung mit den Zahlen aus dem Text auf.
+3. Rechne, schreibe die **Einheit** an das Ergebnis und überlege, ob es sinnvoll ist.
+:::
+
+## 1 · Sachaufgaben: Zusammenzählen
+
+**Aufgabe 1** ★ 📱 Fußball-AG
+
+```{math-exercise}
+#| label: k6-add-sach-1
+#| mode: exact
+#| zufall: |
+#|   name = {"Emil", "Ben", "Noah", "Aylin", "Mia"}
+#|   n = {2, 3, 4}
+#|   k = {2, 3}
+#|   m = n*k
+#|   a = 1..3
+#|   b = 1..11
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: a*k + b < m
+#|   g = ggt(a*k + b, m)
+In der Fußball-AG macht {{name}} erst $\frac{ {{a}} }{ {{n}} }$ Stunde Aufwärmen und danach $\frac{ {{b}} }{ {{m}} }$ Stunde Passübungen.
+Wie lange war das zusammen? Kürze vollständig.
+
+Antwort: _[{{(a*k+b)//g}}/{{m//g}}] Stunden
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = \frac{ {{a*k}} }{ {{m}} }$, also $\frac{ {{a*k}} }{ {{m}} } + \frac{ {{b}} }{ {{m}} } = \frac{ {{a*k+b}} }{ {{m}} } = \frac{ {{(a*k+b)//g}} }{ {{m//g}} }$ Stunden
+```
+
+::: {.hint}
+Beide Zeiten werden aneinandergehängt: Das ist eine Addition. Bring die Brüche auf einen Nenner.
+:::
+
+**Aufgabe 2** ★★ 📱 Klassenfahrt
+
+```{math-exercise}
+#| label: k6-add-sach-2
+#| zufall: |
+#|   name = {"Aylin", "Lea", "Ben", "Mia", "Emil"}
+#|   a = 250..600
+#|   b = 180..450
+#|   c = 800..1700
+#|   bedingung: a % 5 == 0
+#|   bedingung: b % 5 == 0
+#|   bedingung: c % 5 == 0
+#|   p = a/100
+#|   q = b/100
+#|   r = c/100
+Auf der Klassenfahrt gibt {{name}} {{p|2}} € für eine Fahrkarte, {{q|2}} € für Postkarten und {{r|2}} € für ein Souvenir aus.
+Wie viel Geld hat {{name}} insgesamt ausgegeben?
+
+Antwort: _[{{(a+b+c)/100}}] €
+#| loesung
+${{p|2}} + {{q|2}} + {{r|2}} = {{(a+b+c)/100|2}}$ €
+```
+
+::: {.hint}
+Schreibe die Beträge Komma unter Komma untereinander.
+:::
+
+**Aufgabe 3** ★★ 📱 Wanderung in drei Etappen
+
+Mias Klasse wandert in drei Etappen: $2\frac{1}{2}$ km, $1\frac{3}{4}$ km und $3\frac{1}{4}$ km.
+Wie lang ist die ganze Strecke?
+
+```{math-exercise}
+#| label: k6-add-sach-3
+#| field-labels: Ganze, Zähler, Nenner
+Ganze: _[7] Zähler: _[1] Nenner: _[2] km
+```
+
+::: {.hint}
+Ganze und Bruchteile getrennt addieren. Aus den Bruchteilen $\frac{2}{4}$, $\frac{3}{4}$ und $\frac{1}{4}$ kannst du ein oder mehrere Ganze abspalten.
+:::
+
+::: {.solution}
+Ganze: $2 + 1 + 3 = 6$. Bruchteile: $\frac{2}{4} + \frac{3}{4} + \frac{1}{4} = \frac{6}{4} = 1\frac{1}{2}$.
+Zusammen: $6 + 1\frac{1}{2} = 7\frac{1}{2}$ km.
+:::
+
+**Aufgabe 4** ★★★ 📱 Schokolade teilen
+
+Drei Freunde teilen sich eine Tafel Schokolade. Mia isst $\frac{1}{3}$ der Tafel, Ben $\frac{1}{4}$ und Lea $\frac{1}{6}$.
+Welcher Bruchteil der Tafel ist weg? Kürze vollständig.
+
+```{math-exercise}
+#| label: k6-add-sach-4
+#| mode: exact
+_[3/4] der Tafel
+```
+
+::: {.hint}
+Der Hauptnenner muss für alle drei Nenner passen. Welche Zahl ist durch $3$, $4$ und $6$ teilbar?
+:::
+
+::: {.solution}
+Hauptnenner $12$: $\frac{4}{12} + \frac{3}{12} + \frac{2}{12} = \frac{9}{12} = \frac{3}{4}$.
+:::
+
+**Aufgabe 5** ★★★ 📱 Bruch und Dezimalzahl gemischt
+
+```{math-exercise}
+#| label: k6-add-sach-5
+#| zufall: |
+#|   name = {"Ben", "Noah", "Lea", "Mia", "Aylin"}
+#|   c = 1..8
+#|   w = 1..3
+#|   q = {2, 4, 5}
+#|   x = 1..4
+#|   bedingung: x < q
+#|   bedingung: ggt(x, q) == 1
+{{name}} liest am Vormittag {{c/2}} Stunden und am Nachmittag ${{w}}\frac{ {{x}} }{ {{q}} }$ Stunden.
+Wie viele Stunden sind das insgesamt? Gib das Ergebnis als Dezimalzahl an.
+
+Antwort: _[{{c/2 + w + x/q}}] Stunden
+#| loesung
+Wandle den Bruchteil in eine Dezimalzahl um: $\frac{ {{x}} }{ {{q}} } = {{x/q}}$, also ${{w}}\frac{ {{x}} }{ {{q}} } = {{w + x/q}}$.
+
+${{c/2}} + {{w + x/q}} = {{c/2 + w + x/q}}$ Stunden
+```
+
+::: {.hint}
+Rechne beide Zeiten in Dezimalzahlen oder beide in Brüchen. Mischen geht nicht.
+:::
+
+## 2 · Sachaufgaben: Wegnehmen und Unterschied
+
+**Aufgabe 6** ★ 📱 Taschengeld
+
+```{math-exercise}
+#| label: k6-add-sach-6
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
+#|   B = {20, 25, 30, 40, 50}
+#|   a = 550..1900
+#|   bedingung: a % 5 == 0
+#|   bedingung: a < B*100
+#|   p = a/100
+{{name}} hat {{B}} € und kauft ein Buch für {{p|2}} €. Wie viel Geld bleibt übrig?
+
+Antwort: _[{{(B*100-a)/100}}] €
+#| loesung
+${{B}},00 - {{p|2}} = {{(B*100-a)/100|2}}$ €
+```
+
+::: {.hint}
+Die ganze Zahl kannst du mit $,00$ aufschreiben, dann steht Komma unter Komma.
+:::
+
+**Aufgabe 7** ★ 📱 Farbtopf
+
+```{math-exercise}
+#| label: k6-add-sach-7
+#| mode: exact
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin"}
+#|   n = {2, 3, 4}
+#|   k = {2, 3, 4}
+#|   m = n*k
+#|   b = 1..3
+#|   a = 3..11
+#|   bedingung: b < n
+#|   bedingung: a < m
+#|   bedingung: a > b*k
+#|   g = ggt(a - b*k, m)
+Im Farbtopf sind $\frac{ {{a}} }{ {{m}} }$ Liter Wandfarbe. {{name}} streicht damit ein Poster und braucht $\frac{ {{b}} }{ {{n}} }$ Liter.
+Wie viel Liter Farbe bleiben übrig? Kürze vollständig.
+
+Antwort: _[{{(a-b*k)//g}}/{{m//g}}] Liter
+#| loesung
+$\frac{ {{b}} }{ {{n}} } = \frac{ {{b*k}} }{ {{m}} }$, also $\frac{ {{a}} }{ {{m}} } - \frac{ {{b*k}} }{ {{m}} } = \frac{ {{a-b*k}} }{ {{m}} } = \frac{ {{(a-b*k)//g}} }{ {{m//g}} }$ Liter
+```
+
+::: {.hint}
+Etwas wird verbraucht: Das ist eine Subtraktion. Erweitere den Bruch mit dem kleineren Nenner.
+:::
+
+**Aufgabe 8** ★★ 📱 Holzbrett
+
+Beim Bauen eines Vogelhauses hat Noah ein Brett, das $3\frac{1}{2}$ m lang ist. Er sägt $1\frac{3}{4}$ m ab.
+Wie lang ist das Reststück?
+
+```{math-exercise}
+#| label: k6-add-sach-8
+#| field-labels: Ganze, Zähler, Nenner
+Ganze: _[1] Zähler: _[3] Nenner: _[4] m
+```
+
+::: {.hint}
+Die Bruchteile $\frac{1}{2} = \frac{2}{4}$ und $\frac{3}{4}$ – reicht das zum Abziehen?
+:::
+
+::: {.solution}
+$3\frac{1}{2} = 3\frac{2}{4} = 2\frac{6}{4}$. Ganze: $2 - 1 = 1$. Bruchteile: $\frac{6}{4} - \frac{3}{4} = \frac{3}{4}$.
+Ergebnis: $1\frac{3}{4}$ m.
+:::
+
+**Aufgabe 9** ★★★ 📱 Regentonne
+
+```{math-exercise}
+#| label: k6-add-sach-9
+#| zufall: |
+#|   n1 = {"Aylin", "Lea", "Mia"}
+#|   n2 = {"Ben", "Emil", "Noah"}
+#|   A = 300..900
+#|   b = 21..99
+#|   c = 21..99
+#|   bedingung: A % 10 != 0
+#|   bedingung: b % 10 != 0
+#|   bedingung: c % 10 != 0
+#|   bedingung: A > b + c
+In der Regentonne sind {{A/10}} Liter Wasser. {{n1}} gießt damit die Beete ({{b/10}} Liter) und {{n2}} füllt die Gießkanne ({{c/10}} Liter).
+Wie viel Liter Wasser sind danach noch in der Tonne?
+
+Antwort: _[{{(A-b-c)/10}}] Liter
+#| loesung
+Erst alles zusammenzählen, was entnommen wird: ${{b/10}} + {{c/10}} = {{(b+c)/10}}$ Liter.
+
+${{A/10}} - {{(b+c)/10}} = {{(A-b-c)/10}}$ Liter
+```
+
+::: {.hint}
+Du kannst nacheinander abziehen – oder erst die entnommenen Mengen addieren und dann einmal abziehen.
+:::
+
+**Aufgabe 10** ★★★ 📱 Geschenkband
+
+Eine Rolle Geschenkband ist $5$ m lang. Aylin schneidet $1\frac{1}{2}$ m ab und danach noch $2\frac{3}{4}$ m.
+Wie viel Meter Band sind noch auf der Rolle?
+
+```{math-exercise}
+#| label: k6-add-sach-10
+#| mode: exact
+_[3/4] Meter
+```
+
+::: {.hint}
+Zähle erst zusammen, wie viel abgeschnitten wurde. Dann ziehst du das Ergebnis von $5$ ab.
+:::
+
+::: {.solution}
+Abgeschnitten: $1\frac{1}{2} + 2\frac{3}{4} = 1\frac{2}{4} + 2\frac{3}{4} = 3\frac{5}{4} = 4\frac{1}{4}$ m.
+
+Rest: $5 - 4\frac{1}{4} = \frac{3}{4}$ m.
+:::
+
+## 3 · Päckchen
+
+Hier kommen viele Aufgaben auf einmal – erst alle mit Plus, dann alle mit Minus. Jede Aufgabe zählt einzeln.
+
+**Päckchen A** ★★ Brüche (gekürzt eingeben)
+
+```{math-exercise}
+#| label: k6-add-pack-1
+#| mode: exact
+#| field-labels: a, b, c, d, e, f, g, h, i, j, k, l
+a) $\frac{3}{8} + \frac{2}{8} =$ _[5/8]
+b) $\frac{5}{12} + \frac{4}{12} =$ _[3/4]
+c) $\frac{1}{2} + \frac{3}{8} =$ _[7/8]
+d) $\frac{2}{3} + \frac{1}{6} =$ _[5/6]
+e) $\frac{1}{3} + \frac{1}{4} =$ _[7/12]
+f) $\frac{3}{4} + \frac{5}{6} =$ _[19/12]
+g) $\frac{7}{9} - \frac{4}{9} =$ _[1/3]
+h) $\frac{11}{12} - \frac{5}{12} =$ _[1/2]
+i) $\frac{5}{6} - \frac{1}{3} =$ _[1/2]
+j) $\frac{7}{8} - \frac{3}{4} =$ _[1/8]
+k) $\frac{2}{3} - \frac{1}{4} =$ _[5/12]
+l) $\frac{5}{6} - \frac{3}{10} =$ _[8/15]
+```
+
+::: {.hint}
+Die Aufgaben a) bis f) sind Additionen, g) bis l) Subtraktionen. Es steigt von gleichem Nenner bis zu beliebigen Nennern.
+:::
+
+::: {.solution}
+a) $\frac{5}{8}$ b) $\frac{9}{12} = \frac{3}{4}$ c) $\frac{4}{8} + \frac{3}{8} = \frac{7}{8}$ d) $\frac{4}{6} + \frac{1}{6} = \frac{5}{6}$
+e) $\frac{4}{12} + \frac{3}{12} = \frac{7}{12}$ f) $\frac{9}{12} + \frac{10}{12} = \frac{19}{12}$ g) $\frac{3}{9} = \frac{1}{3}$ h) $\frac{6}{12} = \frac{1}{2}$
+i) $\frac{5}{6} - \frac{2}{6} = \frac{1}{2}$ j) $\frac{7}{8} - \frac{6}{8} = \frac{1}{8}$ k) $\frac{8}{12} - \frac{3}{12} = \frac{5}{12}$ l) $\frac{25}{30} - \frac{9}{30} = \frac{16}{30} = \frac{8}{15}$
+:::
+
+**Päckchen B** ★★★ Gemischte Zahlen (Ergebnis als unechter Bruch)
+
+Beispiel: $2\frac{1}{2}$ schreibst du als `5/2`.
+
+```{math-exercise}
+#| label: k6-add-pack-2
+#| field-labels: a, b, c, d, e, f
+a) $1\frac{1}{2} + 2\frac{1}{4} =$ _[15/4]
+b) $2\frac{2}{3} + 1\frac{1}{6} =$ _[23/6]
+c) $3\frac{3}{4} + 1\frac{3}{8} =$ _[41/8]
+d) $4\frac{3}{4} - 1\frac{1}{4} =$ _[7/2]
+e) $5\frac{1}{3} - 2\frac{5}{6} =$ _[5/2]
+f) $6 - 2\frac{3}{8} =$ _[29/8]
+```
+
+::: {.hint}
+Zuerst die Ganzen und Bruchteile einzeln, dann am Ende in einen unechten Bruch umwandeln: $3\frac{3}{4} = \frac{15}{4}$.
+:::
+
+::: {.solution}
+a) $3\frac{3}{4} = \frac{15}{4}$ b) $3\frac{5}{6} = \frac{23}{6}$ c) $5\frac{1}{8} = \frac{41}{8}$ d) $3\frac{1}{2} = \frac{7}{2}$ e) $2\frac{1}{2} = \frac{5}{2}$ f) $3\frac{5}{8} = \frac{29}{8}$
+:::
+
+**Päckchen C** ★★ Dezimalzahlen
+
+```{math-exercise}
+#| label: k6-add-pack-3
+#| field-labels: a, b, c, d, e, f
+#| zufall: |
+#|   a1 = 11..89
+#|   b1 = 11..89
+#|   a2 = 111..499
+#|   b2 = 111..499
+#|   a3 = 11..89
+#|   b3 = 101..899
+#|   c1 = 51..99
+#|   d1 = 11..49
+#|   c2 = 501..999
+#|   d2 = 111..499
+#|   e = 3..20
+#|   f = 101..399
+#|   bedingung: a1 % 10 != 0
+#|   bedingung: b1 % 10 != 0
+#|   bedingung: a2 % 10 != 0
+#|   bedingung: b2 % 10 != 0
+#|   bedingung: a3 % 10 != 0
+#|   bedingung: b3 % 10 != 0
+#|   bedingung: c1 % 10 != 0
+#|   bedingung: d1 % 10 != 0
+#|   bedingung: c2 % 10 != 0
+#|   bedingung: d2 % 10 != 0
+#|   bedingung: f % 10 != 0
+a) ${{a1/10}} + {{b1/10}} =$ _[{{(a1+b1)/10}}]
+b) ${{a2/100}} + {{b2/100}} =$ _[{{(a2+b2)/100}}]
+c) ${{a3/10}} + {{b3/100}} =$ _[{{(a3*10+b3)/100}}]
+d) ${{c1/10}} - {{d1/10}} =$ _[{{(c1-d1)/10}}]
+e) ${{c2/100}} - {{d2/100}} =$ _[{{(c2-d2)/100}}]
+f) ${{e}} - {{f/100}} =$ _[{{(e*100-f)/100}}]
+#| loesung
+a) ${{(a1+b1)/10}}$ b) ${{(a2+b2)/100}}$ c) ${{(a3*10+b3)/100}}$ d) ${{(c1-d1)/10}}$ e) ${{(c2-d2)/100}}$ f) ${{(e*100-f)/100}}$
+
+Komma unter Komma, fehlende Stellen mit Nullen auffüllen.
+```
+
+::: {.hint}
+Aufgaben a) bis c) sind Additionen, d) bis f) Subtraktionen. Komma unter Komma!
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe: Aylin denkt sich eine Zahl
+
+Aylin denkt sich eine Zahl. Sie addiert $\frac{3}{4}$, zieht dann $\frac{1}{2}$ ab und erhält $\frac{7}{8}$.
+Welche Zahl hat sie sich gedacht?
+
+```{math-exercise}
+#| label: k6-add-sach-11
+#| mode: exact
+_[5/8]
+```
+
+::: {.hint}
+Rechne rückwärts: Beginne bei $\frac{7}{8}$ und mache die Rechenschritte rückgängig.
+:::
+
+::: {.solution}
+Rückwärts: $\frac{7}{8} + \frac{1}{2} = \frac{7}{8} + \frac{4}{8} = \frac{11}{8}$, dann $\frac{11}{8} - \frac{3}{4} = \frac{11}{8} - \frac{6}{8} = \frac{5}{8}$.
+Probe: $\frac{5}{8} + \frac{6}{8} = \frac{11}{8}$, $\frac{11}{8} - \frac{4}{8} = \frac{7}{8}$ ✓
+:::
