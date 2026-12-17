@@ -57,6 +57,11 @@ table { background: var(--lp-surface); border-radius: .6rem; overflow: hidden; }
 // Tabellen nicht über die volle (jetzt sehr breite) Spalte ziehen
 main.content table { width: auto; min-width: min(100%, 560px); }
 main.content table td, main.content table th { padding-right: 2rem; }
+// Handy: weniger Innenabstand, damit Tabellen nicht über den Rand ragen; was dann noch zu breit ist, scrollt in sich
+@media (max-width: 576px) {
+  main.content table td, main.content table th { padding-right: .75rem; }
+  main.content table:not(.strichliste-tabelle) { display: block; max-width: 100%; overflow-x: auto; }
+}
 
 // Monaco-Editor (py-exercise) an die Morph-Töne anpassen
 .py-exercise-editor .monaco-editor,

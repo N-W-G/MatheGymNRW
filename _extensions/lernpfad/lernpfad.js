@@ -91,6 +91,7 @@
       viewTitle: 'View and start page', viewEx: 'Exercises',
       viewOptions: [['compact', 'Compact: answer field with ✓, everything else behind ⋯ (opens by itself after a wrong answer)'], ['full', 'Detailed: all buttons always visible']],
       quickCheck: 'Check', quickMore: 'More: hints, solution, feedback',
+      pinOn: 'Always show these buttons (for all exercises)', pinOff: 'Unpin: hide these buttons behind ⋯ again', pinLabel: 'Pin', pinnedLabel: 'Pinned',
       startTitle: 'Start page', startIntro: 'Where should the site open when you come back?',
       startOptions: [['overview', 'Overview (choose your level)'], ['track', 'My last level'], ['last', 'The page I visited last']],
       startNote: 'The logo at the top left always leads to the overview.', startSaved: 'Saved.',
@@ -162,6 +163,7 @@
       viewTitle: 'Ansicht und Startseite', viewEx: 'Aufgaben',
       viewOptions: [['compact', 'Kompakt: Antwortfeld mit ✓, alles andere hinter ⋯ (klappt nach einer falschen Antwort von selbst auf)'], ['full', 'Ausführlich: alle Knöpfe immer sichtbar']],
       quickCheck: 'Überprüfen', quickMore: 'Mehr: Hinweise, Lösung, Feedback',
+      pinOn: 'Diese Knöpfe immer zeigen (bei allen Aufgaben)', pinOff: 'Lösen: Knöpfe wieder hinter ⋯ verstecken', pinLabel: 'Anpinnen', pinnedLabel: 'Angepinnt',
       startTitle: 'Startseite', startIntro: 'Wo soll die Seite starten, wenn du wiederkommst?',
       startOptions: [['overview', 'Übersicht (Klassenwahl)'], ['track', 'Zuletzt bearbeitete Klasse'], ['last', 'Zuletzt bearbeitete Seite']],
       startNote: 'Das Logo oben links führt immer zur Übersicht.', startSaved: 'Gespeichert.',
@@ -1628,7 +1630,22 @@
   // Hinweis/Lösung hinter ⋯. Nach einer falschen Antwort klappt die Hilfeleiste von selbst auf.
   // Tests (.lp-test) bleiben unverändert.
   const viewMode = () => selection.ansicht === 'full' ? 'full' : 'compact';
-  function applyView() { document.body.classList.toggle('lp-kompakt', viewMode() === 'compact'); }
+  function applyView() {
+    const compact = viewMode() === 'compact';
+    document.body.classList.toggle('lp-kompakt', compact);
+    for (const b of document.querySelectorAll('.lp-pin')) {
+      b.setAttribute('aria-pressed', String(!compact));
+      b.title = compact ? T.pinOn : T.pinOff;
+      b.querySelector('.lp-pin-text').textContent = ` ${compact ? T.pinLabel : T.pinnedLabel}`;
+    }
+  }
+  // 📌 in der Prüfleiste: wie „Anpinnen“ in Word – hält die Leiste bei allen Aufgaben offen (= Ansicht „ausführlich“)
+  function togglePin(btn) {
+    selection.ansicht = viewMode() === 'compact' ? 'full' : 'compact';
+    saveSelection();
+    applyView();
+    if (btn && btn.isConnected) btn.focus();
+  }
   const compactCells = {};
   function setupCompact() {
     for (const cell of document.querySelectorAll('.math-exercise-cell')) {
@@ -1643,6 +1660,15 @@
       const inputs = q.querySelectorAll('input, textarea, math-field');
       const last = inputs[inputs.length - 1];
       if (last) last.after(box); else q.appendChild(box);
+      const controls = cell.querySelector('.math-exercise-controls');
+      if (controls) {
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'lp-pin';
+        pin.innerHTML = `📌<span class="lp-pin-text"> ${T.pinLabel}</span>`;
+        pin.addEventListener('click', () => togglePin(pin));
+        controls.appendChild(pin);
+      }
       const more = box.querySelector('.lp-quick-more');
       box.querySelector('.lp-quick-check').addEventListener('click', () => check.click());
       more.addEventListener('click', () => {
@@ -1698,6 +1724,7 @@
   setupTests();
   setupLkBlocks();
   setupCompact();
+  applyView();
   refreshExercises();
   fetch(url('course.json'))
     .then(r => r.json())
