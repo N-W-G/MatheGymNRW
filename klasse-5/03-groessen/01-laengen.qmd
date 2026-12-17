@@ -1,137 +1,662 @@
 ---
-title: "Längen und Maßstab"
-description: "Längeneinheiten umrechnen und mit dem Maßstab rechnen."
+title: "Längen umrechnen"
+description: "Meter, Kilometer, Zentimeter und Millimeter: in kleinere und größere Einheiten umrechnen, gemischte Angaben zerlegen und zusammenfassen."
 engine: markdown
 ---
 
-Eine **Größe** besteht aus **Maßzahl** und **Einheit**: $3\,\text{km}$, $25\,\text{cm}$.
+📏 Ob Schulweg, Weitsprung oder Handy-Länge: Überall stecken **Größen**. Eine Größe besteht aus
+**Maßzahl** und **Einheit**, zum Beispiel $3\,\text{km}$ oder $25\,\text{cm}$.
 
 ::: {.merke}
 **Längeneinheiten**
 
-$1\,\text{km} = 1\,000\,\text{m}$ $\quad 1\,\text{m} = 10\,\text{dm}$ $\quad 1\,\text{dm} = 10\,\text{cm}$ $\quad 1\,\text{cm} = 10\,\text{mm}$
+$1\,\text{km} = 1\,000\,\text{m}$
 
-Beim Umrechnen in eine **kleinere** Einheit wird die Maßzahl **größer** (mal), in eine **größere** Einheit wird sie **kleiner** (geteilt).
+$1\,\text{m} = 10\,\text{dm} = 100\,\text{cm}$
+
+$1\,\text{cm} = 10\,\text{mm}$
+
+Kleinere Einheit → Maßzahl wird **größer** (mal).
+
+Größere Einheit → Maßzahl wird **kleiner** (geteilt).
 :::
 
 ::: {.merke}
-**Maßstab** $1 : 25\,000$ bedeutet: $1\,\text{cm}$ auf der Karte sind $25\,000\,\text{cm} = 250\,\text{m}$ in Wirklichkeit.
+**Das Komma trennt zwei Einheiten.**
+
+$2{,}5\,\text{km} = 2\,\text{km}\ 500\,\text{m}$ $\quad$ $3{,}05\,\text{m} = 3\,\text{m}\ 5\,\text{cm}$
+
+Bei Meter und Zentimeter stehen **zwei** Stellen hinter dem Komma, bei Kilometer und Meter **drei**. Mehr dazu findest du später im Abschnitt „Geld und Kommaschreibweise“.
 :::
 
-## Deine Aufgaben
+## 1 · In eine kleinere Einheit umrechnen
 
-**Aufgabe 1:** Rechne um.
+Du willst eine Länge in einer **kleineren** Einheit angeben? Dann passen mehr davon hinein – die Maßzahl
+wird größer. Du rechnest **mal**.
+
+::: {.merke}
+km → m: $\cdot\, 1\,000$ $\quad$ m → cm: $\cdot\, 100$ $\quad$ cm → mm: $\cdot\, 10$
+
+Beim Mal-Rechnen mit $10$, $100$, $1\,000$ rückt das Komma nach rechts (oder du hängst Nullen an).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="2,5 km in Meter"}
+Wie viele Meter sind $2{,}5\,\text{km}$?
+
+::: {.schritt frage="Welche Einheit ist kleiner, km oder m? Wie viele m sind 1 km?"}
+$1\,\text{km} = 1\,000\,\text{m}$. Meter ist die kleinere Einheit, die Maßzahl wird also größer.
+:::
+
+::: {.schritt}
+Rechne mal $1\,000$: $2{,}5 \cdot 1\,000 = 2\,500$.
+:::
+
+::: {.schritt frage="Passt das Ergebnis?"}
+$2{,}5\,\text{km} = 2\,500\,\text{m}$. Kontrolle: $2\,\text{km}$ sind $2\,000\,\text{m}$, dazu ein halber Kilometer ($500\,\text{m}$) ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechne um.
 
 ```{math-exercise}
 #| label: k5-groe-laenge-1
 #| field-labels: m, cm, mm
-$4\,\text{km} =$ _[4000] m
-$3\,\text{m} =$ _[300] cm
-$7\,\text{cm} =$ _[70] mm
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 11..99
+#|   bedingung: c % 10 != 0
+${{a}}\,\text{km} =$ _[{{a*1000}}] m
+
+${{b}}\,\text{m} =$ _[{{b*100}}] cm
+
+${{c}}\,\text{cm} =$ _[{{c*10}}] mm
+#| loesung
+${{a}}\,\text{km} = {{a}} \cdot 1\,000\,\text{m} = {{a*1000}}\,\text{m}$
+
+${{b}}\,\text{m} = {{b}} \cdot 100\,\text{cm} = {{b*100}}\,\text{cm}$
+
+${{c}}\,\text{cm} = {{c}} \cdot 10\,\text{mm} = {{c*10}}\,\text{mm}$
 ```
 
 ::: {.hint}
-Von km nach m: mal $1\,000$. Von m nach cm: mal $100$ (m → dm → cm).
+Von km nach m: mal $1\,000$. Von m nach cm: mal $100$. Von cm nach mm: mal $10$.
 :::
 
-::: {.solution}
-$4\,000\,\text{m}$, $300\,\text{cm}$, $70\,\text{mm}$.
+**Aufgabe 2** ★★ Die Laufstrecke beim Sportfest ist angegeben in km. Wie viele Meter sind das?
+
+```{math-exercise}
+#| label: k5-groe-laenge-8
+#| mode: numeric
+#| zufall: |
+#|   x = 1.5..4.5 schritt 0.5
+#|   bedingung: x != 3
+Strecke: ${{x}}\,\text{km} =$ _[{{x*1000}}] m
+#| loesung
+${{x}}\,\text{km} = {{x}} \cdot 1\,000\,\text{m} = {{x*1000}}\,\text{m}$
+```
+
+::: {.hint}
+Mal $1\,000$ heißt: Das Komma rutscht um drei Stellen nach rechts. Fehlende Stellen füllst du mit Nullen.
 :::
 
-**Aufgabe 2:** Schreibe in der angegebenen Einheit. Kommazahlen kannst du mit Komma eingeben.
+**Aufgabe 3** ★★ Zwei Schritte: erst in Meter, dann in Zentimeter.
+
+```{math-exercise}
+#| label: k5-groe-laenge-9
+#| zufall: |
+#|   a = 2..9
+${{a}}\,\text{km} =$ _[{{a*100000}}] cm
+#| loesung
+${{a}}\,\text{km} = {{a*1000}}\,\text{m}$ und ${{a*1000}}\,\text{m} = {{a*100000}}\,\text{cm}$.
+```
+
+::: {.hint}
+Geh in zwei Schritten vor: km → m und danach m → cm. Das wird eine ziemlich große Zahl.
+:::
+
+**Aufgabe 4** ★★★ Fehler finden: Ben hat gerechnet.
+
+```{math-exercise}
+#| label: k5-groe-laenge-10
+#| zufall: |
+#|   m = 2..9
+#|   c = 11..99
+#|   bedingung: c % 10 != 0
+#|   x = m*1000 + c*10
+Ben sagt: „${{m}}{,}{{c}}\,\text{m}$ sind ${{m*100 + c}}\,\text{mm}$.“ Das stimmt nicht.
+
+Wie viele Millimeter sind ${{m}}{,}{{c}}\,\text{m}$ wirklich? _[{{x}}] mm
+#| loesung
+${{m}}{,}{{c}}\,\text{m} = {{m}}\,\text{m}\ {{c}}\,\text{cm} = {{m*1000}}\,\text{mm} + {{c*10}}\,\text{mm} = {{x}}\,\text{mm}$.
+
+Ben hat nur mit $100$ gerechnet. Von Meter zu Millimeter ist es aber mal $1\,000$.
+```
+
+::: {.hint}
+Ein Meter hat $1\,000$ Millimeter. Rechne mit $1\,000$ und nicht mit $100$.
+:::
+
+**Aufgabe 5** ★★ 🏅 Beim Sportfest springt ein Kind weit. Wie viele Zentimeter sind das?
+
+```{math-exercise}
+#| label: k5-groe-laenge-11
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+#|   c = 205..395
+#|   bedingung: c % 10 != 0
+#|   x = c/100
+{{name}} springt beim Sportfest ${{x|2}}\,\text{m}$ weit.
+
+Das sind _[{{c}}] cm.
+#| loesung
+${{x|2}}\,\text{m} = {{x|2}} \cdot 100\,\text{cm} = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Mal $100$: Das Komma rückt um zwei Stellen nach rechts.
+:::
+
+## 2 · In eine größere Einheit umrechnen
+
+Jetzt andersherum: Du gibst eine Länge in einer **größeren** Einheit an. Dann braucht man weniger davon –
+die Maßzahl wird kleiner. Du rechnest **geteilt**, und es entstehen oft Kommazahlen.
+
+::: {.merke}
+cm → m: $:\, 100$ $\quad$ m → km: $:\, 1\,000$ $\quad$ mm → cm: $:\, 10$
+
+Beim Teilen durch $10$, $100$, $1\,000$ rückt das Komma nach links.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="350 cm in Meter"}
+Wie viele Meter sind $350\,\text{cm}$?
+
+::: {.schritt frage="Soll die Maßzahl größer oder kleiner werden?"}
+Meter ist die größere Einheit, die Maßzahl wird also kleiner. Du rechnest geteilt.
+:::
+
+::: {.schritt}
+$1\,\text{m} = 100\,\text{cm}$, also: $350 : 100 = 3{,}5$.
+:::
+
+::: {.schritt frage="Passt das Ergebnis?"}
+$350\,\text{cm} = 3{,}5\,\text{m}$. Kontrolle: $3\,\text{m}$ sind $300\,\text{cm}$, ein halber Meter sind $50\,\text{cm}$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechne um.
 
 ```{math-exercise}
 #| label: k5-groe-laenge-2
-#| mode: numeric
 #| field-labels: m, km, cm
-$250\,\text{cm} =$ _[2.5] m
-$3\,500\,\text{m} =$ _[3.5] km
-$4\,\text{m}\ 5\,\text{cm} =$ _[405] cm
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+${{a*100}}\,\text{cm} =$ _[{{a}}] m
+
+${{b*1000}}\,\text{m} =$ _[{{b}}] km
+
+${{c*10}}\,\text{mm} =$ _[{{c}}] cm
+#| loesung
+${{a*100}}\,\text{cm} = {{a*100}} : 100\,\text{m} = {{a}}\,\text{m}$
+
+${{b*1000}}\,\text{m} = {{b*1000}} : 1\,000\,\text{km} = {{b}}\,\text{km}$
+
+${{c*10}}\,\text{mm} = {{c*10}} : 10\,\text{cm} = {{c}}\,\text{cm}$
 ```
 
 ::: {.hint}
-$100\,\text{cm} = 1\,\text{m}$, also sind $250\,\text{cm}$ zweieinhalb Meter. Achtung bei $4\,\text{m}\ 5\,\text{cm}$: Das sind nicht $45\,\text{cm}$!
+Du wechselst zur größeren Einheit, also wird geteilt: durch $100$, durch $1\,000$, durch $10$.
 :::
 
-::: {.solution}
-$2{,}5\,\text{m}$; $3{,}5\,\text{km}$; $400\,\text{cm} + 5\,\text{cm} = 405\,\text{cm}$.
-:::
-
-**Aufgabe 3:** Auf einer Wanderkarte mit dem Maßstab $1 : 50\,000$ ist ein Weg $6\,\text{cm}$ lang. Wie lang ist er in Wirklichkeit?
+**Aufgabe 2** ★★ Gib in Meter an (mit Komma).
 
 ```{math-exercise}
-#| label: k5-groe-laenge-3
-Länge: _[3] km
-```
-
-::: {.hint}
-$6\,\text{cm} \cdot 50\,000 = 300\,000\,\text{cm}$. Rechne das in km um: $100\,000\,\text{cm} = 1\,\text{km}$.
-:::
-
-::: {.solution}
-$300\,000\,\text{cm} = 3\,000\,\text{m} = 3\,\text{km}$.
-:::
-
-**Aufgabe 4:** Ein Modellauto im Maßstab $1 : 20$ ist $22\,\text{cm}$ lang. Wie lang ist das echte Auto in Metern?
-
-```{math-exercise}
-#| label: k5-groe-laenge-4
+#| label: k5-groe-laenge-12
 #| mode: numeric
-Länge: _[4.4] m
+#| zufall: |
+#|   c = 105..895
+#|   bedingung: c % 10 != 0
+${{c}}\,\text{cm} =$ _[{{c/100}}] m
+#| loesung
+${{c}}\,\text{cm} = {{c}} : 100\,\text{m} = {{c/100}}\,\text{m}$
 ```
 
 ::: {.hint}
-Das echte Auto ist 20-mal so lang wie das Modell.
+Teile durch $100$ – das Komma wandert um zwei Stellen nach links.
 :::
 
-::: {.solution}
-$22\,\text{cm} \cdot 20 = 440\,\text{cm} = 4{,}4\,\text{m}$.
+**Aufgabe 3** ★★ Gib in Kilometer an (mit Komma).
+
+```{math-exercise}
+#| label: k5-groe-laenge-13
+#| mode: numeric
+#| zufall: |
+#|   m = 250..9750 schritt 50
+#|   bedingung: m % 1000 != 0
+${{m}}\,\text{m} =$ _[{{m/1000}}] km
+#| loesung
+${{m}}\,\text{m} = {{m}} : 1\,000\,\text{km} = {{m/1000}}\,\text{km}$
+```
+
+::: {.hint}
+Teile durch $1\,000$ – das Komma wandert um drei Stellen nach links.
 :::
 
-**Aufgabe 5:** Rechne um.
+**Aufgabe 4** ★★★ Aufgepasst bei den Nullen nach dem Komma!
+
+```{math-exercise}
+#| label: k5-groe-laenge-14
+#| mode: numeric
+#| zufall: |
+#|   c = 5..95
+#|   bedingung: c % 10 != 0
+${{c}}\,\text{mm} =$ _[{{c/1000}}] m
+#| loesung
+${{c}}\,\text{mm}$ sind ${{c/10}}\,\text{cm}$, und das sind ${{c/1000}}\,\text{m}$.
+
+Direkt: $1\,\text{m} = 1\,000\,\text{mm}$, also ${{c}} : 1\,000 = {{c/1000}}$.
+```
+
+::: {.hint}
+Von mm nach m ist der Faktor $1\,000$. Das Ergebnis ist kleiner als ein Zehntel Meter – direkt hinter dem Komma stehen deshalb mindestens eine, manchmal zwei Nullen.
+:::
+
+**Aufgabe 5** ★★ ⚽ Beim Fußballtraining läuft ein Kind sich warm. Wie viele Kilometer sind das?
+
+```{math-exercise}
+#| label: k5-groe-laenge-15
+#| mode: numeric
+#| zufall: |
+#|   name = {"Emil", "Lea", "Noah", "Aylin", "Ben", "Mia"}
+#|   m = 1250..3750 schritt 250
+#|   bedingung: m % 1000 != 0
+{{name}} läuft sich beim Training {{m}} m warm.
+
+Das sind _[{{m/1000}}] km.
+#| loesung
+${{m}}\,\text{m} = {{m}} : 1\,000\,\text{km} = {{m/1000}}\,\text{km}$.
+```
+
+::: {.hint}
+Teile durch $1\,000$.
+:::
+
+## 3 · In gemischte Einheiten zerlegen
+
+Eine Länge wie $345\,\text{cm}$ sagt man auch so: „3 Meter und 45 Zentimeter“. Hier trägst du
+**beide Teile** in getrennte Felder ein.
+
+::: {.merke}
+$345\,\text{cm} = 3\,\text{m}\ 45\,\text{cm}$
+
+Die Hunderter sind die Meter, der Rest sind die Zentimeter.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="4 270 m in km und m"}
+Schreibe $4\,270\,\text{m}$ mit zwei Einheiten.
+
+::: {.schritt frage="Wie viele ganze Kilometer stecken in 4 270 m?"}
+$1\,\text{km} = 1\,000\,\text{m}$. In $4\,270$ stecken $4$ Tausender, also $4\,\text{km}$.
+:::
+
+::: {.schritt}
+Übrig bleiben $4\,270 - 4\,000 = 270$, also $270\,\text{m}$.
+:::
+
+::: {.schritt}
+$4\,270\,\text{m} = 4\,\text{km}\ 270\,\text{m}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zerlege.
+
+```{math-exercise}
+#| label: k5-groe-laenge-16
+#| field-labels: m, cm
+#| zufall: |
+#|   c = 101..899
+#|   bedingung: c % 100 != 0
+${{c}}\,\text{cm} =$ _[{{c//100}}] m _[{{c%100}}] cm
+#| loesung
+${{c}}\,\text{cm} = {{c//100}}\,\text{m}\ {{c%100}}\,\text{cm}$, denn ${{c//100}}\,\text{m} = {{c//100*100}}\,\text{cm}$ und es bleiben ${{c%100}}\,\text{cm}$.
+```
+
+::: {.hint}
+Wie viele volle Hunderter stecken in der Zahl? Das sind die Meter. Der Rest sind Zentimeter.
+:::
+
+**Aufgabe 2** ★ Zerlege.
+
+```{math-exercise}
+#| label: k5-groe-laenge-17
+#| field-labels: km, m
+#| zufall: |
+#|   m = 1100..9900
+#|   bedingung: m % 1000 != 0
+${{m}}\,\text{m} =$ _[{{m//1000}}] km _[{{m%1000}}] m
+#| loesung
+${{m}}\,\text{m} = {{m//1000}}\,\text{km}\ {{m%1000}}\,\text{m}$
+```
+
+::: {.hint}
+Die Tausender sind die Kilometer, der Rest sind Meter.
+:::
+
+**Aufgabe 3** ★★ Zerlege in cm und mm.
+
+```{math-exercise}
+#| label: k5-groe-laenge-18
+#| field-labels: cm, mm
+#| zufall: |
+#|   a = 101..995
+#|   bedingung: a % 10 != 0
+${{a}}\,\text{mm} =$ _[{{a//10}}] cm _[{{a%10}}] mm
+#| loesung
+${{a}}\,\text{mm} = {{a//10}}\,\text{cm}\ {{a%10}}\,\text{mm}$, denn $1\,\text{cm} = 10\,\text{mm}$.
+```
+
+::: {.hint}
+Wie viele volle Zehner stecken in der Zahl? Das sind die Zentimeter. Die Einer sind Millimeter.
+:::
+
+**Aufgabe 4** ★★★ Von der Kommazahl zu zwei Einheiten – achte auf die Null!
+
+```{math-exercise}
+#| label: k5-groe-laenge-19
+#| field-labels: m, cm
+#| zufall: |
+#|   m = 1..9
+#|   c = 1..9
+#|   x = m*100 + c
+${{m}}{,}0{{c}}\,\text{m} =$ _[{{m}}] m _[{{c}}] cm
+#| loesung
+${{m}}{,}0{{c}}\,\text{m} = {{x}}\,\text{cm} = {{m}}\,\text{m}\ {{c}}\,\text{cm}$
+
+Die Stelle direkt hinter dem Komma sind Dezimeter ($0$), die nächste Stelle sind Zentimeter (${{c}}$).
+```
+
+::: {.hint}
+Zwei Stellen hinter dem Komma bei Metern sind die Zentimeter. Zum Beispiel ist $0{,}05\,\text{m} = 5\,\text{cm}$.
+:::
+
+**Aufgabe 5** ★★ 📚 Im Klassenzimmer steht ein neues Regal. Wie breit ist es in Meter und Zentimeter?
+
+```{math-exercise}
+#| label: k5-groe-laenge-20
+#| field-labels: m, cm
+#| zufall: |
+#|   c = 125..295
+#|   bedingung: c % 5 == 0
+#|   bedingung: c % 100 != 0
+Das Regal ist {{c}} cm breit.
+
+Das sind _[{{c//100}}] m _[{{c%100}}] cm.
+#| loesung
+${{c}}\,\text{cm} = {{c//100}}\,\text{m}\ {{c%100}}\,\text{cm}$
+```
+
+::: {.hint}
+Wie bei den Aufgaben davor: Hunderter sind Meter, der Rest sind Zentimeter.
+:::
+
+## 4 · Gemischte Längen zusammenfassen
+
+Jetzt andersherum: Aus zwei Einheiten wird **eine**. Rechne alles in die kleinere Einheit um und addiere.
+
+::: {.merke}
+$4\,\text{m}\ 5\,\text{cm} = 400\,\text{cm} + 5\,\text{cm} = 405\,\text{cm}$
+
+Achtung: Das sind **nicht** $45\,\text{cm}$! Die Zentimeter haben zwei Stellen, also steht bei $5\,\text{cm}$ eine $0$ davor: $05$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="3 km 250 m in Meter"}
+Schreibe $3\,\text{km}\ 250\,\text{m}$ nur in Metern.
+
+::: {.schritt frage="Wie viele Meter sind 3 km?"}
+$3\,\text{km} = 3 \cdot 1\,000\,\text{m} = 3\,000\,\text{m}$
+:::
+
+::: {.schritt}
+Dazu kommen die $250\,\text{m}$: $3\,000 + 250 = 3\,250$.
+:::
+
+::: {.schritt}
+$3\,\text{km}\ 250\,\text{m} = 3\,250\,\text{m}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ In Zentimeter.
+
+```{math-exercise}
+#| label: k5-groe-laenge-21
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..99
+#|   bedingung: b % 10 != 0
+${{a}}\,\text{m}\ {{b}}\,\text{cm} =$ _[{{a*100+b}}] cm
+#| loesung
+${{a}}\,\text{m} = {{a*100}}\,\text{cm}$, dazu ${{b}}\,\text{cm}$: ${{a*100}} + {{b}} = {{a*100+b}}$.
+```
+
+::: {.hint}
+Erst die Meter in Zentimeter umrechnen, dann die Zentimeter dazuzählen.
+:::
+
+**Aufgabe 2** ★ In Meter.
+
+```{math-exercise}
+#| label: k5-groe-laenge-22
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..999
+#|   bedingung: b % 100 != 0
+${{a}}\,\text{km}\ {{b}}\,\text{m} =$ _[{{a*1000+b}}] m
+#| loesung
+${{a}}\,\text{km} = {{a*1000}}\,\text{m}$, dazu ${{b}}\,\text{m}$: ${{a*1000}} + {{b}} = {{a*1000+b}}$.
+```
+
+::: {.hint}
+Die Kilometer werden zu Tausendern. Die Meter kommen dahinter.
+:::
+
+**Aufgabe 3** ★★ In Millimeter.
+
+```{math-exercise}
+#| label: k5-groe-laenge-23
+#| zufall: |
+#|   a = 2..49
+#|   b = 1..9
+${{a}}\,\text{cm}\ {{b}}\,\text{mm} =$ _[{{a*10+b}}] mm
+#| loesung
+${{a}}\,\text{cm} = {{a*10}}\,\text{mm}$, dazu ${{b}}\,\text{mm}$: ${{a*10}} + {{b}} = {{a*10+b}}$.
+```
+
+::: {.hint}
+$1\,\text{cm}$ sind $10\,\text{mm}$.
+:::
+
+**Aufgabe 4** ★★★ Zwei Längen zusammenfassen.
+
+```{math-exercise}
+#| label: k5-groe-laenge-24
+#| field-labels: m, cm
+#| zufall: |
+#|   a1 = 1..4
+#|   b1 = 25..95
+#|   a2 = 1..4
+#|   b2 = 25..95
+#|   bedingung: b1 + b2 > 100
+#|   bedingung: b1 % 5 == 0
+#|   bedingung: b2 % 5 == 0
+#|   t = a1*100 + b1 + a2*100 + b2
+Ein Seil ist ${{a1}}\,\text{m}\ {{b1}}\,\text{cm}$ lang, ein zweites ${{a2}}\,\text{m}\ {{b2}}\,\text{cm}$. Zusammen sind sie _[{{t//100}}] m _[{{t%100}}] cm lang.
+#| loesung
+Meter: ${{a1}} + {{a2}} = {{a1+a2}}\,\text{m}$. Zentimeter: ${{b1}} + {{b2}} = {{b1+b2}}\,\text{cm}$, das sind $1\,\text{m}\ {{b1+b2-100}}\,\text{cm}$.
+
+Zusammen: ${{t//100}}\,\text{m}\ {{t%100}}\,\text{cm}$.
+```
+
+::: {.hint}
+Zähle Meter und Zentimeter getrennt zusammen. Ab $100\,\text{cm}$ wird daraus ein Meter.
+:::
+
+**Aufgabe 5** ★★ 🚴 Wie weit ist die Radtour in Metern?
+
+```{math-exercise}
+#| label: k5-groe-laenge-25
+#| zufall: |
+#|   a = 3..19
+#|   b = 105..995
+#|   bedingung: b % 5 == 0
+#|   bedingung: b % 100 != 0
+Die Klasse macht eine Radtour: ${{a}}\,\text{km}\ {{b}}\,\text{m}$ bis zum Badesee.
+
+Das sind _[{{a*1000+b}}] m.
+#| loesung
+${{a}}\,\text{km} = {{a*1000}}\,\text{m}$, dazu ${{b}}\,\text{m}$: ${{a*1000+b}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Kilometer in Meter umrechnen, dann die Meter dazuzählen.
+:::
+
+## 5 · Päckchen: Längen gemischt umrechnen
+
+Im Päckchen mischen wir alles. Die Teilaufgaben stehen **nach Art sortiert**: erst in kleinere, dann in
+größere Einheiten, dann gemischte Angaben.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein Päckchen lösen"}
+Rechne $6\,\text{m}$ in cm um, $400\,\text{cm}$ in m und $2\,\text{m}\ 30\,\text{cm}$ in cm.
+
+::: {.schritt frage="Welche Richtung hat die erste Teilaufgabe?"}
+Meter → Zentimeter ist kleiner: mal $100$. $6\,\text{m} = 600\,\text{cm}$.
+:::
+
+::: {.schritt}
+Zentimeter → Meter ist größer: geteilt durch $100$. $400\,\text{cm} = 4\,\text{m}$.
+:::
+
+::: {.schritt}
+Gemischt: $2\,\text{m} = 200\,\text{cm}$, plus $30\,\text{cm}$ sind $230\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ Rechne um. Erst a)–c) in kleinere Einheiten, dann d)–f) in größere, dann g)–h) gemischt.
 
 ```{math-exercise}
 #| label: k5-groe-laenge-5
-#| field-labels: a, b, c
-a) $3\,\text{km}\ 250\,\text{m} =$ _[3250] m
-b) $4\,600\,\text{cm} =$ _[46] m
-c) $7\,\text{dm} =$ _[700] mm
+#| field-labels: a, b, c, d, e, f, g, h1, h2
+#| zufall: |
+#|   a = 3..9
+#|   b = 11..49
+#|   c = 2..9
+#|   d = 2..9
+#|   e = 2..9
+#|   f = 11..49
+#|   g = 2..9
+#|   h = 11..99
+#|   bedingung: b % 10 != 0
+#|   bedingung: f % 10 != 0
+#|   bedingung: h % 10 != 0
+a) ${{a}}\,\text{km} =$ _[{{a*1000}}] m
+
+b) ${{b}}\,\text{cm} =$ _[{{b*10}}] mm
+
+c) ${{c}}\,\text{m} =$ _[{{c*100}}] cm
+
+d) ${{d*1000}}\,\text{m} =$ _[{{d}}] km
+
+e) ${{e*100}}\,\text{cm} =$ _[{{e}}] m
+
+f) ${{f*10}}\,\text{mm} =$ _[{{f}}] cm
+
+g) ${{g}}\,\text{m}\ {{h}}\,\text{cm} =$ _[{{g*100+h}}] cm
+
+h) ${{h*10 + g}}\,\text{mm} =$ _[{{h}}] cm _[{{g}}] mm
+#| loesung
+a) ${{a*1000}}$ b) ${{b*10}}$ c) ${{c*100}}$ d) ${{d}}$ e) ${{e}}$ f) ${{f}}$ g) ${{g*100+h}}$ h) ${{h}}\,\text{cm}\ {{g}}\,\text{mm}$
 ```
 
 ::: {.hint}
-$1\,\text{km} = 1\,000\,\text{m}$, $1\,\text{m} = 100\,\text{cm}$, $1\,\text{dm} = 100\,\text{mm}$.
+Kleinere Einheit: mal. Größere Einheit: geteilt. Gemischte Angaben: Teile einzeln umrechnen und zusammensetzen.
 :::
 
-::: {.solution}
-a) $3\,250\,\text{m}$ b) $46\,\text{m}$ c) $700\,\text{mm}$
-:::
-
-**Aufgabe 6:** Auf einer Karte mit dem Maßstab $1 : 25\,000$ sind zwei Orte $8\,\text{cm}$ voneinander entfernt. Wie weit ist das in Wirklichkeit (in km)?
+**Aufgabe 2** ★★★ Vergleiche. Wähle <, > oder =.
 
 ```{math-exercise}
-#| label: k5-groe-laenge-6
-Entfernung: _[2] km
+#| label: k5-groe-laenge-26
+#| mode: string
+#| field-labels: a, b, c
+#| zufall: |
+#|   p = 2..9
+#|   q = 2..9
+#|   r = 2..9
+#|   da = {-50, 0, 50}
+#|   db = {-20, 0, 20}
+#|   dc = {-500, 0, 500}
+#|   za = da < 0 and ">" or (da > 0 and "<" or "=")
+#|   bedingung: q*10 + db > 0
+#|   zb = db < 0 and ">" or (db > 0 and "<" or "=")
+#|   zc = dc < 0 and ">" or (dc > 0 and "<" or "=")
+a) ${{p}}\,\text{m}$ _[{{za}}] ${{p*100 + da}}\,\text{cm}$
+
+b) ${{q}}\,\text{cm}$ _[{{zb}}] ${{q*10 + db}}\,\text{mm}$
+
+c) ${{r}}\,\text{km}$ _[{{zc}}] ${{r*1000 + dc}}\,\text{m}$
+#| loesung
+a) ${{p}}\,\text{m} = {{p*100}}\,\text{cm}$, verglichen mit ${{p*100 + da}}\,\text{cm}$: {{za}}.
+
+b) ${{q}}\,\text{cm} = {{q*10}}\,\text{mm}$, verglichen mit ${{q*10 + db}}\,\text{mm}$: {{zb}}.
+
+c) ${{r}}\,\text{km} = {{r*1000}}\,\text{m}$, verglichen mit ${{r*1000 + dc}}\,\text{m}$: {{zc}}.
 ```
 
 ::: {.hint}
-$8\,\text{cm} \cdot 25\,000 = 200\,000\,\text{cm}$. Rechne in km um.
+Rechne beide Seiten in dieselbe Einheit um und vergleiche dann die Maßzahlen.
 :::
 
-::: {.solution}
-$200\,000\,\text{cm} = 2\,000\,\text{m} = 2\,\text{km}$.
-:::
-
-**Aufgabe 7:** ⭐ Knobelaufgabe: Eine Schnecke kriecht jede Stunde $3\,\text{m}$ einen $10\,\text{m}$ hohen Brunnen hoch, rutscht aber in der Pause danach wieder $2\,\text{m}$ ab. Nach wie vielen Stunden Kriechen ist sie oben?
+**Aufgabe 3** ⭐ Knobelaufgabe: Eine Schnecke will einen Brunnen hinaufkriechen. In jeder Stunde kriecht sie ein Stück hoch und rutscht in der Pause danach wieder ein Stück ab. Nach wie vielen Stunden Kriechen ist sie oben?
 
 ```{math-exercise}
 #| label: k5-groe-laenge-7
-Stunden: _[8]
+#| zufall: |
+#|   s = {3, 4, 5}
+#|   a = {2, 3}
+#|   h = 9..14
+#|   n = s - a
+#|   bedingung: n >= 1
+#|   t = (h - s + n - 1)//n + 1
+Der Brunnen ist ${{h}}\,\text{m}$ hoch. Die Schnecke kriecht jede Stunde ${{s}}\,\text{m}$ hoch und rutscht danach ${{a}}\,\text{m}$ ab.
+
+Stunden: _[{{t}}]
+#| loesung
+In der letzten Stunde kriecht sie ${{s}}\,\text{m}$ und rutscht nicht mehr ab. Davor muss sie mindestens ${{h - s}}\,\text{m}$ schaffen; netto sind es ${{n}}\,\text{m}$ pro Stunde, das dauert ${{t-1}}$ Stunden.
+
+Zusammen: ${{t}}$ Stunden.
 ```
 
 ::: {.hint}
-Pro Runde schafft sie netto $1\,\text{m}$. Aber Vorsicht: Wenn sie oben ankommt, rutscht sie nicht mehr ab!
-:::
-
-::: {.solution}
-Nach 7 Runden ist sie bei $7\,\text{m}$. In der 8. Stunde kriecht sie $3\,\text{m}$ und ist oben: **8** Stunden.
+Überlege, was in der letzten Stunde passiert: Sobald die Schnecke oben ist, rutscht sie nicht mehr ab.
 :::

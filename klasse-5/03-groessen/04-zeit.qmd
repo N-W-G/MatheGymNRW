@@ -1,0 +1,751 @@
+---
+title: "Zeit und Uhrzeiten"
+description: "Zeiteinheiten umrechnen, Zeitspannen zwischen Uhrzeiten berechnen und Zeiten zusammenzählen."
+engine: markdown
+---
+
+⏰ Bei der Zeit ist alles ein bisschen anders: Hier rechnest du **nicht** mit $10$, $100$ oder $1\,000$ um.
+
+::: {.merke}
+**Zeiteinheiten**
+
+$1\,\text{d} = 24\,\text{h}$ $\quad 1\,\text{h} = 60\,\text{min}$ $\quad 1\,\text{min} = 60\,\text{s}$
+
+$1\,\text{h} = 3\,600\,\text{s}$
+
+Achtung: $1{,}5\,\text{h}$ sind **nicht** $1\,\text{h}\ 5\,\text{min}$, sondern $1\,\text{h}\ 30\,\text{min}$.
+
+Mit Komma: $0{,}5\,\text{h}$ ist eine halbe Stunde ($30\,\text{min}$), $0{,}25\,\text{h}$ eine Viertelstunde ($15\,\text{min}$).
+:::
+
+## 1 · In eine kleinere Einheit umrechnen
+
+Stunden → Minuten → Sekunden: In jede kleinere Einheit rechnest du **mal** (mit $60$ bzw. $24$).
+
+### Vorgemacht
+
+::: {.schrittweise titel="2 h 15 min in Minuten"}
+Wie viele Minuten sind $2\,\text{h}\ 15\,\text{min}$?
+
+::: {.schritt frage="Wie viele Minuten sind 2 h?"}
+$1\,\text{h} = 60\,\text{min}$, also $2 \cdot 60 = 120\,\text{min}$.
+:::
+
+::: {.schritt}
+Dazu kommen die $15\,\text{min}$: $120 + 15 = 135$.
+:::
+
+::: {.schritt}
+$2\,\text{h}\ 15\,\text{min} = 135\,\text{min}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechne um.
+
+```{math-exercise}
+#| label: k5-groe-zeit-2
+#| field-labels: min, s, min (gemischt)
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 1..5
+#|   d = {10, 15, 20, 30, 40, 45}
+${{a}}\,\text{h} =$ _[{{a*60}}] min
+
+${{b}}\,\text{min} =$ _[{{b*60}}] s
+
+${{c}}\,\text{h}\ {{d}}\,\text{min} =$ _[{{c*60 + d}}] min
+#| loesung
+${{a}}\,\text{h} = {{a}} \cdot 60\,\text{min} = {{a*60}}\,\text{min}$
+
+${{b}}\,\text{min} = {{b}} \cdot 60\,\text{s} = {{b*60}}\,\text{s}$
+
+${{c}}\,\text{h} = {{c*60}}\,\text{min}$, dazu ${{d}}\,\text{min}$: ${{c*60 + d}}\,\text{min}$
+```
+
+::: {.hint}
+Von h nach min und von min nach s: jeweils mal $60$. Bei gemischten Angaben erst die Stunden umrechnen, dann die Minuten dazuzählen.
+:::
+
+**Aufgabe 2** ★ Tage in Stunden.
+
+```{math-exercise}
+#| label: k5-groe-zeit-8
+#| zufall: |
+#|   a = 2..5
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+{{name}} fährt ${{a}}\,\text{d}$ auf Klassenfahrt.
+
+Das sind _[{{a*24}}] h.
+#| loesung
+${{a}}\,\text{d} = {{a}} \cdot 24\,\text{h} = {{a*24}}\,\text{h}$
+```
+
+::: {.hint}
+Ein Tag hat $24$ Stunden.
+:::
+
+**Aufgabe 3** ★★ Stunden in Sekunden: zwei Schritte.
+
+```{math-exercise}
+#| label: k5-groe-zeit-9
+#| zufall: |
+#|   a = 2..6
+#|   z = {"Eine Zugfahrt", "Ein Ausflug", "Ein Wandertag", "Eine Busreise"}
+{{z}} dauert ${{a}}\,\text{h}$.
+
+Das sind _[{{a*3600}}] s.
+#| loesung
+${{a}}\,\text{h} = {{a*60}}\,\text{min}$ und ${{a*60}}\,\text{min} = {{a*3600}}\,\text{s}$.
+```
+
+::: {.hint}
+Erst in Minuten, dann in Sekunden. Kurz: $1\,\text{h}$ sind $3\,600\,\text{s}$.
+:::
+
+**Aufgabe 4** ★★★ Kommazahl bei der Zeit – vorsicht!
+
+```{math-exercise}
+#| label: k5-groe-zeit-10
+#| zufall: |
+#|   a = 1..4
+#|   z = {0.25, 0.5, 0.75}
+#|   x = a + z
+#|   m = a*60 + z*60
+Lea sagt: „${{x}}\,\text{h}$ sind ${{a}}\,\text{h}$ und ${{z*100}}\,\text{min}$.“ Das stimmt nicht.
+
+Wie viele Minuten sind ${{x}}\,\text{h}$ wirklich? _[{{m}}] min
+#| loesung
+${{a}}\,\text{h} = {{a*60}}\,\text{min}$. Der Rest ${{z}}\,\text{h}$ ist ${{z}} \cdot 60 = {{z*60}}\,\text{min}$.
+
+Zusammen ${{m}}\,\text{min}$. Eine Stunde hat $60$ Minuten, nicht $100$.
+```
+
+::: {.hint}
+$0{,}5\,\text{h}$ ist eine halbe Stunde, also $30\,\text{min}$, und $0{,}25\,\text{h}$ ist eine Viertelstunde, also $15\,\text{min}$. Eine Stunde hat $60$ Minuten, nicht $100$.
+:::
+
+**Aufgabe 5** ★★ 🎬 Wie viele Minuten dauert der Film?
+
+```{math-exercise}
+#| label: k5-groe-zeit-11
+#| zufall: |
+#|   h = 1..2
+#|   m = {10, 15, 25, 30, 40, 45, 50}
+Der Film im Kino dauert ${{h}}\,\text{h}\ {{m}}\,\text{min}$.
+
+Das sind _[{{h*60 + m}}] min.
+#| loesung
+${{h}}\,\text{h} = {{h*60}}\,\text{min}$, dazu ${{m}}\,\text{min}$: ${{h*60 + m}}\,\text{min}$.
+```
+
+::: {.hint}
+Stunden in Minuten umrechnen und die Minuten dazuzählen.
+:::
+
+## 2 · In eine größere Einheit umrechnen
+
+Jetzt andersherum: Sekunden → Minuten → Stunden → Tage. Das heißt **teilen durch $60$** (bzw. durch $24$).
+Oft bleibt ein Rest. Der Rest sind dann Minuten (oder Sekunden).
+
+### Vorgemacht
+
+::: {.schrittweise titel="130 Minuten zerlegen"}
+Schreibe $130\,\text{min}$ in Stunden und Minuten.
+
+::: {.schritt frage="Wie oft passen 60 Minuten in 130 Minuten?"}
+Zweimal: $2 \cdot 60 = 120$. Das sind $2\,\text{h}$.
+:::
+
+::: {.schritt}
+Übrig bleiben $130 - 120 = 10\,\text{min}$.
+:::
+
+::: {.schritt}
+$130\,\text{min} = 2\,\text{h}\ 10\,\text{min}$
+:::
+:::
+
+::: {.schrittweise titel="Minuten als Kommazahl"}
+Schreibe $75\,\text{min}$ als Kommazahl in Stunden.
+
+::: {.schritt frage="Wie viele volle Stunden und wie viele Minuten sind das?"}
+$75\,\text{min} = 1\,\text{h}\ 15\,\text{min}$.
+:::
+
+::: {.schritt}
+$15\,\text{min}$ sind eine Viertelstunde: $15 : 60 = 0{,}25$.
+:::
+
+::: {.schritt}
+Also $75\,\text{min} = 1{,}25\,\text{h}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechne um (ganze Vielfache).
+
+```{math-exercise}
+#| label: k5-groe-zeit-12
+#| field-labels: h, min, d
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..7
+${{a*60}}\,\text{min} =$ _[{{a}}] h
+
+${{b*60}}\,\text{s} =$ _[{{b}}] min
+
+${{c*24}}\,\text{h} =$ _[{{c}}] d
+#| loesung
+${{a*60}} : 60 = {{a}}$, also ${{a}}\,\text{h}$
+
+${{b*60}} : 60 = {{b}}$, also ${{b}}\,\text{min}$
+
+${{c*24}} : 24 = {{c}}$, also ${{c}}\,\text{d}$
+```
+
+::: {.hint}
+Geteilt durch $60$ bei min → h und s → min, geteilt durch $24$ bei h → d.
+:::
+
+**Aufgabe 2** ★★ Zerlege in Stunden und Minuten.
+
+```{math-exercise}
+#| label: k5-groe-zeit-13
+#| field-labels: h, min
+#| zufall: |
+#|   m = 65..235
+#|   bedingung: m % 60 != 0
+${{m}}\,\text{min} =$ _[{{m//60}}] h _[{{m%60}}] min
+#| loesung
+${{m//60}} \cdot 60 = {{m//60*60}}$ und ${{m}} - {{m//60*60}} = {{m%60}}$.
+
+${{m}}\,\text{min} = {{m//60}}\,\text{h}\ {{m%60}}\,\text{min}$
+```
+
+::: {.hint}
+Wie viele volle Stunden (je $60$ Minuten) stecken drin? Der Rest sind Minuten.
+:::
+
+**Aufgabe 3** ★★ Zerlege in Minuten und Sekunden.
+
+```{math-exercise}
+#| label: k5-groe-zeit-14
+#| field-labels: min, s
+#| zufall: |
+#|   s = 70..350
+#|   bedingung: s % 60 != 0
+${{s}}\,\text{s} =$ _[{{s//60}}] min _[{{s%60}}] s
+#| loesung
+${{s//60}} \cdot 60 = {{s//60*60}}$ und ${{s}} - {{s//60*60}} = {{s%60}}$.
+
+${{s}}\,\text{s} = {{s//60}}\,\text{min}\ {{s%60}}\,\text{s}$
+```
+
+::: {.hint}
+Wie bei Stunden und Minuten, nur eine Stufe tiefer.
+:::
+
+**Aufgabe 4** ★★★ Als Kommazahl in Stunden.
+
+```{math-exercise}
+#| label: k5-groe-zeit-15
+#| mode: numeric
+#| zufall: |
+#|   m = {15, 30, 45, 75, 90, 105, 135, 150, 165, 195}
+${{m}}\,\text{min} =$ _[{{m/60}}] h
+#| loesung
+${{m}} : 60 = {{m/60}}$, also ${{m/60}}\,\text{h}$.
+
+Probe: ${{m//60}}\,\text{h}\ {{m%60}}\,\text{min}$ ist dasselbe.
+```
+
+::: {.hint}
+Teile durch $60$. Viertelstunden werden zu $0{,}25$, halbe Stunden zu $0{,}5$ und so weiter.
+:::
+
+**Aufgabe 5** ★★ ⚽ Wie lange dauert das Training in Stunden und Minuten?
+
+```{math-exercise}
+#| label: k5-groe-zeit-16
+#| field-labels: h, min
+#| zufall: |
+#|   m = {75, 90, 105, 120}
+#|   name = {"Emil", "Lea", "Noah", "Aylin", "Ben", "Mia"}
+Das Fußballtraining von {{name}} dauert ${{m}}\,\text{min}$.
+
+Das sind _[{{m//60}}] h _[{{m%60}}] min.
+#| loesung
+${{m}} : 60 = {{m//60}}$ Rest ${{m%60}}$.
+
+${{m}}\,\text{min} = {{m//60}}\,\text{h}\ {{m%60}}\,\text{min}$
+```
+
+::: {.hint}
+Wie viele volle Stunden stecken drin? Der Rest sind Minuten.
+:::
+
+## 3 · Zeitspannen zwischen zwei Uhrzeiten
+
+Wie lange dauert es von **Beginn** bis **Ende**? Du gehst am besten in Schritten: bis zur nächsten vollen Stunde,
+dann volle Stunden, dann der Rest.
+
+::: {.merke}
+**Beispiel:** Von $7{:}55$ Uhr bis $13{:}10$ Uhr.
+
+$7{:}55 \to 8{:}00$: $5\,\text{min}$ $\quad$ $8{:}00 \to 13{:}00$: $5\,\text{h}$ $\quad$ $13{:}00 \to 13{:}10$: $10\,\text{min}$
+
+Zusammen: $5\,\text{h}\ 15\,\text{min}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Busfahrt"}
+Der Bus fährt um $7{:}48$ Uhr ab und kommt um $8{:}12$ Uhr an. Wie lange dauert die Fahrt?
+
+::: {.schritt frage="Bis zur nächsten vollen Stunde: wie viele Minuten?"}
+Von $7{:}48$ bis $8{:}00$ sind es $12\,\text{min}$.
+:::
+
+::: {.schritt}
+Von $8{:}00$ bis $8{:}12$ sind es noch $12\,\text{min}$.
+:::
+
+::: {.schritt}
+Zusammen: $12 + 12 = 24\,\text{min}$.
+:::
+:::
+
+::: {.schrittweise titel="Ende finden"}
+Das Turnier beginnt um $9{:}40$ Uhr und dauert $1\,\text{h}\ 35\,\text{min}$. Wann endet es?
+
+::: {.schritt frage="Was kommt zuerst: Stunden oder Minuten?"}
+Erst die Stunde dazu: $9{:}40 + 1\,\text{h} = 10{:}40$ Uhr.
+:::
+
+::: {.schritt}
+Dann die Minuten: $40 + 35 = 75\,\text{min}$, das ist $1\,\text{h}\ 15\,\text{min}$. Also $11{:}15$ Uhr.
+:::
+:::
+
+Das Gegenstück zu „Beginn und Ende“: **Beginn + Dauer = Ende**.
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Die Minuten gehen glatt auf.
+
+```{math-exercise}
+#| label: k5-groe-zeit-17
+#| field-labels: h, min
+#| zufall: |
+#|   h1 = 14..19
+#|   d = 1..2
+#|   m = {15, 30, 45}
+Der Kinofilm beginnt um {{h1}}:00 Uhr und endet um {{h1 + d}}:{{m}} Uhr.
+
+Dauer: _[{{d}}] h _[{{m}}] min
+#| loesung
+Von {{h1}}:00 bis {{h1 + d}}:00 sind es ${{d}}\,\text{h}$, bis {{h1 + d}}:{{m}} noch ${{m}}\,\text{min}$.
+
+Zusammen: ${{d}}\,\text{h}\ {{m}}\,\text{min}$
+```
+
+::: {.hint}
+Erst die vollen Stunden, dann die Minuten.
+:::
+
+**Aufgabe 2** ★★ Beginn und Ende haben beide Minuten. (Ohne Übergang über eine volle Stunde)
+
+```{math-exercise}
+#| label: k5-groe-zeit-18
+#| field-labels: h, min
+#| zufall: |
+#|   h1 = 14..17
+#|   m1 = {5, 10, 15, 20, 25}
+#|   d = 1..2
+#|   m2 = {30, 35, 40, 45, 50}
+Das Training beginnt um {{h1}}:{{m1 < 10 and "0" or ""}}{{m1}} Uhr und endet um {{h1 + d}}:{{m2}} Uhr.
+
+Dauer: _[{{d}}] h _[{{m2 - m1}}] min
+#| loesung
+Stunden: von {{h1}} bis {{h1 + d}} sind ${{d}}\,\text{h}$. Minuten: ${{m2}} - {{m1}} = {{m2 - m1}}\,\text{min}$.
+
+Zusammen: ${{d}}\,\text{h}\ {{m2 - m1}}\,\text{min}$
+```
+
+::: {.hint}
+Die vollen Stunden und die Minuten kannst du getrennt berechnen.
+:::
+
+**Aufgabe 3** ★★ 🏫 Schultag: über die volle Stunde.
+
+```{math-exercise}
+#| label: k5-groe-zeit-3
+#| field-labels: h, min
+#| zufall: |
+#|   h1 = 7..8
+#|   m1 = {40, 45, 50, 55}
+#|   h2 = 12..14
+#|   m2 = {5, 10, 15, 20}
+#|   h = h2 - h1 - 1
+#|   m = m2 + 60 - m1
+Die Schule beginnt um {{h1}}:{{m1}} Uhr und endet um {{h2}}:{{m2 < 10 and "0" or ""}}{{m2}} Uhr.
+
+Wie lange dauert der Schultag? _[{{h}}] h _[{{m}}] min
+#| loesung
+Von {{h1}}:{{m1}} bis {{h1 + 1}}:00 sind es ${{60 - m1}}\,\text{min}$.
+
+Von {{h1 + 1}}:00 bis {{h2}}:00 sind es ${{h2 - h1 - 1}}\,\text{h}$, dann noch ${{m2}}\,\text{min}$.
+
+Zusammen: ${{60 - m1}} + {{m2}} = {{m}}\,\text{min}$, also ${{h}}\,\text{h}\ {{m}}\,\text{min}$
+```
+
+::: {.hint}
+Zerlege in drei Stücke: bis zur nächsten vollen Stunde, volle Stunden, Rest-Minuten.
+:::
+
+**Aufgabe 4** ★★★ Ende finden.
+
+```{math-exercise}
+#| label: k5-groe-zeit-19
+#| field-labels: Stunde, Minute
+#| zufall: |
+#|   h1 = 8..16
+#|   m1 = {20, 35, 40, 45, 50, 55}
+#|   hd = 1..2
+#|   md = {25, 30, 35, 40, 45, 50}
+#|   t = h1*60 + m1 + hd*60 + md
+#|   he = t // 60
+#|   me = t % 60
+#|   bedingung: me != 0
+#|   bedingung: m1 + md >= 60
+Das Fußballturnier beginnt um {{h1}}:{{m1}} Uhr und dauert ${{hd}}\,\text{h}\ {{md}}\,\text{min}$.
+
+Ende: _[{{he}}] : _[{{me}}] Uhr (Minuten als Zahl, z. B. 5 für 05, 0 für 00)
+#| loesung
+Beginn {{h1}}:{{m1}} Uhr. Erst die Stunden: {{h1 + hd}}:{{m1}} Uhr.
+
+Dann die Minuten: ${{m1}} + {{md}} = {{m1 + md}}\,\text{min}$. {{m1 + md >= 60 and "Das sind mehr als 60 Minuten: Eine Stunde kommt dazu, es bleiben " .. (m1 + md - 60) .. " Minuten." or "Das sind weniger als 60 Minuten, die Stunde bleibt."}}
+
+Ende: {{he}}:{{me < 10 and "0" or ""}}{{me}} Uhr
+```
+
+::: {.hint}
+Erst die Stunden dazuzählen, dann die Minuten. Wenn die Minuten über $60$ gehen, kommt eine Stunde dazu.
+:::
+
+**Aufgabe 5** ★★ 🚌 Busfahrplan.
+
+```{math-exercise}
+#| label: k5-groe-zeit-20
+#| zufall: |
+#|   h1 = 7..16
+#|   m1 = {10, 25, 40, 50, 55}
+#|   d = {18, 24, 32, 37, 41}
+#|   t = h1*60 + m1 + d
+#|   h2 = t // 60
+#|   m2 = t % 60
+Der Bus fährt um {{h1}}:{{m1}} Uhr ab und kommt um {{h2}}:{{m2 < 10 and "0" or ""}}{{m2}} Uhr am Schwimmbad an.
+
+Fahrzeit in Minuten: _[{{d}}] min
+#| loesung
+{{m1 + d >= 60 and ("Bis zur vollen Stunde: " .. (60 - m1) .. " min. Dann noch " .. m2 .. " min bis " .. h2 .. ":" .. (m2 < 10 and "0" or "") .. m2 .. " Uhr. Zusammen " .. (60 - m1) .. " + " .. m2 .. " = " .. d .. " min.") or ("Beide Zeiten liegen in derselben Stunde: " .. m2 .. " - " .. m1 .. " = " .. d .. " min.")}}
+```
+
+::: {.hint}
+Bis zur nächsten vollen Stunde, dann der Rest. Liegt die Ankunft vor der nächsten vollen Stunde, reicht der Unterschied der Minuten.
+:::
+
+## 4 · Zeitspannen zusammenzählen
+
+Zeiten addierst du **Stunden zu Stunden** und **Minuten zu Minuten**. Wenn die Minuten $60$ erreichen oder
+übersteigen, wird daraus eine Stunde.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Hausaufgaben und Training"}
+Mia macht $1\,\text{h}\ 40\,\text{min}$ Hausaufgaben und trainiert $1\,\text{h}\ 35\,\text{min}$. Wie lange ist sie zusammen beschäftigt?
+
+::: {.schritt frage="Erst die Stunden, dann die Minuten?"}
+Stunden: $1 + 1 = 2\,\text{h}$. Minuten: $40 + 35 = 75\,\text{min}$.
+:::
+
+::: {.schritt frage="Sind 75 Minuten mehr als eine Stunde?"}
+Ja: $75\,\text{min} = 1\,\text{h}\ 15\,\text{min}$.
+:::
+
+::: {.schritt}
+$2\,\text{h} + 1\,\text{h}\ 15\,\text{min} = 3\,\text{h}\ 15\,\text{min}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Ohne Übertrag.
+
+```{math-exercise}
+#| label: k5-groe-zeit-21
+#| field-labels: h, min
+#| zufall: |
+#|   a = 0..1
+#|   b = {10, 15, 20, 25}
+#|   c = 0..1
+#|   d = {10, 15, 20, 30}
+Hausaufgaben: ${{a}}\,\text{h}\ {{b}}\,\text{min}$. Danach Lesen: ${{c}}\,\text{h}\ {{d}}\,\text{min}$.
+
+Zusammen: _[{{a + c}}] h _[{{b + d}}] min
+#| loesung
+Stunden: ${{a}} + {{c}} = {{a + c}}$. Minuten: ${{b}} + {{d}} = {{b + d}}$.
+```
+
+::: {.hint}
+Stunden zu Stunden, Minuten zu Minuten.
+:::
+
+**Aufgabe 2** ★★ Mit Übertrag.
+
+```{math-exercise}
+#| label: k5-groe-zeit-22
+#| field-labels: h, min
+#| zufall: |
+#|   a = 1..2
+#|   b = {35, 40, 45, 50}
+#|   c = 0..1
+#|   d = {30, 35, 40, 45}
+#|   t = b + d
+Für die Klassenfahrt: Hinfahrt mit dem Zug ${{a}}\,\text{h}\ {{b}}\,\text{min}$, danach Bus ${{c}}\,\text{h}\ {{d}}\,\text{min}$.
+
+Zusammen: _[{{a + c + t//60}}] h _[{{t%60}}] min
+#| loesung
+Stunden: ${{a}} + {{c}} = {{a + c}}$. Minuten: ${{b}} + {{d}} = {{t}}$, das sind ${{t//60}}\,\text{h}\ {{t%60}}\,\text{min}$.
+
+Zusammen: ${{a + c + t//60}}\,\text{h}\ {{t%60}}\,\text{min}$
+```
+
+::: {.hint}
+Wenn die Minuten über $60$ gehen: eine Stunde abtrennen und zu den Stunden zählen.
+:::
+
+**Aufgabe 3** ★★ 📺 Bildschirmzeit.
+
+```{math-exercise}
+#| label: k5-groe-zeit-23
+#| field-labels: h, min
+#| zufall: |
+#|   a = {20, 30, 40, 50}
+#|   b = {25, 35, 45, 55}
+#|   c = {30, 40, 50}
+#|   t = a + b + c
+Ben darf am Montag ${{a}}\,\text{min}$, am Dienstag ${{b}}\,\text{min}$ und am Mittwoch ${{c}}\,\text{min}$ spielen.
+
+Zusammen: _[{{t//60}}] h _[{{t%60}}] min
+#| loesung
+${{a}} + {{b}} + {{c}} = {{t}}\,\text{min}$ und ${{t}} : 60 = {{t//60}}$ Rest ${{t%60}}$.
+
+Das sind ${{t//60}}\,\text{h}\ {{t%60}}\,\text{min}$.
+```
+
+::: {.hint}
+Erst alle Minuten zusammenzählen, dann in Stunden und Minuten zerlegen.
+:::
+
+**Aufgabe 4** ★★★ Drei Zeitspannen.
+
+```{math-exercise}
+#| label: k5-groe-zeit-24
+#| field-labels: h, min
+#| zufall: |
+#|   a = 1..2
+#|   b = {35, 45, 55}
+#|   c = 0..0
+#|   d = {20, 30, 40, 45}
+#|   e = 1..2
+#|   f = {25, 35, 45}
+#|   t = b + d + f
+Der Ausflugstag: Wanderung ${{a}}\,\text{h}\ {{b}}\,\text{min}$, Mittagspause {{c > 0 and (c .. " h ") or ""}}{{d}} min, Heimfahrt ${{e}}\,\text{h}\ {{f}}\,\text{min}$.
+
+Zusammen: _[{{a + c + e + t//60}}] h _[{{t%60}}] min
+#| loesung
+Stunden: ${{a}} + {{c}} + {{e}} = {{a + c + e}}$. Minuten: ${{b}} + {{d}} + {{f}} = {{t}}$, also ${{t//60}}\,\text{h}\ {{t%60}}\,\text{min}$.
+
+Zusammen: ${{a + c + e + t//60}}\,\text{h}\ {{t%60}}\,\text{min}$
+```
+
+::: {.hint}
+Stunden und Minuten getrennt zusammenzählen, dann die Minuten über $60$ in Stunden umwandeln.
+:::
+
+**Aufgabe 5** ★★ 🎵 Playlist: Minuten und Sekunden.
+
+```{math-exercise}
+#| label: k5-groe-zeit-30
+#| field-labels: min, s
+#| zufall: |
+#|   a = 2..4
+#|   as = {20, 35, 45, 50}
+#|   b = 2..4
+#|   bs = {25, 40, 45, 55}
+#|   t = a*60 + as + b*60 + bs
+Lied 1 dauert ${{a}}\,\text{min}\ {{as}}\,\text{s}$, Lied 2 dauert ${{b}}\,\text{min}\ {{bs}}\,\text{s}$.
+
+Zusammen: _[{{t//60}}] min _[{{t%60}}] s
+#| loesung
+Minuten: ${{a}} + {{b}} = {{a + b}}$. Sekunden: ${{as}} + {{bs}} = {{as + bs}}${{as + bs >= 60 and (", das sind eine Minute und " .. (as + bs - 60) .. " Sekunden.") or "."}}
+
+Zusammen: ${{t//60}}\,\text{min}\ {{t%60}}\,\text{s}$
+```
+
+::: {.hint}
+Minuten zu Minuten, Sekunden zu Sekunden. Wenn die Sekunden $60$ erreichen, wird daraus eine Minute.
+:::
+
+## 5 · Gemischte Sachaufgaben – entscheide selbst
+
+Mal Uhrzeiten, mal Dauer, mal Umrechnen: Überlege selbst, welcher Weg passt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Weg?"}
+Der Film beginnt um $18{:}45$ Uhr und dauert $1\,\text{h}\ 50\,\text{min}$. Wann ist er zu Ende?
+
+::: {.schritt frage="Suchst du eine Dauer oder eine Uhrzeit?"}
+Eine Uhrzeit. Du zählst die Dauer zum Beginn **dazu**.
+:::
+
+::: {.schritt}
+$18{:}45 + 1\,\text{h} = 19{:}45$. Noch $50\,\text{min}$: bis $20{:}00$ sind es $15\,\text{min}$, dann bleiben noch $35\,\text{min}$.
+:::
+
+::: {.schritt}
+Ende: $20{:}35$ Uhr.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🎬 Wie lange noch bis zum Film?
+
+```{math-exercise}
+#| label: k5-groe-zeit-26
+#| zufall: |
+#|   h1 = 14..17
+#|   m1 = {10, 20, 30, 40, 50}
+#|   w = {25, 35, 50, 65}
+#|   t = h1*60 + m1 + w
+#|   h2 = t // 60
+#|   m2 = t % 60
+Es ist {{h1}}:{{m1}} Uhr. Der Film im Kino beginnt um {{h2}}:{{m2 < 10 and "0" or ""}}{{m2}} Uhr.
+
+Wartezeit in Minuten: _[{{w}}] min
+#| loesung
+{{m1 + w >= 60 and ("Bis zur vollen Stunde " .. (60 - m1) .. " min, dann noch " .. m2 .. " min bis " .. h2 .. ":" .. (m2 < 10 and "0" or "") .. m2 .. " Uhr: " .. w .. " min.") or ("Gleiche Stunde: " .. m2 .. " - " .. m1 .. " = " .. w .. " min.")}}
+```
+
+::: {.hint}
+Du suchst die Zeit **zwischen** zwei Uhrzeiten. Geh in Schritten: erst bis zur vollen Stunde, dann den Rest.
+:::
+
+**Aufgabe 2** ★★ 🚉 Wann muss man los?
+
+```{math-exercise}
+#| label: k5-groe-zeit-27
+#| field-labels: Stunde, Minute
+#| zufall: |
+#|   h2 = 8..16
+#|   m2 = {10, 20, 30, 40, 50}
+#|   d = {15, 20, 25, 35}
+#|   t = h2*60 + m2 - d
+Der Zug fährt um {{h2}}:{{m2}} Uhr. Der Fußweg zum Bahnhof dauert ${{d}}\,\text{min}$.
+
+Spätestens losgehen um: _[{{t//60}}] : _[{{t%60}}] Uhr (Minuten als Zahl, z. B. 5 für 05, 0 für 00)
+#| loesung
+{{h2}}:{{m2}} minus ${{d}}\,\text{min}$ ergibt {{t//60}}:{{t%60 < 10 and "0" or ""}}{{t%60}} Uhr.
+```
+
+::: {.hint}
+Du gehst von der Abfahrtszeit rückwärts, also Minuten abziehen. Bei Bedarf über die volle Stunde zurück.
+:::
+
+**Aufgabe 3** ★★★ 📚 Lernplan.
+
+```{math-exercise}
+#| label: k5-groe-zeit-28
+#| field-labels: Stunde, Minute
+#| zufall: |
+#|   h = 14..16
+#|   a = {25, 40, 50}
+#|   p = {10, 15}
+#|   b = {35, 45, 55}
+#|   t = h*60 + a + p + b
+Aylin beginnt um {{h}}:00 Uhr mit den Hausaufgaben: ${{a}}\,\text{min}$ Mathe, ${{p}}\,\text{min}$ Pause, ${{b}}\,\text{min}$ Lesen.
+
+Fertig um: _[{{t//60}}] : _[{{t%60}}] Uhr (Minuten als Zahl, z. B. 5 für 05, 0 für 00)
+#| loesung
+${{a}} + {{p}} + {{b}} = {{a + p + b}}\,\text{min}$. Von {{h}}:00 Uhr aus: {{t//60}}:{{t%60 < 10 and "0" or ""}}{{t%60}} Uhr.
+```
+
+::: {.hint}
+Zähle zuerst alle Dauern zusammen und addiere sie dann zur Anfangszeit.
+:::
+
+**Aufgabe 4** ★★ 🎧 Hörspiel: Erst mal, dann umrechnen.
+
+```{math-exercise}
+#| label: k5-groe-zeit-29
+#| zufall: |
+#|   m = 2..5
+#|   s = {10, 20, 30, 40, 50}
+#|   k = {6, 9, 12}
+#|   bedingung: (k*s) % 60 == 0
+#|   t = k*(m*60 + s)
+Ein Hörspiel hat {{k}} Kapitel. Jedes Kapitel dauert ${{m}}\,\text{min}\ {{s}}\,\text{s}$.
+
+Das ganze Hörspiel dauert _[{{t//60}}] min.
+#| loesung
+${{m}}\,\text{min}\ {{s}}\,\text{s} = {{m*60 + s}}\,\text{s}$. Mal {{k}}: ${{t}}\,\text{s}$.
+
+${{t}} : 60 = {{t//60}}$, also ${{t//60}}\,\text{min}$.
+```
+
+::: {.hint}
+Überlege: Was ist gesucht? Erst die Dauer in Sekunden aufschreiben, dann die Rechenart wählen.
+:::
+
+**Aufgabe 5** ★★ 🎮 Spielzeit pro Woche (mal sieben).
+
+```{math-exercise}
+#| label: k5-groe-zeit-25
+#| field-labels: h, min
+#| zufall: |
+#|   m = {20, 25, 30, 35, 40, 45}
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+#|   t = m*7
+{{name}} spielt jeden Tag ${{m}}\,\text{min}$.
+
+Wie lange spielt {{name}} in einer Woche (7 Tage)? _[{{t//60}}] h _[{{t%60}}] min
+#| loesung
+${{m}} \cdot 7 = {{t}}\,\text{min}$ und ${{t}} : 60 = {{t//60}}$ Rest ${{t%60}}$.
+```
+
+::: {.hint}
+Eine Woche hat sieben Tage. Erst mal $7$, dann in Stunden und Minuten zerlegen.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Wie viele Minuten hat eine Woche?
+
+```{math-exercise}
+#| label: k5-groe-zeit-7
+Minuten: _[10080]
+```
+
+::: {.hint}
+Eine Woche hat $7$ Tage, ein Tag $24$ Stunden, eine Stunde $60$ Minuten.
+:::
+
+::: {.solution}
+$7 \cdot 24 \cdot 60 = 10\,080$ Minuten.
+:::

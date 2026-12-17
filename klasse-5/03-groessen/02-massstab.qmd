@@ -1,0 +1,542 @@
+---
+title: "Maßstab"
+description: "Karten, Pläne und Modelle: mit dem Maßstab von der Zeichnung auf die Wirklichkeit schließen und zurück."
+engine: markdown
+---
+
+🗺️ Auf einer Wanderkarte passt ein ganzer Berg auf ein Blatt Papier. Möglich macht das der **Maßstab**:
+Er sagt, wie stark alles verkleinert wurde.
+
+::: {.merke}
+**Maßstab $1 : 25\,000$** heißt: $1\,\text{cm}$ auf der Karte sind $25\,000\,\text{cm}$ in Wirklichkeit.
+
+$25\,000\,\text{cm} = 250\,\text{m}$
+
+Die Zahl hinter dem Doppelpunkt ist der **Verkleinerungsfaktor**.
+:::
+
+## 1 · Von der Karte auf die Wirklichkeit
+
+Du misst eine Strecke auf der Karte. Um die echte Länge zu bekommen, rechnest du **mal** den Faktor.
+Danach wandelst du in eine passende Einheit um (m oder km).
+
+::: {.merke}
+Karte (cm) $\cdot$ Faktor $=$ Wirklichkeit (cm), danach umrechnen: $100\,\text{cm} = 1\,\text{m}$, $100\,000\,\text{cm} = 1\,\text{km}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wanderweg auf der Karte"}
+Maßstab $1 : 50\,000$. Der Weg ist auf der Karte $6\,\text{cm}$ lang. Wie lang ist er in Wirklichkeit?
+
+::: {.schritt frage="Was bedeutet 1 : 50 000 für 1 cm?"}
+$1\,\text{cm}$ auf der Karte sind $50\,000\,\text{cm}$ in Wirklichkeit.
+:::
+
+::: {.schritt}
+$6\,\text{cm} \cdot 50\,000 = 300\,000\,\text{cm}$ in Wirklichkeit.
+:::
+
+::: {.schritt frage="Wie viele km sind 300 000 cm?"}
+$100\,000\,\text{cm} = 1\,\text{km}$, also $300\,000 : 100\,000 = 3$. Der Weg ist $3\,\text{km}$ lang.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Der Plan verkleinert nur wenig. Wie lang ist die Strecke in Wirklichkeit (in cm)?
+
+```{math-exercise}
+#| label: k5-groe-mass-1
+#| zufall: |
+#|   a = 2..9
+#|   n = {10, 20, 50, 100}
+Maßstab $1 : {{n}}$. Auf dem Plan: ${{a}}\,\text{cm}$.
+
+In Wirklichkeit: _[{{a*n}}] cm
+#| loesung
+${{a}}\,\text{cm} \cdot {{n}} = {{a*n}}\,\text{cm}$
+```
+
+::: {.hint}
+Mal den Verkleinerungsfaktor, also die Zahl hinter dem Doppelpunkt.
+:::
+
+**Aufgabe 2** ★★ Der Maßstab verkleinert 100-fach, 200-fach, …. Gib die Wirklichkeit in Meter an.
+
+```{math-exercise}
+#| label: k5-groe-mass-2
+#| zufall: |
+#|   a = 3..12
+#|   n = {100, 200}
+#|   bedingung: a*n >= 300
+#|   bedingung: a*n <= 1200
+Grundriss, Maßstab $1 : {{n}}$. Eine Wand ist auf dem Plan ${{a}}\,\text{cm}$ lang.
+
+In Wirklichkeit: _[{{a*n//100}}] m
+#| loesung
+${{a}}\,\text{cm} \cdot {{n}} = {{a*n}}\,\text{cm} = {{a*n//100}}\,\text{m}$
+```
+
+::: {.hint}
+Erst mal den Faktor, dann von cm in m umrechnen (geteilt durch $100$).
+:::
+
+**Aufgabe 3** ★★ 🥾 Der Weg auf der Wanderkarte ist wie lang in Wirklichkeit?
+
+```{math-exercise}
+#| label: k5-groe-mass-3
+#| mode: numeric
+#| zufall: |
+#|   a = 3..14
+#|   n = {25000, 50000, 100000}
+Wanderkarte, Maßstab $1 : {{n}}$. Der Weg ist auf der Karte ${{a}}\,\text{cm}$ lang.
+
+In Wirklichkeit: _[{{a*n/100000}}] km
+#| loesung
+${{a}}\,\text{cm} \cdot {{n}} = {{a*n}}\,\text{cm}$
+
+${{a*n}}\,\text{cm} = {{a*n/100000}}\,\text{km}$, denn $100\,000\,\text{cm} = 1\,\text{km}$.
+```
+
+::: {.hint}
+Rechne mal den Faktor und dann von cm nach km: $100\,000\,\text{cm} = 1\,\text{km}$.
+:::
+
+**Aufgabe 4** ★★★ Auf der Karte misst du in cm **und** mm.
+
+```{math-exercise}
+#| label: k5-groe-mass-4
+#| zufall: |
+#|   a = 3..9
+#|   b = 1..9
+#|   n = {2000, 5000, 10000}
+#|   mm = a*10 + b
+Maßstab $1 : {{n}}$. Strecke auf der Karte: ${{a}}\,\text{cm}\ {{b}}\,\text{mm}$.
+
+In Wirklichkeit: _[{{mm*n//1000}}] m
+#| loesung
+${{a}}\,\text{cm}\ {{b}}\,\text{mm} = {{mm}}\,\text{mm}$. Das sind ${{mm/10}}\,\text{cm}$ auf der Karte.
+
+${{mm/10}}\,\text{cm} \cdot {{n}} = {{mm*n/10}}\,\text{cm} = {{mm*n//1000}}\,\text{m}$
+```
+
+::: {.hint}
+Rechne die Länge auf der Karte zuerst in eine einzige Einheit um, dann mal den Faktor, dann in Meter.
+:::
+
+**Aufgabe 5** ★★ 🚲 Radkarte mit großem Maßstab-Faktor.
+
+```{math-exercise}
+#| label: k5-groe-laenge-6
+#| mode: numeric
+#| zufall: |
+#|   a = 3..12
+#|   n = {200000, 500000}
+Auf einer Radkarte mit dem Maßstab $1 : {{n}}$ ist die Radtour der Klasse ${{a}}\,\text{cm}$ lang.
+
+Wie viele Kilometer sind das? _[{{a*n/100000}}] km
+#| loesung
+${{a}}\,\text{cm} \cdot {{n}} = {{a*n}}\,\text{cm} = {{a*n/100000}}\,\text{km}$
+```
+
+::: {.hint}
+Mal den Faktor, dann von cm in km umrechnen.
+:::
+
+## 2 · Von der Wirklichkeit auf die Karte
+
+Jetzt rechnest du **rückwärts**: Die echte Länge ist bekannt, du suchst die Länge auf der Karte oder
+dem Plan. Dann wird **geteilt** durch den Faktor.
+
+::: {.merke}
+Wirklichkeit (cm) $:$ Faktor $=$ Länge auf der Karte (cm)
+
+Rechne die Wirklichkeit **zuerst in cm** um.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fußballfeld im Heft"}
+Ein Fußballfeld ist $100\,\text{m}$ lang. Du zeichnest es im Maßstab $1 : 1\,000$. Wie lang ist die Linie?
+
+::: {.schritt frage="In welcher Einheit rechnest du am besten?"}
+In cm, denn die Karte misst man in cm. $100\,\text{m} = 10\,000\,\text{cm}$.
+:::
+
+::: {.schritt}
+Teile durch den Faktor: $10\,000 : 1\,000 = 10$.
+:::
+
+::: {.schritt}
+Die Linie ist $10\,\text{cm}$ lang.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Wie lang ist die Strecke auf dem Plan?
+
+```{math-exercise}
+#| label: k5-groe-mass-5
+#| zufall: |
+#|   k = 2..9
+#|   n = {50, 100, 200, 500}
+Maßstab $1 : {{n}}$. In Wirklichkeit: ${{k*n}}\,\text{cm}$.
+
+Auf dem Plan: _[{{k}}] cm
+#| loesung
+${{k*n}}\,\text{cm} : {{n}} = {{k}}\,\text{cm}$
+```
+
+::: {.hint}
+Geteilt durch den Verkleinerungsfaktor.
+:::
+
+**Aufgabe 2** ★★ Die Wirklichkeit ist in Meter angegeben.
+
+```{math-exercise}
+#| label: k5-groe-mass-6
+#| mode: numeric
+#| zufall: |
+#|   k = 3..20
+#|   n = {50, 100}
+#|   bedingung: k*n >= 300
+#|   bedingung: k*n <= 1000
+Maßstab $1 : {{n}}$. Ein Zimmer ist in Wirklichkeit ${{k*n/100}}\,\text{m}$ lang.
+
+Auf dem Plan: _[{{k}}] cm
+#| loesung
+${{k*n/100}}\,\text{m} = {{k*n}}\,\text{cm}$ und ${{k*n}} : {{n}} = {{k}}$.
+
+Auf dem Plan sind es ${{k}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne zuerst die Meter in cm um, dann teile durch den Faktor.
+:::
+
+**Aufgabe 3** ★★ 🏃 Eine Laufstrecke soll auf die Karte.
+
+```{math-exercise}
+#| label: k5-groe-mass-7
+#| mode: numeric
+#| zufall: |
+#|   k = 2..10
+#|   n = {25000, 50000, 100000}
+#|   w = k*n/100000
+Die Laufstrecke ist ${{w}}\,\text{km}$ lang. Auf der Karte mit dem Maßstab $1 : {{n}}$ …
+
+… ist sie _[{{k}}] cm lang.
+#| loesung
+${{w}}\,\text{km} = {{k*n}}\,\text{cm}$ und ${{k*n}} : {{n}} = {{k}}$.
+```
+
+::: {.hint}
+Von km nach cm: mal $100\,000$. Dann geteilt durch den Faktor.
+:::
+
+**Aufgabe 4** ★★★ Welcher Maßstab ist es?
+
+```{math-exercise}
+#| label: k5-groe-mass-8
+#| zufall: |
+#|   k = 2..16
+#|   n = {500, 1000}
+#|   bedingung: k <= 9
+#|   bedingung: k*n >= 3000
+#|   bedingung: k*n <= 8000
+Ein Schulhof ist in Wirklichkeit ${{k*n/100}}\,\text{m}$ breit. Auf dem Plan ist er ${{k}}\,\text{cm}$ breit.
+
+Maßstab $1 :$ _[{{n}}]
+#| loesung
+${{k*n/100}}\,\text{m} = {{k*n}}\,\text{cm}$. Auf dem Plan sind es ${{k}}\,\text{cm}$.
+
+${{k*n}} : {{k}} = {{n}}$, der Maßstab ist $1 : {{n}}$.
+```
+
+::: {.hint}
+Rechne beide Längen in cm und teile die große durch die kleine.
+:::
+
+**Aufgabe 5** ★★ ⚽ Wie lang ist das Spielfeld auf der Skizze?
+
+```{math-exercise}
+#| label: k5-groe-mass-9
+#| mode: numeric
+#| zufall: |
+#|   l = {50, 60, 80, 100}
+#|   n = {500, 1000, 2000}
+#|   k = l*100/n
+Das Spielfeld der Fußball-AG ist ${{l}}\,\text{m}$ lang. Die Trainerin zeichnet es im Maßstab $1 : {{n}}$.
+
+Länge der Zeichnung: _[{{k}}] cm
+#| loesung
+${{l}}\,\text{m} = {{l*100}}\,\text{cm}$ und ${{l*100}} : {{n}} = {{k}}$.
+
+Die Zeichnung ist ${{k}}\,\text{cm}$ lang.
+```
+
+::: {.hint}
+Meter zuerst in cm, dann geteilt durch den Faktor.
+:::
+
+## 3 · Modelle und Vergrößerungen
+
+Auch **Modelle** haben einen Maßstab: Ein Modellauto im Maßstab $1 : 20$ ist 20-mal kleiner als das echte Auto.
+Bei winzigen Dingen (Ameise, Briefmarke) vergrößert man dagegen, etwa $10 : 1$ – dann steht die größere Zahl vorn.
+
+::: {.merke}
+$1 : 20$ → verkleinert, Original $=$ Modell $\cdot\, 20$
+
+$10 : 1$ → vergrößert, Original $=$ Bild $: 10$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Modellauto"}
+Ein Modellauto im Maßstab $1 : 20$ ist $22\,\text{cm}$ lang. Wie lang ist das echte Auto in Metern?
+
+::: {.schritt frage="Ist das Auto echt größer oder kleiner als das Modell?"}
+Größer, also wird mal $20$ gerechnet.
+:::
+
+::: {.schritt}
+$22\,\text{cm} \cdot 20 = 440\,\text{cm}$
+:::
+
+::: {.schritt}
+$440\,\text{cm} = 4{,}4\,\text{m}$. Das echte Auto ist $4{,}4\,\text{m}$ lang.
+:::
+:::
+
+::: {.schrittweise titel="Ameise unter der Lupe"}
+Unter der Lupe (Maßstab $5 : 1$) ist eine Ameise $20\,\text{mm}$ lang. Wie lang ist sie in Wirklichkeit?
+
+::: {.schritt frage="Ist das Bild größer oder kleiner als die echte Ameise?"}
+Größer, also wird geteilt.
+:::
+
+::: {.schritt}
+$20\,\text{mm} : 5 = 4\,\text{mm}$. Die echte Ameise ist $4\,\text{mm}$ lang.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Das Modell ist klein, das Original groß.
+
+```{math-exercise}
+#| label: k5-groe-mass-10
+#| zufall: |
+#|   k = 6..24
+#|   n = {50, 100}
+#|   bedingung: k*n >= 600
+#|   bedingung: k*n <= 1200
+Ein Modell eines Hauses im Maßstab $1 : {{n}}$ ist ${{k}}\,\text{cm}$ hoch.
+
+Das echte Haus ist _[{{k*n}}] cm hoch.
+#| loesung
+${{k}}\,\text{cm} \cdot {{n}} = {{k*n}}\,\text{cm}$
+```
+
+::: {.hint}
+Das Original ist größer: mal den Faktor.
+:::
+
+**Aufgabe 2** ★★ 🚗 Wie lang ist das echte Auto?
+
+```{math-exercise}
+#| label: k5-groe-laenge-4
+#| mode: numeric
+#| zufall: |
+#|   k = 7..27
+#|   n = {20, 25, 50}
+#|   bedingung: k*n >= 350
+#|   bedingung: k*n <= 550
+Ein Modellauto im Maßstab $1 : {{n}}$ ist ${{k}}\,\text{cm}$ lang.
+
+Das echte Auto ist _[{{k*n/100}}] m lang.
+#| loesung
+${{k}}\,\text{cm} \cdot {{n}} = {{k*n}}\,\text{cm} = {{k*n/100}}\,\text{m}$
+```
+
+::: {.hint}
+Erst mal den Faktor, dann von cm in m umrechnen.
+:::
+
+**Aufgabe 3** ★★ 🐜 Unter der Lupe sieht man die Ameise größer, hier ist der Maßstab $n : 1$.
+
+```{math-exercise}
+#| label: k5-groe-mass-11
+#| mode: numeric
+#| zufall: |
+#|   r = 2..9
+#|   n = {5, 10}
+Im Mikroskop-Bild (Maßstab ${{n}} : 1$) ist eine Ameise ${{r*n}}\,\text{mm}$ lang.
+
+In Wirklichkeit ist sie _[{{r}}] mm lang.
+#| loesung
+Das Bild ist ${{n}}$-fach vergrößert, also teilst du: ${{r*n}} : {{n}} = {{r}}$.
+
+Die Ameise ist ${{r}}\,\text{mm}$ lang.
+```
+
+::: {.hint}
+Bei $10 : 1$ ist das Bild größer als das Original. Wird also geteilt oder multipliziert?
+:::
+
+**Aufgabe 4** ★★★ 🪲 Einen Käfer vergrößert zeichnen.
+
+```{math-exercise}
+#| label: k5-groe-mass-12
+#| mode: numeric
+#| zufall: |
+#|   a = 2..9
+#|   n = {5, 10}
+#|   bedingung: (a*n) % 10 == 0
+Ein Käfer ist ${{a}}\,\text{mm}$ lang. Du zeichnest ihn im Maßstab ${{n}} : 1$.
+
+Die Zeichnung ist _[{{a*n/10}}] cm lang.
+#| loesung
+Vergrößert wird mit dem Faktor: ${{a}}\,\text{mm} \cdot {{n}} = {{a*n}}\,\text{mm} = {{a*n/10}}\,\text{cm}$
+```
+
+::: {.hint}
+Bei $n : 1$ wird das Original mit $n$ malgenommen. Dann von mm in cm umrechnen.
+:::
+
+**Aufgabe 5** ⭐ Knobelaufgabe: Das Modell eines Schiffs im Maßstab $1 : 100$ ist $2{,}5\,\text{m}$ lang. Ein anderes Modell vom selben Schiff ist $50\,\text{cm}$ lang. Welchen Maßstab hat das zweite Modell?
+
+```{math-exercise}
+#| label: k5-groe-mass-13
+Maßstab $1 :$ _[500]
+```
+
+::: {.hint}
+Wie lang ist das echte Schiff in Metern? Dann teilst du die echte Länge durch die Modell-Länge, in derselben Einheit.
+:::
+
+::: {.solution}
+Echtes Schiff: $2{,}5\,\text{m} \cdot 100 = 250\,\text{m} = 25\,000\,\text{cm}$. Zweites Modell: $50\,\text{cm}$. $25\,000 : 50 = 500$, also $1 : 500$.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier steht nicht dabei, ob du mal oder geteilt rechnest. **Lies genau**: Ist das Gesuchte auf der Karte oder in
+Wirklichkeit? Der Wirklichkeit gehört der große Wert.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Rechenart wählen"}
+Maßstab $1 : 10\,000$. Der Schulweg ist auf dem Stadtplan $12\,\text{cm}$ lang. Wie lang ist er wirklich?
+
+::: {.schritt frage="Ist die Wirklichkeit größer oder kleiner als der Plan?"}
+Größer: Du rechnest **mal**.
+:::
+
+::: {.schritt}
+$12\,\text{cm} \cdot 10\,000 = 120\,000\,\text{cm} = 1\,200\,\text{m}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🚶 Schulweg.
+
+```{math-exercise}
+#| label: k5-groe-mass-14
+#| zufall: |
+#|   a = 5..30
+#|   n = {10000}
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+Auf dem Stadtplan (Maßstab $1 : 10\,000$) misst {{name}} den Schulweg: ${{a}}\,\text{cm}$.
+
+Wie viele Meter sind das wirklich? _[{{a*100}}] m
+#| loesung
+${{a}}\,\text{cm} \cdot 10\,000 = {{a*10000}}\,\text{cm} = {{a*100}}\,\text{m}$
+```
+
+::: {.hint}
+Überlege: Ist die Wirklichkeit größer oder kleiner als der Plan? Danach wählst du die Rechenart und rechnest in Meter um.
+:::
+
+**Aufgabe 2** ★★ 🗺️ Wanderung.
+
+```{math-exercise}
+#| label: k5-groe-mass-15
+#| mode: numeric
+#| zufall: |
+#|   k = 4..24
+#|   n = {25000, 50000}
+#|   w = k*n/100000
+Eine Wanderung ist ${{w}}\,\text{km}$ lang. Auf der Karte (Maßstab $1 : {{n}}$) wird sie eingezeichnet.
+
+Wie viele cm lang ist die Linie? _[{{k}}] cm
+#| loesung
+${{w}}\,\text{km} = {{k*n}}\,\text{cm}$. Geteilt durch ${{n}}$ ergibt ${{k}}\,\text{cm}$.
+```
+
+::: {.hint}
+Überlege: Wird aus der echten Länge die Länge auf der Karte oder umgekehrt gesucht? Danach wählst du die Rechenart.
+:::
+
+**Aufgabe 3** ★★ Zwei Wege vergleichen: Wie viel länger ist der Umweg in Wirklichkeit?
+
+```{math-exercise}
+#| label: k5-groe-mass-16
+#| zufall: |
+#|   a = 4..9
+#|   d = 2..5
+#|   b = a + d
+#|   n = {10000, 20000}
+Maßstab $1 : {{n}}$. Der direkte Weg ist auf dem Plan ${{a}}\,\text{cm}$ lang, der Umweg ${{b}}\,\text{cm}$.
+
+Der Umweg ist in Wirklichkeit _[{{d*n//100}}] m länger.
+#| loesung
+Unterschied auf dem Plan: ${{b}} - {{a}} = {{d}}\,\text{cm}$.
+
+${{d}}\,\text{cm} \cdot {{n}} = {{d*n}}\,\text{cm} = {{d*n//100}}\,\text{m}$
+```
+
+::: {.hint}
+Du kannst zuerst den Unterschied auf dem Plan ausrechnen und erst dann in die Wirklichkeit übertragen.
+:::
+
+**Aufgabe 4** ★★★ 🗺️ Zwei Karten, dieselbe Strecke.
+
+```{math-exercise}
+#| label: k5-groe-mass-17
+#| zufall: |
+#|   a = 4..12
+#|   f = {2, 4}
+#|   n = {25000, 50000}
+#|   m = n*f
+#|   bedingung: a % f == 0
+Auf Karte A (Maßstab $1 : {{n}}$) ist ein Weg ${{a}}\,\text{cm}$ lang. Karte B hat den Maßstab $1 : {{m}}$.
+
+Auf Karte B ist derselbe Weg _[{{a//f}}] cm lang.
+#| loesung
+Wirklichkeit: ${{a}}\,\text{cm} \cdot {{n}} = {{a*n}}\,\text{cm}$.
+
+Auf Karte B: ${{a*n}} : {{m}} = {{a//f}}$, also ${{a//f}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne erst in die Wirklichkeit, dann mit dem anderen Maßstab zurück auf die Karte.
+:::
+
+**Aufgabe 5** ★★★ Welcher Maßstab passt? Der echte Wal ist $24\,\text{m}$ lang, die Zeichnung im Heft soll $12\,\text{cm}$ lang sein.
+
+```{math-exercise}
+#| label: k5-groe-mass-18
+Maßstab $1 :$ _[200]
+```
+
+::: {.hint}
+Rechne die echte Länge in cm und teile durch die Länge der Zeichnung.
+:::
+
+::: {.solution}
+$24\,\text{m} = 2\,400\,\text{cm}$ und $2\,400 : 12 = 200$. Maßstab $1 : 200$.
+:::
