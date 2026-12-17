@@ -79,9 +79,10 @@ Mal $100$ – das Komma rückt um zwei Stellen nach rechts. Bei Beträgen unter 
 ```{math-exercise}
 #| label: k5-groe-geld-8
 #| zufall: |
-#|   p = 55..495 schritt 5
-#|   bedingung: p % 100 != 0
-#|   x = {"Ein Eis", "Eine Brezel", "Ein Radiergummi", "Ein Heft", "Ein Saft"}
+#|   i = 1..5
+#|   j = 1..10
+#|   p = (i == 1 and 150 or (i == 2 and 90 or (i == 3 and 40 or (i == 4 and 100 or 150)))) + j*10 - 10
+#|   x = i == 1 and "Ein Eis" or (i == 2 and "Eine Brezel" or (i == 3 and "Ein Radiergummi" or (i == 4 and "Ein Heft" or "Ein Saft")))
 {{x}} kostet ${{p/100|2}}\,€$.
 
 Das sind _[{{p}}] ct.
@@ -93,7 +94,7 @@ ${{p/100|2}}\,€ = {{p}}\,\text{ct}$
 Mal $100$: Euro in Cent.
 :::
 
-**Aufgabe 3** ★★ Euro mit nur einer Stelle hinter dem Komma.
+**Aufgabe 3** ★★ Euro mit nur einer Stelle hinter dem Komma (so steht es z. B. manchmal auf einem Kassenzettel).
 
 ```{math-exercise}
 #| label: k5-groe-geld-9
@@ -110,33 +111,34 @@ ${{a}}{,}{{z}}\,€ = {{a}}{,}{{z}}0\,€$, also ${{x}}\,\text{ct}$.
 Eine einzige Stelle hinter dem Komma sind Zehntel-Euro, also Zehner-Cent. Hänge im Kopf eine Null an, dann mal $100$.
 :::
 
-**Aufgabe 4** ★★★ Fehler finden.
+**Aufgabe 4** ★★★ 🚲 Größere Beträge, aufgepasst bei den Nullen!
 
 ```{math-exercise}
 #| label: k5-groe-geld-10
 #| zufall: |
-#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
-#|   a = 2..9
-#|   z = 1..9
-{{name}} schreibt: „${{a}}{,}{{z}}\,€$ sind ${{a*100 + z}}\,\text{ct}$.“ Das ist falsch.
+#|   e = 25..79
+#|   c = 1..9
+Ein Fahrradhelm kostet ${{e}}\,€\ {{c}}\,\text{ct}$. Leo schreibt: „${{e}}{,}{{c}}\,€$“. Das stimmt nicht.
 
-Richtig sind _[{{a*100 + z*10}}] ct.
+Wie viele Cent kostet der Helm wirklich? _[{{e*100 + c}}] ct
 #| loesung
-${{a}}{,}{{z}}\,€ = {{a}}{,}{{z}}0\,€$, also ${{a*100 + z*10}}\,\text{ct}$. {{name}} hat die fehlende Null vergessen: $0{,}1\,€$ sind $10\,\text{ct}$, nicht $1\,\text{ct}$.
+${{e}}\,€ = {{e*100}}\,\text{ct}$, dazu ${{c}}\,\text{ct}$: ${{e*100 + c}}\,\text{ct}$.
+
+Richtig geschrieben wäre ${{e}}{,}0{{c}}\,€$. Leo hat die Null vergessen.
 ```
 
 ::: {.hint}
-Wie viele Stellen hinter dem Komma haben Eurobeträge? Schreibe den Betrag erst mit zwei Stellen.
+Die Euro mal $100$ nehmen und die Cent dazuzählen. Bei einstelligen Cent-Beträgen steht hinter dem Komma eine Null.
 :::
 
-**Aufgabe 5** ★★ 🎮 Taschengeld.
+**Aufgabe 5** ★★ 🐷 Sparschwein.
 
 ```{math-exercise}
 #| label: k5-groe-geld-11
 #| zufall: |
-#|   p = 505..2995 schritt 5
+#|   p = 605..2995 schritt 5
 #|   bedingung: p % 100 != 0
-Das monatliche Taschengeld beträgt ${{p/100|2}}\,€$.
+Im Sparschwein von Mia sind ${{p/100|2}}\,€$. Mia schreibt auf: Wie viele Cent sind das?
 
 Das sind _[{{p}}] ct.
 #| loesung
@@ -222,7 +224,7 @@ Es ist weniger als ein Euro, also steht vor dem Komma eine Null. Bei einstellige
 #| label: k5-groe-geld-13
 #| mode: numeric
 #| zufall: |
-#|   c = 650..1450 schritt 25
+#|   c = 325..525 schritt 25
 #|   bedingung: c % 100 != 0
 Ein Stück Pizza kostet ${{c}}\,\text{ct}$ beim Bäcker.
 
@@ -268,7 +270,7 @@ c) ${{pc/100|2}}\,€ = {{pc}}\,\text{ct}$, verglichen mit ${{pc + dc}}\,\text{c
 Wandle erst in dieselbe Einheit um, dann vergleichst du die Zahlen.
 :::
 
-**Aufgabe 5** ★★ 🍬 Wie viel kosten die Gummibärchen in Euro?
+**Aufgabe 5** ★★ 🍬 Fehler finden: Wie viel kosten die Gummibärchen in Euro?
 
 ```{math-exercise}
 #| label: k5-groe-geld-15
@@ -276,11 +278,11 @@ Wandle erst in dieselbe Einheit um, dann vergleichst du die Zahlen.
 #| zufall: |
 #|   c = 45..295 schritt 5
 #|   bedingung: c % 100 != 0
-Die Tüte Gummibärchen kostet ${{c}}\,\text{ct}$.
+Die Tüte Gummibärchen kostet ${{c}}\,\text{ct}$. Ben schreibt: „${{c//10}}{,}{{c%10}}\,€$“. Das stimmt nicht.
 
-Das sind _[{{c/100}}] €.
+Richtig sind _[{{c/100}}] €.
 #| loesung
-${{c}}\,\text{ct} = {{c/100}}\,€$
+${{c}}\,\text{ct} = {{c/100}}\,€$. Ben hat nur durch $10$ geteilt, es muss aber durch $100$ geteilt werden.
 ```
 
 ::: {.hint}
@@ -416,8 +418,7 @@ Vor dem Komma steht die große Einheit, dahinter die kleine – bei kg müssen e
 #| zufall: |
 #|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
 #|   a = 2..9
-#|   g = 5..95 schritt 5
-#|   bedingung: g % 10 != 0
+#|   g = 15..95 schritt 10
 #|   x = a + g/1000
 {{name}} behauptet: „${{a}}\,\text{kg}\ {{g}}\,\text{g}$ sind ${{a}}{,}{{g}}\,\text{kg}$.“ Das ist falsch.
 

@@ -18,28 +18,30 @@ engine: markdown
 a) $4\,\text{km} =$ _[4000] m
 b) $7\,\text{m} =$ _[700] cm
 c) $3{,}5\,\text{kg} =$ _[3500] g
-d) $350\,\text{cm} =$ _[3.5] m
+d) $480\,\text{cm} =$ _[4.8] m
 e) $2\,500\,\text{m} =$ _[2.5] km
 f) $800\,\text{kg} =$ _[0.8] t
 ```
 
 ::: {.solution}
-a) $4\,000$ b) $700$ c) $3\,500$ d) $3{,}5$ e) $2{,}5$ f) $0{,}8$
+a) $4\,000$ b) $700$ c) $3\,500$ d) $4{,}8$ e) $2{,}5$ f) $0{,}8$
 :::
 
-**Aufgabe 2 – Gemischte Einheiten** (4 P.)
+**Aufgabe 2 – Gemischte Einheiten und Komma** (5 P.)
 
 ```{math-exercise}
 #| label: k5-groe-test-5
 #| thema: klasse-5/03-groessen/01-laengen
-#| field-labels: a, b, km, m
+#| mode: numeric
+#| field-labels: a, b, km, m, d
 a) $3\,\text{m}\ 7\,\text{cm} =$ _[307] cm
 b) $2\,\text{kg}\ 50\,\text{g} =$ _[2050] g
 c) $4\,250\,\text{m} =$ _[4] km _[250] m
+d) $5\,\text{m}\ 8\,\text{cm} =$ _[5.08] m
 ```
 
 ::: {.solution}
-a) $300 + 7 = 307$ b) $2\,000 + 50 = 2\,050$ c) $4\,\text{km}\ 250\,\text{m}$
+a) $300 + 7 = 307$ b) $2\,000 + 50 = 2\,050$ c) $4\,\text{km}\ 250\,\text{m}$ d) $5\,\text{m} + 0{,}08\,\text{m} = 5{,}08\,\text{m}$
 :::
 
 **Aufgabe 3 – Maßstab** (3 P.)
@@ -48,17 +50,17 @@ a) $300 + 7 = 307$ b) $2\,000 + 50 = 2\,050$ c) $4\,\text{km}\ 250\,\text{m}$
 #| label: k5-groe-test-2
 #| thema: klasse-5/03-groessen/02-massstab
 #| field-labels: Wirklichkeit, Karte, Maßstab
-Maßstab $1 : 50\,000$. Auf der Karte sind es $6\,\text{cm}$.
+Maßstab $1 : 25\,000$. Auf der Karte sind es $8\,\text{cm}$.
 
-in Wirklichkeit: _[3] km
+in Wirklichkeit: _[2] km
 
-Wie viele cm auf der Karte sind $10\,\text{km}$? _[20] cm
+Wie viele cm auf der Karte sind $5\,\text{km}$? _[20] cm
 
 Ein Zimmer ist $4\,\text{m}$ lang und auf dem Plan $8\,\text{cm}$. Maßstab $1 :$ _[50]
 ```
 
 ::: {.solution}
-$6 \cdot 50\,000 = 300\,000\,\text{cm} = 3\,\text{km}$; $10\,\text{km} = 1\,000\,000\,\text{cm}$, $: 50\,000 = 20\,\text{cm}$; $400 : 8 = 50$.
+$8 \cdot 25\,000 = 200\,000\,\text{cm} = 2\,\text{km}$; $5\,\text{km} = 500\,000\,\text{cm}$, $: 25\,000 = 20\,\text{cm}$; $400 : 8 = 50$.
 :::
 
 **Aufgabe 4 – Zeit** (5 P.)
@@ -86,31 +88,32 @@ Der Film wird noch einmal um $20\,\text{min}$ verlängert, also insgesamt $115\,
 #| label: k5-groe-test-4
 #| thema: klasse-5/03-groessen/06-geld-rechnen
 #| mode: numeric
-#| field-labels: zusammen, Rückgeld
-Brot $2{,}35\,€$, Käse $3{,}89\,€$, Milch $1{,}19\,€$. Bezahlt wird mit $10\,€$.
+#| field-labels: zusammen, Rückgeld, Gewicht
+Brot $2{,}35\,€$, Käse $3{,}89\,€$, Milch $1{,}19\,€$. Bezahlt wird mit $10\,€$. Das Brot wiegt $750\,\text{g}$, der Käse $250\,\text{g}$ und die Milch $1\,\text{kg}$.
 
 zusammen: _[7.43] €
 Rückgeld: _[2.57] €
+Alles zusammen wiegt: _[2] kg
 ```
 
 ::: {.solution}
-$2{,}35 + 3{,}89 + 1{,}19 = 7{,}43\,€$; $10 - 7{,}43 = 2{,}57\,€$.
+$2{,}35 + 3{,}89 + 1{,}19 = 7{,}43\,€$; $10 - 7{,}43 = 2{,}57\,€$. $750 + 250 + 1\,000 = 2\,000\,\text{g} = 2\,\text{kg}$.
 :::
 
-**Aufgabe 6 – Geld teilen** (2 P.)
+**Aufgabe 6 – Geld: Mal und Teilen** (2 P.)
 
 ```{math-exercise}
 #| label: k5-groe-test-6
-#| thema: klasse-5/03-groessen/05-geld-komma
+#| thema: klasse-5/03-groessen/06-geld-rechnen
 #| mode: numeric
-#| field-labels: Euro, jedes Kind
-Eine Brezel kostet $85\,\text{ct}$. Das sind _[0.85] €.
+#| field-labels: Brötchen, jedes Kind
+Ein Brötchen kostet $0{,}85\,€$. Sechs Brötchen kosten _[5.1] €.
 
 Vier Kinder teilen sich eine Pizza für $13{,}60\,€$. Jedes zahlt _[3.4] €.
 ```
 
 ::: {.solution}
-$85 : 100 = 0{,}85$; $1\,360 : 4 = 340\,\text{ct} = 3{,}40\,€$.
+$6 \cdot 0{,}85 = 5{,}10\,€$; $1\,360 : 4 = 340\,\text{ct} = 3{,}40\,€$.
 :::
 
 :::

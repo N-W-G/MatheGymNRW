@@ -21,6 +21,14 @@ Kleinere Einheit → Maßzahl wird **größer** (mal).
 Größere Einheit → Maßzahl wird **kleiner** (geteilt).
 :::
 
+::: {.merke}
+**Das Komma trennt zwei Einheiten.**
+
+$2{,}5\,\text{km} = 2\,\text{km}\ 500\,\text{m}$ $\quad$ $3{,}05\,\text{m} = 3\,\text{m}\ 5\,\text{cm}$
+
+Bei Meter und Zentimeter stehen **zwei** Stellen hinter dem Komma, bei Kilometer und Meter **drei**. Mehr dazu findest du später im Abschnitt „Geld und Kommaschreibweise“.
+:::
+
 ## 1 · In eine kleinere Einheit umrechnen
 
 Du willst eine Länge in einer **kleineren** Einheit angeben? Dann passen mehr davon hinein – die Maßzahl
@@ -85,8 +93,8 @@ Von km nach m: mal $1\,000$. Von m nach cm: mal $100$. Von cm nach mm: mal $10$.
 #| label: k5-groe-laenge-8
 #| mode: numeric
 #| zufall: |
-#|   x = 1.5..9.5 schritt 0.5
-#|   bedingung: x != 5
+#|   x = 1.5..4.5 schritt 0.5
+#|   bedingung: x != 3
 Strecke: ${{x}}\,\text{km} =$ _[{{x*1000}}] m
 #| loesung
 ${{x}}\,\text{km} = {{x}} \cdot 1\,000\,\text{m} = {{x*1000}}\,\text{m}$
@@ -117,19 +125,20 @@ Geh in zwei Schritten vor: km → m und danach m → cm. Das wird eine ziemlich 
 #| label: k5-groe-laenge-10
 #| zufall: |
 #|   m = 2..9
-#|   c = 1..9
-#|   x = m*100 + c
-Ben sagt: „${{m}}{,}0{{c}}\,\text{m}$ sind ${{m*10 + c}}\,\text{cm}$.“ Das stimmt nicht.
+#|   c = 11..99
+#|   bedingung: c % 10 != 0
+#|   x = m*1000 + c*10
+Ben sagt: „${{m}}{,}{{c}}\,\text{m}$ sind ${{m*100 + c}}\,\text{mm}$.“ Das stimmt nicht.
 
-Wie viele Zentimeter sind ${{m}}{,}0{{c}}\,\text{m}$ wirklich? _[{{x}}] cm
+Wie viele Millimeter sind ${{m}}{,}{{c}}\,\text{m}$ wirklich? _[{{x}}] mm
 #| loesung
-${{m}}{,}0{{c}}\,\text{m} = {{m}}\,\text{m}\ {{c}}\,\text{cm} = {{m*100}}\,\text{cm} + {{c}}\,\text{cm} = {{x}}\,\text{cm}$.
+${{m}}{,}{{c}}\,\text{m} = {{m}}\,\text{m}\ {{c}}\,\text{cm} = {{m*1000}}\,\text{mm} + {{c*10}}\,\text{mm} = {{x}}\,\text{mm}$.
 
-Ben hat die Null nach dem Komma übersehen: Mal $100$ rückt das Komma um zwei Stellen.
+Ben hat nur mit $100$ gerechnet. Von Meter zu Millimeter ist es aber mal $1\,000$.
 ```
 
 ::: {.hint}
-Rechne mal $100$ und beachte die Null hinter dem Komma. Probe: Wie viele cm sind $0{,}05\,\text{m}$?
+Ein Meter hat $1\,000$ Millimeter. Rechne mit $1\,000$ und nicht mit $100$.
 :::
 
 **Aufgabe 5** ★★ 🏅 Beim Sportfest springt ein Kind weit. Wie viele Zentimeter sind das?
@@ -259,7 +268,7 @@ Direkt: $1\,\text{m} = 1\,000\,\text{mm}$, also ${{c}} : 1\,000 = {{c/1000}}$.
 ```
 
 ::: {.hint}
-Von mm nach m ist der Faktor $1\,000$. Das Ergebnis ist kleiner als ein Zehntel Meter – es braucht eine Null direkt hinter dem Komma.
+Von mm nach m ist der Faktor $1\,000$. Das Ergebnis ist kleiner als ein Zehntel Meter – direkt hinter dem Komma stehen deshalb mindestens eine, manchmal zwei Nullen.
 :::
 
 **Aufgabe 5** ★★ ⚽ Beim Fußballtraining läuft ein Kind sich warm. Wie viele Kilometer sind das?
@@ -381,7 +390,7 @@ Die Stelle direkt hinter dem Komma sind Dezimeter ($0$), die nächste Stelle sin
 ```
 
 ::: {.hint}
-Zwei Stellen hinter dem Komma bei Metern sind die Zentimeter. Eine Null davor ist nicht „zehn mal so viel“, sondern „zwischen den Metern und den Zentimetern ist nichts“.
+Zwei Stellen hinter dem Komma bei Metern sind die Zentimeter. Zum Beispiel ist $0{,}05\,\text{m} = 5\,\text{cm}$.
 :::
 
 **Aufgabe 5** ★★ 📚 Im Klassenzimmer steht ein neues Regal. Wie breit ist es in Meter und Zentimeter?
@@ -440,7 +449,7 @@ $3\,\text{km}\ 250\,\text{m} = 3\,250\,\text{m}$
 #| label: k5-groe-laenge-21
 #| zufall: |
 #|   a = 1..9
-#|   b = 11..99
+#|   b = 1..99
 #|   bedingung: b % 10 != 0
 ${{a}}\,\text{m}\ {{b}}\,\text{cm} =$ _[{{a*100+b}}] cm
 #| loesung
@@ -457,7 +466,7 @@ Erst die Meter in Zentimeter umrechnen, dann die Zentimeter dazuzählen.
 #| label: k5-groe-laenge-22
 #| zufall: |
 #|   a = 1..9
-#|   b = 101..999
+#|   b = 1..999
 #|   bedingung: b % 100 != 0
 ${{a}}\,\text{km}\ {{b}}\,\text{m} =$ _[{{a*1000+b}}] m
 #| loesung
@@ -484,26 +493,29 @@ ${{a}}\,\text{cm} = {{a*10}}\,\text{mm}$, dazu ${{b}}\,\text{mm}$: ${{a*10}} + {
 $1\,\text{cm}$ sind $10\,\text{mm}$.
 :::
 
-**Aufgabe 4** ★★★ Fehler finden.
+**Aufgabe 4** ★★★ Zwei Längen zusammenfassen.
 
 ```{math-exercise}
 #| label: k5-groe-laenge-24
+#| field-labels: m, cm
 #| zufall: |
-#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
-#|   a = 2..9
-#|   b = 1..9
-#|   x = a*100 + b
-{{name}} behauptet: „${{a}}\,\text{m}\ {{b}}\,\text{cm}$ sind ${{a*10+b}}\,\text{cm}$.“
-
-Das ist falsch. Richtig sind _[{{x}}] cm.
+#|   a1 = 1..4
+#|   b1 = 25..95
+#|   a2 = 1..4
+#|   b2 = 25..95
+#|   bedingung: b1 + b2 > 100
+#|   bedingung: b1 % 5 == 0
+#|   bedingung: b2 % 5 == 0
+#|   t = a1*100 + b1 + a2*100 + b2
+Ein Seil ist ${{a1}}\,\text{m}\ {{b1}}\,\text{cm}$ lang, ein zweites ${{a2}}\,\text{m}\ {{b2}}\,\text{cm}$. Zusammen sind sie _[{{t//100}}] m _[{{t%100}}] cm lang.
 #| loesung
-${{a}}\,\text{m}\ {{b}}\,\text{cm} = {{a*100}}\,\text{cm} + {{b}}\,\text{cm} = {{x}}\,\text{cm}$.
+Meter: ${{a1}} + {{a2}} = {{a1+a2}}\,\text{m}$. Zentimeter: ${{b1}} + {{b2}} = {{b1+b2}}\,\text{cm}$, das sind $1\,\text{m}\ {{b1+b2-100}}\,\text{cm}$.
 
-{{name}} hat die $0$ vergessen: Die Zentimeter brauchen zwei Stellen.
+Zusammen: ${{t//100}}\,\text{m}\ {{t%100}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-Wie viele Zentimeter sind ein Meter? Setze die Einzelwerte vorsichtig zusammen und achte auf die Stellen.
+Zähle Meter und Zentimeter getrennt zusammen. Ab $100\,\text{cm}$ wird daraus ein Meter.
 :::
 
 **Aufgabe 5** ★★ 🚴 Wie weit ist die Radtour in Metern?
@@ -555,7 +567,7 @@ Gemischt: $2\,\text{m} = 200\,\text{cm}$, plus $30\,\text{cm}$ sind $230\,\text{
 
 ```{math-exercise}
 #| label: k5-groe-laenge-5
-#| field-labels: a, b, c, d, e, f, g, h
+#| field-labels: a, b, c, d, e, f, g, h1, h2
 #| zufall: |
 #|   a = 3..9
 #|   b = 11..49
@@ -605,6 +617,7 @@ Kleinere Einheit: mal. Größere Einheit: geteilt. Gemischte Angaben: Teile einz
 #|   db = {-20, 0, 20}
 #|   dc = {-500, 0, 500}
 #|   za = da < 0 and ">" or (da > 0 and "<" or "=")
+#|   bedingung: q*10 + db > 0
 #|   zb = db < 0 and ">" or (db > 0 and "<" or "=")
 #|   zc = dc < 0 and ">" or (dc > 0 and "<" or "=")
 a) ${{p}}\,\text{m}$ _[{{za}}] ${{p*100 + da}}\,\text{cm}$
