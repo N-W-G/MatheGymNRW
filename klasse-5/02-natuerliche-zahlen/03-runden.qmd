@@ -16,7 +16,7 @@ sondern eine **gerundete**. Rundest du auch beim Rechnen, kannst du Ergebnisse b
    - $5, 6, 7, 8, 9$ → **aufrunden**: Rundungsstelle wird um 1 größer.
 3. Alle Stellen rechts davon werden $0$.
 
-$83\,\underline{4}96 \approx 83\,000$ (auf Tausender, weil rechts eine 4 steht)
+$8\underline{3}\,496 \approx 83\,000$ (auf Tausender, weil rechts neben der 3 eine 4 steht)
 :::
 
 ## 1 · Auf Zehner und Hunderter runden
@@ -75,7 +75,7 @@ Die Ziffer rechts von der Hunderterstelle ist die ${{a // 10 % 10}}$. {{a // 10 
 Die Rundungsstelle ist die Hunderterstelle. Entscheidend ist die Zehnerziffer.
 :::
 
-**Aufgabe 3** ★★ 🎪 Sachaufgabe
+**Aufgabe 3** ★★ 🦁 Sachaufgabe
 
 ```{math-exercise}
 #| label: k5-nat-runden-13
@@ -83,7 +83,7 @@ Die Rundungsstelle ist die Hunderterstelle. Entscheidend ist die Zehnerziffer.
 #|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
 #|   a = 1200..4999
 #|   r = (a + 50) // 100 * 100
-Auf dem Schulfest wurden genau ${{a}}$ Besucher gezählt. {{name}} schreibt für die Schülerzeitung:
+Im Zoo wurden in den Sommerferien genau ${{a}}$ Besucher gezählt. {{name}} schreibt für die Schülerzeitung:
 „Rund ... Besucher kamen.“ Runde dafür auf Hunderter.
 
 Rund: _[{{r}}] Besucher
@@ -243,10 +243,14 @@ Runde zuerst a bis c auf Tausender, dann d bis f auf Hunderttausender.
 #| zufall: |
 #|   x1 = 100000..999999
 #|   x2 = 100000..999999
-#|   x3 = 100000..999999
+#|   q = 11..99
+#|   r = 1..499
+#|   x3 = q*10000 - r
 #|   x4 = 1000000..9999999
 #|   x5 = 1000000..9999999
-#|   x6 = 1000000..9999999
+#|   q2 = 2..9
+#|   r2 = 1..49999
+#|   x6 = q2*1000000 - r2
 Auf Tausender:
 
 a) ${{x1}} \approx$ _[{{(x1+500)//1000*1000}}]
@@ -265,10 +269,10 @@ d) ${{(x4+50000)//100000*100000}}$ e) ${{(x5+50000)//100000*100000}}$ f) ${{(x6+
 ```
 
 ::: {.hint}
-Bei Tausender entscheidet die Hunderterziffer, bei Hunderttausender die Zehntausenderziffer.
+Bei Tausender entscheidet die Hunderterziffer, bei Hunderttausender die Zehntausenderziffer. Steht beim Aufrunden eine 9, gibt es einen Übertrag.
 :::
 
-**Aufgabe 10** ★★★ Achtung, Übertrag!
+**Aufgabe 10** ★★★ Fehler finden
 
 ```{math-exercise}
 #| label: k5-nat-runden-19
@@ -276,15 +280,17 @@ Bei Tausender entscheidet die Hunderterziffer, bei Hunderttausender die Zehntaus
 #|   q = 2..99
 #|   r = 1..499
 #|   a = q*10000 - r
-Runde ${{a}}$ auf Tausender. Was passiert mit den Neunen?
+#|   w = a // 1000 * 1000
+Lea rundet ${{a}}$ auf Tausender und schreibt ${{w}}$. Das ist falsch.
+Wie lautet das richtige Ergebnis?
 
-Gerundet: _[{{q*10000}}]
+Richtig: _[{{q*10000}}]
 #| loesung
-Rechts von der Tausenderstelle steht die ${{a // 100 % 10}}$: Aufrunden. Die Tausenderstelle ist eine $9$, aus $9$ wird $10$ – es gibt einen Übertrag: ${{a}} \approx {{q*10000}}$.
+Rechts von der Tausenderstelle steht die ${{a // 100 % 10}}$: Es muss aufgerundet werden. Die Tausenderstelle ist eine $9$, aus $9$ wird $10$ – es gibt einen Übertrag: ${{a}} \approx {{q*10000}}$.
 ```
 
 ::: {.hint}
-Beim Aufrunden einer $9$ entsteht eine $10$: Der Übertrag wandert nach links, genau wie beim Addieren.
+Prüfe die Ziffer rechts neben der Rundungsstelle. Wurde richtig auf- oder abgerundet?
 :::
 
 ## 3 · Eine Zahl auf verschiedene Stellen runden
@@ -315,22 +321,22 @@ Würdest du die schon gerundete Zahl $7\,850$ weiterrunden, käme bei Hunderter 
 
 **Aufgabe 11** ★
 
-Runde $83\,496$ auf Zehner, auf Hunderter und auf Zehntausender.
+Runde $62\,438$ auf Zehner, auf Hunderter und auf Zehntausender.
 
 ```{math-exercise}
 #| label: k5-nat-runden-1
 #| field-labels: Zehner, Hunderter, Zehntausender
-auf Zehner: _[83500]
-auf Hunderter: _[83500]
-auf Zehntausender: _[80000]
+auf Zehner: _[62440]
+auf Hunderter: _[62400]
+auf Zehntausender: _[60000]
 ```
 
 ::: {.hint}
-Auf Zehner: Die Einerziffer ist 6, also aufrunden. Aus 9 Zehnern werden 10 Zehner – das ist ein Hunderter mehr.
+Schau jeweils auf die Ziffer rechts neben der Rundungsstelle: 0 bis 4 abrunden, 5 bis 9 aufrunden.
 :::
 
 ::: {.solution}
-Zehner: $83\,500$ (6 → aufrunden, 9 Zehner + 1 = 10 Zehner). Hunderter: $83\,500$ (rechts eine 9). Zehntausender: $80\,000$ (rechts eine 3).
+Zehner: $62\,440$ (8 → aufrunden). Hunderter: $62\,400$ (3 → abrunden). Zehntausender: $60\,000$ (2 → abrunden).
 :::
 
 **Aufgabe 12** ★★
@@ -340,6 +346,7 @@ Zehner: $83\,500$ (6 → aufrunden, 9 Zehner + 1 = 10 Zehner). Hunderter: $83\,5
 #| field-labels: Zehner, Hunderter, Tausender
 #| zufall: |
 #|   a = 10001..99999
+#|   bedingung: a % 100 >= 95
 #|   z = (a + 5) // 10 * 10
 #|   h = (a + 50) // 100 * 100
 #|   t = (a + 500) // 1000 * 1000
@@ -353,7 +360,7 @@ Zehner: Einerziffer ${{a % 10}}$ → ${{z}}$. Hunderter: Zehnerziffer ${{a // 10
 ```
 
 ::: {.hint}
-Schau jeweils auf die Ziffer rechts neben der Rundungsstelle: 0–4 abrunden, 5–9 aufrunden.
+Schau jeweils auf die Ziffer rechts neben der Rundungsstelle. Steht beim Aufrunden eine 9, gibt es einen Übertrag auf die nächste Stelle.
 :::
 
 **Aufgabe 13** ★★
@@ -400,55 +407,58 @@ Tausender: ${{t}}$. Zehntausender: ${{z}}$. Hunderttausender: ${{h}}$ – immer 
 Von der Originalzahl aus runden und jeweils auf die Ziffer rechts der Rundungsstelle schauen.
 :::
 
-**Aufgabe 15** ★★★ Auf welche Stelle wurde gerundet?
-
-Schreibe die Zahl $10$, $100$ oder $1000$, je nachdem, auf Zehner, Hunderter oder Tausender gerundet wurde.
+**Aufgabe 15** ★★★ Stimmt das?
 
 ```{math-exercise}
 #| label: k5-nat-runden-10
+#| mode: string_ci
 #| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
 #|   a = 10000..99999
 #|   r1 = (a + 5) // 10 * 10
 #|   r2 = (a + 50) // 100 * 100
 #|   r3 = (a + 500) // 1000 * 1000
 #|   bedingung: r1 != r2 and r2 != r3
-#|   k = 1..3
-#|   b = k == 1 and r1 or (k == 2 and r2 or r3)
-#|   p = k == 1 and 10 or (k == 2 and 100 or 1000)
-Aus ${{a}}$ wurde durch Runden die Zahl ${{b}}$.
+#|   s = 0..2
+#|   b = s == 0 and r2 or (s == 1 and r1 or r3)
+#|   ant = s == 0 and "ja" or "nein"
+{{name}} behauptet: „Auf Hunderter gerundet ist ${{a}}$ ungefähr ${{b}}$.“
+Stimmt das? Schreibe **ja** oder **nein**.
 
-Gerundet auf (10, 100 oder 1000): _[{{p}}]
+Antwort: _[{{ant}}]
 #| loesung
-Zehner ergibt ${{r1}}$, Hunderter ${{r2}}$, Tausender ${{r3}}$. Es passt nur die Rundung auf ${{p}}$ (Stelle mit dem Wert ${{p}}$).
+Auf Hunderter gerundet ergibt ${{a}}$ die Zahl ${{r2}}$. {{ant == "ja" and "Das passt zu" or "Das passt nicht zu"}} ${{b}}$. Antwort: {{ant}}.
 ```
 
 ::: {.hint}
-Runde die Zahl auf Zehner, Hunderter und Tausender. Welches Ergebnis passt zur genannten Zahl?
+Runde die Zahl selbst auf Hunderter und vergleiche mit der genannten Zahl.
 :::
 
-## 4 · Überschlag
+## 4 · Überschlag bei Plus und Minus
 
 Beim **Überschlag** rundest du die Zahlen so, dass du im Kopf rechnen kannst. Das Ergebnis ist nur ungefähr richtig – aber es zeigt dir, ob das genaue Ergebnis stimmen kann. Das Zeichen für „ungefähr“ ist $\approx$.
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Überschlag für 398 · 21"}
+::: {.schrittweise titel="Überschlag für 612 + 289"}
 ::: {.schritt frage="Wie rundest du so, dass die Rechnung leicht wird?"}
-$398 \approx 400$ und $21 \approx 20$.
+Auf Hunderter: $612 \approx 600$ und $289 \approx 300$.
 :::
 
 ::: {.schritt frage="Was kommt heraus?"}
-$400 \cdot 20 = 8\,000$.
+$600 + 300 = 900$.
 :::
 
 ::: {.schritt frage="Warum ist das nützlich?"}
-Das genaue Ergebnis ($8\,358$) liegt in der Nähe von $8\,000$ ✓. Wenn dein schriftliches Ergebnis $83\,580$ wäre, hättest du sofort gesehen: falsch!
+Das genaue Ergebnis ($901$) liegt in der Nähe von $900$ ✓. Wäre dein Ergebnis $1\,901$, hättest du sofort gesehen: falsch!
 :::
 :::
 
 ### Deine Aufgaben
 
-**Aufgabe 16** ★ Überschlag mit **Hunderter**-Runden.
+Erst kommen Plus-Aufgaben, dann Minus-Aufgaben.
+
+**Aufgabe 16** ★ Plus mit **Hunderter**-Runden.
 
 ```{math-exercise}
 #| label: k5-nat-runden-3
@@ -470,7 +480,56 @@ ${{a}} \approx {{ra}}$, ${{b}} \approx {{rb}}$, ${{c}} \approx {{rc}}$. Zusammen
 Runde erst jede Zahl einzeln, dann rechne mit den gerundeten Zahlen.
 :::
 
-**Aufgabe 17** ★ 🎮 Sachaufgabe
+**Aufgabe 17** ★★ 🃏 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-nat-runden-23
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
+#|   a = 1101..4999
+#|   b = 1101..4999
+#|   c = 101..999
+#|   ra = (a + 50) // 100 * 100
+#|   rb = (b + 50) // 100 * 100
+#|   rc = (c + 50) // 100 * 100
+{{name}} sammelt Sammelkarten: ${{a}}$ im Ordner, ${{b}}$ in der Kiste und ${{c}}$ im Schuhkarton.
+Ungefähr wie viele Karten sind das zusammen? Runde jede Zahl auf Hunderter.
+
+Überschlag: _[{{ra + rb + rc}}] Karten
+#| loesung
+${{ra}} + {{rb}} + {{rc}} = {{ra + rb + rc}}$. (Genau: ${{a + b + c}}$.)
+```
+
+::: {.hint}
+Alle drei Zahlen einzeln runden, dann addieren.
+:::
+
+**Aufgabe 18** ★★★ Kann das stimmen?
+
+```{math-exercise}
+#| label: k5-nat-runden-25
+#| mode: string_ci
+#| zufall: |
+#|   a = 1101..4999
+#|   b = 1101..4999
+#|   s = 0..2
+#|   claim = s == 0 and a + b or (s == 1 and a + b + 1000 or a + b - 1000)
+#|   ant = s == 0 and "ja" or "nein"
+#|   ra = (a + 50) // 100 * 100
+#|   rb = (b + 50) // 100 * 100
+Emil rechnet schriftlich ${{a}} + {{b}}$ und bekommt ${{claim}}$.
+Mache einen Überschlag. Kann Emils Ergebnis stimmen? Schreibe **ja** oder **nein**.
+
+Antwort: _[{{ant}}]
+#| loesung
+Überschlag: ${{ra}} + {{rb}} = {{ra + rb}}$. Das genaue Ergebnis muss in der Nähe liegen. Emils Ergebnis ${{claim}}$ {{ant == "ja" and "passt dazu" or "weicht um etwa 1 000 ab"}}. Antwort: {{ant}}.
+```
+
+::: {.hint}
+Der Überschlag zeigt die ungefähre Größe. Ist Emils Zahl weit weg davon, ist sie falsch.
+:::
+
+**Aufgabe 19** ★ Minus mit **Tausender**-Runden. 📚
 
 ```{math-exercise}
 #| label: k5-nat-runden-21
@@ -479,10 +538,10 @@ Runde erst jede Zahl einzeln, dann rechne mit den gerundeten Zahlen.
 #|   b = 1100..4999
 #|   ra = (a + 500) // 1000 * 1000
 #|   rb = (b + 500) // 1000 * 1000
-Mia hat in einem Spiel ${{a}}$ Punkte, Ben hat ${{b}}$ Punkte.
-Wie viele Punkte hat Mia ungefähr mehr? Runde beide Zahlen auf Tausender und rechne dann.
+Die Stadtbücherei verleiht im Mai ${{a}}$ Medien und im Januar ${{b}}$ Medien.
+Wie viele Ausleihen sind es im Mai ungefähr mehr? Runde beide Zahlen auf Tausender und rechne dann.
 
-Überschlag: _[{{ra - rb}}] Punkte
+Überschlag: _[{{ra - rb}}] Medien
 #| loesung
 ${{a}} \approx {{ra}}$ und ${{b}} \approx {{rb}}$. Der Unterschied ist ungefähr ${{ra}} - {{rb}} = {{ra - rb}}$.
 ```
@@ -491,33 +550,76 @@ ${{a}} \approx {{ra}}$ und ${{b}} \approx {{rb}}$. Der Unterschied ist ungefähr
 Beide Zahlen zuerst auf Tausender runden, dann das Minus im Kopf rechnen.
 :::
 
-**Aufgabe 18** ★★ 🎪 Sachaufgabe
+**Aufgabe 20** ★★ 🏊 Sachaufgabe
 
 ```{math-exercise}
-#| label: k5-nat-runden-6
+#| label: k5-nat-runden-24
 #| zufall: |
-#|   a = 301..999
-#|   p = 2..5
-#|   ra = (a + 50) // 100 * 100
-Auf dem Schulfest kamen ${{a}}$ Besucher. Jeder zahlt ${{p}}$ € Eintritt. Überschlage mit der auf Hunderter gerundeten Besucherzahl: Rund wie viel Euro werden eingenommen?
+#|   a = 12100..49999
+#|   b = 2100..9999
+#|   ra = (a + 500) // 1000 * 1000
+#|   rb = (b + 500) // 1000 * 1000
+Das Freibad hatte im Juli ${{a}}$ Gäste und im Mai ${{b}}$ Gäste.
+Ungefähr wie viele Gäste kamen im Juli mehr als im Mai? Runde beide Zahlen auf Tausender.
 
-Überschlag: _[{{ra * p}}] €
+Überschlag: _[{{ra - rb}}] Gäste
 #| loesung
-${{a}} \approx {{ra}}$, und ${{ra}} \cdot {{p}} = {{ra * p}}$. (Genau: ${{a * p}}$ €.)
+${{a}} \approx {{ra}}$ und ${{b}} \approx {{rb}}$. ${{ra}} - {{rb}} = {{ra - rb}}$. (Genau: ${{a - b}}$.)
 ```
 
 ::: {.hint}
-Erst die Besucherzahl auf Hunderter runden, dann mit dem Eintritt malnehmen.
+Beide Zahlen einzeln runden, dann subtrahieren.
 :::
 
-**Aufgabe 19** ★★ Überschlag bei Malaufgaben
+## 5 · Überschlag bei Malaufgaben
+
+Beim Malnehmen rundest du so, dass nur noch **eine Ziffer** übrig bleibt, die nicht $0$ ist: Dann rechnest du das kleine Einmaleins und hängst die Nullen an.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Überschlag für 398 · 21"}
+::: {.schritt frage="Wie rundest du?"}
+$398 \approx 400$ und $21 \approx 20$.
+:::
+
+::: {.schritt frage="Was kommt heraus?"}
+$400 \cdot 20 = 8\,000$ (erst $4 \cdot 2 = 8$, dann drei Nullen anhängen).
+:::
+
+::: {.schritt}
+Das genaue Ergebnis ($8\,358$) liegt in der Nähe ✓. Wäre dein Ergebnis $83\,580$, hättest du sofort gesehen: falsch!
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 21** ★ Eine Zahl auf Hunderter runden.
+
+```{math-exercise}
+#| label: k5-nat-runden-28
+#| zufall: |
+#|   a = 101..999
+#|   b = 2..9
+#|   ra = (a + 50) // 100 * 100
+Überschlage ${{a}} \cdot {{b}}$, indem du ${{a}}$ auf Hunderter rundest.
+
+Überschlag: _[{{ra * b}}]
+#| loesung
+${{a}} \approx {{ra}}$ und ${{ra}} \cdot {{b}} = {{ra * b}}$. (Genau: ${{a * b}}$.)
+```
+
+::: {.hint}
+Nur die große Zahl wird gerundet. Danach rechnest du das kleine Einmaleins und hängst die Nullen an.
+:::
+
+**Aufgabe 22** ★★ Überschlag bei Malaufgaben
 
 ```{math-exercise}
 #| label: k5-nat-runden-22
 #| zufall: |
 #|   a = 12..98
 #|   b = 12..98
-#|   bedingung: a % 10 != 5 and b % 10 != 5
+#|   bedingung: a % 5 != 0 and b % 5 != 0
 #|   ra = (a + 5) // 10 * 10
 #|   rb = (b + 5) // 10 * 10
 Überschlage ${{a}} \cdot {{b}}$, indem du beide Faktoren auf Zehner rundest.
@@ -531,7 +633,48 @@ ${{a}} \approx {{ra}}$ und ${{b}} \approx {{rb}}$. ${{ra}} \cdot {{rb}} = {{ra *
 Runde beide Faktoren auf Zehner und multipliziere dann die glatten Zahlen. Rechne zuerst ohne die Nullen und hänge sie am Ende an.
 :::
 
-**Aufgabe 20** ★★★ Kann das stimmen?
+**Aufgabe 23** ★★ 🎡 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-nat-runden-6
+#| zufall: |
+#|   a = 301..999
+#|   p = 2..5
+#|   ra = (a + 50) // 100 * 100
+Im Freizeitpark waren an einem Tag ${{a}}$ Gäste. Jeder zahlt ${{p}}$ € für das Eis. Überschlage mit der auf Hunderter gerundeten Gästezahl: Rund wie viel Euro werden eingenommen?
+
+Überschlag: _[{{ra * p}}] €
+#| loesung
+${{a}} \approx {{ra}}$, und ${{ra}} \cdot {{p}} = {{ra * p}}$. (Genau: ${{a * p}}$ €.)
+```
+
+::: {.hint}
+Erst die Gästezahl auf Hunderter runden, dann mit dem Preis malnehmen.
+:::
+
+**Aufgabe 24** ★★ 🚌 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-nat-runden-27
+#| zufall: |
+#|   a = 21..34
+#|   b = 52..98
+#|   bedingung: a % 5 != 0 and b % 5 != 0
+#|   ra = (a + 5) // 10 * 10
+#|   rb = (b + 5) // 10 * 10
+Die Klassenfahrt kostet pro Kind ${{b}}$ €. Es fahren ${{a}}$ Kinder mit.
+Überschlage die Gesamtkosten, indem du beide Zahlen auf Zehner rundest.
+
+Überschlag: _[{{ra * rb}}] €
+#| loesung
+${{a}} \approx {{ra}}$ und ${{b}} \approx {{rb}}$. ${{ra}} \cdot {{rb}} = {{ra * rb}}$. (Genau: ${{a * b}}$ €.)
+```
+
+::: {.hint}
+Beide Zahlen auf Zehner runden und dann die glatten Zahlen multiplizieren.
+:::
+
+**Aufgabe 25** ★★★ Kann das stimmen?
 
 ```{math-exercise}
 #| label: k5-nat-runden-8
@@ -539,7 +682,7 @@ Runde beide Faktoren auf Zehner und multipliziere dann die glatten Zahlen. Rechn
 #| zufall: |
 #|   a = 21..59
 #|   b = 21..59
-#|   bedingung: a % 10 != 5 and b % 10 != 5
+#|   bedingung: a % 5 != 0 and b % 5 != 0
 #|   s = 0..2
 #|   claim = s == 0 and a*b or (s == 1 and a*b*10 or a*b//10)
 #|   ant = s == 0 and "ja" or "nein"
@@ -557,7 +700,7 @@ Antwort: _[{{ant}}]
 Der Überschlag liefert die ungefähre Größe. Wenn Emils Zahl viel größer oder viel kleiner ist, ist sie falsch.
 :::
 
-**Aufgabe 21** ⭐ Knobelaufgabe
+**Aufgabe 26** ⭐ Knobelaufgabe
 
 Eine Zahl wird auf Zehner gerundet zu $350$ und auf Hunderter gerundet zu $400$. Wie viele natürliche Zahlen können das sein?
 

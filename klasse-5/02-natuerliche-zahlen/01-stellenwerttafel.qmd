@@ -69,7 +69,7 @@ An der {{name}}stelle steht die ${{d}}$. Das sind ${{d}}$ {{name}}, also ${{d*p}
 Trage die Zahl von rechts in die Stellenwerttafel ein: E, Z, H, T, ZT, HT. Lies dann die gesuchte Stelle ab.
 :::
 
-**Aufgabe 2** ★ 🏟️ Sachaufgabe
+**Aufgabe 2** ★ Stellenwert-Kärtchen
 
 ```{math-exercise}
 #| label: k5-nat-stelle-8
@@ -80,38 +80,37 @@ Trage die Zahl von rechts in die Stellenwerttafel ein: E, Z, H, T, ZT, HT. Lies 
 #|   z = 0..9
 #|   e = 0..9
 #|   a = zt*10000 + t*1000 + h*100 + z*10 + e
-Auf der Anzeigetafel im Stadion leuchten: {{zt}} Zehntausender, {{t}} Tausender, {{h}} Hunderter, {{z}} Zehner und {{e}} Einer.
-Wie viele Fans sind im Stadion?
+Lea legt Stellenwert-Kärtchen auf den Tisch: {{zt}} mal „Zehntausender“, {{t}} mal „Tausender“, {{h}} mal „Hunderter“, {{z}} mal „Zehner“ und {{e}} mal „Einer“.
+Welche Zahl entsteht?
 
-Fans: _[{{a}}]
+Zahl: _[{{a}}]
 #| loesung
-{{zt}} ZT, {{t}} T, {{h}} H, {{z}} Z und {{e}} E ergeben ${{a}}$. Stellen ohne Menge bekommen eine $0$.
+{{zt}} ZT, {{t}} T, {{h}} H, {{z}} Z und {{e}} E ergeben ${{a}}$. Stellen ohne Kärtchen bekommen eine $0$.
 ```
 
 ::: {.hint}
-Schreibe die Ziffern in die Stellenwerttafel. Ein Wert von „0“ heißt: Dort steht eine Null.
+Schreibe die Mengen in die Stellenwerttafel. Wo kein Kärtchen liegt, steht eine Null.
 :::
 
 **Aufgabe 3** ★★ 🎮 Sachaufgabe
 
 ```{math-exercise}
-#| label: k5-nat-stelle-9
+#| label: k5-nat-stelle-14
 #| zufall: |
 #|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
-#|   m = 1..9
-#|   t = 1..99
+#|   t = 12..99
 #|   e = 1..99
-#|   a = m*1000000 + t*1000 + e
-{{name}} hat bei einem Spiel {{m}} Millionen {{t}} Tausend und {{e}} Punkte gesammelt.
+#|   a = t*1000 + e
+{{name}} hat bei einem Spiel {{t}} Tausend und {{e}} Punkte gesammelt.
 Schreibe die Punktzahl als Zahl.
 
 Punkte: _[{{a}}]
 #| loesung
-${{m}}$ Mio, ${{t}}$ Tausend und ${{e}}$ Einer: ${{a}}$. Die Tausender und die Einer haben nicht immer drei Stellen – fehlende Stellen werden mit $0$ aufgefüllt.
+${{t}}$ Tausend und ${{e}}$ Einer: ${{a}}$. Das Päckchen der Einer hat immer drei Stellen – fehlende Stellen werden mit $0$ aufgefüllt.
 ```
 
 ::: {.hint}
-Die Tausender und die Einer stehen jeweils in einem eigenen Dreierpäckchen. Fehlende Stellen füllst du mit Nullen.
+Das Päckchen der Einer hat immer drei Stellen. Fehlende Stellen füllst du mit Nullen.
 :::
 
 **Aufgabe 4** ★★ Zerlege die Zahl.
@@ -160,8 +159,7 @@ Tausend Tausender sind eine **Million**, tausend Millionen sind eine **Milliarde
 
 ::: {.merke}
 - $1\,000$ Einer $=$ $1$ Tausend, $1\,000$ Tausend $=$ $1$ Million ($1\,000\,000$), $1\,000$ Millionen $=$ $1$ Milliarde ($1\,000\,000\,000$).
-- Zahlwörter nach Päckchen lesen: $\underbrace{3}_{\text{Mio}}\,\underbrace{420}_{\text{Tausend}}\,\underbrace{015}_{\text{Einer}}$.
-- **Nachfolger** = Zahl $+1$, **Vorgänger** = Zahl $-1$.
+- Zahlwörter nach Päckchen lesen: Mio, Tausend, Einer.
 :::
 
 ### Vorgemacht
@@ -218,64 +216,60 @@ Zwischen T und Mio liegen in der Tabelle drei Stellen.
 Jeweils $1\,000$: Eine Million hat $1\,000$ Tausender, eine Milliarde $1\,000$ Millionen.
 :::
 
-**Aufgabe 8** ★
+**Aufgabe 8** ★★
 
-Wie heißt die Zahl, die um 1 größer ist als $999\,999$? Und die um 1 kleiner als $1\,000\,000\,000$?
-
-```{math-exercise}
-#| label: k5-nat-stelle-6
-#| field-labels: Nachfolger, Vorgänger
-Nachfolger von 999 999: _[1000000]
-Vorgänger von 1 Milliarde: _[999999999]
-```
-
-::: {.hint}
-Beim Nachfolger „springen“ alle Neunen auf Null um.
-:::
-
-::: {.solution}
-$1\,000\,000$ (eine Million) und $999\,999\,999$.
-:::
-
-**Aufgabe 9** ★★
-
-Schreibe als Zahl: drei Millionen vierhundertzwanzigtausendfünfzehn.
+Schreibe als Zahl: sieben Millionen vierzigtausendneun.
 
 ```{math-exercise}
 #| label: k5-nat-stelle-5
-Zahl: _[3420015]
+Zahl: _[7040009]
 ```
 
 ::: {.hint}
-Trage die Ziffern in die Stellenwerttafel ein: Mio | HT ZT T | H Z E.
+Trage die Ziffern in die Stellenwerttafel ein: Mio | HT ZT T | H Z E. Leere Stellen sind Nullen.
 :::
 
 ::: {.solution}
-$3\,420\,015$
+$7\,040\,009$
 :::
 
-**Aufgabe 10** ★★ Nachfolger und Vorgänger
+**Aufgabe 9** ★★ 🎮 Sachaufgabe
 
 ```{math-exercise}
-#| label: k5-nat-stelle-11
-#| field-labels: a, b, c, d
+#| label: k5-nat-stelle-9
 #| zufall: |
-#|   d1 = 2..9
-#|   d2 = 2..9
-#|   d3 = 2..9
-#|   d4 = 2..9
-a) Nachfolger von ${{d1*1000-1}}$: _[{{d1*1000}}]
-b) Nachfolger von ${{d2*100000-1}}$: _[{{d2*100000}}]
-c) Vorgänger von ${{d3*10000}}$: _[{{d3*10000-1}}]
-d) Vorgänger von ${{d4*1000000}}$: _[{{d4*1000000-1}}]
-#| loesung
-a) ${{d1*1000-1}} + 1 = {{d1*1000}}$. b) ${{d2*100000-1}} + 1 = {{d2*100000}}$.
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
+#|   m = 1..9
+#|   t = 1..99
+#|   e = 1..99
+#|   a = m*1000000 + t*1000 + e
+{{name}} hat bei einem Weltraumspiel {{m}} Millionen {{t}} Tausend und {{e}} Punkte gesammelt.
+Schreibe die Punktzahl als Zahl.
 
-c) ${{d3*10000}} - 1 = {{d3*10000-1}}$. d) ${{d4*1000000}} - 1 = {{d4*1000000-1}}$.
+Punkte: _[{{a}}]
+#| loesung
+${{m}}$ Mio, ${{t}}$ Tausend und ${{e}}$ Einer: ${{a}}$. Die Tausender und die Einer haben drei Stellen – fehlende Stellen werden mit $0$ aufgefüllt.
 ```
 
 ::: {.hint}
-Beim Nachfolger einer Zahl mit lauter Neunen am Ende springen alle Neunen auf Null um. Beim Vorgänger einer runden Zahl entstehen Neunen.
+Die Tausender und die Einer stehen jeweils in einem eigenen Dreierpäckchen. Fehlende Stellen füllst du mit Nullen.
+:::
+
+**Aufgabe 10** ★★ 🌍 Sachaufgabe
+
+Auf der Erde leben rund 8 Milliarden 100 Millionen Menschen. Schreibe diese Zahl mit Ziffern.
+
+```{math-exercise}
+#| label: k5-nat-stelle-15
+Menschen: _[8100000000]
+```
+
+::: {.hint}
+Eine Milliarde hat 9 Nullen. Die Millionen stehen im Päckchen davor.
+:::
+
+::: {.solution}
+$8$ Milliarden $= 8\,000\,000\,000$, dazu $100$ Millionen: $8\,100\,000\,000$.
 :::
 
 **Aufgabe 11** ★★ 🧱 Sachaufgabe
@@ -314,7 +308,135 @@ Richtig ist: _[2000300]
 Zwei Millionen $= 2\,000\,000$, dreihundert $= 300$. Zusammen $2\,000\,300$. Aylin hat die dreihundert zu den Tausendern gestellt ($300\,000$).
 :::
 
-**Aufgabe 13** ⭐ Knobelaufgabe
+## 3 · Nachfolger und Vorgänger
+
+Der **Nachfolger** einer Zahl ist die nächste Zahl ($+1$), der **Vorgänger** die Zahl davor ($-1$). Bei Zahlen mit vielen Neunen oder Nullen entsteht ein Übertrag – hier musst du aufpassen!
+
+::: {.merke}
+- Nachfolger = Zahl $+1$, Vorgänger = Zahl $-1$.
+- Endet eine Zahl auf lauter Neunen, springen sie beim Nachfolger alle auf $0$ um.
+- Endet eine Zahl auf lauter Nullen, werden sie beim Vorgänger zu Neunen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nachfolger von 49 999 und Vorgänger von 300 000"}
+::: {.schritt frage="Was passiert bei 49 999 + 1?"}
+Alle Neunen springen auf $0$, die $4$ davor wird um $1$ größer: Nachfolger $= 50\,000$.
+:::
+
+::: {.schritt frage="Und bei 300 000 − 1?"}
+Die Nullen werden zu Neunen, die $3$ wird um $1$ kleiner: Vorgänger $= 299\,999$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★
+
+```{math-exercise}
+#| label: k5-nat-stelle-17
+#| field-labels: Nachfolger, Vorgänger
+#| zufall: |
+#|   a = 1002..9998
+#|   bedingung: a % 10 != 0 and a % 10 != 9
+Welche Zahlen kommen direkt nach und direkt vor ${{a}}$?
+
+Nachfolger: _[{{a+1}}]
+Vorgänger: _[{{a-1}}]
+#| loesung
+Nachfolger: ${{a}} + 1 = {{a+1}}$. Vorgänger: ${{a}} - 1 = {{a-1}}$.
+```
+
+::: {.hint}
+Nachfolger: eins dazu. Vorgänger: eins weg.
+:::
+
+**Aufgabe 14** ★
+
+Wie heißt die Zahl, die um 1 größer ist als $999\,999$? Und die um 1 kleiner als $1\,000\,000\,000$?
+
+```{math-exercise}
+#| label: k5-nat-stelle-6
+#| field-labels: Nachfolger, Vorgänger
+Nachfolger von 999 999: _[1000000]
+Vorgänger von 1 Milliarde: _[999999999]
+```
+
+::: {.hint}
+Beim Nachfolger „springen“ alle Neunen auf Null um.
+:::
+
+::: {.solution}
+$1\,000\,000$ (eine Million) und $999\,999\,999$.
+:::
+
+**Aufgabe 15** ★★ Nachfolger und Vorgänger
+
+```{math-exercise}
+#| label: k5-nat-stelle-11
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   d1 = 2..9
+#|   d2 = 2..9
+#|   d3 = 2..9
+#|   d4 = 2..9
+a) Nachfolger von ${{d1*1000-1}}$: _[{{d1*1000}}]
+b) Nachfolger von ${{d2*100000-1}}$: _[{{d2*100000}}]
+c) Vorgänger von ${{d3*10000}}$: _[{{d3*10000-1}}]
+d) Vorgänger von ${{d4*1000000}}$: _[{{d4*1000000-1}}]
+#| loesung
+a) ${{d1*1000-1}} + 1 = {{d1*1000}}$. b) ${{d2*100000-1}} + 1 = {{d2*100000}}$.
+
+c) ${{d3*10000}} - 1 = {{d3*10000-1}}$. d) ${{d4*1000000}} - 1 = {{d4*1000000-1}}$.
+```
+
+::: {.hint}
+Beim Nachfolger einer Zahl mit lauter Neunen am Ende springen alle Neunen auf Null um. Beim Vorgänger einer runden Zahl entstehen Neunen.
+:::
+
+**Aufgabe 16** ★★ 🚗 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-nat-stelle-16
+#| zufall: |
+#|   d = 2..9
+#|   k = 1..2
+#|   p = k == 1 and 10000 or 100000
+#|   a = d*p - 1
+Der Kilometerzähler eines alten Autos zeigt ${{a}}$ km. Nach einem weiteren Kilometer springt er um.
+Was zeigt der Zähler dann?
+
+Zähler: _[{{a+1}}] km
+#| loesung
+Alle Neunen springen auf $0$ um: ${{a}} + 1 = {{a+1}}$.
+```
+
+::: {.hint}
+Eine Zahl, die nur aus Neunen besteht (hinter der ersten Ziffer), springt beim Weiterzählen auf lauter Nullen.
+:::
+
+**Aufgabe 17** ★★★ Umkehrung
+
+```{math-exercise}
+#| label: k5-nat-stelle-18
+#| zufall: |
+#|   d = 2..9
+#|   k = 1..2
+#|   p = k == 1 and 1000 or 100000
+#|   v = d*p - 1
+Der Vorgänger einer Zahl ist ${{v}}$. Wie heißt der Nachfolger dieser Zahl?
+
+Nachfolger: _[{{v+2}}]
+#| loesung
+Die Zahl selbst ist ${{v+1}}$. Ihr Nachfolger ist ${{v+2}}$.
+```
+
+::: {.hint}
+Erst die gesuchte Zahl finden, dann ihren Nachfolger bilden.
+:::
+
+**Aufgabe 18** ⭐ Knobelaufgabe
 
 Wie viele Ziffern braucht man, um alle Zahlen von $1$ bis $100$ hinzuschreiben?
 

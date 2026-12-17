@@ -33,22 +33,24 @@ Auf Tausender runden: Hunderterziffer $3$ → abrunden: $412\,000$.
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ 🏟️ Rekord
+**Aufgabe 1** ★ 🏟️ Pokalfinale
 
 ```{math-exercise}
 #| label: k5-nat-sach-1
 #| zufall: |
 #|   a = 20001..89999
 #|   r = (a + 500) // 1000 * 1000
-Beim Pokalfinale waren ${{a}}$ Zuschauer im Stadion. Die Zeitung schreibt die Zahl nur auf Tausender gerundet.
+#|   bedingung: a % 1000 != 0
+Beim Pokalfinale waren ${{a}}$ Zuschauer im Stadion. Die Schlagzeile der Zeitung soll lauten:
+„Rund ... Zuschauer!“ – mit einer Zahl, die auf volle Tausend stimmt.
 
-Zeitung: _[{{r}}] Zuschauer
+Schlagzeile: _[{{r}}] Zuschauer
 #| loesung
-Gerundet auf Tausender: ${{a}} \approx {{r}}$.
+Auf volle Tausend gerundet: ${{a}} \approx {{r}}$ (Hunderterziffer ${{a // 100 % 10}}$).
 ```
 
 ::: {.hint}
-Auf Tausender runden: Die Hunderterziffer entscheidet.
+Eine Zahl, die „auf volle Tausend stimmt“, ist auf Tausender gerundet.
 :::
 
 **Aufgabe 2** ★ 🎮 Wer gewinnt?
@@ -74,102 +76,105 @@ Alle Zahlen haben sechs Stellen. Von links verglichen ist ${{max(a, b, c)}}$ die
 ```
 
 ::: {.hint}
-Gewonnen hat, wer die meisten Punkte hat. Vergleiche die Zahlen von links.
+Gewonnen hat, wer die meisten Punkte hat.
 :::
 
-**Aufgabe 3** ★★ 🚴 Wegweiser
+**Aufgabe 3** ★★ 🚴 Radweg
 
 ```{math-exercise}
 #| label: k5-nat-sach-3
 #| zufall: |
 #|   a = {1000, 2000, 3000, 4000}
-#|   n = {4, 5, 10}
-#|   k = 2..3
-#|   w = 1000 // n
+#|   w = {100, 200, 250, 500}
+#|   k = 3..7
 #|   s = a + k*w
-Auf einem Radweg-Schild ist ein Zahlenstrahl in Metern zwischen ${{a}}$ und ${{a + 1000}}$ aufgezeichnet.
-Er ist in ${{n}}$ gleiche Abschnitte geteilt. Ein Radfahrer steht am {{k}}. Strich nach ${{a}}$.
-Bei welcher Marke steht er?
+Am Radweg steht alle ${{w}}$ m ein Pfosten. Pfosten Nr. 0 steht bei ${{a}}$ m (gemessen ab dem Startpunkt der Strecke).
+Lea fährt bis zum Pfosten Nr. {{k}}. Bei welcher Marke steht dieser Pfosten?
 
 Marke: _[{{s}}] m
 #| loesung
-Ein Abschnitt: $1\,000 : {{n}} = {{w}}$. Nach {{k}} Abschnitten: ${{a}} + {{k}} \cdot {{w}} = {{s}}$.
+Nr. {{k}} ist {{k}} Pfosten nach Nr. 0: ${{a}} + {{k}} \cdot {{w}} = {{s}}$.
 ```
 
 ::: {.hint}
-Wie lang ist ein Abschnitt zwischen den beschrifteten Zahlen? Wie oft wird er bis zum Radfahrer zurückgelegt?
+Wie viele Abstände liegen zwischen Pfosten Nr. 0 und dem gesuchten Pfosten?
 :::
 
-**Aufgabe 4** ★★ 📺 Zwei Schritte
+**Aufgabe 4** ★★ 📰 Altpapier-Wettbewerb
 
 ```{math-exercise}
 #| label: k5-nat-sach-4
 #| zufall: |
-#|   a = 100001..899999
-#|   d = 10..90
-#|   b = a + d*1000
-#|   c = b + d*1000
-#|   p = 1..3
-#|   d1 = p == 1 and b or (p == 2 and c or a)
-#|   d2 = p == 1 and c or (p == 2 and a or c)
-#|   d3 = p == 1 and a or (p == 2 and b or b)
-#|   r = (c + 5000) // 10000 * 10000
-Drei Videos haben ${{d1}}$, ${{d2}}$ und ${{d3}}$ Aufrufe.
-Das Video mit den **meisten** Aufrufen wird in einer Sendung auf Zehntausender gerundet genannt.
-Welche Zahl wird genannt?
+#|   n = {"5a", "5b", "5c", "5d"}
+#|   a = 1200..9800
+#|   b = 1200..9800
+#|   c = 1200..9800
+#|   d = 1200..9800
+#|   bedingung: a != b and a != c and a != d and b != c and b != d and c != d
+#|   m = max(a, b, c, d)
+#|   r = (m + 50) // 100 * 100
+Vier Klassen sammeln Altpapier: Die 5a bringt ${{a}}$ kg, die 5b ${{b}}$ kg, die 5c ${{c}}$ kg und die 5d ${{d}}$ kg.
+Auf der Urkunde der Siegerklasse soll die Menge auf volle Hundert stehen. Welche Zahl steht auf der Urkunde?
 
-Genannte Zahl: _[{{r}}]
+Urkunde: _[{{r}}] kg
 #| loesung
-Die größte Zahl ist ${{c}}$. Auf Zehntausender gerundet: ${{c}} \approx {{r}}$.
+Die größte Menge ist ${{m}}$ kg. Auf volle Hundert gerundet: ${{m}} \approx {{r}}$.
 ```
 
 ::: {.hint}
-Zuerst die größte der drei Zahlen finden, dann diese runden.
+Zuerst muss klar sein, welche Klasse gewonnen hat.
 :::
 
-**Aufgabe 5** ★★ 🏫 Anzeigetafel
+**Aufgabe 5** ★★ 🎲 Reicht das Spielgeld?
 
 ```{math-exercise}
 #| label: k5-nat-sach-5
-#| field-labels: Betrag, gerundet
+#| mode: string_ci
 #| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
 #|   t = 1..9
 #|   h = 0..9
 #|   z = 0..9
 #|   e = 0..9
 #|   a = t*1000 + h*100 + z*10 + e
-#|   r = (a + 50) // 100 * 100
-In der Schule hängt ein Spendenzähler: {{t}} Tausender, {{h}} Hunderter, {{z}} Zehner und {{e}} Einer (in Euro).
-Schreibe den Betrag als Zahl und runde ihn dann auf Hunderter.
+#|   dlt = {-37, -9, -1, 1, 8, 45}
+#|   p = a + dlt
+#|   ant = a >= p and "ja" or "nein"
+{{name}} hat bei einem Brettspiel {{t}} Tausender-, {{h}} Hunderter-, {{z}} Zehner- und {{e}} Einer-Scheine.
+Die nächste Straße kostet ${{p}}$ Spielgeld. Kann {{name}} sie kaufen? Schreibe **ja** oder **nein**.
 
-Betrag: _[{{a}}]
-gerundet: _[{{r}}]
+Antwort: _[{{ant}}]
 #| loesung
-${{t}}$ T, ${{h}}$ H, ${{z}}$ Z und ${{e}}$ E ergeben ${{a}}$. Auf Hunderter gerundet: ${{r}}$.
+Das Spielgeld ergibt ${{a}}$. Die Straße kostet ${{p}}$. {{ant == "ja" and "Es reicht." or "Es reicht nicht."}} Antwort: {{ant}}.
 ```
 
 ::: {.hint}
-Erst die Zahl aus den Stellen zusammensetzen, dann auf die Hunderterstelle schauen.
+Wie viel Spielgeld hat die Person insgesamt?
 :::
 
-**Aufgabe 6** ★★★ 🍕 Pizza-Abend
+**Aufgabe 6** ★★★ 🍕 Reicht die Klassenkasse?
 
 ```{math-exercise}
 #| label: k5-nat-sach-6
+#| mode: string_ci
 #| zufall: |
-#|   a = 21..49
-#|   b = 11..29
+#|   a = 21..34
+#|   b = {8, 9, 11, 12}
+#|   bedingung: a % 5 != 0
+#|   ex = a*b
+#|   s = 0..1
+#|   kasse = s == 0 and ((ex*15//10 + 50)//50*50) or (ex*6//10//10*10)
+#|   ant = s == 0 and "ja" or "nein"
 #|   ra = (a + 5) // 10 * 10
 #|   rb = (b + 5) // 10 * 10
-#|   bedingung: a % 10 != 5 and b % 10 != 5
-Die Klasse bestellt ${{a}}$ Pizzen. Jede Pizza kostet ${{b}}$ €. Mia sagt: „Das sind ungefähr ... Euro.“
-Überschlage, indem du beide Zahlen auf Zehner rundest.
+Die Klasse bestellt ${{a}}$ Pizzen. Eine Pizza kostet ${{b}}$ €. In der Klassenkasse sind ${{kasse}}$ €.
+Reicht das Geld? Schreibe **ja** oder **nein**.
 
-Überschlag: _[{{ra * rb}}] €
+Antwort: _[{{ant}}]
 #| loesung
-${{a}} \approx {{ra}}$ und ${{b}} \approx {{rb}}$. ${{ra}} \cdot {{rb}} = {{ra * rb}}$. (Genau: ${{a * b}}$ €.)
+Überschlag: ${{a}} \approx {{ra}}$ und ${{b}} \approx {{rb}}$, also ${{ra}} \cdot {{rb}} = {{ra * rb}}$ €. In der Kasse sind ${{kasse}}$ €: {{ant == "ja" and "Das reicht deutlich." or "Das reicht nicht."}} Antwort: {{ant}}. (Genau: ${{ex}}$ €.)
 ```
 
 ::: {.hint}
-Es geht um „ungefähr“ – also runden. Welche Rechenart gehört zu „Anzahl mal Preis“?
+Du musst nicht genau rechnen: Ein Überschlag zeigt schon, ob die Kasse reicht.
 :::

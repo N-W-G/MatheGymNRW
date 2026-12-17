@@ -2,6 +2,7 @@
 title: "Test: Natürliche Zahlen"
 description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
 test: klassenarbeit
+zeit: 30
 engine: markdown
 ---
 
@@ -51,7 +52,7 @@ Wähle im Menü das richtige Zeichen: $<$, $>$ oder $=$.
 #| field-labels: a, b, c, d
 a) $9\,876$ _[<] $10\,234$
 b) $450\,300$ _[>] $450\,030$
-c) $3\,000\,000$ _[=] $3\,000 \cdot 1\,000$
+c) $3\,000\,000$ _[=] $3\,000$ Tausender
 d) $72\,805$ _[<] $72\,850$
 ```
 
@@ -97,15 +98,25 @@ $372\,550$; $372\,500$; $373\,000$; $370\,000$.
 ```{math-exercise}
 #| label: k5-nat-test-4
 #| thema: klasse-5/02-natuerliche-zahlen/03-runden
-#| field-labels: Überschlag, genau
-Ein Kino hat 412 Plätze und ist an 9 Abenden voll. Überschlage mit 400 Plätzen und 10 Abenden, dann rechne genau.
+#| mode: numeric
+#| tolerance: 9%
+Ein Kino hat 412 Plätze und ist an 9 Abenden voll. Mache einen Überschlag: Wie viele Gäste sind das ungefähr?
 
-Überschlag: _[4000]
-genau: _[3708]
+Überschlag: _[3700]
 ```
 
 ::: {.solution}
-Überschlag $400 \cdot 10 = 4\,000$; genau $412 \cdot 9 = 3\,708$.
+Z. B. $400 \cdot 9 = 3\,600$ oder $400 \cdot 10 = 4\,000$; alles in der Nähe von $3\,700$ ist richtig.
+:::
+
+```{math-exercise}
+#| label: k5-nat-test-8
+#| thema: klasse-5/02-natuerliche-zahlen/03-runden
+Rechne jetzt genau: $412 \cdot 9 =$ _[3708]
+```
+
+::: {.solution}
+$412 \cdot 9 = 3\,708$.
 :::
 
 **Aufgabe 7 – Sachaufgabe (2 P.)**
@@ -113,15 +124,15 @@ genau: _[3708]
 ```{math-exercise}
 #| label: k5-nat-test-7
 #| thema: klasse-5/02-natuerliche-zahlen/04-sachaufgaben
-#| field-labels: größte Stadt, gerundet
-Drei Städte haben $87\,420$, $104\,951$ und $98\,305$ Einwohner. Welche Zahl gehört zur **größten** Stadt? Runde sie dann auf Tausender.
+#| field-labels: danach, davor
+Der Kilometerzähler eines Autos zeigt $129\,999$ km.
 
-größte Stadt: _[104951]
-gerundet: _[105000]
+Nach 1 weiteren km zeigt er: _[130000]
+Einen km früher zeigte er: _[129998]
 ```
 
 ::: {.solution}
-Die größte Zahl hat sechs Stellen: $104\,951$. Hunderterziffer $9$ → aufrunden: $105\,000$.
+Nachfolger: Alle Neunen springen um, es zeigt $130\,000$. Vorgänger: $129\,999 - 1 = 129\,998$.
 :::
 
 :::
