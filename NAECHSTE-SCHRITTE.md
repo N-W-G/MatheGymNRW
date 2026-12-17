@@ -139,10 +139,15 @@ Nach einer Pause: diese Tabelle lesen, offene Schritte fortsetzen (Branches/work
 
 | Welle | Themenfeld | Branch | Autor | Prüfer | Nachbesserung | main |
 |---|---|---|---|---|---|---|
-| 1 | K5 01 Daten | `w1-k5-daten` | läuft | – | – | – |
-| 1 | K5 02 Natürliche Zahlen | `w1-k5-zahlen` | läuft | – | – | – |
-| 1 | K5 03 Größen | `w1-k5-groessen` | läuft | – | – | – |
-| 1 | K5 05 Geometrie-Grundbegriffe | `w1-k5-geo` | läuft | – | – | – |
+| 1 | K5 01 Daten | `w1-k5-daten` | ✓ | ✓ | ✓ 81436e8 | lokal gemergt, NICHT gepusht |
+| 1 | K5 02 Natürliche Zahlen | `w1-k5-zahlen` | ✓ | ✓ | ✓ 876a018 | lokal gemergt, NICHT gepusht |
+| 1 | K5 03 Größen | `w1-k5-groessen` | ✓ a0571fe | ✓ | ABGEBROCHEN (Pause) – Agent per SendMessage fortsetzen oder neu mit Befundliste | – |
+| 1 | K5 05 Geometrie-Grundbegriffe | `w1-k5-geo` | ✓ e685b6a | ✓ | fast fertig, UNCOMMITTET im worktree (Pause) | – |
 | 2 | K5 06 Umfang/Fläche, 07 Dreisatz, 08 Brüche, 09 Körper | | | | | |
 | 3 | K5 00 Grundlagen + 04 Rechnen (nur Regel „nicht abwechselnd“, Rest ist schon ausgebaut) | | | | | |
 | 4+ | Klasse 6 Rest (9 Themenfelder), dann 7, 8, … je 4 parallel | | | | | |
+
+**Pause 17.12. (Noah):** Uncommittet in main: Feedback ohne Anthropic-Vorauswahl (`ai-feedback.js`, `_quarto.yml`),
+kein coi-Neuladen + Python-Vorladen (`lernpfad.js`, `math-exercise.js` warmup) – Vorladen-Fix (requestIdleCallback-Argument)
+noch nicht gemessen; ohne Vorladen erste Prüfung ~2 s, mit fertigem Vorladen ~70 ms. `_quarto.yml` enthält auch die neue
+Seitenleiste (Daten/Zahlen). Danach: messen, committen, pushen; Größen/Geometrie fertigstellen und mergen; Welle 2.
