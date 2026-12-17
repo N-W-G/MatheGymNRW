@@ -1,33 +1,55 @@
 ---
 title: "Geometrie: Formen und Körper"
-description: "Ebene Figuren und einfache Körper aus der Grundschule benennen."
+description: "Ebene Figuren und Körper benennen, Ecken und Kanten zählen, Symmetrie erkennen."
 engine: markdown
 ---
 
 ::: {.merke}
 - **Ebene Figuren**: Dreieck (3 Ecken), Viereck (4 Ecken, z. B. Quadrat, Rechteck), Kreis (keine Ecke).
-- **Körper** sind räumlich: Würfel, Quader, Kugel, Zylinder, Kegel, Pyramide.
+- **Körper** sind räumlich: Würfel, Quader, Kugel, Zylinder, Kegel, Pyramide, Prisma.
 - Eine Figur ist **achsensymmetrisch**, wenn man sie so falten kann, dass beide Hälften genau aufeinanderpassen.
 :::
 
-## Deine Aufgaben
+## 1 · Ebene Figuren
 
-**Aufgabe 1:** Wie viele Ecken haben die Figuren zusammen: ein Dreieck, ein Quadrat und ein Fünfeck?
+### Vorgemacht
+
+::: {.schrittweise titel="Ecken und Seiten zählen"}
+Wie viele Ecken und Seiten hat ein Fünfeck? Und wie viele Ecken haben ein Dreieck, ein Quadrat und ein Fünfeck zusammen?
+
+::: {.schritt frage="Wie hängen Ecken und Seiten zusammen?"}
+Bei jeder **geschlossenen** Figur aus geraden Strecken gibt es genauso viele Seiten wie Ecken. Ein Fünfeck hat also $5$ Ecken und $5$ Seiten.
+
+::: {.warum}
+Jede Ecke ist ein Punkt, an dem zwei Seiten zusammenstoßen. Geht man um die Figur herum, kommt nach jeder Seite eine Ecke, bis man wieder am Anfang ist.
+:::
+:::
+
+::: {.schritt}
+**Zusammen:** $3 + 4 + 5 = 12$ Ecken.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k5-grund-form-1
-Ecken zusammen: _[12]
+#| zufall: |
+#|   n = 3..12
+Ein regelmäßiges {{n}}-Eck hat wie viele Seiten?
+
+Seiten: _[{{n}}]
+#| loesung
+Ein {{n}}-Eck hat {{n}} Ecken und {{n}} Seiten.
 ```
 
 ::: {.hint}
-$3 + 4 + 5$.
+Der Name sagt es schon: ein $n$-Eck hat $n$ Ecken, und genauso viele Seiten.
 :::
 
-::: {.solution}
-$3 + 4 + 5 = 12$.
-:::
-
-**Aufgabe 2:** Wie heißt die Figur? Schreibe *Quadrat*, *Rechteck*, *Dreieck* oder *Kreis*.
+**Aufgabe 2** ★
 
 ```{math-exercise}
 #| label: k5-grund-form-2
@@ -45,42 +67,91 @@ Ein Rechteck hat auch 4 rechte Winkel, aber nicht unbedingt gleich lange Seiten.
 a) Quadrat b) Kreis
 :::
 
-**Aufgabe 3:** Wie viele Symmetrieachsen hat ein gleichseitiges Dreieck?
+**Aufgabe 3** ★★
 
 ```{math-exercise}
 #| label: k5-grund-form-3
-Symmetrieachsen: _[3]
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..5
+#|   c = 1..5
+Du hast {{a}} Dreiecke, {{b}} Vierecke und {{c}} Fünfecke. Wie viele Ecken sind das zusammen?
+
+Ecken: _[{{3*a+4*b+5*c}}]
+#| loesung
+${{a}} \cdot 3 + {{b}} \cdot 4 + {{c}} \cdot 5 = {{3*a}} + {{4*b}} + {{5*c}} = {{3*a+4*b+5*c}}$
 ```
 
 ::: {.hint}
-Durch jede Ecke und die Mitte der gegenüberliegenden Seite geht eine Achse.
+Ecken pro Figur: Dreieck $3$, Viereck $4$, Fünfeck $5$. Mal die Anzahl, dann addieren.
 :::
 
-::: {.solution}
-**3** Symmetrieachsen.
-:::
-
-**Aufgabe 4:** Wie viele Ecken und Kanten hat ein Würfel?
+**Aufgabe 4** ★★
 
 ```{math-exercise}
 #| label: k5-grund-form-4
-#| field-labels: Ecken, Kanten
-Ecken: _[8]
-Kanten: _[12]
+#| zufall: |
+#|   s = 3..15
+Ein Quadrat hat eine Seitenlänge von {{s}} cm. Wie lang ist der Weg einmal rund um das Quadrat?
+
+Weg: _[{{4*s}}] cm
+#| loesung
+Alle $4$ Seiten sind gleich lang: $4 \cdot {{s}} = {{4*s}}$ cm.
 ```
 
 ::: {.hint}
-Stell dir einen Spielwürfel vor: oben 4 Ecken, unten 4 Ecken.
+Beim Quadrat sind alle vier Seiten gleich lang.
 :::
 
-::: {.solution}
-8 Ecken, 12 Kanten.
-:::
-
-**Aufgabe 5:** Wie heißt der Körper? Ein Fußball hat die Form einer …, eine Konservendose die Form eines …
+**Aufgabe 5** ★★★
 
 ```{math-exercise}
 #| label: k5-grund-form-5
+#| zufall: |
+#|   a = 10..15
+#|   b = 3..9
+#|   u = 2*(a+b)
+Ein Rechteck hat einen Umfang von {{u}} cm. Eine Seite ist {{a}} cm lang. Wie lang ist die andere Seite?
+
+andere Seite: _[{{b}}] cm
+#| loesung
+Zwei Seiten zusammen sind ${{u}} : 2 = {{u//2}}$ cm lang. Die andere Seite: ${{u//2}} - {{a}} = {{b}}$ cm.
+```
+
+::: {.hint}
+Im Rechteck gibt es zwei Längen und zwei Breiten. Halbiere den Umfang, dann hast du Länge plus Breite.
+:::
+
+## 2 · Körper
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ecken, Kanten und Flächen"}
+Wie viele Ecken, Kanten und Flächen hat eine Pyramide mit einem Fünfeck als Grundfläche?
+
+::: {.schritt frage="Wie viele Ecken hat die Pyramide?"}
+$5$ Ecken am Boden (das Fünfeck) und $1$ Spitze: $5 + 1 = 6$ Ecken.
+:::
+
+::: {.schritt frage="Wie viele Kanten?"}
+$5$ Kanten rund um den Boden und $5$ Kanten, die zur Spitze laufen: $5 + 5 = 10$ Kanten.
+:::
+
+::: {.schritt}
+**Flächen:** $5$ Dreiecke an den Seiten und $1$ Fünfeck als Boden: $5 + 1 = 6$ Flächen.
+
+::: {.warum}
+Bei jeder Pyramide mit einem $n$-Eck als Boden gilt: $n + 1$ Ecken, $2n$ Kanten, $n + 1$ Flächen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k5-grund-form-6
 #| mode: string_ci
 #| field-labels: Fußball, Dose
 Fußball: __[Kugel]
@@ -95,15 +166,285 @@ Die Dose hat oben und unten einen Kreis.
 Kugel und Zylinder.
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: Wie viele Dreiecke siehst du in einem Quadrat, wenn du **beide** Diagonalen einzeichnest?
+**Aufgabe 7** ★
 
 ```{math-exercise}
-#| label: k5-grund-form-6
+#| label: k5-grund-form-7
+#| field-labels: Ecken, Kanten
+Ein Würfel hat so viele Ecken und Kanten:
+
+Ecken: _[8]
+
+Kanten: _[12]
+```
+
+::: {.hint}
+Stell dir einen Spielwürfel vor: oben 4 Ecken, unten 4 Ecken.
+:::
+
+::: {.solution}
+8 Ecken, 12 Kanten.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k5-grund-form-8
+#| field-labels: Ecken, Kanten
+#| zufall: |
+#|   n = 3..8
+Eine Pyramide hat als Grundfläche ein Vieleck mit {{n}} Ecken.
+
+Ecken: _[{{n+1}}]
+
+Kanten: _[{{2*n}}]
+#| loesung
+Ecken: ${{n}} + 1 = {{n+1}}$ (Boden und Spitze). Kanten: ${{n}} + {{n}} = {{2*n}}$ (Boden und zur Spitze).
+```
+
+::: {.hint}
+Am Boden gibt es so viele Ecken wie Seiten. Dazu kommt die Spitze.
+:::
+
+**Aufgabe 9** ★★
+
+```{math-exercise}
+#| label: k5-grund-form-9
+#| field-labels: Ecken, Kanten, Flächen
+#| zufall: |
+#|   n = 3..8
+Ein Prisma hat als Grund- und Deckfläche je ein Vieleck mit {{n}} Ecken.
+
+Ecken: _[{{2*n}}]
+
+Kanten: _[{{3*n}}]
+
+Flächen: _[{{n+2}}]
+#| loesung
+Ecken: $2 \cdot {{n}} = {{2*n}}$. Kanten: $3 \cdot {{n}} = {{3*n}}$ (je {{n}} unten, oben und senkrecht). Flächen: ${{n}} + 2 = {{n+2}}$ ({{n}} Seitenflächen plus Boden und Deckel).
+```
+
+::: {.hint}
+Ein Prisma ist wie zwei gleiche Vielecke, die durch senkrechte Kanten verbunden sind. Ein Würfel ist ein Prisma mit $n = 4$.
+:::
+
+**Aufgabe 10** ★★★
+
+```{math-exercise}
+#| label: k5-grund-form-10
+#| zufall: |
+#|   n = 3..9
+#|   k = 3*n
+Ein Prisma hat {{k}} Kanten. Wie viele Ecken hat es?
+
+Ecken: _[{{2*n}}]
+#| loesung
+Bei einem Prisma sind die Kanten $3 \cdot n$: ${{k}} : 3 = {{n}}$. Ecken: $2 \cdot {{n}} = {{2*n}}$.
+```
+
+::: {.hint}
+Kanten sind das Dreifache der Eckenzahl des Bodens. Rechne rückwärts und verdopple dann.
+:::
+
+## 3 · Symmetrie
+
+### Vorgemacht
+
+::: {.schrittweise titel="Symmetrieachsen finden"}
+Wie viele Symmetrieachsen hat ein gleichseitiges Dreieck?
+
+::: {.schritt frage="Wie findest du eine Achse?"}
+Falte die Figur gedanklich so, dass beide Hälften genau aufeinanderliegen. Eine Faltlinie ist eine Achse. Beim gleichseitigen Dreieck geht eine Achse durch eine Ecke und die Mitte der gegenüberliegenden Seite.
+:::
+
+::: {.schritt}
+Das geht von jeder der $3$ Ecken aus. Das Dreieck hat also **3** Symmetrieachsen.
+
+::: {.warum}
+Ein regelmäßiges $n$-Eck hat immer $n$ Symmetrieachsen: Quadrat $4$, regelmäßiges Sechseck $6$ und so weiter.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k5-grund-form-11
+#| zufall: |
+#|   n = 3..8
+Wie viele Symmetrieachsen hat ein regelmäßiges {{n}}-Eck?
+
+Achsen: _[{{n}}]
+#| loesung
+Ein regelmäßiges $n$-Eck hat $n$ Achsen, hier {{n}}.
+```
+
+::: {.hint}
+Es gibt genau so viele Achsen wie Ecken.
+:::
+
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k5-grund-form-12
+#| field-labels: Quadrat, Rechteck, Dreieck, Raute
+Wie viele Symmetrieachsen haben diese Figuren? Das Rechteck ist kein Quadrat, das Dreieck ist gleichseitig, die Raute ist kein Quadrat.
+
+Quadrat: _[4]
+
+Rechteck: _[2]
+
+Dreieck: _[3]
+
+Raute: _[2]
+```
+
+::: {.hint}
+Beim Rechteck gehen die Achsen nur durch die Mitten gegenüberliegender Seiten, nicht durch die Ecken. Bei der Raute genau umgekehrt.
+:::
+
+::: {.solution}
+Quadrat $4$, Rechteck $2$ (durch die Seitenmitten), gleichseitiges Dreieck $3$, Raute $2$ (durch die Ecken).
+:::
+
+**Aufgabe 13** ★★
+
+```{math-exercise}
+#| label: k5-grund-form-13
+#| zufall: |
+#|   m = 5..12
+#|   d = 1..4
+#|   p = m - d
+Auf einem Zahlenstrahl liegt eine Spiegelachse bei {{m}}. Der Punkt P liegt bei {{p}}. Wo liegt das Spiegelbild P'?
+
+P' liegt bei _[{{m+d}}]
+#| loesung
+P ist ${{m}} - {{p}} = {{d}}$ von der Achse entfernt. P' liegt auf der anderen Seite im selben Abstand: ${{m}} + {{d}} = {{m+d}}$.
+```
+
+::: {.hint}
+Ein Punkt und sein Spiegelbild haben denselben Abstand zur Achse, aber auf verschiedenen Seiten.
+:::
+
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k5-grund-form-14
+#| field-labels: Anzahl
+Wie viele der Buchstaben $A$, $F$, $H$, $L$, $T$ sind achsensymmetrisch?
+
+Anzahl: _[3]
+```
+
+::: {.hint}
+Stell dir vor, du klappst den Buchstaben an einer senkrechten oder waagerechten Linie. Passen beide Hälften aufeinander?
+:::
+
+::: {.solution}
+$A$, $H$ und $T$ sind achsensymmetrisch (senkrechte Achse, $H$ auch waagerecht). $F$ und $L$ nicht. Das sind **3** Buchstaben.
+:::
+
+**Aufgabe 15** ★★★
+
+```{math-exercise}
+#| label: k5-grund-form-15
+#| zufall: |
+#|   m = 6..15
+#|   d = 1..5
+Ein Punkt A liegt bei {{m-d}} auf dem Zahlenstrahl, sein Spiegelbild A' bei {{m+d}}. Wo liegt die Spiegelachse?
+
+Achse bei _[{{m}}]
+#| loesung
+Die Achse liegt genau in der Mitte: $({{m-d}} + {{m+d}}) : 2 = {{2*m}} : 2 = {{m}}$.
+```
+
+::: {.hint}
+Die Achse liegt in der Mitte zwischen Punkt und Spiegelbild. Zähle den Abstand der beiden Punkte und halbiere ihn.
+:::
+
+## 4 · Sachaufgaben und Knobeln
+
+**Aufgabe 16** ★
+
+```{math-exercise}
+#| label: k5-grund-form-16
+#| zufall: |
+#|   k = 1..6
+Bei einem Spielwürfel ergeben gegenüberliegende Seiten zusammen $7$. Oben liegt die {{k}}. Welche Zahl liegt unten?
+
+unten: _[{{7-k}}]
+#| loesung
+${{k}} + {{7-k}} = 7$, also liegt unten die ${{7-k}}$.
+```
+
+::: {.hint}
+Gegenüber: $1$ und $6$, $2$ und $5$, $3$ und $4$.
+:::
+
+**Aufgabe 17** ★★
+
+```{math-exercise}
+#| label: k5-grund-form-17
+#| zufall: |
+#|   n = 3..9
+Aus Streichhölzern legst du eine Reihe aus {{n}} Quadraten. Benachbarte Quadrate teilen sich eine Seite. Das erste Quadrat braucht $4$ Hölzer, jedes weitere $3$. Wie viele Streichhölzer brauchst du?
+
+Streichhölzer: _[{{3*n+1}}]
+#| loesung
+$4 + {{n-1}} \cdot 3 = 4 + {{3*(n-1)}} = {{3*n+1}}$ Streichhölzer.
+```
+
+::: {.hint}
+Das erste Quadrat ist teurer als die anderen: Es hat noch keine Nachbarn.
+:::
+
+**Aufgabe 18** ★★
+
+```{math-exercise}
+#| label: k5-grund-form-18
+#| zufall: |
+#|   a = 3..12
+Für ein Geschenk in Form eines Würfels mit {{a}} cm Kantenlänge wird ein Band einmal an jeder Kante entlanggelegt. Wie lang muss es sein?
+
+Band: _[{{12*a}}] cm
+#| loesung
+Ein Würfel hat $12$ gleich lange Kanten: $12 \cdot {{a}} = {{12*a}}$ cm.
+```
+
+::: {.hint}
+Wie viele Kanten hat ein Würfel?
+:::
+
+**Aufgabe 19** ★★★
+
+```{math-exercise}
+#| label: k5-grund-form-19
+#| zufall: |
+#|   a = 3..10
+#|   b = 2..8
+#|   c = 2..6
+Aus Draht wird das Kantenmodell eines Quaders gebaut. Der Quader ist {{a}} cm lang, {{b}} cm breit und {{c}} cm hoch. Wie viel Draht braucht man?
+
+Draht: _[{{4*(a+b+c)}}] cm
+#| loesung
+Es gibt je $4$ Kanten der Länge, Breite und Höhe: $4 \cdot ({{a}} + {{b}} + {{c}}) = 4 \cdot {{a+b+c}} = {{4*(a+b+c)}}$ cm.
+```
+
+::: {.hint}
+Ein Quader hat $12$ Kanten, immer $4$ gleich lange.
+:::
+
+**Aufgabe 20** ⭐ Knobelaufgabe: Wie viele Dreiecke siehst du in einem Quadrat, wenn du **beide** Diagonalen einzeichnest?
+
+```{math-exercise}
+#| label: k5-grund-form-20
 Anzahl: _[8]
 ```
 
 ::: {.hint}
-Zähle die 4 kleinen Dreiecke in der Mitte – und dann die großen, die je aus zwei kleinen bestehen.
+Zähle die 4 kleinen Dreiecke in der Mitte, dann die großen, die je aus zwei kleinen bestehen.
 :::
 
 ::: {.solution}

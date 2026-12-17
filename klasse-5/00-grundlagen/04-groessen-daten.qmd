@@ -1,96 +1,553 @@
 ---
 title: "Größen und Daten im Alltag"
-description: "Uhrzeiten, Geldbeträge und einfache Tabellen aus der Grundschule."
+description: "Uhrzeiten, Geld, Längen und Gewichte umrechnen und einfache Tabellen lesen."
 engine: markdown
 ---
 
 ::: {.merke}
 - $1\,€ = 100\,\text{ct}$, $\;1\,\text{m} = 100\,\text{cm}$, $\;1\,\text{kg} = 1\,000\,\text{g}$, $\;1\,\text{h} = 60\,\text{min}$.
 - Bei Uhrzeiten rechnest du in **Schritten** bis zur vollen Stunde.
+- Beim Rechnen mit Größen: erst alles in **dieselbe Einheit** umrechnen, dann rechnen.
 :::
 
-## Deine Aufgaben
+## 1 · Uhrzeit und Zeitspannen
 
-**Aufgabe 1:** Ein Hörspiel beginnt um 16:40 Uhr und dauert 35 Minuten. Wann endet es? Gib Stunde und Minute an.
+### Vorgemacht
+
+::: {.schrittweise titel="Hörspiel: Ende berechnen"}
+Ein Hörspiel beginnt um 16:40 Uhr und dauert 35 Minuten. Wann endet es?
+
+::: {.schritt frage="Bis zur nächsten vollen Stunde: wie weit ist das?"}
+Von 16:40 bis 17:00 sind es $20$ Minuten.
+:::
+
+::: {.schritt frage="Wie viele Minuten bleiben noch?"}
+Das Hörspiel dauert $35$ Minuten, davon sind $20$ schon verbraucht: $35 - 20 = 15$ Minuten bleiben.
+
+::: {.warum}
+Du zerlegst die Dauer in zwei Teile: erst bis zur vollen Stunde, dann den Rest. Das ist leichter, als $40 + 35 = 75$ Minuten umzurechnen – aber das Ergebnis ist dasselbe: $75$ Minuten sind $1$ Stunde $15$ Minuten.
+:::
+:::
+
+::: {.schritt}
+**Ergebnis:** $17:00 + 15\,\text{min} = 17:15$ Uhr.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k5-grund-alltag-1
 #| field-labels: Stunde, Minute
-_[17] Uhr _[15]
+#| zufall: |
+#|   h = 8..16
+#|   m = 10..40 schritt 5
+#|   d = 10..25 schritt 5
+Ein Film beginnt um {{h}}:{{m}} Uhr und dauert {{d}} Minuten. Wann ist er zu Ende?
+
+_[{{h+(m+d)//60}}] Uhr _[{{(m+d)%60}}]
+#| loesung
+${{m}} + {{d}} = {{m+d}}$ Minuten nach {{h}} Uhr: Das ist {{h+(m+d)//60}}:{{(m+d)%60}} Uhr.
 ```
 
 ::: {.hint}
-16:40 → 17:00 sind 20 Minuten. Es bleiben noch 15 Minuten.
+Zähle die Minuten zur Startzeit dazu. Wenn du über $60$ kommst, beginnt die nächste Stunde.
 :::
 
-::: {.solution}
-17:15 Uhr.
-:::
-
-**Aufgabe 2:** Du kaufst einen Saft für $1\,€\ 20\,\text{ct}$ und eine Brezel für $85\,\text{ct}$. Wie viele Cent kostet beides?
+**Aufgabe 2** ★
 
 ```{math-exercise}
 #| label: k5-grund-alltag-2
-zusammen: _[205] ct
+#| zufall: |
+#|   h = 2..12
+Rechne um: ${{h}}\,\text{h} =$ _[{{h*60}}] min
+#| loesung
+${{h}} \cdot 60 = {{h*60}}$ Minuten.
 ```
 
 ::: {.hint}
-$1\,€\ 20\,\text{ct} = 120\,\text{ct}$.
+Eine Stunde hat $60$ Minuten.
 :::
 
-::: {.solution}
-$120 + 85 = 205\,\text{ct}$ (also $2\,€\ 5\,\text{ct}$).
-:::
-
-**Aufgabe 3:** In einer Tabelle steht, wie viele Bücher Kinder im Monat gelesen haben: Ali $4$, Ben $2$, Clara $5$, Dana $1$. Wie viele Bücher sind das zusammen, und wer hat am meisten gelesen?
+**Aufgabe 3** ★★
 
 ```{math-exercise}
 #| label: k5-grund-alltag-3
-#| field-labels: zusammen
-zusammen: _[12] Bücher
-```
-
-```{math-exercise}
-#| label: k5-grund-alltag-4
-#| mode: string_ci
-am meisten gelesen hat: __[Clara]
+#| zufall: |
+#|   h = 1..5
+#|   m = 5..55 schritt 5
+Rechne um: ${{h}}\,\text{h}\ {{m}}\,\text{min} =$ _[{{h*60+m}}] min
+#| loesung
+${{h}} \cdot 60 + {{m}} = {{h*60}} + {{m}} = {{h*60+m}}$ Minuten.
 ```
 
 ::: {.hint}
-Vergleiche die Zahlen: Welche ist am größten?
+Erst die Stunden in Minuten umrechnen, dann die Minuten dazu.
 :::
 
-::: {.solution}
-$4 + 2 + 5 + 1 = 12$ Bücher; Clara hat mit $5$ am meisten gelesen.
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-4
+#| zufall: |
+#|   h = 8..14
+#|   m = 10..55 schritt 5
+#|   d = 70..150 schritt 5
+#|   s = h*60 + m
+#|   e = s + d
+#|   bedingung: e % 60 >= 10
+Ein Zug fährt um {{h}}:{{m}} Uhr ab und kommt um {{e//60}}:{{e%60}} Uhr an. Wie viele Minuten dauert die Fahrt?
+
+Fahrzeit: _[{{d}}] min
+#| loesung
+Rechne beide Zeiten in Minuten: ${{e}} - {{s}} = {{d}}$ Minuten.
+```
+
+::: {.hint}
+Oder in Schritten: bis zur vollen Stunde, dann die vollen Stunden, dann die Minuten dazu.
 :::
 
-**Aufgabe 4:** Ordne die Längen der Größe nach. Welche ist die längste? $\;120\,\text{cm}$, $\;1\,\text{m}\ 5\,\text{cm}$, $\;1\,\text{m}\ 30\,\text{cm}$ – gib sie in cm an.
+**Aufgabe 5** ★★★
 
 ```{math-exercise}
 #| label: k5-grund-alltag-5
-längste Länge: _[130] cm
+#| field-labels: Stunde, Minute
+#| zufall: |
+#|   n = 3..5
+#|   p = {10, 15, 20}
+#|   t = 8*60 + 45*n + (n-1)*p
+In der Schule beginnt die erste Stunde um 8:00 Uhr. Es gibt {{n}} Stunden zu je 45 Minuten, dazwischen jeweils {{p}} Minuten Pause. Wann endet die letzte Stunde?
+
+_[{{t//60}}] Uhr _[{{t%60}}]
+#| loesung
+${{n}}$ Stunden: ${{n}} \cdot 45 = {{n*45}}$ Minuten. ${{n-1}}$ Pausen: ${{n-1}} \cdot {{p}} = {{(n-1)*p}}$ Minuten. Zusammen {{45*n+(n-1)*p}} Minuten nach 8:00 Uhr: {{t//60}}:{{t%60}} Uhr.
+```
+
+::: {.hint}
+Zwischen $n$ Stunden gibt es nur $n - 1$ Pausen.
+:::
+
+## 2 · Geld und Preise
+
+### Vorgemacht
+
+::: {.schrittweise titel="Euro und Cent"}
+Du kaufst einen Saft für $1\,€\ 20\,\text{ct}$ und eine Brezel für $85\,\text{ct}$. Wie viele Cent kostet beides?
+
+::: {.schritt frage="Warum rechnest du in Cent?"}
+Cent sind die kleinere Einheit. Wenn beide Beträge in Cent stehen, kannst du einfach addieren: $1\,€\ 20\,\text{ct} = 100 + 20 = 120\,\text{ct}$.
+
+::: {.warum}
+Beim Rechnen mit Größen müssen alle Zahlen dieselbe Einheit haben, sonst addierst du „Äpfel und Birnen“.
+:::
+:::
+
+::: {.schritt}
+**Ergebnis:** $120 + 85 = 205\,\text{ct}$, also $2\,€\ 5\,\text{ct}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k5-grund-alltag-6
+#| zufall: |
+#|   e = 1..9
+#|   c = 5..95 schritt 5
+Rechne um: ${{e}}\,€\ {{c}}\,\text{ct} =$ _[{{e*100+c}}] ct
+#| loesung
+${{e}} \cdot 100 + {{c}} = {{e*100+c}}$ Cent.
+```
+
+::: {.hint}
+Ein Euro sind $100$ Cent.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k5-grund-alltag-7
+#| field-labels: Euro, Cent
+#| zufall: |
+#|   e = 1..9
+#|   c = 5..95 schritt 5
+Schreibe ${{e*100+c}}\,\text{ct}$ in Euro und Cent:
+
+_[{{e}}] € _[{{c}}] ct
+#| loesung
+${{e*100+c}}\,\text{ct} = {{e}}\,€\ {{c}}\,\text{ct}$, denn ${{e}} \cdot 100 = {{e*100}}$.
+```
+
+::: {.hint}
+Wie oft passen $100$ Cent hinein?
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-8
+#| zufall: |
+#|   a = 55..195 schritt 5
+#|   b = 35..145 schritt 5
+Ein Saft kostet {{a}} ct, eine Brezel {{b}} ct. Wie viele Cent kosten beide zusammen?
+
+zusammen: _[{{a+b}}] ct
+#| loesung
+${{a}} + {{b}} = {{a+b}}$ Cent.
+```
+
+::: {.hint}
+Beide Preise sind schon in Cent: einfach addieren.
+:::
+
+**Aufgabe 9** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-9
+#| zufall: |
+#|   k = 250..950 schritt 5
+Du kaufst für {{k}} ct ein und bezahlst mit einem 10-€-Schein. Wie viele Cent bekommst du zurück?
+
+Rückgeld: _[{{1000-k}}] ct
+#| loesung
+$10\,€ = 1\,000$ Cent. ${{1000}} - {{k}} = {{1000-k}}$ Cent.
+```
+
+::: {.hint}
+Rechne den Schein erst in Cent um.
+:::
+
+**Aufgabe 10** ★★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-10
+#| zufall: |
+#|   n = 3..8
+#|   p = 85..145 schritt 5
+#|   bedingung: n*p < 1000
+Du kaufst {{n}} Eis zu je {{p}} ct und zahlst mit einem 10-€-Schein. Wie viele Cent bekommst du zurück?
+
+Rückgeld: _[{{1000-n*p}}] ct
+#| loesung
+Kosten: ${{n}} \cdot {{p}} = {{n*p}}$ Cent. Rückgeld: ${{1000}} - {{n*p}} = {{1000-n*p}}$ Cent.
+```
+
+::: {.hint}
+Erst ausrechnen, was alles kostet. Dann vom Schein abziehen.
+:::
+
+## 3 · Längen und Gewichte
+
+### Vorgemacht
+
+::: {.schrittweise titel="Längen vergleichen"}
+Welche Länge ist die größte: $120\,\text{cm}$, $1\,\text{m}\ 5\,\text{cm}$, $1\,\text{m}\ 30\,\text{cm}$?
+
+::: {.schritt frage="Wie vergleichst du Längen in verschiedenen Einheiten?"}
+Rechne alle in Zentimeter um. $1\,\text{m} = 100\,\text{cm}$.
+:::
+
+::: {.schritt}
+$1\,\text{m}\ 5\,\text{cm} = 105\,\text{cm}$ und $1\,\text{m}\ 30\,\text{cm} = 130\,\text{cm}$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $120\,\text{cm}$, $105\,\text{cm}$, $130\,\text{cm}$ – die längste ist $130\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k5-grund-alltag-11
+#| zufall: |
+#|   m = 2..9
+Rechne um: ${{m}}\,\text{m} =$ _[{{m*100}}] cm
+#| loesung
+${{m}} \cdot 100 = {{m*100}}$ cm.
+```
+
+::: {.hint}
+Ein Meter hat $100$ Zentimeter.
+:::
+
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k5-grund-alltag-12
+#| zufall: |
+#|   k = 2..9
+Rechne um: ${{k}}\,\text{kg} =$ _[{{k*1000}}] g
+#| loesung
+${{k}} \cdot 1\,000 = {{k*1000}}$ g.
+```
+
+::: {.hint}
+Ein Kilogramm hat $1\,000$ Gramm.
+:::
+
+**Aufgabe 13** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-13
+#| zufall: |
+#|   m = 1..9
+#|   c = 5..95 schritt 5
+Rechne um: ${{m}}\,\text{m}\ {{c}}\,\text{cm} =$ _[{{m*100+c}}] cm
+#| loesung
+${{m}} \cdot 100 + {{c}} = {{m*100+c}}$ cm.
+```
+
+::: {.hint}
+Erst die Meter in Zentimeter, dann die Zentimeter dazu.
+:::
+
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-14
+#| zufall: |
+#|   a = 120..199
+#|   c = 5..95 schritt 5
+#|   e = 5..95 schritt 5
+#|   bedingung: 100+c != a and 100+e != a and c != e
+Welche Länge ist die größte: ${{a}}\,\text{cm}$, $1\,\text{m}\ {{c}}\,\text{cm}$ oder $1\,\text{m}\ {{e}}\,\text{cm}$? Gib sie in cm an.
+
+längste: _[{{max(a, 100+c, 100+e)}}] cm
+#| loesung
+${{a}}\,\text{cm}$, ${{100+c}}\,\text{cm}$, ${{100+e}}\,\text{cm}$: die längste ist ${{max(a, 100+c, 100+e)}}\,\text{cm}$.
 ```
 
 ::: {.hint}
 Rechne alles in Zentimeter um: $1\,\text{m} = 100\,\text{cm}$.
 :::
 
-::: {.solution}
-$120\,\text{cm}$, $105\,\text{cm}$, $130\,\text{cm}$ – die längste ist $130\,\text{cm}$.
-:::
-
-**Aufgabe 5:** Ein Film dauert 1 Stunde und 45 Minuten. Er beginnt um 18:30 Uhr. Wann ist er zu Ende?
+**Aufgabe 15** ★★★
 
 ```{math-exercise}
-#| label: k5-grund-alltag-6
-#| field-labels: Stunde, Minute
-_[20] Uhr _[15]
+#| label: k5-grund-alltag-15
+#| zufall: |
+#|   n = 3..8
+#|   k = 1..4
+#|   g = 50..450 schritt 50
+Ein Paket wiegt {{k}} kg {{g}} g. Wie viele Gramm wiegen {{n}} solche Pakete?
+
+Gewicht: _[{{n*(k*1000+g)}}] g
+#| loesung
+Ein Paket: ${{k}} \cdot 1\,000 + {{g}} = {{k*1000+g}}$ g. ${{n}} \cdot {{k*1000+g}} = {{n*(k*1000+g)}}$ g.
 ```
 
 ::: {.hint}
-Erst eine Stunde weiter: 19:30 Uhr. Dann noch 45 Minuten.
+Rechne ein Paket erst in Gramm um und nimm es dann mal die Anzahl.
+:::
+
+## 4 · Daten und Tabellen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Eine Tabelle auswerten"}
+Vier Kinder haben im Monat diese Bücher gelesen: Ali $4$, Ben $2$, Clara $5$, Dana $1$. Wie viele sind es zusammen, und wer hat am meisten gelesen?
+
+::: {.schritt frage="Wie findest du die Summe?"}
+Addiere alle Werte: $4 + 2 + 5 + 1 = 12$ Bücher.
+:::
+
+::: {.schritt frage="Und wer hat am meisten gelesen?"}
+Vergleiche die Zahlen: Die größte ist $5$. Das ist Clara.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★
+
+```{math-exercise}
+#| label: k5-grund-alltag-16
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+#|   c = 1..9
+#|   d = 1..9
+Im Monat haben gelesen: Ali {{a}}, Ben {{b}}, Clara {{c}}, Dana {{d}} Bücher. Wie viele Bücher sind das zusammen?
+
+zusammen: _[{{a+b+c+d}}] Bücher
+#| loesung
+${{a}} + {{b}} + {{c}} + {{d}} = {{a+b+c+d}}$ Bücher.
+```
+
+::: {.hint}
+Alle vier Werte addieren.
+:::
+
+**Aufgabe 17** ★
+
+```{math-exercise}
+#| label: k5-grund-alltag-17
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+#|   c = 1..9
+#|   d = 1..9
+Im Monat haben gelesen: Ali {{a}}, Ben {{b}}, Clara {{c}}, Dana {{d}} Bücher. Wie viele Bücher hat das Kind gelesen, das am meisten gelesen hat?
+
+am meisten: _[{{max(a, b, c, d)}}]
+#| loesung
+Die größte der Zahlen ${{a}}, {{b}}, {{c}}, {{d}}$ ist ${{max(a, b, c, d)}}$.
+```
+
+::: {.hint}
+Suche die größte Zahl in der Tabelle.
+:::
+
+**Aufgabe 18** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-18
+#| zufall: |
+#|   a = 6..15
+#|   d = 1..5
+Ali hat {{a}} Bücher gelesen, Dana {{d}} Bücher. Wie viele Bücher hat Ali mehr gelesen als Dana?
+
+Unterschied: _[{{a-d}}]
+#| loesung
+${{a}} - {{d}} = {{a-d}}$ Bücher mehr.
+```
+
+::: {.hint}
+„Wie viel mehr“ rechnest du mit Minus.
+:::
+
+**Aufgabe 19** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-19
+#| zufall: |
+#|   h = 3..9
+#|   k = 4..9
+#|   f = 2..5
+#|   v = 1..4
+#|   n = h + k + f + v
+In einer Klasse mit {{n}} Kindern hat jedes Kind genau ein Lieblingstier: {{h}} Kinder mögen Hunde, {{k}} Katzen, {{f}} Fische, der Rest Vögel. Wie viele Kinder mögen Vögel?
+
+Vögel: _[{{v}}]
+#| loesung
+${{h}} + {{k}} + {{f}} = {{h+k+f}}$. Der Rest sind ${{n}} - {{h+k+f}} = {{v}}$ Kinder.
+```
+
+::: {.hint}
+Zähle zusammen, wie viele Kinder schon vergeben sind. Der Rest mag Vögel.
+:::
+
+**Aufgabe 20** ★★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-20
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..5
+#|   c = 1..5
+Preisliste: Brezel 85 ct, Saft 120 ct, Apfel 60 ct. Du kaufst {{a}} Brezeln, {{b}} Säfte und {{c}} Äpfel. Wie viele Cent kostet das?
+
+Kosten: _[{{85*a+120*b+60*c}}] ct
+#| loesung
+Brezeln: ${{a}} \cdot 85 = {{85*a}}$. Säfte: ${{b}} \cdot 120 = {{120*b}}$. Äpfel: ${{c}} \cdot 60 = {{60*c}}$. Zusammen ${{85*a+120*b+60*c}}$ ct.
+```
+
+::: {.hint}
+Rechne jede Sorte einzeln (Anzahl mal Preis) und addiere die drei Ergebnisse.
+:::
+
+## 5 · Sachaufgaben und Knobeln
+
+**Aufgabe 21** ★
+
+```{math-exercise}
+#| label: k5-grund-alltag-21
+#| zufall: |
+#|   w = 2..6
+#|   t = 1..6
+Der Urlaub dauert {{w}} Wochen und {{t}} Tage. Wie viele Tage sind das?
+
+Urlaub: _[{{7*w+t}}] Tage
+#| loesung
+${{w}} \cdot 7 + {{t}} = {{7*w}} + {{t}} = {{7*w+t}}$ Tage.
+```
+
+::: {.hint}
+Eine Woche hat $7$ Tage.
+:::
+
+**Aufgabe 22** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-22
+#| zufall: |
+#|   e = 1..3
+#|   k = 2..5
+Im Schwimmbad kostet der Eintritt für Kinder 3 €, für Erwachsene 5 €. Eine Familie besteht aus {{e}} Erwachsenen und {{k}} Kindern. Wie viel zahlt sie?
+
+Eintritt: _[{{5*e+3*k}}] €
+#| loesung
+Erwachsene: ${{e}} \cdot 5 = {{5*e}}$ €. Kinder: ${{k}} \cdot 3 = {{3*k}}$ €. Zusammen ${{5*e+3*k}}$ €.
+```
+
+::: {.hint}
+Rechne Erwachsene und Kinder getrennt und addiere.
+:::
+
+**Aufgabe 23** ★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-23
+#| zufall: |
+#|   k = 2..5
+#|   g = 350..1650 schritt 50
+Ein Wanderweg ist {{k}} km lang. Du bist schon {{g}} m gelaufen. Wie viele Meter fehlen noch?
+
+Rest: _[{{k*1000-g}}] m
+#| loesung
+${{k}}\,\text{km} = {{k*1000}}\,\text{m}$. ${{k*1000}} - {{g}} = {{k*1000-g}}$ m.
+```
+
+::: {.hint}
+Rechne die Kilometer in Meter um: $1\,\text{km} = 1\,000\,\text{m}$.
+:::
+
+**Aufgabe 24** ★★★
+
+```{math-exercise}
+#| label: k5-grund-alltag-24
+#| zufall: |
+#|   n = 2..7
+#|   m = 250
+Du hast 2 kg Mehl. Jeder Kuchen braucht 250 g. Du backst {{n}} Kuchen. Wie viel Mehl bleibt in Gramm übrig?
+
+Rest: _[{{2000-250*n}}] g
+#| loesung
+${{n}} \cdot 250 = {{250*n}}$ g werden gebraucht. $2\,\text{kg} = 2\,000$ g. Rest: ${{2000}} - {{250*n}} = {{2000-250*n}}$ g.
+```
+
+::: {.hint}
+Rechne das Mehl in Gramm um, dann abziehen.
+:::
+
+**Aufgabe 25** ⭐ Knobelaufgabe: Eine Schnecke will aus einem $10\,\text{m}$ tiefen Brunnen klettern. Tagsüber schafft sie $3\,\text{m}$ nach oben, nachts rutscht sie $2\,\text{m}$ wieder ab. Am wievielten Tag ist sie oben?
+
+```{math-exercise}
+#| label: k5-grund-alltag-25
+Tag: _[8]
+```
+
+::: {.hint}
+Am letzten Tag rutscht sie nachts nicht mehr ab, weil sie schon draußen ist. Rechne mit dem Stand am Abend jedes Tages.
 :::
 
 ::: {.solution}
-18:30 → 19:30 → 20:15 Uhr.
+Jeder Tag bringt netto $1\,\text{m}$. Nach $7$ Tagen und Nächten ist sie morgens bei $7\,\text{m}$. Am Tag $8$ klettert sie $3\,\text{m}$ weiter und ist bei $10\,\text{m}$, also oben: **Tag 8**.
 :::

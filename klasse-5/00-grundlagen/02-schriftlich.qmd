@@ -1,6 +1,6 @@
 ---
 title: "Arithmetik: Schriftlich rechnen"
-description: "Schriftliches Addieren, Subtrahieren und Multiplizieren aus der Grundschule wiederholen."
+description: "Schriftliches Addieren, Subtrahieren und Multiplizieren aus der Grundschule wiederholen, mit Überschlag."
 engine: markdown
 ---
 
@@ -10,7 +10,13 @@ engine: markdown
 - **Überschlag** zur Kontrolle: $487 + 356 \approx 500 + 350 = 850$.
 :::
 
-::: {.beispiel}
+## 1 · Schriftlich addieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="487 + 356 schriftlich"}
+Berechne $487 + 356$.
+
 ```
    4 8 7
  + 3 5 6
@@ -18,97 +24,548 @@ engine: markdown
  -------
    8 4 3
 ```
+
+::: {.schritt frage="Womit fängst du an?"}
+**Einer:** $7 + 6 = 13$. Schreibe die $3$, merke dir den Übertrag $1$.
 :::
 
-## Deine Aufgaben
+::: {.schritt}
+**Zehner:** $8 + 5 = 13$, plus den Übertrag $1$ ergibt $14$. Schreibe die $4$, merke dir $1$.
 
-**Aufgabe 1:** Addiere schriftlich.
+::: {.warum}
+Der Übertrag sind ganze Zehner (oder Hunderter …), die in die nächste Stelle gehören. Eine Stelle
+darf nur eine Ziffer ($0$ bis $9$) haben.
+:::
+:::
+
+::: {.schritt}
+**Hunderter:** $4 + 3 = 7$, plus den Übertrag $1$ ergibt $8$. Schreibe die $8$.
+:::
+
+::: {.schritt frage="Passt das Ergebnis?"}
+**Ergebnis:** $487 + 356 = 843$. Überschlag: $500 + 350 = 850$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k5-grund-schrift-1
-#| field-labels: a, b
-a) $487 + 356 =$ _[843]
-b) $2\,058 + 3\,976 =$ _[6034]
+#| zufall: |
+#|   a = 213..541
+#|   b = 112..338
+#|   bedingung: a % 10 + b % 10 < 10
+Rechne schriftlich: ${{a}} + {{b}} =$ _[{{a+b}}]
+#| loesung
+${{a}} + {{b}} = {{a+b}}$ (ohne Übertrag, Stelle für Stelle).
 ```
 
 ::: {.hint}
-b) Einer: $8 + 6 = 14$, schreibe 4, Übertrag 1.
+Addiere Einer mit Einern, Zehner mit Zehnern, Hunderter mit Hundertern.
 :::
 
-::: {.solution}
-a) $843$ b) $6\,034$
-:::
-
-**Aufgabe 2:** Subtrahiere schriftlich.
+**Aufgabe 2** ★
 
 ```{math-exercise}
 #| label: k5-grund-schrift-2
-#| field-labels: a, b
-a) $702 - 358 =$ _[344]
-b) $5\,000 - 1\,234 =$ _[3766]
+#| zufall: |
+#|   a = 234..678
+#|   b = 145..289
+#|   bedingung: a % 10 + b % 10 >= 10
+Rechne schriftlich: ${{a}} + {{b}} =$ _[{{a+b}}]
+#| loesung
+${{a}} + {{b}} = {{a+b}}$ (die Einer ergeben mehr als $9$, du hast einen Übertrag).
 ```
 
 ::: {.hint}
-Kontrolle mit der Umkehraufgabe: Ergebnis $+ 358$ muss $702$ ergeben.
+Bei den Einern entsteht ein Übertrag: Schreibe nur die letzte Ziffer hin und rechne die $1$ bei den Zehnern mit.
 :::
 
-::: {.solution}
-a) $344$ (Probe: $344 + 358 = 702$) b) $3\,766$
-:::
-
-**Aufgabe 3:** Multipliziere schriftlich: $245 \cdot 7$ und $123 \cdot 12$.
+**Aufgabe 3** ★★
 
 ```{math-exercise}
 #| label: k5-grund-schrift-3
-#| field-labels: a, b
-a) $245 \cdot 7 =$ _[1715]
-b) $123 \cdot 12 =$ _[1476]
+#| zufall: |
+#|   a = 1204..6789
+#|   b = 1345..2987
+Rechne schriftlich: ${{a}} + {{b}} =$ _[{{a+b}}]
+#| loesung
+${{a}} + {{b}} = {{a+b}}$
 ```
 
 ::: {.hint}
-b) $123 \cdot 10 + 123 \cdot 2$.
+Wie bei dreistelligen Zahlen, nur mit einer Stelle mehr. Achte auf alle Überträge.
 :::
 
-::: {.solution}
-a) $1\,715$ b) $1\,230 + 246 = 1\,476$
-:::
-
-**Aufgabe 4:** Mache zuerst einen Überschlag (auf Hunderter gerundet), dann rechne genau: $389 + 512$.
+**Aufgabe 4** ★★
 
 ```{math-exercise}
 #| label: k5-grund-schrift-4
-#| field-labels: Überschlag, genau
-Überschlag: _[900]
-Genau: _[901]
+#| zufall: |
+#|   a = 2345..4876
+#|   b = 1234..3987
+#|   c = 1111..2999
+Rechne schriftlich: ${{a}} + {{b}} + {{c}} =$ _[{{a+b+c}}]
+#| loesung
+${{a}} + {{b}} = {{a+b}}$ und ${{a+b}} + {{c}} = {{a+b+c}}$.
 ```
 
 ::: {.hint}
-Überschlag: $400 + 500$. Genau: schriftlich untereinander.
+Drei Summanden: Schreibe alle drei untereinander. Der Übertrag kann dann auch $2$ sein.
 :::
 
-::: {.solution}
-Überschlag $400 + 500 = 900$, genau $901$. Das Ergebnis passt zum Überschlag.
-:::
-
-**Aufgabe 5:** Ein Bauer erntet am Montag $1\,248\,\text{kg}$ Äpfel, am Dienstag $967\,\text{kg}$. Davon verkauft er $1\,580\,\text{kg}$. Wie viel bleibt übrig?
+**Aufgabe 5** ★★★
 
 ```{math-exercise}
 #| label: k5-grund-schrift-5
-Rest: _[635] kg
+#| zufall: |
+#|   a = 12345..65432
+#|   b = 23456..33333
+Rechne schriftlich: ${{a}} + {{b}} =$ _[{{a+b}}]
+#| loesung
+${{a}} + {{b}} = {{a+b}}$
+```
+
+::: {.hint}
+Das Verfahren ist bei fünfstelligen Zahlen dasselbe. Arbeite Stelle für Stelle von rechts.
+:::
+
+## 2 · Schriftlich subtrahieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="702 − 358 schriftlich"}
+Berechne $702 - 358$.
+
+```
+   7 0 2
+ − 3 5 8
+ -------
+   3 4 4
+```
+
+::: {.schritt frage="Wie ziehst du 8 von 2 ab?"}
+**Einer:** $2 - 8$ geht nicht. Leihe dir ein Zehner von der Nachbarstelle und rechne $12 - 8 = 4$.
+:::
+
+::: {.schritt frage="Was ist bei den Zehnern, wenn dort eine 0 steht?"}
+**Zehner:** Die $0$ hat nichts zum Verleihen, also holst du dir erst einen Hunderter: $10$ Zehner, davon einen
+abgegeben, bleiben $9$. Rechne $9 - 5 = 4$.
+
+::: {.warum}
+Ein Hunderter sind $10$ Zehner. Du „entbündelst“ ihn: Aus $7$ Hundertern und $0$ Zehnern werden
+$6$ Hunderter und $10$ Zehner. Danach gibst du dem Einer ein Zehner ab und hast $9$ Zehner übrig.
+:::
+:::
+
+::: {.schritt}
+**Hunderter:** Es sind nur noch $6$ übrig: $6 - 3 = 3$.
+:::
+
+::: {.schritt frage="Wie kontrollierst du?"}
+**Probe mit der Umkehraufgabe:** $344 + 358 = 702$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k5-grund-schrift-6
+#| zufall: |
+#|   a = 678..989
+#|   b = 123..456
+#|   bedingung: a % 10 >= b % 10 and (a // 10) % 10 >= (b // 10) % 10
+Rechne schriftlich: ${{a}} - {{b}} =$ _[{{a-b}}]
+#| loesung
+${{a}} - {{b}} = {{a-b}}$ (ohne Leihen, Stelle für Stelle). Probe: ${{a-b}} + {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Subtrahiere Einer von Einern, Zehner von Zehnern, Hunderter von Hundertern.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k5-grund-schrift-7
+#| zufall: |
+#|   a = 543..987
+#|   b = 128..399
+#|   bedingung: b < a and a % 10 < b % 10
+Rechne schriftlich: ${{a}} - {{b}} =$ _[{{a-b}}]
+#| loesung
+${{a}} - {{b}} = {{a-b}}$ (bei den Einern musstest du leihen). Probe: ${{a-b}} + {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Bei den Einern geht die Subtraktion nicht: Leihe ein Zehner und denk daran, dass bei den Zehnern dann eins weniger da ist.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-8
+#| zufall: |
+#|   a = 2345..9876
+#|   b = 1234..2345
+#|   bedingung: b < a
+Rechne schriftlich: ${{a}} - {{b}} =$ _[{{a-b}}]
+#| loesung
+${{a}} - {{b}} = {{a-b}}$. Probe: ${{a-b}} + {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Mach am Ende die Probe: Ergebnis plus die abgezogene Zahl muss die erste Zahl ergeben.
+:::
+
+**Aufgabe 9** ★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-9
+#| zufall: |
+#|   h = 2..9
+#|   b = 123..899
+#|   a = h*1000
+Rechne schriftlich: ${{a}} - {{b}} =$ _[{{a-b}}]
+#| loesung
+${{a}} - {{b}} = {{a-b}}$. Probe: ${{a-b}} + {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Bei vielen Nullen: Von den Einern bis zu den Hundertern wird nacheinander „geliehen“.
+:::
+
+**Aufgabe 10** ★★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-10
+#| zufall: |
+#|   a = 40000..99999
+#|   b = 12345..39999
+#|   c = 1234..9999
+Rechne schriftlich: ${{a}} - {{b}} - {{c}} =$ _[{{a-b-c}}]
+#| loesung
+${{a}} - {{b}} = {{a-b}}$ und ${{a-b}} - {{c}} = {{a-b-c}}$.
+```
+
+::: {.hint}
+Rechne in zwei Schritten: erst die erste Subtraktion, dann mit dem Ergebnis die zweite.
+:::
+
+## 3 · Mit Überschlag kontrollieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Überschlag zu 389 + 512"}
+Mache zuerst einen Überschlag, dann rechne genau: $389 + 512$.
+
+::: {.schritt frage="Wie rundest du für den Überschlag?"}
+Runde beide Zahlen auf Hunderter: $389 \approx 400$ und $512 \approx 500$.
+:::
+
+::: {.schritt}
+**Überschlag:** $400 + 500 = 900$.
+:::
+
+::: {.schritt frage="Und das genaue Ergebnis?"}
+**Genau:** $389 + 512 = 901$. Das liegt sehr nah an $900$ ✓
+
+::: {.warum}
+Der Überschlag fängt grobe Fehler ab, z. B. einen vergessenen Übertrag. Würdest du $801$ oder
+$1\,001$ herausbekommen, wäre das weit weg vom Überschlag.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k5-grund-schrift-11
+#| zufall: |
+#|   a = 123..987
+#|   b = 111..777
+Runde ${{a}}$ auf Hunderter: _[{{round(a, -2)}}]
+#| loesung
+${{a}}$ gerundet auf Hunderter ist ${{round(a, -2)}}$.
+```
+
+::: {.hint}
+Schau auf die Zehnerstelle: $0$ bis $4$ abrunden, $5$ bis $9$ aufrunden.
+:::
+
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k5-grund-schrift-12
+#| zufall: |
+#|   a = 123..987
+#|   b = 111..777
+Überschlag: ${{a}} + {{b}} \approx$ _[{{round(a, -2) + round(b, -2)}}]
+#| loesung
+Beide Zahlen auf Hunderter gerundet: ${{round(a, -2)}} + {{round(b, -2)}} = {{round(a, -2) + round(b, -2)}}$.
+```
+
+::: {.hint}
+Runde beide Zahlen auf Hunderter und addiere die gerundeten Zahlen.
+:::
+
+**Aufgabe 13** ★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-13
+#| field-labels: Überschlag, genau
+#| zufall: |
+#|   a = 2345..8765
+#|   b = 1234..7654
+#|   bedingung: b < a
+Überschlag (auf Tausender gerundet) und genaues Ergebnis zu ${{a}} - {{b}}$:
+
+Überschlag: _[{{round(a, -3) - round(b, -3)}}]
+
+Genau: _[{{a-b}}]
+#| loesung
+Überschlag: ${{round(a, -3)}} - {{round(b, -3)}} = {{round(a, -3) - round(b, -3)}}$. Genau: ${{a}} - {{b}} = {{a-b}}$.
+```
+
+::: {.hint}
+Beim Überschlag erst runden (auf Tausender), dann rechnen.
+:::
+
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-14
+#| zufall: |
+#|   a = 123..987
+#|   b = 11..99
+#|   c = a + b
+Anna hat ${{a}} + {{b}}$ gerechnet und ${{c+100}}$ herausbekommen. Das Ergebnis ist falsch. Wie lautet das richtige Ergebnis?
+
+Richtig ist: _[{{c}}]
+#| loesung
+${{a}} + {{b}} = {{c}}$. Anna hat bei einem Übertrag einen Hunderter zu viel gerechnet. Ein Überschlag ($\approx {{round(a, -2) + round(b, -1)}}$) hätte das gezeigt.
+```
+
+::: {.hint}
+Rechne die Aufgabe selbst nach und vergleiche.
+:::
+
+**Aufgabe 15** ★★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-15
+#| zufall: |
+#|   a = 1234..8765
+#|   b = 1234..7654
+#|   bedingung: round(a, -3) != round(b, -3)
+Welches Ergebnis passt zu ${{a}} + {{b}}$? Rechne genau.
+
+Ergebnis: _[{{a+b}}]
+#| loesung
+Überschlag auf Tausender: ${{round(a, -3)}} + {{round(b, -3)}} = {{round(a, -3) + round(b, -3)}}$. Genau: ${{a}} + {{b}} = {{a+b}}$.
+```
+
+::: {.hint}
+Überschlag auf Tausender zeigt dir die Größenordnung: Dein genaues Ergebnis muss dicht dabeiliegen.
+:::
+
+## 4 · Malnehmen (Wiederholung)
+
+Das schriftliche Malnehmen wird im Themenfeld *Rechnen* ausführlich geübt. Hier eine kurze Auffrischung.
+
+### Vorgemacht
+
+::: {.schrittweise titel="245 · 7 und 123 · 12"}
+Berechne $245 \cdot 7$ und $123 \cdot 12$.
+
+::: {.schritt frage="Wie rechnest du 245 · 7?"}
+Von rechts nach links, mit Übertrag: $5 \cdot 7 = 35$ (schreibe $5$, merke $3$); $4 \cdot 7 = 28$, plus $3$ ist $31$ (schreibe $1$, merke $3$); $2 \cdot 7 = 14$, plus $3$ ist $17$. Ergebnis: $1\,715$.
+:::
+
+::: {.schritt frage="Und 123 · 12?"}
+Zerlege $12 = 10 + 2$: $123 \cdot 10 = 1\,230$ und $123 \cdot 2 = 246$. Addiere: $1\,230 + 246 = 1\,476$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★
+
+```{math-exercise}
+#| label: k5-grund-schrift-16
+#| zufall: |
+#|   a = 12..48
+#|   b = 2..5
+#|   bedingung: a % 10 != 0
+Rechne: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a//10*10}} \cdot {{b}} = {{a//10*10*b}}$ und ${{a%10}} \cdot {{b}} = {{a%10*b}}$. Zusammen ${{a*b}}$.
+```
+
+::: {.hint}
+Zerlege in Zehner und Einer und rechne jeden Teil einzeln.
+:::
+
+**Aufgabe 17** ★
+
+```{math-exercise}
+#| label: k5-grund-schrift-17
+#| zufall: |
+#|   a = 123..489
+#|   b = 2..6
+#|   bedingung: a % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}$. Überschlag: ${{round(a, -2)}} \cdot {{b}} = {{round(a, -2)*b}}$.
+```
+
+::: {.hint}
+Von rechts nach links, Überträge nicht vergessen.
+:::
+
+**Aufgabe 18** ★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-18
+#| zufall: |
+#|   a = 1234..4987
+#|   b = 3..9
+#|   bedingung: a % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}$. Überschlag: ${{round(a, -3)}} \cdot {{b}} = {{round(a, -3)*b}}$.
+```
+
+::: {.hint}
+Genau wie bei dreistelligen Zahlen, nur eine Stelle mehr.
+:::
+
+**Aufgabe 19** ★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-19
+#| zufall: |
+#|   a = 123..489
+#|   b = 12..29
+#|   bedingung: a % 10 != 0 and b % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b//10*10}} = {{a*(b//10*10)}}$ und ${{a}} \cdot {{b%10}} = {{a*(b%10)}}$. Zusammen ${{a*b}}$.
+```
+
+::: {.hint}
+Zerlege den zweiten Faktor in Zehner und Einer.
+:::
+
+**Aufgabe 20** ★★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-20
+#| zufall: |
+#|   a = 234..876
+#|   b = 23..89
+#|   bedingung: a % 10 != 0 and b % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}$. Überschlag: ${{round(a, -2)}} \cdot {{round(b, -1)}} = {{round(a, -2)*round(b, -1)}}$.
+```
+
+::: {.hint}
+Zwei Teilergebnisse: mit der Zehnerziffer (endet eine Stelle weiter links) und mit der Einerziffer. Dann addieren.
+:::
+
+## 5 · Sachaufgaben und Knobeln
+
+**Aufgabe 21** ★
+
+```{math-exercise}
+#| label: k5-grund-schrift-21
+#| zufall: |
+#|   a = 1100..1700
+#|   b = 800..999
+#|   v = 100..600
+#|   bedingung: v < a + b
+Ein Bauer erntet am Montag {{a}} kg Äpfel, am Dienstag {{b}} kg. Davon verkauft er {{a+b-v}} kg. Wie viel bleibt übrig?
+
+Rest: _[{{v}}] kg
+#| loesung
+${{a}} + {{b}} = {{a+b}}$ und ${{a+b}} - {{a+b-v}} = {{v}}$ kg.
 ```
 
 ::: {.hint}
 Erst addieren, dann subtrahieren.
 :::
 
-::: {.solution}
-$1\,248 + 967 = 2\,215$, $\;2\,215 - 1\,580 = 635\,\text{kg}$.
-:::
-
-**Aufgabe 6:** ⭐ Knobelaufgabe: Finde die fehlende Ziffer: $4\square7 + 285 = 762$. Welche Ziffer steht im Kästchen?
+**Aufgabe 22** ★★
 
 ```{math-exercise}
-#| label: k5-grund-schrift-6
+#| label: k5-grund-schrift-22
+#| zufall: |
+#|   a = 3250..6800
+#|   b = 1200..2900
+#|   c = 850..2400
+Eine Schule hat {{a}} Bücher. Im Frühjahr kommen {{b}} dazu, im Herbst werden {{c}} ausgemustert. Wie viele Bücher sind es danach?
+
+Bücher: _[{{a+b-c}}]
+#| loesung
+${{a}} + {{b}} = {{a+b}}$ und ${{a+b}} - {{c}} = {{a+b-c}}$.
+```
+
+::: {.hint}
+Dazu kommen heißt plus, ausmustern heißt minus.
+:::
+
+**Aufgabe 23** ★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-23
+#| field-labels: Kosten, Rückgeld
+#| zufall: |
+#|   n = 12..38
+#|   p = 12..29
+#|   g = {500, 1000}
+Ein Ausflug kostet pro Kind {{p}} €. {{n}} Kinder nehmen teil. Die Klassenkasse zahlt mit {{g}} €.
+
+Gesamtkosten: _[{{n*p}}] €
+
+Rückgeld: _[{{g-n*p}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{n*p}}$ €. Rückgeld: ${{g}} - {{n*p}} = {{g-n*p}}$ €.
+```
+
+::: {.hint}
+Erst die Gesamtkosten: Anzahl mal Preis. Dann vom gezahlten Betrag abziehen.
+:::
+
+**Aufgabe 24** ★★★
+
+```{math-exercise}
+#| label: k5-grund-schrift-24
+#| zufall: |
+#|   a = 23..48
+#|   b = 18..29
+#|   t = 12..19
+Ein Sportverein hat {{a}} Erwachsene und {{b}} Kinder als Mitglieder. Jeder Erwachsene zahlt im Jahr {{t*5}} €, jedes Kind {{t}} €. Wie hoch sind die Einnahmen im Jahr?
+
+Einnahmen: _[{{a*t*5+b*t}}] €
+#| loesung
+Erwachsene: ${{a}} \cdot {{t*5}} = {{a*t*5}}$ €. Kinder: ${{b}} \cdot {{t}} = {{b*t}}$ €. Zusammen ${{a*t*5+b*t}}$ €.
+```
+
+::: {.hint}
+Berechne die Einnahmen von Erwachsenen und Kindern getrennt und addiere.
+:::
+
+**Aufgabe 25** ⭐ Knobelaufgabe: Finde die fehlende Ziffer in $4\square7 + 285 = 762$.
+
+```{math-exercise}
+#| label: k5-grund-schrift-25
 Ziffer: _[7]
 ```
 

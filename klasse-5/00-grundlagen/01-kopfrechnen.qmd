@@ -1,6 +1,6 @@
 ---
 title: "Arithmetik: Kopfrechnen und Einmaleins"
-description: "Grundschulwissen auffrischen: Einmaleins, Plus und Minus im Kopf, Verdoppeln und Halbieren."
+description: "Grundschulwissen auffrischen: Einmaleins und Umkehraufgaben, Plus und Minus im Kopf, Verdoppeln, Halbieren und Stufenzahlen."
 engine: markdown
 ---
 
@@ -8,110 +8,440 @@ Diese Grundlagen kennst du aus der Grundschule. Sie sind wichtig, damit du in Kl
 
 ::: {.merke}
 - Das **kleine Einmaleins** ($1 \cdot 1$ bis $10 \cdot 10$) solltest du auswendig können.
-- **Geschickt rechnen im Kopf**: $47 + 38 = 47 + 40 - 2 = 85$. $\;\;63 - 29 = 63 - 30 + 1 = 34$.
+- **Geschickt rechnen im Kopf**: $47 + 38 = 47 + 40 - 2 = 85$.
 - **Malnehmen mit 10, 100, 1 000**: Nullen anhängen. $\;\;34 \cdot 100 = 3\,400$.
 :::
 
-## Deine Aufgaben
+## 1 · Einmaleins und Umkehraufgaben
 
-**Aufgabe 1:** Einmaleins.
+### Vorgemacht
+
+::: {.schrittweise titel="7 · 8 und die Umkehraufgabe"}
+Berechne $7 \cdot 8$ und $56 : 8$.
+
+::: {.schritt frage="Wie kommst du auf 7 · 8, wenn du es nicht weißt?"}
+Zerlege: $7 \cdot 8 = 7 \cdot 4 \cdot 2$. Mit $7 \cdot 4 = 28$ und Verdoppeln: $28 \cdot 2 = 56$.
+
+::: {.warum}
+Das Einmaleins hängt zusammen. Die Achterreihe ist die doppelte Viererreihe. Wenn du eine Aufgabe
+kennst, findest du über Verdoppeln und Halbieren viele andere.
+:::
+:::
+
+::: {.schritt frage="Wie rechnest du 56 : 8?"}
+Teilen ist die **Umkehrung** des Malnehmens. Frage dich: „Welche Zahl mal $8$ ergibt $56$?“ Das ist $7$, denn $7 \cdot 8 = 56$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $7 \cdot 8 = 56$ und $56 : 8 = 7$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k5-grund-kopf-1
-#| field-labels: a, b, c, d
-a) $7 \cdot 8 =$ _[56]
-b) $6 \cdot 9 =$ _[54]
-c) $72 : 8 =$ _[9]
-d) $63 : 7 =$ _[9]
+#| zufall: |
+#|   a = 3..9
+#|   b = 3..9
+Rechne: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}$
 ```
 
 ::: {.hint}
-$7 \cdot 8$: Denk an $7 \cdot 4 = 28$ und verdopple.
+Wenn du die Aufgabe nicht weißt: Tausche die Faktoren oder zerlege eine Zahl, z. B. $6 \cdot 7 = 6 \cdot 5 + 6 \cdot 2$.
 :::
 
-::: {.solution}
-a) $56$ b) $54$ c) $9$ d) $9$
-:::
-
-**Aufgabe 2:** Rechne im Kopf.
+**Aufgabe 2** ★
 
 ```{math-exercise}
 #| label: k5-grund-kopf-2
-#| field-labels: a, b, c
-a) $58 + 27 =$ _[85]
-b) $142 - 68 =$ _[74]
-c) $25 \cdot 40 =$ _[1000]
+#| zufall: |
+#|   a = 3..9
+#|   b = 3..9
+#|   p = a*b
+Rechne: ${{p}} : {{a}} =$ _[{{b}}]
+#| loesung
+Es ist ${{a}} \cdot {{b}} = {{p}}$, also ${{p}} : {{a}} = {{b}}$.
 ```
 
 ::: {.hint}
-b) $142 - 70 + 2$. c) $25 \cdot 4 = 100$, dann noch mal $10$.
+Frage dich: Welche Zahl mal den Teiler ergibt die große Zahl?
 :::
 
-::: {.solution}
-a) $85$ b) $74$ c) $1\,000$
-:::
-
-**Aufgabe 3:** Verdopple $375$ und halbiere $918$.
+**Aufgabe 3** ★★
 
 ```{math-exercise}
 #| label: k5-grund-kopf-3
-#| field-labels: Doppelte, Hälfte
-Doppelte von 375: _[750]
-Hälfte von 918: _[459]
+#| zufall: |
+#|   a = 6..9
+#|   b = 6..9
+#|   p = a*b
+Ergänze die fehlende Zahl: ${{a}} \cdot \square = {{p}}$
+
+Fehlende Zahl: _[{{b}}]
+#| loesung
+Rechne rückwärts: ${{p}} : {{a}} = {{b}}$. Probe: ${{a}} \cdot {{b}} = {{p}}$ ✓
 ```
 
 ::: {.hint}
-Zerlege: $918 = 900 + 18$. Halbiere beide Teile.
+Die Lücke findest du mit der Umkehraufgabe: $\text{Ergebnis} : \text{bekannter Faktor}$.
 :::
 
-::: {.solution}
-$750$ und $450 + 9 = 459$.
-:::
-
-**Aufgabe 4:** Ergänze die fehlende Zahl.
+**Aufgabe 4** ★★
 
 ```{math-exercise}
 #| label: k5-grund-kopf-4
-#| field-labels: a, b, c
-a) $7 \cdot$ _[6] $= 42$
-b) $96 -$ _[38] $= 58$
-c) _[9] $\cdot 8 = 72$
+#| field-labels: mal, geteilt
+#| zufall: |
+#|   a = 4..9
+#|   b = 4..9
+#|   p = a*b
+Rechne: ${{a}} \cdot {{b}}$ und ${{p}} : {{b}}$.
+
+${{a}} \cdot {{b}} =$ _[{{p}}]
+
+${{p}} : {{b}} =$ _[{{a}}]
+#| loesung
+${{a}} \cdot {{b}} = {{p}}$ und die Umkehraufgabe ${{p}} : {{b}} = {{a}}$.
 ```
 
 ::: {.hint}
-Rechne rückwärts: a) $42 : 7$, b) $96 - 58$, c) $72 : 8$.
+Die zweite Aufgabe ist die Umkehrung der ersten.
 :::
 
-::: {.solution}
-a) $6$ b) $38$ c) $9$
-:::
-
-**Aufgabe 5:** Lena kauft 4 Hefte zu je $3\,€$ und einen Stift für $2\,€$. Sie bezahlt mit einem $20\text{-}€$-Schein. Wie viel Geld bekommt sie zurück?
+**Aufgabe 5** ★★★
 
 ```{math-exercise}
 #| label: k5-grund-kopf-5
-Rückgeld: _[6] €
+#| zufall: |
+#|   a = 12..19
+#|   b = 3..6
+Rechne im Kopf: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+Zerlege ${{a}} = 10 + {{a-10}}$: ${{10*b}} + {{(a-10)*b}} = {{a*b}}$.
 ```
 
 ::: {.hint}
-Erst die Hefte: $4 \cdot 3\,€$. Dann den Stift dazu und von $20\,€$ abziehen.
+Das Einmaleins hört nicht bei $10$ auf: Rechne erst mal $10$, dann mal die Einer, und addiere.
 :::
 
-::: {.solution}
-$4 \cdot 3 + 2 = 14\,€$, $\;20 - 14 = 6\,€$.
+## 2 · Plus und Minus im Kopf
+
+### Vorgemacht
+
+::: {.schrittweise titel="Geschickt addieren und subtrahieren"}
+Berechne $47 + 38$ und $63 - 29$ im Kopf.
+
+::: {.schritt frage="Wie machst du 38 zu einer „runden“ Zahl?"}
+$38$ ist nur $2$ von $40$ entfernt. Also: $47 + 38 = 47 + 40 - 2 = 87 - 2 = 85$.
+
+::: {.warum}
+Eine runde Zahl (Zehner) lässt sich viel leichter addieren. Du rechnest ein bisschen zu viel und
+nimmst den Überschuss danach wieder weg.
+:::
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: Welche Zahl ist gemeint? „Wenn ich meine Zahl verdopple und dann 7 addiere, erhalte ich 31.“
+::: {.schritt frage="Und beim Minus?"}
+$29$ ist $1$ weniger als $30$. Also: $63 - 29 = 63 - 30 + 1 = 33 + 1 = 34$.
+
+Du ziehst zu viel ab ($30$ statt $29$) und gibst das Zuviel wieder zurück.
+:::
+
+::: {.schritt}
+**Ergebnis:** $47 + 38 = 85$ und $63 - 29 = 34$. Probe mit der Umkehraufgabe: $34 + 29 = 63$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
 
 ```{math-exercise}
 #| label: k5-grund-kopf-6
-Die Zahl ist _[12].
+#| zufall: |
+#|   a = 21..58
+#|   b = 11..39
+Rechne: ${{a}} + {{b}} =$ _[{{a+b}}]
+#| loesung
+Erst die Zehner, dann die Einer: ${{a+b}}$
 ```
 
 ::: {.hint}
-Rechne rückwärts: Zuerst $31 - 7$, dann halbieren.
+Rechne zuerst die Zehner zusammen, dann die Einer.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k5-grund-kopf-7
+#| zufall: |
+#|   a = 51..99
+#|   b = 11..49
+#|   bedingung: b < a
+Rechne: ${{a}} - {{b}} =$ _[{{a-b}}]
+#| loesung
+${{a}} - {{b}} = {{a-b}}$. Probe: ${{a-b}} + {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Ziehe erst die Zehner ab, dann die Einer.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-8
+#| zufall: |
+#|   a = 124..567
+#|   z = 3..9
+#|   b = 10*z - 1
+Rechne geschickt: ${{a}} + {{b}} =$ _[{{a+b}}]
+#| loesung
+${{b}}$ ist nahe bei ${{b+1}}$: ${{a}} + {{b+1}} - 1 = {{a+b}}$.
+```
+
+::: {.hint}
+${{b}}$ ist eins weniger als eine runde Zahl. Rechne mit der runden Zahl und ziehe dann $1$ ab.
+:::
+
+**Aufgabe 9** ★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-9
+#| zufall: |
+#|   a = 214..876
+#|   z = 3..9
+#|   b = 10*z - 2
+Rechne geschickt: ${{a}} - {{b}} =$ _[{{a-b}}]
+#| loesung
+${{b}}$ ist $2$ weniger als ${{b+2}}$: ${{a}} - {{b+2}} + 2 = {{a-b}}$.
+```
+
+::: {.hint}
+Ziehe die runde Zahl ab und gib das Zuviel (hier $2$) wieder dazu.
+:::
+
+**Aufgabe 10** ★★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-10
+#| zufall: |
+#|   a = 120..480
+#|   b = 130..470
+#|   c = 15..95
+Rechne im Kopf: ${{a}} + {{b}} - {{c}} =$ _[{{a+b-c}}]
+#| loesung
+${{a}} + {{b}} = {{a+b}}$ und ${{a+b}} - {{c}} = {{a+b-c}}$.
+```
+
+::: {.hint}
+Rechne von links nach rechts: erst das Plus, dann das Minus.
+:::
+
+## 3 · Verdoppeln, Halbieren, Stufenzahlen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Halbieren und mit 100 malnehmen"}
+Halbiere $918$ und berechne $34 \cdot 100$.
+
+::: {.schritt frage="Wie halbierst du eine große Zahl?"}
+Zerlege in leichte Teile: $918 = 900 + 18$. Die Hälfte von $900$ ist $450$, die Hälfte von $18$ ist $9$.
+Zusammen: $450 + 9 = 459$.
+:::
+
+::: {.schritt frage="Was passiert bei mal 100?"}
+Jede Ziffer rutscht zwei Stellen nach links, hinten kommen zwei Nullen: $34 \cdot 100 = 3\,400$.
+
+::: {.warum}
+Bei $\cdot 10$ wird aus Einern Zehner, bei $\cdot 100$ werden aus Einern Hunderter. Die Ziffern
+bleiben gleich, ihr Stellenwert wächst.
+:::
+:::
+
+::: {.schritt}
+**Ergebnis:** Die Hälfte von $918$ ist $459$ und $34 \cdot 100 = 3\,400$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k5-grund-kopf-11
+#| zufall: |
+#|   a = 12..49
+Verdopple ${{a}}$: _[{{2*a}}]
+#| loesung
+Das Doppelte von ${{a}}$ ist ${{a}} \cdot 2 = {{2*a}}$.
+```
+
+::: {.hint}
+Verdopple erst die Zehner, dann die Einer.
+:::
+
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k5-grund-kopf-12
+#| zufall: |
+#|   a = 12..49
+Halbiere ${{2*a}}$: _[{{a}}]
+#| loesung
+Die Hälfte von ${{2*a}}$ ist ${{a}}$, denn $2 \cdot {{a}} = {{2*a}}$.
+```
+
+::: {.hint}
+Halbiere erst die Zehner, dann die Einer.
+:::
+
+**Aufgabe 13** ★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-13
+#| zufall: |
+#|   a = 120..480
+#|   s = {10, 100, 1000}
+Rechne: ${{a}} \cdot {{s}} =$ _[{{a*s}}]
+#| loesung
+Bei $\cdot {{s}}$ hängst du Nullen an: ${{a*s}}$.
+```
+
+::: {.hint}
+Zähle die Nullen von $10$, $100$, $1\,000$ und hänge genauso viele an.
+:::
+
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-14
+#| zufall: |
+#|   a = 12..95
+#|   s = {10, 100}
+#|   p = a*s
+Rechne: ${{p}} : {{s}} =$ _[{{a}}]
+#| loesung
+Beim Teilen durch ${{s}}$ streichst du Nullen: ${{p}} : {{s}} = {{a}}$.
+```
+
+::: {.hint}
+Das ist die Umkehrung von „mal ${{s}}$“: Nullen wieder streichen.
+:::
+
+**Aufgabe 15** ★★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-15
+#| zufall: |
+#|   a = 12..48
+#|   b = {20, 30, 40, 50, 60}
+Rechne im Kopf: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b//10}} = {{a*(b//10)}}$, dann eine Null anhängen: ${{a*b}}$.
+```
+
+::: {.hint}
+Rechne erst mit der Zehnerziffer und hänge dann eine Null an.
+:::
+
+## 4 · Sachaufgaben und Knobeln
+
+**Aufgabe 16** ★
+
+```{math-exercise}
+#| label: k5-grund-kopf-16
+#| zufall: |
+#|   n = 3..8
+#|   p = 2..5
+#|   s = 1..4
+#|   g = 20
+Lena kauft {{n}} Hefte zu je {{p}} € und einen Stift für {{s}} €. Sie bezahlt mit einem 20-€-Schein. Wie viel Geld bekommt sie zurück?
+
+Rückgeld: _[{{g-n*p-s}}] €
+#| loesung
+${{n}} \cdot {{p}} + {{s}} = {{n*p+s}}$ €, und ${{g}} - {{n*p+s}} = {{g-n*p-s}}$ €.
+```
+
+::: {.hint}
+Erst die Hefte: Anzahl mal Preis. Dann den Stift dazu und von $20\,€$ abziehen.
+:::
+
+**Aufgabe 17** ★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-17
+#| zufall: |
+#|   t = 6..9
+#|   k = 4..8
+In einem Bus sitzen {{t}} Reihen mit je {{k}} Kindern. Eine Reihe bleibt leer. Wie viele Kinder fahren mit?
+
+Kinder: _[{{(t-1)*k}}]
+#| loesung
+Es sind ${{t}} - 1 = {{t-1}}$ besetzte Reihen: ${{t-1}} \cdot {{k}} = {{(t-1)*k}}$ Kinder.
+```
+
+::: {.hint}
+Wie viele Reihen sind besetzt?
+:::
+
+**Aufgabe 18** ★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-18
+#| field-labels: Kosten, Rückgeld
+#| zufall: |
+#|   n = 4..9
+#|   p = 12..29
+#|   g = 5
+Ein Brötchen kostet 40 Cent. Kai kauft {{n}} Brötchen und zahlt mit einem 5-€-Schein.
+
+Kosten in Cent: _[{{n*40}}]
+
+Rückgeld in Cent: _[{{500-n*40}}]
+#| loesung
+${{n}} \cdot 40 = {{n*40}}$ Cent. $5\,€ = 500$ Cent, ${{500}} - {{n*40}} = {{500-n*40}}$ Cent.
+```
+
+::: {.hint}
+Rechne alles in Cent: $5\,€ = 500$ Cent.
+:::
+
+**Aufgabe 19** ★★★
+
+```{math-exercise}
+#| label: k5-grund-kopf-19
+#| zufall: |
+#|   a = 3..9
+#|   z = 3..9
+#|   t = 2*a + 7
+#|   x = t - 7
+Ich denke mir eine Zahl, verdopple sie und addiere 7. Das Ergebnis ist ${{t}}$. Welche Zahl habe ich mir gedacht?
+
+Die Zahl ist _[{{a}}]
+#| loesung
+Rückwärts rechnen: ${{t}} - 7 = {{x}}$, dann halbieren: ${{x}} : 2 = {{a}}$. Probe: $2 \cdot {{a}} + 7 = {{t}}$ ✓
+```
+
+::: {.hint}
+Kehre jeden Schritt um, und zwar von hinten nach vorn: Aus „plus 7“ wird „minus 7“, aus „verdoppeln“ wird „halbieren“.
+:::
+
+**Aufgabe 20** ⭐ Knobelaufgabe: Setze die Ziffern $1, 2, 3, 4$ (jede genau einmal) so in $\square\square + \square\square$ ein, dass die Summe **möglichst groß** wird. Wie groß ist sie?
+
+```{math-exercise}
+#| label: k5-grund-kopf-20
+größte Summe: _[73]
+```
+
+::: {.hint}
+Die größten Ziffern gehören an die Zehnerstellen.
 :::
 
 ::: {.solution}
-$31 - 7 = 24$, $24 : 2 = 12$. Probe: $2 \cdot 12 + 7 = 31$ ✓
+Zehner $4$ und $3$, Einer $2$ und $1$: $42 + 31 = 73$ (oder $41 + 32 = 73$).
 :::
