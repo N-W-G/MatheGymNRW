@@ -46,13 +46,13 @@ $6\,€ : 4 = 1{,}50\,€$.
 #| label: k5-dreisatz-drei-8
 #| zufall: |
 #|   n = {4, 5, 6, 8}
-#|   p = 3..9
+#|   p = 2..6
 #|   t = n*p
-Im Schreibwarenladen kosten ${{n}}$ gleiche Hefte zusammen ${{t}}\,€$. Was kostet ein Heft?
+An der Pizzatheke kosten ${{n}}$ gleiche Stücke zusammen ${{t}}\,€$. Was kostet ein Stück?
 
-Ein Heft: _[{{p}}] €
+Ein Stück: _[{{p}}] €
 #| loesung
-${{t}} : {{n}} = {{p}}$. Ein Heft kostet ${{p}}\,€$.
+${{t}} : {{n}} = {{p}}$. Ein Stück kostet ${{p}}\,€$.
 ```
 
 ::: {.hint}
@@ -98,15 +98,15 @@ ${{t|2}} : {{n}} = {{p|2}}$. Eine Brezel kostet ${{p|2}}\,€$.
 Das Ergebnis kann Cent enthalten. Gib es mit Punkt oder Komma ein, z. B. 1,50.
 :::
 
-**Aufgabe 4** ★★ 🚌 Klassenfahrt (Sachaufgabe)
+**Aufgabe 4** ★★ 🎢 Freizeitpark (Sachaufgabe)
 
 ```{math-exercise}
 #| label: k5-dreisatz-drei-11
 #| zufall: |
 #|   n = {20, 24, 25, 30}
-#|   p = 5..12
+#|   p = 12..25
 #|   t = n*p
-Die Busfahrt der Klassenfahrt kostet ${{t}}\,€$. Alle ${{n}}$ Kinder zahlen gleich viel. Wie viel zahlt jedes Kind?
+Der Eintritt in den Freizeitpark kostet für die ganze Klasse ${{t}}\,€$. Alle ${{n}}$ Kinder zahlen gleich viel. Wie viel zahlt jedes Kind?
 
 Pro Kind: _[{{p}}] €
 #| loesung
@@ -117,7 +117,7 @@ ${{t}} : {{n}} = {{p}}$. Jedes Kind zahlt ${{p}}\,€$.
 Gesamtkosten durch die Zahl der Kinder.
 :::
 
-**Aufgabe 5** ★★★ Welche Packung ist günstiger?
+**Aufgabe 5** ★★ Welche Packung ist günstiger?
 
 ```{math-exercise}
 #| label: k5-dreisatz-drei-12
@@ -125,15 +125,15 @@ Gesamtkosten durch die Zahl der Kinder.
 #| zufall: |
 #|   a1 = {4, 6, 8}
 #|   a2 = {10, 12}
-#|   pa = 2..6
-#|   pb = 2..6
+#|   pa = {0.5, 0.75, 1, 1.25, 1.5}
+#|   pb = {0.5, 0.75, 1, 1.25, 1.5}
 #|   bedingung: pa != pb
 #| field-labels: Packung
-Packung A hat ${{a1}}$ Buntstifte und kostet ${{a1*pa}}\,€$. Packung B hat ${{a2}}$ Buntstifte und kostet ${{a2*pb}}\,€$. Bei welcher Packung ist ein Stift günstiger? Schreibe *A* oder *B*.
+Packung A hat ${{a1}}$ Buntstifte und kostet ${{a1*pa|2}}\,€$. Packung B hat ${{a2}}$ Buntstifte und kostet ${{a2*pb|2}}\,€$. Bei welcher Packung ist ein Stift günstiger? Schreibe *A* oder *B*.
 
 günstiger bei: __[{{pa < pb and "A" or "B"}}]
 #| loesung
-Packung A: ${{a1*pa}} : {{a1}} = {{pa}}\,€$ pro Stift. Packung B: ${{a2*pb}} : {{a2}} = {{pb}}\,€$ pro Stift. Günstiger ist {{pa < pb and "A" or "B"}}.
+Packung A: ${{a1*pa|2}} : {{a1}} = {{pa|2}}\,€$ pro Stift. Packung B: ${{a2*pb|2}} : {{a2}} = {{pb|2}}\,€$ pro Stift. Günstiger ist {{pa < pb and "A" or "B"}}.
 ```
 
 ::: {.hint}
@@ -164,21 +164,21 @@ $8 \cdot 50 = 400$, also $8$ Pfannkuchen $\to$ $400\,\text{g}$.
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ $5$ Kinokarten kosten $40\,€$. Wie viel kostet eine Karte, wie viel kosten $8$ Karten?
+**Aufgabe 1** ★ $5$ Eintrittskarten fürs Schwimmbad kosten $20\,€$. Wie viel kostet eine Karte, wie viel kosten $8$ Karten?
 
 ```{math-exercise}
 #| label: k5-dreisatz-drei-1
 #| field-labels: 1 Karte, 8 Karten
-1 Karte: _[8] €
-8 Karten: _[64] €
+1 Karte: _[4] €
+8 Karten: _[32] €
 ```
 
 ::: {.hint}
-Schritt 2: $40 : 5$.
+Schritt 2: $20 : 5$.
 :::
 
 ::: {.solution}
-$40 : 5 = 8\,€$, $8 \cdot 8 = 64\,€$.
+$20 : 5 = 4\,€$, $8 \cdot 4 = 32\,€$.
 :::
 
 **Aufgabe 2** ★ 🍎 Beim Obststand
@@ -201,25 +201,27 @@ ${{t}} : {{n}} = {{p}}$, also $1\,\text{kg} = {{p}}\,€$. ${{m}} \cdot {{p}} = 
 Erst auf $1\,\text{kg}$ schließen, dann mit der gesuchten Menge malnehmen.
 :::
 
-**Aufgabe 3** ★★ Für $3$ Pfannkuchen braucht man $150\,\text{g}$ Mehl. Wie viel Mehl braucht man für $8$ Pfannkuchen?
+**Aufgabe 3** ★★ Für $4$ Waffeln braucht man $200\,\text{g}$ Mehl. Wie viel Mehl braucht man für $9$ Waffeln?
 
 ```{math-exercise}
 #| label: k5-dreisatz-drei-2
-Mehl: _[400] g
+#| field-labels: Mehl für 9 Waffeln
+Mehl: _[450] g
 ```
 
 ::: {.hint}
-Für einen Pfannkuchen: $150 : 3$.
+Für eine Waffel: $200 : 4$.
 :::
 
 ::: {.solution}
-$150 : 3 = 50\,\text{g}$, $8 \cdot 50 = 400\,\text{g}$.
+$200 : 4 = 50\,\text{g}$, $9 \cdot 50 = 450\,\text{g}$.
 :::
 
 **Aufgabe 4** ★★ Ein Auto fährt mit $6$ Litern Benzin $90\,\text{km}$. Wie weit kommt es mit $40$ Litern?
 
 ```{math-exercise}
 #| label: k5-dreisatz-drei-3
+#| field-labels: Strecke mit 40 Litern
 Strecke: _[600] km
 ```
 
@@ -256,6 +258,7 @@ Wie viel Nudeln isst eine Person?
 ```{math-exercise}
 #| label: k5-dreisatz-drei-4
 #| mode: numeric
+#| field-labels: Preis für 20 Flaschen
 20 Flaschen: _[30] €
 ```
 
@@ -272,6 +275,7 @@ $1{,}50\,€ \cdot 20 = 30\,€$.
 ```{math-exercise}
 #| label: k5-dreisatz-drei-5
 #| mode: numeric
+#| field-labels: Preis für 7 kg
 Preis: _[10.50] €
 ```
 
@@ -293,16 +297,16 @@ $7 \cdot 1{,}50 = 10{,}50\,€$.
 #|   m = {7, 8, 9, 10}
 #|   t = n*p
 #| field-labels: richtiger Preis, Lea zu wenig
-${{n}}$ Hefte kosten ${{t}}\,€$. Lea denkt: „${{m-n}}$ Hefte mehr, also ${{m-n}}\,€$ mehr“, und rechnet ${{t+m-n}}\,€$ für ${{m}}$ Hefte. Das stimmt nicht. Wie viel kosten ${{m}}$ Hefte wirklich? Wie viel Euro hat Lea zu wenig gerechnet?
+${{n}}$ Eintrittskarten fürs Museum kosten ${{t}}\,€$. Lea denkt: „${{m-n}}$ Karten mehr, also ${{m-n}}\,€$ mehr“, und rechnet ${{t+m-n}}\,€$ für ${{m}}$ Karten. Das stimmt nicht. Wie viel kosten ${{m}}$ Karten wirklich? Wie viel Euro hat Lea zu wenig gerechnet?
 
 richtiger Preis: _[{{m*p}}] €
 Lea zu wenig: _[{{m*p - (t+m-n)}}] €
 #| loesung
-Ein Heft kostet ${{t}} : {{n}} = {{p}}\,€$, also kosten ${{m}}$ Hefte ${{m}} \cdot {{p}} = {{m*p}}\,€$. Lea hat ${{t+m-n}}\,€$ gerechnet, das sind ${{m*p - (t+m-n)}}\,€$ zu wenig: Jedes zusätzliche Heft kostet ${{p}}\,€$, nicht $1\,€$.
+Eine Karte kostet ${{t}} : {{n}} = {{p}}\,€$, also kosten ${{m}}$ Karten ${{m}} \cdot {{p}} = {{m*p}}\,€$. Lea hat ${{t+m-n}}\,€$ gerechnet, das sind ${{m*p - (t+m-n)}}\,€$ zu wenig: Jede zusätzliche Karte kostet ${{p}}\,€$, nicht $1\,€$.
 ```
 
 ::: {.hint}
-Was kostet ein einzelnes Heft? Lea hat so gerechnet, als wäre es immer $1\,€$.
+Was kostet eine einzelne Karte? Lea hat so gerechnet, als wäre es immer $1\,€$.
 :::
 
 ## 3 · Dreisatz rückwärts: Die Anzahl ist gesucht
@@ -360,11 +364,11 @@ Erst den Preis für eine Tüte, dann teilen.
 #| label: k5-dreisatz-drei-17
 #| zufall: |
 #|   n = {3, 4, 5, 6}
-#|   r = {6, 8, 10, 12}
-#|   c = 8..15
+#|   r = {1, 2}
+#|   c = 10..25
 #|   t = n*r
 #|   s = c*r
-Emil liest in ${{n}}$ Minuten ${{t}}$ Seiten. Wie lange braucht er für ${{s}}$ Seiten?
+Emil liest in ${{n}}$ Minuten ${{t}}$ Seiten seines Comics. Wie lange braucht er für ${{s}}$ Seiten?
 
 Zeit: _[{{c}}] min
 #| loesung
@@ -479,7 +483,7 @@ ${{d}} : {{n}} = {{e}}$ Tage pro Dose. ${{m}} \cdot {{e}} = {{m*e}}$ Tage.
 ```
 
 ::: {.hint}
-Wie lange reicht eine Dose?
+Lies genau: Was ist gegeben, was ist gesucht?
 :::
 
 **Aufgabe 2** ★★ 🚆 Mit dem Zug
@@ -489,7 +493,7 @@ Wie lange reicht eine Dose?
 #| zufall: |
 #|   n = {2, 3, 4}
 #|   v = {60, 80, 90}
-#|   c = 5..8
+#|   c = 2..5
 #|   k = n*v
 #|   dd = c*v
 Ein Regionalzug fährt in ${{n}}$ Stunden ${{k}}\,\text{km}$. Wie lange braucht er für ${{dd}}\,\text{km}$ (gleiche Geschwindigkeit)?
@@ -500,53 +504,33 @@ ${{k}} : {{n}} = {{v}}\,\text{km}$ pro Stunde. ${{dd}} : {{v}} = {{c}}$. Er brau
 ```
 
 ::: {.hint}
-Wie weit kommt der Zug in einer Stunde?
+Lies genau: Was ist gegeben, was ist gesucht?
 :::
 
-**Aufgabe 3** ★★ 🍪 Kekse für die Pause
+**Aufgabe 3** ★★ 🥖 Brötchen für die Pause
 
 ```{math-exercise}
 #| label: k5-dreisatz-drei-24
+#| mode: numeric
 #| zufall: |
 #|   n = {4, 5, 6}
-#|   p = 2..5
+#|   p = 0.5..1.5 schritt 0.5
 #|   m = 3..6
 #|   k = 4..8
 #|   t = n*p
 #| field-labels: zusammen
-${{n}}$ Kekse kosten ${{t}}\,€$. Mia kauft ${{m}}$ Kekse, Ben kauft ${{k}}$ Kekse. Wie viel zahlen die beiden zusammen?
+${{n}}$ Brötchen kosten ${{t|2}}\,€$. Mia kauft ${{m}}$ Brötchen, Ben kauft ${{k}}$ Brötchen. Wie viel zahlen die beiden zusammen?
 
 zusammen: _[{{(m+k)*p}}] €
 #| loesung
-${{t}} : {{n}} = {{p}}$, ein Keks kostet ${{p}}\,€$. Zusammen ${{m}} + {{k}} = {{m+k}}$ Kekse: ${{m+k}} \cdot {{p}} = {{(m+k)*p}}\,€$.
+${{t|2}} : {{n}} = {{p|2}}$, ein Brötchen kostet ${{p|2}}\,€$. Zusammen ${{m}} + {{k}} = {{m+k}}$ Brötchen: ${{m+k}} \cdot {{p|2}} = {{(m+k)*p|2}}\,€$.
 ```
 
 ::: {.hint}
-Du kannst erst die Kekse zusammenzählen oder zwei Preise ausrechnen und addieren.
+Lies genau: Wer kauft wie viel?
 :::
 
-**Aufgabe 4** ★★★ 🎳 Schuhe nicht vergessen
-
-```{math-exercise}
-#| label: k5-dreisatz-drei-21
-#| zufall: |
-#|   g = {3, 4, 5}
-#|   p = 3..6
-#|   n = 2..4
-#|   m = 5..8
-#|   t = g + n*p
-In der Bowlinghalle zahlt man einmalig ${{g}}\,€$ für die Schuhe und für jedes Spiel denselben Preis. Für ${{n}}$ Spiele zahlt Noah insgesamt ${{t}}\,€$. Wie viel zahlt er für ${{m}}$ Spiele?
-
-${{m}}$ Spiele: _[{{g+m*p}}] €
-#| loesung
-Ohne Schuhe: ${{t}} - {{g}} = {{n*p}}\,€$ für ${{n}}$ Spiele, also ${{p}}\,€$ pro Spiel. ${{m}} \cdot {{p}} = {{m*p}}$, dazu ${{g}}\,€$ für die Schuhe: ${{g+m*p}}\,€$.
-```
-
-::: {.hint}
-Ziehe zuerst ab, was nur einmal gezahlt wird.
-:::
-
-**Aufgabe 5** ★★★ 🛍️ Wechselgeld
+**Aufgabe 4** ★★ 🛍️ Wechselgeld
 
 ```{math-exercise}
 #| label: k5-dreisatz-drei-23
@@ -565,20 +549,84 @@ ${{t}} : {{n}} = {{p}}\,€$ pro Bogen. ${{m}} \cdot {{p}} = {{m*p}}\,€$. ${{z
 ```
 
 ::: {.hint}
-Zwei Schritte: erst Dreisatz, dann das Wechselgeld.
+Lies genau: Was wird am Ende gefragt?
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: 4 Kinder brauchen zusammen 6 Tage, um ein großes Puzzle zu legen. Wie lange brauchen 8 Kinder (wenn alle gleich schnell puzzeln)?
+**Aufgabe 5** ★★★ 🧗 Gurt nicht vergessen
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-21
+#| zufall: |
+#|   g = {3, 4, 5}
+#|   p = 3..6
+#|   n = 2..4
+#|   m = 5..8
+#|   t = g + n*p
+In der Kletterhalle zahlt man einmalig ${{g}}\,€$ für die Gurtmiete und für jeden Eintritt denselben Preis. Für ${{n}}$ Besuche zahlt Noah insgesamt ${{t}}\,€$. Wie viel zahlt er für ${{m}}$ Besuche?
+
+${{m}}$ Besuche: _[{{g+m*p}}] €
+#| loesung
+Ohne Schuhe: ${{t}} - {{g}} = {{n*p}}\,€$ für ${{n}}$ Besuche, also ${{p}}\,€$ pro Besuch. ${{m}} \cdot {{p}} = {{m*p}}$, dazu ${{g}}\,€$ für die Gurtmiete: ${{g+m*p}}\,€$.
+```
+
+::: {.hint}
+Ziehe zuerst ab, was nur einmal gezahlt wird.
+:::
+
+**Aufgabe 6** ★★★ ⛺ Ferienlager
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-25
+#| zufall: |
+#|   g = {10, 20}
+#|   p = 15..25
+#|   n = 3..5
+#|   m = 6..9
+#|   t = g + n*p
+Im Ferienlager zahlt man einmalig ${{g}}\,€$ Anmeldegebühr und für jeden Tag denselben Preis. Für ${{n}}$ Tage zahlt Mia insgesamt ${{t}}\,€$. Wie viel zahlt sie für ${{m}}$ Tage?
+
+${{m}}$ Tage: _[{{g+m*p}}] €
+#| loesung
+Ohne Gebühr: ${{t}} - {{g}} = {{n*p}}\,€$ für ${{n}}$ Tage, also ${{p}}\,€$ pro Tag. ${{m}} \cdot {{p}} = {{m*p}}$, dazu ${{g}}\,€$ Gebühr: ${{g+m*p}}\,€$.
+```
+
+::: {.hint}
+Lies genau: Wird alles pro Tag bezahlt?
+:::
+
+**Aufgabe 7** ★★★ 📏 Stimmt das?
+
+```{math-exercise}
+#| label: k5-dreisatz-drei-26
+#| mode: string_ci
+#| zufall: |
+#|   a = {4, 5, 6}
+#|   h = {105, 110, 115}
+#|   d = 2*h
+#| field-labels: Stimmt das?
+Mia ist mit ${{a}}$ Jahren ${{h}}\,\text{cm}$ groß. Mit ${{2*a}}$ Jahren, also doppelt so alt, wäre sie doppelt so groß: ${{d}}\,\text{cm}$. Stimmt das? Schreibe nur *ja* oder *nein*.
+
+Stimmt das: __[nein]
+#| loesung
+Nein. Wer doppelt so alt ist, ist nicht doppelt so groß. Mit ${{2*a}}$ Jahren wäre Mia nach dieser Rechnung ${{d}}\,\text{cm}$ groß – das ist unrealistisch.
+```
+
+::: {.hint}
+Rechne nach, was „doppelt so groß“ ergäbe, und prüfe, ob das zu einem Menschen passt.
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe: 4 Kinder brauchen zusammen 6 Tage, um ein großes Puzzle zu legen. Wie lange brauchen 8 Kinder (wenn alle gleich schnell puzzeln)?
 
 ```{math-exercise}
 #| label: k5-dreisatz-drei-7
+#| field-labels: Tage für 8 Kinder
 Tage: _[3]
 ```
 
 ::: {.hint}
-Vorsicht: Mehr Kinder brauchen **weniger** Zeit! Doppelt so viele Kinder → halb so viel Zeit.
+Überlege: Wird es mit mehr Kindern mehr oder weniger Zeit?
 :::
 
 ::: {.solution}
-$6 : 2 = 3$ Tage. (Das ist kein „je mehr, desto mehr“-Zusammenhang – solche lernst du in Klasse 7 genauer kennen.)
+$6 : 2 = 3$ Tage. Doppelt so viele Kinder brauchen nur halb so lang. Hier gilt nicht „je mehr, desto mehr“.
 :::

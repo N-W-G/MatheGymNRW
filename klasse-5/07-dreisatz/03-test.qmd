@@ -1,5 +1,6 @@
 ---
 title: "Test: Zusammenhänge und Dreisatz"
+zeit: 20
 description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
 test: klassenarbeit
 engine: markdown
@@ -9,12 +10,16 @@ engine: markdown
 
 **Aufgabe 1 – Tabelle (3 P.)**
 
+| Anzahl Hefte | 3 | 1 | 6 | 10 |
+|---|---|---|---|---|
+| Preis in € | 2,40 | ? | ? | ? |
+
 ```{math-exercise}
 #| label: k5-dreisatz-test-1
-#| thema: klasse-5/07-dreisatz/01-tabellen-diagramme
+#| thema: klasse-5/07-dreisatz/02-dreisatz
 #| mode: numeric
-#| field-labels: 1, 6, 10
-3 Hefte kosten $2{,}40\,€$.
+#| field-labels: 1 Heft, 6 Hefte, 10 Hefte
+Fülle die Tabelle aus: $3$ Hefte kosten $2{,}40\,€$.
 
 1 Heft: _[0.80] €
 6 Hefte: _[4.80] €
@@ -48,7 +53,7 @@ $18 : 3 = 6$; $6 \cdot 4{,}5 = 27$ Liter.
 #| thema: klasse-5/07-dreisatz/02-dreisatz
 #| mode: numeric
 #| field-labels: 1 Karte, Anzahl
-5 Kinokarten kosten $42{,}50\,€$.
+5 Konzertkarten kosten $42{,}50\,€$.
 
 1 Karte: _[8.50] €
 Wie viele Karten bekommt man für $68\,€$? _[8]
@@ -58,37 +63,45 @@ Wie viele Karten bekommt man für $68\,€$? _[8]
 $42{,}50 : 5 = 8{,}50\,€$; $68 : 8{,}50 = 8$ Karten.
 :::
 
-**Aufgabe 4 – Grundgebühr (2 P.)**
+**Aufgabe 4 – Grundgebühr (3 P.)**
 
 ```{math-exercise}
 #| label: k5-dreisatz-test-4
-#| thema: klasse-5/07-dreisatz/01-tabellen-diagramme
-#| field-labels: 4 h, Stunden
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| field-labels: 4 Stunden, Stunden für 26 €, doppelt so teuer?
 Ein Fahrradverleih kostet $5\,€$ Grundgebühr und $3\,€$ pro Stunde.
 
 4 Stunden: _[17] €
 Wie viele Stunden für $26\,€$? _[7]
+Kosten $8$ Stunden doppelt so viel wie $4$ Stunden (ja/nein)? __[nein]
 ```
 
 ::: {.solution}
 $5 + 12 = 17\,€$; $(26 - 5) : 3 = 7$ Stunden.
 :::
 
-**Aufgabe 5 – Wasserhahn und Diagramm (3 P.)**
+**Aufgabe 5 – Diagramm (2 P.)**
+
+```{plotter}
+#| bereich: -0.5, 8.5, -5, 100
+#| hoehe: 320
+#| bearbeiten: false
+#| skizze: false
+s(x) = 12x
+```
 
 ```{math-exercise}
 #| label: k5-dreisatz-test-5
 #| thema: klasse-5/07-dreisatz/01-tabellen-diagramme
-#| field-labels: 1 Minute, 3 Minuten, 12 Minuten
-Die Badewanne läuft gleichmäßig voll. Nach $4$ Minuten sind $32$ Liter drin.
+#| field-labels: nach 4 h, 72 km
+Das Diagramm zeigt die Strecke einer Radtour (hoch, in km) nach der Zeit (rechts, in Stunden).
 
-nach 1 Minute: _[8] Liter
-nach 3 Minuten: _[24] Liter
-nach 12 Minuten: _[96] Liter
+nach 4 Stunden: _[48] km
+Nach wie vielen Stunden sind es $72\,\text{km}$? _[6] Stunden
 ```
 
 ::: {.solution}
-$32 : 4 = 8$ Liter pro Minute; $3 \cdot 8 = 24$; $12 \cdot 8 = 96$ Liter.
+Aus dem Diagramm: $48\,\text{km}$ nach $4$ Stunden; $72 : 12 = 6$ Stunden.
 :::
 
 :::

@@ -47,7 +47,11 @@ $6$ Brötchen sind dreimal so viel wie $2$ Brötchen. Also kostet es auch dreima
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ Wie viel kosten $7$ Brötchen, wie viel $10$?
+**Aufgabe 1** ★ Fülle die Tabelle aus: Wie viel kosten $7$ Brötchen, wie viel $10$?
+
+| Anzahl Brötchen | 1 | 7 | 10 |
+|---|---|---|---|
+| Preis in € | 0,40 | ? | ? |
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-1
@@ -86,24 +90,28 @@ ${{x}} \cdot {{g}} = {{x*g}}$ und ${{y}} \cdot {{g}} = {{y*g}}$. Je mehr Tage, d
 Jeder Tag braucht gleich viel Futter. Wie oft kommt die Tagesmenge vor?
 :::
 
-**Aufgabe 3** ★★ Ein Wasserhahn tropft. In $1$ Stunde kommen $3$ Liter zusammen. Wie viele Liter sind es an einem ganzen Tag (24 Stunden), wie viele in einer Woche?
+**Aufgabe 3** ★★ Ein Gartenschlauch füllt in $1$ Minute $3$ Liter in eine Regentonne. Wie viele Liter sind es in einer Stunde ($60$ Minuten), wie viele in $5$ Stunden?
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-2
-#| field-labels: Tag, Woche
-an einem Tag: _[72] Liter
-in einer Woche: _[504] Liter
+#| field-labels: 1 Stunde, 5 Stunden
+in 1 Stunde: _[180] Liter
+in 5 Stunden: _[900] Liter
 ```
 
 ::: {.hint}
-Ein Tag hat 24 Stunden, eine Woche 7 Tage.
+Eine Stunde hat 60 Minuten.
 :::
 
 ::: {.solution}
-$24 \cdot 3 = 72$ Liter pro Tag, $7 \cdot 72 = 504$ Liter pro Woche.
+$60 \cdot 3 = 180$ Liter in einer Stunde, $5 \cdot 180 = 900$ Liter in $5$ Stunden.
 :::
 
 **Aufgabe 4** ★★ Setze die Tabelle fort: Für 2 Liter Saft braucht man 6 Orangen.
+
+| Saft in Litern | 2 | 4 | 1 | 5 |
+|---|---|---|---|---|
+| Orangen | 6 | ? | ? | ? |
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-5
@@ -121,25 +129,27 @@ Doppelt so viel Saft → doppelt so viele Orangen; halb so viel → halb so viel
 $12$, $3$, $15$.
 :::
 
-**Aufgabe 5** ★★★ Rückwärts gelesen
+**Aufgabe 5** ★★ 🎈 In beide Richtungen
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-9
 #| mode: numeric
 #| zufall: |
 #|   p = 0.5..2.5 schritt 0.5
-#|   n = {6, 8, 10, 12}
-#|   t = n*p
-#| field-labels: Anzahl
-$4$ Hefte kosten ${{4*p|2}}\,€$. Wie viele Hefte bekommt man für ${{t|2}}\,€$?
+#|   a = {2, 4, 6}
+#|   t = a*p
+#| field-labels: doppelt so viele, halb so viele, dreimal so viele
+${{a}}$ Luftballons kosten ${{t|2}}\,€$. Wie viel kosten doppelt so viele, wie viel halb so viele, wie viel dreimal so viele Luftballons?
 
-Anzahl: _[{{n}}] Hefte
+${{2*a}}$ Luftballons: _[{{2*t}}] €
+${{a/2}}$ Luftballons: _[{{t/2}}] €
+${{3*a}}$ Luftballons: _[{{3*t}}] €
 #| loesung
-$4$ Hefte kosten ${{4*p|2}}\,€$, also kostet $1$ Heft ${{p|2}}\,€$. Für ${{t|2}}\,€$ bekommt man ${{n}}$ Hefte, denn ${{n}} \cdot {{p|2}} = {{t|2}}$.
+Doppelt so viele: $2 \cdot {{t|2}} = {{2*t|2}}\,€$. Halb so viele: ${{t|2}} : 2 = {{t/2|2}}\,€$. Dreimal so viele: $3 \cdot {{t|2}} = {{3*t|2}}\,€$.
 ```
 
 ::: {.hint}
-Finde zuerst heraus, was ein einzelnes Heft kostet.
+Doppelt, halb, dreimal: Was passiert jeweils mit dem Preis?
 :::
 
 **Aufgabe 6** ★★ 🎠 Auf der Kirmes (Sachaufgabe)
@@ -150,7 +160,7 @@ Finde zuerst heraus, was ein einzelnes Heft kostet.
 #| zufall: |
 #|   p = {1.5, 2, 2.5, 3}
 #| field-labels: 4 Fahrten, 9 Fahrten
-Eine Fahrt im Kettenkarussell kostet ${{p|2}}\,€$. Wie viel zahlen Aylin und ihre Freunde für ${{4}}$ Fahrten, wie viel für ${{9}}$ Fahrten?
+Eine Fahrt im Kettenkarussell kostet ${{p|2}}\,€$. Wie viel zahlt Aylin für ${{4}}$ Fahrten, wie viel für ${{9}}$ Fahrten?
 
 4 Fahrten: _[{{4*p}}] €
 9 Fahrten: _[{{9*p}}] €
@@ -232,11 +242,14 @@ $4 + 10 = 14\,€$ und $4 + 20 = 24\,€$.
 ```{math-exercise}
 #| label: k5-dreisatz-tab-4
 #| mode: string_ci
+#| field-labels: doppelt so teuer?, doppelter Preis wäre, wirklicher Preis
 doppelt so teuer? __[nein]
+Doppelt so viel wie $14\,€$ wäre: _[28] €
+Die Fahrt über $10\,\text{km}$ kostet wirklich: _[24] €
 ```
 
 ::: {.hint}
-Ist $24$ das Doppelte von $14$?
+Schreibe im ersten Feld nur *ja* oder *nein*. Vergleiche das Doppelte von $14$ mit dem wirklichen Preis.
 :::
 
 ::: {.solution}
@@ -274,16 +287,16 @@ Die Lieferkosten zählen nur einmal, die Pizzen mehrmals.
 #|   p = 2..5
 #|   k = 3..6
 #| field-labels: richtiger Preis, Unterschied
-Ein Taxi kostet ${{g}}\,€$ Grundgebühr und ${{p}}\,€$ pro Kilometer. Ben sagt: „${{k}}$ km kosten ${{g+k*p}}\,€$, also kosten ${{2*k}}$ km das Doppelte, nämlich ${{2*(g+k*p)}}\,€$.“ Das stimmt nicht! Wie viel kosten ${{2*k}}$ km wirklich, und um wie viel Euro hat sich Ben verrechnet?
+Beim Bowling kostet die Schuhmiete einmalig ${{g}}\,€$, dazu ${{p}}\,€$ pro Spiel. Ben sagt: „${{k}}$ Spiele kosten ${{g+k*p}}\,€$, also kosten ${{2*k}}$ Spiele das Doppelte, nämlich ${{2*(g+k*p)}}\,€$.“ Das stimmt nicht! Wie viel kosten ${{2*k}}$ Spiele wirklich, und um wie viel Euro hat sich Ben verrechnet?
 
 richtiger Preis: _[{{g+2*k*p}}] €
 Bens Fehler: _[{{g}}] €
 #| loesung
-Wirklich: ${{g}} + {{2*k}} \cdot {{p}} = {{g+2*k*p}}\,€$. Ben hat ${{2*(g+k*p)}}\,€$ gerechnet, also ${{g}}\,€$ zu viel: Er hat die Grundgebühr zweimal gezahlt.
+Wirklich: ${{g}} + {{2*k}} \cdot {{p}} = {{g+2*k*p}}\,€$. Ben hat ${{2*(g+k*p)}}\,€$ gerechnet, also ${{g}}\,€$ zu viel: Er hat die Schuhmiete zweimal gezahlt.
 ```
 
 ::: {.hint}
-Wie oft zahlt man die Grundgebühr wirklich?
+Wie oft zahlt man die Schuhmiete wirklich?
 :::
 
 ## 3 · Diagramme lesen
@@ -360,25 +373,33 @@ Gehe von der Hochachse zur Linie und dann senkrecht nach unten.
 $45 : 15 = 3$ Stunden und $75 : 15 = 5$ Stunden.
 :::
 
-**Aufgabe 3** ★★
+**Aufgabe 3** ★★ 🛁 Die Badewanne läuft voll
+
+```{plotter}
+#| bereich: -0.5, 8.5, -5, 70
+#| hoehe: 340
+#| bearbeiten: false
+#| skizze: false
+w(x) = 8x
+```
+
+Das Diagramm zeigt, wie viele Liter (hoch) nach wie vielen Minuten (rechts) in der Badewanne sind.
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-14
-#| zufall: |
-#|   a = {2, 4, 5, 10}
-#|   r = 2..9
-#|   b = a*r
-#| field-labels: doppelt, 1 Minute
-Die Badewanne läuft voll. Der Graph geht durch den Nullpunkt und durch den Punkt $({{a}}\,|\,{{b}})$: Nach ${{a}}$ Minuten sind ${{b}}$ Liter drin. Wie viele Liter sind es nach ${{2*a}}$ Minuten, wie viele nach $1$ Minute?
+#| field-labels: nach 3 min, nach 10 min
+Lies im Diagramm ab: Wie viele Liter sind nach $3$ Minuten in der Wanne? Und wie viele wären es nach $10$ Minuten (das Diagramm endet früher)?
 
-nach ${{2*a}}$ Minuten: _[{{2*b}}] Liter
-nach 1 Minute: _[{{r}}] Liter
-#| loesung
-Doppelte Zeit, doppelte Menge: $2 \cdot {{b}} = {{2*b}}$ Liter. Für $1$ Minute: ${{b}} : {{a}} = {{r}}$ Liter.
+nach 3 min: _[24] Liter
+nach 10 min: _[80] Liter
 ```
 
 ::: {.hint}
-Doppelt so lang → doppelt so viel Wasser. Für 1 Minute: durch die Minuten teilen.
+Lies zuerst einen Punkt ab, zum Beispiel bei $1$ oder $4$ Minuten, und schließe daraus weiter.
+:::
+
+::: {.solution}
+Bei $3$ Minuten liest man $24$ Liter ab, also $8$ Liter pro Minute. Nach $10$ Minuten: $10 \cdot 8 = 80$ Liter.
 :::
 
 **Aufgabe 4** ★★ Zwei Linien vergleichen
@@ -434,7 +455,7 @@ Pro Minute: ${{b}} : {{a}} = {{r}}$ Liter. ${{m}} \cdot {{r}} = {{m*r}}$ Liter, 
 Wie viel Wasser fließt in einer Minute?
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: Eine Kerze ist $20\,\text{cm}$ lang und brennt pro Stunde $2\,\text{cm}$ ab. Wie lang ist sie nach 6 Stunden? Nach wie vielen Stunden ist sie abgebrannt? (Ihr Graph ist keine Linie durch den Nullpunkt – warum?)
+**Aufgabe 6** ⭐ Knobelaufgabe: Eine Kerze ist $20\,\text{cm}$ lang und brennt pro Stunde $2\,\text{cm}$ ab. Wie lang ist sie nach 6 Stunden? Nach wie vielen Stunden ist sie abgebrannt?
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-6
