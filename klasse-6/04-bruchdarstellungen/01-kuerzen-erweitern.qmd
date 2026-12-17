@@ -109,87 +109,386 @@ Zähler **und** Nenner werden durch dieselbe Zahl geteilt. Das geht nur, wenn be
 - **Vollständig gekürzt** ist ein Bruch, wenn Zähler und Nenner keinen gemeinsamen Teiler außer 1 haben.
 :::
 
-## Deine Aufgaben
+## 1 · Erweitern
 
-**Aufgabe 1:** Kürze vollständig.
+Mia und Ben teilen sich eine Pizza. Mia hat $\frac{1}{2}$ gegessen. Ben schneidet jedes Stück noch einmal durch –
+jetzt sind es $\frac{2}{4}$. Es ist **genauso viel**, nur in kleineren Stücken. Das nennt man **Erweitern**.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Erweitere 3/4 mit 5"}
+Erweitere $\frac{3}{4}$ mit $5$.
+
+::: {.schritt frage="Was passiert mit dem Zähler?"}
+Der Zähler wird mit $5$ malgenommen: $3 \cdot 5 = 15$.
+:::
+
+::: {.schritt frage="Und mit dem Nenner?"}
+Der Nenner wird **auch** mit $5$ malgenommen: $4 \cdot 5 = 20$.
+
+::: {.warum}
+Jedes Stück wird in $5$ kleinere Stücke zerteilt. Dann gibt es $5$-mal so viele Stücke insgesamt (Nenner)
+und $5$-mal so viele gefärbte Stücke (Zähler).
+:::
+:::
+
+::: {.schritt}
+$\frac{3}{4} = \frac{3 \cdot 5}{4 \cdot 5} = \frac{15}{20}$ – derselbe Wert.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🍕 Erweitere. Trage den neuen Zähler und den neuen Nenner ein.
 
 ```{math-exercise}
-#| label: k6-bruch-kuerzen-1
+#| label: k6-dar-erw-1
+#| field-labels: Zähler, Nenner
+#| zufall: |
+#|   n = {2, 3, 4, 5, 6, 7, 8}
+#|   z = 1..7
+#|   k = {2, 3, 4, 5}
+#|   bedingung: z < n and ggt(z, n) == 1
+Erweitere $\frac{ {{z}} }{ {{n}} }$ mit ${{k}}$. Zähler: _[{{z*k}}] Nenner: _[{{n*k}}]
+#| loesung
+$\frac{ {{z}} }{ {{n}} } = \frac{ {{z}} \cdot {{k}} }{ {{n}} \cdot {{k}} } = \frac{ {{z*k}} }{ {{n*k}} }$
+```
+
+::: {.hint}
+Zähler **und** Nenner werden mit derselben Zahl malgenommen.
+:::
+
+**Aufgabe 2** ★ Mit welcher Zahl wurde erweitert?
+
+```{math-exercise}
+#| label: k6-dar-erw-2
+#| zufall: |
+#|   n = {2, 3, 4, 5, 6, 7}
+#|   z = 1..6
+#|   k = 2..9
+#|   bedingung: z < n
+$\frac{ {{z}} }{ {{n}} } = \frac{ {{z*k}} }{ {{n*k}} }$. Es wurde mit _[{{k}}] erweitert.
+#| loesung
+${{n}} \cdot {{k}} = {{n*k}}$ und ${{z}} \cdot {{k}} = {{z*k}}$. Also wurde mit ${{k}}$ erweitert.
+```
+
+::: {.hint}
+Vergleiche die beiden Nenner: Mit welcher Zahl muss man den kleinen Nenner malnehmen, um den großen zu bekommen?
+:::
+
+**Aufgabe 3** ★★ Welcher Zähler fehlt?
+
+```{math-exercise}
+#| label: k6-dar-erw-3
+#| zufall: |
+#|   n = {3, 4, 5, 6, 7, 8, 9}
+#|   z = 1..8
+#|   k = 2..6
+#|   bedingung: z < n
+$\frac{ {{z}} }{ {{n}} } = \frac{\square}{ {{n*k}} }$. Der fehlende Zähler ist _[{{z*k}}]
+#| loesung
+Der Nenner wurde mit ${{k}}$ erweitert (${{n}} \cdot {{k}} = {{n*k}}$), also auch der Zähler: ${{z}} \cdot {{k}} = {{z*k}}$.
+```
+
+::: {.hint}
+Finde zuerst heraus, mit welcher Zahl der Nenner erweitert wurde. Dieselbe Zahl brauchst du beim Zähler.
+:::
+
+**Aufgabe 4** ★★ Erweitere auf den Nenner $100$. Das brauchst du später für Prozente.
+
+```{math-exercise}
+#| label: k6-dar-erw-4
+#| zufall: |
+#|   n = {2, 4, 5, 10, 20, 25, 50}
+#|   z = 1..49
+#|   bedingung: z < n and ggt(z, n) == 1
+$\frac{ {{z}} }{ {{n}} } = \frac{\square}{100}$. Der fehlende Zähler ist _[{{z*(100//n)}}]
+#| loesung
+${{n}} \cdot {{100//n}} = 100$, also erweiterst du mit ${{100//n}}$: ${{z}} \cdot {{100//n}} = {{z*(100//n)}}$.
+```
+
+::: {.hint}
+Mit welcher Zahl musst du den Nenner malnehmen, damit $100$ herauskommt?
+:::
+
+**Aufgabe 5** ★★ 🧱 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-erw-5
+#| zufall: |
+#|   name = {"Mia", "Lea", "Aylin", "Emil"}
+#|   n = {4, 5, 6, 8}
+#|   z = 1..7
+#|   k = {2, 3, 4}
+#|   bedingung: z < n and ggt(z, n) == 1
+{{name}} baut mit einem Baukasten eine Mini-Stadt. Der Bauplan ist in ${{n}}$ gleich große Felder eingeteilt, ${{z}}$ davon
+sind schon fertig gebaut. Für die Feinarbeit teilt {{name}} jedes Feld noch einmal in ${{k}}$ kleinere Felder.
+Wie viele kleine Felder sind jetzt schon fertig? Antwort: _[{{z*k}}] kleine Felder
+#| loesung
+Es gibt jetzt ${{n}} \cdot {{k}} = {{n*k}}$ kleine Felder. Fertig sind $\frac{ {{z}} }{ {{n}} } = \frac{ {{z*k}} }{ {{n*k}} }$ des Plans,
+also ${{z*k}}$ kleine Felder.
+```
+
+::: {.hint}
+Jedes fertige Feld wurde in kleinere Felder zerteilt. Rechne: fertige Felder mal Teilung.
+:::
+
+**Aufgabe 6** ★★★ Zähler gesucht: Der Nenner soll zwischen $40$ und $50$ liegen.
+
+```{math-exercise}
+#| label: k6-dar-erw-6
+#| zufall: |
+#|   n = {5, 8, 9, 11, 12, 14, 15, 16}
+#|   z = 2..15
+#|   k = 49 // n
+#|   bedingung: z < n and ggt(z, n) == 1 and n*k > 40
+Erweitere $\frac{ {{z}} }{ {{n}} }$ so, dass der neue Nenner **größer als $40$ und kleiner als $50$** ist.
+Wie lautet der neue Zähler? _[{{z*k}}]
+#| loesung
+Vielfache von ${{n}}$: ${{n*k}}$ liegt zwischen $40$ und $50$. Es wurde mit ${{k}}$ erweitert, der Zähler ist ${{z}} \cdot {{k}} = {{z*k}}$.
+```
+
+::: {.hint}
+Schreibe die Vielfachen des Nenners auf. Welches liegt zwischen $40$ und $50$? Dann weißt du, mit welcher Zahl erweitert wird.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-dar-erw-7
+#| zufall: |
+#|   k = 3..12
+#|   s = 5*k
+Erweitere $\frac{2}{3}$ so, dass Zähler und Nenner zusammen ${{s}}$ ergeben. Wie heißt der neue Nenner?
+Neuer Nenner: _[{{3*k}}]
+#| loesung
+Bei $\frac{2}{3}$ ergeben Zähler und Nenner zusammen $2 + 3 = 5$. Nach dem Erweitern mit ${{k}}$ ist die Summe ${{k}}$-mal so groß:
+$5 \cdot {{k}} = {{s}}$. Der Nenner ist $3 \cdot {{k}} = {{3*k}}$.
+```
+
+::: {.hint}
+Wie oft passt die Summe $2 + 3$ in die gesuchte Summe? So oft wurde erweitert.
+:::
+
+## 2 · Kürzen
+
+Aylin hat 18 Sammelkarten, 12 davon glitzern. Das sind $\frac{12}{18}$ – oder kürzer gesagt $\frac{2}{3}$.
+Beim **Kürzen** fasst du Stücke zusammen. Du teilst Zähler **und** Nenner durch dieselbe Zahl.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kürze 18/24 vollständig"}
+Kürze $\frac{18}{24}$ vollständig.
+
+::: {.schritt frage="Welche Zahl teilt Zähler und Nenner?"}
+Beide sind gerade, also geht $2$: $\frac{18 : 2}{24 : 2} = \frac{9}{12}$.
+:::
+
+::: {.schritt frage="Geht es noch weiter?"}
+$9$ und $12$ sind beide durch $3$ teilbar: $\frac{9 : 3}{12 : 3} = \frac{3}{4}$.
+:::
+
+::: {.schritt frage="Ist der Bruch jetzt vollständig gekürzt?"}
+$3$ und $4$ haben keinen gemeinsamen Teiler außer $1$. Ja!
+
+::: {.warum}
+Schneller geht es mit dem **größten gemeinsamen Teiler**: $\text{ggT}(18, 24) = 6$, und $\frac{18 : 6}{24 : 6} = \frac{3}{4}$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ Kürze mit der angegebenen Zahl.
+
+```{math-exercise}
+#| label: k6-dar-kuerz-1
 #| mode: exact
-#| field-labels: a, b, c
-a) $\frac{12}{16} =$ _[3/4]
-b) $\frac{25}{100} =$ _[1/4]
-c) $\frac{42}{56} =$ _[3/4]
+#| zufall: |
+#|   n = {3, 4, 5, 7, 8, 9}
+#|   z = 1..8
+#|   k = {2, 3, 4, 5}
+#|   bedingung: z < n and ggt(z, n) == 1
+Kürze $\frac{ {{z*k}} }{ {{n*k}} }$ mit ${{k}}$: _[{{z}}/{{n}}]
+#| loesung
+$\frac{ {{z*k}} }{ {{n*k}} } = \frac{ {{z*k}} : {{k}} }{ {{n*k}} : {{k}} } = \frac{ {{z}} }{ {{n}} }$
 ```
 
 ::: {.hint}
-Suche den größten gemeinsamen Teiler: bei c) ist es 14.
+Teile Zähler **und** Nenner durch die angegebene Zahl.
 :::
 
-::: {.solution}
-a) $\frac34$ b) $\frac14$ c) $\frac34$
-:::
-
-**Aufgabe 2:** Erweitere auf den Nenner 100.
+**Aufgabe 9** ★ Kürze vollständig.
 
 ```{math-exercise}
-#| label: k6-bruch-kuerzen-2
-#| field-labels: a, b, c
-a) $\frac{3}{4} = \frac{\square}{100}$: _[75]
-b) $\frac{7}{20} = \frac{\square}{100}$: _[35]
-c) $\frac{2}{5} = \frac{\square}{100}$: _[40]
-```
-
-::: {.hint}
-Mit welcher Zahl musst du den Nenner multiplizieren, um 100 zu erhalten?
-:::
-
-::: {.solution}
-a) 75 b) 35 c) 40
-:::
-
-**Aufgabe 3:** Mit welcher Zahl wurde gekürzt? $\frac{36}{48} = \frac{3}{4}$
-
-```{math-exercise}
-#| label: k6-bruch-kuerzen-3
-_[12]
-```
-
-::: {.hint}
-$36 : 3$.
-:::
-
-::: {.solution}
-Mit **12**.
-:::
-
-**Aufgabe 4:** In einer Klasse tragen 15 von 25 Kindern eine Brille. Gib den Anteil vollständig gekürzt an.
-
-```{math-exercise}
-#| label: k6-bruch-kuerzen-4
+#| label: k6-dar-kuerz-2
 #| mode: exact
-_[3/5]
+#| zufall: |
+#|   n = {3, 5, 7, 9, 4, 8}
+#|   z = 1..8
+#|   g = {2, 3, 4, 5}
+#|   bedingung: z < n and ggt(z, n) == 1
+Kürze vollständig: $\frac{ {{z*g}} }{ {{n*g}} } =$ _[{{z}}/{{n}}]
+#| loesung
+Der größte gemeinsame Teiler von ${{z*g}}$ und ${{n*g}}$ ist ${{g}}$:
+$\frac{ {{z*g}} : {{g}} }{ {{n*g}} : {{g}} } = \frac{ {{z}} }{ {{n}} }$.
 ```
 
 ::: {.hint}
-$\frac{15}{25}$, beide durch 5.
+Welche Zahl teilt Zähler und Nenner? Wenn du nicht sofort die größte findest, kürze in mehreren Schritten.
 :::
 
-::: {.solution}
-$\frac{3}{5}$.
-:::
-
-**Aufgabe 5:** ⭐ Finde einen Bruch mit dem Nenner 30, der denselben Wert hat wie $\frac{4}{6}$. Gib den Zähler an.
+**Aufgabe 10** ★★ Größere Zahlen, vollständig kürzen.
 
 ```{math-exercise}
-#| label: k6-bruch-kuerzen-5
-Zähler: _[20]
+#| label: k6-dar-kuerz-3
+#| mode: exact
+#| zufall: |
+#|   n = {5, 7, 8, 9, 11, 12}
+#|   z = 1..11
+#|   g = {6, 8, 9, 12}
+#|   bedingung: z < n and ggt(z, n) == 1
+Kürze vollständig: $\frac{ {{z*g}} }{ {{n*g}} } =$ _[{{z}}/{{n}}]
+#| loesung
+$\text{ggT}({{z*g}}, {{n*g}}) = {{g}}$, also $\frac{ {{z*g}} : {{g}} }{ {{n*g}} : {{g}} } = \frac{ {{z}} }{ {{n}} }$.
 ```
 
 ::: {.hint}
-Kürze zuerst: $\frac46 = \frac23$. Dann erweitere auf 30.
+Kürze zuerst mit einer kleinen Zahl (zum Beispiel $2$, $3$ oder $5$) und schaue dann, ob es weitergeht.
 :::
 
-::: {.solution}
-$\frac23 = \frac{20}{30}$.
+**Aufgabe 11** ★★ 🏕️ Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-kuerz-4
+#| mode: exact
+#| zufall: |
+#|   name = {"Aylin", "Ben", "Noah", "Lea"}
+#|   n = {5, 7, 8, 9}
+#|   z = 1..8
+#|   g = {2, 3, 4, 5}
+#|   bedingung: z < n and ggt(z, n) == 1
+Die Klasse von {{name}} fährt auf Klassenfahrt in eine Jugendherberge. Dort gibt es ${{n*g}}$ Betten, ${{z*g}}$ davon
+liegen in Zimmern mit Meerblick. Das sorgt für Streit, denn alle wollen dorthin! Welcher Bruchteil der Betten hat Meerblick?
+Gib ihn vollständig gekürzt an: _[{{z}}/{{n}}]
+#| loesung
+Anteil: $\frac{ {{z*g}} }{ {{n*g}} }$. Beide Zahlen sind durch ${{g}}$ teilbar: $\frac{ {{z*g}} : {{g}} }{ {{n*g}} : {{g}} } = \frac{ {{z}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Der Anteil ist „glitzernde Karten“ geteilt durch „alle Karten“, geschrieben als Bruch. Dann kürzen.
+:::
+
+**Aufgabe 12** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k6-dar-kuerz-5
+#| zufall: |
+#|   n = {5, 7, 8, 9, 11}
+#|   z = 2..10
+#|   g = 3..9
+#|   bedingung: z < n and ggt(z, n) == 1
+Ein Bruch wurde vollständig gekürzt zu $\frac{ {{z}} }{ {{n}} }$. Sein ursprünglicher Zähler war ${{z*g}}$.
+Wie lautete der ursprüngliche Nenner? _[{{n*g}}]
+#| loesung
+${{z*g}} : {{z}} = {{g}}$, es wurde also mit ${{g}}$ gekürzt. Der Nenner war ${{n}} \cdot {{g}} = {{n*g}}$.
+```
+
+::: {.hint}
+Durch welche Zahl wurde der Zähler geteilt? Mit derselben Zahl musst du den Nenner malnehmen.
+:::
+
+**Aufgabe 13** ★★★ Finde den Fehler
+
+```{math-exercise}
+#| label: k6-dar-kuerz-6
+#| zufall: |
+#|   n = {4, 5, 7, 8, 9}
+#|   z = 1..8
+#|   g1 = {2, 3}
+#|   g2 = {3, 5, 7}
+#|   bedingung: z < n and ggt(z, n) == 1
+Ben kürzt $\frac{ {{z*g1*g2}} }{ {{n*g1*g2}} }$ mit ${{g1}}$ und erhält $\frac{ {{z*g2}} }{ {{n*g2}} }$. „Fertig, vollständig gekürzt!“, sagt er.
+Das stimmt nicht. Durch welche Zahl (größer als $1$) kann man noch kürzen? _[{{g2}}]
+#| loesung
+${{z*g2}}$ und ${{n*g2}}$ sind beide durch ${{g2}}$ teilbar: $\frac{ {{z*g2}} : {{g2}} }{ {{n*g2}} : {{g2}} } = \frac{ {{z}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Prüfe, ob Zähler und Nenner noch eine gemeinsame Zahl enthalten.
+:::
+
+**Aufgabe 14** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-dar-kuerz-7
+#| zufall: |
+#|   k = 3..12
+#|   d = 2*k
+Ein Bruch hat nach vollständigem Kürzen den Wert $\frac{3}{5}$. Der Nenner ist um ${{d}}$ größer als der Zähler.
+Wie lautet der Zähler? _[{{3*k}}]
+#| loesung
+Bei $\frac{3}{5}$ ist der Nenner um $2$ größer als der Zähler. Hier sind es ${{d}}$, also wurde mit ${{d}} : 2 = {{k}}$ erweitert.
+Zähler: $3 \cdot {{k}} = {{3*k}}$ (Nenner: ${{5*k}}$).
+```
+
+::: {.hint}
+Beim Erweitern wächst auch der Unterschied zwischen Nenner und Zähler.
+:::
+
+## 3 · Päckchen: Erweitern und Kürzen
+
+Hier kommen beide Rechenarten vor – **zuerst alle zum Erweitern, dann alle zum Kürzen**, wie früher im Heft.
+
+**Aufgabe 15** ★★ Päckchen
+
+```{math-exercise}
+#| label: k6-dar-pack-1
+#| mode: exact
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+#|   n1 = {4, 5, 6, 7}
+#|   z1 = {1, 3}
+#|   n2 = {3, 8, 9}
+#|   z2 = {2, 5}
+#|   n3 = {5, 10, 12}
+#|   z3 = {1, 7}
+#|   n4 = {6, 7, 11}
+#|   z4 = {1, 5}
+#|   p1 = {2, 3, 5}
+#|   q1 = {7, 9, 4}
+#|   g1 = {3, 4, 6}
+#|   p2 = {3, 7, 5}
+#|   q2 = {8, 11, 4}
+#|   g2 = {5, 3, 6}
+#|   p3 = {1, 5, 7}
+#|   q3 = {6, 9, 10}
+#|   g3 = {7, 4, 8}
+#|   p4 = {4, 5, 2}
+#|   q4 = {9, 7, 11}
+#|   g4 = {2, 6, 9}
+#|   bedingung: z1 < n1 and z2 < n2 and z3 < n3 and z4 < n4
+#|   bedingung: ggt(p1, q1) == 1 and ggt(p2, q2) == 1 and ggt(p3, q3) == 1 and ggt(p4, q4) == 1
+Erweitere jeweils mit ${{k}}$ und trage den fehlenden Zähler ein:
+
+a) $\frac{ {{z1}} }{ {{n1}} } = \frac{\square}{ {{n1*k}} }$ _[{{z1*k}}]
+b) $\frac{ {{z2}} }{ {{n2}} } = \frac{\square}{ {{n2*k}} }$ _[{{z2*k}}]
+c) $\frac{ {{z3}} }{ {{n3}} } = \frac{\square}{ {{n3*k}} }$ _[{{z3*k}}]
+d) $\frac{ {{z4}} }{ {{n4}} } = \frac{\square}{ {{n4*k}} }$ _[{{z4*k}}]
+
+Kürze vollständig:
+
+e) $\frac{ {{p1*g1}} }{ {{q1*g1}} } =$ _[{{p1}}/{{q1}}]
+f) $\frac{ {{p2*g2}} }{ {{q2*g2}} } =$ _[{{p2}}/{{q2}}]
+g) $\frac{ {{p3*g3}} }{ {{q3*g3}} } =$ _[{{p3}}/{{q3}}]
+h) $\frac{ {{p4*g4}} }{ {{q4*g4}} } =$ _[{{p4}}/{{q4}}]
+#| loesung
+a) $\frac{ {{z1*k}} }{ {{n1*k}} }$ b) $\frac{ {{z2*k}} }{ {{n2*k}} }$ c) $\frac{ {{z3*k}} }{ {{n3*k}} }$ d) $\frac{ {{z4*k}} }{ {{n4*k}} }$
+
+e) $\frac{ {{p1}} }{ {{q1}} }$ (durch ${{g1}}$) f) $\frac{ {{p2}} }{ {{q2}} }$ (durch ${{g2}}$) g) $\frac{ {{p3}} }{ {{q3}} }$ (durch ${{g3}}$) h) $\frac{ {{p4}} }{ {{q4}} }$ (durch ${{g4}}$)
+```
+
+::: {.hint}
+a)–d): Zähler und Nenner mit derselben Zahl malnehmen. e)–h): durch dieselbe Zahl teilen, bis es nicht mehr geht.
 :::

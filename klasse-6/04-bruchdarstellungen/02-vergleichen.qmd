@@ -1,0 +1,738 @@
+---
+title: "Brüche vergleichen und ordnen"
+description: "Welcher Bruch ist größer? Gleicher Nenner, gleicher Zähler, Hauptnenner und Ordnen von Brüchen."
+engine: markdown
+---
+
+Ben und Lea teilen sich einen Schokoriegel. Ben bekommt $\frac{3}{8}$, Lea $\frac{5}{8}$. Wer hat mehr?
+Bei anderen Brüchen ist das schwerer zu sehen. In dieser Lektion lernst du, **Brüche zu vergleichen** und der Größe nach zu **ordnen**.
+
+::: {.merke}
+- **Gleicher Nenner:** Der Bruch mit dem **größeren Zähler** ist größer.
+- **Gleicher Zähler:** Der Bruch mit dem **kleineren Nenner** ist größer.
+- **Sonst:** Auf einen **gemeinsamen Nenner** (Hauptnenner) erweitern, dann Zähler vergleichen.
+:::
+
+Bei den Aufgaben gibst du oft den **größeren Bruch** an. Tippe ihn so ein: `5/8`.
+
+## 1 · Gleicher Nenner
+
+Bei gleichem Nenner sind die Stücke gleich groß. Dann gewinnt, wer **mehr Stücke** hat: der größere Zähler.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Bruch ist größer: 3/8 oder 5/8?"}
+Vergleiche $\frac{3}{8}$ und $\frac{5}{8}$.
+
+::: {.schritt frage="Was fällt an den Nennern auf?"}
+Beide Nenner sind $8$. Die Stücke sind also gleich groß (Achtel).
+:::
+
+::: {.schritt frage="Wer hat mehr Stücke?"}
+Der Zähler sagt, wie viele Stücke es sind: $3$ gegen $5$. Also hat $\frac{5}{8}$ mehr.
+:::
+
+::: {.schritt}
+$\frac{3}{8} < \frac{5}{8}$ – der größere Bruch ist $\frac{5}{8}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Welcher Bruch ist größer?
+
+```{math-exercise}
+#| label: k6-dar-verg-1
+#| zufall: |
+#|   n = {5, 6, 7, 8, 9, 10, 11, 12}
+#|   a = 1..10
+#|   b = 1..11
+#|   bedingung: a < b and b < n
+Größer ist: $\frac{ {{a}} }{ {{n}} }$ oder $\frac{ {{b}} }{ {{n}} }$? Antwort: _[{{b}}/{{n}}]
+#| loesung
+Beide haben den Nenner ${{n}}$. ${{b}} \gt {{a}}$, also ist $\frac{ {{b}} }{ {{n}} }$ größer.
+```
+
+::: {.hint}
+Gleicher Nenner: Schau nur auf die Zähler.
+:::
+
+**Aufgabe 2** ★ Setze das richtige Zeichen ein: $<$, $>$ oder $=$. Wähle im Menü.
+
+```{math-exercise}
+#| label: k6-dar-verg-1b
+#| mode: string
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   n = {7, 8, 9, 10, 11, 12}
+#|   r1 = 1..99
+#|   s1 = 1..99
+#|   a1 = r1 % (n-1) + 1
+#|   b1 = s1 % (n-1) + 1
+#|   c1 = a1 < b1 and "<" or (a1 > b1 and ">" or "=")
+#|   r2 = 1..99
+#|   s2 = 1..99
+#|   a2 = r2 % (n-1) + 1
+#|   b2 = s2 % (n-1) + 1
+#|   c2 = a2 < b2 and "<" or (a2 > b2 and ">" or "=")
+#|   r3 = 1..99
+#|   s3 = 1..99
+#|   a3 = r3 % (n-1) + 1
+#|   b3 = s3 % (n-1) + 1
+#|   c3 = a3 < b3 and "<" or (a3 > b3 and ">" or "=")
+#|   r4 = 1..99
+#|   s4 = 1..99
+#|   a4 = r4 % (n-1) + 1
+#|   b4 = s4 % (n-1) + 1
+#|   c4 = a4 < b4 and "<" or (a4 > b4 and ">" or "=")
+a) $\frac{ {{a1}} }{ {{n}} }$ _[{{c1}}] $\frac{ {{b1}} }{ {{n}} }$
+b) $\frac{ {{a2}} }{ {{n}} }$ _[{{c2}}] $\frac{ {{b2}} }{ {{n}} }$
+c) $\frac{ {{a3}} }{ {{n}} }$ _[{{c3}}] $\frac{ {{b3}} }{ {{n}} }$
+d) $\frac{ {{a4}} }{ {{n}} }$ _[{{c4}}] $\frac{ {{b4}} }{ {{n}} }$
+#| loesung
+Gleicher Nenner ${{n}}$: Es zählt nur der Zähler. Das größere Zeichen zeigt zum größeren Zähler.
+```
+
+::: {.hint}
+Gleicher Nenner: Vergleiche die Zähler. Sind sie gleich, gilt $=$.
+:::
+
+**Aufgabe 3** ★ 🍫 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-verg-2
+#| mode: string_ci
+#| zufall: |
+#|   n1 = {"Ben", "Emil", "Noah"}
+#|   n2 = {"Lea", "Mia", "Aylin"}
+#|   n = {6, 8, 9, 10, 12}
+#|   a = 1..11
+#|   b = 1..11
+#|   bedingung: a != b and a < n and b < n
+#|   sieger = a > b and n1 or n2
+{{n1}} und {{n2}} haben je einen gleich großen Schokoriegel. {{n1}} isst $\frac{ {{a}} }{ {{n}} }$ davon,
+{{n2}} isst $\frac{ {{b}} }{ {{n}} }$. Wer isst mehr? Antwort: __[{{sieger}}]
+#| loesung
+Gleicher Nenner ${{n}}$: Vergleiche die Zähler ${{a}}$ und ${{b}}$. Mehr isst {{sieger}}.
+```
+
+::: {.hint}
+Beide haben den gleichen Nenner. Wer hat den größeren Zähler?
+:::
+
+**Aufgabe 4** ★★ Welche größte Zahl passt in das Kästchen?
+
+```{math-exercise}
+#| label: k6-dar-verg-3
+#| zufall: |
+#|   n = {7, 8, 9, 10, 11, 12}
+#|   b = 3..11
+#|   bedingung: b < n
+Es soll gelten: $\frac{\square}{ {{n}} } < \frac{ {{b}} }{ {{n}} }$. Die größte ganze Zahl im Kästchen ist _[{{b-1}}]
+#| loesung
+Der Zähler im Kästchen muss kleiner als ${{b}}$ sein. Die größte ganze Zahl, die passt, ist ${{b-1}}$.
+```
+
+::: {.hint}
+Der Zähler im Kästchen muss kleiner sein als der rechte Zähler – aber echt kleiner.
+:::
+
+**Aufgabe 5** ★★ Wie viele Brüche mit diesem Nenner liegen **zwischen** den beiden Brüchen?
+
+```{math-exercise}
+#| label: k6-dar-verg-4
+#| zufall: |
+#|   n = {8, 9, 10, 11, 12}
+#|   a = 1..6
+#|   d = 3..6
+#|   b = a + d
+#|   bedingung: b < n
+Wie viele Brüche mit dem Nenner ${{n}}$ liegen zwischen $\frac{ {{a}} }{ {{n}} }$ und $\frac{ {{b}} }{ {{n}} }$
+(die beiden selbst zählen nicht mit)? Anzahl: _[{{d-1}}]
+#| loesung
+Dazwischen liegen die Zähler ${{a+1}}$ bis ${{b-1}}$. Das sind ${{d-1}}$ Brüche.
+```
+
+::: {.hint}
+Zähle die ganzen Zahlen zwischen den beiden Zählern.
+:::
+
+**Aufgabe 6** ★★★ Welcher Zähler passt? Eine Eigenschaft hilft dir.
+
+```{math-exercise}
+#| label: k6-dar-verg-5
+#| zufall: |
+#|   n = {9, 10, 11, 12, 13}
+#|   a = 2..8
+#|   c = a + 3
+#|   x = a + 1 + a % 2
+#|   bedingung: c < n
+Der Bruch $\frac{\square}{ {{n}} }$ liegt zwischen $\frac{ {{a}} }{ {{n}} }$ und $\frac{ {{c}} }{ {{n}} }$ und hat einen **ungeraden** Zähler.
+Wie lautet der Zähler? Zähler: _[{{x}}]
+#| loesung
+Zwischen ${{a}}$ und ${{c}}$ liegen die Zähler ${{a+1}}$ und ${{a+2}}$. Davon ist nur ${{x}}$ ungerade.
+```
+
+::: {.hint}
+Schreibe die möglichen Zähler auf. Welcher davon ist ungerade?
+:::
+
+## 2 · Gleicher Zähler
+
+Bei gleichem Zähler wird die Sache überraschend: Ein Stück von **drei** Teilen ($\frac{1}{3}$) ist größer als ein Stück von **vier** Teilen ($\frac{1}{4}$).
+Je **mehr** Stücke das Ganze hat, desto **kleiner** sind sie.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Bruch ist größer: 3/5 oder 3/8?"}
+Vergleiche $\frac{3}{5}$ und $\frac{3}{8}$.
+
+::: {.schritt frage="Was ist gleich?"}
+Der Zähler: In beiden Fällen sind es $3$ Stücke.
+:::
+
+::: {.schritt frage="Welche Stücke sind größer: Fünftel oder Achtel?"}
+Fünftel sind größer, weil das Ganze nur in $5$ Teile geteilt wird.
+:::
+
+::: {.schritt}
+Also: $\frac{3}{5} > \frac{3}{8}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Welcher Bruch ist größer?
+
+```{math-exercise}
+#| label: k6-dar-verg-6
+#| zufall: |
+#|   z = 1..7
+#|   n1 = 3..9
+#|   n2 = 4..12
+#|   bedingung: n1 < n2 and z < n1
+Größer ist: $\frac{ {{z}} }{ {{n1}} }$ oder $\frac{ {{z}} }{ {{n2}} }$? Antwort: _[{{z}}/{{n1}}]
+#| loesung
+Gleicher Zähler ${{z}}$. Der kleinere Nenner ${{n1}}$ bedeutet größere Stücke: $\frac{ {{z}} }{ {{n1}} }$ ist größer.
+```
+
+::: {.hint}
+Gleicher Zähler: Schau auf die Nenner. Der kleinere Nenner gehört zum größeren Bruch.
+:::
+
+**Aufgabe 8** ★ Setze das richtige Zeichen ein: $<$, $>$ oder $=$.
+
+```{math-exercise}
+#| label: k6-dar-verg-6b
+#| mode: string
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   r1 = 1..99
+#|   s1 = 1..99
+#|   z1 = 1..3
+#|   m1 = r1 % 9 + 4
+#|   p1 = s1 % 9 + 4
+#|   c1 = m1 < p1 and ">" or (m1 > p1 and "<" or "=")
+#|   r2 = 1..99
+#|   s2 = 1..99
+#|   z2 = 1..3
+#|   m2 = r2 % 9 + 4
+#|   p2 = s2 % 9 + 4
+#|   c2 = m2 < p2 and ">" or (m2 > p2 and "<" or "=")
+#|   r3 = 1..99
+#|   s3 = 1..99
+#|   z3 = 1..3
+#|   m3 = r3 % 9 + 4
+#|   p3 = s3 % 9 + 4
+#|   c3 = m3 < p3 and ">" or (m3 > p3 and "<" or "=")
+#|   r4 = 1..99
+#|   s4 = 1..99
+#|   z4 = 1..3
+#|   m4 = r4 % 9 + 4
+#|   p4 = s4 % 9 + 4
+#|   c4 = m4 < p4 and ">" or (m4 > p4 and "<" or "=")
+a) $\frac{ {{z1}} }{ {{m1}} }$ _[{{c1}}] $\frac{ {{z1}} }{ {{p1}} }$
+b) $\frac{ {{z2}} }{ {{m2}} }$ _[{{c2}}] $\frac{ {{z2}} }{ {{p2}} }$
+c) $\frac{ {{z3}} }{ {{m3}} }$ _[{{c3}}] $\frac{ {{z3}} }{ {{p3}} }$
+d) $\frac{ {{z4}} }{ {{m4}} }$ _[{{c4}}] $\frac{ {{z4}} }{ {{p4}} }$
+#| loesung
+Gleicher Zähler: Der Bruch mit dem **kleineren** Nenner ist größer. Bei gleichem Nenner sind beide Brüche gleich.
+```
+
+::: {.hint}
+Gleicher Zähler: Der kleinere Nenner gehört zum größeren Bruch.
+:::
+
+**Aufgabe 9** ★ 🍕 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-verg-7
+#| mode: string_ci
+#| zufall: |
+#|   n1 = {"Mia", "Emil", "Aylin"}
+#|   n2 = {"Ben", "Lea", "Noah"}
+#|   p = {3, 4, 5}
+#|   q = {6, 8, 10}
+#|   x = {1, 2}
+#|   f = {0, 1}
+#|   na = f == 0 and p or q
+#|   nb = f == 0 and q or p
+#|   sieger = f == 0 and n1 or n2
+{{n1}} und {{n2}} haben gleich große Pizzen. {{n1}} bekommt $\frac{ {{x}} }{ {{na}} }$ einer Pizza,
+{{n2}} bekommt $\frac{ {{x}} }{ {{nb}} }$ einer Pizza. Wer bekommt mehr? Antwort: __[{{sieger}}]
+#| loesung
+Gleicher Zähler ${{x}}$. Der kleinere Nenner ${{min(p, q)}}$ gehört zu den größeren Stücken. Mehr bekommt {{sieger}}.
+```
+
+::: {.hint}
+Was ist größer: ein Stück von einer in wenige Teile geteilten Pizza oder von einer in viele Teile geteilten?
+:::
+
+**Aufgabe 10** ★★ Welche größte ganze Zahl passt in das Kästchen?
+
+```{math-exercise}
+#| label: k6-dar-verg-8
+#| zufall: |
+#|   z = 2..9
+#|   n = 6..14
+Es soll gelten: $\frac{ {{z}} }{\square} \gt \frac{ {{z}} }{ {{n}} }$. Die größte ganze Zahl im Kästchen ist _[{{n-1}}]
+#| loesung
+Der Nenner im Kästchen muss **kleiner** als ${{n}}$ sein (kleinerer Nenner, größerer Bruch). Größtmöglich: ${{n-1}}$.
+```
+
+::: {.hint}
+Je kleiner der Nenner, desto größer der Bruch. Der Nenner im Kästchen muss kleiner als der andere sein.
+:::
+
+**Aufgabe 11** ★★ Welcher der drei Brüche ist der größte?
+
+```{math-exercise}
+#| label: k6-dar-verg-9
+#| zufall: |
+#|   z = 2..6
+#|   n1 = 7..14
+#|   n2 = 7..14
+#|   n3 = 7..14
+#|   bedingung: n1 != n2 and n2 != n3 and n1 != n3 and z < min(n1, n2, n3)
+Welcher Bruch ist am größten: $\frac{ {{z}} }{ {{n1}} }$, $\frac{ {{z}} }{ {{n2}} }$ oder $\frac{ {{z}} }{ {{n3}} }$? Antwort: _[{{z}}/{{min(n1, n2, n3)}}]
+#| loesung
+Alle Zähler sind ${{z}}$. Der kleinste Nenner ist ${{min(n1, n2, n3)}}$, also ist $\frac{ {{z}} }{ {{min(n1, n2, n3)}} }$ am größten.
+```
+
+::: {.hint}
+Suche den kleinsten Nenner.
+:::
+
+**Aufgabe 12** ★★★ Stammbrüche
+
+```{math-exercise}
+#| label: k6-dar-verg-10
+#| zufall: |
+#|   m = 5..14
+Stammbrüche haben den Zähler $1$. Wie viele Stammbrüche $\frac{1}{n}$ mit $n \ge 2$ sind **größer** als $\frac{1}{ {{m}} }$?
+Anzahl: _[{{m-2}}]
+#| loesung
+Größer als $\frac{1}{ {{m}} }$ sind alle $\frac{1}{n}$ mit $n$ kleiner als ${{m}}$: $n = 2, 3, \dots, {{m-1}}$. Das sind ${{m-2}}$ Brüche.
+```
+
+::: {.hint}
+Ein kleinerer Nenner bedeutet einen größeren Stammbruch. Welche Nenner zwischen $2$ und dem gegebenen kommen vor?
+:::
+
+## 3 · Ungleichnamige Brüche: Hauptnenner
+
+Sind Zähler und Nenner verschieden, hilft nur eins: beide Brüche auf **denselben Nenner** erweitern. Danach vergleichst du wie in Teil 1.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Bruch ist größer: 3/4 oder 5/6?"}
+Vergleiche $\frac{3}{4}$ und $\frac{5}{6}$.
+
+::: {.schritt frage="Auf welchen gemeinsamen Nenner erweiterst du?"}
+Das kleinste gemeinsame Vielfache von $4$ und $6$ ist $12$. Das ist der **Hauptnenner**.
+:::
+
+::: {.schritt frage="Wie erweiterst du jeden Bruch?"}
+$\frac{3}{4} = \frac{3 \cdot 3}{4 \cdot 3} = \frac{9}{12}$ und $\frac{5}{6} = \frac{5 \cdot 2}{6 \cdot 2} = \frac{10}{12}$.
+:::
+
+::: {.schritt}
+$9 < 10$, also $\frac{3}{4} < \frac{5}{6}$. Der größere Bruch ist $\frac{5}{6}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★ Finde den Hauptnenner (das kleinste gemeinsame Vielfache der Nenner).
+
+```{math-exercise}
+#| label: k6-dar-verg-11
+#| zufall: |
+#|   n = {2, 3, 4, 5, 6, 8}
+#|   m = {3, 4, 5, 6, 9, 10}
+#|   bedingung: n != m
+Der Hauptnenner von $\frac{1}{ {{n}} }$ und $\frac{1}{ {{m}} }$ ist _[{{kgv(n, m)}}]
+#| loesung
+Vielfache von ${{n}}$ und ${{m}}$ aufschreiben, das erste gemeinsame ist ${{kgv(n, m)}}$.
+```
+
+::: {.hint}
+Schreibe die Vielfachen des größeren Nenners der Reihe nach auf, bis auch der andere Nenner hineinpasst.
+:::
+
+**Aufgabe 14** ★ Erweitere auf den größeren Nenner.
+
+```{math-exercise}
+#| label: k6-dar-verg-12
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   k = {2, 3, 4}
+#|   m = n*k
+#|   a = 1..4
+#|   b = 1..14
+#|   bedingung: a < n and b < m
+Erweitere auf den Nenner ${{m}}$: $\frac{ {{a}} }{ {{n}} } = \frac{\square}{ {{m}} }$ und $\frac{ {{b}} }{ {{m}} }$ bleibt.
+Zähler des ersten Bruchs: _[{{a*k}}]
+#| loesung
+${{n}} \cdot {{k}} = {{m}}$, also mit ${{k}}$ erweitern: $\frac{ {{a}} }{ {{n}} } = \frac{ {{a*k}} }{ {{m}} }$.
+```
+
+::: {.hint}
+Mit welcher Zahl wird der kleinere Nenner zum größeren?
+:::
+
+**Aufgabe 15** ★★ Ein Nenner ist ein Vielfaches des anderen. Welcher Bruch ist größer?
+
+```{math-exercise}
+#| label: k6-dar-verg-13
+#| zufall: |
+#|   n = {2, 3, 4, 5, 6}
+#|   k = {2, 3, 4}
+#|   m = n*k
+#|   a = 1..5
+#|   b = 1..23
+#|   bedingung: a < n and b < m and a*k != b
+#|   wz = a*k > b and a or b
+#|   wn = a*k > b and n or m
+Größer ist: $\frac{ {{a}} }{ {{n}} }$ oder $\frac{ {{b}} }{ {{m}} }$? Antwort: _[{{wz}}/{{wn}}]
+#| loesung
+Erweitere $\frac{ {{a}} }{ {{n}} }$ mit ${{k}}$: $\frac{ {{a*k}} }{ {{m}} }$. Vergleiche ${{a*k}}$ mit ${{b}}$: Größer ist $\frac{ {{wz}} }{ {{wn}} }$.
+```
+
+::: {.hint}
+Erweitere den Bruch mit dem kleineren Nenner auf den größeren Nenner und vergleiche dann die Zähler.
+:::
+
+**Aufgabe 16** ★★ Beliebige Nenner: Welcher Bruch ist größer?
+
+```{math-exercise}
+#| label: k6-dar-verg-14
+#| zufall: |
+#|   n = {3, 4, 5, 6, 7, 8}
+#|   m = {4, 5, 6, 7, 9}
+#|   a = 1..7
+#|   b = 1..8
+#|   bedingung: n != m and a < n and b < m and a*m != b*n
+#|   wz = a*m > b*n and a or b
+#|   wn = a*m > b*n and n or m
+Größer ist: $\frac{ {{a}} }{ {{n}} }$ oder $\frac{ {{b}} }{ {{m}} }$? Antwort: _[{{wz}}/{{wn}}]
+#| loesung
+Hauptnenner ${{kgv(n, m)}}$: $\frac{ {{a}} }{ {{n}} } = \frac{ {{a*kgv(n, m)//n}} }{ {{kgv(n, m)}} }$ und
+$\frac{ {{b}} }{ {{m}} } = \frac{ {{b*kgv(n, m)//m}} }{ {{kgv(n, m)}} }$. Größer ist $\frac{ {{wz}} }{ {{wn}} }$.
+```
+
+::: {.hint}
+Als gemeinsamen Nenner geht immer das Produkt der Nenner. Mit dem Hauptnenner sind die Zahlen kleiner.
+:::
+
+**Aufgabe 17** ★★ 🎂 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-verg-15
+#| mode: string_ci
+#| zufall: |
+#|   n1 = {"Ben", "Emil", "Noah"}
+#|   n2 = {"Lea", "Mia", "Aylin"}
+#|   n = {3, 4, 5}
+#|   k = {2, 3}
+#|   m = n*k
+#|   a = 1..4
+#|   b = 1..14
+#|   bedingung: a < n and b < m and a*k != b
+#|   sieger = a*k > b and n1 or n2
+Zwei Geburtstage am selben Tag, zwei gleich große Torten! Die Torte von {{n1}} ist in ${{n}}$ Stücke geschnitten, davon sind
+nach der Feier noch ${{a}}$ übrig. Die Torte von {{n2}} ist in ${{m}}$ Stücke geschnitten, davon sind noch ${{b}}$ übrig.
+Bei wem ist **mehr** von der Torte übrig geblieben? Antwort: __[{{sieger}}]
+#| loesung
+Übrig: $\frac{ {{a}} }{ {{n}} } = \frac{ {{a*k}} }{ {{m}} }$ gegen $\frac{ {{b}} }{ {{m}} }$. Vergleiche ${{a*k}}$ und ${{b}}$: Mehr übrig hat {{sieger}}.
+```
+
+::: {.hint}
+Bring beide Anteile auf einen gemeinsamen Nenner, dann kannst du sie vergleichen. Wichtig: Beide Torten sind gleich groß.
+:::
+
+**Aufgabe 18** ★★★ Zwei Brüche, die ganz nah beieinander liegen. Welcher ist größer?
+
+```{math-exercise}
+#| label: k6-dar-verg-16
+#| zufall: |
+#|   n = 7..12
+#|   m = 7..12
+#|   a = 3..11
+#|   b = 3..11
+#|   bedingung: n != m and a < n and b < m and a*m != b*n and abs(a*m - b*n) <= 2
+#|   wz = a*m > b*n and a or b
+#|   wn = a*m > b*n and n or m
+Größer ist: $\frac{ {{a}} }{ {{n}} }$ oder $\frac{ {{b}} }{ {{m}} }$? Antwort: _[{{wz}}/{{wn}}]
+#| loesung
+Mit dem gemeinsamen Nenner ${{n*m}}$: $\frac{ {{a*m}} }{ {{n*m}} }$ gegen $\frac{ {{b*n}} }{ {{n*m}} }$.
+Größer ist $\frac{ {{wz}} }{ {{wn}} }$.
+```
+
+::: {.hint}
+Die Brüche sind fast gleich groß. Rechne genau: Erweitere beide auf einen gemeinsamen Nenner.
+:::
+
+**Aufgabe 19** ★★ Päckchen: Setze jeweils $<$, $>$ oder $=$ ein.
+
+a) und b): gleicher Nenner. c) und d): gleicher Zähler. e) und f): ein Nenner ist ein Vielfaches des anderen. g) und h): beliebige Nenner.
+
+```{math-exercise}
+#| label: k6-dar-verg-17
+#| mode: string
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   n = {7, 8, 9, 10, 11, 12}
+#|   k = {2, 3, 4}
+#|   m = n*k
+#|   r1 = 1..99
+#|   s1 = 1..99
+#|   a1 = r1 % (n-1) + 1
+#|   b1 = s1 % (n-1) + 1
+#|   c1 = a1 < b1 and "<" or (a1 > b1 and ">" or "=")
+#|   r2 = 1..99
+#|   s2 = 1..99
+#|   a2 = r2 % (n-1) + 1
+#|   b2 = s2 % (n-1) + 1
+#|   c2 = a2 < b2 and "<" or (a2 > b2 and ">" or "=")
+#|   r3 = 1..99
+#|   s3 = 1..99
+#|   z3 = 1..3
+#|   m3 = r3 % 9 + 4
+#|   p3 = s3 % 9 + 4
+#|   c3 = m3 < p3 and ">" or (m3 > p3 and "<" or "=")
+#|   r4 = 1..99
+#|   s4 = 1..99
+#|   z4 = 1..3
+#|   m4 = r4 % 9 + 4
+#|   p4 = s4 % 9 + 4
+#|   c4 = m4 < p4 and ">" or (m4 > p4 and "<" or "=")
+#|   r5 = 1..99
+#|   d5 = {-1, 0, 1}
+#|   x5 = r5 % (n-1) + 1
+#|   y5 = x5*k + d5
+#|   c5 = x5*k < y5 and "<" or (x5*k > y5 and ">" or "=")
+#|   r6 = 1..99
+#|   d6 = {-1, 0, 1}
+#|   x6 = r6 % (n-1) + 1
+#|   y6 = x6*k + d6
+#|   c6 = x6*k < y6 and "<" or (x6*k > y6 and ">" or "=")
+#|   r7 = 1..99
+#|   s7 = 1..99
+#|   q7 = 1..99
+#|   t7 = 1..99
+#|   v7 = r7 % 6 + 3
+#|   w7 = s7 % 6 + 4
+#|   u7 = q7 % (v7-1) + 1
+#|   o7 = t7 % (w7-1) + 1
+#|   bedingung: v7 != w7
+#|   c7 = u7*w7 < o7*v7 and "<" or (u7*w7 > o7*v7 and ">" or "=")
+#|   r8 = 1..99
+#|   s8 = 1..99
+#|   q8 = 1..99
+#|   t8 = 1..99
+#|   v8 = r8 % 6 + 3
+#|   w8 = s8 % 6 + 4
+#|   u8 = q8 % (v8-1) + 1
+#|   o8 = t8 % (w8-1) + 1
+#|   bedingung: v8 != w8
+#|   c8 = u8*w8 < o8*v8 and "<" or (u8*w8 > o8*v8 and ">" or "=")
+a) $\frac{ {{a1}} }{ {{n}} }$ _[{{c1}}] $\frac{ {{b1}} }{ {{n}} }$
+b) $\frac{ {{a2}} }{ {{n}} }$ _[{{c2}}] $\frac{ {{b2}} }{ {{n}} }$
+c) $\frac{ {{z3}} }{ {{m3}} }$ _[{{c3}}] $\frac{ {{z3}} }{ {{p3}} }$
+d) $\frac{ {{z4}} }{ {{m4}} }$ _[{{c4}}] $\frac{ {{z4}} }{ {{p4}} }$
+e) $\frac{ {{x5}} }{ {{n}} }$ _[{{c5}}] $\frac{ {{y5}} }{ {{m}} }$
+f) $\frac{ {{x6}} }{ {{n}} }$ _[{{c6}}] $\frac{ {{y6}} }{ {{m}} }$
+g) $\frac{ {{u7}} }{ {{v7}} }$ _[{{c7}}] $\frac{ {{o7}} }{ {{w7}} }$
+h) $\frac{ {{u8}} }{ {{v8}} }$ _[{{c8}}] $\frac{ {{o8}} }{ {{w8}} }$
+#| loesung
+a), b): Zähler vergleichen. c), d): kleinerer Nenner = größerer Bruch. e), f): den ersten Bruch mit dem Vielfachen erweitern, dann Zähler vergleichen. g), h): auf einen gemeinsamen Nenner erweitern (Produkt der Nenner), dann Zähler vergleichen.
+```
+
+::: {.hint}
+Erweitere, wenn die Nenner verschieden sind, beide Brüche auf einen gemeinsamen Nenner. Sind danach die Zähler gleich, gilt $=$.
+:::
+
+## 4 · Brüche ordnen
+
+Mehrere Brüche der Größe nach zu ordnen heißt: erst auf einen **gemeinsamen Nenner** bringen, dann nach den Zählern sortieren.
+In den Aufgaben ordnest du **vom kleinsten zum größten**. Gib jeden Bruch so ein, wie er ist oder erweitert.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ordne 2/3, 1/2 und 3/4"}
+Ordne $\frac{2}{3}$, $\frac{1}{2}$ und $\frac{3}{4}$ der Größe nach, den kleinsten zuerst.
+
+::: {.schritt frage="Welcher Hauptnenner passt zu 3, 2 und 4?"}
+Das kleinste gemeinsame Vielfache ist $12$.
+:::
+
+::: {.schritt frage="Wie lauten die erweiterten Brüche?"}
+$\frac{2}{3} = \frac{8}{12}$, $\frac{1}{2} = \frac{6}{12}$, $\frac{3}{4} = \frac{9}{12}$.
+:::
+
+::: {.schritt}
+Sortiert nach den Zählern $6 < 8 < 9$: $\frac{1}{2} < \frac{2}{3} < \frac{3}{4}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 20** ★ Gleiche Nenner: Ordne vom kleinsten zum größten.
+
+```{math-exercise}
+#| label: k6-dar-verg-18
+#| field-labels: kleinster, mittlerer, größter
+#| zufall: |
+#|   n = {9, 10, 11, 12}
+#|   s1 = 1..9
+#|   s2 = 2..10
+#|   s3 = 3..11
+#|   bedingung: s1 < s2 and s2 < s3 and s3 < n
+Ordne: $\frac{ {{s2}} }{ {{n}} }$, $\frac{ {{s3}} }{ {{n}} }$, $\frac{ {{s1}} }{ {{n}} }$
+
+_[{{s1}}/{{n}}] < _[{{s2}}/{{n}}] < _[{{s3}}/{{n}}]
+#| loesung
+Gleicher Nenner: nach den Zählern sortieren. ${{s1}} < {{s2}} < {{s3}}$.
+```
+
+::: {.hint}
+Gleicher Nenner: Sortiere einfach nach den Zählern.
+:::
+
+**Aufgabe 21** ★★ Ordne vom kleinsten zum größten. Ein Nenner passt immer in den größten.
+
+```{math-exercise}
+#| label: k6-dar-verg-19
+#| field-labels: kleinster, mittlerer, größter
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   a = 1..4
+#|   b = 1..7
+#|   c = 1..9
+#|   bedingung: a < n and b < 2*n and c < 4*n
+#|   x = 4*a
+#|   y = 2*b
+#|   z = c
+#|   bedingung: x != y and y != z and x != z
+#|   lo = min(x, y, z)
+#|   hi = max(x, y, z)
+#|   mid = x + y + z - lo - hi
+Ordne: $\frac{ {{a}} }{ {{n}} }$, $\frac{ {{b}} }{ {{2*n}} }$, $\frac{ {{c}} }{ {{4*n}} }$.
+
+Hauptnenner ${{4*n}}$. Gib die erweiterten Brüche an:
+
+_[{{lo}}/{{4*n}}] < _[{{mid}}/{{4*n}}] < _[{{hi}}/{{4*n}}]
+#| loesung
+Erweitert auf ${{4*n}}$: $\frac{ {{x}} }{ {{4*n}} }$, $\frac{ {{y}} }{ {{4*n}} }$, $\frac{ {{z}} }{ {{4*n}} }$. Sortiert nach den Zählern: ${{lo}} < {{mid}} < {{hi}}$.
+```
+
+::: {.hint}
+Erweitere jeden Bruch auf den genannten Hauptnenner und sortiere nach den Zählern.
+:::
+
+**Aufgabe 22** ★★ Ordne $\frac{a}{3}$, $\frac{b}{4}$ und $\frac{c}{6}$ vom kleinsten zum größten (Hauptnenner $12$).
+
+```{math-exercise}
+#| label: k6-dar-verg-20
+#| field-labels: kleinster, mittlerer, größter
+#| zufall: |
+#|   a = 1..2
+#|   b = 1..3
+#|   c = 1..5
+#|   x = 4*a
+#|   y = 3*b
+#|   z = 2*c
+#|   bedingung: x != y and y != z and x != z
+#|   lo = min(x, y, z)
+#|   hi = max(x, y, z)
+#|   mid = x + y + z - lo - hi
+Ordne: $\frac{ {{a}} }{3}$, $\frac{ {{b}} }{4}$, $\frac{ {{c}} }{6}$. Gib die Brüche mit dem Nenner $12$ an:
+
+_[{{lo}}/12] < _[{{mid}}/12] < _[{{hi}}/12]
+#| loesung
+Mit dem Hauptnenner $12$: $\frac{ {{x}} }{12}$, $\frac{ {{y}} }{12}$, $\frac{ {{z}} }{12}$. Sortiert: ${{lo}} < {{mid}} < {{hi}}$.
+```
+
+::: {.hint}
+Erweitere $\frac{a}{3}$ mit $4$, $\frac{b}{4}$ mit $3$ und $\frac{c}{6}$ mit $2$.
+:::
+
+**Aufgabe 23** ★★ ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-verg-21
+#| mode: string_ci
+#| zufall: |
+#|   a = 1..3
+#|   b = 1..4
+#|   c = 1..9
+#|   x = 5*a
+#|   y = 4*b
+#|   z = 2*c
+#|   bedingung: x != y and y != z and x != z
+#|   best = x > y and x > z and "A" or (y > z and "B" or "C")
+In der Fußball-AG üben drei Gruppen Passspiel. Gruppe A hat $\frac{ {{a}} }{4}$ der Trainingszeit Passspiel geübt,
+Gruppe B $\frac{ {{b}} }{5}$ und Gruppe C $\frac{ {{c}} }{10}$ (alle Gruppen trainieren gleich lang).
+Welche Gruppe hat am längsten Passspiel geübt? Gib den Buchstaben ein: __[{{best}}]
+#| loesung
+Mit dem Hauptnenner $20$: A $= \frac{ {{x}} }{20}$, B $= \frac{ {{y}} }{20}$, C $= \frac{ {{z}} }{20}$. Der größte Zähler gehört zu Gruppe {{best}}.
+```
+
+::: {.hint}
+Bringe alle drei Anteile auf den Hauptnenner und suche den größten Zähler.
+:::
+
+**Aufgabe 24** ★★★ Welche ganze Zahl passt ins Kästchen?
+
+```{math-exercise}
+#| label: k6-dar-verg-22
+#| zufall: |
+#|   n = 7..13
+#|   x = n // 2 + 1
+#|   bedingung: 3*x < 2*n and 3*(x+1) >= 2*n
+Es soll gelten: $\frac{1}{2} < \frac{\square}{ {{n}} } < \frac{2}{3}$. Im Kästchen steht die Zahl _[{{x}}]
+#| loesung
+$\frac{1}{2}$ entspricht dem Zähler $\frac{ {{n}} }{2}$, $\frac{2}{3}$ dem Zähler $\frac{2 \cdot {{n}} }{3}$ (bei Nenner ${{n}}$).
+Die einzige ganze Zahl dazwischen ist ${{x}}$.
+```
+
+::: {.hint}
+Rechne beide äußeren Brüche in Brüche mit dem Nenner aus der Mitte um (auch wenn der Zähler dabei keine ganze Zahl ist) und suche die ganze Zahl dazwischen.
+:::
+
+**Aufgabe 25** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-dar-verg-23
+#| zufall: |
+#|   a = {9, 19, 24, 49, 99}
+Welcher Bruch ist größer: $\frac{ {{a}} }{ {{a+1}} }$ oder $\frac{ {{a+1}} }{ {{a+2}} }$? Antwort: _[{{a+1}}/{{a+2}}]
+#| loesung
+Bei $\frac{ {{a}} }{ {{a+1}} }$ fehlt zum Ganzen $\frac{1}{ {{a+1}} }$, bei $\frac{ {{a+1}} }{ {{a+2}} }$ fehlt nur $\frac{1}{ {{a+2}} }$.
+Das ist weniger (Stücke sind kleiner). Also ist $\frac{ {{a+1}} }{ {{a+2}} }$ größer.
+```
+
+::: {.hint}
+Überlege, wie viel jedem Bruch zum Ganzen fehlt. Der Bruch, dem weniger fehlt, ist größer.
+:::
