@@ -1,6 +1,6 @@
 ---
 title: "Der Bruch als Ergebnis einer Division"
-description: "Drei Pizzen für vier Kinder: Brüche als Ergebnis von Divisionen deuten."
+description: "Gerecht verteilen, unechte Brüche, gemischte Zahlen und Kommazahlen."
 engine: markdown
 ---
 
@@ -12,9 +12,31 @@ $$a : b = \frac{a}{b}$$
 Der Bruchstrich ist ein **Geteiltzeichen**. $3 : 4 = \frac34$, $\;7 : 2 = \frac72 = 3\frac12$.
 :::
 
-## Deine Aufgaben
+## 1 · Verteilen als Bruch
 
-**Aufgabe 1:** Schreibe als Bruch.
+### Vorgemacht
+
+::: {.schrittweise titel="2 Tafeln für 5 Kinder"}
+$2$ Tafeln Schokolade werden gerecht an $5$ Kinder verteilt. Wie viel bekommt jedes Kind?
+
+::: {.schritt frage="Welche Rechnung gehört dazu?"}
+Verteilen heißt teilen: $2 : 5$.
+:::
+
+::: {.schritt}
+Das Ergebnis passt nicht in eine ganze Zahl, also schreibst du es als Bruch: $2 : 5 = \frac25$. Jedes Kind bekommt $\frac25$ Tafel.
+
+::: {.warum}
+Teile jede Tafel in $5$ Stücke. Das sind $10$ Stücke, jedes Kind bekommt $2$ davon: $\frac{2}{5}$ einer Tafel.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Schreibe als Bruch.
 
 ```{math-exercise}
 #| label: k5-bruch-quot-1
@@ -32,84 +54,533 @@ Die erste Zahl kommt in den Zähler, die zweite in den Nenner.
 a) $\frac25$ b) $\frac58$
 :::
 
-**Aufgabe 2:** $5$ Freunde teilen sich $2$ Tafeln Schokolade gerecht. Welchen Bruchteil einer Tafel bekommt jeder?
+**Aufgabe 2** ★ 🍫
 
 ```{math-exercise}
 #| label: k5-bruch-quot-2
 #| mode: exact
-Anteil: _[2/5]
+#| field-labels: Anteil
+#| zufall: |
+#|   a = 2..6
+#|   b = 5..11
+#|   bedingung: a < b
+#|   bedingung: ggT(a, b) == 1
+${{b}}$ Freunde teilen sich ${{a}}$ Tafeln Schokolade gerecht. Welchen Bruchteil einer Tafel bekommt jeder?
+
+Anteil: _[{{a}}/{{b}}]
+#| loesung
+${{a}} : {{b}} = \frac{ {{a}} }{ {{b}} }$ Tafel.
 ```
 
 ::: {.hint}
-$2 : 5$.
+Rechne Tafeln : Personen.
 :::
 
-::: {.solution}
-$2 : 5 = \frac25$ Tafel.
-:::
-
-**Aufgabe 3:** $7$ Liter Saft werden auf $4$ Kannen verteilt. Wie viele Liter kommen in jede Kanne? Gib die Antwort als Kommazahl an.
-
-```{math-exercise}
-#| label: k5-bruch-quot-3
-#| mode: numeric
-pro Kanne: _[1.75] Liter
-```
-
-::: {.hint}
-$\frac74 = 1\frac34$. Wie viel ist $\frac34$ Liter als Kommazahl?
-:::
-
-::: {.solution}
-$7 : 4 = 1{,}75$ Liter.
-:::
-
-**Aufgabe 4:** Schreibe als gemischte Zahl: $\frac{11}{4}$ – wie viele Ganze und welcher Bruch bleibt?
-
-```{math-exercise}
-#| label: k5-bruch-quot-4
-#| mode: exact
-#| field-labels: Ganze, Rest
-Ganze: _[2]
-Restbruch: _[3/4]
-```
-
-::: {.hint}
-$11 : 4 = 2$ Rest $3$.
-:::
-
-::: {.solution}
-$\frac{11}{4} = 2\frac34$.
-:::
-
-**Aufgabe 5:** 3 Pizzen werden an 8 Kinder gerecht verteilt. Welchen Anteil einer Pizza bekommt jedes Kind?
+**Aufgabe 3** ★★ 🍕 Sachaufgabe
 
 ```{math-exercise}
 #| label: k5-bruch-quot-5
 #| mode: exact
-Anteil: _[3/8]
+#| field-labels: Anteil
+#| zufall: |
+#|   a = 3..7
+#|   b = 8..13
+#|   bedingung: ggT(a, b) == 1
+${{a}}$ Pizzen werden an ${{b}}$ Kinder gerecht verteilt. Welchen Anteil einer Pizza bekommt jedes Kind?
+
+Anteil: _[{{a}}/{{b}}]
+#| loesung
+${{a}} : {{b}} = \frac{ {{a}} }{ {{b}} }$. Das ist weniger als eine ganze Pizza, denn ${{a}} \lt {{b}}$.
 ```
 
 ::: {.hint}
-$3 : 8 = \frac38$. Eine halbe Pizza wären $\frac48$.
+Pizzen durch Kinder. Ist das Ergebnis weniger als eine ganze Pizza?
+:::
+
+**Aufgabe 4** ★★ 🧃
+
+```{math-exercise}
+#| label: k5-bruch-quot-7
+#| mode: exact
+#| field-labels: Anteil
+#| zufall: |
+#|   a = {1, 3, 5, 7}
+#|   b = {4, 6, 8, 9, 10, 12}
+#|   bedingung: a < b
+#|   bedingung: ggT(a, b) == 1
+Ein Kanister mit ${{a}}$ Litern Saft wird gerecht auf ${{b}}$ Gläser verteilt. Wie viel Liter kommen in jedes Glas?
+
+Pro Glas: _[{{a}}/{{b}}] Liter
+#| loesung
+${{a}} : {{b}} = \frac{ {{a}} }{ {{b}} }$ Liter.
+```
+
+::: {.hint}
+Verteilen ist teilen: Menge durch Anzahl.
+:::
+
+**Aufgabe 5** ★★ Umkehren
+
+```{math-exercise}
+#| label: k5-bruch-quot-8
+#| field-labels: Pizzen
+#| zufall: |
+#|   n = {5, 6, 7, 8, 9, 10, 12}
+#|   z = 2..11
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+${{n}}$ Kinder teilen sich gerecht einige Pizzen. Jedes Kind bekommt $\frac{ {{z}} }{ {{n}} }$ Pizza. Wie viele Pizzen waren es?
+
+Pizzen: _[{{z}}]
+#| loesung
+$\frac{ {{z}} }{ {{n}} }$ bedeutet ${{z}} : {{n}}$: Es waren ${{z}}$ Pizzen für ${{n}}$ Kinder. Probe: ${{n}} \cdot \frac{ {{z}} }{ {{n}} } = {{z}}$.
+```
+
+::: {.hint}
+Überlege, was $\frac{z}{n}$ als Quotient bedeutet.
+:::
+
+**Aufgabe 6** Päckchen: Als Bruch schreiben
+
+```{math-exercise}
+#| label: k5-bruch-quot-9
+#| mode: exact
+#| field-labels: a, b, c, d, e, f, g, h
+a) $1 : 2 =$ _[1/2]
+b) $3 : 5 =$ _[3/5]
+c) $4 : 9 =$ _[4/9]
+d) $2 : 7 =$ _[2/7]
+e) $5 : 6 =$ _[5/6]
+f) $7 : 10 =$ _[7/10]
+g) $1 : 8 =$ _[1/8]
+h) $5 : 12 =$ _[5/12]
+```
+
+::: {.hint}
+Dividend im Zähler, Divisor im Nenner.
 :::
 
 ::: {.solution}
-$\frac38$ – das ist **weniger** als eine halbe Pizza ($\frac48$).
+Jeweils $\frac{\text{erste Zahl}}{\text{zweite Zahl}}$.
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: 5 Freunde teilen sich gerecht 7 Liter Limonade. Wie viele Liter bekommt jeder? Gib das Ergebnis als Kommazahl an.
+## 2 · Unechte Brüche und gemischte Zahlen
+
+Ist der Zähler größer als der Nenner, ist der Bruch mehr als ein Ganzes. Du kannst ihn als **gemischte Zahl** schreiben.
+
+::: {.merke}
+$$\frac{11}{4} = 11 : 4 = 2 \text{ Rest } 3 = 2\frac34$$
+
+Zurück: $2\frac34 = \frac{2 \cdot 4 + 3}{4} = \frac{11}{4}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Von 11/4 zur gemischten Zahl"}
+Schreibe $\frac{11}{4}$ als gemischte Zahl.
+
+::: {.schritt frage="Wie oft passt der Nenner in den Zähler?"}
+$11 : 4 = 2$ Rest $3$: Viermal $\frac14$ ergibt ein Ganzes, und das passt zweimal.
+:::
+
+::: {.schritt}
+Die $2$ sind die Ganzen, der Rest $3$ bleibt im Zähler: $\frac{11}{4} = 2\frac34$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k5-bruch-quot-4
+#| mode: exact
+#| field-labels: Ganze, Restbruch
+#| zufall: |
+#|   n = {2, 3, 4, 5, 8}
+#|   g = 1..5
+#|   r = 1..7
+#|   bedingung: r < n
+#|   bedingung: ggT(r, n) == 1
+#|   z = g*n + r
+Schreibe $\frac{ {{z}} }{ {{n}} }$ als gemischte Zahl.
+
+Ganze: _[{{g}}]
+Restbruch: _[{{r}}/{{n}}]
+#| loesung
+${{z}} : {{n}} = {{g}}$ Rest ${{r}}$, also $\frac{ {{z}} }{ {{n}} } = {{g}}\frac{ {{r}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Teile den Zähler durch den Nenner. Der Rest ist der neue Zähler.
+:::
+
+**Aufgabe 8** ★ 🍕
+
+```{math-exercise}
+#| label: k5-bruch-quot-10
+#| mode: exact
+#| field-labels: Ganze, Restbruch
+#| zufall: |
+#|   b = {3, 4, 5, 6, 8}
+#|   a = 7..30
+#|   bedingung: a > b
+#|   bedingung: a % b != 0
+#|   bedingung: ggT(a % b, b) == 1
+#|   bedingung: a < 3*b
+${{a}}$ Pizzen werden an ${{b}}$ Kinder verteilt. Jedes Kind bekommt gleich viel. Wie viele ganze Pizzen und welchen Bruchteil bekommt jedes Kind?
+
+ganze Pizzen: _[{{a//b}}]
+Restbruch: _[{{a%b}}/{{b}}]
+#| loesung
+${{a}} : {{b}} = {{a//b}}$ Rest ${{a%b}}$, also ${{a//b}}\frac{ {{a%b}} }{ {{b}} }$ Pizzen.
+```
+
+::: {.hint}
+Wie oft passt die Kinderzahl in die Pizzenzahl? Was bleibt übrig?
+:::
+
+**Aufgabe 9** ★★ Rückwärts
+
+```{math-exercise}
+#| label: k5-bruch-quot-11
+#| field-labels: unechter Bruch
+#| zufall: |
+#|   n = {3, 4, 5, 6, 8}
+#|   g = 1..6
+#|   r = 1..7
+#|   bedingung: r < n
+Schreibe ${{g}}\frac{ {{r}} }{ {{n}} }$ als Bruch mit dem Nenner ${{n}}$.
+
+Ergebnis: _[{{g*n+r}}/{{n}}]
+#| loesung
+${{g}} \cdot {{n}} + {{r}} = {{g*n+r}}$ – also $\frac{ {{g*n+r}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Mache aus den Ganzen Teile: Ganze mal Nenner, plus der Zähler.
+:::
+
+**Aufgabe 10** ★★ 🥛 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-bruch-quot-12
+#| field-labels: Ganze, Rest
+#| zufall: |
+#|   n = {4, 5, 8}
+#|   z = 6..20
+#|   bedingung: z % n != 0
+#|   bedingung: z > n
+Ein Messbecher fasst $\frac{1}{ {{n}} }$ Liter. Mia füllt ihn ${{z}}$-mal in einen Topf. Wie viele ganze Liter sind im Topf, und welcher Bruchteil eines Liters kommt dazu?
+
+ganze Liter: _[{{z//n}}]
+Restbruch: _[{{z%n}}/{{n}}]
+#| loesung
+${{z}}$ Becher sind $\frac{ {{z}} }{ {{n}} }$ Liter. ${{z}} : {{n}} = {{z//n}}$ Rest ${{z%n}}$, also ${{z//n}}\frac{ {{z%n}} }{ {{n}} }$ Liter.
+```
+
+::: {.hint}
+Zähle die Stücke zusammen: Wie viele Messbecher ergeben einen ganzen Liter?
+:::
+
+**Aufgabe 11** ★★★ Wie viele Becher?
+
+```{math-exercise}
+#| label: k5-bruch-quot-13
+#| field-labels: Becher
+#| zufall: |
+#|   n = {3, 4, 5, 6}
+#|   g = 2..4
+#|   r = 1..5
+#|   bedingung: r < n
+Ein Becher fasst $\frac{1}{ {{n}} }$ Liter. Wie viele Becher brauchst du, um ${{g}}\frac{ {{r}} }{ {{n}} }$ Liter abzumessen?
+
+Becher: _[{{g*n+r}}]
+#| loesung
+Ein Liter sind ${{n}}$ Becher. ${{g}}$ Liter sind ${{g*n}}$ Becher, dazu $\frac{ {{r}} }{ {{n}} }$ Liter, also ${{r}}$ Becher. Zusammen ${{g*n+r}}$.
+```
+
+::: {.hint}
+Wie viele Becher ergeben einen ganzen Liter?
+:::
+
+**Aufgabe 12** Päckchen: Gemischte Zahl als Bruch
+
+```{math-exercise}
+#| label: k5-bruch-quot-14
+#| field-labels: a, b, c, d, e, f
+a) $1\frac{1}{2} =$ _[3/2]
+b) $2\frac{1}{3} =$ _[7/3]
+c) $1\frac{3}{4} =$ _[7/4]
+d) $3\frac{2}{5} =$ _[17/5]
+e) $2\frac{5}{8} =$ _[21/8]
+f) $4\frac{1}{6} =$ _[25/6]
+```
+
+::: {.hint}
+Ganze mal Nenner, plus Zähler – der Nenner bleibt.
+:::
+
+::: {.solution}
+a) $\frac32$ b) $\frac73$ c) $\frac74$ d) $\frac{17}{5}$ e) $\frac{21}{8}$ f) $\frac{25}{6}$
+:::
+
+## 3 · Als Kommazahl
+
+Manche Brüche kennst du auch als Kommazahl.
+
+::: {.merke}
+$\frac12 = 0{,}5$, $\;\frac14 = 0{,}25$, $\;\frac34 = 0{,}75$, $\;\frac15 = 0{,}2$, $\;\frac1{10} = 0{,}1$.
+
+$a : b$ kannst du auch direkt als Kommazahl rechnen: $7 : 4 = 1{,}75$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="7 Liter auf 4 Kannen"}
+$7$ Liter Saft werden auf $4$ Kannen verteilt. Wie viel Liter kommen in jede Kanne?
+
+::: {.schritt frage="Welche Rechnung gehört dazu?"}
+$7 : 4$. Als Bruch: $\frac74 = 1\frac34$.
+:::
+
+::: {.schritt}
+$\frac34 = 0{,}75$, also kommen $1{,}75$ Liter in jede Kanne.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★
+
+```{math-exercise}
+#| label: k5-bruch-quot-15
+#| mode: numeric
+#| zufall: |
+#|   n = {2, 4, 5, 10}
+#|   z = 1..9
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+Schreibe $\frac{ {{z}} }{ {{n}} }$ als Kommazahl.
+
+Ergebnis: _[{{z/n}}]
+#| loesung
+$\frac{ {{z}} }{ {{n}} } = {{z}} : {{n}} = {{z/n}}$.
+```
+
+::: {.hint}
+Du kennst $\frac12 = 0{,}5$ und $\frac14 = 0{,}25$. Zehntel sind einfach: $\frac{3}{10} = 0{,}3$.
+:::
+
+**Aufgabe 14** ★★ 🧃
+
+```{math-exercise}
+#| label: k5-bruch-quot-3
+#| mode: numeric
+#| field-labels: pro Kanne
+#| zufall: |
+#|   b = {4, 5}
+#|   a = 7..19
+#|   bedingung: a > b
+#|   bedingung: a <= 3*b
+#|   bedingung: a % b != 0
+${{a}}$ Liter Saft werden auf ${{b}}$ Kannen verteilt. Wie viele Liter kommen in jede Kanne? Gib die Antwort als Kommazahl an.
+
+pro Kanne: _[{{a/b}}] Liter
+#| loesung
+${{a}} : {{b}} = {{a//b}}$ Rest ${{a%b}}$, also ${{a//b}}\frac{ {{a%b}} }{ {{b}} }$. Als Kommazahl: ${{a/b}}$ Liter.
+```
+
+::: {.hint}
+Als Bruch ist es $\frac{a}{b}$. Wandle in eine Kommazahl um, wie in der Merkbox.
+:::
+
+**Aufgabe 15** ★★ 🥖 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-bruch-quot-16
+#| mode: numeric
+#| field-labels: pro Beutel
+#| zufall: |
+#|   b = {2, 4, 5, 10}
+#|   a = 3..19
+#|   bedingung: a % b != 0
+#|   bedingung: a > b
+Ein Bäcker verteilt ${{a}}\,\text{kg}$ Mehl gleichmäßig auf ${{b}}$ Beutel. Wie viel Kilogramm kommen in einen Beutel? Gib das Ergebnis als Kommazahl an.
+
+pro Beutel: _[{{a/b}}] kg
+#| loesung
+${{a}}\,\text{kg} : {{b}} = {{a/b}}\,\text{kg}$.
+```
+
+::: {.hint}
+Menge durch Anzahl der Beutel.
+:::
+
+**Aufgabe 16** ★★ Bruch gegen Kommazahl
+
+```{math-exercise}
+#| label: k5-bruch-quot-17
+#| mode: string
+#| zufall: |
+#|   n = {2, 4, 5, 10}
+#|   z = 1..9
+#|   d = {20, 25, 30, 40, 50, 60, 70, 75, 80}
+#|   bedingung: z < n
+#|   x = z*100
+#|   y = d*n
+#|   w = x < y and "<" or (x > y and ">" or "=")
+Setze $\lt$, $\gt$ oder $=$ ein.
+
+$\frac{ {{z}} }{ {{n}} }$ _[{{w}}] ${{d/100}}$
+#| loesung
+$\frac{ {{z}} }{ {{n}} } = {{z/n}}$ als Kommazahl. Vergleiche mit ${{d/100}}$: also $\frac{ {{z}} }{ {{n}} } {{w}} {{d/100}}$.
+```
+
+::: {.hint}
+Schreibe den Bruch als Kommazahl, dann vergleichst du zwei Kommazahlen.
+:::
+
+## 4 · Gemischte Aufgaben – entscheide selbst
+
+Hier steht nicht dabei, was du rechnen sollst: Bruchteil berechnen, Anteil bestimmen oder gerecht verteilen?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Anteil, Bruchteil oder Verteilen?"}
+$3$ Kinder teilen sich $2$ Pizzen. Wie viel bekommt jedes?
+
+::: {.schritt frage="Was wird hier getan?"}
+Es wird **gerecht verteilt**. Also teilst du: $2 : 3 = \frac23$ Pizza.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 17** ★★ 🎂
+
+```{math-exercise}
+#| label: k5-bruch-quot-18
+#| mode: exact
+#| field-labels: Anteil
+#| zufall: |
+#|   a = {1, 2, 3, 4, 5}
+#|   b = {6, 7, 8, 9, 10, 11}
+#|   bedingung: ggT(a, b) == 1
+Zu einem Geburtstag gibt es ${{a}}$ Torten. ${{b}}$ Gäste teilen sie gerecht. Welchen Anteil einer Torte bekommt jeder?
+
+Anteil: _[{{a}}/{{b}}]
+#| loesung
+Verteilen: ${{a}} : {{b}} = \frac{ {{a}} }{ {{b}} }$.
+```
+
+::: {.hint}
+Wird hier verteilt, ein Teil berechnet oder ein Anteil gesucht?
+:::
+
+**Aufgabe 18** ★★ 🎯
+
+```{math-exercise}
+#| label: k5-bruch-quot-19
+#| zufall: |
+#|   n = {3, 4, 5, 6}
+#|   z = 1..5
+#|   k = 4..12
+#|   g = n*k
+#|   bedingung: z < n
+Ein Spielfeld hat ${{g}}$ Felder. $\frac{ {{z}} }{ {{n}} }$ davon sind rot. Wie viele Felder sind rot?
+
+rote Felder: _[{{z*k}}]
+#| loesung
+Bruchteil von einer Menge: ${{g}} : {{n}} = {{k}}$, mal ${{z}}$ ergibt ${{z*k}}$.
+```
+
+::: {.hint}
+Ein Bruch und eine Menge sind gegeben – gesucht ist ein Teil.
+:::
+
+**Aufgabe 19** ★★ ⚽
+
+```{math-exercise}
+#| label: k5-bruch-quot-20
+#| field-labels: Anteil
+#| zufall: |
+#|   N = {16, 18, 20, 22}
+#|   m = 5..11
+#|   bedingung: m < N
+Bei einem Turnier spielt ein Team ${{N}}$ Spiele und gewinnt ${{m}}$ davon. Welcher Anteil der Spiele wurde gewonnen?
+
+Anteil: _[{{m}}/{{N}}]
+#| loesung
+Teil durch Ganzes: $\frac{ {{m}} }{ {{N}} }$.
+```
+
+::: {.hint}
+Wie viele Spiele sind es insgesamt?
+:::
+
+**Aufgabe 20** ★★★ 🥤 zwei Schritte
+
+```{math-exercise}
+#| label: k5-bruch-quot-21
+#| mode: numeric
+#| field-labels: Saft pro Flasche
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   z = 2..3
+#|   k = 4..8
+#|   b = {4, 5}
+#|   bedingung: z < n
+#|   g = n*k
+#|   s = z*k
+#|   bedingung: s % b != 0
+Ein Kanister fasst ${{g}}$ Liter. $\frac{ {{z}} }{ {{n}} }$ davon sind gefüllt. Dieser Saft wird gleichmäßig auf ${{b}}$ Flaschen verteilt. Wie viele Liter kommen in eine Flasche? Gib das Ergebnis als Kommazahl an.
+
+pro Flasche: _[{{s/b}}] Liter
+#| loesung
+Gefüllt: ${{g}} : {{n}} \cdot {{z}} = {{s}}$ Liter. Verteilt: ${{s}} : {{b}} = {{s/b}}$ Liter pro Flasche.
+```
+
+::: {.hint}
+Erst ausrechnen, wie viel Saft im Kanister ist, dann verteilen.
+:::
+
+**Aufgabe 21** ★★★ 🍫 Ganzes gesucht
+
+```{math-exercise}
+#| label: k5-bruch-quot-22
+#| zufall: |
+#|   n = {4, 5}
+#|   z = 1..2
+#|   t = 5..20
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+Ein Rabatt von $\frac{ {{z}} }{ {{n}} }$ des Preises sind ${{z*t}}\,€$. Wie hoch war der Preis ohne Rabatt?
+
+Preis: _[{{n*t}}] €
+#| loesung
+$\frac{1}{ {{n}} }$ sind ${{z*t}} : {{z}} = {{t}}$ €, ganzer Preis: ${{n*t}}\,€$.
+```
+
+::: {.hint}
+Ist hier ein Teil, ein Anteil oder das Ganze gesucht?
+:::
+
+**Aufgabe 22** ⭐ Knobelaufgabe
 
 ```{math-exercise}
 #| label: k5-bruch-quot-6
 #| mode: numeric
-pro Person: _[1.4] Liter
+#| field-labels: Zähler
+Welcher Zähler $z$ macht $\frac14 \lt \frac{z}{24} \lt \frac13$ wahr? Es gibt genau einen.
+
+Zähler: _[7]
 ```
 
 ::: {.hint}
-$7 : 5 = \frac75 = 1\frac25$. Und $\frac25 = \frac{4}{10}$.
+Schreibe $\frac14$ und $\frac13$ mit dem Nenner $24$.
 :::
 
 ::: {.solution}
-$1{,}4$ Liter.
+$\frac14 = \frac{6}{24}$ und $\frac13 = \frac{8}{24}$, dazwischen liegt nur $\frac{7}{24}$.
 :::
