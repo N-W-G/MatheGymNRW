@@ -72,7 +72,7 @@ In der Zeile „Fahrrad“ stehen drei Striche, also kommen **3** Kinder mit dem
 #| zufall: |
 #|   t = {"Hund", "Katze", "Hamster", "Kaninchen", "Wellensittich"}
 #|   b = 1..4
-#|   e = 1..4
+#|   e = 2..4
 Bei einer Umfrage zu Haustieren zeigt die Strichliste bei „{{t}}“ {{b}} Fünferbündel und noch {{e}} einzelne Striche. Wie oft wurde „{{t}}“ genannt?
 
 Häufigkeit: _[{{5*b+e}}]
@@ -113,7 +113,7 @@ Apfel kommt **6**-mal vor, Banane **3**-mal, Erdbeere **3**-mal und Kiwi **1**-m
 und die Urliste hat 13 Einträge.
 :::
 
-**Aufgabe 4** ★★ 🔢 Wie viele Striche stehen in einer Strichliste für die Häufigkeit, und wie sieht sie aus?
+**Aufgabe 4** ★★ 🔢 Wie zeichnest du diese Häufigkeit als Strichliste?
 
 ```{math-exercise}
 #| label: k5-daten-strich-6
@@ -165,14 +165,14 @@ Fußball **7**, Fangen **4**, Seilspringen **3**, Gummitwist **2**. Probe: $7 + 
 #| label: k5-daten-strich-10
 #| zufall: |
 #|   b1 = 1..4
-#|   e1 = 0..4
+#|   e1 = 2..4
 #|   b2 = 1..3
-#|   e2 = 1..4
-#|   b3 = 0..2
-#|   e3 = 1..4
-Amseln: {{b1}} Fünferbündel und {{e1}} einzelne Striche.
-Spatzen: {{b2}} Fünferbündel und {{e2}} einzelne Striche.
-Meisen: {{b3}} Fünferbündel und {{e3}} einzelne Striche.
+#|   e2 = 2..4
+#|   b3 = 1..2
+#|   e3 = 2..4
+- Amseln: {{b1}} Fünferbündel und {{e1}} einzelne Striche
+- Spatzen: {{b2}} Fünferbündel und {{e2}} einzelne Striche
+- Meisen: {{b3}} Fünferbündel und {{e3}} einzelne Striche
 
 Wie viele Vögel hat Aylin insgesamt gezählt?
 
@@ -230,6 +230,8 @@ Katze minus Hamster: $9 - 4 = 5$. Fünf Kinder mehr haben eine Katze.
 
 ### Deine Aufgaben
 
+Erst geht es ums **Zusammenzählen**, dann ums **Unterschied-Bilden** (Abziehen), zum Schluss um beides.
+
 **Aufgabe 8** ★ 🎨
 
 ```{math-exercise}
@@ -250,7 +252,28 @@ ${{a}} + {{b}} + {{c}} + {{d}} = {{a+b+c+d}}$. Es haben **{{a+b+c+d}}** Kinder a
 Addiere alle Häufigkeiten.
 :::
 
-**Aufgabe 9** ★ 🐹
+**Aufgabe 9** ★★ 🎈 Luftballons auf dem Schulfest
+
+```{math-exercise}
+#| label: k5-daten-strich-15
+#| zufall: |
+#|   a = 6..15
+#|   b = 8..18
+#|   c = 5..12
+#|   d = 4..10
+#|   e = 3..9
+Am Stand wurden Luftballons verkauft: rot {{a}}, blau {{b}}, gelb {{c}}, grün {{d}}, lila {{e}}. Wie viele Ballons wurden insgesamt verkauft?
+
+Ballons insgesamt: _[{{a+b+c+d+e}}]
+#| loesung
+${{a}} + {{b}} + {{c}} + {{d}} + {{e}} = {{a+b+c+d+e}}$ Ballons.
+```
+
+::: {.hint}
+Es sind fünf Farben. Vergiss keine!
+:::
+
+**Aufgabe 10** ★ 🐹
 
 ```{math-exercise}
 #| label: k5-daten-strich-11
@@ -260,7 +283,7 @@ Addiere alle Häufigkeiten.
 #|   n = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
 #|   t = {"Hunde", "Katzen", "Hamster", "Fische"}
 #|   u = {"Vögel", "Schildkröten", "Mäuse"}
-{{n}} hat die Klasse befragt: {{a}} Kinder haben {{t}}, aber nur {{b}} Kinder haben {{u}}. Wie viele Kinder haben mehr {{t}} als {{u}}?
+{{n}} hat die Klasse befragt: {{a}} Kinder haben {{t}}, aber nur {{b}} Kinder haben {{u}}. Wie viele Kinder mehr haben {{t}} als {{u}}?
 
 Unterschied: _[{{a-b}}]
 #| loesung
@@ -271,7 +294,7 @@ ${{a}} - {{b}} = {{a-b}}$. Es sind **{{a-b}}** Kinder mehr.
 „Wie viele mehr“ fragt nach dem Unterschied. Welche Rechenart passt?
 :::
 
-**Aufgabe 10** ★★ 🎲 Beim Würfelspiel wurde 30-mal gewürfelt. Die Zahlen 1 bis 6 kamen unterschiedlich oft:
+**Aufgabe 11** ★★ 🎲 Beim Würfelspiel kamen die Zahlen 1 bis 6 unterschiedlich oft vor.
 
 ```{math-exercise}
 #| label: k5-daten-strich-5
@@ -279,7 +302,7 @@ ${{a}} - {{b}} = {{a-b}}$. Es sind **{{a-b}}** Kinder mehr.
 #|   a = 3..8
 #|   b = 3..8
 #|   n = {24, 30, 36}
-Beim Würfelspiel wurde {{n}}-mal gewürfelt. Die Sechs kam {{a}}-mal, die Eins {{b}}-mal. Wie oft kamen die Zahlen 2 bis 5 **zusammen**?
+Es wurde {{n}}-mal gewürfelt. Die Sechs kam {{a}}-mal, die Eins {{b}}-mal. Wie oft kamen die Zahlen 2 bis 5 **zusammen**?
 
 Anzahl: _[{{n-a-b}}]
 #| loesung
@@ -290,7 +313,7 @@ ${{n}} - {{a}} - {{b}} = {{n-a-b}}$.
 Alle Würfe zusammen sind die Gesamtzahl. Zieh die bekannten Würfe ab.
 :::
 
-**Aufgabe 11** ★★ ⚽ Fehlende Zahl in der Tabelle
+**Aufgabe 12** ★★ ⚽ Fehlende Zahl in der Tabelle
 
 ```{math-exercise}
 #| label: k5-daten-strich-12
@@ -311,28 +334,34 @@ ${{a}} + {{b}} + {{c}} = {{a+b+c}}$ Kinder haben schon gewählt. ${{T}} - {{a+b+
 Zähle erst zusammen, wie viele Kinder schon einer Sportart zugeordnet sind.
 :::
 
-**Aufgabe 12** ★★ 🍕 Lieblingsessen in der Schulkantine
+**Aufgabe 13** ★★★ 🍕 Lieblingsessen in der Schulkantine
 
 ```{math-exercise}
 #| label: k5-daten-strich-13
-#| field-labels: Pizza und Nudeln, mehr als Salat
+#| field-labels: Suppe, mehr als Salat und Suppe
 #| zufall: |
-#|   a = 8..14
-#|   b = 6..12
-#|   s = 2..5
-Die Klasse 5c wählt ihr Lieblingsessen: Pizza {{a}} Stimmen, Nudeln {{b}} Stimmen, Salat {{s}} Stimmen.
+#|   T = 24..28
+#|   a = 8..11
+#|   b = 6..9
+#|   s = 2..4
+#|   u = T - a - b - s
+#|   bedingung: u >= 2
+#|   bedingung: a > s + u
+Die Klasse 5c wählt ihr Lieblingsessen. Es stimmen {{T}} Kinder ab: Pizza {{a}}, Nudeln {{b}}, Salat {{s}}. Alle anderen wählen Suppe.
 
-Wie viele Stimmen haben Pizza und Nudeln zusammen? _[{{a+b}}]
-Wie viele Stimmen hat Pizza mehr als Salat? _[{{a-s}}]
+Wie viele Kinder wählen Suppe? _[{{u}}]
+Wie viele Kinder mehr wählen Pizza als Salat und Suppe **zusammen**? _[{{a-s-u}}]
 #| loesung
-Pizza und Nudeln: ${{a}} + {{b}} = {{a+b}}$. Pizza mehr als Salat: ${{a}} - {{s}} = {{a-s}}$.
+Suppe: ${{T}} - {{a}} - {{b}} - {{s}} = {{u}}$. Salat und Suppe zusammen: ${{s}} + {{u}} = {{s+u}}$.
+
+Pizza mehr: ${{a}} - {{s+u}} = {{a-s-u}}$.
 ```
 
 ::: {.hint}
-Bei „zusammen“ addierst du, bei „mehr als“ bildest du den Unterschied.
+Zuerst brauchst du die Zahl der Suppen-Stimmen. Danach bildest du eine Summe und einen Unterschied.
 :::
 
-**Aufgabe 13** ★★★ 🏊 Zwei unbekannte Zahlen
+**Aufgabe 14** ★★★ 🏊 Zwei unbekannte Zahlen
 
 ```{math-exercise}
 #| label: k5-daten-strich-14
@@ -355,20 +384,18 @@ Fußball: ${{k}} + {{d}} = {{k+d}}$. Probe: ${{k}} + {{k+d}} = {{s}}$ ✓
 Nimm die „Mehr“-Kinder weg. Dann sind beide Gruppen gleich groß.
 :::
 
-**Aufgabe 14** ⭐ Knobelaufgabe: In einer Umfrage wurden 25 Kinder gefragt. Genannt wurden nur „Hund“, „Katze“ und „Pferd“.
-„Pferd“ kam 4-mal vor, „Hund“ doppelt so oft wie „Katze“. Wie oft wurden „Katze“ und „Hund“ genannt?
+**Aufgabe 15** ⭐ Knobelaufgabe: Bei einer Umfrage mit 10 Stimmen wurden vier Sorten Eis genannt. Jede Sorte bekam **mindestens eine** Stimme, und
+**keine zwei Sorten** bekamen gleich viele Stimmen. Wie viele Stimmen kann die beliebteste Sorte **höchstens** bekommen haben?
 
 ```{math-exercise}
 #| label: k5-daten-strich-7
-#| field-labels: Katze, Hund
-Katze: _[7]
-Hund: _[14]
+Höchstens: _[4]
 ```
 
 ::: {.hint}
-Für Katze und Hund bleiben $25 - 4 = 21$ Stimmen. Hund ist doppelt so oft wie Katze – also teilt man die 21 in 3 gleiche Teile.
+Wie wenige Stimmen können die drei anderen Sorten zusammen haben, wenn alle verschieden sein müssen?
 :::
 
 ::: {.solution}
-$21 : 3 = 7$ für Katze, Hund $2 \cdot 7 = 14$. Probe: $7 + 14 + 4 = 25$ ✓
+Die drei anderen Sorten haben mindestens $1$, $2$ und $3$ Stimmen, zusammen $6$. Für die beliebteste bleiben höchstens $10 - 6 = 4$ Stimmen.
 :::

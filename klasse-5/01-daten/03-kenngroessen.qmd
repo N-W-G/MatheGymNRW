@@ -93,11 +93,11 @@ Suche erst den kleinsten und den größten Wurf. Dann ziehst du ab.
 ```{math-exercise}
 #| label: k5-daten-kenn-9
 #| zufall: |
-#|   w1 = 110..170
-#|   w2 = 110..170
-#|   w3 = 110..170
-#|   w4 = 110..170
-#|   w5 = 110..170
+#|   w1 = 250..380
+#|   w2 = 250..380
+#|   w3 = 250..380
+#|   w4 = 250..380
+#|   w5 = 250..380
 #|   bedingung: max(w1, w2, w3, w4, w5) - min(w1, w2, w3, w4, w5) > 10
 Beim Sportfest springen fünf Kinder: ${{w1}}\,\text{cm},\ {{w2}}\,\text{cm},\ {{w3}}\,\text{cm},\ {{w4}}\,\text{cm},\ {{w5}}\,\text{cm}$. Wie groß ist die Spannweite?
 
@@ -226,24 +226,22 @@ ${{m+d1}} + {{m+d2}} + {{m-d1-d2}} = {{3*m}}$ und ${{3*m}} : 3 = {{m}}$ Kastanie
 Wie viele Kastanien sind es zusammen? Durch wie viele Tage teilst du?
 :::
 
-**Aufgabe 8** ★★ 📊 Die Noten aus Aufgabe 1: $2,\ 3,\ 1,\ 4,\ 2,\ 3,\ 2$. Berechne den Mittelwert, auf zwei Nachkommastellen gerundet.
+**Aufgabe 8** ★★ 📿 Fünf Kinder fädeln beim Basteln Perlen auf: $4,\ 7,\ 9,\ 3$ und $12$ Perlen. Berechne den Mittelwert.
 
 ```{math-exercise}
 #| label: k5-daten-kenn-2
-#| mode: numeric
-#| tolerance: 0.01
-Mittelwert (auf zwei Nachkommastellen gerundet): _[17/7]
+Mittelwert: _[7] Perlen
 ```
 
 ::: {.hint}
-Summe: $2 + 3 + 1 + 4 + 2 + 3 + 2$. Teile durch die Anzahl der Noten. Runde auf zwei Stellen nach dem Komma.
+Zähle alle Perlen zusammen und teile durch die Anzahl der Kinder.
 :::
 
 ::: {.solution}
-Summe $17$, Anzahl $7$: $17 : 7 \approx 2{,}43$.
+$4 + 7 + 9 + 3 + 12 = 35$ und $35 : 5 = 7$ Perlen im Mittel.
 :::
 
-**Aufgabe 9** ★★ 🤸 Seilspringen in der Pause
+**Aufgabe 9** ★★ 🤸 Sport-AG
 
 ```{math-exercise}
 #| label: k5-daten-kenn-13
@@ -256,36 +254,39 @@ Summe $17$, Anzahl $7$: $17 : 7 \approx 2{,}43$.
 #|   n = {"Aylin", "Emil", "Mia", "Noah"}
 #|   bedingung: m - d1 - d2 - d3 - d4 >= 5
 #|   bedingung: d1 != d2
-{{n}} und vier Freunde zählen ihre Sprünge ohne Fehler: {{m+d1}}, {{m+d2}}, {{m+d3}}, {{m+d4}} und {{m-d1-d2-d3-d4}}. Wie viele Sprünge sind das im Mittel pro Kind?
+{{n}} und vier Freunde zählen in der Sport-AG ihre Hampelmänner: {{m+d1}}, {{m+d2}}, {{m+d3}}, {{m+d4}} und {{m-d1-d2-d3-d4}}. Wie viele Hampelmänner sind das im Mittel pro Kind?
 
 Mittelwert: _[{{m}}]
 #| loesung
-Summe: ${{5*m}}$ Sprünge bei 5 Kindern. ${{5*m}} : 5 = {{m}}$.
+Summe: ${{5*m}}$ Hampelmänner bei 5 Kindern. ${{5*m}} : 5 = {{m}}$.
 ```
 
 ::: {.hint}
 Zähle alle Sprünge zusammen. Wie viele Kinder sind es? Achte auf den Text: Es sind **fünf** Kinder.
 :::
 
-**Aufgabe 10** ★★ 🏀 Basketball-AG
+**Aufgabe 10** ★★ 📚 Lesezeit
 
 ```{math-exercise}
 #| label: k5-daten-kenn-14
 #| zufall: |
-#|   m = 5..14
-#|   d1 = -3..3
-#|   d2 = -3..3
-#|   d3 = -3..3
-#|   bedingung: m - d1 - d2 - d3 >= 2
-Die AG hat in vier Spielen {{m+d1}}, {{m+d2}}, {{m+d3}} und {{m-d1-d2-d3}} Körbe geworfen. Wie viele Körbe sind es durchschnittlich pro Spiel?
+#|   m = 15..40
+#|   d1 = -8..8
+#|   d2 = -8..8
+#|   d3 = -8..8
+#|   d4 = -8..8
+#|   d5 = -8..8
+#|   bedingung: m - d1 - d2 - d3 - d4 - d5 >= 5
+#|   bedingung: d1 != d2
+Mia liest an sechs Tagen in Folge: {{m+d1}}, {{m+d2}}, {{m+d3}}, {{m+d4}}, {{m+d5}} und {{m-d1-d2-d3-d4-d5}} Minuten. Wie viele Minuten liest sie durchschnittlich pro Tag?
 
-Körbe pro Spiel: _[{{m}}]
+Durchschnitt: _[{{m}}] Minuten
 #| loesung
-Gesamt: ${{4*m}}$ Körbe. ${{4*m}} : 4 = {{m}}$ Körbe pro Spiel.
+Summe: ${{6*m}}$ Minuten an 6 Tagen. ${{6*m}} : 6 = {{m}}$ Minuten pro Tag.
 ```
 
 ::: {.hint}
-„Durchschnittlich“ heißt: den Mittelwert bilden.
+Zähle die Minuten zusammen. Wie viele Tage sind es? Teile dann.
 :::
 
 **Aufgabe 11** ★★★ 📈 Ein Wert kommt dazu
@@ -309,17 +310,17 @@ ${{4*m+x}} : 5 = {{(4*m+x)//5}}$.
 Aus dem Mittelwert kannst du die Summe der ersten vier Tests zurückrechnen.
 :::
 
-**Aufgabe 12** ⭐ Knobelaufgabe: Drei Kinder sind im Mittel 11 Jahre alt. Zwei von ihnen sind 10 und 12 Jahre alt. Wie alt ist das dritte Kind?
+**Aufgabe 12** ⭐ Knobelaufgabe: Vier Kinder haben im Mittel $12$ Punkte. Ein fünftes Kind kommt dazu. Wie viele Punkte muss es haben, damit der Mittelwert aller fünf Kinder auf $13$ steigt?
 
 ```{math-exercise}
 #| label: k5-daten-kenn-7
-Alter: _[11] Jahre
+Punkte des fünften Kindes: _[17]
 ```
 
 ::: {.hint}
-Mittelwert 11 bei drei Kindern heißt: zusammen sind sie $3 \cdot 11$ Jahre alt.
+Überlege, wie viele Punkte alle fünf zusammen haben müssen – und wie viele die ersten vier schon haben.
 :::
 
 ::: {.solution}
-$3 \cdot 11 = 33$, $33 - 10 - 12 = 11$ Jahre.
+Fünf Kinder mit Mittelwert $13$: $5 \cdot 13 = 65$ Punkte zusammen. Die ersten vier haben $4 \cdot 12 = 48$. Das fünfte Kind braucht $65 - 48 = 17$ Punkte.
 :::
