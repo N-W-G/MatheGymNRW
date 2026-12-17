@@ -4,6 +4,8 @@ description: "Die Grundbegriffe der Geometrie unterscheiden und richtig benennen
 engine: markdown
 ---
 
+Gerade Linien sind die Bausteine der Geometrie. 📏 In dieser Lektion lernst du, sie zu unterscheiden, ihre Längen zu bestimmen und Strecken zu zählen.
+
 ```{=html}
 <svg viewBox="0 0 520 150" width="520" role="img" aria-label="Strecke AB mit zwei Endpunkten, Strahl mit einem Anfangspunkt, Gerade ohne Endpunkte">
   <g font-size="14" fill="#2b3648" stroke="#3b5bdb" stroke-width="2">
@@ -23,14 +25,45 @@ engine: markdown
 - Durch zwei verschiedene Punkte geht **genau eine** Gerade.
 :::
 
-## Deine Aufgaben
+## 1 · Strecke, Strahl oder Gerade?
 
-**Aufgabe 1:** Wie heißt die Linie? Schreibe *Strecke*, *Strahl* oder *Gerade*.
+Alles in der Geometrie beginnt mit geraden Linien. Es gibt drei Sorten, und du erkennst sie daran, **wo sie aufhören**: nirgends, nur auf einer Seite oder auf beiden Seiten. Schau dir immer die Enden an!
+
+### Vorgemacht
+
+::: {.schrittweise titel="🔦 Taschenlampe und Co."}
+Welche Linie passt: Strecke, Strahl oder Gerade?
+
+a) Der Lichtstrahl einer Taschenlampe, die im Dunkeln leuchtet.
+b) Die Kante deines Lineals.
+
+::: {.schritt frage="Wo fängt das Licht an, wo hört es auf?"}
+Das Licht beginnt an der **Lampe** (ein Anfangspunkt) und geht dann immer weiter, bis es etwas trifft. Wir stellen uns vor, es geht unendlich weit.
+:::
+
+::: {.schritt}
+**a)** Ein Anfangspunkt, ein Ende gibt es nicht: ein **Strahl**.
+:::
+
+::: {.schritt frage="Hat die Lineal-Kante ein Ende?"}
+Ja, an beiden Seiten. Du kannst sie ausmessen: Sie hat eine feste Länge.
+:::
+
+::: {.schritt}
+**b)** Zwei Endpunkte: eine **Strecke**.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 📏 Wie heißt die Linie?
 
 ```{math-exercise}
 #| label: k5-geo-linie-1
 #| mode: string_ci
 #| field-labels: a, b, c
+Schreibe *Strecke*, *Strahl* oder *Gerade*.
+
 a) Sie hat genau zwei Endpunkte: __[Strecke]
 b) Sie hat keinen Anfang und kein Ende: __[Gerade]
 c) Ein Lichtstrahl einer Taschenlampe: __[Strahl]
@@ -44,73 +77,437 @@ Die Taschenlampe ist der Anfangspunkt, das Licht geht (gedacht) unendlich weit.
 a) Strecke b) Gerade c) Strahl
 :::
 
-**Aufgabe 2:** Die Punkte $A$, $B$, $C$ und $D$ liegen so, dass keine drei auf einer Geraden liegen. Wie viele verschiedene Strecken kannst du zwischen ihnen zeichnen?
+**Aufgabe 2** ★ 🎨 Welcher Buchstabe passt?
+
+```{=html}
+<svg viewBox="0 0 280 145" width="280" style="max-width:100%;height:auto;" role="img" aria-label="Drei Linien a, b und c: a hat Pfeile an beiden Enden, b hat zwei Endpunkte, c hat einen Anfangspunkt und einen Pfeil"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#3b5bdb" stroke-width="2.5" fill="#3b5bdb"><line x1="45" y1="30" x2="255" y2="30"/><polygon points="38,30 52,23 52,37" stroke="none"/><polygon points="262,30 248,23 248,37" stroke="none"/></g><text x="12" y="35" font-size="17" font-weight="700" fill="#c2255c">a</text><g stroke="#2b8a3e" stroke-width="2.5" fill="#2b8a3e"><line x1="70" y1="75" x2="220" y2="75"/><circle cx="70" cy="75" r="4"/><circle cx="220" cy="75" r="4"/></g><text x="12" y="80" font-size="17" font-weight="700" fill="#c2255c">b</text><g stroke="#e8590c" stroke-width="2.5" fill="#e8590c"><line x1="60" y1="120" x2="250" y2="120"/><circle cx="60" cy="120" r="4"/><polygon points="262,120 248,113 248,127" stroke="none"/></g><text x="12" y="125" font-size="17" font-weight="700" fill="#c2255c">c</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-linie-7
+#| mode: string_ci
+#| field-labels: Strecke, Strahl, Gerade
+Welche Linie im Bild ist eine …
+
+Strecke? Linie __[b]
+
+Strahl? Linie __[c]
+
+Gerade? Linie __[a]
+```
+
+::: {.hint}
+Zähle die Endpunkte (dicke Punkte). Ein Pfeil bedeutet: Hier geht die Linie ohne Ende weiter.
+:::
+
+::: {.solution}
+Strecke: **b** (zwei Endpunkte). Strahl: **c** (ein Punkt, ein Pfeil). Gerade: **a** (nur Pfeile).
+:::
+
+**Aufgabe 3** ★★ 🔢 Endpunkte zählen
+
+```{math-exercise}
+#| label: k5-geo-linie-8
+#| field-labels: Strecke, Strahl, Gerade
+Wie viele Endpunkte (echte Anfangs- oder Endpunkte) hat …
+
+eine Strecke: _[2]
+
+ein Strahl: _[1]
+
+eine Gerade: _[0]
+```
+
+::: {.hint}
+Ein Pfeil an einem Ende heißt: Dort gibt es keinen Endpunkt.
+:::
+
+::: {.solution}
+Strecke: 2, Strahl: 1, Gerade: 0.
+:::
+
+**Aufgabe 4** ★★ 🏠 Linien im Alltag
+
+```{math-exercise}
+#| label: k5-geo-linie-9
+#| mode: string_ci
+#| field-labels: a, b, c, d
+Schreibe *Strecke*, *Strahl* oder *Gerade*. Denke dir die Linie so, wie sie gemeint ist.
+
+a) Die Kante einer Tischplatte: __[Strecke]
+b) Ein Laserpointer strahlt in den Nachthimmel: __[Strahl]
+c) Eine Straße, die man in Gedanken in beide Richtungen unendlich weit verlängert: __[Gerade]
+d) Die Seite eines Dreiecks im Heft: __[Strecke]
+```
+
+::: {.hint}
+Frage dich bei jeder Linie: Fängt sie irgendwo an? Hört sie irgendwo auf?
+:::
+
+::: {.solution}
+a) Strecke b) Strahl c) Gerade d) Strecke
+:::
+
+**Aufgabe 5** ★★★ 🧐 Stimmt das?
+
+```{math-exercise}
+#| label: k5-geo-linie-10
+#| mode: string_ci
+#| field-labels: a, b, c
+Schreibe *ja* oder *nein*. Die Punkte $A$ und $B$ sind verschieden.
+
+a) Die Strecke $\overline{AB}$ und die Strecke $\overline{BA}$ sind dieselbe Strecke. __[ja]
+b) Der Strahl von $A$ durch $B$ und der Strahl von $B$ durch $A$ sind derselbe Strahl. __[nein]
+c) Die Gerade durch $A$ und $B$ ist dieselbe wie die Gerade durch $B$ und $A$. __[ja]
+```
+
+::: {.hint}
+Bei Strecke und Gerade zählt nur, welche Punkte darauf liegen. Beim Strahl ist wichtig, wo er **anfängt** und in welche Richtung er läuft.
+:::
+
+::: {.solution}
+a) ja – gleiche zwei Endpunkte. b) nein – der erste fängt bei $A$ an, der zweite bei $B$ und läuft in die andere Richtung. c) ja – es ist dieselbe Gerade.
+:::
+
+**Aufgabe 6** ★★★ 🔦 Sachaufgabe: Lichtspiel
+
+```{math-exercise}
+#| label: k5-geo-linie-11
+#| mode: string_ci
+#| field-labels: Beide Lichter, Doppelt beleuchtet
+Lea steht im Punkt $S$ und leuchtet mit ihrer Taschenlampe genau durch den Punkt $T$. Ben steht in $T$ und leuchtet genau durch $S$.
+
+Alle beleuchteten Stellen zusammen bilden eine …: __[Gerade]
+
+Die Stellen, die von **beiden** Lampen beleuchtet werden, bilden eine …: __[Strecke]
+```
+
+::: {.hint}
+Zeichne $S$ und $T$ und beide Strahlen mit verschiedenen Farben. Wo liegen sie übereinander?
+:::
+
+::: {.solution}
+Leas Strahl geht von $S$ über $T$ hinaus, Bens Strahl von $T$ über $S$ hinaus. Zusammen bedecken sie die ganze **Gerade**. Beide leuchten nur zwischen $S$ und $T$: Das ist die **Strecke** $\overline{ST}$.
+:::
+
+## 2 · Längen von Strecken
+
+Strecken kannst du messen. Die Länge schreibt man $|\overline{AB}|$ (gelesen: „Länge der Strecke $AB$“). Liegt ein Punkt $B$ **zwischen** $A$ und $C$, dann setzt sich die lange Strecke aus den kurzen zusammen.
+
+::: {.merke}
+- Liegt $B$ zwischen $A$ und $C$: $|\overline{AC}| = |\overline{AB}| + |\overline{BC}|$.
+- Daraus folgt: $|\overline{BC}| = |\overline{AC}| - |\overline{AB}|$.
+- Der **Mittelpunkt** $M$ teilt die Strecke in zwei gleich lange Teile: $|\overline{AM}| = |\overline{AB}| : 2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="🥾 Weg zum Aussichtsturm"}
+Die Punkte $A$, $B$, $C$ liegen in dieser Reihenfolge auf einer Geraden. Es ist $|\overline{AC}| = 12\,\text{cm}$ und $|\overline{AB}| = 5\,\text{cm}$. Wie lang ist $\overline{BC}$? Und wo liegt der Mittelpunkt $M$ von $\overline{AC}$?
+
+::: {.schritt frage="Was hilft dir hier am meisten?"}
+Eine **Skizze**: $A$ links, $C$ rechts, $B$ irgendwo dazwischen.
+:::
+
+::: {.schritt}
+Die ganze Strecke ist die Summe der Teile: $12 = 5 + |\overline{BC}|$.
+:::
+
+::: {.schritt}
+Also $|\overline{BC}| = 12 - 5 = 7\,\text{cm}$.
+:::
+
+::: {.schritt frage="Wie findest du die Mitte?"}
+Halbiere die ganze Strecke: $|\overline{AM}| = 12 : 2 = 6\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ ➕ Teile zusammensetzen
+
+```{math-exercise}
+#| label: k5-geo-linie-12
+#| zufall: |
+#|   a = 3..15
+#|   b = 2..14
+Die Punkte $A$, $B$, $C$ liegen in dieser Reihenfolge auf einer Geraden. $|\overline{AB}| = {{a}}\,\text{cm}$ und $|\overline{BC}| = {{b}}\,\text{cm}$. Wie lang ist $\overline{AC}$?
+
+$|\overline{AC}| =$ _[{{a+b}}] cm
+#| loesung
+$B$ liegt zwischen $A$ und $C$, also addierst du: ${{a}} + {{b}} = {{a+b}}$.
+
+$|\overline{AC}| = {{a+b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Zeichne eine Skizze: Die beiden kleinen Strecken ergeben zusammen die große.
+:::
+
+**Aufgabe 2** ★ ✂️ Die Mitte finden
+
+```{math-exercise}
+#| label: k5-geo-linie-13
+#| zufall: |
+#|   k = 2..15
+#|   l = 2*k
+Die Strecke $\overline{AB}$ ist ${{l}}\,\text{cm}$ lang. Der Punkt $M$ liegt genau in der Mitte. Wie lang ist $\overline{AM}$?
+
+$|\overline{AM}| =$ _[{{k}}] cm
+#| loesung
+Halbiere: ${{l}} : 2 = {{k}}$.
+
+$|\overline{AM}| = {{k}}\,\text{cm}$.
+```
+
+::: {.hint}
+Der Mittelpunkt teilt die Strecke in zwei gleich lange Teile.
+:::
+
+**Aufgabe 3** ★★ ➖ Fehlende Länge
+
+```{math-exercise}
+#| label: k5-geo-linie-5
+#| zufall: |
+#|   a = 3..9
+#|   b = 3..12
+#|   c = a + b
+Die Punkte $A$, $B$, $C$ liegen in dieser Reihenfolge auf einer Geraden. $|\overline{AB}| = {{a}}\,\text{cm}$ und $|\overline{AC}| = {{c}}\,\text{cm}$. Wie lang ist $\overline{BC}$?
+
+$|\overline{BC}| =$ _[{{b}}] cm
+#| loesung
+Der Rest bis zum Ende: ${{c}} - {{a}} = {{b}}$.
+
+$|\overline{BC}| = {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Zeichne eine Skizze: $B$ liegt zwischen $A$ und $C$. Was fehlt noch bis $C$?
+:::
+
+**Aufgabe 4** ★★ 📐 Mitte in Millimetern
+
+```{math-exercise}
+#| label: k5-geo-linie-3
+#| zufall: |
+#|   l = 3..19
+Die Strecke $\overline{AB}$ ist ${{l}}\,\text{cm}$ lang. Der Punkt $M$ liegt genau in der Mitte. Wie lang ist $\overline{AM}$ in **Millimetern**?
+
+$|\overline{AM}| =$ _[{{l*5}}] mm
+#| loesung
+${{l}}\,\text{cm} = {{l*10}}\,\text{mm}$. Die Hälfte davon ist ${{l*10}} : 2 = {{l*5}}$.
+
+$|\overline{AM}| = {{l*5}}\,\text{mm}$.
+```
+
+::: {.hint}
+Rechne zuerst in Millimeter um ($1\,\text{cm} = 10\,\text{mm}$), dann halbiere.
+:::
+
+**Aufgabe 5** ★★★ 🧩 Mitte eines Teilstücks
+
+```{math-exercise}
+#| label: k5-geo-linie-14
+#| zufall: |
+#|   a = 3..12
+#|   h = 1..6
+#|   b = 2*h
+#|   c = 2..9
+Die Punkte $A$, $B$, $C$, $D$ liegen in dieser Reihenfolge auf einer Geraden. Es ist $|\overline{AB}| = {{a}}\,\text{cm}$, $|\overline{BC}| = {{b}}\,\text{cm}$ und $|\overline{CD}| = {{c}}\,\text{cm}$. Der Punkt $M$ ist der Mittelpunkt von $\overline{BC}$. Wie lang ist $\overline{AM}$?
+
+$|\overline{AM}| =$ _[{{a+h}}] cm
+#| loesung
+Von $B$ bis $M$ ist es die Hälfte von $\overline{BC}$: ${{b}} : 2 = {{h}}$.
+
+Dazu kommt $\overline{AB}$: ${{a}} + {{h}} = {{a+h}}$. Die Länge von $\overline{CD}$ brauchst du nicht.
+
+$|\overline{AM}| = {{a+h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Nicht jede Angabe wird gebraucht. Überlege, welche Teilstücke bis zu $M$ reichen.
+:::
+
+**Aufgabe 6** ★★ 🥾 Sachaufgabe: Klassenwanderung
+
+```{math-exercise}
+#| label: k5-geo-linie-15
+#| zufall: |
+#|   a = 300..900 schritt 50
+#|   b = 200..700 schritt 50
+Auf einem geraden Weg liegen die Jugendherberge $H$, der Aussichtsturm $T$ und der See $S$ in dieser Reihenfolge. Von $H$ bis $T$ sind es ${{a}}\,\text{m}$, von $T$ bis $S$ ${{b}}\,\text{m}$. Die Klasse geht von $H$ bis zum See und am Ende auf dem gleichen Weg zurück bis zum Turm $T$. Wie viele Meter sind das insgesamt?
+
+Weg: _[{{a+b+b}}] m
+#| loesung
+Hinweg: ${{a}} + {{b}} = {{a+b}}\,\text{m}$. Zurück bis $T$: noch ${{b}}\,\text{m}$.
+
+Insgesamt: ${{a+b}} + {{b}} = {{a+b+b}}\,\text{m}$.
+```
+
+::: {.hint}
+Zeichne den Weg als Strecke mit den drei Punkten und trage Hin- und Rückweg ein.
+:::
+
+## 3 · Strecken zählen
+
+Wie viele Strecken gibt es zwischen mehreren Punkten? Wenn du **systematisch** zählst, geht nichts verloren: Von jedem Punkt gehen Strecken zu allen **anderen** Punkten. Aber Vorsicht: Die Strecke von $A$ nach $B$ ist dieselbe wie von $B$ nach $A$ – sie darf nicht doppelt gezählt werden.
+
+::: {.merke}
+- Bei $n$ Punkten, von denen keine drei auf einer Geraden liegen, geht von jedem Punkt zu $n-1$ anderen eine Strecke.
+- Jede Strecke wird dabei zweimal gezählt. Deshalb: **Anzahl $= n \cdot (n-1) : 2$**.
+- Durch zwei verschiedene Punkte geht **genau eine** Gerade. Es gibt also gleich viele Geraden wie Strecken.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Strecken zwischen vier Punkten"}
+Wie viele Strecken gibt es zwischen den Punkten $A$, $B$, $C$, $D$ (keine drei auf einer Geraden)?
+
+::: {.schritt frage="Wie zählst du ohne Doppeltes?"}
+Gehe die Punkte der Reihe nach durch und zähle nur die Strecken zu den Punkten, die **noch nicht** dran waren.
+:::
+
+::: {.schritt}
+Von $A$: $\overline{AB}$, $\overline{AC}$, $\overline{AD}$ → **3**.
+:::
+
+::: {.schritt}
+Von $B$ (ohne $A$): $\overline{BC}$, $\overline{BD}$ → **2**. Von $C$: $\overline{CD}$ → **1**.
+:::
+
+::: {.schritt}
+Zusammen: $3 + 2 + 1 = 6$ Strecken.
+
+::: {.warum}
+Mit der Formel: $4 \cdot 3 : 2 = 6$. Das passt, denn jede Strecke wird beim „von jedem Punkt aus zählen“ zweimal gefunden.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🔷 Vier Punkte
 
 ```{math-exercise}
 #| label: k5-geo-linie-2
+Die Punkte $A$, $B$, $C$ und $D$ liegen so, dass keine drei auf einer Geraden liegen. Wie viele verschiedene Strecken kannst du zwischen ihnen zeichnen?
+
 Anzahl der Strecken: _[6]
 ```
 
 ::: {.hint}
-Zähle systematisch: $\overline{AB}, \overline{AC}, \overline{AD}$, dann von $B$ aus nur noch die neuen …
+Zähle systematisch: Zuerst alle Strecken von $A$ aus, dann von $B$ aus nur noch die neuen …
 :::
 
 ::: {.solution}
 $\overline{AB}, \overline{AC}, \overline{AD}, \overline{BC}, \overline{BD}, \overline{CD}$ – das sind **6** Strecken.
 :::
 
-**Aufgabe 3:** Die Strecke $\overline{AB}$ ist $7{,}5\,\text{cm}$ lang. Der Punkt $M$ liegt genau in der Mitte. Wie lang ist $\overline{AM}$ in Millimetern?
+**Aufgabe 2** ★ ⭐ Sternbild
 
 ```{math-exercise}
-#| label: k5-geo-linie-3
-#| mode: numeric
-$|\overline{AM}| =$ _[37.5] mm
+#| label: k5-geo-linie-16
+#| zufall: |
+#|   n = 3..6
+Ein Sternbild hat ${{n}}$ Sterne. Keine drei Sterne liegen auf einer Linie. Wie viele Verbindungsstrecken kannst du zwischen den Sternen zeichnen?
+
+Anzahl: _[{{n*(n-1)//2}}]
+#| loesung
+Von jedem Stern gehen ${{n-1}}$ Strecken aus: ${{n}} \cdot {{n-1}} = {{n*(n-1)}}$.
+
+Jede Strecke wurde doppelt gezählt: ${{n*(n-1)}} : 2 = {{n*(n-1)//2}}$.
 ```
 
 ::: {.hint}
-$7{,}5\,\text{cm} = 75\,\text{mm}$. Die Hälfte davon …
+Von jedem Stern gehen Strecken zu allen anderen. Jede Strecke ist dabei doppelt dabei.
 :::
 
-::: {.solution}
-$75\,\text{mm} : 2 = 37{,}5\,\text{mm}$.
-:::
-
-**Aufgabe 4:** Wie viele Strecken kannst du zwischen 5 Punkten zeichnen, von denen keine drei auf einer Geraden liegen?
+**Aufgabe 3** ★★ 📈 Mehr Punkte
 
 ```{math-exercise}
 #| label: k5-geo-linie-4
-Anzahl: _[10]
+#| zufall: |
+#|   n = 5..9
+Wie viele Strecken kannst du zwischen ${{n}}$ Punkten zeichnen, von denen keine drei auf einer Geraden liegen?
+
+Anzahl: _[{{n*(n-1)//2}}]
+#| loesung
+Von jedem Punkt gehen ${{n-1}}$ Strecken aus: ${{n}} \cdot {{n-1}} = {{n*(n-1)}}$.
+
+Doppelt gezählt, also halbieren: ${{n*(n-1)}} : 2 = {{n*(n-1)//2}}$ Strecken.
 ```
 
 ::: {.hint}
-Von jedem Punkt gehen 4 Strecken aus. Aber jede Strecke wird dabei doppelt gezählt.
+Von jedem Punkt gehen Strecken zu allen anderen. Aber jede Strecke wird dabei doppelt gezählt.
 :::
 
-::: {.solution}
-$5 \cdot 4 : 2 = 10$ Strecken.
-:::
-
-**Aufgabe 5:** Die Punkte $A$, $B$, $C$ liegen in dieser Reihenfolge auf einer Geraden. $|\overline{AB}| = 4\,\text{cm}$ und $|\overline{AC}| = 11\,\text{cm}$. Wie lang ist $\overline{BC}$?
+**Aufgabe 4** ★★ 📏 Geraden zählen
 
 ```{math-exercise}
-#| label: k5-geo-linie-5
-$|\overline{BC}| =$ _[7] cm
+#| label: k5-geo-linie-17
+#| zufall: |
+#|   n = 4..8
+Du zeichnest ${{n}}$ Punkte. Keine drei liegen auf einer Geraden. Durch je zwei Punkte legst du eine Gerade. Wie viele verschiedene Geraden entstehen?
+
+Anzahl: _[{{n*(n-1)//2}}]
+#| loesung
+Durch zwei Punkte geht genau eine Gerade, also gibt es so viele Geraden wie Punktpaare.
+
+Von jedem Punkt aus ${{n-1}}$ Geraden, doppelt gezählt: ${{n}} \cdot {{n-1}} : 2 = {{n*(n-1)//2}}$.
 ```
 
 ::: {.hint}
-Zeichne eine Skizze: $B$ liegt zwischen $A$ und $C$.
+Jede Gerade geht durch genau zwei der Punkte – wie viele Paare gibt es?
 :::
 
-::: {.solution}
-$11 - 4 = 7\,\text{cm}$.
+**Aufgabe 5** ★★★ ↩️ Rückwärts gedacht
+
+```{math-exercise}
+#| label: k5-geo-linie-18
+#| zufall: |
+#|   n = 4..8
+#|   s = n*(n-1)//2
+Zwischen einigen Punkten, von denen keine drei auf einer Geraden liegen, kannst du genau ${{s}}$ Strecken zeichnen. Wie viele Punkte sind es?
+
+Punkte: _[{{n}}]
+#| loesung
+Probiere: Bei ${{n}}$ Punkten sind es ${{n}} \cdot {{n-1}} : 2 = {{s}}$ Strecken. Das passt.
+
+Es sind ${{n}}$ Punkte.
+```
+
+::: {.hint}
+Probiere es aus: Wie viele Strecken gibt es bei 3, 4, 5 … Punkten? Wann stimmt die Anzahl?
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: Drei Geraden können sich höchstens in wie vielen Punkten schneiden? Und vier Geraden?
+**Aufgabe 6** ★★ 🎂 Sachaufgabe: Geburtstagsgruß
+
+```{math-exercise}
+#| label: k5-geo-linie-19
+#| zufall: |
+#|   n = 5..9
+Auf Emils Geburtstag sind ${{n}}$ Kinder. Zur Begrüßung gibt jedes Kind jedem anderen Kind einmal ein High-Five. Wie viele High-Fives gibt es? (Denke dir die Kinder als Punkte und jedes High-Five als Strecke.)
+
+High-Fives: _[{{n*(n-1)//2}}]
+#| loesung
+Jedes Kind gibt ${{n-1}}$ High-Fives, also zählen wir ${{n}} \cdot {{n-1}} = {{n*(n-1)}}$. Ein High-Five gehört aber zu zwei Kindern, deshalb halbieren wir:
+
+${{n*(n-1)}} : 2 = {{n*(n-1)//2}}$ High-Fives.
+```
+
+::: {.hint}
+Das ist dieselbe Frage wie bei den Strecken zwischen Punkten: Welche Paare gibt es?
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Schnittpunkte
 
 ```{math-exercise}
 #| label: k5-geo-linie-6
 #| field-labels: drei, vier
+Drei Geraden können sich höchstens in wie vielen Punkten schneiden? Und vier Geraden?
+
 drei Geraden: _[3]
+
 vier Geraden: _[6]
 ```
 
