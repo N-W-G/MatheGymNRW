@@ -9,6 +9,11 @@ engine: markdown
 
 **Aufgabe 1 – Strichliste (4 P.)**
 
+Zum Zählen kannst du diese Strichliste benutzen:
+
+::: {.strichliste zeilen="rot, blau, grün, gelb"}
+:::
+
 ```{math-exercise}
 #| label: k5-daten-test-1
 #| thema: klasse-5/01-daten/01-strichlisten

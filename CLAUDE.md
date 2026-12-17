@@ -83,6 +83,10 @@ früheren Lektionen der Klasse (Reihenfolge der Seitenleiste, neueste zuerst). E
 `scripts/im_bild_a.py`/`im_bild_b.py` mit `scripts/svgkit.py` (`PYTHONPATH=scripts python scripts/im_bild_a.py .`).
 Projekt-Einstellungen `lernbausteine: fach:` (für den KI-Auftrag) und `stufe: klasse-` (Pfad-Präfix).
 
+**Strichliste** – `::: {.strichliste zeilen="Apfel, Banane, Kiwi"}` + `:::` → Tabelle zum Anklicken
+(+ / − je Zeile, jeder fünfte Strich quer, „Neu anfangen“, im Browser gespeichert). Zeigt die Anzahl bewusst
+nicht an. Immer verwenden, wenn eine Aufgabe „Zähle mit einer Strichliste“ verlangt.
+
 **Nachschlagen** – Knopf „📖 Nachschlagen“ unten links auf jeder Seite, Inhalt aus `nachschlagen.qmd`:
 `##` = Reiter (Formelsammlung, Glossar), `###` = Eintrag, `{ab="9"}` = ab Klasse 9 (Filter „Bis Klasse N“
 nach Pfad `klasse-N/`). Einträge schmal halten (Leiste ist 460 px breit): eine Formel pro Zeile, keine

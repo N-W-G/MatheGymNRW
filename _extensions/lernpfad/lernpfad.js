@@ -88,6 +88,9 @@
       testCol: 'Test', testBestCol: 'Best result', testLastCol: 'Last', testTries: 'Attempts',
       testOpen: 'not taken yet', testNone: 'There are no tests for your grades yet.',
       keysTitle: 'Keyboard shortcuts',
+      viewTitle: 'View and start page', viewEx: 'Exercises',
+      viewOptions: [['compact', 'Compact: answer field with ✓, everything else behind ⋯ (opens by itself after a wrong answer)'], ['full', 'Detailed: all buttons always visible']],
+      quickCheck: 'Check', quickMore: 'More: hints, solution, feedback',
       startTitle: 'Start page', startIntro: 'Where should the site open when you come back?',
       startOptions: [['overview', 'Overview (choose your level)'], ['track', 'My last level'], ['last', 'The page I visited last']],
       startNote: 'The logo at the top left always leads to the overview.', startSaved: 'Saved.',
@@ -156,6 +159,9 @@
       testCol: 'Test', testBestCol: 'Bestes Ergebnis', testLastCol: 'Zuletzt', testTries: 'Versuche',
       testOpen: 'noch nicht geschrieben', testNone: 'Für deine Klassen gibt es noch keine Tests.',
       keysTitle: 'Tastenkürzel',
+      viewTitle: 'Ansicht und Startseite', viewEx: 'Aufgaben',
+      viewOptions: [['compact', 'Kompakt: Antwortfeld mit ✓, alles andere hinter ⋯ (klappt nach einer falschen Antwort von selbst auf)'], ['full', 'Ausführlich: alle Knöpfe immer sichtbar']],
+      quickCheck: 'Überprüfen', quickMore: 'Mehr: Hinweise, Lösung, Feedback',
       startTitle: 'Startseite', startIntro: 'Wo soll die Seite starten, wenn du wiederkommst?',
       startOptions: [['overview', 'Übersicht (Klassenwahl)'], ['track', 'Zuletzt bearbeitete Klasse'], ['last', 'Zuletzt bearbeitete Seite']],
       startNote: 'Das Logo oben links führt immer zur Übersicht.', startSaved: 'Gespeichert.',
@@ -1567,11 +1573,11 @@
       search.after(ul);
     }
     document.addEventListener('click', (e) => {
-      const a = e.target.closest && e.target.closest('a[href$="#einstellungen"], a[href$="#tastenkuerzel"], a[href$="#startseite"]');
+      const a = e.target.closest && e.target.closest('a[href$="#einstellungen"], a[href$="#tastenkuerzel"], a[href$="#startseite"], a[href$="#ansicht"]');
       if (!a) return;
       e.preventDefault();
       const h = a.getAttribute('href');
-      if (h.endsWith('#einstellungen')) openSettings(); else if (h.endsWith('#startseite')) openStart(); else openKeys();
+      if (h.endsWith('#einstellungen')) openSettings(); else if (h.endsWith('#startseite') || h.endsWith('#ansicht')) openView(); else openKeys();
     });
     // Beim Betreten der Website (neuer Tab, Lesezeichen) entscheidet index.html über die Startseite;
     // innerhalb einer Sitzung zeigt sie immer die Übersicht.
@@ -1597,21 +1603,65 @@
     dlg.showModal();
     return dlg;
   }
-  // Startseite wählen: selection.start = overview | track | last (ausgewertet im Kopf von index.html)
-  function openStart() {
-    const cur = selection.start || 'overview';
-    const dlg = dialog('lp-start', `🏠 ${T.startTitle}`, `<p>${T.startIntro}</p><div class="lp-start-options">` +
-      T.startOptions.map(([v, label]) => `<label class="form-check"><input class="form-check-input" type="radio" name="lp-start" value="${v}"${v === cur ? ' checked' : ''}> <span class="form-check-label">${label}</span></label>`).join('') +
-      `</div><p class="lp-start-note">${T.startNote} <span class="lp-start-saved" role="status"></span></p>`);
+  // Ansicht (selection.ansicht = compact | full) und Startseite (selection.start = overview | track | last,
+  // ausgewertet im Kopf von index.html) in einem Dialog
+  function openView() {
+    const radios = (name, opts, cur) => opts.map(([v, label]) =>
+      `<label class="form-check"><input class="form-check-input" type="radio" name="${name}" value="${v}"${v === cur ? ' checked' : ''}> <span class="form-check-label">${label}</span></label>`).join('');
+    const dlg = dialog('lp-start', `⚙️ ${T.viewTitle}`,
+      `<fieldset><legend>${T.viewEx}</legend><div class="lp-start-options">${radios('lp-view', T.viewOptions, viewMode())}</div></fieldset>` +
+      `<fieldset><legend>${T.startTitle}</legend><p>${T.startIntro}</p><div class="lp-start-options">${radios('lp-start', T.startOptions, selection.start || 'overview')}</div>` +
+      `<p class="lp-start-note">${T.startNote}</p></fieldset><p class="lp-start-saved" role="status"></p>`);
     const first = dlg.querySelector('input:checked') || dlg.querySelector('input');
     if (first) first.focus();
     dlg.addEventListener('change', (e) => {
-      if (!e.target.name || e.target.name !== 'lp-start') return;
-      selection.start = e.target.value;
+      if (e.target.name === 'lp-start') selection.start = e.target.value;
+      else if (e.target.name === 'lp-view') { selection.ansicht = e.target.value; applyView(); }
+      else return;
       saveSelection();
       dlg.querySelector('.lp-start-saved').textContent = T.startSaved;
     });
   }
+
+  // ---------------------------------------------------------------- Kompakte Aufgaben-Ansicht
+  // Kompakt (Standard): je Aufgabe nur Antwortfeld + ✓ (Enter prüft ohnehin); Prüfen-Leiste und
+  // Hinweis/Lösung hinter ⋯. Nach einer falschen Antwort klappt die Hilfeleiste von selbst auf.
+  // Tests (.lp-test) bleiben unverändert.
+  const viewMode = () => selection.ansicht === 'full' ? 'full' : 'compact';
+  function applyView() { document.body.classList.toggle('lp-kompakt', viewMode() === 'compact'); }
+  const compactCells = {};
+  function setupCompact() {
+    for (const cell of document.querySelectorAll('.math-exercise-cell')) {
+      if (cell.closest('.lp-test') || cell.querySelector('.lp-quick')) continue;
+      const q = cell.querySelector('.math-exercise-question');
+      const check = cell.querySelector('.math-check-btn');
+      if (!q || !check) continue;
+      const box = document.createElement('span');
+      box.className = 'lp-quick';
+      box.innerHTML = `<button type="button" class="lp-quick-check" title="${T.quickCheck} (Enter)" aria-label="${T.quickCheck}">✓</button>` +
+        `<button type="button" class="lp-quick-more" aria-expanded="false" title="${T.quickMore}" aria-label="${T.quickMore}">⋯</button>`;
+      const inputs = q.querySelectorAll('input, textarea, math-field');
+      const last = inputs[inputs.length - 1];
+      if (last) last.after(box); else q.appendChild(box);
+      const more = box.querySelector('.lp-quick-more');
+      box.querySelector('.lp-quick-check').addEventListener('click', () => check.click());
+      more.addEventListener('click', () => {
+        const open = cell.classList.toggle('lp-open');
+        more.setAttribute('aria-expanded', String(open));
+      });
+      const id = q.id && q.id.replace(/-question$/, '');
+      if (!id) continue;
+      compactCells[id] = cell;
+      const r = state.ex && state.ex[id];
+      if (r && r.attempts && !r.solved) cell.classList.add('lp-falsch');   // früher schon falsch versucht
+    }
+  }
+  document.addEventListener('ctm:result', (event) => {
+    const d = event.detail || {};
+    const cell = d.id && compactCells[d.id];
+    if (!cell || d.status === 'invalid') return;
+    cell.classList.toggle('lp-falsch', d.status !== 'correct');
+  });
   const K = (k) => k.split('+').map(x => `<kbd>${x}</kbd>`).join(' + ');
   function openKeys() {
     dialog('lp-keys', `⌨️ ${T.keysTitle}`, `<table class="table lp-keys-table"><tbody>` +
@@ -1641,11 +1691,13 @@
   }
 
   setupMenu();
+  applyView();
   setupKeys();
   setupLayoutToggles();
   setupExercises();
   setupTests();
   setupLkBlocks();
+  setupCompact();
   refreshExercises();
   fetch(url('course.json'))
     .then(r => r.json())

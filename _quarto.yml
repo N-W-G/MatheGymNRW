@@ -17,6 +17,7 @@ website:
   title: "Mathe NRW"
   description: "Mathe am Gymnasium in NRW, Klasse 5 bis 13 – Schritt für Schritt üben, direkt im Browser."
   site-url: "https://n-w-g.github.io/MatheGymNRW/"
+  favicon: favicon.svg
   repo-url: "https://github.com/N-W-G/MatheGymNRW"
   page-navigation: true
   bread-crumbs: false
@@ -33,7 +34,7 @@ website:
       # Wird von lernpfad.js mit Serie / XP / Fortschrittsbalken befüllt
       - text: "&nbsp;"
         href: fortschritt.qmd
-      # ☰-Menü; lernpfad.js setzt es rechts neben die Suche. #einstellungen, #startseite und #tastenkuerzel öffnen Dialoge.
+      # ☰-Menü; lernpfad.js setzt es rechts neben die Suche. #einstellungen, #ansicht und #tastenkuerzel öffnen Dialoge.
       - icon: list
         aria-label: "Menü"
         menu:
@@ -59,9 +60,9 @@ website:
           - text: "Einstellungen"
             icon: gear
             href: "#einstellungen"
-          - text: "Startseite"
-            icon: house
-            href: "#startseite"
+          - text: "Ansicht und Startseite"
+            icon: layout-text-window
+            href: "#ansicht"
           - text: "Tastenkürzel"
             icon: keyboard
             href: "#tastenkuerzel"

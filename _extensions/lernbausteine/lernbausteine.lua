@@ -58,12 +58,17 @@
 --   :::
 --   ::::::
 --
+-- 4) Strichliste zum Anklicken (Striche per Knopf, jeder fünfte quer; die Anzahl wird nicht verraten):
+--
+--   ::: {.strichliste zeilen="Apfel, Banane, Erdbeere, Kiwi"}
+--   :::
+--
 -- Gemeinsame Einstellungen (optional):
 --   lernbausteine:
 --     fach: Mathematik      # für die KI-Beispiele
 --     stufe: klasse-        # Pfad-Präfix vor der Stufe (klasse-9/… -> 9); gilt auch für Nachschlagen
 --
--- Schritt für Schritt und Im Bild werden nur auf Seiten geladen, die sie benutzen; Nachschlagen auf allen.
+-- Schritt für Schritt, Im Bild und Strichliste werden nur auf Seiten geladen, die sie benutzen; Nachschlagen auf allen.
 
 local schritte_geladen = false
 
@@ -88,6 +93,19 @@ local function imbild_laden()
     version = "0.1.0",
     scripts = { { path = "imbild.js", afterBody = true } },
     stylesheets = { "lernbausteine.css", "imbild.css" },
+  })
+end
+
+local strichliste_geladen = false
+
+local function strichliste_laden()
+  if strichliste_geladen or not quarto.doc.is_format("html") then return end
+  strichliste_geladen = true
+  quarto.doc.add_html_dependency({
+    name = "lernbausteine-strichliste",
+    version = "0.1.0",
+    scripts = { { path = "strichliste.js", afterBody = true } },
+    stylesheets = { "lernbausteine.css" },
   })
 end
 
@@ -138,6 +156,7 @@ return {
     Div = function(div)
       if div.classes:includes("schrittweise") or div.classes:includes("schritt") then schritte_laden() end
       if div.classes:includes("ib-beispiele") or div.classes:includes("bild-erklaerung") then imbild_laden() end
+      if div.classes:includes("strichliste") then strichliste_laden() end
     end,
   },
 }

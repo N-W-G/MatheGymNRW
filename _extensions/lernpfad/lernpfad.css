@@ -327,7 +327,9 @@ body.lp-has-menu .ai-feedback-gear { display: none !important; }
 .lp-keys-table td:first-child { white-space: nowrap; }
 .lp-start-options { display: grid; gap: .45rem; margin: .4rem 0 .9rem; }
 .lp-start-note { font-size: .9em; color: var(--bs-secondary-color, #666); margin: 0; }
-.lp-start-saved { color: #198754; font-weight: 600; }
+.lp-start fieldset { margin-bottom: 1rem; }
+.lp-start legend { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; }
+.lp-start-saved { color: #198754; font-weight: 600; margin: 0; min-height: 1.2em; }
 kbd { background: #f1f3f5; color: #343a40; border: 1px solid #ced4da; border-bottom-width: 2px; border-radius: 4px; padding: .05rem .35rem; font-size: .85em; }
 
 /* ---------- Tests (Klassenarbeit / Eingangstest) */
@@ -368,3 +370,19 @@ kbd { background: #f1f3f5; color: #343a40; border: 1px solid #ced4da; border-bot
 .lp-timer-low { background: #c2410c; }
 .lp-timer-over { background: #b91c1c; }
 @media print { .lp-timer { display: none; } }
+
+/* ---------- Kompakte Aufgaben-Ansicht (body.lp-kompakt, Umschalter in ☰ → Ansicht und Startseite) ---------- */
+.lp-quick { display: none; }
+.lp-kompakt .lp-quick { display: inline-flex; gap: .3rem; vertical-align: middle; margin-left: .4rem; }
+.lp-quick button { width: 2.1rem; height: 2.1rem; padding: 0; border-radius: .5rem; line-height: 1; font-size: 1.05rem; cursor: pointer;
+  border: 1px solid var(--lp-border, #d0d7e2); background: var(--lp-surface, #fff); color: var(--bs-secondary-color, #556); }
+.lp-quick .lp-quick-check { background: var(--bs-primary, #3b5bdb); border-color: var(--bs-primary, #3b5bdb); color: #fff; font-weight: 700; }
+.lp-quick button:hover { filter: brightness(.95); }
+.lp-quick .lp-quick-more[aria-expanded="true"] { background: var(--lp-soft, #eef2ff); }
+.lp-kompakt .math-exercise-cell:not(.lp-open) .math-exercise-controls { display: none; }
+.lp-kompakt .math-exercise-cell:not(.lp-open):not(.lp-falsch) + .lp-helpbar { display: none; }
+.lp-kompakt .math-exercise-cell .math-exercise-question { margin-bottom: 0; }
+.lp-kompakt .math-exercise-cell .math-feedback-area:not(:empty) { margin-top: .6rem; }
+.lp-kompakt .math-exercise-cell.lp-solved .lp-quick-check { background: #2f9e44; border-color: #2f9e44; }
+.lp-kompakt .math-exercise-cell:not(.lp-open) { padding: .55rem .65rem; margin-top: .6rem; }
+.lp-kompakt .math-exercise-cell:has(.math-pool-reload):not(.lp-open) { padding-top: 2.7rem; }
