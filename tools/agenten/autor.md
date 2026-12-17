@@ -14,6 +14,16 @@ andere Themenfelder. Das Zusammenführen (Seitenleiste, Gesamt-Render, Push) mac
 4. Vorbild: `klasse-5/04-rechnen/02-schriftlich-multiplizieren.qmd` (Aufbau, Zufallsregeln, `#| loesung`).
 5. Was es in deinem Themenfeld schon gibt (alte Lektionen dürfen umgebaut/ersetzt werden).
 
+## Wichtig aus dem Pilot
+
+- `AUSBAU-MUSTER.md` **§5b** listet die Fehler, die Prüfer im Pilot am häufigsten fanden – von Anfang an vermeiden.
+- Vergleiche (<, >, =) als Auswahlfeld (§5), ggT/kgV so geschrieben.
+- Ein Abschnitt „Gemischte Sachaufgaben – entscheide selbst“ (Kind wählt die Rechenart) ist erwünscht, wo
+  das Thema es hergibt. Sonst gilt streng: eine Rechenart je Teilbereich, Mischen nur im Päckchen.
+- **Vorhandene Labels behalten**, wenn die Aufgabe inhaltlich bleibt (sonst geht Lernenden ihr Fortschritt
+  verloren); neue Aufgaben bekommen neue Labels mit dem Präfix aus dem Auftrag.
+- Grafiken: SVG direkt im Markdown oder `{plotter}` (JSXGraph), wo es das Verständnis wirklich trägt.
+
 ## Ablauf
 
 1. **Gliederung** nach Lernschema festlegen (Teilbereiche, Lektionen, Test) und kurz notieren.
@@ -21,15 +31,13 @@ andere Themenfelder. Das Zusammenführen (Seitenleiste, Gesamt-Render, Push) mac
    vorher per `grep -rn "label: <präfix>" klasse-*` auf Eindeutigkeit prüfen.
 3. **Rendern:** jede Seite einzeln `quarto render klasse-N/NN-modul/NN-name.qmd`; Ausgabe auf `ERROR`
    prüfen (Fehler in Zufallsregeln brechen das Rendern nicht ab).
-4. **Prüfen – erste Runde, Befunde VOR dem Reparieren festhalten** (für den Methodenvergleich):
-   - nativ: `python tools/native-pruefen.py _site/klasse-N/NN-modul`
-   - Browser, **volle** Prüfung (nur in dieser ersten Runde): Server
-     `python -m http.server <port> -d _site` (Port steht im Auftrag, im Hintergrund starten), dann je Seite
-     `WAIT=7000 node tools/headless-check.mjs http://localhost:<port>/<pfad>.html tools/zufall-pruefen.js`;
-     Test-Seite zusätzlich mit `tools/test-pruefen.js`.
-   - Schreibe beide Befundlisten unverändert in `PRUEFBERICHT-<präfix>.md` (Abschnitt „Runde 1“).
-5. **Reparieren**, neu rendern, erneut prüfen – ab jetzt reicht nativ + Browser mit `STICHPROBE=3`.
-   Bis alles grün ist.
+4. **Prüfen:** nativ `python tools/native-pruefen.py _site/klasse-N/NN-modul` (alle Varianten, Sekunden) –
+   bis 0 Fehler. Danach Browser nur als **Stichprobe**: Server `python -m http.server <port> -d _site`
+   (Port im Auftrag, im Hintergrund), je Seite
+   `STICHPROBE=3 WAIT=7000 node tools/headless-check.mjs http://localhost:<port>/<pfad>.html tools/zufall-pruefen.js`,
+   Test-Seite zusätzlich mit `tools/test-pruefen.js` (muss 100 % ergeben). Browserläufe nie parallel
+   starten (das Werkzeug wartet ohnehin auf eine rechnerweite Sperre – Wartezeit ist normal).
+5. **Reparieren**, neu rendern, erneut prüfen, bis alles grün ist.
 6. **Selbstkontrolle** mit der Prüfer-Checkliste (`AUSBAU-MUSTER.md` §8) – grob, der echte Prüfer kommt danach.
 7. **Committen** auf deinem Branch: deutsche, kurze Commit-Nachricht. **Niemals** eine Zeile
    `Co-Authored-By`, „Generated with …“ oder andere Attribution. Nicht pushen.
@@ -38,6 +46,6 @@ andere Themenfelder. Das Zusammenführen (Seitenleiste, Gesamt-Render, Push) mac
 ## Rückmeldung an die Leitung (kurz)
 
 - Gliederung (Lektionen + Teilbereiche), Anzahl Aufgaben / davon Zufall, Sachaufgaben-Kontexte.
-- Prüfbefunde Runde 1: nativ vs. Browser – was fand welche Methode, was fanden beide.
+- Prüfbefunde (was nativ/Browser fanden, kurz).
 - Was offen oder unsicher ist (didaktische Zweifel, technische Grenzen).
 - Commit-Hash.
