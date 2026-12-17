@@ -119,7 +119,7 @@ ${{a}} : {{b}} = \frac{ {{a}} }{ {{b}} }$ Liter.
 Verteilen ist teilen: Menge durch Anzahl.
 :::
 
-**Aufgabe 5** ★★★ Umkehren
+**Aufgabe 5** ★★ Umkehren
 
 ```{math-exercise}
 #| label: k5-bruch-quot-8
@@ -137,7 +137,7 @@ $\frac{ {{z}} }{ {{n}} }$ bedeutet ${{z}} : {{n}}$: Es waren ${{z}}$ Pizzen für
 ```
 
 ::: {.hint}
-Der Zähler ist die Zahl, die geteilt wurde.
+Überlege, was $\frac{z}{n}$ als Quotient bedeutet.
 :::
 
 **Aufgabe 6** Päckchen: Als Bruch schreiben
@@ -227,6 +227,7 @@ Teile den Zähler durch den Nenner. Der Rest ist der neue Zähler.
 #|   bedingung: a > b
 #|   bedingung: a % b != 0
 #|   bedingung: ggT(a % b, b) == 1
+#|   bedingung: a < 3*b
 ${{a}}$ Pizzen werden an ${{b}}$ Kinder verteilt. Jedes Kind bekommt gleich viel. Wie viele ganze Pizzen und welchen Bruchteil bekommt jedes Kind?
 
 ganze Pizzen: _[{{a//b}}]
@@ -378,9 +379,10 @@ Du kennst $\frac12 = 0{,}5$ und $\frac14 = 0{,}25$. Zehntel sind einfach: $\frac
 #| mode: numeric
 #| field-labels: pro Kanne
 #| zufall: |
-#|   b = {2, 4, 5}
+#|   b = {4, 5}
 #|   a = 7..19
 #|   bedingung: a > b
+#|   bedingung: a <= 3*b
 #|   bedingung: a % b != 0
 ${{a}}$ Liter Saft werden auf ${{b}}$ Kannen verteilt. Wie viele Liter kommen in jede Kanne? Gib die Antwort als Kommazahl an.
 
@@ -415,7 +417,7 @@ ${{a}}\,\text{kg} : {{b}} = {{a/b}}\,\text{kg}$.
 Menge durch Anzahl der Beutel.
 :::
 
-**Aufgabe 16** ★★★ Bruch gegen Kommazahl
+**Aufgabe 16** ★★ Bruch gegen Kommazahl
 
 ```{math-exercise}
 #| label: k5-bruch-quot-17
@@ -432,7 +434,7 @@ Setze $\lt$, $\gt$ oder $=$ ein.
 
 $\frac{ {{z}} }{ {{n}} }$ _[{{w}}] ${{d/100}}$
 #| loesung
-$\frac{ {{z}} }{ {{n}} } = {{z/n}}$ als Kommazahl. Vergleiche mit ${{d/100}}$.
+$\frac{ {{z}} }{ {{n}} } = {{z/n}}$ als Kommazahl. Vergleiche mit ${{d/100}}$: also $\frac{ {{z}} }{ {{n}} } {{w}} {{d/100}}$.
 ```
 
 ::: {.hint}
@@ -548,9 +550,9 @@ Erst ausrechnen, wie viel Saft im Kanister ist, dann verteilen.
 ```{math-exercise}
 #| label: k5-bruch-quot-22
 #| zufall: |
-#|   n = {4, 5, 6}
-#|   z = 2..4
-#|   t = 3..9
+#|   n = {4, 5}
+#|   z = 1..2
+#|   t = 5..20
 #|   bedingung: z < n
 #|   bedingung: ggT(z, n) == 1
 Ein Rabatt von $\frac{ {{z}} }{ {{n}} }$ des Preises sind ${{z*t}}\,€$. Wie hoch war der Preis ohne Rabatt?
@@ -569,16 +571,16 @@ Ist hier ein Teil, ein Anteil oder das Ganze gesucht?
 ```{math-exercise}
 #| label: k5-bruch-quot-6
 #| mode: numeric
-#| field-labels: pro Person
-5 Freunde teilen sich gerecht 7 Liter Limonade. Wie viele Liter bekommt jeder? Gib das Ergebnis als Kommazahl an.
+#| field-labels: Zähler
+Welcher Zähler $z$ macht $\frac14 \lt \frac{z}{24} \lt \frac13$ wahr? Es gibt genau einen.
 
-pro Person: _[1.4] Liter
+Zähler: _[7]
 ```
 
 ::: {.hint}
-$7 : 5 = \frac75 = 1\frac25$. Und $\frac25 = \frac{4}{10}$.
+Schreibe $\frac14$ und $\frac13$ mit dem Nenner $24$.
 :::
 
 ::: {.solution}
-$1{,}4$ Liter.
+$\frac14 = \frac{6}{24}$ und $\frac13 = \frac{8}{24}$, dazwischen liegt nur $\frac{7}{24}$.
 :::

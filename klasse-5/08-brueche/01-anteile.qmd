@@ -254,7 +254,7 @@ Für „keine AG“ zählst du erst, wie viele Kinder in keiner AG sind.
 #| label: k5-bruch-anteil-12
 #| field-labels: Anteil
 #| zufall: |
-#|   p = {50, 100, 150, 200, 250, 300}
+#|   p = {150, 200, 250, 300}
 Mia hat $5\,€$. Ein Eis kostet ${{p}}$ Cent. Welcher Anteil ihres Geldes ist das?
 
 Anteil: _[{{p}}/500]
@@ -286,7 +286,7 @@ Das Ganze ist ein Tag mit $24$ Stunden. Schule: $\frac{ {{a}} }{24}$, Schlaf: $\
 Das Ganze ist hier der ganze Tag.
 :::
 
-**Aufgabe 11** ★★★ Umkehren
+**Aufgabe 11** ★★ Umkehren
 
 ```{math-exercise}
 #| label: k5-bruch-anteil-13
@@ -469,7 +469,7 @@ Beide Pizzen sind gleich groß und gleich geteilt.
 #| field-labels: kleinster Zähler, größter Zähler
 #| zufall: |
 #|   n = {6, 8, 10, 12, 14, 16, 20}
-Der Zähler $z$ ist eine ganze Zahl. Wie klein darf $z$ höchstens sein, damit $\frac{z}{ {{n}} } \gt \frac12$ gilt (kleinster passender Zähler), und wie groß darf $z$ höchstens sein, damit $\frac{z}{ {{n}} } \lt \frac12$ gilt (größter passender Zähler)?
+Der Zähler $z$ ist eine ganze Zahl. Welcher ist der kleinste Zähler, für den $\frac{z}{ {{n}} }$ größer als $\frac12$ ist? Und welcher ist der größte Zähler, für den $\frac{z}{ {{n}} }$ kleiner als $\frac12$ ist?
 
 kleinster Zähler für $\gt \frac12$: _[{{n//2+1}}]
 größter Zähler für $\lt \frac12$: _[{{n//2-1}}]
@@ -494,7 +494,7 @@ b) $\frac{6}{9}$ _[>] $\frac{4}{9}$
 c) $\frac{5}{12}$ _[<] $\frac{7}{12}$
 d) $\frac{2}{5}$ _[>] $\frac{2}{9}$
 e) $\frac{3}{4}$ _[>] $\frac{3}{8}$
-f) $\frac{5}{6}$ _[<] $\frac{5}{3}$
+f) $\frac{5}{8}$ _[<] $\frac{5}{6}$
 g) $\frac{3}{8}$ _[<] $\frac{1}{2}$
 h) $\frac{6}{12}$ _[=] $\frac{1}{2}$
 ```

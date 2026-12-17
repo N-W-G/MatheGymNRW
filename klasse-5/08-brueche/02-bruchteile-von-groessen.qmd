@@ -135,7 +135,7 @@ Mia: ${{g}} : {{a}} = {{g//a}}$. Ben: ${{g}} : {{b}} = {{g//b}}$. Beide nehmen i
 ```
 
 ::: {.hint}
-Beide Anteile gehören zu den ursprünglich ${{g}}$ Murmeln – rechne jeden einzeln.
+Beide Anteile gehören zum ursprünglichen Haufen – rechne jeden einzeln.
 :::
 
 **Aufgabe 6** ★★★ Fehler finden
@@ -157,13 +157,13 @@ Tom hat mit dem Nenner malgenommen. Richtig ist teilen: ${{g}} : {{n}} = {{k}}$,
 Ein Teil des Ganzen ist immer kleiner als das Ganze.
 :::
 
-**Aufgabe 7** ★★★ 🎬 zwei Schritte
+**Aufgabe 7** ★★ 🎬 Rest
 
 ```{math-exercise}
 #| label: k5-bruch-teil-14
 #| zufall: |
-#|   a = {3, 4, 5, 10}
-#|   k = 2..9
+#|   a = {3, 4, 5}
+#|   k = 3..6
 #|   g = a*k*2
 Emil hat ${{g}}\,€$. Für das Kino gibt er $\frac{1}{ {{a}} }$ davon aus. Wie viel Geld bleibt ihm?
 
@@ -304,9 +304,9 @@ a) $1\,000 : 5 \cdot 2 = 400\,\text{m}$ b) $2\,000 : 10 \cdot 3 = 600\,\text{g}$
 #| zufall: |
 #|   n = {4, 5, 10}
 #|   z = 1..3
-#|   k = 30..90
+#|   k = 50..90
 #|   p = n*k
-#|   bedingung: z < n
+#|   bedingung: z*2 <= n
 Ein Fahrrad kostet ${{p}}\,€$. Im Ausverkauf gibt es $\frac{ {{z}} }{ {{n}} }$ Rabatt. Wie viel spart man, und was kostet das Rad dann?
 
 Ersparnis: _[{{k*z}}] €
@@ -432,7 +432,7 @@ Rückwärts: erst durch den Zähler teilen, dann mal den Nenner.
 #| zufall: |
 #|   n = {4, 5, 6, 8}
 #|   z = 2..5
-#|   t = 2..5
+#|   t = 5..6
 #|   bedingung: z < n
 #|   bedingung: ggT(z, n) == 1
 $\frac{ {{z}} }{ {{n}} }$ einer Klasse fahren mit dem Rad zur Schule, das sind ${{z*t}}$ Kinder. Wie viele Kinder entsprechen $\frac{1}{ {{n}} }$ der Klasse, und wie viele hat die ganze Klasse?
@@ -454,7 +454,7 @@ Zuerst das Teilstück zu einem einzelnen Bruchteil bestimmen.
 #| zufall: |
 #|   n = {3, 4, 5}
 #|   z = 2..4
-#|   t = 6..25
+#|   t = 15..30
 #|   bedingung: z < n
 Emil spart für ein Skateboard. Er hat schon $\frac{ {{z}} }{ {{n}} }$ des Preises zusammen, das sind ${{z*t}}\,€$. Wie teuer ist das Skateboard?
 
@@ -624,7 +624,7 @@ Erwachsene sind der Rest, der nach Kindern und Jugendlichen übrig bleibt.
 #| field-labels: ganzer Garten, Tulpen
 #| zufall: |
 #|   n = {3, 4, 5}
-#|   t = 6..15
+#|   t = 10..30
 #|   a = {2, 3}
 #|   bedingung: a < n
 Im Garten sind $\frac{ {{a}} }{ {{n}} }$ der Fläche Beete, das sind ${{a*t}}\,\text{m}^2$. Auf $\frac{1}{ {{a}} }$ der Beete wachsen Tulpen. Wie groß ist der ganze Garten, und wie viel Fläche haben die Tulpen?

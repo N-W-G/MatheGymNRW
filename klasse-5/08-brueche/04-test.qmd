@@ -2,6 +2,7 @@
 title: "Test: Brüche begreifen"
 description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
 test: klassenarbeit
+zeit: 30
 engine: markdown
 ---
 
@@ -32,17 +33,17 @@ $\frac{6}{24} = \frac14$, $\frac{8}{24} = \frac13$, Rest $\frac{10}{24} = \frac{
 ```{math-exercise}
 #| label: k5-bruch-test-5
 #| thema: klasse-5/08-brueche/01-anteile
-#| field-labels: Mädchen, Jungen, Minuten
-In einer Klasse mit 25 Kindern sind 11 Mädchen.
+#| field-labels: Gitarre, übrige, Minuten
+In einer AG mit 24 Kindern spielen 9 Gitarre.
 
-Anteil der Mädchen: _[11/25]
-Anteil der Jungen: _[14/25]
+Anteil der Gitarrenspieler: _[9/24]
+Anteil der übrigen Kinder: _[15/24]
 
-Welcher Anteil einer Stunde sind 40 Minuten? _[40/60]
+Welcher Anteil einer Stunde sind 45 Minuten? _[45/60]
 ```
 
 ::: {.solution}
-$\frac{11}{25}$; Jungen: $25 - 11 = 14$, also $\frac{14}{25}$; $\frac{40}{60}$.
+$\frac{9}{24}$; übrige: $24 - 9 = 15$, also $\frac{15}{24}$; $\frac{45}{60}$.
 :::
 
 **Aufgabe 3 – Vergleichen (4 P.)**
@@ -142,6 +143,23 @@ Schreibe $2\frac{3}{4}$ als unechten Bruch (nur Zähler und Nenner mit `/`): _[1
 
 ::: {.solution}
 $17 : 5 = 3$ Rest $2$, also $3\frac25$. $2 \cdot 4 + 3 = 11$, also $\frac{11}{4}$.
+:::
+
+**Aufgabe 9 – Teil, Anteil oder Ganzes? (3 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-9
+#| thema: klasse-5/08-brueche/02-bruchteile-von-groessen
+#| field-labels: Teil, Anteil, Ganzes
+Im Sportverein sind 40 Kinder. $\frac{3}{8}$ von ihnen spielen Fußball. 12 Kinder spielen Tennis. Im Nachbarverein sind 6 Kinder in der Schwimmgruppe; das sind $\frac15$ aller Mitglieder dort.
+
+Wie viele Kinder spielen Fußball? _[15]
+Welcher Anteil der 40 Kinder spielt Tennis? _[12/40]
+Wie viele Mitglieder hat der Nachbarverein? _[30]
+```
+
+::: {.solution}
+Teil: $40 : 8 \cdot 3 = 15$. Anteil: $\frac{12}{40}$. Ganzes: $\frac15$ sind $6$, also $5 \cdot 6 = 30$.
 :::
 
 :::
