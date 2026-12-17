@@ -1,0 +1,276 @@
+---
+title: "Oberfläche von Würfel und Quader"
+description: "Die Oberfläche als Summe aller Flächen berechnen – für Würfel und Quader."
+engine: markdown
+---
+
+Die **Oberfläche** ist die Summe aller Flächen eines Körpers – so viel Papier brauchst du, um ihn rundherum zu bekleben. Sie wird in $\text{cm}^2$ angegeben, nicht in $\text{cm}^3$.
+
+## 1 · Oberfläche des Würfels
+
+::: {.merke}
+Ein Würfel hat 6 gleiche Quadrate: $O = 6 \cdot a \cdot a$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Würfel mit Kante 4 cm"}
+Berechne die Oberfläche eines Würfels mit der Kantenlänge $4\,\text{cm}$.
+
+::: {.schritt frage="Wie groß ist eine Seitenfläche?"}
+Ein Quadrat: $4 \cdot 4 = 16\,\text{cm}^2$.
+:::
+
+::: {.schritt frage="Wie viele Seitenflächen gibt es?"}
+Ein Würfel hat 6 Flächen: $6 \cdot 16 = 96\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Eine Fläche und die ganze Oberfläche
+
+```{math-exercise}
+#| label: k5-koerper-ober-5
+#| field-labels: eine Fläche, Oberfläche
+#| zufall: |
+#|   a = 2..9
+Ein Würfel hat die Kantenlänge ${{a}}\,\text{cm}$.
+
+Eine Seitenfläche: _[{{a*a}}] cm²
+Oberfläche: _[{{6*a*a}}] cm²
+#| loesung
+Eine Fläche: ${{a}} \cdot {{a}} = {{a*a}}\,\text{cm}^2$. Oberfläche: $6 \cdot {{a*a}} = {{6*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Eine Fläche ist ein Quadrat. Der Würfel hat 6 davon.
+:::
+
+**Aufgabe 2** ★ Berechne die Oberfläche.
+
+```{math-exercise}
+#| label: k5-koerper-ober-1
+#| zufall: |
+#|   a = 3..12
+Würfel mit Kantenlänge ${{a}}\,\text{cm}$:
+
+$O =$ _[{{6*a*a}}] cm²
+#| loesung
+$O = 6 \cdot {{a}} \cdot {{a}} = {{6*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+$O = 6 \cdot a \cdot a$.
+:::
+
+**Aufgabe 3** ★★ Mit Dezimalzahl
+
+```{math-exercise}
+#| label: k5-koerper-ober-2
+#| mode: numeric
+#| zufall: |
+#|   a = 1.5..4.5 schritt 0.5
+Ein Würfel hat die Kantenlänge ${{a}}\,\text{dm}$.
+
+$O =$ _[{{6*a*a}}] dm²
+#| loesung
+$O = 6 \cdot {{a}} \cdot {{a}} = {{6*a*a}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Rechne $a \cdot a$ zuerst, dann mal 6.
+:::
+
+**Aufgabe 4** ★★ 🎁 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-ober-3
+#| zufall: |
+#|   name = {"Aylin", "Noah", "Lea", "Emil"}
+#|   a = 4..12
+{{name}} beklebt einen Würfel (Kantenlänge ${{a}}\,\text{cm}$) mit Geschenkpapier, aber **nicht** den Boden. Wie viele $\text{cm}^2$ Papier braucht das?
+
+Papier: _[{{5*a*a}}] cm²
+#| loesung
+5 Flächen werden beklebt: $5 \cdot {{a}} \cdot {{a}} = {{5*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Ein Würfel hat 6 Flächen. Eine bleibt frei.
+:::
+
+**Aufgabe 5** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k5-koerper-ober-4
+#| zufall: |
+#|   a = 2..10
+Ein Würfel hat die Oberfläche ${{6*a*a}}\,\text{cm}^2$. Wie lang ist eine Kante?
+
+Kante: _[{{a}}] cm
+#| loesung
+Eine Fläche: ${{6*a*a}} : 6 = {{a*a}}\,\text{cm}^2$.
+
+Weil ${{a}} \cdot {{a}} = {{a*a}}$ ist, ist die Kante ${{a}}\,\text{cm}$ lang.
+```
+
+::: {.hint}
+Teile zuerst durch 6. Dann suchst du die Zahl, die mit sich selbst malgenommen die Fläche eines Quadrats ergibt.
+:::
+
+## 2 · Oberfläche des Quaders
+
+::: {.merke}
+Ein Quader hat 3 Paare gleich großer Rechtecke:
+
+$O = 2 \cdot a \cdot b + 2 \cdot a \cdot c + 2 \cdot b \cdot c$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Quader 5 cm × 3 cm × 2 cm"}
+Berechne die Oberfläche.
+
+::: {.schritt frage="Welche drei verschiedenen Rechtecke gibt es?"}
+Boden: $5 \cdot 3 = 15$. Vorderseite: $5 \cdot 2 = 10$. Seitenwand: $3 \cdot 2 = 6$ (jeweils in $\text{cm}^2$).
+:::
+
+::: {.schritt frage="Wie oft kommt jedes vor?"}
+Jedes Rechteck gibt es **zweimal**: $2 \cdot (15 + 10 + 6) = 2 \cdot 31 = 62$.
+:::
+
+::: {.schritt}
+Die Oberfläche ist $62\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne die Oberfläche.
+
+```{math-exercise}
+#| label: k5-koerper-ober-6
+#| zufall: |
+#|   a = 3..9
+#|   b = 2..6
+#|   c = 2..5
+#|   bedingung: b < a
+#|   bedingung: c <= b
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch.
+
+$O =$ _[{{2*a*b+2*a*c+2*b*c}}] cm²
+#| loesung
+$O = 2 \cdot {{a*b}} + 2 \cdot {{a*c}} + 2 \cdot {{b*c}} = {{2*a*b}} + {{2*a*c}} + {{2*b*c}} = {{2*a*b+2*a*c+2*b*c}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Es gibt drei verschiedene Rechtecke, jedes kommt zweimal vor.
+:::
+
+**Aufgabe 2** ★ Schritt für Schritt
+
+```{math-exercise}
+#| label: k5-koerper-ober-7
+#| field-labels: Boden, Vorderseite, Seitenwand, Oberfläche
+#| zufall: |
+#|   a = 4..10
+#|   b = 3..7
+#|   c = 2..5
+#|   bedingung: b < a
+#|   bedingung: c < b
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch.
+
+Boden: _[{{a*b}}] cm²
+Vorderseite: _[{{a*c}}] cm²
+Seitenwand: _[{{b*c}}] cm²
+Oberfläche: _[{{2*(a*b+a*c+b*c)}}] cm²
+#| loesung
+Summe der drei Flächen: ${{a*b}} + {{a*c}} + {{b*c}} = {{a*b+a*c+b*c}}$. Doppelt: ${{2*(a*b+a*c+b*c)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Rechne erst die drei Flächen aus, addiere sie und nimm die Summe mal 2.
+:::
+
+**Aufgabe 3** ★★ Größere Maße
+
+```{math-exercise}
+#| label: k5-koerper-ober-8
+#| zufall: |
+#|   a = 15..40
+#|   b = 10..25
+#|   c = 5..15
+#|   bedingung: b < a
+#|   bedingung: c < b
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch.
+
+$O =$ _[{{2*(a*b+a*c+b*c)}}] cm²
+#| loesung
+$O = 2 \cdot ({{a*b}} + {{a*c}} + {{b*c}}) = 2 \cdot {{a*b+a*c+b*c}} = {{2*(a*b+a*c+b*c)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Rechne die drei Rechteckflächen einzeln aus.
+:::
+
+**Aufgabe 4** ★★ 🍫 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-ober-9
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil"}
+#|   a = {20, 24, 30}
+#|   b = {10, 12, 15}
+#|   c = {4, 5, 6}
+#|   o = 2*(a*b+a*c+b*c)
+#|   n = ceil(o/600)
+#|   bedingung: o % 600 != 0
+{{name}} will eine Schachtel (${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit, ${{c}}\,\text{cm}$ hoch) ganz mit Papier bekleben, ohne dass sich das Papier überlappt. Ein Bogen hat $600\,\text{cm}^2$. Wie viele Bögen braucht man mindestens?
+
+Bögen: _[{{n}}]
+#| loesung
+$O = 2 \cdot ({{a*b}} + {{a*c}} + {{b*c}}) = {{o}}\,\text{cm}^2$.
+
+${{o}}$ liegt zwischen ${{(n-1)*600}}$ und ${{n*600}}$, also braucht man ${{n}}$ volle Bögen.
+```
+
+::: {.hint}
+Berechne die Oberfläche. Dann prüfe, wie oft $600\,\text{cm}^2$ hineinpassen, und runde auf.
+:::
+
+**Aufgabe 5** ★★★ 🐠 Aquarium ohne Deckel
+
+```{math-exercise}
+#| label: k5-koerper-ober-10
+#| zufall: |
+#|   a = 5..8
+#|   b = 3..4
+#|   c = 3..5
+Ein Aquarium ist ${{a}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit und ${{c}}\,\text{dm}$ hoch. Es besteht aus Glas, hat aber **keinen Deckel**. Wie viele $\text{dm}^2$ Glas werden gebraucht?
+
+Glas: _[{{a*b+2*a*c+2*b*c}}] dm²
+#| loesung
+Boden: ${{a}} \cdot {{b}} = {{a*b}}$. Zwei lange Wände: $2 \cdot {{a}} \cdot {{c}} = {{2*a*c}}$. Zwei kurze Wände: $2 \cdot {{b}} \cdot {{c}} = {{2*b*c}}$.
+
+Zusammen: ${{a*b+2*a*c+2*b*c}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Von den 6 Rechtecken fehlt eines. Welches?
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Die Kantenlänge eines Würfels wird verdoppelt. Wie viele Male so groß wird seine Oberfläche?
+
+```{math-exercise}
+#| label: k5-koerper-ober-11
+_[4]-mal so groß
+```
+
+::: {.hint}
+Probiere es mit Kante 1 cm und Kante 2 cm aus.
+:::
+
+::: {.solution}
+Kante $1\,\text{cm}$: $O = 6$. Kante $2\,\text{cm}$: $O = 24$. Das ist **4-mal** so viel.
+:::

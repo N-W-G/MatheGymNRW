@@ -1,6 +1,6 @@
 ---
-title: "Volumen und Oberfläche des Quaders"
-description: "Volumen mit Einheitswürfeln messen, Formeln für Volumen und Oberfläche anwenden."
+title: "Volumen des Quaders"
+description: "Volumen mit Einheitswürfeln messen, die Formel anwenden und fehlende Kanten berechnen."
 engine: markdown
 ---
 
@@ -10,116 +10,248 @@ Das **Volumen** gibt an, wie viel Platz ein Körper einnimmt. Man misst es mit *
 Quader mit Länge $a$, Breite $b$, Höhe $c$:
 
 - **Volumen**: $V = a \cdot b \cdot c$
-- **Oberfläche** (alle 6 Rechtecke zusammen): $O = 2 \cdot a \cdot b + 2 \cdot a \cdot c + 2 \cdot b \cdot c$
 
-Würfel mit Kantenlänge $a$: $V = a \cdot a \cdot a$, $\;O = 6 \cdot a \cdot a$.
+Würfel mit Kantenlänge $a$: $V = a \cdot a \cdot a$.
 :::
 
-::: {.beispiel}
-Quader $5\,\text{cm} \times 3\,\text{cm} \times 2\,\text{cm}$: $V = 30\,\text{cm}^3$, $\;O = 2 \cdot 15 + 2 \cdot 10 + 2 \cdot 6 = 62\,\text{cm}^2$.
+## 1 · Das Volumen berechnen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Quader 5 cm × 3 cm × 2 cm"}
+Wie viele Einheitswürfel ($1\,\text{cm}^3$) passen in den Quader?
+
+::: {.schritt frage="Wie viele Würfel passen in eine Schicht auf dem Boden?"}
+Auf dem Boden: $5 \cdot 3 = 15$ Würfel.
 :::
 
-## Deine Aufgaben
-
-**Aufgabe 1:** Ein Quader ist $6\,\text{cm}$ lang, $4\,\text{cm}$ breit und $5\,\text{cm}$ hoch. Berechne Volumen und Oberfläche.
-
-```{math-exercise}
-#| label: k5-koerper-vol-1
-#| field-labels: V, O
-$V =$ _[120] cm³
-$O =$ _[148] cm²
-```
-
-::: {.hint}
-$O = 2 \cdot 6 \cdot 4 + 2 \cdot 6 \cdot 5 + 2 \cdot 4 \cdot 5$.
+::: {.schritt frage="Wie viele Schichten gibt es?"}
+Der Quader ist $2\,\text{cm}$ hoch, also gibt es **2 Schichten**.
 :::
 
-::: {.solution}
-$V = 6 \cdot 4 \cdot 5 = 120\,\text{cm}^3$, $\;O = 48 + 60 + 40 = 148\,\text{cm}^2$.
+::: {.schritt}
+Zusammen: $15 \cdot 2 = 30$ Würfel, also $V = 5 \cdot 3 \cdot 2 = 30\,\text{cm}^3$.
+:::
 :::
 
-**Aufgabe 2:** Ein Würfel hat die Kantenlänge $3\,\text{cm}$. Berechne Volumen und Oberfläche.
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne das Volumen des Würfels.
 
 ```{math-exercise}
 #| label: k5-koerper-vol-2
-#| field-labels: V, O
-$V =$ _[27] cm³
-$O =$ _[54] cm²
+#| zufall: |
+#|   a = 2..9
+Ein Würfel hat die Kantenlänge ${{a}}\,\text{cm}$.
+
+$V =$ _[{{a*a*a}}] cm³
+#| loesung
+$V = {{a}} \cdot {{a}} \cdot {{a}} = {{a*a*a}}\,\text{cm}^3$.
 ```
 
 ::: {.hint}
-$V = 3 \cdot 3 \cdot 3$, $\;O = 6 \cdot 3 \cdot 3$.
+Beim Würfel sind Länge, Breite und Höhe gleich.
 :::
 
-::: {.solution}
-$V = 27\,\text{cm}^3$, $\;O = 54\,\text{cm}^2$.
-:::
-
-**Aufgabe 3:** Ein Aquarium ist $50\,\text{cm}$ lang, $30\,\text{cm}$ breit und $40\,\text{cm}$ hoch. Wie viele Liter Wasser passen hinein? ($1\,\text{Liter} = 1\,000\,\text{cm}^3$)
+**Aufgabe 2** ★ Berechne das Volumen des Quaders.
 
 ```{math-exercise}
-#| label: k5-koerper-vol-3
-Volumen: _[60] Liter
+#| label: k5-koerper-vol-1
+#| zufall: |
+#|   a = 3..9
+#|   b = 2..8
+#|   c = 2..7
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch.
+
+$V =$ _[{{a*b*c}}] cm³
+#| loesung
+$V = {{a}} \cdot {{b}} \cdot {{c}} = {{a*b*c}}\,\text{cm}^3$.
 ```
 
 ::: {.hint}
-$V = 50 \cdot 30 \cdot 40\,\text{cm}^3$. Teile dann durch $1\,000$.
+Multipliziere Länge, Breite und Höhe.
 :::
 
-::: {.solution}
-$V = 60\,000\,\text{cm}^3 = 60$ Liter.
+**Aufgabe 3** ★★ Berechne das Volumen mit Dezimalzahlen.
+
+```{math-exercise}
+#| label: k5-koerper-vol-8
+#| mode: numeric
+#| zufall: |
+#|   a = 1.5..4.5 schritt 0.5
+#|   b = 2..6
+#|   c = 3..8
+Eine Kiste ist ${{a}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit und ${{c}}\,\text{dm}$ hoch.
+
+$V =$ _[{{a*b*c}}] dm³
+#| loesung
+$V = {{a}} \cdot {{b}} \cdot {{c}} = {{a*b*c}}\,\text{dm}^3$.
+```
+
+::: {.hint}
+Rechne erst zwei Maße mal, dann das dritte.
 :::
 
-**Aufgabe 4:** Eine Kiste hat eine Grundfläche von $8\,\text{dm} \times 5\,\text{dm}$ und ein Volumen von $120\,\text{dm}^3$. Wie hoch ist sie?
+**Aufgabe 4** ★★ 🧱 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-vol-9
+#| zufall: |
+#|   name = {"Aylin", "Ben", "Mia", "Emil"}
+#|   p = 3..6
+#|   q = 2..4
+#|   r = 2..3
+Die Spielkiste von {{name}} ist innen ${{2*p}}\,\text{cm}$ lang, ${{2*q}}\,\text{cm}$ breit und ${{2*r}}\,\text{cm}$ hoch. Wie viele Bauklötze (Würfel mit $2\,\text{cm}$ Kantenlänge) passen genau hinein?
+
+Anzahl: _[{{p*q*r}}]
+#| loesung
+In die Länge passen ${{2*p}} : 2 = {{p}}$ Klötze, in die Breite ${{q}}$, in die Höhe ${{r}}$.
+
+${{p}} \cdot {{q}} \cdot {{r}} = {{p*q*r}}$ Klötze.
+```
+
+::: {.hint}
+Wie viele Klötze passen nebeneinander in Länge, Breite und Höhe? Multipliziere diese drei Zahlen.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k5-koerper-vol-10
+#| zufall: |
+#|   name = {"Ben", "Noah", "Lea", "Aylin"}
+#|   a = 3..6
+#|   b = 2..5
+#|   c = 2..4
+{{name}} rechnet das Volumen eines Quaders (${{a}}\,\text{cm}$, ${{b}}\,\text{cm}$, ${{c}}\,\text{cm}$) so: ${{a}} + {{b}} + {{c}} = {{a+b+c}}\,\text{cm}^3$. Das ist falsch. Wie groß ist das Volumen wirklich?
+
+$V =$ _[{{a*b*c}}] cm³
+#| loesung
+Das Volumen ist das **Produkt**, nicht die Summe: ${{a}} \cdot {{b}} \cdot {{c}} = {{a*b*c}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Wie viele Einheitswürfel passen in eine Schicht, wie viele Schichten gibt es?
+:::
+
+## 2 · Eine fehlende Größe berechnen
+
+::: {.merke}
+Ist das Volumen gegeben, rechnest du **rückwärts**: $c = V : (a \cdot b)$. Die Grundfläche ist $a \cdot b$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wie hoch ist die Kiste?"}
+Eine Kiste hat die Grundfläche $6\,\text{dm} \times 4\,\text{dm}$ und das Volumen $96\,\text{dm}^3$.
+
+::: {.schritt frage="Wie groß ist die Grundfläche?"}
+$6 \cdot 4 = 24\,\text{dm}^2$.
+:::
+
+::: {.schritt frage="Wie oft passt sie ins Volumen?"}
+$V = 24 \cdot c = 96$, also $c = 96 : 24 = 4\,\text{dm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne die Höhe.
 
 ```{math-exercise}
 #| label: k5-koerper-vol-4
-Höhe: _[3] dm
+#| zufall: |
+#|   a = 3..9
+#|   b = 2..8
+#|   c = 2..9
+Eine Kiste hat die Grundfläche ${{a}}\,\text{dm} \times {{b}}\,\text{dm}$ und das Volumen ${{a*b*c}}\,\text{dm}^3$. Wie hoch ist sie?
+
+Höhe: _[{{c}}] dm
+#| loesung
+Grundfläche: ${{a}} \cdot {{b}} = {{a*b}}\,\text{dm}^2$. Höhe: ${{a*b*c}} : {{a*b}} = {{c}}\,\text{dm}$.
 ```
 
 ::: {.hint}
 $V = a \cdot b \cdot c$, also $c = V : (a \cdot b)$.
 :::
 
-::: {.solution}
-$120 : 40 = 3\,\text{dm}$.
-:::
-
-**Aufgabe 5:** Rechne um ($1\,\text{dm}^3 = 1\,000\,\text{cm}^3 = 1$ Liter).
+**Aufgabe 2** ★ Berechne die Länge.
 
 ```{math-exercise}
-#| label: k5-koerper-vol-5
-#| field-labels: a, b, c
-a) $3\,\text{dm}^3 =$ _[3000] cm³
-b) $5\,000\,\text{cm}^3 =$ _[5] Liter
-c) $2\,\text{m}^3 =$ _[2000] dm³
+#| label: k5-koerper-vol-15
+#| zufall: |
+#|   a = 4..12
+#|   b = 2..6
+#|   c = 2..6
+Ein Quader ist ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Sein Volumen beträgt ${{a*b*c}}\,\text{cm}^3$. Wie lang ist er?
+
+Länge: _[{{a}}] cm
+#| loesung
+Breite mal Höhe: ${{b}} \cdot {{c}} = {{b*c}}$. Länge: ${{a*b*c}} : {{b*c}} = {{a}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-Bei Volumeneinheiten ist die Umrechnungszahl 1 000.
+Rechne erst die beiden bekannten Maße mal, teile dann das Volumen durch das Ergebnis.
 :::
 
-::: {.solution}
-a) $3\,000$ b) $5$ c) $2\,000$
-:::
-
-**Aufgabe 6:** Ein Sandkasten ist $2\,\text{m}$ lang, $1{,}5\,\text{m}$ breit und soll $40\,\text{cm}$ hoch mit Sand gefüllt werden. Wie viele m³ Sand braucht man?
+**Aufgabe 3** ★★ Kantenlänge eines Würfels
 
 ```{math-exercise}
-#| label: k5-koerper-vol-6
-#| mode: numeric
-Sand: _[1.2] m³
+#| label: k5-koerper-vol-12
+#| zufall: |
+#|   k = 2..10
+Ein Würfel hat das Volumen ${{k*k*k}}\,\text{cm}^3$. Wie lang ist eine Kante?
+
+Kante: _[{{k}}] cm
+#| loesung
+Gesucht ist eine Zahl, die dreimal mit sich selbst multipliziert ${{k*k*k}}$ ergibt: ${{k}} \cdot {{k}} \cdot {{k}} = {{k*k*k}}$.
 ```
 
 ::: {.hint}
-$40\,\text{cm} = 0{,}4\,\text{m}$.
+Probiere kleine Zahlen aus: $2 \cdot 2 \cdot 2$, $3 \cdot 3 \cdot 3$ …
 :::
 
-::: {.solution}
-$2 \cdot 1{,}5 \cdot 0{,}4 = 1{,}2\,\text{m}^3$.
+**Aufgabe 4** ★★ 🪴 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-vol-13
+#| zufall: |
+#|   name = {"Lea", "Emil", "Mia", "Ben"}
+#|   a = 10..16
+#|   b = 6..9
+#|   c = 2..5
+{{name}} füllt ein Hochbeet mit ${{a*b*c}}\,\text{dm}^3$ Erde. Es ist ${{a}}\,\text{dm}$ lang und ${{b}}\,\text{dm}$ breit. Wie hoch steht die Erde?
+
+Höhe: _[{{c}}] dm
+#| loesung
+Grundfläche: ${{a}} \cdot {{b}} = {{a*b}}\,\text{dm}^2$. Höhe: ${{a*b*c}} : {{a*b}} = {{c}}\,\text{dm}$.
+```
+
+::: {.hint}
+Das Hochbeet ist ein Quader. Teile das Volumen durch die Grundfläche.
 :::
 
-**Aufgabe 7:** ⭐ Knobelaufgabe: Wie ändert sich das Volumen eines Würfels, wenn man die Kantenlänge verdoppelt? Das Volumen wird … -mal so groß.
+**Aufgabe 5** ★★★ Probieren
+
+```{math-exercise}
+#| label: k5-koerper-vol-14
+#| zufall: |
+#|   L = 4..12
+#|   k = 2..6
+Ein Quader ist ${{L}}\,\text{cm}$ lang. Seine Breite und seine Höhe sind gleich groß. Das Volumen beträgt ${{L*k*k}}\,\text{cm}^3$. Wie breit ist der Quader?
+
+Breite: _[{{k}}] cm
+#| loesung
+Es gilt ${{L}} \cdot k \cdot k = {{L*k*k}}$, also $k \cdot k = {{L*k*k}} : {{L}} = {{k*k}}$.
+
+Weil ${{k}} \cdot {{k}} = {{k*k}}$ ist, beträgt die Breite ${{k}}\,\text{cm}$.
+```
+
+::: {.hint}
+Teile zuerst das Volumen durch die Länge. Dann suchst du eine Zahl, die mit sich selbst malgenommen das Ergebnis ergibt.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Wie ändert sich das Volumen eines Würfels, wenn man die Kantenlänge verdoppelt? Das Volumen wird … -mal so groß.
 
 ```{math-exercise}
 #| label: k5-koerper-vol-7
