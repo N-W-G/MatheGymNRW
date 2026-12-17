@@ -97,8 +97,7 @@ body.docked #quarto-content.page-layout-full main.content { padding-left: 2.25re
 .math-exercise-cell.lp-solved { border-color: #a5d6a7; box-shadow: 0 0 0 3px var(--lp-ok-bg); }
 .math-exercise-cell input { background: #f5f8fc; }
 
-// Zufallsaufgaben: Freigabe ist „optional“ (siehe _quarto.yml) – Freigabe-Hinweis und
-// Variantennummer sind für Lernende ohne Bedeutung.
+// Zufallsaufgaben (Pools, siehe _extensions/zufall): Variantennummer ist für Lernende ohne Bedeutung.
 .math-variant-unapproved, .math-variant-number { display: none !important; }
 // „Neue Zahlen“-Knopf statt des kleinen ↻ in der Ecke
 .math-exercise-cell { position: relative; }

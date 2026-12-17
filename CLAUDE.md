@@ -89,34 +89,49 @@ breiten Tabellen, keine `\quad`-Ketten im Fließtext. Im Text: `[Hypotenuse]{.be
 Antippen (Titel muss exakt einem `###` entsprechen, sonst `ziel="…"`). `hilfsmittel: keine` im Front-Matter
 sperrt die Leiste bis zur Abgabe (gesetzt in ZP10 Teil 1 und Abi Teil A).
 
-## Zufallsaufgaben (`#| variables:`)
+## Zufallsaufgaben (`_extensions/zufall`, `#| zufall:`)
+
+Eigener Lua-Filter (läuft vor `lernpfad`): würfelt beim Rendern aus einer Regel N Varianten aus
+(deterministisch je Label, Millisekunden) und gibt sie als Pool (`#| pool: true`) an math-exercise.
+Lernende sehen eine Variante und den Knopf „Neue Zahlen“. Die eingebaute Engine (`#| variables:`)
+wird **nicht** benutzt – unter Windows ~2 min Renderzeit pro Aufgabe.
 
 ````
 ```{math-exercise}
-#| label: k5-rechnen-div-1
-#| field-labels: Ergebnis              ← Pflicht bei variables (eindeutig je Feld)
-#| variables: |
-#|   k = rand(686)                     ← EIN Index, daraus alle Werte ableiten (s. u.)
-#|   q = 102 + floor(k/7)
-#|   b = 3 + k - 7*floor(k/7)          ← „k mod 7“ (% und // gibt es nicht)
-#|   a = b*q
-#|   require(floor(q/10)*10 != q)      ← Bedingung: lösbar, altersgerecht, „schön“
-Berechne ${@a@} : {@b@} =$ _[{#q#}]
-#| solution
-${@a@} : {@b@} = {@q@}$, Probe: …
+#| label: k5-rechnen-div-3
+#| field-labels: Ergebnis, Rest
+#| varianten: 30                       ← optional (Standard 30)
+#| zufall: |
+#|   b = 3..9                          ← ganze Zahlen; Dezimal: 0.5..4.5 schritt 0.5
+#|   q = 102..199
+#|   r = 1..8
+#|   n = {12, 15, 20}                  ← Auswahl (auch Texte: {"Lena", "Tom"})
+#|   a = b*q + r                       ← abgeleitet (Lua: // ganzzahlig, % Rest, != erlaubt)
+#|   bedingung: r < b                  ← sonst neu würfeln; mehrere erlaubt
+Berechne ${{a}} : {{b}}$.
+
+Ergebnis: _[{{q}}] Rest _[{{r}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$ Rest ${{r}}$, denn ${{q}} \cdot {{b}} + {{r}} = {{a}}$.
 ```
 ````
 
-- `{@x@}` = LaTeX-Wert (in `$…$` direkt nach dem `$`, ohne Leerzeichen), `{#x#}` = roher Wert (Antwortfeld).
-- Zufall: `rand(n)` (0…n−1), `rand_range(a, b)`, `pick([…])`, `sample`, `shuffle`; Funktionen u. a. `floor`, `gcd`, `lcm`, `Rational`.
-- **Nur eine Zufallsvariable je Aufgabe** (Index `k`, Rest abgeleitet): Die Engine erzeugt 25 Varianten,
-  indem sie die Werte der Reihe nach durchgeht – bei zwei `rand_range` bliebe die erste in allen 25 gleich.
-- Freigabe `approval: optional` in `_quarto.yml`: alles, was die automatische Prüfung besteht, geht online;
-  Freigabe-Hinweis und Variantennummer sind per CSS ausgeblendet, Knopf „Neue Zahlen“ (`theme/custom.scss`).
-- `.hint`/`.solution` außerhalb des Blocks sind für alle Varianten gleich → **ohne konkrete Zahlen**
-  formulieren; zahlenbezogene Lösung mit `#| solution` im Block.
-- Lokale Windows-Patches in `_extensions/math-exercise/native-variants.lua` (Python direkt mit `-I`
-  starten, Variablen als Argumente) – bei einem Update der Extension erneut einspielen.
+- `{{ausdruck}}` formatiert je nach Stelle: in `$…$` Tausender mit `\,`, Komma `{,}`; im Text schmales
+  Leerzeichen + Komma; in Antwortfeldern roh. `{{x|2}}` = genau 2 Nachkommastellen (Geld).
+  Funktionen: `floor ceil abs min max sqrt round(x,n) ggt kgv`.
+- Formeln **ohne Leerzeichen innen**: `${{a}} : {{b}}$`, nicht `$ {{a}} $` (Pandoc erkennt das sonst nicht).
+- `#| loesung` → eigene Musterlösung je Variante (wird als `.solution` hinter eventuelle `.hint`-Blöcke
+  gesetzt; `zufall.js` blendet die zur gezeigten Variante passende ein). Dann **keine** eigene `.solution`.
+- `.hint` gilt für alle Varianten → ohne konkrete Zahlen formulieren.
+- Prüfen: `WAIT=7000 node tools/headless-check.mjs <url> tools/zufall-pruefen.js` – geht **alle**
+  Varianten jeder Aufgabe durch und prüft, ob die eingeblendete Lösung die Antwortzahlen enthält.
+
+## Aufbau einer Lektion (Vorgabe Noah, 17.12.2026)
+
+Thema nach dem fachdidaktischen Lernschema in **Teilbereiche** gliedern (je ein `##`-Abschnitt). Jeder
+Teilbereich: kurze Erklärung/Merke → **Musterlösung mit Erklärung** (`.schrittweise`) → **mindestens
+5 Aufgaben** steigender Schwierigkeit (★ leicht, ★★ mittel, ★★★ schwer), so viele wie sinnvoll als
+Zufallsaufgabe; dazu Sachaufgaben und eine ⭐-Knobelaufgabe.
 
 ## Funktionsplotter (`_extensions/funktionsplotter`)
 

@@ -491,7 +491,8 @@ format:
     link-external-newwindow: true
 
 filters:
-  - lernpfad        # zuerst (siehe _extensions/lernpfad/_extension.yml)
+  - zufall          # vor lernpfad: macht aus #| zufall: einen Aufgaben-Pool + Lösung je Variante
+  - lernpfad        # vor ctm-assessment (siehe _extensions/lernpfad/_extension.yml)
   - lernbausteine
   - funktionsplotter
   - ctm-assessment
@@ -512,12 +513,6 @@ lernpfad:
 
 math-exercise:
   feedback: true
-
-# Zufallsaufgaben (#| variables:): veröffentlicht wird jede Variante, die die
-# automatischen Prüfungen besteht (Musterlösung wird als richtig gewertet).
-ctm-assessment:
-  variants:
-    approval: optional
 
 # KI-Feedback: Lernende tragen im Zahnrad ihren eigenen API-Schlüssel ein
 # (nie einen Schlüssel hier eintragen, das Rendern bricht dann ab).

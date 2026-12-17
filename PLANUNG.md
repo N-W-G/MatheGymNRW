@@ -401,15 +401,15 @@ Themas** feiner gegliedert, z. B. Bruchaddition: gleichnamig → ungleichnamig m
 beliebig ungleichnamig → gemischte Zahlen → Sachaufgaben. Jeder Teilbereich bekommt eigene Übung
 (eigene Lektion oder eigener Abschnitt), nicht eine Aufgabe pro Teilbereich.
 
-**Zufallsaufgaben so oft wie sinnvoll.** math-exercise `#| variables:` (Werte mit `rand_range`/`pick`/…,
-Bedingungen mit `require(…)`: lösbar, altersgerechte Zahlen, „schöne“ Ergebnisse), Platzhalter
-`{@…@}` (LaTeX) / `{#…#}` (Wert). Lernende bekommen mit ↻ neue Zahlen.
+**Zufallsaufgaben so oft wie sinnvoll** (Bedingungen: lösbar, altersgerechte Zahlen, „schöne“ Ergebnisse).
+Lernende bekommen mit „Neue Zahlen“ eine andere Variante.
 
 **Entscheidungen:**
-1. Freigabe: `ctm-assessment: variants: approval: optional` – veröffentlicht wird, was die automatischen
-   Prüfungen besteht; Noah macht Stichproben.
-2. Leichter/schwerer ohne KI: pro Aufgabentyp **drei Zufallsaufgaben in drei Stufen** (leicht/mittel/schwer),
-   zusätzlich `#| simpler:`/`#| harder:` für die KI-Funktion.
+1. ~~Eingebaute Engine `#| variables:`~~ verworfen (17.12.): unter Windows ~2 min Renderzeit pro Aufgabe
+   (frischer Python-Prozess je Variante). Stattdessen eigener Baustein `_extensions/zufall`: Pool wird beim
+   Rendern aus einer Regel erzeugt, alle Varianten werden headless geprüft (`tools/zufall-pruefen.js`).
+2. Jeder Teilbereich: **Musterlösung mit Erklärung + mindestens 5 Aufgaben** unterschiedlicher Schwierigkeit
+   (★/★★/★★★, möglichst als Zufallsaufgaben), zusätzlich `#| simpler:`/`#| harder:` für die KI-Funktion.
 3. Node.js auf dem neuen Rechner installieren (für die Headless-Prüfungen).
 4. Ausbau-Reihenfolge: **von vorne nach hinten** (Klasse 5 → 13).
 
