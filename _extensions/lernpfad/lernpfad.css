@@ -176,10 +176,10 @@
 @keyframes lp-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-/* ---------- Breites Layout + einklappbare Seitenleisten (ab 1200px) ----------
+/* ---------- Breites Layout + einklappbare Seitenleisten (ab 992px) ----------
    Ersetzt Quartos festes Raster. Spaltenbreiten über Variablen; lernpfad.js setzt
    body.lp-hide-sidebar / body.lp-hide-toc. Die Spaltennamen entsprechen Quartos. */
-@media (min-width: 1200px) {
+@media (min-width: 992px) {
   body.docked {
     --lp-sb: 290px;
     --lp-toc: 250px;
@@ -207,6 +207,12 @@
   body.docked { overflow-x: hidden; }
   #quarto-margin-sidebar { padding-left: .75rem; }
 }
+/* Mittlere Breite (stark hineingezoomt): schmalere Spalten, damit der Inhalt Platz behält */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  body.docked { --lp-sb: 230px; --lp-toc: 200px; --lp-max: 1700px; }
+  body.docked.lp-hide-sidebar { --lp-sb: 0px; }
+  body.docked.lp-hide-toc, body.docked.lp-no-toc { --lp-toc: 0px; }
+}
 /* Schrift wächst auf sehr breiten Bildschirmen leicht mit */
 @media (min-width: 2000px) { html { font-size: 17.5px; } }
 @media (min-width: 2600px) { html { font-size: 19px; } }
@@ -221,7 +227,7 @@
 .lp-toggle:hover { color: var(--lp-accent); }
 .lp-toggle-left { left: calc(var(--lp-sb) - 1px); border-radius: 0 10px 10px 0; border-left: none; }
 .lp-toggle-right { right: calc(var(--lp-toc) - 1px); border-radius: 10px 0 0 10px; border-right: none; }
-@media (min-width: 1200px) { body.docked .lp-toggle { display: flex; } }
+@media (min-width: 992px) { body.docked .lp-toggle { display: flex; } }
 
 /* ---- Ähnliche Aufgabe (KI) ---- */
 .lp-similar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-left: .4rem; padding-left: .6rem; border-left: 1px solid var(--lp-border, #d0d7e2); }
