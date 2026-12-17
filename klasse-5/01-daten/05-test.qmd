@@ -81,4 +81,48 @@ viertes Kind: _[138] cm
 $4 \cdot 140 = 560$, $560 - 135 - 142 - 145 = 138\,\text{cm}$.
 :::
 
+**Aufgabe 5 – Median bei gerader Anzahl (1 P.)**
+
+```{math-exercise}
+#| label: k5-daten-test-5
+#| thema: klasse-5/01-daten/04-median
+Sechs Kinder haben beim Weitwurf diese Weiten (in m) erreicht: 12, 8, 15, 9, 11, 10.
+
+Median: _[10.5] m
+```
+
+::: {.solution}
+Geordnet: 8, 9, 10, 11, 12, 15. Die mittleren Werte sind 10 und 11: $(10 + 11) : 2 = 10{,}5$.
+:::
+
+**Aufgabe 6 – Häufigkeiten auswerten (2 P.)**
+
+```{math-exercise}
+#| label: k5-daten-test-6
+#| thema: klasse-5/01-daten/01-strichlisten
+#| field-labels: Suppe, Pizza mehr als Salat
+28 Kinder haben ihr Lieblingsessen gewählt: Pizza 11, Nudeln 8, Salat 3, der Rest wählt Suppe.
+
+Suppe: _[6] Kinder
+Pizza hat mehr Stimmen als Salat: _[8] Stimmen mehr
+```
+
+::: {.solution}
+$11 + 8 + 3 = 22$, $28 - 22 = 6$ für Suppe. Pizza mehr als Salat: $11 - 3 = 8$.
+:::
+
+**Aufgabe 7 – Achse genau ansehen (1 P.)**
+
+```{math-exercise}
+#| label: k5-daten-test-7
+#| thema: klasse-5/01-daten/02-diagramme
+Die Hochachse eines Diagramms beginnt bei 50. Ein Kästchen steht für 5. Eine Säule ist 6 Kästchen hoch.
+
+Dargestellter Wert: _[80]
+```
+
+::: {.solution}
+$6 \cdot 5 = 30$, $50 + 30 = 80$.
+:::
+
 :::

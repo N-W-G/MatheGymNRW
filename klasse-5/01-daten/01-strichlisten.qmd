@@ -1,14 +1,17 @@
 ---
 title: "Strichlisten und Häufigkeiten"
-description: "Daten sammeln, mit Strichlisten zählen und Häufigkeiten in Tabellen eintragen."
+description: "Daten sammeln, mit Strichlisten zählen und Häufigkeiten in Tabellen eintragen und auswerten."
 engine: markdown
 ---
 
-Wenn du etwas zählen willst – zum Beispiel, wie die Kinder deiner Klasse zur Schule kommen –, schreibst du zuerst einfach alle Antworten auf. Das ist eine **Urliste**:
+Wie kommen die Kinder deiner Klasse zur Schule? 🚌🚲 Um das herauszufinden, fragst du alle und schreibst die
+Antworten einfach nacheinander auf. Das ist eine **Urliste**:
 
 > Bus, Fahrrad, zu Fuß, Bus, Auto, Bus, Fahrrad, zu Fuß, Bus, Fahrrad, Bus, Auto
 
-So ist sie noch unübersichtlich. Übersichtlicher wird es mit einer **Strichliste**: Für jede Antwort machst du einen Strich. Jeder fünfte Strich wird quer durch die vier vorigen gezogen (hier: ~~IIII~~). So kannst du in Fünferbündeln schnell zählen.
+So ist sie noch unübersichtlich. Übersichtlicher wird es mit einer **Strichliste**: Für jede Antwort machst du
+einen Strich. Jeder fünfte Strich wird quer durch die vier vorigen gezogen (hier: ~~IIII~~). So kannst du in
+Fünferbündeln schnell zählen.
 
 | Verkehrsmittel | Strichliste | Häufigkeit |
 |---|---|---|
@@ -18,12 +21,36 @@ So ist sie noch unübersichtlich. Übersichtlicher wird es mit einer **Strichlis
 | Auto | II | 2 |
 
 ::: {.merke}
-Die **Häufigkeit** gibt an, wie oft ein Wert vorkommt. Zählst du alle Häufigkeiten zusammen, erhältst du die **Anzahl aller Daten** – hier $5 + 3 + 2 + 2 = 12$.
+Die **Häufigkeit** gibt an, wie oft ein Wert vorkommt. Zählst du alle Häufigkeiten zusammen, erhältst du die
+**Anzahl aller Daten** – hier $5 + 3 + 2 + 2 = 12$.
 :::
 
-## Deine Aufgaben
+## 1 · Strichlisten anlegen und lesen
 
-**Aufgabe 1:** Lies die Tabelle oben. Wie viele Kinder kommen mit dem Fahrrad?
+Ein Fünferbündel zählt **5**. Du musst also nicht jeden Strich einzeln zählen: erst die Bündel mal 5, dann die
+einzelnen Striche dazu.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Strichliste lesen"}
+In der Strichliste für „Katze“ siehst du 3 Fünferbündel und 2 einzelne Striche. Wie oft wurde „Katze“ genannt?
+
+::: {.schritt frage="Wie viele Striche stecken in den Bündeln?"}
+3 Bündel mit je 5 Strichen: $3 \cdot 5 = 15$.
+:::
+
+::: {.schritt}
+Dazu kommen die einzelnen Striche: $15 + 2 = 17$.
+:::
+
+::: {.schritt frage="Und wie schreibst du es in die Tabelle?"}
+In die Spalte „Häufigkeit“ kommt die Zahl **17** – nicht die Striche.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🚌 Lies die Tabelle oben. Wie viele Kinder kommen mit dem Fahrrad?
 
 ```{math-exercise}
 #| label: k5-daten-strich-1
@@ -38,11 +65,31 @@ Schau in die Zeile „Fahrrad“ und dort in die Spalte „Häufigkeit“.
 In der Zeile „Fahrrad“ stehen drei Striche, also kommen **3** Kinder mit dem Fahrrad.
 :::
 
-**Aufgabe 2:** In einer Klasse wurde nach dem Lieblingsobst gefragt. Die Urliste lautet:
+**Aufgabe 2** ★ 🐾
+
+```{math-exercise}
+#| label: k5-daten-strich-4
+#| zufall: |
+#|   t = {"Hund", "Katze", "Hamster", "Kaninchen", "Wellensittich"}
+#|   b = 1..4
+#|   e = 1..4
+Bei einer Umfrage zu Haustieren zeigt die Strichliste bei „{{t}}“ {{b}} Fünferbündel und noch {{e}} einzelne Striche. Wie oft wurde „{{t}}“ genannt?
+
+Häufigkeit: _[{{5*b+e}}]
+#| loesung
+${{b}} \cdot 5 + {{e}} = {{5*b}} + {{e}} = {{5*b+e}}$. „{{t}}“ wurde **{{5*b+e}}**-mal genannt.
+```
+
+::: {.hint}
+Ein Fünferbündel steht für 5 Striche. Rechne erst die Bündel, dann die einzelnen Striche dazu.
+:::
+
+**Aufgabe 3** ★ 🍎 In einer Klasse wurde nach dem Lieblingsobst gefragt. Die Urliste lautet:
 
 > Apfel, Banane, Apfel, Erdbeere, Banane, Apfel, Kiwi, Erdbeere, Apfel, Banane, Apfel, Erdbeere, Apfel
 
-Zähle mit einer Strichliste: Geh die Urliste Wort für Wort durch und tippe jedes Mal in der passenden Zeile auf **+**. Zähle danach deine Striche und trag ein, wie oft jedes Obst genannt wurde.
+Zähle mit einer Strichliste: Geh die Urliste Wort für Wort durch und tippe jedes Mal in der passenden Zeile auf **+**.
+Zähle danach deine Striche und trag ein, wie oft jedes Obst genannt wurde.
 
 ::: {.strichliste zeilen="Apfel, Banane, Erdbeere, Kiwi"}
 :::
@@ -57,76 +104,259 @@ Kiwi: _[1]
 ```
 
 ::: {.hint}
-Geh die Liste von vorne nach hinten durch und mach für jedes Wort einen Strich in der passenden Zeile. Zeig dabei mit dem Finger auf das Wort, bei dem du gerade bist. Ein Fünferbündel (vier Striche und ein Querstrich) sind 5.
+Geh die Liste von vorne nach hinten durch und mach für jedes Wort einen Strich in der passenden Zeile. Zeig dabei mit
+dem Finger auf das Wort, bei dem du gerade bist. Ein Fünferbündel (vier Striche und ein Querstrich) sind 5.
 :::
 
 ::: {.solution}
-Apfel kommt **6**-mal vor, Banane **3**-mal, Erdbeere **3**-mal und Kiwi **1**-mal. Zur Kontrolle: $6 + 3 + 3 + 1 = 13$, und die Urliste hat 13 Einträge.
+Apfel kommt **6**-mal vor, Banane **3**-mal, Erdbeere **3**-mal und Kiwi **1**-mal. Zur Kontrolle: $6 + 3 + 3 + 1 = 13$,
+und die Urliste hat 13 Einträge.
 :::
 
-**Aufgabe 3:** Wie viele Kinder wurden in Aufgabe 2 insgesamt befragt?
-
-```{math-exercise}
-#| label: k5-daten-strich-3
-Anzahl aller befragten Kinder: _[13]
-```
-
-::: {.hint}
-Addiere alle Häufigkeiten aus Aufgabe 2.
-:::
-
-::: {.solution}
-$6 + 3 + 3 + 1 = 13$. Es wurden **13** Kinder befragt.
-:::
-
-**Aufgabe 4:** Eine Strichliste zeigt bei „Hund“ drei volle Fünferbündel und noch zwei einzelne Striche. Wie oft wurde „Hund“ genannt?
-
-```{math-exercise}
-#| label: k5-daten-strich-4
-Häufigkeit von „Hund“: _[17]
-```
-
-::: {.hint}
-Ein Fünferbündel steht für 5 Striche. Drei Bündel sind also $3 \cdot 5$ Striche.
-:::
-
-::: {.solution}
-$3 \cdot 5 + 2 = 15 + 2 = 17$. „Hund“ wurde **17**-mal genannt.
-:::
-
-**Aufgabe 5:** Bei einem Würfelspiel wurde 30-mal gewürfelt. Die Sechs kam 7-mal, die Eins 4-mal, die anderen Zahlen zusammen den Rest. Wie oft kamen die Zahlen 2 bis 5 zusammen?
-
-```{math-exercise}
-#| label: k5-daten-strich-5
-Anzahl: _[19]
-```
-
-::: {.hint}
-Alle Würfe zusammen sind 30. Zieh die Sechsen und Einsen ab.
-:::
-
-::: {.solution}
-$30 - 7 - 4 = 19$.
-:::
-
-**Aufgabe 6:** Wie viele Striche stehen in einer Strichliste für die Häufigkeit 23? Wie viele **Fünferbündel** sind dabei?
+**Aufgabe 4** ★★ 🔢 Wie viele Striche stehen in einer Strichliste für die Häufigkeit, und wie sieht sie aus?
 
 ```{math-exercise}
 #| label: k5-daten-strich-6
 #| field-labels: Bündel, einzeln
-Fünferbündel: _[4]
-einzelne Striche dazu: _[3]
+#| zufall: |
+#|   h = 6..39
+#|   bedingung: h % 5 != 0
+Eine Häufigkeit ist {{h}}. Wie viele **volle Fünferbündel** und wie viele **einzelne Striche** brauchst du dafür?
+
+Fünferbündel: _[{{h//5}}]
+einzelne Striche dazu: _[{{h%5}}]
+#| loesung
+${{h}} = {{h//5}} \cdot 5 + {{h%5}}$: {{h//5}} Fünferbündel und {{h%5}} einzelne Striche.
 ```
 
 ::: {.hint}
-$23 = 5 + 5 + 5 + 5 + \ldots$
+Wie oft passt die 5 ganz in die Zahl? Was bleibt übrig?
+:::
+
+**Aufgabe 5** ★★ ⚽ Pausenspiele: Mia hat in der großen Pause aufgeschrieben, wer was spielt.
+
+> Fußball, Fangen, Seilspringen, Fußball, Fußball, Gummitwist, Fangen, Fußball, Seilspringen, Fangen, Fußball, Gummitwist, Fußball, Fangen, Seilspringen, Fußball
+
+Zähle mit der Strichliste und trag die Häufigkeiten ein.
+
+::: {.strichliste zeilen="Fußball, Fangen, Seilspringen, Gummitwist"}
+:::
+
+```{math-exercise}
+#| label: k5-daten-strich-8
+#| field-labels: Fußball, Fangen, Seilspringen, Gummitwist
+Fußball: _[7]
+Fangen: _[4]
+Seilspringen: _[3]
+Gummitwist: _[2]
+```
+
+::: {.hint}
+Die Urliste hat 16 Einträge. Wenn deine Häufigkeiten zusammen nicht 16 ergeben, hast du dich verzählt.
 :::
 
 ::: {.solution}
-$23 = 4 \cdot 5 + 3$: vier Fünferbündel und drei einzelne Striche.
+Fußball **7**, Fangen **4**, Seilspringen **3**, Gummitwist **2**. Probe: $7 + 4 + 3 + 2 = 16$ ✓
 :::
 
-**Aufgabe 7:** ⭐ Knobelaufgabe: In einer Umfrage wurden 25 Kinder gefragt. Genannt wurden nur „Hund“, „Katze“ und „Pferd“. „Pferd“ kam 4-mal vor, „Hund“ doppelt so oft wie „Katze“. Wie oft wurden „Katze“ und „Hund“ genannt?
+**Aufgabe 6** ★★ 🐦 Aylin zählt Vögel am Futterhaus. Ihre Strichliste:
+
+```{math-exercise}
+#| label: k5-daten-strich-10
+#| zufall: |
+#|   b1 = 1..4
+#|   e1 = 0..4
+#|   b2 = 1..3
+#|   e2 = 1..4
+#|   b3 = 0..2
+#|   e3 = 1..4
+Amseln: {{b1}} Fünferbündel und {{e1}} einzelne Striche.
+Spatzen: {{b2}} Fünferbündel und {{e2}} einzelne Striche.
+Meisen: {{b3}} Fünferbündel und {{e3}} einzelne Striche.
+
+Wie viele Vögel hat Aylin insgesamt gezählt?
+
+Vögel insgesamt: _[{{5*(b1+b2+b3)+e1+e2+e3}}]
+#| loesung
+Amseln: ${{5*b1+e1}}$, Spatzen: ${{5*b2+e2}}$, Meisen: ${{5*b3+e3}}$.
+
+${{5*b1+e1}} + {{5*b2+e2}} + {{5*b3+e3}} = {{5*(b1+b2+b3)+e1+e2+e3}}$ Vögel.
+```
+
+::: {.hint}
+Bestimme zuerst für jede Vogelart die Häufigkeit, dann addiere.
+:::
+
+**Aufgabe 7** ★★★ 🔍 Fehler finden: Emil hat 15 Kinder nach ihrem Lieblingstier gefragt. In seiner Strichliste stehen
+am Ende: Hund 6, Katze 5, Hamster 3, Fisch 2. Er sagt: „Das stimmt!“
+
+```{math-exercise}
+#| label: k5-daten-strich-9
+#| field-labels: Striche, zu viele
+Wie viele Striche hat Emil insgesamt gemacht? _[16]
+Um wie viele Striche hat er sich verzählt (zu viele)? _[1]
+```
+
+::: {.hint}
+Zähle alle Striche zusammen und vergleiche mit der Zahl der befragten Kinder.
+:::
+
+::: {.solution}
+$6 + 5 + 3 + 2 = 16$ Striche, aber nur 15 Kinder wurden befragt. Emil hat **1** Strich zu viel.
+:::
+
+## 2 · Häufigkeitstabellen auswerten
+
+Aus einer Tabelle mit Häufigkeiten kannst du mehr herauslesen als nur einzelne Zahlen: wie viele Daten es
+**insgesamt** gibt, welcher Wert am **häufigsten** vorkommt und wie groß der **Unterschied** zwischen zwei Werten ist.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Haustier-Umfrage auswerten"}
+| Haustier | Hund | Katze | Hamster | Fisch |
+|---|---|---|---|---|
+| Häufigkeit | 7 | 9 | 4 | 3 |
+
+Wie viele Kinder wurden befragt, und wie viele mehr haben eine Katze als einen Hamster?
+
+::: {.schritt frage="Wie bekommst du die Anzahl aller Kinder?"}
+Alle Häufigkeiten addieren: $7 + 9 + 4 + 3 = 23$ Kinder.
+:::
+
+::: {.schritt frage="Und der Unterschied?"}
+Katze minus Hamster: $9 - 4 = 5$. Fünf Kinder mehr haben eine Katze.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ 🎨
+
+```{math-exercise}
+#| label: k5-daten-strich-3
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+#|   d = 1..8
+Die Klasse 5a hat nach der Lieblingsfarbe gestimmt: rot {{a}}, blau {{b}}, grün {{c}}, gelb {{d}}. Wie viele Kinder haben abgestimmt?
+
+Anzahl aller Kinder: _[{{a+b+c+d}}]
+#| loesung
+${{a}} + {{b}} + {{c}} + {{d}} = {{a+b+c+d}}$. Es haben **{{a+b+c+d}}** Kinder abgestimmt.
+```
+
+::: {.hint}
+Addiere alle Häufigkeiten.
+:::
+
+**Aufgabe 9** ★ 🐹
+
+```{math-exercise}
+#| label: k5-daten-strich-11
+#| zufall: |
+#|   a = 8..15
+#|   b = 2..7
+#|   n = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
+#|   t = {"Hunde", "Katzen", "Hamster", "Fische"}
+#|   u = {"Vögel", "Schildkröten", "Mäuse"}
+{{n}} hat die Klasse befragt: {{a}} Kinder haben {{t}}, aber nur {{b}} Kinder haben {{u}}. Wie viele Kinder haben mehr {{t}} als {{u}}?
+
+Unterschied: _[{{a-b}}]
+#| loesung
+${{a}} - {{b}} = {{a-b}}$. Es sind **{{a-b}}** Kinder mehr.
+```
+
+::: {.hint}
+„Wie viele mehr“ fragt nach dem Unterschied. Welche Rechenart passt?
+:::
+
+**Aufgabe 10** ★★ 🎲 Beim Würfelspiel wurde 30-mal gewürfelt. Die Zahlen 1 bis 6 kamen unterschiedlich oft:
+
+```{math-exercise}
+#| label: k5-daten-strich-5
+#| zufall: |
+#|   a = 3..8
+#|   b = 3..8
+#|   n = {24, 30, 36}
+Beim Würfelspiel wurde {{n}}-mal gewürfelt. Die Sechs kam {{a}}-mal, die Eins {{b}}-mal. Wie oft kamen die Zahlen 2 bis 5 **zusammen**?
+
+Anzahl: _[{{n-a-b}}]
+#| loesung
+${{n}} - {{a}} - {{b}} = {{n-a-b}}$.
+```
+
+::: {.hint}
+Alle Würfe zusammen sind die Gesamtzahl. Zieh die bekannten Würfe ab.
+:::
+
+**Aufgabe 11** ★★ ⚽ Fehlende Zahl in der Tabelle
+
+```{math-exercise}
+#| label: k5-daten-strich-12
+#| zufall: |
+#|   T = 20..30
+#|   a = 5..9
+#|   b = 4..8
+#|   c = 3..7
+#|   bedingung: a + b + c < T - 1
+In der AG-Wahl haben {{T}} Kinder je eine Sportart gewählt: Fußball {{a}}, Schwimmen {{b}}, Reiten {{c}}. Der Rest hat Tanzen gewählt. Wie viele Kinder sind das?
+
+Tanzen: _[{{T-a-b-c}}]
+#| loesung
+${{a}} + {{b}} + {{c}} = {{a+b+c}}$ Kinder haben schon gewählt. ${{T}} - {{a+b+c}} = {{T-a-b-c}}$ Kinder wählen Tanzen.
+```
+
+::: {.hint}
+Zähle erst zusammen, wie viele Kinder schon einer Sportart zugeordnet sind.
+:::
+
+**Aufgabe 12** ★★ 🍕 Lieblingsessen in der Schulkantine
+
+```{math-exercise}
+#| label: k5-daten-strich-13
+#| field-labels: Pizza und Nudeln, mehr als Salat
+#| zufall: |
+#|   a = 8..14
+#|   b = 6..12
+#|   s = 2..5
+Die Klasse 5c wählt ihr Lieblingsessen: Pizza {{a}} Stimmen, Nudeln {{b}} Stimmen, Salat {{s}} Stimmen.
+
+Wie viele Stimmen haben Pizza und Nudeln zusammen? _[{{a+b}}]
+Wie viele Stimmen hat Pizza mehr als Salat? _[{{a-s}}]
+#| loesung
+Pizza und Nudeln: ${{a}} + {{b}} = {{a+b}}$. Pizza mehr als Salat: ${{a}} - {{s}} = {{a-s}}$.
+```
+
+::: {.hint}
+Bei „zusammen“ addierst du, bei „mehr als“ bildest du den Unterschied.
+:::
+
+**Aufgabe 13** ★★★ 🏊 Zwei unbekannte Zahlen
+
+```{math-exercise}
+#| label: k5-daten-strich-14
+#| field-labels: Schwimmen, Fußball
+#| zufall: |
+#|   d = 2..6
+#|   k = 4..9
+#|   s = 2*k + d
+Beim Sportfest haben {{s}} Kinder entweder bei Schwimmen oder bei Fußball mitgemacht. Beim Fußball waren {{d}} Kinder mehr als beim Schwimmen. Wie viele Kinder waren bei jeder Sportart?
+
+Schwimmen: _[{{k}}]
+Fußball: _[{{k+d}}]
+#| loesung
+Würden beim Fußball {{d}} Kinder fehlen, wären beide Gruppen gleich groß: ${{s}} - {{d}} = {{s-d}}$. Das sind zwei gleiche Gruppen: ${{s-d}} : 2 = {{k}}$ Kinder beim Schwimmen.
+
+Fußball: ${{k}} + {{d}} = {{k+d}}$. Probe: ${{k}} + {{k+d}} = {{s}}$ ✓
+```
+
+::: {.hint}
+Nimm die „Mehr“-Kinder weg. Dann sind beide Gruppen gleich groß.
+:::
+
+**Aufgabe 14** ⭐ Knobelaufgabe: In einer Umfrage wurden 25 Kinder gefragt. Genannt wurden nur „Hund“, „Katze“ und „Pferd“.
+„Pferd“ kam 4-mal vor, „Hund“ doppelt so oft wie „Katze“. Wie oft wurden „Katze“ und „Hund“ genannt?
 
 ```{math-exercise}
 #| label: k5-daten-strich-7
