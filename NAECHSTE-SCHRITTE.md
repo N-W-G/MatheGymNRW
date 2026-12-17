@@ -46,6 +46,12 @@ Klasse 5 ist das Pilotjahr. Bevor Klasse 6–13 folgen, **die ganze Klasse 5 ein
   nächsten Feld (`lernpfad.js`, Commit `92fb1de`). **Noch zu prüfen/bauen:** Abgabe samt beiden Rückfragen,
   Hinweis-/Lösungs-Knöpfe, „Neue Zahlen“, Nachschlagen-Leiste, Zeitgeber, Seitenleiste, sichtbarer
   Fokus-Rahmen, Zurückspringen (Shift+Tab), Mehrfeld-Aufgaben in den Lektionen (dort ist Enter = Prüfen).
+- **Sprung zur nächsten Seite per Tastatur** (Noah, 17.12.): In Lektionen liegen nach dem letzten Eingabefeld
+  fünf Knöpfe (Überprüfen, Eingabe-Hilfe, Feedback, Antwort kopieren, Hinweis), bevor Tab den Link „nächste
+  Seite“ erreicht. Im Test passt es (Test abgeben → Seitenlinks). Vorschlag: Tastenkürzel (z. B. Alt+→/Alt+←)
+  oder Sprunglink am Seitenende; Nebenknöpfe **nicht** aus der Tab-Folge nehmen. Mit Noah entscheiden.
+- **Seitenleiste bei Zoom** erledigt (Commit `a08c016`): Ein-/Ausblenden-Knopf jetzt ab 992 px (vorher 1200).
+  Bei echtem Browser-Zoom von Noah noch gegenprüfen lassen.
 - Ergebnis: kurzer Bericht an Noah (was gut ist, was angepasst werden sollte, Empfehlung für
   Klasse 6–13). **Noah entscheidet**, ob Klasse 6–13 komplett oder nur in Auswahl ausgebaut werden.
 
