@@ -1,34 +1,86 @@
 ---
-title: "Zahlenstrahl und Vergleichen"
-description: "Zahlen am Zahlenstrahl ablesen, ordnen und mit < und > vergleichen."
+title: "Zahlenstrahl, Vergleichen und Ordnen"
+description: "Zahlen am Zahlenstrahl ablesen, mit <, > und = vergleichen und der Größe nach ordnen."
 engine: markdown
 ---
 
-Am **Zahlenstrahl** stehen die Zahlen der Größe nach geordnet: Je weiter rechts, desto größer. Wichtig ist die **Einteilung**: Wie viel ist ein Teilstrich wert?
+Wer hat mehr Punkte? Welche Klasse hat mehr Altpapier gesammelt? Welche Stadt hat die meisten Einwohner? Um das zu entscheiden,
+musst du Zahlen **vergleichen** und **ordnen**. Dabei hilft der **Zahlenstrahl**: Je weiter rechts, desto größer. 📏
 
+## 1 · Zahlenstrahl ablesen
+
+Wichtig ist die **Einteilung**: Wie viel ist ein Teilstrich wert? Das rechnest du aus – nicht abzählen und raten!
+
+::: {.merke}
+**Schrittweite** $=$ Abstand zweier beschrifteter Zahlen $:$ Anzahl der Abschnitte dazwischen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Zahl zeigt der Pfeil P?"}
 ```{=html}
-<svg viewBox="0 0 520 70" width="520" role="img" aria-label="Zahlenstrahl von 0 bis 100 in Zehnerschritten, Pfeil A bei 30, Pfeil B bei 70">
+<svg viewBox="0 0 520 80" width="520" role="img" aria-label="Zahlenstrahl von 0 bis 1000 mit vier gleichen Abschnitten und dem Pfeil P">
   <g font-size="13" fill="#2b3648" stroke="#2b3648">
-    <line x1="20" y1="35" x2="505" y2="35"/><polygon points="510,35 500,30 500,40" stroke="none"/>
-    <g>
-      <line x1="20" y1="27" x2="20" y2="43"/><line x1="65" y1="30" x2="65" y2="40"/><line x1="110" y1="30" x2="110" y2="40"/><line x1="155" y1="30" x2="155" y2="40"/><line x1="200" y1="30" x2="200" y2="40"/>
-      <line x1="245" y1="27" x2="245" y2="43"/><line x1="290" y1="30" x2="290" y2="40"/><line x1="335" y1="30" x2="335" y2="40"/><line x1="380" y1="30" x2="380" y2="40"/><line x1="425" y1="30" x2="425" y2="40"/><line x1="470" y1="27" x2="470" y2="43"/>
+    <line x1="20" y1="45" x2="505" y2="45"/><polygon points="510,45 500,40 500,50" stroke="none"/>
+    <line x1="20.0" y1="37" x2="20.0" y2="53"/>
+    <line x1="132.5" y1="40" x2="132.5" y2="50"/>
+    <line x1="245.0" y1="37" x2="245.0" y2="53"/>
+    <line x1="357.5" y1="40" x2="357.5" y2="50"/>
+    <line x1="470.0" y1="37" x2="470.0" y2="53"/>
+    <g stroke="none" text-anchor="middle">
+      <text x="20.0" y="72">0</text>
+      <text x="245.0" y="72">500</text>
+      <text x="470.0" y="72">1 000</text>
+      <text x="357.5" y="26" fill="#3b5bdb" font-weight="700">P↓</text>
     </g>
-    <g stroke="none" text-anchor="middle"><text x="20" y="60">0</text><text x="245" y="60">50</text><text x="470" y="60">100</text>
-      <text x="155" y="18" fill="#3b5bdb" font-weight="700">A↓</text><text x="335" y="18" fill="#c2255c" font-weight="700">B↓</text></g>
   </g>
 </svg>
 ```
 
-::: {.merke}
-- Bestimme zuerst die **Schrittweite**: Abstand zweier beschrifteter Zahlen geteilt durch die Anzahl der Abschnitte dazwischen.
-- $a < b$ heißt „$a$ ist **kleiner** als $b$“ – $a$ liegt links von $b$.
-- $a > b$ heißt „$a$ ist **größer** als $b$“. Merkhilfe: Die Spitze zeigt zur kleineren Zahl.
+::: {.schritt frage="Wie groß ist ein Abschnitt?"}
+Zwischen $0$ und $1\,000$ liegen $4$ gleiche Abschnitte: $1\,000 : 4 = 250$.
 :::
 
-## Deine Aufgaben
+::: {.schritt frage="Der wievielte Strich ist P?"}
+P steht am $3.$ Strich nach der $0$.
+:::
 
-**Aufgabe 1:** Zwischen $0$ und $50$ liegen am Zahlenstrahl oben 5 Abschnitte. Wie groß ist ein Schritt? Welche Zahlen zeigen die Pfeile A und B?
+::: {.schritt}
+$3 \cdot 250 = 750$. Der Pfeil P zeigt auf $750$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Zwischen $0$ und $50$ liegen am Zahlenstrahl 5 Abschnitte. Wie groß ist ein Schritt? Welche Zahlen zeigen die Pfeile A und B?
+
+```{=html}
+<svg viewBox="0 0 520 80" width="520" role="img" aria-label="Zahlenstrahl mit den Beschriftungen 0, 50 und 100 und den Pfeilen A und B">
+  <g font-size="13" fill="#2b3648" stroke="#2b3648">
+    <line x1="20" y1="45" x2="505" y2="45"/><polygon points="510,45 500,40 500,50" stroke="none"/>
+    <line x1="20.0" y1="37" x2="20.0" y2="53"/>
+    <line x1="65.0" y1="40" x2="65.0" y2="50"/>
+    <line x1="110.0" y1="40" x2="110.0" y2="50"/>
+    <line x1="155.0" y1="40" x2="155.0" y2="50"/>
+    <line x1="200.0" y1="40" x2="200.0" y2="50"/>
+    <line x1="245.0" y1="37" x2="245.0" y2="53"/>
+    <line x1="290.0" y1="40" x2="290.0" y2="50"/>
+    <line x1="335.0" y1="40" x2="335.0" y2="50"/>
+    <line x1="380.0" y1="40" x2="380.0" y2="50"/>
+    <line x1="425.0" y1="40" x2="425.0" y2="50"/>
+    <line x1="470.0" y1="37" x2="470.0" y2="53"/>
+    <g stroke="none" text-anchor="middle">
+      <text x="20.0" y="72">0</text>
+      <text x="245.0" y="72">50</text>
+      <text x="470.0" y="72">100</text>
+      <text x="155.0" y="26" fill="#3b5bdb" font-weight="700">A↓</text>
+      <text x="335.0" y="26" fill="#c2255c" font-weight="700">B↓</text>
+    </g>
+  </g>
+</svg>
+```
 
 ```{math-exercise}
 #| label: k5-nat-strahl-1
@@ -39,29 +91,432 @@ B: _[70]
 ```
 
 ::: {.hint}
-$50 : 5 = 10$. A steht beim 3. Teilstrich nach der 0.
+Hier sind $0$ und $50$ beschriftet. Teile den Abstand durch die Anzahl der Abschnitte. Zähle dann ab der 0, wie viele Teilstriche der Pfeil entfernt ist.
 :::
 
 ::: {.solution}
 Ein Schritt ist $10$. A zeigt auf $30$, B auf $70$.
 :::
 
-**Aufgabe 2:** Ein Zahlenstrahl geht von $2\,000$ bis $3\,000$ und ist in $4$ gleiche Abschnitte geteilt. Welche Zahl steht beim ersten Teilstrich nach $2\,000$?
+**Aufgabe 2** ★
 
 ```{math-exercise}
-#| label: k5-nat-strahl-2
-Zahl: _[2250]
+#| label: k5-nat-strahl-5
+#| field-labels: Schritt, Zahl
+#| zufall: |
+#|   e = {100, 200, 500, 1000, 5000}
+#|   n = {4, 5, 10}
+#|   k = 2..8
+#|   bedingung: e % n == 0
+#|   bedingung: k < n
+#|   s = e // n
+Ein Zahlenstrahl geht von $0$ bis ${{e}}$ und ist in ${{n}}$ gleiche Abschnitte geteilt.
+
+Ein Schritt: _[{{s}}]
+Zahl am {{k}}. Strich nach der $0$: _[{{k*s}}]
+#| loesung
+${{e}} : {{n}} = {{s}}$ – das ist ein Schritt. Am {{k}}. Strich: ${{k}} \cdot {{s}} = {{k*s}}$.
 ```
 
 ::: {.hint}
-Der Abstand $1\,000$ wird in 4 Teile geteilt.
+Erst die Schrittweite ausrechnen, dann mit der Nummer des Strichs malnehmen.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k5-nat-strahl-2
+#| zufall: |
+#|   s0 = 1..9
+#|   l = {1000, 2000}
+#|   n = {4, 5, 10}
+#|   k = 1..3
+#|   bedingung: l % n == 0
+#|   s = s0*1000
+#|   w = l // n
+Ein Zahlenstrahl geht von ${{s}}$ bis ${{s+l}}$ und ist in ${{n}}$ gleiche Abschnitte geteilt.
+Welche Zahl steht am {{k}}. Teilstrich nach ${{s}}$?
+
+Zahl: _[{{s + k*w}}]
+#| loesung
+Der Abstand ${{l}}$ geteilt durch ${{n}}$ ist ${{w}}$. Dann ${{s}} + {{k}} \cdot {{w}} = {{s + k*w}}$.
+```
+
+::: {.hint}
+Der Zahlenstrahl startet nicht bei $0$: Die Schrittweite wird zur Startzahl addiert.
+:::
+
+**Aufgabe 4** ★★
+
+Auf diesem Zahlenstrahl sind nur die Zahlen $0$ und $1\,000\,000$ beschriftet, dazwischen liegen 10 gleiche Abschnitte. Welche Zahlen zeigen die Pfeile?
+
+```{=html}
+<svg viewBox="0 0 520 80" width="520" role="img" aria-label="Zahlenstrahl von 0 bis 1 Million mit zehn gleichen Abschnitten und den Pfeilen A und B">
+  <g font-size="13" fill="#2b3648" stroke="#2b3648">
+    <line x1="20" y1="45" x2="505" y2="45"/><polygon points="510,45 500,40 500,50" stroke="none"/>
+    <line x1="20.0" y1="37" x2="20.0" y2="53"/>
+    <line x1="65.0" y1="40" x2="65.0" y2="50"/>
+    <line x1="110.0" y1="40" x2="110.0" y2="50"/>
+    <line x1="155.0" y1="40" x2="155.0" y2="50"/>
+    <line x1="200.0" y1="40" x2="200.0" y2="50"/>
+    <line x1="245.0" y1="37" x2="245.0" y2="53"/>
+    <line x1="290.0" y1="40" x2="290.0" y2="50"/>
+    <line x1="335.0" y1="40" x2="335.0" y2="50"/>
+    <line x1="380.0" y1="40" x2="380.0" y2="50"/>
+    <line x1="425.0" y1="40" x2="425.0" y2="50"/>
+    <line x1="470.0" y1="37" x2="470.0" y2="53"/>
+    <g stroke="none" text-anchor="middle">
+      <text x="20.0" y="72">0</text>
+      <text x="245.0" y="72">500 000</text>
+      <text x="470.0" y="72">1 000 000</text>
+      <text x="155.0" y="26" fill="#3b5bdb" font-weight="700">A↓</text>
+      <text x="402.5" y="26" fill="#c2255c" font-weight="700">B↓</text>
+    </g>
+  </g>
+</svg>
+```
+
+```{math-exercise}
+#| label: k5-nat-strahl-8
+#| field-labels: Schritt, A, B
+ein Schritt: _[100000]
+A: _[300000]
+B: _[850000]
+```
+
+::: {.hint}
+Eine Million geteilt durch 10. Pfeil B steht genau in der Mitte zwischen zwei Teilstrichen.
 :::
 
 ::: {.solution}
-$1\,000 : 4 = 250$, also $2\,000 + 250 = 2\,250$.
+Ein Schritt: $1\,000\,000 : 10 = 100\,000$. A am 3. Strich: $300\,000$. B liegt zwischen $800\,000$ und $900\,000$, genau in der Mitte: $850\,000$.
 :::
 
-**Aufgabe 3:** Ordne der Größe nach, beginne mit der **kleinsten** Zahl: $40\,404$; $4\,440$; $40\,044$; $44\,004$.
+**Aufgabe 5** ★★ 🏃 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-nat-strahl-6
+#| zufall: |
+#|   a0 = 2..9
+#|   d = 3..9
+#|   a = a0*100
+#|   b = a + 2*d*10
+Beim Sponsorenlauf steht am Start ein Schild mit ${{a}}$ m und am Ziel ein Schild mit ${{b}}$ m.
+Lea will genau in der Mitte der beiden Schilder trinken. Bei welcher Marke?
+
+Marke: _[{{a + d*10}}] m
+#| loesung
+Abstand: ${{b}} - {{a}} = {{b-a}}$. Die Hälfte davon ist ${{d*10}}$. Also ${{a}} + {{d*10}} = {{a + d*10}}$.
+```
+
+::: {.hint}
+Berechne zuerst den Abstand zwischen Start und Ziel. Die Hälfte davon gehst du vom Start aus.
+:::
+
+**Aufgabe 6** ★★★ Umkehrung
+
+```{math-exercise}
+#| label: k5-nat-strahl-9
+#| zufall: |
+#|   s = {10, 20, 25, 50, 100, 200, 500}
+#|   k = 3..9
+#|   p = k*s
+Auf einem Zahlenstrahl liegt ein Pfeil bei ${{p}}$. Das ist der {{k}}. Strich nach der $0$.
+Wie groß ist ein Schritt?
+
+Schritt: _[{{s}}]
+#| loesung
+${{k}}$ Schritte ergeben ${{p}}$. Also ist ein Schritt ${{p}} : {{k}} = {{s}}$.
+```
+
+::: {.hint}
+Hier ist die Schrittweite gesucht. Du weißt, wie oft sie bis zum Pfeil passt. Welche Rechnung macht das rückgängig?
+:::
+
+## 2 · Zahlen vergleichen
+
+Zwei Zahlen vergleichst du so: **Erst die Stellenzahl** ansehen – mehr Stellen heißt größer. Bei gleich vielen Stellen vergleichst du **von links, Ziffer für Ziffer**.
+
+::: {.merke}
+- $a < b$: „$a$ ist **kleiner** als $b$“ – $a$ liegt am Zahlenstrahl links von $b$.
+- $a > b$: „$a$ ist **größer** als $b$“. Die Spitze zeigt zur kleineren Zahl.
+- $a = b$: beide Zahlen sind gleich groß.
+:::
+
+Bei den Aufgaben wählst du das Zeichen im Menü aus.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Vergleiche 48 507 und 48 570"}
+::: {.schritt frage="Wie viele Stellen haben die Zahlen?"}
+Beide haben $5$ Stellen. Also vergleichst du von links.
+:::
+
+::: {.schritt frage="Wo ist die erste Ziffer, die sich unterscheidet?"}
+$48\,\underline{5}07$ und $48\,\underline{5}70$ – die ersten drei Ziffern sind gleich. Die vierte Ziffer: $0$ gegen $7$.
+:::
+
+::: {.schritt}
+$0 < 7$, also $48\,507 < 48\,570$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Setze das richtige Zeichen ein: $<$, $>$ oder $=$.
+
+```{math-exercise}
+#| label: k5-nat-vgl-1
+#| mode: string
+#| field-labels: a, b, c, d, e, f
+#| zufall: |
+#|   x1 = 100..999
+#|   y1 = 1000..9999
+#|   s1 = 0..1
+#|   x2 = 100..999
+#|   y2 = 1000..9999
+#|   s2 = 0..1
+#|   x3 = 1000..9999
+#|   y3 = 10000..99999
+#|   s3 = 0..1
+#|   x4 = 1000..9999
+#|   y4 = 10000..99999
+#|   s4 = 0..1
+#|   x5 = 10000..99999
+#|   y5 = 100000..999999
+#|   s5 = 0..1
+#|   x6 = 10000..99999
+#|   y6 = 100000..999999
+#|   s6 = 0..1
+#|   l1 = s1 == 1 and y1 or x1
+#|   r1 = s1 == 1 and x1 or y1
+#|   l2 = s2 == 1 and y2 or x2
+#|   r2 = s2 == 1 and x2 or y2
+#|   l3 = s3 == 1 and y3 or x3
+#|   r3 = s3 == 1 and x3 or y3
+#|   l4 = s4 == 1 and y4 or x4
+#|   r4 = s4 == 1 and x4 or y4
+#|   l5 = s5 == 1 and y5 or x5
+#|   r5 = s5 == 1 and x5 or y5
+#|   l6 = s6 == 1 and y6 or x6
+#|   r6 = s6 == 1 and x6 or y6
+#|   c1 = l1 < r1 and "<" or (l1 > r1 and ">" or "=")
+#|   c2 = l2 < r2 and "<" or (l2 > r2 and ">" or "=")
+#|   c3 = l3 < r3 and "<" or (l3 > r3 and ">" or "=")
+#|   c4 = l4 < r4 and "<" or (l4 > r4 and ">" or "=")
+#|   c5 = l5 < r5 and "<" or (l5 > r5 and ">" or "=")
+#|   c6 = l6 < r6 and "<" or (l6 > r6 and ">" or "=")
+a) ${{l1}}$ _[{{c1}}] ${{r1}}$
+b) ${{l2}}$ _[{{c2}}] ${{r2}}$
+c) ${{l3}}$ _[{{c3}}] ${{r3}}$
+d) ${{l4}}$ _[{{c4}}] ${{r4}}$
+e) ${{l5}}$ _[{{c5}}] ${{r5}}$
+f) ${{l6}}$ _[{{c6}}] ${{r6}}$
+#| loesung
+Hier haben die Zahlen verschieden viele Stellen: Die Zahl mit mehr Stellen ist größer.
+```
+
+::: {.hint}
+Zähle die Stellen. Wer mehr Stellen hat, ist größer.
+:::
+
+**Aufgabe 8** ★ 👟 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-nat-vgl-3
+#| mode: string_ci
+#| zufall: |
+#|   n1 = {"Ben", "Emil", "Noah"}
+#|   n2 = {"Lea", "Mia", "Aylin"}
+#|   a = 10000..99999
+#|   b = 10000..99999
+#|   bedingung: a != b
+#|   sieger = a > b and n1 or n2
+Beim Schrittzähler-Wettbewerb der Klassen sammelt {{n1}} ${{a}}$ Schritte und {{n2}} ${{b}}$ Schritte.
+Wer ist weiter gelaufen? Schreibe den Namen.
+
+Antwort: _[{{sieger}}]
+#| loesung
+Beide Zahlen haben fünf Stellen, also vergleichst du von links. Weiter gelaufen ist {{sieger}}.
+```
+
+::: {.hint}
+Vergleiche die beiden Zahlen von links. Die größere Zahl gehört zum Sieger.
+:::
+
+**Aufgabe 9** ★★ Jetzt haben die Zahlen gleich viele Stellen.
+
+```{math-exercise}
+#| label: k5-nat-vgl-2
+#| mode: string
+#| field-labels: a, b, c, d, e, f
+#| zufall: |
+#|   a1 = 2000..9000
+#|   a2 = 20000..90000
+#|   a3 = 200000..900000
+#|   a4 = 2000..9000
+#|   a5 = 20000..90000
+#|   a6 = 200000..900000
+#|   e1 = {-30, -10, 0, 10, 30, 300}
+#|   e2 = {-300, -30, 0, 30, 300, 3000}
+#|   e3 = {-3000, -300, 0, 300, 3000, 30000}
+#|   e4 = {-90, -9, 9, 90, 900}
+#|   e5 = {-900, -90, 90, 900, 9000}
+#|   e6 = {-9000, -900, 900, 9000, 90000}
+#|   b1 = a1 + e1
+#|   b2 = a2 + e2
+#|   b3 = a3 + e3
+#|   b4 = a4 + e4
+#|   b5 = a5 + e5
+#|   b6 = a6 + e6
+#|   c1 = a1 < b1 and "<" or (a1 > b1 and ">" or "=")
+#|   c2 = a2 < b2 and "<" or (a2 > b2 and ">" or "=")
+#|   c3 = a3 < b3 and "<" or (a3 > b3 and ">" or "=")
+#|   c4 = a4 < b4 and "<" or (a4 > b4 and ">" or "=")
+#|   c5 = a5 < b5 and "<" or (a5 > b5 and ">" or "=")
+#|   c6 = a6 < b6 and "<" or (a6 > b6 and ">" or "=")
+a) ${{a1}}$ _[{{c1}}] ${{b1}}$
+b) ${{a2}}$ _[{{c2}}] ${{b2}}$
+c) ${{a3}}$ _[{{c3}}] ${{b3}}$
+d) ${{a4}}$ _[{{c4}}] ${{b4}}$
+e) ${{a5}}$ _[{{c5}}] ${{b5}}$
+f) ${{a6}}$ _[{{c6}}] ${{b6}}$
+#| loesung
+Gleich viele Stellen: von links die erste Ziffer suchen, die sich unterscheidet. Die größere Ziffer gehört zur größeren Zahl.
+```
+
+::: {.hint}
+Vergleiche von links Ziffer für Ziffer. Sind alle Ziffern gleich, sind die Zahlen gleich groß.
+:::
+
+**Aufgabe 10** ★★ 🏙️ Sachaufgabe
+
+```{math-exercise}
+#| label: k5-nat-vgl-4
+#| mode: string
+#| field-labels: Stadt 1 und 2, Stadt 2 und 3
+#| zufall: |
+#|   a = 150000..2000000
+#|   b = 150000..2000000
+#|   c = 150000..2000000
+#|   bedingung: a != b and b != c
+#|   z1 = a < b and "<" or (a > b and ">" or "=")
+#|   z2 = b < c and "<" or (b > c and ">" or "=")
+Drei Städte haben diese Einwohnerzahlen: Stadt 1: ${{a}}$, Stadt 2: ${{b}}$, Stadt 3: ${{c}}$.
+Setze das richtige Zeichen.
+
+Stadt 1 _[{{z1}}] Stadt 2
+Stadt 2 _[{{z2}}] Stadt 3
+#| loesung
+${{a}}$ und ${{b}}$: von links vergleichen. ${{b}}$ und ${{c}}$ genauso. Die Zeichen stehen so, dass die Spitze zur kleineren Zahl zeigt.
+```
+
+::: {.hint}
+Vergleiche immer nur zwei Städte auf einmal, erst die Stellenzahl, dann von links.
+:::
+
+**Aufgabe 11** ★★★ Welche Ziffer passt?
+
+```{math-exercise}
+#| label: k5-nat-vgl-5
+#| zufall: |
+#|   a = 1..9
+#|   t = 1..9
+#|   u = 0..9
+#|   c = 0..9
+#|   r = a*100 + t*10 + u
+#|   x = t - (c < u and 0 or 1)
+Setze in das Kästchen eine Ziffer ein, sodass die Aussage stimmt:
+
+${{a}}\square{{c}} < {{r}}$
+
+Welche ist die **größte** Ziffer, die passt? Ziffer: _[{{x}}]
+#| loesung
+Die Hunderter sind gleich. Dann entscheiden die Zehner: Im Kästchen darf höchstens ${{t}}$ stehen.
+Bei ${{t}}$ im Kästchen entscheiden die Einer: ${{c}}$ gegen ${{u}}$. Größte passende Ziffer: ${{x}}$.
+```
+
+::: {.hint}
+Die Hunderter sind gleich, also entscheidet das Kästchen (Zehner). Prüfe, ob dieselbe Zehnerziffer noch passt, wenn die Einer verglichen werden.
+:::
+
+## 3 · Zahlen ordnen
+
+Beim **Ordnen** bringst du mehrere Zahlen in eine Reihenfolge. **Aufsteigend** beginnt mit der kleinsten, **absteigend** mit der größten Zahl.
+
+::: {.merke}
+- Zahlen mit **weniger Stellen** kommen zuerst (aufsteigend).
+- Bei gleich vielen Stellen vergleichst du von links.
+- Kontrolle: Schreibe zwischen die Zahlen $<$ – die Kette muss stimmen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ordne aufsteigend: 6 090, 6 009, 690, 6 900"}
+::: {.schritt frage="Welche Zahl ist offensichtlich die kleinste?"}
+$690$ hat nur $3$ Stellen, die anderen haben $4$.
+:::
+
+::: {.schritt frage="Wie ordnest du die drei vierstelligen Zahlen?"}
+Alle beginnen mit $6$. Dann entscheidet die Hunderterziffer: $6\,009$ ($0$), $6\,090$ ($0$), $6\,900$ ($9$). Bei den ersten beiden entscheidet die Zehnerziffer: $0 < 9$.
+:::
+
+::: {.schritt}
+$690 < 6\,009 < 6\,090 < 6\,900$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Ordne aufsteigend, beginne mit der **kleinsten** Zahl.
+
+```{math-exercise}
+#| label: k5-nat-ord-1
+#| field-labels: 1., 2., 3., 4.
+#| zufall: |
+#|   l1 = 1..4
+#|   l2 = 1..4
+#|   l3 = 1..4
+#|   l4 = 1..4
+#|   a1 = 100..999
+#|   b1 = 1000..9999
+#|   c1 = 10000..99999
+#|   d1 = 100000..999999
+#|   a2 = 100..999
+#|   b2 = 1000..9999
+#|   c2 = 10000..99999
+#|   d2 = 100000..999999
+#|   a3 = 100..999
+#|   b3 = 1000..9999
+#|   c3 = 10000..99999
+#|   d3 = 100000..999999
+#|   a4 = 100..999
+#|   b4 = 1000..9999
+#|   c4 = 10000..99999
+#|   d4 = 100000..999999
+#|   x1 = l1 == 1 and a1 or (l1 == 2 and b1 or (l1 == 3 and c1 or d1))
+#|   x2 = l2 == 1 and a2 or (l2 == 2 and b2 or (l2 == 3 and c2 or d2))
+#|   x3 = l3 == 1 and a3 or (l3 == 2 and b3 or (l3 == 3 and c3 or d3))
+#|   x4 = l4 == 1 and a4 or (l4 == 2 and b4 or (l4 == 3 and c4 or d4))
+#|   bedingung: x1 != x2 and x1 != x3 and x1 != x4 and x2 != x3 and x2 != x4 and x3 != x4
+#|   s1 = min(x1, x2, x3, x4)
+#|   s4 = max(x1, x2, x3, x4)
+#|   s2 = min(max(min(x1, x2), min(x3, x4)), min(max(x1, x2), max(x3, x4)))
+#|   s3 = max(max(min(x1, x2), min(x3, x4)), min(max(x1, x2), max(x3, x4)))
+Zahlen: ${{x1}}$; ${{x2}}$; ${{x3}}$; ${{x4}}$
+
+_[{{s1}}] < _[{{s2}}] < _[{{s3}}] < _[{{s4}}]
+#| loesung
+Erst die Stellenzahl, bei gleich vielen Stellen von links vergleichen: ${{s1}} \lt {{s2}} \lt {{s3}} \lt {{s4}}$.
+```
+
+::: {.hint}
+Sortiere erst nach der Anzahl der Stellen. Bei gleich vielen Stellen vergleichst du von links.
+:::
+
+**Aufgabe 13** ★★
+
+Ordne der Größe nach, beginne mit der **kleinsten** Zahl: $40\,404$; $4\,440$; $40\,044$; $44\,004$.
 
 ```{math-exercise}
 #| label: k5-nat-strahl-3
@@ -77,52 +532,86 @@ Vergleiche zuerst die Anzahl der Stellen. Bei gleich vielen Stellen vergleichst 
 $4\,440 < 40\,044 < 40\,404 < 44\,004$
 :::
 
-**Aufgabe 4:** Welche Zahl liegt genau in der Mitte zwischen $380$ und $520$?
+**Aufgabe 14** ★★ Ordne **absteigend**, beginne mit der **größten** Zahl.
 
 ```{math-exercise}
-#| label: k5-nat-strahl-4
-Mitte: _[450]
+#| label: k5-nat-ord-2
+#| field-labels: 1., 2., 3., 4.
+#| zufall: |
+#|   b = 300000..600000
+#|   e1 = 1..99
+#|   e2 = 1..99
+#|   e3 = 1..99
+#|   e4 = 1..99
+#|   bedingung: e1 != e2 and e1 != e3 and e1 != e4 and e2 != e3 and e2 != e4 and e3 != e4
+#|   x1 = b + e1*100
+#|   x2 = b + e2*100
+#|   x3 = b + e3*100
+#|   x4 = b + e4*100
+#|   s1 = min(x1, x2, x3, x4)
+#|   s4 = max(x1, x2, x3, x4)
+#|   s2 = min(max(min(x1, x2), min(x3, x4)), min(max(x1, x2), max(x3, x4)))
+#|   s3 = max(max(min(x1, x2), min(x3, x4)), min(max(x1, x2), max(x3, x4)))
+Zahlen: ${{x1}}$; ${{x2}}$; ${{x3}}$; ${{x4}}$
+
+_[{{s4}}] > _[{{s3}}] > _[{{s2}}] > _[{{s1}}]
+#| loesung
+Alle Zahlen haben sechs Stellen. Von links vergleichen: Größte ist ${{s4}}$, dann ${{s3}}$, ${{s2}}$ und zuletzt ${{s1}}$.
 ```
 
 ::: {.hint}
-Der Abstand ist $520 - 380 = 140$. Die Hälfte davon gehst du von $380$ aus weiter.
+Absteigend heißt: Die größte Zahl kommt zuerst. Suche von links die Ziffer, an der sich die Zahlen unterscheiden.
 :::
 
-::: {.solution}
-$140 : 2 = 70$, $380 + 70 = 450$.
-:::
-
-**Aufgabe 5:** Auf einem Zahlenstrahl liegen zwischen 0 und 100 genau 10 gleich große Abschnitte. Welche Zahl liegt am 7. Strich nach der 0?
+**Aufgabe 15** ★★ 🎬 Sachaufgabe
 
 ```{math-exercise}
-#| label: k5-nat-strahl-5
-Zahl: _[70]
+#| label: k5-nat-ord-3
+#| field-labels: Platz 1, Platz 2, Platz 3
+#| zufall: |
+#|   x1 = 100000..400000
+#|   x2 = 100000..400000
+#|   x3 = 100000..400000
+#|   bedingung: x1 != x2 and x1 != x3 and x2 != x3
+#|   s1 = min(x1, x2, x3)
+#|   s3 = max(x1, x2, x3)
+#|   s2 = x1 + x2 + x3 - s1 - s3
+Drei Kurzvideos haben ${{x1}}$, ${{x2}}$ und ${{x3}}$ Aufrufe.
+Erstelle die Rangliste: Platz 1 hat die meisten Aufrufe.
+
+Platz 1: _[{{s3}}]
+Platz 2: _[{{s2}}]
+Platz 3: _[{{s1}}]
+#| loesung
+Alle Zahlen haben sechs Stellen. Die meisten Aufrufe hat ${{s3}}$, dann ${{s2}}$, zuletzt ${{s1}}$.
 ```
 
 ::: {.hint}
-Ein Abschnitt ist $100 : 10 = 10$ groß.
+Die Rangliste ist absteigend geordnet: Platz 1 ist die größte Zahl.
 :::
 
-::: {.solution}
-$7 \cdot 10 = 70$.
-:::
-
-**Aufgabe 6:** Welche Zahl liegt genau in der Mitte zwischen $2\,400$ und $3\,000$?
+**Aufgabe 16** ★★★ Wie viele Zahlen liegen dazwischen?
 
 ```{math-exercise}
-#| label: k5-nat-strahl-6
-Mitte: _[2700]
+#| label: k5-nat-ord-4
+#| zufall: |
+#|   a = 1000..99000
+#|   d = 4..30
+#|   b = a + d
+Wie viele natürliche Zahlen liegen **zwischen** ${{a}}$ und ${{b}}$? (Die beiden Zahlen selbst zählen nicht mit.)
+
+Anzahl: _[{{d-1}}]
+#| loesung
+Die Zahlen ${{a+1}}$ bis ${{b-1}}$ liegen dazwischen. Das sind ${{b-1}} - {{a+1}} + 1 = {{d-1}}$ Zahlen. Kürzer: ${{b}} - {{a}} - 1 = {{d-1}}$.
 ```
 
 ::: {.hint}
-Der Abstand ist $600$. Die Hälfte davon kommt zu $2\,400$ dazu.
+Der Abstand der beiden Zahlen ist nicht die Antwort: Die Zahlen selbst zählen nicht mit.
 :::
 
-::: {.solution}
-$2\,400 + 300 = 2\,700$.
-:::
+**Aufgabe 17** ⭐ Knobelaufgabe
 
-**Aufgabe 7:** ⭐ Knobelaufgabe: Auf einem Zahlenstrahl ist der Abstand von 0 bis 5 000 genau 10 cm lang. Wie viele cm vom Nullpunkt entfernt liegt 3 500?
+Auf einem Zahlenstrahl ist der Abstand von $0$ bis $5\,000$ genau 10 cm lang. Wie viele cm vom Nullpunkt entfernt liegt die Zahl $3\,500$?
 
 ```{math-exercise}
 #| label: k5-nat-strahl-7
@@ -130,9 +619,9 @@ Abstand: _[7] cm
 ```
 
 ::: {.hint}
-1 cm entspricht $5\,000 : 10 = 500$.
+Wie viel ist 1 cm auf dem Zahlenstrahl wert?
 :::
 
 ::: {.solution}
-$3\,500 : 500 = 7\,\text{cm}$.
+$1$ cm entspricht $5\,000 : 10 = 500$. Also $3\,500 : 500 = 7$ cm.
 :::

@@ -1,0 +1,180 @@
+---
+title: "Gemischte Sachaufgaben – entscheide selbst"
+description: "Stellenwerte, Zahlenstrahl, Vergleichen und Runden in Geschichten: Du entscheidest, was zu tun ist."
+engine: markdown
+---
+
+Im Alltag steht nicht dabei, ob du runden, vergleichen oder am Zahlenstrahl ablesen sollst. Du musst erst **herausfinden, was gefragt ist**.
+Hier steht deshalb nur die Geschichte – das passende Vorgehen suchst du selbst. 🕵️
+
+::: {.merke}
+**So gehst du vor**
+
+1. Lies die Frage genau: Soll ich **lesen/schreiben**, **vergleichen**, **ordnen** oder **runden**?
+2. Markiere die wichtigen Zahlen.
+3. Rechne (ein oder zwei Schritte) und prüfe, ob dein Ergebnis zur Frage passt.
+:::
+
+## Gemischte Sachaufgaben
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Schritte: erst ordnen, dann runden"}
+Drei Städte haben $412\,386$, $98\,740$ und $305\,027$ Einwohner. Wie viele Einwohner hat die **größte** Stadt, auf Tausender gerundet?
+
+::: {.schritt frage="Was ist der erste Schritt?"}
+Die größte Zahl finden: $412\,386$ hat sechs Stellen und ist größer als $305\,027$ (von links: $4 > 3$). $98\,740$ hat nur fünf Stellen.
+:::
+
+::: {.schritt frage="Und der zweite?"}
+Auf Tausender runden: Hunderterziffer $3$ → abrunden: $412\,000$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🏟️ Pokalfinale
+
+```{math-exercise}
+#| label: k5-nat-sach-1
+#| zufall: |
+#|   a = 20001..89999
+#|   r = (a + 500) // 1000 * 1000
+#|   bedingung: a % 1000 != 0
+Beim Pokalfinale waren ${{a}}$ Zuschauer im Stadion. Die Schlagzeile der Zeitung soll lauten:
+„Rund ... Zuschauer!“ – mit einer Zahl, die auf volle Tausend stimmt.
+
+Schlagzeile: _[{{r}}] Zuschauer
+#| loesung
+Auf volle Tausend gerundet: ${{a}} \approx {{r}}$ (Hunderterziffer ${{a // 100 % 10}}$).
+```
+
+::: {.hint}
+Eine Zahl, die „auf volle Tausend stimmt“, ist auf Tausender gerundet.
+:::
+
+**Aufgabe 2** ★ 🎮 Wer gewinnt?
+
+```{math-exercise}
+#| label: k5-nat-sach-2
+#| mode: string_ci
+#| zufall: |
+#|   n1 = {"Aylin", "Emil", "Lea"}
+#|   n2 = {"Noah", "Ben", "Mia"}
+#|   n3 = {"Finn", "Zoe", "Tim"}
+#|   a = 100000..999999
+#|   b = 100000..999999
+#|   c = 100000..999999
+#|   bedingung: a != b and b != c and a != c
+#|   sieger = (a > b and a > c) and n1 or (b > c and n2 or n3)
+Bei einem Spiele-Turnier erreichen {{n1}} ${{a}}$ Punkte, {{n2}} ${{b}}$ Punkte und {{n3}} ${{c}}$ Punkte.
+Wer gewinnt? Schreibe den Namen.
+
+Sieger: _[{{sieger}}]
+#| loesung
+Alle Zahlen haben sechs Stellen. Von links verglichen ist ${{max(a, b, c)}}$ die größte. Es gewinnt {{sieger}}.
+```
+
+::: {.hint}
+Gewonnen hat, wer die meisten Punkte hat.
+:::
+
+**Aufgabe 3** ★★ 🚴 Radweg
+
+```{math-exercise}
+#| label: k5-nat-sach-3
+#| zufall: |
+#|   a = {1000, 2000, 3000, 4000}
+#|   w = {100, 200, 250, 500}
+#|   k = 3..7
+#|   s = a + k*w
+Am Radweg steht alle ${{w}}$ m ein Pfosten. Pfosten Nr. 0 steht bei ${{a}}$ m (gemessen ab dem Startpunkt der Strecke).
+Lea fährt bis zum Pfosten Nr. {{k}}. Bei welcher Marke steht dieser Pfosten?
+
+Marke: _[{{s}}] m
+#| loesung
+Nr. {{k}} ist {{k}} Pfosten nach Nr. 0: ${{a}} + {{k}} \cdot {{w}} = {{s}}$.
+```
+
+::: {.hint}
+Wie viele Abstände liegen zwischen Pfosten Nr. 0 und dem gesuchten Pfosten?
+:::
+
+**Aufgabe 4** ★★ 📰 Altpapier-Wettbewerb
+
+```{math-exercise}
+#| label: k5-nat-sach-4
+#| zufall: |
+#|   n = {"5a", "5b", "5c", "5d"}
+#|   a = 1200..9800
+#|   b = 1200..9800
+#|   c = 1200..9800
+#|   d = 1200..9800
+#|   bedingung: a != b and a != c and a != d and b != c and b != d and c != d
+#|   m = max(a, b, c, d)
+#|   r = (m + 50) // 100 * 100
+Vier Klassen sammeln Altpapier: Die 5a bringt ${{a}}$ kg, die 5b ${{b}}$ kg, die 5c ${{c}}$ kg und die 5d ${{d}}$ kg.
+Auf der Urkunde der Siegerklasse soll die Menge auf volle Hundert stehen. Welche Zahl steht auf der Urkunde?
+
+Urkunde: _[{{r}}] kg
+#| loesung
+Die größte Menge ist ${{m}}$ kg. Auf volle Hundert gerundet: ${{m}} \approx {{r}}$.
+```
+
+::: {.hint}
+Zuerst muss klar sein, welche Klasse gewonnen hat.
+:::
+
+**Aufgabe 5** ★★ 🎲 Reicht das Spielgeld?
+
+```{math-exercise}
+#| label: k5-nat-sach-5
+#| mode: string_ci
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
+#|   t = 1..9
+#|   h = 0..9
+#|   z = 0..9
+#|   e = 0..9
+#|   a = t*1000 + h*100 + z*10 + e
+#|   dlt = {-37, -9, -1, 1, 8, 45}
+#|   p = a + dlt
+#|   ant = a >= p and "ja" or "nein"
+{{name}} hat bei einem Brettspiel {{t}} Tausender-, {{h}} Hunderter-, {{z}} Zehner- und {{e}} Einer-Scheine.
+Die nächste Straße kostet ${{p}}$ Spielgeld. Kann {{name}} sie kaufen? Schreibe **ja** oder **nein**.
+
+Antwort: _[{{ant}}]
+#| loesung
+Das Spielgeld ergibt ${{a}}$. Die Straße kostet ${{p}}$. {{ant == "ja" and "Es reicht." or "Es reicht nicht."}} Antwort: {{ant}}.
+```
+
+::: {.hint}
+Wie viel Spielgeld hat die Person insgesamt?
+:::
+
+**Aufgabe 6** ★★★ 🍕 Reicht die Klassenkasse?
+
+```{math-exercise}
+#| label: k5-nat-sach-6
+#| mode: string_ci
+#| zufall: |
+#|   a = 21..34
+#|   b = {8, 9, 11, 12}
+#|   bedingung: a % 5 != 0
+#|   ex = a*b
+#|   s = 0..1
+#|   kasse = s == 0 and ((ex*15//10 + 50)//50*50) or (ex*6//10//10*10)
+#|   ant = s == 0 and "ja" or "nein"
+#|   ra = (a + 5) // 10 * 10
+#|   rb = (b + 5) // 10 * 10
+Die Klasse bestellt ${{a}}$ Pizzen. Eine Pizza kostet ${{b}}$ €. In der Klassenkasse sind ${{kasse}}$ €.
+Reicht das Geld? Schreibe **ja** oder **nein**.
+
+Antwort: _[{{ant}}]
+#| loesung
+Überschlag: ${{a}} \approx {{ra}}$ und ${{b}} \approx {{rb}}$, also ${{ra}} \cdot {{rb}} = {{ra * rb}}$ €. In der Kasse sind ${{kasse}}$ €: {{ant == "ja" and "Das reicht deutlich." or "Das reicht nicht."}} Antwort: {{ant}}. (Genau: ${{ex}}$ €.)
+```
+
+::: {.hint}
+Du musst nicht genau rechnen: Ein Überschlag zeigt schon, ob die Kasse reicht.
+:::
