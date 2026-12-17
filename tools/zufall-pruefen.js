@@ -2,6 +2,9 @@
 // trägt die hinterlegte Lösung ein, prüft auf „Richtig“ und kontrolliert, dass die eingeblendete
 // Musterlösung (falls vorhanden) die Antwortzahlen enthält. Aufgaben ohne Pool werden einmal geprüft.
 // Aufruf: WAIT=7000 node tools/headless-check.mjs <url> tools/zufall-pruefen.js
+// Stichprobe: STICHPROBE=3 WAIT=7000 node … – je Aufgabe nur 3 Varianten (erste, mittlere, letzte).
+// Die vollständige Prüfung aller Varianten macht tools/native-pruefen.py ohne Browser in Sekunden;
+// hier geht es um das, was nur der Browser sieht (Darstellung, Bedienung, eingeblendete Lösung).
 const wait = (n) => new Promise((r) => setTimeout(r, n));
 window.confirm = () => true;
 const out = { page: location.pathname, aufgaben: 0, varianten: 0, ok: 0, fehler: [], loesung: [] };
@@ -22,8 +25,8 @@ async function pruefe(cell, nr) {
   fb.innerHTML = '';
   cell.querySelector('.math-check-btn').click();
   let text = '';
-  for (let t = 0; t < (out.ok ? 120 : 480); t++) {   // erste Prüfung: Python lädt noch
-    await wait(250);
+  for (let t = 0; t < (out.ok ? 1200 : 4800); t++) {   // erste Prüfung: Python lädt noch
+    await wait(25);
     text = fb.innerText.trim();
     if (text && !/prüf|lade|check|loading/i.test(text)) break;
   }
@@ -46,10 +49,17 @@ for (const cell of document.querySelectorAll('.math-exercise-cell')) {
   if (dlg && !dlg.open) dlg.show();
   const pool = cell.dataset.pool ? JSON.parse(cell.dataset.pool).length : 1;
   out.aufgaben++;
+  const n = Math.min(pool, Number(ENV.STICHPROBE) || pool);
+  const auswahl = new Set(n >= pool ? [...Array(pool).keys()] : [...Array(n).keys()].map(i => Math.round(i * (pool - 1) / Math.max(1, n - 1))));
   for (let k = 0; k < pool; k++) {
-    await pruefe(cell, k + 1);
-    out.varianten++;
-    if (k < pool - 1) { cell.querySelector('.math-pool-reload').click(); await wait(150); }
+    if (auswahl.has(k)) { await pruefe(cell, k + 1); out.varianten++; }
+    if (k < pool - 1 && [...auswahl].some(x => x > k)) {
+      const frage = cell.querySelector('.math-exercise-question');
+      const vorher = frage && frage.innerHTML;
+      cell.querySelector('.math-pool-reload').click();
+      for (let t = 0; t < 40 && frage && frage.innerHTML === vorher; t++) await wait(10);   // neue Variante da?
+      await wait(20);
+    }
   }
   if (dlg) dlg.close();
 }

@@ -38,7 +38,9 @@ await sleep(+(process.env.WAIT || 2500));   // WAIT=6000 bei Seiten, die der coi
 let result = null;
 if (scriptPath && scriptPath !== "-") {
   const body = readFileSync(scriptPath, "utf8");
-  const r = await send("Runtime.evaluate", { expression: `(async () => { ${body} })()`, awaitPromise: true, returnByValue: true });
+  // Umgebungsvariablen für Prüfskripte (z. B. STICHPROBE=3) als ENV im Seitenkontext
+  const env = JSON.stringify({ STICHPROBE: process.env.STICHPROBE || "" });
+  const r = await send("Runtime.evaluate", { expression: `(async () => { const ENV = ${env}; ${body} })()`, awaitPromise: true, returnByValue: true });
   result = r.result?.result?.value ?? r.result?.exceptionDetails?.exception?.description ?? r.result;
 }
 if (shotPath) {

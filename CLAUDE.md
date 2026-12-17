@@ -165,6 +165,12 @@ JSXGraph überall nutzen, wo es verdeutlicht (Funktionen, Geometrie, Zahlenstrah
 
 ## Prüfen
 
+- **Zuerst nativ (alle Varianten, Sekunden):** `python tools/native-pruefen.py [_site/klasse-6/…]` – derselbe
+  Checker wie im Browser (ctm-checkers-Wheel), Gegenprobe 10 % daneben, exact-Brüche, Zufallsreste/Renderfehler,
+  Lösung je Variante. Ganze Seite: ~2 s.
+- **Browser nur als Stichprobe:** `STICHPROBE=3 WAIT=7000 node tools/headless-check.mjs <url> tools/zufall-pruefen.js`
+  (Darstellung/Bedienung). Ausbau-Anleitung für neue Lektionen: `AUSBAU-MUSTER.md`.
+
 - `WAIT=7000 node tools/headless-check.mjs <url> tools/loesungen-pruefen.js` – trägt alle Musterlösungen einer Lektion ein, erwartet „Richtig“.
 - `… tools/test-pruefen.js` – füllt einen Test (`.lp-test`) mit den Lösungen, gibt ab (beide Rückfragen), erwartet 100 %.
 - Gerundete Ergebnisse brauchen `#| tolerance:` (absolut oder „1%“), sonst wird nur exakt akzeptiert.
