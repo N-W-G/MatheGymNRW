@@ -1,0 +1,116 @@
+---
+title: "Test: Größen und Einheiten"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Längen und Massen umrechnen** (6 P.): Erst a)–c) in kleinere, dann d)–f) in größere Einheiten. Kommazahlen mit Komma oder Punkt eingeben.
+
+```{math-exercise}
+#| label: k5-groe-test-1
+#| thema: klasse-5/03-groessen/01-laengen
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) $4\,\text{km} =$ _[4000] m
+b) $7\,\text{m} =$ _[700] cm
+c) $3{,}5\,\text{kg} =$ _[3500] g
+d) $350\,\text{cm} =$ _[3.5] m
+e) $2\,500\,\text{m} =$ _[2.5] km
+f) $800\,\text{kg} =$ _[0.8] t
+```
+
+::: {.solution}
+a) $4\,000$ b) $700$ c) $3\,500$ d) $3{,}5$ e) $2{,}5$ f) $0{,}8$
+:::
+
+**Aufgabe 2 – Gemischte Einheiten** (4 P.)
+
+```{math-exercise}
+#| label: k5-groe-test-5
+#| thema: klasse-5/03-groessen/01-laengen
+#| field-labels: a, b, km, m
+a) $3\,\text{m}\ 7\,\text{cm} =$ _[307] cm
+b) $2\,\text{kg}\ 50\,\text{g} =$ _[2050] g
+c) $4\,250\,\text{m} =$ _[4] km _[250] m
+```
+
+::: {.solution}
+a) $300 + 7 = 307$ b) $2\,000 + 50 = 2\,050$ c) $4\,\text{km}\ 250\,\text{m}$
+:::
+
+**Aufgabe 3 – Maßstab** (3 P.)
+
+```{math-exercise}
+#| label: k5-groe-test-2
+#| thema: klasse-5/03-groessen/02-massstab
+#| field-labels: Wirklichkeit, Karte, Maßstab
+Maßstab $1 : 50\,000$. Auf der Karte sind es $6\,\text{cm}$.
+
+in Wirklichkeit: _[3] km
+
+Wie viele cm auf der Karte sind $10\,\text{km}$? _[20] cm
+
+Ein Zimmer ist $4\,\text{m}$ lang und auf dem Plan $8\,\text{cm}$. Maßstab $1 :$ _[50]
+```
+
+::: {.solution}
+$6 \cdot 50\,000 = 300\,000\,\text{cm} = 3\,\text{km}$; $10\,\text{km} = 1\,000\,000\,\text{cm}$, $: 50\,000 = 20\,\text{cm}$; $400 : 8 = 50$.
+:::
+
+**Aufgabe 4 – Zeit** (5 P.)
+
+```{math-exercise}
+#| label: k5-groe-test-3
+#| thema: klasse-5/03-groessen/04-zeit
+#| field-labels: Stunden, Minuten, Minuten gesamt, h, min
+Ein Zug fährt um 9:47 Uhr ab und kommt um 12:15 Uhr an. Wie lange dauert die Fahrt?
+
+_[2] h _[28] min
+
+Ein Film dauert $1\,\text{h}\ 35\,\text{min}$. Das sind _[95] min.
+
+Der Film wird noch einmal um $20\,\text{min}$ verlängert, also insgesamt $115\,\text{min}$. Das sind _[1] h _[55] min.
+```
+
+::: {.solution}
+9:47 → 11:47 sind 2 h, 11:47 → 12:15 sind 28 min; $60 + 35 = 95$; $115 = 60 + 55$.
+:::
+
+**Aufgabe 5 – Einkauf** (3 P.)
+
+```{math-exercise}
+#| label: k5-groe-test-4
+#| thema: klasse-5/03-groessen/06-geld-rechnen
+#| mode: numeric
+#| field-labels: zusammen, Rückgeld
+Brot $2{,}35\,€$, Käse $3{,}89\,€$, Milch $1{,}19\,€$. Bezahlt wird mit $10\,€$.
+
+zusammen: _[7.43] €
+Rückgeld: _[2.57] €
+```
+
+::: {.solution}
+$2{,}35 + 3{,}89 + 1{,}19 = 7{,}43\,€$; $10 - 7{,}43 = 2{,}57\,€$.
+:::
+
+**Aufgabe 6 – Geld teilen** (2 P.)
+
+```{math-exercise}
+#| label: k5-groe-test-6
+#| thema: klasse-5/03-groessen/05-geld-komma
+#| mode: numeric
+#| field-labels: Euro, jedes Kind
+Eine Brezel kostet $85\,\text{ct}$. Das sind _[0.85] €.
+
+Vier Kinder teilen sich eine Pizza für $13{,}60\,€$. Jedes zahlt _[3.4] €.
+```
+
+::: {.solution}
+$85 : 100 = 0{,}85$; $1\,360 : 4 = 340\,\text{ct} = 3{,}40\,€$.
+:::
+
+:::

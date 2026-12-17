@@ -1,0 +1,672 @@
+---
+title: "Mit Geld rechnen"
+description: "Einkaufen, Rückgeld, mehrere gleiche Dinge kaufen und Kosten gerecht teilen."
+engine: markdown
+---
+
+🛒 Einkaufen ist Mathe im Alltag: Summen bilden, Rückgeld prüfen, Preise teilen. Bei Geld stehen immer
+**zwei Stellen** hinter dem Komma. Wenn dir das Rechnen mit Komma schwerfällt: Rechne in **Cent** und
+schreibe am Ende wieder in Euro.
+
+::: {.merke}
+$1\,€ = 100\,\text{ct}$
+
+Beim Addieren und Subtrahieren stehen **Komma unter Komma**. Im Kopf: in Cent rechnen, dann durch $100$.
+:::
+
+## 1 · Preise zusammenzählen
+
+Alles, was im Korb liegt, wird zusammengezählt: Du **addierst** die Einzelpreise zum Gesamtpreis.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schulsachen einkaufen"}
+Ein Heft kostet $1{,}35\,€$, ein Stift $2{,}49\,€$, ein Radierer $0{,}86\,€$. Wie viel kostet alles zusammen?
+
+::: {.schritt frage="Wie rechnest du am sichersten?"}
+In Cent: $135\,\text{ct}$, $249\,\text{ct}$ und $86\,\text{ct}$.
+:::
+
+::: {.schritt}
+$135 + 249 + 86 = 470$
+:::
+
+::: {.schritt}
+$470\,\text{ct} = 4{,}70\,€$. Alles zusammen kostet $4{,}70\,€$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zwei Dinge im Korb.
+
+```{math-exercise}
+#| label: k5-groe-geld-20
+#| mode: numeric
+#| zufall: |
+#|   a = 55..395 schritt 5
+#|   b = 65..395 schritt 5
+#|   t = a + b
+Ein Radiergummi kostet ${{a/100|2}}\,€$, ein Bleistift ${{b/100|2}}\,€$.
+
+Zusammen: _[{{t/100|2}}] €
+#| loesung
+${{a}} + {{b}} = {{t}}\,\text{ct}$, also ${{t/100|2}}\,€$.
+```
+
+::: {.hint}
+Rechne in Cent oder schreibe die Preise mit dem Komma untereinander.
+:::
+
+**Aufgabe 2** ★★ 🛍️ Drei Dinge im Korb.
+
+```{math-exercise}
+#| label: k5-groe-geld-3
+#| mode: numeric
+#| field-labels: Summe
+#| zufall: |
+#|   a = 85..295 schritt 5
+#|   b = 120..350 schritt 5
+#|   c = 45..195 schritt 5
+#|   t = a + b + c
+Lea kauft ein Heft für ${{a/100|2}}\,€$, einen Stift für ${{b/100|2}}\,€$ und einen Radierer für ${{c/100|2}}\,€$.
+
+Alles kostet zusammen: _[{{t/100|2}}] €
+#| loesung
+${{a}} + {{b}} + {{c}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+```
+
+::: {.hint}
+In Cent addieren, am Ende durch $100$ teilen.
+:::
+
+**Aufgabe 3** ★★ 🎒 Vier Dinge für den Ausflug.
+
+```{math-exercise}
+#| label: k5-groe-geld-21
+#| mode: numeric
+#| zufall: |
+#|   a = 150..350 schritt 5
+#|   b = 95..225 schritt 5
+#|   c = 120..280 schritt 5
+#|   d = 65..195 schritt 5
+#|   t = a + b + c + d
+Für den Klassenausflug kauft Emil: Saft ${{a/100|2}}\,€$, Brezel ${{b/100|2}}\,€$, Obst ${{c/100|2}}\,€$ und Kekse ${{d/100|2}}\,€$.
+
+Zusammen: _[{{t/100|2}}] €
+#| loesung
+${{a}} + {{b}} + {{c}} + {{d}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+```
+
+::: {.hint}
+Rechne in Cent und achte darauf, nichts zu vergessen.
+:::
+
+**Aufgabe 4** ★★★ Fünf Posten: Die Rechnung vom Kiosk.
+
+```{math-exercise}
+#| label: k5-groe-geld-22
+#| mode: numeric
+#| zufall: |
+#|   a = 2..9
+#|   b = 1..6
+#|   c = 1..6
+#|   d = 2..9
+#|   e = 1..9
+#|   ac = {20, 45, 70, 90}
+#|   bc = {10, 35, 55, 80}
+#|   cc = {5, 25, 50, 75}
+#|   dc = {15, 40, 60, 95}
+#|   ec = {30, 50, 85}
+#|   t = a*100 + ac + b*100 + bc + c*100 + cc + d*100 + dc + e*100 + ec
+Kassenzettel: ${{a}}{,}{{ac|2}}\,€$ (Snack), ${{b}}{,}{{bc|2}}\,€$ (Eis), ${{c}}{,}{{cc|2}}\,€$ (Saft), ${{d}}{,}{{dc|2}}\,€$ (Heft), ${{e}}{,}{{ec|2}}\,€$ (Stift).
+
+Gesamtbetrag: _[{{t/100|2}}] €
+#| loesung
+${{a*100 + ac}} + {{b*100 + bc}} + {{c*100 + cc}} + {{d*100 + dc}} + {{e*100 + ec}} = {{t}}\,\text{ct}$
+
+Das sind ${{t/100|2}}\,€$.
+```
+
+::: {.hint}
+Rechne jeden Betrag in Cent und zähle fünf Zahlen zusammen. Zum Schluss durch $100$.
+:::
+
+**Aufgabe 5** ★★ 🏊 Schwimmbad.
+
+```{math-exercise}
+#| label: k5-groe-geld-23
+#| mode: numeric
+#| zufall: |
+#|   a = 350..550 schritt 50
+#|   b = 180..320 schritt 20
+#|   t = a + b
+Im Schwimmbad kostet der Eintritt für Kinder ${{a/100|2}}\,€$. Dazu kommen Pommes für ${{b/100|2}}\,€$.
+
+Zusammen: _[{{t/100|2}}] €
+#| loesung
+${{a}} + {{b}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+```
+
+::: {.hint}
+Beide Preise in Cent addieren.
+:::
+
+## 2 · Rückgeld berechnen
+
+Wenn du mit einem größeren Schein bezahlst, bekommst du Rückgeld: Du **ziehst** den Preis vom gegebenen Betrag
+**ab**.
+
+::: {.merke}
+Rückgeld $=$ gegebenes Geld $-$ Preis
+
+Probe: Rückgeld $+$ Preis $=$ gegebenes Geld
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Rückgeld beim Bäcker"}
+Mia kauft ein Brötchen für $0{,}65\,€$ und zahlt mit $5\,€$. Wie viel Rückgeld bekommt sie?
+
+::: {.schritt frage="Gleiche Einheit herstellen?"}
+In Cent: $5\,€ = 500\,\text{ct}$.
+:::
+
+::: {.schritt}
+$500 - 65 = 435$
+:::
+
+::: {.schritt frage="Stimmt die Probe?"}
+$435\,\text{ct} = 4{,}35\,€$. Probe: $4{,}35 + 0{,}65 = 5{,}00$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Passend zum Schein.
+
+```{math-exercise}
+#| label: k5-groe-geld-24
+#| mode: numeric
+#| zufall: |
+#|   p = 55..495 schritt 5
+#|   s = {5, 10}
+#|   r = s*100 - p
+Ein Eis kostet ${{p/100|2}}\,€$. Du zahlst mit einem ${{s}}$-€-Schein.
+
+Rückgeld: _[{{r/100|2}}] €
+#| loesung
+${{s*100}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}\,€$
+```
+
+::: {.hint}
+Schein in Cent umrechnen, dann abziehen.
+:::
+
+**Aufgabe 2** ★ Mit größerem Schein.
+
+```{math-exercise}
+#| label: k5-groe-geld-25
+#| mode: numeric
+#| zufall: |
+#|   p = 305..1895 schritt 5
+#|   s = {20, 50}
+#|   bedingung: p < s*100
+#|   r = s*100 - p
+Ein Fußball-Sammelalbum kostet ${{p/100|2}}\,€$. Aylin zahlt mit ${{s}}\,€$.
+
+Rückgeld: _[{{r/100|2}}] €
+#| loesung
+${{s*100}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}\,€$
+```
+
+::: {.hint}
+Schein in Cent, dann abziehen.
+:::
+
+**Aufgabe 3** ★★ 📚 Zwei Posten, dann Rückgeld.
+
+```{math-exercise}
+#| label: k5-groe-geld-6
+#| mode: numeric
+#| field-labels: zusammen, Rückgeld
+#| zufall: |
+#|   a = 995..1495 schritt 100
+#|   b = 149..399 schritt 50
+#|   t = a + b
+#|   r = 2000 - t
+Mia kauft ein Buch für ${{a/100|2}}\,€$ und eine Karte für ${{b/100|2}}\,€$. Sie bezahlt mit $20\,€$.
+
+zusammen: _[{{t/100|2}}] €
+
+Rückgeld: _[{{r/100|2}}] €
+#| loesung
+${{a}} + {{b}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+
+$2\,000 - {{t}} = {{r}}\,\text{ct} = {{r/100|2}}\,€$
+```
+
+::: {.hint}
+Erst die beiden Preise zusammenzählen, dann vom Schein abziehen. Probe mit dem Plus.
+:::
+
+**Aufgabe 4** ★★★ Rückwärts: Wie viel hat es gekostet?
+
+```{math-exercise}
+#| label: k5-groe-geld-26
+#| mode: numeric
+#| zufall: |
+#|   r = 105..895 schritt 5
+#|   s = {10, 20}
+#|   p = s*100 - r
+Noah zahlt mit einem ${{s}}$-€-Schein und bekommt ${{r/100|2}}\,€$ zurück.
+
+Der Einkauf hat gekostet: _[{{p/100|2}}] €
+#| loesung
+Der Einkauf plus das Rückgeld ergibt den Schein: ${{s*100}} - {{r}} = {{p}}\,\text{ct} = {{p/100|2}}\,€$.
+
+Probe: ${{p/100|2}} + {{r/100|2}} = {{s}}$
+```
+
+::: {.hint}
+Rückgeld plus Preis ergibt den Schein. Also: Schein minus Rückgeld.
+:::
+
+**Aufgabe 5** ★★ 🏀 Beim Sportfest.
+
+```{math-exercise}
+#| label: k5-groe-geld-27
+#| mode: numeric
+#| zufall: |
+#|   p = 125..475 schritt 5
+#|   n = {"Ein Eis", "Ein Sandwich", "Ein Becher Saft", "Ein Müsliriegel"}
+#|   r = 1000 - p
+{{n}} kostet ${{p/100|2}}\,€$. Du bezahlst mit $10\,€$.
+
+Rückgeld: _[{{r/100|2}}] €
+#| loesung
+${{1000}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}\,€$
+```
+
+::: {.hint}
+Zehn Euro sind tausend Cent.
+:::
+
+## 3 · Mehrere gleiche Dinge kaufen
+
+Wenn du **mehrere gleiche** Dinge kaufst, rechnest du **mal**: Anzahl mal Einzelpreis.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kinokarten"}
+Eine Kinokarte für Kinder kostet $7{,}50\,€$. Vier Kinder gehen ins Kino. Was zahlen sie zusammen?
+
+::: {.schritt frage="Wie rechnest du in Cent?"}
+$7{,}50\,€ = 750\,\text{ct}$.
+:::
+
+::: {.schritt}
+$4 \cdot 750 = 3\,000\,\text{ct}$.
+:::
+
+::: {.schritt}
+$3\,000\,\text{ct} = 30{,}00\,€$. Zusammen zahlen sie $30\,€$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Glatte Euro-Beträge.
+
+```{math-exercise}
+#| label: k5-groe-geld-28
+#| zufall: |
+#|   n = 3..9
+#|   p = 2..9
+Eine Eintrittskarte für den Zoo kostet ${{p}}\,€$. Die Klasse braucht ${{n}}$ Karten.
+
+Zusammen: _[{{n*p}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{n*p}}$, also ${{n*p}}\,€$.
+```
+
+::: {.hint}
+Anzahl mal Preis.
+:::
+
+**Aufgabe 2** ★★ Mit Cent.
+
+```{math-exercise}
+#| label: k5-groe-geld-29
+#| mode: numeric
+#| zufall: |
+#|   n = 3..9
+#|   p = 55..295 schritt 5
+#|   bedingung: p % 10 != 0
+#|   t = n*p
+{{n}} Brötchen für die Pause kosten je ${{p/100|2}}\,€$.
+
+Zusammen: _[{{t/100|2}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+```
+
+::: {.hint}
+Rechne in Cent: Anzahl mal Einzelpreis, dann durch $100$.
+:::
+
+**Aufgabe 3** ★★ 🎬 Kinobesuch mit Freunden.
+
+```{math-exercise}
+#| label: k5-groe-geld-30
+#| mode: numeric
+#| zufall: |
+#|   n = 4..8
+#|   p = {650, 700, 750, 800, 850}
+#|   t = n*p
+Eine Kinokarte kostet ${{p/100|2}}\,€$. Es gehen ${{n}}$ Kinder ins Kino.
+
+Zusammen: _[{{t/100|2}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+```
+
+::: {.hint}
+Anzahl mal Preis, in Cent, dann in Euro.
+:::
+
+**Aufgabe 4** ★★★ Cent mal Anzahl, Ergebnis in Euro.
+
+```{math-exercise}
+#| label: k5-groe-geld-31
+#| mode: numeric
+#| zufall: |
+#|   n = 12..30
+#|   p = {45, 55, 65, 75, 85}
+#|   t = n*p
+Ein Brötchen beim Bäcker kostet ${{p}}\,\text{ct}$. Für die Klassenfeier bestellt die Lehrerin ${{n}}$ Brötchen.
+
+Gesamtpreis: _[{{t/100|2}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{t}}\,\text{ct}$, das sind ${{t/100|2}}\,€$.
+```
+
+::: {.hint}
+Mal Anzahl in Cent. Erst am Ende in Euro umrechnen.
+:::
+
+**Aufgabe 5** ★★ 🍕 Pizza-Party.
+
+```{math-exercise}
+#| label: k5-groe-geld-32
+#| mode: numeric
+#| zufall: |
+#|   n = 3..6
+#|   p = {850, 925, 995, 1050, 1150}
+#|   t = n*p
+Für die Pizza-Party bestellt Emil ${{n}}$ Pizzen für je ${{p/100|2}}\,€$.
+
+Gesamt: _[{{t/100|2}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+```
+
+::: {.hint}
+Anzahl mal Preis.
+:::
+
+## 4 · Geld gerecht teilen
+
+Teilen sich mehrere Personen die Kosten, wird **geteilt**: Gesamtbetrag $:$ Anzahl.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Pizza teilen"}
+Drei Kinder teilen sich eine Pizza für $13{,}50\,€$ gerecht. Wie viel zahlt jedes Kind?
+
+::: {.schritt frage="In welcher Einheit rechnest du bequem?"}
+In Cent: $13{,}50\,€ = 1\,350\,\text{ct}$.
+:::
+
+::: {.schritt}
+$1\,350 : 3 = 450$
+:::
+
+::: {.schritt}
+$450\,\text{ct} = 4{,}50\,€$. Jedes Kind zahlt $4{,}50\,€$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Glatte Euro-Beträge.
+
+```{math-exercise}
+#| label: k5-groe-geld-33
+#| zufall: |
+#|   n = 3..6
+#|   q = 3..12
+#|   t = n*q
+Die Klasse hat ${{t}}\,€$ in der Klassenkasse und ${{n}}$ Gruppen teilen es gerecht.
+
+Jede Gruppe bekommt: _[{{q}}] €
+#| loesung
+${{t}} : {{n}} = {{q}}$, also ${{q}}\,€$.
+```
+
+::: {.hint}
+Gesamtbetrag geteilt durch die Anzahl.
+:::
+
+**Aufgabe 2** ★★ 🍕 Pizza teilen.
+
+```{math-exercise}
+#| label: k5-groe-geld-4
+#| mode: numeric
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   q = 275..595 schritt 5
+#|   t = n*q
+#|   bedingung: q % 10 != 0
+Eine Pizza kostet ${{t/100|2}}\,€$. {{n}} Kinder teilen sie sich gerecht.
+
+Jedes Kind zahlt: _[{{q/100|2}}] €
+#| loesung
+${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$
+```
+
+::: {.hint}
+Rechne in Cent: Gesamtbetrag geteilt durch die Anzahl.
+:::
+
+**Aufgabe 3** ★★ 🎂 Geschenk zusammenlegen.
+
+```{math-exercise}
+#| label: k5-groe-geld-34
+#| mode: numeric
+#| zufall: |
+#|   n = {4, 5, 6, 8}
+#|   q = 150..450 schritt 25
+#|   t = n*q
+Für ein Geburtstagsgeschenk für ${{t/100|2}}\,€$ legen ${{n}}$ Kinder zusammen.
+
+Jedes zahlt: _[{{q/100|2}}] €
+#| loesung
+${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$
+```
+
+::: {.hint}
+In Cent teilen.
+:::
+
+**Aufgabe 4** ★★★ Preis pro Stück herausfinden.
+
+```{math-exercise}
+#| label: k5-groe-geld-35
+#| zufall: |
+#|   n = {6, 8, 10, 12}
+#|   q = {15, 20, 25, 30, 35, 40}
+#|   t = n*q
+Im Laden kosten ${{n}}$ Radiergummis zusammen ${{t/100|2}}\,€$.
+
+Ein Radiergummi kostet: _[{{q}}] ct
+#| loesung
+${{t/100|2}}\,€ = {{t}}\,\text{ct}$ und ${{t}} : {{n}} = {{q}}$.
+
+Ein Radiergummi kostet ${{q}}\,\text{ct}$.
+```
+
+::: {.hint}
+Gesamtpreis in Cent geteilt durch die Stückzahl. Die Antwort wird in Cent verlangt.
+:::
+
+**Aufgabe 5** ⭐ Knobelaufgabe: Drei Freunde teilen sich eine Rechnung gerecht.
+
+```{math-exercise}
+#| label: k5-groe-geld-7
+#| mode: numeric
+#| zufall: |
+#|   q = 650..1250 schritt 50
+#|   n = {3, 4, 5}
+#|   t = n*q
+Freunde essen zusammen. Die Rechnung beträgt ${{t/100|2}}\,€$. Es sind ${{n}}$ Freunde.
+
+Pro Person: _[{{q/100|2}}] €
+#| loesung
+${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$
+```
+
+::: {.hint}
+In Cent teilen.
+:::
+
+## 5 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt entscheidest du: plus, minus, mal oder geteilt? **Lies genau**, was gefragt ist.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Plus, mal oder geteilt?"}
+Ein Eis kostet $1{,}80\,€$. Ben, Lea und Emil kaufen je ein Eis und zahlen mit $10\,€$. Wie viel Rückgeld bekommen sie?
+
+::: {.schritt frage="Was musst du zuerst ausrechnen?"}
+Die Kosten für alle drei Eis: $3 \cdot 180 = 540\,\text{ct}$.
+:::
+
+::: {.schritt frage="Und dann?"}
+Das Rückgeld ist der Schein minus die Kosten: $1\,000 - 540 = 460\,\text{ct}$.
+:::
+
+::: {.schritt}
+Sie bekommen $4{,}60\,€$ zurück.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🎟️ Eintritt.
+
+```{math-exercise}
+#| label: k5-groe-geld-36
+#| mode: numeric
+#| zufall: |
+#|   n = 3..7
+#|   p = {450, 550, 650, 750}
+#|   t = n*p
+Der Eintritt in den Freizeitpark kostet für Kinder ${{p/100|2}}\,€$. Es kommen ${{n}}$ Kinder.
+
+Das kostet zusammen: _[{{t/100|2}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+```
+
+::: {.hint}
+Mehrere gleiche Karten: mal.
+:::
+
+**Aufgabe 2** ★★ 🥤 Getränke teilen.
+
+```{math-exercise}
+#| label: k5-groe-geld-37
+#| mode: numeric
+#| zufall: |
+#|   n = {4, 5, 6}
+#|   q = 75..225 schritt 25
+#|   t = n*q
+Auf dem Klassenfest kosten alle Getränke zusammen ${{t/100|2}}\,€$. ${{n}}$ Kinder teilen die Kosten.
+
+Jedes Kind zahlt: _[{{q/100|2}}] €
+#| loesung
+${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$
+```
+
+::: {.hint}
+Die Gesamtkosten werden auf alle verteilt.
+:::
+
+**Aufgabe 3** ★★ 🛒 Wie viel Geld bleibt übrig?
+
+```{math-exercise}
+#| label: k5-groe-geld-38
+#| mode: numeric
+#| zufall: |
+#|   g = {1000, 1500, 2000}
+#|   a = 250..650 schritt 50
+#|   b = 120..420 schritt 20
+#|   r = g - a - b
+Mia hat ${{g/100|2}}\,€$ Taschengeld. Sie kauft ein Comic-Heft für ${{a/100|2}}\,€$ und ein Eis für ${{b/100|2}}\,€$.
+
+Es bleiben übrig: _[{{r/100|2}}] €
+#| loesung
+${{a}} + {{b}} = {{a+b}}\,\text{ct}$ und ${{g}} - {{a+b}} = {{r}}\,\text{ct}$.
+
+Das sind ${{r/100|2}}\,€$.
+```
+
+::: {.hint}
+Erst die Ausgaben zusammenzählen, dann vom Taschengeld abziehen.
+:::
+
+**Aufgabe 4** ★★★ Zwei Schritte: mal und dann geteilt.
+
+```{math-exercise}
+#| label: k5-groe-geld-39
+#| mode: numeric
+#| zufall: |
+#|   n = {3, 4, 6}
+#|   k = 2..4
+#|   p = {250, 300, 350, 400}
+#|   t = k*p*n
+#|   q = k*p
+#|   m = n*k
+Für die Klassenfahrt kauft die Lehrerin ${{m}}$ Karten für je ${{p/100|2}}\,€$. Die Kosten teilen sich ${{n}}$ Familien gerecht.
+
+Eine Familie zahlt: _[{{q/100|2}}] €
+#| loesung
+Alle Karten: ${{m}} \cdot {{p}} = {{m*p}}\,\text{ct}$.
+
+Geteilt auf ${{n}}$ Familien: ${{m*p}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$.
+```
+
+::: {.hint}
+Zuerst die Gesamtkosten, dann auf die Familien verteilen.
+:::
+
+**Aufgabe 5** ★★ 🎮 Sparen.
+
+```{math-exercise}
+#| label: k5-groe-geld-40
+#| zufall: |
+#|   z = {20, 25, 30, 35}
+#|   w = {4, 5, 6, 8}
+#|   n = z*w
+Aylin möchte ein Gesellschaftsspiel für ${{n}}\,€$ kaufen. Sie spart jede Woche ${{z}}\,€$.
+
+Wie viele Wochen braucht sie? (Gib die Zahl ein.) _[{{w}}]
+#| loesung
+${{n}} : {{z}} = {{w}}$ Wochen.
+```
+
+::: {.hint}
+Wie oft passt der Wochenbetrag in den Preis?
+:::

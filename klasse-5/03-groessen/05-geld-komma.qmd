@@ -1,0 +1,453 @@
+---
+title: "Geld und Kommaschreibweise"
+description: "Euro und Cent, Meter und Zentimeter, Kilogramm und Gramm: Größen mit Komma schreiben und ohne Komma angeben."
+engine: markdown
+---
+
+💶 Beim Bezahlen im Kiosk siehst du es jeden Tag: $2{,}49\,€$. Das Komma trennt Euro und Cent. Bei Längen und
+Massen gibt es dasselbe Prinzip.
+
+::: {.merke}
+Das **Komma** steht zwischen zwei Einheiten.
+
+$3{,}45\,€ = 3\,€\ 45\,\text{ct}$ $\quad$ $1\,€ = 100\,\text{ct}$
+
+$2{,}075\,\text{kg} = 2\,\text{kg}\ 75\,\text{g}$ $\quad$ $1\,\text{kg} = 1\,000\,\text{g}$
+
+Faktor $100$ → **zwei** Stellen hinter dem Komma (€, m). Faktor $1\,000$ → **drei** Stellen (kg, km).
+:::
+
+## 1 · Von Euro zu Cent
+
+Wenn du den Preis ohne Komma brauchst, rechnest du in **Cent**. Der Euro-Betrag wird mal $100$ genommen:
+das Komma rückt um zwei Stellen nach rechts.
+
+### Vorgemacht
+
+::: {.schrittweise titel="4,25 € in Cent"}
+Ein Eis kostet $4{,}25\,€$. Wie viele Cent sind das?
+
+::: {.schritt frage="Wie viele Cent hat ein Euro?"}
+$1\,€ = 100\,\text{ct}$.
+:::
+
+::: {.schritt}
+$4{,}25 \cdot 100 = 425$. Das Komma rückt zwei Stellen nach rechts.
+:::
+
+::: {.schritt}
+$4{,}25\,€ = 425\,\text{ct}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schreibe in Cent.
+
+```{math-exercise}
+#| label: k5-groe-geld-1
+#| field-labels: erster Betrag, zweiter Betrag, dritter Betrag
+#| zufall: |
+#|   a = 1..9
+#|   ac = 11..99
+#|   b = 1..9
+#|   c = 10..99
+#|   d = 10..40
+#|   bedingung: ac % 10 != 0
+#|   x = a*100 + ac
+#|   y = c
+#|   z = d*100 + 5
+${{a}}{,}{{ac}}\,€ =$ _[{{x}}] ct
+
+$0{,}{{c}}\,€ =$ _[{{y}}] ct
+
+${{d}}{,}05\,€ =$ _[{{z}}] ct
+#| loesung
+${{a}}{,}{{ac}}\,€ = {{x}}\,\text{ct}$
+
+$0{,}{{c}}\,€ = {{y}}\,\text{ct}$
+
+${{d}}{,}05\,€ = {{z}}\,\text{ct}$, denn ${{d}}\,€ = {{d*100}}\,\text{ct}$ und dazu $5\,\text{ct}$.
+```
+
+::: {.hint}
+Mal $100$ – das Komma rückt um zwei Stellen nach rechts. Bei Beträgen unter einem Euro: Die Zahl hinter dem Komma sind schon die Cent.
+:::
+
+**Aufgabe 2** ★ 🍦 Am Kiosk.
+
+```{math-exercise}
+#| label: k5-groe-geld-8
+#| zufall: |
+#|   p = 55..495 schritt 5
+#|   bedingung: p % 100 != 0
+#|   x = {"Ein Eis", "Eine Brezel", "Ein Radiergummi", "Ein Heft", "Ein Saft"}
+{{x}} kostet ${{p/100|2}}\,€$.
+
+Das sind _[{{p}}] ct.
+#| loesung
+${{p/100|2}}\,€ = {{p}}\,\text{ct}$
+```
+
+::: {.hint}
+Mal $100$: Euro in Cent.
+:::
+
+**Aufgabe 3** ★★ Euro mit nur einer Stelle hinter dem Komma.
+
+```{math-exercise}
+#| label: k5-groe-geld-9
+#| zufall: |
+#|   a = 1..19
+#|   z = 1..9
+#|   x = a*100 + z*10
+${{a}}{,}{{z}}\,€ =$ _[{{x}}] ct
+#| loesung
+${{a}}{,}{{z}}\,€ = {{a}}{,}{{z}}0\,€$, also ${{x}}\,\text{ct}$.
+```
+
+::: {.hint}
+Eine einzige Stelle hinter dem Komma sind Zehntel-Euro, also Zehner-Cent. Hänge im Kopf eine Null an, dann mal $100$.
+:::
+
+**Aufgabe 4** ★★★ Fehler finden.
+
+```{math-exercise}
+#| label: k5-groe-geld-10
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+#|   a = 2..9
+#|   z = 1..9
+{{name}} schreibt: „${{a}}{,}{{z}}\,€$ sind ${{a*100 + z}}\,\text{ct}$.“ Das ist falsch.
+
+Richtig sind _[{{a*100 + z*10}}] ct.
+#| loesung
+${{a}}{,}{{z}}\,€ = {{a}}{,}{{z}}0\,€$, also ${{a*100 + z*10}}\,\text{ct}$. {{name}} hat die fehlende Null vergessen: $0{,}1\,€$ sind $10\,\text{ct}$, nicht $1\,\text{ct}$.
+```
+
+::: {.hint}
+Wie viele Stellen hinter dem Komma haben Eurobeträge? Schreibe den Betrag erst mit zwei Stellen.
+:::
+
+**Aufgabe 5** ★★ 🎮 Taschengeld.
+
+```{math-exercise}
+#| label: k5-groe-geld-11
+#| zufall: |
+#|   p = 505..2995 schritt 5
+#|   bedingung: p % 100 != 0
+Das monatliche Taschengeld beträgt ${{p/100|2}}\,€$.
+
+Das sind _[{{p}}] ct.
+#| loesung
+${{p/100|2}}\,€ = {{p}}\,\text{ct}$
+```
+
+::: {.hint}
+Mal $100$.
+:::
+
+## 2 · Von Cent zu Euro
+
+Aus Cent wird Euro: Du teilst durch $100$, das Komma rückt um zwei Stellen nach links. Bei Beträgen unter einem Euro
+steht vor dem Komma eine $0$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="375 ct in Euro"}
+Schreibe $375\,\text{ct}$ in Euro.
+
+::: {.schritt frage="Wird die Zahl größer oder kleiner?"}
+Kleiner: Euro ist die größere Einheit. Du teilst durch $100$.
+:::
+
+::: {.schritt}
+$375 : 100 = 3{,}75$
+:::
+
+::: {.schritt}
+$375\,\text{ct} = 3{,}75\,€$. Kontrolle: $3\,€$ sind $300\,\text{ct}$, dazu $75\,\text{ct}$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schreibe in Euro.
+
+```{math-exercise}
+#| label: k5-groe-geld-2
+#| mode: numeric
+#| field-labels: erster Betrag, zweiter Betrag, dritter Betrag
+#| zufall: |
+#|   a = 105..995
+#|   b = 105..995
+#|   c = 1005..4995
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+#|   bedingung: c % 10 != 0
+${{a}}\,\text{ct} =$ _[{{a/100}}] €
+
+${{b}}\,\text{ct} =$ _[{{b/100}}] €
+
+${{c}}\,\text{ct} =$ _[{{c/100}}] €
+#| loesung
+${{a}} : 100 = {{a/100}}$ und ${{b}} : 100 = {{b/100}}$ und ${{c}} : 100 = {{c/100}}$.
+
+Also ${{a/100}}\,€$, ${{b/100}}\,€$ und ${{c/100}}\,€$.
+```
+
+::: {.hint}
+Geteilt durch $100$: Das Komma rückt um zwei Stellen nach links.
+:::
+
+**Aufgabe 2** ★ Weniger als ein Euro.
+
+```{math-exercise}
+#| label: k5-groe-geld-12
+#| mode: numeric
+#| zufall: |
+#|   c = 5..95 schritt 5
+${{c}}\,\text{ct} =$ _[{{c/100}}] €
+#| loesung
+${{c}} : 100 = {{c/100}}$, also ${{c/100}}\,€$. Vor dem Komma steht eine $0$.
+```
+
+::: {.hint}
+Es ist weniger als ein Euro, also steht vor dem Komma eine Null. Bei einstelligen Cent-Beträgen auch eine Null nach dem Komma.
+:::
+
+**Aufgabe 3** ★★ 🍕 Pizza.
+
+```{math-exercise}
+#| label: k5-groe-geld-13
+#| mode: numeric
+#| zufall: |
+#|   c = 650..1450 schritt 25
+#|   bedingung: c % 100 != 0
+Ein Stück Pizza kostet ${{c}}\,\text{ct}$ beim Bäcker.
+
+Das sind _[{{c/100}}] €.
+#| loesung
+${{c}} : 100 = {{c/100}}$, also ${{c/100}}\,€$
+```
+
+::: {.hint}
+Geteilt durch $100$.
+:::
+
+**Aufgabe 4** ★★★ Vergleiche: <, > oder =?
+
+```{math-exercise}
+#| label: k5-groe-geld-14
+#| mode: string
+#| field-labels: a, b, c
+#| zufall: |
+#|   pa = 205..495 schritt 5
+#|   pb = 305..795 schritt 5
+#|   pc = 105..395 schritt 5
+#|   da = {-10, 0, 10}
+#|   db = {-5, 0, 5}
+#|   dc = {-100, 0, 100}
+#|   za = da < 0 and ">" or (da > 0 and "<" or "=")
+#|   zb = db < 0 and ">" or (db > 0 and "<" or "=")
+#|   zc = dc < 0 and ">" or (dc > 0 and "<" or "=")
+a) ${{pa/100|2}}\,€$ _[{{za}}] ${{pa + da}}\,\text{ct}$
+
+b) ${{pb/100|2}}\,€$ _[{{zb}}] ${{pb + db}}\,\text{ct}$
+
+c) ${{pc/100|2}}\,€$ _[{{zc}}] ${{pc + dc}}\,\text{ct}$
+#| loesung
+a) ${{pa/100|2}}\,€ = {{pa}}\,\text{ct}$, verglichen mit ${{pa + da}}\,\text{ct}$: {{za}}.
+
+b) ${{pb/100|2}}\,€ = {{pb}}\,\text{ct}$, verglichen mit ${{pb + db}}\,\text{ct}$: {{zb}}.
+
+c) ${{pc/100|2}}\,€ = {{pc}}\,\text{ct}$, verglichen mit ${{pc + dc}}\,\text{ct}$: {{zc}}.
+```
+
+::: {.hint}
+Wandle erst in dieselbe Einheit um, dann vergleichst du die Zahlen.
+:::
+
+**Aufgabe 5** ★★ 🍬 Wie viel kosten die Gummibärchen in Euro?
+
+```{math-exercise}
+#| label: k5-groe-geld-15
+#| mode: numeric
+#| zufall: |
+#|   c = 45..295 schritt 5
+#|   bedingung: c % 100 != 0
+Die Tüte Gummibärchen kostet ${{c}}\,\text{ct}$.
+
+Das sind _[{{c/100}}] €.
+#| loesung
+${{c}}\,\text{ct} = {{c/100}}\,€$
+```
+
+::: {.hint}
+Geteilt durch $100$. Bei Beträgen unter $1\,€$ beginnt die Zahl mit $0{,}$.
+:::
+
+## 3 · Kommaschreibweise bei Längen und Massen
+
+Das Prinzip kennst du schon: Komma zwischen den Einheiten. Bei **Meter und Zentimeter** sind es zwei Stellen,
+bei **Kilogramm und Gramm** drei. Achtung bei kleinen Zahlen: Es werden **Nullen** aufgefüllt.
+
+::: {.merke}
+$2\,\text{m}\ 5\,\text{cm} = 2{,}05\,\text{m}$ (zwei Stellen) $\quad$ $2\,\text{kg}\ 50\,\text{g} = 2{,}050\,\text{kg}$ (drei Stellen)
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="3 kg 40 g als Kommazahl"}
+Schreibe $3\,\text{kg}\ 40\,\text{g}$ mit Komma.
+
+::: {.schritt frage="Wie viele Stellen hat der Gramm-Teil bei kg?"}
+Drei, denn $1\,\text{kg} = 1\,000\,\text{g}$.
+:::
+
+::: {.schritt}
+$40\,\text{g}$ mit drei Stellen: $040$.
+:::
+
+::: {.schritt}
+$3\,\text{kg}\ 40\,\text{g} = 3{,}040\,\text{kg} = 3{,}04\,\text{kg}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schreibe mit Komma.
+
+```{math-exercise}
+#| label: k5-groe-geld-5
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   ac = 15..95 schritt 5
+#|   b = 1..3
+#|   bc = 15..95 schritt 5
+#|   c = 1..9
+#|   cg = {100, 200, 250, 300, 400, 500, 600, 700, 750, 800, 900}
+a) ${{a}}\,€\ {{ac}}\,\text{ct} =$ _[{{a + ac/100}}] €
+
+b) ${{b}}\,\text{m}\ {{bc}}\,\text{cm} =$ _[{{b + bc/100}}] m
+
+c) ${{c}}\,\text{kg}\ {{cg}}\,\text{g} =$ _[{{c + cg/1000}}] kg
+#| loesung
+a) ${{a}}\,€\ {{ac}}\,\text{ct} = {{a + ac/100}}\,€$
+
+b) ${{b}}\,\text{m}\ {{bc}}\,\text{cm} = {{b + bc/100}}\,\text{m}$
+
+c) ${{c}}\,\text{kg}\ {{cg}}\,\text{g} = {{c + cg/1000}}\,\text{kg}$
+```
+
+::: {.hint}
+Bei € und m stehen zwei Stellen nach dem Komma, bei kg drei.
+:::
+
+**Aufgabe 2** ★★ Führende Nullen im Nachkommateil.
+
+```{math-exercise}
+#| label: k5-groe-geld-16
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   ac = 1..9
+#|   b = 1..9
+#|   bc = 1..9
+#|   c = 1..9
+#|   cg = 1..9
+a) ${{a}}\,€\ {{ac}}\,\text{ct} =$ _[{{a + ac/100}}] €
+
+b) ${{b}}\,\text{m}\ {{bc}}\,\text{cm} =$ _[{{b + bc/100}}] m
+
+c) ${{c}}\,\text{kg}\ {{cg}}\,\text{g} =$ _[{{c + cg/1000}}] kg
+#| loesung
+a) ${{a}}\,€\ {{ac}}\,\text{ct} = {{a}}{,}0{{ac}}\,€$
+
+b) ${{b}}\,\text{m}\ {{bc}}\,\text{cm} = {{b}}{,}0{{bc}}\,\text{m}$
+
+c) ${{c}}\,\text{kg}\ {{cg}}\,\text{g} = {{c}}{,}00{{cg}}\,\text{kg}$
+```
+
+::: {.hint}
+Bei € und m braucht der Nachkommateil zwei Stellen, bei kg drei. Fehlende Stellen füllst du mit Nullen auf.
+:::
+
+**Aufgabe 3** ★★ Von der Kommazahl zu zwei Einheiten.
+
+```{math-exercise}
+#| label: k5-groe-geld-17
+#| field-labels: €, ct, m, cm, kg, g
+#| zufall: |
+#|   a = 2..9
+#|   ac = 11..99
+#|   b = 1..9
+#|   bc = 11..99
+#|   c = 1..9
+#|   cg = 101..999
+#|   bedingung: ac % 10 != 0
+#|   bedingung: bc % 10 != 0
+#|   bedingung: cg % 10 != 0
+${{a}}{,}{{ac}}\,€ =$ _[{{a}}] € _[{{ac}}] ct
+
+${{b}}{,}{{bc}}\,\text{m} =$ _[{{b}}] m _[{{bc}}] cm
+
+${{c}}{,}{{cg}}\,\text{kg} =$ _[{{c}}] kg _[{{cg}}] g
+#| loesung
+${{a}}{,}{{ac}}\,€ = {{a}}\,€\ {{ac}}\,\text{ct}$
+
+${{b}}{,}{{bc}}\,\text{m} = {{b}}\,\text{m}\ {{bc}}\,\text{cm}$
+
+${{c}}{,}{{cg}}\,\text{kg} = {{c}}\,\text{kg}\ {{cg}}\,\text{g}$
+```
+
+::: {.hint}
+Vor dem Komma steht die große Einheit, dahinter die kleine – bei kg müssen es drei Stellen sein.
+:::
+
+**Aufgabe 4** ★★★ Fehler finden.
+
+```{math-exercise}
+#| label: k5-groe-geld-18
+#| mode: numeric
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+#|   a = 2..9
+#|   g = 5..95 schritt 5
+#|   bedingung: g % 10 != 0
+#|   x = a + g/1000
+{{name}} behauptet: „${{a}}\,\text{kg}\ {{g}}\,\text{g}$ sind ${{a}}{,}{{g}}\,\text{kg}$.“ Das ist falsch.
+
+Richtig sind _[{{x}}] kg.
+#| loesung
+${{a}}\,\text{kg}\ {{g}}\,\text{g} = {{a}}{,}0{{g}}\,\text{kg}$ (drei Stellen: $0{{g}}$).
+
+${{x}}\,\text{kg}$
+```
+
+::: {.hint}
+Bei Kilogramm und Gramm braucht der Nachkommateil drei Stellen. Passt das bei der Behauptung?
+:::
+
+**Aufgabe 5** ★★ 📏 Körpergröße.
+
+```{math-exercise}
+#| label: k5-groe-geld-19
+#| mode: numeric
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+#|   c = 121..169
+#|   bedingung: c % 10 != 0
+Beim Arzt wird {{name}} gemessen: ${{c//100}}\,\text{m}\ {{c%100}}\,\text{cm}$.
+
+Gib die Körpergröße als Kommazahl in Meter an: _[{{c/100}}] m
+#| loesung
+${{c//100}}\,\text{m}\ {{c%100}}\,\text{cm} = {{c/100}}\,\text{m}$
+```
+
+::: {.hint}
+Zwei Stellen hinter dem Komma bei Meter und Zentimeter.
+:::
