@@ -60,21 +60,22 @@ Ja, an beiden Seiten. Du kannst sie ausmessen: Sie hat eine feste Länge.
 
 ```{math-exercise}
 #| label: k5-geo-linie-1
-#| mode: string_ci
 #| field-labels: a, b, c
-Schreibe *Strecke*, *Strahl* oder *Gerade*.
+Welche Linie ist gemeint? Schreibe die Nummer: 1 = Strecke, 2 = Strahl, 3 = Gerade.
 
-a) Sie hat genau zwei Endpunkte: __[Strecke]
-b) Sie hat keinen Anfang und kein Ende: __[Gerade]
-c) Ein Lichtstrahl einer Taschenlampe: __[Strahl]
+a) Sie hat genau zwei Endpunkte: _[1]
+
+b) Sie hat keinen Anfang und kein Ende: _[3]
+
+c) Das Licht eines Fahrradscheinwerfers (in Gedanken ohne Ende): _[2]
 ```
 
 ::: {.hint}
-Die Taschenlampe ist der Anfangspunkt, das Licht geht (gedacht) unendlich weit.
+Der Scheinwerfer ist der Anfangspunkt, das Licht geht (gedacht) unendlich weit.
 :::
 
 ::: {.solution}
-a) Strecke b) Gerade c) Strahl
+a) Strecke (1) b) Gerade (3) c) Strahl (2)
 :::
 
 **Aufgabe 2** ★ 🎨 Welcher Buchstabe passt?
@@ -104,40 +105,20 @@ Zähle die Endpunkte (dicke Punkte). Ein Pfeil bedeutet: Hier geht die Linie ohn
 Strecke: **b** (zwei Endpunkte). Strahl: **c** (ein Punkt, ein Pfeil). Gerade: **a** (nur Pfeile).
 :::
 
-**Aufgabe 3** ★★ 🔢 Endpunkte zählen
-
-```{math-exercise}
-#| label: k5-geo-linie-8
-#| field-labels: Strecke, Strahl, Gerade
-Wie viele Endpunkte (echte Anfangs- oder Endpunkte) hat …
-
-eine Strecke: _[2]
-
-ein Strahl: _[1]
-
-eine Gerade: _[0]
-```
-
-::: {.hint}
-Ein Pfeil an einem Ende heißt: Dort gibt es keinen Endpunkt.
-:::
-
-::: {.solution}
-Strecke: 2, Strahl: 1, Gerade: 0.
-:::
-
-**Aufgabe 4** ★★ 🏠 Linien im Alltag
+**Aufgabe 3** ★★ 🏠 Linien im Alltag
 
 ```{math-exercise}
 #| label: k5-geo-linie-9
-#| mode: string_ci
 #| field-labels: a, b, c, d
-Schreibe *Strecke*, *Strahl* oder *Gerade*. Denke dir die Linie so, wie sie gemeint ist.
+Schreibe die Nummer: 1 = Strecke, 2 = Strahl, 3 = Gerade. Denke dir die Linie so, wie sie gemeint ist.
 
-a) Die Kante einer Tischplatte: __[Strecke]
-b) Ein Laserpointer strahlt in den Nachthimmel: __[Strahl]
-c) Eine Straße, die man in Gedanken in beide Richtungen unendlich weit verlängert: __[Gerade]
-d) Die Seite eines Dreiecks im Heft: __[Strecke]
+a) Die Kante einer Tischplatte: _[1]
+
+b) Ein Sonnenstrahl, der durch ein Loch im Rollladen fällt: _[2]
+
+c) Eine Straße, die man in Gedanken in beide Richtungen unendlich weit verlängert: _[3]
+
+d) Eine Gitarrensaite zwischen Steg und Sattel: _[1]
 ```
 
 ::: {.hint}
@@ -146,6 +127,26 @@ Frage dich bei jeder Linie: Fängt sie irgendwo an? Hört sie irgendwo auf?
 
 ::: {.solution}
 a) Strecke b) Strahl c) Gerade d) Strecke
+:::
+
+**Aufgabe 4** ★★ 🔦 Sachaufgabe: Lichtspiel
+
+```{math-exercise}
+#| label: k5-geo-linie-11
+#| field-labels: Beide Lichter, Doppelt beleuchtet
+Lea steht im Punkt $S$ und leuchtet mit ihrer Taschenlampe genau durch den Punkt $T$. Ben steht in $T$ und leuchtet genau durch $S$. Schreibe die Nummer: 1 = Strecke, 2 = Strahl, 3 = Gerade.
+
+Alle beleuchteten Stellen zusammen bilden eine …: _[3]
+
+Die Stellen, die von **beiden** Lampen beleuchtet werden, bilden eine …: _[1]
+```
+
+::: {.hint}
+Zeichne $S$ und $T$ und beide Strahlen mit verschiedenen Farben. Wo liegen sie übereinander?
+:::
+
+::: {.solution}
+Leas Strahl geht von $S$ über $T$ hinaus, Bens Strahl von $T$ über $S$ hinaus. Zusammen bedecken sie die ganze **Gerade** (3). Beide leuchten nur zwischen $S$ und $T$: Das ist die **Strecke** $\overline{ST}$ (1).
 :::
 
 **Aufgabe 5** ★★★ 🧐 Stimmt das?
@@ -167,27 +168,6 @@ Bei Strecke und Gerade zählt nur, welche Punkte darauf liegen. Beim Strahl ist 
 
 ::: {.solution}
 a) ja – gleiche zwei Endpunkte. b) nein – der erste fängt bei $A$ an, der zweite bei $B$ und läuft in die andere Richtung. c) ja – es ist dieselbe Gerade.
-:::
-
-**Aufgabe 6** ★★★ 🔦 Sachaufgabe: Lichtspiel
-
-```{math-exercise}
-#| label: k5-geo-linie-11
-#| mode: string_ci
-#| field-labels: Beide Lichter, Doppelt beleuchtet
-Lea steht im Punkt $S$ und leuchtet mit ihrer Taschenlampe genau durch den Punkt $T$. Ben steht in $T$ und leuchtet genau durch $S$.
-
-Alle beleuchteten Stellen zusammen bilden eine …: __[Gerade]
-
-Die Stellen, die von **beiden** Lampen beleuchtet werden, bilden eine …: __[Strecke]
-```
-
-::: {.hint}
-Zeichne $S$ und $T$ und beide Strahlen mit verschiedenen Farben. Wo liegen sie übereinander?
-:::
-
-::: {.solution}
-Leas Strahl geht von $S$ über $T$ hinaus, Bens Strahl von $T$ über $S$ hinaus. Zusammen bedecken sie die ganze **Gerade**. Beide leuchten nur zwischen $S$ und $T$: Das ist die **Strecke** $\overline{ST}$.
 :::
 
 ## 2 · Längen von Strecken
@@ -304,7 +284,27 @@ $|\overline{AM}| = {{l*5}}\,\text{mm}$.
 Rechne zuerst in Millimeter um ($1\,\text{cm} = 10\,\text{mm}$), dann halbiere.
 :::
 
-**Aufgabe 5** ★★★ 🧩 Mitte eines Teilstücks
+**Aufgabe 5** ★★ 🥾 Sachaufgabe: Klassenwanderung
+
+```{math-exercise}
+#| label: k5-geo-linie-15
+#| zufall: |
+#|   a = 300..900 schritt 50
+#|   b = 200..700 schritt 50
+Auf einem geraden Weg liegen die Jugendherberge $H$, der Aussichtsturm $T$ und der See $S$ in dieser Reihenfolge. Von $H$ bis $T$ sind es ${{a}}\,\text{m}$, von $T$ bis $S$ ${{b}}\,\text{m}$. Die Klasse geht von $H$ bis zum See und am Ende auf dem gleichen Weg zurück bis zum Turm $T$. Wie viele Meter sind das insgesamt?
+
+Weg: _[{{a+b+b}}] m
+#| loesung
+Hinweg: ${{a}} + {{b}} = {{a+b}}\,\text{m}$. Zurück bis $T$: noch ${{b}}\,\text{m}$.
+
+Insgesamt: ${{a+b}} + {{b}} = {{a+b+b}}\,\text{m}$.
+```
+
+::: {.hint}
+Zeichne den Weg als Strecke mit den drei Punkten und trage Hin- und Rückweg ein.
+:::
+
+**Aufgabe 6** ★★★ 🧩 Mitte eines Teilstücks
 
 ```{math-exercise}
 #| label: k5-geo-linie-14
@@ -328,27 +328,7 @@ $|\overline{AM}| = {{a+h}}\,\text{cm}$.
 Nicht jede Angabe wird gebraucht. Überlege, welche Teilstücke bis zu $M$ reichen.
 :::
 
-**Aufgabe 6** ★★ 🥾 Sachaufgabe: Klassenwanderung
-
-```{math-exercise}
-#| label: k5-geo-linie-15
-#| zufall: |
-#|   a = 300..900 schritt 50
-#|   b = 200..700 schritt 50
-Auf einem geraden Weg liegen die Jugendherberge $H$, der Aussichtsturm $T$ und der See $S$ in dieser Reihenfolge. Von $H$ bis $T$ sind es ${{a}}\,\text{m}$, von $T$ bis $S$ ${{b}}\,\text{m}$. Die Klasse geht von $H$ bis zum See und am Ende auf dem gleichen Weg zurück bis zum Turm $T$. Wie viele Meter sind das insgesamt?
-
-Weg: _[{{a+b+b}}] m
-#| loesung
-Hinweg: ${{a}} + {{b}} = {{a+b}}\,\text{m}$. Zurück bis $T$: noch ${{b}}\,\text{m}$.
-
-Insgesamt: ${{a+b}} + {{b}} = {{a+b+b}}\,\text{m}$.
-```
-
-::: {.hint}
-Zeichne den Weg als Strecke mit den drei Punkten und trage Hin- und Rückweg ein.
-:::
-
-## 3 · Strecken zählen
+## 3 · Strecken und Geraden zählen
 
 Wie viele Strecken gibt es zwischen mehreren Punkten? Wenn du **systematisch** zählst, geht nichts verloren: Von jedem Punkt gehen Strecken zu allen **anderen** Punkten. Aber Vorsicht: Die Strecke von $A$ nach $B$ ist dieselbe wie von $B$ nach $A$ – sie darf nicht doppelt gezählt werden.
 
@@ -403,64 +383,46 @@ Zähle systematisch: Zuerst alle Strecken von $A$ aus, dann von $B$ aus nur noch
 $\overline{AB}, \overline{AC}, \overline{AD}, \overline{BC}, \overline{BD}, \overline{CD}$ – das sind **6** Strecken.
 :::
 
-**Aufgabe 2** ★ ⭐ Sternbild
+**Aufgabe 2** ★★ ➖ Alle auf einer Linie
 
 ```{math-exercise}
-#| label: k5-geo-linie-16
-#| zufall: |
-#|   n = 3..6
-Ein Sternbild hat ${{n}}$ Sterne. Keine drei Sterne liegen auf einer Linie. Wie viele Verbindungsstrecken kannst du zwischen den Sternen zeichnen?
+#| label: k5-geo-linie-20
+#| field-labels: Strecken, Geraden
+Die Punkte $A$, $B$, $C$ und $D$ liegen alle auf **einer** Geraden. Wie viele verschiedene Strecken kannst du zwischen je zwei dieser Punkte zeichnen? Wie viele verschiedene Geraden gehen durch je zwei dieser Punkte?
 
-Anzahl: _[{{n*(n-1)//2}}]
-#| loesung
-Von jedem Stern gehen ${{n-1}}$ Strecken aus: ${{n}} \cdot {{n-1}} = {{n*(n-1)}}$.
+Strecken: _[6]
 
-Jede Strecke wurde doppelt gezählt: ${{n*(n-1)}} : 2 = {{n*(n-1)//2}}$.
+Geraden: _[1]
 ```
 
 ::: {.hint}
-Von jedem Stern gehen Strecken zu allen anderen. Jede Strecke ist dabei doppelt dabei.
+Jede Strecke hat zwei Endpunkte. Und: Durch zwei Punkte geht genau eine Gerade – aber diese Punkte liegen alle auf derselben.
 :::
 
-**Aufgabe 3** ★★ 📈 Mehr Punkte
+::: {.solution}
+Strecken: $\overline{AB}, \overline{AC}, \overline{AD}, \overline{BC}, \overline{BD}, \overline{CD}$ = **6**. Alle Punkte liegen auf derselben Geraden, es gibt also nur **1** Gerade.
+:::
+
+**Aufgabe 3** ★★ 🎂 Sachaufgabe: Geburtstagsgruß
 
 ```{math-exercise}
-#| label: k5-geo-linie-4
+#| label: k5-geo-linie-19
 #| zufall: |
 #|   n = 5..9
-Wie viele Strecken kannst du zwischen ${{n}}$ Punkten zeichnen, von denen keine drei auf einer Geraden liegen?
+Auf Emils Geburtstag sind ${{n}}$ Kinder. Zur Begrüßung gibt jedes Kind jedem anderen Kind einmal ein High-Five. Wie viele High-Fives gibt es? (Denke dir die Kinder als Punkte und jedes High-Five als Strecke.)
 
-Anzahl: _[{{n*(n-1)//2}}]
+High-Fives: _[{{n*(n-1)//2}}]
 #| loesung
-Von jedem Punkt gehen ${{n-1}}$ Strecken aus: ${{n}} \cdot {{n-1}} = {{n*(n-1)}}$.
+Jedes Kind gibt ${{n-1}}$ High-Fives, also zählen wir ${{n}} \cdot {{n-1}} = {{n*(n-1)}}$. Ein High-Five gehört aber zu zwei Kindern, deshalb halbieren wir:
 
-Doppelt gezählt, also halbieren: ${{n*(n-1)}} : 2 = {{n*(n-1)//2}}$ Strecken.
+${{n*(n-1)}} : 2 = {{n*(n-1)//2}}$ High-Fives.
 ```
 
 ::: {.hint}
-Von jedem Punkt gehen Strecken zu allen anderen. Aber jede Strecke wird dabei doppelt gezählt.
+Das ist dieselbe Frage wie bei den Strecken zwischen Punkten: Welche Paare gibt es?
 :::
 
-**Aufgabe 4** ★★ 📏 Geraden zählen
-
-```{math-exercise}
-#| label: k5-geo-linie-17
-#| zufall: |
-#|   n = 4..8
-Du zeichnest ${{n}}$ Punkte. Keine drei liegen auf einer Geraden. Durch je zwei Punkte legst du eine Gerade. Wie viele verschiedene Geraden entstehen?
-
-Anzahl: _[{{n*(n-1)//2}}]
-#| loesung
-Durch zwei Punkte geht genau eine Gerade, also gibt es so viele Geraden wie Punktpaare.
-
-Von jedem Punkt aus ${{n-1}}$ Geraden, doppelt gezählt: ${{n}} \cdot {{n-1}} : 2 = {{n*(n-1)//2}}$.
-```
-
-::: {.hint}
-Jede Gerade geht durch genau zwei der Punkte – wie viele Paare gibt es?
-:::
-
-**Aufgabe 5** ★★★ ↩️ Rückwärts gedacht
+**Aufgabe 4** ★★★ ↩️ Rückwärts gedacht
 
 ```{math-exercise}
 #| label: k5-geo-linie-18
@@ -480,41 +442,28 @@ Es sind ${{n}}$ Punkte.
 Probiere es aus: Wie viele Strecken gibt es bei 3, 4, 5 … Punkten? Wann stimmt die Anzahl?
 :::
 
-**Aufgabe 6** ★★ 🎂 Sachaufgabe: Geburtstagsgruß
-
-```{math-exercise}
-#| label: k5-geo-linie-19
-#| zufall: |
-#|   n = 5..9
-Auf Emils Geburtstag sind ${{n}}$ Kinder. Zur Begrüßung gibt jedes Kind jedem anderen Kind einmal ein High-Five. Wie viele High-Fives gibt es? (Denke dir die Kinder als Punkte und jedes High-Five als Strecke.)
-
-High-Fives: _[{{n*(n-1)//2}}]
-#| loesung
-Jedes Kind gibt ${{n-1}}$ High-Fives, also zählen wir ${{n}} \cdot {{n-1}} = {{n*(n-1)}}$. Ein High-Five gehört aber zu zwei Kindern, deshalb halbieren wir:
-
-${{n*(n-1)}} : 2 = {{n*(n-1)//2}}$ High-Fives.
-```
-
-::: {.hint}
-Das ist dieselbe Frage wie bei den Strecken zwischen Punkten: Welche Paare gibt es?
-:::
-
-**Aufgabe 7** ⭐ Knobelaufgabe: Schnittpunkte
+**Aufgabe 5** ⭐ Knobelaufgabe: Welche Aussagen sind falsch?
 
 ```{math-exercise}
 #| label: k5-geo-linie-6
-#| field-labels: drei, vier
-Drei Geraden können sich höchstens in wie vielen Punkten schneiden? Und vier Geraden?
+#| field-labels: kleinere Nummer, größere Nummer
+Zwei der vier Aussagen sind falsch. Gib ihre Nummern an (die kleinere zuerst).
 
-drei Geraden: _[3]
+1: Durch zwei verschiedene Punkte geht genau eine Gerade.
 
-vier Geraden: _[6]
+2: Durch einen einzelnen Punkt geht genau eine Gerade.
+
+3: Jede Strecke hat eine Länge, die man messen kann.
+
+4: Jede Gerade hat eine Länge, die man messen kann.
+
+Falsch sind: _[2] und _[4]
 ```
 
 ::: {.hint}
-Jedes Paar von Geraden kann sich höchstens einmal schneiden. Wie viele Paare gibt es?
+Durch einen Punkt kannst du viele Linien zeichnen – wie in verschiedene Richtungen? Und: Was bedeutet „kein Ende“ für die Länge?
 :::
 
 ::: {.solution}
-3 Geraden: 3 Paare → höchstens 3 Schnittpunkte. 4 Geraden: 6 Paare → höchstens 6.
+2 ist falsch: Durch einen Punkt gehen unendlich viele Geraden. 4 ist falsch: Eine Gerade hat kein Ende, ihre Länge kann man nicht messen.
 :::

@@ -53,7 +53,7 @@ Zwei Geraden sind **senkrecht** zueinander, wenn sie sich im **rechten Winkel** 
 
 **Erkennungszeichen:** Das kleine Quadrat mit Punkt. Eine Papierecke passt genau hinein.
 
-**Zeichen:** $g \perp h$ („$g$ senkrecht zu $h$“). Andere Wörter dafür: **orthogonal**, **lotrecht**.
+**Zeichen:** $g \perp h$ („$g$ senkrecht zu $h$“). Ein anderes Wort dafür: **orthogonal**.
 :::
 ::::::
 
@@ -187,19 +187,21 @@ Merke: Stehen zwei Geraden **senkrecht** auf derselben Geraden, dann sind sie **
 **Aufgabe 1** ★ 🗺️ Im Stadtplan
 
 ```{=html}
-<svg viewBox="0 0 330 230" width="330" style="max-width:100%;height:auto;" role="img" aria-label="Stadtplan: Lindenweg und Marktstraße waagerecht, Bahnhofstraße und Gartenweg senkrecht, Ringstraße schräg"><g font-family="inherit" font-size="13" fill="#2b3648"><rect x="2" y="2" width="326" height="226" rx="10" fill="#ebf5e6" stroke="#b7d3a8"/><line x1="20" y1="55" x2="310" y2="55" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="20" y1="55" x2="310" y2="55" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><line x1="20" y1="150" x2="310" y2="150" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="20" y1="150" x2="310" y2="150" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><line x1="95" y1="14" x2="95" y2="216" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="95" y1="14" x2="95" y2="216" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><line x1="235" y1="14" x2="235" y2="216" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="235" y1="14" x2="235" y2="216" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><line x1="150" y1="214" x2="312" y2="102" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="150" y1="214" x2="312" y2="102" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><g font-size="12" font-weight="700" fill="#2b3648"><text x="196" y="44" text-anchor="middle">Lindenweg</text><text x="40" y="140">Marktstraße</text><text x="86" y="30" text-anchor="end" transform="rotate(-90 86 30)"></text><text x="82" y="105" transform="rotate(-90 82 105)" text-anchor="middle">Bahnhofstraße</text><text x="222" y="105" transform="rotate(-90 222 105)" text-anchor="middle">Gartenweg</text><text x="280" y="165" transform="rotate(-37 280 165)" text-anchor="middle">Ringstraße</text></g></g></svg>
+<svg viewBox="0 0 330 230" width="330" style="max-width:100%;height:auto;" role="img" aria-label="Stadtplan: Lindenweg und Marktstraße waagerecht, Bahnhofstraße und Gartenweg senkrecht, Ringstraße schräg"><g font-family="inherit" font-size="13" fill="#2b3648"><rect x="2" y="2" width="326" height="226" rx="10" fill="#ebf5e6" stroke="#b7d3a8"/><line x1="20" y1="55" x2="310" y2="55" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="20" y1="55" x2="310" y2="55" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><line x1="20" y1="150" x2="310" y2="150" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="20" y1="150" x2="310" y2="150" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><line x1="95" y1="14" x2="95" y2="216" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="95" y1="14" x2="95" y2="216" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><line x1="235" y1="14" x2="235" y2="216" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="235" y1="14" x2="235" y2="216" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><line x1="150" y1="214" x2="312" y2="102" stroke="#868e96" stroke-width="11" stroke-linecap="round"/><line x1="150" y1="214" x2="312" y2="102" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><g font-size="12" font-weight="700" fill="#2b3648"><text x="196" y="44" text-anchor="middle">Lindenweg</text><text x="40" y="140">Marktstraße</text><text x="82" y="105" transform="rotate(-90 82 105)" text-anchor="middle">Bahnhofstraße</text><text x="222" y="105" transform="rotate(-90 222 105)" text-anchor="middle">Gartenweg</text><text x="280" y="165" transform="rotate(-37 280 165)" text-anchor="middle">Ringstraße</text></g></g></svg>
 ```
 
 ```{math-exercise}
 #| label: k5-geo-par-7
-#| mode: string_ci
 #| field-labels: a, b, c, d
-Schreibe *parallel*, *senkrecht* oder *schräg*. Wie liegen die Straßen zueinander?
+Wie liegen die Straßen zueinander? Schreibe die Nummer: 1 = parallel, 2 = senkrecht, 3 = schräg.
 
-a) Lindenweg und Marktstraße: __[parallel]
-b) Lindenweg und Bahnhofstraße: __[senkrecht]
-c) Bahnhofstraße und Gartenweg: __[parallel]
-d) Ringstraße und Marktstraße: __[schräg]
+a) Lindenweg und Marktstraße: _[1]
+
+b) Lindenweg und Bahnhofstraße: _[2]
+
+c) Bahnhofstraße und Gartenweg: _[1]
+
+d) Ringstraße und Marktstraße: _[3]
 ```
 
 ::: {.hint}
@@ -207,7 +209,7 @@ Senkrecht: ein Eck wie bei einem Blatt Papier. Parallel: Die Straßen laufen imm
 :::
 
 ::: {.solution}
-a) parallel b) senkrecht c) parallel d) schräg
+a) parallel (1) b) senkrecht (2) c) parallel (1) d) schräg (3)
 :::
 
 **Aufgabe 2** ★ ▭ Im Rechteck
@@ -265,14 +267,13 @@ Nenne die Kanten an einer Ecke Länge, Breite, Höhe. Welche Paare kannst du bil
 Länge–Breite, Länge–Höhe, Breite–Höhe: **3** Paare, alle stehen senkrecht aufeinander.
 :::
 
-**Aufgabe 5** ★★★ 🧠 Von einer zur nächsten
+**Aufgabe 5** ★★ 🧠 Von einer zur nächsten
 
 ```{math-exercise}
 #| label: k5-geo-par-1
-#| mode: string_ci
-Die Gerade $g$ ist senkrecht zu $h$, und $h$ ist senkrecht zu $k$. Wie liegen $g$ und $k$ zueinander? Schreibe *parallel* oder *senkrecht*.
+Die Gerade $g$ ist senkrecht zu $h$, und $h$ ist senkrecht zu $k$. Wie liegen $g$ und $k$ zueinander? Schreibe die Nummer: 1 = parallel, 2 = senkrecht.
 
-$g$ und $k$ sind __[parallel]
+$g$ und $k$: _[1]
 ```
 
 ::: {.hint}
@@ -280,27 +281,44 @@ Zeichne es: eine waagerechte Gerade $h$, dann zwei senkrechte Geraden dazu.
 :::
 
 ::: {.solution}
-Beide stehen senkrecht auf $h$, also sind $g$ und $k$ **parallel**.
+Beide stehen senkrecht auf $h$, also sind $g$ und $k$ **parallel** (1).
 :::
 
-**Aufgabe 6** ★★ ⚽ Sachaufgabe: Das Fußballfeld
+**Aufgabe 6** ★★ ♟️ Sachaufgabe: Die Linien auf dem Spielbrett
 
 ```{math-exercise}
 #| label: k5-geo-par-9
-#| field-labels: parallele Paare, senkrechte Paare
-Ein Fußballfeld ist ein Rechteck. Die vier Außenlinien (zwei Seitenlinien und zwei Torlinien) sind Strecken. Wie viele **Paare** von Linien sind parallel, und wie viele Paare stehen senkrecht aufeinander?
+#| field-labels: parallel, senkrecht
+Ein Brettspiel hat ein Spielfeld aus $8 \times 8$ Feldern. Es wird von $9$ waagerechten und $9$ senkrechten Linien begrenzt. Betrachte die oberste waagerechte Linie. Wie viele **andere** Linien sind parallel zu ihr, und wie viele Linien stehen senkrecht auf ihr?
 
-parallele Paare: _[2]
+parallele Linien: _[8]
 
-senkrechte Paare: _[4]
+senkrechte Linien: _[9]
 ```
 
 ::: {.hint}
-Jede Seitenlinie trifft an ihren Enden auf die Torlinien. Zähle, welche Paare sich im rechten Winkel treffen.
+Alle waagerechten Linien laufen nebeneinander her. Jede senkrechte Linie trifft die oberste im rechten Winkel.
 :::
 
 ::: {.solution}
-Parallel: die beiden Seitenlinien und die beiden Torlinien = **2** Paare. Senkrecht: jede der 2 Seitenlinien mit jeder der 2 Torlinien = $2 \cdot 2 = 4$ Paare.
+Die anderen waagerechten Linien sind parallel: $9 - 1 = 8$. Alle $9$ senkrechten Linien stehen senkrecht auf ihr.
+:::
+
+**Aufgabe 7** ★★★ 🔗 Eine Kette von Senkrechten
+
+```{math-exercise}
+#| label: k5-geo-par-18
+Die Gerade $h$ steht senkrecht auf $g$. Die Gerade $k$ steht senkrecht auf $h$. Die Gerade $m$ steht senkrecht auf $k$. Wie liegt $m$ zu $g$? Schreibe die Nummer: 1 = parallel, 2 = senkrecht.
+
+$m$ und $g$: _[2]
+```
+
+::: {.hint}
+Gehe die Kette Schritt für Schritt durch. Zeichne $g$ waagerecht und lege jede neue Gerade dazu.
+:::
+
+::: {.solution}
+$g \perp h$ und $k \perp h$, also $k \parallel g$. Weil $m \perp k$ und $k \parallel g$, steht $m$ auch senkrecht auf $g$ (2).
 :::
 
 ## 2 · Abstände
@@ -393,7 +411,24 @@ Verschiedene Seiten: ${{b}} + {{a}} = {{a+b}}\,\text{cm}$.
 $g$ und $k$ können auf **derselben** Seite von $h$ liegen oder auf **verschiedenen** Seiten.
 :::
 
-**Aufgabe 4** ★★ 📚 Sachaufgabe: Das Regal
+**Aufgabe 4** ★★ 🔍 Wie viele Geraden?
+
+```{math-exercise}
+#| label: k5-geo-par-12
+Die Gerade $g$ ist gegeben. Wie viele verschiedene Geraden gibt es, die parallel zu $g$ sind und von $g$ den Abstand $4\,\text{cm}$ haben?
+
+Anzahl: _[2]
+```
+
+::: {.hint}
+Eine Gerade hat zwei Seiten.
+:::
+
+::: {.solution}
+Eine Parallele kann auf **jeder** der beiden Seiten von $g$ liegen, jeweils im Abstand $4\,\text{cm}$. Es sind **2** Geraden.
+:::
+
+**Aufgabe 5** ★★ 📚 Sachaufgabe: Das Regal
 
 ```{math-exercise}
 #| label: k5-geo-par-11
@@ -413,40 +448,21 @@ ${{n-1}} \cdot {{d}} = {{(n-1)*d}}\,\text{cm}$.
 Zeichne die Bretter als Linien. Zähle die **Zwischenräume**, nicht die Bretter.
 :::
 
-**Aufgabe 5** ★★★ 🔍 Wie viele Geraden?
+**Aufgabe 6** ★★★ 🧩 Genau in der Mitte
 
 ```{math-exercise}
-#| label: k5-geo-par-12
+#| label: k5-geo-par-17
 #| zufall: |
-#|   d = 2..9
-Die Gerade $g$ ist gegeben. Wie viele verschiedene Geraden gibt es, die parallel zu $g$ sind und von $g$ den Abstand ${{d}}\,\text{cm}$ haben?
+#|   e = 3..19
+Die Geraden $g$ und $h$ sind parallel und haben den Abstand ${{e}}\,\text{cm}$. Die Gerade $m$ liegt genau in der Mitte zwischen ihnen und ist ebenfalls parallel. Wie weit ist $m$ von $g$ entfernt? Gib die Antwort in **Millimetern** an.
 
-Anzahl: _[2]
+Abstand: _[{{e*5}}] mm
 #| loesung
-Eine Parallele kann auf **jeder** der beiden Seiten von $g$ liegen: eine oberhalb, eine unterhalb, jeweils im Abstand ${{d}}\,\text{cm}$.
-
-Es sind **2** Geraden.
+Die Mitte teilt den Abstand in zwei gleiche Teile: ${{e}}\,\text{cm} : 2 = {{e}} \cdot 5\,\text{mm} = {{e*5}}\,\text{mm}$.
 ```
 
 ::: {.hint}
-Eine Gerade hat zwei Seiten.
-:::
-
-**Aufgabe 6** ⭐ Knobelaufgabe: Rechte Winkel
-
-```{math-exercise}
-#| label: k5-geo-par-6
-Auf einem Zettel sind 5 Geraden gezeichnet, die alle zueinander parallel sind. Eine sechste Gerade steht senkrecht auf der ersten. Wie viele rechte Winkel entstehen insgesamt an den Schnittpunkten?
-
-rechte Winkel: _[20]
-```
-
-::: {.hint}
-Die sechste Gerade steht auf allen fünf senkrecht. An jedem Schnittpunkt entstehen mehrere rechte Winkel.
-:::
-
-::: {.solution}
-An jedem der 5 Schnittpunkte entstehen 4 rechte Winkel: $5 \cdot 4 = 20$ rechte Winkel.
+Mitte heißt: von beiden gleich weit entfernt. Rechne in Millimeter, dann halbiere.
 :::
 
 ## 3 · Mit dem Geodreieck zeichnen
@@ -479,55 +495,57 @@ Verbinde $C$ und $D$. Zur Kontrolle: $\overline{CD}$ muss ebenfalls $6\,\text{cm
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ 📏 Eine Parallele
+**Aufgabe 1** ★ 📏 Zwei Parallelen
 
 ```{math-exercise}
 #| label: k5-geo-par-13
 #| zufall: |
-#|   d = 2..6
-Zeichne eine Gerade $g$ und einen Punkt $P$ mit dem Abstand ${{d}}\,\text{cm}$ von $g$. Zeichne durch $P$ die Parallele $h$ zu $g$. Miss nun den Abstand von $g$ und $h$ an zwei verschiedenen Stellen. Wie groß ist er?
+#|   d = 2..4
+#|   e = 2..4
+Zeichne eine Gerade $g$. Zeichne eine Parallele $h$ im Abstand ${{d}}\,\text{cm}$ **oberhalb** von $g$ und eine Parallele $k$ im Abstand ${{e}}\,\text{cm}$ **unterhalb** von $g$. Wie weit sind $h$ und $k$ voneinander entfernt? (Miss mit dem Geodreieck nach.)
 
-Abstand: _[{{d}}] cm
+Abstand $h$–$k$: _[{{d+e}}] cm
 #| loesung
-Parallelen haben überall denselben Abstand, und $P$ liegt auf $h$: ${{d}}\,\text{cm}$. Wenn du etwas anderes misst, ist $h$ nicht genau parallel.
+$g$ liegt zwischen $h$ und $k$, die Abstände addieren sich: ${{d}} + {{e}} = {{d+e}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-Wenn dein Messwert an verschiedenen Stellen nicht gleich ist, zeichne $h$ noch einmal neu.
+Zeichne zuerst die Senkrechte zu $g$ mit dem Geodreieck und trage die Abstände darauf ab. Dann zeichne die Parallelen.
 :::
 
 **Aufgabe 2** ★ 🟥 Das Quadrat
 
 ```{math-exercise}
 #| label: k5-geo-par-14
-Zeichne ein Quadrat mit der Seitenlänge $5\,\text{cm}$. Zeichne beide Diagonalen. Unter welchem Winkel schneiden sie sich? (Miss mit dem Geodreieck, Angabe in Grad.)
+Zeichne ein Quadrat mit der Seitenlänge $5\,\text{cm}$ und beide Diagonalen. Lege die Mittellinie deines Geodreiecks auf eine Diagonale und prüfe, ob die andere Diagonale senkrecht darauf steht. Schreibe: 1 = ja, 2 = nein.
 
-Winkel: _[90] °
+Stehen die Diagonalen senkrecht aufeinander? _[1]
 ```
 
 ::: {.hint}
-Zeichne genau und miss mit dem Winkelmesser des Geodreiecks.
+Zeichne genau. Ein rechter Winkel passt genau an die Ecke deines Geodreiecks.
 :::
 
 ::: {.solution}
-Die Diagonalen eines Quadrats stehen **senkrecht** aufeinander: $90°$.
+Die Diagonalen eines Quadrats stehen **senkrecht** aufeinander (1).
 :::
 
-**Aufgabe 3** ★★ 🖼️ Sachaufgabe: Der Bilderrahmen
+**Aufgabe 3** ★★ 🖼️ Der Bilderrahmen
 
 ```{math-exercise}
 #| label: k5-geo-par-15
 #| mode: numeric
-#| tolerance: 0.3
+#| tolerance: 3
 #| zufall: |
 #|   a = 4..8
 #|   b = 3..5
-#|   z = round(sqrt(a*a+b*b), 1)
-Mia zeichnet den Plan für einen Bilderrahmen im Heft: ein Rechteck mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$. Zeichne es mit dem Geodreieck und miss die **Diagonale**. Wie lang ist sie im Heft (auf Zehntel genau, Abweichung bis $3\,\text{mm}$ ist in Ordnung)?
+#|   z = round(sqrt(a*a+b*b)*10)
+#|   bedingung: a != b
+Mia zeichnet den Plan für einen Bilderrahmen im Heft: ein Rechteck mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$. Zeichne es mit dem Geodreieck und miss die **Diagonale**. Wie lang ist sie in Millimetern? (Eine Abweichung bis $3\,\text{mm}$ ist in Ordnung.)
 
-Diagonale: _[{{z}}] cm
+Diagonale: _[{{z}}] mm
 #| loesung
-Wenn du sauber zeichnest, misst du etwa ${{z}}\,\text{cm}$. Beide Diagonalen eines Rechtecks sind gleich lang.
+Wenn du sauber zeichnest, misst du etwa ${{z}}\,\text{mm}$. Beide Diagonalen eines Rechtecks sind gleich lang.
 ```
 
 ::: {.hint}
@@ -538,7 +556,7 @@ Zeichne zuerst eine Seite, dann die Senkrechten in den Endpunkten. Verbinde zwei
 
 ```{math-exercise}
 #| label: k5-geo-par-16
-Zeichne zwei parallele Geraden $g$ und $h$ im Abstand $3\,\text{cm}$. Zeichne eine dritte Gerade $k$, die senkrecht auf $g$ steht. Wie viele rechte Winkel entstehen insgesamt an den beiden Schnittpunkten?
+Zeichne zwei parallele Geraden $g$ und $h$ im Abstand $3\,\text{cm}$. Zeichne eine dritte Gerade $k$, die senkrecht auf $g$ steht. Wie viele rechte Winkel entstehen insgesamt an den beiden Schnittpunkten? (An der Kreuzung zweier senkrechter Geraden entstehen 4 rechte Winkel.)
 
 rechte Winkel: _[8]
 ```
@@ -551,20 +569,43 @@ Ist $k$ auch zu $h$ senkrecht? Zähle die Winkel an jedem Schnittpunkt.
 $k$ steht auch auf $h$ senkrecht. An jedem der 2 Schnittpunkte entstehen 4 rechte Winkel: $2 \cdot 4 = 8$.
 :::
 
-**Aufgabe 5** ★★★ 🧩 Abstand der Mitte
+**Aufgabe 5** ★★★ 📐 Die Mittellinie
 
 ```{math-exercise}
-#| label: k5-geo-par-17
+#| label: k5-geo-par-20
+#| field-labels: Länge MN, Lage
 #| zufall: |
-#|   d = 2..9
-#|   e = 2*d
-Zeichne zwei parallele Geraden $g$ und $h$ mit dem Abstand ${{e}}\,\text{cm}$. Zeichne genau in der Mitte zwischen den beiden eine dritte Parallele $m$. Welchen Abstand hat $m$ von $g$?
+#|   h = 2..4
+#|   a = 2*h
+#|   b = 3..6
+Zeichne ein Rechteck $ABCD$ mit $|\overline{AB}| = {{a}}\,\text{cm}$ und $|\overline{BC}| = {{b}}\,\text{cm}$. $M$ ist der Mittelpunkt von $\overline{AB}$, $N$ der Mittelpunkt von $\overline{CD}$. Zeichne die Strecke $\overline{MN}$ und miss sie.
 
-Abstand: _[{{d}}] cm
+$|\overline{MN}| =$ _[{{b}}] cm
+
+Wie liegt $\overline{MN}$ zu $\overline{AB}$? Schreibe 1 = parallel, 2 = senkrecht, 3 = schräg: _[2]
 #| loesung
-Die Mitte teilt den Abstand in zwei gleiche Teile: ${{e}} : 2 = {{d}}\,\text{cm}$.
+$\overline{MN}$ verbindet die Mitten der gegenüberliegenden Seiten und ist genauso lang wie $\overline{BC}$: ${{b}}\,\text{cm}$.
+
+Sie steht senkrecht auf $\overline{AB}$ (2).
 ```
 
 ::: {.hint}
-Mitte heißt: von beiden gleich weit entfernt.
+Halbiere $\overline{AB}$ und $\overline{CD}$ mit dem Lineal. Vergleiche $\overline{MN}$ mit einer Seite des Rechtecks.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Rechtecke im Netz
+
+```{math-exercise}
+#| label: k5-geo-par-19
+Du zeichnest $3$ waagerechte und $3$ senkrechte Geraden. Die waagerechten sind zueinander parallel, die senkrechten auch. Wie viele Rechtecke entstehen, deren vier Seiten auf diesen Geraden liegen? (Zähle kleine und große Rechtecke.)
+
+Rechtecke: _[9]
+```
+
+::: {.hint}
+Für ein Rechteck brauchst du zwei waagerechte und zwei senkrechte Geraden. Wie viele Möglichkeiten gibt es, zwei von drei Geraden auszuwählen?
+:::
+
+::: {.solution}
+Zwei von drei waagerechten Geraden auswählen: $3$ Möglichkeiten. Genauso bei den senkrechten: $3$. Zusammen $3 \cdot 3 = 9$ Rechtecke.
 :::

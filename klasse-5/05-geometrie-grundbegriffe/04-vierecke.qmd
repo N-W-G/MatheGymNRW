@@ -1,6 +1,6 @@
 ---
 title: "Besondere Vierecke"
-description: "Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Drachen an ihren Eigenschaften erkennen."
+description: "Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Drachenviereck an ihren Eigenschaften erkennen."
 engine: markdown
 ---
 
@@ -240,7 +240,7 @@ Gekippt: Die parallelen Seiten liegen jetzt links und rechts.
 :::
 ::::::
 
-### Drachen
+### Drachenviereck
 
 :::::: {.bild-erklaerung}
 
@@ -252,7 +252,7 @@ Gekippt: Die parallelen Seiten liegen jetzt links und rechts.
 ```
 
 ::: {.bsp-cap}
-Der klassische Drachen.
+Das klassische Drachenviereck.
 :::
 ::::
 
@@ -272,7 +272,7 @@ Breiter und kürzer.
 ```
 
 ::: {.bsp-cap}
-Liegend: Die Symmetrieachse ist jetzt waagerecht.
+Liegend: Die Faltlinie ist jetzt waagerecht.
 :::
 ::::
 
@@ -281,7 +281,7 @@ Liegend: Die Symmetrieachse ist jetzt waagerecht.
 ::: {.be-text}
 - **zwei Paare benachbarter** Seiten gleich lang (gleiche Striche)
 - die Diagonalen stehen **senkrecht** aufeinander
-- eine Diagonale ist **Symmetrieachse**
+- an einer Diagonale lässt sich der Drachen **falten**: Beide Hälften liegen genau aufeinander
 :::
 ::::::
 
@@ -293,7 +293,7 @@ Liegend: Die Symmetrieachse ist jetzt waagerecht.
 
 :::: {.ib-bsp}
 ```{=html}
-<svg viewBox="0 0 470 295" width="572" role="img" aria-label="Haus der Vierecke"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="270" y1="25" x2="150" y2="85" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="270" y1="25" x2="390" y2="85" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="150" y1="85" x2="150" y2="145" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="150" y1="145" x2="90" y2="210" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="150" y1="145" x2="300" y2="210" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="390" y1="85" x2="300" y2="210" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="90" y1="210" x2="195" y2="270" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="300" y1="210" x2="195" y2="270" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><rect x="220.0" y="10" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="270" y="26" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Viereck</text><rect x="100.0" y="70" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="150" y="86" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Trapez</text><rect x="340.0" y="70" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="390" y="86" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Drachen</text><rect x="84.0" y="130" width="132" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="150" y="146" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Parallelogramm</text><rect x="40.0" y="195" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="90" y="211" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Rechteck</text><rect x="250.0" y="195" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="300" y="211" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Raute</text><rect x="145.0" y="255" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="195" y="271" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Quadrat</text></g></svg>
+<svg viewBox="0 0 470 295" width="572" role="img" aria-label="Haus der Vierecke"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="270" y1="25" x2="150" y2="85" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="270" y1="25" x2="390" y2="85" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="150" y1="85" x2="150" y2="145" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="150" y1="145" x2="90" y2="210" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="150" y1="145" x2="300" y2="210" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="390" y1="85" x2="300" y2="210" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="90" y1="210" x2="195" y2="270" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><line x1="300" y1="210" x2="195" y2="270" stroke="#868e96" stroke-width="2" stroke-linecap="round"/><rect x="220.0" y="10" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="270" y="26" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Viereck</text><rect x="100.0" y="70" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="150" y="86" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Trapez</text><rect x="340.0" y="70" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="390" y="86" font-size="12" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Drachenviereck</text><rect x="84.0" y="130" width="132" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="150" y="146" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Parallelogramm</text><rect x="40.0" y="195" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="90" y="211" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Rechteck</text><rect x="250.0" y="195" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="300" y="211" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Raute</text><rect x="145.0" y="255" width="100" height="30" rx="8" fill="#fff" stroke="#3b5bdb" stroke-width="2"/><text x="195" y="271" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Quadrat</text></g></svg>
 ```
 
 ::: {.bsp-cap}
@@ -308,7 +308,7 @@ Das **Haus der Vierecke** zeigt, wie die Vierecke zusammenhängen. Jedes Viereck
 
 - Ein **Quadrat** ist ein besonderes Rechteck **und** eine besondere Raute.
 - Ein **Rechteck** ist ein besonderes Parallelogramm.
-- Eine **Raute** ist ein besonderes Parallelogramm **und** ein besonderer Drachen.
+- Eine **Raute** ist ein besonderes Parallelogramm **und** ein besonderes Drachenviereck.
 
 Umgekehrt gilt das nicht: Nicht jedes Rechteck ist ein Quadrat!
 :::
@@ -357,15 +357,14 @@ Es ist eine **Raute**.
 
 ```{math-exercise}
 #| label: k5-geo-viereck-1
-#| mode: string_ci
 #| field-labels: a, b, c
-Welches Viereck ist gemeint? Gib den **genauesten** Namen an.
+Welches Viereck ist gemeint? Gib die Nummer des **genauesten** Namens an: 1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck.
 
-a) 4 gleich lange Seiten, aber keine rechten Winkel: __[Raute]
+a) 4 gleich lange Seiten, aber keine rechten Winkel: _[3]
 
-b) 4 rechte Winkel, aber nicht alle Seiten gleich lang: __[Rechteck]
+b) 4 rechte Winkel, aber nicht alle Seiten gleich lang: _[2]
 
-c) Nur zwei Seiten sind parallel, die anderen nicht: __[Trapez]
+c) Nur zwei Seiten sind parallel, die anderen nicht: _[5]
 ```
 
 ::: {.hint}
@@ -373,7 +372,7 @@ Vergleiche mit der Tabelle. Bei a): Mit rechten Winkeln wäre es ein Quadrat.
 :::
 
 ::: {.solution}
-a) Raute b) Rechteck c) Trapez
+a) Raute (3) b) Rechteck (2) c) Trapez (5)
 :::
 
 **Aufgabe 2** ★ 🔢 Vier Figuren im Gitter
@@ -384,17 +383,16 @@ a) Raute b) Rechteck c) Trapez
 
 ```{math-exercise}
 #| label: k5-geo-viereck-6
-#| mode: string_ci
 #| field-labels: Figur 1, Figur 2, Figur 3, Figur 4
-Schreibe zu jeder Figur den Namen: *Drachenviereck*, *Parallelogramm*, *Trapez* oder *Raute*.
+Schreibe zu jeder Figur die Nummer des Namens: 1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck.
 
-Figur 1: __[Drachenviereck]
+Figur 1: _[6]
 
-Figur 2: __[Parallelogramm]
+Figur 2: _[4]
 
-Figur 3: __[Trapez]
+Figur 3: _[5]
 
-Figur 4: __[Raute]
+Figur 4: _[3]
 ```
 
 ::: {.hint}
@@ -432,10 +430,9 @@ a) ja b) nein (z. B. 2 cm × 5 cm) c) ja – gegenüberliegende Seiten einer Rau
 
 ```{math-exercise}
 #| label: k5-geo-viereck-5
-#| mode: string_ci
-Welches Viereck hat zwei Paare gleich langer **benachbarter** Seiten, und seine Diagonalen stehen senkrecht aufeinander? (kein Quadrat, keine Raute)
+Welches Viereck hat zwei Paare gleich langer **benachbarter** Seiten, und seine Diagonalen stehen senkrecht aufeinander? (kein Quadrat, keine Raute) Gib die Nummer an: 1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck.
 
-__[Drachenviereck]
+Nummer: _[6]
 ```
 
 ::: {.hint}
@@ -443,38 +440,19 @@ Denk an einen Flugdrachen.
 :::
 
 ::: {.solution}
-Das **Drachenviereck**.
+Das **Drachenviereck** (6).
 :::
 
-**Aufgabe 5** ★★★ 🧩 Rätsel
-
-```{math-exercise}
-#| label: k5-geo-viereck-7
-#| mode: string_ci
-Ich habe vier gleich lange Seiten. Meine beiden Diagonalen sind gleich lang. Wie heiße ich?
-
-__[Quadrat]
-```
-
-::: {.hint}
-Es gibt zwei Vierecke mit vier gleich langen Seiten: Quadrat und Raute. Wie unterscheiden sich ihre Diagonalen?
-:::
-
-::: {.solution}
-Nur beim **Quadrat** sind alle Seiten gleich lang **und** die Diagonalen gleich lang (das liegt an den rechten Winkeln).
-:::
-
-**Aufgabe 6** ★★ 🏓 Sachaufgabe: Die Tischtennisplatte
+**Aufgabe 5** ★★ 🏓 Sachaufgabe: Die Tischtennisplatte
 
 ```{math-exercise}
 #| label: k5-geo-viereck-18
-#| mode: string_ci
 #| field-labels: Name, Parallelogramm
 Eine Tischtennisplatte ist $2{,}74\,\text{m}$ lang und $1{,}53\,\text{m}$ breit. An allen vier Ecken ist der Winkel ein rechter.
 
-Wie heißt die Form der Platte? __[Rechteck]
+Wie heißt die Form der Platte? Nummer (1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck): _[2]
 
-Ist die Platte auch ein Parallelogramm? (*ja* oder *nein*) __[ja]
+Ist die Platte auch ein Parallelogramm? 1 = ja, 2 = nein: _[1]
 ```
 
 ::: {.hint}
@@ -482,12 +460,29 @@ Lang und breit sind verschieden – damit ist es kein Quadrat. Schau ins Haus de
 :::
 
 ::: {.solution}
-Vier rechte Winkel, aber ungleich lange Seiten: ein **Rechteck**. Jedes Rechteck ist auch ein Parallelogramm: **ja**.
+Vier rechte Winkel, aber ungleich lange Seiten: ein **Rechteck** (2). Jedes Rechteck ist auch ein Parallelogramm: **ja** (1).
 :::
 
-## 2 · Eigenschaften und Maße
+**Aufgabe 6** ★★★ 🧩 Rätsel
 
-Der Steckbrief hilft auch beim Rechnen: Wer weiß, dass gegenüberliegende Seiten gleich lang sind, kennt mit zwei Seiten alle vier.
+```{math-exercise}
+#| label: k5-geo-viereck-7
+Ich habe vier gleich lange Seiten, und meine beiden Diagonalen sind gleich lang. Wie heiße ich? Gib die Nummer an: 1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck.
+
+Nummer: _[1]
+```
+
+::: {.hint}
+Es gibt zwei Vierecke mit vier gleich langen Seiten: Quadrat und Raute. Wie unterscheiden sich ihre Diagonalen?
+:::
+
+::: {.solution}
+Nur beim **Quadrat** (1) sind alle Seiten gleich lang **und** die Diagonalen gleich lang (das liegt an den rechten Winkeln).
+:::
+
+## 2 · Eigenschaften
+
+Der Steckbrief verrät mehr, als man sieht: Wer weiß, dass gegenüberliegende Seiten gleich lang sind, kennt mit zwei Seiten schon alle vier.
 
 ::: {.merke}
 - **Rechteck, Parallelogramm:** gegenüberliegende Seiten gleich lang.
@@ -497,62 +492,21 @@ Der Steckbrief hilft auch beim Rechnen: Wer weiß, dass gegenüberliegende Seite
 
 ### Vorgemacht
 
-::: {.schrittweise titel="📐 Alle Seiten zusammen"}
-Ein Rechteck hat die Seiten $7\,\text{cm}$ und $4\,\text{cm}$. Wie lang sind alle vier Seiten zusammen?
+::: {.schrittweise titel="📐 Gegenüberliegende Seiten"}
+Ein Parallelogramm $ABCD$ hat $|\overline{AB}| = 7\,\text{cm}$ und $|\overline{BC}| = 4\,\text{cm}$. Wie lang sind $\overline{CD}$ und $\overline{DA}$?
 
 ::: {.schritt frage="Wie lang sind die anderen beiden Seiten?"}
-Gegenüberliegende Seiten sind gleich lang. Das Rechteck hat also zweimal $7\,\text{cm}$ und zweimal $4\,\text{cm}$.
+Gegenüberliegende Seiten sind gleich lang: $\overline{CD}$ liegt gegenüber von $\overline{AB}$, $\overline{DA}$ gegenüber von $\overline{BC}$.
 :::
 
 ::: {.schritt}
-$2 \cdot 7 + 2 \cdot 4 = 14 + 8 = 22\,\text{cm}$.
+$|\overline{CD}| = 7\,\text{cm}$ und $|\overline{DA}| = 4\,\text{cm}$.
 :::
 :::
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ ▭ Das Rechteck
-
-```{math-exercise}
-#| label: k5-geo-viereck-4
-#| field-labels: Seiten, Diagonalen
-#| zufall: |
-#|   a = 4..12
-#|   b = 2..9
-#|   bedingung: a != b
-Ein Rechteck hat die Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$. Wie lang sind alle Seiten zusammen? Wie viele Diagonalen hat es?
-
-Seiten zusammen: _[{{2*a+2*b}}] cm
-
-Diagonalen: _[2]
-#| loesung
-Gegenüberliegende Seiten sind gleich lang: $2 \cdot {{a}} + 2 \cdot {{b}} = {{2*a}} + {{2*b}} = {{2*a+2*b}}\,\text{cm}$.
-
-Jedes Viereck hat 2 Diagonalen.
-```
-
-::: {.hint}
-Gegenüberliegende Seiten sind gleich lang.
-:::
-
-**Aufgabe 2** ★ 🔶 Die Raute
-
-```{math-exercise}
-#| label: k5-geo-viereck-8
-#| zufall: |
-#|   a = 3..15
-Eine Raute hat die Seitenlänge ${{a}}\,\text{cm}$. Wie lang sind alle vier Seiten zusammen?
-
-Seiten zusammen: _[{{4*a}}] cm
-#| loesung
-Bei der Raute sind alle vier Seiten gleich lang: $4 \cdot {{a}} = {{4*a}}\,\text{cm}$.
-```
-
-::: {.hint}
-Wie viele gleich lange Seiten hat die Raute?
-:::
-
-**Aufgabe 3** ★★ 🔷 Das Parallelogramm
+**Aufgabe 1** ★ 🔷 Das Parallelogramm
 
 ```{math-exercise}
 #| label: k5-geo-viereck-9
@@ -574,7 +528,24 @@ Gegenüberliegende Seiten sind gleich lang: $\overline{CD}$ liegt gegenüber von
 Welche Seite liegt gegenüber von $\overline{AB}$, welche gegenüber von $\overline{BC}$?
 :::
 
-**Aufgabe 4** ★★ 📋 Päckchen: Parallele Seiten
+**Aufgabe 2** ★ 🔶 Die Raute
+
+```{math-exercise}
+#| label: k5-geo-viereck-8
+#| zufall: |
+#|   a = 3..15
+Eine Raute hat eine Seite, die ${{a}}\,\text{cm}$ lang ist. Wie lang ist jede der drei anderen Seiten?
+
+jede andere Seite: _[{{a}}] cm
+#| loesung
+Bei der Raute sind alle vier Seiten gleich lang, also ist jede andere Seite ebenfalls ${{a}}\,\text{cm}$ lang.
+```
+
+::: {.hint}
+Was zeichnet die Raute aus?
+:::
+
+**Aufgabe 3** ★★ 📋 Parallele Seiten zählen
 
 ```{math-exercise}
 #| label: k5-geo-viereck-10
@@ -602,7 +573,7 @@ Gegenüberliegende Seiten sind bei Quadrat, Rechteck, Raute und Parallelogramm p
 a) 2 b) 2 c) 2 d) 2 e) 1 f) 0
 :::
 
-**Aufgabe 5** ★★ 📋 Päckchen: Rechte Winkel
+**Aufgabe 4** ★★ 📋 Rechte Winkel zählen
 
 ```{math-exercise}
 #| label: k5-geo-viereck-11
@@ -628,47 +599,46 @@ Das rechtwinklige Trapez hat eine senkrechte Seite zwischen den beiden Parallele
 a) 4 b) 4 c) 0 d) 0 e) 2 – an den beiden Ecken der senkrechten Seite.
 :::
 
-**Aufgabe 6** ★★★ ↩️ Rückwärts gerechnet
+**Aufgabe 5** ★★ 🧱 Sachaufgabe: Die Fliesen
+
+```{math-exercise}
+#| label: k5-geo-viereck-23
+#| field-labels: Kante, rechte Winkel
+#| zufall: |
+#|   a = 10..30 schritt 5
+Der Fliesenleger verlegt Fliesen in der Form einer Raute (kein Quadrat). Eine Kante einer Fliese ist ${{a}}\,\text{cm}$ lang. Wie lang ist die gegenüberliegende Kante? Wie viele rechte Winkel hat eine Fliese?
+
+gegenüberliegende Kante: _[{{a}}] cm
+
+rechte Winkel: _[0]
+#| loesung
+Bei der Raute sind alle Seiten gleich lang, die gegenüberliegende Kante ist also auch ${{a}}\,\text{cm}$ lang.
+
+Eine Raute, die kein Quadrat ist, hat keine rechten Winkel: **0**.
+```
+
+::: {.hint}
+Wie viele gleich lange Seiten hat die Raute? Und was unterscheidet sie vom Quadrat?
+:::
+
+**Aufgabe 6** ★★★ 🧐 Gegenbeispiele finden
 
 ```{math-exercise}
 #| label: k5-geo-viereck-12
-#| zufall: |
-#|   a = 4..12
-#|   b = 2..9
-#|   u = 2*(a+b)
-#|   bedingung: a != b
-Ein Rechteck hat alle Seiten zusammen ${{u}}\,\text{cm}$ lang. Eine Seite ist ${{a}}\,\text{cm}$ lang. Wie lang ist die andere Seite?
+#| field-labels: Ben, Mia
+Ben und Mia diskutieren. Finde jeweils ein Gegenbeispiel und gib die Nummer an: 1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck.
 
-andere Seite: _[{{b}}] cm
-#| loesung
-Zwei gegenüberliegende Seiten sind zusammen $2 \cdot {{a}} = {{2*a}}\,\text{cm}$. Für die anderen beiden bleiben ${{u}} - {{2*a}} = {{2*b}}\,\text{cm}$.
+Ben sagt: „Jedes Viereck mit vier rechten Winkeln ist ein Quadrat.“ Welches Viereck zeigt, dass er sich irrt? _[2]
 
-Eine davon: ${{2*b}} : 2 = {{b}}\,\text{cm}$.
+Mia sagt: „Jedes Viereck mit einem Paar paralleler Seiten ist ein Parallelogramm.“ Welches Viereck zeigt, dass sie sich irrt? _[5]
 ```
 
 ::: {.hint}
-Ziehe die zwei Seiten, die du kennst, vom Ganzen ab. Was bleibt für die anderen beiden?
+Suche ein Viereck, das die genannte Eigenschaft hat, aber nicht alles andere, was beim Quadrat bzw. Parallelogramm verlangt wird.
 :::
 
-**Aufgabe 7** ★★ ⚽ Sachaufgabe: Eine Runde um den Platz
-
-```{math-exercise}
-#| label: k5-geo-viereck-13
-#| zufall: |
-#|   l = 100..110 schritt 5
-#|   b = 60..70 schritt 5
-#|   n = 2..3
-Das Fußballfeld ist ein Rechteck: ${{l}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Zum Aufwärmen läuft Emil ${{n}}$ Runden direkt an den Außenlinien entlang. Wie viele Meter läuft er?
-
-Weg: _[{{n*2*(l+b)}}] m
-#| loesung
-Eine Runde: $2 \cdot {{l}} + 2 \cdot {{b}} = {{2*(l+b)}}\,\text{m}$.
-
-${{n}}$ Runden: ${{n}} \cdot {{2*(l+b)}} = {{n*2*(l+b)}}\,\text{m}$.
-```
-
-::: {.hint}
-Zuerst eine Runde (alle vier Seiten), dann mal die Anzahl der Runden.
+::: {.solution}
+Ben: Ein **Rechteck** (2) hat vier rechte Winkel, aber nicht vier gleich lange Seiten. Mia: Ein **Trapez** (5) hat nur ein Paar paralleler Seiten.
 :::
 
 ## 3 · Vierecke im Koordinatensystem
@@ -705,7 +675,6 @@ Vier rechte Winkel, aber $4 \ne 3$: ein **Rechteck**.
 
 ```{math-exercise}
 #| label: k5-geo-viereck-14
-#| mode: string_ci
 #| zufall: |
 #|   t = 1..3
 #|   a = 1..4
@@ -714,15 +683,17 @@ Vier rechte Winkel, aber $4 \ne 3$: ein **Rechteck**.
 #|   h = 2..4
 #|   h2 = ({s,h,h})[t]
 #|   e = ({0,0,2})[t]
+#|   num = ({1,2,4})[t]
 #|   name = ({"Quadrat","Rechteck","Parallelogramm"})[t]
+#|   grund = ({"Alle Seiten sind gleich lang und alle Winkel sind rechte Winkel.","Gegenüberliegende Seiten sind gleich lang und alle Winkel sind rechte Winkel, aber die Seiten sind nicht alle gleich lang.","Die obere Seite ist gegenüber der unteren nach rechts verschoben: gegenüberliegende Seiten sind parallel und gleich lang, aber die Winkel sind keine rechten Winkel."})[t]
 #|   bedingung: t != 2 or h != s
-Die Punkte $A({{a}} \mid {{b}})$, $B({{a+s}} \mid {{b}})$, $C({{a+s+e}} \mid {{b+h2}})$ und $D({{a+e}} \mid {{b+h2}})$ sind die Ecken eines Vierecks. Zeichne sie auf Kästchenpapier. Schreibe *Quadrat*, *Rechteck* oder *Parallelogramm*.
+Die Punkte $A({{a}} \mid {{b}})$, $B({{a+s}} \mid {{b}})$, $C({{a+s+e}} \mid {{b+h2}})$ und $D({{a+e}} \mid {{b+h2}})$ sind die Ecken eines Vierecks. Zeichne sie auf Kästchenpapier. Welches Viereck ist es? Schreibe die Nummer: 1 = Quadrat, 2 = Rechteck, 4 = Parallelogramm.
 
-Viereck: __[{{name}}]
+Viereck: _[{{num}}]
 #| loesung
-$\overline{AB}$ und $\overline{DC}$ liegen waagerecht und sind beide ${{s}}$ lang.
+$\overline{AB}$ liegt waagerecht und ist ${{s}}$ lang, die Höhe ist ${{h2}}$.
 
-Die Höhe ist ${{h2}}$. Es ergibt sich ein **{{name}}**.
+Es ist ein **{{name}}** (Nummer {{num}}): {{grund}}
 ```
 
 ::: {.hint}
@@ -737,13 +708,12 @@ Vergleiche die Seitenlängen und prüfe, ob die oberen Punkte genau über den un
 
 ```{math-exercise}
 #| label: k5-geo-viereck-15
-#| mode: string_ci
 #| field-labels: ABCD, EFGH
-Wie heißen die beiden Vierecke? Schreibe *Trapez*, *Parallelogramm* oder *Drachenviereck*.
+Wie heißen die beiden Vierecke? Schreibe die Nummer: 1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck.
 
-Viereck $ABCD$: __[Trapez]
+Viereck $ABCD$: _[5]
 
-Viereck $EFGH$: __[Drachenviereck]
+Viereck $EFGH$: _[6]
 ```
 
 ::: {.hint}
@@ -751,7 +721,7 @@ Bei $ABCD$: Welche Seiten laufen waagerecht? Bei $EFGH$: Sind benachbarte Seiten
 :::
 
 ::: {.solution}
-$ABCD$: Nur $\overline{AB}$ und $\overline{DC}$ sind parallel: **Trapez**. $EFGH$: Die Seiten $\overline{EF}$ und $\overline{EH}$ sowie $\overline{GF}$ und $\overline{GH}$ sind gleich lang, keine Seiten sind parallel: **Drachenviereck**.
+$ABCD$: Nur $\overline{AB}$ und $\overline{DC}$ sind parallel: **Trapez** (5). $EFGH$: Die Seiten $\overline{EF}$ und $\overline{EH}$ sowie $\overline{GF}$ und $\overline{GH}$ sind gleich lang, keine Seiten sind parallel: **Drachenviereck** (6).
 :::
 
 **Aufgabe 3** ★★ 🔷 Das Parallelogramm ergänzen
@@ -802,41 +772,16 @@ $D$ liegt ${{q}}$ über $M$, wie $B$ ${{q}}$ unter $M$: $y = {{n}} + {{q}} = {{n
 Mache eine Skizze mit $M$ in der Mitte. Die Diagonalen kreuzen sich in $M$.
 :::
 
-**Aufgabe 5** ★★★ 🔍 Genau hinschauen
-
-```{=html}
-<svg viewBox="0 0 396 250" width="396" style="max-width:100%;height:auto;" role="img" aria-label="Zwei Vierecke ABCD und EFGH im Koordinatensystem"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="216" x2="34" y2="20"/><line x1="62" y1="216" x2="62" y2="20"/><line x1="90" y1="216" x2="90" y2="20"/><line x1="118" y1="216" x2="118" y2="20"/><line x1="146" y1="216" x2="146" y2="20"/><line x1="174" y1="216" x2="174" y2="20"/><line x1="202" y1="216" x2="202" y2="20"/><line x1="230" y1="216" x2="230" y2="20"/><line x1="258" y1="216" x2="258" y2="20"/><line x1="286" y1="216" x2="286" y2="20"/><line x1="314" y1="216" x2="314" y2="20"/><line x1="342" y1="216" x2="342" y2="20"/><line x1="370" y1="216" x2="370" y2="20"/><line x1="34" y1="216" x2="370" y2="216"/><line x1="34" y1="188" x2="370" y2="188"/><line x1="34" y1="160" x2="370" y2="160"/><line x1="34" y1="132" x2="370" y2="132"/><line x1="34" y1="104" x2="370" y2="104"/><line x1="34" y1="76" x2="370" y2="76"/><line x1="34" y1="48" x2="370" y2="48"/><line x1="34" y1="20" x2="370" y2="20"/></g><polygon points="62,188 174,188 174,104 90,104" fill="#e7ecfb" fill-opacity="0.75" stroke="#3b5bdb" stroke-width="2.2" stroke-linejoin="round"/><polygon points="286,188 342,132 286,48 230,132" fill="#fff3bf" fill-opacity="0.75" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round"/><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="216" x2="384" y2="216"/><line x1="34" y1="216" x2="34" y2="6"/></g><polygon points="392,216 382,211 382,221"/><polygon points="34,-2 29,8 39,8"/><text x="386" y="236" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="232">0</text><text x="62" y="232">1</text><text x="90" y="232">2</text><text x="118" y="232">3</text><text x="146" y="232">4</text><text x="174" y="232">5</text><text x="202" y="232">6</text><text x="230" y="232">7</text><text x="258" y="232">8</text><text x="286" y="232">9</text><text x="314" y="232">10</text><text x="342" y="232">11</text><text x="370" y="232">12</text></g><g text-anchor="end" font-size="12"><text x="28" y="192">1</text><text x="28" y="164">2</text><text x="28" y="136">3</text><text x="28" y="108">4</text><text x="28" y="80">5</text><text x="28" y="52">6</text><text x="28" y="24">7</text></g><circle cx="62" cy="188" r="4" fill="#c2255c"/><text x="69" y="181" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="174" cy="188" r="4" fill="#c2255c"/><text x="181" y="181" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="174" cy="104" r="4" fill="#c2255c"/><text x="181" y="97" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="90" cy="104" r="4" fill="#c2255c"/><text x="97" y="97" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="286" cy="188" r="4" fill="#c2255c"/><text x="293" y="181" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="342" cy="132" r="4" fill="#c2255c"/><text x="349" y="125" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="286" cy="48" r="4" fill="#c2255c"/><text x="293" y="41" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="230" cy="132" r="4" fill="#c2255c"/><text x="237" y="125" font-weight="700" font-size="15" fill="#c2255c">H</text></g></svg>
-```
-
-```{math-exercise}
-#| label: k5-geo-viereck-22
-#| field-labels: rechte Winkel, parallele Paare
-Schau dir das Viereck $ABCD$ im Bild an. Wie viele rechte Winkel hat es, und wie viele Paare paralleler Seiten?
-
-rechte Winkel: _[2]
-
-parallele Paare: _[1]
-```
-
-::: {.hint}
-Rechte Winkel gibt es nur dort, wo eine waagerechte auf eine senkrechte Seite trifft.
-:::
-
-::: {.solution}
-Rechte Winkel bei $B$ und bei $C$ (waagerecht trifft senkrecht): **2**. Parallel sind nur $\overline{AB}$ und $\overline{DC}$: **1** Paar. (Ein rechtwinkliges Trapez.)
-:::
-
-**Aufgabe 6** ★★ 🎮 Sachaufgabe: Pixelhaus
+**Aufgabe 5** ★★ 🎮 Sachaufgabe: Pixelhaus
 
 ```{math-exercise}
 #| label: k5-geo-viereck-16
-#| mode: string_ci
 #| field-labels: Fenster, Tür
-Aylin malt ein Haus im Pixel-Programm. Das Fenster hat die Ecken $(2 \mid 3)$, $(4 \mid 3)$, $(4 \mid 5)$ und $(2 \mid 5)$. Die Tür hat die Ecken $(6 \mid 1)$, $(8 \mid 1)$, $(8 \mid 5)$ und $(6 \mid 5)$. Welche Vierecke sind das? Schreibe *Quadrat* oder *Rechteck*.
+Aylin malt ein Haus im Pixel-Programm. Das Fenster hat die Ecken $(2 \mid 3)$, $(4 \mid 3)$, $(4 \mid 5)$ und $(2 \mid 5)$. Die Tür hat die Ecken $(6 \mid 1)$, $(8 \mid 1)$, $(8 \mid 5)$ und $(6 \mid 5)$. Welche Vierecke sind das? Schreibe 1 = Quadrat oder 2 = Rechteck.
 
-Fenster: __[Quadrat]
+Fenster: _[1]
 
-Tür: __[Rechteck]
+Tür: _[2]
 ```
 
 ::: {.hint}
@@ -844,7 +789,31 @@ Zeichne beide auf Kästchenpapier und zähle die Kästchen an den Seiten.
 :::
 
 ::: {.solution}
-Fenster: $2$ breit und $2$ hoch → **Quadrat**. Tür: $2$ breit und $4$ hoch → **Rechteck**.
+Fenster: $2$ breit und $2$ hoch → **Quadrat** (1). Tür: $2$ breit und $4$ hoch → **Rechteck** (2).
+:::
+
+**Aufgabe 6** ★★★ 🔍 Schief im Gitter
+
+```{=html}
+<svg viewBox="0 0 316 246" width="316" style="max-width:100%;height:auto;" role="img" aria-label="Schief liegendes Viereck ABCD im Koordinatensystem"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="212" x2="34" y2="20"/><line x1="66" y1="212" x2="66" y2="20"/><line x1="98" y1="212" x2="98" y2="20"/><line x1="130" y1="212" x2="130" y2="20"/><line x1="162" y1="212" x2="162" y2="20"/><line x1="194" y1="212" x2="194" y2="20"/><line x1="226" y1="212" x2="226" y2="20"/><line x1="258" y1="212" x2="258" y2="20"/><line x1="290" y1="212" x2="290" y2="20"/><line x1="34" y1="212" x2="290" y2="212"/><line x1="34" y1="180" x2="290" y2="180"/><line x1="34" y1="148" x2="290" y2="148"/><line x1="34" y1="116" x2="290" y2="116"/><line x1="34" y1="84" x2="290" y2="84"/><line x1="34" y1="52" x2="290" y2="52"/><line x1="34" y1="20" x2="290" y2="20"/></g><polygon points="130,180 226,148 194,52 98,84" fill="#d3f9d8" fill-opacity="0.75" stroke="#2b8a3e" stroke-width="2.2" stroke-linejoin="round"/><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="212" x2="304" y2="212"/><line x1="34" y1="212" x2="34" y2="6"/></g><polygon points="312,212 302,207 302,217"/><polygon points="34,-2 29,8 39,8"/><text x="306" y="232" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="228">0</text><text x="66" y="228">1</text><text x="98" y="228">2</text><text x="130" y="228">3</text><text x="162" y="228">4</text><text x="194" y="228">5</text><text x="226" y="228">6</text><text x="258" y="228">7</text><text x="290" y="228">8</text></g><g text-anchor="end" font-size="12"><text x="28" y="184">1</text><text x="28" y="152">2</text><text x="28" y="120">3</text><text x="28" y="88">4</text><text x="28" y="56">5</text><text x="28" y="24">6</text></g><circle cx="130" cy="180" r="4.5" fill="#c2255c"/><text x="137" y="173" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="226" cy="148" r="4.5" fill="#c2255c"/><text x="233" y="141" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="194" cy="52" r="4.5" fill="#c2255c"/><text x="201" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="98" cy="84" r="4.5" fill="#c2255c"/><text x="105" y="77" font-weight="700" font-size="15" fill="#c2255c">D</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-viereck-22
+#| field-labels: Name, parallele Paare
+Das Viereck $ABCD$ liegt schief im Gitter. Wie heißt es? Schreibe die Nummer: 1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck.
+
+Name: _[1]
+
+Wie viele Paare paralleler Seiten hat es? _[2]
+```
+
+::: {.hint}
+Schau, wie jede Seite über das Gitter läuft: Wie viele Kästchen in die eine und wie viele in die andere Richtung? Vergleiche die Seiten miteinander.
+:::
+
+::: {.solution}
+Jede Seite läuft $3$ Kästchen in die eine und $1$ Kästchen in die andere Richtung: Alle Seiten sind gleich lang. Die Seiten biegen im rechten Winkel ab. Es ist ein **Quadrat** (1), nur gedreht. Es hat **2** Paare paralleler Seiten.
 :::
 
 **Aufgabe 7** ⭐ Knobelaufgabe: Quadrate zählen

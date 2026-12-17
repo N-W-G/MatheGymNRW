@@ -12,21 +12,20 @@ engine: markdown
 ```{math-exercise}
 #| label: k5-geo-test-1
 #| thema: klasse-5/05-geometrie-grundbegriffe/01-strecke-gerade
-#| mode: string_ci
 #| field-labels: a, b, c, d
-Schreibe den passenden Begriff: *Strecke*, *Strahl*, *Gerade*, *parallel* oder *senkrecht*.
+Schreibe die Nummer des passenden Begriffs: 1 = Strecke, 2 = Strahl, 3 = Gerade, 4 = parallel, 5 = senkrecht.
 
-a) Sie hat zwei Endpunkte und eine messbare Länge: __[Strecke]
+a) Sie hat zwei Endpunkte und eine messbare Länge: _[1]
 
-b) Sie hat einen Anfangspunkt, aber kein Ende: __[Strahl]
+b) Sie hat einen Anfangspunkt, aber kein Ende: _[2]
 
-c) Zwei Geraden bilden einen rechten Winkel. Sie sind zueinander …: __[senkrecht]
+c) Zwei Geraden bilden einen rechten Winkel. Sie sind zueinander …: _[5]
 
-d) Zwei Geraden haben überall denselben Abstand. Sie sind zueinander …: __[parallel]
+d) Zwei Geraden haben überall denselben Abstand. Sie sind zueinander …: _[4]
 ```
 
 ::: {.solution}
-a) Strecke b) Strahl c) senkrecht d) parallel
+a) Strecke (1) b) Strahl (2) c) senkrecht (5) d) parallel (4)
 :::
 
 **Aufgabe 2 – Längen (3 P.)**
@@ -74,10 +73,10 @@ $P(2 \mid 5)$, $Q(6 \mid 2)$.
 ```{math-exercise}
 #| label: k5-geo-test-4
 #| thema: klasse-5/05-geometrie-grundbegriffe/03-koordinatensystem
-#| field-labels: R' x, R' y, D x, D y
-Der Punkt $R(1 \mid 3)$ wird um $4$ Kästchen nach rechts und $2$ nach oben verschoben.
+#| field-labels: T' x, T' y, D x, D y
+Der Punkt $T(1 \mid 3)$ wird um $4$ Kästchen nach rechts und $2$ nach oben verschoben.
 
-$R'($_[5]$\mid$_[5]$)$
+$T'($_[5]$\mid$_[5]$)$
 
 Drei Ecken eines Rechtecks $ABCD$ sind $A(2 \mid 1)$, $B(7 \mid 1)$ und $C(7 \mid 4)$ (Seiten parallel zu den Achsen).
 
@@ -85,7 +84,7 @@ $D($_[2]$\mid$_[4]$)$
 ```
 
 ::: {.solution}
-$R'(1+4 \mid 3+2) = (5 \mid 5)$. $D$ liegt über $A$ und auf der Höhe von $C$: $D(2 \mid 4)$.
+$T'(1+4 \mid 3+2) = (5 \mid 5)$. $D$ liegt über $A$ und auf der Höhe von $C$: $D(2 \mid 4)$.
 :::
 
 **Aufgabe 5 – Vierecke (4 P.)**
@@ -93,38 +92,49 @@ $R'(1+4 \mid 3+2) = (5 \mid 5)$. $D$ liegt über $A$ und auf der Höhe von $C$: 
 ```{math-exercise}
 #| label: k5-geo-test-5
 #| thema: klasse-5/05-geometrie-grundbegriffe/04-vierecke
-#| mode: string_ci
 #| field-labels: a, b, c, d
-a) Ein Viereck hat vier gleich lange Seiten, aber keine rechten Winkel. Name: __[Raute]
+Schreibe die Nummer: 1 = Quadrat, 2 = Rechteck, 3 = Raute, 4 = Parallelogramm, 5 = Trapez, 6 = Drachenviereck.
 
-b) Ein Viereck hat genau ein Paar paralleler Seiten. Name: __[Trapez]
+a) Zwei Paare paralleler Seiten, gegenüberliegende Seiten gleich lang, keine rechten Winkel, nicht alle Seiten gleich lang: _[4]
 
-c) Ein Viereck hat zwei Paare gleich langer benachbarter Seiten, aber keine parallelen Seiten. Name: __[Drachenviereck]
+b) Zwei Seiten verlaufen parallel, die anderen beiden sind schräg und verschieden lang: _[5]
 
-d) Jedes Quadrat ist ein Parallelogramm. (*ja* oder *nein*) __[ja]
+c) Ein Flugdrachen aus Papier hat zwei kürzere und zwei längere Seiten, die jeweils nebeneinanderliegen: _[6]
+
+d) Jede Raute ist ein Rechteck. 1 = ja, 2 = nein: _[2]
 ```
 
 ::: {.solution}
-a) Raute b) Trapez c) Drachenviereck d) ja
+a) Parallelogramm (4) b) Trapez (5) c) Drachenviereck (6) d) nein (2) – eine Raute hat nicht immer rechte Winkel.
 :::
 
-**Aufgabe 6 – Sachaufgaben (4 P.)**
+**Aufgabe 6 – Abstände (2 P.)**
 
 ```{math-exercise}
 #| label: k5-geo-test-6
-#| thema: klasse-5/05-geometrie-grundbegriffe/04-vierecke
-#| field-labels: Zaun, Leiter
-Ein rechteckiger Garten ist $12\,\text{m}$ lang und $7\,\text{m}$ breit. Wie viele Meter Zaun braucht man rings um den Garten?
+#| thema: klasse-5/05-geometrie-grundbegriffe/02-parallel-senkrecht
+#| field-labels: kleiner, größer
+Die Geraden $g$ und $h$ sind parallel und haben den Abstand $4\,\text{cm}$. Die Gerade $k$ ist parallel zu $h$ und hat von $h$ den Abstand $6\,\text{cm}$. Wie groß kann der Abstand von $g$ und $k$ sein? Gib beide Möglichkeiten an (kleinere zuerst).
 
-Zaun: _[38] m
+_[2] cm oder _[10] cm
+```
 
+::: {.solution}
+Gleiche Seite von $h$: $6 - 4 = 2\,\text{cm}$. Verschiedene Seiten: $6 + 4 = 10\,\text{cm}$.
+:::
+
+**Aufgabe 7 – Sachaufgabe (1 P.)**
+
+```{math-exercise}
+#| label: k5-geo-test-7
+#| thema: klasse-5/05-geometrie-grundbegriffe/02-parallel-senkrecht
 Eine Leiter hat $6$ parallele Sprossen im Abstand von je $25\,\text{cm}$. Wie weit ist die oberste von der untersten Sprosse entfernt?
 
 Abstand: _[125] cm
 ```
 
 ::: {.solution}
-Zaun: $2 \cdot 12 + 2 \cdot 7 = 38\,\text{m}$. Leiter: $5$ Zwischenräume, $5 \cdot 25 = 125\,\text{cm}$.
+Leiter: $5$ Zwischenräume, $5 \cdot 25 = 125\,\text{cm}$.
 :::
 
 :::
