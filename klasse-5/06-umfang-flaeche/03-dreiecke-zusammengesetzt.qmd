@@ -8,9 +8,153 @@ Ein **rechtwinkliges Dreieck** ist genau ein halbes Rechteck: Zeichne die Diagon
 
 ::: {.merke}
 - Rechtwinkliges Dreieck mit den Seiten $a$ und $b$ am rechten Winkel: $A = a \cdot b : 2$.
-- **Zerlegen**: Eine Figur in Rechtecke und Dreiecke aufteilen und die Teilflächen addieren.
-- **Ergänzen**: Die Figur zu einem großen Rechteck ergänzen und die zu viel gezählten Flächen abziehen.
+- **Zerlegen**: Figur in Rechtecke und Dreiecke aufteilen, Teilflächen addieren.
+- **Ergänzen**: Figur zu einem Rechteck ergänzen, Fehlendes abziehen.
 :::
+
+## 1 · Rechtwinklige Dreiecke
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fläche eines rechtwinkligen Dreiecks"}
+Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten $6\,\text{cm}$ und $8\,\text{cm}$.
+
+::: {.schritt frage="Welches Rechteck gehört dazu?"}
+Das Rechteck mit $6\,\text{cm}$ und $8\,\text{cm}$: $6 \cdot 8 = 48\,\text{cm}^2$.
+:::
+
+::: {.schritt frage="Wie groß ist das Dreieck davon?"}
+Genau die Hälfte: $48 : 2 = 24$, also $A = 24\,\text{cm}^2$.
+
+::: {.warum}
+Die Diagonale teilt das Rechteck in zwei gleiche Dreiecke, die man aufeinanderlegen kann.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-1
+#| zufall: |
+#|   a = 4..12
+#|   b = 4..12
+#|   bedingung: (a*b) % 2 == 0
+Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$. Wie groß ist der Flächeninhalt?
+
+$A =$ _[{{a*b//2}}] cm²
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}$, davon die Hälfte: ${{a*b//2}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Das Rechteck mit denselben Seiten ist doppelt so groß. Das Dreieck ist die Hälfte.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-5
+#| zufall: |
+#|   a = 6..20
+#|   b = 3..9
+#|   bedingung: (a*b) % 2 == 0
+Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$. Berechne den Flächeninhalt.
+
+$A =$ _[{{a*b//2}}] cm²
+#| loesung
+${{a}} \cdot {{b}} : 2 = {{a*b}} : 2 = {{a*b//2}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Halbes Rechteck: Seite mal Seite, geteilt durch $2$.
+:::
+
+**Aufgabe 3** ★★ ⛵ Ein Segel ist ein rechtwinkliges Dreieck.
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-a3
+#| zufall: |
+#|   a = {2, 3, 4, 5, 6}
+#|   b = {4, 6, 8, 10}
+Das Segel ist am Mast ${{b}}\,\text{m}$ hoch und unten ${{a}}\,\text{m}$ breit. Wie viele $\text{m}^2$ Stoff braucht man?
+
+Stoff: _[{{a*b//2}}] m²
+#| loesung
+${{a}} \cdot {{b}} : 2 = {{a*b//2}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Mast und Boden bilden den rechten Winkel. Das sind die beiden Seiten für die Formel.
+:::
+
+**Aufgabe 4** ★★ Passende Rechtecke.
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-a4
+#| field-labels: Rechteck, Dreieck
+#| zufall: |
+#|   a = 6..14
+#|   b = 4..10
+#|   bedingung: (a*b) % 2 == 0
+Ein Rechteck ist ${{a}}\,\text{cm}$ lang und ${{b}}\,\text{cm}$ breit. Es wird entlang der Diagonale in zwei Dreiecke zerschnitten.
+
+Fläche des Rechtecks: _[{{a*b}}] cm²
+Fläche eines Dreiecks: _[{{a*b//2}}] cm²
+#| loesung
+Rechteck: ${{a*b}}\,\text{cm}^2$, ein Dreieck ist die Hälfte: ${{a*b//2}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Die Diagonale teilt das Rechteck in zwei gleiche Dreiecke.
+:::
+
+**Aufgabe 5** ★★★ Eine Seite fehlt.
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-a5
+#| zufall: |
+#|   a = 4..12
+#|   b = 3..10
+#|   A = a*b//2
+#|   bedingung: (a*b) % 2 == 0
+Ein rechtwinkliges Dreieck hat den Flächeninhalt ${{A}}\,\text{cm}^2$. Eine Seite am rechten Winkel ist ${{a}}\,\text{cm}$ lang. Wie lang ist die andere?
+
+Andere Seite: _[{{b}}] cm
+#| loesung
+Das Rechteck hätte ${{A}} \cdot 2 = {{A*2}}\,\text{cm}^2$. ${{A*2}} : {{a}} = {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Verdopple die Dreiecksfläche, dann hast du das Rechteck. Danach wie bei einer fehlenden Rechteckseite.
+:::
+
+**Aufgabe 6** ★★★ Finde den Fehler. 🧐
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-a6
+#| zufall: |
+#|   a = 6..14
+#|   b = 4..10
+#|   bedingung: (a*b) % 2 == 0
+Ben rechnet für ein rechtwinkliges Dreieck mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$: „${{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$.“ Was ist der richtige Flächeninhalt?
+
+Richtig: _[{{a*b//2}}] cm²
+#| loesung
+Ben hat das Rechteck berechnet. Das Dreieck ist die Hälfte: ${{a*b//2}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Welche Figur hat Ben ausgerechnet?
+:::
+
+## 2 · Zusammengesetzte Figuren zerlegen
+
+Eine Figur, die kein Rechteck ist, zerlegst du in Rechtecke (und Dreiecke), rechnest jede Teilfläche und **addierst**.
+
+### Vorgemacht
 
 ```{=html}
 <svg viewBox="0 0 220 150" width="220" role="img" aria-label="L-förmige Figur: unten 10 cm breit und 3 cm hoch, links darauf ein 4 cm breiter Teil, Gesamthöhe 8 cm">
@@ -21,24 +165,25 @@ Ein **rechtwinkliges Dreieck** ist genau ein halbes Rechteck: Zeichne die Diagon
 </svg>
 ```
 
-## Deine Aufgaben
+::: {.schrittweise titel="L-Figur zerlegen"}
+Die L-Figur oben ist unten $10\,\text{cm}$ breit und $3\,\text{cm}$ hoch; links sitzt darauf ein $4\,\text{cm}$ breiter Teil. Insgesamt ist sie $8\,\text{cm}$ hoch.
 
-**Aufgabe 1:** Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten $6\,\text{cm}$ und $8\,\text{cm}$. Wie groß ist der Flächeninhalt?
-
-```{math-exercise}
-#| label: k5-flaeche-dreieck-1
-$A =$ _[24] cm²
-```
-
-::: {.hint}
-Das Rechteck mit $6\,\text{cm}$ und $8\,\text{cm}$ hat $48\,\text{cm}^2$. Das Dreieck ist die Hälfte.
+::: {.schritt frage="Wie zerlegst du die Figur?"}
+In ein unteres Rechteck ($10 \times 3$) und ein oberes Rechteck ($4 \times ?$). Die Höhe oben ist $8 - 3 = 5\,\text{cm}$.
 :::
 
-::: {.solution}
-$6 \cdot 8 : 2 = 24\,\text{cm}^2$.
+::: {.schritt}
+Unten: $10 \cdot 3 = 30\,\text{cm}^2$. Oben: $4 \cdot 5 = 20\,\text{cm}^2$.
 :::
 
-**Aufgabe 2:** Berechne den Flächeninhalt der L-förmigen Figur oben. Sie ist unten $10\,\text{cm}$ breit und $3\,\text{cm}$ hoch; links sitzt darauf ein $4\,\text{cm}$ breiter Teil, sodass die Figur insgesamt $8\,\text{cm}$ hoch ist.
+::: {.schritt}
+Zusammen: $30 + 20 = 50\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne den Flächeninhalt der L-förmigen Figur oben.
 
 ```{math-exercise}
 #| label: k5-flaeche-dreieck-2
@@ -50,10 +195,10 @@ Zerlege in ein unteres Rechteck ($10 \times 3$) und ein oberes Rechteck ($4 \tim
 :::
 
 ::: {.solution}
-$10 \cdot 3 + 4 \cdot 5 = 30 + 20 = 50\,\text{cm}^2$. (Mit Ergänzen: $10 \cdot 8 - 6 \cdot 5 = 80 - 30 = 50\,\text{cm}^2$.)
+$10 \cdot 3 + 4 \cdot 5 = 30 + 20 = 50\,\text{cm}^2$.
 :::
 
-**Aufgabe 3:** Und welchen Umfang hat die L-Figur?
+**Aufgabe 2** ★★ Und welchen Umfang hat die L-Figur?
 
 ```{math-exercise}
 #| label: k5-flaeche-dreieck-3
@@ -68,47 +213,297 @@ Geh einmal außen herum: $4 + 5 + 6 + 3 + 10 + 8$. Die fehlenden Längen ergeben
 $4 + 5 + 6 + 3 + 10 + 8 = 36\,\text{cm}$ – genauso viel wie beim Rechteck $10 \times 8$!
 :::
 
-**Aufgabe 4:** Aus einem quadratischen Blatt Papier mit $10\,\text{cm}$ Seitenlänge wird an einer Ecke ein rechtwinkliges Dreieck mit den Seiten $4\,\text{cm}$ und $4\,\text{cm}$ abgeschnitten. Wie groß ist die Restfläche?
+**Aufgabe 3** ★★ 🏠 Eine Terrasse hat die Form eines L.
 
 ```{math-exercise}
-#| label: k5-flaeche-dreieck-4
-Restfläche: _[92] cm²
+#| label: k5-flaeche-dreieck-b3
+#| zufall: |
+#|   B = 8..14
+#|   h = 2..4
+#|   w = 3..5
+#|   H = 6..9
+Unten ist die Terrasse ${{B}}\,\text{m}$ breit und ${{h}}\,\text{m}$ tief. Links schließt ein Teil an, der ${{w}}\,\text{m}$ breit ist, sodass die Terrasse dort insgesamt ${{H}}\,\text{m}$ tief ist. Wie groß ist die Fläche?
+
+Fläche: _[{{B*h + w*(H-h)}}] m²
+#| loesung
+Unten: ${{B}} \cdot {{h}} = {{B*h}}$. Oben: ${{w}} \cdot ({{H}} - {{h}}) = {{w}} \cdot {{H-h}} = {{w*(H-h)}}$. Zusammen ${{B*h + w*(H-h)}}\,\text{m}^2$.
 ```
 
 ::: {.hint}
-Ergänzen: Quadrat minus Dreieck.
+Zwei Rechtecke. Die Höhe des oberen Rechtecks ist die Gesamttiefe minus die untere Tiefe.
 :::
 
-::: {.solution}
-$100 - 4 \cdot 4 : 2 = 100 - 8 = 92\,\text{cm}^2$.
-:::
-
-**Aufgabe 5:** Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten $12\,\text{cm}$ und $5\,\text{cm}$. Berechne den Flächeninhalt.
-
-```{math-exercise}
-#| label: k5-flaeche-dreieck-5
-$A =$ _[30] cm²
-```
-
-::: {.hint}
-Halbes Rechteck: $12 \cdot 5 : 2$.
-:::
-
-::: {.solution}
-$60 : 2 = 30\,\text{cm}^2$.
-:::
-
-**Aufgabe 6:** Ein Hausgiebel besteht aus einem Rechteck ($8\,\text{m}$ breit, $3\,\text{m}$ hoch) und darauf einem Dreieck aus zwei rechtwinkligen Dreiecken (je $4\,\text{m}$ breit, $3\,\text{m}$ hoch). Wie groß ist die Giebelfläche?
+**Aufgabe 4** ★★ 🏠 Ein Hausgiebel.
 
 ```{math-exercise}
 #| label: k5-flaeche-dreieck-6
-Fläche: _[36] m²
+#| zufall: |
+#|   b = {6, 8, 10}
+#|   h = 2..4
+#|   g = 2..4
+Ein Hausgiebel besteht aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{h}}\,\text{m}$ hoch) und darauf einem Dreieck aus zwei rechtwinkligen Dreiecken (je ${{b//2}}\,\text{m}$ breit, ${{g}}\,\text{m}$ hoch). Wie groß ist die Giebelfläche?
+
+Fläche: _[{{b*h + b*g}}] m²
+#| loesung
+Rechteck: ${{b*h}}$. Zwei Dreiecke: $2 \cdot ({{b//2}} \cdot {{g}} : 2) = {{b*g}}$. Zusammen ${{b*h + b*g}}\,\text{m}^2$.
 ```
 
 ::: {.hint}
-Rechteck $8 \cdot 3$, dazu zweimal $4 \cdot 3 : 2$.
+Rechteck plus zweimal ein halbes Rechteck.
 :::
 
-::: {.solution}
-$24 + 6 + 6 = 36\,\text{m}^2$.
+**Aufgabe 5** ★★★ Eine Treppe aus Quadraten. 🧱
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-b5
+#| zufall: |
+#|   k = 3..8
+Eine Treppenfigur aus Kästchen ($1\,\text{cm}^2$) hat in der untersten Reihe ${{k}}$ Kästchen, darüber ${{k-1}}$, dann ${{k-2}}$ und so weiter bis $1$ Kästchen oben. Wie groß ist die Fläche?
+
+Fläche: _[{{k*(k+1)//2}}] cm²
+#| loesung
+Zwei solche Treppen ergeben ein Rechteck ${{k}} \times {{k+1}}$ mit ${{k*(k+1)}}$ Kästchen. Eine Treppe ist die Hälfte: ${{k*(k+1)//2}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Dreh eine zweite Treppe um und setz sie an: Es entsteht ein Rechteck.
+:::
+
+## 3 · Ergänzen und Abziehen
+
+Manchmal ist es leichter, die Figur zu einem großen Rechteck zu **ergänzen** und das, was fehlt, **abzuziehen**.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ecke abgeschnitten"}
+Von einem quadratischen Blatt ($10\,\text{cm}$ Seitenlänge) wird an einer Ecke ein rechtwinkliges Dreieck mit den Seiten $4\,\text{cm}$ und $4\,\text{cm}$ abgeschnitten. Wie groß ist die Restfläche?
+
+::: {.schritt frage="Wie groß ist das ganze Blatt?"}
+$10 \cdot 10 = 100\,\text{cm}^2$.
+:::
+
+::: {.schritt frage="Wie groß ist das Stück, das fehlt?"}
+$4 \cdot 4 : 2 = 8\,\text{cm}^2$.
+:::
+
+::: {.schritt}
+Rest: $100 - 8 = 92\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ ✂️
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-4
+#| zufall: |
+#|   s = 8..14
+#|   d = {2, 4, 6}
+Aus einem quadratischen Blatt mit ${{s}}\,\text{cm}$ Seitenlänge wird an einer Ecke ein rechtwinkliges Dreieck mit den Seiten ${{d}}\,\text{cm}$ und ${{d}}\,\text{cm}$ abgeschnitten. Wie groß ist die Restfläche?
+
+Restfläche: _[{{s*s - d*d//2}}] cm²
+#| loesung
+${{s}} \cdot {{s}} - {{d}} \cdot {{d}} : 2 = {{s*s}} - {{d*d//2}} = {{s*s - d*d//2}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Quadrat minus Dreieck.
+:::
+
+**Aufgabe 2** ★★ 🏡 Im Garten steht ein Schuppen.
+
+```{math-exercise}
+#| label: k5-flaeche-erg-2
+#| zufall: |
+#|   a = 10..16
+#|   b = 6..9
+#|   c = 2..4
+Ein Garten ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. In einer Ecke steht ein quadratischer Schuppen mit ${{c}}\,\text{m}$ Seitenlänge. Wie groß ist die Gartenfläche ohne Schuppen?
+
+Fläche: _[{{a*b - c*c}}] m²
+#| loesung
+${{a}} \cdot {{b}} - {{c}} \cdot {{c}} = {{a*b}} - {{c*c}} = {{a*b - c*c}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Ganzes Rechteck minus den Schuppen.
+:::
+
+**Aufgabe 3** ★★ 🖼️ Ein Bild hat einen Rahmen.
+
+```{math-exercise}
+#| label: k5-flaeche-erg-3
+#| zufall: |
+#|   a = 20..40 schritt 5
+#|   b = 10..30 schritt 5
+#|   r = {2, 3, 4}
+#|   bedingung: a > b
+Ein Bild ist ${{a}}\,\text{cm}$ lang und ${{b}}\,\text{cm}$ breit. Rundherum liegt ein Rahmen, der überall ${{r}}\,\text{cm}$ breit ist. Wie groß ist die Fläche des Rahmens allein?
+
+Rahmenfläche: _[{{(a+2*r)*(b+2*r) - a*b}}] cm²
+#| loesung
+Außen: ${{a+2*r}} \cdot {{b+2*r}} = {{(a+2*r)*(b+2*r)}}$. Bild: ${{a*b}}$. Rahmen: ${{(a+2*r)*(b+2*r) - a*b}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Der Rahmen macht die Seiten auf beiden Seiten länger, also an jeder Richtung doppelt die Rahmenbreite.
+:::
+
+**Aufgabe 4** ★★ Ein Rechteck mit Loch.
+
+```{math-exercise}
+#| label: k5-flaeche-erg-4
+#| zufall: |
+#|   a = 12..20
+#|   b = 8..12
+#|   c = 3..6
+#|   d = 2..5
+Aus einer Platte (${{a}}\,\text{cm} \times {{b}}\,\text{cm}$) wird in der Mitte ein rechteckiges Loch (${{c}}\,\text{cm} \times {{d}}\,\text{cm}$) ausgesägt. Wie groß ist die Fläche der übrigen Platte?
+
+Fläche: _[{{a*b - c*d}}] cm²
+#| loesung
+${{a*b}} - {{c*d}} = {{a*b - c*d}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Ganze Platte minus Loch.
+:::
+
+**Aufgabe 5** ★★★ Der Umfang ändert sich nicht.
+
+```{math-exercise}
+#| label: k5-flaeche-erg-5
+#| field-labels: Fläche, Umfang
+#| zufall: |
+#|   a = 10..16
+#|   b = 6..9
+#|   c = 2..4
+Ein Garten ist ein Rechteck ${{a}}\,\text{m} \times {{b}}\,\text{m}$, aus dem in einer Ecke ein Quadrat ${{c}}\,\text{m} \times {{c}}\,\text{m}$ herausgenommen ist (Schuppen).
+
+Gartenfläche: _[{{a*b - c*c}}] m²
+Umfang des Gartens: _[{{2*a + 2*b}}] m
+#| loesung
+Fläche: ${{a*b}} - {{c*c}} = {{a*b - c*c}}$. Der Umfang bleibt wie beim Rechteck: $2 \cdot {{a}} + 2 \cdot {{b}} = {{2*a+2*b}}\,\text{m}$.
+```
+
+::: {.hint}
+Wo läuft der Weg außen herum, wenn eine Ecke herausgenommen wird? Vergleiche mit dem ganzen Rechteck.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Zerlegen oder Ergänzen? Dreieck oder Rechteck? Umfang oder Fläche? Überlege selbst, was die Aufgabe verlangt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Selbst entscheiden"}
+Ein Fahnenwimpel ist ein rechtwinkliges Dreieck mit den Seiten $30\,\text{cm}$ und $20\,\text{cm}$. Wie viel Stoff ist das?
+
+::: {.schritt frage="Fläche oder Umfang?"}
+Stoff bedeckt eine Fläche: Flächeninhalt.
+:::
+
+::: {.schritt}
+Halbes Rechteck: $30 \cdot 20 : 2 = 300\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🏳️ Lea näht Wimpel für das Schulfest.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-6
+#| zufall: |
+#|   a = {20, 30, 40}
+#|   b = {10, 20, 30}
+#|   n = 4..8
+Jeder Wimpel ist ein rechtwinkliges Dreieck mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$. Sie näht ${{n}}$ Wimpel. Wie viele $\text{cm}^2$ Stoff braucht sie insgesamt?
+
+Stoff: _[{{n*(a*b//2)}}] cm²
+#| loesung
+Ein Wimpel: ${{a}} \cdot {{b}} : 2 = {{a*b//2}}$. ${{n}}$ Wimpel: ${{n*(a*b//2)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Erst ein Wimpel, dann mal die Anzahl.
+:::
+
+**Aufgabe 2** ★★ 🏀 Ein Spielfeld mit Ecke.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-7
+#| zufall: |
+#|   B = 14..24
+#|   h = 8..12
+#|   w = 4..6
+#|   H = 12..16
+Eine Pausenhofecke ist L-förmig: unten ${{B}}\,\text{m}$ breit und ${{h}}\,\text{m}$ tief, links ein Teil ${{w}}\,\text{m}$ breit, insgesamt ${{H}}\,\text{m}$ tief. Sie wird eingezäunt. Wie viele Meter Zaun?
+
+Zaun: _[{{2*B + 2*H}}] m
+#| loesung
+Der L-Umfang ist wie der Umfang des umschließenden Rechtecks: $2 \cdot {{B}} + 2 \cdot {{H}} = {{2*B+2*H}}\,\text{m}$.
+```
+
+::: {.hint}
+Zaun heißt Umfang. Geh einmal außen herum und vergleiche mit einem passenden Rechteck.
+:::
+
+**Aufgabe 3** ★★★ 🎨 Aylin streicht eine Wand mit Giebel.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-8
+#| zufall: |
+#|   b = {6, 8, 10}
+#|   h = 3..4
+#|   g = 2..3
+#|   f = 2..4
+Die Wand besteht aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{h}}\,\text{m}$ hoch) mit einem Dreiecksgiebel (zwei rechtwinklige Dreiecke, je ${{b//2}}\,\text{m}$ breit und ${{g}}\,\text{m}$ hoch). Ein Fenster ist ${{f}}\,\text{m}^2$ groß und bleibt ungestrichen. Wie viele $\text{m}^2$ werden gestrichen?
+
+Fläche: _[{{b*h + b*g - f}}] m²
+#| loesung
+Rechteck: ${{b*h}}$, Giebel: ${{b*g}}$, zusammen ${{b*h + b*g}}$, minus Fenster: ${{b*h + b*g - f}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Erst zusammensetzen, dann das Fenster abziehen.
+:::
+
+**Aufgabe 4** ★★ 🍕 Pizza vom Blech.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-9
+#| zufall: |
+#|   a = {30, 40}
+#|   b = {20, 30}
+#|   n = {4, 6, 8}
+Ein Pizzablech ist ${{a}}\,\text{cm}$ lang und ${{b}}\,\text{cm}$ breit und wird in ${{n}}$ gleich große Stücke geschnitten. Wie viele $\text{cm}^2$ hat ein Stück?
+
+Ein Stück: _[{{a*b//n}}] cm²
+#| loesung
+Blech: ${{a}} \cdot {{b}} = {{a*b}}$. Geteilt durch ${{n}}$: ${{a*b//n}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Erst die ganze Fläche, dann teilen.
+:::
+
+**Aufgabe 5** ★★★ 🧱 Noah legt einen Weg.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-10
+#| zufall: |
+#|   L = {12, 16, 20}
+#|   w = {1, 2}
+#|   p = {2, 4}
+Ein Gartenweg ist ${{L}}\,\text{m}$ lang und ${{w}}\,\text{m}$ breit. Eine Pflasterplatte kostet {{p}} € und deckt $1\,\text{m}^2$. Wie viel kosten die Platten insgesamt?
+
+Kosten: _[{{L*w*p}}] €
+#| loesung
+Fläche: ${{L}} \cdot {{w}} = {{L*w}}\,\text{m}^2$, also ${{L*w}}$ Platten. ${{L*w}} \cdot {{p}} = {{L*w*p}}\,\text{€}$.
+```
+
+::: {.hint}
+Wie viele Platten braucht man? Das hängt von der Fläche ab.
 :::

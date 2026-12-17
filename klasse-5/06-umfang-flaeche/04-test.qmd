@@ -47,14 +47,14 @@ $u = 24 + 14 = 38$; $A = 84$; $38 : 4 = 9{,}5\,\text{cm}$.
 #| label: k5-flaeche-test-3
 #| thema: klasse-5/06-umfang-flaeche/03-dreiecke-zusammengesetzt
 #| field-labels: Fläche, Umfang
-Ein Garten besteht aus einem Rechteck $10\,\text{m} \times 6\,\text{m}$, aus dem in einer Ecke ein Quadrat $3\,\text{m} \times 3\,\text{m}$ für einen Schuppen herausgenommen ist.
+Ein Schulhof ist ein Rechteck $15\,\text{m} \times 8\,\text{m}$, aus dem in einer Ecke ein Quadrat $4\,\text{m} \times 4\,\text{m}$ für ein Fahrradhaus herausgenommen ist.
 
-Gartenfläche: _[51] m²
-Umfang des Gartens: _[32] m
+Fläche: _[104] m²
+Umfang: _[46] m
 ```
 
 ::: {.solution}
-$60 - 9 = 51\,\text{m}^2$. Der Umfang ändert sich durch die herausgenommene Ecke nicht: $2 \cdot 10 + 2 \cdot 6 = 32\,\text{m}$.
+$120 - 16 = 104\,\text{m}^2$. Der Umfang ändert sich durch die herausgenommene Ecke nicht: $2 \cdot 15 + 2 \cdot 8 = 46\,\text{m}$.
 :::
 
 **Aufgabe 4 – Dreieck (2 P.)**
@@ -71,6 +71,22 @@ Fläche des Rechtecks aus zwei solchen Dreiecken: _[72] cm²
 
 ::: {.solution}
 $9 \cdot 8 : 2 = 36$; Rechteck $72\,\text{cm}^2$.
+:::
+
+**Aufgabe 5 – Sachaufgabe (2 P.)**
+
+```{math-exercise}
+#| label: k5-flaeche-test-5
+#| thema: klasse-5/06-umfang-flaeche/02-rechteck
+#| field-labels: Zaun, Samen
+Mias Beet ist $9\,\text{m}$ lang und $4\,\text{m}$ breit. Sie zäunt es ein und streut Samen, die pro $\text{m}^2$ eine Packung brauchen.
+
+Zaun: _[26] m
+Packungen: _[36]
+```
+
+::: {.solution}
+Zaun (Umfang): $2 \cdot 9 + 2 \cdot 4 = 26\,\text{m}$. Samen (Fläche): $9 \cdot 4 = 36$ Packungen.
 :::
 
 :::
