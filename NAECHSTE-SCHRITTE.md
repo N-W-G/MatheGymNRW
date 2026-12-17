@@ -163,7 +163,7 @@ Seitenleiste (Daten/Zahlen). Danach: messen, committen, pushen; Größen/Geometr
 
 **Nächste Schritte in dieser Reihenfolge:**
 1. Uncommittete Änderungen in main (siehe „Pause 17.12.“ oben) prüfen: `quarto render klasse-5/04-rechnen/02-schriftlich-multiplizieren.qmd`,
-   Server 8771, `WAIT=8000 node tools/headless-check.mjs <url> <scratchpad>/warm.js` (Skript misst erste Prüfung;
+   Server 8771, `WAIT=8000 node tools/headless-check.mjs <url> tools/erste-pruefung-messen.js` (Skript misst erste Prüfung;
    Ziel: ohne Hängen, deutlich < 2 s; `?nowarm` zum Vergleich; `window.__lpVorladen` sollte „fertig“ sein).
    Feedback-Meldung ohne Einrichtung kurz im Browser ansehen. Dann alles committen + pushen (Daten/Zahlen sind schon gemergt).
 2. K5 Geometrie: worktree `scratchpad/wt/k5-geo` hat UNCOMMITTETE, laut Autor grüne Nachbesserung → nativ prüfen,
