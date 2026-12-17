@@ -95,7 +95,7 @@ Erst als Hundertstel schreiben, dann so weit kürzen, wie es geht.
 #| label: k6-dar-dez-4
 #| mode: exact
 #| zufall: |
-#|   x = {125, 375, 625, 875, 250, 750, 500}
+#|   x = {125, 375, 625, 875}
 #|   g = ggt(x, 1000)
 ${{x/1000|3}} =$ _[{{x//g}}/{{1000//g}}]
 #| loesung
@@ -113,9 +113,9 @@ Drei Nachkommastellen heißt Tausendstel. $125$ passt achtmal in $1000$.
 #| mode: exact
 #| zufall: |
 #|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
-#|   x = {25, 50, 75, 20, 40, 60, 80}
+#|   x = {15, 25, 35, 45, 65, 75, 85, 95}
 #|   g = ggt(x, 100)
-{{name}} läuft im Sportunterricht ${{x/100|2}}$ km. Schreibe die Strecke als vollständig gekürzten Bruch eines Kilometers:
+{{name}} läuft beim Sponsorenlauf der Schule ${{x/100|2}}$ km am Stück, bevor die Puste ausgeht. Schreibe die Strecke als vollständig gekürzten Bruch eines Kilometers:
 _[{{x//g}}/{{100//g}}] km
 #| loesung
 ${{x/100|2}} = \frac{ {{x}} }{100} = \frac{ {{x//g}} }{ {{100//g}} }$.
@@ -363,7 +363,7 @@ Rechne $d : 9$. Was bleibt immer als Rest übrig?
 #|   z = {1, 2, 4, 5, 7, 8, 10, 11}
 $\frac{ {{z}} }{3} \approx$ _[{{round(z/3, 2)}}]
 #| loesung
-${{z}} : 3 = {{round(z/3, 4)}}\ldots$, auf zwei Nachkommastellen gerundet ${{round(z/3, 2)}}$.
+${{z}} : 3 = {{floor(z/3*10000)/10000}}\ldots$ (die Ziffern wiederholen sich weiter), auf zwei Nachkommastellen gerundet ${{round(z/3, 2)}}$.
 ```
 
 ::: {.hint}
@@ -412,11 +412,12 @@ Zerlege jeden Nenner in Primfaktoren. Kommen nur $2$ und $5$ vor?
 #|   name = {"Aylin", "Emil", "Lea", "Noah"}
 #|   n = {3, 6, 7}
 #|   a = 10..50
-#|   bedingung: a % n != 0
-{{name}} teilt ${{a}}$ € gerecht auf ${{n}}$ Kinder auf. Wie viel Euro bekommt jedes Kind? Runde auf ganze Cent.
+#|   bedingung: a % n != 0 and (n != 6 or a % 3 != 0)
+Zum Geburtstag von {{name}} legen ${{n}}$ Kinder zusammen und kaufen ein gemeinsames Geschenk für ${{a}}$ €.
+Jedes Kind soll gleich viel bezahlen, und zwar auf ganze Cent gerundet. Wie viel Euro zahlt jedes Kind?
 Antwort: _[{{round(a/n, 2)}}] €
 #| loesung
-${{a}} : {{n}} = {{round(a/n, 4)}}\ldots$ Auf Cent gerundet: ${{round(a/n, 2)}}$ €.
+${{a}} : {{n}} = {{floor(a/n*10000)/10000}}\ldots$ (die Ziffern wiederholen sich). Auf Cent gerundet: ${{round(a/n, 2)}}$ €.
 ```
 
 ::: {.hint}
@@ -493,11 +494,11 @@ $3 \cdot \frac{1}{3}$ ist eine ganz einfache Zahl.
 #|   z5 = 1..4
 #|   n6 = {4, 20, 25}
 #|   z6 = {1, 3}
-#|   n7 = {8, 16}
+#|   n7 = {8, 40}
 #|   z7 = {1, 3, 5, 7}
 #|   n8 = {40, 50}
 #|   z8 = {3, 7, 9}
-#|   bedingung: z5 < n5
+#|   bedingung: z5 < n5 and x1*n5 != z5*10 and x2*n6 != z6*100 and x4*n7 != z7*1000
 Schreibe als vollständig gekürzten Bruch:
 
 a) ${{x1/10|1}} =$ _[{{x1//g1}}/{{10//g1}}]
@@ -519,4 +520,57 @@ e) ${{z5/n5}}$ f) ${{z6/n6}}$ g) ${{z7/n7}}$ h) ${{z8/n8}}$
 
 ::: {.hint}
 a)–d): Nachkommastellen zählen, Zähler ohne Komma, Nenner $10$, $100$ oder $1000$, dann kürzen. e)–h): auf $10$, $100$ oder $1000$ erweitern.
+:::
+
+## 5 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier steht nicht dabei, was du tun sollst. **Überlege selbst:** Musst du einen Bruch in eine Dezimalzahl umwandeln, damit du vergleichen kannst – oder geht es anders?
+Setze am Ende das richtige Zeichen ein ($<$, $>$ oder $=$).
+
+**Aufgabe 23** ★★ 🥤 Wer trinkt mehr?
+
+```{math-exercise}
+#| label: k6-dar-dez-23
+#| mode: string
+#| zufall: |
+#|   n1 = {"Mia", "Lea", "Aylin"}
+#|   n2 = {"Ben", "Emil", "Noah"}
+#|   n = {4, 5, 20}
+#|   z = 1..19
+#|   e = {-5, -1, 0, 1, 5}
+#|   bedingung: z < n and ggt(z, n) == 1
+#|   ex = z*100//n
+#|   d = (ex + e)/100
+#|   c = e > 0 and "<" or (e < 0 and ">" or "=")
+Beim Sportfest trinkt {{n1}} $\frac{ {{z}} }{ {{n}} }$ Liter Wasser, {{n2}} trinkt ${{d}}$ Liter.
+
+$\frac{ {{z}} }{ {{n}} }$ Liter _[{{c}}] ${{d}}$ Liter
+#| loesung
+$\frac{ {{z}} }{ {{n}} } = {{z/n}}$. Vergleiche ${{z/n}}$ mit ${{d}}$.
+```
+
+::: {.hint}
+Schreibe beide Mengen auf dieselbe Art: entweder beide als Bruch oder beide als Dezimalzahl.
+:::
+
+**Aufgabe 24** ★★★ 📏 Stimmt das genau?
+
+```{math-exercise}
+#| label: k6-dar-dez-24
+#| mode: string
+#| zufall: |
+#|   z = {1, 2, 4, 5}
+#|   e = {-1, 0, 1}
+#|   d100 = round(z*100/3, 0) + e
+#|   c = d100*3 < z*100 and ">" or "<"
+Ben misst ein Brett: Es ist $\frac{ {{z}} }{3}$ Meter lang. Mia hat mit ihrem Maßband ${{d100/100}}$ Meter gemessen und sagt: „Das passt genau.“
+Ist das Brett länger oder kürzer als ${{d100/100}}$ Meter?
+
+$\frac{ {{z}} }{3}$ m _[{{c}}] ${{d100/100}}$ m
+#| loesung
+$\frac{ {{z}} }{3} = {{floor(z/3*10000)/10000}}\ldots$ m. Das ist nicht genau ${{d100/100}}$, denn die Ziffern hören nie auf.
+```
+
+::: {.hint}
+Rechne den Bruch als Dezimalzahl aus. Hört die Dezimalzahl irgendwann auf, oder wiederholt sie sich?
 :::

@@ -211,7 +211,7 @@ ${{n}} \cdot {{100//n}} = 100$, also erweiterst du mit ${{100//n}}$: ${{z}} \cdo
 Mit welcher Zahl musst du den Nenner malnehmen, damit $100$ herauskommt?
 :::
 
-**Aufgabe 5** ★★ 🍕 Sachaufgabe
+**Aufgabe 5** ★★ 🧱 Sachaufgabe
 
 ```{math-exercise}
 #| label: k6-dar-erw-5
@@ -221,35 +221,35 @@ Mit welcher Zahl musst du den Nenner malnehmen, damit $100$ herauskommt?
 #|   z = 1..7
 #|   k = {2, 3, 4}
 #|   bedingung: z < n and ggt(z, n) == 1
-Eine Pizza ist in ${{n}}$ gleich große Stücke geschnitten. {{name}} isst ${{z}}$ davon. Dann schneidet
-jemand jedes Stück noch einmal in ${{k}}$ kleinere Stücke. Wie viele kleine Stücke hat {{name}} gegessen?
-Antwort: _[{{z*k}}] kleine Stücke
+{{name}} baut mit einem Baukasten eine Mini-Stadt. Der Bauplan ist in ${{n}}$ gleich große Felder eingeteilt, ${{z}}$ davon
+sind schon fertig gebaut. Für die Feinarbeit teilt {{name}} jedes Feld noch einmal in ${{k}}$ kleinere Felder.
+Wie viele kleine Felder sind jetzt schon fertig? Antwort: _[{{z*k}}] kleine Felder
 #| loesung
-Es gibt jetzt ${{n}} \cdot {{k}} = {{n*k}}$ kleine Stücke. {{name}} hat $\frac{ {{z}} }{ {{n}} } = \frac{ {{z*k}} }{ {{n*k}} }$
-gegessen, also ${{z*k}}$ kleine Stücke.
+Es gibt jetzt ${{n}} \cdot {{k}} = {{n*k}}$ kleine Felder. Fertig sind $\frac{ {{z}} }{ {{n}} } = \frac{ {{z*k}} }{ {{n*k}} }$ des Plans,
+also ${{z*k}}$ kleine Felder.
 ```
 
 ::: {.hint}
-Jedes gegessene Stück wurde in kleinere Stücke zerteilt. Rechne: gegessene Stücke mal Teilung.
+Jedes fertige Feld wurde in kleinere Felder zerteilt. Rechne: fertige Felder mal Teilung.
 :::
 
-**Aufgabe 6** ★★★ Der Zähler soll ein bestimmter Wert werden. Wie heißt dann der Nenner?
+**Aufgabe 6** ★★★ Zähler gesucht: Der Nenner soll zwischen $40$ und $50$ liegen.
 
 ```{math-exercise}
 #| label: k6-dar-erw-6
 #| zufall: |
-#|   n = {3, 4, 5, 6, 7, 9}
-#|   z = 2..8
-#|   k = 3..7
-#|   bedingung: z < n
-Erweitere $\frac{ {{z}} }{ {{n}} }$ so, dass der Zähler ${{z*k}}$ wird. Der neue Nenner ist _[{{n*k}}]
+#|   n = {5, 8, 9, 11, 12, 14, 15, 16}
+#|   z = 2..15
+#|   k = 49 // n
+#|   bedingung: z < n and ggt(z, n) == 1 and n*k > 40
+Erweitere $\frac{ {{z}} }{ {{n}} }$ so, dass der neue Nenner **größer als $40$ und kleiner als $50$** ist.
+Wie lautet der neue Zähler? _[{{z*k}}]
 #| loesung
-Der Zähler ${{z}}$ soll ${{z*k}}$ werden: ${{z}} \cdot {{k}} = {{z*k}}$. Also wird mit ${{k}}$ erweitert,
-und der Nenner ist ${{n}} \cdot {{k}} = {{n*k}}$.
+Vielfache von ${{n}}$: ${{n*k}}$ liegt zwischen $40$ und $50$. Es wurde mit ${{k}}$ erweitert, der Zähler ist ${{z}} \cdot {{k}} = {{z*k}}$.
 ```
 
 ::: {.hint}
-Mit welcher Zahl wurde der Zähler malgenommen? Dann musst du den Nenner mit derselben Zahl malnehmen.
+Schreibe die Vielfachen des Nenners auf. Welches liegt zwischen $40$ und $50$? Dann weißt du, mit welcher Zahl erweitert wird.
 :::
 
 **Aufgabe 7** ⭐ Knobelaufgabe
@@ -346,7 +346,7 @@ Welche Zahl teilt Zähler und Nenner? Wenn du nicht sofort die größte findest,
 #| zufall: |
 #|   n = {5, 7, 8, 9, 11, 12}
 #|   z = 1..11
-#|   g = {6, 7, 8, 9, 11, 12, 13}
+#|   g = {6, 8, 9, 12}
 #|   bedingung: z < n and ggt(z, n) == 1
 Kürze vollständig: $\frac{ {{z*g}} }{ {{n*g}} } =$ _[{{z}}/{{n}}]
 #| loesung
@@ -357,7 +357,7 @@ $\text{ggT}({{z*g}}, {{n*g}}) = {{g}}$, also $\frac{ {{z*g}} : {{g}} }{ {{n*g}} 
 Kürze zuerst mit einer kleinen Zahl (zum Beispiel $2$, $3$ oder $5$) und schaue dann, ob es weitergeht.
 :::
 
-**Aufgabe 11** ★★ 🃏 Sachaufgabe
+**Aufgabe 11** ★★ 🏕️ Sachaufgabe
 
 ```{math-exercise}
 #| label: k6-dar-kuerz-4
@@ -368,7 +368,8 @@ Kürze zuerst mit einer kleinen Zahl (zum Beispiel $2$, $3$ oder $5$) und schaue
 #|   z = 1..8
 #|   g = {2, 3, 4, 5}
 #|   bedingung: z < n and ggt(z, n) == 1
-{{name}} hat ${{n*g}}$ Sammelkarten. ${{z*g}}$ davon sind glitzernd. Welcher Bruchteil der Karten glitzert?
+Die Klasse von {{name}} fährt auf Klassenfahrt in eine Jugendherberge. Dort gibt es ${{n*g}}$ Betten, ${{z*g}}$ davon
+liegen in Zimmern mit Meerblick. Das sorgt für Streit, denn alle wollen dorthin! Welcher Bruchteil der Betten hat Meerblick?
 Gib ihn vollständig gekürzt an: _[{{z}}/{{n}}]
 #| loesung
 Anteil: $\frac{ {{z*g}} }{ {{n*g}} }$. Beide Zahlen sind durch ${{g}}$ teilbar: $\frac{ {{z*g}} : {{g}} }{ {{n*g}} : {{g}} } = \frac{ {{z}} }{ {{n}} }$.
@@ -397,19 +398,24 @@ ${{z*g}} : {{z}} = {{g}}$, es wurde also mit ${{g}}$ gekürzt. Der Nenner war ${
 Durch welche Zahl wurde der Zähler geteilt? Mit derselben Zahl musst du den Nenner malnehmen.
 :::
 
-**Aufgabe 13** ★★★ Wie oft kann man noch kürzen?
+**Aufgabe 13** ★★★ Finde den Fehler
 
 ```{math-exercise}
 #| label: k6-dar-kuerz-6
-#| field-labels: Zahl zum Kürzen
-Ben kürzt $\frac{12}{18}$ mit $2$ und erhält $\frac{6}{9}$. Dann hört er auf. Durch welche Zahl (größer als $1$)
-kann er $\frac{6}{9}$ noch kürzen? Zahl zum Kürzen: _[3]
+#| zufall: |
+#|   n = {4, 5, 7, 8, 9}
+#|   z = 1..8
+#|   g1 = {2, 3}
+#|   g2 = {3, 5, 7}
+#|   bedingung: z < n and ggt(z, n) == 1
+Ben kürzt $\frac{ {{z*g1*g2}} }{ {{n*g1*g2}} }$ mit ${{g1}}$ und erhält $\frac{ {{z*g2}} }{ {{n*g2}} }$. „Fertig, vollständig gekürzt!“, sagt er.
+Das stimmt nicht. Durch welche Zahl (größer als $1$) kann man noch kürzen? _[{{g2}}]
 #| loesung
-$6$ und $9$ sind beide durch $3$ teilbar: $\frac{6 : 3}{9 : 3} = \frac{2}{3}$. Der größte gemeinsame Teiler von $12$ und $18$ ist $6$.
+${{z*g2}}$ und ${{n*g2}}$ sind beide durch ${{g2}}$ teilbar: $\frac{ {{z*g2}} : {{g2}} }{ {{n*g2}} : {{g2}} } = \frac{ {{z}} }{ {{n}} }$.
 ```
 
 ::: {.hint}
-Suche eine Zahl, die in $6$ und in $9$ steckt.
+Prüfe, ob Zähler und Nenner noch eine gemeinsame Zahl enthalten.
 :::
 
 **Aufgabe 14** ⭐ Knobelaufgabe

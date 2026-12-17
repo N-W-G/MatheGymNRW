@@ -97,7 +97,7 @@ Du kannst auch in mehreren Schritten kürzen, zum Beispiel erst durch $2$ oder $
 #|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
 #|   p = {15, 25, 35, 40, 45, 60, 65, 70, 85}
 #|   g = ggt(p, 100)
-{{name}} hat in einem Spiel ${{p}}\,\%$ aller Level geschafft. Welcher Bruchteil der Level ist das (vollständig gekürzt)?
+{{name}} sitzt am Handheld und kämpft sich durch ein Abenteuerspiel. Der Fortschrittsbalken zeigt: ${{p}}\,\%$ aller Level sind geschafft, nur noch der Endgegner fehlt! Welcher Bruchteil der Level ist das (vollständig gekürzt)?
 _[{{p//g}}/{{100//g}}]
 #| loesung
 ${{p}}\,\% = \frac{ {{p}} }{100} = \frac{ {{p//g}} }{ {{100//g}} }$.
@@ -113,7 +113,7 @@ Prozent bedeutet „von hundert“. Schreibe den Bruch mit Nenner $100$ und kür
 #| label: k6-dar-proz-5
 #| mode: exact
 #| zufall: |
-#|   p = {110, 120, 125, 150, 175, 200, 250, 300}
+#|   p = {110, 120, 125, 150, 175, 250}
 #|   g = ggt(p, 100)
 ${{p}}\,\% =$ _[{{p//g}}/{{100//g}}]
 #| loesung
@@ -202,10 +202,10 @@ Finde zuerst die Zahl, mit der du den Nenner auf $100$ erweiterst.
 ```{math-exercise}
 #| label: k6-dar-proz-9
 #| zufall: |
-#|   n = {20, 25, 50, 10}
+#|   n = {20, 25, 10}
 #|   a = 3..24
 #|   bedingung: a < n and a % 2 == 1
-In der Basketball-AG sind ${{n}}$ Kinder, davon haben ${{a}}$ Kinder ein neues Trikot. Wie viel Prozent der Kinder sind das?
+In der Basketball-AG sind ${{n}}$ Kinder. Vor dem großen Turnier kommen die neuen Trikots an, aber bisher haben erst ${{a}}$ Kinder eins bekommen. Wie viel Prozent der Kinder sind das?
 _[{{a*100//n}}] $\%$
 #| loesung
 Anteil: $\frac{ {{a}} }{ {{n}} }$. Erweitern mit ${{100//n}}$ ergibt $\frac{ {{a*100//n}} }{100}$, also ${{a*100//n}}\,\%$.
@@ -227,7 +227,7 @@ Schreibe den Anteil als Bruch („Teil von Ganzem“), dann auf $100$ erweitern.
 #|   bedingung: z < n and ggt(z, n) == 1
 $\frac{ {{z}} }{ {{n}} } \approx$ _[{{round(z*100/n, 0)}}] $\%$ (auf ganze Prozent gerundet)
 #| loesung
-${{z}} : {{n}} = {{round(z/n, 4)}}\ldots = {{round(z*100/n, 2)}}\,\%$, auf ganze Prozent gerundet ${{round(z*100/n, 0)}}\,\%$.
+${{z}} : {{n}} \approx {{round(z/n, 4)}}$ und damit $\approx {{round(z*100/n, 2)}}\,\%$. Auf ganze Prozent gerundet: ${{round(z*100/n, 0)}}\,\%$.
 ```
 
 ::: {.hint}
@@ -339,14 +339,14 @@ ${{w + x/100|2}} = \frac{ {{w*100 + x}} }{100} = {{w*100 + x}}\,\%$ (Komma zwei 
 Das Komma wandert zwei Stellen nach rechts. Die Ganzen sind $100\,\%$ pro Einheit.
 :::
 
-**Aufgabe 16** ★★ 🔋 Sachaufgabe
+**Aufgabe 16** ★★ ⬇️ Sachaufgabe
 
 ```{math-exercise}
 #| label: k6-dar-proz-16
 #| zufall: |
 #|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
 #|   x = {15, 25, 35, 45, 55, 65, 75, 85}
-{{name}}s Tablet ist zu ${{x/100|2}}$ geladen. Wie viel Prozent sind das? _[{{x}}] $\%$
+{{name}} lädt ein Spiel herunter. Der Download ist erst zu ${{x/100|2}}$ fertig. Wie viel Prozent sind das? _[{{x}}] $\%$
 #| loesung
 ${{x/100|2}} = \frac{ {{x}} }{100} = {{x}}\,\%$.
 ```
@@ -370,11 +370,43 @@ ${{x/1000|3}} = \frac{ {{x}} }{1000} = \frac{ {{x/10}} }{100} = {{x/10}}\,\%$ (K
 Das Komma wandert zwei Stellen nach rechts – dabei bleibt eine Nachkommastelle in der Prozentzahl übrig.
 :::
 
+**Aufgabe 18** ★ Umgekehrt: Prozent als Dezimalzahl
+
+```{math-exercise}
+#| label: k6-dar-proz-20
+#| zufall: |
+#|   x = 11..99
+#|   bedingung: x % 10 != 0
+${{x}}\,\% =$ _[{{x/100}}]
+#| loesung
+${{x}}\,\% = \frac{ {{x}} }{100} = {{x/100}}$ (Komma zwei Stellen nach links).
+```
+
+::: {.hint}
+Das Komma wandert zwei Stellen nach **links**.
+:::
+
+**Aufgabe 19** ★★ Umgekehrt: Prozent als Dezimalzahl (auch über $100\,\%$ und unter $10\,\%$)
+
+```{math-exercise}
+#| label: k6-dar-proz-21
+#| zufall: |
+#|   p = {3, 7, 8, 105, 120, 135, 160, 215, 250, 5, 9}
+#|   p2 = p
+${{p}}\,\% =$ _[{{p/100}}]
+#| loesung
+${{p}}\,\% = \frac{ {{p}} }{100} = {{p/100}}$ (Komma zwei Stellen nach links, bei $3\,\%$ rutscht eine Null dazu: $0{,}03$).
+```
+
+::: {.hint}
+Komma zwei Stellen nach links. Fehlen Ziffern, ergänze Nullen.
+:::
+
 ## 4 · Päckchen: Prozent, Bruch, Dezimalzahl
 
 **Zuerst alle Prozent → Bruch, dann alle Bruch → Prozent, dann alle Prozent → Dezimalzahl.**
 
-**Aufgabe 18** ★★ Päckchen
+**Aufgabe 20** ★★ Päckchen
 
 ```{math-exercise}
 #| label: k6-dar-proz-18
@@ -425,17 +457,19 @@ g) ${{q7/100}}$ h) ${{q8/100}}$ i) ${{q9/100}}$
 Prozent → Bruch: durch $100$ teilen, dann kürzen. Bruch → Prozent: auf Nenner $100$ erweitern. Prozent → Dezimalzahl: Komma zwei Stellen nach links.
 :::
 
-**Aufgabe 19** ⭐ Knobelaufgabe
+**Aufgabe 21** ⭐ Knobelaufgabe
 
 ```{math-exercise}
 #| label: k6-dar-proz-19
 #| zufall: |
-#|   z = 1..7
-Wie viel Prozent sind $\frac{ {{z}} }{8}$? (Tipp: Du darfst Nachkommastellen im Ergebnis haben.) _[{{z*12.5}}] $\%$
+#|   n = {40, 80, 200}
+#|   p = {5, 15, 25, 35, 45, 55, 65, 75, 85, 95}
+#|   z = p*n//100
+Ein Bruch hat den Nenner ${{n}}$ und ist so groß wie ${{p}}\,\%$. Wie lautet sein Zähler? _[{{z}}]
 #| loesung
-$\frac{1}{8} = 0{,}125 = 12{,}5\,\%$. Also $\frac{ {{z}} }{8} = {{z}} \cdot 12{,}5\,\% = {{z*12.5}}\,\%$.
+${{p}}\,\% = \frac{ {{p}} }{100}$. Der Nenner ${{n}}$ ist das ${{n/100}}$-Fache von $100$, also ist der Zähler ${{p}} \cdot {{n/100}} = {{z}}$. Probe: $\frac{ {{z}} }{ {{n}} } = {{p}}\,\%$.
 ```
 
 ::: {.hint}
-Wandle $\frac{1}{8}$ zuerst in eine Dezimalzahl um (auf $1000$ erweitern) und dann in Prozent.
+Du darfst auch kleiner erweitern: Teile erst die Prozentzahl durch den Faktor, mit dem sich $100$ zum Nenner verändert.
 :::

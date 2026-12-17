@@ -62,12 +62,28 @@ $\frac{18}{42} = \frac{18 : 6}{42 : 6} = \frac{3}{7}$
 #| field-labels: a, b, c, d
 a) $\frac{5}{9}$ oder $\frac{7}{9}$? _[7/9]
 b) $\frac{3}{7}$ oder $\frac{3}{5}$? _[3/5]
-c) $\frac{5}{6}$ oder $\frac{7}{9}$? _[5/6]
+c) $\frac{3}{4}$ oder $\frac{5}{7}$? _[3/4]
 d) $\frac{4}{5}$ oder $\frac{7}{9}$? _[4/5]
 ```
 
 ::: {.solution}
-a) gleicher Nenner: $7 > 5$ b) gleicher Zähler: Nenner $5 < 7$ c) $\frac{15}{18}$ gegen $\frac{14}{18}$ d) $\frac{36}{45}$ gegen $\frac{35}{45}$
+a) gleicher Nenner: $7 > 5$ b) gleicher Zähler: Nenner $5 < 7$ c) $\frac{21}{28}$ gegen $\frac{20}{28}$ d) $\frac{36}{45}$ gegen $\frac{35}{45}$
+:::
+
+**Aufgabe 4b – Vergleichszeichen** (3 P.): Wähle $<$, $>$ oder $=$.
+
+```{math-exercise}
+#| label: k6-dar-test-4b
+#| thema: klasse-6/04-bruchdarstellungen/02-vergleichen
+#| mode: string
+#| field-labels: a, b, c
+a) $\frac{3}{8}$ _[<] $\frac{5}{8}$
+b) $\frac{2}{5}$ _[<] $\frac{2}{3}$
+c) $\frac{3}{4}$ _[=] $\frac{9}{12}$
+```
+
+::: {.solution}
+a) gleicher Nenner, $3 < 5$ b) gleicher Zähler: der größere Nenner ergibt den kleineren Bruch c) $\frac{3}{4} = \frac{9}{12}$
 :::
 
 **Aufgabe 5 – Brüche ordnen** (3 P.): Ordne vom kleinsten zum größten. Gib die Brüche mit dem Nenner $12$ an.
@@ -172,6 +188,20 @@ In der Klasse 6c sind 25 Kinder, 7 davon fahren mit dem Rad zur Schule. Wie viel
 
 ::: {.solution}
 $\frac{7}{25} = \frac{7 \cdot 4}{25 \cdot 4} = \frac{28}{100} = 28\,\%$
+:::
+
+**Aufgabe 11b – Sachaufgabe Dezimalzahl** (2 P.)
+
+```{math-exercise}
+#| label: k6-dar-test-11b
+#| thema: klasse-6/04-bruchdarstellungen/03-dezimalzahlen
+#| field-labels: Dezimalzahl, Prozent
+Aylin hat $\frac{3}{20}$ ihres Taschengeldes für ein neues Spiel ausgegeben. Als Dezimalzahl: _[0.15]
+Das sind _[15] $\%$ ihres Taschengeldes.
+```
+
+::: {.solution}
+$\frac{3}{20} = \frac{15}{100} = 0{,}15 = 15\,\%$
 :::
 
 :::

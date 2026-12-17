@@ -33,3 +33,7 @@ Stand: 01 Kürzen/Erweitern (15 Aufgaben), 02 Vergleichen (23), 03 Dezimalzahlen
 - `dez-1`, `dez-2`, `proz-1`: Zähler im Kästchen erfragt statt ungekürzter Bruch (exact entfällt).
 - `verg-12`: überzähliges field-labels entfernt. `verg-2`, `verg-8` (native Fehlalarm): `>` in Text/Lösung als `\gt` geschrieben; danach verschwand der Fehlalarm.
 - Runde 2: nativ 0 Fehler (5 Seiten, 90 Aufgaben, 1814 Varianten, 2694 Felder). Browser `STICHPROBE=3`: alle vier Lektionen grün (01: 43/43, 02: 65/65, 03: 64/64, 04: 57/57), keine Warnungen. Test 100 %.
+
+## Nachbesserungsrunde 1
+
+Nach `git merge main` (Auswahlfeld, ggT/kgV): Auswahlfelder in 02, Opus-Befunde A1–B9 und C10–C21 eingearbeitet. Nativ 0 Fehler (98 Aufgaben, 2041 Varianten), Browser STICHPROBE=3 alle vier Lektionen grün, Test 100 %.
