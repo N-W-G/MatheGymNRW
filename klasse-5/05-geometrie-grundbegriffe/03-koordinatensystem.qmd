@@ -4,8 +4,55 @@ description: "Punkte im Koordinatensystem ablesen und eintragen."
 engine: markdown
 ---
 
+Wie findest du auf einem Stadtplan die Eisdiele? Mit Koordinaten! 🗺️ Zwei Zahlen reichen, um jeden Ort genau zu beschreiben – auch auf Schatzkarten und im Schach.
+
 ```{=html}
-<svg viewBox="0 0 300 260" width="300" role="img" aria-label="Koordinatensystem von 0 bis 7, Punkte A(2|5), B(6|1), C(4|0)">
+<svg viewBox="0 0 280 186" width="280" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit einem Punkt P und den Wegen vom Ursprung dorthin"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="152" x2="34" y2="20"/><line x1="78" y1="152" x2="78" y2="20"/><line x1="122" y1="152" x2="122" y2="20"/><line x1="166" y1="152" x2="166" y2="20"/><line x1="210" y1="152" x2="210" y2="20"/><line x1="254" y1="152" x2="254" y2="20"/><line x1="34" y1="152" x2="254" y2="152"/><line x1="34" y1="108" x2="254" y2="108"/><line x1="34" y1="64" x2="254" y2="64"/><line x1="34" y1="20" x2="254" y2="20"/></g><line x1="34" y1="152" x2="166" y2="152" stroke="#e8590c" stroke-width="3" stroke-dasharray="6 4"/><line x1="166" y1="152" x2="166" y2="64" stroke="#2b8a3e" stroke-width="3" stroke-dasharray="6 4"/><text x="100" y="144" text-anchor="middle" fill="#e8590c" font-weight="700">3 nach rechts</text><text x="174" y="112" fill="#2b8a3e" font-weight="700">2 hoch</text><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="152" x2="268" y2="152"/><line x1="34" y1="152" x2="34" y2="6"/></g><polygon points="276,152 266,147 266,157"/><polygon points="34,-2 29,8 39,8"/><text x="270" y="172" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="168">0</text><text x="78" y="168">1</text><text x="122" y="168">2</text><text x="166" y="168">3</text><text x="210" y="168">4</text><text x="254" y="168">5</text></g><g text-anchor="end" font-size="12"><text x="28" y="112">1</text><text x="28" y="68">2</text><text x="28" y="24">3</text></g><circle cx="166" cy="64" r="4.5" fill="#c2255c"/><text x="173" y="57" font-weight="700" font-size="15" fill="#c2255c">P</text></g></svg>
+```
+
+::: {.merke}
+- Ein Punkt hat zwei **Koordinaten**: $P(x \mid y)$.
+- Die **x-Koordinate** (Rechtswert) zuerst: so weit nach **rechts**. Dann die **y-Koordinate** (Hochwert): so weit nach **oben**.
+- Merkhilfe: „Erst durch den Flur, dann die Treppe hoch.“
+- Der Punkt $O(0 \mid 0)$ heißt **Ursprung**.
+:::
+
+## 1 · Punkte ablesen
+
+Ein Koordinatensystem ist wie ein Stadtplan mit Gitter: Mit zwei Zahlen findest du jeden Ort genau. Zuerst läufst du nach **rechts**, dann nach **oben**. Wenn du die Reihenfolge vertauschst, landest du woanders!
+
+### Vorgemacht
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+::: {.schrittweise titel="🏴‍☠️ Wo liegt Punkt E auf der Schatzkarte?"}
+Auf der Schatzkarte liegt der Punkt $E$ rechts oben vom Ursprung. Wie lauten seine Koordinaten?
+
+::: {.schritt frage="Wohin gehst du zuerst?"}
+Vom Ursprung $O(0 \mid 0)$ aus gehst du entlang der **x-Achse** nach rechts, bis du unter $E$ stehst: $4$ Kästchen.
+:::
+
+::: {.schritt frage="Und dann?"}
+Von dort geht es nach **oben** bis zu $E$: ebenfalls $4$ Kästchen.
+:::
+
+::: {.schritt}
+Also: $E(4 \mid 4)$. Zuerst die $x$-Koordinate (rechts), dann die $y$-Koordinate (oben).
+
+::: {.warum}
+Die Reihenfolge ist abgemacht, damit alle denselben Punkt meinen. $(2 \mid 5)$ und $(5 \mid 2)$ sind verschiedene Orte!
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🔎 Drei Punkte ablesen
+
+```{=html}
+<svg viewBox="0 0 300 260" width="300" role="img" aria-label="Koordinatensystem mit den Punkten A, B und C">
   <g font-size="12" fill="#2b3648">
     <g stroke="#c5d3e6">
       <line x1="40" y1="220" x2="40" y2="20"/><line x1="70" y1="220" x2="70" y2="20"/><line x1="100" y1="220" x2="100" y2="20"/><line x1="130" y1="220" x2="130" y2="20"/><line x1="160" y1="220" x2="160" y2="20"/><line x1="190" y1="220" x2="190" y2="20"/><line x1="220" y1="220" x2="220" y2="20"/><line x1="250" y1="220" x2="250" y2="20"/>
@@ -23,22 +70,15 @@ engine: markdown
 </svg>
 ```
 
-::: {.merke}
-- Ein Punkt hat zwei **Koordinaten**: $P(x \mid y)$.
-- Die **x-Koordinate** (Rechtswert) zuerst: so weit nach **rechts**. Dann die **y-Koordinate** (Hochwert): so weit nach **oben**.
-- Merkhilfe: „Erst durch den Flur, dann die Treppe hoch.“
-- Der Punkt $O(0 \mid 0)$ heißt **Ursprung**.
-:::
-
-## Deine Aufgaben
-
-**Aufgabe 1:** Lies die Koordinaten der Punkte $A$, $B$ und $C$ ab.
-
 ```{math-exercise}
 #| label: k5-geo-koord-1
 #| field-labels: A x, A y, B x, B y, C x, C y
+Lies die Koordinaten der Punkte $A$, $B$ und $C$ ab.
+
 $A($_[2]$\mid$_[5]$)$
+
 $B($_[6]$\mid$_[1]$)$
+
 $C($_[4]$\mid$_[0]$)$
 ```
 
@@ -50,85 +90,612 @@ Bei $A$: Wie viele Kästchen nach rechts? Wie viele nach oben?
 $A(2 \mid 5)$, $B(6 \mid 1)$, $C(4 \mid 0)$. $C$ liegt auf der x-Achse, deshalb ist $y = 0$.
 :::
 
-**Aufgabe 2:** Die Punkte $P(1 \mid 1)$, $Q(5 \mid 1)$ und $R(5 \mid 4)$ sind drei Ecken eines Rechtecks $PQRS$. Welche Koordinaten hat $S$?
+**Aufgabe 2** ★ 🏝️ Auf der Schatzinsel
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-9
+#| field-labels: x, y
+#| zufall: |
+#|   i = 1..11
+#|   name = ({"A","B","C","D","E","F","G","H","I","J","K"})[i]
+#|   x = ({2,5,8,1,4,7,9,3,0,6,6})[i]
+#|   y = ({7,6,7,3,4,3,1,0,5,0,5})[i]
+Lies die Koordinaten von Punkt ${{name}}$ in der Schatzkarte ab.
+
+${{name}}($_[{{x}}]$\mid$_[{{y}}]$)$
+#| loesung
+Vom Ursprung aus ${{x}}$ Kästchen nach rechts, dann ${{y}}$ nach oben.
+
+${{name}}({{x}} \mid {{y}})$
+```
+
+::: {.hint}
+Erst nach rechts zählen (x), dann nach oben (y). Liegt der Punkt auf einer Achse, ist eine Koordinate $0$.
+:::
+
+**Aufgabe 3** ★★ 📍 Welcher Punkt liegt dort?
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-10
+#| mode: string_ci
+#| zufall: |
+#|   i = 1..11
+#|   name = ({"A","B","C","D","E","F","G","H","I","J","K"})[i]
+#|   x = ({2,5,8,1,4,7,9,3,0,6,6})[i]
+#|   y = ({7,6,7,3,4,3,1,0,5,0,5})[i]
+Welcher Punkt der Schatzkarte liegt bei $({{x}} \mid {{y}})$? Schreibe den Buchstaben.
+
+Punkt: __[{{name}}]
+#| loesung
+Gehe ${{x}}$ Kästchen nach rechts und ${{y}}$ nach oben: Dort liegt Punkt ${{name}}$.
+```
+
+::: {.hint}
+Beginne im Ursprung. Die erste Zahl sagt, wie weit du nach rechts gehst, die zweite, wie weit nach oben.
+:::
+
+**Aufgabe 4** ★★ ➗ Auf den Achsen
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-11
+#| field-labels: auf der x-Achse, auf der y-Achse
+Auf den Achsen liegen besondere Punkte. Wie viele Punkte der Schatzkarte liegen …
+
+auf der x-Achse (waagerecht)? _[2]
+
+auf der y-Achse (senkrecht)? _[1]
+```
+
+::: {.hint}
+Auf der x-Achse ist die y-Koordinate $0$, auf der y-Achse ist die x-Koordinate $0$. Der Ursprung selbst ist kein Kartenpunkt.
+:::
+
+::: {.solution}
+x-Achse: $H(3 \mid 0)$ und $J(6 \mid 0)$ = **2** Punkte. y-Achse: $I(0 \mid 5)$ = **1** Punkt.
+:::
+
+**Aufgabe 5** ★★ 🏙️ Sachaufgabe: Stadtplan
+
+```{=html}
+<svg viewBox="0 0 332 258" width="332" style="max-width:100%;height:auto;" role="img" aria-label="Stadtplan mit Raster: Schule, Eisdiele, Schwimmbad, Bäckerei und Brunnen"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="224" x2="34" y2="20"/><line x1="68" y1="224" x2="68" y2="20"/><line x1="102" y1="224" x2="102" y2="20"/><line x1="136" y1="224" x2="136" y2="20"/><line x1="170" y1="224" x2="170" y2="20"/><line x1="204" y1="224" x2="204" y2="20"/><line x1="238" y1="224" x2="238" y2="20"/><line x1="272" y1="224" x2="272" y2="20"/><line x1="306" y1="224" x2="306" y2="20"/><line x1="34" y1="224" x2="306" y2="224"/><line x1="34" y1="190" x2="306" y2="190"/><line x1="34" y1="156" x2="306" y2="156"/><line x1="34" y1="122" x2="306" y2="122"/><line x1="34" y1="88" x2="306" y2="88"/><line x1="34" y1="54" x2="306" y2="54"/><line x1="34" y1="20" x2="306" y2="20"/></g><circle cx="102" cy="54" r="2.5" fill="#2b3648"/><text x="102" y="50" font-size="22" text-anchor="middle">🏫</text><circle cx="204" cy="156" r="2.5" fill="#2b3648"/><text x="204" y="152" font-size="22" text-anchor="middle">🍦</text><circle cx="272" cy="88" r="2.5" fill="#2b3648"/><text x="272" y="84" font-size="22" text-anchor="middle">🏊</text><circle cx="68" cy="190" r="2.5" fill="#2b3648"/><text x="68" y="186" font-size="22" text-anchor="middle">🥖</text><circle cx="170" cy="54" r="2.5" fill="#2b3648"/><text x="170" y="50" font-size="22" text-anchor="middle">⛲</text><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="224" x2="320" y2="224"/><line x1="34" y1="224" x2="34" y2="6"/></g><polygon points="328,224 318,219 318,229"/><polygon points="34,-2 29,8 39,8"/><text x="322" y="244" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="240">0</text><text x="68" y="240">1</text><text x="102" y="240">2</text><text x="136" y="240">3</text><text x="170" y="240">4</text><text x="204" y="240">5</text><text x="238" y="240">6</text><text x="272" y="240">7</text><text x="306" y="240">8</text></g><g text-anchor="end" font-size="12"><text x="28" y="194">1</text><text x="28" y="160">2</text><text x="28" y="126">3</text><text x="28" y="92">4</text><text x="28" y="58">5</text><text x="28" y="24">6</text></g></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-13
+#| field-labels: Eisdiele x, Eisdiele y, Schwimmbad x, Schwimmbad y
+Aylin zeichnet einen Stadtplan mit Raster. In der Legende steht: 🏫 Schule, 🍦 Eisdiele, 🏊 Schwimmbad, 🥖 Bäckerei, ⛲ Brunnen. Sie will sich mit Mia an der Eisdiele treffen und danach ins Schwimmbad gehen. Gib die Koordinaten der beiden Orte an.
+
+Eisdiele $($_[5]$\mid$_[2]$)$
+
+Schwimmbad $($_[7]$\mid$_[4]$)$
+```
+
+::: {.hint}
+Die Punkte unter den Bildern markieren den genauen Ort. Zähle vom Ursprung aus.
+:::
+
+::: {.solution}
+Eisdiele $(5 \mid 2)$, Schwimmbad $(7 \mid 4)$.
+:::
+
+**Aufgabe 6** ★★★ 🔄 Vertauscht!
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-12
+#| mode: string_ci
+Ben liest bei Punkt $B$ die Koordinaten $(5 \mid 6)$ ab. Mia dreht die Zahlen um und sucht den Punkt bei $(6 \mid 5)$. Welcher Buchstabe liegt dort?
+
+Punkt: __[K]
+```
+
+::: {.hint}
+Lies die Koordinaten von $B$ selbst ab. Dann suche den Punkt, bei dem die Zahlen genau umgekehrt sind.
+:::
+
+::: {.solution}
+Bei $(6 \mid 5)$ liegt $K$. Beide Punkte liegen an verschiedenen Orten – deshalb ist die Reihenfolge wichtig.
+:::
+
+## 2 · Figuren im Koordinatensystem
+
+Wenn die Seiten einer Figur parallel zu den Achsen liegen, brauchst du nur die Koordinaten **vergleichen**: Stimmt bei zwei Ecken die $y$-Koordinate überein, liegen sie auf einer waagerechten Linie. Ihre Entfernung ist der Unterschied der $x$-Koordinaten.
+
+::: {.merke}
+- Gleiche $y$-Koordinate → waagerechte Strecke, Länge $= x_2 - x_1$.
+- Gleiche $x$-Koordinate → senkrechte Strecke, Länge $= y_2 - y_1$.
+- Bei einem Rechteck mit Seiten parallel zu den Achsen: Die vierte Ecke nimmt von den anderen drei jeweils die passenden Koordinaten.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="🟦 Die vierte Ecke"}
+Die Punkte $P(1 \mid 1)$, $Q(5 \mid 1)$ und $R(5 \mid 4)$ sind drei Ecken eines Rechtecks $PQRS$. Wo liegt $S$?
+
+::: {.schritt frage="Wo liegt S im Verhältnis zu P?"}
+$P$ und $S$ sind durch eine **senkrechte** Seite verbunden, also haben sie dieselbe $x$-Koordinate: $x = 1$.
+:::
+
+::: {.schritt frage="Und die Höhe von S?"}
+$S$ und $R$ sind durch eine **waagerechte** Seite verbunden, haben also dieselbe $y$-Koordinate: $y = 4$.
+:::
+
+::: {.schritt}
+$S(1 \mid 4)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🟦 Die fehlende Ecke
 
 ```{math-exercise}
 #| label: k5-geo-koord-2
 #| field-labels: S x, S y
-$S($_[1]$\mid$_[4]$)$
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..3
+#|   c = 5..9
+#|   d = 4..8
+Die Punkte $P({{a}} \mid {{b}})$, $Q({{c}} \mid {{b}})$ und $R({{c}} \mid {{d}})$ sind drei Ecken eines Rechtecks $PQRS$. Welche Koordinaten hat $S$?
+
+$S($_[{{a}}]$\mid$_[{{d}}]$)$
+#| loesung
+$S$ liegt genau über $P$ (also $x = {{a}}$) und auf derselben Höhe wie $R$ (also $y = {{d}}$).
+
+$S({{a}} \mid {{d}})$
 ```
 
 ::: {.hint}
 $S$ liegt genau über $P$ und auf derselben Höhe wie $R$.
 :::
 
-::: {.solution}
-$S(1 \mid 4)$: x-Wert wie $P$, y-Wert wie $R$.
+**Aufgabe 2** ★★ 🟧 Das Quadrat
+
+```{math-exercise}
+#| label: k5-geo-koord-14
+#| field-labels: C x, C y, D x, D y
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..4
+#|   s = 2..5
+Ein Quadrat $ABCD$ hat die Ecken $A({{a}} \mid {{b}})$ und $B({{a+s}} \mid {{b}})$. Die Ecken $C$ und $D$ liegen **oberhalb** von $A$ und $B$. Welche Koordinaten haben $C$ und $D$?
+
+$C($_[{{a+s}}]$\mid$_[{{b+s}}]$)$
+
+$D($_[{{a}}]$\mid$_[{{b+s}}]$)$
+#| loesung
+Die Seite $\overline{AB}$ ist ${{s}}$ lang. Beim Quadrat sind alle Seiten gleich lang: $C$ und $D$ liegen ${{s}}$ Kästchen **über** $B$ und $A$.
+
+$C({{a+s}} \mid {{b+s}})$, $D({{a}} \mid {{b+s}})$
+```
+
+::: {.hint}
+Wie lang ist die Seite $\overline{AB}$? Genauso weit müssen $C$ und $D$ nach oben liegen.
 :::
 
-**Aufgabe 3:** Wie lang ist die Strecke $\overline{PQ}$ aus Aufgabe 2, wenn ein Kästchen $1\,\text{cm}$ lang ist? Und welchen Umfang hat das Rechteck?
+**Aufgabe 3** ★ 📏 Wie lang sind die Seiten?
 
 ```{math-exercise}
 #| label: k5-geo-koord-3
-#| field-labels: PQ, Umfang
-$|\overline{PQ}| =$ _[4] cm
-Umfang: _[14] cm
+#| field-labels: PQ, QR
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..3
+#|   c = 5..9
+#|   d = 4..8
+Im Rechteck $PQRS$ ist $P({{a}} \mid {{b}})$, $Q({{c}} \mid {{b}})$ und $R({{c}} \mid {{d}})$. Ein Kästchen ist $1\,\text{cm}$ lang. Wie lang sind die Seiten $\overline{PQ}$ und $\overline{QR}$?
+
+$|\overline{PQ}| =$ _[{{c-a}}] cm
+
+$|\overline{QR}| =$ _[{{d-b}}] cm
+#| loesung
+$\overline{PQ}$ liegt waagerecht: ${{c}} - {{a}} = {{c-a}}\,\text{cm}$.
+
+$\overline{QR}$ liegt senkrecht: ${{d}} - {{b}} = {{d-b}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-Von $x = 1$ bis $x = 5$ sind es $4$ Kästchen. Die andere Seite geht von $y = 1$ bis $y = 4$.
+Bei einer waagerechten Strecke zählt nur der Unterschied der $x$-Koordinaten, bei einer senkrechten der Unterschied der $y$-Koordinaten.
 :::
 
-::: {.solution}
-$|\overline{PQ}| = 4\,\text{cm}$, $|\overline{QR}| = 3\,\text{cm}$, Umfang $2 \cdot 4 + 2 \cdot 3 = 14\,\text{cm}$.
-:::
-
-**Aufgabe 4:** Der Punkt $P(3 \mid 2)$ wird um 4 Kästchen nach rechts und 3 nach oben verschoben. Welche Koordinaten hat der neue Punkt?
-
-```{math-exercise}
-#| label: k5-geo-koord-4
-#| field-labels: x, y
-$P'($_[7]$\mid$_[5]$)$
-```
-
-::: {.hint}
-Nach rechts: x wird größer. Nach oben: y wird größer.
-:::
-
-::: {.solution}
-$P'(7 \mid 5)$.
-:::
-
-**Aufgabe 5:** $A(1 \mid 1)$, $B(7 \mid 1)$ und $C(4 \mid 5)$ bilden ein Dreieck. Wie lang ist die Grundseite $\overline{AB}$, und wie hoch ist das Dreieck (Abstand von $C$ zu $\overline{AB}$)? 1 Kästchen = 1 cm.
+**Aufgabe 4** ★★ 🔺 Grundseite und Höhe
 
 ```{math-exercise}
 #| label: k5-geo-koord-5
 #| field-labels: AB, Höhe
-$|\overline{AB}| =$ _[6] cm
-Höhe: _[4] cm
+#| zufall: |
+#|   a = 1..3
+#|   b = 1..3
+#|   c = 7..10
+#|   m = 4..6
+#|   d = 5..9
+Ein Kästchen ist $1\,\text{cm}$ lang. Das Dreieck $ABC$ hat die Ecken $A({{a}} \mid {{b}})$, $B({{c}} \mid {{b}})$ und $C({{m}} \mid {{d}})$. Wie lang ist die Grundseite $\overline{AB}$, und wie hoch ist das Dreieck (Abstand von $C$ zur Seite $\overline{AB}$)?
+
+$|\overline{AB}| =$ _[{{c-a}}] cm
+
+Höhe: _[{{d-b}}] cm
+#| loesung
+$A$ und $B$ liegen auf derselben Höhe $y = {{b}}$. Grundseite: ${{c}} - {{a}} = {{c-a}}\,\text{cm}$.
+
+Höhe von $C$ über der Grundseite: ${{d}} - {{b}} = {{d-b}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-$A$ und $B$ liegen auf derselben Höhe $y = 1$. $C$ liegt bei $y = 5$.
+Eine Seite liegt waagerecht, die Höhe misst du senkrecht dazu. Vergleiche die passenden Koordinaten.
 :::
 
-::: {.solution}
-$|\overline{AB}| = 7 - 1 = 6\,\text{cm}$, Höhe $5 - 1 = 4\,\text{cm}$.
+**Aufgabe 5** ★★ 🏫 Sachaufgabe: Der Schulhof
+
+```{math-exercise}
+#| label: k5-geo-koord-16
+#| field-labels: AB, BC
+#| zufall: |
+#|   w = 6..9
+#|   h = 4..6
+Der Schulhof ist ein Rechteck $ABCD$ mit $A(0 \mid 0)$, $B({{w}} \mid 0)$ und $C({{w}} \mid {{h}})$. Im Plan bedeutet ein Kästchen $5\,\text{m}$ in Wirklichkeit. Wie lang sind die beiden Seiten des Schulhofs?
+
+$|\overline{AB}| =$ _[{{w*5}}] m
+
+$|\overline{BC}| =$ _[{{h*5}}] m
+#| loesung
+$\overline{AB}$: ${{w}}$ Kästchen, also ${{w}} \cdot 5 = {{w*5}}\,\text{m}$.
+
+$\overline{BC}$: ${{h}}$ Kästchen, also ${{h}} \cdot 5 = {{h*5}}\,\text{m}$.
+```
+
+::: {.hint}
+Bestimme zuerst die Länge in Kästchen, dann rechne mit dem Maßstab um.
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: Ein Quadrat hat die Ecken $A(2 \mid 1)$, $B(5 \mid 1)$ und $C(5 \mid 4)$. Wo liegt der Mittelpunkt $M$ des Quadrats?
+**Aufgabe 6** ★★★ ↩️ Rückwärts zum Rechteck
+
+```{math-exercise}
+#| label: k5-geo-koord-15
+#| field-labels: C x, C y
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..3
+#|   s = 3..7
+#|   h = 2..5
+Das Rechteck $ABCD$ hat die Ecke $A({{a}} \mid {{b}})$ links unten. Die Seite $\overline{AB}$ liegt waagerecht und ist ${{s}}$ Kästchen lang, die Seite $\overline{BC}$ liegt senkrecht und ist ${{h}}$ Kästchen lang. Welche Koordinaten hat $C$ (rechts oben)?
+
+$C($_[{{a+s}}]$\mid$_[{{b+h}}]$)$
+#| loesung
+Von $A$ geht es ${{s}}$ nach rechts: $x = {{a}} + {{s}} = {{a+s}}$.
+
+Dann ${{h}}$ nach oben: $y = {{b}} + {{h}} = {{b+h}}$.
+
+$C({{a+s}} \mid {{b+h}})$
+```
+
+::: {.hint}
+Mache eine Skizze: Von $A$ nach $B$ geht es nach rechts, von $B$ nach $C$ nach oben.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Die Mitte
 
 ```{math-exercise}
 #| label: k5-geo-koord-6
 #| mode: numeric
 #| field-labels: x, y
+Ein Quadrat hat die Ecken $A(2 \mid 1)$, $B(5 \mid 1)$ und $C(5 \mid 4)$. Wo liegt der Mittelpunkt $M$ des Quadrats?
+
 $M($_[3.5]$\mid$_[2.5]$)$
 ```
 
 ::: {.hint}
-Die vierte Ecke ist $D(2 \mid 4)$. Der Mittelpunkt liegt in der Mitte zwischen $A$ und $C$.
+Die vierte Ecke liegt über $A$. Der Mittelpunkt liegt in der Mitte zwischen $A$ und $C$.
 :::
 
 ::: {.solution}
 $x$: Mitte zwischen 2 und 5 ist $3{,}5$; $y$: Mitte zwischen 1 und 4 ist $2{,}5$. $M(3{,}5 \mid 2{,}5)$.
+:::
+
+## 3 · Punkte verschieben
+
+Punkte lassen sich auf dem Gitter **verschieben**. Dafür ändert sich nur eine der beiden Koordinaten – oder beide, wenn du erst nach rechts und dann nach oben gehst.
+
+::: {.merke}
+- Nach **rechts** verschieben: $x$ wird **größer**. Nach **links**: $x$ wird **kleiner**.
+- Nach **oben** verschieben: $y$ wird **größer**. Nach **unten**: $y$ wird **kleiner**.
+- Die Verschiebung „$3$ rechts, $2$ oben“ rechnest du: $x + 3$ und $y + 2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="🐸 Froschhüpfen"}
+Ein Frosch sitzt auf dem Feld $(2 \mid 3)$. Er hüpft $4$ Felder nach rechts und $1$ Feld nach oben. Wo landet er?
+
+::: {.schritt frage="Was ändert sich bei „nach rechts“?"}
+Die $x$-Koordinate wird größer: $2 + 4 = 6$.
+:::
+
+::: {.schritt frage="Und bei „nach oben“?"}
+Die $y$-Koordinate wird größer: $3 + 1 = 4$.
+:::
+
+::: {.schritt}
+Der Frosch landet auf $(6 \mid 4)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ ➡️ Rechts und hoch
+
+```{math-exercise}
+#| label: k5-geo-koord-4
+#| field-labels: x, y
+#| zufall: |
+#|   a = 1..6
+#|   b = 1..6
+#|   r = 2..6
+#|   u = 1..5
+Der Punkt $P({{a}} \mid {{b}})$ wird um ${{r}}$ Kästchen nach rechts und ${{u}}$ nach oben verschoben. Welche Koordinaten hat der neue Punkt?
+
+$P'($_[{{a+r}}]$\mid$_[{{b+u}}]$)$
+#| loesung
+$x$: ${{a}} + {{r}} = {{a+r}}$.  $y$: ${{b}} + {{u}} = {{b+u}}$.
+
+$P'({{a+r}} \mid {{b+u}})$
+```
+
+::: {.hint}
+Nach rechts: $x$ wird größer. Nach oben: $y$ wird größer.
+:::
+
+**Aufgabe 2** ★ ⬅️ Links und runter
+
+```{math-exercise}
+#| label: k5-geo-koord-17
+#| field-labels: x, y
+#| zufall: |
+#|   a = 5..10
+#|   b = 5..9
+#|   l = 1..4
+#|   d = 1..4
+Der Punkt $P({{a}} \mid {{b}})$ wird um ${{l}}$ Kästchen nach links und ${{d}}$ nach unten verschoben. Welche Koordinaten hat der neue Punkt?
+
+$P'($_[{{a-l}}]$\mid$_[{{b-d}}]$)$
+#| loesung
+Nach links wird $x$ kleiner: ${{a}} - {{l}} = {{a-l}}$.  Nach unten wird $y$ kleiner: ${{b}} - {{d}} = {{b-d}}$.
+
+$P'({{a-l}} \mid {{b-d}})$
+```
+
+::: {.hint}
+Nach links und nach unten werden die Koordinaten kleiner.
+:::
+
+**Aufgabe 3** ★★ 🧭 Den Weg beschreiben
+
+```{math-exercise}
+#| label: k5-geo-koord-18
+#| field-labels: nach rechts, nach oben
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..4
+#|   c = 5..9
+#|   d = 5..9
+Mia will von $A({{a}} \mid {{b}})$ nach $B({{c}} \mid {{d}})$. Sie läuft zuerst nur nach rechts und dann nur nach oben. Wie viele Kästchen läuft sie jeweils?
+
+nach rechts: _[{{c-a}}] Kästchen
+
+nach oben: _[{{d-b}}] Kästchen
+#| loesung
+Rechts: ${{c}} - {{a}} = {{c-a}}$ Kästchen. Oben: ${{d}} - {{b}} = {{d-b}}$ Kästchen.
+```
+
+::: {.hint}
+Wie viel muss sich die $x$-Koordinate ändern, wie viel die $y$-Koordinate?
+:::
+
+**Aufgabe 4** ★★ 🐸 Mehrere Sprünge
+
+```{math-exercise}
+#| label: k5-geo-koord-19
+#| field-labels: x, y
+#| zufall: |
+#|   a = 0..3
+#|   b = 0..3
+#|   r = 1..3
+#|   u = 1..2
+#|   n = 2..4
+Ein Frosch sitzt auf $({{a}} \mid {{b}})$. Bei **jedem** Sprung hüpft er ${{r}}$ Kästchen nach rechts und ${{u}}$ nach oben. Er springt ${{n}}$ Mal. Wo sitzt er danach?
+
+$($_[{{a+n*r}}]$\mid$_[{{b+n*u}}]$)$
+#| loesung
+${{n}}$ Sprünge nach rechts: ${{n}} \cdot {{r}} = {{n*r}}$, also $x = {{a}} + {{n*r}} = {{a+n*r}}$.
+
+${{n}}$ Sprünge nach oben: ${{n}} \cdot {{u}} = {{n*u}}$, also $y = {{b}} + {{n*u}} = {{b+n*u}}$.
+```
+
+::: {.hint}
+Rechne erst aus, wie weit er **insgesamt** nach rechts und nach oben kommt.
+:::
+
+**Aufgabe 5** ★★ 🎲 Sachaufgabe: Das Brettspiel
+
+```{math-exercise}
+#| label: k5-geo-koord-21
+#| field-labels: x, y
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..3
+#|   r = 2..4
+#|   u = 2..4
+Lea spielt ein Brettspiel auf einem Spielbrett mit $8 \times 8$ Feldern. Die Felder sind nummeriert: Spalten $1$ bis $8$ (von links nach rechts) und Reihen $1$ bis $8$ (von unten nach oben). Ein Feld schreibt sie als $(\text{Spalte} \mid \text{Reihe})$. Ihre Figur steht auf $({{a}} \mid {{b}})$. Sie zieht zuerst ${{r}}$ Felder nach rechts, danach ${{u}}$ Felder nach oben. Auf welchem Feld steht sie dann?
+
+$($_[{{a+r}}]$\mid$_[{{b+u}}]$)$
+#| loesung
+Rechts: Spalte ${{a}} + {{r}} = {{a+r}}$. Oben: Reihe ${{b}} + {{u}} = {{b+u}}$.
+
+Die Figur steht auf $({{a+r}} \mid {{b+u}})$.
+```
+
+::: {.hint}
+Jeder Zug ändert nur eine Koordinate: rechts ändert die Spalte, oben die Reihe.
+:::
+
+**Aufgabe 6** ★★★ ↩️ Wo war der Punkt vorher?
+
+```{math-exercise}
+#| label: k5-geo-koord-20
+#| field-labels: x, y
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..5
+#|   r = 2..5
+#|   u = 1..4
+Ein Punkt wurde um ${{r}}$ Kästchen nach rechts und ${{u}}$ nach oben verschoben und liegt jetzt bei $({{a+r}} \mid {{b+u}})$. Wo lag er vorher?
+
+$($_[{{a}}]$\mid$_[{{b}}]$)$
+#| loesung
+Rückwärts gehst du das Gegenteil: ${{r}}$ nach links und ${{u}}$ nach unten.
+
+$x$: ${{a+r}} - {{r}} = {{a}}$.  $y$: ${{b+u}} - {{u}} = {{b}}$.
+```
+
+::: {.hint}
+Mache die Verschiebung rückgängig: Das Gegenteil von rechts ist links, das Gegenteil von oben ist unten.
+:::
+
+## 4 · Schatzsuche – entscheide selbst!
+
+Hier brauchst du alles, was du über Koordinaten weißt. Es steht nicht dabei, wie du rechnen sollst: Lies ab, vergleiche Koordinaten oder verschiebe – du entscheidest! Alle Aufgaben beziehen sich auf die Schatzinsel.
+
+### Vorgemacht
+
+::: {.schrittweise titel="🧭 Welchen Weg wählst du?"}
+Der Pirat sitzt bei $I(0 \mid 5)$ und will zu $A(2 \mid 7)$. Wie viele Kästchen muss er mindestens laufen, wenn er nur nach rechts und nach oben gehen darf?
+
+::: {.schritt frage="Wie weit nach rechts, wie weit nach oben?"}
+Rechts: $2 - 0 = 2$ Kästchen. Oben: $7 - 5 = 2$ Kästchen.
+:::
+
+::: {.schritt}
+Zusammen: $2 + 2 = 4$ Kästchen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ ⛵ Das Piratenschiff
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-22
+#| mode: string_ci
+Das Piratenschiff liegt bei $D$. Es segelt $3$ Kästchen nach rechts und $1$ nach oben. An welchem Buchstaben legt es an?
+
+Punkt: __[E]
+```
+
+::: {.hint}
+Lies zuerst die Koordinaten von $D$ ab und verschiebe sie dann.
+:::
+
+::: {.solution}
+$D(1 \mid 3)$, dann $(1+3 \mid 3+1) = (4 \mid 4)$. Das ist der Punkt $E$.
+:::
+
+**Aufgabe 2** ★ 🌴 Gleiche Höhe
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-23
+Die Punkte $A$ und $C$ liegen auf derselben Höhe. Wie viele Kästchen sind $A$ und $C$ voneinander entfernt?
+
+Abstand: _[6] Kästchen
+```
+
+::: {.hint}
+Bei gleicher Höhe zählt nur der Unterschied der $x$-Koordinaten.
+:::
+
+::: {.solution}
+$A(2 \mid 7)$, $C(8 \mid 7)$: $8 - 2 = 6$ Kästchen.
+:::
+
+**Aufgabe 3** ★★ 🏃 Zwei Schritte
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-24
+#| field-labels: x, y
+Ben startet bei $I$. Er läuft nach rechts, bis er genau unter oder über $B$ steht (gleiche $x$-Koordinate wie $B$). Dann läuft er nach oben, bis er auf der Höhe von $A$ ist. Wo kommt Ben an?
+
+$($_[5]$\mid$_[7]$)$
+```
+
+::: {.hint}
+Lies erst die Koordinaten der drei Punkte $I$, $B$ und $A$ ab. Welche Koordinate nimmt Ben von wem?
+:::
+
+::: {.solution}
+$I(0 \mid 5)$, $B(5 \mid 6)$, $A(2 \mid 7)$. Nach rechts bis $x = 5$, dann nach oben bis $y = 7$: Ben kommt bei $(5 \mid 7)$ an.
+:::
+
+**Aufgabe 4** ★★ 🔢 Kürzester Weg
+
+```{=html}
+<svg viewBox="0 0 380 310" width="380" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit den Punkten A bis K (Schatzinsel)"><g font-family="inherit" font-size="13" fill="#2b3648"><g stroke="#d5deec"><line x1="34" y1="276" x2="34" y2="20"/><line x1="66" y1="276" x2="66" y2="20"/><line x1="98" y1="276" x2="98" y2="20"/><line x1="130" y1="276" x2="130" y2="20"/><line x1="162" y1="276" x2="162" y2="20"/><line x1="194" y1="276" x2="194" y2="20"/><line x1="226" y1="276" x2="226" y2="20"/><line x1="258" y1="276" x2="258" y2="20"/><line x1="290" y1="276" x2="290" y2="20"/><line x1="322" y1="276" x2="322" y2="20"/><line x1="354" y1="276" x2="354" y2="20"/><line x1="34" y1="276" x2="354" y2="276"/><line x1="34" y1="244" x2="354" y2="244"/><line x1="34" y1="212" x2="354" y2="212"/><line x1="34" y1="180" x2="354" y2="180"/><line x1="34" y1="148" x2="354" y2="148"/><line x1="34" y1="116" x2="354" y2="116"/><line x1="34" y1="84" x2="354" y2="84"/><line x1="34" y1="52" x2="354" y2="52"/><line x1="34" y1="20" x2="354" y2="20"/></g><g stroke="#2b3648" stroke-width="1.6"><line x1="34" y1="276" x2="368" y2="276"/><line x1="34" y1="276" x2="34" y2="6"/></g><polygon points="376,276 366,271 366,281"/><polygon points="34,-2 29,8 39,8"/><text x="370" y="296" font-style="italic">x</text><text x="14" y="8" font-style="italic">y</text><g text-anchor="middle" font-size="12"><text x="34" y="292">0</text><text x="66" y="292">1</text><text x="98" y="292">2</text><text x="130" y="292">3</text><text x="162" y="292">4</text><text x="194" y="292">5</text><text x="226" y="292">6</text><text x="258" y="292">7</text><text x="290" y="292">8</text><text x="322" y="292">9</text><text x="354" y="292">10</text></g><g text-anchor="end" font-size="12"><text x="28" y="248">1</text><text x="28" y="216">2</text><text x="28" y="184">3</text><text x="28" y="152">4</text><text x="28" y="120">5</text><text x="28" y="88">6</text><text x="28" y="56">7</text><text x="28" y="24">8</text></g><circle cx="98" cy="52" r="4.5" fill="#c2255c"/><text x="105" y="45" font-weight="700" font-size="15" fill="#c2255c">A</text><circle cx="194" cy="84" r="4.5" fill="#c2255c"/><text x="201" y="77" font-weight="700" font-size="15" fill="#c2255c">B</text><circle cx="290" cy="52" r="4.5" fill="#c2255c"/><text x="297" y="45" font-weight="700" font-size="15" fill="#c2255c">C</text><circle cx="66" cy="180" r="4.5" fill="#c2255c"/><text x="73" y="173" font-weight="700" font-size="15" fill="#c2255c">D</text><circle cx="162" cy="148" r="4.5" fill="#c2255c"/><text x="169" y="141" font-weight="700" font-size="15" fill="#c2255c">E</text><circle cx="258" cy="180" r="4.5" fill="#c2255c"/><text x="265" y="173" font-weight="700" font-size="15" fill="#c2255c">F</text><circle cx="322" cy="244" r="4.5" fill="#c2255c"/><text x="329" y="237" font-weight="700" font-size="15" fill="#c2255c">G</text><circle cx="130" cy="276" r="4.5" fill="#c2255c"/><text x="137" y="269" font-weight="700" font-size="15" fill="#c2255c">H</text><circle cx="34" cy="116" r="4.5" fill="#c2255c"/><text x="41" y="109" font-weight="700" font-size="15" fill="#c2255c">I</text><circle cx="226" cy="276" r="4.5" fill="#c2255c"/><text x="233" y="269" font-weight="700" font-size="15" fill="#c2255c">J</text><circle cx="226" cy="116" r="4.5" fill="#c2255c"/><text x="233" y="109" font-weight="700" font-size="15" fill="#c2255c">K</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k5-geo-koord-25
+Mia geht von $H$ zu $F$ und darf sich nur nach rechts und nach oben bewegen. Wie viele Kästchen muss sie mindestens gehen?
+
+Kästchen: _[7]
+```
+
+::: {.hint}
+Wie weit liegt $F$ rechts von $H$? Und wie weit oberhalb?
+:::
+
+::: {.solution}
+$H(3 \mid 0)$, $F(7 \mid 3)$: nach rechts $7 - 3 = 4$, nach oben $3 - 0 = 3$. Zusammen $4 + 3 = 7$ Kästchen.
+:::
+
+**Aufgabe 5** ★★★ 🎁 Schatztruhe
+
+```{math-exercise}
+#| label: k5-geo-koord-26
+#| field-labels: x, y
+Die Schatztruhe liegt an der vierten Ecke eines Rechtecks, dessen Seiten parallel zu den Achsen liegen. Drei Ecken sind $H(3 \mid 0)$, $J(6 \mid 0)$ und $Z(6 \mid 4)$. Wo liegt die Truhe?
+
+$($_[3]$\mid$_[4]$)$
+```
+
+::: {.hint}
+Welche Ecke liegt über $H$? Sie teilt sich die $x$-Koordinate mit $H$ und die $y$-Koordinate mit $Z$.
+:::
+
+::: {.solution}
+Die Truhe liegt bei $(3 \mid 4)$.
 :::
