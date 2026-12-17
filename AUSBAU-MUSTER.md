@@ -94,6 +94,14 @@ Hinweis ohne konkrete Zahlen (gilt für alle Varianten).
   (die native Prüfung findet die Fehlertexte zusätzlich im Aufgabentext).
 - **Brüche als Antwort:** `_[3/4]`. „Vollständig gekürzt“ verlangt → `#| mode: exact` (dann gilt 6/8 als
   „nicht exakt“). Sonst Standard (`equivalent`, 6/8 = 3/4 = 0,75 richtig).
+  **`exact` nur, wenn die Musterantwort vollständig gekürzt ist.** Soll ein bestimmter ungekürzter Bruch
+  herauskommen (Erweitern, „als Hundertstel schreiben“), Zähler und Nenner getrennt abfragen oder den
+  Nenner vorgeben und nur den Zähler fragen (`$\frac{\square}{100}$`, Feld „Zähler“).
+- **Vergleichen (<, >, =): Auswahlfeld.** Ist die Musterantwort eines Felds `<`, `>` oder `=`, zeigt die
+  Seite ein Auswahlmenü statt eines Textfelds. Die ganze Aufgabe braucht dann `#| mode: string`
+  (also keine Zahlenfelder in derselben Aufgabe). Beispiel: `$\frac{3}{4}$ _[>] $\frac{1}{2}$`;
+  mit Zufall: `z = a < b and "<" or (a > b and ">" or "=")` und `_[{{z}}]`. Vergleichs-Päckchen:
+  viele solche Felder mit `#| field-labels: a, b, c, …`. `>`/`<` im Fließtext/Formeln als `\gt`/`\lt`.
 - **Gemischte Zahlen nie in ein Feld** („1 3/4“ liest der Checker als 1·3/4!): drei Felder
   `_[1] $\frac{\text{}}{}$`-artig ist unhandlich → Muster: `Ganze: _[1] Zähler: _[3] Nenner: _[4]` mit
   `#| field-labels: Ganze, Zähler, Nenner`, oder als unechter Bruch `_[7/4]` fragen.
@@ -103,7 +111,7 @@ Hinweis ohne konkrete Zahlen (gilt für alle Varianten).
 - `#| zufall:`: so viele Aufgaben wie sinnvoll; `bedingung:` für schöne Zahlen (ganzzahlig, gekürzt,
   Nenner ≤ 20 in Kl. 6 …); `#| loesung` mit Rechenweg je Variante; dann **keine** `.solution`.
   `.hint` ohne konkrete Zahlen.
-- Funktionen in Regeln: `floor ceil abs min max sqrt round(x,n) ggt kgv`; `//` ganzzahlig, `%` Rest.
+- Funktionen in Regeln: `floor ceil abs min max sqrt round(x,n) ggT kgV` (Schreibweise wie im Unterricht; `ggt`/`kgv` gehen auch); `//` ganzzahlig, `%` Rest.
   Bereiche `a = 1..9` nur mit **festen Zahlen**; Abhängigkeiten über `bedingung:` (zu viele
   Fehlwürfe → Regel umbauen: erst Ergebnis würfeln, Aufgabe daraus berechnen).
 - Aufgaben, die man im Kopf nicht lösen kann (Strichliste, Zeichnen): ein Hilfsmittel auf der Seite
@@ -117,7 +125,7 @@ Hinweis ohne konkrete Zahlen (gilt für alle Varianten).
 #|   a = 1..11
 #|   b = 1..11
 #|   bedingung: a + b < n
-#|   g = ggt(a + b, n)
+#|   g = ggT(a + b, n)
 → ${{a}}/{{n}}$ …  Antwort _[{{(a+b)//g}}/{{n//g}}]
 
 # Ungleichnamig, ein Nenner Vielfaches des anderen (Bereiche sind feste Zahlen – Abhängigkeiten per bedingung)
@@ -129,7 +137,7 @@ Hinweis ohne konkrete Zahlen (gilt für alle Varianten).
 #|   bedingung: a < n
 #|   bedingung: b < m
 #|   bedingung: a*k + b < m
-#|   g = ggt(a*k + b, m)
+#|   g = ggT(a*k + b, m)
 → $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{(a*k+b)//g}}/{{m//g}}]
   (in \frac **Leerzeichen um {{…}}** – `\frac{{{a}}}` bricht, getestet 17.12.)
 
@@ -144,7 +152,8 @@ Hinweis ohne konkrete Zahlen (gilt für alle Varianten).
 1. Rendern: `quarto render klasse-6/05-addieren/02-ungleichnamig.qmd` (einzeln; jede Seite).
 2. **Native Prüfung – alle Varianten, Sekunden:** `python tools/native-pruefen.py _site/klasse-6/05-addieren`
    (Musterantwort wird angenommen, Gegenprobe 10 % daneben, exact-Brüche, Zufallsreste, Lösung je Variante).
-3. **Browser-Stichprobe – Darstellung/Bedienung:** Server `python -m http.server <port> -d _site`, dann
+3. **Browser-Stichprobe – Darstellung/Bedienung** (Browserläufe **nacheinander**, nie mehrere gleichzeitig –
+   parallel liefern sie falsche Befunde): Server `python -m http.server <port> -d _site`, dann
    `STICHPROBE=3 WAIT=7000 node tools/headless-check.mjs <url> tools/zufall-pruefen.js` je Seite;
    Seiten ohne Zufall: `tools/loesungen-pruefen.js`; Tests: `tools/test-pruefen.js` (100 % erwartet).
 4. Inhaltliche Prüfung (Checkliste §8) – durch einen zweiten Prüfer mit frischem Blick.

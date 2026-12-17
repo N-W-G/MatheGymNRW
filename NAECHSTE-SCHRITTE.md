@@ -21,6 +21,25 @@ Stand: 17.12.2026. **Zuerst lesen, bevor etwas gebaut wird.** Noah hat ausdrück
   `00-grundlagen/01-kopfrechnen.qmd`: Aufg. 1 mal, 2 geteilt, 4 beides).
 - **Pilot:** Klasse 6 „Brüche“ über den ganzen Ablauf, dann Ergebnis an Noah, dann in Wellen skalieren.
 
+## Pilot-Stand (laufend aktualisiert – bei Abbruch hier weitermachen)
+
+Stand 17.12.2026 spät. Werkzeuge fertig: `tools/native-pruefen.py`, schnellere Browser-Skripte mit
+`STICHPROBE`, `AUSBAU-MUSTER.md`, Rollen `tools/agenten/autor.md` / `pruefer.md`.
+
+| Themenfeld | Branch (lokal, nicht gepusht) | Autor (Sonnet) | Prüfer (Opus) | Nachbesserung | Zusammengeführt |
+|---|---|---|---|---|---|
+| K6 04 Brüche/Dezimal/Prozente | `pilot-k6-darstellungen` (6226dc5) | ✓ 90 Aufg., ~19 min | läuft | – | – |
+| K6 05 Addieren/Subtrahieren | `pilot-k6-addieren` (969a9bb) | ✓ 87 Aufg., ~20 min | läuft | – | – |
+
+Worktrees liegen unter `%TEMP%/claude/s/<sitzung>/scratchpad/wt/` (gehen beim Neustart ggf. verloren –
+die Branches bleiben im Repo; neu anlegen mit `git worktree add <pfad> <branch>`).
+
+Methodenvergleich Runde 1: nativ fand alles, was der Browser fand, plus einen Mehrfeld-Fehler, den das
+alte Browser-Skript übersah (behoben: jedes Feld muss `math-input-ok` sein); nur der Browser sah eine
+Konsolenwarnung (überzählige field-labels). Native Prüfung lies `>` in Attributen falsch (behoben).
+Nächste Schritte: Prüfer-Befunde → Autor bessert nach (max. 2 Runden) → zusammenführen
+(`scripts/sidebar.py`, Render, native Prüfung gesamt, Push) → Ergebnis an Noah → große Aktion in Wellen.
+
 ## Schritt 1 – Muster für effizienten Ausbau aller Kapitel erstellen
 
 Ziel: ein festes, möglichst effizientes Vorgehen (Vorlage/Checkliste), mit dem **alle** Lektionen
