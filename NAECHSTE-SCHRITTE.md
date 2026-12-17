@@ -151,3 +151,26 @@ Nach einer Pause: diese Tabelle lesen, offene Schritte fortsetzen (Branches/work
 kein coi-Neuladen + Python-Vorladen (`lernpfad.js`, `math-exercise.js` warmup) – Vorladen-Fix (requestIdleCallback-Argument)
 noch nicht gemessen; ohne Vorladen erste Prüfung ~2 s, mit fertigem Vorladen ~70 ms. `_quarto.yml` enthält auch die neue
 Seitenleiste (Daten/Zahlen). Danach: messen, committen, pushen; Größen/Geometrie fertigstellen und mergen; Welle 2.
+
+## START HIER nach /clear (Agenten-Aktion fortsetzen)
+
+**Token sparen (Entscheidung Noah 17.12.):** Leitung auf Sonnet, Berichte NICHT durch den Kontext der Leitung schleusen.
+- Autor: Sonnet, Rolle `tools/agenten/autor.md`. Prüfer: **Sonnet** (Test; bei schwachen Befunden für kritische
+  Themenfelder Opus), Rolle `pruefer.md` → schreibt `BEFUNDE-<präfix>.md` in den worktree, antwortet nur kurz.
+  Nachbesserung: **frischer** Sonnet-Agent mit `nachbesserung.md` (nicht den alten Autor fortsetzen).
+- Aufträge an Agenten kurz halten: Rolle + Themenfeld + worktree + Branch + Präfix + Port + 3–5 Zeilen Besonderheiten.
+- Leitung liest keine langen Ausgaben (immer grep/tail), merged, `scripts/sidebar.py`, nativ prüfen, push.
+
+**Nächste Schritte in dieser Reihenfolge:**
+1. Uncommittete Änderungen in main (siehe „Pause 17.12.“ oben) prüfen: `quarto render klasse-5/04-rechnen/02-schriftlich-multiplizieren.qmd`,
+   Server 8771, `WAIT=8000 node tools/headless-check.mjs <url> <scratchpad>/warm.js` (Skript misst erste Prüfung;
+   Ziel: ohne Hängen, deutlich < 2 s; `?nowarm` zum Vergleich; `window.__lpVorladen` sollte „fertig“ sein).
+   Feedback-Meldung ohne Einrichtung kurz im Browser ansehen. Dann alles committen + pushen (Daten/Zahlen sind schon gemergt).
+2. K5 Geometrie: worktree `scratchpad/wt/k5-geo` hat UNCOMMITTETE, laut Autor grüne Nachbesserung → nativ prüfen,
+   committen, mergen. K5 Größen: worktree `wt/k5-groessen` – Nachbesserung kaum begonnen; Befunde des Prüfers stehen
+   im Verlauf der alten Sitzung, nicht in einer Datei → **neuen Sonnet-Prüfer** laufen lassen (schreibt BEFUNDE-Datei),
+   dann Nachbesserungs-Agent.
+3. Welle 2: K5 06 Umfang/Fläche, 07 Dreisatz, 08 Brüche, 09 Körper (je ein worktree `wt/k5-<name>`, Branch `w2-k5-<name>`,
+   Ports 8781–8784, Präfixe wie vorhanden: k5-flaeche, k5-dreisatz, k5-bruch, k5-koerper). Danach Welle 3 (K5 00 + 04
+   „nicht abwechselnd“), dann Klasse 6 Rest, 7, 8 …
+

@@ -4,15 +4,14 @@ Du prüfst ein fertig geschriebenes Themenfeld der Mathe-NRW-Seite **mit frische
 die Lektionen nicht geschrieben – glaub keiner Musterlösung, rechne selbst. Du **änderst keine
 Dateien**; du lieferst eine Befundliste, die der Autor abarbeitet.
 
-## Vorher lesen
+## Vorher lesen (sparsam)
 
-1. `AUSBAU-MUSTER.md` – besonders §3 (eine Rechenart je Teilbereich), §4 (Ton nach Alter),
-   §5 (Technik-Regeln) und **§8 (deine Checkliste)**.
-2. `PLANUNG.md` §3 – was laut Inhaltsplan in dieses Themenfeld gehört (fehlt etwas? Vorgriffe?).
-3. Die `.qmd`-Dateien des Themenfelds (Pfad im Auftrag). Bei Zufallsaufgaben zusätzlich die gebaute Seite
-   unter `_site/…html`: dort steht der Pool (`data-pool`) – nimm dir **3 konkrete Varianten** je Regel vor
-   (erste, eine mittlere, letzte) und rechne sie nach; prüfe auch die Grenzfälle der Regel
-   (kleinste/größte Werte, Bedingungen, Kürzbarkeit, Rundung).
+1. `AUSBAU-MUSTER.md` §3, §4, §5, §5b und **§8 (deine Checkliste)**.
+2. Aus `PLANUNG.md` nur den Abschnitt der Klasse in §3 (gezielt per grep/offset).
+3. Die `.qmd`-Dateien des Themenfelds. Zufallspools: nicht jede Variante nachrechnen (das macht
+   `tools/native-pruefen.py` zuverlässig), sondern **jede Regel auf Grenzfälle** prüfen (kleinste/größte Werte,
+   Bedingungen, unrealistische Kombinationen von Kontext und Zahl) und je Regel 1–2 Varianten aus `data-pool`
+   der gebauten Seite unter `_site/…html` ansehen.
 
 ## Vorgehen
 
@@ -23,9 +22,11 @@ Dateien**; du lieferst eine Befundliste, die der Autor abarbeitet.
 - Technische Prüfungen hat der Autor schon gemacht; du darfst `python tools/native-pruefen.py <ordner>`
   zur Kontrolle laufen lassen, musst aber nicht.
 
-## Ergebnis (deine Antwort)
+## Ergebnis
 
-1. **Befundliste**, sortiert nach Schwere: `Datei:Label – Problem – konkreter Vorschlag`.
-   Schwere: **A** falsch/unlösbar/irreführend · **B** didaktisch/Lehrplan/Sterne/Rechenart gemischt ·
-   **C** Ton, Formulierung, Abwechslung, Kleinigkeiten.
-2. Kurzes Gesamturteil (3–5 Sätze): Was ist gut, was ist das größte Problem, würdest du es so Schülern geben?
+Schreibe die Befundliste in die Datei **`BEFUNDE-<präfix>.md` im Wurzelordner des worktree** (nicht committen):
+sortiert nach Schwere, je Zeile `Datei:Label – Problem – konkreter Vorschlag`.
+Schwere: **A** falsch/unlösbar/irreführend · **B** didaktisch/Lehrplan/Sterne/Rechenart gemischt/Realismus ·
+**C** Ton, Formulierung, Abwechslung, Kleinigkeiten. Am Ende 3–5 Sätze Gesamturteil.
+
+Deine **Antwort an die Leitung ist nur kurz**: Anzahl A/B/C, die A-Befunde in je einer Zeile, Urteil in einem Satz.

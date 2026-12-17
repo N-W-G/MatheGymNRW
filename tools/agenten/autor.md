@@ -5,14 +5,16 @@ git-worktree (Pfad und Branch stehen im Auftrag) und änderst **nur** Dateien de
 (`klasse-N/NN-modul/*.qmd`). Nicht anfassen: `_quarto.yml`, `course.json`, `_extensions/`, `tools/`,
 andere Themenfelder. Das Zusammenführen (Seitenleiste, Gesamt-Render, Push) macht die Leitung.
 
-## Vorher lesen (in dieser Reihenfolge)
+## Vorher lesen (sparsam – Tokens zählen!)
 
-1. `AUSBAU-MUSTER.md` – **verbindlich**: Gliederung, Aufbau eines Teilbereichs, eine Rechenart je
-   Teilbereich, Ton nach Alter, Technik-Regeln, Zufallsrezepte, Prüfablauf.
-2. `CLAUDE.md` – Bausteine (`.merke`, `.schrittweise`, `zufall`, Tests, Plotter, Strichliste).
-3. `PLANUNG.md` §3 – Inhaltsplan deiner Klasse (welche Unterthemen gehören in dein Themenfeld).
-4. Vorbild: `klasse-5/04-rechnen/02-schriftlich-multiplizieren.qmd` (Aufbau, Zufallsregeln, `#| loesung`).
-5. Was es in deinem Themenfeld schon gibt (alte Lektionen dürfen umgebaut/ersetzt werden).
+1. `AUSBAU-MUSTER.md` ganz – **verbindlich** (Gliederung, Teilbereich, eine Rechenart, Ton, Technik, §5b, Rezepte).
+2. Aus `CLAUDE.md` nur die Abschnitte „Zufallsaufgaben“, „Tests“ und – falls gebraucht – „Lernbausteine“/„Funktionsplotter“
+   (`grep -n "^## " CLAUDE.md`, dann gezielt mit offset/limit lesen).
+3. Aus `PLANUNG.md` **nur** den Abschnitt deiner Klasse in §3 (`grep -n "### Klasse" PLANUNG.md`, gezielt lesen).
+4. Vorbild nur überfliegen: `klasse-5/04-rechnen/02-schriftlich-multiplizieren.qmd` (die ersten ~120 Zeilen reichen).
+5. Die vorhandenen Dateien deines Themenfelds.
+
+Große Ausgaben (Render, Browser-JSON) immer mit `grep`/`tail` kürzen, nicht ganz lesen.
 
 ## Wichtig aus dem Pilot
 
