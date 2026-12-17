@@ -1266,6 +1266,10 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !grading && e.target.closest && e.target.closest('.lp-test .math-exercise-cell')) {
         e.preventDefault(); e.stopImmediatePropagation();
+        // Enter springt zum nächsten Eingabefeld (Test ohne Maus bedienbar)
+        const felder = [...testBox.querySelectorAll('input[data-answer], textarea[data-answer]')].filter(f => !f.disabled && f.offsetParent !== null);
+        const nr = felder.indexOf(e.target);
+        if (nr >= 0 && felder[nr + 1] && e.target.tagName !== 'TEXTAREA') felder[nr + 1].focus();
       }
     }, true);
     const intro = document.createElement('div');
@@ -1632,4 +1636,13 @@
       refreshAll();
     })
     .catch(err => console.warn('[lernpfad] course.json konnte nicht geladen werden', err));
+
+  // Tastaturbedienung: Formeln (MathJax) in Aufgabentexten sind keine Tab-Stopps.
+  // Sonst landet Tab erst auf der Formel vor dem nächsten Eingabefeld statt direkt im Feld.
+  function formelnAusTabfolge(wurzel) {
+    (wurzel || document).querySelectorAll('.math-exercise-question mjx-container[tabindex]:not([tabindex="-1"])')
+      .forEach(m => m.setAttribute('tabindex', '-1'));
+  }
+  formelnAusTabfolge();
+  new MutationObserver(() => formelnAusTabfolge()).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['tabindex'] });
 })();
