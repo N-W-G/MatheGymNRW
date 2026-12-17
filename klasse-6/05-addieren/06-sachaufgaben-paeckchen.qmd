@@ -18,7 +18,27 @@ dann alle mit Minus.
 
 ## 1 · Sachaufgaben: Zusammenzählen
 
-**Aufgabe 1** ★ 📱 Fußball-AG
+### Vorgemacht
+
+::: {.schrittweise titel="Sachaufgabe mit Plus"}
+Ben joggt morgens $\frac{3}{4}$ Stunde und abends noch $\frac{1}{2}$ Stunde. Wie lange joggt er insgesamt?
+
+::: {.schritt frage="Kommt etwas dazu oder wird etwas weggenommen?"}
+**Rechnung aufstellen:** Die Zeiten werden zusammengezählt, also $\frac{3}{4} + \frac{1}{2}$.
+:::
+
+::: {.schritt}
+**Gleicher Nenner:** $\frac{1}{2} = \frac{2}{4}$, also $\frac{3}{4} + \frac{2}{4} = \frac{5}{4}$.
+:::
+
+::: {.schritt}
+**Antwort mit Einheit:** $\frac{5}{4} = 1\frac{1}{4}$ – Ben joggt insgesamt $1\frac{1}{4}$ Stunden.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ ⚽ Fußball-AG
 
 ```{math-exercise}
 #| label: k6-add-sach-1
@@ -26,7 +46,7 @@ dann alle mit Minus.
 #| zufall: |
 #|   name = {"Emil", "Ben", "Noah", "Aylin", "Mia"}
 #|   n = {2, 3, 4}
-#|   k = {2, 3}
+#|   k = {2, 3, 4, 6}
 #|   m = n*k
 #|   a = 1..3
 #|   b = 1..11
@@ -34,6 +54,9 @@ dann alle mit Minus.
 #|   bedingung: b < m
 #|   bedingung: a*k + b < m
 #|   g = ggt(a*k + b, m)
+#|   bedingung: m == 4 or m == 6 or m == 12
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 In der Fußball-AG macht {{name}} erst $\frac{ {{a}} }{ {{n}} }$ Stunde Aufwärmen und danach $\frac{ {{b}} }{ {{m}} }$ Stunde Passübungen.
 Wie lange war das zusammen? Kürze vollständig.
 
@@ -46,7 +69,7 @@ $\frac{ {{a}} }{ {{n}} } = \frac{ {{a*k}} }{ {{m}} }$, also $\frac{ {{a*k}} }{ {
 Beide Zeiten werden aneinandergehängt: Das ist eine Addition. Bring die Brüche auf einen Nenner.
 :::
 
-**Aufgabe 2** ★★ 📱 Klassenfahrt
+**Aufgabe 2** ★★ 🚌 Klassenfahrt
 
 ```{math-exercise}
 #| label: k6-add-sach-2
@@ -73,7 +96,7 @@ ${{p|2}} + {{q|2}} + {{r|2}} = {{(a+b+c)/100|2}}$ €
 Schreibe die Beträge Komma unter Komma untereinander.
 :::
 
-**Aufgabe 3** ★★ 📱 Wanderung in drei Etappen
+**Aufgabe 3** ★★ 🥾 Wanderung in drei Etappen
 
 Mias Klasse wandert in drei Etappen: $2\frac{1}{2}$ km, $1\frac{3}{4}$ km und $3\frac{1}{4}$ km.
 Wie lang ist die ganze Strecke?
@@ -93,7 +116,7 @@ Ganze: $2 + 1 + 3 = 6$. Bruchteile: $\frac{2}{4} + \frac{3}{4} + \frac{1}{4} = \
 Zusammen: $6 + 1\frac{1}{2} = 7\frac{1}{2}$ km.
 :::
 
-**Aufgabe 4** ★★★ 📱 Schokolade teilen
+**Aufgabe 4** ★★★ 🍫 Schokolade teilen
 
 Drei Freunde teilen sich eine Tafel Schokolade. Mia isst $\frac{1}{3}$ der Tafel, Ben $\frac{1}{4}$ und Lea $\frac{1}{6}$.
 Welcher Bruchteil der Tafel ist weg? Kürze vollständig.
@@ -112,14 +135,14 @@ Der Hauptnenner muss für alle drei Nenner passen. Welche Zahl ist durch $3$, $4
 Hauptnenner $12$: $\frac{4}{12} + \frac{3}{12} + \frac{2}{12} = \frac{9}{12} = \frac{3}{4}$.
 :::
 
-**Aufgabe 5** ★★★ 📱 Bruch und Dezimalzahl gemischt
+**Aufgabe 5** ★★★ 📖 Bruch und Dezimalzahl gemischt
 
 ```{math-exercise}
 #| label: k6-add-sach-5
 #| zufall: |
 #|   name = {"Ben", "Noah", "Lea", "Mia", "Aylin"}
-#|   c = 1..8
-#|   w = 1..3
+#|   c = {1, 3, 4, 5, 6}
+#|   w = 1..2
 #|   q = {2, 4, 5}
 #|   x = 1..4
 #|   bedingung: x < q
@@ -140,7 +163,27 @@ Rechne beide Zeiten in Dezimalzahlen oder beide in Brüchen. Mischen geht nicht.
 
 ## 2 · Sachaufgaben: Wegnehmen und Unterschied
 
-**Aufgabe 6** ★ 📱 Taschengeld
+### Vorgemacht
+
+::: {.schrittweise titel="Sachaufgabe mit Minus"}
+Emil hat $15{,}00$ € Taschengeld und kauft Sammelkarten für $6{,}45$ €. Wie viel Geld bleibt ihm?
+
+::: {.schritt frage="Kommt etwas dazu oder wird etwas weggenommen?"}
+**Rechnung aufstellen:** Das Geld wird weniger, also $15{,}00 - 6{,}45$.
+:::
+
+::: {.schritt}
+**Komma unter Komma** rechnen: Hundertstel $10 - 5 = 5$; Zehntel $9 - 4 = 5$; Einer $14 - 6 = 8$.
+:::
+
+::: {.schritt}
+**Antwort mit Einheit:** $15{,}00 - 6{,}45 = 8{,}55$ – Emil bleiben $8{,}55$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 💶 Taschengeld
 
 ```{math-exercise}
 #| label: k6-add-sach-6
@@ -162,23 +205,25 @@ ${{B}},00 - {{p|2}} = {{(B*100-a)/100|2}}$ €
 Die ganze Zahl kannst du mit $,00$ aufschreiben, dann steht Komma unter Komma.
 :::
 
-**Aufgabe 7** ★ 📱 Farbtopf
+**Aufgabe 7** ★ 🎨 Bastelfarbe
 
 ```{math-exercise}
 #| label: k6-add-sach-7
 #| mode: exact
 #| zufall: |
 #|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin"}
-#|   n = {2, 3, 4}
-#|   k = {2, 3, 4}
+#|   n = {2, 4, 5}
+#|   k = {2}
 #|   m = n*k
 #|   b = 1..3
-#|   a = 3..11
+#|   a = 3..9
 #|   bedingung: b < n
 #|   bedingung: a < m
 #|   bedingung: a > b*k
 #|   g = ggt(a - b*k, m)
-Im Farbtopf sind $\frac{ {{a}} }{ {{m}} }$ Liter Wandfarbe. {{name}} streicht damit ein Poster und braucht $\frac{ {{b}} }{ {{n}} }$ Liter.
+#|   bedingung: ggT(a, m) == 1
+#|   bedingung: ggT(b, n) == 1
+Im Farbtopf sind $\frac{ {{a}} }{ {{m}} }$ Liter Bastelfarbe. {{name}} streicht damit ein Poster an und braucht $\frac{ {{b}} }{ {{n}} }$ Liter.
 Wie viel Liter Farbe bleiben übrig? Kürze vollständig.
 
 Antwort: _[{{(a-b*k)//g}}/{{m//g}}] Liter
@@ -190,7 +235,7 @@ $\frac{ {{b}} }{ {{n}} } = \frac{ {{b*k}} }{ {{m}} }$, also $\frac{ {{a}} }{ {{m
 Etwas wird verbraucht: Das ist eine Subtraktion. Erweitere den Bruch mit dem kleineren Nenner.
 :::
 
-**Aufgabe 8** ★★ 📱 Holzbrett
+**Aufgabe 8** ★★ 🪵 Holzbrett
 
 Beim Bauen eines Vogelhauses hat Noah ein Brett, das $3\frac{1}{2}$ m lang ist. Er sägt $1\frac{3}{4}$ m ab.
 Wie lang ist das Reststück?
@@ -210,7 +255,7 @@ $3\frac{1}{2} = 3\frac{2}{4} = 2\frac{6}{4}$. Ganze: $2 - 1 = 1$. Bruchteile: $\
 Ergebnis: $1\frac{3}{4}$ m.
 :::
 
-**Aufgabe 9** ★★★ 📱 Regentonne
+**Aufgabe 9** ★★★ 🌧️ Regentonne
 
 ```{math-exercise}
 #| label: k6-add-sach-9
@@ -238,7 +283,7 @@ ${{A/10}} - {{(b+c)/10}} = {{(A-b-c)/10}}$ Liter
 Du kannst nacheinander abziehen – oder erst die entnommenen Mengen addieren und dann einmal abziehen.
 :::
 
-**Aufgabe 10** ★★★ 📱 Geschenkband
+**Aufgabe 10** ★★★ 🎁 Geschenkband
 
 Eine Rolle Geschenkband ist $5$ m lang. Aylin schneidet $1\frac{1}{2}$ m ab und danach noch $2\frac{3}{4}$ m.
 Wie viel Meter Band sind noch auf der Rolle?
@@ -259,7 +304,180 @@ Abgeschnitten: $1\frac{1}{2} + 2\frac{3}{4} = 1\frac{2}{4} + 2\frac{3}{4} = 3\fr
 Rest: $5 - 4\frac{1}{4} = \frac{3}{4}$ m.
 :::
 
-## 3 · Päckchen
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt wird es spannend: In diesen Aufgaben steht **nicht** dabei, ob du plus oder minus rechnen musst. Das
+entscheidest du selbst. Frage dich: Kommt etwas **dazu** (plus) oder wird etwas **weggenommen** (minus)?
+Manchmal passiert sogar beides nacheinander.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Erst weniger, dann mehr"}
+Lea hat $12{,}50$ € gespart. Sie kauft ein Buch für $7{,}90$ € und bekommt danach $5$ € von ihrer Oma. Wie viel Geld hat sie dann?
+
+::: {.schritt frage="Was passiert zuerst – und ist das Plus oder Minus?"}
+**Erster Schritt:** Das Buch kostet Geld, also minus: $12{,}50 - 7{,}90 = 4{,}60$.
+:::
+
+::: {.schritt frage="Und danach?"}
+**Zweiter Schritt:** Von der Oma kommt Geld dazu, also plus: $4{,}60 + 5{,}00 = 9{,}60$.
+:::
+
+::: {.schritt}
+**Antwort mit Einheit:** Lea hat jetzt $9{,}60$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ 💶 Sparschwein
+
+```{math-exercise}
+#| label: k6-add-misch-1
+#| zufall: |
+#|   name = {"Emil", "Lea", "Ben", "Mia", "Aylin", "Noah"}
+#|   a = 300..1200
+#|   b = 150..800
+#|   bedingung: a % 5 == 0
+#|   bedingung: b % 5 == 0
+#|   p = a/100
+#|   q = b/100
+{{name}} hat {{p|2}} € im Sparschwein. Zum Geburtstag kommen {{q|2}} € dazu. Wie viel Geld ist jetzt im Sparschwein?
+
+Antwort: _[{{(a+b)/100}}] €
+#| loesung
+Es kommt Geld dazu, also Plus: ${{p|2}} + {{q|2}} = {{(a+b)/100|2}}$ €
+```
+
+::: {.hint}
+Wird es mehr oder weniger? Daran erkennst du, ob du plus oder minus rechnen musst.
+:::
+
+**Aufgabe 12** ★ 🥤 Trinkflasche
+
+```{math-exercise}
+#| label: k6-add-misch-2
+#| mode: exact
+#| zufall: |
+#|   name = {"Aylin", "Mia", "Lea", "Emil", "Ben"}
+#|   n = {2, 4, 5}
+#|   k = {2}
+#|   m = n*k
+#|   b = 1..3
+#|   a = 3..9
+#|   bedingung: b < n
+#|   bedingung: a < m
+#|   bedingung: a > b*k
+#|   bedingung: ggT(a, m) == 1
+#|   bedingung: ggT(b, n) == 1
+#|   g = ggT(a - b*k, m)
+In {{name}}s Trinkflasche sind $\frac{ {{a}} }{ {{m}} }$ Liter Tee. In der Pause trinkt {{name}} davon $\frac{ {{b}} }{ {{n}} }$ Liter.
+Wie viel Liter sind noch in der Flasche? Kürze vollständig.
+
+Antwort: _[{{(a-b*k)//g}}/{{m//g}}] Liter
+#| loesung
+Es wird getrunken, also Minus: $\frac{ {{a}} }{ {{m}} } - \frac{ {{b*k}} }{ {{m}} } = \frac{ {{a-b*k}} }{ {{m}} } = \frac{ {{(a-b*k)//g}} }{ {{m//g}} }$ Liter
+```
+
+::: {.hint}
+Wird es mehr oder weniger? Dann weißt du, ob du plus oder minus rechnest.
+:::
+
+**Aufgabe 13** ★★ 🏅 Weitsprung
+
+```{math-exercise}
+#| label: k6-add-misch-3
+#| zufall: |
+#|   name = {"Mia", "Lea", "Aylin"}
+#|   A = 380..520
+#|   d = 11..59
+#|   bedingung: d % 10 != 0
+#|   p = A/100
+#|   q = (A-d)/100
+Der Schulrekord im Weitsprung liegt bei {{p|2}} m. {{name}} springt {{q|2}} m. Wie viele Meter fehlen {{name}} noch bis zum Rekord?
+
+Antwort: _[{{d/100}}] m
+#| loesung
+Gesucht ist der Unterschied, also Minus: ${{p|2}} - {{q|2}} = {{d/100|2}}$ m
+```
+
+::: {.hint}
+„Wie viel fehlt?“ fragt nach dem Unterschied zweier Zahlen.
+:::
+
+**Aufgabe 14** ★★ ❓ Klassenquiz
+
+```{math-exercise}
+#| label: k6-add-misch-4
+#| mode: exact
+#| zufall: |
+#|   name = {"Mia", "Ben", "Emil", "Aylin", "Noah"}
+#|   n = {10, 12, 15, 20}
+#|   a = 1..9
+#|   b = 1..9
+#|   bedingung: a + b < n
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, n) == 1
+#|   g = ggT(a + b, n)
+Beim Klassenquiz beantwortet {{name}} in Runde 1 genau $\frac{ {{a}} }{ {{n}} }$ aller Fragen richtig und in Runde 2 noch einmal $\frac{ {{b}} }{ {{n}} }$ aller Fragen.
+Welcher Bruchteil aller Fragen ist das zusammen? Kürze vollständig.
+
+Antwort: _[{{(a+b)//g}}/{{n//g}}] aller Fragen
+#| loesung
+Es kommt etwas dazu, also Plus: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } = \frac{ {{a+b}} }{ {{n}} } = \frac{ {{(a+b)//g}} }{ {{n//g}} }$
+```
+
+::: {.hint}
+Beide Runden zählen zusammen. Überlege, ob du zusammenzählst oder abziehst.
+:::
+
+**Aufgabe 15** ★★★ 💶 Erst Minus, dann Plus
+
+```{math-exercise}
+#| label: k6-add-misch-5
+#| zufall: |
+#|   name = {"Lea", "Ben", "Mia", "Emil", "Aylin", "Noah"}
+#|   A = 1000..2500
+#|   a = 300..900
+#|   c = 200..800
+#|   bedingung: A % 5 == 0
+#|   bedingung: a % 5 == 0
+#|   bedingung: c % 5 == 0
+#|   bedingung: A > a
+#|   p = A/100
+#|   q = a/100
+#|   r = c/100
+{{name}} hat {{p|2}} €, kauft ein Heft für {{q|2}} € und bekommt danach {{r|2}} € von der Mutter. Wie viel Geld hat {{name}} am Ende?
+
+Antwort: _[{{(A-a+c)/100}}] €
+#| loesung
+Erst bezahlen (Minus): ${{p|2}} - {{q|2}} = {{(A-a)/100|2}}$. Dann Geld dazu (Plus): ${{(A-a)/100|2}} + {{r|2}} = {{(A-a+c)/100|2}}$ €
+```
+
+::: {.hint}
+Zwei Schritte nacheinander: Entscheide bei jedem Schritt, ob etwas dazukommt oder wegfällt.
+:::
+
+**Aufgabe 16** ★★★ 🥛 Kakaokanne
+
+In einer Kanne sind $\frac{3}{4}$ Liter Kakao. Mia gießt $\frac{1}{8}$ Liter in eine Tasse, danach füllt Ben $\frac{1}{2}$ Liter nach.
+Wie viel Liter Kakao sind danach in der Kanne?
+
+```{math-exercise}
+#| label: k6-add-misch-6
+#| mode: exact
+_[9/8] Liter
+```
+
+::: {.hint}
+Zwei Schritte: Erst wird etwas weggenommen, dann kommt etwas dazu. Bring alle Brüche auf Achtel.
+:::
+
+::: {.solution}
+Erst Minus: $\frac{6}{8} - \frac{1}{8} = \frac{5}{8}$. Dann Plus: $\frac{5}{8} + \frac{4}{8} = \frac{9}{8}$ Liter (das ist $1\frac{1}{8}$ Liter).
+:::
+
+## 4 · Päckchen
 
 Hier kommen viele Aufgaben auf einmal – erst alle mit Plus, dann alle mit Minus. Jede Aufgabe zählt einzeln.
 
@@ -293,34 +511,99 @@ e) $\frac{4}{12} + \frac{3}{12} = \frac{7}{12}$ f) $\frac{9}{12} + \frac{10}{12}
 i) $\frac{5}{6} - \frac{2}{6} = \frac{1}{2}$ j) $\frac{7}{8} - \frac{6}{8} = \frac{1}{8}$ k) $\frac{8}{12} - \frac{3}{12} = \frac{5}{12}$ l) $\frac{25}{30} - \frac{9}{30} = \frac{16}{30} = \frac{8}{15}$
 :::
 
-**Päckchen B** ★★★ Gemischte Zahlen (Ergebnis als unechter Bruch)
+**Päckchen B** ★★★ Gemischte Zahlen (Ganze, Zähler, Nenner – Bruchteil gekürzt)
 
-Beispiel: $2\frac{1}{2}$ schreibst du als `5/2`.
+Aufgaben a) bis d) sind Additionen, e) bis h) Subtraktionen.
 
 ```{math-exercise}
 #| label: k6-add-pack-2
-#| field-labels: a, b, c, d, e, f
-a) $1\frac{1}{2} + 2\frac{1}{4} =$ _[15/4]
-b) $2\frac{2}{3} + 1\frac{1}{6} =$ _[23/6]
-c) $3\frac{3}{4} + 1\frac{3}{8} =$ _[41/8]
-d) $4\frac{3}{4} - 1\frac{1}{4} =$ _[7/2]
-e) $5\frac{1}{3} - 2\frac{5}{6} =$ _[5/2]
-f) $6 - 2\frac{3}{8} =$ _[29/8]
+#| field-labels: a Ganze, a Zähler, a Nenner, b Ganze, b Zähler, b Nenner, c Ganze, c Zähler, c Nenner, d Ganze, d Zähler, d Nenner, e Ganze, e Zähler, e Nenner, f Ganze, f Zähler, f Nenner, g Ganze, g Zähler, g Nenner, h Ganze, h Zähler, h Nenner
+#| zufall: |
+#|   d1 = {7, 11, 13}
+#|   a1 = 1..5
+#|   b1 = 1..5
+#|   x1 = 1..3
+#|   y1 = 1..3
+#|   d2 = {7, 11, 13}
+#|   a2 = 1..5
+#|   b2 = 1..5
+#|   p2 = 1..3
+#|   q2 = 1..3
+#|   x2 = d2 - p2
+#|   y2 = d2 - q2
+#|   k3 = {2, 4}
+#|   m3 = 2*k3
+#|   a3 = 1..5
+#|   b3 = 1..5
+#|   r3 = 0..3
+#|   bedingung: r3 < k3
+#|   y3 = 2*r3 + 1
+#|   s3 = k3 + y3
+#|   m4 = {4, 8}
+#|   a4 = 1..5
+#|   b4 = 1..5
+#|   x4 = 1..2
+#|   r4 = 0..3
+#|   bedingung: 2*r4 < m4
+#|   y4 = 2*r4 + 1
+#|   K4 = 3*m4
+#|   s4 = x4*m4 + 3*y4
+#|   d5 = {7, 11, 13}
+#|   b5 = 1..5
+#|   r5 = 1..5
+#|   a5 = b5 + r5
+#|   y5 = 1..3
+#|   p5 = 1..3
+#|   x5 = y5 + p5
+#|   d6 = {7, 11, 13}
+#|   b6 = 1..5
+#|   r6 = 1..4
+#|   a6 = b6 + 1 + r6
+#|   x6 = 1..3
+#|   p6 = 1..3
+#|   y6 = x6 + p6
+#|   k7 = {2, 4}
+#|   m7 = 2*k7
+#|   b7 = 1..5
+#|   r7 = 1..3
+#|   a7 = b7 + 1 + r7
+#|   q7 = 0..3
+#|   bedingung: q7 < k7
+#|   y7 = 2*q7 + 1
+#|   t7 = k7 - y7
+#|   m8 = {4, 8}
+#|   b8 = 1..5
+#|   r8 = 1..3
+#|   a8 = b8 + 1 + r8
+#|   x8 = 1..2
+#|   q8 = 0..3
+#|   bedingung: 2*q8 < m8
+#|   y8 = 2*q8 + 1
+#|   K8 = 3*m8
+#|   t8 = x8*m8 - 3*y8
+a) ${{a1}}\frac{ {{x1}} }{ {{d1}} } + {{b1}}\frac{ {{y1}} }{ {{d1}} } =$ Ganze: _[{{a1+b1}}] Zähler: _[{{x1+y1}}] Nenner: _[{{d1}}]
+b) ${{a2}}\frac{ {{x2}} }{ {{d2}} } + {{b2}}\frac{ {{y2}} }{ {{d2}} } =$ Ganze: _[{{a2+b2+1}}] Zähler: _[{{d2-p2-q2}}] Nenner: _[{{d2}}]
+c) ${{a3}}\frac{1}{2} + {{b3}}\frac{ {{y3}} }{ {{m3}} } =$ Ganze: _[{{a3+b3+s3//m3}}] Zähler: _[{{s3%m3}}] Nenner: _[{{m3}}]
+d) ${{a4}}\frac{ {{x4}} }{3} + {{b4}}\frac{ {{y4}} }{ {{m4}} } =$ Ganze: _[{{a4+b4+s4//K4}}] Zähler: _[{{s4%K4}}] Nenner: _[{{K4}}]
+e) ${{a5}}\frac{ {{x5}} }{ {{d5}} } - {{b5}}\frac{ {{y5}} }{ {{d5}} } =$ Ganze: _[{{r5}}] Zähler: _[{{p5}}] Nenner: _[{{d5}}]
+f) ${{a6}}\frac{ {{x6}} }{ {{d6}} } - {{b6}}\frac{ {{y6}} }{ {{d6}} } =$ Ganze: _[{{r6}}] Zähler: _[{{d6-p6}}] Nenner: _[{{d6}}]
+g) ${{a7}}\frac{1}{2} - {{b7}}\frac{ {{y7}} }{ {{m7}} } =$ Ganze: _[{{a7-b7+t7//m7}}] Zähler: _[{{t7%m7}}] Nenner: _[{{m7}}]
+h) ${{a8}}\frac{ {{x8}} }{3} - {{b8}}\frac{ {{y8}} }{ {{m8}} } =$ Ganze: _[{{a8-b8+t8//K8}}] Zähler: _[{{t8%K8}}] Nenner: _[{{K8}}]
+#| loesung
+a) ${{a1+b1}}\frac{ {{x1+y1}} }{ {{d1}} }$ b) ${{a2+b2+1}}\frac{ {{d2-p2-q2}} }{ {{d2}} }$ c) ${{a3+b3+s3//m3}}\frac{ {{s3%m3}} }{ {{m3}} }$ d) ${{a4+b4+s4//K4}}\frac{ {{s4%K4}} }{ {{K4}} }$
+
+e) ${{r5}}\frac{ {{p5}} }{ {{d5}} }$ f) ${{r6}}\frac{ {{d6-p6}} }{ {{d6}} }$ g) ${{a7-b7+t7//m7}}\frac{ {{t7%m7}} }{ {{m7}} }$ h) ${{a8-b8+t8//K8}}\frac{ {{t8%K8}} }{ {{K8}} }$
 ```
 
 ::: {.hint}
-Zuerst die Ganzen und Bruchteile einzeln, dann am Ende in einen unechten Bruch umwandeln: $3\frac{3}{4} = \frac{15}{4}$.
-:::
-
-::: {.solution}
-a) $3\frac{3}{4} = \frac{15}{4}$ b) $3\frac{5}{6} = \frac{23}{6}$ c) $5\frac{1}{8} = \frac{41}{8}$ d) $3\frac{1}{2} = \frac{7}{2}$ e) $2\frac{1}{2} = \frac{5}{2}$ f) $3\frac{5}{8} = \frac{29}{8}$
+Ganze und Bruchteile getrennt rechnen. Wird der Bruchteil größer als ein Ganzes, spaltest du eins ab. Reicht er beim Abziehen nicht, brichst du eins auf.
 :::
 
 **Päckchen C** ★★ Dezimalzahlen
 
 ```{math-exercise}
 #| label: k6-add-pack-3
-#| field-labels: a, b, c, d, e, f
+#| field-labels: a, b, c, d, e, f, g, h, i, j, k, l
 #| zufall: |
 #|   a1 = 11..89
 #|   b1 = 11..89
@@ -328,40 +611,72 @@ a) $3\frac{3}{4} = \frac{15}{4}$ b) $3\frac{5}{6} = \frac{23}{6}$ c) $5\frac{1}{
 #|   b2 = 111..499
 #|   a3 = 11..89
 #|   b3 = 101..899
-#|   c1 = 51..99
+#|   a4 = 1001..4999
+#|   b4 = 101..499
+#|   a5 = 11..49
+#|   b5 = 11..49
+#|   c5 = 11..49
+#|   e6 = 3..20
+#|   f6 = 101..399
 #|   d1 = 11..49
-#|   c2 = 501..999
-#|   d2 = 111..499
-#|   e = 3..20
-#|   f = 101..399
+#|   u1 = 11..49
+#|   d2 = 111..399
+#|   u2 = 111..399
+#|   d3 = 11..49
+#|   u3 = 101..399
+#|   d4 = 101..499
+#|   u4 = 1001..3999
+#|   e7 = 5..30
+#|   f7 = 101..399
+#|   d8 = 11..49
+#|   u8 = 101..399
 #|   bedingung: a1 % 10 != 0
 #|   bedingung: b1 % 10 != 0
 #|   bedingung: a2 % 10 != 0
 #|   bedingung: b2 % 10 != 0
 #|   bedingung: a3 % 10 != 0
 #|   bedingung: b3 % 10 != 0
-#|   bedingung: c1 % 10 != 0
+#|   bedingung: a4 % 10 != 0
+#|   bedingung: b4 % 10 != 0
+#|   bedingung: a5 % 10 != 0
+#|   bedingung: f6 % 10 != 0
 #|   bedingung: d1 % 10 != 0
-#|   bedingung: c2 % 10 != 0
+#|   bedingung: u1 % 10 != 0
 #|   bedingung: d2 % 10 != 0
-#|   bedingung: f % 10 != 0
+#|   bedingung: u2 % 10 != 0
+#|   bedingung: d3 % 10 != 0
+#|   bedingung: u3 % 10 != 0
+#|   bedingung: d4 % 10 != 0
+#|   bedingung: u4 % 10 != 0
+#|   bedingung: f7 % 10 != 0
+#|   bedingung: u8 % 10 != 0
+#|   bedingung: d8 % 10 != 0
+#|   bedingung: d8*10 < u8
 a) ${{a1/10}} + {{b1/10}} =$ _[{{(a1+b1)/10}}]
 b) ${{a2/100}} + {{b2/100}} =$ _[{{(a2+b2)/100}}]
 c) ${{a3/10}} + {{b3/100}} =$ _[{{(a3*10+b3)/100}}]
-d) ${{c1/10}} - {{d1/10}} =$ _[{{(c1-d1)/10}}]
-e) ${{c2/100}} - {{d2/100}} =$ _[{{(c2-d2)/100}}]
-f) ${{e}} - {{f/100}} =$ _[{{(e*100-f)/100}}]
+d) ${{a4/1000}} + {{b4/100}} =$ _[{{(a4+b4*10)/1000}}]
+e) ${{a5/10}} + {{b5/10}} + {{c5/10}} =$ _[{{(a5+b5+c5)/10}}]
+f) ${{e6}} + {{f6/100}} =$ _[{{(e6*100+f6)/100}}]
+g) ${{(d1+u1)/10}} - {{d1/10}} =$ _[{{u1/10}}]
+h) ${{(d2+u2)/100}} - {{d2/100}} =$ _[{{u2/100}}]
+i) ${{(d3*10+u3)/100}} - {{d3/10}} =$ _[{{u3/100}}]
+j) ${{(d4*10+u4)/1000}} - {{d4/100}} =$ _[{{u4/1000}}]
+k) ${{e7}} - {{f7/100}} =$ _[{{(e7*100-f7)/100}}]
+l) ${{u8/100}} - {{d8/10}} =$ _[{{(u8-d8*10)/100}}]
 #| loesung
-a) ${{(a1+b1)/10}}$ b) ${{(a2+b2)/100}}$ c) ${{(a3*10+b3)/100}}$ d) ${{(c1-d1)/10}}$ e) ${{(c2-d2)/100}}$ f) ${{(e*100-f)/100}}$
+a) ${{(a1+b1)/10}}$ b) ${{(a2+b2)/100}}$ c) ${{(a3*10+b3)/100}}$ d) ${{(a4+b4*10)/1000}}$ e) ${{(a5+b5+c5)/10}}$ f) ${{(e6*100+f6)/100}}$
+
+g) ${{u1/10}}$ h) ${{u2/100}}$ i) ${{u3/100}}$ j) ${{u4/1000}}$ k) ${{(e7*100-f7)/100}}$ l) ${{(u8-d8*10)/100}}$
 
 Komma unter Komma, fehlende Stellen mit Nullen auffüllen.
 ```
 
 ::: {.hint}
-Aufgaben a) bis c) sind Additionen, d) bis f) Subtraktionen. Komma unter Komma!
+Aufgaben a) bis f) sind Additionen, g) bis l) Subtraktionen. Komma unter Komma!
 :::
 
-**Aufgabe 11** ⭐ Knobelaufgabe: Aylin denkt sich eine Zahl
+**Aufgabe 17** ⭐ Knobelaufgabe: Aylin denkt sich eine Zahl
 
 Aylin denkt sich eine Zahl. Sie addiert $\frac{3}{4}$, zieht dann $\frac{1}{2}$ ab und erhält $\frac{7}{8}$.
 Welche Zahl hat sie sich gedacht?

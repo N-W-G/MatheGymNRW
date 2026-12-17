@@ -63,6 +63,8 @@ $6 \cdot 3 = 18$ und $9 \cdot 2 = 18$.
 #|   K = n*m
 #|   s = a*m + b*n
 #|   bedingung: s < K
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Berechne: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{s}}/{{K}}]
 #| loesung
 Hauptnenner: ${{n}} \cdot {{m}} = {{K}}$
@@ -96,6 +98,8 @@ Wenn die Nenner keinen gemeinsamen Teiler haben, multiplizierst du sie einfach m
 #|   s = a*(K//n) + b*(K//m)
 #|   bedingung: s < K
 #|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{s//g}}/{{K//g}}]
 #| loesung
 Hauptnenner: kgV(${{n}}$, ${{m}}$) $= {{K}}$
@@ -130,6 +134,8 @@ Schreibe die Vielfachen des größeren Nenners auf.
 #|   s = a*(K//n) + b*(K//m)
 #|   bedingung: s > K
 #|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Gib das Ergebnis als vollständig gekürzten unechten Bruch an: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{s//g}}/{{K//g}}]
 #| loesung
 Hauptnenner: kgV(${{n}}$, ${{m}}$) $= {{K}}$
@@ -155,6 +161,7 @@ Ist der Zähler größer als der Nenner, ist das Ergebnis größer als $1$. Kür
 #|   s = (K//2) + b*(K//3) + c*(K//p)
 #|   bedingung: s % K != 0
 #|   g = ggt(s, K)
+#|   bedingung: ggT(c, p) == 1
 Berechne und kürze vollständig: $\frac{1}{2} + \frac{ {{b}} }{3} + \frac{ {{c}} }{ {{p}} } =$ _[{{s//g}}/{{K//g}}]
 #| loesung
 Hauptnenner: kgV(2, 3, ${{p}}$) $= {{K}}$
@@ -182,6 +189,8 @@ Suche einen Nenner, in den alle drei Nenner passen. Dann erweiterst du jeden Bru
 #|   K = n*m
 #|   s = a*m + b*n
 #|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Ben rechnet: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } = \frac{ {{a}} + {{b}} }{ {{n}} + {{m}} } = \frac{ {{a+b}} }{ {{n+m}} }$.
 
 Das ist falsch. Rechne richtig und kürze vollständig: _[{{s//g}}/{{K//g}}]
@@ -195,7 +204,7 @@ Hauptnenner ${{K}}$: $\frac{ {{a*m}} }{ {{K}} } + \frac{ {{b*n}} }{ {{K}} } = \f
 Prüfe mit einem Beispiel: $\frac{1}{2} + \frac{1}{2}$ müsste $1$ sein, nach Bens Methode wäre es $\frac{2}{4}$.
 :::
 
-**Aufgabe 6** ★★ 📱 Sachaufgabe: Sammelkarten
+**Aufgabe 6** ★★ 🃏 Sachaufgabe: Sammelkarten
 
 ```{math-exercise}
 #| label: k6-add-bel-6
@@ -213,6 +222,8 @@ Prüfe mit einem Beispiel: $\frac{1}{2} + \frac{1}{2}$ müsste $1$ sein, nach Be
 #|   s = a*m + b*n
 #|   bedingung: s < K
 #|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 In {{name}}s Sammlung sind $\frac{ {{a}} }{ {{n}} }$ aller Karten Tierkarten und $\frac{ {{b}} }{ {{m}} }$ aller Karten Glitzerkarten
 (keine Karte ist beides). Welcher Bruchteil der Sammlung sind Tier- oder Glitzerkarten? Kürze vollständig.
 
@@ -261,6 +272,8 @@ Berechne $\frac{4}{5} - \frac{3}{4}$.
 #|   bedingung: b < m
 #|   bedingung: a*m > b*n
 #|   K = n*m
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Berechne: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} } =$ _[{{a*m-b*n}}/{{K}}]
 #| loesung
 Hauptnenner: ${{n}} \cdot {{m}} = {{K}}$
@@ -292,6 +305,8 @@ Ohne gemeinsamen Teiler ist der Hauptnenner das Produkt der beiden Nenner.
 #|   s = a*(K//n) - b*(K//m)
 #|   bedingung: s > 0
 #|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} } =$ _[{{s//g}}/{{K//g}}]
 #| loesung
 Hauptnenner: kgV(${{n}}$, ${{m}}$) $= {{K}}$
@@ -320,6 +335,8 @@ Schreibe die Vielfachen des größeren Nenners auf, bis der kleinere hineinpasst
 #|   s = a*m + b*n
 #|   bedingung: s < K
 #|   g = ggt(K - s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Berechne und kürze vollständig: $1 - \frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} } =$ _[{{(K-s)//g}}/{{K//g}}]
 #| loesung
 Hauptnenner ${{K}}$, ein Ganzes sind $\frac{ {{K}} }{ {{K}} }$:
@@ -351,6 +368,8 @@ Schreibe die $1$ als Bruch mit dem Hauptnenner und ziehe beide Brüche nacheinan
 #|   s = a*(K//n) - b*(K//m)
 #|   bedingung: s > 0
 #|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} } =$ _[{{s//g}}/{{K//g}}]
 #| loesung
 Hauptnenner: kgV(${{n}}$, ${{m}}$) $= {{K}}$
@@ -377,6 +396,7 @@ Bei größeren Nennern lohnt es sich, den Hauptnenner mit Vielfachen des größe
 #|   K = n*m
 #|   c = a*m - x*n
 #|   bedingung: c > 0
+#|   bedingung: ggT(a, n) == 1
 Welche Zahl gehört in die Lücke? $\frac{ {{a}} }{ {{n}} } - \frac{?}{ {{m}} } = \frac{ {{c}} }{ {{K}} }$
 
 Fehlender Zähler: _[{{x}}]
@@ -390,7 +410,7 @@ $\frac{ {{a*m-c}} }{ {{K}} } = \frac{ {{x}} }{ {{m}} }$ (gekürzt mit ${{n}}$), 
 Bring den ersten Bruch auf den Nenner, der rechts steht. Dann rechne rückwärts. Am Ende musst du noch auf den Nenner der Lücke zurückkürzen.
 :::
 
-**Aufgabe 12** ★★ 📱 Sachaufgabe: Kuchen
+**Aufgabe 12** ★★ 🎂 Sachaufgabe: Kuchen
 
 ```{math-exercise}
 #| label: k6-add-bel-12
@@ -408,6 +428,8 @@ Bring den ersten Bruch auf den Nenner, der rechts steht. Dann rechne rückwärts
 #|   K = n*m
 #|   s = a*m - b*n
 #|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Vom Geburtstagskuchen sind noch $\frac{ {{a}} }{ {{n}} }$ übrig. {{name}} isst $\frac{ {{b}} }{ {{m}} }$ des ganzen Kuchens.
 Welcher Bruchteil des Kuchens ist danach noch übrig? Kürze vollständig.
 

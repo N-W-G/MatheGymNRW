@@ -21,7 +21,7 @@ $\frac{1}{2} + \frac{1}{4} = \frac{2}{4} + \frac{1}{4} = \frac{3}{4}$
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Halbe plus Achtel"}
+::: {.schrittweise titel="Viertel plus Achtel"}
 Berechne $\frac{3}{4} + \frac{3}{8}$.
 
 ::: {.schritt frage="Passt der eine Nenner in den anderen?"}
@@ -61,6 +61,8 @@ ist nur halb so groß – die Menge bleibt gleich.
 #|   bedingung: a < n
 #|   bedingung: b < m
 #|   bedingung: a*k + b < m
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Berechne: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{a*k+b}}/{{m}}]
 #| loesung
 Erweitere $\frac{ {{a}} }{ {{n}} }$ mit ${{k}}$: $\frac{ {{a}} }{ {{n}} } = \frac{ {{a*k}} }{ {{m}} }$
@@ -88,6 +90,8 @@ Bringe den Bruch mit dem kleineren Nenner auf den größeren Nenner. Dann addier
 #|   bedingung: a*k + b < m
 #|   g = ggt(a*k + b, m)
 #|   bedingung: g > 1
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Berechne und kürze vollständig: $\frac{ {{b}} }{ {{m}} } + \frac{ {{a}} }{ {{n}} } =$ _[{{(a*k+b)//g}}/{{m//g}}]
 #| loesung
 Erweitere $\frac{ {{a}} }{ {{n}} }$ mit ${{k}}$ zu $\frac{ {{a*k}} }{ {{m}} }$.
@@ -112,6 +116,8 @@ Die Reihenfolge beim Addieren ist egal. Erweitere trotzdem den Bruch mit dem kle
 #|   bedingung: a < n
 #|   bedingung: b < m
 #|   bedingung: a*k + b > m
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Gib das Ergebnis als unechten Bruch an: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{a*k+b}}/{{m}}]
 #| loesung
 $\frac{ {{a}} }{ {{n}} } = \frac{ {{a*k}} }{ {{m}} }$ (mit ${{k}}$ erweitert)
@@ -123,7 +129,7 @@ $\frac{ {{a*k}} }{ {{m}} } + \frac{ {{b}} }{ {{m}} } = \frac{ {{a*k+b}} }{ {{m}}
 Wenn der Zähler größer als der Nenner wird, ist das Ergebnis größer als $1$. Das ist in Ordnung.
 :::
 
-**Aufgabe 4** ★★ Drei Brüche mit Nennern $n$, $2n$ und $4n$
+**Aufgabe 4** ★★ Drei Brüche
 
 ```{math-exercise}
 #| label: k6-add-viel-4
@@ -139,6 +145,9 @@ Wenn der Zähler größer als der Nenner wird, ist das Ergebnis größer als $1$
 #|   s = 4*a + 2*b + c
 #|   bedingung: s % (4*n) != 0
 #|   g = ggt(s, 4*n)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, 2*n) == 1
+#|   bedingung: ggT(c, 4*n) == 1
 Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{2*n}} } + \frac{ {{c}} }{ {{4*n}} } =$ _[{{s//g}}/{{4*n//g}}]
 #| loesung
 Alles in ${{4*n}}$-teln: $\frac{ {{4*a}} }{ {{4*n}} } + \frac{ {{2*b}} }{ {{4*n}} } + \frac{ {{c}} }{ {{4*n}} } = \frac{ {{s}} }{ {{4*n}} }$
@@ -163,6 +172,8 @@ Der größte Nenner ist der gemeinsame Nenner. Erweitere die anderen beiden Brü
 #|   bedingung: a < n
 #|   bedingung: c < m
 #|   bedingung: a*k < c
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(c, m) == 1
 Welche Zahl gehört in die Lücke? $\frac{ {{a}} }{ {{n}} } + \frac{?}{ {{m}} } = \frac{ {{c}} }{ {{m}} }$
 
 Fehlender Zähler: _[{{c-a*k}}]
@@ -176,7 +187,7 @@ Von ${{a*k}}$ bis ${{c}}$ fehlen ${{c}} - {{a*k}} = {{c-a*k}}$.
 Bringe zuerst den linken Bruch auf den Nenner, der rechts steht.
 :::
 
-**Aufgabe 6** ★★ 📱 Sachaufgabe: Pizza
+**Aufgabe 6** ★★ 🍕 Sachaufgabe: Pizza
 
 ```{math-exercise}
 #| label: k6-add-viel-6
@@ -193,6 +204,8 @@ Bringe zuerst den linken Bruch auf den Nenner, der rechts steht.
 #|   bedingung: b < m
 #|   bedingung: a*k + b < m
 #|   g = ggt(a*k + b, m)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
 Beim Pizzaabend isst {{name1}} $\frac{ {{a}} }{ {{n}} }$ einer Pizza und {{name2}} $\frac{ {{b}} }{ {{m}} }$ derselben Pizza.
 Welcher Bruchteil der Pizza ist gegessen? Kürze vollständig.
 
@@ -244,6 +257,8 @@ Berechne $\frac{2}{3} - \frac{1}{6}$.
 #|   bedingung: b < n
 #|   bedingung: a < m
 #|   bedingung: a > b*k
+#|   bedingung: ggT(a, m) == 1
+#|   bedingung: ggT(b, n) == 1
 Berechne: $\frac{ {{a}} }{ {{m}} } - \frac{ {{b}} }{ {{n}} } =$ _[{{a-b*k}}/{{m}}]
 #| loesung
 Erweitere $\frac{ {{b}} }{ {{n}} }$ mit ${{k}}$: $\frac{ {{b*k}} }{ {{m}} }$.
@@ -271,6 +286,8 @@ Erweitere den Bruch mit dem kleineren Nenner, dann subtrahierst du die Zähler.
 #|   bedingung: b*k > a
 #|   g = ggt(b*k - a, m)
 #|   bedingung: g > 1
+#|   bedingung: ggT(b, n) == 1
+#|   bedingung: ggT(a, m) == 1
 Berechne und kürze vollständig: $\frac{ {{b}} }{ {{n}} } - \frac{ {{a}} }{ {{m}} } =$ _[{{(b*k-a)//g}}/{{m//g}}]
 #| loesung
 $\frac{ {{b}} }{ {{n}} } = \frac{ {{b*k}} }{ {{m}} }$ (mit ${{k}}$ erweitert)
@@ -298,6 +315,9 @@ Auch hier den Bruch mit dem kleineren Nenner erweitern – egal, wo er steht.
 #|   bedingung: a < m
 #|   bedingung: a > b*k + c
 #|   g = ggt(a - b*k - c, m)
+#|   bedingung: ggT(a, m) == 1
+#|   bedingung: ggT(b, n) == 1
+#|   bedingung: ggT(c, m) == 1
 Berechne und kürze vollständig: $\frac{ {{a}} }{ {{m}} } - \frac{ {{b}} }{ {{n}} } - \frac{ {{c}} }{ {{m}} } =$ _[{{(a-b*k-c)//g}}/{{m//g}}]
 #| loesung
 $\frac{ {{b}} }{ {{n}} } = \frac{ {{b*k}} }{ {{m}} }$, also $\frac{ {{a}} }{ {{m}} } - \frac{ {{b*k}} }{ {{m}} } - \frac{ {{c}} }{ {{m}} } = \frac{ {{a-b*k-c}} }{ {{m}} } = \frac{ {{(a-b*k-c)//g}} }{ {{m//g}} }$
@@ -322,6 +342,8 @@ Bring zuerst alle Brüche auf den gleichen Nenner, dann rechnest du von links na
 #|   bedingung: a < m
 #|   bedingung: b*k + a < m
 #|   g = ggt(m - b*k - a, m)
+#|   bedingung: ggT(b, n) == 1
+#|   bedingung: ggT(a, m) == 1
 Berechne und kürze vollständig: $1 - \frac{ {{b}} }{ {{n}} } - \frac{ {{a}} }{ {{m}} } =$ _[{{(m-b*k-a)//g}}/{{m//g}}]
 #| loesung
 Ein Ganzes sind $\frac{ {{m}} }{ {{m}} }$ und $\frac{ {{b}} }{ {{n}} } = \frac{ {{b*k}} }{ {{m}} }$.
@@ -346,6 +368,8 @@ Schreibe die $1$ als Bruch mit dem gemeinsamen Nenner.
 #|   bedingung: a < n
 #|   bedingung: c < m
 #|   bedingung: c < a*k
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(c, m) == 1
 Welche Zahl gehört in die Lücke? $\frac{ {{a}} }{ {{n}} } - \frac{?}{ {{m}} } = \frac{ {{c}} }{ {{m}} }$
 
 Fehlender Zähler: _[{{a*k-c}}]
@@ -359,22 +383,24 @@ Es soll ${{c}}$ übrig bleiben, also wird ${{a*k}} - {{c}} = {{a*k-c}}$ abgezoge
 Bring den linken Bruch auf den Nenner der anderen beiden. Dann rechne rückwärts.
 :::
 
-**Aufgabe 12** ★★ 📱 Sachaufgabe: Saftkrug
+**Aufgabe 12** ★★ 🧃 Sachaufgabe: Saftkrug
 
 ```{math-exercise}
 #| label: k6-add-viel-12
 #| mode: exact
 #| zufall: |
 #|   name = {"Ben", "Mia", "Lea", "Emil", "Aylin"}
-#|   n = {2, 3, 4}
-#|   k = {2, 3, 4}
+#|   n = {2, 4, 5}
+#|   k = {2}
 #|   m = n*k
 #|   b = 1..3
-#|   a = 3..11
+#|   a = 3..9
 #|   bedingung: b < n
 #|   bedingung: a < m
 #|   bedingung: a > b*k
 #|   g = ggt(a - b*k, m)
+#|   bedingung: ggT(a, m) == 1
+#|   bedingung: ggT(b, n) == 1
 Im Saftkrug sind $\frac{ {{a}} }{ {{m}} }$ Liter Apfelsaft. {{name}} gießt $\frac{ {{b}} }{ {{n}} }$ Liter davon in ein Glas.
 Wie viel Liter bleiben im Krug? Kürze vollständig.
 
@@ -389,20 +415,21 @@ Es wird etwas weggenommen, also subtrahierst du. Der Nenner im Text hilft dir be
 
 **Aufgabe 13** ⭐ Knobelaufgabe: Immer die Hälfte
 
-Mia isst erst die Hälfte einer Tafel Schokolade, dann die Hälfte vom Rest, dann wieder die Hälfte vom Rest und
-noch einmal die Hälfte vom Rest. Sie hat also $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16}$ gegessen.
+Mia hat eine Tafel Schokolade. Sie isst zuerst die Hälfte der Tafel, dann die Hälfte vom Rest, dann wieder die
+Hälfte vom Rest – insgesamt **6 Mal**. Welcher Bruchteil der Tafel ist dann gegessen, welcher ist noch übrig?
 
 ```{math-exercise}
 #| label: k6-add-viel-13
 #| field-labels: Gegessen, Übrig
-Gegessen: _[15/16]
-Übrig: _[1/16]
+Gegessen: _[63/64]
+Übrig: _[1/64]
 ```
 
 ::: {.hint}
-Bring alle Brüche auf den Nenner $16$. Den Rest bekommst du mit $1 - \ldots$
+Wie viel ist nach der ersten, zweiten, dritten Runde noch übrig? Erkennst du ein Muster?
 :::
 
 ::: {.solution}
-$\frac{8}{16} + \frac{4}{16} + \frac{2}{16} + \frac{1}{16} = \frac{15}{16}$, übrig bleibt $1 - \frac{15}{16} = \frac{1}{16}$.
+Übrig nach jeder Runde: $\frac{1}{2}$, $\frac{1}{4}$, $\frac{1}{8}$, $\frac{1}{16}$, $\frac{1}{32}$, $\frac{1}{64}$.
+Nach 6 Runden ist noch $\frac{1}{64}$ übrig, gegessen ist also $1 - \frac{1}{64} = \frac{63}{64}$.
 :::

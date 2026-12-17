@@ -14,7 +14,7 @@ wie mit natürlichen Zahlen – du musst nur auf das **Komma** achten.
 - Fehlende Stellen füllst du mit **Nullen** auf: $3{,}5 = 3{,}50$.
 - Rechne wie bei natürlichen Zahlen und setze das **Komma** an dieselbe Stelle.
 
-$\;$ 3,50 $\;$ + 2,75 $\;$ = $\;$ 6,25
+$3{,}50 + 2{,}75 = 6{,}25$
 :::
 
 Tippe Kommazahlen mit Komma ein, z. B. `6,25`.
@@ -108,13 +108,13 @@ Fülle die Zahl mit weniger Nachkommastellen mit einer Null auf, dann steht Komm
 #|   bedingung: b % 10 != 0
 Berechne: ${{a/10}} + {{b/100}} + {{c}} =$ _[{{(a*10+b+c*100)/100}}]
 #| loesung
-Alles auf zwei Nachkommastellen: ${{a*10/100|2}} + {{b/100|2}} + {{c}},00$
+Alles auf zwei Nachkommastellen: ${{a*10/100|2}} + {{b/100|2}} + {{c}}{,}00$
 
 Ergebnis: ${{(a*10+b+c*100)/100}}$
 ```
 
 ::: {.hint}
-Eine ganze Zahl hat keine Nachkommastellen – du kannst sie mit $,00$ aufschreiben.
+Eine ganze Zahl hat keine Nachkommastellen – du kannst sie mit Nullen nach dem Komma aufschreiben, z. B. $5 = 5{,}00$.
 :::
 
 **Aufgabe 4** ★★ Mit drei Nachkommastellen
@@ -157,7 +157,7 @@ ${{p*(100//q)/100|2}} + {{c/100|2}} = {{(p*(100//q)+c)/100}}$
 Erweitere den Bruch auf den Nenner $100$ und schreibe ihn als Dezimalzahl.
 :::
 
-**Aufgabe 6** ★★ 📱 Sachaufgabe: Kiosk
+**Aufgabe 6** ★★ 🍦 Sachaufgabe: Kiosk
 
 ```{math-exercise}
 #| label: k6-add-dez-6
@@ -172,7 +172,7 @@ Erweitere den Bruch auf den Nenner $100$ und schreibe ihn als Dezimalzahl.
 #|   p = a/100
 #|   q = b/100
 #|   r = c/100
-{{name}} kauft am Kiosk ein Eis für {{p|2}} €, eine Zeitschrift für {{q|2}} € und einen Kaugummi für {{r|2}} €.
+{{name}} kauft am Kiosk ein Eis für {{p|2}} €, eine Sticker-Tüte für {{q|2}} € und einen Kaugummi für {{r|2}} €.
 Wie viel muss {{name}} insgesamt bezahlen?
 
 Antwort: _[{{(a+b+c)/100}}] €
@@ -207,8 +207,11 @@ Berechne $10 - 3{,}72$.
 :::
 
 ::: {.schritt frage="Wie funktioniert das Abziehen bei den Nullen?"}
-**Stellenweise rechnen:** Hundertstel $0 - 2$ geht nicht → $10 - 2 = 8$, eine Zehntel-Stelle borgen.
-Zehntel $9 - 7 = 2$ (nach dem Borgen), Einer $9 - 3 = 6$.
+**Stellenweise rechnen – mit Borgen über Nullen:** Hundertstel: $0 - 2$ geht nicht, und bei den Zehnteln steht auch nur $0$.
+Also borgst du von weiter links: Aus $10$ Einern werden $9$ Einer und $10$ Zehntel. Von diesen $10$ Zehnteln
+borgst du wieder eins: Es bleiben $9$ Zehntel, und die Hundertstel werden $10$.
+
+Jetzt kannst du rechnen: Hundertstel $10 - 2 = 8$; Zehntel $9 - 7 = 2$; Einer $9 - 3 = 6$.
 :::
 
 ::: {.schritt}
@@ -267,13 +270,13 @@ Fülle die Zahl mit weniger Nachkommastellen mit einer Null auf.
 #|   bedingung: b % 10 != 0
 Berechne: ${{n}} - {{b/100}} =$ _[{{(n*100-b)/100}}]
 #| loesung
-${{n}} = {{n}},00$, also ${{n}},00 - {{b/100|2}} = {{(n*100-b)/100}}$.
+${{n}} = {{n}}{,}00$, also ${{n}}{,}00 - {{b/100|2}} = {{(n*100-b)/100}}$.
 
 Probe: ${{(n*100-b)/100}} + {{b/100|2}} = {{n}}$
 ```
 
 ::: {.hint}
-Schreibe die ganze Zahl mit $,00$ auf. Mit einer Probe (Addition) kontrollierst du dein Ergebnis.
+Schreibe die ganze Zahl mit zwei Nullen nach dem Komma auf, z. B. $5 = 5{,}00$. Mit einer Probe (Addition) kontrollierst du dein Ergebnis.
 :::
 
 **Aufgabe 10** ★★ Mit drei Nachkommastellen
@@ -319,7 +322,7 @@ Probe: ${{a/100|2}} - {{(a-c*10)/100}} = {{c/10}}$
 Wenn du von einer Zahl etwas abziehst und ein Rest bleibt, dann ist das Abgezogene der Unterschied zwischen der Zahl und dem Rest.
 :::
 
-**Aufgabe 12** ★★ 📱 Sachaufgabe: 60-m-Lauf
+**Aufgabe 12** ★★ 🏃 Sachaufgabe: 60-m-Lauf
 
 ```{math-exercise}
 #| label: k6-add-dez-12
