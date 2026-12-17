@@ -41,6 +41,11 @@ Klasse 5 ist das Pilotjahr. Bevor Klasse 6–13 folgen, **die ganze Klasse 5 ein
   Terme …), wo nicht (Beweise, Funktionen/Graphen, Geometrie/Konstruktion, Stochastik, Analysis,
   LK-Blick in Kl. 12/13)? Welche Aufgabentypen lassen sich in höheren Klassen schlecht zufällig
   erzeugen oder automatisch prüfen (Plotter-Aufgaben, Beweise, Skizzen)? Anpassungen vorschlagen.
+- **Tastaturbedienung** (Noah, 17.12.): Seite soll gut ohne Maus steuerbar sein, vor allem große Tests mit
+  vielen Feldern. Erledigt: Formeln in Aufgaben sind keine Tab-Stopps mehr, Enter springt im Test zum
+  nächsten Feld (`lernpfad.js`, Commit `92fb1de`). **Noch zu prüfen/bauen:** Abgabe samt beiden Rückfragen,
+  Hinweis-/Lösungs-Knöpfe, „Neue Zahlen“, Nachschlagen-Leiste, Zeitgeber, Seitenleiste, sichtbarer
+  Fokus-Rahmen, Zurückspringen (Shift+Tab), Mehrfeld-Aufgaben in den Lektionen (dort ist Enter = Prüfen).
 - Ergebnis: kurzer Bericht an Noah (was gut ist, was angepasst werden sollte, Empfehlung für
   Klasse 6–13). **Noah entscheidet**, ob Klasse 6–13 komplett oder nur in Auswahl ausgebaut werden.
 
