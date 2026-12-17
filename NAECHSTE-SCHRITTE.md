@@ -3,6 +3,24 @@
 Stand: 17.12.2026. **Zuerst lesen, bevor etwas gebaut wird.** Noah hat ausdrücklich gesagt:
 **noch nicht mit dem Ausbau von „Daten“ (K5) anfangen.** Erst die zwei Schritte unten.
 
+## Entscheidungen Noah, 17.12.2026 (abends) – verbindlich für das Ausbau-Muster
+
+- **Ablauf mit Agenten:** Autor-Agent je Themenfeld (eigener git worktree, schreibt nur seine `.qmd`) →
+  technische Prüfung (Schnellcheck HTML + Checker nativ in Python + Browser-Stichprobe) → Prüfer-Agent mit
+  frischem Kontext (rechnet jede Lösung nach, Lehrplan, Alter, Sterne, Sachkontext, Dopplungen, Lösbarkeit)
+  → höchstens zwei Nachbesserungsrunden → Zusammenführen zentral (sidebar.py, Render, Commit, Push).
+  Autor = Sonnet, Prüfer = Opus, als feste Rollen in `.claude/agents/`. 4–6 Themenfelder parallel.
+- **Ton nach Alter:** Kl. 5–6 bunt/verspielt, Geschichten, Figuren; Kl. 7–8 locker mit Humor (Handy, Gaming,
+  Taschengeld); Kl. 9–10 sachlich-locker (Handyvertrag, Ferienjob, Abos); Kl. 11–13 klar, direkt,
+  Abitur-Operatoren. Keine echten Marken, realistische Zahlen (2026), kein aufgesetzter Jugendton.
+  **In höheren Klassen ein paar Aufgaben im Stil der jüngeren Stufe einstreuen, nie umgekehrt.**
+- **Rechenarten nicht abwechseln:** Ein Teilbereich übt **eine** Rechenart (bzw. einen Aufgabentyp).
+  Gegenüberstellung (z. B. Plus/Minus) gern im Erklär-/Merkkasten, aber **nicht** Aufgabe 1 mal, Aufgabe 2
+  geteilt, Aufgabe 3 wieder mal. Gemischtes Üben nur als **„Päckchen“**: eine Aufgabe mit vielen Teilaufgaben
+  (10–20 Felder, nach Art gruppiert), wie früher im Heft. **Klasse 5 entsprechend umbauen** (z. B.
+  `00-grundlagen/01-kopfrechnen.qmd`: Aufg. 1 mal, 2 geteilt, 4 beides).
+- **Pilot:** Klasse 6 „Brüche“ über den ganzen Ablauf, dann Ergebnis an Noah, dann in Wellen skalieren.
+
 ## Schritt 1 – Muster für effizienten Ausbau aller Kapitel erstellen
 
 Ziel: ein festes, möglichst effizientes Vorgehen (Vorlage/Checkliste), mit dem **alle** Lektionen
