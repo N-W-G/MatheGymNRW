@@ -1,0 +1,147 @@
+---
+title: "Test: Brüche und Dezimalzahlen addieren und subtrahieren"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Gleichnamige Brüche** (6 P.): Berechne. Gib jedes Ergebnis als **vollständig gekürzten Bruch** an,
+auch wenn er größer als 1 ist (z. B. `5/4`). Erst drei Additionen, dann drei Subtraktionen.
+
+```{math-exercise}
+#| label: k6-add-test-1
+#| thema: klasse-6/05-addieren/01-gleichnamig
+#| mode: exact
+#| field-labels: a, b, c, d, e, f
+a) $\frac{3}{11} + \frac{5}{11} =$ _[8/11]
+b) $\frac{7}{12} + \frac{8}{12} =$ _[5/4]
+c) $\frac{5}{9} + \frac{2}{9} + \frac{1}{9} =$ _[8/9]
+d) $\frac{9}{10} - \frac{4}{10} =$ _[1/2]
+e) $1 - \frac{3}{8} =$ _[5/8]
+f) $\frac{11}{15} - \frac{7}{15} =$ _[4/15]
+```
+
+::: {.solution}
+a) $\frac{8}{11}$ b) $\frac{15}{12} = \frac{5}{4}$ c) $\frac{8}{9}$ d) $\frac{5}{10} = \frac{1}{2}$ e) $\frac{8}{8} - \frac{3}{8} = \frac{5}{8}$ f) $\frac{4}{15}$
+:::
+
+**Aufgabe 2 – Ein Nenner ist ein Vielfaches des anderen** (6 P.): Ergebnis als vollständig gekürzter Bruch
+(auch größer als 1, z. B. `7/6`). Erst Additionen, dann Subtraktionen.
+
+```{math-exercise}
+#| label: k6-add-test-2
+#| thema: klasse-6/05-addieren/02-vielfaches
+#| mode: exact
+#| field-labels: a, b, c, d, e, f
+a) $\frac{1}{2} + \frac{3}{8} =$ _[7/8]
+b) $\frac{3}{4} + \frac{5}{12} =$ _[7/6]
+c) $\frac{2}{3} + \frac{4}{9} =$ _[10/9]
+d) $\frac{5}{6} - \frac{1}{3} =$ _[1/2]
+e) $\frac{7}{10} - \frac{2}{5} =$ _[3/10]
+f) $\frac{11}{12} - \frac{1}{4} =$ _[2/3]
+```
+
+::: {.solution}
+a) $\frac{4}{8} + \frac{3}{8} = \frac{7}{8}$ b) $\frac{9}{12} + \frac{5}{12} = \frac{14}{12} = \frac{7}{6}$ c) $\frac{6}{9} + \frac{4}{9} = \frac{10}{9}$ d) $\frac{5}{6} - \frac{2}{6} = \frac{3}{6} = \frac{1}{2}$ e) $\frac{7}{10} - \frac{4}{10} = \frac{3}{10}$ f) $\frac{11}{12} - \frac{3}{12} = \frac{8}{12} = \frac{2}{3}$
+:::
+
+**Aufgabe 3 – Beliebige Nenner** (6 P.): Ergebnis als vollständig gekürzter Bruch (auch größer als 1, z. B. `29/24`).
+Erst Additionen, dann Subtraktionen.
+
+```{math-exercise}
+#| label: k6-add-test-3
+#| thema: klasse-6/05-addieren/03-beliebig
+#| mode: exact
+#| field-labels: a, b, c, d, e, f
+a) $\frac{1}{3} + \frac{1}{4} =$ _[7/12]
+b) $\frac{2}{5} + \frac{1}{2} =$ _[9/10]
+c) $\frac{5}{6} + \frac{3}{8} =$ _[29/24]
+d) $\frac{3}{4} - \frac{2}{3} =$ _[1/12]
+e) $\frac{7}{10} - \frac{1}{4} =$ _[9/20]
+f) $\frac{4}{5} - \frac{3}{7} =$ _[13/35]
+```
+
+::: {.solution}
+a) $\frac{4}{12} + \frac{3}{12} = \frac{7}{12}$ b) $\frac{4}{10} + \frac{5}{10} = \frac{9}{10}$ c) $\frac{20}{24} + \frac{9}{24} = \frac{29}{24}$ d) $\frac{9}{12} - \frac{8}{12} = \frac{1}{12}$ e) $\frac{14}{20} - \frac{5}{20} = \frac{9}{20}$ f) $\frac{28}{35} - \frac{15}{35} = \frac{13}{35}$
+:::
+
+**Aufgabe 4 – Gemischte Zahlen** (6 P.): Gib das Ergebnis als gemischte Zahl an: in drei Feldern *Ganze*, *Zähler*, *Nenner* (Bruchteil gekürzt).
+
+```{math-exercise}
+#| label: k6-add-test-4
+#| thema: klasse-6/05-addieren/04-gemischte-zahlen
+#| field-labels: a Ganze, a Zähler, a Nenner, b Ganze, b Zähler, b Nenner
+a) $3\frac{2}{5} + 1\frac{4}{5} =$ Ganze: _[5] Zähler: _[1] Nenner: _[5]
+b) $6\frac{1}{4} - 2\frac{3}{4} =$ Ganze: _[3] Zähler: _[1] Nenner: _[2]
+```
+
+::: {.solution}
+a) Ganze: $3 + 1 = 4$, Bruchteile: $\frac{2}{5} + \frac{4}{5} = \frac{6}{5} = 1\frac{1}{5}$, zusammen $5\frac{1}{5}$.
+b) $6\frac{1}{4} = 5\frac{5}{4}$; $5 - 2 = 3$, $\frac{5}{4} - \frac{3}{4} = \frac{2}{4} = \frac{1}{2}$, also $3\frac{1}{2}$.
+:::
+
+**Aufgabe 5 – Dezimalzahlen** (6 P.)
+
+```{math-exercise}
+#| label: k6-add-test-5
+#| thema: klasse-6/05-addieren/05-dezimalzahlen
+#| field-labels: a, b, c, d, e, f
+a) $5{,}6 + 3{,}45 =$ _[9.05]
+b) $12{,}6 + 0{,}75 =$ _[13.35]
+c) $3{,}25 + 10 + 0{,}4 =$ _[13.65]
+d) $20 - 7{,}35 =$ _[12.65]
+e) $8{,}4 - 2{,}65 =$ _[5.75]
+f) $15{,}02 - 7{,}8 =$ _[7.22]
+```
+
+::: {.solution}
+a) $9{,}05$ b) $13{,}35$ c) $3{,}25 + 10{,}00 + 0{,}40 = 13{,}65$ d) $20{,}00 - 7{,}35 = 12{,}65$ e) $8{,}40 - 2{,}65 = 5{,}75$ f) $15{,}02 - 7{,}80 = 7{,}22$
+:::
+
+**Aufgabe 6 – Pizzaabend** (2 P.): Mia isst $\frac{1}{3}$ einer Pizza, Ben isst $\frac{1}{4}$ derselben Pizza.
+
+```{math-exercise}
+#| label: k6-add-test-6
+#| thema: klasse-6/05-addieren/06-sachaufgaben-paeckchen
+#| field-labels: Gegessen, Übrig
+Welcher Bruchteil der Pizza wurde gegessen? _[7/12]
+Welcher Bruchteil ist übrig? _[5/12]
+```
+
+::: {.solution}
+Gegessen: $\frac{4}{12} + \frac{3}{12} = \frac{7}{12}$. Übrig: $1 - \frac{7}{12} = \frac{5}{12}$.
+:::
+
+**Aufgabe 7 – Am Kiosk** (2 P.): Aylin kauft ein Eis für $2{,}40$ €, eine Sticker-Tüte für $1{,}85$ € und Kaugummi für $0{,}95$ €.
+Sie bezahlt mit einem $10$-€-Schein.
+
+```{math-exercise}
+#| label: k6-add-test-7
+#| thema: klasse-6/05-addieren/06-sachaufgaben-paeckchen
+#| field-labels: Gesamtpreis, Rückgeld
+Gesamtpreis in €: _[5.2]
+Rückgeld in €: _[4.8]
+```
+
+::: {.solution}
+Gesamtpreis: $2{,}40 + 1{,}85 + 0{,}95 = 5{,}20$ €. Rückgeld: $10{,}00 - 5{,}20 = 4{,}80$ €.
+:::
+
+**Aufgabe 8 – Knobelaufgabe** (2 P.): Zwei Zahlen haben die Summe $1{,}5$ und den Unterschied $0{,}3$ (die erste ist die größere).
+
+```{math-exercise}
+#| label: k6-add-test-8
+#| thema: klasse-6/05-addieren/05-dezimalzahlen
+#| field-labels: Größere Zahl, Kleinere Zahl
+Größere Zahl: _[0.9]
+Kleinere Zahl: _[0.6]
+```
+
+::: {.solution}
+$0{,}9 + 0{,}6 = 1{,}5$ und $0{,}9 - 0{,}6 = 0{,}3$.
+:::
+
+:::

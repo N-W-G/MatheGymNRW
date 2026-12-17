@@ -1,131 +1,359 @@
 ---
-title: "Gleichnamige und ungleichnamige Brüche addieren"
-description: "Brüche addieren und subtrahieren – mit gleichem und verschiedenem Nenner."
+title: "Gleichnamige Brüche addieren und subtrahieren"
+description: "Brüche mit gleichem Nenner zusammenzählen und abziehen – mit Pizza, Stickeralbum und Limonade."
 engine: markdown
 ---
 
+Eine Pizza ist in 8 gleich große Stücke geschnitten. Mia isst 3 Stücke, Ben isst 2 Stücke. Zusammen sind das 5 Stücke
+von 8. Genau so rechnest du mit **gleichnamigen** Brüchen: Die Stücke haben dieselbe Größe, du zählst nur,
+wie viele es sind.
+
 ::: {.merke}
-- **Gleichnamige** Brüche (gleicher Nenner): Zähler addieren/subtrahieren, Nenner bleibt: $\frac{2}{7} + \frac{3}{7} = \frac{5}{7}$.
-- **Ungleichnamige** Brüche: zuerst auf einen **gemeinsamen Nenner** bringen ([Hauptnenner]{.begriff} = kgV der Nenner):
-  $\frac{1}{4} + \frac{1}{6} = \frac{3}{12} + \frac{2}{12} = \frac{5}{12}$.
-- Ergebnis am Ende kürzen.
+**Gleichnamige Brüche** (gleicher Nenner)
+
+- Zähler addieren bzw. subtrahieren, der **Nenner bleibt**.
+- $\frac{3}{8} + \frac{2}{8} = \frac{5}{8}$ und $\frac{5}{8} - \frac{2}{8} = \frac{3}{8}$
+- Am Ende **kürzen**, wenn es geht.
 :::
 
-Gib Brüche als `a/b` ein, z. B. `5/12`.
+Gib Brüche als `a/b` ein, z. B. `5/8`.
 
-## Vorgemacht
+## 1 · Gleichnamige Brüche addieren
 
-::: {.schrittweise titel="Ungleichnamige Brüche addieren"}
-Berechne $\frac{2}{3} + \frac{3}{4}$.
+### Vorgemacht
 
-::: {.schritt frage="Kannst du die Zähler einfach addieren?"}
-**Nenner vergleichen:** $3$ und $4$ sind verschieden – die Brüche sind **ungleichnamig**. Erst gleichnamig machen!
+::: {.schrittweise titel="Pizza-Stücke zusammenzählen"}
+Berechne $\frac{3}{10} + \frac{4}{10}$.
+
+::: {.schritt frage="Haben beide Brüche den gleichen Nenner?"}
+**Nenner prüfen:** Beide haben den Nenner $10$ – die Stücke sind gleich groß. Du darfst direkt rechnen.
 :::
 
-::: {.schritt frage="Welche Zahl ist durch 3 und durch 4 teilbar – und möglichst klein?"}
-**Hauptnenner suchen:** Vielfache von $4$: $4, 8, 12, \ldots$ – die $12$ ist auch durch $3$ teilbar. Hauptnenner $12$.
-:::
-
-::: {.schritt}
-**Erweitern:** $\;\frac{2}{3} = \frac{2 \cdot 4}{3 \cdot 4} = \frac{8}{12}$ $\;$ und $\;\frac{3}{4} = \frac{3 \cdot 3}{4 \cdot 3} = \frac{9}{12}$
+::: {.schritt frage="Was passiert mit dem Nenner, was mit den Zählern?"}
+**Zähler addieren, Nenner behalten:** $\;\frac{3}{10} + \frac{4}{10} = \frac{3+4}{10} = \frac{7}{10}$
 
 ::: {.warum}
-Beim Erweitern bleibt der Wert gleich – du teilst die Stücke nur feiner. $\frac{2}{3}$ einer Pizza sind genauso viel wie $\frac{8}{12}$.
+Der Nenner sagt nur, wie groß ein Stück ist (Zehntel). Wenn du Zehntel und Zehntel zusammenlegst,
+bleiben es Zehntel – es werden nur mehr davon.
 :::
+:::
+
+::: {.schritt frage="Kann man kürzen?"}
+**Kürzen?** $7$ und $10$ haben keinen gemeinsamen Teiler. Das Ergebnis ist $\frac{7}{10}$.
+Bei $\frac{3}{10} + \frac{5}{10} = \frac{8}{10}$ könntest du mit $2$ kürzen: $\frac{4}{5}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-add-gleich-1
+#| zufall: |
+#|   n = {5, 6, 7, 8, 9, 10, 11, 12}
+#|   a = 1..6
+#|   b = 1..6
+#|   bedingung: a + b < n
+Berechne: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } =$ _[{{a+b}}/{{n}}]
+#| loesung
+Gleicher Nenner: Zähler addieren, Nenner bleibt.
+
+$\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } = \frac{ {{a+b}} }{ {{n}} }$
+```
+
+::: {.hint}
+Addiere nur die Zähler. Der Nenner bleibt, wie er ist.
+:::
+
+**Aufgabe 2** ★ Jetzt vollständig gekürzt!
+
+```{math-exercise}
+#| label: k6-add-gleich-2
+#| mode: exact
+#| zufall: |
+#|   n = {6, 8, 9, 10, 12, 15, 16, 18, 20}
+#|   a = 1..9
+#|   b = 1..9
+#|   bedingung: a + b < n
+#|   g = ggt(a + b, n)
+#|   bedingung: g > 1
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } =$ _[{{(a+b)//g}}/{{n//g}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } = \frac{ {{a+b}} }{ {{n}} }$
+
+Kürzen mit ${{g}}$: $\frac{ {{a+b}} }{ {{n}} } = \frac{ {{(a+b)//g}} }{ {{n//g}} }$
+```
+
+::: {.hint}
+Erst addieren, dann beide Zahlen durch dieselbe Zahl teilen, bis es nicht mehr geht.
+:::
+
+**Aufgabe 3** ★★ Ergebnis größer als ein Ganzes
+
+```{math-exercise}
+#| label: k6-add-gleich-3
+#| zufall: |
+#|   n = {4, 5, 6, 7, 8, 9, 10, 12}
+#|   a = 3..11
+#|   b = 3..11
+#|   bedingung: a < n
+#|   bedingung: b < n
+#|   bedingung: a + b > n
+Gib das Ergebnis als unechten Bruch an: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } =$ _[{{a+b}}/{{n}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } = \frac{ {{a+b}} }{ {{n}} }$
+
+Der Zähler ist größer als der Nenner, das Ergebnis ist also mehr als ein Ganzes.
+```
+
+::: {.hint}
+Das Ergebnis darf ein unechter Bruch sein (Zähler größer als Nenner). Du musst nichts umwandeln.
+:::
+
+**Aufgabe 4** ★★ Drei Brüche
+
+```{math-exercise}
+#| label: k6-add-gleich-4
+#| mode: exact
+#| zufall: |
+#|   n = {10, 12, 15, 16, 18, 20}
+#|   a = 1..8
+#|   b = 1..8
+#|   c = 1..8
+#|   bedingung: a + b + c < n
+#|   g = ggt(a + b + c, n)
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } + \frac{ {{c}} }{ {{n}} } =$ _[{{(a+b+c)//g}}/{{n//g}}]
+#| loesung
+Alle Zähler addieren: ${{a}} + {{b}} + {{c}} = {{a+b+c}}$
+
+$\frac{ {{a+b+c}} }{ {{n}} }$, gekürzt: $\frac{ {{(a+b+c)//g}} }{ {{n//g}} }$
+```
+
+::: {.hint}
+Du kannst alle drei Zähler auf einmal addieren. Kürzen nicht vergessen.
+:::
+
+**Aufgabe 5** ★★★ Welcher Zähler fehlt?
+
+```{math-exercise}
+#| label: k6-add-gleich-5
+#| zufall: |
+#|   n = {8, 9, 10, 12, 15, 16, 20}
+#|   a = 1..9
+#|   c = 3..19
+#|   bedingung: a < c
+#|   bedingung: c < n
+Welche Zahl gehört in die Lücke? $\frac{ {{a}} }{ {{n}} } + \frac{?}{ {{n}} } = \frac{ {{c}} }{ {{n}} }$
+
+Fehlender Zähler: _[{{c-a}}]
+#| loesung
+Der Zähler muss von ${{a}}$ auf ${{c}}$ wachsen: ${{c}} - {{a}} = {{c-a}}$.
+
+Probe: $\frac{ {{a}} }{ {{n}} } + \frac{ {{c-a}} }{ {{n}} } = \frac{ {{c}} }{ {{n}} }$
+```
+
+::: {.hint}
+Überlege: Wie viel muss zu $a$ dazukommen, damit $c$ herauskommt?
+:::
+
+**Aufgabe 6** ★★ 📖 Sachaufgabe: Stickeralbum
+
+```{math-exercise}
+#| label: k6-add-gleich-6
+#| mode: exact
+#| zufall: |
+#|   name = {"Emil", "Lea", "Mia", "Ben", "Aylin"}
+#|   n = {8, 10, 12, 15, 20}
+#|   a = 2..9
+#|   b = 2..9
+#|   bedingung: a + b < n
+#|   g = ggt(a + b, n)
+{{name}} klebt am Montag $\frac{ {{a}} }{ {{n}} }$ eines Stickeralbums voll, am Dienstag noch $\frac{ {{b}} }{ {{n}} }$ des Albums.
+Welcher Bruchteil des Albums ist jetzt voll? Kürze vollständig.
+
+Antwort: _[{{(a+b)//g}}/{{n//g}}] des Albums
+#| loesung
+$\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } = \frac{ {{a+b}} }{ {{n}} } = \frac{ {{(a+b)//g}} }{ {{n//g}} }$
+```
+
+::: {.hint}
+Beide Bruchteile beziehen sich auf dasselbe Album. Addiere sie.
+:::
+
+## 2 · Gleichnamige Brüche subtrahieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Limonade abziehen"}
+In einer Kanne sind $\frac{11}{12}$ Liter Limonade. Lea trinkt $\frac{5}{12}$ Liter. Wie viel bleibt?
+
+::: {.schritt frage="Welche Rechnung brauchst du?"}
+**Rechnung aufstellen:** Es wird etwas weggenommen, also $\;\frac{11}{12} - \frac{5}{12}$
+:::
+
+::: {.schritt frage="Was machst du mit den Zählern?"}
+**Zähler subtrahieren, Nenner behalten:** $\;\frac{11-5}{12} = \frac{6}{12}$
 :::
 
 ::: {.schritt}
-**Zähler addieren**, Nenner bleibt: $\;\frac{8}{12} + \frac{9}{12} = \frac{17}{12}$
-:::
-
-::: {.schritt}
-**Kürzen?** $17$ ist eine Primzahl, also nicht kürzbar. Als gemischte Zahl: $\;\frac{17}{12} = 1\frac{5}{12}$
+**Kürzen:** Mit $6$ kürzen ergibt $\frac{6}{12} = \frac{1}{2}$. Es bleibt ein halber Liter.
 :::
 :::
 
-## Deine Aufgaben
+### Deine Aufgaben
 
-**Aufgabe 1:** Berechne.
+**Aufgabe 7** ★
 
 ```{math-exercise}
-#| label: k6-add-bruch-1
-#| mode: exact
-#| field-labels: a, b
-a) $\frac{3}{8} + \frac{2}{8} =$ _[5/8]
-b) $\frac{9}{10} - \frac{3}{10} =$ _[3/5]
+#| label: k6-add-gleich-7
+#| zufall: |
+#|   n = {5, 6, 7, 8, 9, 10, 11, 12}
+#|   b = 1..8
+#|   a = 2..11
+#|   bedingung: a < n
+#|   bedingung: b < a
+Berechne: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{n}} } =$ _[{{a-b}}/{{n}}]
+#| loesung
+Gleicher Nenner: Zähler subtrahieren, Nenner bleibt.
+
+$\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{n}} } = \frac{ {{a-b}} }{ {{n}} }$
 ```
 
 ::: {.hint}
-b) Ergebnis kürzen.
+Ziehe nur die Zähler voneinander ab. Der Nenner bleibt.
 :::
 
-::: {.solution}
-a) $\frac58$ b) $\frac{6}{10} = \frac35$
-:::
-
-**Aufgabe 2:** Berechne mit gemeinsamem Nenner.
+**Aufgabe 8** ★ Jetzt vollständig gekürzt!
 
 ```{math-exercise}
-#| label: k6-add-bruch-2
+#| label: k6-add-gleich-8
 #| mode: exact
-#| field-labels: a, b, c
-a) $\frac{1}{2} + \frac{1}{3} =$ _[5/6]
-b) $\frac{3}{4} - \frac{2}{3} =$ _[1/12]
-c) $\frac{2}{5} + \frac{3}{10} =$ _[7/10]
+#| zufall: |
+#|   n = {6, 8, 9, 10, 12, 15, 16, 18, 20}
+#|   a = 3..19
+#|   b = 1..17
+#|   bedingung: a < n
+#|   bedingung: b < a
+#|   g = ggt(a - b, n)
+#|   bedingung: g > 1
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{n}} } =$ _[{{(a-b)//g}}/{{n//g}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{n}} } = \frac{ {{a-b}} }{ {{n}} }$
+
+Kürzen mit ${{g}}$: $\frac{ {{a-b}} }{ {{n}} } = \frac{ {{(a-b)//g}} }{ {{n//g}} }$
 ```
 
 ::: {.hint}
-Hauptnenner: a) 6 b) 12 c) 10.
+Erst subtrahieren, dann kürzen, bis es nicht mehr geht.
 :::
 
-::: {.solution}
-a) $\frac36 + \frac26 = \frac56$ b) $\frac{9}{12} - \frac{8}{12} = \frac{1}{12}$ c) $\frac{4}{10} + \frac{3}{10} = \frac{7}{10}$
-:::
-
-**Aufgabe 3:** Berechne $1 - \frac{3}{7}$.
+**Aufgabe 9** ★★ Vom Ganzen abziehen
 
 ```{math-exercise}
-#| label: k6-add-bruch-3
+#| label: k6-add-gleich-9
 #| mode: exact
-_[4/7]
+#| zufall: |
+#|   n = {4, 5, 6, 7, 8, 9, 10, 12}
+#|   a = 1..11
+#|   bedingung: a < n
+#|   g = ggt(n - a, n)
+Berechne und kürze vollständig: $1 - \frac{ {{a}} }{ {{n}} } =$ _[{{(n-a)//g}}/{{n//g}}]
+#| loesung
+Ein Ganzes sind $\frac{ {{n}} }{ {{n}} }$, also
+
+$1 - \frac{ {{a}} }{ {{n}} } = \frac{ {{n}} }{ {{n}} } - \frac{ {{a}} }{ {{n}} } = \frac{ {{n-a}} }{ {{n}} } = \frac{ {{(n-a)//g}} }{ {{n//g}} }$
 ```
 
 ::: {.hint}
-$1 = \frac77$.
+Schreibe die $1$ als Bruch mit demselben Nenner, zum Beispiel $1 = \frac{8}{8}$.
 :::
 
-::: {.solution}
-$\frac47$.
-:::
-
-**Aufgabe 4:** Ole trinkt vormittags $\frac{1}{4}$ Liter und nachmittags $\frac{3}{8}$ Liter Wasser. Wie viel ist das zusammen?
+**Aufgabe 10** ★★ Zweimal abziehen
 
 ```{math-exercise}
-#| label: k6-add-bruch-4
+#| label: k6-add-gleich-10
 #| mode: exact
-_[5/8] Liter
+#| zufall: |
+#|   n = {12, 15, 16, 18, 20}
+#|   a = 6..19
+#|   b = 1..5
+#|   c = 1..5
+#|   bedingung: a < n
+#|   bedingung: b + c < a
+#|   g = ggt(a - b - c, n)
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{n}} } - \frac{ {{c}} }{ {{n}} } =$ _[{{(a-b-c)//g}}/{{n//g}}]
+#| loesung
+${{a}} - {{b}} - {{c}} = {{a-b-c}}$, also $\frac{ {{a-b-c}} }{ {{n}} } = \frac{ {{(a-b-c)//g}} }{ {{n//g}} }$
 ```
 
 ::: {.hint}
-$\frac14 = \frac28$.
+Rechne von links nach rechts: erst den ersten Zähler abziehen, dann den zweiten.
 :::
 
-::: {.solution}
-$\frac28 + \frac38 = \frac58$ Liter.
-:::
-
-**Aufgabe 5:** ⭐ $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} = ?$
+**Aufgabe 11** ★★★ Welcher Zähler steht am Anfang?
 
 ```{math-exercise}
-#| label: k6-add-bruch-5
-#| mode: exact
-_[15/16]
+#| label: k6-add-gleich-11
+#| zufall: |
+#|   n = {8, 9, 10, 12, 15, 16, 20}
+#|   b = 2..9
+#|   c = 1..9
+#|   bedingung: b + c < n
+Welche Zahl gehört in die Lücke? $\frac{?}{ {{n}} } - \frac{ {{b}} }{ {{n}} } = \frac{ {{c}} }{ {{n}} }$
+
+Fehlender Zähler: _[{{b+c}}]
+#| loesung
+Wenn du ${{b}}$ abziehst und ${{c}}$ übrig bleibt, war der Zähler vorher ${{b}} + {{c}} = {{b+c}}$.
+
+Probe: $\frac{ {{b+c}} }{ {{n}} } - \frac{ {{b}} }{ {{n}} } = \frac{ {{c}} }{ {{n}} }$
 ```
 
 ::: {.hint}
-Alles auf Sechzehntel bringen.
+Rechne rückwärts: Das Gegenteil von Abziehen ist Addieren.
+:::
+
+**Aufgabe 12** ★★ 🥤 Sachaufgabe: Limonade
+
+```{math-exercise}
+#| label: k6-add-gleich-12
+#| mode: exact
+#| zufall: |
+#|   name = {"Lea", "Ben", "Mia", "Emil", "Aylin"}
+#|   n = {8, 10, 12, 16, 20}
+#|   a = 9..19
+#|   b = 2..8
+#|   bedingung: a < n
+#|   bedingung: b < a
+#|   g = ggt(a - b, n)
+In einer Kanne sind $\frac{ {{a}} }{ {{n}} }$ Liter Limonade. {{name}} trinkt $\frac{ {{b}} }{ {{n}} }$ Liter.
+Wie viel Liter sind noch in der Kanne? Kürze vollständig.
+
+Antwort: _[{{(a-b)//g}}/{{n//g}}] Liter
+#| loesung
+$\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{n}} } = \frac{ {{a-b}} }{ {{n}} } = \frac{ {{(a-b)//g}} }{ {{n//g}} }$ Liter
+```
+
+::: {.hint}
+Es wird etwas weggenommen – das ist eine Subtraktion.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Summe und Unterschied
+
+Zwei Brüche haben den Nenner $9$. Ihre Summe ist $\frac{7}{9}$, ihr Unterschied ist $\frac{1}{9}$.
+Wie heißen die beiden Brüche?
+
+```{math-exercise}
+#| label: k6-add-gleich-13
+#| field-labels: Größerer Bruch, Kleinerer Bruch
+Größerer Bruch: _[4/9]
+Kleinerer Bruch: _[3/9]
+```
+
+::: {.hint}
+Suche zwei Zahlen, die zusammen $7$ ergeben und sich um $1$ unterscheiden. Probiere: $6+1$, $5+2$, $4+3$ …
 :::
 
 ::: {.solution}
-$\frac{8 + 4 + 2 + 1}{16} = \frac{15}{16}$ – es fehlt nur $\frac{1}{16}$ zum Ganzen.
+Es sind $\frac{4}{9}$ und $\frac{3}{9}$ (gekürzt $\frac{1}{3}$): $\;\frac{4}{9} + \frac{3}{9} = \frac{7}{9}$ und $\frac{4}{9} - \frac{3}{9} = \frac{1}{9}$.
 :::

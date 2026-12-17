@@ -1,0 +1,462 @@
+---
+title: "Brüche mit beliebigen Nennern addieren und subtrahieren"
+description: "Den Hauptnenner finden und Drittel mit Vierteln, Sechstel mit Neuntel und andere Paare zusammenbringen."
+engine: markdown
+---
+
+Drittel und Viertel – kein Nenner passt in den anderen. Jetzt brauchst du einen **neuen** Nenner, in den
+beide passen: den **Hauptnenner**. Damit kannst du jedes Bruchpaar zusammenbringen.
+
+::: {.merke}
+**Hauptnenner finden** = kleinstes gemeinsames Vielfaches ([kgV]{.begriff}) der Nenner
+
+1. Hauptnenner bestimmen: Vielfache des größeren Nenners aufschreiben, bis der kleinere hineinpasst.
+2. Beide Brüche auf den Hauptnenner **erweitern**.
+3. Zähler addieren oder subtrahieren, kürzen.
+
+$\frac{1}{3} + \frac{1}{4} = \frac{4}{12} + \frac{3}{12} = \frac{7}{12}$
+:::
+
+## 1 · Addieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Sechstel und Neuntel"}
+Berechne $\frac{5}{6} + \frac{4}{9}$.
+
+::: {.schritt frage="Passt $6$ in $9$ oder $9$ in $6$?"}
+**Nenner vergleichen:** Weder noch. Also brauchen wir einen neuen gemeinsamen Nenner.
+:::
+
+::: {.schritt frage="Welche Vielfachen hat die $9$?"}
+**Hauptnenner suchen:** Vielfache von $9$: $9, 18, \ldots$ – die $18$ ist durch $6$ teilbar. Hauptnenner: $18$.
+:::
+
+::: {.schritt}
+**Erweitern:** $\;\frac{5}{6} = \frac{5 \cdot 3}{6 \cdot 3} = \frac{15}{18}$ $\;$ und $\;\frac{4}{9} = \frac{4 \cdot 2}{9 \cdot 2} = \frac{8}{18}$
+
+::: {.warum}
+Du erweiterst mit der Zahl, mit der der alte Nenner multipliziert werden muss, um den Hauptnenner zu ergeben:
+$6 \cdot 3 = 18$ und $9 \cdot 2 = 18$.
+:::
+:::
+
+::: {.schritt}
+**Addieren:** $\;\frac{15}{18} + \frac{8}{18} = \frac{23}{18}$. Kürzen geht nicht ($23$ ist eine Primzahl).
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Nenner ohne gemeinsamen Teiler
+
+```{math-exercise}
+#| label: k6-add-bel-1
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 1..4
+#|   b = 1..6
+#|   bedingung: n != m
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   K = n*m
+#|   s = a*m + b*n
+#|   bedingung: s < K
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Berechne: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{s}}/{{K}}]
+#| loesung
+Hauptnenner: ${{n}} \cdot {{m}} = {{K}}$
+
+$\frac{ {{a}} }{ {{n}} } = \frac{ {{a*m}} }{ {{K}} }$ und $\frac{ {{b}} }{ {{m}} } = \frac{ {{b*n}} }{ {{K}} }$
+
+$\frac{ {{a*m}} }{ {{K}} } + \frac{ {{b*n}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} }$
+```
+
+::: {.hint}
+Wenn die Nenner keinen gemeinsamen Teiler haben, multiplizierst du sie einfach miteinander.
+:::
+
+**Aufgabe 2** ★ Hauptnenner suchen, vollständig kürzen
+
+```{math-exercise}
+#| label: k6-add-bel-2
+#| mode: exact
+#| zufall: |
+#|   n = {4, 6, 8}
+#|   m = {6, 9, 10, 12}
+#|   a = 1..7
+#|   b = 1..11
+#|   bedingung: n != m
+#|   bedingung: m % n != 0
+#|   bedingung: n % m != 0
+#|   K = kgv(n, m)
+#|   bedingung: K <= 24
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   s = a*(K//n) + b*(K//m)
+#|   bedingung: s < K
+#|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{s//g}}/{{K//g}}]
+#| loesung
+Hauptnenner: kgV(${{n}}$, ${{m}}$) $= {{K}}$
+
+$\frac{ {{a}} }{ {{n}} } = \frac{ {{a*(K//n)}} }{ {{K}} }$ und $\frac{ {{b}} }{ {{m}} } = \frac{ {{b*(K//m)}} }{ {{K}} }$
+
+$\frac{ {{a*(K//n)}} }{ {{K}} } + \frac{ {{b*(K//m)}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} } = \frac{ {{s//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Der Hauptnenner ist kleiner als das Produkt der Nenner, wenn die Nenner einen gemeinsamen Teiler haben.
+Schreibe die Vielfachen des größeren Nenners auf.
+:::
+
+**Aufgabe 3** ★★ Ergebnis größer als ein Ganzes
+
+```{math-exercise}
+#| label: k6-add-bel-3
+#| mode: exact
+#| zufall: |
+#|   n = {6, 8, 9, 10, 12}
+#|   m = {4, 6, 8, 9, 10, 12, 15}
+#|   a = 3..11
+#|   b = 3..14
+#|   bedingung: n != m
+#|   bedingung: m % n != 0
+#|   bedingung: n % m != 0
+#|   K = kgv(n, m)
+#|   bedingung: K <= 45
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   s = a*(K//n) + b*(K//m)
+#|   bedingung: s > K
+#|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Gib das Ergebnis als vollständig gekürzten unechten Bruch an: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } =$ _[{{s//g}}/{{K//g}}]
+#| loesung
+Hauptnenner: kgV(${{n}}$, ${{m}}$) $= {{K}}$
+
+$\frac{ {{a*(K//n)}} }{ {{K}} } + \frac{ {{b*(K//m)}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} } = \frac{ {{s//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Ist der Zähler größer als der Nenner, ist das Ergebnis größer als $1$. Kürzen darfst du trotzdem.
+:::
+
+**Aufgabe 4** ★★ Drei Brüche
+
+```{math-exercise}
+#| label: k6-add-bel-4
+#| mode: exact
+#| zufall: |
+#|   p = {4, 8, 9, 10, 12}
+#|   b = 1..2
+#|   c = 1..11
+#|   bedingung: c < p
+#|   K = kgv(6, p)
+#|   s = (K//2) + b*(K//3) + c*(K//p)
+#|   bedingung: s % K != 0
+#|   g = ggt(s, K)
+#|   bedingung: ggT(c, p) == 1
+Berechne und kürze vollständig: $\frac{1}{2} + \frac{ {{b}} }{3} + \frac{ {{c}} }{ {{p}} } =$ _[{{s//g}}/{{K//g}}]
+#| loesung
+Hauptnenner: kgV(2, 3, ${{p}}$) $= {{K}}$
+
+$\frac{ {{K//2}} }{ {{K}} } + \frac{ {{b*(K//3)}} }{ {{K}} } + \frac{ {{c*(K//p)}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} } = \frac{ {{s//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Suche einen Nenner, in den alle drei Nenner passen. Dann erweiterst du jeden Bruch.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k6-add-bel-5
+#| mode: exact
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 1..4
+#|   b = 1..6
+#|   bedingung: n != m
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   K = n*m
+#|   s = a*m + b*n
+#|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Ben rechnet: $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} } = \frac{ {{a}} + {{b}} }{ {{n}} + {{m}} } = \frac{ {{a+b}} }{ {{n+m}} }$.
+
+Das ist falsch. Rechne richtig und kürze vollständig: _[{{s//g}}/{{K//g}}]
+#| loesung
+Man darf **nicht** Zähler mit Zähler und Nenner mit Nenner addieren. Die Stücke müssen gleich groß sein.
+
+Hauptnenner ${{K}}$: $\frac{ {{a*m}} }{ {{K}} } + \frac{ {{b*n}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} } = \frac{ {{s//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Prüfe mit einem Beispiel: $\frac{1}{2} + \frac{1}{2}$ müsste $1$ sein, nach Bens Methode wäre es $\frac{2}{4}$.
+:::
+
+**Aufgabe 6** ★★ 🃏 Sachaufgabe: Sammelkarten
+
+```{math-exercise}
+#| label: k6-add-bel-6
+#| mode: exact
+#| zufall: |
+#|   name = {"Ben", "Mia", "Emil", "Lea", "Aylin"}
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 1..4
+#|   b = 1..6
+#|   bedingung: n != m
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   K = n*m
+#|   s = a*m + b*n
+#|   bedingung: s < K
+#|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+In {{name}}s Sammlung sind $\frac{ {{a}} }{ {{n}} }$ aller Karten Tierkarten und $\frac{ {{b}} }{ {{m}} }$ aller Karten Glitzerkarten
+(keine Karte ist beides). Welcher Bruchteil der Sammlung sind Tier- oder Glitzerkarten? Kürze vollständig.
+
+Antwort: _[{{s//g}}/{{K//g}}] der Sammlung
+#| loesung
+Hauptnenner ${{K}}$: $\frac{ {{a*m}} }{ {{K}} } + \frac{ {{b*n}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} } = \frac{ {{s//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Beide Bruchteile beziehen sich auf dieselbe Sammlung. Addiere sie.
+:::
+
+## 2 · Subtrahieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Viertel von Fünfteln abziehen"}
+Berechne $\frac{4}{5} - \frac{3}{4}$.
+
+::: {.schritt frage="Passt ein Nenner in den anderen?"}
+**Nenner vergleichen:** $5$ und $4$ haben keinen gemeinsamen Teiler. Der Hauptnenner ist $5 \cdot 4 = 20$.
+:::
+
+::: {.schritt}
+**Erweitern:** $\;\frac{4}{5} = \frac{16}{20}$ $\;$ und $\;\frac{3}{4} = \frac{15}{20}$
+:::
+
+::: {.schritt}
+**Subtrahieren:** $\;\frac{16}{20} - \frac{15}{20} = \frac{1}{20}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k6-add-bel-7
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 1..4
+#|   b = 1..6
+#|   bedingung: n != m
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: a*m > b*n
+#|   K = n*m
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Berechne: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} } =$ _[{{a*m-b*n}}/{{K}}]
+#| loesung
+Hauptnenner: ${{n}} \cdot {{m}} = {{K}}$
+
+$\frac{ {{a*m}} }{ {{K}} } - \frac{ {{b*n}} }{ {{K}} } = \frac{ {{a*m-b*n}} }{ {{K}} }$
+```
+
+::: {.hint}
+Ohne gemeinsamen Teiler ist der Hauptnenner das Produkt der beiden Nenner.
+:::
+
+**Aufgabe 8** ★ Hauptnenner suchen, vollständig kürzen
+
+```{math-exercise}
+#| label: k6-add-bel-8
+#| mode: exact
+#| zufall: |
+#|   n = {4, 6, 8}
+#|   m = {6, 9, 10, 12}
+#|   a = 1..7
+#|   b = 1..11
+#|   bedingung: n != m
+#|   bedingung: m % n != 0
+#|   bedingung: n % m != 0
+#|   K = kgv(n, m)
+#|   bedingung: K <= 24
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   s = a*(K//n) - b*(K//m)
+#|   bedingung: s > 0
+#|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} } =$ _[{{s//g}}/{{K//g}}]
+#| loesung
+Hauptnenner: kgV(${{n}}$, ${{m}}$) $= {{K}}$
+
+$\frac{ {{a*(K//n)}} }{ {{K}} } - \frac{ {{b*(K//m)}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} } = \frac{ {{s//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Schreibe die Vielfachen des größeren Nenners auf, bis der kleinere hineinpasst.
+:::
+
+**Aufgabe 9** ★★ Was bleibt vom Ganzen übrig?
+
+```{math-exercise}
+#| label: k6-add-bel-9
+#| mode: exact
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 1..4
+#|   b = 1..6
+#|   bedingung: n != m
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   K = n*m
+#|   s = a*m + b*n
+#|   bedingung: s < K
+#|   g = ggt(K - s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Berechne und kürze vollständig: $1 - \frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} } =$ _[{{(K-s)//g}}/{{K//g}}]
+#| loesung
+Hauptnenner ${{K}}$, ein Ganzes sind $\frac{ {{K}} }{ {{K}} }$:
+
+$\frac{ {{K}} }{ {{K}} } - \frac{ {{a*m}} }{ {{K}} } - \frac{ {{b*n}} }{ {{K}} } = \frac{ {{K-s}} }{ {{K}} } = \frac{ {{(K-s)//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Schreibe die $1$ als Bruch mit dem Hauptnenner und ziehe beide Brüche nacheinander ab.
+:::
+
+**Aufgabe 10** ★★ Größere Nenner
+
+```{math-exercise}
+#| label: k6-add-bel-10
+#| mode: exact
+#| zufall: |
+#|   n = {6, 8, 9, 10, 12}
+#|   m = {4, 6, 8, 9, 10, 12, 15}
+#|   a = 3..11
+#|   b = 1..14
+#|   bedingung: n != m
+#|   bedingung: m % n != 0
+#|   bedingung: n % m != 0
+#|   K = kgv(n, m)
+#|   bedingung: K <= 45
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   s = a*(K//n) - b*(K//m)
+#|   bedingung: s > 0
+#|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} } =$ _[{{s//g}}/{{K//g}}]
+#| loesung
+Hauptnenner: kgV(${{n}}$, ${{m}}$) $= {{K}}$
+
+$\frac{ {{a*(K//n)}} }{ {{K}} } - \frac{ {{b*(K//m)}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} } = \frac{ {{s//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Bei größeren Nennern lohnt es sich, den Hauptnenner mit Vielfachen des größeren Nenners zu suchen.
+:::
+
+**Aufgabe 11** ★★★ Welcher Zähler fehlt?
+
+```{math-exercise}
+#| label: k6-add-bel-11
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 1..4
+#|   x = 1..6
+#|   bedingung: n != m
+#|   bedingung: a < n
+#|   bedingung: x < m
+#|   K = n*m
+#|   c = a*m - x*n
+#|   bedingung: c > 0
+#|   bedingung: ggT(a, n) == 1
+Welche Zahl gehört in die Lücke? $\frac{ {{a}} }{ {{n}} } - \frac{?}{ {{m}} } = \frac{ {{c}} }{ {{K}} }$
+
+Fehlender Zähler: _[{{x}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = \frac{ {{a*m}} }{ {{K}} }$. Es bleibt $\frac{ {{c}} }{ {{K}} }$ übrig, also wird $\frac{ {{a*m-c}} }{ {{K}} }$ abgezogen.
+
+$\frac{ {{a*m-c}} }{ {{K}} } = \frac{ {{x}} }{ {{m}} }$ (gekürzt mit ${{n}}$), der Zähler ist ${{x}}$.
+```
+
+::: {.hint}
+Bring den ersten Bruch auf den Nenner, der rechts steht. Dann rechne rückwärts. Am Ende musst du noch auf den Nenner der Lücke zurückkürzen.
+:::
+
+**Aufgabe 12** ★★ 🎂 Sachaufgabe: Kuchen
+
+```{math-exercise}
+#| label: k6-add-bel-12
+#| mode: exact
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin"}
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 1..4
+#|   b = 1..6
+#|   bedingung: n != m
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: a*m > b*n
+#|   K = n*m
+#|   s = a*m - b*n
+#|   g = ggt(s, K)
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+Vom Geburtstagskuchen sind noch $\frac{ {{a}} }{ {{n}} }$ übrig. {{name}} isst $\frac{ {{b}} }{ {{m}} }$ des ganzen Kuchens.
+Welcher Bruchteil des Kuchens ist danach noch übrig? Kürze vollständig.
+
+Antwort: _[{{s//g}}/{{K//g}}] des Kuchens
+#| loesung
+Hauptnenner ${{K}}$: $\frac{ {{a*m}} }{ {{K}} } - \frac{ {{b*n}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} } = \frac{ {{s//g}} }{ {{K//g}} }$
+```
+
+::: {.hint}
+Es wird etwas weggenommen, also subtrahierst du.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Stammbrüche
+
+Stammbrüche haben den Zähler $1$. Finde den fehlenden Nenner.
+
+```{math-exercise}
+#| label: k6-add-bel-13
+#| field-labels: a, b
+a) $\frac{1}{2} = \frac{1}{3} + \frac{1}{?}$ Nenner: _[6]
+b) $\frac{1}{3} = \frac{1}{4} + \frac{1}{?}$ Nenner: _[12]
+```
+
+::: {.hint}
+Rechne $\frac{1}{2} - \frac{1}{3}$ und schaue, welcher Stammbruch herauskommt.
+:::
+
+::: {.solution}
+a) $\frac{1}{2} - \frac{1}{3} = \frac{3}{6} - \frac{2}{6} = \frac{1}{6}$ b) $\frac{1}{3} - \frac{1}{4} = \frac{4}{12} - \frac{3}{12} = \frac{1}{12}$
+:::

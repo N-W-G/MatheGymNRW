@@ -1,0 +1,370 @@
+---
+title: "Dezimalzahlen addieren und subtrahieren"
+description: "Kommazahlen zusammenzählen und abziehen – Komma unter Komma, im Kopf und schriftlich."
+engine: markdown
+---
+
+Preise, Zeiten, Längen: Fast überall im Alltag stehen Kommazahlen. Zum Glück rechnest du mit ihnen fast genauso
+wie mit natürlichen Zahlen – du musst nur auf das **Komma** achten.
+
+::: {.merke}
+**Dezimalzahlen addieren und subtrahieren**
+
+- Schreibe die Zahlen so untereinander, dass **Komma unter Komma** steht.
+- Fehlende Stellen füllst du mit **Nullen** auf: $3{,}5 = 3{,}50$.
+- Rechne wie bei natürlichen Zahlen und setze das **Komma** an dieselbe Stelle.
+
+$3{,}50 + 2{,}75 = 6{,}25$
+:::
+
+Tippe Kommazahlen mit Komma ein, z. B. `6,25`.
+
+## 1 · Dezimalzahlen addieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Komma unter Komma"}
+Berechne $4{,}8 + 2{,}35$.
+
+::: {.schritt frage="Haben beide Zahlen gleich viele Nachkommastellen?"}
+**Stellen angleichen:** $4{,}8$ hat eine Nachkommastelle, $2{,}35$ hat zwei. Schreibe $4{,}8 = 4{,}80$.
+:::
+
+::: {.schritt}
+**Untereinander schreiben,** Komma unter Komma:
+
+```
+  4,80
++ 2,35
+------
+  7,15
+```
+:::
+
+::: {.schritt frage="Wie rechnest du von rechts nach links?"}
+**Stellenweise rechnen:** Hundertstel $0 + 5 = 5$; Zehntel $8 + 3 = 11$ → $1$ schreiben, $1$ merken;
+Einer $4 + 2 + 1 = 7$.
+
+::: {.warum}
+Die Stellen werden wie bei großen Zahlen addiert: Zehntel mit Zehntel, Hundertstel mit Hundertstel.
+Der Übertrag geht zur nächstgrößeren Stelle, auch über das Komma hinweg.
+:::
+:::
+
+::: {.schritt}
+**Ergebnis:** $4{,}8 + 2{,}35 = 7{,}15$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-add-dez-1
+#| zufall: |
+#|   a = 11..49
+#|   b = 11..49
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+Berechne: ${{a/10}} + {{b/10}} =$ _[{{(a+b)/10}}]
+#| loesung
+Komma unter Komma, Zehntel mit Zehntel: ${{a/10}} + {{b/10}} = {{(a+b)/10}}$
+```
+
+::: {.hint}
+Rechne so, als gäbe es kein Komma, und setze es am Ende wieder an die richtige Stelle.
+:::
+
+**Aufgabe 2** ★ Verschieden viele Nachkommastellen
+
+```{math-exercise}
+#| label: k6-add-dez-2
+#| zufall: |
+#|   a = 11..89
+#|   b = 101..899
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+Berechne: ${{a/10}} + {{b/100}} =$ _[{{(a*10+b)/100}}]
+#| loesung
+Gleiche Stellenzahl herstellen: ${{a/10}} = {{a*10/100|2}}$
+
+${{a*10/100|2}} + {{b/100|2}} = {{(a*10+b)/100}}$
+```
+
+::: {.hint}
+Fülle die Zahl mit weniger Nachkommastellen mit einer Null auf, dann steht Komma unter Komma.
+:::
+
+**Aufgabe 3** ★★ Drei Zahlen
+
+```{math-exercise}
+#| label: k6-add-dez-3
+#| zufall: |
+#|   a = 15..95
+#|   b = 105..495
+#|   c = 3..20
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+Berechne: ${{a/10}} + {{b/100}} + {{c}} =$ _[{{(a*10+b+c*100)/100}}]
+#| loesung
+Alles auf zwei Nachkommastellen: ${{a*10/100|2}} + {{b/100|2}} + {{c}}{,}00$
+
+Ergebnis: ${{(a*10+b+c*100)/100}}$
+```
+
+::: {.hint}
+Eine ganze Zahl hat keine Nachkommastellen – du kannst sie mit Nullen nach dem Komma aufschreiben, z. B. $5 = 5{,}00$.
+:::
+
+**Aufgabe 4** ★★ Mit drei Nachkommastellen
+
+```{math-exercise}
+#| label: k6-add-dez-4
+#| zufall: |
+#|   a = 1001..9999
+#|   b = 101..999
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+Berechne: ${{a/1000}} + {{b/100}} =$ _[{{(a+b*10)/1000}}]
+#| loesung
+${{a/1000|3}} + {{b*10/1000|3}} = {{(a+b*10)/1000}}$
+```
+
+::: {.hint}
+Bring beide Zahlen auf dieselbe Anzahl an Nachkommastellen. Dann Komma unter Komma.
+:::
+
+**Aufgabe 5** ★★★ Bruch und Dezimalzahl
+
+```{math-exercise}
+#| label: k6-add-dez-5
+#| zufall: |
+#|   q = {2, 4, 5, 10, 20}
+#|   p = 1..19
+#|   c = 11..199
+#|   bedingung: p < q
+#|   bedingung: ggt(p, q) == 1
+#|   bedingung: c % 10 != 0
+Gib das Ergebnis als Dezimalzahl an: $\frac{ {{p}} }{ {{q}} } + {{c/100}} =$ _[{{(p*(100//q)+c)/100}}]
+#| loesung
+Wandle den Bruch in eine Dezimalzahl um: $\frac{ {{p}} }{ {{q}} } = \frac{ {{p*(100//q)}} }{100} = {{p*(100//q)/100|2}}$
+
+${{p*(100//q)/100|2}} + {{c/100|2}} = {{(p*(100//q)+c)/100}}$
+```
+
+::: {.hint}
+Erweitere den Bruch auf den Nenner $100$ und schreibe ihn als Dezimalzahl.
+:::
+
+**Aufgabe 6** ★★ 🍦 Sachaufgabe: Kiosk
+
+```{math-exercise}
+#| label: k6-add-dez-6
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
+#|   a = 120..450
+#|   b = 85..260
+#|   c = 45..199
+#|   bedingung: a % 5 == 0
+#|   bedingung: b % 5 == 0
+#|   bedingung: c % 5 == 0
+#|   p = a/100
+#|   q = b/100
+#|   r = c/100
+{{name}} kauft am Kiosk ein Eis für {{p|2}} €, eine Sticker-Tüte für {{q|2}} € und einen Kaugummi für {{r|2}} €.
+Wie viel muss {{name}} insgesamt bezahlen?
+
+Antwort: _[{{(a+b+c)/100}}] €
+#| loesung
+${{p|2}} + {{q|2}} + {{r|2}} = {{(a+b+c)/100|2}}$ €
+```
+
+::: {.hint}
+Addiere alle drei Preise. Schreibe sie Komma unter Komma auf.
+:::
+
+## 2 · Dezimalzahlen subtrahieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Auch hier: Komma unter Komma"}
+Berechne $10 - 3{,}72$.
+
+::: {.schritt frage="Hat die 10 ein Komma?"}
+**Stellen angleichen:** $10 = 10{,}00$.
+:::
+
+::: {.schritt}
+**Untereinander schreiben:**
+
+```
+  10,00
+-  3,72
+-------
+   6,28
+```
+:::
+
+::: {.schritt frage="Wie funktioniert das Abziehen bei den Nullen?"}
+**Stellenweise rechnen – mit Borgen über Nullen:** Hundertstel: $0 - 2$ geht nicht, und bei den Zehnteln steht auch nur $0$.
+Also borgst du von weiter links: Aus $10$ Einern werden $9$ Einer und $10$ Zehntel. Von diesen $10$ Zehnteln
+borgst du wieder eins: Es bleiben $9$ Zehntel, und die Hundertstel werden $10$.
+
+Jetzt kannst du rechnen: Hundertstel $10 - 2 = 8$; Zehntel $9 - 7 = 2$; Einer $9 - 3 = 6$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $10 - 3{,}72 = 6{,}28$. Probe: $6{,}28 + 3{,}72 = 10$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k6-add-dez-7
+#| zufall: |
+#|   a = 31..99
+#|   b = 11..98
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+#|   bedingung: b < a
+Berechne: ${{a/10}} - {{b/10}} =$ _[{{(a-b)/10}}]
+#| loesung
+Komma unter Komma, Zehntel von Zehnteln: ${{a/10}} - {{b/10}} = {{(a-b)/10}}$
+```
+
+::: {.hint}
+Rechne ohne Komma und setze es am Ende wieder an die richtige Stelle.
+:::
+
+**Aufgabe 8** ★ Verschieden viele Nachkommastellen
+
+```{math-exercise}
+#| label: k6-add-dez-8
+#| zufall: |
+#|   a = 31..99
+#|   b = 101..299
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+Berechne: ${{a/10}} - {{b/100}} =$ _[{{(a*10-b)/100}}]
+#| loesung
+${{a/10}} = {{a*10/100|2}}$
+
+${{a*10/100|2}} - {{b/100|2}} = {{(a*10-b)/100}}$
+```
+
+::: {.hint}
+Fülle die Zahl mit weniger Nachkommastellen mit einer Null auf.
+:::
+
+**Aufgabe 9** ★★ Ganze Zahl minus Dezimalzahl
+
+```{math-exercise}
+#| label: k6-add-dez-9
+#| zufall: |
+#|   n = 5..30
+#|   b = 101..399
+#|   bedingung: b % 10 != 0
+Berechne: ${{n}} - {{b/100}} =$ _[{{(n*100-b)/100}}]
+#| loesung
+${{n}} = {{n}}{,}00$, also ${{n}}{,}00 - {{b/100|2}} = {{(n*100-b)/100}}$.
+
+Probe: ${{(n*100-b)/100}} + {{b/100|2}} = {{n}}$
+```
+
+::: {.hint}
+Schreibe die ganze Zahl mit zwei Nullen nach dem Komma auf, z. B. $5 = 5{,}00$. Mit einer Probe (Addition) kontrollierst du dein Ergebnis.
+:::
+
+**Aufgabe 10** ★★ Mit drei Nachkommastellen
+
+```{math-exercise}
+#| label: k6-add-dez-10
+#| zufall: |
+#|   a = 5001..19999
+#|   b = 1001..4999
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+Berechne: ${{a/1000}} - {{b/1000}} =$ _[{{(a-b)/1000}}]
+#| loesung
+Komma unter Komma, Tausendstel von Tausendsteln:
+
+${{a/1000|3}} - {{b/1000|3}} = {{(a-b)/1000}}$
+```
+
+::: {.hint}
+Beim Abziehen musst du oft Stellen „borgen“. Mache zur Kontrolle die Probe mit der Addition.
+:::
+
+**Aufgabe 11** ★★★ Welche Zahl fehlt?
+
+```{math-exercise}
+#| label: k6-add-dez-11
+#| zufall: |
+#|   a = 501..1999
+#|   c = 11..49
+#|   bedingung: a % 10 != 0
+#|   bedingung: c % 10 != 0
+#|   bedingung: a > c*10
+Welche Zahl gehört in die Lücke? ${{a/100}} - \square = {{c/10}}$
+
+Fehlende Zahl: _[{{(a-c*10)/100}}]
+#| loesung
+Die gesuchte Zahl ist der Unterschied: ${{a/100|2}} - {{c/10|2}} = {{(a-c*10)/100}}$.
+
+Probe: ${{a/100|2}} - {{(a-c*10)/100}} = {{c/10}}$
+```
+
+::: {.hint}
+Wenn du von einer Zahl etwas abziehst und ein Rest bleibt, dann ist das Abgezogene der Unterschied zwischen der Zahl und dem Rest.
+:::
+
+**Aufgabe 12** ★★ 🏃 Sachaufgabe: 60-m-Lauf
+
+```{math-exercise}
+#| label: k6-add-dez-12
+#| zufall: |
+#|   n1 = {"Mia", "Lea", "Aylin"}
+#|   n2 = {"Ben", "Emil", "Noah"}
+#|   a = 1000..1400
+#|   d = 5..99
+#|   bedingung: a % 5 != 0
+#|   bedingung: d % 10 != 0
+#|   p = a/100
+#|   q = (a+d)/100
+Beim Sportfest läuft {{n1}} die 60 m in {{p|2}} Sekunden, {{n2}} braucht {{q|2}} Sekunden.
+Um wie viele Sekunden ist {{n1}} schneller?
+
+Antwort: _[{{d/100}}] Sekunden
+#| loesung
+${{q|2}} - {{p|2}} = {{d/100|2}}$ Sekunden
+```
+
+::: {.hint}
+Der Unterschied zweier Zeiten ist eine Subtraktion: Größere Zeit minus kleinere Zeit.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Drei Zahlen
+
+Drei Zahlen $a$, $b$ und $c$ haben diese Summen: $a + b = 1{,}3$, $b + c = 1{,}7$ und $a + c = 1{,}8$.
+Wie groß sind die Zahlen?
+
+```{math-exercise}
+#| label: k6-add-dez-13
+#| field-labels: a, b, c
+a = _[0.7]
+b = _[0.6]
+c = _[1.1]
+```
+
+::: {.hint}
+Addiere alle drei Gleichungen: Dann steht dort $2 \cdot (a + b + c)$.
+:::
+
+::: {.solution}
+Alle drei addiert: $2 \cdot (a+b+c) = 1{,}3 + 1{,}7 + 1{,}8 = 4{,}8$, also $a + b + c = 2{,}4$.
+Daraus: $c = 2{,}4 - 1{,}3 = 1{,}1$; $a = 2{,}4 - 1{,}7 = 0{,}7$; $b = 2{,}4 - 1{,}8 = 0{,}6$.
+:::

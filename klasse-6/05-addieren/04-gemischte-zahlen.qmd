@@ -1,0 +1,514 @@
+---
+title: "Gemischte Zahlen addieren und subtrahieren"
+description: "Ganze und Bruchteile zusammen: 2 ¾ Stunden, 1 ½ Liter – wie rechnet man damit?"
+engine: markdown
+---
+
+Ein Film dauert $1\frac{3}{4}$ Stunden, die Werbung davor noch $\frac{1}{2}$ Stunde. Solche Angaben bestehen aus
+**Ganzen** und einem **Bruchteil** – das sind **gemischte Zahlen**. Du rechnest erst mit den Ganzen und dann mit den
+Bruchteilen. Nur wenn die Bruchteile zusammen mehr als ein Ganzes ergeben (oder beim Abziehen nicht reichen),
+musst du ein Ganzes umwandeln.
+
+::: {.merke}
+**Gemischte Zahlen**
+
+- $2\frac{3}{4}$ heißt: $2$ Ganze und $\frac{3}{4}$.
+- **Addieren:** Ganze + Ganze, Bruch + Bruch. Wird der Bruch $\ge 1$, ein Ganzes abspalten:
+  $\frac{5}{4} = 1\frac{1}{4}$.
+- **Subtrahieren:** Ganze − Ganze, Bruch − Bruch. Reicht der Bruch nicht, ein Ganzes „aufbrechen“:
+  $3\frac{1}{4} = 2\frac{5}{4}$.
+:::
+
+**So gibst du gemischte Zahlen ein:** in drei Feldern – *Ganze*, *Zähler*, *Nenner* (der Bruchteil vollständig gekürzt).
+Zum Beispiel $2\frac{3}{4}$: Ganze `2`, Zähler `3`, Nenner `4`.
+
+## 1 · Gemischte Zahlen addieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit Übertrag"}
+Berechne $2\frac{3}{4} + 1\frac{3}{8}$.
+
+::: {.schritt frage="Wie rechnest du die Ganzen?"}
+**Ganze addieren:** $2 + 1 = 3$
+:::
+
+::: {.schritt frage="Wie rechnest du die Bruchteile?"}
+**Bruchteile addieren:** Hauptnenner $8$: $\;\frac{3}{4} + \frac{3}{8} = \frac{6}{8} + \frac{3}{8} = \frac{9}{8}$
+:::
+
+::: {.schritt frage="Was machst du mit $\frac{9}{8}$?"}
+**Ein Ganzes abspalten:** $\frac{9}{8} = 1\frac{1}{8}$
+
+::: {.warum}
+$\frac{9}{8}$ sind acht Achtel (ein Ganzes) und noch ein Achtel. Das Ganze gehört zu den Ganzen dazu.
+:::
+:::
+
+::: {.schritt}
+**Zusammen:** $3 + 1\frac{1}{8} = 4\frac{1}{8}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-add-gem-1
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   d = {4, 5, 6, 8, 10}
+#|   a = 1..6
+#|   b = 1..6
+#|   x = 1..8
+#|   y = 1..8
+#|   bedingung: x < d
+#|   bedingung: y < d
+#|   bedingung: x + y < d
+#|   bedingung: ggt(x + y, d) == 1
+#|   bedingung: ggT(x, d) == 1
+#|   bedingung: ggT(y, d) == 1
+Berechne: ${{a}}\frac{ {{x}} }{ {{d}} } + {{b}}\frac{ {{y}} }{ {{d}} } =$
+
+Ganze: _[{{a+b}}] Zähler: _[{{x+y}}] Nenner: _[{{d}}]
+#| loesung
+Ganze: ${{a}} + {{b}} = {{a+b}}$. Bruchteile: $\frac{ {{x}} }{ {{d}} } + \frac{ {{y}} }{ {{d}} } = \frac{ {{x+y}} }{ {{d}} }$.
+
+Ergebnis: ${{a+b}}\frac{ {{x+y}} }{ {{d}} }$
+```
+
+::: {.hint}
+Rechne die Ganzen und die Bruchteile getrennt und setze das Ergebnis wieder zusammen.
+:::
+
+**Aufgabe 2** ★ Gemischte Zahl plus ganze Zahl
+
+```{math-exercise}
+#| label: k6-add-gem-2
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   d = {3, 4, 5, 6, 8, 10, 12}
+#|   a = 1..9
+#|   b = 2..9
+#|   x = 1..11
+#|   bedingung: x < d
+#|   bedingung: ggt(x, d) == 1
+Berechne: ${{a}}\frac{ {{x}} }{ {{d}} } + {{b}} =$
+
+Ganze: _[{{a+b}}] Zähler: _[{{x}}] Nenner: _[{{d}}]
+#| loesung
+Die ganze Zahl kommt zu den Ganzen dazu, der Bruchteil bleibt: ${{a}} + {{b}} = {{a+b}}$.
+
+Ergebnis: ${{a+b}}\frac{ {{x}} }{ {{d}} }$
+```
+
+::: {.hint}
+Die ganze Zahl hat keinen Bruchteil – der Bruchteil ändert sich nicht.
+:::
+
+**Aufgabe 3** ★★ Mit Übertrag
+
+```{math-exercise}
+#| label: k6-add-gem-3
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   d = {4, 5, 6, 7, 8, 9, 10, 12}
+#|   a = 1..6
+#|   b = 1..6
+#|   x = 2..11
+#|   y = 2..11
+#|   bedingung: x < d
+#|   bedingung: y < d
+#|   bedingung: x + y > d
+#|   bedingung: ggt(x + y - d, d) == 1
+#|   bedingung: ggT(x, d) == 1
+#|   bedingung: ggT(y, d) == 1
+Berechne: ${{a}}\frac{ {{x}} }{ {{d}} } + {{b}}\frac{ {{y}} }{ {{d}} } =$
+
+Ganze: _[{{a+b+1}}] Zähler: _[{{x+y-d}}] Nenner: _[{{d}}]
+#| loesung
+Ganze: ${{a}} + {{b}} = {{a+b}}$. Bruchteile: $\frac{ {{x}} }{ {{d}} } + \frac{ {{y}} }{ {{d}} } = \frac{ {{x+y}} }{ {{d}} } = 1\frac{ {{x+y-d}} }{ {{d}} }$.
+
+Zusammen: ${{a+b}} + 1\frac{ {{x+y-d}} }{ {{d}} } = {{a+b+1}}\frac{ {{x+y-d}} }{ {{d}} }$
+```
+
+::: {.hint}
+Wenn der Bruchteil größer als ein Ganzes wird, spalte das Ganze ab und zähle es zu den Ganzen.
+:::
+
+**Aufgabe 4** ★★ Ein Nenner ist ein Vielfaches des anderen
+
+```{math-exercise}
+#| label: k6-add-gem-4
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   k = {2, 3, 4}
+#|   m = n*k
+#|   a = 1..6
+#|   b = 1..6
+#|   x = 1..4
+#|   y = 1..19
+#|   bedingung: x < n
+#|   bedingung: y < m
+#|   s = x*k + y
+#|   bedingung: s % m != 0
+#|   bedingung: ggt(s % m, m) == 1
+#|   bedingung: ggT(x, n) == 1
+#|   bedingung: ggT(y, m) == 1
+Berechne: ${{a}}\frac{ {{x}} }{ {{n}} } + {{b}}\frac{ {{y}} }{ {{m}} } =$
+
+Ganze: _[{{a+b+s//m}}] Zähler: _[{{s%m}}] Nenner: _[{{m}}]
+#| loesung
+Ganze: ${{a}} + {{b}} = {{a+b}}$. Bruchteile: $\frac{ {{x}} }{ {{n}} } = \frac{ {{x*k}} }{ {{m}} }$, also $\frac{ {{x*k}} }{ {{m}} } + \frac{ {{y}} }{ {{m}} } = \frac{ {{s}} }{ {{m}} }$.
+
+Ergebnis: ${{a+b+s//m}}\frac{ {{s%m}} }{ {{m}} }$
+```
+
+::: {.hint}
+Erweitere zuerst den Bruchteil mit dem kleineren Nenner. Prüfe dann, ob der Bruchteil größer als ein Ganzes ist.
+:::
+
+**Aufgabe 5** ★★★ Beliebige Nenner
+
+```{math-exercise}
+#| label: k6-add-gem-5
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 1..6
+#|   b = 1..6
+#|   x = 1..4
+#|   y = 1..6
+#|   bedingung: n != m
+#|   bedingung: x < n
+#|   bedingung: y < m
+#|   K = n*m
+#|   s = x*m + y*n
+#|   bedingung: s % K != 0
+#|   bedingung: ggt(s % K, K) == 1
+#|   bedingung: ggT(x, n) == 1
+#|   bedingung: ggT(y, m) == 1
+Berechne: ${{a}}\frac{ {{x}} }{ {{n}} } + {{b}}\frac{ {{y}} }{ {{m}} } =$
+
+Ganze: _[{{a+b+s//K}}] Zähler: _[{{s%K}}] Nenner: _[{{K}}]
+#| loesung
+Ganze: ${{a}} + {{b}} = {{a+b}}$. Hauptnenner der Bruchteile: ${{K}}$.
+
+$\frac{ {{x*m}} }{ {{K}} } + \frac{ {{y*n}} }{ {{K}} } = \frac{ {{s}} }{ {{K}} }$
+
+Ergebnis: ${{a+b+s//K}}\frac{ {{s%K}} }{ {{K}} }$
+```
+
+::: {.hint}
+Suche den Hauptnenner nur für die Bruchteile. Die Ganzen rechnest du extra.
+:::
+
+**Aufgabe 6** ★★ 🥾 Sachaufgabe: Wandertag
+
+```{math-exercise}
+#| label: k6-add-gem-6
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin"}
+#|   n = {2, 3, 4, 6}
+#|   k = {2, 3, 4, 6}
+#|   m = n*k
+#|   a = 1..2
+#|   b = 1..2
+#|   x = 1..5
+#|   y = 1..11
+#|   bedingung: x < n
+#|   bedingung: y < m
+#|   s = x*k + y
+#|   bedingung: s % m != 0
+#|   bedingung: ggt(s % m, m) == 1
+#|   bedingung: ggT(x, n) == 1
+#|   bedingung: ggT(y, m) == 1
+#|   bedingung: m == 4 or m == 6 or m == 12
+Beim Wandertag läuft {{name}}s Klasse vormittags ${{a}}\frac{ {{x}} }{ {{n}} }$ Stunden und nachmittags
+${{b}}\frac{ {{y}} }{ {{m}} }$ Stunden. Wie lange ist sie insgesamt gelaufen?
+
+Antwort: Ganze: _[{{a+b+s//m}}] Zähler: _[{{s%m}}] Nenner: _[{{m}}] Stunden
+#| loesung
+Ganze: ${{a}} + {{b}} = {{a+b}}$. Bruchteile: $\frac{ {{x*k}} }{ {{m}} } + \frac{ {{y}} }{ {{m}} } = \frac{ {{s}} }{ {{m}} }$.
+
+Ergebnis: ${{a+b+s//m}}\frac{ {{s%m}} }{ {{m}} }$ Stunden
+```
+
+::: {.hint}
+Beide Zeiten werden zusammengezählt. Achte darauf, ob die Bruchteile mehr als ein Ganzes ergeben.
+:::
+
+## 2 · Gemischte Zahlen subtrahieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Der Bruchteil reicht nicht"}
+Berechne $4\frac{1}{4} - 1\frac{3}{4}$.
+
+::: {.schritt frage="Kannst du $\frac{3}{4}$ von $\frac{1}{4}$ abziehen?"}
+**Prüfen:** $\frac{1}{4}$ ist kleiner als $\frac{3}{4}$ – das geht nicht. Wir brauchen ein Ganzes dazu.
+:::
+
+::: {.schritt}
+**Ein Ganzes aufbrechen:** $4\frac{1}{4} = 3 + 1 + \frac{1}{4} = 3\frac{5}{4}$
+
+::: {.warum}
+Ein Ganzes sind $\frac{4}{4}$. Das legst du zu den $\frac{1}{4}$ dazu: $\frac{4}{4} + \frac{1}{4} = \frac{5}{4}$.
+:::
+:::
+
+::: {.schritt}
+**Jetzt subtrahieren:** Ganze: $3 - 1 = 2$. Bruchteile: $\frac{5}{4} - \frac{3}{4} = \frac{2}{4} = \frac{1}{2}$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $2\frac{1}{2}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Ohne Aufbrechen
+
+```{math-exercise}
+#| label: k6-add-gem-7
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   d = {4, 5, 6, 8, 10, 12}
+#|   a = 3..9
+#|   b = 1..6
+#|   x = 2..11
+#|   y = 1..9
+#|   bedingung: x < d
+#|   bedingung: y < x
+#|   bedingung: a > b
+#|   bedingung: ggt(x - y, d) == 1
+#|   bedingung: ggT(x, d) == 1
+#|   bedingung: ggT(y, d) == 1
+Berechne: ${{a}}\frac{ {{x}} }{ {{d}} } - {{b}}\frac{ {{y}} }{ {{d}} } =$
+
+Ganze: _[{{a-b}}] Zähler: _[{{x-y}}] Nenner: _[{{d}}]
+#| loesung
+Ganze: ${{a}} - {{b}} = {{a-b}}$. Bruchteile: $\frac{ {{x}} }{ {{d}} } - \frac{ {{y}} }{ {{d}} } = \frac{ {{x-y}} }{ {{d}} }$.
+
+Ergebnis: ${{a-b}}\frac{ {{x-y}} }{ {{d}} }$
+```
+
+::: {.hint}
+Ganze und Bruchteile getrennt abziehen. Hier ist der erste Bruchteil größer als der zweite.
+:::
+
+**Aufgabe 8** ★★ Ein Ganzes aufbrechen
+
+```{math-exercise}
+#| label: k6-add-gem-8
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   d = {4, 5, 6, 7, 8, 9, 10, 12}
+#|   a = 3..9
+#|   b = 1..6
+#|   x = 1..10
+#|   y = 2..11
+#|   bedingung: x < d
+#|   bedingung: y < d
+#|   bedingung: x < y
+#|   bedingung: a > b + 1
+#|   bedingung: ggt(d + x - y, d) == 1
+#|   bedingung: ggT(x, d) == 1
+#|   bedingung: ggT(y, d) == 1
+Berechne: ${{a}}\frac{ {{x}} }{ {{d}} } - {{b}}\frac{ {{y}} }{ {{d}} } =$
+
+Ganze: _[{{a-b-1}}] Zähler: _[{{d+x-y}}] Nenner: _[{{d}}]
+#| loesung
+$\frac{ {{x}} }{ {{d}} }$ ist kleiner als $\frac{ {{y}} }{ {{d}} }$, also ein Ganzes aufbrechen:
+
+${{a}}\frac{ {{x}} }{ {{d}} } = {{a-1}}\frac{ {{d+x}} }{ {{d}} }$
+
+Ganze: ${{a-1}} - {{b}} = {{a-1-b}}$. Bruchteile: $\frac{ {{d+x}} }{ {{d}} } - \frac{ {{y}} }{ {{d}} } = \frac{ {{d+x-y}} }{ {{d}} }$.
+
+Ergebnis: ${{a-b-1}}\frac{ {{d+x-y}} }{ {{d}} }$
+```
+
+::: {.hint}
+Reicht der erste Bruchteil nicht aus, nimm von den Ganzen eins weg und lege es als $\frac{d}{d}$ zum Bruchteil.
+:::
+
+**Aufgabe 9** ★★ Ganze Zahl minus gemischte Zahl
+
+```{math-exercise}
+#| label: k6-add-gem-9
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   d = {3, 4, 5, 6, 8, 10, 12}
+#|   a = 4..12
+#|   b = 1..6
+#|   y = 1..11
+#|   bedingung: y < d
+#|   bedingung: a > b + 1
+#|   bedingung: ggt(y, d) == 1
+#|   bedingung: ggT(y, d) == 1
+Berechne: ${{a}} - {{b}}\frac{ {{y}} }{ {{d}} } =$
+
+Ganze: _[{{a-b-1}}] Zähler: _[{{d-y}}] Nenner: _[{{d}}]
+#| loesung
+Von ${{a}}$ ein Ganzes aufbrechen: ${{a}} = {{a-1}}\frac{ {{d}} }{ {{d}} }$.
+
+Ganze: ${{a-1}} - {{b}} = {{a-1-b}}$. Bruchteile: $\frac{ {{d}} }{ {{d}} } - \frac{ {{y}} }{ {{d}} } = \frac{ {{d-y}} }{ {{d}} }$.
+
+Ergebnis: ${{a-b-1}}\frac{ {{d-y}} }{ {{d}} }$
+```
+
+::: {.hint}
+Die erste Zahl hat keinen Bruchteil. Du musst also immer ein Ganzes aufbrechen und als $\frac{d}{d}$ schreiben.
+:::
+
+**Aufgabe 10** ★★ Ein Nenner ist ein Vielfaches des anderen
+
+```{math-exercise}
+#| label: k6-add-gem-10
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   k = {2, 3, 4}
+#|   m = n*k
+#|   a = 4..10
+#|   b = 1..6
+#|   x = 1..4
+#|   y = 1..19
+#|   bedingung: x < n
+#|   bedingung: y < m
+#|   bedingung: ggT(x, n) == 1
+#|   bedingung: ggT(y, m) == 1
+#|   bedingung: a > b + 1
+#|   t = x*k - y
+#|   bedingung: t % m != 0
+#|   bedingung: ggT(t % m, m) == 1
+#|   br = t < 0 and 1 or 0
+#|   u = a - br
+#|   v = x*k + br*m
+Berechne: ${{a}}\frac{ {{x}} }{ {{n}} } - {{b}}\frac{ {{y}} }{ {{m}} } =$
+
+Ganze: _[{{a-b+t//m}}] Zähler: _[{{t%m}}] Nenner: _[{{m}}]
+#| loesung
+Erweitere $\frac{ {{x}} }{ {{n}} }$ mit ${{k}}$ zu $\frac{ {{x*k}} }{ {{m}} }$. Dann rechnest du ${{a}}\frac{ {{x*k}} }{ {{m}} } - {{b}}\frac{ {{y}} }{ {{m}} }$.
+
+{{br > 0 and "Der erste Bruchteil ist kleiner als der zweite: Brich ein Ganzes auf." or "Der erste Bruchteil ist größer als der zweite: Du musst nichts aufbrechen."}}
+
+${{u}}\frac{ {{v}} }{ {{m}} } - {{b}}\frac{ {{y}} }{ {{m}} }$. Ganze: ${{u}} - {{b}} = {{u-b}}$. Bruchteile: $\frac{ {{v}} }{ {{m}} } - \frac{ {{y}} }{ {{m}} } = \frac{ {{v-y}} }{ {{m}} }$.
+
+Ergebnis: ${{u-b}}\frac{ {{v-y}} }{ {{m}} }$
+```
+
+::: {.hint}
+Erst auf den gleichen Nenner bringen. Prüfe dann, ob du ein Ganzes aufbrechen musst.
+:::
+
+**Aufgabe 11** ★★★ Beliebige Nenner
+
+```{math-exercise}
+#| label: k6-add-gem-11
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   m = {3, 5, 7}
+#|   a = 4..10
+#|   b = 1..6
+#|   x = 1..4
+#|   y = 1..6
+#|   bedingung: n != m
+#|   bedingung: x < n
+#|   bedingung: y < m
+#|   bedingung: ggT(x, n) == 1
+#|   bedingung: ggT(y, m) == 1
+#|   bedingung: a > b + 1
+#|   K = n*m
+#|   t = x*m - y*n
+#|   bedingung: t % K != 0
+#|   bedingung: ggT(t % K, K) == 1
+#|   br = t < 0 and 1 or 0
+#|   u = a - br
+#|   v = x*m + br*K
+Berechne: ${{a}}\frac{ {{x}} }{ {{n}} } - {{b}}\frac{ {{y}} }{ {{m}} } =$
+
+Ganze: _[{{a-b+t//K}}] Zähler: _[{{t%K}}] Nenner: _[{{K}}]
+#| loesung
+Hauptnenner der Bruchteile: ${{K}}$. $\frac{ {{x}} }{ {{n}} } = \frac{ {{x*m}} }{ {{K}} }$ und $\frac{ {{y}} }{ {{m}} } = \frac{ {{y*n}} }{ {{K}} }$. Du rechnest ${{a}}\frac{ {{x*m}} }{ {{K}} } - {{b}}\frac{ {{y*n}} }{ {{K}} }$.
+
+{{br > 0 and "Der erste Bruchteil ist kleiner als der zweite: Brich ein Ganzes auf." or "Der erste Bruchteil ist größer als der zweite: Du musst nichts aufbrechen."}}
+
+${{u}}\frac{ {{v}} }{ {{K}} } - {{b}}\frac{ {{y*n}} }{ {{K}} }$. Ganze: ${{u}} - {{b}} = {{u-b}}$. Bruchteile: $\frac{ {{v}} }{ {{K}} } - \frac{ {{y*n}} }{ {{K}} } = \frac{ {{v-y*n}} }{ {{K}} }$.
+
+Ergebnis: ${{u-b}}\frac{ {{v-y*n}} }{ {{K}} }$
+```
+
+::: {.hint}
+Hauptnenner nur für die Bruchteile suchen, dann Ganze und Bruchteile getrennt abziehen. Eventuell ein Ganzes aufbrechen.
+:::
+
+**Aufgabe 12** ★★ 🧵 Sachaufgabe: Schnur
+
+```{math-exercise}
+#| label: k6-add-gem-12
+#| field-labels: Ganze, Zähler, Nenner
+#| zufall: |
+#|   name = {"Ben", "Mia", "Lea", "Emil", "Aylin"}
+#|   n = {2, 3, 4}
+#|   k = {2, 3, 4}
+#|   m = n*k
+#|   a = 4..9
+#|   b = 1..3
+#|   x = 1..3
+#|   y = 1..11
+#|   bedingung: x < n
+#|   bedingung: y < m
+#|   bedingung: ggT(x, n) == 1
+#|   bedingung: ggT(y, m) == 1
+#|   bedingung: a > b + 1
+#|   t = x*k - y
+#|   bedingung: t % m != 0
+#|   bedingung: ggT(t % m, m) == 1
+#|   br = t < 0 and 1 or 0
+#|   u = a - br
+#|   v = x*k + br*m
+{{name}} hat eine Schnur, die ${{a}}\frac{ {{x}} }{ {{n}} }$ Meter lang ist. Für ein Bastelprojekt schneidet {{name}}
+${{b}}\frac{ {{y}} }{ {{m}} }$ Meter ab. Wie lang ist der Rest?
+
+Antwort: Ganze: _[{{a-b+t//m}}] Zähler: _[{{t%m}}] Nenner: _[{{m}}] Meter
+#| loesung
+${{a}}\frac{ {{x}} }{ {{n}} } = {{a}}\frac{ {{x*k}} }{ {{m}} }$ (erweitert mit ${{k}}$).
+
+{{br > 0 and "Der erste Bruchteil ist kleiner als der zweite: Brich ein Ganzes auf." or "Der erste Bruchteil ist größer als der zweite: Du musst nichts aufbrechen."}}
+
+${{u}}\frac{ {{v}} }{ {{m}} } - {{b}}\frac{ {{y}} }{ {{m}} }$. Ganze: ${{u}} - {{b}} = {{u-b}}$. Bruchteile: $\frac{ {{v}} }{ {{m}} } - \frac{ {{y}} }{ {{m}} } = \frac{ {{v-y}} }{ {{m}} }$.
+
+Ergebnis: ${{u-b}}\frac{ {{v-y}} }{ {{m}} }$ Meter
+```
+
+::: {.hint}
+Etwas wird abgeschnitten, also subtrahierst du. Eventuell musst du ein Ganzes aufbrechen.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Zwei Zahlen gesucht
+
+Zwei Zahlen $x$ und $y$ haben die Summe $x + y = 3\frac{1}{2}$ und den Unterschied $x - y = \frac{1}{2}$
+($x$ ist die größere). Wie heißen sie? Gib beide als Dezimalzahl an, z. B. `1,5`.
+
+```{math-exercise}
+#| label: k6-add-gem-13
+#| field-labels: x, y
+x = _[2]
+y = _[1.5]
+```
+
+::: {.hint}
+Probiere Zahlen aus, die sich um $\frac{1}{2}$ unterscheiden. Welche davon ergeben zusammen $3\frac{1}{2}$?
+:::
+
+::: {.solution}
+Addiert man Summe und Unterschied, erhält man $2x = 4$, also $x = 2$. Dann ist $y = 3\frac{1}{2} - 2 = 1\frac{1}{2}$.
+Probe: $2 + 1\frac{1}{2} = 3\frac{1}{2}$ und $2 - 1\frac{1}{2} = \frac{1}{2}$.
+:::
