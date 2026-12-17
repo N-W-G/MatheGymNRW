@@ -131,3 +131,18 @@ Klasse 5 ist das Pilotjahr. Bevor Klasse 6–13 folgen, **die ganze Klasse 5 ein
 - Vorschlag Wellen: je Welle 3–4 Themenfelder parallel (Autoren), Prüfer sobald ein Autor fertig ist,
   Merge zentral. Reihenfolge: zuerst Klasse 5 überarbeiten (Regel „nicht abwechselnd“), dann Klasse 6 Rest, 7, 8 …
 
+## Große Agenten-Aktion (gestartet 17.12.2026, Freigabe Noah: mehrere Wellen ohne Rückfrage)
+
+Ablauf je Themenfeld: Autor (Sonnet, eigener worktree `scratchpad/wt/<name>`, Branch `wN-…`) → Prüfer (Opus,
+nur Befundliste) → Nachbesserung durch denselben Autor → Merge in main, Seitenleiste, nativ + Stichprobe, Push.
+Nach einer Pause: diese Tabelle lesen, offene Schritte fortsetzen (Branches/worktrees: `git worktree list`).
+
+| Welle | Themenfeld | Branch | Autor | Prüfer | Nachbesserung | main |
+|---|---|---|---|---|---|---|
+| 1 | K5 01 Daten | `w1-k5-daten` | läuft | – | – | – |
+| 1 | K5 02 Natürliche Zahlen | `w1-k5-zahlen` | läuft | – | – | – |
+| 1 | K5 03 Größen | `w1-k5-groessen` | läuft | – | – | – |
+| 1 | K5 05 Geometrie-Grundbegriffe | `w1-k5-geo` | läuft | – | – | – |
+| 2 | K5 06 Umfang/Fläche, 07 Dreisatz, 08 Brüche, 09 Körper | | | | | |
+| 3 | K5 00 Grundlagen + 04 Rechnen (nur Regel „nicht abwechselnd“, Rest ist schon ausgebaut) | | | | | |
+| 4+ | Klasse 6 Rest (9 Themenfelder), dann 7, 8, … je 4 parallel | | | | | |
