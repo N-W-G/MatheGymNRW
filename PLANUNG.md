@@ -444,3 +444,8 @@ dann Muster in CLAUDE.md festschreiben, dann klassenweise ausbauen (ein Commit j
 - [ ] Ausbau Kl. 6–13: weitere Lektionen je Themenfeld und Tests (Grundlage: Bücher, die der User heraussucht)
 - [ ] Eingangstests für Klasse 6–13
 - [ ] Ähnliche Aufgaben (`ai-feedback: similar`)
+- [x] Baustein `zufall` (17.12.): Zufallsaufgaben als Pool beim Rendern, Lösung je Variante, `tools/zufall-pruefen.js`
+- [ ] Ausbau nach §6f (Lernschema, Musterlösung + ≥ 5 Aufgaben je Teilbereich), Klasse 5 → 13:
+  - [x] K5 Rechnen: schriftlich multiplizieren (4 Teilbereiche, 21 Aufg.) und dividieren (5 Teilbereiche, 26 Aufg.),
+        1 352 Varianten headless geprüft
+  - [ ] K5 übrige Lektionen (Grundlagen, Daten, Natürliche Zahlen, Größen, Rechengesetze, Terme, Geometrie, Flächen, Dreisatz, Brüche, Körper)
