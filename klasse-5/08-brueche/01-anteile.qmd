@@ -1,6 +1,6 @@
 ---
 title: "Anteile als Brüche"
-description: "Was ein Bruch bedeutet: Zähler, Nenner und Anteile an einem Ganzen."
+description: "Was ein Bruch bedeutet, Anteile im Alltag und Brüche vergleichen."
 engine: markdown
 ---
 
@@ -22,14 +22,36 @@ Eine Pizza wird in $8$ gleich große Stücke geteilt. Du isst $3$ davon. Dann ha
 $$\frac{3}{8} \quad \begin{array}{l} \leftarrow \text{Zähler: so viele Teile werden genommen} \\ \leftarrow \text{Nenner: in so viele gleich große Teile wird das Ganze geteilt} \end{array}$$
 
 - Die Teile müssen **gleich groß** sein.
-- $\frac{8}{8} = 1$ Ganzes. Ein Bruch mit Zähler größer als Nenner ist mehr als ein Ganzes: $\frac{5}{4} = 1\frac14$.
+- $\frac{8}{8} = 1$ Ganzes.
 :::
 
 Brüche gibst du mit Schrägstrich ein: `3/8`.
 
-## Deine Aufgaben
+## 1 · Anteile bestimmen
 
-**Aufgabe 1:** Welcher Anteil der Pizza oben ist gefärbt, welcher nicht?
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Anteil der Schokolade?"}
+Eine Tafel hat $12$ Stücke. Mia isst $5$ davon. Welchen Anteil hat sie gegessen, welchen Anteil gibt es noch?
+
+::: {.schritt frage="In wie viele gleiche Teile ist das Ganze geteilt?"}
+In $12$ Stücke, also ist der **Nenner** $12$.
+:::
+
+::: {.schritt frage="Wie viele Teile gehören dazu?"}
+Mia hat $5$ Stücke gegessen, also ist der **Zähler** $5$. Gegessen: $\frac{5}{12}$.
+:::
+
+::: {.schritt}
+Übrig sind $12 - 5 = 7$ Stücke, also $\frac{7}{12}$. Probe: $\frac{5}{12} + \frac{7}{12} = \frac{12}{12} = 1$ Ganzes ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🍕
+
+Welcher Anteil der Pizza oben ist gefärbt, welcher nicht?
 
 ```{math-exercise}
 #| label: k5-bruch-anteil-1
@@ -47,100 +69,458 @@ Zähle die gefärbten Stücke. Insgesamt sind es 8 Stücke.
 Gefärbt $\frac38$, nicht gefärbt $\frac58$. Zusammen $\frac88 = 1$.
 :::
 
-**Aufgabe 2:** In einer Klasse sind $28$ Kinder, $12$ davon sind Mädchen. Welcher Anteil der Klasse sind Mädchen? Gib den Anteil als Bruch an.
+**Aufgabe 2** ★ 🍫
+
+```{math-exercise}
+#| label: k5-bruch-anteil-8
+#| mode: exact
+#| field-labels: gegessen, übrig
+#| zufall: |
+#|   n = {4, 5, 6, 8, 10, 12}
+#|   z = 1..11
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+Eine Tafel Schokolade hat ${{n}}$ gleich große Stücke. Emil isst ${{z}}$ Stücke.
+
+Gegessen: _[{{z}}/{{n}}]
+Übrig: _[{{n-z}}/{{n}}]
+#| loesung
+Gegessen: $\frac{ {{z}} }{ {{n}} }$. Übrig sind ${{n}} - {{z}} = {{n-z}}$ Stücke, also $\frac{ {{n-z}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Das Ganze sind alle Stücke der Tafel: Das gibt den Nenner.
+:::
+
+**Aufgabe 3** ★★ 🎂 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-bruch-anteil-5
+#| field-labels: übrig
+#| zufall: |
+#|   n = {8, 10, 12, 16}
+#|   a = 1..4
+#|   b = 1..4
+#|   bedingung: a + b + 2 < n
+Ein Kuchen wird in ${{n}}$ gleiche Stücke geschnitten. Tim isst ${{a}}$ Stücke, Anna ${{b}}$ Stücke. Welcher Anteil des Kuchens ist noch übrig?
+
+Übrig: _[{{n-a-b}}/{{n}}]
+#| loesung
+Gegessen wurden ${{a}} + {{b}} = {{a+b}}$ Stücke, übrig sind ${{n}} - {{a+b}} = {{n-a-b}}$ Stücke.
+
+Anteil: $\frac{ {{n-a-b}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Zähle die übrigen Stücke: Von allen Stücken ziehst du beide Mengen ab.
+:::
+
+**Aufgabe 4** ★★ ⬜ Raster
+
+```{math-exercise}
+#| label: k5-bruch-anteil-9
+#| field-labels: Anteil
+#| zufall: |
+#|   r = {2, 3, 4, 5}
+#|   s = {3, 4, 5, 6}
+#|   k = 2..15
+#|   bedingung: k < r*s
+Ein Rechteck besteht aus ${{r}}$ Reihen mit je ${{s}}$ Kästchen. ${{k}}$ Kästchen werden angemalt. Welcher Anteil ist angemalt?
+
+Angemalt: _[{{k}}/{{r*s}}]
+#| loesung
+Das Rechteck hat ${{r}} \cdot {{s}} = {{r*s}}$ Kästchen, davon sind ${{k}}$ angemalt: $\frac{ {{k}} }{ {{r*s}} }$.
+```
+
+::: {.hint}
+Den Nenner kennst du noch nicht: Wie viele Kästchen hat das ganze Rechteck?
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k5-bruch-anteil-10
+#| mode: exact
+#| field-labels: richtiger Anteil
+#| zufall: |
+#|   n = {5, 6, 8, 9, 10, 12}
+#|   z = 1..11
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+#|   bedingung: z != n - z
+Eine Pizza hat ${{n}}$ Stücke. Lena isst ${{z}}$ Stücke, ${{n-z}}$ bleiben übrig. Lena sagt: „Ich habe $\frac{ {{z}} }{ {{n-z}} }$ der Pizza gegessen.“ Das stimmt nicht. Wie groß ist ihr Anteil wirklich?
+
+Richtig ist: _[{{z}}/{{n}}]
+#| loesung
+Der Nenner ist die Zahl **aller** Stücke, also ${{n}}$ und nicht die übrigen ${{n-z}}$. Richtig: $\frac{ {{z}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Der Nenner zählt das ganze Ganze – nicht nur den Rest.
+:::
+
+## 2 · Anteile im Alltag
+
+Oft ist das Ganze nicht in Stücke geteilt, sondern du musst den Anteil selbst bestimmen: **Teil durch Ganzes**.
+
+::: {.merke}
+$$\text{Anteil} = \frac{\text{Teil}}{\text{Ganzes}}$$
+
+$1\,\text{h} = 60\,\text{min}$, $\;1\,€ = 100\,\text{ct}$, $\;1\,\text{Tag} = 24\,\text{h}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Anteil der Mädchen"}
+In einer Klasse sind $25$ Kinder, $14$ davon sind Mädchen. Welcher Anteil der Klasse sind Mädchen?
+
+::: {.schritt frage="Was ist das Ganze, was der Teil?"}
+Ganzes: alle Kinder, $25$. Teil: die Mädchen, $14$.
+:::
+
+::: {.schritt}
+Anteil $= \frac{14}{25}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 👧
 
 ```{math-exercise}
 #| label: k5-bruch-anteil-2
 #| field-labels: Anteil
-Anteil der Mädchen: _[12/28]
+#| zufall: |
+#|   N = {20, 24, 25, 28, 30}
+#|   m = 5..19
+#|   bedingung: m < N
+In einer Klasse sind ${{N}}$ Kinder, ${{m}}$ davon sind Mädchen. Welcher Anteil der Klasse sind Mädchen?
+
+Anteil der Mädchen: _[{{m}}/{{N}}]
+#| loesung
+Teil: ${{m}}$ Mädchen, Ganzes: ${{N}}$ Kinder. Anteil: $\frac{ {{m}} }{ {{N}} }$.
 ```
 
 ::: {.hint}
 Anteil $= \frac{\text{Teil}}{\text{Ganzes}}$. Das Ganze ist die ganze Klasse.
 :::
 
-::: {.solution}
-$\frac{12}{28}$. Gekürzt (beide durch 4): $\frac37$. Beide Schreibweisen sind richtig.
-:::
-
-**Aufgabe 3:** Eine Stunde hat 60 Minuten. Welcher Bruchteil einer Stunde sind $15$ Minuten? Gib den **gekürzten** Bruch an.
+**Aufgabe 7** ★ ⏰
 
 ```{math-exercise}
 #| label: k5-bruch-anteil-3
-#| mode: exact
-Anteil: _[1/4]
+#| field-labels: Anteil einer Stunde
+#| zufall: |
+#|   m = {5, 10, 15, 20, 25, 30, 40, 45, 50}
+Eine Stunde hat 60 Minuten. Welcher Anteil einer Stunde sind ${{m}}$ Minuten?
+
+Anteil: _[{{m}}/60]
+#| loesung
+$\frac{ {{m}} }{60}$ einer Stunde.
 ```
 
 ::: {.hint}
-$\frac{15}{60}$ – wie oft passen 15 Minuten in eine Stunde?
+Teil: die Minuten. Ganzes: eine ganze Stunde, also 60 Minuten.
 :::
 
-::: {.solution}
-$\frac{15}{60} = \frac14$, eine Viertelstunde.
-:::
-
-**Aufgabe 4:** Welcher Bruch ist größer: $\frac{2}{3}$ oder $\frac{3}{5}$? Gib den größeren ein.
+**Aufgabe 8** ★★ ⚽ Sachaufgabe
 
 ```{math-exercise}
-#| label: k5-bruch-anteil-4
-#| mode: exact
-größerer Bruch: _[2/3]
+#| label: k5-bruch-anteil-11
+#| field-labels: Fußball, Tanzen, keine AG
+#| zufall: |
+#|   N = {24, 25, 28, 30}
+#|   a = 5..10
+#|   b = 4..9
+#|   bedingung: a + b < N - 2
+In einer Klasse mit ${{N}}$ Kindern gehen ${{a}}$ in die Fußball-AG und ${{b}}$ in die Tanz-AG. Alle anderen gehen in keine AG. Welcher Anteil der Klasse ist jeweils dabei?
+
+Fußball: _[{{a}}/{{N}}]
+Tanzen: _[{{b}}/{{N}}]
+keine AG: _[{{N-a-b}}/{{N}}]
+#| loesung
+Das Ganze sind ${{N}}$ Kinder. Fußball: $\frac{ {{a}} }{ {{N}} }$, Tanzen: $\frac{ {{b}} }{ {{N}} }$.
+
+Keine AG: ${{N}} - {{a}} - {{b}} = {{N-a-b}}$ Kinder, also $\frac{ {{N-a-b}} }{ {{N}} }$.
 ```
 
 ::: {.hint}
-Stell dir beide als Teile derselben Tafel Schokolade mit 15 Stücken vor: $\frac23$ sind 10 Stücke, $\frac35$ sind …
+Für „keine AG“ zählst du erst, wie viele Kinder in keiner AG sind.
 :::
 
-::: {.solution}
-$\frac23 = \frac{10}{15}$ und $\frac35 = \frac{9}{15}$, also ist $\frac23$ größer.
-:::
-
-**Aufgabe 5:** Ein Kuchen wird in 12 gleiche Stücke geschnitten. Tim isst 3, Anna 2 Stücke. Welcher Anteil des Kuchens ist noch übrig?
+**Aufgabe 9** ★★ 🍦
 
 ```{math-exercise}
-#| label: k5-bruch-anteil-5
-#| mode: exact
-übrig: _[7/12]
+#| label: k5-bruch-anteil-12
+#| field-labels: Anteil
+#| zufall: |
+#|   p = {50, 100, 150, 200, 250, 300}
+Mia hat $5\,€$. Ein Eis kostet ${{p}}$ Cent. Welcher Anteil ihres Geldes ist das?
+
+Anteil: _[{{p}}/500]
+#| loesung
+$5\,€ = 500$ Cent. Das Eis ist $\frac{ {{p}} }{500}$ ihres Geldes.
 ```
 
 ::: {.hint}
-Zähle die übrigen Stücke: $12 - 3 - 2$.
+Rechne beide Beträge in dieselbe Einheit um, bevor du den Bruch aufschreibst.
 :::
 
-::: {.solution}
-$\frac{7}{12}$ des Kuchens.
-:::
-
-**Aufgabe 6:** Welcher Bruchteil einer Stunde sind 20 Minuten, welcher 45 Minuten? Gib gekürzt an.
+**Aufgabe 10** ★★ 🌙
 
 ```{math-exercise}
 #| label: k5-bruch-anteil-6
-#| mode: exact
-#| field-labels: 20 min, 45 min
-20 min: _[1/3] h
-45 min: _[3/4] h
+#| field-labels: Schule, Schlaf
+#| zufall: |
+#|   a = {5, 6, 7}
+#|   b = {8, 9, 10}
+Ein Tag hat 24 Stunden. Ben ist ${{a}}$ Stunden in der Schule und schläft ${{b}}$ Stunden. Welcher Anteil des Tages ist das jeweils?
+
+Schule: _[{{a}}/24]
+Schlaf: _[{{b}}/24]
+#| loesung
+Das Ganze ist ein Tag mit $24$ Stunden. Schule: $\frac{ {{a}} }{24}$, Schlaf: $\frac{ {{b}} }{24}$.
 ```
 
 ::: {.hint}
-Eine Stunde hat 60 Minuten: $\frac{20}{60}$ und $\frac{45}{60}$.
+Das Ganze ist hier der ganze Tag.
+:::
+
+**Aufgabe 11** ★★★ Umkehren
+
+```{math-exercise}
+#| label: k5-bruch-anteil-13
+#| field-labels: Jungen, Anteil der Jungen
+#| zufall: |
+#|   N = {24, 25, 28, 30}
+#|   m = 9..16
+#|   bedingung: m < N
+In einer Klasse sind $\frac{ {{m}} }{ {{N}} }$ der Kinder Mädchen. Wie viele Jungen sind es, wenn die Klasse ${{N}}$ Kinder hat? Und welcher Anteil sind die Jungen?
+
+Jungen: _[{{N-m}}]
+Anteil der Jungen: _[{{N-m}}/{{N}}]
+#| loesung
+Der Zähler ${{m}}$ ist die Zahl der Mädchen, also sind es ${{N}} - {{m}} = {{N-m}}$ Jungen.
+
+Anteil der Jungen: $\frac{ {{N-m}} }{ {{N}} }$.
+```
+
+::: {.hint}
+Der Zähler zählt die Mädchen, der Nenner alle Kinder.
+:::
+
+## 3 · Brüche vergleichen
+
+Welcher Bruch ist größer? Bei einfachen Fällen siehst du es sofort.
+
+```{=html}
+<svg viewBox="0 0 330 60" width="330" role="img" aria-label="Zwei Streifen in 8 Teile geteilt: oben 3 gefärbt, unten 5 gefärbt">
+  <g stroke="#2b3648" stroke-width="1.5">
+    <rect x="5" y="5" width="60" height="20" fill="#ffb84d"/>
+    <rect x="5" y="35" width="100" height="20" fill="#ffb84d"/>
+    <rect x="5" y="5" width="160" height="20" fill="none"/>
+    <rect x="5" y="35" width="160" height="20" fill="none"/>
+    <path d="M25 5V25M45 5V25M65 5V25M85 5V25M105 5V25M125 5V25M145 5V25M25 35V55M45 35V55M65 35V55M85 35V55M105 35V55M125 35V55M145 35V55"/>
+  </g>
+  <text x="175" y="20" font-size="14" fill="#2b3648">3/8</text>
+  <text x="175" y="50" font-size="14" fill="#2b3648">5/8</text>
+</svg>
+```
+
+::: {.merke}
+- **Gleicher Nenner:** Der Bruch mit dem **größeren Zähler** ist größer. $\frac38 \lt \frac58$.
+- **Gleicher Zähler:** Der Bruch mit dem **kleineren Nenner** ist größer (größere Stücke!). $\frac13 \gt \frac15$.
+- $\frac12$ ist ein guter Vergleichswert: $\frac{4}{8} = \frac12$.
+:::
+
+Zum Vergleichen wählst du im Auswahlfeld $\lt$, $\gt$ oder $=$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Größer oder kleiner?"}
+Vergleiche $\frac{3}{7}$ und $\frac{5}{7}$.
+
+::: {.schritt frage="Was fällt dir an den Nennern auf?"}
+Beide Nenner sind $7$: Das Ganze ist gleich geteilt.
+:::
+
+::: {.schritt}
+Dann entscheidet der Zähler: $3 \lt 5$, also $\frac37 \lt \frac57$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ gleicher Nenner
+
+```{math-exercise}
+#| label: k5-bruch-anteil-14
+#| mode: string
+#| zufall: |
+#|   n = {5, 7, 8, 9, 10, 12}
+#|   a = 1..11
+#|   b = 1..11
+#|   bedingung: a < n
+#|   bedingung: b < n
+#|   z = a < b and "<" or (a > b and ">" or "=")
+Setze $\lt$, $\gt$ oder $=$ ein.
+
+$\frac{ {{a}} }{ {{n}} }$ _[{{z}}] $\frac{ {{b}} }{ {{n}} }$
+#| loesung
+Gleicher Nenner ${{n}}$: Vergleiche die Zähler ${{a}}$ und ${{b}}$.
+```
+
+::: {.hint}
+Bei gleichem Nenner entscheidet der Zähler.
+:::
+
+**Aufgabe 13** ★ Stammbrüche
+
+```{math-exercise}
+#| label: k5-bruch-anteil-15
+#| mode: string
+#| zufall: |
+#|   a = 2..12
+#|   b = 2..12
+#|   bedingung: a != b
+#|   z = a < b and ">" or "<"
+Setze $\lt$ oder $\gt$ ein.
+
+$\frac{1}{ {{a}} }$ _[{{z}}] $\frac{1}{ {{b}} }$
+#| loesung
+Je mehr Teile das Ganze hat, desto kleiner ist ein einzelnes Teil. Der Bruch mit dem kleineren Nenner ist größer.
+```
+
+::: {.hint}
+Denke an eine Pizza: Durch 2 teilen oder durch 8 teilen – wo sind die Stücke größer?
+:::
+
+**Aufgabe 14** ★★ gleicher Zähler
+
+```{math-exercise}
+#| label: k5-bruch-anteil-16
+#| mode: string
+#| zufall: |
+#|   z0 = 2..5
+#|   a = 6..14
+#|   b = 6..14
+#|   bedingung: a != b
+#|   z = a < b and ">" or "<"
+Setze $\lt$ oder $\gt$ ein.
+
+$\frac{ {{z0}} }{ {{a}} }$ _[{{z}}] $\frac{ {{z0}} }{ {{b}} }$
+#| loesung
+Gleicher Zähler ${{z0}}$: Es kommt auf die Größe der Stücke an. Der kleinere Nenner gibt größere Stücke.
+```
+
+::: {.hint}
+Beide nehmen gleich viele Stücke. Wessen Stücke sind größer?
+:::
+
+**Aufgabe 15** ★★ Vergleich mit einem Halben
+
+```{math-exercise}
+#| label: k5-bruch-anteil-17
+#| mode: string
+#| zufall: |
+#|   n = {4, 6, 8, 10, 12}
+#|   a = 1..11
+#|   bedingung: a < n
+#|   h = n // 2
+#|   z = a < h and "<" or (a > h and ">" or "=")
+Ist der Bruch kleiner, größer oder gleich $\frac{1}{2}$?
+
+$\frac{ {{a}} }{ {{n}} }$ _[{{z}}] $\frac{1}{2}$
+#| loesung
+Die Hälfte von ${{n}}$ Teilen sind ${{h}}$ Teile, also ist $\frac{ {{h}} }{ {{n}} } = \frac12$. Hier ist der Zähler ${{a}}$.
+```
+
+::: {.hint}
+Ein halbes Ganzes sind halb so viele Teile, wie das Ganze hat.
+:::
+
+**Aufgabe 16** ★★ 🍕 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-bruch-anteil-18
+#| mode: string
+#| zufall: |
+#|   n = {8, 10, 12}
+#|   a = 2..9
+#|   b = 2..9
+#|   bedingung: a < n
+#|   bedingung: b < n
+#|   z = a < b and "<" or (a > b and ">" or "=")
+Mia und Ben bekommen gleich große Pizzen, jede in ${{n}}$ Stücke geteilt. Mia isst ${{a}}$ Stücke, Ben ${{b}}$ Stücke. Hat Mia weniger, mehr oder gleich viel gegessen?
+
+Mia _[{{z}}] Ben
+#| loesung
+Gleiche Pizzen, gleicher Nenner ${{n}}$: Mia $\frac{ {{a}} }{ {{n}} }$, Ben $\frac{ {{b}} }{ {{n}} }$. Der Zähler entscheidet.
+```
+
+::: {.hint}
+Beide Pizzen sind gleich groß und gleich geteilt.
+:::
+
+**Aufgabe 17** ★★★ Grenzen finden
+
+```{math-exercise}
+#| label: k5-bruch-anteil-19
+#| field-labels: kleinster Zähler, größter Zähler
+#| zufall: |
+#|   n = {6, 8, 10, 12, 14, 16, 20}
+Der Zähler $z$ ist eine ganze Zahl. Wie klein darf $z$ höchstens sein, damit $\frac{z}{ {{n}} } \gt \frac12$ gilt (kleinster passender Zähler), und wie groß darf $z$ höchstens sein, damit $\frac{z}{ {{n}} } \lt \frac12$ gilt (größter passender Zähler)?
+
+kleinster Zähler für $\gt \frac12$: _[{{n//2+1}}]
+größter Zähler für $\lt \frac12$: _[{{n//2-1}}]
+#| loesung
+$\frac12$ sind ${{n//2}}$ von ${{n}}$ Teilen, also genau $\frac{ {{n//2}} }{ {{n}} }$. Größer: ${{n//2+1}}$. Kleiner: ${{n//2-1}}$.
+```
+
+::: {.hint}
+Finde zuerst den Zähler, bei dem der Bruch genau $\frac12$ ist.
+:::
+
+**Aufgabe 18** Päckchen: Vergleiche
+
+Gruppiert nach Art: erst gleicher Nenner, dann gleicher Zähler, dann mit $\frac12$.
+
+```{math-exercise}
+#| label: k5-bruch-anteil-20
+#| mode: string
+#| field-labels: a, b, c, d, e, f, g, h
+a) $\frac{3}{7}$ _[<] $\frac{5}{7}$
+b) $\frac{6}{9}$ _[>] $\frac{4}{9}$
+c) $\frac{5}{12}$ _[<] $\frac{7}{12}$
+d) $\frac{2}{5}$ _[>] $\frac{2}{9}$
+e) $\frac{3}{4}$ _[>] $\frac{3}{8}$
+f) $\frac{5}{6}$ _[<] $\frac{5}{3}$
+g) $\frac{3}{8}$ _[<] $\frac{1}{2}$
+h) $\frac{6}{12}$ _[=] $\frac{1}{2}$
+```
+
+::: {.hint}
+Nenner gleich: Zähler vergleichen. Zähler gleich: Nenner vergleichen (kleiner Nenner = größerer Bruch).
 :::
 
 ::: {.solution}
-$\frac{20}{60} = \frac13$, $\frac{45}{60} = \frac34$.
+a) $\lt$ b) $\gt$ c) $\lt$ d) $\gt$ e) $\gt$ f) $\lt$ g) $\lt$ ($\frac48 = \frac12$) h) $=$
 :::
 
-**Aufgabe 7:** ⭐ Knobelaufgabe: Welcher Bruch liegt genau in der Mitte zwischen $\frac14$ und $\frac12$?
+**Aufgabe 19** ⭐ Knobelaufgabe
 
 ```{math-exercise}
 #| label: k5-bruch-anteil-7
-#| mode: exact
-_[3/8]
+#| field-labels: Anzahl
+Wie viele Brüche mit dem Nenner $10$ sind größer als $\frac{1}{10}$ und kleiner als $\frac{1}{2}$?
+
+Anzahl: _[3]
 ```
 
 ::: {.hint}
-Schreibe beide mit dem Nenner 8: $\frac{2}{8}$ und $\frac{4}{8}$.
+$\frac12 = \frac{5}{10}$. Welche Zähler liegen zwischen $1$ und $5$?
 :::
 
 ::: {.solution}
-Zwischen $\frac28$ und $\frac48$ liegt genau $\frac38$.
+Die Brüche sind $\frac{2}{10}$, $\frac{3}{10}$ und $\frac{4}{10}$, also $3$.
 :::

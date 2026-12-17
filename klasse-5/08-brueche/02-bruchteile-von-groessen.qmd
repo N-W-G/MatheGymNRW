@@ -1,8 +1,10 @@
 ---
 title: "Bruchteile von Größen"
-description: "Bruchteile von Mengen berechnen und vom Teil auf das Ganze schließen."
+description: "Bruchteile von Mengen berechnen, vom Teil auf das Ganze schließen und gemischte Sachaufgaben."
 engine: markdown
 ---
+
+Ein Bruchteil von einer Menge oder Größe ist wieder eine Menge oder Größe: $\frac14$ von $20\,€$ sind $5\,€$.
 
 ::: {.merke}
 **Bruchteil berechnen**: Teile durch den Nenner, nimm mal den Zähler.
@@ -12,9 +14,232 @@ $\frac{3}{4}$ von $20\,€$: $\;20\,€ : 4 = 5\,€$, $\;5\,€ \cdot 3 = 15\,�
 **Vom Teil zum Ganzen** (rückwärts): $\frac{2}{5}$ sind $12$ Kinder → $\frac15$ sind $6$ Kinder → das Ganze ($\frac55$) sind $30$ Kinder.
 :::
 
-## Deine Aufgaben
+## 1 · Ein Teil: der Stammbruch
 
-**Aufgabe 1:** Berechne.
+Ein Bruch mit Zähler $1$ heißt **Stammbruch**. $\frac{1}{n}$ von etwas bekommst du, indem du durch $n$ teilst.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein Viertel von 36 Karten"}
+Wie viel ist $\frac14$ von $36$ Karten?
+
+::: {.schritt frage="Durch welche Zahl teilst du?"}
+Durch den Nenner: $4$.
+:::
+
+::: {.schritt}
+$36 : 4 = 9$. Also sind $\frac14$ von $36$ Karten genau $9$ Karten.
+
+::: {.warum}
+Teilst du $36$ Karten in $4$ gleich große Stapel, ist jeder Stapel ein Viertel.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-bruch-teil-8
+#| zufall: |
+#|   n = {2, 3, 4, 5, 10}
+#|   k = 2..15
+#|   g = n*k
+Berechne $\frac{1}{ {{n}} }$ von ${{g}}\,€$.
+
+Ergebnis: _[{{k}}] €
+#| loesung
+${{g}} : {{n}} = {{k}}$, also ${{k}}\,€$.
+```
+
+::: {.hint}
+Teile durch den Nenner.
+:::
+
+**Aufgabe 2** ★ 🐾
+
+```{math-exercise}
+#| label: k5-bruch-teil-9
+#| zufall: |
+#|   n = {2, 3, 4, 5, 6}
+#|   k = 2..9
+#|   g = n*k
+Im Tierheim leben ${{g}}$ Tiere. $\frac{1}{ {{n}} }$ davon sind Katzen. Wie viele Katzen sind das?
+
+Katzen: _[{{k}}]
+#| loesung
+${{g}} : {{n}} = {{k}}$ Katzen.
+```
+
+::: {.hint}
+Ein Bruch mit Zähler 1: nur durch den Nenner teilen.
+:::
+
+**Aufgabe 3** ★★ 📏
+
+```{math-exercise}
+#| label: k5-bruch-teil-10
+#| zufall: |
+#|   n = {2, 4, 5, 10, 20}
+#|   m = 100 // n
+Berechne $\frac{1}{ {{n}} }$ von $1\,\text{m}$. Gib das Ergebnis in Zentimetern an.
+
+Ergebnis: _[{{m}}] cm
+#| loesung
+$1\,\text{m} = 100\,\text{cm}$, und $100 : {{n}} = {{m}}$. Also ${{m}}\,\text{cm}$.
+```
+
+::: {.hint}
+Wandle zuerst in die kleinere Einheit um.
+:::
+
+**Aufgabe 4** ★★ ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k5-bruch-teil-11
+#| field-labels: Torwart, Feldspieler
+#| zufall: |
+#|   n = {3, 4, 5, 6}
+#|   k = 2..5
+#|   g = n*k
+#|   bedingung: g <= 30
+In der Fußball-AG trainieren ${{g}}$ Kinder. $\frac{1}{ {{n}} }$ von ihnen üben gerade Torwart-Training, alle anderen spielen im Feld. Wie viele Kinder sind es jeweils?
+
+Torwart-Training: _[{{k}}]
+im Feld: _[{{g-k}}]
+#| loesung
+${{g}} : {{n}} = {{k}}$ Kinder beim Torwart-Training. Im Feld: ${{g}} - {{k}} = {{g-k}}$.
+```
+
+::: {.hint}
+Erst den Stammbruch berechnen, dann den Rest bestimmen.
+:::
+
+**Aufgabe 5** ★★ 🎲 zwei Stammbrüche
+
+```{math-exercise}
+#| label: k5-bruch-teil-12
+#| field-labels: Mia, Ben
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   b = {5, 6}
+#|   k = 1..4
+#|   g = a*b*k
+Mia und Ben teilen sich ${{g}}$ Murmeln. Mia nimmt $\frac{1}{ {{a}} }$, Ben nimmt $\frac{1}{ {{b}} }$ von allen Murmeln. Wie viele bekommt jeder?
+
+Mia: _[{{g//a}}]
+Ben: _[{{g//b}}]
+#| loesung
+Mia: ${{g}} : {{a}} = {{g//a}}$. Ben: ${{g}} : {{b}} = {{g//b}}$. Beide nehmen ihren Teil vom **ganzen** Haufen.
+```
+
+::: {.hint}
+Beide Anteile gehören zu den ursprünglich ${{g}}$ Murmeln – rechne jeden einzeln.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k5-bruch-teil-13
+#| zufall: |
+#|   n = {3, 4, 5, 6, 8}
+#|   k = 3..12
+#|   g = n*k
+Tom rechnet: „$\frac{1}{ {{n}} }$ von ${{g}}\,€$ sind ${{g*n}}\,€$.“ Das ist falsch. Was ist richtig?
+
+richtig: _[{{k}}] €
+#| loesung
+Tom hat mit dem Nenner malgenommen. Richtig ist teilen: ${{g}} : {{n}} = {{k}}$, also ${{k}}\,€$.
+```
+
+::: {.hint}
+Ein Teil des Ganzen ist immer kleiner als das Ganze.
+:::
+
+**Aufgabe 7** ★★★ 🎬 zwei Schritte
+
+```{math-exercise}
+#| label: k5-bruch-teil-14
+#| zufall: |
+#|   a = {3, 4, 5, 10}
+#|   k = 2..9
+#|   g = a*k*2
+Emil hat ${{g}}\,€$. Für das Kino gibt er $\frac{1}{ {{a}} }$ davon aus. Wie viel Geld bleibt ihm?
+
+Rest: _[{{g-g//a}}] €
+#| loesung
+Kino: ${{g}} : {{a}} = {{g//a}}$ €. Rest: ${{g}} - {{g//a}} = {{g-g//a}}$ €.
+```
+
+::: {.hint}
+Erst ausrechnen, was er ausgibt – dann abziehen.
+:::
+
+## 2 · Mehrere Teile
+
+Bei $\frac{z}{n}$ teilst du erst durch den Nenner und nimmst dann mal den Zähler.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Drei Fünftel von 40 m"}
+Berechne $\frac{3}{5}$ von $40\,\text{m}$.
+
+::: {.schritt frage="Wie groß ist ein Fünftel?"}
+$40 : 5 = 8$, also $\frac15$ sind $8\,\text{m}$.
+:::
+
+::: {.schritt frage="Und drei Fünftel?"}
+$8 \cdot 3 = 24$. Also $\frac35$ von $40\,\text{m}$ sind $24\,\text{m}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★
+
+```{math-exercise}
+#| label: k5-bruch-teil-15
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   z = 2..4
+#|   k = 2..12
+#|   g = n*k
+#|   bedingung: z < n
+Berechne $\frac{ {{z}} }{ {{n}} }$ von ${{g}}\,€$.
+
+Ergebnis: _[{{k*z}}] €
+#| loesung
+$\frac{1}{ {{n}} }$: ${{g}} : {{n}} = {{k}}$. Mal ${{z}}$: ${{k}} \cdot {{z}} = {{k*z}}$. Also ${{k*z}}\,€$.
+```
+
+::: {.hint}
+Erst durch den Nenner teilen, dann mal den Zähler.
+:::
+
+**Aufgabe 9** ★
+
+```{math-exercise}
+#| label: k5-bruch-teil-16
+#| zufall: |
+#|   n = {6, 8, 10}
+#|   z = 3..7
+#|   k = 2..9
+#|   g = n*k
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+Berechne $\frac{ {{z}} }{ {{n}} }$ von ${{g}}\,\text{kg}$.
+
+Ergebnis: _[{{k*z}}] kg
+#| loesung
+${{g}} : {{n}} = {{k}}$ und ${{k}} \cdot {{z}} = {{k*z}}$. Ergebnis: ${{k*z}}\,\text{kg}$.
+```
+
+::: {.hint}
+Wie bei Aufgabe 8: teilen, dann malnehmen.
+:::
+
+**Aufgabe 10** ★★ Einheiten
 
 ```{math-exercise}
 #| label: k5-bruch-teil-1
@@ -32,52 +257,28 @@ Bei c): Rechne $1\,\text{h}$ zuerst in Minuten um.
 a) $27 : 3 = 9\,\text{kg}$ b) $40 : 5 \cdot 3 = 24\,\text{m}$ c) $60 : 4 \cdot 3 = 45\,\text{min}$
 :::
 
-**Aufgabe 2:** Von $600$ Schülerinnen und Schülern einer Schule kommen $\frac{2}{3}$ mit dem Bus. Wie viele sind das?
+**Aufgabe 11** ★★ 🚌 Sachaufgabe
 
 ```{math-exercise}
 #| label: k5-bruch-teil-2
-mit dem Bus: _[400]
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   z = 2..4
+#|   k = 100..300
+#|   g = n*k
+#|   bedingung: z < n
+Von ${{g}}$ Schülerinnen und Schülern einer Schule kommen $\frac{ {{z}} }{ {{n}} }$ mit dem Bus. Wie viele sind das?
+
+mit dem Bus: _[{{k*z}}]
+#| loesung
+${{g}} : {{n}} = {{k}}$, ${{k}} \cdot {{z}} = {{k*z}}$.
 ```
 
 ::: {.hint}
-$600 : 3 \cdot 2$.
+Teile durch den Nenner und nimm mal den Zähler.
 :::
 
-::: {.solution}
-$600 : 3 = 200$, $200 \cdot 2 = 400$.
-:::
-
-**Aufgabe 3:** $\frac{3}{8}$ einer Strecke sind $15\,\text{km}$. Wie lang ist die ganze Strecke?
-
-```{math-exercise}
-#| label: k5-bruch-teil-3
-ganze Strecke: _[40] km
-```
-
-::: {.hint}
-Rückwärts: $\frac18$ der Strecke sind $15 : 3$ km.
-:::
-
-::: {.solution}
-$\frac18$ sind $5\,\text{km}$, die ganze Strecke ($\frac88$) ist $40\,\text{km}$.
-:::
-
-**Aufgabe 4:** Tom hat $24\,€$. Er gibt $\frac14$ für ein Buch und $\frac13$ für Kino aus. Wie viel Geld bleibt ihm?
-
-```{math-exercise}
-#| label: k5-bruch-teil-4
-Rest: _[10] €
-```
-
-::: {.hint}
-Buch: $24 : 4$. Kino: $24 : 3$. Beides vom ursprünglichen Betrag!
-:::
-
-::: {.solution}
-Buch $6\,€$, Kino $8\,€$, Rest $24 - 6 - 8 = 10\,€$.
-:::
-
-**Aufgabe 5:** Berechne.
+**Aufgabe 12** ★★ Einheiten umrechnen
 
 ```{math-exercise}
 #| label: k5-bruch-teil-5
@@ -95,36 +296,363 @@ Rechne zuerst in die kleinere Einheit um: $1\,\text{km} = 1\,000\,\text{m}$ usw.
 a) $1\,000 : 5 \cdot 2 = 400\,\text{m}$ b) $2\,000 : 10 \cdot 3 = 600\,\text{g}$ c) $60 : 6 \cdot 5 = 50\,\text{min}$
 :::
 
-**Aufgabe 6:** Ein Fahrrad kostet $360\,€$. Im Ausverkauf gibt es $\frac{1}{4}$ Rabatt. Wie viel spart man, und was kostet es dann?
+**Aufgabe 13** ★★ 🚲 Sachaufgabe
 
 ```{math-exercise}
 #| label: k5-bruch-teil-6
 #| field-labels: Ersparnis, Preis
-Ersparnis: _[90] €
-neuer Preis: _[270] €
+#| zufall: |
+#|   n = {4, 5, 10}
+#|   z = 1..3
+#|   k = 30..90
+#|   p = n*k
+#|   bedingung: z < n
+Ein Fahrrad kostet ${{p}}\,€$. Im Ausverkauf gibt es $\frac{ {{z}} }{ {{n}} }$ Rabatt. Wie viel spart man, und was kostet das Rad dann?
+
+Ersparnis: _[{{k*z}}] €
+neuer Preis: _[{{p-k*z}}] €
+#| loesung
+${{p}} : {{n}} = {{k}}$, mal ${{z}}$: ${{k*z}}\,€$ gespart. Neuer Preis: ${{p}} - {{k*z}} = {{p-k*z}}\,€$.
 ```
 
 ::: {.hint}
-$\frac14$ von $360\,€$.
+Rabatt ist ein Bruchteil des **alten** Preises.
+:::
+
+**Aufgabe 14** ★★★ zwei Bruchteile
+
+```{math-exercise}
+#| label: k5-bruch-teil-4
+#| field-labels: Rest
+#| zufall: |
+#|   a = {4, 5}
+#|   b = {3, 6}
+#|   k = 2..6
+#|   g = a*b*k
+Tom hat ${{g}}\,€$. Er gibt $\frac{1}{ {{a}} }$ für ein Buch und $\frac{1}{ {{b}} }$ fürs Kino aus. Wie viel Geld bleibt ihm?
+
+Rest: _[{{g-g//a-g//b}}] €
+#| loesung
+Buch: ${{g}} : {{a}} = {{g//a}}$ €. Kino: ${{g}} : {{b}} = {{g//b}}$ €. Beides vom ursprünglichen Betrag!
+
+Rest: ${{g}} - {{g//a}} - {{g//b}} = {{g-g//a-g//b}}$ €.
+```
+
+::: {.hint}
+Beide Anteile beziehen sich auf den ursprünglichen Betrag!
+:::
+
+**Aufgabe 15** Päckchen: Bruchteile berechnen
+
+```{math-exercise}
+#| label: k5-bruch-teil-17
+#| field-labels: a, b, c, d, e, f, g, h
+a) $\frac{2}{3}$ von $18$: _[12]
+b) $\frac{3}{4}$ von $16$: _[12]
+c) $\frac{4}{5}$ von $35$: _[28]
+d) $\frac{3}{10}$ von $50$: _[15]
+e) $\frac{5}{6}$ von $24$: _[20]
+f) $\frac{7}{8}$ von $40$: _[35]
+g) $\frac{3}{5}$ von $45$: _[27]
+h) $\frac{5}{12}$ von $36$: _[15]
+```
+
+::: {.hint}
+Immer: durch den Nenner teilen, mal den Zähler.
 :::
 
 ::: {.solution}
-$360 : 4 = 90\,€$ gespart, $270\,€$ neuer Preis.
+a) $18:3\cdot2=12$ b) $16:4\cdot3=12$ c) $35:5\cdot4=28$ d) $50:10\cdot3=15$ e) $24:6\cdot5=20$ f) $40:8\cdot7=35$ g) $45:5\cdot3=27$ h) $36:12\cdot5=15$
 :::
 
-**Aufgabe 7:** ⭐ Knobelaufgabe: Lisa hat schon $\frac{2}{3}$ ihres Buches gelesen, das sind 120 Seiten. Wie viele Seiten hat das Buch, wie viele fehlen noch?
+## 3 · Vom Teil zum Ganzen
+
+Manchmal ist der Teil bekannt und das Ganze gesucht. Dann rechnest du **rückwärts**: erst den Stammbruch, dann das Ganze.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Von 12 Kindern auf die ganze Klasse"}
+$\frac{2}{5}$ einer Klasse sind $12$ Kinder. Wie groß ist die Klasse?
+
+::: {.schritt frage="Wie viele Kinder sind ein Fünftel?"}
+$12$ Kinder sind $2$ Fünftel, also ist ein Fünftel $12 : 2 = 6$ Kinder.
+:::
+
+::: {.schritt frage="Wie viele Fünftel hat das Ganze?"}
+Das Ganze sind $5$ Fünftel: $6 \cdot 5 = 30$. Die Klasse hat $30$ Kinder.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★
+
+```{math-exercise}
+#| label: k5-bruch-teil-18
+#| zufall: |
+#|   n = {3, 4, 5, 6, 8, 10}
+#|   t = 2..12
+$\frac{1}{ {{n}} }$ einer Strecke sind ${{t}}\,\text{km}$. Wie lang ist die ganze Strecke?
+
+ganze Strecke: _[{{n*t}}] km
+#| loesung
+Ein Teil ist ${{t}}\,\text{km}$, das Ganze hat ${{n}}$ solche Teile: ${{n}} \cdot {{t}} = {{n*t}}\,\text{km}$.
+```
+
+::: {.hint}
+Wie viele gleiche Teile hat das Ganze?
+:::
+
+**Aufgabe 17** ★★
+
+```{math-exercise}
+#| label: k5-bruch-teil-3
+#| zufall: |
+#|   n = {4, 5, 6, 8, 10}
+#|   z = 2..7
+#|   t = 2..9
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+$\frac{ {{z}} }{ {{n}} }$ einer Strecke sind ${{z*t}}\,\text{km}$. Wie lang ist die ganze Strecke?
+
+ganze Strecke: _[{{n*t}}] km
+#| loesung
+$\frac{1}{ {{n}} }$ sind ${{z*t}} : {{z}} = {{t}}\,\text{km}$. Das ganze ($\frac{ {{n}} }{ {{n}} }$) sind ${{n}} \cdot {{t}} = {{n*t}}\,\text{km}$.
+```
+
+::: {.hint}
+Rückwärts: erst durch den Zähler teilen, dann mal den Nenner.
+:::
+
+**Aufgabe 18** ★★ 🏫
+
+```{math-exercise}
+#| label: k5-bruch-teil-19
+#| field-labels: ein Teil, ganze Klasse
+#| zufall: |
+#|   n = {4, 5, 6, 8}
+#|   z = 2..5
+#|   t = 2..5
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+$\frac{ {{z}} }{ {{n}} }$ einer Klasse fahren mit dem Rad zur Schule, das sind ${{z*t}}$ Kinder. Wie viele Kinder entsprechen $\frac{1}{ {{n}} }$ der Klasse, und wie viele hat die ganze Klasse?
+
+$\frac{1}{ {{n}} }$ der Klasse: _[{{t}}] Kinder
+ganze Klasse: _[{{n*t}}] Kinder
+#| loesung
+${{z*t}} : {{z}} = {{t}}$ Kinder sind $\frac{1}{ {{n}} }$. Ganze Klasse: ${{n}} \cdot {{t}} = {{n*t}}$ Kinder.
+```
+
+::: {.hint}
+Zuerst das Teilstück zu einem einzelnen Bruchteil bestimmen.
+:::
+
+**Aufgabe 19** ★★ 🐷 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-bruch-teil-20
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   z = 2..4
+#|   t = 6..25
+#|   bedingung: z < n
+Emil spart für ein Skateboard. Er hat schon $\frac{ {{z}} }{ {{n}} }$ des Preises zusammen, das sind ${{z*t}}\,€$. Wie teuer ist das Skateboard?
+
+Preis: _[{{n*t}}] €
+#| loesung
+$\frac{1}{ {{n}} }$ des Preises: ${{z*t}} : {{z}} = {{t}}$ €. Preis: ${{n}} \cdot {{t}} = {{n*t}}$ €.
+```
+
+::: {.hint}
+$\frac{z}{n}$ sind bekannt. Erst auf $\frac1n$ zurückrechnen.
+:::
+
+**Aufgabe 20** ★★★ 📖
 
 ```{math-exercise}
 #| label: k5-bruch-teil-7
 #| field-labels: Buch, Rest
-ganzes Buch: _[180] Seiten
-noch zu lesen: _[60] Seiten
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   z = 2..4
+#|   t = 20..60
+#|   bedingung: z < n
+Lisa hat schon $\frac{ {{z}} }{ {{n}} }$ ihres Buches gelesen, das sind ${{z*t}}$ Seiten. Wie viele Seiten hat das Buch, wie viele fehlen noch?
+
+ganzes Buch: _[{{n*t}}] Seiten
+noch zu lesen: _[{{(n-z)*t}}] Seiten
+#| loesung
+$\frac{1}{ {{n}} }$ sind ${{z*t}} : {{z}} = {{t}}$ Seiten. Das Buch hat ${{n}} \cdot {{t}} = {{n*t}}$ Seiten, es fehlen ${{n*t}} - {{z*t}} = {{(n-z)*t}}$.
 ```
 
 ::: {.hint}
-$\frac13$ sind $120 : 2 = 60$ Seiten.
+Das Ganze besteht aus $n$ gleichen Teilen. Wie viele davon fehlen noch?
+:::
+
+**Aufgabe 21** ★★★ 🎟️ Rest gegeben
+
+```{math-exercise}
+#| label: k5-bruch-teil-21
+#| zufall: |
+#|   n = {4, 5, 6, 8}
+#|   z = 1..3
+#|   t = 5..20
+#|   bedingung: z < n - 1
+Aylin gibt $\frac{ {{z}} }{ {{n}} }$ ihres Taschengelds für Konzertkarten aus. Danach hat sie noch ${{(n-z)*t}}\,€$. Wie viel Taschengeld hatte sie am Anfang?
+
+Anfang: _[{{n*t}}] €
+#| loesung
+Übrig sind $\frac{ {{n-z}} }{ {{n}} }$, das sind ${{(n-z)*t}}\,€$. $\frac{1}{ {{n}} }$ sind ${{(n-z)*t}} : {{n-z}} = {{t}}$ €. Anfang: ${{n}} \cdot {{t}} = {{n*t}}\,€$.
+```
+
+::: {.hint}
+Überlege, welcher Bruchteil übrig bleibt, und starte damit.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt musst du selbst herausfinden: Ist der **Teil**, das **Ganze** oder der **Anteil** gesucht?
+
+::: {.merke}
+- Ganzes bekannt, Bruch bekannt → **Teil**: durch den Nenner, mal den Zähler.
+- Teil bekannt, Bruch bekannt → **Ganzes**: durch den Zähler, mal den Nenner.
+- Teil und Ganzes bekannt → **Anteil**: Teil durch Ganzes als Bruch.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Teil, Ganzes oder Anteil?"}
+Ein Garten ist $240\,\text{m}^2$ groß. $\frac{3}{8}$ davon sind Beete. Wie groß sind die Beete?
+
+::: {.schritt frage="Was ist gegeben, was gesucht?"}
+Gegeben: das Ganze ($240\,\text{m}^2$) und der Bruch. Gesucht: der **Teil**.
+:::
+
+::: {.schritt}
+$240 : 8 = 30$, $30 \cdot 3 = 90$. Die Beete sind $90\,\text{m}^2$ groß.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 22** ★★ 🥐
+
+```{math-exercise}
+#| label: k5-bruch-teil-22
+#| zufall: |
+#|   n = {4, 5, 6}
+#|   z = 2..4
+#|   t = 10..25
+#|   bedingung: z < n
+Ein Bäcker backt ${{n*t}}$ Brötchen. $\frac{ {{z}} }{ {{n}} }$ davon sind bis mittags verkauft. Wie viele sind verkauft?
+
+verkauft: _[{{z*t}}]
+#| loesung
+Teil gesucht: ${{n*t}} : {{n}} = {{t}}$, mal ${{z}}$ ergibt ${{z*t}}$.
+```
+
+::: {.hint}
+Das Ganze steht im Text. Gesucht ist ein Teil.
+:::
+
+**Aufgabe 23** ★★ 🥾
+
+```{math-exercise}
+#| label: k5-bruch-teil-23
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   z = 2..4
+#|   t = 2..4
+#|   bedingung: z < n
+Die Klasse ist auf einer Wanderung schon $\frac{ {{z}} }{ {{n}} }$ des Weges gelaufen, das sind ${{z*t}}\,\text{km}$. Wie lang ist der ganze Weg?
+
+ganzer Weg: _[{{n*t}}] km
+#| loesung
+Ganzes gesucht: ${{z*t}} : {{z}} = {{t}}$ km für $\frac{1}{ {{n}} }$, Weg: ${{n}} \cdot {{t}} = {{n*t}}\,\text{km}$.
+```
+
+::: {.hint}
+Hier ist der Teil bekannt, gesucht ist das Ganze.
+:::
+
+**Aufgabe 24** ★★ 🚲
+
+```{math-exercise}
+#| label: k5-bruch-teil-24
+#| zufall: |
+#|   N = {24, 25, 28, 30}
+#|   m = 6..18
+#|   bedingung: m < N
+Von ${{N}}$ Kindern einer Klasse kommen ${{m}}$ mit dem Fahrrad. Welcher Anteil der Klasse ist das?
+
+Anteil: _[{{m}}/{{N}}]
+#| loesung
+Teil ${{m}}$, Ganzes ${{N}}$. Anteil: $\frac{ {{m}} }{ {{N}} }$.
+```
+
+::: {.hint}
+Es ist ein Anteil gesucht: Teil durch Ganzes.
+:::
+
+**Aufgabe 25** ★★★ 🏊 zwei Schritte
+
+```{math-exercise}
+#| label: k5-bruch-teil-25
+#| field-labels: Kinder, Jugendliche, Erwachsene
+#| zufall: |
+#|   a = {3, 4, 5}
+#|   b = {6, 8}
+#|   k = 2..6
+#|   g = a*b*k
+Im Schwimmbad sind ${{g}}$ Gäste. $\frac{1}{ {{a}} }$ davon sind Kinder, $\frac{1}{ {{b}} }$ sind Jugendliche, alle anderen Erwachsene. Wie viele Gäste sind es jeweils?
+
+Kinder: _[{{g//a}}]
+Jugendliche: _[{{g//b}}]
+Erwachsene: _[{{g-g//a-g//b}}]
+#| loesung
+Kinder: ${{g}} : {{a}} = {{g//a}}$. Jugendliche: ${{g}} : {{b}} = {{g//b}}$. Erwachsene: ${{g}} - {{g//a}} - {{g//b}} = {{g-g//a-g//b}}$.
+```
+
+::: {.hint}
+Erwachsene sind der Rest, der nach Kindern und Jugendlichen übrig bleibt.
+:::
+
+**Aufgabe 26** ★★★ 🌷 zwei Schritte
+
+```{math-exercise}
+#| label: k5-bruch-teil-26
+#| field-labels: ganzer Garten, Tulpen
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   t = 6..15
+#|   a = {2, 3}
+#|   bedingung: a < n
+Im Garten sind $\frac{ {{a}} }{ {{n}} }$ der Fläche Beete, das sind ${{a*t}}\,\text{m}^2$. Auf $\frac{1}{ {{a}} }$ der Beete wachsen Tulpen. Wie groß ist der ganze Garten, und wie viel Fläche haben die Tulpen?
+
+ganzer Garten: _[{{n*t}}] m²
+Tulpen: _[{{t}}] m²
+#| loesung
+$\frac{1}{ {{n}} }$ des Gartens: ${{a*t}} : {{a}} = {{t}}$, Garten: ${{n}} \cdot {{t}} = {{n*t}}\,\text{m}^2$. Tulpen: $\frac{1}{ {{a}} }$ von ${{a*t}}$ sind ${{t}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Erst das Ganze bestimmen, dann den zweiten Bruchteil vom richtigen Ganzen berechnen: Tulpen sind ein Teil der **Beete**.
+:::
+
+**Aufgabe 27** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k5-bruch-teil-27
+#| field-labels: Mia am Anfang
+Mia gibt $\frac{1}{4}$ ihrer Murmeln an Ben. Von den **restlichen** Murmeln gibt sie $\frac{1}{3}$ an Emil. Jetzt hat sie noch $12$ Murmeln. Wie viele hatte sie am Anfang?
+
+Anfang: _[24]
+```
+
+::: {.hint}
+Arbeite rückwärts: Nach Emil sind $\frac23$ der restlichen Murmeln übrig.
 :::
 
 ::: {.solution}
-Das Buch hat $3 \cdot 60 = 180$ Seiten, es fehlen noch $60$.
+Nach Emil: $12$ sind $\frac23$ des Rests, also Rest $= 18$. Der Rest sind $\frac34$ vom Anfang: $\frac14$ sind $6$, Anfang $= 24$.
 :::

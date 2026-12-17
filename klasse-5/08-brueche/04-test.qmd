@@ -5,6 +5,8 @@ test: klassenarbeit
 engine: markdown
 ---
 
+Eingabe: Brüche mit Schrägstrich (`3/4`), auch Brüche größer als $1$ (`7/4`). Kommazahlen mit Komma oder Punkt.
+
 ::: {.lp-test}
 
 **Aufgabe 1 – Anteile (3 P.)**
@@ -25,7 +27,42 @@ Rest (gekürzt): _[5/12]
 $\frac{6}{24} = \frac14$, $\frac{8}{24} = \frac13$, Rest $\frac{10}{24} = \frac{5}{12}$.
 :::
 
-**Aufgabe 2 – Bruchteile (3 P.)**
+**Aufgabe 2 – Anteile im Alltag (3 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-5
+#| thema: klasse-5/08-brueche/01-anteile
+#| field-labels: Mädchen, Jungen, Minuten
+In einer Klasse mit 25 Kindern sind 11 Mädchen.
+
+Anteil der Mädchen: _[11/25]
+Anteil der Jungen: _[14/25]
+
+Welcher Anteil einer Stunde sind 40 Minuten? _[40/60]
+```
+
+::: {.solution}
+$\frac{11}{25}$; Jungen: $25 - 11 = 14$, also $\frac{14}{25}$; $\frac{40}{60}$.
+:::
+
+**Aufgabe 3 – Vergleichen (4 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-6
+#| thema: klasse-5/08-brueche/01-anteile
+#| mode: string
+#| field-labels: a, b, c, d
+a) $\frac{4}{9}$ _[<] $\frac{7}{9}$
+b) $\frac{3}{5}$ _[>] $\frac{3}{8}$
+c) $\frac{1}{6}$ _[<] $\frac{1}{4}$
+d) $\frac{5}{10}$ _[=] $\frac{1}{2}$
+```
+
+::: {.solution}
+a) $\lt$ (gleicher Nenner) b) $\gt$ (gleicher Zähler, kleinerer Nenner) c) $\lt$ d) $=$
+:::
+
+**Aufgabe 4 – Bruchteile (3 P.)**
 
 ```{math-exercise}
 #| label: k5-bruch-test-2
@@ -40,7 +77,7 @@ c) $\frac{7}{10}$ von $1\,\text{m}$: _[70] cm
 a) $36\,€$ b) $400\,\text{g}$ c) $70\,\text{cm}$
 :::
 
-**Aufgabe 3 – Vom Teil zum Ganzen (2 P.)**
+**Aufgabe 5 – Vom Teil zum Ganzen (2 P.)**
 
 ```{math-exercise}
 #| label: k5-bruch-test-3
@@ -56,7 +93,22 @@ ganze Klasse: _[30] Kinder
 $18 : 3 = 6$; $6 \cdot 5 = 30$.
 :::
 
-**Aufgabe 4 – Bruch als Quotient (2 P.)**
+**Aufgabe 6 – Sachaufgabe 🥾 (3 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-7
+#| thema: klasse-5/08-brueche/02-bruchteile-von-groessen
+#| field-labels: Rest
+Lena hat 60 € gespart. Sie gibt $\frac{1}{4}$ für ein Buch und $\frac{1}{5}$ für einen Ausflug aus. Wie viel Geld bleibt ihr?
+
+Rest: _[33] €
+```
+
+::: {.solution}
+Buch: $60 : 4 = 15$ €. Ausflug: $60 : 5 = 12$ €. Rest: $60 - 15 - 12 = 33$ €.
+:::
+
+**Aufgabe 7 – Bruch als Quotient (2 P.)**
 
 ```{math-exercise}
 #| label: k5-bruch-test-4
@@ -71,6 +123,25 @@ als Kommazahl: _[0.8] Liter
 
 ::: {.solution}
 $4 : 5 = \frac45 = 0{,}8$ Liter.
+:::
+
+**Aufgabe 8 – Gemischte Zahlen (3 P.)**
+
+```{math-exercise}
+#| label: k5-bruch-test-8
+#| thema: klasse-5/08-brueche/03-bruch-als-quotient
+#| mode: exact
+#| field-labels: Ganze, Restbruch, unechter Bruch
+Schreibe $\frac{17}{5}$ als gemischte Zahl.
+
+Ganze: _[3]
+Restbruch: _[2/5]
+
+Schreibe $2\frac{3}{4}$ als unechten Bruch (nur Zähler und Nenner mit `/`): _[11/4]
+```
+
+::: {.solution}
+$17 : 5 = 3$ Rest $2$, also $3\frac25$. $2 \cdot 4 + 3 = 11$, also $\frac{11}{4}$.
 :::
 
 :::
