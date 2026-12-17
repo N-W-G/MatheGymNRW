@@ -1,0 +1,41 @@
+# Befunde Klasse 5 · Dreisatz (klasse-5/07-dreisatz)
+
+Native Prüfung: 46 Aufgaben, 707 Varianten, 0 Fehler. Rechnerisch stimmen alle Musterlösungen/Regeln (nachgerechnet, inkl. Grenzfälle).
+
+## A – falsch/unlösbar/irreführend
+(keine)
+
+## B – didaktisch / Lehrplan / Sterne / Realismus
+1. 02-dreisatz:k5-dreisatz-drei-2 – Aufgabe 3 (★★) ist wortgleich zum Vorgemacht „Pfannkuchen“ (3 → 150 g, 8 Stück) – Lernende tippen nur ab. Andere Zahlen/Kontext (z. B. 4 Äpfel-Muffins 200 g → 9).
+2. 02-dreisatz:k5-dreisatz-drei-1 (Kino, 5 Karten/40 €) – identisch zum Vorgemacht in Teil 3 (5 Karten/40 €, dort 72 €). Eine der beiden Stellen auf anderen Kontext umstellen.
+3. 02-dreisatz:k5-dreisatz-drei-12 – ★★★ ist nur „Stückpreis beider Packungen vergleichen“ (= ★-Niveau, Teil 1), und Buntstifte kosten 2–6 € das Stück (Packung à 12 Stifte bis 72 €) – unrealistisch. Preise je Stift 0,40–1,50 € (z. B. pa/pb in {0.5,…,1.5}) oder Packungspreise direkt würfeln; Stern auf ★★ senken oder echten ★★★-Typ (Gesamtpreise nicht teilbar → Differenz je Stift) bauen.
+4. 02-dreisatz:k5-dreisatz-drei-17 (Lesezeit) – Emil liest 6–12 Seiten pro Minute (bis 180 Seiten in 15 min): unrealistisch für Klasse 5. Seiten/min = {1, 2}, dafür Minuten größer (z. B. 5 Min → 10 S., 40 S. gesucht) oder Kontext „Bilder malen / Perlen auffädeln“.
+5. 02-dreisatz:k5-dreisatz-drei-24 (Kekse) – 2–5 € pro Keks ist unrealistisch (4 Kekse = 20 €). p = {0.5, 0.75 …} oder Kontext „Brötchen/Muffins“, ggf. mit `{{x|2}}`; Kontext Kekse/Brezeln/Muffins kommt ohnehin mehrfach vor (siehe C).
+6. 02-dreisatz:k5-dreisatz-drei-8 (Hefte 3–9 € das Stück, bis 72 €) und drei-15 (Hefte 2–6 €) – Hefte kosten ca. 1–2 €; zudem Merke-Kasten mit 1,50 €. p = {1, 2, …} mit Kontext „Eintrittskarten/Pizzastücke“ oder p als Dezimal (1.5, 2) in drei-8.
+7. 01-tabellen-diagramme:k5-dreisatz-tab-9 (★★★ Rückwärts gelesen) – verlangt schon „Dreisatz rückwärts“, das erst in 02-dreisatz Teil 3 eingeführt wird (Vorgriff, Hinweis verrät Einheit). Entweder nach hinten (02) verschieben oder als ★★ mit anderem Kontext und Merke-Hinweis „zuerst eins“; ★★★ bei Tab: z. B. fehlende Tabellenwerte in beide Richtungen.
+8. 01-tabellen-diagramme:k5-dreisatz-tab-14 / tab-15 – Teil 3 heißt „Diagramme lesen“, aber nur tab-16/17/18 arbeiten mit einem echten Diagramm; tab-14 und tab-15 (Badewanne, Dusche) beschreiben nur einen Graphen, ohne ihn zu zeigen (ist reiner Dreisatz). Plotter mit Punkt (a|b) einbinden und Ablese-Teil verlangen (z. B. „Lies bei 6 min ab“), sonst Titel/Teilbereich anpassen. tab-15 ist zudem fast eine Dopplung von tab-14 (gleiche Rechnung, nur 2 Schritte) – Abwechslung.
+9. 01-tabellen-diagramme:k5-dreisatz-tab-5 und -2 – „Setze die Tabelle fort“ (tab-5) zeigt keine Tabelle; der Teilbereich „Tabellen lesen und fortsetzen“ hat sonst kaum Tabellen (nur Merke-Beispiel). Tabelle als Markdown-Tabelle mit Lücken einfügen (`| 2 | 4 | 1 | 5 |`), oder echte Tabelle in 1–2 Aufgaben ausfüllen lassen.
+10. 01-tabellen-diagramme:k5-dreisatz-tab-2 – Hahn tropft 3 l/h (72 l am Tag) ist unrealistisch. Vorschlag: „Ein Gartenschlauch füllt 3 Liter pro Minute …“ oder „tropfender Hahn: 3 Liter pro Tag, wie viel in 30 Tagen?“.
+11. 01-tabellen-diagramme:k5-dreisatz-tab-12 / tab-3 / tab-4 / tab-13 – Taxi kommt 3× vor (tab-3, -4, -13) und Teil 2 hat nur Gebühr+Menge – Kontext wechseln (tab-13: Bowling/Kletterpark, nicht Taxi), tab-4 ist ein reines Ja/Nein, mit Merke fast geschenkt: Begründung per Zahl verlangen (Feld „Doppelter Preis wäre“ _[28] und „wirklich“ _[24]).
+12. 02-dreisatz:k5-dreisatz-drei-7 (Knobel) – Hinweis verrät die Lösung („doppelt so viele Kinder → halb so viel Zeit“); außerdem Vorgriff auf Antiproportionalität (Klasse 7, steht in der Lösung). Hinweis auf „Wird es mehr oder weniger Zeit?“ kürzen; Hinweis nicht mit Rechenregel füllen.
+13. 02-dreisatz Teil 4 „gemischte Sachaufgaben“ – drei-20, -22, -24 sind reine Dreisatz-Aufgaben wie in Teil 2/3 (nichts zu „entscheiden“, Hinweise verraten Vorgehen). Mindestens 2 Aufgaben mit Fallen ergänzen (Grundgebühr, nicht proportional, z. B. „Zeitung 2 €/Tag für 4 Tage = 7 €?“) oder Hinweise neutral („Lies genau“). drei-21 ist fast das Vorgemacht (Bowling, Schuhe) – anderen Kontext (Eisbahn/Schuhleihe, Kletterhalle).
+14. 02-dreisatz:k5-dreisatz-drei-23 (★★★ Wechselgeld) – kein ★★★-Typ, nur ein Schritt mehr (Subtraktion). ★★ oder echten Dreisatz-rückwärts mit Wechselgeld („Wie viele Bögen kann sie höchstens kaufen?“).
+15. 03-test:k5-dreisatz-test-1 / -4 / -5 – `#| thema:` falsch bzw. ungenau: test-1 (Dreisatz „auf 1 Heft“) → 02-dreisatz; test-4 (Grundgebühr rückwärts, Subtraktion zuerst) wird erst in 02-dreisatz Teil 4 geübt → 02-dreisatz; test-5 (Badewanne, Dreisatz) → 02-dreisatz. Sonst werden die Wiederholungs-Tipps auf die falsche Lektion zeigen.
+16. 03-test – deckt nicht ab: Diagramm lesen (Titel von Aufgabe 5 „… und Diagramm“, aber kein Diagramm da), „doppelt so viel gilt nicht“-Erkennen, Rest-Aufgabe, 2-Schritt-Sachaufgabe ohne Vorgabe. Aufgabe 5 (Badewanne, 1 Schritt) fast identisch mit Aufgabe 1 (3 Punkte für dieselbe Technik). Vorschlag: Aufgabe 5 als Diagramm mit `{plotter}` (Strecke/Zeit ablesen) oder als „Ist es doppelt so teuer? Begründe mit Zahlen“; Aufgabe 1 mit Brötchen-Tabelle. Außerdem fehlt `zeit:` (Klassenarbeit, 12 Punkte, ca. 20 Min.).
+
+## C – Ton, Formulierung, Abwechslung, Kleinigkeiten
+17. 03-test:k5-dreisatz-test-5 – Überschrift „Wasserhahn und Diagramm“ passt nicht zum Text (Badewanne, kein Diagramm). Überschrift auf „Badewanne (3 P.)“.
+18. 03-test:k5-dreisatz-test-1 – `field-labels: 1, 6, 10` – besser „1 Heft, 6 Hefte, 10 Hefte“ (Feedback „Feld 1: richtig“ sonst unklar). Test-1 heißt „Tabelle“, zeigt aber keine Tabelle.
+19. 03-test:k5-dreisatz-test-3 – Kontext „Kinokarten“ und Zahlen sind aus der Lektion (drei-1/Vorgemacht Teil 3) übernommen (nur Zahlen geändert). Anderen Kontext nehmen (Eintritt Schwimmbad, Konzert).
+20. 02-dreisatz:k5-dreisatz-drei-11 – Busfahrt der ganzen Klasse für 100–360 € ist zu billig (ein Bus kostet mehrere hundert Euro). Auf „Eintritt im Freizeitpark gesamt“ oder t höher (n·p mit p 12–25) ändern.
+21. 02-dreisatz:k5-dreisatz-drei-22 – Regionalzug mit 5–8 Stunden Fahrzeit unrealistisch; c = 2..5 oder „ICE“ ohne Marke (Fernzug).
+22. 02-dreisatz:k5-dreisatz-drei-3 / -4 / -5 / -6 – vier Aufgaben (Pfannkuchen, Auto, Nudeln, Flaschen, Kartoffeln) mit gleichem Aufbau „Preis/Menge → anderes Menge“; Abwechslung durch einen Tabellen-/Bild-Kontext oder ein Zwei-Größen-Kontext (Zeit statt Preis) herstellen.
+23. 02-dreisatz:k5-dreisatz-drei-3, -4, -5, -6, -7 – ohne `#| field-labels:` (Feedback sagt „Feld 1“); Label ergänzen. drei-4 `Strecke` in Feld ohne Einheit „km“ ok, drei-6 Preis – ok.
+24. 01-tabellen-diagramme:k5-dreisatz-tab-4 – `string_ci`: „Nein.“ oder „nein, nicht doppelt“ wird als falsch gewertet; Hinweis „Schreibe nur ja oder nein“ ergänzen oder Vergleichsfeld nutzen (Auswahl o. ä.).
+25. 01-tabellen-diagramme:k5-dreisatz-tab-18 – Antwort immer „g“ (nicht zufällig, Ben wird zur steileren Linie); Kontext Rad mehrfach (tab-16/17/18). Linienbeschriftung/Farbe im Diagramm prüfen (welche Linie ist g?) – ggf. im Text „f (blau)“.
+26. 01-tabellen-diagramme:k5-dreisatz-tab-10 – „Aylin und ihre Freunde“ – unklar, ob 4 Fahrten pro Person oder insgesamt; einfach „Aylin“.
+27. 01-tabellen-diagramme:k5-dreisatz-tab-14 – Hinweis „Für 1 Minute: durch die Minuten teilen“ nennt schon den Dreisatz-Schritt, der erst in 02 dran ist; neutral formulieren.
+28. 01-tabellen-diagramme:k5-dreisatz-tab-6 (Knobel Kerze) – Frage „warum keine Linie durch den Nullpunkt?“ wird nicht abgefragt; entweder als Feld (Textfeld „Kerze: Anfangslänge“ = 20) oder aus dem Text streichen.
+
+## Gesamturteil
+Rechnerisch und technisch sauber (0 Fehler, 707 Varianten stimmen), Lernschema in Lektion 2 (Einheit → Menge → rückwärts → gemischt) sinnvoll und gut gestuft. Schwächen liegen bei Abwechslung (Vorgemacht-Dopplungen, viele gleichartige Preis-Dreisätze), einigen unrealistischen Zahlen (Hefte, Buntstifte, Kekse, Lesen, Bus, Hahn) und dem Test, der Diagramme und Nicht-Proportionales kaum abdeckt und falsche `thema:`-Zuordnungen hat. In Lektion 1 fehlt die Tabelle als Aufgabenmedium; Teil „Diagramme lesen“ besteht zur Hälfte aus Textaufgaben ohne Diagramm. Nach Abarbeiten von B1–B16 gut tragfähig.
