@@ -84,9 +84,27 @@ function M.generate(raw, question, opts, ctm, language)
   local script = quarto.utils.resolve_path('question-variants.py')
   local environment = ctm.checkers.environment()
   environment.CTM_VARIANTS_QUARTO = quarto.config.cli_path()
-  local ok, output = pcall(pandoc.system.with_environment, environment, function()
-    return pandoc.pipe(python,{script,'--stdin'},quarto.json.encode(payload))
-  end)
+  local ok, output
+  if pandoc.system.os == 'mingw32' then
+    -- Lokaler Patch (Mathe NRW): Unter Windows scheitert with_environment an
+    -- versteckten Variablen ("unsetEnv: invalid argument"), und der -I-Neustart
+    -- per os.execv zerlegt Pfade mit Leerzeichen. Deshalb Python direkt mit -I
+    -- starten und die nötigen Variablen als KEY=VALUE-Argumente übergeben.
+    local boot = 'import os,sys,runpy;a=sys.argv[1:];i=a.index("--");'
+      .. 'os.environ.update(x.split("=",1) for x in a[:i]);sys.argv=a[i+1:];'
+      .. 'runpy.run_path(sys.argv[0],run_name="__main__")'
+    local args = {'-I','-c',boot}
+    for _, key in ipairs({'CTM_CHECKERS_WHEEL','CTM_VARIANTS_QUARTO','CTM_VARIANTS_NATIVE',
+        'CTM_VARIANTS_REVIEW_CANDIDATE','CTM_VARIANTS_REVIEW_LANGUAGE','CTM_VARIANTS_REVIEW_CATALOG'}) do
+      if environment[key] then args[#args+1] = key .. '=' .. environment[key] end
+    end
+    args[#args+1] = '--'; args[#args+1] = script; args[#args+1] = '--stdin'
+    ok, output = pcall(pandoc.pipe, python, args, quarto.json.encode(payload))
+  else
+    ok, output = pcall(pandoc.system.with_environment, environment, function()
+      return pandoc.pipe(python,{script,'--stdin'},quarto.json.encode(payload))
+    end)
+  end
   assert(ok, file .. ': ' .. label .. ': native variant resolution failed: ' .. tostring(output))
   -- Quarto's JSON decoder discards null fields. The exact context codec must
   -- retain variant:null and undecided n:null across the Lua/HTML boundary.

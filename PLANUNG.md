@@ -393,6 +393,31 @@ Ziele/Kurzreflexion, Klassenarbeits-Check, Fortschrittsbericht zum Exportieren.
 Keine eigene Extension: „Heute wiederholen“ und Lernbericht gehören in `lernpfad`; Rückmeldung zu typischen
 Fehlern gehört in `math-exercise` (CTM-Repo, dort vorschlagen).
 
+## 6f. Aufgabenumfang und Zufallsaufgaben (Auftrag 17.12.2026, Noah) – verbindlich
+
+**Umfang wie im Schulbuch.** 4–7 Aufgaben je Lektion reichen nicht: Ein Schulbuch hat Dutzende Aufgaben
+**pro Teilbereich** eines Themas. Die Themen werden deshalb **nach dem fachdidaktischen Lernschema des
+Themas** feiner gegliedert, z. B. Bruchaddition: gleichnamig → ungleichnamig mit Vielfachem als Nenner →
+beliebig ungleichnamig → gemischte Zahlen → Sachaufgaben. Jeder Teilbereich bekommt eigene Übung
+(eigene Lektion oder eigener Abschnitt), nicht eine Aufgabe pro Teilbereich.
+
+**Zufallsaufgaben so oft wie sinnvoll.** math-exercise `#| variables:` (Werte mit `rand_range`/`pick`/…,
+Bedingungen mit `require(…)`: lösbar, altersgerechte Zahlen, „schöne“ Ergebnisse), Platzhalter
+`{@…@}` (LaTeX) / `{#…#}` (Wert). Lernende bekommen mit ↻ neue Zahlen.
+
+**Entscheidungen:**
+1. Freigabe: `ctm-assessment: variants: approval: optional` – veröffentlicht wird, was die automatischen
+   Prüfungen besteht; Noah macht Stichproben.
+2. Leichter/schwerer ohne KI: pro Aufgabentyp **drei Zufallsaufgaben in drei Stufen** (leicht/mittel/schwer),
+   zusätzlich `#| simpler:`/`#| harder:` für die KI-Funktion.
+3. Node.js auf dem neuen Rechner installieren (für die Headless-Prüfungen).
+4. Ausbau-Reihenfolge: **von vorne nach hinten** (Klasse 5 → 13).
+
+**Vorgehen:** Schritt für Schritt – erst Technik-Pilot (eine Lektion K5 umbauen, prüfen, Noah zeigen),
+dann Muster in CLAUDE.md festschreiben, dann klassenweise ausbauen (ein Commit je Klasse bzw. Themenfeld).
+
+**Offen/Auffällig:** Das ↻-Symbol (neue Zahlen) sieht komisch aus → überarbeiten.
+
 ## 7. Stand der Umsetzung
 - [x] Planung geschrieben (13.12.2026)
 - [x] Gerüst (Startseite mit Klassenwahl, 9 Klassen, 79 Module, Seitenleisten, Workflow) – headless getestet

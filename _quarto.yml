@@ -513,6 +513,12 @@ lernpfad:
 math-exercise:
   feedback: true
 
+# Zufallsaufgaben (#| variables:): veröffentlicht wird jede Variante, die die
+# automatischen Prüfungen besteht (Musterlösung wird als richtig gewertet).
+ctm-assessment:
+  variants:
+    approval: optional
+
 # KI-Feedback: Lernende tragen im Zahnrad ihren eigenen API-Schlüssel ein
 # (nie einen Schlüssel hier eintragen, das Rendern bricht dann ab).
 ai-feedback:

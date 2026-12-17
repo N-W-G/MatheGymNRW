@@ -89,6 +89,35 @@ breiten Tabellen, keine `\quad`-Ketten im Fließtext. Im Text: `[Hypotenuse]{.be
 Antippen (Titel muss exakt einem `###` entsprechen, sonst `ziel="…"`). `hilfsmittel: keine` im Front-Matter
 sperrt die Leiste bis zur Abgabe (gesetzt in ZP10 Teil 1 und Abi Teil A).
 
+## Zufallsaufgaben (`#| variables:`)
+
+````
+```{math-exercise}
+#| label: k5-rechnen-div-1
+#| field-labels: Ergebnis              ← Pflicht bei variables (eindeutig je Feld)
+#| variables: |
+#|   k = rand(686)                     ← EIN Index, daraus alle Werte ableiten (s. u.)
+#|   q = 102 + floor(k/7)
+#|   b = 3 + k - 7*floor(k/7)          ← „k mod 7“ (% und // gibt es nicht)
+#|   a = b*q
+#|   require(floor(q/10)*10 != q)      ← Bedingung: lösbar, altersgerecht, „schön“
+Berechne ${@a@} : {@b@} =$ _[{#q#}]
+#| solution
+${@a@} : {@b@} = {@q@}$, Probe: …
+```
+````
+
+- `{@x@}` = LaTeX-Wert (in `$…$` direkt nach dem `$`, ohne Leerzeichen), `{#x#}` = roher Wert (Antwortfeld).
+- Zufall: `rand(n)` (0…n−1), `rand_range(a, b)`, `pick([…])`, `sample`, `shuffle`; Funktionen u. a. `floor`, `gcd`, `lcm`, `Rational`.
+- **Nur eine Zufallsvariable je Aufgabe** (Index `k`, Rest abgeleitet): Die Engine erzeugt 25 Varianten,
+  indem sie die Werte der Reihe nach durchgeht – bei zwei `rand_range` bliebe die erste in allen 25 gleich.
+- Freigabe `approval: optional` in `_quarto.yml`: alles, was die automatische Prüfung besteht, geht online;
+  Freigabe-Hinweis und Variantennummer sind per CSS ausgeblendet, Knopf „Neue Zahlen“ (`theme/custom.scss`).
+- `.hint`/`.solution` außerhalb des Blocks sind für alle Varianten gleich → **ohne konkrete Zahlen**
+  formulieren; zahlenbezogene Lösung mit `#| solution` im Block.
+- Lokale Windows-Patches in `_extensions/math-exercise/native-variants.lua` (Python direkt mit `-I`
+  starten, Variablen als Argumente) – bei einem Update der Extension erneut einspielen.
+
 ## Funktionsplotter (`_extensions/funktionsplotter`)
 
 Eigener Baustein (JSXGraph 1.14.2 liegt in `lib/`). Seite braucht `engine: markdown`.
