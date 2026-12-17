@@ -25,7 +25,7 @@
 -- trennung und `{,}` als Komma, im Text mit schmalem Leerzeichen und Komma, in
 -- Antwortfeldern `_[…]` roh (Punkt als Dezimaltrenner). `{{ausdruck|2}}` = genau
 -- 2 Nachkommastellen. Funktionen: floor, ceil, abs, min, max, sqrt, round(x, n),
--- ggt, kgv. Steht nach der Aufgabe ein `.hint`, kommt die Lösung dahinter.
+-- ggT, kgV (auch klein: ggt, kgv). Steht nach der Aufgabe ein `.hint`, kommt die Lösung dahinter.
 
 local STANDARD_VARIANTEN = 30
 local NBSP = "\u{202F}"   -- schmales geschütztes Leerzeichen
@@ -57,6 +57,7 @@ local ENV_BASIS = {
     local f = 10 ^ n; return math.floor(x * f + 0.5) / f
   end,
   ggt = ggt, kgv = function(a, b) return math.abs(a * b) // ggt(a, b) end,
+  ggT = ggt, kgV = function(a, b) return math.abs(a * b) // ggt(a, b) end,   -- Schreibweise wie im Unterricht
   tostring = tostring,
 }
 

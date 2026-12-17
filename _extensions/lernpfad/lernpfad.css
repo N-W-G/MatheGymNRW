@@ -392,3 +392,10 @@ kbd { background: #f1f3f5; color: #343a40; border: 1px solid #ced4da; border-bot
 .lp-pin[aria-pressed="true"] { background: var(--lp-soft, #eef2ff); border-color: var(--bs-primary, #3b5bdb); color: var(--bs-primary, #3b5bdb); }
 .lp-pin[aria-pressed="false"] { filter: grayscale(1); }
 @media (max-width: 576px) { .lp-pin-text { display: none; } }
+
+/* ---------- Vergleichszeichen als Auswahl (<, >, =) ---------- */
+.math-exercise-cell input.lp-vergleich-text { display: none !important; }
+.lp-vergleich.form-select { display: inline-block; width: auto; min-width: 4.2rem; padding: .2rem 2.1rem .2rem .9rem; margin: 0 .25rem; font-size: 1.1rem;
+  font-weight: 700; text-align: center; vertical-align: middle; background-color: #f5f8fc; }
+.lp-vergleich.math-input-ok { border-color: #2f9e44; background-color: #ebfbee; }
+.lp-vergleich.math-input-wrong, .lp-vergleich.math-input-err { border-color: #e03131; background-color: #fff5f5; }

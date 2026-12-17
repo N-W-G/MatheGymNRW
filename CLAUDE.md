@@ -25,6 +25,8 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
   Hinweis/Lösung hinter ⋯, die Hilfeleiste klappt nach einer falschen Antwort von selbst auf. Tests unverändert.
   Knopf „📌 Anpinnen“ in der ausgeklappten Leiste schaltet direkt auf `full` (und zurück).
 - Favicon: `favicon.svg` (π).
+- **Vergleichszeichen:** Feld mit Musterantwort `<`, `>` oder `=` wird zum Auswahlmenü (`setupVergleich` in
+  `lernpfad.js`, Aufgabe mit `#| mode: string`); das Textfeld bleibt versteckt und wird gefüllt.
 - Aufgaben-`label` kursweit eindeutig, Schema `k<Klasse>-<modul>-<lektion>-<n>`, z. B. `k5-daten-strich-1`.
 - Auswahl: `localStorage['lernpfad:mathe-nrw:auswahl'] = {track, kurs}`; Fortschritt: `lernpfad:mathe-nrw:v1`.
   XP/Rang/Erfolge seitenweit, Fortschrittsring und „Weitermachen“ je Klasse.
@@ -128,7 +130,7 @@ ${{a}} : {{b}} = {{q}}$ Rest ${{r}}$, denn ${{q}} \cdot {{b}} + {{r}} = {{a}}$.
 
 - `{{ausdruck}}` formatiert je nach Stelle: in `$…$` Tausender mit `\,`, Komma `{,}`; im Text schmales
   Leerzeichen + Komma; in Antwortfeldern roh. `{{x|2}}` = genau 2 Nachkommastellen (Geld).
-  Funktionen: `floor ceil abs min max sqrt round(x,n) ggt kgv`.
+  Funktionen: `floor ceil abs min max sqrt round(x,n) ggT kgV`.
 - Formeln **ohne Leerzeichen innen**: `${{a}} : {{b}}$`, nicht `$ {{a}} $` (Pandoc erkennt das sonst nicht).
 - `#| loesung` → eigene Musterlösung je Variante (wird als `.solution` hinter eventuelle `.hint`-Blöcke
   gesetzt; `zufall.js` blendet die zur gezeigten Variante passende ein). Dann **keine** eigene `.solution`.

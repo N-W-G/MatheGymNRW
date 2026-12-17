@@ -90,7 +90,7 @@
       keysTitle: 'Keyboard shortcuts',
       viewTitle: 'View and start page', viewEx: 'Exercises',
       viewOptions: [['compact', 'Compact: answer field with ✓, everything else behind ⋯ (opens by itself after a wrong answer)'], ['full', 'Detailed: all buttons always visible']],
-      quickCheck: 'Check', quickMore: 'More: hints, solution, feedback',
+      compareLabel: 'Comparison sign', quickCheck: 'Check', quickMore: 'More: hints, solution, feedback',
       pinOn: 'Always show these buttons (for all exercises)', pinOff: 'Unpin: hide these buttons behind ⋯ again', pinLabel: 'Pin', pinnedLabel: 'Pinned',
       startTitle: 'Start page', startIntro: 'Where should the site open when you come back?',
       startOptions: [['overview', 'Overview (choose your level)'], ['track', 'My last level'], ['last', 'The page I visited last']],
@@ -162,7 +162,7 @@
       keysTitle: 'Tastenkürzel',
       viewTitle: 'Ansicht und Startseite', viewEx: 'Aufgaben',
       viewOptions: [['compact', 'Kompakt: Antwortfeld mit ✓, alles andere hinter ⋯ (klappt nach einer falschen Antwort von selbst auf)'], ['full', 'Ausführlich: alle Knöpfe immer sichtbar']],
-      quickCheck: 'Überprüfen', quickMore: 'Mehr: Hinweise, Lösung, Feedback',
+      compareLabel: 'Vergleichszeichen', quickCheck: 'Überprüfen', quickMore: 'Mehr: Hinweise, Lösung, Feedback',
       pinOn: 'Diese Knöpfe immer zeigen (bei allen Aufgaben)', pinOff: 'Lösen: Knöpfe wieder hinter ⋯ verstecken', pinLabel: 'Anpinnen', pinnedLabel: 'Angepinnt',
       startTitle: 'Startseite', startIntro: 'Wo soll die Seite starten, wenn du wiederkommst?',
       startOptions: [['overview', 'Übersicht (Klassenwahl)'], ['track', 'Zuletzt bearbeitete Klasse'], ['last', 'Zuletzt bearbeitete Seite']],
@@ -1625,6 +1625,59 @@
     });
   }
 
+  // ---------------------------------------------------------------- Vergleichszeichen als Auswahl
+  // Ein Antwortfeld mit der Musterantwort <, > oder = (Aufgabe mit `#| mode: string`) wird als
+  // Auswahlmenü angezeigt. Das Textfeld bleibt versteckt im DOM: Prüfen, Speichern und
+  // „Neue Zahlen“ laufen unverändert darüber.
+  const VERGLEICH = ['<', '>', '='];
+  function vergleichsFeld(inp) {
+    if (inp.dataset.lpSelect || !VERGLEICH.includes((inp.dataset.answer || '').trim())) return;
+    inp.dataset.lpSelect = '1';
+    const sel = document.createElement('select');
+    sel.className = 'lp-vergleich form-select';
+    sel.setAttribute('aria-label', inp.getAttribute('aria-label') || T.compareLabel);
+    sel.innerHTML = `<option value="">?</option>` + VERGLEICH.map(z => `<option value="${z}">${z}</option>`).join('');
+    const holen = () => { if (VERGLEICH.includes(inp.value.trim()) || inp.value === '') sel.value = inp.value.trim(); };
+    sel.addEventListener('change', () => {
+      inp.value = sel.value;
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    sel.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const btn = inp.closest('.math-exercise-cell')?.querySelector('.math-check-btn');
+      if (btn) { e.preventDefault(); btn.click(); }
+    });
+    // Ergebnisfarben (richtig/falsch) und gespeicherte Antworten vom Textfeld übernehmen
+    const farben = () => {
+      for (const k of ['math-input-ok', 'math-input-wrong', 'math-input-partial', 'math-input-err']) sel.classList.toggle(k, inp.classList.contains(k));
+      holen();
+    };
+    new MutationObserver(farben).observe(inp, { attributes: true, attributeFilter: ['class', 'value'] });
+    inp.classList.add('lp-vergleich-text');
+    inp.after(sel);
+    farben();
+    [300, 1500, 4000].forEach(ms => setTimeout(holen, ms));   // math-exercise stellt Antworten verzögert wieder her
+  }
+  // math-exercise baut den Aufgabentext beim Start (Variantenwahl) und bei „Neue Zahlen“ neu auf:
+  // danach Auswahlfelder und ✓/⋯ erneut einsetzen. Gebündelt per requestAnimationFrame; beide
+  // Funktionen ändern nichts, wenn schon alles da ist, also schaukelt sich nichts auf.
+  function setupVergleich() {
+    document.querySelectorAll('.math-exercise-cell input[data-answer]').forEach(vergleichsFeld);
+    for (const cell of document.querySelectorAll('.math-exercise-cell')) {
+      let geplant = false;
+      new MutationObserver(() => {
+        if (geplant) return;
+        geplant = true;
+        requestAnimationFrame(() => {
+          geplant = false;
+          cell.querySelectorAll('input[data-answer]').forEach(vergleichsFeld);
+          if (cell.dataset.lpCompact) quickKnoepfe(cell);
+        });
+      }).observe(cell, { childList: true, subtree: true });
+    }
+  }
+
   // ---------------------------------------------------------------- Kompakte Aufgaben-Ansicht
   // Kompakt (Standard): je Aufgabe nur Antwortfeld + ✓ (Enter prüft ohnehin); Prüfen-Leiste und
   // Hinweis/Lösung hinter ⋯. Nach einer falschen Antwort klappt die Hilfeleiste von selbst auf.
@@ -1647,19 +1700,38 @@
     if (btn && btn.isConnected) btn.focus();
   }
   const compactCells = {};
+  // ✓ und ⋯ hinter das letzte Feld setzen. Wird nach „Neue Zahlen“ erneut aufgerufen, weil math-exercise
+  // dabei den Aufgabentext neu aufbaut (und die Knöpfe mit entfernt).
+  function quickKnoepfe(cell) {
+    const q = cell.querySelector('.math-exercise-question');
+    const check = cell.querySelector('.math-check-btn');
+    if (!q || !check || q.querySelector('.lp-quick')) return;
+    const box = document.createElement('span');
+    box.className = 'lp-quick';
+    const offen = cell.classList.contains('lp-open');
+    box.innerHTML = `<button type="button" class="lp-quick-check" title="${T.quickCheck} (Enter)" aria-label="${T.quickCheck}">✓</button>` +
+      `<button type="button" class="lp-quick-more" aria-expanded="${offen}" title="${T.quickMore}" aria-label="${T.quickMore}">⋯</button>`;
+    const inputs = q.querySelectorAll('input:not(.lp-vergleich-text), textarea, math-field, select.lp-vergleich');
+    // ans Ende der Zeile mit dem letzten Feld (nicht mitten in „3/8 [<] 1/2“): bis zum nächsten <br>
+    // bzw. Blockende weiterlaufen
+    let ziel = inputs[inputs.length - 1];
+    while (ziel && ziel.nextSibling && ziel.nextSibling.nodeName !== 'BR' &&
+           !(ziel.nextSibling.nodeType === 1 && /^(DIV|P|UL|OL|TABLE)$/.test(ziel.nextSibling.nodeName))) ziel = ziel.nextSibling;
+    if (ziel) ziel.after(box); else q.appendChild(box);
+    const more = box.querySelector('.lp-quick-more');
+    box.querySelector('.lp-quick-check').addEventListener('click', () => check.click());
+    more.addEventListener('click', () => {
+      const open = cell.classList.toggle('lp-open');
+      more.setAttribute('aria-expanded', String(open));
+    });
+  }
   function setupCompact() {
     for (const cell of document.querySelectorAll('.math-exercise-cell')) {
-      if (cell.closest('.lp-test') || cell.querySelector('.lp-quick')) continue;
+      if (cell.closest('.lp-test') || cell.dataset.lpCompact) continue;
       const q = cell.querySelector('.math-exercise-question');
-      const check = cell.querySelector('.math-check-btn');
-      if (!q || !check) continue;
-      const box = document.createElement('span');
-      box.className = 'lp-quick';
-      box.innerHTML = `<button type="button" class="lp-quick-check" title="${T.quickCheck} (Enter)" aria-label="${T.quickCheck}">✓</button>` +
-        `<button type="button" class="lp-quick-more" aria-expanded="false" title="${T.quickMore}" aria-label="${T.quickMore}">⋯</button>`;
-      const inputs = q.querySelectorAll('input, textarea, math-field');
-      const last = inputs[inputs.length - 1];
-      if (last) last.after(box); else q.appendChild(box);
+      if (!q || !cell.querySelector('.math-check-btn')) continue;
+      cell.dataset.lpCompact = '1';
+      quickKnoepfe(cell);
       const controls = cell.querySelector('.math-exercise-controls');
       if (controls) {
         const pin = document.createElement('button');
@@ -1669,12 +1741,6 @@
         pin.addEventListener('click', () => togglePin(pin));
         controls.appendChild(pin);
       }
-      const more = box.querySelector('.lp-quick-more');
-      box.querySelector('.lp-quick-check').addEventListener('click', () => check.click());
-      more.addEventListener('click', () => {
-        const open = cell.classList.toggle('lp-open');
-        more.setAttribute('aria-expanded', String(open));
-      });
       const id = q.id && q.id.replace(/-question$/, '');
       if (!id) continue;
       compactCells[id] = cell;
@@ -1723,6 +1789,7 @@
   setupExercises();
   setupTests();
   setupLkBlocks();
+  setupVergleich();
   setupCompact();
   applyView();
   refreshExercises();
