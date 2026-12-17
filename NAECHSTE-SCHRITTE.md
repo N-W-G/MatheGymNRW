@@ -28,8 +28,8 @@ Stand 17.12.2026 spät. Werkzeuge fertig: `tools/native-pruefen.py`, schnellere 
 
 | Themenfeld | Branch (lokal, nicht gepusht) | Autor (Sonnet) | Prüfer (Opus) | Nachbesserung | Zusammengeführt |
 |---|---|---|---|---|---|
-| K6 04 Brüche/Dezimal/Prozente | `pilot-k6-darstellungen` (6226dc5) | ✓ 90 Aufg., ~19 min | läuft | – | – |
-| K6 05 Addieren/Subtrahieren | `pilot-k6-addieren` (969a9bb) | ✓ 87 Aufg., ~20 min | läuft | – | – |
+| K6 04 Brüche/Dezimal/Prozente | `pilot-k6-darstellungen` (6226dc5) | ✓ 90 Aufg., ~19 min | ✓ 0 Rechenfehler, 3×A, 8×B | läuft (inkl. Auswahlfeld <,>,=) | – |
+| K6 05 Addieren/Subtrahieren | `pilot-k6-addieren` (f28c4dd) | ✓ 87 Aufg., ~20 min | ✓ 0 Rechenfehler, 2×A, 6×B | ✓ Runde 1 | ✓ main 47d4f2b |
 
 Worktrees liegen unter `%TEMP%/claude/s/<sitzung>/scratchpad/wt/` (gehen beim Neustart ggf. verloren –
 die Branches bleiben im Repo; neu anlegen mit `git worktree add <pfad> <branch>`).
