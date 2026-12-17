@@ -1,0 +1,522 @@
+---
+title: "Brüche und Dezimalzahlen"
+description: "Dezimalzahlen als Brüche schreiben, Brüche als Dezimalzahlen, und was periodische Dezimalzahlen sind."
+engine: markdown
+---
+
+Im Supermarkt steht „0,5 l“ auf der Flasche, im Rezept „$\frac{1}{2}$ Liter“. Das ist **dieselbe Zahl** – nur anders aufgeschrieben.
+In dieser Lektion wechselst du zwischen Brüchen und Dezimalzahlen hin und her.
+
+::: {.merke}
+- Dezimalzahl → Bruch: Nenner $10$, $100$ oder $1000$ je nach Zahl der Nachkommastellen, dann kürzen.
+  $0{,}35 = \frac{35}{100} = \frac{7}{20}$.
+- Bruch → Dezimalzahl: Auf den Nenner $10$, $100$ oder $1000$ erweitern **oder** Zähler : Nenner rechnen.
+  $\frac{3}{4} = \frac{75}{100} = 0{,}75$.
+- Manchmal hört das Teilen nie auf: $\frac{1}{3} = 0{,}333\ldots$ Das ist eine **periodische** Dezimalzahl.
+:::
+
+Bei den Aufgaben tippst du Dezimalzahlen mit Komma, zum Beispiel `0,75`. Brüche tippst du mit Schrägstrich: `3/4`.
+
+## 1 · Dezimalzahl als Bruch schreiben
+
+Die Nachkommastellen verraten den Nenner: eine Stelle heißt Zehntel, zwei Stellen Hundertstel, drei Stellen Tausendstel.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schreibe 0,35 als Bruch"}
+Schreibe $0{,}35$ als vollständig gekürzten Bruch.
+
+::: {.schritt frage="Wie viele Nachkommastellen hat die Zahl?"}
+Zwei Stellen: also Hundertstel. $0{,}35 = \frac{35}{100}$.
+:::
+
+::: {.schritt frage="Kannst du kürzen?"}
+$35$ und $100$ sind beide durch $5$ teilbar: $\frac{35 : 5}{100 : 5} = \frac{7}{20}$.
+:::
+
+::: {.schritt}
+$7$ und $20$ haben keinen gemeinsamen Teiler mehr. Ergebnis: $0{,}35 = \frac{7}{20}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schreibe als Bruch mit dem Nenner $10$. Welcher Zähler fehlt?
+
+```{math-exercise}
+#| label: k6-dar-dez-1
+#| zufall: |
+#|   x = 1..9
+${{x/10|1}} = \frac{\square}{10}$. Zähler: _[{{x}}]
+#| loesung
+Eine Nachkommastelle: Zehntel. ${{x/10|1}} = \frac{ {{x}} }{10}$.
+```
+
+::: {.hint}
+Eine Nachkommastelle heißt Zehntel.
+:::
+
+**Aufgabe 2** ★ Schreibe als Bruch mit dem Nenner $100$. Welcher Zähler fehlt?
+
+```{math-exercise}
+#| label: k6-dar-dez-2
+#| zufall: |
+#|   x = 11..99
+#|   bedingung: x % 10 != 0
+${{x/100|2}} = \frac{\square}{100}$. Zähler: _[{{x}}]
+#| loesung
+Zwei Nachkommastellen: Hundertstel. ${{x/100|2}} = \frac{ {{x}} }{100}$.
+```
+
+::: {.hint}
+Zwei Nachkommastellen heißt Hundertstel. Die Ziffern hinter dem Komma sind der Zähler.
+:::
+
+**Aufgabe 3** ★★ Schreibe als vollständig gekürzten Bruch.
+
+```{math-exercise}
+#| label: k6-dar-dez-3
+#| mode: exact
+#| zufall: |
+#|   x = {5, 15, 20, 25, 35, 40, 45, 55, 60, 65, 75, 80, 85, 95}
+#|   g = ggt(x, 100)
+${{x/100|2}} =$ _[{{x//g}}/{{100//g}}]
+#| loesung
+${{x/100|2}} = \frac{ {{x}} }{100}$. Beide durch ${{g}}$ teilen: $\frac{ {{x//g}} }{ {{100//g}} }$.
+```
+
+::: {.hint}
+Erst als Hundertstel schreiben, dann so weit kürzen, wie es geht.
+:::
+
+**Aufgabe 4** ★★ Tausendstel: Schreibe als vollständig gekürzten Bruch.
+
+```{math-exercise}
+#| label: k6-dar-dez-4
+#| mode: exact
+#| zufall: |
+#|   x = {125, 375, 625, 875, 250, 750, 500}
+#|   g = ggt(x, 1000)
+${{x/1000|3}} =$ _[{{x//g}}/{{1000//g}}]
+#| loesung
+Drei Nachkommastellen: $\frac{ {{x}} }{1000}$. Gekürzt mit ${{g}}$: $\frac{ {{x//g}} }{ {{1000//g}} }$.
+```
+
+::: {.hint}
+Drei Nachkommastellen heißt Tausendstel. $125$ passt achtmal in $1000$.
+:::
+
+**Aufgabe 5** ★★ 🏃 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-dez-5
+#| mode: exact
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+#|   x = {25, 50, 75, 20, 40, 60, 80}
+#|   g = ggt(x, 100)
+{{name}} läuft im Sportunterricht ${{x/100|2}}$ km. Schreibe die Strecke als vollständig gekürzten Bruch eines Kilometers:
+_[{{x//g}}/{{100//g}}] km
+#| loesung
+${{x/100|2}} = \frac{ {{x}} }{100} = \frac{ {{x//g}} }{ {{100//g}} }$.
+```
+
+::: {.hint}
+Zwei Nachkommastellen: Hundertstel, dann kürzen.
+:::
+
+**Aufgabe 6** ★★★ Mit Ganzen: als unechten Bruch schreiben (vollständig gekürzt).
+
+```{math-exercise}
+#| label: k6-dar-dez-6
+#| mode: exact
+#| zufall: |
+#|   w = 1..4
+#|   x = {25, 50, 75, 20, 40, 60, 80}
+#|   t = w*100 + x
+#|   g = ggt(t, 100)
+${{w + x/100|2}} =$ _[{{t//g}}/{{100//g}}]
+#| loesung
+${{w + x/100|2}} = \frac{ {{t}} }{100}$ (${{w}} \cdot 100 + {{x}} = {{t}}$). Gekürzt mit ${{g}}$: $\frac{ {{t//g}} }{ {{100//g}} }$.
+```
+
+::: {.hint}
+Ohne Komma schreiben ist der Zähler. Dann kürzen. Gemischte Zahlen kannst du hier nicht eintippen – bleib beim unechten Bruch.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-dar-dez-7
+#| zufall: |
+#|   a = 1..8
+Welche Dezimalzahl liegt genau in der Mitte zwischen $\frac{ {{a}} }{10}$ und $\frac{ {{a+1}} }{10}$? _[{{(2*a+1)/20}}]
+#| loesung
+$\frac{ {{a}} }{10} = {{a/10|1}}$ und $\frac{ {{a+1}} }{10} = {{(a+1)/10|1}}$. Die Mitte ist ${{(2*a+1)/20|2}}$.
+```
+
+::: {.hint}
+Schreibe beide Brüche als Dezimalzahl. Die Mitte ist der Mittelwert der beiden Zahlen.
+:::
+
+## 2 · Bruch als Dezimalzahl schreiben
+
+Um einen Bruch in eine Dezimalzahl zu verwandeln, erweiterst du ihn auf den Nenner $10$, $100$ oder $1000$. Das geht, wenn der Nenner ein Teiler davon ist.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schreibe 3/8 als Dezimalzahl"}
+Schreibe $\frac{3}{8}$ als Dezimalzahl.
+
+::: {.schritt frage="Auf welchen Nenner kannst du erweitern?"}
+$8$ passt weder in $10$ noch in $100$. In $1000$ passt $8$ genau $125$-mal.
+:::
+
+::: {.schritt frage="Wie lautet der erweiterte Bruch?"}
+$\frac{3}{8} = \frac{3 \cdot 125}{8 \cdot 125} = \frac{375}{1000}$.
+:::
+
+::: {.schritt}
+Tausendstel heißt drei Nachkommastellen: $\frac{375}{1000} = 0{,}375$.
+
+::: {.warum}
+Alternativ rechnest du $3 : 8$ schriftlich und bekommst auch $0{,}375$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ Nenner $10$ oder $100$.
+
+```{math-exercise}
+#| label: k6-dar-dez-8
+#| zufall: |
+#|   n = {10, 100}
+#|   z = 1..99
+#|   bedingung: z < n and z % 10 != 0
+$\frac{ {{z}} }{ {{n}} } =$ _[{{z/n}}]
+#| loesung
+Der Nenner ist ${{n}}$, die Dezimalzahl hat also {{n == 10 and "eine" or "zwei"}} Nachkommastelle(n): $\frac{ {{z}} }{ {{n}} } = {{z/n}}$.
+```
+
+::: {.hint}
+Zehntel: eine Nachkommastelle, Hundertstel: zwei.
+:::
+
+**Aufgabe 9** ★ Nenner $2$ oder $5$: erweitere auf den Nenner $10$.
+
+```{math-exercise}
+#| label: k6-dar-dez-9
+#| zufall: |
+#|   n = {2, 5}
+#|   z = 1..4
+#|   bedingung: z < n
+$\frac{ {{z}} }{ {{n}} } =$ _[{{z/n}}]
+#| loesung
+${{n}} \cdot {{10//n}} = 10$, also $\frac{ {{z}} }{ {{n}} } = \frac{ {{z*(10//n)}} }{10} = {{z/n}}$.
+```
+
+::: {.hint}
+Mit welcher Zahl wird aus dem Nenner die $10$?
+:::
+
+**Aufgabe 10** ★★ Nenner $4$, $20$, $25$ oder $50$: erweitere auf $100$.
+
+```{math-exercise}
+#| label: k6-dar-dez-10
+#| zufall: |
+#|   n = {4, 20, 25, 50}
+#|   z = 1..49
+#|   bedingung: z < n and ggt(z, n) == 1
+$\frac{ {{z}} }{ {{n}} } =$ _[{{z/n}}]
+#| loesung
+${{n}} \cdot {{100//n}} = 100$: $\frac{ {{z}} }{ {{n}} } = \frac{ {{z*(100//n)}} }{100} = {{z/n}}$.
+```
+
+::: {.hint}
+Erweitere auf den Nenner $100$. Zwei Nachkommastellen!
+:::
+
+**Aufgabe 11** ★★ Nenner $8$ oder $40$: erweitere auf $1000$.
+
+```{math-exercise}
+#| label: k6-dar-dez-11
+#| zufall: |
+#|   n = {8, 40}
+#|   z = 1..39
+#|   bedingung: z < n and ggt(z, n) == 1
+$\frac{ {{z}} }{ {{n}} } =$ _[{{z/n}}]
+#| loesung
+${{n}} \cdot {{1000//n}} = 1000$: $\frac{ {{z}} }{ {{n}} } = \frac{ {{z*(1000//n)}} }{1000} = {{z/n}}$.
+```
+
+::: {.hint}
+Wie oft passt der Nenner in $1000$? Drei Nachkommastellen.
+:::
+
+**Aufgabe 12** ★★ 🥤 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-dez-12
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
+#|   n = {4, 5, 8, 20}
+#|   z = 1..7
+#|   bedingung: z < n and ggt(z, n) == 1
+{{name}} trinkt $\frac{ {{z}} }{ {{n}} }$ Liter Saft. Wie viele Liter sind das als Dezimalzahl? _[{{z/n}}] Liter
+#| loesung
+$\frac{ {{z}} }{ {{n}} } = {{z/n}}$ (auf $10$, $100$ oder $1000$ erweitern oder ${{z}} : {{n}}$ rechnen).
+```
+
+::: {.hint}
+Erweitere auf $10$, $100$ oder $1000$ – oder teile den Zähler durch den Nenner.
+:::
+
+**Aufgabe 13** ★★★ Gemischte Zahl als Dezimalzahl
+
+```{math-exercise}
+#| label: k6-dar-dez-13
+#| zufall: |
+#|   w = 1..5
+#|   n = {2, 4, 5, 8}
+#|   z = 1..7
+#|   bedingung: z < n and ggt(z, n) == 1
+${{w}}\frac{ {{z}} }{ {{n}} } =$ _[{{w + z/n}}]
+#| loesung
+Die Ganzen bleiben: ${{w}}$. $\frac{ {{z}} }{ {{n}} } = {{z/n}}$. Zusammen: ${{w + z/n}}$.
+```
+
+::: {.hint}
+Eine gemischte Zahl wie $2\frac{3}{4}$ heißt „2 plus $\frac{3}{4}$“: Wandle nur den Bruch um.
+:::
+
+**Aufgabe 14** ★★★ Umkehraufgabe: Welcher Zähler fehlt?
+
+```{math-exercise}
+#| label: k6-dar-dez-14
+#| zufall: |
+#|   n = {4, 8, 20, 25, 40, 50}
+#|   z = 1..39
+#|   bedingung: z < n and ggt(z, n) == 1
+Es gilt $\frac{\square}{ {{n}} } = {{z/n}}$. Der fehlende Zähler ist _[{{z}}]
+#| loesung
+${{z/n}} \cdot {{n}} = {{z}}$. Probe: $\frac{ {{z}} }{ {{n}} } = {{z/n}}$ ✓
+```
+
+::: {.hint}
+Erweitere $\frac{\square}{n}$ auf $10$, $100$ oder $1000$ und vergleiche mit der Dezimalzahl – oder rechne Dezimalzahl mal Nenner.
+:::
+
+## 3 · Periodische Dezimalzahlen
+
+Teile $1 : 3$. Du bekommst $0{,}333\ldots$ – die Drei hört nie auf. Eine solche Dezimalzahl heißt **periodisch**. Die sich wiederholende Ziffer(nfolge)
+nennt man **Periode**; man schreibt sie mit Strich: $0{,}\overline{3}$.
+
+::: {.merke}
+Ein Bruch ergibt eine **endliche** Dezimalzahl, wenn sich der Nenner nach dem Kürzen nur aus den Primfaktoren $2$ und $5$ zusammensetzt
+(zum Beispiel $4$, $8$, $20$, $25$). Sonst ist die Dezimalzahl **periodisch**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schreibe 2/3 als Dezimalzahl"}
+Schreibe $\frac{2}{3}$ als Dezimalzahl.
+
+::: {.schritt frage="Wie rechnest du?"}
+Teile $2 : 3$: $2 : 3 = 0$ Rest $2$. Dann $20 : 3 = 6$ Rest $2$.
+:::
+
+::: {.schritt frage="Was fällt auf?"}
+Es bleibt wieder der Rest $2$ – dasselbe Spiel beginnt von vorn. Die $6$ wiederholt sich unendlich oft.
+:::
+
+::: {.schritt}
+$\frac{2}{3} = 0{,}666\ldots = 0{,}\overline{6}$. Gerundet auf zwei Stellen: $0{,}67$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 15** ★ Welche Ziffer wiederholt sich?
+
+```{math-exercise}
+#| label: k6-dar-dez-15
+#| zufall: |
+#|   d = 1..8
+$\frac{ {{d}} }{9} = 0{,}\overline{?}$. Die Periode ist die Ziffer _[{{d}}]
+#| loesung
+${{d}} : 9 = 0{,}{{d}}{{d}}{{d}}\ldots$ Die Periode ist ${{d}}$.
+```
+
+::: {.hint}
+Rechne $d : 9$. Was bleibt immer als Rest übrig?
+:::
+
+**Aufgabe 16** ★ Runde auf zwei Nachkommastellen.
+
+```{math-exercise}
+#| label: k6-dar-dez-16
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   z = {1, 2, 4, 5, 7, 8, 10, 11}
+$\frac{ {{z}} }{3} \approx$ _[{{round(z/3, 2)}}]
+#| loesung
+${{z}} : 3 = {{round(z/3, 4)}}\ldots$, auf zwei Nachkommastellen gerundet ${{round(z/3, 2)}}$.
+```
+
+::: {.hint}
+Rechne Zähler : Nenner und runde die dritte Nachkommastelle.
+:::
+
+**Aufgabe 17** ★★ Endlich oder periodisch? Zähle.
+
+```{math-exercise}
+#| label: k6-dar-dez-17
+#| zufall: |
+#|   f1 = {0, 1}
+#|   f2 = {0, 1}
+#|   f3 = {0, 1}
+#|   f4 = {0, 1}
+#|   e1 = {4, 5}
+#|   e2 = {8, 20}
+#|   e3 = {25, 50}
+#|   e4 = {2, 10}
+#|   p1 = {3, 6}
+#|   p2 = {7, 9}
+#|   p3 = {11, 12}
+#|   p4 = {15, 18}
+#|   n1 = f1 == 1 and e1 or p1
+#|   n2 = f2 == 1 and e2 or p2
+#|   n3 = f3 == 1 and e3 or p3
+#|   n4 = f4 == 1 and e4 or p4
+#|   anz = f1 + f2 + f3 + f4
+Von den Brüchen $\frac{1}{ {{n1}} }$, $\frac{1}{ {{n2}} }$, $\frac{1}{ {{n3}} }$ und $\frac{1}{ {{n4}} }$ ergeben so viele eine **endliche** Dezimalzahl (die anderen sind periodisch).
+Anzahl: _[{{anz}}]
+#| loesung
+Endlich ist es, wenn der Nenner nur aus den Primfaktoren $2$ und $5$ besteht. Das sind genau ${{anz}}$ der Brüche.
+```
+
+::: {.hint}
+Zerlege jeden Nenner in Primfaktoren. Kommen nur $2$ und $5$ vor?
+:::
+
+**Aufgabe 18** ★★ 💶 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-dar-dez-18
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   name = {"Aylin", "Emil", "Lea", "Noah"}
+#|   n = {3, 6, 7}
+#|   a = 10..50
+#|   bedingung: a % n != 0
+{{name}} teilt ${{a}}$ € gerecht auf ${{n}}$ Kinder auf. Wie viel Euro bekommt jedes Kind? Runde auf ganze Cent.
+Antwort: _[{{round(a/n, 2)}}] €
+#| loesung
+${{a}} : {{n}} = {{round(a/n, 4)}}\ldots$ Auf Cent gerundet: ${{round(a/n, 2)}}$ €.
+```
+
+::: {.hint}
+Rechne Betrag : Anzahl. Auf ganze Cent runden heißt: zwei Nachkommastellen.
+:::
+
+**Aufgabe 19** ★★★ Wie viele Ziffern hat die Periode?
+
+```{math-exercise}
+#| label: k6-dar-dez-19
+#| zufall: |
+#|   n = {3, 7, 9, 11}
+#|   z = 1..10
+#|   bedingung: z < n
+#|   len = (n == 3 or n == 9) and 1 or (n == 11 and 2 or 6)
+Rechne $\frac{ {{z}} }{ {{n}} }$ schriftlich. Wie viele Ziffern hat die Periode? Anzahl: _[{{len}}]
+#| loesung
+Teile ${{z}} : {{n}}$ so lange, bis sich ein Rest wiederholt. Die Periode hat ${{len}}$ Ziffer(n).
+```
+
+::: {.hint}
+Schreibe die Reste beim Teilen auf. Sobald ein Rest zum zweiten Mal vorkommt, wiederholen sich die Ziffern.
+:::
+
+**Aufgabe 20** ★★★ Periode mit zwei Ziffern
+
+```{math-exercise}
+#| label: k6-dar-dez-20
+#| zufall: |
+#|   z = 2..10
+$\frac{ {{z}} }{11} = 0{,}\overline{ab}$. Wie heißt die zweistellige Periode $ab$? _[{{9*z}}]
+#| loesung
+${{z}} : 11 = 0{,}{{9*z}}{{9*z}}\ldots$ Die Periode ist ${{9*z}}$.
+```
+
+::: {.hint}
+Rechne $z : 11$ bis sich ein Rest wiederholt. Es sind genau zwei Ziffern.
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-dar-dez-21
+Es gilt $\frac{1}{3} = 0{,}\overline{3}$. Nimm beide Seiten mal $3$: $1 = 0{,}\overline{9}$? Welche ganze Zahl ist
+$0{,}\overline{9}$ (also $0{,}999\ldots$) wirklich? _[1]
+#| loesung
+$3 \cdot \frac{1}{3} = 1$ und $3 \cdot 0{,}\overline{3} = 0{,}\overline{9}$. Also ist $0{,}\overline{9} = 1$.
+```
+
+::: {.hint}
+$3 \cdot \frac{1}{3}$ ist eine ganz einfache Zahl.
+:::
+
+## 4 · Päckchen: Dezimalzahlen und Brüche
+
+**Zuerst alle Dezimalzahlen als Bruch, dann alle Brüche als Dezimalzahl.**
+
+**Aufgabe 22** ★★ Päckchen
+
+```{math-exercise}
+#| label: k6-dar-dez-22
+#| mode: exact
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   x1 = {2, 4, 6, 8}
+#|   x2 = {15, 25, 35, 45, 75}
+#|   x3 = {12, 16, 24, 28, 32}
+#|   x4 = {125, 375, 625, 875}
+#|   g1 = ggt(x1, 10)
+#|   g2 = ggt(x2, 100)
+#|   g3 = ggt(x3, 100)
+#|   g4 = ggt(x4, 1000)
+#|   n5 = {2, 5}
+#|   z5 = 1..4
+#|   n6 = {4, 20, 25}
+#|   z6 = {1, 3}
+#|   n7 = {8, 16}
+#|   z7 = {1, 3, 5, 7}
+#|   n8 = {40, 50}
+#|   z8 = {3, 7, 9}
+#|   bedingung: z5 < n5
+Schreibe als vollständig gekürzten Bruch:
+
+a) ${{x1/10|1}} =$ _[{{x1//g1}}/{{10//g1}}]
+b) ${{x2/100|2}} =$ _[{{x2//g2}}/{{100//g2}}]
+c) ${{x3/100|2}} =$ _[{{x3//g3}}/{{100//g3}}]
+d) ${{x4/1000|3}} =$ _[{{x4//g4}}/{{1000//g4}}]
+
+Schreibe als Dezimalzahl:
+
+e) $\frac{ {{z5}} }{ {{n5}} } =$ _[{{z5/n5}}]
+f) $\frac{ {{z6}} }{ {{n6}} } =$ _[{{z6/n6}}]
+g) $\frac{ {{z7}} }{ {{n7}} } =$ _[{{z7/n7}}]
+h) $\frac{ {{z8}} }{ {{n8}} } =$ _[{{z8/n8}}]
+#| loesung
+a) $\frac{ {{x1//g1}} }{ {{10//g1}} }$ b) $\frac{ {{x2//g2}} }{ {{100//g2}} }$ c) $\frac{ {{x3//g3}} }{ {{100//g3}} }$ d) $\frac{ {{x4//g4}} }{ {{1000//g4}} }$
+
+e) ${{z5/n5}}$ f) ${{z6/n6}}$ g) ${{z7/n7}}$ h) ${{z8/n8}}$
+```
+
+::: {.hint}
+a)–d): Nachkommastellen zählen, Zähler ohne Komma, Nenner $10$, $100$ oder $1000$, dann kürzen. e)–h): auf $10$, $100$ oder $1000$ erweitern.
+:::
