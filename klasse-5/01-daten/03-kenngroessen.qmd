@@ -1,28 +1,48 @@
 ---
-title: "Mittelwert, Median und Spannweite"
-description: "Daten mit Kenngrößen zusammenfassen: arithmetisches Mittel, Median, Minimum, Maximum und Spannweite."
+title: "Spannweite und Mittelwert"
+description: "Daten mit Kenngrößen zusammenfassen: Minimum, Maximum, Spannweite und arithmetisches Mittel."
 engine: markdown
 ---
 
-Manchmal willst du eine ganze Datenreihe mit **einer** Zahl beschreiben. Dafür gibt es **Kenngrößen**.
+Manchmal willst du eine ganze Datenreihe mit **einer** Zahl beschreiben. Dafür gibt es **Kenngrößen**. 📏
 
 Beispiel: Sechs Kinder sind beim Weitsprung so weit gesprungen (in dm): $28,\ 31,\ 25,\ 34,\ 31,\ 37$.
 
 ::: {.merke}
 - **Minimum** und **Maximum**: kleinster und größter Wert. Hier $25$ und $37$.
 - **Spannweite** = Maximum − Minimum. Hier $37 - 25 = 12$.
-- **Arithmetisches Mittel** (Durchschnitt): alle Werte addieren und durch die Anzahl teilen.
-  Hier $(28 + 31 + 25 + 34 + 31 + 37) : 6 = 186 : 6 = 31$.
-- **Median** (Zentralwert): Werte der Größe nach ordnen, der Wert **in der Mitte** ist der Median.
-  Bei einer **geraden** Anzahl liegt die Mitte zwischen zwei Werten: Dann nimmst du deren Mittelwert.
-  Geordnet: $25,\ 28,\ \mathbf{31},\ \mathbf{31},\ 34,\ 37$ → Median $= 31$.
+- **Arithmetisches Mittel** (Durchschnitt): alle Werte addieren, durch die Anzahl teilen.
+  Hier $186 : 6 = 31$.
 :::
 
-Kommazahlen kannst du mit Komma oder mit Punkt eingeben.
+Kommazahlen kannst du mit Komma oder mit Punkt eingeben. Der **Median** kommt in der nächsten Lektion.
 
-## Deine Aufgaben
+## 1 · Minimum, Maximum und Spannweite
 
-**Aufgabe 1:** Die Noten in einem Test: $2,\ 3,\ 1,\ 4,\ 2,\ 3,\ 2$. Bestimme Minimum, Maximum und Spannweite.
+Die Spannweite sagt dir, wie weit die Werte **auseinanderliegen**: Ist sie klein, sind alle ähnlich; ist sie groß, gibt es
+große Unterschiede.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Spannweite bestimmen"}
+Fünf Kinder messen ihre Körpergröße (in cm): $141,\ 138,\ 150,\ 144,\ 147$. Wie groß ist die Spannweite?
+
+::: {.schritt frage="Welches ist der kleinste und welches der größte Wert?"}
+Minimum $138$, Maximum $150$.
+:::
+
+::: {.schritt frage="Und jetzt?"}
+Spannweite = Maximum − Minimum $= 150 - 138 = 12$ cm.
+
+::: {.warum}
+Die Spannweite ist der Abstand zwischen dem kleinsten und dem größten Wert auf dem Zahlenstrahl.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 📝 Die Noten in einem Test: $2,\ 3,\ 1,\ 4,\ 2,\ 3,\ 2$. Bestimme Minimum, Maximum und Spannweite.
 
 ```{math-exercise}
 #| label: k5-daten-kenn-1
@@ -40,100 +60,267 @@ Die Spannweite ist der Abstand zwischen dem größten und dem kleinsten Wert.
 Minimum $1$, Maximum $4$, Spannweite $4 - 1 = 3$.
 :::
 
-**Aufgabe 2:** Berechne das arithmetische Mittel der Noten aus Aufgabe 1.
+**Aufgabe 2** ★ 🎲
 
 ```{math-exercise}
-#| label: k5-daten-kenn-2
-#| mode: numeric
-#| decplaces: 2
-Mittelwert (auf zwei Nachkommastellen gerundet): _[17/7]
+#| label: k5-daten-kenn-8
+#| field-labels: Minimum, Maximum, Spannweite
+#| zufall: |
+#|   w1 = 1..6
+#|   w2 = 1..6
+#|   w3 = 1..6
+#|   w4 = 1..6
+#|   w5 = 1..6
+#|   w6 = 1..6
+#|   bedingung: max(w1, w2, w3, w4, w5, w6) != min(w1, w2, w3, w4, w5, w6)
+Lea würfelt sechsmal: ${{w1}},\ {{w2}},\ {{w3}},\ {{w4}},\ {{w5}},\ {{w6}}$.
+
+Minimum: _[{{min(w1, w2, w3, w4, w5, w6)}}]
+Maximum: _[{{max(w1, w2, w3, w4, w5, w6)}}]
+Spannweite: _[{{max(w1, w2, w3, w4, w5, w6) - min(w1, w2, w3, w4, w5, w6)}}]
+#| loesung
+Kleinster Wurf ${{min(w1, w2, w3, w4, w5, w6)}}$, größter Wurf ${{max(w1, w2, w3, w4, w5, w6)}}$.
+
+Spannweite: ${{max(w1, w2, w3, w4, w5, w6)}} - {{min(w1, w2, w3, w4, w5, w6)}} = {{max(w1, w2, w3, w4, w5, w6) - min(w1, w2, w3, w4, w5, w6)}}$.
 ```
 
 ::: {.hint}
-Summe: $2 + 3 + 1 + 4 + 2 + 3 + 2$. Teile durch die Anzahl der Noten. Runde auf zwei Stellen nach dem Komma.
+Suche erst den kleinsten und den größten Wurf. Dann ziehst du ab.
 :::
 
-::: {.solution}
-Summe $17$, Anzahl $7$: $17 : 7 \approx 2{,}43$.
-:::
-
-**Aufgabe 3:** Bestimme den Median der Noten aus Aufgabe 1.
+**Aufgabe 3** ★★ 🦘 Weitsprung in cm
 
 ```{math-exercise}
-#| label: k5-daten-kenn-3
-Median: _[2]
+#| label: k5-daten-kenn-9
+#| zufall: |
+#|   w1 = 250..380
+#|   w2 = 250..380
+#|   w3 = 250..380
+#|   w4 = 250..380
+#|   w5 = 250..380
+#|   bedingung: max(w1, w2, w3, w4, w5) - min(w1, w2, w3, w4, w5) > 10
+Beim Sportfest springen fünf Kinder: ${{w1}}\,\text{cm},\ {{w2}}\,\text{cm},\ {{w3}}\,\text{cm},\ {{w4}}\,\text{cm},\ {{w5}}\,\text{cm}$. Wie groß ist die Spannweite?
+
+Spannweite: _[{{max(w1, w2, w3, w4, w5) - min(w1, w2, w3, w4, w5)}}] cm
+#| loesung
+Maximum ${{max(w1, w2, w3, w4, w5)}}$ cm, Minimum ${{min(w1, w2, w3, w4, w5)}}$ cm.
+
+${{max(w1, w2, w3, w4, w5)}} - {{min(w1, w2, w3, w4, w5)}} = {{max(w1, w2, w3, w4, w5) - min(w1, w2, w3, w4, w5)}}$ cm.
 ```
 
 ::: {.hint}
-Ordne zuerst: $1,\ 2,\ 2,\ 2,\ 3,\ 3,\ 4$. Welcher Wert steht genau in der Mitte?
+Die Werte stehen nicht der Größe nach. Suche zuerst den kleinsten und den größten.
 :::
 
-::: {.solution}
-Bei 7 Werten ist der 4. Wert die Mitte: $1,\ 2,\ 2,\ \mathbf{2},\ 3,\ 3,\ 4$. Der Median ist $2$.
-:::
-
-**Aufgabe 4:** Taschengeld pro Woche (in €) von acht Kindern: $5,\ 3,\ 10,\ 4,\ 6,\ 5,\ 3,\ 4$. Bestimme Median und Mittelwert.
+**Aufgabe 4** ★★ 🌡️ Eine Woche Wetter: Die Mittagstemperatur an sieben Tagen.
 
 ```{math-exercise}
-#| label: k5-daten-kenn-4
-#| mode: numeric
-#| field-labels: Median, Mittelwert
-Median: _[4.5] €
-Mittelwert: _[5] €
+#| label: k5-daten-kenn-10
+#| field-labels: wärmster Tag, kältester Tag, Spannweite
+#| zufall: |
+#|   t1 = 4..24
+#|   t2 = 4..24
+#|   t3 = 4..24
+#|   t4 = 4..24
+#|   t5 = 4..24
+#|   t6 = 4..24
+#|   t7 = 4..24
+#|   bedingung: max(t1, t2, t3, t4, t5, t6, t7) - min(t1, t2, t3, t4, t5, t6, t7) >= 5
+Die Temperaturen (in °C) waren: ${{t1}},\ {{t2}},\ {{t3}},\ {{t4}},\ {{t5}},\ {{t6}},\ {{t7}}$.
+
+wärmster Tag: _[{{max(t1, t2, t3, t4, t5, t6, t7)}}] °C
+kältester Tag: _[{{min(t1, t2, t3, t4, t5, t6, t7)}}] °C
+Spannweite: _[{{max(t1, t2, t3, t4, t5, t6, t7) - min(t1, t2, t3, t4, t5, t6, t7)}}] °C
+#| loesung
+${{max(t1, t2, t3, t4, t5, t6, t7)}} - {{min(t1, t2, t3, t4, t5, t6, t7)}} = {{max(t1, t2, t3, t4, t5, t6, t7) - min(t1, t2, t3, t4, t5, t6, t7)}}$ °C.
 ```
 
 ::: {.hint}
-Geordnet: $3,\ 3,\ 4,\ 4,\ 5,\ 5,\ 6,\ 10$. Bei 8 Werten liegt die Mitte zwischen dem 4. und dem 5. Wert.
+Geh die Temperaturen einmal durch und merke dir den höchsten und den niedrigsten Wert.
 :::
 
-::: {.solution}
-Median: zwischen $4$ und $5$, also $4{,}5$ €. Mittelwert: $40 : 8 = 5$ €. Der eine große Wert $10$ zieht den Mittelwert nach oben, den Median aber kaum.
-:::
-
-**Aufgabe 5:** Weitsprung-Ergebnisse (in m): $3{,}2$; $2{,}8$; $3{,}5$; $3{,}0$; $2{,}5$. Bestimme Spannweite und Median.
+**Aufgabe 5** ★★★ 🔄 Rückwärts gedacht
 
 ```{math-exercise}
-#| label: k5-daten-kenn-5
-#| mode: numeric
-#| field-labels: Spannweite, Median
-Spannweite: _[1] m
-Median: _[3] m
+#| label: k5-daten-kenn-11
+#| zufall: |
+#|   M = 25..45
+#|   R = 6..18
+Beim Seilspringen war der beste Wert {{M}} Sprünge. Die Spannweite aller Kinder ist {{R}}. Wie viele Sprünge hat das Kind mit dem **schlechtesten** Wert gemacht?
+
+Minimum: _[{{M-R}}]
+#| loesung
+Spannweite = Maximum − Minimum, also Minimum = Maximum − Spannweite: ${{M}} - {{R}} = {{M-R}}$.
 ```
 
 ::: {.hint}
-Ordne zuerst der Größe nach. Spannweite = größter − kleinster Wert.
+Die Spannweite ist „Maximum minus Minimum“. Stelle die Rechnung um.
 :::
 
-::: {.solution}
-Geordnet: $2{,}5;\ 2{,}8;\ 3{,}0;\ 3{,}2;\ 3{,}5$. Spannweite $3{,}5 - 2{,}5 = 1\,\text{m}$, Median $3{,}0\,\text{m}$.
+## 2 · Das arithmetische Mittel
+
+Das **Mittel** sagt dir, wie viel jeder hätte, wenn man **gerecht verteilt**: Alle Werte werden zusammengezählt und
+gleichmäßig auf alle verteilt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mittelwert berechnen"}
+Vier Kinder haben beim Geburtstag $6,\ 9,\ 12$ und $5$ Süßigkeiten bekommen. Wie viele sind es im Mittel?
+
+::: {.schritt frage="Wie viele Süßigkeiten sind es zusammen?"}
+$6 + 9 + 12 + 5 = 32$.
 :::
 
-**Aufgabe 6:** Ben hat in vier Tests die Punkte 12, 15, 9 und 16 erreicht. Wie hoch ist sein Mittelwert?
+::: {.schritt frage="Und wie viele Kinder sind es?"}
+$4$ Kinder. Also teilst du: $32 : 4 = 8$.
+:::
+
+::: {.schritt}
+Im Mittel hat jedes Kind **8** Süßigkeiten. Probe: $4 \cdot 8 = 32$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 📝 Ben hat in vier Tests Punkte erreicht. Wie hoch ist sein Mittelwert?
 
 ```{math-exercise}
 #| label: k5-daten-kenn-6
-Mittelwert: _[13] Punkte
+#| zufall: |
+#|   m = 8..16
+#|   d1 = -4..4
+#|   d2 = -4..4
+#|   d3 = -4..4
+#|   bedingung: m - d1 - d2 - d3 >= 1
+#|   bedingung: m - d1 - d2 - d3 <= 20
+Ben hat in vier Tests die Punkte {{m+d1}}, {{m+d2}}, {{m+d3}} und {{m-d1-d2-d3}} erreicht. Wie hoch ist sein Mittelwert?
+
+Mittelwert: _[{{m}}] Punkte
+#| loesung
+Summe: ${{m+d1}} + {{m+d2}} + {{m+d3}} + {{m-d1-d2-d3}} = {{4*m}}$.
+
+${{4*m}} : 4 = {{m}}$ Punkte.
 ```
 
 ::: {.hint}
 Alle Werte addieren, dann durch die Anzahl teilen.
 :::
 
-::: {.solution}
-$(12 + 15 + 9 + 16) : 4 = 52 : 4 = 13$.
-:::
-
-**Aufgabe 7:** ⭐ Knobelaufgabe: Drei Kinder sind im Mittel 11 Jahre alt. Zwei von ihnen sind 10 und 12 Jahre alt. Wie alt ist das dritte Kind?
+**Aufgabe 7** ★ 🌰 Lea sammelt Kastanien
 
 ```{math-exercise}
-#| label: k5-daten-kenn-7
-Alter: _[11] Jahre
+#| label: k5-daten-kenn-12
+#| zufall: |
+#|   m = 6..20
+#|   d1 = -3..3
+#|   d2 = -3..3
+#|   bedingung: m - d1 - d2 >= 1
+An drei Tagen sammelt Lea {{m+d1}}, {{m+d2}} und {{m-d1-d2}} Kastanien. Wie viele sind das im Mittel pro Tag?
+
+Mittelwert: _[{{m}}] Kastanien
+#| loesung
+${{m+d1}} + {{m+d2}} + {{m-d1-d2}} = {{3*m}}$ und ${{3*m}} : 3 = {{m}}$ Kastanien pro Tag.
 ```
 
 ::: {.hint}
-Mittelwert 11 bei drei Kindern heißt: zusammen sind sie $3 \cdot 11$ Jahre alt.
+Wie viele Kastanien sind es zusammen? Durch wie viele Tage teilst du?
+:::
+
+**Aufgabe 8** ★★ 📿 Fünf Kinder fädeln beim Basteln Perlen auf: $4,\ 7,\ 9,\ 3$ und $12$ Perlen. Berechne den Mittelwert.
+
+```{math-exercise}
+#| label: k5-daten-kenn-2
+Mittelwert: _[7] Perlen
+```
+
+::: {.hint}
+Zähle alle Perlen zusammen und teile durch die Anzahl der Kinder.
 :::
 
 ::: {.solution}
-$3 \cdot 11 = 33$, $33 - 10 - 12 = 11$ Jahre.
+$4 + 7 + 9 + 3 + 12 = 35$ und $35 : 5 = 7$ Perlen im Mittel.
+:::
+
+**Aufgabe 9** ★★ 🤸 Sport-AG
+
+```{math-exercise}
+#| label: k5-daten-kenn-13
+#| zufall: |
+#|   m = 15..40
+#|   d1 = -6..6
+#|   d2 = -6..6
+#|   d3 = -6..6
+#|   d4 = -6..6
+#|   n = {"Aylin", "Emil", "Mia", "Noah"}
+#|   bedingung: m - d1 - d2 - d3 - d4 >= 5
+#|   bedingung: d1 != d2
+{{n}} und vier Freunde zählen in der Sport-AG ihre Hampelmänner: {{m+d1}}, {{m+d2}}, {{m+d3}}, {{m+d4}} und {{m-d1-d2-d3-d4}}. Wie viele Hampelmänner sind das im Mittel pro Kind?
+
+Mittelwert: _[{{m}}]
+#| loesung
+Summe: ${{5*m}}$ Hampelmänner bei 5 Kindern. ${{5*m}} : 5 = {{m}}$.
+```
+
+::: {.hint}
+Zähle alle Sprünge zusammen. Wie viele Kinder sind es? Achte auf den Text: Es sind **fünf** Kinder.
+:::
+
+**Aufgabe 10** ★★ 📚 Lesezeit
+
+```{math-exercise}
+#| label: k5-daten-kenn-14
+#| zufall: |
+#|   m = 15..40
+#|   d1 = -8..8
+#|   d2 = -8..8
+#|   d3 = -8..8
+#|   d4 = -8..8
+#|   d5 = -8..8
+#|   bedingung: m - d1 - d2 - d3 - d4 - d5 >= 5
+#|   bedingung: d1 != d2
+Mia liest an sechs Tagen in Folge: {{m+d1}}, {{m+d2}}, {{m+d3}}, {{m+d4}}, {{m+d5}} und {{m-d1-d2-d3-d4-d5}} Minuten. Wie viele Minuten liest sie durchschnittlich pro Tag?
+
+Durchschnitt: _[{{m}}] Minuten
+#| loesung
+Summe: ${{6*m}}$ Minuten an 6 Tagen. ${{6*m}} : 6 = {{m}}$ Minuten pro Tag.
+```
+
+::: {.hint}
+Zähle die Minuten zusammen. Wie viele Tage sind es? Teile dann.
+:::
+
+**Aufgabe 11** ★★★ 📈 Ein Wert kommt dazu
+
+```{math-exercise}
+#| label: k5-daten-kenn-15
+#| zufall: |
+#|   m = 8..14
+#|   x = 0..20
+#|   bedingung: (4*m + x) % 5 == 0
+Ben hatte in vier Tests im Mittel {{m}} Punkte. Im fünften Test erreicht er {{x}} Punkte. Wie hoch ist sein neuer Mittelwert über alle fünf Tests?
+
+Neuer Mittelwert: _[{{(4*m+x)//5}}]
+#| loesung
+Die ersten vier Tests: ${{4}} \cdot {{m}} = {{4*m}}$ Punkte. Mit dem fünften Test: ${{4*m}} + {{x}} = {{4*m+x}}$.
+
+${{4*m+x}} : 5 = {{(4*m+x)//5}}$.
+```
+
+::: {.hint}
+Aus dem Mittelwert kannst du die Summe der ersten vier Tests zurückrechnen.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe: Vier Kinder haben im Mittel $12$ Punkte. Ein fünftes Kind kommt dazu. Wie viele Punkte muss es haben, damit der Mittelwert aller fünf Kinder auf $13$ steigt?
+
+```{math-exercise}
+#| label: k5-daten-kenn-7
+Punkte des fünften Kindes: _[17]
+```
+
+::: {.hint}
+Überlege, wie viele Punkte alle fünf zusammen haben müssen – und wie viele die ersten vier schon haben.
+:::
+
+::: {.solution}
+Fünf Kinder mit Mittelwert $13$: $5 \cdot 13 = 65$ Punkte zusammen. Die ersten vier haben $4 \cdot 12 = 48$. Das fünfte Kind braucht $65 - 48 = 17$ Punkte.
 :::

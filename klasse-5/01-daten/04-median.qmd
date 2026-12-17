@@ -1,0 +1,624 @@
+---
+title: "Median und Kenngrößen im Überblick"
+description: "Den Median bestimmen (ungerade und gerade Anzahl) und Spannweite, Mittelwert und Median gemeinsam einsetzen."
+engine: markdown
+---
+
+Der **Median** (Zentralwert) ist der Wert „in der Mitte“. Stell dir vor, alle Kinder stellen sich der Größe nach in
+eine Reihe: Das Kind in der Mitte zeigt den Median. 🧍🧍🧍🧍🧍
+
+::: {.merke}
+**Median:** Werte der Größe nach **ordnen**, dann den Wert **in der Mitte** nehmen.
+
+- **Ungerade** Anzahl: Es gibt genau einen mittleren Wert.
+- **Gerade** Anzahl: Die Mitte liegt zwischen zwei Werten. Der Median ist deren **Mittelwert**.
+:::
+
+## 1 · Der Median bei ungerader Anzahl
+
+### Vorgemacht
+
+::: {.schrittweise titel="Median von fünf Werten"}
+Fünf Kinder messen ihre Schuhgröße: $37,\ 33,\ 38,\ 35,\ 36$. Bestimme den Median.
+
+::: {.schritt frage="Was musst du zuerst tun?"}
+Die Werte der Größe nach ordnen: $33,\ 35,\ 36,\ 37,\ 38$.
+:::
+
+::: {.schritt frage="Welcher Wert steht in der Mitte?"}
+Bei 5 Werten ist es der **dritte**: $33,\ 35,\ \mathbf{36},\ 37,\ 38$. Der Median ist $36$.
+
+::: {.warum}
+Links vom mittleren Wert stehen genauso viele Werte wie rechts davon – hier jeweils zwei.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 📝 Bestimme den Median der Noten: $2,\ 3,\ 1,\ 4,\ 2,\ 3,\ 2$.
+
+```{math-exercise}
+#| label: k5-daten-kenn-3
+Median: _[2]
+```
+
+::: {.hint}
+Ordne zuerst: $1,\ 2,\ 2,\ 2,\ 3,\ 3,\ 4$. Welcher Wert steht genau in der Mitte?
+:::
+
+::: {.solution}
+Bei 7 Werten ist der 4. Wert die Mitte: $1,\ 2,\ 2,\ \mathbf{2},\ 3,\ 3,\ 4$. Der Median ist $2$.
+:::
+
+**Aufgabe 2** ★ 🎲
+
+```{math-exercise}
+#| label: k5-daten-med-1
+#| zufall: |
+#|   s = 1..3
+#|   g1 = 0..1
+#|   g2 = 1..2
+#|   p = 1..3
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + g2
+#|   d1 = p == 1 and x2 or (p == 2 and x3 or x1)
+#|   d2 = p == 1 and x1 or (p == 2 and x2 or x3)
+#|   d3 = p == 1 and x3 or (p == 2 and x1 or x2)
+Mia würfelt dreimal: ${{d1}},\ {{d2}},\ {{d3}}$. Wie groß ist der Median?
+
+Median: _[{{x2}}]
+#| loesung
+Geordnet: ${{x1}},\ {{x2}},\ {{x3}}$. Der mittlere Wert ist ${{x2}}$.
+```
+
+::: {.hint}
+Ordne die drei Zahlen der Größe nach. Welche steht in der Mitte?
+:::
+
+**Aufgabe 3** ★★ 🎂
+
+```{math-exercise}
+#| label: k5-daten-med-2
+#| zufall: |
+#|   s = 9..10
+#|   g1 = 0..1
+#|   g2 = 0..1
+#|   g3 = 0..1
+#|   g4 = 0..1
+#|   p = 1..4
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + g2
+#|   x4 = x3 + g3
+#|   x5 = x4 + g4
+#|   bedingung: x5 <= 11
+#|   bedingung: x5 > x1
+#|   d1 = p == 1 and x3 or (p == 2 and x4 or (p == 3 and x2 or x5))
+#|   d2 = p == 1 and x1 or (p == 2 and x2 or (p == 3 and x5 or x3))
+#|   d3 = p == 1 and x5 or (p == 2 and x1 or (p == 3 and x3 or x4))
+#|   d4 = p == 1 and x2 or (p == 2 and x5 or x1)
+#|   d5 = p == 1 and x4 or (p == 2 and x3 or (p == 3 and x4 or x2))
+Auf Mias Geburtstagsfeier sind fünf Kinder, sie sind ${{d1}},\ {{d2}},\ {{d3}},\ {{d4}}$ und ${{d5}}$ Jahre alt. Wie groß ist der Median?
+
+Median: _[{{x3}}] Jahre
+#| loesung
+Geordnet: ${{x1}},\ {{x2}},\ {{x3}},\ {{x4}},\ {{x5}}$. Der dritte Wert ist der Median: ${{x3}}$.
+```
+
+::: {.hint}
+Erst ordnen! Bei fünf Werten ist der dritte der mittlere.
+:::
+
+**Aufgabe 4** ★★ 🐕 Hunde im Tierheim: Gewicht in kg.
+
+```{math-exercise}
+#| label: k5-daten-med-3
+#| zufall: |
+#|   s = 4..12
+#|   g1 = 1..4
+#|   g2 = 2..5
+#|   g3 = 1..6
+#|   g4 = 4..10
+#|   p = 1..4
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + g2
+#|   x4 = x3 + g3
+#|   x5 = x4 + g4
+#|   d1 = p == 1 and x3 or (p == 2 and x4 or (p == 3 and x2 or x5))
+#|   d2 = p == 1 and x1 or (p == 2 and x2 or (p == 3 and x5 or x3))
+#|   d3 = p == 1 and x5 or (p == 2 and x1 or (p == 3 and x3 or x4))
+#|   d4 = p == 1 and x2 or (p == 2 and x5 or x1)
+#|   d5 = p == 1 and x4 or (p == 2 and x3 or (p == 3 and x4 or x2))
+Im Tierheim wiegen fünf Hunde ${{d1}}\,\text{kg},\ {{d2}}\,\text{kg},\ {{d3}}\,\text{kg},\ {{d4}}\,\text{kg}$ und ${{d5}}\,\text{kg}$. Wie schwer ist der mittlere Hund (Median)?
+
+Median: _[{{x3}}] kg
+#| loesung
+Geordnet: ${{x1}},\ {{x2}},\ {{x3}},\ {{x4}},\ {{x5}}$. Median: ${{x3}}$ kg.
+```
+
+::: {.hint}
+Sortiere die Gewichte vom leichtesten zum schwersten.
+:::
+
+**Aufgabe 5** ★★★ 🔍 Hat Ben recht?
+
+```{math-exercise}
+#| label: k5-daten-med-4
+#| field-labels: Ben, richtiger Median
+#| zufall: |
+#|   s = 3..9
+#|   g1 = 1..3
+#|   g2 = 1..4
+#|   g3 = 1..4
+#|   g4 = 1..5
+#|   p = 1..4
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + g2
+#|   x4 = x3 + g3
+#|   x5 = x4 + g4
+#|   d1 = p == 1 and x3 or (p == 2 and x4 or (p == 3 and x2 or x5))
+#|   d2 = p == 1 and x1 or (p == 2 and x2 or (p == 3 and x5 or x3))
+#|   d3 = p == 1 and x5 or (p == 2 and x1 or (p == 3 and x3 or x4))
+#|   d4 = p == 1 and x2 or (p == 2 and x5 or (p == 3 and x1 or x1))
+#|   d5 = p == 1 and x4 or (p == 2 and x3 or (p == 3 and x4 or x2))
+#|   r = p == 3 and 1 or 2
+Ben sagt: „Der Median von ${{d1}},\ {{d2}},\ {{d3}},\ {{d4}},\ {{d5}}$ ist der Wert in der Mitte, also ${{d3}}$.“
+
+Hat Ben recht? (1 = ja, 2 = nein) _[{{r}}]
+Wie groß ist der richtige Median? _[{{x3}}]
+#| loesung
+Geordnet: ${{x1}},\ {{x2}},\ {{x3}},\ {{x4}},\ {{x5}}$. Der Median ist ${{x3}}$. Antwort für Ben: ${{r}}$ ({{r == 1 and "ja" or "nein"}}). Ben hat den mittleren Wert der **ungeordneten** Liste genommen: ${{d3}}$. Das stimmt nur zufällig, wenn dieser Wert auch geordnet in der Mitte steht.
+```
+
+::: {.hint}
+Ordne die Zahlen selbst und vergleiche mit Bens Zahl.
+:::
+
+## 2 · Der Median bei gerader Anzahl
+
+Bei einer geraden Anzahl gibt es **zwei** mittlere Werte. Der Median liegt genau dazwischen.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Median von sechs Werten"}
+Sechs Kinder haben beim Seilspringen $24,\ 31,\ 18,\ 27,\ 22,\ 30$ Sprünge geschafft. Bestimme den Median.
+
+::: {.schritt frage="Erst ordnen – wie sieht die Reihe aus?"}
+$18,\ 22,\ 24,\ 27,\ 30,\ 31$.
+:::
+
+::: {.schritt frage="Welche Werte stehen in der Mitte?"}
+Der 3. und der 4. Wert: $24$ und $27$.
+:::
+
+::: {.schritt}
+Median = Mittelwert der beiden: $(24 + 27) : 2 = 51 : 2 = 25{,}5$.
+
+::: {.warum}
+$25{,}5$ heißt „25 und ein halbes“. Der Median muss kein Wert aus der Liste sein. Tippe Kommazahlen mit Komma oder Punkt ein.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 🔢
+
+```{math-exercise}
+#| label: k5-daten-med-5
+#| zufall: |
+#|   s = 1..8
+#|   g1 = 1..3
+#|   h = 1..3
+#|   g3 = 1..4
+#|   p = 1..3
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + 2*h
+#|   x4 = x3 + g3
+#|   d1 = p == 1 and x3 or (p == 2 and x2 or x4)
+#|   d2 = p == 1 and x1 or (p == 2 and x4 or x2)
+#|   d3 = p == 1 and x4 or (p == 2 and x1 or x3)
+#|   d4 = p == 1 and x2 or (p == 2 and x3 or x1)
+Vier Zahlen: ${{d1}},\ {{d2}},\ {{d3}},\ {{d4}}$. Bestimme den Median.
+
+Median: _[{{(x2+x3)/2}}]
+#| loesung
+Geordnet: ${{x1}},\ {{x2}},\ {{x3}},\ {{x4}}$. Die mittleren Werte sind ${{x2}}$ und ${{x3}}$.
+
+$({{x2}} + {{x3}}) : 2 = {{(x2+x3)/2}}$.
+```
+
+::: {.hint}
+Ordnen, dann die zwei mittleren Zahlen suchen. Der Median liegt genau zwischen ihnen.
+:::
+
+**Aufgabe 7** ★ ⚽ Tore der Fußball-AG
+
+```{math-exercise}
+#| label: k5-daten-med-6
+#| zufall: |
+#|   s = 0..3
+#|   g1 = 1..2
+#|   h = 1..2
+#|   g3 = 0..2
+#|   p = 1..3
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + 2*h
+#|   x4 = x3 + g3
+#|   d1 = p == 1 and x3 or (p == 2 and x2 or x4)
+#|   d2 = p == 1 and x1 or (p == 2 and x4 or x2)
+#|   d3 = p == 1 and x4 or (p == 2 and x1 or x3)
+#|   d4 = p == 1 and x2 or (p == 2 and x3 or x1)
+Die Fußball-AG hat in vier Spielen ${{d1}},\ {{d2}},\ {{d3}}$ und ${{d4}}$ Tore geschossen. Wie groß ist der Median?
+
+Median: _[{{(x2+x3)/2}}] Tore
+#| loesung
+Geordnet: ${{x1}},\ {{x2}},\ {{x3}},\ {{x4}}$. Median: $({{x2}} + {{x3}}) : 2 = {{(x2+x3)/2}}$ Tore.
+```
+
+::: {.hint}
+Bei vier Werten sind der zweite und der dritte Wert die mittleren. Wenn sie ungleich sind, liegt der Median dazwischen.
+:::
+
+**Aufgabe 8** ★★ 🚴 Radtour: Tagesstrecken in km, sechs Tage.
+
+```{math-exercise}
+#| label: k5-daten-med-7
+#| zufall: |
+#|   s = 12..20
+#|   g1 = 1..4
+#|   g2 = 2..6
+#|   h = 1..4
+#|   g4 = 1..5
+#|   g5 = 2..6
+#|   p = 1..2
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + g2
+#|   x4 = x3 + h
+#|   x5 = x4 + g4
+#|   x6 = x5 + g5
+#|   d1 = p == 1 and x4 or x2
+#|   d2 = p == 1 and x1 or x5
+#|   d3 = p == 1 and x6 or x3
+#|   d4 = p == 1 and x2 or x6
+#|   d5 = p == 1 and x5 or x1
+#|   d6 = p == 1 and x3 or x4
+Die Klasse fährt eine Radtour. Die Tagesstrecken sind ${{d1}},\ {{d2}},\ {{d3}},\ {{d4}},\ {{d5}}$ und ${{d6}}$ Kilometer. Wie groß ist der Median?
+
+Median: _[{{(x3+x4)/2}}] km
+#| loesung
+Geordnet: ${{x1}},\ {{x2}},\ {{x3}},\ {{x4}},\ {{x5}},\ {{x6}}$. Die mittleren Werte sind ${{x3}}$ und ${{x4}}$.
+
+$({{x3}} + {{x4}}) : 2 = {{(x3+x4)/2}}$ km.
+```
+
+::: {.hint}
+Bei sechs Werten sind der dritte und der vierte die mittleren.
+:::
+
+**Aufgabe 9** ★★ 🤸
+
+```{math-exercise}
+#| label: k5-daten-med-8
+#| zufall: |
+#|   s = 10..20
+#|   g1 = 1..5
+#|   g2 = 1..5
+#|   h = 1..4
+#|   g4 = 1..6
+#|   g5 = 1..6
+#|   p = 1..2
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + g2
+#|   x4 = x3 + 2*h
+#|   x5 = x4 + g4
+#|   x6 = x5 + g5
+#|   d1 = p == 1 and x2 or x6
+#|   d2 = p == 1 and x5 or x1
+#|   d3 = p == 1 and x1 or x4
+#|   d4 = p == 1 and x6 or x3
+#|   d5 = p == 1 and x4 or x2
+#|   d6 = p == 1 and x3 or x5
+Sechs Kinder machen Kniebeugen: ${{d1}},\ {{d2}},\ {{d3}},\ {{d4}},\ {{d5}}$ und ${{d6}}$ Kniebeugen. Wie viele Kniebeugen sind der Median?
+
+Median: _[{{(x3+x4)/2}}] Kniebeugen
+#| loesung
+Geordnet: ${{x1}},\ {{x2}},\ {{x3}},\ {{x4}},\ {{x5}},\ {{x6}}$. Median: $({{x3}} + {{x4}}) : 2 = {{(x3+x4)/2}}$.
+```
+
+::: {.hint}
+Ordne die sechs Werte und nimm die beiden mittleren.
+:::
+
+**Aufgabe 10** ★★★ 🧩 Ein Wert fehlt
+
+```{math-exercise}
+#| label: k5-daten-med-9
+#| zufall: |
+#|   s = 2..8
+#|   g1 = 1..4
+#|   g2 = 1..4
+#|   g3 = 1..4
+#|   p = 1..3
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + g2
+#|   x4 = x3 + g3
+#|   M = (x2 + x3) / 2
+#|   d1 = p == 1 and x3 or (p == 2 and x1 or x4)
+#|   d2 = p == 1 and x1 or (p == 2 and x4 or x2)
+#|   d3 = p == 1 and x4 or (p == 2 and x2 or x1)
+Vier Kinder haben Punkte gesammelt: ${{x1}}$, ${{x2}}$, ${{x4}}$ und noch ein Kind. Der Median aller vier Werte ist ${{M}}$. Das Kind hat mehr Punkte als ${{x2}}$ und weniger als ${{x4}}$. Wie viele Punkte hat es?
+
+Fehlender Wert: _[{{x3}}]
+#| loesung
+Die beiden mittleren Werte sind ${{x2}}$ und der gesuchte Wert. Ihr Mittelwert ist ${{M}}$, die Summe also $2 \cdot {{M}} = {{2*M}}$.
+
+Gesucht: ${{2*M}} - {{x2}} = {{x3}}$.
+```
+
+::: {.hint}
+Der Median ist der Mittelwert der zwei mittleren Zahlen. Wenn du den Median und eine der beiden kennst: Wie bekommst du die andere?
+:::
+
+## 3 · Gemischt: Spannweite, Mittelwert und Median
+
+Jetzt bist du dran, **selbst zu entscheiden**, welche Kenngröße gefragt ist. Merkhilfe:
+
+::: {.merke}
+- „Wie weit liegen die Werte auseinander?“ → **Spannweite**
+- „Im Durchschnitt / gleichmäßig verteilt“ → **Mittelwert**
+- „Der Wert in der Mitte“ → **Median**
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Kenngrößen vergleichen"}
+Taschengeld pro Woche (in €) von fünf Kindern: $4,\ 5,\ 3,\ 5,\ 18$. Bestimme Median und Mittelwert.
+
+::: {.schritt frage="Median?"}
+Geordnet: $3,\ 4,\ 5,\ 5,\ 18$. Der mittlere Wert ist $5$.
+:::
+
+::: {.schritt frage="Mittelwert?"}
+$(4 + 5 + 3 + 5 + 18) : 5 = 35 : 5 = 7$.
+:::
+
+::: {.schritt}
+Der **Ausreißer** $18$ zieht den Mittelwert nach oben. Der Median bleibt bei $5$ – er ist **robust**.
+:::
+:::
+
+### Päckchen
+
+**Aufgabe 11** ★ Rechne die Päckchen. Sie sind nach Kenngröße sortiert.
+
+```{math-exercise}
+#| label: k5-daten-kenn-16
+#| field-labels: a, b, c, d, e, f, g, h, i
+#| zufall: |
+#|   a1 = 2..9
+#|   a2 = 10..19
+#|   a3 = 4..15
+#|   b1 = 21..29
+#|   b2 = 5..12
+#|   b3 = 13..20
+#|   c1 = 3..9
+#|   c2 = 12..22
+#|   c3 = 5..10
+#|   m1 = 4..9
+#|   e1 = -2..2
+#|   e2 = -2..2
+#|   m2 = 6..14
+#|   f1 = -3..3
+#|   f2 = -3..3
+#|   m3 = 10..20
+#|   h1 = -4..4
+#|   h2 = -4..4
+#|   o1 = 2..4
+#|   o2 = 1..3
+#|   o3 = 1..4
+#|   o4 = 1..3
+#|   o5 = 1..4
+#|   o6 = 1..4
+#|   q1 = 3..6
+#|   q2 = 7..9
+#|   q3 = 10..12
+#|   r1 = 2..5
+#|   r2 = 8..10
+#|   r3 = 11..16
+#|   y1 = 1..3
+#|   y2 = 5..7
+#|   y3 = 8..15
+#|   pg = 1..3
+#|   ph = 1..3
+#|   pi = 1..3
+#|   gu1 = pg == 1 and q2 or (pg == 2 and q3 or q1)
+#|   gu2 = pg == 1 and q1 or (pg == 2 and q2 or q3)
+#|   gu3 = pg == 1 and q3 or (pg == 2 and q1 or q2)
+#|   hu1 = ph == 1 and r2 or (ph == 2 and r3 or r1)
+#|   hu2 = ph == 1 and r1 or (ph == 2 and r2 or r3)
+#|   hu3 = ph == 1 and r3 or (ph == 2 and r1 or r2)
+#|   iu1 = pi == 1 and y2 or (pi == 2 and y3 or y1)
+#|   iu2 = pi == 1 and y1 or (pi == 2 and y2 or y3)
+#|   iu3 = pi == 1 and y3 or (pi == 2 and y1 or y2)
+#|   bedingung: m1 - e1 - e2 >= 1
+#|   bedingung: m2 - f1 - f2 >= 1
+**Spannweite:**
+
+a) $\text{Spannweite von } {{a2}},\ {{a1}},\ {{a3}} =$ _[{{max(a1, a2, a3) - min(a1, a2, a3)}}]
+
+b) $\text{Spannweite von } {{b2}},\ {{b1}},\ {{b3}} =$ _[{{max(b1, b2, b3) - min(b1, b2, b3)}}]
+
+c) $\text{Spannweite von } {{c3}},\ {{c1}},\ {{c2}} =$ _[{{max(c1, c2, c3) - min(c1, c2, c3)}}]
+
+**Mittelwert:**
+
+d) $\text{Mittelwert von } {{m1+e1}},\ {{m1+e2}},\ {{m1-e1-e2}} =$ _[{{m1}}]
+
+e) $\text{Mittelwert von } {{m2+f1}},\ {{m2+f2}},\ {{m2-f1-f2}} =$ _[{{m2}}]
+
+f) $\text{Mittelwert von } {{m3+h1}},\ {{m3+h2}},\ {{m3-h1-h2}} =$ _[{{m3}}]
+
+**Median:**
+
+g) $\text{Median von } {{gu1}},\ {{gu2}},\ {{gu3}} =$ _[{{q2}}]
+
+h) $\text{Median von } {{hu1}},\ {{hu2}},\ {{hu3}} =$ _[{{r2}}]
+
+i) $\text{Median von } {{iu1}},\ {{iu2}},\ {{iu3}} =$ _[{{y2}}]
+#| loesung
+Spannweite = Maximum − Minimum, Mittelwert = Summe : Anzahl, Median = mittlerer Wert nach dem Ordnen.
+
+a) ${{max(a1, a2, a3) - min(a1, a2, a3)}}$, b) ${{max(b1, b2, b3) - min(b1, b2, b3)}}$, c) ${{max(c1, c2, c3) - min(c1, c2, c3)}}$
+
+d) ${{m1}}$, e) ${{m2}}$, f) ${{m3}}$
+
+g) ${{q2}}$, h) ${{r2}}$, i) ${{y2}}$
+```
+
+::: {.hint}
+Bei der Spannweite ziehst du den kleinsten vom größten Wert ab. Beim Mittelwert addierst du und teilst durch 3. Beim Median ordnest du erst.
+:::
+
+### Entscheide selbst
+
+Hier steht nicht dabei, was du ausrechnen sollst. Überlege, welche Kenngröße zur Frage passt.
+
+**Aufgabe 12** ★★ 💶 Taschengeld pro Woche (in €) von acht Kindern: $5,\ 3,\ 10,\ 4,\ 6,\ 5,\ 3,\ 4$. Wie viel Taschengeld bekommt ein Kind **durchschnittlich**, und wie viel bekommt das Kind „in der Mitte“, wenn man alle der Größe nach aufstellt?
+
+```{math-exercise}
+#| label: k5-daten-kenn-4
+#| mode: numeric
+#| field-labels: durchschnittlich, in der Mitte
+durchschnittlich: _[5] €
+in der Mitte: _[4.5] €
+```
+
+::: {.hint}
+Welche Kenngröße gehört zu „durchschnittlich“ und welche zu „in der Mitte“? Bei 8 Werten gibt es zwei mittlere.
+:::
+
+::: {.solution}
+Durchschnittlich (Mittelwert): $40 : 8 = 5$ €. In der Mitte (Median): geordnet $3,\ 3,\ 4,\ 4,\ 5,\ 5,\ 6,\ 10$, die Mitte liegt zwischen $4$ und $5$, also $4{,}5$ €. Der eine große Wert $10$ zieht den Mittelwert nach oben, den Median aber kaum.
+:::
+
+**Aufgabe 13** ★★ 🏅 Beim Hochsprung (in cm) springen fünf Kinder: $95,\ 105,\ 110,\ 100,\ 90$. Wie groß ist der Unterschied zwischen der besten und der schlechtesten Höhe? Und welche Höhe liegt in der Mitte?
+
+```{math-exercise}
+#| label: k5-daten-kenn-5
+#| field-labels: Unterschied, in der Mitte
+Unterschied: _[20] cm
+in der Mitte: _[100] cm
+```
+
+::: {.hint}
+Welche Kenngröße beschreibt den „Unterschied zwischen größtem und kleinstem Wert“ und welche die „Mitte“?
+:::
+
+::: {.solution}
+Geordnet: $90,\ 95,\ 100,\ 105,\ 110$. Unterschied (Spannweite) $110 - 90 = 20$ cm, Mitte (Median) $100$ cm.
+:::
+
+**Aufgabe 14** ★★ 🎲 Spielstand
+
+```{math-exercise}
+#| label: k5-daten-kenn-17
+#| zufall: |
+#|   m = 9..16
+#|   d1 = -4..4
+#|   d2 = -4..4
+#|   d3 = -4..4
+#|   bedingung: m - d1 - d2 - d3 >= 2
+#|   bedingung: d1 != d2
+In einem Brettspiel haben vier Kinder {{m+d1}}, {{m+d2}}, {{m+d3}} und {{m-d1-d2-d3}} Punkte. Wie viele Punkte hat ein Kind **durchschnittlich**?
+
+Durchschnitt: _[{{m}}]
+#| loesung
+${{m+d1}} + {{m+d2}} + {{m+d3}} + {{m-d1-d2-d3}} = {{4*m}}$ und ${{4*m}} : 4 = {{m}}$.
+```
+
+::: {.hint}
+Welches Wort im Text sagt dir, welche Kenngröße gefragt ist?
+:::
+
+**Aufgabe 15** ★★ 🏃 Wie weit auseinander?
+
+```{math-exercise}
+#| label: k5-daten-kenn-18
+#| zufall: |
+#|   s = 8..10
+#|   g1 = 0..1
+#|   g2 = 1..2
+#|   g3 = 0..1
+#|   g4 = 1..2
+Beim 50-m-Lauf brauchen fünf Kinder ${{s}},\ {{s+g1}},\ {{s+g1+g2}},\ {{s+g1+g2+g3}}$ und ${{s+g1+g2+g3+g4}}$ Sekunden. Um wie viele Sekunden liegen das schnellste und das langsamste Kind auseinander?
+
+Unterschied: _[{{g1+g2+g3+g4}}] Sekunden
+#| loesung
+Das ist die Spannweite: ${{s+g1+g2+g3+g4}} - {{s}} = {{g1+g2+g3+g4}}$.
+```
+
+::: {.hint}
+„Wie weit auseinander“ fragt nach der Spannweite.
+:::
+
+**Aufgabe 16** ★★★ 🎯 Ausreißer
+
+```{math-exercise}
+#| label: k5-daten-kenn-19
+#| field-labels: Median, Mittelwert, Unterschied
+#| zufall: |
+#|   s = 3..6
+#|   g1 = 0..2
+#|   g2 = 1..2
+#|   g3 = 0..2
+#|   k = 3..8
+#|   x1 = s
+#|   x2 = x1 + g1
+#|   x3 = x2 + g2
+#|   x4 = x3 + g3
+#|   x5 = x4 + k * 5
+#|   S = x1 + x2 + x3 + x4 + x5
+#|   bedingung: S % 5 == 0
+Fünf Kinder sparen für eine Klassenfahrt und haben ${{x1}}$, ${{x2}}$, ${{x3}}$, ${{x4}}$ und ${{x5}}$ Euro. Berechne Median und Mittelwert. Um wie viel Euro ist der Mittelwert größer als der Median?
+
+Median: _[{{x3}}] €
+Mittelwert: _[{{S/5}}] €
+Unterschied: _[{{S/5 - x3}}] €
+#| loesung
+Median (3. Wert der geordneten Reihe): ${{x3}}$ €. Mittelwert: ${{S}} : 5 = {{S/5}}$ €.
+
+Unterschied: ${{S/5}} - {{x3}} = {{S/5 - x3}}$ €. Der hohe Wert ${{x5}}$ zieht den Mittelwert nach oben.
+```
+
+::: {.hint}
+Die Zahlen sind schon geordnet. Der Median ist der mittlere Wert, den Mittelwert berechnest du über die Summe.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Mia hat fünf Zahlen. Mittelwert $8$, Median $7$, Spannweite $6$. Sie addiert zu **jeder** Zahl $3$.
+Wie lauten die drei Kenngrößen danach?
+
+```{math-exercise}
+#| label: k5-daten-kenn-20
+#| field-labels: Mittelwert, Median, Spannweite
+Mittelwert: _[11]
+Median: _[10]
+Spannweite: _[6]
+```
+
+::: {.hint}
+Wenn alle Zahlen um 3 wachsen: Was passiert mit der Summe, mit der Mitte und mit dem Abstand zwischen größter und kleinster Zahl?
+:::
+
+::: {.solution}
+Mittelwert und Median wandern mit: $8 + 3 = 11$ und $7 + 3 = 10$. Die Spannweite bleibt $6$, denn größte und kleinste Zahl werden gleich verschoben.
+:::

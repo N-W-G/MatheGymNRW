@@ -1,10 +1,11 @@
 ---
 title: "Säulendiagramme lesen und zeichnen"
-description: "Häufigkeiten in Säulendiagrammen darstellen und aus Diagrammen ablesen."
+description: "Häufigkeiten in Säulendiagrammen ablesen, Säulenhöhen berechnen und Diagramme kritisch betrachten."
 engine: markdown
 ---
 
-Eine Tabelle mit Häufigkeiten kannst du als **Säulendiagramm** zeichnen. Jede Säule steht für einen Wert, ihre **Höhe** zeigt die Häufigkeit. So siehst du auf einen Blick, was am häufigsten vorkommt.
+Eine Tabelle mit Häufigkeiten kannst du als **Säulendiagramm** zeichnen. Jede Säule steht für einen Wert, ihre
+**Höhe** zeigt die Häufigkeit. So siehst du auf einen Blick, was am häufigsten vorkommt. ⚽🏊
 
 ```{=html}
 <svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Lieblingssport: Fußball 8, Schwimmen 5, Reiten 3, Basketball 6">
@@ -31,9 +32,32 @@ Beim Säulendiagramm gilt:
 - Alle Säulen sind gleich breit und haben gleiche Abstände.
 :::
 
-## Deine Aufgaben
+## 1 · Säulendiagramme lesen
 
-**Aufgabe 1:** Lies das Diagramm oben ab.
+Lies zuerst die **Skala** an der Hochachse: Wie viel steht für einen Schritt? Im Bild oben ist es $2$ pro Linie.
+Liegt eine Säule zwischen zwei Linien, liest du die Zahl dazwischen ab.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Aus dem Diagramm lesen"}
+Wie viele Kinder mögen Schwimmen am liebsten, und wie viele Kinder wurden insgesamt befragt?
+
+::: {.schritt frage="Was bedeuten die Linien?"}
+Die Beschriftung geht $0,\ 2,\ 4,\ 6,\ 8$. Jede Linie ist also $2$ mehr.
+:::
+
+::: {.schritt frage="Wo endet die Schwimmen-Säule?"}
+Genau in der Mitte zwischen den Linien $4$ und $6$. Das ist **5**.
+:::
+
+::: {.schritt}
+Alle Säulen: $8 + 5 + 3 + 6 = 22$ Kinder.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ ⚽ Lies das Diagramm oben ab.
 
 ```{math-exercise}
 #| label: k5-daten-diag-1
@@ -52,7 +76,7 @@ Jede Linie im Hintergrund bedeutet 2 mehr. Liegt eine Säule genau zwischen zwei
 Fußball **8**, Schwimmen **5** (zwischen 4 und 6), Reiten **3** (zwischen 2 und 4), Basketball **6**.
 :::
 
-**Aufgabe 2:** Wie viele Kinder der Klasse 5b wurden befragt?
+**Aufgabe 2** ★ Wie viele Kinder der Klasse 5b wurden befragt?
 
 ```{math-exercise}
 #| label: k5-daten-diag-2
@@ -67,7 +91,7 @@ Addiere die Höhen aller Säulen.
 $8 + 5 + 3 + 6 = 22$ Kinder.
 :::
 
-**Aufgabe 3:** Wie viele Kinder mehr mögen Fußball als Reiten?
+**Aufgabe 3** ★ Wie viele Kinder mehr mögen Fußball als Reiten?
 
 ```{math-exercise}
 #| label: k5-daten-diag-3
@@ -82,67 +106,471 @@ Bilde die Differenz der beiden Säulenhöhen.
 $8 - 3 = 5$. Fünf Kinder mehr mögen Fußball.
 :::
 
-**Aufgabe 4:** Du willst ein Säulendiagramm zu folgenden Häufigkeiten zeichnen: Katze $12$, Hund $15$, Hamster $4$. Für jedes Kästchen auf der Hochachse nimmst du $3$ Tiere. Wie viele Kästchen hoch wird die Säule für „Hund“, wie hoch die für „Katze“?
+**Aufgabe 4** ★★ 🌧️ Sachaufgabe: Regentage in unserem Ort. Achte genau auf die Skala!
+
+```{=html}
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Regentage: Mai 5, Juni 15, Juli 10, August 10">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="28" y="184" text-anchor="end">0</text><text x="28" y="144" text-anchor="end">5</text><text x="28" y="104" text-anchor="end">10</text><text x="28" y="64" text-anchor="end">15</text><text x="28" y="24" text-anchor="end">20</text>
+    <rect x="60" y="140" width="44" height="40" fill="#2f9e8f"/><text x="82" y="198" text-anchor="middle">Mai</text>
+    <rect x="135" y="60" width="44" height="120" fill="#2f9e8f"/><text x="157" y="198" text-anchor="middle">Juni</text>
+    <rect x="210" y="100" width="44" height="80" fill="#2f9e8f"/><text x="232" y="198" text-anchor="middle">Juli</text>
+    <rect x="285" y="100" width="44" height="80" fill="#2f9e8f"/><text x="307" y="198" text-anchor="middle">August</text>
+  </g>
+</svg>
+```
+
+```{math-exercise}
+#| label: k5-daten-diag-8
+#| field-labels: Mai, Juni, Juli, August
+Mai: _[5] Regentage
+Juni: _[15] Regentage
+Juli: _[10] Regentage
+August: _[10] Regentage
+```
+
+::: {.hint}
+Eine Linie steht hier für 5 Tage. Lies bei jeder Säule die Linie ab, auf der sie endet.
+:::
+
+::: {.solution}
+Mai **5**, Juni **15**, Juli **10**, August **10**. Zusammen $5 + 15 + 10 + 10 = 40$ Regentage.
+:::
+
+**Aufgabe 5** ★★ In welchen Monaten zusammen regnet es öfter: im Mai und August oder im Juni und Juli? Um wie viele Tage?
+
+```{math-exercise}
+#| label: k5-daten-diag-9
+#| field-labels: Mai und August, Juni und Juli, Unterschied
+Mai und August zusammen: _[15] Tage
+Juni und Juli zusammen: _[25] Tage
+Unterschied: _[10] Tage
+```
+
+::: {.hint}
+Lies die vier Werte aus dem Regentage-Diagramm ab, addiere paarweise und bilde dann den Unterschied.
+:::
+
+::: {.solution}
+$5 + 10 = 15$ und $15 + 10 = 25$. Im Juni und Juli regnet es an $25 - 15 = 10$ Tagen mehr.
+:::
+
+**Aufgabe 6** ★★★ 🧠 Ein Monat im Regentage-Diagramm hatte **dreimal** so viele Regentage wie der Mai. Wie viele Regentage hatte dieser Monat, und wie viele Regentage weniger hatte der Juli als dieser Monat?
+
+```{math-exercise}
+#| label: k5-daten-diag-17
+#| field-labels: dieser Monat, Juli weniger
+Dieser Monat: _[15] Regentage
+Der Juli hatte _[5] Regentage weniger.
+```
+
+::: {.hint}
+Lies zuerst den Mai ab und überlege, welche Säule dreimal so hoch ist.
+:::
+
+::: {.solution}
+Mai hat $5$ Regentage, $3 \cdot 5 = 15$ – das ist der Juni. Der Juli hatte $15 - 10 = 5$ Regentage weniger.
+:::
+
+## 2 · Säulendiagramme zeichnen
+
+Beim Zeichnen musst du die **Einteilung** der Hochachse selbst wählen: Wie viel steht für **ein Kästchen**?
+Die Einteilung muss zu **allen** Werten passen und das Blatt soll nicht zu klein oder zu groß werden.
+
+::: {.merke}
+**Kästchenhöhe einer Säule** = Häufigkeit : Wert eines Kästchens.
+Umgekehrt: **Häufigkeit** = Kästchen · Wert eines Kästchens.
+
+**Checkliste zum Zeichnen:** Achsen beschriften · Hochachse bei $0$ beginnen · gleichmäßig einteilen · alle Säulen gleich breit, gleiche Abstände · Überschrift.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Haustiere als Säulen"}
+Katze $12$, Hund $15$, Hamster $6$. Ein Kästchen soll für $3$ Tiere stehen. Wie hoch sind die Säulen?
+
+::: {.schritt frage="Wie rechnest du für die Katze?"}
+$12 : 3 = 4$. Die Säule ist **4 Kästchen** hoch.
+:::
+
+::: {.schritt}
+Hund: $15 : 3 = 5$ Kästchen. Hamster: $6 : 3 = 2$ Kästchen.
+:::
+
+```{=html}
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulen: Katze 4 Kästchen, Hund 5 Kästchen, Hamster 2 Kästchen, ein Kästchen entspricht 3 Tieren">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="148" x2="350" y2="148"/><line x1="40" y1="116" x2="350" y2="116"/><line x1="40" y1="84" x2="350" y2="84"/><line x1="40" y1="52" x2="350" y2="52"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="28" y="184" text-anchor="end">0</text><text x="28" y="152" text-anchor="end">3</text><text x="28" y="120" text-anchor="end">6</text><text x="28" y="88" text-anchor="end">9</text><text x="28" y="56" text-anchor="end">12</text><text x="28" y="24" text-anchor="end">15</text>
+    <rect x="70" y="52" width="50" height="128" fill="#e8590c"/><text x="95" y="198" text-anchor="middle">Katze</text>
+    <rect x="155" y="20" width="50" height="160" fill="#e8590c"/><text x="180" y="198" text-anchor="middle">Hund</text>
+    <rect x="240" y="116" width="50" height="64" fill="#e8590c"/><text x="265" y="198" text-anchor="middle">Hamster</text>
+  </g>
+</svg>
+```
+:::
+
+### Deine Aufgaben
+
+Zuerst rechnest du die **Höhe** aus (teilen), dann gehst du **rückwärts** (malnehmen). Am Ende prüfst du Diagramme auf Fehler.
+
+**Aufgabe 7** ★ 🐶 Wie hoch wird die Säule?
 
 ```{math-exercise}
 #| label: k5-daten-diag-4
 #| field-labels: Hund, Katze
-Hund: _[5] Kästchen
-Katze: _[4] Kästchen
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+#|   q1 = 3..9
+#|   q2 = 3..9
+#|   bedingung: q1 != q2
+Du zeichnest ein Säulendiagramm zu Haustieren. Ein Kästchen steht für {{k}} Tiere. Es gibt {{q1*k}} Hunde und {{q2*k}} Katzen. Wie viele Kästchen hoch werden die Säulen?
+
+Hund: _[{{q1}}] Kästchen
+Katze: _[{{q2}}] Kästchen
+#| loesung
+Hund: ${{q1*k}} : {{k}} = {{q1}}$ Kästchen. Katze: ${{q2*k}} : {{k}} = {{q2}}$ Kästchen.
 ```
 
 ::: {.hint}
-Wie oft passt $3$ in $15$?
+Wie oft passt der Wert eines Kästchens in die Häufigkeit?
 :::
 
-::: {.solution}
-Hund: $15 : 3 = 5$ Kästchen, Katze: $12 : 3 = 4$ Kästchen. (Für den Hamster bräuchtest du $1\tfrac13$ Kästchen – deshalb wählt man die Einteilung so, dass sie zu allen Werten gut passt, z. B. 1 Kästchen für 1 Tier.)
-:::
-
-**Aufgabe 5:** In einem Säulendiagramm steht ein Kästchen für 2 Kinder. Die Säule für „Fußball“ ist 7 Kästchen hoch. Wie viele Kinder mögen Fußball am liebsten?
+**Aufgabe 8** ★ 📏 Passt das aufs Blatt?
 
 ```{math-exercise}
-#| label: k5-daten-diag-5
-Anzahl: _[14]
+#| label: k5-daten-diag-11
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+#|   m = 8..12
+Dein Blatt hat Platz für {{m}} Kästchen in der Höhe. Der größte Wert in deiner Tabelle ist {{m*k}} Kinder. Wie viele Kinder musst du für **ein Kästchen** nehmen, damit die höchste Säule genau {{m}} Kästchen hoch wird?
+
+Wert eines Kästchens: _[{{k}}]
+#| loesung
+${{m*k}} : {{m}} = {{k}}$. Ein Kästchen steht für {{k}} Kinder.
 ```
 
 ::: {.hint}
-Jedes Kästchen zählt doppelt.
+Die höchste Säule soll genau das Blatt ausfüllen. Teile den größten Wert durch die Kästchenzahl.
 :::
 
-::: {.solution}
-$7 \cdot 2 = 14$ Kinder.
-:::
-
-**Aufgabe 6:** Im Juni wurden 18 Regentage gezählt, im Juli 9, im August 12. Bei einem Diagramm mit „1 Kästchen = 3 Tage“: Wie hoch werden die drei Säulen?
+**Aufgabe 9** ★★ 📐 Zwei Schritte
 
 ```{math-exercise}
 #| label: k5-daten-diag-6
-#| field-labels: Juni, Juli, August
-Juni: _[6] Kästchen
-Juli: _[3] Kästchen
-August: _[4] Kästchen
+#| field-labels: Wert eines Kästchens, zweite Säule
+#| zufall: |
+#|   m = {8, 10, 12}
+#|   k = {2, 3, 4, 5}
+#|   q = 3..7
+#|   M = m * k
+Dein Blatt hat Platz für {{m}} Kästchen in der Höhe. Die höchste Säule (Wert {{M}}) soll das Blatt genau ausfüllen. Eine zweite Säule hat den Wert {{q*k}}.
+
+Ein Kästchen steht für _[{{k}}]
+Die zweite Säule ist _[{{q}}] Kästchen hoch.
+#| loesung
+Wert eines Kästchens: ${{M}} : {{m}} = {{k}}$. Zweite Säule: ${{q*k}} : {{k}} = {{q}}$ Kästchen.
 ```
 
 ::: {.hint}
-Teile jeweils durch 3.
+Erst die Einteilung bestimmen, dann die zweite Säule umrechnen.
+:::
+
+**Aufgabe 10** ★★ ✏️ Zeichne in dein Heft: Die Klasse 5b hat nach der Lieblingsfarbe gestimmt: rot $10$, blau $14$, grün $6$, gelb $8$ Kinder. Ein Kästchen steht für **2 Kinder**.
+
+Zeichne das Säulendiagramm in dein Heft (Checkliste im Merkkasten!). Trage dann ein:
+
+```{math-exercise}
+#| label: k5-daten-diag-18
+#| field-labels: höchste Säule, alle Säulen
+Die höchste Säule ist _[7] Kästchen hoch.
+Alle vier Säulen zusammen: _[19] Kästchen
+```
+
+::: {.hint}
+Rechne für jede Farbe: Wert : 2. Dann kannst du die Säulen zeichnen und die Kästchen zusammenzählen.
 :::
 
 ::: {.solution}
-$18 : 3 = 6$, $9 : 3 = 3$, $12 : 3 = 4$.
+rot $5$, blau $7$, grün $3$, gelb $4$ Kästchen: zusammen $19$.
+
+```{=html}
+<svg viewBox="0 0 360 230" width="360" role="img" aria-label="Musterbild: rot 5, blau 7, grün 3, gelb 4 Kästchen, ein Kästchen entspricht 2 Kindern">
+  <g font-size="12" fill="#2b3648">
+    <text x="180" y="14" text-anchor="middle" font-weight="bold">Lieblingsfarbe der Klasse 5b</text>
+    <line x1="40" y1="200" x2="350" y2="200" stroke="#2b3648"/>
+    <line x1="40" y1="30" x2="40" y2="200" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="170" x2="350" y2="170"/><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="110" x2="350" y2="110"/><line x1="40" y1="80" x2="350" y2="80"/><line x1="40" y1="50" x2="350" y2="50"/></g>
+    <text x="34" y="204" text-anchor="end">0</text><text x="34" y="174" text-anchor="end">4</text><text x="34" y="144" text-anchor="end">8</text><text x="34" y="114" text-anchor="end">12</text><text x="34" y="84" text-anchor="end">16</text>
+    <rect x="65" y="125" width="44" height="75" fill="#c92a2a"/><text x="87" y="218" text-anchor="middle">rot</text>
+    <rect x="130" y="95" width="44" height="105" fill="#3b5bdb"/><text x="152" y="218" text-anchor="middle">blau</text>
+    <rect x="195" y="155" width="44" height="45" fill="#2f9e48"/><text x="217" y="218" text-anchor="middle">grün</text>
+    <rect x="260" y="140" width="44" height="60" fill="#f08c00"/><text x="282" y="218" text-anchor="middle">gelb</text>
+  </g>
+</svg>
+```
 :::
 
-**Aufgabe 7:** ⭐ Knobelaufgabe: Ein Diagramm beginnt auf der Hochachse nicht bei 0, sondern bei 100. Die Säule A reicht bis 110, die Säule B bis 120. Im Bild *sieht* Säule B doppelt so hoch aus wie Säule A. Um wie viel ist B in Wirklichkeit größer als A?
+**Aufgabe 11** ★★ 🔄 Rückwärts: Kästchen in Kinder
+
+```{math-exercise}
+#| label: k5-daten-diag-5
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+#|   h = 3..9
+In einem Säulendiagramm steht ein Kästchen für {{k}} Kinder. Die Säule für „Fußball“ ist {{h}} Kästchen hoch. Wie viele Kinder mögen Fußball am liebsten?
+
+Anzahl: _[{{h*k}}]
+#| loesung
+${{h}} \cdot {{k}} = {{h*k}}$ Kinder.
+```
+
+::: {.hint}
+Jedes Kästchen zählt mehrfach. Welche Rechenart brauchst du?
+:::
+
+**Aufgabe 12** ★★ 🍂 Geburtstage in den Jahreszeiten: Ein Kästchen steht für 2 Kinder.
+
+```{math-exercise}
+#| label: k5-daten-diag-12
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..5
+#|   c = 2..5
+#|   d = 2..5
+#|   bedingung: a + b + c + d >= 10
+#|   bedingung: a + b + c + d <= 15
+Die Säulen für Frühling, Sommer, Herbst und Winter sind {{a}}, {{b}}, {{c}} und {{d}} Kästchen hoch. Alle Kinder der Klasse haben genau einmal Geburtstag. Wie viele Kinder hat die Klasse?
+
+Kinder: _[{{2*(a+b+c+d)}}]
+#| loesung
+Kästchen insgesamt: ${{a}} + {{b}} + {{c}} + {{d}} = {{a+b+c+d}}$. Mal 2: ${{a+b+c+d}} \cdot 2 = {{2*(a+b+c+d)}}$ Kinder.
+```
+
+::: {.hint}
+Du kannst erst die Kästchen addieren und dann mit dem Wert eines Kästchens malnehmen.
+:::
+
+**Aufgabe 13** ★★★ 🗳️ Die letzte Säule fehlt
+
+```{math-exercise}
+#| label: k5-daten-diag-10
+#| zufall: |
+#|   k = {2, 3}
+#|   a = 1..4
+#|   b = 1..4
+#|   c = 1..4
+#|   f = 1..4
+Bei der Wahl zur Klassensprecherin hat jedes Kind eine Stimme. In einem Diagramm steht ein Kästchen für {{k}} Stimmen. Die Säulen für Mia, Ben und Lea sind {{a}}, {{b}} und {{c}} Kästchen hoch. Insgesamt wurden {{k*(a+b+c+f)}} Stimmen abgegeben, der Rest ging an Aylin. Wie viele Kästchen hoch muss Aylins Säule werden?
+
+Aylin: _[{{f}}] Kästchen
+#| loesung
+Mia, Ben und Lea: ${{a}} + {{b}} + {{c}} = {{a+b+c}}$ Kästchen, das sind ${{(a+b+c)*k}}$ Stimmen. Rest für Aylin: ${{k*(a+b+c+f)}} - {{(a+b+c)*k}} = {{f*k}}$ Stimmen. ${{f*k}} : {{k}} = {{f}}$ Kästchen.
+```
+
+::: {.hint}
+Rechne die Gesamtzahl in Kästchen um, oder die bekannten Säulen in Stimmen. Dann bleibt der Rest für Aylin.
+:::
+
+**Aufgabe 14** ★★★ 🔍 Fehler im Diagramm finden: Dieselben Zahlen (Hund 7, Katze 5, Hamster 3) sind dreimal gezeichnet. Nur **eines** der drei Diagramme ist richtig.
+
+```{=html}
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<svg viewBox="0 0 240 215" width="240" role="img" aria-label="Diagramm 1: Hochachse beginnt bei 2, Hund 7, Katze 5, Hamster 3">
+  <g font-size="12" fill="#2b3648">
+    <text x="120" y="12" font-weight="bold" text-anchor="middle">Diagramm 1</text>
+    <line x1="30" y1="190" x2="230" y2="190" stroke="#2b3648"/><line x1="30" y1="30" x2="30" y2="190" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="30" y1="150" x2="230" y2="150"/><line x1="30" y1="110" x2="230" y2="110"/><line x1="30" y1="70" x2="230" y2="70"/><line x1="30" y1="30" x2="230" y2="30"/></g>
+    <text x="24" y="194" text-anchor="end">2</text><text x="24" y="154" text-anchor="end">4</text><text x="24" y="114" text-anchor="end">6</text><text x="24" y="74" text-anchor="end">8</text>
+    <rect x="45" y="90" width="42" height="100" fill="#7048e8"/><text x="66" y="206" text-anchor="middle" font-size="11">Hund</text>
+    <rect x="105" y="130" width="42" height="60" fill="#7048e8"/><text x="126" y="206" text-anchor="middle" font-size="11">Katze</text>
+    <rect x="165" y="170" width="42" height="20" fill="#7048e8"/><text x="186" y="206" text-anchor="middle" font-size="11">Hamster</text>
+  </g>
+</svg>
+<svg viewBox="0 0 240 215" width="240" role="img" aria-label="Diagramm 2: Hochachse 0 bis 8 gleichmäßig, Hund 7, Katze 5, Hamster 3">
+  <g font-size="12" fill="#2b3648">
+    <text x="120" y="12" font-weight="bold" text-anchor="middle">Diagramm 2</text>
+    <line x1="30" y1="190" x2="230" y2="190" stroke="#2b3648"/><line x1="30" y1="30" x2="30" y2="190" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="30" y1="150" x2="230" y2="150"/><line x1="30" y1="110" x2="230" y2="110"/><line x1="30" y1="70" x2="230" y2="70"/><line x1="30" y1="30" x2="230" y2="30"/></g>
+    <text x="24" y="194" text-anchor="end">0</text><text x="24" y="154" text-anchor="end">2</text><text x="24" y="114" text-anchor="end">4</text><text x="24" y="74" text-anchor="end">6</text><text x="24" y="34" text-anchor="end">8</text>
+    <rect x="45" y="50" width="42" height="140" fill="#7048e8"/><text x="66" y="206" text-anchor="middle" font-size="11">Hund</text>
+    <rect x="105" y="90" width="42" height="100" fill="#7048e8"/><text x="126" y="206" text-anchor="middle" font-size="11">Katze</text>
+    <rect x="165" y="130" width="42" height="60" fill="#7048e8"/><text x="186" y="206" text-anchor="middle" font-size="11">Hamster</text>
+  </g>
+</svg>
+<svg viewBox="0 0 240 215" width="240" role="img" aria-label="Diagramm 3: Hochachse ungleichmäßig eingeteilt, Säulen verschieden breit">
+  <g font-size="12" fill="#2b3648">
+    <text x="120" y="12" font-weight="bold" text-anchor="middle">Diagramm 3</text>
+    <line x1="30" y1="190" x2="230" y2="190" stroke="#2b3648"/><line x1="30" y1="30" x2="30" y2="190" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="30" y1="150" x2="230" y2="150"/><line x1="30" y1="120" x2="230" y2="120"/><line x1="30" y1="70" x2="230" y2="70"/><line x1="30" y1="30" x2="230" y2="30"/></g>
+    <text x="24" y="194" text-anchor="end">0</text><text x="24" y="154" text-anchor="end">2</text><text x="24" y="124" text-anchor="end">4</text><text x="24" y="74" text-anchor="end">6</text><text x="24" y="34" text-anchor="end">8</text>
+    <rect x="42" y="50" width="30" height="140" fill="#7048e8"/><text x="57" y="206" text-anchor="middle" font-size="11">Hund</text>
+    <rect x="95" y="90" width="60" height="100" fill="#7048e8"/><text x="125" y="206" text-anchor="middle" font-size="11">Katze</text>
+    <rect x="180" y="130" width="40" height="60" fill="#7048e8"/><text x="200" y="206" text-anchor="middle" font-size="11">Hamster</text>
+  </g>
+</svg>
+</div>
+```
+
+```{math-exercise}
+#| label: k5-daten-diag-19
+#| field-labels: richtiges Diagramm
+Das richtige Diagramm ist Nummer: _[2]
+```
+
+::: {.hint}
+Gehe die Checkliste durch: Beginnt die Hochachse bei 0? Ist sie gleichmäßig eingeteilt? Sind alle Säulen gleich breit?
+:::
+
+::: {.solution}
+Diagramm 1: Die Hochachse beginnt bei $2$ statt bei $0$. Diagramm 3: Die Einteilung ist ungleichmäßig (zwischen $2$ und $4$ ist der Abstand kleiner als sonst) und die Säulen sind verschieden breit. **Diagramm 2** stimmt.
+:::
+
+## 3 · Achsen genau ansehen
+
+Manche Diagramme **täuschen**, weil die Hochachse nicht bei $0$ beginnt. Dann wirken kleine Unterschiede riesig.
+Schau deshalb immer zuerst auf die **Zahl ganz unten**.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Der Eisstand und die Achse"}
+Ein Eisstand zeigt sein Wochenergebnis. Die Achse beginnt bei $200$.
+
+```{=html}
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Eis verkauft, Achse beginnt bei 200: Montag 210, Dienstag 230, Mittwoch 220">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="34" y="184" text-anchor="end" font-weight="bold" fill="#c92a2a">200</text><text x="34" y="144" text-anchor="end">210</text><text x="34" y="104" text-anchor="end">220</text><text x="34" y="64" text-anchor="end">230</text><text x="34" y="24" text-anchor="end">240</text>
+    <rect x="60" y="140" width="50" height="40" fill="#f08c00"/><text x="85" y="198" text-anchor="middle">Montag</text>
+    <rect x="145" y="60" width="50" height="120" fill="#f08c00"/><text x="170" y="198" text-anchor="middle">Dienstag</text>
+    <rect x="230" y="100" width="50" height="80" fill="#f08c00"/><text x="255" y="198" text-anchor="middle">Mittwoch</text>
+  </g>
+</svg>
+```
+
+::: {.schritt frage="Wie viele Eis wurden am Dienstag verkauft?"}
+Die Säule reicht bis zur Linie $230$. Es sind **230** Eis.
+:::
+
+::: {.schritt frage="Ist der Dienstag dreimal so gut wie der Montag?"}
+Im Bild sieht die Säule dreimal so hoch aus. Aber die echten Zahlen sind $230$ und $210$: Der Unterschied ist nur $230 - 210 = 20$ Eis.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 15** ★ 🍦 Lies das Eisstand-Diagramm oben ab.
+
+```{math-exercise}
+#| label: k5-daten-diag-14
+#| field-labels: Montag, Dienstag, Mittwoch
+Montag: _[210]
+Dienstag: _[230]
+Mittwoch: _[220]
+```
+
+::: {.hint}
+Achte auf die Zahl am Fuß der Achse: Sie beginnt nicht bei 0. Jede Linie ist 10 mehr.
+:::
+
+::: {.solution}
+Montag **210**, Dienstag **230**, Mittwoch **220**.
+:::
+
+**Aufgabe 16** ★ 🍨 Wie viele Eis wurden am Dienstag mehr verkauft als am Montag? Nimm das Eisstand-Diagramm.
+
+```{math-exercise}
+#| label: k5-daten-diag-20
+Unterschied: _[20] Eis
+```
+
+::: {.hint}
+Rechne mit den echten Werten, nicht mit den Säulenhöhen im Bild.
+:::
+
+::: {.solution}
+$230 - 210 = 20$ Eis mehr.
+:::
+
+**Aufgabe 17** ★★ 🔎 Wahrer Wert
+
+```{math-exercise}
+#| label: k5-daten-diag-15
+#| zufall: |
+#|   s = {50, 100, 200}
+#|   k = {5, 10}
+#|   h = 2..8
+Die Hochachse eines Diagramms beginnt bei {{s}}. Ein Kästchen steht für {{k}}. Eine Säule ist {{h}} Kästchen hoch. Welcher Wert wird dargestellt?
+
+Wert: _[{{s+h*k}}]
+#| loesung
+Die Säule beginnt bei {{s}}. ${{h}} \cdot {{k}} = {{h*k}}$, also ${{s}} + {{h*k}} = {{s+h*k}}$.
+```
+
+::: {.hint}
+Starte bei der Zahl am Fuß der Achse – nicht bei 0.
+:::
+
+**Aufgabe 18** ★★ ↩️ Wie hoch ist die Säule?
+
+```{math-exercise}
+#| label: k5-daten-diag-21
+#| zufall: |
+#|   s = {50, 100, 200}
+#|   k = {5, 10}
+#|   h = 2..8
+Die Hochachse eines Diagramms beginnt bei {{s}}. Ein Kästchen steht für {{k}}. Eine Säule zeigt den Wert {{s+h*k}}. Wie viele Kästchen hoch ist sie über der Achsenzahl?
+
+Kästchen: _[{{h}}]
+#| loesung
+${{s+h*k}} - {{s}} = {{h*k}}$ und ${{h*k}} : {{k}} = {{h}}$ Kästchen.
+```
+
+::: {.hint}
+Ziehe zuerst die Zahl am Fuß der Achse ab.
+:::
+
+**Aufgabe 19** ★★★ 📉 Das Bild täuscht
+
+```{math-exercise}
+#| label: k5-daten-diag-16
+#| field-labels: wievielmal so hoch, wirklicher Unterschied
+#| zufall: |
+#|   s = {100, 200, 500}
+#|   a = 5..20
+#|   r = {2, 3}
+Das Diagramm beginnt bei {{s}}. Säule A zeigt den Wert {{s+a}}, Säule B den Wert {{s+r*a}}. Im Bild ragt jede Säule über die Achsenzahl {{s}} hinaus.
+
+Im Bild ist B etwa _[{{r}}]-mal so hoch wie A.
+Um _[{{(r-1)*a}}] ist B wirklich größer als A.
+#| loesung
+Im Bild zählt nur das Stück über der Achsenzahl: A ragt ${{a}}$ hinaus, B ragt ${{r*a}}$ hinaus – das sieht aus wie das ${{r}}$-Fache.
+
+In Wirklichkeit: ${{s+r*a}} - {{s+a}} = {{(r-1)*a}}$. Die Werte sind fast gleich groß, das Bild täuscht!
+```
+
+::: {.hint}
+Das Bild zeigt nur das Stück oberhalb der Achsenzahl. Für den wirklichen Unterschied rechnest du mit den ganzen Werten.
+:::
+
+**Aufgabe 20** ⭐ Knobelaufgabe: Du willst ein Säulendiagramm zu den Werten $24$, $36$ und $60$ zeichnen. Alle drei Säulen sollen **ganze** Kästchen hoch sein. Wie viele Kinder darf **ein Kästchen** dann höchstens bedeuten?
 
 ```{math-exercise}
 #| label: k5-daten-diag-7
-B ist um _[10] größer als A.
+Höchstens _[12] Kinder pro Kästchen.
 ```
 
 ::: {.hint}
-Rechne mit den echten Werten: $120 - 110$.
+Probiere Werte für ein Kästchen von oben nach unten: $24$, $23$, $22$ … – ab wann passen alle drei Zahlen?
 :::
 
 ::: {.solution}
-B ist nur um $10$ größer ($120$ statt $110$) – das ist längst nicht doppelt so viel. Diagramme, die nicht bei 0 beginnen, können täuschen!
+Die größte Zahl, durch die $24$, $36$ und $60$ ohne Rest teilbar sind, ist $12$: $24 : 12 = 2$, $36 : 12 = 3$, $60 : 12 = 5$ Kästchen. Bei einer größeren Zahl (z. B. $24$ oder $18$) geht mindestens eine der drei Zahlen nicht auf.
 :::

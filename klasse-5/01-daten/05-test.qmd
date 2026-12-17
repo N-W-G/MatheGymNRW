@@ -1,0 +1,145 @@
+---
+title: "Test: Daten sammeln und darstellen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 30
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Strichliste (4 P.)**
+
+Zum Zählen kannst du diese Strichliste benutzen:
+
+::: {.strichliste zeilen="rot, blau, grün, gelb"}
+:::
+
+```{math-exercise}
+#| label: k5-daten-test-1
+#| thema: klasse-5/01-daten/01-strichlisten
+#| field-labels: rot, blau, grün, gelb
+Urliste der Lieblingsfarben: rot, blau, grün, blau, rot, blau, gelb, blau, grün, blau, rot
+
+rot: _[3]
+blau: _[5]
+grün: _[2]
+gelb: _[1]
+```
+
+::: {.solution}
+rot 3, blau 5, grün 2, gelb 1 (zusammen 11).
+:::
+
+**Aufgabe 2 – Diagramm lesen (4 P.)**
+
+```{=html}
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Pausenverkauf: Brezel 15, Obst 10, Kakao 20, Riegel 5">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="148" x2="350" y2="148"/><line x1="40" y1="116" x2="350" y2="116"/><line x1="40" y1="84" x2="350" y2="84"/><line x1="40" y1="52" x2="350" y2="52"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="28" y="184" text-anchor="end">0</text><text x="28" y="152" text-anchor="end">5</text><text x="28" y="120" text-anchor="end">10</text><text x="28" y="88" text-anchor="end">15</text><text x="28" y="56" text-anchor="end">20</text><text x="28" y="24" text-anchor="end">25</text>
+    <rect x="60" y="84" width="44" height="96" fill="#3b5bdb"/><text x="82" y="198" text-anchor="middle">Brezel</text>
+    <rect x="135" y="116" width="44" height="64" fill="#3b5bdb"/><text x="157" y="198" text-anchor="middle">Obst</text>
+    <rect x="210" y="52" width="44" height="128" fill="#3b5bdb"/><text x="232" y="198" text-anchor="middle">Kakao</text>
+    <rect x="285" y="148" width="44" height="32" fill="#3b5bdb"/><text x="307" y="198" text-anchor="middle">Riegel</text>
+  </g>
+</svg>
+```
+
+*So viele Kinder kauften in der Pause …*
+
+```{math-exercise}
+#| label: k5-daten-test-2
+#| thema: klasse-5/01-daten/02-diagramme
+#| field-labels: Brezel, Obst, Kakao, zusammen
+Brezel: _[15] Kinder
+Obst: _[10] Kinder
+Kakao: _[20] Kinder
+Alle vier Sorten zusammen: _[50] Kinder
+```
+
+::: {.solution}
+Brezel 15, Obst 10, Kakao 20, Riegel 5. Zusammen $15 + 10 + 20 + 5 = 50$ Kinder.
+:::
+
+**Aufgabe 3 – Kenngrößen (4 P.)**
+
+```{math-exercise}
+#| label: k5-daten-test-3
+#| thema: klasse-5/01-daten/03-kenngroessen
+#| field-labels: Minimum, Spannweite, Median, Mittelwert
+Daten: 7, 3, 9, 3, 8
+
+Minimum: _[3]
+Spannweite: _[6]
+Median: _[7]
+Mittelwert: _[6]
+```
+
+::: {.solution}
+Geordnet: 3, 3, 7, 8, 9. Spannweite $9 - 3 = 6$, Median $7$, Mittelwert $30 : 5 = 6$.
+:::
+
+**Aufgabe 4 – Mittelwert rückwärts (2 P.)**
+
+```{math-exercise}
+#| label: k5-daten-test-4
+#| thema: klasse-5/01-daten/03-kenngroessen
+#| field-labels: zusammen, viertes Kind
+Vier Kinder sind im Mittel 140 cm groß. Drei von ihnen sind 135 cm, 142 cm und 145 cm groß.
+
+zusammen: _[560] cm
+viertes Kind: _[138] cm
+```
+
+::: {.solution}
+$4 \cdot 140 = 560$, $560 - 135 - 142 - 145 = 138\,\text{cm}$.
+:::
+
+**Aufgabe 5 – Median bei gerader Anzahl (1 P.)**
+
+```{math-exercise}
+#| label: k5-daten-test-5
+#| thema: klasse-5/01-daten/04-median
+Sechs Kinder haben beim Weitwurf diese Weiten (in m) erreicht: 12, 8, 15, 9, 11, 10. Kommazahlen gibst du mit Komma ein, z. B. 10,5.
+
+Median: _[10.5] m
+```
+
+::: {.solution}
+Geordnet: 8, 9, 10, 11, 12, 15. Die mittleren Werte sind 10 und 11: $(10 + 11) : 2 = 10{,}5$.
+:::
+
+**Aufgabe 6 – Häufigkeiten auswerten (2 P.)**
+
+```{math-exercise}
+#| label: k5-daten-test-6
+#| thema: klasse-5/01-daten/01-strichlisten
+#| field-labels: Zitrone, Schoko mehr als Erdbeere
+28 Kinder haben ihre Lieblingseissorte gewählt: Schoko 11, Vanille 8, Erdbeere 3, der Rest wählt Zitrone.
+
+Zitrone: _[6] Kinder
+Schoko hat mehr Stimmen als Erdbeere: _[8] Stimmen mehr
+```
+
+::: {.solution}
+$11 + 8 + 3 = 22$, $28 - 22 = 6$ für Zitrone. Schoko mehr als Erdbeere: $11 - 3 = 8$.
+:::
+
+**Aufgabe 7 – Achse genau ansehen (1 P.)**
+
+```{math-exercise}
+#| label: k5-daten-test-7
+#| thema: klasse-5/01-daten/02-diagramme
+Die Hochachse eines Diagramms beginnt bei 50. Ein Kästchen steht für 5. Eine Säule ist 6 Kästchen hoch.
+
+Dargestellter Wert: _[80]
+```
+
+::: {.solution}
+$6 \cdot 5 = 30$, $50 + 30 = 80$.
+:::
+
+:::
