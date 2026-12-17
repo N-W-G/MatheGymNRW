@@ -8,6 +8,12 @@
  * Gespeichert wird alles in localStorage unter einem projektweiten Schlüssel,
  * also seitenübergreifend für die ganze Website.
  */
+// Mathe NRW: kein sichtbares Neuladen beim ersten Besuch. Die ctm-Laufzeit lädt die Seite sonst einmal
+// neu, sobald der coi-Service-Worker bereit ist (nötig nur für Python-input() und sanftes Stoppen – beides
+// gibt es hier nicht). Der Service Worker registriert sich trotzdem; ab dem nächsten Seitenaufruf ist die
+// Seite ohnehin isoliert. Muss vor dem Ereignis „coi-sw-ready“ gesetzt sein (lernpfad.js lädt im <head>).
+if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodideCoiSettled = Promise.resolve(true);
+
 (function () {
   'use strict';
 
@@ -1725,6 +1731,27 @@
       more.setAttribute('aria-expanded', String(open));
     });
   }
+  // Python im Hintergrund vorladen, damit die erste Prüfung nicht lange dauert: wenn die Seite fertig und
+  // ruhig ist, nur auf Seiten mit Aufgaben, nicht bei Datensparmodus/sehr langsamer Verbindung.
+  function vorladen() {
+    if (!document.querySelector('.math-exercise-cell') || /[?&]nowarm\b/.test(location.search)) return;   // ?nowarm: zum Messen
+    const c = navigator.connection;
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+    // Erst wenn Python fertig hochgefahren ist (die Laufzeit setzt dann window.mainPyodide): ein früherer
+    // Aufruf mischt sich in den Start ein und die erste Prüfung hängt (gemessen 17.12.).
+    const los = (versuch = 0) => {
+      window.__lpVorladen = window.__lpVorladen || 'wartet';
+      const me = window.MathExercise;
+      if (!me || typeof me.warmup !== 'function') return;
+      if (!window.mainPyodide) { if (versuch < 180) setTimeout(() => los(versuch + 1), 500); return; }
+      window.__lpVorladen = 'läuft';
+      me.warmup().then(() => { window.__lpVorladen = 'fertig'; }, () => { window.__lpVorladen = 'fehler'; });
+    };
+    const spaeter = () => (window.requestIdleCallback ? requestIdleCallback(() => los(), { timeout: 4000 }) : setTimeout(() => los(), 1500));
+    if (document.readyState === 'complete') setTimeout(spaeter, 800);
+    else window.addEventListener('load', () => setTimeout(spaeter, 800), { once: true });
+  }
+
   function setupCompact() {
     for (const cell of document.querySelectorAll('.math-exercise-cell')) {
       if (cell.closest('.lp-test') || cell.dataset.lpCompact) continue;
@@ -1790,6 +1817,7 @@
   setupTests();
   setupLkBlocks();
   setupVergleich();
+  vorladen();
   setupCompact();
   applyView();
   refreshExercises();

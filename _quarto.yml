@@ -88,14 +88,16 @@ website:
             - klasse-5/01-daten/01-strichlisten.qmd
             - klasse-5/01-daten/02-diagramme.qmd
             - klasse-5/01-daten/03-kenngroessen.qmd
-            - klasse-5/01-daten/04-test.qmd
+            - klasse-5/01-daten/04-median.qmd
+            - klasse-5/01-daten/05-test.qmd
         - section: "2 · Natürliche Zahlen"
           href: klasse-5/02-natuerliche-zahlen/index.qmd
           contents:
             - klasse-5/02-natuerliche-zahlen/01-stellenwerttafel.qmd
             - klasse-5/02-natuerliche-zahlen/02-zahlenstrahl.qmd
             - klasse-5/02-natuerliche-zahlen/03-runden.qmd
-            - klasse-5/02-natuerliche-zahlen/04-test.qmd
+            - klasse-5/02-natuerliche-zahlen/04-sachaufgaben.qmd
+            - klasse-5/02-natuerliche-zahlen/05-test.qmd
         - section: "3 · Größen und Einheiten"
           href: klasse-5/03-groessen/index.qmd
           contents:
@@ -534,7 +536,6 @@ math-exercise:
 ai-feedback:
   mode: api
   storage: local
-  base-url: https://api.anthropic.com/v1   # vorausgefüllt, im Zahnrad änderbar
-  model: claude-haiku-5-5
+  # bewusst kein base-url/model: kein Anbieter vorausgewählt, Lernende richten das im Zahnrad ein
   policy-files: feedback.yml
   policy: mathe-schule

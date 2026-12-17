@@ -1933,7 +1933,10 @@
   // Init
   // ---------------------------------------------------------------------------
 
-  window.MathExercise = Object.assign(window.MathExercise || {}, {setupCell: setupCell});
+  // warmup(): Python + SymPy + Prüfbibliothek im Hintergrund laden, damit die erste Prüfung schnell ist
+  // (lokale Patch Mathe NRW; aufgerufen von lernpfad.js, wenn die Seite ruhig ist).
+  window.MathExercise = Object.assign(window.MathExercise || {}, {setupCell: setupCell,
+    warmup: function () { return ensureSympy().then(function () { return true; }); }});
 
   // Deliberately absent in normal pages.  The repository's Node regression
   // test enables this flag before loading the bundle so it can exercise the
