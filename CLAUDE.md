@@ -36,7 +36,7 @@ Aufgabenstellung enthalten (Kontext, alle Angaben, Frage), danach optional ein S
 
 ## Tests (Klassenarbeit / Eingangstest)
 
-- Eigene Lektion, z. B. `klasse-5/04-rechnen/05-test.qmd` (letzte Seite des Themenfelds) bzw.
+- Eigene Lektion, z. B. `klasse-5/04-rechnen/06-test.qmd` (letzte Seite des Themenfelds) bzw.
   `klasse-N/00-grundlagen/00-eingangstest.qmd` (erste Seite der Grundlagen).
 - Front-Matter `test: klassenarbeit` oder `test: eingang`, dazu `engine: markdown`.
 - Alle Aufgaben in `::: {.lp-test}`; große Blöcke mit mehreren Feldern, Punkte = Anzahl Felder.

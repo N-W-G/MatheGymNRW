@@ -22,7 +22,7 @@ async function pruefe(cell, nr) {
   fb.innerHTML = '';
   cell.querySelector('.math-check-btn').click();
   let text = '';
-  for (let t = 0; t < 120; t++) {
+  for (let t = 0; t < (out.ok ? 120 : 480); t++) {   // erste Prüfung: Python lädt noch
     await wait(250);
     text = fb.innerText.trim();
     if (text && !/prüf|lade|check|loading/i.test(text)) break;

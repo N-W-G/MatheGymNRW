@@ -50,7 +50,12 @@ local function ggt(a, b) a, b = math.abs(a), math.abs(b); while b ~= 0 do a, b =
 local ENV_BASIS = {
   floor = math.floor, ceil = math.ceil, abs = math.abs, min = math.min, max = math.max,
   sqrt = math.sqrt, pi = math.pi,
-  round = function(x, n) local f = 10 ^ (n or 0); return math.floor(x * f + 0.5) / f end,
+  -- round(x, n): n Nachkommastellen; n < 0 rundet auf Zehner (−1), Hunderter (−2) …
+  round = function(x, n)
+    n = n or 0
+    if n <= 0 then local f = math.tointeger(10 ^ -n); return math.floor(x / f + 0.5) * f end
+    local f = 10 ^ n; return math.floor(x * f + 0.5) / f
+  end,
   ggt = ggt, kgv = function(a, b) return math.abs(a * b) // ggt(a, b) end,
   tostring = tostring,
 }

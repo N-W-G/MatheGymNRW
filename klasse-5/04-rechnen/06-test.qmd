@@ -42,27 +42,39 @@ e) $5 \cdot (12 - 4) + 2 =$ _[42]
 a) $7 + 24 = 31$ b) $10 \cdot 8 = 80$ c) $100 - 9 = 91$ d) $64 : 4 = 16$ e) $5 \cdot 8 + 2 = 42$
 :::
 
-**Aufgabe 3 – Schriftlich rechnen** (4 P.)
+**Aufgabe 3 – Schriftlich multiplizieren** (2 P.)
 
 ```{math-exercise}
 #| label: k5-rechnen-test-3
-#| thema: klasse-5/04-rechnen/02-schriftliche-division
-#| field-labels: a, b, c, d
+#| thema: klasse-5/04-rechnen/02-schriftlich-multiplizieren
+#| field-labels: a, b
 a) $347 \cdot 26 =$ _[9022]
-b) $5\,736 : 8 =$ _[717]
-c) $2\,184 : 12 =$ _[182]
-d) $608 \cdot 45 =$ _[27360]
+b) $608 \cdot 45 =$ _[27360]
 ```
 
 ::: {.solution}
-a) $6\,940 + 2\,082 = 9\,022$ b) $717$ (Probe: $717 \cdot 8 = 5\,736$) c) $182$ d) $24\,320 + 3\,040 = 27\,360$
+a) $6\,940 + 2\,082 = 9\,022$ b) $24\,320 + 3\,040 = 27\,360$
+:::
+
+**Aufgabe 3b – Schriftlich dividieren** (2 P.)
+
+```{math-exercise}
+#| label: k5-rechnen-test-3b
+#| thema: klasse-5/04-rechnen/03-schriftlich-dividieren
+#| field-labels: a, b
+a) $5\,736 : 8 =$ _[717]
+b) $2\,184 : 12 =$ _[182]
+```
+
+::: {.solution}
+a) $717$ (Probe: $717 \cdot 8 = 5\,736$) b) $182$ (Probe: $182 \cdot 12 = 2\,184$)
 :::
 
 **Aufgabe 4 – Terme aufstellen und berechnen** (4 P.): Schreibe als Term und berechne. Gib nur das Ergebnis ein.
 
 ```{math-exercise}
 #| label: k5-rechnen-test-4
-#| thema: klasse-5/04-rechnen/03-terme
+#| thema: klasse-5/04-rechnen/04-terme
 #| field-labels: a, b, c, d
 a) Die Summe aus 48 und 27: _[75]
 b) Das Produkt aus 12 und der Differenz von 20 und 13: _[84]
@@ -78,7 +90,7 @@ a) $48 + 27 = 75$ b) $12 \cdot (20 - 13) = 84$ c) $144 : 6 - 9 = 15$ d) $2 \cdot
 
 ```{math-exercise}
 #| label: k5-rechnen-test-5
-#| thema: klasse-5/04-rechnen/04-variablen
+#| thema: klasse-5/04-rechnen/05-variablen
 #| vars: n
 #| field-labels: Term, 4 Personen, Personen bei 61 €
 Kosten als Term: __[8*n + 5] €

@@ -1,0 +1,550 @@
+---
+title: "Schriftlich multiplizieren"
+description: "Große Zahlen schriftlich malnehmen: mit einstelligem und mehrstelligem Faktor, mit Nullen und in Sachaufgaben."
+engine: markdown
+---
+
+Wenn die Zahlen zu groß für den Kopf werden, rechnest du **schriftlich**. Du zerlegst die große Aufgabe
+in viele kleine Einmaleins-Aufgaben.
+
+::: {.merke}
+**Schriftlich multiplizieren**
+
+1. Nimm den ersten Faktor nacheinander mit **jeder Ziffer** des zweiten Faktors mal, jeweils von rechts nach links. Überträge merkst du dir.
+2. Jedes Teilergebnis endet **unter der Ziffer**, mit der du gerade malnimmst.
+3. Addiere die Teilergebnisse.
+4. Kontrolliere mit einem **Überschlag**.
+:::
+
+## 1 · Mit einstelligem Faktor
+
+### Vorgemacht
+
+::: {.schrittweise titel="347 · 6 schriftlich"}
+Berechne $347 \cdot 6$.
+
+```
+  347·6
+  -----
+   2082
+```
+
+::: {.schritt frage="Womit fängst du an?"}
+**Einer:** $7 \cdot 6 = 42$. Schreibe die $2$, merke dir $4$.
+:::
+
+::: {.schritt}
+**Zehner:** $4 \cdot 6 = 24$, plus den Übertrag $4$ ergibt $28$. Schreibe die $8$, merke dir $2$.
+:::
+
+::: {.schritt}
+**Hunderter:** $3 \cdot 6 = 18$, plus den Übertrag $2$ ergibt $20$. Schreibe $20$.
+
+::: {.warum}
+Ein Übertrag sind ganze Zehner (oder Hunderter …), die beim Malnehmen entstehen. Sie gehören zur
+nächstgrößeren Stelle, deshalb rechnest du sie dort dazu.
+:::
+:::
+
+::: {.schritt frage="Passt das Ergebnis?"}
+**Ergebnis:** $347 \cdot 6 = 2\,082$. Überschlag: $350 \cdot 6 = 2\,100$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-1
+#| zufall: |
+#|   a = 12..49
+#|   b = 2..5
+#|   bedingung: a % 10 != 0
+Rechne: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+Zerlege in Zehner und Einer: ${{a//10*10}} \cdot {{b}} = {{a//10*10*b}}$ und ${{a%10}} \cdot {{b}} = {{a%10*b}}$.
+
+Zusammen: ${{a//10*10*b}} + {{a%10*b}} = {{a*b}}$.
+```
+
+::: {.hint}
+Rechne erst die Einer mal, dann die Zehner. Den Übertrag nicht vergessen!
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-2
+#| zufall: |
+#|   a = 102..399
+#|   b = 2..5
+#|   bedingung: a % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}$
+
+Einer, Zehner, Hunderter nacheinander mit ${{b}}$ malnehmen, Überträge zur nächsten Stelle addieren.
+Überschlag: ${{round(a, -2)}} \cdot {{b}} = {{round(a, -2)*b}}$.
+```
+
+::: {.hint}
+Beginne rechts bei den Einern. Schreibe jeweils nur die letzte Ziffer hin und merke dir den Rest als Übertrag.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-3
+#| zufall: |
+#|   a = 123..989
+#|   b = 6..9
+#|   bedingung: a % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}$
+
+Überschlag: ${{round(a, -2)}} \cdot {{b}} = {{round(a, -2)*b}}$ – das Ergebnis liegt in der Nähe ✓
+```
+
+::: {.hint}
+Bei großen Faktoren werden die Überträge größer (bis zu $8$). Mach am Ende einen Überschlag.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-4
+#| zufall: |
+#|   a = 1023..4999
+#|   b = 3..9
+#|   bedingung: a % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}$
+
+Überschlag: ${{round(a, -3)}} \cdot {{b}} = {{round(a, -3)*b}}$.
+```
+
+::: {.hint}
+Genauso wie bei dreistelligen Zahlen – nur eine Stelle mehr.
+:::
+
+**Aufgabe 5** ★★★ Welche Ziffer gehört in das Kästchen?
+
+```{math-exercise}
+#| label: k5-rechnen-mal-5
+#| zufall: |
+#|   h = 1..9
+#|   z = 0..9
+#|   e = 1..9
+#|   b = 3..9
+#|   a = 100*h + 10*z + e
+${{h}}\square{{e}} \cdot {{b}} = {{a*b}}$
+
+Fehlende Ziffer: _[{{z}}]
+#| loesung
+Rechne rückwärts: ${{a*b}} : {{b}} = {{a}}$. Die fehlende Ziffer ist ${{z}}$.
+
+Oder probiere: ${{a}} \cdot {{b}} = {{a*b}}$ ✓
+```
+
+::: {.hint}
+Malnehmen kann man mit Teilen rückgängig machen. Oder: Probiere Ziffern aus und rechne nach.
+:::
+
+## 2 · Mit mehrstelligem Faktor
+
+### Vorgemacht
+
+::: {.schrittweise titel="347 · 26 schriftlich"}
+Berechne $347 \cdot 26$.
+
+```
+ 347·26
+ ------
+   694
+   2082
+ ------
+   9022
+```
+
+::: {.schritt frage="Mit welcher Ziffer von 26 fängst du an?"}
+**Mit der 2 (Zehner):** $347 \cdot 2 = 694$. Das Teilergebnis endet **unter der 2**.
+
+::: {.warum}
+Die $2$ steht für $20$. Eigentlich rechnest du $347 \cdot 20 = 6\,940$. Weil die $694$ eine Stelle weiter
+links endet, steht sie automatisch richtig – die Null musst du nicht hinschreiben.
+:::
+:::
+
+::: {.schritt}
+**Mit der 6 (Einer):** $347 \cdot 6 = 2\,082$. Das Teilergebnis endet **unter der 6**.
+:::
+
+::: {.schritt frage="Was machst du mit den beiden Teilergebnissen?"}
+**Addieren:** $6\,940 + 2\,082 = 9\,022$. Überschlag: $350 \cdot 25 \approx 8\,750$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-6
+#| zufall: |
+#|   a = 12..39
+#|   b = 11..19
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot 1 = {{a}}$ (Zehner, also ${{a*10}}$) und ${{a}} \cdot {{b%10}} = {{a*(b%10)}}$.
+
+Zusammen: ${{a*10}} + {{a*(b%10)}} = {{a*b}}$.
+```
+
+::: {.hint}
+Zwei Teilergebnisse: einmal mit der Zehnerziffer, einmal mit der Einerziffer. Dann addieren.
+:::
+
+**Aufgabe 7** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-7
+#| zufall: |
+#|   a = 23..98
+#|   b = 21..89
+#|   bedingung: a % 10 != 0 and b % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b//10}} = {{a*(b//10)}}$ (Zehner, also ${{a*(b//10)*10}}$) und ${{a}} \cdot {{b%10}} = {{a*(b%10)}}$.
+
+Zusammen: ${{a*(b//10)*10}} + {{a*(b%10)}} = {{a*b}}$.
+```
+
+::: {.hint}
+Das Teilergebnis mit der Zehnerziffer endet eine Stelle weiter links.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-8
+#| zufall: |
+#|   a = 102..499
+#|   b = 12..39
+#|   bedingung: a % 10 != 0 and b % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b//10}} = {{a*(b//10)}}$ (Zehner, also ${{a*(b//10)*10}}$) und ${{a}} \cdot {{b%10}} = {{a*(b%10)}}$.
+
+Zusammen: ${{a*(b//10)*10}} + {{a*(b%10)}} = {{a*b}}$.
+```
+
+::: {.hint}
+Schreibe die Teilergebnisse ordentlich stellengerecht untereinander, bevor du addierst.
+:::
+
+**Aufgabe 9** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-9
+#| zufall: |
+#|   a = 234..987
+#|   b = 41..98
+#|   bedingung: a % 10 != 0 and b % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{b//10}} = {{a*(b//10)}}$ (Zehner, also ${{a*(b//10)*10}}$) und ${{a}} \cdot {{b%10}} = {{a*(b%10)}}$.
+
+Zusammen: ${{a*(b//10)*10}} + {{a*(b%10)}} = {{a*b}}$.
+
+Überschlag: ${{round(a, -2)}} \cdot {{round(b, -1)}} = {{round(a, -2)*round(b, -1)}}$.
+```
+
+::: {.hint}
+Beim Addieren der Teilergebnisse entstehen oft Überträge – rechne sorgfältig Stelle für Stelle.
+:::
+
+**Aufgabe 10** ★★★ Drei Teilergebnisse!
+
+```{math-exercise}
+#| label: k5-rechnen-mal-10
+#| zufall: |
+#|   a = 112..499
+#|   b = 112..399
+#|   bedingung: a % 10 != 0 and b % 10 != 0 and (b // 10) % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+Teilergebnisse: ${{a}} \cdot {{b//100}} = {{a*(b//100)}}$ (Hunderter), ${{a}} \cdot {{b//10%10}} = {{a*(b//10%10)}}$ (Zehner), ${{a}} \cdot {{b%10}} = {{a*(b%10)}}$ (Einer).
+
+Stellengerecht addiert: ${{a*(b//100)*100}} + {{a*(b//10%10)*10}} + {{a*(b%10)}} = {{a*b}}$.
+```
+
+::: {.hint}
+Ein dreistelliger Faktor bedeutet drei Teilergebnisse. Jedes endet unter „seiner“ Ziffer.
+:::
+
+## 3 · Nullen im Faktor
+
+::: {.merke}
+- **Nullen am Ende:** Rechne erst ohne die Nullen und hänge sie dann alle an. $340 \cdot 200$: $34 \cdot 2 = 68$, drei Nullen anhängen → $68\,000$.
+- **Null in der Mitte des zweiten Faktors:** Die Zeile „mal 0“ darfst du weglassen. Das nächste Teilergebnis endet trotzdem unter **seiner** Ziffer.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="406 · 305 schriftlich"}
+Berechne $406 \cdot 305$.
+
+```
+ 406·305
+ -------
+  1218
+    2030
+ -------
+  123830
+```
+
+::: {.schritt}
+**Mit der 3:** $406 \cdot 3 = 1\,218$, endet unter der $3$. Achtung, im ersten Faktor steckt eine Null: $0 \cdot 3 = 0$ wird mitgeschrieben.
+:::
+
+::: {.schritt frage="Was passiert mit der 0 in 305?"}
+**Mit der 0:** $406 \cdot 0 = 0$ – diese Zeile lässt du weg.
+:::
+
+::: {.schritt}
+**Mit der 5:** $406 \cdot 5 = 2\,030$, endet unter der $5$ – also **zwei** Stellen weiter rechts als $1\,218$.
+
+::: {.warum}
+Der häufigste Fehler: $2\,030$ nur eine Stelle weiter rechts schreiben. Dann kommt $14\,210$ heraus.
+Der Überschlag $400 \cdot 300 = 120\,000$ zeigt sofort, dass das nicht stimmen kann.
+:::
+:::
+
+::: {.schritt}
+**Addieren:** $121\,800 + 2\,030 = 123\,830$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-11
+#| zufall: |
+#|   a = 12..98
+#|   z = 2..9
+#|   n = {10, 100, 1000}
+#|   bedingung: a % 10 != 0
+Rechne geschickt: ${{a}} \cdot {{z*n}} =$ _[{{a*z*n}}]
+#| loesung
+${{a}} \cdot {{z}} = {{a*z}}$, dann die Nullen anhängen: ${{a}} \cdot {{z*n}} = {{a*z*n}}$.
+```
+
+::: {.hint}
+Rechne zuerst ohne die Nullen. Wie viele Nullen musst du danach anhängen?
+:::
+
+**Aufgabe 12** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-12
+#| zufall: |
+#|   a = 12..98
+#|   z = 2..9
+#|   bedingung: a % 10 != 0
+Rechne geschickt: ${{a*10}} \cdot {{z*100}} =$ _[{{a*z*1000}}]
+#| loesung
+${{a}} \cdot {{z}} = {{a*z}}$. Beide Faktoren haben zusammen drei Nullen: ${{a*10}} \cdot {{z*100}} = {{a*z*1000}}$.
+```
+
+::: {.hint}
+Zähle die Nullen **beider** Faktoren zusammen.
+:::
+
+**Aufgabe 13** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-13
+#| zufall: |
+#|   h = 1..9
+#|   e = 1..9
+#|   b = 3..9
+#|   a = 100*h + e
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+Einer: ${{e}} \cdot {{b}} = {{e*b}}$. Zehner: $0 \cdot {{b}} = 0$, dazu der Übertrag ${{e*b//10}}$. Hunderter: ${{h}} \cdot {{b}} = {{h*b}}$.
+
+Ergebnis: ${{a}} \cdot {{b}} = {{a*b}}$.
+```
+
+::: {.hint}
+Die Null in der Mitte ergibt $0$ – aber ein Übertrag von den Einern kommt trotzdem dazu.
+:::
+
+**Aufgabe 14** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-14
+#| zufall: |
+#|   a = 112..499
+#|   x = 1..9
+#|   y = 1..9
+#|   b = 100*x + y
+#|   bedingung: a % 10 != 0
+Rechne schriftlich: ${{a}} \cdot {{b}} =$ _[{{a*b}}]
+#| loesung
+${{a}} \cdot {{x}} = {{a*x}}$ (Hunderter, also ${{a*x*100}}$), die Zeile mit $0$ entfällt, ${{a}} \cdot {{y}} = {{a*y}}$.
+
+Zusammen: ${{a*x*100}} + {{a*y}} = {{a*b}}$.
+```
+
+::: {.hint}
+Lass die Zeile „mal 0“ weg, aber rücke das letzte Teilergebnis bis unter die Einerziffer.
+:::
+
+**Aufgabe 15** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-15
+#| zufall: |
+#|   t = 1..4
+#|   z = 1..9
+#|   e = 1..9
+#|   f = 2..9
+#|   a = 1000*t + 10*z + e
+Rechne: ${{a}} \cdot {{f*10}} =$ _[{{a*f*10}}]
+#| loesung
+${{a}} \cdot {{f}} = {{a*f}}$, dann eine Null anhängen: ${{a*f*10}}$.
+```
+
+::: {.hint}
+Die Null am Ende des zweiten Faktors hängst du zum Schluss an. Pass bei der Null im ersten Faktor auf: Ein Übertrag kommt trotzdem dazu.
+:::
+
+## 4 · Sachaufgaben
+
+**Aufgabe 16** ★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-16
+#| zufall: |
+#|   n = 18..32
+#|   p = 7..19
+Eine Klasse bestellt {{n}} Bücher zu je {{p}} €. Wie viel kostet die Bestellung?
+
+Preis: _[{{n*p}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{n*p}}$, die Bestellung kostet {{n*p}} €.
+```
+
+::: {.hint}
+Anzahl mal Preis für ein Buch.
+:::
+
+**Aufgabe 17** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-17
+#| field-labels: Plätze, Zuschauer
+#| zufall: |
+#|   r = 12..28
+#|   s = 14..32
+#|   f = 5..40
+Ein Kinosaal hat {{r}} Reihen mit je {{s}} Plätzen. Bei einer Vorstellung bleiben {{f}} Plätze frei.
+
+Plätze im Saal: _[{{r*s}}]
+
+Zuschauer: _[{{r*s-f}}]
+#| loesung
+${{r}} \cdot {{s}} = {{r*s}}$ Plätze. Davon sind {{f}} frei: ${{r*s}} - {{f}} = {{r*s-f}}$ Zuschauer.
+```
+
+::: {.hint}
+Erst alle Plätze ausrechnen, dann die freien abziehen.
+:::
+
+**Aufgabe 18** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-18
+#| field-labels: Stunde, Tag
+#| zufall: |
+#|   h = 60..90
+Dein Herz schlägt in Ruhe etwa {{h}}-mal pro Minute. Wie oft schlägt es in einer Stunde, wie oft an einem ganzen Tag?
+
+in einer Stunde: _[{{h*60}}]
+
+an einem Tag: _[{{h*60*24}}]
+#| loesung
+Eine Stunde hat $60$ Minuten: ${{h}} \cdot 60 = {{h*60}}$.
+
+Ein Tag hat $24$ Stunden: ${{h*60}} \cdot 24 = {{h*60*24}}$.
+```
+
+::: {.hint}
+1 Stunde = 60 Minuten, 1 Tag = 24 Stunden.
+:::
+
+**Aufgabe 19** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-19
+#| field-labels: pro Kind, gesamt
+#| zufall: |
+#|   n = 22..31
+#|   p = 18..39
+#|   q = 4..9
+Für einen Ausflug zahlt jedes der {{n}} Kinder {{p}} € für den Bus und {{q}} € Eintritt. Wie viel kostet der Ausflug für ein Kind, wie viel für alle?
+
+pro Kind: _[{{p+q}}] €
+
+alle zusammen: _[{{n*(p+q)}}] €
+#| loesung
+Pro Kind: ${{p}} + {{q}} = {{p+q}}$ €. Für alle: ${{n}} \cdot {{p+q}} = {{n*(p+q)}}$ €.
+```
+
+::: {.hint}
+Erst den Betrag für **ein** Kind, dann mal die Anzahl der Kinder.
+:::
+
+**Aufgabe 20** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-mal-20
+#| field-labels: Zeitungen, Einnahmen
+#| zufall: |
+#|   z = 85..240
+#|   p = {2, 3}
+Ein Kiosk verkauft an jedem Öffnungstag {{z}} Zeitungen zu je {{p}} €. Er hat 6 Tage pro Woche geöffnet. Wie viele Zeitungen verkauft er in 4 Wochen, und wie viel nimmt er damit ein?
+
+Zeitungen: _[{{z*24}}]
+
+Einnahmen: _[{{z*24*p}}] €
+#| loesung
+4 Wochen mit je 6 Tagen sind $24$ Tage. ${{z}} \cdot 24 = {{z*24}}$ Zeitungen.
+
+Einnahmen: ${{z*24}} \cdot {{p}} = {{z*24*p}}$ €.
+```
+
+::: {.hint}
+Wie viele Öffnungstage sind 4 Wochen?
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe: Setze die Ziffern $1, 2, 3, 4$ (jede genau einmal) so in $\square\square \cdot \square\square$ ein, dass das Ergebnis **möglichst groß** wird. Wie groß ist es?
+
+```{math-exercise}
+#| label: k5-rechnen-mal-21
+größtes Ergebnis: _[1312]
+```
+
+::: {.hint}
+Die großen Ziffern gehören an die Zehnerstellen. Vergleiche $41 \cdot 32$ und $42 \cdot 31$.
+:::
+
+::: {.solution}
+$41 \cdot 32 = 1\,312$ ist größer als $42 \cdot 31 = 1\,302$ und alle anderen Möglichkeiten.
+:::

@@ -1,0 +1,700 @@
+---
+title: "Schriftlich dividieren"
+description: "Schriftlich teilen durch einstellige und zweistellige Zahlen, mit Nullen im Ergebnis, mit Rest und in Sachaufgaben."
+engine: markdown
+---
+
+Beim schriftlichen Teilen arbeitest du dich **von links nach rechts** durch die Zahl – anders als beim
+Malnehmen. Jeder Schritt ist eine kleine Einmaleins-Frage: „Wie oft passt der Teiler hinein?“
+
+::: {.merke}
+**Schriftlich dividieren**
+
+1. Nimm so viele Stellen, bis die Zahl mindestens so groß ist wie der Teiler.
+2. Wie oft passt der Teiler hinein? Schreibe die Ziffer ins Ergebnis.
+3. Multipliziere zurück, subtrahiere, hole die nächste Ziffer herunter.
+4. Wiederhole, bis alle Ziffern verbraucht sind. Was übrig bleibt, ist der **Rest**.
+5. **Probe:** Ergebnis · Teiler (+ Rest) muss die Ausgangszahl ergeben.
+:::
+
+## 1 · Durch einstellige Zahlen
+
+### Vorgemacht
+
+::: {.schrittweise titel="942 : 6 schriftlich"}
+Berechne $942 : 6$.
+
+```
+  942 : 6 = 157
+- 6
+  --
+  34
+- 30
+  --
+   42
+ - 42
+   --
+    0
+```
+
+::: {.schritt frage="Wie oft passt 6 in 9?"}
+**Hunderter:** $9 : 6 = 1$, denn $1 \cdot 6 = 6$. Rest $9 - 6 = 3$. Schreibe $1$ ins Ergebnis.
+:::
+
+::: {.schritt frage="Welche Zahl entsteht, wenn du die 4 herunterholst?"}
+**Zehner:** Hole die $4$ herunter → $34$. $34 : 6 = 5$, denn $5 \cdot 6 = 30$. Rest $4$.
+:::
+
+::: {.schritt}
+**Einer:** Hole die $2$ herunter → $42$. $42 : 6 = 7$, Rest $0$.
+
+::: {.warum}
+Der Rest eines Schrittes ist immer kleiner als der Teiler. Ist er gleich groß oder größer, hast du
+zu wenig genommen – dann passt der Teiler noch einmal hinein.
+:::
+:::
+
+::: {.schritt}
+**Ergebnis:** $942 : 6 = 157$. Probe: $157 \cdot 6 = 942$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-1
+#| zufall: |
+#|   q = 12..49
+#|   b = 2..5
+#|   a = b*q
+#|   bedingung: q % 10 != 0
+Rechne: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Wie oft passt der Teiler in die ersten Stellen? Mach am Ende die Probe mit Malnehmen.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-2
+#| zufall: |
+#|   q = 102..299
+#|   b = 2..5
+#|   a = b*q
+#|   bedingung: q % 10 != 0 and q // 10 % 10 != 0
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Passt der Teiler nicht in die erste Ziffer, nimm die ersten beiden Ziffern zusammen.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-3
+#| zufall: |
+#|   q = 112..999
+#|   b = 6..9
+#|   a = b*q
+#|   bedingung: q % 10 != 0 and q // 10 % 10 != 0
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Bei großen Teilern hilft die Einmaleins-Reihe des Teilers: Schreib sie dir am Rand auf.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-4
+#| zufall: |
+#|   q = 1111..2499
+#|   b = 3..4
+#|   a = b*q
+#|   bedingung: q % 10 != 0 and q // 10 % 10 != 0 and q // 100 % 10 != 0
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Vier Ziffern bedeuten bis zu vier Schritte. Überschlag zur Kontrolle: Runde die Zahl auf Tausender.
+:::
+
+**Aufgabe 5** ★★★ Zweimal hintereinander teilen.
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-5
+#| zufall: |
+#|   q = 12..99
+#|   b = 2..9
+#|   c = 2..5
+#|   a = q*b*c
+Rechne: $({{a}} : {{b}}) : {{c}} =$ _[{{q}}]
+#| loesung
+Klammer zuerst: ${{a}} : {{b}} = {{q*c}}$. Dann ${{q*c}} : {{c}} = {{q}}$.
+```
+
+::: {.hint}
+Was in der Klammer steht, rechnest du zuerst.
+:::
+
+## 2 · Nullen im Ergebnis
+
+### Vorgemacht
+
+::: {.schrittweise titel="2 436 : 6 schriftlich"}
+Berechne $2\,436 : 6$.
+
+```
+  2436 : 6 = 406
+- 24
+  --
+   03
+  - 0
+   --
+    36
+  - 36
+    --
+     0
+```
+
+::: {.schritt}
+**Erster Schritt:** In $2$ passt die $6$ nicht, also nimm $24$. $24 : 6 = 4$, Rest $0$.
+:::
+
+::: {.schritt frage="Hole die 3 herunter. Wie oft passt 6 in 3?"}
+**Gar nicht!** $3 : 6 = 0$. Schreibe **eine 0 ins Ergebnis**. Der Rest ist $3$.
+
+::: {.warum}
+Jede heruntergeholte Ziffer erzeugt genau eine Ziffer im Ergebnis – auch wenn es eine $0$ ist.
+Ohne die $0$ käme $46$ heraus. Der Überschlag $2\,400 : 6 = 400$ zeigt, dass das viel zu klein ist.
+:::
+:::
+
+::: {.schritt}
+**Weiter:** Hole die $6$ herunter → $36$. $36 : 6 = 6$, Rest $0$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $2\,436 : 6 = 406$. Probe: $406 \cdot 6 = 2\,436$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-6
+#| zufall: |
+#|   h = 1..4
+#|   e = 1..9
+#|   b = 2..5
+#|   q = 100*h + e
+#|   a = b*q
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$ – mit einer $0$ an der Zehnerstelle. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Wenn der Teiler in die heruntergeholte Zahl nicht hineinpasst, schreibe eine 0 ins Ergebnis.
+:::
+
+**Aufgabe 7** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-7
+#| zufall: |
+#|   h = 1..9
+#|   e = 1..9
+#|   b = 6..9
+#|   q = 100*h + e
+#|   a = b*q
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Überschlag: ${{h*100*b}} : {{b}} = {{h*100}}$, das Ergebnis muss also dreistellig sein. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Überschlage zuerst: Wie viele Stellen muss das Ergebnis haben?
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-8
+#| zufall: |
+#|   t = 1..2
+#|   z = 1..9
+#|   e = 1..9
+#|   b = 2..4
+#|   q = 1000*t + 10*z + e
+#|   a = b*q
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$ – die $0$ steht an der Hunderterstelle. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Achte nach jedem Herunterholen darauf, ob der Teiler hineinpasst. Wenn nicht: 0 ins Ergebnis.
+:::
+
+**Aufgabe 9** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-9
+#| zufall: |
+#|   h = 1..9
+#|   z = 1..9
+#|   b = 3..9
+#|   q = 100*h + 10*z
+#|   a = b*q
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Am Ende wird eine $0$ heruntergeholt: $0 : {{b}} = 0$ – auch diese $0$ gehört ins Ergebnis. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Die letzte heruntergeholte Ziffer ist eine 0. Auch sie erzeugt eine Ziffer im Ergebnis.
+:::
+
+**Aufgabe 10** ★★★ Zwei Nullen!
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-10
+#| zufall: |
+#|   t = 1..4
+#|   e = 1..9
+#|   b = 2..9
+#|   q = 1000*t + e
+#|   a = b*q
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$ – zwei Nullen im Ergebnis. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Überschlag: Das Ergebnis ist vierstellig. Zähle die Ziffern deines Ergebnisses nach.
+:::
+
+## 3 · Division mit Rest
+
+### Vorgemacht
+
+::: {.schrittweise titel="1 000 : 7 schriftlich"}
+Berechne $1\,000 : 7$.
+
+```
+  1000 : 7 = 142 Rest 6
+-  7
+   --
+   30
+ - 28
+   --
+    20
+  - 14
+    --
+     6
+```
+
+::: {.schritt}
+$10 : 7 = 1$, Rest $3$. Hole die $0$ herunter → $30$.
+:::
+
+::: {.schritt}
+$30 : 7 = 4$, denn $4 \cdot 7 = 28$. Rest $2$. Hole die letzte $0$ herunter → $20$.
+:::
+
+::: {.schritt frage="Es gibt keine Ziffer mehr zum Herunterholen. Was ist mit der 6?"}
+$20 : 7 = 2$, Rest $6$. Keine Ziffer mehr übrig – die $6$ ist der **Rest**.
+:::
+
+::: {.schritt}
+**Ergebnis:** $1\,000 : 7 = 142$ Rest $6$. Probe: $142 \cdot 7 + 6 = 994 + 6 = 1\,000$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-11
+#| field-labels: Ergebnis, Rest
+#| zufall: |
+#|   b = 3..9
+#|   q = 4..19
+#|   r = 1..8
+#|   bedingung: r < b
+#|   a = b*q + r
+Rechne mit Rest: ${{a}} : {{b}} =$ _[{{q}}] Rest _[{{r}}]
+#| loesung
+${{b}} \cdot {{q}} = {{b*q}}$, es bleiben ${{a}} - {{b*q}} = {{r}}$ übrig: ${{a}} : {{b}} = {{q}}$ Rest ${{r}}$.
+```
+
+::: {.hint}
+Welches Vielfache des Teilers liegt knapp unter der Zahl? Der Abstand ist der Rest.
+:::
+
+**Aufgabe 12** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-12
+#| field-labels: Ergebnis, Rest
+#| zufall: |
+#|   b = 3..9
+#|   q = 23..199
+#|   r = 1..8
+#|   bedingung: r < b
+#|   a = b*q + r
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}] Rest _[{{r}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$ Rest ${{r}}$. Probe: ${{q}} \cdot {{b}} + {{r}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Der Rest muss kleiner sein als der Teiler.
+:::
+
+**Aufgabe 13** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-13
+#| field-labels: Ergebnis, Rest
+#| zufall: |
+#|   b = 4..9
+#|   q = 112..999
+#|   r = 1..8
+#|   bedingung: r < b
+#|   a = b*q + r
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}] Rest _[{{r}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$ Rest ${{r}}$. Probe: ${{q}} \cdot {{b}} + {{r}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Mach die Probe: Ergebnis mal Teiler plus Rest.
+:::
+
+**Aufgabe 14** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-14
+#| zufall: |
+#|   b = 3..9
+#|   q = 23..199
+#|   r = 1..8
+#|   bedingung: r < b
+#|   a = b*q + r
+Welche **kleinste** Zahl musst du zu ${{a}}$ addieren, damit das Ergebnis ohne Rest durch ${{b}}$ teilbar ist?
+
+_[{{b-r}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$ Rest ${{r}}$. Bis zum nächsten Vielfachen von ${{b}}$ fehlen ${{b}} - {{r}} = {{b-r}}$: ${{a}} + {{b-r}} = {{a+b-r}} = {{q+1}} \cdot {{b}}$.
+```
+
+::: {.hint}
+Teile erst mit Rest. Wie viel fehlt dann noch bis zum nächsten Vielfachen des Teilers?
+:::
+
+**Aufgabe 15** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-15
+#| zufall: |
+#|   b = 3..9
+#|   q = 23..199
+#|   r = 1..8
+#|   bedingung: r < b
+Bei einer Division durch ${{b}}$ kommt ${{q}}$ Rest ${{r}}$ heraus. Welche Zahl wurde geteilt?
+
+_[{{b*q+r}}]
+#| loesung
+Rückwärts mit der Probe: ${{q}} \cdot {{b}} + {{r}} = {{b*q}} + {{r}} = {{b*q+r}}$.
+```
+
+::: {.hint}
+Denk an die Probe: Ergebnis · Teiler + Rest = Ausgangszahl.
+:::
+
+## 4 · Durch zweistellige Zahlen
+
+### Vorgemacht
+
+::: {.schrittweise titel="3 618 : 27 schriftlich"}
+Berechne $3\,618 : 27$.
+
+```
+  3618 : 27 = 134
+- 27
+  --
+   91
+ - 81
+   --
+   108
+ - 108
+   ---
+     0
+```
+
+::: {.schritt frage="Wie findest du schnell heraus, wie oft 27 hineinpasst?"}
+**Vielfachen-Tabelle** von $27$ am Rand: $27,\ 54,\ 81,\ 108,\ 135,\ \ldots$
+:::
+
+::: {.schritt}
+$36 : 27 = 1$, Rest $9$. Hole die $1$ herunter → $91$.
+:::
+
+::: {.schritt}
+$91 : 27 = 3$ (Tabelle: $81$), Rest $10$. Hole die $8$ herunter → $108$.
+:::
+
+::: {.schritt}
+$108 : 27 = 4$ (Tabelle: $108$), Rest $0$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $3\,618 : 27 = 134$. Probe: $134 \cdot 27 = 3\,618$ ✓
+
+::: {.warum}
+Statt zu raten, liest du in der Tabelle ab: Das größte Vielfache, das noch hineinpasst, gibt die Ziffer.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-16
+#| zufall: |
+#|   b = 11..15
+#|   q = 12..49
+#|   a = b*q
+#|   bedingung: q % 10 != 0
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Schreib dir die ersten Vielfachen des Teilers auf.
+:::
+
+**Aufgabe 17** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-17
+#| zufall: |
+#|   b = 12..19
+#|   q = 23..99
+#|   a = b*q
+#|   bedingung: q % 10 != 0
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Vielfachen-Tabelle des Teilers bis zum Neunfachen hilft bei jedem Schritt.
+:::
+
+**Aufgabe 18** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-18
+#| zufall: |
+#|   b = 21..49
+#|   q = 102..299
+#|   a = b*q
+#|   bedingung: b % 10 != 0 and q % 10 != 0
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Achtung bei Nullen im Ergebnis: Passt der Teiler nicht hinein, schreibe eine 0.
+:::
+
+**Aufgabe 19** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-19
+#| zufall: |
+#|   b = 51..98
+#|   q = 103..499
+#|   a = b*q
+#|   bedingung: b % 10 != 0 and q % 10 != 0
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$. Probe: ${{q}} \cdot {{b}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Überschlag: Runde den Teiler auf Zehner. Damit schätzt du jede Ergebnisziffer und prüfst sie dann mit der genauen Rechnung.
+:::
+
+**Aufgabe 20** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-20
+#| field-labels: Ergebnis, Rest
+#| zufall: |
+#|   b = 13..29
+#|   q = 21..99
+#|   r = 1..12
+#|   bedingung: b % 10 != 0
+#|   a = b*q + r
+Rechne schriftlich: ${{a}} : {{b}} =$ _[{{q}}] Rest _[{{r}}]
+#| loesung
+${{a}} : {{b}} = {{q}}$ Rest ${{r}}$. Probe: ${{q}} \cdot {{b}} + {{r}} = {{b*q}} + {{r}} = {{a}}$ ✓
+```
+
+::: {.hint}
+Am Ende bleibt etwas übrig, das kleiner als der Teiler ist – das ist der Rest.
+:::
+
+## 5 · Sachaufgaben: Was bedeutet der Rest?
+
+::: {.merke}
+Bei Sachaufgaben musst du den Rest **deuten**:
+
+- **Aufrunden**, wenn alle untergebracht werden müssen (Busse, Kisten für alle Sachen).
+- **Abrunden**, wenn nur Volles zählt (volle Kartons, ganze Hefte, die man kaufen kann).
+- Manchmal ist der **Rest selbst** die Antwort („Wie viele bleiben übrig?“).
+:::
+
+**Aufgabe 21** ★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-21
+#| zufall: |
+#|   k = 3..9
+#|   q = 6..25
+{{k*q}} Bonbons werden gerecht an {{k}} Kinder verteilt. Wie viele bekommt jedes Kind?
+
+_[{{q}}] Bonbons
+#| loesung
+${{k*q}} : {{k}} = {{q}}$ – jedes Kind bekommt {{q}} Bonbons.
+```
+
+::: {.hint}
+„Gerecht verteilen“ heißt teilen.
+:::
+
+**Aufgabe 22** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-22
+#| zufall: |
+#|   n = 120..600
+#|   c = {40, 45, 50, 54}
+#|   bedingung: n % c != 0
+{{n}} Kinder fahren mit Bussen zum Sportfest. In einen Bus passen {{c}} Kinder. Wie viele Busse werden gebraucht?
+
+_[{{n//c+1}}] Busse
+#| loesung
+${{n}} : {{c}} = {{n//c}}$ Rest ${{n%c}}$. Auch die letzten {{n%c}} Kinder müssen mit – also braucht man **einen Bus mehr**: {{n//c+1}} Busse.
+```
+
+::: {.hint}
+Es muss **jedes** Kind mitfahren. Was machst du mit dem Rest?
+:::
+
+**Aufgabe 23** ★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-23
+#| field-labels: Kartons, übrig
+#| zufall: |
+#|   n = 100..500
+#|   c = {6, 10}
+#|   bedingung: n % c != 0
+Ein Hof hat heute {{n}} Eier gesammelt. Sie werden in Kartons zu je {{c}} Eiern verpackt. Wie viele Kartons werden voll, wie viele Eier bleiben übrig?
+
+volle Kartons: _[{{n//c}}]
+
+übrige Eier: _[{{n%c}}]
+#| loesung
+${{n}} : {{c}} = {{n//c}}$ Rest ${{n%c}}$: {{n//c}} volle Kartons, {{n%c}} Eier bleiben übrig.
+```
+
+::: {.hint}
+Nur volle Kartons zählen. Der Rest sind die übrigen Eier.
+:::
+
+**Aufgabe 24** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-24
+#| field-labels: Spiele, Rest
+#| zufall: |
+#|   p = 7..19
+#|   B = 100..300
+#|   bedingung: B % p != 0
+In der Klassenkasse sind {{B}} €. Für die Pausenkiste sollen möglichst viele Spiele zu je {{p}} € gekauft werden. Wie viele Spiele sind das, und wie viel Geld bleibt übrig?
+
+Spiele: _[{{B//p}}]
+
+übrig: _[{{B%p}}] €
+#| loesung
+${{B}} : {{p}} = {{B//p}}$ Rest ${{B%p}}$. Es reicht für {{B//p}} Spiele, {{B%p}} € bleiben übrig.
+```
+
+::: {.hint}
+Für ein halbes Spiel reicht der Rest nicht – hier wird abgerundet.
+:::
+
+**Aufgabe 25** ★★★
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-25
+#| field-labels: Reihen, letzte Reihe
+#| zufall: |
+#|   r = 12..25
+#|   n = 200..600
+#|   bedingung: n % r != 0
+Für das Schulfest werden {{n}} Stühle in Reihen zu je {{r}} Stühlen aufgestellt. Wie viele Reihen werden voll? Wie viele Stühle stehen in der letzten, nicht vollen Reihe?
+
+volle Reihen: _[{{n//r}}]
+
+in der letzten Reihe: _[{{n%r}}]
+#| loesung
+${{n}} : {{r}} = {{n//r}}$ Rest ${{n%r}}$. Also {{n//r}} volle Reihen, in der letzten Reihe stehen {{n%r}} Stühle.
+```
+
+::: {.hint}
+Teile mit Rest. Was bedeutet der Rest hier?
+:::
+
+**Aufgabe 26** ⭐ Knobelaufgabe: Eine Zahl zwischen $300$ und $400$ lässt beim Teilen durch $2$, $3$, $4$, $5$ und $6$ jedes Mal den Rest $1$. Durch $7$ ist sie ohne Rest teilbar. Welche Zahl ist es?
+
+```{math-exercise}
+#| label: k5-rechnen-geteilt-26
+_[301]
+```
+
+::: {.hint}
+Wenn immer der Rest 1 bleibt, ist die Zahl um 1 größer als eine Zahl, die durch 2, 3, 4, 5 und 6 teilbar ist. Die kleinste solche Zahl ist 60.
+:::
+
+::: {.solution}
+Durch $2, 3, 4, 5, 6$ teilbar sind $60, 120, 180, 240, 300, 360, \ldots$ Zwischen $300$ und $400$ kommen also
+$301$ und $361$ infrage. $301 : 7 = 43$ ohne Rest, $361 : 7 = 51$ Rest $4$. Die Zahl ist **301**.
+:::
