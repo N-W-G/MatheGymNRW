@@ -1,6 +1,6 @@
 ---
-title: "Zusammenhänge in Tabellen"
-description: "Wie hängt eine Größe von einer anderen ab? Tabellen lesen und fortsetzen."
+title: "Zusammenhänge in Tabellen und Diagrammen"
+description: "Wie hängt eine Größe von einer anderen ab? Tabellen lesen und fortsetzen, „doppelt so viel“ erkennen, Diagramme lesen."
 engine: markdown
 ---
 
@@ -14,6 +14,8 @@ Oft hängt eine Größe von einer anderen ab: Je mehr Brötchen du kaufst, desto
 Bei vielen Alltagszusammenhängen gilt: **Doppelt so viel** von der einen Größe → **doppelt so viel** von der anderen. Dreimal so viel → dreimal so viel. Daran erkennst du, wie du die Tabelle fortsetzen kannst.
 :::
 
+## 1 · Tabellen lesen und fortsetzen
+
 Im Diagramm wird aus der Tabelle eine Linie: Jeder Punkt zeigt eine Anzahl und den passenden Preis. Öffne **Werte durchgehen** und zieh den Punkt – du siehst, wie der Preis mit der Anzahl wächst.
 
 ```{plotter}
@@ -25,9 +27,27 @@ Im Diagramm wird aus der Tabelle eine Linie: Jeder Punkt zeigt eine Anzahl und d
 p(x) = 0,4x
 ```
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Wie viel kosten $7$ Brötchen, wie viel $10$?
+::: {.schrittweise titel="Brötchen für die Pause"}
+Mia kauft $6$ Brötchen. Ein Brötchen kostet $0{,}40\,€$. Wie viel muss sie zahlen?
+
+::: {.schritt frage="Wie viel kosten 2 Brötchen?"}
+$2 \cdot 0{,}40\,€ = 0{,}80\,€$ – das steht schon in der Tabelle.
+:::
+
+::: {.schritt}
+$6$ Brötchen sind dreimal so viel wie $2$ Brötchen. Also kostet es auch dreimal so viel: $3 \cdot 0{,}80\,€ = 2{,}40\,€$.
+:::
+
+::: {.schritt}
+**Probe:** $6 \cdot 0{,}40\,€ = 2{,}40\,€$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Wie viel kosten $7$ Brötchen, wie viel $10$?
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-1
@@ -45,7 +65,28 @@ Ein Brötchen kostet $0{,}40\,€$.
 $7 \cdot 0{,}40 = 2{,}80\,€$, $\;10 \cdot 0{,}40 = 4{,}00\,€$.
 :::
 
-**Aufgabe 2:** Ein Wasserhahn tropft. In $1$ Stunde kommen $3$ Liter zusammen. Wie viele Liter sind es an einem ganzen Tag (24 Stunden), wie viele in einer Woche?
+**Aufgabe 2** ★ 🐹 Hamster Kiwi
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-7
+#| zufall: |
+#|   g = {8, 10, 12, 15, 20}
+#|   x = 3..4
+#|   y = 6..7
+#| field-labels: x Tage, y Tage
+Hamster Kiwi frisst jeden Tag ${{g}}\,\text{g}$ Futter. Wie viel Futter braucht er für ${{x}}$ Tage, wie viel für ${{y}}$ Tage?
+
+nach ${{x}}$ Tagen: _[{{x*g}}] g
+nach ${{y}}$ Tagen: _[{{y*g}}] g
+#| loesung
+${{x}} \cdot {{g}} = {{x*g}}$ und ${{y}} \cdot {{g}} = {{y*g}}$. Je mehr Tage, desto mehr Futter.
+```
+
+::: {.hint}
+Jeder Tag braucht gleich viel Futter. Wie oft kommt die Tagesmenge vor?
+:::
+
+**Aufgabe 3** ★★ Ein Wasserhahn tropft. In $1$ Stunde kommen $3$ Liter zusammen. Wie viele Liter sind es an einem ganzen Tag (24 Stunden), wie viele in einer Woche?
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-2
@@ -62,40 +103,7 @@ Ein Tag hat 24 Stunden, eine Woche 7 Tage.
 $24 \cdot 3 = 72$ Liter pro Tag, $7 \cdot 72 = 504$ Liter pro Woche.
 :::
 
-**Aufgabe 3:** Ein Taxi kostet $4\,€$ Grundgebühr und $2\,€$ pro gefahrenem Kilometer. Wie viel kostet eine Fahrt von $5\,\text{km}$, wie viel eine von $10\,\text{km}$?
-
-```{math-exercise}
-#| label: k5-dreisatz-tab-3
-#| field-labels: 5 km, 10 km
-5 km: _[14] €
-10 km: _[24] €
-```
-
-::: {.hint}
-Rechne $4 + 5 \cdot 2$. Die Grundgebühr zahlt man nur einmal.
-:::
-
-::: {.solution}
-$4 + 10 = 14\,€$ und $4 + 20 = 24\,€$.
-:::
-
-**Aufgabe 4:** Kostet die Fahrt über $10\,\text{km}$ doppelt so viel wie die über $5\,\text{km}$? Schreibe *ja* oder *nein*.
-
-```{math-exercise}
-#| label: k5-dreisatz-tab-4
-#| mode: string_ci
-doppelt so teuer? __[nein]
-```
-
-::: {.hint}
-Ist $24$ das Doppelte von $14$?
-:::
-
-::: {.solution}
-Nein: $2 \cdot 14 = 28 \neq 24$. Die Grundgebühr zahlt man nur einmal, deshalb gilt hier „doppelt so viel → doppelt so viel“ nicht.
-:::
-
-**Aufgabe 5:** Setze die Tabelle fort: Für 2 Liter Saft braucht man 6 Orangen.
+**Aufgabe 4** ★★ Setze die Tabelle fort: Für 2 Liter Saft braucht man 6 Orangen.
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-5
@@ -113,7 +121,320 @@ Doppelt so viel Saft → doppelt so viele Orangen; halb so viel → halb so viel
 $12$, $3$, $15$.
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: Eine Kerze ist $20\,\text{cm}$ lang und brennt pro Stunde $2\,\text{cm}$ ab. Wie lang ist sie nach 6 Stunden? Nach wie vielen Stunden ist sie abgebrannt?
+**Aufgabe 5** ★★★ Rückwärts gelesen
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-9
+#| mode: numeric
+#| zufall: |
+#|   p = 0.5..2.5 schritt 0.5
+#|   n = {6, 8, 10, 12}
+#|   t = n*p
+#| field-labels: Anzahl
+$4$ Hefte kosten ${{4*p|2}}\,€$. Wie viele Hefte bekommt man für ${{t|2}}\,€$?
+
+Anzahl: _[{{n}}] Hefte
+#| loesung
+$4$ Hefte kosten ${{4*p|2}}\,€$, also kostet $1$ Heft ${{p|2}}\,€$. Für ${{t|2}}\,€$ bekommt man ${{n}}$ Hefte, denn ${{n}} \cdot {{p|2}} = {{t|2}}$.
+```
+
+::: {.hint}
+Finde zuerst heraus, was ein einzelnes Heft kostet.
+:::
+
+**Aufgabe 6** ★★ 🎠 Auf der Kirmes (Sachaufgabe)
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-10
+#| mode: numeric
+#| zufall: |
+#|   p = {1.5, 2, 2.5, 3}
+#| field-labels: 4 Fahrten, 9 Fahrten
+Eine Fahrt im Kettenkarussell kostet ${{p|2}}\,€$. Wie viel zahlen Aylin und ihre Freunde für ${{4}}$ Fahrten, wie viel für ${{9}}$ Fahrten?
+
+4 Fahrten: _[{{4*p}}] €
+9 Fahrten: _[{{9*p}}] €
+#| loesung
+$4 \cdot {{p|2}} = {{4*p|2}}\,€$ und $9 \cdot {{p|2}} = {{9*p|2}}\,€$.
+```
+
+::: {.hint}
+Rechne Anzahl mal Preis einer Fahrt.
+:::
+
+## 2 · Wann gilt „doppelt so viel“ – und wann nicht?
+
+Manchmal zahlst du zusätzlich einmal eine **Grundgebühr**. Dann gilt „doppelt so viel → doppelt so viel“ **nicht** mehr.
+
+::: {.merke}
+Mit Grundgebühr: **Preis = Grundgebühr + Menge · Preis pro Einheit.**
+Die Grundgebühr zahlst du nur **einmal**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kletterpark"}
+Im Kletterpark kostet die Ausrüstung einmalig $6\,€$, dazu $4\,€$ pro Stunde. Wie viel kosten $1$ und $2$ Stunden? Ist es für $2$ Stunden doppelt so viel?
+
+::: {.schritt frage="Was kostet 1 Stunde?"}
+$6 + 1 \cdot 4 = 10\,€$.
+:::
+
+::: {.schritt}
+$2$ Stunden: $6 + 2 \cdot 4 = 14\,€$.
+:::
+
+::: {.schritt frage="Ist 14 das Doppelte von 10?"}
+Nein: $2 \cdot 10 = 20 \neq 14$. Die Ausrüstung zahlst du nur einmal.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-11
+#| zufall: |
+#|   g = 2..5
+#|   p = 3..6
+#|   k = 2..5
+Beim Minigolf kostet der Schläger einmalig ${{g}}\,€$, dazu ${{p}}\,€$ pro Runde. Wie viel kostet es bei ${{k}}$ Runden?
+
+Gesamt: _[{{g+p*k}}] €
+#| loesung
+${{g}} + {{k}} \cdot {{p}} = {{g}} + {{k*p}} = {{g+p*k}}\,€$.
+```
+
+::: {.hint}
+Erst die Runden ausrechnen, dann die einmalige Gebühr dazu.
+:::
+
+**Aufgabe 2** ★★ Ein Taxi kostet $4\,€$ Grundgebühr und $2\,€$ pro gefahrenem Kilometer. Wie viel kostet eine Fahrt von $5\,\text{km}$, wie viel eine von $10\,\text{km}$?
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-3
+#| field-labels: 5 km, 10 km
+5 km: _[14] €
+10 km: _[24] €
+```
+
+::: {.hint}
+Rechne $4 + 5 \cdot 2$. Die Grundgebühr zahlt man nur einmal.
+:::
+
+::: {.solution}
+$4 + 10 = 14\,€$ und $4 + 20 = 24\,€$.
+:::
+
+**Aufgabe 3** ★★ Kostet die Fahrt über $10\,\text{km}$ doppelt so viel wie die über $5\,\text{km}$? Schreibe *ja* oder *nein*.
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-4
+#| mode: string_ci
+doppelt so teuer? __[nein]
+```
+
+::: {.hint}
+Ist $24$ das Doppelte von $14$?
+:::
+
+::: {.solution}
+Nein: $2 \cdot 14 = 28 \neq 24$. Die Grundgebühr zahlt man nur einmal, deshalb gilt hier „doppelt so viel → doppelt so viel“ nicht.
+:::
+
+**Aufgabe 4** ★★ 🍕 Pizza-Lieferung (Sachaufgabe)
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-12
+#| zufall: |
+#|   g = {2, 3, 4}
+#|   p = {7, 8, 9, 10}
+#|   k = 2..4
+#| field-labels: k Pizzen, 2k Pizzen
+Der Lieferdienst verlangt ${{g}}\,€$ Lieferkosten für die ganze Bestellung, jede Pizza kostet ${{p}}\,€$. Wie viel zahlt man für ${{k}}$ Pizzen, wie viel für ${{2*k}}$ Pizzen?
+
+${{k}}$ Pizzen: _[{{g+k*p}}] €
+${{2*k}}$ Pizzen: _[{{g+2*k*p}}] €
+#| loesung
+${{g}} + {{k}} \cdot {{p}} = {{g+k*p}}\,€$ und ${{g}} + {{2*k}} \cdot {{p}} = {{g+2*k*p}}\,€$.
+Doppelt so viele Pizzen kosten *nicht* doppelt so viel, weil die Lieferung nur einmal bezahlt wird.
+```
+
+::: {.hint}
+Die Lieferkosten zählen nur einmal, die Pizzen mehrmals.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-13
+#| zufall: |
+#|   g = 3..8
+#|   p = 2..5
+#|   k = 3..6
+#| field-labels: richtiger Preis, Unterschied
+Ein Taxi kostet ${{g}}\,€$ Grundgebühr und ${{p}}\,€$ pro Kilometer. Ben sagt: „${{k}}$ km kosten ${{g+k*p}}\,€$, also kosten ${{2*k}}$ km das Doppelte, nämlich ${{2*(g+k*p)}}\,€$.“ Das stimmt nicht! Wie viel kosten ${{2*k}}$ km wirklich, und um wie viel Euro hat sich Ben verrechnet?
+
+richtiger Preis: _[{{g+2*k*p}}] €
+Bens Fehler: _[{{g}}] €
+#| loesung
+Wirklich: ${{g}} + {{2*k}} \cdot {{p}} = {{g+2*k*p}}\,€$. Ben hat ${{2*(g+k*p)}}\,€$ gerechnet, also ${{g}}\,€$ zu viel: Er hat die Grundgebühr zweimal gezahlt.
+```
+
+::: {.hint}
+Wie oft zahlt man die Grundgebühr wirklich?
+:::
+
+## 3 · Diagramme lesen
+
+Der Graph von „doppelt so viel → doppelt so viel“ ist immer eine **gerade Linie durch den Nullpunkt**. Rechts steht die Zeit, hoch die Strecke. Hier fährt Lea mit dem Rad, jede Stunde $15\,\text{km}$.
+
+```{plotter}
+#| bereich: -0.5, 5.5, -5, 85
+#| hoehe: 340
+#| bearbeiten: false
+#| skizze: false
+s(x) = 15x
+```
+
+::: {.merke}
+**Ablesen:** Auf der Rechtsachse zur gesuchten Zahl gehen, hoch bis zur Linie, dann waagerecht nach links auf die Hochachse. **Rückwärts:** von der Hochachse zur Linie, dann senkrecht nach unten.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wie weit nach 3 Stunden?"}
+Lies im Diagramm ab, wie weit Lea nach $3$ Stunden gekommen ist.
+
+::: {.schritt frage="Wo startest du?"}
+Auf der Rechtsachse bei $3$.
+:::
+
+::: {.schritt}
+Von dort senkrecht hoch bis zur Linie, dann waagerecht nach links.
+:::
+
+::: {.schritt}
+Du landest bei $45$: Nach $3$ Stunden sind es $45\,\text{km}$. Probe: $3 \cdot 15 = 45$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🚴 Leas Radtour (Sachaufgabe)
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-16
+#| field-labels: nach 2 h, nach 4 h
+Wie weit ist Lea nach $2$ Stunden, wie weit nach $4$ Stunden?
+
+nach 2 h: _[30] km
+nach 4 h: _[60] km
+```
+
+::: {.hint}
+Lies im Diagramm ab oder rechne $15\,\text{km}$ mal die Stunden.
+:::
+
+::: {.solution}
+$30\,\text{km}$ und $60\,\text{km}$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-17
+#| field-labels: 45 km, 75 km
+Nach wie vielen Stunden hat Lea $45\,\text{km}$ geschafft, nach wie vielen $75\,\text{km}$?
+
+45 km: _[3] Stunden
+75 km: _[5] Stunden
+```
+
+::: {.hint}
+Gehe von der Hochachse zur Linie und dann senkrecht nach unten.
+:::
+
+::: {.solution}
+$45 : 15 = 3$ Stunden und $75 : 15 = 5$ Stunden.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-14
+#| zufall: |
+#|   a = {2, 4, 5, 10}
+#|   r = 2..9
+#|   b = a*r
+#| field-labels: doppelt, 1 Minute
+Die Badewanne läuft voll. Der Graph geht durch den Nullpunkt und durch den Punkt $({{a}}\,|\,{{b}})$: Nach ${{a}}$ Minuten sind ${{b}}$ Liter drin. Wie viele Liter sind es nach ${{2*a}}$ Minuten, wie viele nach $1$ Minute?
+
+nach ${{2*a}}$ Minuten: _[{{2*b}}] Liter
+nach 1 Minute: _[{{r}}] Liter
+#| loesung
+Doppelte Zeit, doppelte Menge: $2 \cdot {{b}} = {{2*b}}$ Liter. Für $1$ Minute: ${{b}} : {{a}} = {{r}}$ Liter.
+```
+
+::: {.hint}
+Doppelt so lang → doppelt so viel Wasser. Für 1 Minute: durch die Minuten teilen.
+:::
+
+**Aufgabe 4** ★★ Zwei Linien vergleichen
+
+```{plotter}
+#| bereich: -0.5, 5.5, -5, 85
+#| hoehe: 340
+#| bearbeiten: false
+#| skizze: false
+f(x) = 12x
+g(x) = 18x
+```
+
+Ben und Mia fahren Rad. Ben ist schneller. Die Linien zeigen die Strecke in km (hoch) nach den Stunden (rechts).
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-18
+#| mode: string_ci
+#| field-labels: Linie, Unterschied nach 3 h
+Welche Linie gehört zu Ben, f oder g? __[g]
+
+Wie viel km weiter ist Ben nach $3$ Stunden als Mia? _[18]
+```
+
+::: {.hint}
+Die schnellere Linie ist die steilere. Lies bei $3$ Stunden beide Werte ab.
+:::
+
+::: {.solution}
+Ben fährt die steilere Linie $g$. Nach $3$ Stunden: $54\,\text{km}$ gegen $36\,\text{km}$, also $18\,\text{km}$ Unterschied.
+:::
+
+**Aufgabe 5** ★★★ Aus einem Punkt weiter schließen
+
+```{math-exercise}
+#| label: k5-dreisatz-tab-15
+#| zufall: |
+#|   a = {2, 4, 5}
+#|   r = 3..9
+#|   b = a*r
+#|   m = 7..11
+#|   c = 4..8
+#| field-labels: Liter, Minuten
+Die Dusche läuft gleichmäßig. Ihr Graph geht durch den Nullpunkt und den Punkt $({{a}}\,|\,{{b}})$ (Minuten | Liter). Wie viele Liter fließen in ${{m}}$ Minuten? Wie lange dauert es, bis ${{c*r}}$ Liter geflossen sind?
+
+in ${{m}}$ Minuten: _[{{m*r}}] Liter
+bis ${{c*r}}$ Liter: _[{{c}}] Minuten
+#| loesung
+Pro Minute: ${{b}} : {{a}} = {{r}}$ Liter. ${{m}} \cdot {{r}} = {{m*r}}$ Liter, und ${{c*r}} : {{r}} = {{c}}$ Minuten.
+```
+
+::: {.hint}
+Wie viel Wasser fließt in einer Minute?
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Eine Kerze ist $20\,\text{cm}$ lang und brennt pro Stunde $2\,\text{cm}$ ab. Wie lang ist sie nach 6 Stunden? Nach wie vielen Stunden ist sie abgebrannt? (Ihr Graph ist keine Linie durch den Nullpunkt – warum?)
 
 ```{math-exercise}
 #| label: k5-dreisatz-tab-6
@@ -127,5 +448,5 @@ Jede Stunde werden 2 cm abgezogen.
 :::
 
 ::: {.solution}
-$20 - 6 \cdot 2 = 8\,\text{cm}$; $20 : 2 = 10$ Stunden.
+$20 - 6 \cdot 2 = 8\,\text{cm}$; $20 : 2 = 10$ Stunden. Die Linie fällt, sie beginnt bei $20$ und nicht bei $0$.
 :::
