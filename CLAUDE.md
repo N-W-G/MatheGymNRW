@@ -20,6 +20,11 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 
 ## Wichtige Fakten
 
+- **Aufgaben-Ansicht** (☰ → „Ansicht und Startseite“, `auswahl.ansicht` = `compact` (Standard) / `full`):
+  Kompakt = je Aufgabe nur Feld + ✓ + ⋯ (`body.lp-kompakt`, `setupCompact` in `lernpfad.js`); Prüfleiste und
+  Hinweis/Lösung hinter ⋯, die Hilfeleiste klappt nach einer falschen Antwort von selbst auf. Tests unverändert.
+  Knopf „📌 Anpinnen“ in der ausgeklappten Leiste schaltet direkt auf `full` (und zurück).
+- Favicon: `favicon.svg` (π).
 - Aufgaben-`label` kursweit eindeutig, Schema `k<Klasse>-<modul>-<lektion>-<n>`, z. B. `k5-daten-strich-1`.
 - Auswahl: `localStorage['lernpfad:mathe-nrw:auswahl'] = {track, kurs}`; Fortschritt: `lernpfad:mathe-nrw:v1`.
   XP/Rang/Erfolge seitenweit, Fortschrittsring und „Weitermachen“ je Klasse.
