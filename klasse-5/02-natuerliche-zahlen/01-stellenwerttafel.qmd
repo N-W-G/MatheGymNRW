@@ -4,7 +4,10 @@ description: "Zahlen in der Stellenwerttafel lesen und schreiben, Millionen und 
 engine: markdown
 ---
 
-Unsere Zahlen sind im **Zehnersystem** geschrieben: Jede Stelle ist zehnmal so viel wert wie die Stelle rechts daneben. In der **Stellenwerttafel** siehst du, was jede Ziffer bedeutet.
+Wie viele Menschen schauen sich ein Video an? Wie viele Fans passen ins Stadion? Solche Zahlen werden schnell groß.
+Damit du sie sicher lesen und schreiben kannst, brauchst du die **Stellenwerttafel**. 🔢
+
+Unsere Zahlen sind im **Zehnersystem** geschrieben: Jede Stelle ist zehnmal so viel wert wie die Stelle rechts daneben.
 
 | Mrd | HMio | ZMio | Mio | HT | ZT | T | H | Z | E |
 |---|---|---|---|---|---|---|---|---|---|
@@ -14,62 +17,127 @@ Die Zahl heißt **47 032 508**: siebenundvierzig Millionen zweiunddreißigtausen
 
 ::: {.merke}
 - Große Zahlen schreibt man in **Dreierpäckchen** von rechts: $47\,032\,508$.
-- $1$ Tausend $= 1\,000$, $1$ Million $= 1\,000$ Tausend $= 1\,000\,000$, $1$ Milliarde $= 1\,000$ Millionen.
+- Die Stellen heißen **E**iner, **Z**ehner, **H**underter, **T**ausender, **ZT** Zehntausender, **HT** Hunderttausender, **Mio** Millionen …
 - Eine **0** bedeutet: An dieser Stelle ist nichts. Sie darf nicht weggelassen werden.
 :::
 
 Im Eingabefeld kannst du große Zahlen mit oder ohne Leerzeichen zwischen den Dreierpäckchen schreiben.
 
-## Deine Aufgaben
+## 1 · Zahlen in der Stellenwerttafel
 
-**Aufgabe 1:** Welchen Wert hat die Ziffer **3** in $47\,032\,508$?
+Jede Ziffer hat einen **Wert**, der von ihrer Stelle abhängt: In $47\,032\,508$ ist die 3 nur $30\,000$ wert, weil sie bei den Zehntausendern steht.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Der Wert einer Ziffer"}
+Welchen Wert hat die Ziffer an der Tausenderstelle in $538\,274$?
+
+::: {.schritt frage="Wie trägst du die Zahl in die Tafel ein?"}
+Von rechts nach links: E = 4, Z = 7, H = 2, T = 8, ZT = 3, HT = 5.
+:::
+
+::: {.schritt frage="Welche Ziffer steht bei T?"}
+Bei den Tausendern steht die $8$.
+:::
+
+::: {.schritt}
+Die $8$ steht für $8$ Tausender, also ist sie $8\,000$ wert.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k5-nat-stelle-1
-Wert der Ziffer 3: _[30000]
+#| zufall: |
+#|   a = 100000..999999
+#|   k = 1..5
+#|   p = k == 1 and 10 or (k == 2 and 100 or (k == 3 and 1000 or (k == 4 and 10000 or 100000)))
+#|   name = k == 1 and "Zehner" or (k == 2 and "Hunderter" or (k == 3 and "Tausender" or (k == 4 and "Zehntausender" or "Hunderttausender")))
+#|   d = a // p % 10
+#|   bedingung: d != 0
+Welchen Wert hat die Ziffer an der {{name}}stelle der Zahl ${{a}}$?
+
+Wert: _[{{d*p}}]
+#| loesung
+An der {{name}}stelle steht die ${{d}}$. Das sind ${{d}}$ {{name}}, also ${{d*p}}$.
 ```
 
 ::: {.hint}
-Lies in der Tabelle ab, in welcher Spalte die 3 steht. ZT heißt Zehntausender.
+Trage die Zahl von rechts in die Stellenwerttafel ein: E, Z, H, T, ZT, HT. Lies dann die gesuchte Stelle ab.
 :::
 
-::: {.solution}
-Die 3 steht bei den Zehntausendern, sie ist also $30\,000$ wert.
-:::
-
-**Aufgabe 2:** Schreibe als Zahl: *zwei Millionen vierhunderttausendsechzig*.
+**Aufgabe 2** ★ 🏟️ Sachaufgabe
 
 ```{math-exercise}
-#| label: k5-nat-stelle-2
-Zahl: __[2400060]
+#| label: k5-nat-stelle-8
+#| zufall: |
+#|   zt = 1..9
+#|   t = 0..9
+#|   h = 0..9
+#|   z = 0..9
+#|   e = 0..9
+#|   a = zt*10000 + t*1000 + h*100 + z*10 + e
+Auf der Anzeigetafel im Stadion leuchten: {{zt}} Zehntausender, {{t}} Tausender, {{h}} Hunderter, {{z}} Zehner und {{e}} Einer.
+Wie viele Fans sind im Stadion?
+
+Fans: _[{{a}}]
+#| loesung
+{{zt}} ZT, {{t}} T, {{h}} H, {{z}} Z und {{e}} E ergeben ${{a}}$. Stellen ohne Menge bekommen eine $0$.
 ```
 
 ::: {.hint}
-Trage in die Stellenwerttafel ein: 2 bei Mio, 4 bei HT, 6 bei Z. Alle anderen Stellen sind 0.
+Schreibe die Ziffern in die Stellenwerttafel. Ein Wert von „0“ heißt: Dort steht eine Null.
 :::
 
-::: {.solution}
-$2\,400\,060$
-:::
-
-**Aufgabe 3:** Wie viele Tausender sind eine Million? Und wie viele Millionen sind eine Milliarde?
+**Aufgabe 3** ★★ 🎮 Sachaufgabe
 
 ```{math-exercise}
-#| label: k5-nat-stelle-3
-#| field-labels: Tausender, Millionen
-1 Million = _[1000] Tausender
-1 Milliarde = _[1000] Millionen
+#| label: k5-nat-stelle-9
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
+#|   m = 1..9
+#|   t = 1..99
+#|   e = 1..99
+#|   a = m*1000000 + t*1000 + e
+{{name}} hat bei einem Spiel {{m}} Millionen {{t}} Tausend und {{e}} Punkte gesammelt.
+Schreibe die Punktzahl als Zahl.
+
+Punkte: _[{{a}}]
+#| loesung
+${{m}}$ Mio, ${{t}}$ Tausend und ${{e}}$ Einer: ${{a}}$. Die Tausender und die Einer haben nicht immer drei Stellen – fehlende Stellen werden mit $0$ aufgefüllt.
 ```
 
 ::: {.hint}
-Zwischen T und Mio liegen in der Tabelle drei Stellen.
+Die Tausender und die Einer stehen jeweils in einem eigenen Dreierpäckchen. Fehlende Stellen füllst du mit Nullen.
 :::
 
-::: {.solution}
-Jeweils $1\,000$: Eine Million hat $1\,000$ Tausender, eine Milliarde $1\,000$ Millionen.
+**Aufgabe 4** ★★ Zerlege die Zahl.
+
+```{math-exercise}
+#| label: k5-nat-stelle-10
+#| field-labels: Tausender, Rest
+#| zufall: |
+#|   t = 12..989
+#|   r = 1..999
+#|   a = t*1000 + r
+${{a}}$ besteht aus ... Tausendern und dem Rest ... Einern.
+
+Tausender: _[{{t}}]
+Rest (Einer): _[{{r}}]
+#| loesung
+${{a}} = {{t}} \cdot 1\,000 + {{r}}$. Das erste Dreierpäckchen sind die Tausender, das letzte der Rest.
+```
+
+::: {.hint}
+Das letzte Dreierpäckchen sind die Einer (mit Hundertern und Zehnern). Alles davor sind die Tausender.
 :::
 
-**Aufgabe 4:** Bilde aus den Ziffern $7,\ 0,\ 4,\ 9,\ 1$ (jede genau einmal) die **größte** und die **kleinste** fünfstellige Zahl.
+**Aufgabe 5** ★★★
+
+Bilde aus den Ziffern $7,\ 0,\ 4,\ 9,\ 1$ (jede genau einmal) die **größte** und die **kleinste** fünfstellige Zahl.
 
 ```{math-exercise}
 #| label: k5-nat-stelle-4
@@ -86,28 +154,79 @@ Für die größte Zahl kommt die größte Ziffer nach vorne. Bei der kleinsten Z
 Größte: $97\,410$. Kleinste: $10\,479$ (die 1 vorne, dann die 0).
 :::
 
-**Aufgabe 5:** Schreibe als Zahl: drei Millionen vierhundertzwanzigtausendfünfzehn.
+## 2 · Millionen und Milliarden
+
+Tausend Tausender sind eine **Million**, tausend Millionen sind eine **Milliarde**. Jedes Dreierpäckchen hat einen eigenen Namen. Wenn du die Päckchen von rechts abzählst, liest du auch riesige Zahlen leicht vor. 🌍
+
+::: {.merke}
+- $1\,000$ Einer $=$ $1$ Tausend, $1\,000$ Tausend $=$ $1$ Million ($1\,000\,000$), $1\,000$ Millionen $=$ $1$ Milliarde ($1\,000\,000\,000$).
+- Zahlwörter nach Päckchen lesen: $\underbrace{3}_{\text{Mio}}\,\underbrace{420}_{\text{Tausend}}\,\underbrace{015}_{\text{Einer}}$.
+- **Nachfolger** = Zahl $+1$, **Vorgänger** = Zahl $-1$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schreibe als Zahl: fünf Millionen dreißigtausendzwei"}
+::: {.schritt frage="Welche Päckchen gibt es?"}
+Millionen: $5$. Tausender: $30$. Einer: $2$.
+:::
+
+::: {.schritt frage="Wie füllst du die Päckchen auf?"}
+Außer dem ersten Päckchen hat jedes **drei** Stellen: $30$ Tausender → $030$, $2$ Einer → $002$.
+:::
+
+::: {.schritt}
+Zusammen: $5\,030\,002$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+Schreibe als Zahl: *zwei Millionen vierhunderttausendsechzig*.
 
 ```{math-exercise}
-#| label: k5-nat-stelle-5
-Zahl: __[3420015]
+#| label: k5-nat-stelle-2
+Zahl: _[2400060]
 ```
 
 ::: {.hint}
-Trage die Ziffern in die Stellenwerttafel ein: M | HT ZT T | H Z E.
+Trage in die Stellenwerttafel ein: 2 bei Mio, 4 bei HT, 6 bei Z. Alle anderen Stellen sind 0.
 :::
 
 ::: {.solution}
-$3\,420\,015$
+$2\,400\,060$
 :::
 
-**Aufgabe 6:** Wie heißt die Zahl, die um 1 größer ist als $999\,999$? Und die um 1 kleiner als $1\,000\,000\,000$?
+**Aufgabe 7** ★
+
+Wie viele Tausender sind eine Million? Und wie viele Millionen sind eine Milliarde?
+
+```{math-exercise}
+#| label: k5-nat-stelle-3
+#| field-labels: Tausender, Millionen
+1 Million = _[1000] Tausender
+1 Milliarde = _[1000] Millionen
+```
+
+::: {.hint}
+Zwischen T und Mio liegen in der Tabelle drei Stellen.
+:::
+
+::: {.solution}
+Jeweils $1\,000$: Eine Million hat $1\,000$ Tausender, eine Milliarde $1\,000$ Millionen.
+:::
+
+**Aufgabe 8** ★
+
+Wie heißt die Zahl, die um 1 größer ist als $999\,999$? Und die um 1 kleiner als $1\,000\,000\,000$?
 
 ```{math-exercise}
 #| label: k5-nat-stelle-6
 #| field-labels: Nachfolger, Vorgänger
-Nachfolger von 999 999: __[1000000]
-Vorgänger von 1 Milliarde: __[999999999]
+Nachfolger von 999 999: _[1000000]
+Vorgänger von 1 Milliarde: _[999999999]
 ```
 
 ::: {.hint}
@@ -118,19 +237,96 @@ Beim Nachfolger „springen“ alle Neunen auf Null um.
 $1\,000\,000$ (eine Million) und $999\,999\,999$.
 :::
 
-**Aufgabe 7:** ⭐ Knobelaufgabe: Bilde aus den Ziffern 4, 0, 7, 2, 9 (jede genau einmal) die größte und die kleinste fünfstellige Zahl.
+**Aufgabe 9** ★★
+
+Schreibe als Zahl: drei Millionen vierhundertzwanzigtausendfünfzehn.
 
 ```{math-exercise}
-#| label: k5-nat-stelle-7
-#| field-labels: größte, kleinste
-größte: __[97420]
-kleinste: __[20479]
+#| label: k5-nat-stelle-5
+Zahl: _[3420015]
 ```
 
 ::: {.hint}
-Die kleinste Zahl darf nicht mit 0 beginnen!
+Trage die Ziffern in die Stellenwerttafel ein: Mio | HT ZT T | H Z E.
 :::
 
 ::: {.solution}
-Größte: $97\,420$. Kleinste: $20\,479$ (die 0 an die zweite Stelle).
+$3\,420\,015$
+:::
+
+**Aufgabe 10** ★★ Nachfolger und Vorgänger
+
+```{math-exercise}
+#| label: k5-nat-stelle-11
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   d1 = 2..9
+#|   d2 = 2..9
+#|   d3 = 2..9
+#|   d4 = 2..9
+a) Nachfolger von ${{d1*1000-1}}$: _[{{d1*1000}}]
+b) Nachfolger von ${{d2*100000-1}}$: _[{{d2*100000}}]
+c) Vorgänger von ${{d3*10000}}$: _[{{d3*10000-1}}]
+d) Vorgänger von ${{d4*1000000}}$: _[{{d4*1000000-1}}]
+#| loesung
+a) ${{d1*1000-1}} + 1 = {{d1*1000}}$. b) ${{d2*100000-1}} + 1 = {{d2*100000}}$.
+
+c) ${{d3*10000}} - 1 = {{d3*10000-1}}$. d) ${{d4*1000000}} - 1 = {{d4*1000000-1}}$.
+```
+
+::: {.hint}
+Beim Nachfolger einer Zahl mit lauter Neunen am Ende springen alle Neunen auf Null um. Beim Vorgänger einer runden Zahl entstehen Neunen.
+:::
+
+**Aufgabe 11** ★★ 🧱 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-nat-stelle-12
+#| zufall: |
+#|   q = 1100..9900
+#|   a = q*1000
+Ein Spielzeughersteller hat ${{a}}$ Bausteine. Er packt immer $1\,000$ Stück in eine Kiste.
+Wie viele Kisten werden gefüllt?
+
+Kisten: _[{{q}}]
+#| loesung
+Tausend Bausteine sind ein Tausender: ${{a}}$ hat ${{q}}$ Tausender. Es sind also ${{q}}$ Kisten.
+```
+
+::: {.hint}
+Schau, wie viele Tausender in der Zahl stecken – das sind alle Stellen vor dem letzten Dreierpäckchen.
+:::
+
+**Aufgabe 12** ★★★ Fehler finden
+
+Aylin schreibt „zwei Millionen dreihundert“ als $2\,300\,000$. Das ist falsch. Wie heißt die richtige Zahl?
+
+```{math-exercise}
+#| label: k5-nat-stelle-13
+Richtig ist: _[2000300]
+```
+
+::: {.hint}
+„Dreihundert“ steht allein im letzten Dreierpäckchen (Einer), nicht bei den Tausendern.
+:::
+
+::: {.solution}
+Zwei Millionen $= 2\,000\,000$, dreihundert $= 300$. Zusammen $2\,000\,300$. Aylin hat die dreihundert zu den Tausendern gestellt ($300\,000$).
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe
+
+Wie viele Ziffern braucht man, um alle Zahlen von $1$ bis $100$ hinzuschreiben?
+
+```{math-exercise}
+#| label: k5-nat-stelle-7
+Anzahl Ziffern: _[192]
+```
+
+::: {.hint}
+Zähle getrennt: einstellige, zweistellige und die dreistellige Zahl $100$.
+:::
+
+::: {.solution}
+$9 \cdot 1 + 90 \cdot 2 + 1 \cdot 3 = 9 + 180 + 3 = 192$.
 :::

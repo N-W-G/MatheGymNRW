@@ -1,0 +1,127 @@
+---
+title: "Test: Natürliche Zahlen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Stellenwerte (3 P.)**
+
+```{math-exercise}
+#| label: k5-nat-test-1
+#| thema: klasse-5/02-natuerliche-zahlen/01-stellenwerttafel
+#| field-labels: a, b, c
+Schreibe als Zahl.
+
+a) zwölftausendvierhundertsieben: _[12407]
+b) 5 Millionen 30 Tausend: _[5030000]
+c) 7 HT 2 ZT 9 Z: _[720090]
+```
+
+::: {.solution}
+a) $12\,407$ b) $5\,030\,000$ c) $720\,090$
+:::
+
+**Aufgabe 2 – Zahlenstrahl (2 P.)**
+
+```{math-exercise}
+#| label: k5-nat-test-2
+#| thema: klasse-5/02-natuerliche-zahlen/02-zahlenstrahl
+#| field-labels: Abschnitt, 13. Strich
+Zwischen 0 und 1 000 sind 20 gleich große Abschnitte.
+
+Ein Abschnitt ist: _[50]
+Zahl am 13. Strich: _[650]
+```
+
+::: {.solution}
+$1\,000 : 20 = 50$; $13 \cdot 50 = 650$.
+:::
+
+**Aufgabe 3 – Vergleichen (4 P.)**
+
+Wähle im Menü das richtige Zeichen: $<$, $>$ oder $=$.
+
+```{math-exercise}
+#| label: k5-nat-test-5
+#| thema: klasse-5/02-natuerliche-zahlen/02-zahlenstrahl
+#| mode: string
+#| field-labels: a, b, c, d
+a) $9\,876$ _[<] $10\,234$
+b) $450\,300$ _[>] $450\,030$
+c) $3\,000\,000$ _[=] $3\,000 \cdot 1\,000$
+d) $72\,805$ _[<] $72\,850$
+```
+
+::: {.solution}
+a) $<$ (weniger Stellen) b) $>$ (an der Tausenderstelle: $0$ gegen $0$, dann Hunderter: $3 > 0$) c) $=$ d) $<$ ($0 < 5$ bei den Zehnern)
+:::
+
+**Aufgabe 4 – Ordnen (4 P.)**
+
+```{math-exercise}
+#| label: k5-nat-test-6
+#| thema: klasse-5/02-natuerliche-zahlen/02-zahlenstrahl
+#| field-labels: 1., 2., 3., 4.
+Ordne die Zahlen $58\,090$; $5\,809$; $58\,900$; $58\,009$ aufsteigend, beginne mit der **kleinsten**.
+
+_[5809] < _[58009] < _[58090] < _[58900]
+```
+
+::: {.solution}
+$5\,809 < 58\,009 < 58\,090 < 58\,900$
+:::
+
+**Aufgabe 5 – Runden (4 P.)**
+
+```{math-exercise}
+#| label: k5-nat-test-3
+#| thema: klasse-5/02-natuerliche-zahlen/03-runden
+#| field-labels: Z, H, T, ZT
+Runde $372\,549$
+
+auf Zehner: _[372550]
+auf Hunderter: _[372500]
+auf Tausender: _[373000]
+auf Zehntausender: _[370000]
+```
+
+::: {.solution}
+$372\,550$; $372\,500$; $373\,000$; $370\,000$.
+:::
+
+**Aufgabe 6 – Überschlag (2 P.)**
+
+```{math-exercise}
+#| label: k5-nat-test-4
+#| thema: klasse-5/02-natuerliche-zahlen/03-runden
+#| field-labels: Überschlag, genau
+Ein Kino hat 412 Plätze und ist an 9 Abenden voll. Überschlage mit 400 Plätzen und 10 Abenden, dann rechne genau.
+
+Überschlag: _[4000]
+genau: _[3708]
+```
+
+::: {.solution}
+Überschlag $400 \cdot 10 = 4\,000$; genau $412 \cdot 9 = 3\,708$.
+:::
+
+**Aufgabe 7 – Sachaufgabe (2 P.)**
+
+```{math-exercise}
+#| label: k5-nat-test-7
+#| thema: klasse-5/02-natuerliche-zahlen/04-sachaufgaben
+#| field-labels: größte Stadt, gerundet
+Drei Städte haben $87\,420$, $104\,951$ und $98\,305$ Einwohner. Welche Zahl gehört zur **größten** Stadt? Runde sie dann auf Tausender.
+
+größte Stadt: _[104951]
+gerundet: _[105000]
+```
+
+::: {.solution}
+Die größte Zahl hat sechs Stellen: $104\,951$. Hunderterziffer $9$ → aufrunden: $105\,000$.
+:::
+
+:::
