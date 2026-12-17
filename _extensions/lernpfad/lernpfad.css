@@ -325,6 +325,9 @@ body.lp-has-menu .ai-feedback-gear { display: none !important; }
 .lp-dialog-x { border: none; background: none; font-size: 1.1rem; cursor: pointer; line-height: 1; }
 .lp-dialog-body { padding: 1rem 1.25rem 1.25rem; }
 .lp-keys-table td:first-child { white-space: nowrap; }
+.lp-start-options { display: grid; gap: .45rem; margin: .4rem 0 .9rem; }
+.lp-start-note { font-size: .9em; color: var(--bs-secondary-color, #666); margin: 0; }
+.lp-start-saved { color: #198754; font-weight: 600; }
 kbd { background: #f1f3f5; color: #343a40; border: 1px solid #ced4da; border-bottom-width: 2px; border-radius: 4px; padding: .05rem .35rem; font-size: .85em; }
 
 /* ---------- Tests (Klassenarbeit / Eingangstest) */

@@ -26,14 +26,14 @@ website:
   navbar:
     collapse: false
     left:
-      # lernpfad.js ersetzt den Text durch die gewählte Klasse; index.html leitet zur gespeicherten Klasse weiter
+      # lernpfad.js ersetzt Text und Ziel durch die gewählte Klasse (index.html selbst bleibt die Übersicht)
       - text: "Meine Klasse"
         href: index.qmd
     right:
       # Wird von lernpfad.js mit Serie / XP / Fortschrittsbalken befüllt
       - text: "&nbsp;"
         href: fortschritt.qmd
-      # ☰-Menü; lernpfad.js setzt es rechts neben die Suche. #einstellungen und #tastenkuerzel öffnen Dialoge.
+      # ☰-Menü; lernpfad.js setzt es rechts neben die Suche. #einstellungen, #startseite und #tastenkuerzel öffnen Dialoge.
       - icon: list
         aria-label: "Menü"
         menu:
@@ -59,6 +59,9 @@ website:
           - text: "Einstellungen"
             icon: gear
             href: "#einstellungen"
+          - text: "Startseite"
+            icon: house
+            href: "#startseite"
           - text: "Tastenkürzel"
             icon: keyboard
             href: "#tastenkuerzel"

@@ -8,7 +8,7 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 
 | Pfad | Inhalt |
 |---|---|
-| `index.qmd` | Startseite = Klassenwahl (`#lp-tracks`); leitet zur gespeicherten Klasse weiter, außer mit `#wahl` |
+| `index.qmd` | Startseite = Klassenwahl (`#lp-tracks`). Logo/Klicks innerhalb der Seite landen immer hier; nur beim Betreten der Website (neue Sitzung, kein interner Referrer) Sprung zur Startseite aus ☰ → „Startseite“ (`auswahl.start` = `overview`/`track`/`last`, `auswahl.last` = zuletzt besuchte Seite) |
 | `klasse-N/index.qmd` | Klassen-Übersicht (`#lp-dashboard`); Front-Matter `stufe`, `phase`, `order`, `kurse: true` (Q1/Q2) |
 | `klasse-N/NN-modul/index.qmd` | Themenfeld: `title`, `short-title`, `icon`, `description`, `inhaltsfeld`, `grundlagen: true` (Modul 00), `niveau: lk` |
 | `klasse-N/NN-modul/NN-lektion.qmd` | Lektion mit `{math-exercise}`-Aufgaben, braucht `engine: markdown` |

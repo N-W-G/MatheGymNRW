@@ -88,6 +88,9 @@
       testCol: 'Test', testBestCol: 'Best result', testLastCol: 'Last', testTries: 'Attempts',
       testOpen: 'not taken yet', testNone: 'There are no tests for your grades yet.',
       keysTitle: 'Keyboard shortcuts',
+      startTitle: 'Start page', startIntro: 'Where should the site open when you come back?',
+      startOptions: [['overview', 'Overview (choose your level)'], ['track', 'My last level'], ['last', 'The page I visited last']],
+      startNote: 'The logo at the top left always leads to the overview.', startSaved: 'Saved.',
       keyNext: 'Next', keyPrev: 'Back',
       keys: [['Enter', 'in an answer field: check · elsewhere: next page'],
         ['Alt+Shift+→', 'next page'], ['Alt+Shift+←', 'previous page'], ['Esc', 'close window']],
@@ -153,6 +156,9 @@
       testCol: 'Test', testBestCol: 'Bestes Ergebnis', testLastCol: 'Zuletzt', testTries: 'Versuche',
       testOpen: 'noch nicht geschrieben', testNone: 'Für deine Klassen gibt es noch keine Tests.',
       keysTitle: 'Tastenkürzel',
+      startTitle: 'Startseite', startIntro: 'Wo soll die Seite starten, wenn du wiederkommst?',
+      startOptions: [['overview', 'Übersicht (Klassenwahl)'], ['track', 'Zuletzt bearbeitete Klasse'], ['last', 'Zuletzt bearbeitete Seite']],
+      startNote: 'Das Logo oben links führt immer zur Übersicht.', startSaved: 'Gespeichert.',
       keyNext: 'Weiter', keyPrev: 'Zurück',
       keys: [['Enter', 'im Eingabefeld: Antwort prüfen · sonst: weiter zur nächsten Seite'],
         ['Alt+Shift+→', 'nächste Seite'], ['Alt+Shift+←', 'vorige Seite'], ['Esc', 'Fenster schließen']],
@@ -219,7 +225,8 @@
     course.practice = course.practice || [];
     track = trackOf(here);
     if (track) {
-      if (selection.track !== track.id) { selection.track = track.id; saveSelection(); }
+      // Bereich und zuletzt besuchte Seite merken (für die einstellbare Startseite, siehe index.qmd)
+      if (selection.track !== track.id || selection.last !== here) { selection.track = track.id; selection.last = here; saveSelection(); }
     } else {
       track = course.tracks.find(t => t.id === selection.track) || null;
     }
@@ -844,6 +851,8 @@
         if (link.hash || sitePath(link.href) !== 'index.html') continue;
         const span = link.querySelector('.menu-text') || link;
         if (track) span.textContent = track.title + (track.courses ? ` · ${lkMode ? T.lkTag : 'GK'}` : '');
+        // direkt zur Klassen-Übersicht (index.html leitet nicht mehr selbst weiter)
+        if (track && track.path) link.href = url(track.path);
         if (track && here && here.split('/')[0] === track.id) link.classList.add('active');
       }
     }
@@ -1558,11 +1567,15 @@
       search.after(ul);
     }
     document.addEventListener('click', (e) => {
-      const a = e.target.closest && e.target.closest('a[href$="#einstellungen"], a[href$="#tastenkuerzel"]');
+      const a = e.target.closest && e.target.closest('a[href$="#einstellungen"], a[href$="#tastenkuerzel"], a[href$="#startseite"]');
       if (!a) return;
       e.preventDefault();
-      if (a.getAttribute('href').endsWith('#einstellungen')) openSettings(); else openKeys();
+      const h = a.getAttribute('href');
+      if (h.endsWith('#einstellungen')) openSettings(); else if (h.endsWith('#startseite')) openStart(); else openKeys();
     });
+    // Beim Betreten der Website (neuer Tab, Lesezeichen) entscheidet index.html über die Startseite;
+    // innerhalb einer Sitzung zeigt sie immer die Übersicht.
+    try { sessionStorage.setItem(`lernpfad:${CONF.key || 'python-path'}:sitzung`, '1'); } catch (e) { /* egal */ }
     if (location.hash === '#einstellungen') setTimeout(openSettings, 600);
   }
   // Die KI-Einstellungen gibt es nur auf Seiten mit Aufgaben; sonst zur nächsten solchen Seite springen.
@@ -1583,6 +1596,21 @@
     document.body.appendChild(dlg);
     dlg.showModal();
     return dlg;
+  }
+  // Startseite wählen: selection.start = overview | track | last (ausgewertet im Kopf von index.html)
+  function openStart() {
+    const cur = selection.start || 'overview';
+    const dlg = dialog('lp-start', `🏠 ${T.startTitle}`, `<p>${T.startIntro}</p><div class="lp-start-options">` +
+      T.startOptions.map(([v, label]) => `<label class="form-check"><input class="form-check-input" type="radio" name="lp-start" value="${v}"${v === cur ? ' checked' : ''}> <span class="form-check-label">${label}</span></label>`).join('') +
+      `</div><p class="lp-start-note">${T.startNote} <span class="lp-start-saved" role="status"></span></p>`);
+    const first = dlg.querySelector('input:checked') || dlg.querySelector('input');
+    if (first) first.focus();
+    dlg.addEventListener('change', (e) => {
+      if (!e.target.name || e.target.name !== 'lp-start') return;
+      selection.start = e.target.value;
+      saveSelection();
+      dlg.querySelector('.lp-start-saved').textContent = T.startSaved;
+    });
   }
   const K = (k) => k.split('+').map(x => `<kbd>${x}</kbd>`).join(' + ');
   function openKeys() {

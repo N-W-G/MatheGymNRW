@@ -6,13 +6,21 @@ page-layout: full
 include-in-header:
   text: |
     <script>
-    // Gespeicherte Klasse? Dann direkt dorthin (außer über „Klasse wechseln“ = #wahl).
+    // Startseite: normalerweise diese Übersicht. Nur beim Betreten der Website (kein Klick von
+    // einer eigenen Seite, neue Sitzung) zur gewählten Startseite springen – einstellbar im ☰-Menü
+    // unter „Startseite“ (lernpfad.js, selection.start = overview | track | last).
     (function () {
       try {
-        if (location.hash === '#wahl') return;
-        var a = JSON.parse(localStorage.getItem('lernpfad:mathe-nrw:auswahl') || '{}');
-        if (a && /^klasse-\d+$/.test(a.track || '')) location.replace(a.track + '/index.html');
-      } catch (e) { /* ohne Speicher: Auswahl zeigen */ }
+        if (location.hash) return;   // z. B. #wahl („Klasse wechseln“)
+        if (sessionStorage.getItem('lernpfad:mathe-nrw:sitzung')) return;
+        var root = location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+        if (document.referrer && document.referrer.indexOf(root) === 0) return;
+        var a = JSON.parse(localStorage.getItem('lernpfad:mathe-nrw:auswahl') || '{}') || {};
+        var ziel = null;
+        if (a.start === 'last' && /^klasse-\d+\/[\w\/.-]+\.html$/.test(a.last || '')) ziel = a.last;
+        else if ((a.start === 'last' || a.start === 'track') && /^klasse-\d+$/.test(a.track || '')) ziel = a.track + '/index.html';
+        if (ziel) location.replace(ziel);
+      } catch (e) { /* ohne Speicher: Übersicht zeigen */ }
     })();
     </script>
 ---
