@@ -1,0 +1,72 @@
+# Nächste Schritte (Übergabe an die nächste Claude-Instanz)
+
+Stand: 17.12.2026. **Zuerst lesen, bevor etwas gebaut wird.** Noah hat ausdrücklich gesagt:
+**noch nicht mit dem Ausbau von „Daten“ (K5) anfangen.** Erst die zwei Schritte unten.
+
+## Schritt 1 – Muster für effizienten Ausbau aller Kapitel erstellen
+
+Ziel: ein festes, möglichst effizientes Vorgehen (Vorlage/Checkliste), mit dem **alle** Lektionen
+nach §6f in `PLANUNG.md` und „Aufbau einer Lektion“ in `CLAUDE.md` ausgebaut werden, ohne dass
+jede Sitzung das Vorgehen neu erfindet. Zu klären und festzuhalten:
+
+- **Lektionsvorlage** (`.qmd`-Gerüst): Teilbereich = `##`, darin `### Vorgemacht` (`.schrittweise`)
+  und `### Deine Aufgaben` mit ≥ 5 Aufgaben ★/★★/★★★; letzter Abschnitt Sachaufgaben + ⭐-Knobelaufgabe.
+  Vorbilder: `klasse-5/04-rechnen/02-schriftlich-multiplizieren.qmd`, `…/00-grundlagen/*.qmd`.
+- **Rezepte für Zufallsregeln** (Beispiele zum Kopieren): Zahlen mit/ohne Übertrag, Uhrzeiten,
+  Geld, Umrechnen, „Rückwärts“-Aufgaben, Texte mit `n = {…}`.
+- **Arbeitsablauf pro Themenfeld**: Gliederung nennen → Lektionen schreiben → alle rendern →
+  Varianten prüfen (parallel, siehe unten) → Eingangstest/Test prüfen → committen → PLANUNG §7 abhaken.
+- **Prüfzeit senken**: `tools/zufall-pruefen.js` geht jede Variante im Browser durch (~1 s je Variante,
+  ~8–12 min je Seite, weil Pyodide die Antwort prüft). Vorschlag: Stichprobe (z. B. 8 Varianten je
+  Aufgabe) als Standard, volle Prüfung nur bei riskanten Regeln (Bedingungen, Rundung, Uhrzeiten);
+  per Umgebungsvariable im Skript einstellbar machen. Sympy-Vorabprüfung bringt wenig, weil die
+  Antwortformeln im Text stehen und nur die Browserprüfung Feld/Format/Lösungstext/Rendering abdeckt.
+- **Schreibaufwand senken**: prüfen, ob ein kleines Hilfsskript (Gerüst erzeugen, Labels fortlaufend
+  nummerieren, Aufgaben nummerieren) sich lohnt.
+- Ergebnis als kurze Anleitung in `CLAUDE.md` bzw. neue Datei `AUSBAU-MUSTER.md` festhalten.
+
+## Schritt 2 – Klasse 5 gründlich kontrollieren und das System bewerten
+
+Klasse 5 ist das Pilotjahr. Bevor Klasse 6–13 folgen, **die ganze Klasse 5 einmal vernünftig prüfen**
+(Inhalt, nicht nur „läuft“) und beurteilen, ob das System taugt:
+
+- Fachlich: stimmen Erklärungen, Aufgaben, Lösungen und Hinweise? Altersgerecht? Schwierigkeitsstufen
+  ★/★★/★★★ sauber abgestuft? Gibt es doppelte oder zu ähnliche Aufgaben?
+- Technisch: alle Seiten rendern, alle Varianten geprüft (`zufall-pruefen.js`), alle Tests
+  (`test-pruefen.js`, Eingangstest), Seitenleiste (`scripts/sidebar.py`), `thema:`-Verweise, Handy-Layout.
+- Didaktik/System: Ist das Schema (Teilbereiche, Vorgemacht, ≥ 5 Aufgaben, Zufallsaufgaben, Sach-/Knobelaufgabe)
+  für Lernende gut? Zu lang? Zu viele Aufgaben je Seite? Passt der Umfang zur Renderzeit
+  (Seitengröße, `varianten:`-Anzahl)?
+- **Übertragbarkeit** auf andere Klassenstufen bewerten: Wo trägt das Schema (Rechnen, Brüche,
+  Terme …), wo nicht (Beweise, Funktionen/Graphen, Geometrie/Konstruktion, Stochastik, Analysis,
+  LK-Blick in Kl. 12/13)? Welche Aufgabentypen lassen sich in höheren Klassen schlecht zufällig
+  erzeugen oder automatisch prüfen (Plotter-Aufgaben, Beweise, Skizzen)? Anpassungen vorschlagen.
+- Ergebnis: kurzer Bericht an Noah (was gut ist, was angepasst werden sollte, Empfehlung für
+  Klasse 6–13). **Noah entscheidet**, ob Klasse 6–13 komplett oder nur in Auswahl ausgebaut werden.
+
+## Bereits erledigt (Stand 17.12.2026)
+
+- K5 Rechnen: schriftlich multiplizieren/dividieren (alt, Vorbild).
+- K5 Grundlagen: Kopfrechnen (20), Schriftlich rechnen (25), Formen und Körper (20),
+  Größen und Daten im Alltag (25). 2 043 Varianten geprüft, Eingangstest 100 %. Commit `2ffa7f2`, gepusht.
+- Noch offen in K5: Daten, Natürliche Zahlen, Größen, Rechengesetze/Terme/Variablen, Geometrie,
+  Flächen, Dreisatz, Brüche, Körper (ca. 28 Lektionen). **Nicht anfangen vor Schritt 1 und 2.**
+
+## Praktische Hinweise (schon erlebt)
+
+- **Node.js** liegt unter `C:\Program Files\nodejs`, ist aber nicht im PATH der Shell:
+  `$env:Path += ";C:\Program Files\nodejs"` (PowerShell) vor `node …`.
+- **Internet nötig**: Pyodide lädt beim ersten Mal aus dem Netz. Ohne Verbindung scheitern alle
+  Prüfungen (Tests zeigen z. B. 70 %, Zufallsprüfung 0 Aufgaben) – das ist kein Inhaltsfehler.
+- Prüfen: `quarto render <datei.qmd>` (ca. 15 s), dann `python -m http.server 8771 -d _site` und
+  `WAIT=7000 node tools/headless-check.mjs <url> tools/zufall-pruefen.js` (bei langsamer Seite `WAIT=12000`).
+  **Mehrere Seiten dürfen parallel geprüft werden** (Noah hat das 17.12. erlaubt).
+- **Zufallsregeln**: Bereiche nur mit Zahlen (`3..9`), **nicht** mit Ausdrücken als Grenze (`3..(a-1)` geht
+  nicht → abgeleitete Größe oder `bedingung:` nehmen). Uhrzeiten mit Minuten < 10 werden als „8:5“ gezeigt →
+  Minuten ab 10 würfeln oder per `bedingung:` absichern. Nicht benutzte Variablen vermeiden.
+  Wenige Varianten (z. B. „nur 6 von 30“) sind eine Warnung, kein Fehler.
+- **`git push` blockiert ein globaler Hook** (`~/.claude/settings.json`): Noah pusht selbst
+  (`! git push`). Committen dürfen wir lokal. Keine Co-Authored-By-Zeile in Commit-Nachrichten
+  (Regel in `Lernwebseiten/CLAUDE.md`).
+- Gleichzeitig laufende Prüfung und neues Rendern derselben Seite können eine halb geschriebene
+  Seite liefern (0 Aufgaben) – erst rendern, dann prüfen.

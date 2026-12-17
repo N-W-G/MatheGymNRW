@@ -2,6 +2,7 @@
 
 Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), Klasse 5–13, auf Deutsch.
 **Planung, Inhaltsplan und Stand: `PLANUNG.md` – vor jeder Arbeitssitzung lesen und den Stand dort pflegen.**
+**Nächste Schritte / Übergabe: `NAECHSTE-SCHRITTE.md` – zuerst lesen** (dort steht, womit die nächste Sitzung beginnt).
 
 ## Aufbau
 

@@ -448,5 +448,5 @@ dann Muster in CLAUDE.md festschreiben, dann klassenweise ausbauen (ein Commit j
 - [ ] Ausbau nach §6f (Lernschema, Musterlösung + ≥ 5 Aufgaben je Teilbereich), Klasse 5 → 13:
   - [x] K5 Rechnen: schriftlich multiplizieren (4 Teilbereiche, 21 Aufg.) und dividieren (5 Teilbereiche, 26 Aufg.),
         1 352 Varianten headless geprüft
-  - [x] K5 Grundlagen (Kopfrechnen 20, Schriftlich 25, Formen 20, Größen/Daten 25 Aufg.; 1 843 Varianten headless geprüft, Eingangstest 100 %)
+  - [x] K5 Grundlagen (Kopfrechnen 20, Schriftlich 25, Formen 20, Größen/Daten 25 Aufg.; 2 043 Varianten headless geprüft, Eingangstest 100 %)
   - [ ] K5 übrige Lektionen (Daten, Natürliche Zahlen, Größen, Rechengesetze, Terme, Geometrie, Flächen, Dreisatz, Brüche, Körper)
