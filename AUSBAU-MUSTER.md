@@ -117,6 +117,27 @@ Hinweis ohne konkrete Zahlen (gilt für alle Varianten).
 - Aufgaben, die man im Kopf nicht lösen kann (Strichliste, Zeichnen): ein Hilfsmittel auf der Seite
   anbieten (`.strichliste`, `{plotter}`) – nie etwas verlangen, das die Seite nicht kann.
 
+## 5b. Häufige Prüfer-Befunde aus dem Pilot (K6 Brüche) – gleich vermeiden
+
+- **Musterlösungen mit Zwischenschritten, die noch nicht dran sind** (z. B. negative Bruchteile bei
+  gemischten Zahlen, die `//`/`%` stillschweigend korrigieren): Lösungsweg so wie im Vorgemacht.
+- **Periodische/gerundete Zahlen:** in Lösungstexten nie `round(…)` mit „…“ – abschneiden
+  (`floor(x*10000)/10000` + „…“) oder `\approx` schreiben. „=“ nur bei exakten Werten.
+- **Gegebene Brüche gekürzt** angeben (`bedingung: ggT(z, n) == 1`), Endnullen vermeiden („0,250“).
+- **Realistische Größen:** Zeiten in Halben/Dritteln/Vierteln/Sechsteln/Zwölfteln, Liter in Halben/Vierteln/
+  Achteln/Zehnteln; keine 8-Stunden-Wanderung, keine AG mit 50 Kindern, Preise 2026.
+- **Kein Muster, das die Antwort verrät** (z. B. „die zuerst genannte Person gewinnt immer“) – Reihenfolge
+  zufällig machen. Hinweise verraten die Lösung nicht.
+- **Sterne ehrlich:** ★★★ ist ein anderer Aufgabentyp (Umkehrung, Fehler finden, Begründen), nicht
+  dieselbe Aufgabe mit anderer Lücke. Knobelaufgabe ≠ Variante einer Aufgabe davor.
+- **Jeder Teilbereich hat `### Vorgemacht`** – auch Sachaufgaben- und Päckchen-Abschnitte.
+- **Tests:** Plus/Minus (bzw. Typen) nicht abwechselnd, sondern blockweise; Eingabeformat für Brüche > 1
+  und gemischte Zahlen ausdrücklich ankündigen; keine Aufgabe wortgleich aus der Lektion; 1–2 Sachaufgaben.
+- **Emoji im Aufgabentitel passend zum Kontext** (🍕 ⚽ 🎂), nicht pauschal 📱.
+- **Wiederholte Kontexte vermeiden** (nicht dreimal Sammelkarten); Sachaufgaben gern als kleine Geschichte.
+- **Gemischte Sachaufgaben – entscheide selbst** (Kind wählt Rechenart/Vorgehen) sind erwünscht:
+  eigener, angekündigter Abschnitt am Lektionsende, ≥ 5 Aufgaben, 1–2 mit zwei Schritten.
+
 ## 6. Zufallsregeln – Rezepte
 
 ```
@@ -152,8 +173,8 @@ Hinweis ohne konkrete Zahlen (gilt für alle Varianten).
 1. Rendern: `quarto render klasse-6/05-addieren/02-ungleichnamig.qmd` (einzeln; jede Seite).
 2. **Native Prüfung – alle Varianten, Sekunden:** `python tools/native-pruefen.py _site/klasse-6/05-addieren`
    (Musterantwort wird angenommen, Gegenprobe 10 % daneben, exact-Brüche, Zufallsreste, Lösung je Variante).
-3. **Browser-Stichprobe – Darstellung/Bedienung** (Browserläufe **nacheinander**, nie mehrere gleichzeitig –
-   parallel liefern sie falsche Befunde): Server `python -m http.server <port> -d _site`, dann
+3. **Browser-Stichprobe – Darstellung/Bedienung** (Browserläufe **nacheinander**: `headless-check.mjs` hält eine
+   rechnerweite Sperre und wartet von selbst, bis der vorige Lauf fertig ist – zwei Chrome gleichzeitig hängen): Server `python -m http.server <port> -d _site`, dann
    `STICHPROBE=3 WAIT=7000 node tools/headless-check.mjs <url> tools/zufall-pruefen.js` je Seite;
    Seiten ohne Zufall: `tools/loesungen-pruefen.js`; Tests: `tools/test-pruefen.js` (100 % erwartet).
 4. Inhaltliche Prüfung (Checkliste §8) – durch einen zweiten Prüfer mit frischem Blick.

@@ -7,6 +7,25 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [url, scriptPath, shotPath, width = "1280"] = process.argv.slice(2);
+// Immer nur EIN Browserlauf zur Zeit auf dem Rechner (HEADLESS_MAX, Standard 1): zwei headless-Chrome
+// gleichzeitig blieben hier hängen (getestet 17.12.). Sperre = exklusiv angelegte Datei im Temp-Ordner mit
+// der Prozessnummer; gehört sie einem Prozess, der nicht mehr läuft, wird sie übernommen.
+import { openSync, closeSync, writeSync, unlinkSync, readFileSync as lies } from "node:fs";
+const MAX = Number(process.env.HEADLESS_MAX || 1);
+const lebt = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
+let sperre = null;
+while (!sperre) {
+  for (let i = 0; i < MAX && !sperre; i++) {
+    const f = join(tmpdir(), `mathe-headless-${i}.lock`);
+    try { const fd = openSync(f, "wx"); writeSync(fd, String(process.pid)); closeSync(fd); sperre = f; }
+    catch { try { const pid = Number(lies(f, "utf8")); if (!pid || !lebt(pid)) unlinkSync(f); } catch {} }
+  }
+  if (!sperre) await new Promise((r) => setTimeout(r, 500));
+}
+const freigeben = () => { try { unlinkSync(sperre); } catch {} };
+process.on("exit", freigeben);
+process.on("SIGINT", () => process.exit(130));
+process.on("SIGTERM", () => process.exit(143));
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const port = 9300 + Math.floor(Math.random() * 500);
 const profile = mkdtempSync(join(tmpdir(), "cdp-"));

@@ -28,7 +28,7 @@ Stand 17.12.2026 spät. Werkzeuge fertig: `tools/native-pruefen.py`, schnellere 
 
 | Themenfeld | Branch (lokal, nicht gepusht) | Autor (Sonnet) | Prüfer (Opus) | Nachbesserung | Zusammengeführt |
 |---|---|---|---|---|---|
-| K6 04 Brüche/Dezimal/Prozente | `pilot-k6-darstellungen` (6226dc5) | ✓ 90 Aufg., ~19 min | ✓ 0 Rechenfehler, 3×A, 8×B | läuft (inkl. Auswahlfeld <,>,=) | – |
+| K6 04 Brüche/Dezimal/Prozente | `pilot-k6-darstellungen` (2754e35) | ✓ 90 Aufg., ~19 min | ✓ 0 Rechenfehler, 3×A, 8×B | ✓ Runde 1, ~7 min (inkl. Auswahlfeld <,>,=) | ✓ main |
 | K6 05 Addieren/Subtrahieren | `pilot-k6-addieren` (f28c4dd) | ✓ 87 Aufg., ~20 min | ✓ 0 Rechenfehler, 2×A, 6×B | ✓ Runde 1 | ✓ main 47d4f2b |
 
 Worktrees liegen unter `%TEMP%/claude/s/<sitzung>/scratchpad/wt/` (gehen beim Neustart ggf. verloren –
@@ -118,3 +118,16 @@ Klasse 5 ist das Pilotjahr. Bevor Klasse 6–13 folgen, **die ganze Klasse 5 ein
   (Regel in `Lernwebseiten/CLAUDE.md`).
 - Gleichzeitig laufende Prüfung und neues Rendern derselben Seite können eine halb geschriebene
   Seite liefern (0 Aufgaben) – erst rendern, dann prüfen.
+
+### Pilot-Auswertung (17.12.2026) – Grundlage für die große Aktion
+
+- Je Themenfeld: Autor (Sonnet) ~20 min / ~170–180k Tokens, Prüfer (Opus) ~5 min / ~150k, Nachbesserung
+  (Sonnet) 7–35 min / ~230–250k. Summe ≈ 0,55–0,6 Mio Tokens je Themenfeld.
+- Prüfer fanden **0 Rechenfehler** (das erledigt `native-pruefen.py`), aber je 8–11 didaktische Pflichtpunkte
+  (Lösungswege, Sterne, Muster, Rundung, Kontexte). Die häufigsten stehen jetzt in `AUSBAU-MUSTER.md` §5b –
+  neue Autoren sollen sie gleich vermeiden, dann reicht meist eine Nachbesserungsrunde.
+- Nativ schlägt Browser: findet alles, was der Browser fand, plus Renderfehler; Browser nur noch Stichprobe
+  (Darstellung, Auswahlfelder, Test 100 %), und nur einer zur Zeit (Sperre in `headless-check.mjs`).
+- Vorschlag Wellen: je Welle 3–4 Themenfelder parallel (Autoren), Prüfer sobald ein Autor fertig ist,
+  Merge zentral. Reihenfolge: zuerst Klasse 5 überarbeiten (Regel „nicht abwechselnd“), dann Klasse 6 Rest, 7, 8 …
+

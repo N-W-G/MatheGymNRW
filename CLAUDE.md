@@ -172,6 +172,8 @@ JSXGraph überall nutzen, wo es verdeutlicht (Funktionen, Geometrie, Zahlenstrah
   Lösung je Variante. Ganze Seite: ~2 s.
 - **Browser nur als Stichprobe:** `STICHPROBE=3 WAIT=7000 node tools/headless-check.mjs <url> tools/zufall-pruefen.js`
   (Darstellung/Bedienung). Ausbau-Anleitung für neue Lektionen: `AUSBAU-MUSTER.md`.
+  `headless-check.mjs` lässt rechnerweit nur **einen** Browser zur Zeit laufen (Sperrdatei
+  `%TEMP%/mathe-headless-0.lock` mit PID, verwaiste Sperren werden übernommen; `HEADLESS_MAX` ändert das).
 
 - `WAIT=7000 node tools/headless-check.mjs <url> tools/loesungen-pruefen.js` – trägt alle Musterlösungen einer Lektion ein, erwartet „Richtig“.
 - `… tools/test-pruefen.js` – füllt einen Test (`.lp-test`) mit den Lösungen, gibt ab (beide Rückfragen), erwartet 100 %.
