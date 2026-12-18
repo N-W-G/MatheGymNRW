@@ -1,0 +1,181 @@
+---
+title: "Sachaufgaben mit Gleichungen"
+description: "Aus einem Text eine Gleichung machen und lösen."
+engine: markdown
+---
+
+## 1 · Vom Text zur Gleichung
+
+Bei Sachaufgaben musst du erst die Gleichung **aufstellen**. Dann löst du sie wie bisher und prüfst am Text.
+
+::: {.merke}
+1. Was ist unbekannt? Das nennst du $x$.
+2. Gleichung aufstellen (zwei Dinge sind gleich groß).
+3. Gleichung lösen.
+4. Probe am Text, Antwortsatz.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zahlenrätsel"}
+Verdreifacht man eine Zahl und addiert 8, erhält man dasselbe, wie wenn man die Zahl verdoppelt und 14 addiert. Welche Zahl ist es?
+
+::: {.schritt frage="Was ist unbekannt?"}
+Die gesuchte Zahl, sie heißt $x$.
+:::
+
+::: {.schritt frage="Wie lautet die Gleichung?"}
+$$3x + 8 = 2x + 14$$
+:::
+
+::: {.schritt}
+$3x + 8 = 2x + 14 \mid -2x$ ergibt $x + 8 = 14$, also $x = 6$.
+:::
+
+::: {.schritt}
+**Probe am Text:** $3 \cdot 6 + 8 = 26$ und $2 \cdot 6 + 14 = 26$ ✓. Die Zahl ist $6$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🎲 Zahlenrätsel
+
+```{math-exercise}
+#| label: k7-gl-sach-1
+#| zufall: |
+#|   a = 2..9
+#|   x = 3..12
+#|   b = 2..15
+#|   c = a*x + b
+Ich denke mir eine Zahl, multipliziere sie mit ${{a}}$ und addiere ${{b}}$. Ergebnis: ${{c}}$. Welche Zahl ist es? _[{{x}}]
+#| loesung
+Gleichung: ${{a}}x + {{b}} = {{c}}$. Mit $-{{b}}$ und $:{{a}}$ folgt $x = {{x}}$.
+
+Probe: ${{a}} \cdot {{x}} + {{b}} = {{c}}$ ✓
+```
+
+::: {.hint}
+Nenne die gesuchte Zahl $x$ und übersetze Satz für Satz in eine Rechnung.
+:::
+
+**Aufgabe 2** ★ 🎮 In einem Spiel startest du mit einigen Münzen und bekommst pro Level gleich viele dazu.
+
+```{math-exercise}
+#| label: k7-gl-sach-2
+#| zufall: |
+#|   s = {40, 50, 60, 80, 100}
+#|   a = {15, 20, 25, 30}
+#|   n = 3..9
+#|   t = s + a*n
+Du startest mit ${{s}}$ Münzen und bekommst pro Level ${{a}}$ Münzen. Nach wie vielen Levels hast du ${{t}}$ Münzen? _[{{n}}]
+#| loesung
+Gleichung: ${{s}} + {{a}}x = {{t}}$. Mit $-{{s}}$ folgt ${{a}}x = {{a*n}}$, also $x = {{n}}$.
+
+Nach ${{n}}$ Levels hast du ${{t}}$ Münzen.
+```
+
+::: {.hint}
+Die Zahl der Levels ist unbekannt. Pro Level kommt immer dasselbe dazu.
+:::
+
+**Aufgabe 3** ★★ 📐 Rechteck mit Umfang
+
+```{math-exercise}
+#| label: k7-gl-sach-3
+#| field-labels: Breite in m
+#| zufall: |
+#|   x = 3..15
+#|   k = 2..8
+#|   u = 2*(2*x + k)
+Ein Beet ist ${{k}}$ m länger als breit. Sein Umfang beträgt ${{u}}$ m. Wie breit ist das Beet (in m)? _[{{x}}]
+#| loesung
+Breite $x$, Länge $x + {{k}}$. Gleichung: $2(x + (x + {{k}})) = {{u}}$, also $4x + {{2*k}} = {{u}}$.
+
+$\mid -{{2*k}}$ ergibt $4x = {{u - 2*k}}$, also $x = {{x}}$. Das Beet ist ${{x}}$ m breit.
+```
+
+::: {.hint}
+Der Umfang ist zweimal Länge plus zweimal Breite. Drücke die Länge mit $x$ aus.
+:::
+
+**Aufgabe 4** ★★ 💰 Zwei Sparer, gleicher Stand
+
+```{math-exercise}
+#| label: k7-gl-sach-4
+#| zufall: |
+#|   p = {"Mia", "Jonas", "Aylin", "Tom"}
+#|   q = {"Ben", "Lea", "Emil", "Nora"}
+#|   a2 = 3..6
+#|   a1 = 5..12
+#|   x = 3..12
+#|   s1 = 10..40
+#|   s2 = s1 + (a1 - a2)*x
+#|   bedingung: a1 > a2
+Nach wie vielen Wochen haben beide gleich viel? {{p}} hat ${{s1}}$ € und spart ${{a1}}$ € pro Woche. {{q}} hat ${{s2}}$ € und spart ${{a2}}$ € pro Woche. _[{{x}}]
+#| loesung
+Gleichung nach $x$ Wochen: ${{s1}} + {{a1}}x = {{s2}} + {{a2}}x$.
+
+$\mid -{{a2}}x$ ergibt ${{s1}} + {{a1-a2}}x = {{s2}}$, $\mid -{{s1}}$ ergibt ${{a1-a2}}x = {{s2-s1}}$, also $x = {{x}}$.
+
+Probe: ${{s1}} + {{a1}} \cdot {{x}} = {{s1 + a1*x}}$ und ${{s2}} + {{a2}} \cdot {{x}} = {{s2 + a2*x}}$ ✓
+```
+
+::: {.hint}
+Beide Beträge nach $x$ Wochen müssen gleich sein: Setze sie gleich.
+:::
+
+**Aufgabe 5** ★★ 🛹 Skatepark: Einzelkarte oder Jahreskarte?
+
+```{math-exercise}
+#| label: k7-gl-sach-5
+#| zufall: |
+#|   q = 5..8
+#|   p = 2..4
+#|   x = 4..12
+#|   g = (q - p)*x
+Ein Besuch im Skatepark kostet einzeln ${{q}}$ €. Eine Jahreskarte kostet ${{g}}$ € und dazu ${{p}}$ € pro Besuch. Bei wie vielen Besuchen kosten beide Möglichkeiten gleich viel? _[{{x}}]
+#| loesung
+Gleichung: ${{q}}x = {{g}} + {{p}}x \mid -{{p}}x$ ergibt ${{q-p}}x = {{g}}$, also $x = {{x}}$.
+
+Probe: ${{q}} \cdot {{x}} = {{q*x}}$ und ${{g}} + {{p}} \cdot {{x}} = {{g + p*x}}$ ✓. Ab mehr Besuchen lohnt sich die Jahreskarte.
+```
+
+::: {.hint}
+Stelle für jede Möglichkeit den Preis nach $x$ Besuchen auf und setze beide gleich.
+:::
+
+**Aufgabe 6** ★★★ 👨‍👦 Alter in der Zukunft
+
+```{math-exercise}
+#| label: k7-gl-sach-6
+#| field-labels: Alter des Vaters
+#| zufall: |
+#|   n = 6..14
+Der Vater ist dreimal so alt wie sein Sohn. In ${{n}}$ Jahren ist er nur noch doppelt so alt. Wie alt ist der Vater heute? _[{{3*n}}]
+#| loesung
+Sohn heute $x$, Vater $3x$. In ${{n}}$ Jahren: $3x + {{n}} = 2(x + {{n}})$.
+
+$3x + {{n}} = 2x + {{2*n}}$ ergibt $x = {{n}}$. Der Vater ist heute ${{3*n}}$ Jahre alt.
+
+Probe: in ${{n}}$ Jahren ${{4*n}}$ und ${{2*n}}$ ✓
+```
+
+::: {.hint}
+Das Alter des Sohnes ist $x$. Wie alt sind beide in einigen Jahren? Das ergibt eine Klammer.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Drei aufeinanderfolgende ganze Zahlen haben die Summe 78. Wie heißt die kleinste?
+
+```{math-exercise}
+#| label: k7-gl-sach-7
+_[25]
+```
+
+::: {.hint}
+Nenne die kleinste Zahl $x$. Wie heißen die beiden anderen?
+:::
+
+::: {.solution}
+$x + (x + 1) + (x + 2) = 78$ ergibt $3x + 3 = 78$, also $x = 25$. Die Zahlen sind $25, 26, 27$.
+:::

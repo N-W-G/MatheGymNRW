@@ -1,0 +1,119 @@
+---
+title: "Test: Gleichungen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Einfache Gleichungen** (4 P.): Löse.
+
+```{math-exercise}
+#| label: k7-gl-test-1
+#| thema: klasse-7/06-gleichungen/01-umformen
+#| field-labels: a, b, c, d
+a) $x + 12 = 30$: $x =$ _[18]
+b) $7x = 56$: $x =$ _[8]
+c) $\frac{x}{5} = 9$: $x =$ _[45]
+d) $4x + 7 = 35$: $x =$ _[7]
+```
+
+::: {.solution}
+a) $18$ b) $8$ c) $45$ d) $4x = 28$, $x = 7$
+:::
+
+**Aufgabe 2 – Zwei Schritte** (3 P.)
+
+```{math-exercise}
+#| label: k7-gl-test-2
+#| thema: klasse-7/06-gleichungen/01-umformen
+#| field-labels: a, b, c
+a) $3x - 8 = 19$: $x =$ _[9]
+b) $5x + 4 = 39$: $x =$ _[7]
+c) $20 - 2x = 6$: $x =$ _[7]
+```
+
+::: {.solution}
+a) $3x = 27$, $x = 9$ b) $5x = 35$, $x = 7$ c) $-2x = -14$, $x = 7$
+:::
+
+**Aufgabe 3 – $x$ auf beiden Seiten** (3 P.): Bei c) ist die Lösung ein Bruch, schreibe z. B. `3/4`.
+
+```{math-exercise}
+#| label: k7-gl-test-3
+#| thema: klasse-7/06-gleichungen/01-umformen
+#| field-labels: a, b, c
+a) $6x + 5 = 2x + 21$: $x =$ _[4]
+b) $9x - 7 = 4x + 18$: $x =$ _[5]
+c) $4x + 1 = x + 8$: $x =$ _[7/3]
+```
+
+::: {.solution}
+a) $4x = 16$, $x = 4$ b) $5x = 25$, $x = 5$ c) $3x = 7$, $x = \frac73$
+:::
+
+**Aufgabe 4 – Mit Klammern** (3 P.)
+
+```{math-exercise}
+#| label: k7-gl-test-4
+#| thema: klasse-7/06-gleichungen/02-klammern
+#| field-labels: a, b, c
+a) $3(x + 4) = 27$: $x =$ _[5]
+b) $2(x - 3) + 4 = 12$: $x =$ _[7]
+c) $5(x + 2) = 3x + 16$: $x =$ _[3]
+```
+
+::: {.solution}
+a) $3x + 12 = 27$, $x = 5$ b) $2x - 2 = 12$, $x = 7$ c) $5x + 10 = 3x + 16$, $2x = 6$, $x = 3$
+:::
+
+**Aufgabe 5 – Minus vor der Klammer** (1 P.)
+
+```{math-exercise}
+#| label: k7-gl-test-5
+#| thema: klasse-7/06-gleichungen/02-klammern
+$8x - (3x - 4) = 24$: $x =$ _[4]
+```
+
+::: {.solution}
+$8x - 3x + 4 = 24$, $5x = 20$, $x = 4$
+:::
+
+**Aufgabe 6 – Videokanäle** (1 P.)
+
+```{math-exercise}
+#| label: k7-gl-test-6
+#| thema: klasse-7/06-gleichungen/03-sachaufgaben
+Kanal A hat 240 Abonnenten und gewinnt pro Woche 30 dazu. Kanal B hat 90 Abonnenten und gewinnt pro Woche 60 dazu. Nach wie vielen Wochen haben beide gleich viele? _[5]
+```
+
+::: {.solution}
+$240 + 30x = 90 + 60x$, also $150 = 30x$ und $x = 5$.
+:::
+
+**Aufgabe 7 – Garten** (1 P.)
+
+```{math-exercise}
+#| label: k7-gl-test-7
+#| thema: klasse-7/06-gleichungen/03-sachaufgaben
+Ein Gemüsegarten ist 4 m länger als breit. Der Zaun drumherum (Umfang) ist 36 m lang. Wie breit ist der Garten (in m)? _[7]
+```
+
+::: {.solution}
+Breite $x$, Länge $x + 4$: $2(x + x + 4) = 36$, also $4x + 8 = 36$ und $x = 7$.
+:::
+
+**Aufgabe 8 – Zahlenrätsel** (1 P.)
+
+```{math-exercise}
+#| label: k7-gl-test-8
+#| thema: klasse-7/06-gleichungen/03-sachaufgaben
+Ich denke mir eine Zahl, ziehe 5 ab und multipliziere mit 4. Das Ergebnis ist 28. Welche Zahl ist es? _[12]
+```
+
+::: {.solution}
+$4(x - 5) = 28$, also $x - 5 = 7$ und $x = 12$.
+:::
+
+:::

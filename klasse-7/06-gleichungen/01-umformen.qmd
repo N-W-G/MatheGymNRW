@@ -4,6 +4,8 @@ description: "Äquivalenzumformungen: auf beiden Seiten dasselbe tun."
 engine: markdown
 ---
 
+Eine Gleichung zu lösen heißt: den Wert für $x$ finden, bei dem links und rechts dasselbe herauskommt.
+
 ::: {.merke}
 Eine Gleichung ist wie eine **Waage im Gleichgewicht**: Was du auf einer Seite tust, musst du auch auf der anderen tun.
 
@@ -12,7 +14,151 @@ $$\begin{aligned} 3x + 5 &= 20 &&\mid -5 \\ 3x &= 15 &&\mid :3 \\ x &= 5 \end{al
 **Probe**: $3 \cdot 5 + 5 = 20$ ✓
 :::
 
-## Vorgemacht
+## 1 · Gleichungen mit einem $x$
+
+Du holst $x$ frei, indem du die Rechenschritte **rückwärts** rückgängig machst – immer auf beiden Seiten.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zweischrittig"}
+Löse $4x - 6 = 22$.
+
+::: {.schritt frage="Was hängt zuletzt an der Seite mit x?"}
+Die $-6$ wegbringen: $\;4x - 6 = 22 \quad \mid +6$
+
+$$4x = 28$$
+:::
+
+::: {.schritt}
+Durch $4$ teilen: $\;4x = 28 \quad \mid :4$
+
+$$x = 7$$
+:::
+
+::: {.schritt}
+**Probe:** $4 \cdot 7 - 6 = 22$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Löse.
+
+```{math-exercise}
+#| label: k7-gl-umf-1
+#| field-labels: a, b, c
+a) $x + 9 = 23$: $x =$ _[14]
+b) $4x = 36$: $x =$ _[9]
+c) $5x - 7 = 18$: $x =$ _[5]
+```
+
+::: {.hint}
+c) Erst $+7$, dann $:5$.
+:::
+
+::: {.solution}
+a) 14 b) 9 c) 5
+:::
+
+**Aufgabe 2** ★ Löse und mach die Probe im Kopf.
+
+```{math-exercise}
+#| label: k7-gl-umf-6
+#| zufall: |
+#|   a = 2..9
+#|   x = 2..12
+#|   b = 1..15
+#|   c = a*x + b
+Löse ${{a}}x + {{b}} = {{c}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x + {{b}} = {{c}} \mid -{{b}}$ ergibt ${{a}}x = {{a*x}}$.
+
+${{a}}x = {{a*x}} \mid :{{a}}$ ergibt $x = {{x}}$. Probe: ${{a}} \cdot {{x}} + {{b}} = {{c}}$ ✓
+```
+
+::: {.hint}
+Erst die Zahl ohne $x$ wegbringen, dann durch die Zahl vor dem $x$ teilen.
+:::
+
+**Aufgabe 3** ★ Jetzt mit Minus.
+
+```{math-exercise}
+#| label: k7-gl-umf-7
+#| zufall: |
+#|   a = 2..9
+#|   x = 3..12
+#|   b = 1..15
+#|   c = a*x - b
+#|   bedingung: c > 0
+Löse ${{a}}x - {{b}} = {{c}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x - {{b}} = {{c}} \mid +{{b}}$ ergibt ${{a}}x = {{a*x}}$.
+
+${{a}}x = {{a*x}} \mid :{{a}}$ ergibt $x = {{x}}$. Probe: ${{a}} \cdot {{x}} - {{b}} = {{c}}$ ✓
+```
+
+::: {.hint}
+Das Gegenteil von $-b$ ist $+b$.
+:::
+
+**Aufgabe 4** ★★ Ein Bruch mit $x$
+
+```{math-exercise}
+#| label: k7-gl-umf-4
+$\frac{x}{4} + 3 = 7$: $x =$ _[16]
+```
+
+::: {.hint}
+$-3$, dann $\cdot 4$.
+:::
+
+::: {.solution}
+$\frac x4 = 4 \Rightarrow x = 16$.
+:::
+
+**Aufgabe 5** ★★ Das $x$ steht hinten.
+
+```{math-exercise}
+#| label: k7-gl-umf-8
+#| zufall: |
+#|   a = 2..7
+#|   x = 2..9
+#|   d = 1..12
+#|   c = a*x + d
+Löse ${{c}} - {{a}}x = {{d}}$. $x =$ _[{{x}}]
+#| loesung
+${{c}} - {{a}}x = {{d}} \mid -{{c}}$ ergibt $-{{a}}x = {{d - c}}$.
+
+$-{{a}}x = {{d - c}} \mid :(-{{a}})$ ergibt $x = {{x}}$. Probe: ${{c}} - {{a}} \cdot {{x}} = {{d}}$ ✓
+```
+
+::: {.hint}
+Tipp: Du kannst auch zuerst $ax$ auf die andere Seite bringen, dann steht das $x$ mit Plus.
+:::
+
+**Aufgabe 6** ★★★ Welche Zahl fehlt?
+
+```{math-exercise}
+#| label: k7-gl-umf-9
+#| zufall: |
+#|   a = 3..9
+#|   s = 4..12
+#|   b = 2..20
+#|   c = a*s + b
+Die Gleichung ${{a}}x + b = {{c}}$ hat die Lösung $x = {{s}}$. Bestimme $b$. $b =$ _[{{b}}]
+#| loesung
+Setze $x = {{s}}$ ein: ${{a}} \cdot {{s}} + b = {{c}}$, also ${{a*s}} + b = {{c}}$.
+
+Daraus folgt $b = {{c}} - {{a*s}} = {{b}}$.
+```
+
+::: {.hint}
+Setze die Lösung für $x$ in die Gleichung ein. Dann bleibt eine Gleichung nur mit $b$.
+:::
+
+## 2 · $x$ auf beiden Seiten
+
+### Vorgemacht
 
 ::: {.schrittweise titel="x auf beiden Seiten"}
 Löse $5x + 3 = 2x + 18$.
@@ -48,27 +194,9 @@ Mit der Probe findest du Rechenfehler sofort. Setze immer in die **ursprünglich
 :::
 :::
 
-## Deine Aufgaben
+### Deine Aufgaben
 
-**Aufgabe 1:** Löse.
-
-```{math-exercise}
-#| label: k7-gl-umf-1
-#| field-labels: a, b, c
-a) $x + 9 = 23$: $x =$ _[14]
-b) $4x = 36$: $x =$ _[9]
-c) $5x - 7 = 18$: $x =$ _[5]
-```
-
-::: {.hint}
-c) Erst $+7$, dann $:5$.
-:::
-
-::: {.solution}
-a) 14 b) 9 c) 5
-:::
-
-**Aufgabe 2:** Löse: $7x - 4 = 3x + 12$.
+**Aufgabe 7** ★★ Löse: $7x - 4 = 3x + 12$.
 
 ```{math-exercise}
 #| label: k7-gl-umf-2
@@ -91,37 +219,96 @@ $4x = 16 \quad \mid :4 \;\Rightarrow\; x = 4$. Probe: $7 \cdot 4 - 4 = 24 = 3 \c
 :::
 :::
 
-**Aufgabe 3:** Löse: $2(x + 3) = 5x - 9$.
+**Aufgabe 8** ★★ Auf beiden Seiten ein $x$.
 
 ```{math-exercise}
-#| label: k7-gl-umf-3
-$x =$ _[5]
+#| label: k7-gl-umf-10
+#| zufall: |
+#|   c = 1..5
+#|   a = 3..9
+#|   x = 2..10
+#|   b = 1..9
+#|   d = (a - c)*x + b
+#|   bedingung: a > c
+Löse ${{a}}x + {{b}} = {{c}}x + {{d}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x + {{b}} = {{c}}x + {{d}} \mid -{{c}}x$ ergibt ${{a-c}}x + {{b}} = {{d}}$.
+
+${{a-c}}x + {{b}} = {{d}} \mid -{{b}}$ ergibt ${{a-c}}x = {{d-b}}$, also $x = {{x}}$.
+
+Probe: ${{a}} \cdot {{x}} + {{b}} = {{a*x+b}}$ und ${{c}} \cdot {{x}} + {{d}} = {{c*x+d}}$ ✓
 ```
 
 ::: {.hint}
-Zuerst die Klammer auflösen: $2x + 6$.
+Ziehe das kleinere $x$-Vielfache auf beiden Seiten ab, dann bleibt das $x$ nur links.
 :::
 
-::: {.solution}
-$2x + 6 = 5x - 9 \Rightarrow 15 = 3x \Rightarrow x = 5$.
-:::
-
-**Aufgabe 4:** Löse: $\frac{x}{4} + 3 = 7$.
+**Aufgabe 9** ★★ Mit Minus auf beiden Seiten.
 
 ```{math-exercise}
-#| label: k7-gl-umf-4
-$x =$ _[16]
+#| label: k7-gl-umf-11
+#| zufall: |
+#|   c = 1..5
+#|   a = 4..9
+#|   x = 3..10
+#|   b = 1..9
+#|   d = (a - c)*x - b
+#|   bedingung: a > c
+#|   bedingung: d > 0
+Löse ${{a}}x - {{b}} = {{c}}x + {{d}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x - {{b}} = {{c}}x + {{d}} \mid -{{c}}x$ ergibt ${{a-c}}x - {{b}} = {{d}}$.
+
+${{a-c}}x - {{b}} = {{d}} \mid +{{b}}$ ergibt ${{a-c}}x = {{d+b}}$, also $x = {{x}}$.
+
+Probe: ${{a}} \cdot {{x}} - {{b}} = {{a*x-b}} = {{c}} \cdot {{x}} + {{d}}$ ✓
 ```
 
 ::: {.hint}
-$-3$, dann $\cdot 4$.
+Das Vorgehen ist wie in der Aufgabe davor – achte nur auf das Minus.
+:::
+
+**Aufgabe 10** ★★★ Die Lösung ist ein Bruch. Gib sie als Bruch an, z. B. `3/4`.
+
+```{math-exercise}
+#| label: k7-gl-umf-12
+#| zufall: |
+#|   a = 3..9
+#|   c = 1..5
+#|   b = 1..6
+#|   d = 8..20
+#|   bedingung: a > c
+#|   bedingung: (d - b) % (a - c) != 0
+#|   g = ggT(d - b, a - c)
+Löse ${{a}}x + {{b}} = {{c}}x + {{d}}$. $x =$ _[{{(d-b)//g}}/{{(a-c)//g}}]
+#| loesung
+${{a}}x + {{b}} = {{c}}x + {{d}} \mid -{{c}}x$ ergibt ${{a-c}}x + {{b}} = {{d}}$.
+
+$\mid -{{b}}$ ergibt ${{a-c}}x = {{d-b}}$, also $x = \frac{ {{d-b}} }{ {{a-c}} } = \frac{ {{(d-b)//g}} }{ {{(a-c)//g}} }$.
+```
+
+::: {.hint}
+Wenn das Teilen nicht aufgeht, bleibt ein Bruch stehen. Das ist in Ordnung.
+:::
+
+**Aufgabe 11** ★★★ Fehler suchen: Tim löst $9x + 5 = 3x + 29$.
+Zeile 1: $6x + 5 = 29$. Zeile 2: $6x = 34$. Zeile 3: $x = \frac{34}{6}$. In welcher Zeile steckt der erste Fehler? Und wie lautet die richtige Lösung?
+
+```{math-exercise}
+#| label: k7-gl-umf-13
+#| field-labels: Zeile, richtiges x
+Erster Fehler in Zeile _[2], richtiges $x =$ _[4]
+```
+
+::: {.hint}
+Prüfe jede Zeile: Was muss man von $29$ abziehen, wenn man $5$ auf die andere Seite bringt?
 :::
 
 ::: {.solution}
-$\frac x4 = 4 \Rightarrow x = 16$.
+Zeile 2 ist falsch: $29 - 5 = 24$, nicht $34$. Also $6x = 24$ und $x = 4$.
 :::
 
-**Aufgabe 5:** ⭐ Denk dir eine Zahl, multipliziere sie mit 3, addiere 7 – du erhältst dasselbe, wie wenn du die Zahl mit 5 multiplizierst und 3 abziehst. Welche Zahl ist es?
+**Aufgabe 12** ⭐ Denk dir eine Zahl, multipliziere sie mit 3, addiere 7 – du erhältst dasselbe, wie wenn du die Zahl mit 5 multiplizierst und 3 abziehst. Welche Zahl ist es?
 
 ```{math-exercise}
 #| label: k7-gl-umf-5

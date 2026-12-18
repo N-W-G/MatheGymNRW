@@ -1,0 +1,192 @@
+---
+title: "Gleichungen mit Klammern"
+description: "Klammern auflösen, zusammenfassen, dann umformen."
+engine: markdown
+---
+
+## 1 · Klammern auflösen und lösen
+
+Steht in der Gleichung eine Klammer, löst du sie zuerst auf (Ausmultiplizieren, wie im Themenfeld Terme).
+Danach geht es weiter wie gewohnt.
+
+::: {.merke}
+1. Klammern auflösen: $a(x + b) = ax + ab$
+2. Gleiche Terme jeder Seite zusammenfassen
+3. $x$-Terme auf eine Seite, Zahlen auf die andere
+4. Durch die Zahl vor dem $x$ teilen, Probe
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Klammer mit x auf beiden Seiten"}
+Löse $3(x + 2) = 2x + 11$.
+
+::: {.schritt frage="Was machst du mit der Klammer?"}
+Ausmultiplizieren: $3 \cdot x + 3 \cdot 2$
+
+$$3x + 6 = 2x + 11$$
+:::
+
+::: {.schritt}
+$x$-Terme sammeln: $\;3x + 6 = 2x + 11 \quad \mid -2x$
+
+$$x + 6 = 11$$
+:::
+
+::: {.schritt}
+$\;x + 6 = 11 \quad \mid -6$
+
+$$x = 5$$
+:::
+
+::: {.schritt}
+**Probe:** links $3 \cdot (5 + 2) = 21$, rechts $2 \cdot 5 + 11 = 21$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Eine Klammer, nur eine Zahl auf der anderen Seite.
+
+```{math-exercise}
+#| label: k7-gl-kla-1
+#| zufall: |
+#|   a = 2..6
+#|   x = 2..9
+#|   b = 1..8
+#|   c = a*(x + b)
+Löse ${{a}}(x + {{b}}) = {{c}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}(x + {{b}}) = {{c}}$ ergibt ${{a}}x + {{a*b}} = {{c}} \mid -{{a*b}}$.
+
+${{a}}x = {{a*x}} \mid :{{a}}$ ergibt $x = {{x}}$. Probe: ${{a}} \cdot ({{x}} + {{b}}) = {{c}}$ ✓
+```
+
+::: {.hint}
+Du kannst auch zuerst durch die Zahl vor der Klammer teilen, wenn es aufgeht – oder die Klammer ausmultiplizieren.
+:::
+
+**Aufgabe 2** ★ Mit Minus in der Klammer.
+
+```{math-exercise}
+#| label: k7-gl-kla-2
+#| zufall: |
+#|   a = 2..6
+#|   x = 4..12
+#|   b = 1..3
+#|   c = a*(x - b)
+Löse ${{a}}(x - {{b}}) = {{c}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}(x - {{b}}) = {{c}}$ ergibt ${{a}}x - {{a*b}} = {{c}} \mid +{{a*b}}$.
+
+${{a}}x = {{a*x}} \mid :{{a}}$ ergibt $x = {{x}}$. Probe: ${{a}} \cdot ({{x}} - {{b}}) = {{c}}$ ✓
+```
+
+::: {.hint}
+Beim Ausmultiplizieren gilt auch für das Minus: $a \cdot (-b) = -ab$.
+:::
+
+**Aufgabe 3** ★★ Klammer plus eine Zahl.
+
+```{math-exercise}
+#| label: k7-gl-kla-3
+#| zufall: |
+#|   a = 2..6
+#|   x = 2..9
+#|   b = 1..6
+#|   c = 1..9
+#|   d = a*(x + b) + c
+Löse ${{a}}(x + {{b}}) + {{c}} = {{d}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x + {{a*b}} + {{c}} = {{d}}$, zusammengefasst ${{a}}x + {{a*b + c}} = {{d}}$.
+
+$\mid -{{a*b + c}}$ ergibt ${{a}}x = {{a*x}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Erst die Klammer ausmultiplizieren, dann die Zahlen zusammenfassen.
+:::
+
+**Aufgabe 4** ★★ $x$ auf beiden Seiten.
+
+```{math-exercise}
+#| label: k7-gl-kla-4
+#| zufall: |
+#|   c = 1..4
+#|   a = 3..7
+#|   x = 2..9
+#|   b = 1..6
+#|   d = a*(x + b) - c*x
+#|   bedingung: a > c
+Löse ${{a}}(x + {{b}}) = {{c}}x + {{d}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x + {{a*b}} = {{c}}x + {{d}} \mid -{{c}}x$ ergibt ${{a-c}}x + {{a*b}} = {{d}}$.
+
+$\mid -{{a*b}}$ ergibt ${{a-c}}x = {{d - a*b}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Zuerst die Klammer, dann die $x$ sammeln – wie im Vorgemacht.
+:::
+
+**Aufgabe 5** ★★ Minus vor der Klammer: Das Vorzeichen jedes Summanden kehrt sich um.
+
+```{math-exercise}
+#| label: k7-gl-kla-5
+#| zufall: |
+#|   a = 4..9
+#|   b = 1..3
+#|   x = 2..9
+#|   c = 1..9
+#|   d = (a - b)*x + c
+Löse ${{a}}x - ({{b}}x - {{c}}) = {{d}}$. $x =$ _[{{x}}]
+#| loesung
+Minus vor der Klammer: ${{a}}x - {{b}}x + {{c}} = {{d}}$, also ${{a-b}}x + {{c}} = {{d}}$.
+
+$\mid -{{c}}$ ergibt ${{a-b}}x = {{d - c}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Aus $-(bx - c)$ wird $-bx + c$.
+:::
+
+**Aufgabe 6** ★★★ Klammern auf beiden Seiten.
+
+```{math-exercise}
+#| label: k7-gl-kla-6
+#| zufall: |
+#|   a = 3..8
+#|   c = 1..7
+#|   b = 1..5
+#|   d = 2..9
+#|   bedingung: a > c
+#|   bedingung: c*d > a*b
+#|   bedingung: (c*d - a*b) % (a - c) == 0
+#|   x = (c*d - a*b) // (a - c)
+Löse ${{a}}(x + {{b}}) = {{c}}(x + {{d}})$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x + {{a*b}} = {{c}}x + {{c*d}} \mid -{{c}}x$ ergibt ${{a-c}}x + {{a*b}} = {{c*d}}$.
+
+$\mid -{{a*b}}$ ergibt ${{a-c}}x = {{c*d - a*b}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Löse beide Klammern einzeln auf, danach sammelst du wie in Aufgabe 4.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Löse $2(x + 1) - 3(x - 2) = 4(x - 3)$.
+
+```{math-exercise}
+#| label: k7-gl-kla-7
+$x =$ _[4]
+```
+
+::: {.hint}
+Löse zuerst jede Klammer einzeln auf, fasse dann jede Seite zusammen.
+:::
+
+::: {.solution}
+Links: $2x + 2 - 3x + 6 = -x + 8$. Rechts: $4x - 12$.
+
+$-x + 8 = 4x - 12 \mid +x$ ergibt $8 = 5x - 12$, also $20 = 5x$ und $x = 4$.
+:::
