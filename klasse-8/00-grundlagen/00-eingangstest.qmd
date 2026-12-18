@@ -1,0 +1,149 @@
+---
+title: "Eingangstest: Was kannst du aus Klasse 7?"
+description: "Wiederholungstest zu Klasse 7: Terme, Gleichungen, Zuordnungen, Prozente und Wahrscheinlichkeit."
+test: eingang
+engine: markdown
+---
+
+Hier testest du, was du aus Klasse 7 mitbringst. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest, ganz ohne Note. Terme tippst du so ein, wie du sie aufschreiben würdest, zum Beispiel 3x+5 oder 2x-4. Wahrscheinlichkeiten gibst du als Bruch mit Schrägstrich ein, zum Beispiel 3/8.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Terme vereinfachen**
+
+```{math-exercise}
+#| label: k8-grund-eingang-1
+#| thema: klasse-7/05-terme/02-vereinfachen
+#| vars: x, y
+#| form: simplified
+#| field-labels: a, b
+Fasse so weit wie möglich zusammen.
+
+a) $6x + 4y - 2x + y =$ _[4*x+5*y]
+b) $9 + 5x - 3 - 2x =$ _[3*x+6]
+```
+
+::: {.solution}
+a) $(6x - 2x) + (4y + y) = 4x + 5y$ b) $5x - 2x = 3x$ und $9 - 3 = 6$, also $3x + 6$
+:::
+
+**Aufgabe 2 – Klammern auflösen**
+
+```{math-exercise}
+#| label: k8-grund-eingang-2
+#| thema: klasse-7/05-terme/03-klammern
+#| vars: x
+#| form: simplified
+#| field-labels: a, b
+Löse die Klammern auf und vereinfache.
+
+a) $3x - (x - 5) =$ _[2*x+5]
+b) $2(3x - 4) + 5x =$ _[11*x-8]
+```
+
+::: {.solution}
+a) $3x - x + 5 = 2x + 5$ b) $6x - 8 + 5x = 11x - 8$
+:::
+
+**Aufgabe 3 – Gleichungen lösen**
+
+```{math-exercise}
+#| label: k8-grund-eingang-3
+#| thema: klasse-7/06-gleichungen/01-umformen
+#| field-labels: a, b, c
+a) $5x - 8 = 17$, also $x =$ _[5]
+b) $7x + 4 = 3x + 20$, also $x =$ _[4]
+c) $3(x - 2) = 2x + 5$, also $x =$ _[11]
+```
+
+::: {.solution}
+a) $5x = 25$, $x = 5$ b) $4x = 16$, $x = 4$ c) $3x - 6 = 2x + 5$, also $x = 11$
+:::
+
+**Aufgabe 4 – Tarife vergleichen** 📱
+
+```{math-exercise}
+#| label: k8-grund-eingang-4
+#| thema: klasse-7/06-gleichungen/03-sachaufgaben
+Tarif A kostet $4$ € Grundgebühr plus $2$ € je GB. Tarif B kostet $10$ € Grundgebühr plus $1$ € je GB. Bei wie vielen GB kosten beide Tarife gleich viel?
+
+_[6] GB
+```
+
+::: {.solution}
+$4 + 2x = 10 + x$, also $x = 6$.
+:::
+
+**Aufgabe 5 – Proportional und antiproportional**
+
+```{math-exercise}
+#| label: k8-grund-eingang-5
+#| thema: klasse-7/01-zuordnungen
+#| field-labels: Brötchen, Helfer
+a) $6$ Brötchen kosten $4{,}50$ €. $10$ Brötchen kosten _[7.5] €.
+b) $4$ Helfer brauchen $9$ Stunden für den Aufbau. $6$ Helfer brauchen _[6] Stunden.
+```
+
+::: {.solution}
+a) $4{,}50 : 6 = 0{,}75$ € je Brötchen, also $10 \cdot 0{,}75 = 7{,}50$ € b) $4 \cdot 9 = 36$ Helferstunden, $36 : 6 = 6$ Stunden
+:::
+
+**Aufgabe 6 – Prozentrechnung**
+
+```{math-exercise}
+#| label: k8-grund-eingang-6
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| field-labels: Prozentwert, Prozentsatz, Grundwert
+a) $15\,\%$ von $240$ sind _[36]
+b) $18$ von $72$ sind _[25] %
+c) $12\,\%$ von _[250] sind $30$
+```
+
+::: {.solution}
+a) $240 \cdot 0{,}15 = 36$ b) $\frac{18}{72} = 0{,}25 = 25\,\%$ c) $30 : 0{,}12 = 250$
+:::
+
+**Aufgabe 7 – Rabatt und Preiserhöhung** 🛍️
+
+```{math-exercise}
+#| label: k8-grund-eingang-7
+#| thema: klasse-7/02-prozente/03-rabatt-mwst
+#| field-labels: Neuer Preis, Prozent
+a) Eine Jacke für $80$ € wird um $25\,\%$ reduziert. Neuer Preis: _[60] €
+b) Ein Abo steigt von $45$ € auf $54$ €. Das sind _[20] % mehr.
+```
+
+::: {.solution}
+a) $80 \cdot 0{,}75 = 60$ € b) Erhöhung $9$ €, $\frac{9}{45} = 0{,}2 = 20\,\%$
+:::
+
+**Aufgabe 8 – Wahrscheinlichkeit** 🎲
+
+```{math-exercise}
+#| label: k8-grund-eingang-8
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| field-labels: rot, nicht grün
+In einer Urne liegen $5$ rote, $3$ blaue und $2$ grüne Kugeln. Eine Kugel wird zufällig gezogen. Gib die Wahrscheinlichkeiten als Bruch an.
+
+$P(\text{rot}) =$ _[1/2] $\quad P(\text{nicht grün}) =$ _[4/5]
+```
+
+::: {.solution}
+Insgesamt $10$ Kugeln. $P(\text{rot}) = \frac{5}{10} = \frac12$. Nicht grün sind $8$ Kugeln: $\frac{8}{10} = \frac45$.
+:::
+
+**Aufgabe 9 – Relative Häufigkeit nutzen** 🎰
+
+```{math-exercise}
+#| label: k8-grund-eingang-9
+#| thema: klasse-7/07-wahrscheinlichkeit/02-relative-haeufigkeit
+In einem Spiel gewinnt man mit der Wahrscheinlichkeit $20\,\%$. Wie oft gewinnt man etwa bei $150$ Spielen?
+
+etwa _[30]-mal
+```
+
+::: {.solution}
+$150 \cdot 0{,}2 = 30$.
+:::
+
+:::

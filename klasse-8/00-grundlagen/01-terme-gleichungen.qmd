@@ -1,22 +1,202 @@
 ---
 title: "Terme und Gleichungen auffrischen"
-description: "Wiederholung aus Klasse 7: Terme vereinfachen, Gleichungen lösen, Prozente."
+description: "Wiederholung aus Klasse 7: Rechnen mit negativen Zahlen, Terme vereinfachen, Klammern auflösen, Gleichungen lösen."
 engine: markdown
 ---
 
+Terme und Gleichungen brauchst du in Klasse 8 fast überall, bei Funktionen genauso wie bei Gleichungssystemen. Hier frischst du die Werkzeuge aus Klasse 7 auf.
+
+## 1 · Rechnen mit negativen Zahlen
+
 ::: {.merke}
-- Gleichartige Terme zusammenfassen: $3x + 2y - x = 2x + 2y$.
-- Gleichungen: auf beiden Seiten dasselbe tun, bis $x$ allein steht.
-- Prozentwert: $W = G \cdot \frac{p}{100}$.
+- Minus mal Minus ergibt Plus: $(-4) \cdot (-6) = 24$. Minus mal Plus ergibt Minus.
+- Subtrahieren heißt Gegenzahl addieren: $5 - (-3) = 5 + 3$.
+- Beim Einsetzen negativer Zahlen setzt du **Klammern**: $x^2$ für $x = -3$ ist $(-3)^2 = 9$.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Vereinfache: $5x - 3(x - 2)$.
+::: {.schrittweise titel="Termwert mit negativer Zahl"}
+Berechne $2x^2 - 3x$ für $x = -4$.
+
+::: {.schritt frage="Wie setzt du −4 ein?"}
+In Klammern: $2 \cdot (-4)^2 - 3 \cdot (-4)$.
+:::
+
+::: {.schritt}
+Erst die Potenz: $(-4)^2 = 16$, also $2 \cdot 16 + 12 = 32 + 12 = 44$.
+
+::: {.warum}
+$-3 \cdot (-4) = +12$, denn Minus mal Minus ergibt Plus.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Päckchen
+
+```{math-exercise}
+#| label: k8-grund-tg-5
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   q = 2..9
+#|   bedingung: a != b
+Berechne.
+
+a) $-{{a}} + {{b}} =$ _[{{-a+b}}]
+b) $-{{a}} - {{b}} =$ _[{{-a-b}}]
+c) $(-{{a}}) \cdot {{b}} =$ _[{{-a*b}}]
+d) $(-{{b*q}}) : (-{{b}}) =$ _[{{q}}]
+#| loesung
+a) ${{-a+b}}$ b) ${{-a-b}}$ c) ${{-a*b}}$ d) ${{q}}$, denn ${{q}} \cdot (-{{b}}) = -{{b*q}}$.
+```
+
+::: {.hint}
+Bei gleichen Vorzeichen ist das Ergebnis eines Produkts oder Quotienten positiv, bei verschiedenen negativ.
+:::
+
+**Aufgabe 2:** ★★ Berechne: $(-4) \cdot (-6) - 30 : (-5)$.
+
+```{math-exercise}
+#| label: k8-grund-tg-4
+_[30]
+```
+
+::: {.hint}
+$24 - (-6)$.
+:::
+
+::: {.solution}
+$24 + 6 = 30$.
+:::
+
+**Aufgabe 3** ★★ 💳 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-grund-tg-6
+#| zufall: |
+#|   a = {20, 30, 40, 50}
+#|   b = {60, 80, 100}
+#|   c = {5, 8, 10, 12}
+#|   m = {2, 3, 4}
+#|   bedingung: b > a
+Dein Konto steht bei $-{{a}}$ €. Du bekommst ${{b}}$ € Taschengeld. Danach werden ${{m}}$-mal ${{c}}$ € für ein Abo abgebucht. Wie hoch ist der Kontostand jetzt? (Minus-Zeichen nicht vergessen, falls nötig.)
+
+_[{{-a+b-m*c}}] €
+#| loesung
+$-{{a}} + {{b}} = {{b-a}}$, dann $-{{m}} \cdot {{c}} = -{{m*c}}$: ${{b-a}} - {{m*c}} = {{-a+b-m*c}}$ €.
+```
+
+::: {.hint}
+Rechne Schritt für Schritt: erst das Taschengeld, dann die Abbuchungen.
+:::
+
+**Aufgabe 4** ★★★ Termwert
+
+```{math-exercise}
+#| label: k8-grund-tg-7
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..6
+#|   s = 2..5
+Berechne den Wert des Terms ${{a}}x^2 - {{b}}x$ für $x = -{{s}}$.
+
+_[{{a*s*s + b*s}}]
+#| loesung
+${{a}} \cdot (-{{s}})^2 - {{b}} \cdot (-{{s}}) = {{a}} \cdot {{s*s}} + {{b*s}} = {{a*s*s + b*s}}$.
+```
+
+::: {.hint}
+Setze $-s$ in Klammern ein. Erst Potenz, dann Punktrechnung, dann Strichrechnung.
+:::
+
+## 2 · Terme zusammenfassen und Klammern auflösen
+
+::: {.merke}
+- Nur **gleichartige** Terme dürfen zusammengefasst werden: $3x + 2y - x = 2x + 2y$.
+- Plus vor der Klammer: Vorzeichen bleiben. Minus vor der Klammer: alle Vorzeichen drehen sich um.
+- Ausmultiplizieren: $k \cdot (a + b) = k \cdot a + k \cdot b$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Klammer mit Minus davor"}
+Vereinfache $7x - (2x - 5)$.
+
+::: {.schritt frage="Was passiert mit den Vorzeichen in der Klammer?"}
+Sie drehen sich um: $7x - 2x + 5$.
+:::
+
+::: {.schritt}
+Zusammenfassen: $5x + 5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 5** ★
+
+```{math-exercise}
+#| label: k8-grund-tg-8
+#| vars: x, y
+#| form: simplified
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 5..9
+#|   b = 2..6
+#|   c = 2..4
+#|   d = 2..9
+#|   e = 2..5
+#|   f = 1..4
+#|   bedingung: d > f
+Fasse zusammen.
+
+a) ${{a}}x + {{b}}x - {{c}}x =$ _[{{a+b-c}}*x]
+b) ${{a}}x + {{d}}y - {{c}}x + {{e}}y =$ _[{{a-c}}*x+{{d+e}}*y]
+c) ${{a}}x + {{d}} - {{c}}x - {{f}} =$ _[{{a-c}}*x+{{d-f}}]
+#| loesung
+a) ${{a+b-c}}x$ b) ${{a-c}}x + {{d+e}}y$ c) ${{a-c}}x + {{d-f}}$
+```
+
+::: {.hint}
+Sortiere nach der Variablen. Zahlen ohne Variable bilden eine eigene Gruppe.
+:::
+
+**Aufgabe 6** ★ Klammern auflösen
+
+```{math-exercise}
+#| label: k8-grund-tg-9
+#| vars: x
+#| form: simplified
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 6..12
+#|   b = 2..5
+#|   c = 1..9
+#|   d = 4..12
+#|   e = 1..9
+Löse die Klammern auf und vereinfache.
+
+a) ${{a}}x + ({{b}}x - {{c}}) =$ _[{{a+b}}*x-{{c}}]
+b) ${{a}}x - ({{b}}x + {{c}}) =$ _[{{a-b}}*x-{{c}}]
+c) ${{d}} - (x - {{e}}) =$ _[{{d+e}}-x]
+#| loesung
+a) ${{a+b}}x - {{c}}$ b) ${{a-b}}x - {{c}}$ c) ${{d}} - x + {{e}} = {{d+e}} - x$
+```
+
+::: {.hint}
+Steht ein Minus vor der Klammer, drehen sich alle Vorzeichen in der Klammer um.
+:::
+
+**Aufgabe 7:** ★★ Vereinfache: $5x - 3(x - 2)$.
 
 ```{math-exercise}
 #| label: k8-grund-tg-1
 #| vars: x
+#| form: simplified
 __[2*x + 6]
 ```
 
@@ -28,7 +208,124 @@ Minus vor der Klammer: $-3x + 6$.
 $2x + 6$.
 :::
 
-**Aufgabe 2:** Löse: $4x + 7 = 2x + 19$.
+**Aufgabe 8** ★★ Ausmultiplizieren
+
+```{math-exercise}
+#| label: k8-grund-tg-10
+#| vars: x
+#| form: expanded
+#| field-labels: a, b, c
+#| zufall: |
+#|   k = 2..9
+#|   a = 2..9
+#|   b = 2..9
+Multipliziere aus.
+
+a) ${{k}}(x + {{a}}) =$ _[{{k}}*x+{{k*a}}]
+b) ${{k}}({{a}}x - {{b}}) =$ _[{{k*a}}*x-{{k*b}}]
+c) $-{{k}}(x - {{a}}) =$ _[-{{k}}*x+{{k*a}}]
+#| loesung
+a) ${{k}}x + {{k*a}}$ b) ${{k*a}}x - {{k*b}}$ c) $-{{k}}x + {{k*a}}$, denn $-{{k}} \cdot (-{{a}}) = +{{k*a}}$.
+```
+
+::: {.hint}
+Jeder Summand in der Klammer wird mit dem Faktor vor der Klammer multipliziert, das Vorzeichen des Faktors gehört dazu.
+:::
+
+**Aufgabe 9** ★★★ Ausmultiplizieren und zusammenfassen
+
+```{math-exercise}
+#| label: k8-grund-tg-11
+#| vars: x
+#| form: simplified
+#| field-labels: a, b
+#| zufall: |
+#|   k = 2..5
+#|   m = 2..4
+#|   a = 3..8
+#|   b = 1..2
+#|   c = 7..9
+#|   bedingung: k*a > m*b
+Vereinfache so weit wie möglich.
+
+a) ${{k}}(x + {{a}}) + {{m}}(x - {{b}}) =$ _[{{k+m}}*x+{{k*a-m*b}}]
+b) ${{c}}x - {{k}}(x - {{a}}) =$ _[{{c-k}}*x+{{k*a}}]
+#| loesung
+a) ${{k}}x + {{k*a}} + {{m}}x - {{m*b}} = {{k+m}}x + {{k*a-m*b}}$ b) ${{c}}x - {{k}}x + {{k*a}} = {{c-k}}x + {{k*a}}$
+```
+
+::: {.hint}
+Erst beide Klammern auflösen, dann nach $x$ und Zahlen sortieren.
+:::
+
+**Aufgabe 10** ★★★ 🌱 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-grund-tg-12
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 2..5
+#|   b = 1..4
+#|   c = 2..6
+Ein Gemüsebeet ist $({{a}}x + {{b}})$ m lang und ${{c}}$ m breit. Für den Zaun brauchst du den Umfang. Gib den Umfang als vereinfachten Term in $x$ an.
+
+$U =$ _[{{2*a}}*x+{{2*b+2*c}}]
+#| loesung
+$U = 2 \cdot ({{a}}x + {{b}}) + 2 \cdot {{c}} = {{2*a}}x + {{2*b}} + {{2*c}} = {{2*a}}x + {{2*b+2*c}}$.
+```
+
+::: {.hint}
+Umfang eines Rechtecks: zweimal die Länge plus zweimal die Breite.
+:::
+
+## 3 · Gleichungen lösen
+
+::: {.merke}
+- Auf beiden Seiten dasselbe tun, bis $x$ allein steht (Äquivalenzumformung).
+- Erst Klammern auflösen und zusammenfassen, dann $x$-Terme auf eine Seite bringen.
+- **Probe:** Lösung in die Ausgangsgleichung einsetzen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Klammer und x auf beiden Seiten"}
+Löse $3(x + 2) = 2x + 11$.
+
+::: {.schritt frage="Womit beginnst du?"}
+Klammer auflösen: $3x + 6 = 2x + 11$.
+:::
+
+::: {.schritt}
+$x$-Terme sammeln ($\mid -2x$): $x + 6 = 11$, dann $\mid -6$: $x = 5$.
+:::
+
+::: {.schritt}
+**Probe:** links $3 \cdot 7 = 21$, rechts $2 \cdot 5 + 11 = 21$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k8-grund-tg-13
+#| zufall: |
+#|   a = 2..9
+#|   x = 2..12
+#|   b = 1..15
+#|   c = a*x + b
+Löse die Gleichung ${{a}}x + {{b}} = {{c}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x + {{b}} = {{c}} \mid -{{b}}$, also ${{a}}x = {{a*x}} \mid :{{a}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Erst die Zahl ohne $x$ auf die andere Seite, dann durch die Zahl vor $x$ teilen.
+:::
+
+**Aufgabe 12:** ★★ Löse: $4x + 7 = 2x + 19$.
 
 ```{math-exercise}
 #| label: k8-grund-tg-2
@@ -43,32 +340,98 @@ $-2x$, dann $-7$.
 $2x = 12$, $x = 6$.
 :::
 
-**Aufgabe 3:** Wie viel sind 35 % von 240?
+**Aufgabe 13** ★★ Klammer
 
 ```{math-exercise}
-#| label: k8-grund-tg-3
-_[84]
+#| label: k8-grund-tg-14
+#| zufall: |
+#|   a = 2..6
+#|   x = 2..9
+#|   b = 1..8
+#|   c = a*(x + b)
+Löse ${{a}}(x + {{b}}) = {{c}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}(x + {{b}}) = {{c}}$ ergibt ${{a}}x + {{a*b}} = {{c}} \mid -{{a*b}}$, also ${{a}}x = {{a*x}}$ und $x = {{x}}$. Probe: ${{a}} \cdot ({{x}} + {{b}}) = {{c}}$ ✓
 ```
 
 ::: {.hint}
-$240 \cdot 0{,}35$.
+Löse zuerst die Klammer auf oder teile beide Seiten durch die Zahl vor der Klammer.
 :::
 
-::: {.solution}
-$84$.
-:::
-
-**Aufgabe 4:** Berechne: $(-4) \cdot (-6) - 30 : (-5)$.
+**Aufgabe 14** ★★★ Klammer und $x$ auf beiden Seiten
 
 ```{math-exercise}
-#| label: k8-grund-tg-4
-_[30]
+#| label: k8-grund-tg-15
+#| zufall: |
+#|   a = 3..6
+#|   c = 1..2
+#|   x = 2..9
+#|   b = 1..6
+#|   d = a*(x + b) - c*x
+Löse ${{a}}(x + {{b}}) = {{c}}x + {{d}}$. $x =$ _[{{x}}]
+#| loesung
+${{a}}x + {{a*b}} = {{c}}x + {{d}} \mid -{{c}}x$, also ${{a-c}}x + {{a*b}} = {{d}} \mid -{{a*b}}$, also ${{a-c}}x = {{d-a*b}}$ und $x = {{x}}$.
 ```
 
 ::: {.hint}
-$24 - (-6)$.
+Löse die Klammer auf, sammle alle $x$-Terme links und alle Zahlen rechts.
+:::
+
+**Aufgabe 15** ★★ 📱 Tarife vergleichen
+
+```{math-exercise}
+#| label: k8-grund-tg-16
+#| zufall: |
+#|   g1 = {4, 5, 8}
+#|   p1 = 3..5
+#|   p2 = 1..2
+#|   x = 2..8
+#|   g2 = g1 + x*(p1 - p2)
+Tarif A kostet ${{g1}}$ € Grundgebühr plus ${{p1}}$ € je GB. Tarif B kostet ${{g2}}$ € Grundgebühr plus ${{p2}}$ € je GB. Bei wie vielen GB kosten beide Tarife gleich viel? Stelle eine Gleichung auf.
+
+_[{{x}}] GB
+#| loesung
+${{g1}} + {{p1}}x = {{g2}} + {{p2}}x \mid -{{p2}}x \mid -{{g1}}$ ergibt ${{p1-p2}}x = {{g2-g1}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Beide Kosten mit $x$ GB als Term aufschreiben und gleichsetzen.
+:::
+
+**Aufgabe 16** ★★★ 🔢 Zahlenrätsel
+
+```{math-exercise}
+#| label: k8-grund-tg-17
+#| zufall: |
+#|   a = 2..4
+#|   d = 1..3
+#|   x = 15..30
+#|   bedingung: x > (a + 1)*d
+#|   b = x - (a + 1)*d
+Ich denke mir eine Zahl, multipliziere sie mit ${{a}}$ und addiere ${{b}}$. Das Ergebnis ist genauso groß wie das ${{a+1}}$-Fache der um ${{d}}$ verminderten Zahl. Welche Zahl habe ich mir gedacht?
+
+_[{{x}}]
+#| loesung
+${{a}}x + {{b}} = {{a+1}}(x - {{d}})$ ergibt ${{a}}x + {{b}} = {{a+1}}x - {{(a+1)*d}}$, also $x = {{b + (a+1)*d}}$.
+```
+
+::: {.hint}
+Nenne die gedachte Zahl $x$ und schreibe beide Seiten als Terme auf.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Das Alter
+
+```{math-exercise}
+#| label: k8-grund-tg-18
+Die Mutter ist $36$ Jahre alt, ihre Tochter $12$. In wie vielen Jahren ist die Mutter doppelt so alt wie die Tochter?
+
+In _[12] Jahren.
+```
+
+::: {.hint}
+Nach $t$ Jahren sind beide $t$ Jahre älter: $36 + t = 2 \cdot (12 + t)$.
 :::
 
 ::: {.solution}
-$24 + 6 = 30$.
+$36 + t = 24 + 2t$, also $t = 12$. Probe: Mutter $48$, Tochter $24$ ✓
 :::

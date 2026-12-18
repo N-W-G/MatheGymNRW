@@ -1,0 +1,266 @@
+---
+title: "Wahrscheinlichkeit auffrischen"
+description: "Wiederholung aus Klasse 7: relative Häufigkeit, Laplace-Wahrscheinlichkeit und Gegenereignis."
+engine: markdown
+---
+
+Wie wahrscheinlich ist ein Treffer? Mit Wahrscheinlichkeiten startest du in Klasse 8 direkt in die mehrstufigen Zufallsexperimente.
+
+## 1 · Relative Häufigkeit und Wahrscheinlichkeit schätzen
+
+::: {.merke}
+Relative Häufigkeit $= \frac{\text{Anzahl der Treffer}}{\text{Anzahl der Versuche}}$. Bei vielen Versuchen ist sie ein guter Schätzwert für die Wahrscheinlichkeit. Erwartete Treffer $\approx$ Anzahl der Versuche $\cdot$ Wahrscheinlichkeit.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Freiwürfe"}
+Ben trifft bei $40$ Freiwürfen $28$-mal. Wie viele Treffer erwartest du bei $100$ Würfen?
+
+::: {.schritt frage="Wie groß ist die relative Häufigkeit?"}
+$\frac{28}{40} = 0{,}7$.
+:::
+
+::: {.schritt}
+Bei $100$ Würfen erwartest du etwa $100 \cdot 0{,}7 = 70$ Treffer.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🏀
+
+```{math-exercise}
+#| label: k8-grund-wk-1
+#| thema: klasse-7/07-wahrscheinlichkeit/02-relative-haeufigkeit
+#| mode: numeric
+#| zufall: |
+#|   n = {20, 25, 40, 50}
+#|   a = 3..30
+#|   bedingung: 3*a < 2*n
+#|   bedingung: (a*100) % n == 0
+Lea wirft ${{n}}$-mal auf den Korb und trifft ${{a}}$-mal. Gib die relative Häufigkeit der Treffer als Dezimalzahl an.
+
+_[{{(a*100//n)/100}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = {{(a*100//n)/100}}$
+```
+
+::: {.hint}
+Treffer durch Versuche teilen.
+:::
+
+**Aufgabe 2** ★★ 🎰 Erwartete Anzahl
+
+```{math-exercise}
+#| label: k8-grund-wk-2
+#| thema: klasse-7/07-wahrscheinlichkeit/02-relative-haeufigkeit
+#| zufall: |
+#|   p = {20, 25, 40, 50, 60, 75}
+#|   n = {20, 40, 60, 80, 100, 200}
+In einem Spiel gewinnt man mit der Wahrscheinlichkeit ${{p}}\,\%$. Wie oft gewinnt man etwa bei ${{n}}$ Spielen?
+
+etwa _[{{n*p//100}}]-mal
+#| loesung
+${{n}} \cdot {{p/100}} = {{n*p//100}}$.
+```
+
+::: {.hint}
+Anzahl der Spiele mal Wahrscheinlichkeit.
+:::
+
+**Aufgabe 3** ★★ 🏀 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-grund-wk-3
+#| thema: klasse-7/07-wahrscheinlichkeit/02-relative-haeufigkeit
+#| mode: numeric
+#| field-labels: Trefferquote, erwartete Treffer
+#| zufall: |
+#|   n = {20, 40, 50}
+#|   m = {40, 60, 80, 100, 200}
+#|   a = 5..30
+#|   bedingung: a < n
+#|   bedingung: (m*a) % n == 0
+#|   bedingung: (a*100) % n == 0
+In einer Trainingsstunde trifft Emil bei ${{n}}$ Freiwürfen ${{a}}$-mal. Wie groß ist seine Trefferquote (als Dezimalzahl)? Wie viele Treffer erwartest du bei ${{m}}$ Würfen?
+
+Quote: _[{{(a*100//n)/100}}] erwartete Treffer: _[{{m*a//n}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = {{(a*100//n)/100}}$. ${{m}} \cdot {{(a*100//n)/100}} = {{m*a//n}}$.
+```
+
+::: {.hint}
+Die Trefferquote ist die relative Häufigkeit.
+:::
+
+## 2 · Laplace-Wahrscheinlichkeit
+
+::: {.merke}
+Bei gleich wahrscheinlichen Ergebnissen gilt $P(E) = \frac{\text{Anzahl der günstigen Ergebnisse}}{\text{Anzahl aller Ergebnisse}}$. Gegenereignis: $P(\text{nicht } E) = 1 - P(E)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Würfel"}
+Ein Würfel wird geworfen. Wie wahrscheinlich ist eine Zahl größer als $4$?
+
+::: {.schritt frage="Welche Ergebnisse sind günstig?"}
+Die $5$ und die $6$: $2$ von $6$ Ergebnissen.
+:::
+
+::: {.schritt}
+$P = \frac{2}{6} = \frac13$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 4** ★ 🎲
+
+```{math-exercise}
+#| label: k8-grund-wk-4
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| field-labels: größer, kleiner, nicht
+#| zufall: |
+#|   k = 2..5
+Ein Würfel wird geworfen. Gib die Wahrscheinlichkeiten als Bruch an.
+
+$P(\text{größer als } {{k}}) =$ _[{{6-k}}/6] $P(\text{kleiner als } {{k}}) =$ _[{{k-1}}/6] $P(\text{nicht } {{k}}) =$ _[5/6]
+#| loesung
+Günstig sind ${{6-k}}$, ${{k-1}}$ bzw. $5$ von $6$ Ergebnissen: $\frac{ {{6-k}} }{6}$, $\frac{ {{k-1}} }{6}$, $\frac56$.
+```
+
+::: {.hint}
+Zähle die günstigen Ergebnisse und teile durch die Anzahl aller Ergebnisse.
+:::
+
+**Aufgabe 5** ★ Urne
+
+```{math-exercise}
+#| label: k8-grund-wk-5
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| field-labels: rot, blau, grün
+#| zufall: |
+#|   r = 2..6
+#|   b = 2..6
+#|   g = 1..4
+#|   n = r + b + g
+In einer Urne liegen ${{r}}$ rote, ${{b}}$ blaue und ${{g}}$ grüne Kugeln. Eine Kugel wird zufällig gezogen. Gib die Wahrscheinlichkeiten als Bruch an (Kürzen ist nicht nötig).
+
+$P(\text{rot}) =$ _[{{r}}/{{n}}] $P(\text{blau}) =$ _[{{b}}/{{n}}] $P(\text{grün}) =$ _[{{g}}/{{n}}]
+#| loesung
+Insgesamt ${{n}}$ Kugeln: $\frac{ {{r}} }{ {{n}} }$, $\frac{ {{b}} }{ {{n}} }$, $\frac{ {{g}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Erst alle Kugeln zusammenzählen.
+:::
+
+**Aufgabe 6** ★★ 🎟️ Gegenereignis
+
+```{math-exercise}
+#| label: k8-grund-wk-6
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| field-labels: Gewinn, kein Gewinn
+#| zufall: |
+#|   n = {20, 25, 40, 50}
+#|   w = {3, 4, 5, 6}
+Auf der Tombola liegen ${{n}}$ Lose, davon sind ${{w}}$ Gewinnlose. Du ziehst ein Los. Wie groß ist die Wahrscheinlichkeit für einen Gewinn, wie groß für keinen Gewinn?
+
+$P(\text{Gewinn}) =$ _[{{w}}/{{n}}] $P(\text{kein Gewinn}) =$ _[{{n-w}}/{{n}}]
+#| loesung
+$\frac{ {{w}} }{ {{n}} }$ und $1 - \frac{ {{w}} }{ {{n}} } = \frac{ {{n-w}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Die Nieten sind alle Lose, die keine Gewinne sind.
+:::
+
+**Aufgabe 7** ★★ Wahrscheinlichkeit in Prozent
+
+```{math-exercise}
+#| label: k8-grund-wk-7
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   n1 = {4, 5, 10}
+#|   n2 = {20, 25, 50}
+#|   n3 = {8, 40}
+#|   a1 = 1..3
+#|   a2 = 1..3
+#|   a3 = 1..3
+Gib die Wahrscheinlichkeit in Prozent an. Du kannst die Zahl mit oder ohne Prozentzeichen eingeben.
+
+a) $P = \frac{ {{a1}} }{ {{n1}} }$ ist _[{{a1*100/n1}}] %
+b) $P = \frac{ {{a2}} }{ {{n2}} }$ ist _[{{a2*100/n2}}] %
+c) $P = \frac{ {{a3}} }{ {{n3}} }$ ist _[{{a3*100/n3}}] %
+#| loesung
+a) ${{a1*100/n1}}\,\%$ b) ${{a2*100/n2}}\,\%$ c) ${{a3*100/n3}}\,\%$ (Bruch als Dezimalzahl, dann mal $100$)
+```
+
+::: {.hint}
+Dezimalzahl berechnen (Zähler durch Nenner) und mit $100$ multiplizieren.
+:::
+
+**Aufgabe 8** ★★ 🎡 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-grund-wk-8
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| field-labels: rot oder gelb
+#| zufall: |
+#|   n = {8, 10, 12}
+#|   r = 2..3
+#|   g = 1..2
+#|   b = 1..2
+#|   bedingung: r + g + b < n
+Ein Glücksrad hat ${{n}}$ gleich große Felder: ${{r}}$ rote, ${{g}}$ gelbe, ${{b}}$ blaue, die übrigen sind weiß. Wie groß ist die Wahrscheinlichkeit, dass der Zeiger auf Rot oder Gelb stehen bleibt?
+
+$P =$ _[{{r+g}}/{{n}}]
+#| loesung
+Günstig sind ${{r}} + {{g}} = {{r+g}}$ Felder von ${{n}}$: $\frac{ {{r+g}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Bei „oder“ zählst du die günstigen Felder beider Farben zusammen.
+:::
+
+**Aufgabe 9** ★★★ 🍬 Umkehraufgabe
+
+```{math-exercise}
+#| label: k8-grund-wk-9
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| zufall: |
+#|   n = {12, 14, 16, 18, 20}
+#|   r = 3..5
+Eine Tüte enthält ${{n}}$ Bonbons, davon ${{r}}$ rote. Wie viele rote Bonbons musst du dazulegen, damit die Wahrscheinlichkeit für ein rotes Bonbon genau $\frac12$ beträgt?
+
+_[{{n-2*r}}] rote Bonbons
+#| loesung
+Mit $x$ roten mehr: $\frac{ {{r}} + x }{ {{n}} + x } = \frac12$, also $2 \cdot ({{r}} + x) = {{n}} + x$ und $x = {{n-2*r}}$.
+```
+
+::: {.hint}
+Nach dem Dazulegen steigen die Zahl der roten **und** die Gesamtzahl um denselben Wert $x$.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe: Zwei Würfel
+
+```{math-exercise}
+#| label: k8-grund-wk-10
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| field-labels: Summe 7, Summe 12
+Zwei Würfel werden geworfen. Es gibt $36$ gleich wahrscheinliche Ergebnispaare. Wie groß ist die Wahrscheinlichkeit, dass die Augensumme $7$ ist? Und dass sie $12$ ist?
+
+$P(7) =$ _[1/6] $P(12) =$ _[1/36]
+```
+
+::: {.hint}
+Schreibe alle Paare auf, die zusammen $7$ ergeben: $1+6$, $2+5$ und so weiter.
+:::
+
+::: {.solution}
+Sieben ergibt sich bei $(1|6), (2|5), (3|4), (4|3), (5|2), (6|1)$: $\frac{6}{36} = \frac16$. Zwölf nur bei $(6|6)$: $\frac{1}{36}$.
+:::
