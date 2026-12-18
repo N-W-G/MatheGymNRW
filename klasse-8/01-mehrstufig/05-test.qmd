@@ -106,13 +106,13 @@ $12\;\;58\;\;07\;\;31\;\;46\;\;20\;\;93\;\;66\;\;03\;\;75$
 #| label: k8-mehr-test-7
 #| thema: klasse-8/01-mehrstufig/04-simulation
 #| field-labels: a, b, c
-a) Wie viele der 10 Ziffern stehen für „Treffer“? _[4]
+a) Wie viele der 20 Ziffern stehen für „Treffer“? _[10]
 b) In wie vielen Durchgängen sind beide Würfe Treffer? _[4]
 c) Wie groß ist die relative Häufigkeit für „beide Treffer“? _[2/5]
 ```
 
 ::: {.solution}
-a) 40 % von 10 sind 4. b) Beide Ziffern $\le 3$: $12, 31, 20, 03$ → 4 Durchgänge. c) $\frac{4}{10} = \frac25$.
+a) Treffer sind die Ziffern 0 bis 3; sie kommen in 12, 07, 31, 20, 93, 03 vor, zusammen 10 von 20 Ziffern. b) Beide Ziffern $\le 3$: $12, 31, 20, 03$ → 4 Durchgänge. c) $\frac{4}{10} = \frac25$.
 :::
 
 **Aufgabe 8 – Tombola** (2 P.): In einer Trommel liegen 5 Lose, 2 davon sind Gewinne. Es werden drei Lose ohne Zurücklegen gezogen.

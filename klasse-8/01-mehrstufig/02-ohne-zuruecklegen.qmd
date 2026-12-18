@@ -192,17 +192,19 @@ $P(rrr) = \frac35 \cdot \frac24 \cdot \frac13 = \frac{6}{60} = \frac{1}{10}$.
 ```{math-exercise}
 #| label: k8-mehr-ohne-7
 #| zufall: |
-#|   k = 1..4
-#|   z = (6-k)*(6-k)*(6-k)
-Ein Würfel wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit, dass **jedes Mal** eine Zahl größer als {{k}} fällt?
+#|   r = 2..4
+#|   b = 2..4
+#|   n = r + b
+#|   g = ggT(r*b, n*(n-1))
+In einem Beutel sind {{r}} rote und {{b}} blaue Kugeln. Es wird zweimal **ohne Zurücklegen** gezogen. Wie groß ist die Wahrscheinlichkeit für „erst rot, dann blau“?
 
-$P =$ _[{{z}}/216]
+$P(rb) =$ _[{{r*b//g}}/{{n*(n-1)//g}}]
 #| loesung
-Je Wurf: ${{6-k}}$ von 6 Zahlen passen, also $\frac{ {{6-k}} }{6}$. Dreimal: $\left(\frac{ {{6-k}} }{6}\right)^3 = \frac{ {{z}} }{216}$.
+$\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{n-1}} } = \frac{ {{r*b}} }{ {{n*(n-1)}} } = \frac{ {{r*b//g}} }{ {{n*(n-1)//g}} }$
 ```
 
 ::: {.hint}
-Die Würfe beeinflussen sich nicht. Zähle, wie viele Zahlen größer sind.
+Nach dem ersten Zug (rot) ist eine Kugel weniger im Beutel, die Zahl der blauen bleibt gleich.
 :::
 
 **Aufgabe 8** ★★ 👜
@@ -244,7 +246,7 @@ $\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r-1}} }{ {{n-1}} } \cdot \frac{ {{r-2}} 
 Zähler und Nenner werden mit jedem Zug um 1 kleiner.
 :::
 
-**Aufgabe 10** ★★★ 🏀
+**Aufgabe 10** ★★ 🏀 (Zusatz: Baum mit Abbruch – kein Ziehen, aber derselbe Baumtrick)
 
 Lea trifft beim Freiwurf mit der Wahrscheinlichkeit $0{,}6$. Sie wirft **höchstens dreimal** und hört beim ersten Treffer auf.
 
@@ -271,7 +273,7 @@ Bei einer Tombola liegen 20 Lose in der Trommel, 5 davon sind Gewinne. Familie K
 
 ```{math-exercise}
 #| label: k8-mehr-ohne-11
-Wie groß ist die Wahrscheinlichkeit, dass **alle drei** Lose Nieten sind? (Als Bruch oder Dezimalzahl)
+Wie groß ist die Wahrscheinlichkeit, dass **alle drei** Lose Nieten sind? (Gib den Bruch an.)
 
 $P =$ _[91/228]
 ```

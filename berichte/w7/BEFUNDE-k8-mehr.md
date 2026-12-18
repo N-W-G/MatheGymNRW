@@ -48,3 +48,7 @@ Inhaltlich sauber: Alle Baum-/Pfadwerte, Summenregel- und Gegenereignisaufgaben,
 Ganzzahligkeit) und die Simulationsauszählungen in 04 stimmen. Zufallsbereiche liefern realistische Größen. Einziger harter Fehler
 ist die Ziffernzählung in Testaufgabe 7a. Sonst vor allem Themenmischung in Lektion 02 (unabhängige Würfe/Abbruchbaum) und zwei
 Stellen mit unpassender Toleranz/Eingabehinweis. Test deckt alle fünf Lektionen ab, 19 P. in 45 min plausibel.
+
+## Nachbesserung
+Erledigt: A (test-7 a: 20 Ziffern, Antwort 10), B (ohne-7 ersetzt durch Ziehen ohne Zurücklegen, ohne-10 auf ★★ mit Zusatz-Hinweis, ohne-11 Hinweis „Bruch“, sum-11 auf ★★, sum-12 ohne Toleranz).
+Offen: alle C-Punkte.

@@ -255,7 +255,7 @@ Also $1 - \frac{ {{r*(r-1)}} }{ {{n*(n-1)}} } = \frac{ {{n*(n-1) - r*(r-1)}} }{ 
 Gegenereignis: Es wird zweimal rot gezogen.
 :::
 
-**Aufgabe 11** ★★★ 🎲
+**Aufgabe 11** ★★ 🎲
 
 ```{math-exercise}
 #| label: k8-mehr-sum-11
@@ -281,7 +281,6 @@ Wie wahrscheinlich ist „mindestens eine Sechs“, wenn man öfter würfelt? Re
 ```{math-exercise}
 #| label: k8-mehr-sum-12
 #| mode: numeric
-#| tolerance: 0.6
 #| field-labels: a, b
 a) Wie groß ist $P(\text{mindestens eine Sechs})$ bei 3 Würfen, in Prozent auf ganze Prozent gerundet? _[42] %
 b) Wie oft muss man mindestens würfeln, damit diese Wahrscheinlichkeit größer als 50 % ist? _[4]
