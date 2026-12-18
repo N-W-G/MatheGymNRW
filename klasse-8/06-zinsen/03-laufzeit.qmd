@@ -1,0 +1,613 @@
+---
+title: "Laufzeit, Zinssatz und Anfangskapital"
+description: "Durch Probieren die Laufzeit oder den Zinssatz finden, das Anfangskapital zurückrechnen, gemischte Sachaufgaben."
+engine: markdown
+---
+
+Bisher war immer klar, wie lange und zu welchem Zinssatz das Geld angelegt wird. Jetzt fragst du
+rückwärts: **Wie lange** dauert es, bis ein Ziel erreicht ist? **Welcher Zinssatz** reicht dafür?
+**Wie viel** muss man heute anlegen? Die Gleichung $K_0 \cdot q^n = K_n$ nach $n$ oder $q$
+aufzulösen lernst du erst später – hier **probierst du systematisch**.
+
+## 1 · Wie lange dauert es? (Laufzeit durch Probieren)
+
+::: {.merke}
+Rechne Jahr für Jahr $K_0 \cdot q^n$ (Taschenrechner, Tabelle) für $n = 1, 2, 3, \dots$,
+bis das Ziel **zum ersten Mal erreicht oder überschritten** ist. Die Antwort ist ein ganzes Jahr.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ab wann sind 1 500 € erreicht?"}
+$1\,000$ € werden zu $5\,\%$ angelegt (Zinseszins). Nach wie vielen Jahren sind es erstmals mindestens $1\,500$ €?
+
+::: {.schritt frage="Wie gehst du vor?"}
+Du rechnest $1\,000 \cdot 1{,}05^n$ für verschiedene $n$ aus und trägst die Werte in eine Tabelle ein.
+:::
+
+::: {.schritt frage="Welche Werte kommen heraus?"}
+| $n$ | 4 | 6 | 8 | 9 |
+|---|---|---|---|---|
+| $1\,000 \cdot 1{,}05^n$ | $1\,215{,}51$ | $1\,340{,}10$ | $1\,477{,}46$ | $1\,551{,}33$ |
+
+Nach 8 Jahren sind es noch weniger als $1\,500$ €, nach 9 Jahren schon mehr.
+:::
+
+::: {.schritt}
+**Ergebnis:** Nach 9 Jahren ist das Ziel zum ersten Mal erreicht.
+
+::: {.warum}
+Das Guthaben wächst jedes Jahr, deshalb reicht es, die erste Stelle zu finden, an der das Ziel überschritten
+wird. Mit großen Schritten (4, 6, 8 …) kommst du schneller in die Nähe.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Tabelle ausfüllen
+
+```{math-exercise}
+#| label: k8-zins-37
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: nach 1 Jahr, nach 2 Jahren, nach 3 Jahren, Jahre bis zum Ziel
+#| zufall: |
+#|   K = {1000, 2000, 2500, 5000}
+#|   E1 = K*6//5
+#|   E2 = round(K*1.44, 2)
+#|   E3 = round(K*1.728, 2)
+#|   ziel = K*3//2
+$K_0 = {{K}}$ € wachsen mit $20\,\%$ pro Jahr (Zinseszins).
+
+Nach 1 Jahr: _[{{E1}}] €
+
+Nach 2 Jahren: _[{{E2}}] €
+
+Nach 3 Jahren: _[{{E3}}] €
+
+Nach wie vielen Jahren sind es erstmals mehr als ${{ziel}}$ €? _[3] Jahre
+#| loesung
+Mal $1{,}2$: ${{E1}}$ €, ${{E2|2}}$ €, ${{E3|2}}$ €.
+
+Nach 2 Jahren (${{E2|2}} < {{ziel}}$) ist das Ziel noch nicht erreicht, nach 3 Jahren (${{E3|2}} > {{ziel}}$) schon: **3 Jahre**.
+```
+
+::: {.hint}
+Pro Jahr wird mit $q = 1{,}2$ malgenommen.
+:::
+
+**Aufgabe 2** ★★
+
+```{math-exercise}
+#| label: k8-zins-38
+#| mode: numeric
+#| zufall: |
+#|   K = {1000, 2000, 3000, 4000, 5000}
+#|   p = {3, 4, 5, 6}
+#|   n = 5..14
+#|   q = round(1 + p/100, 4)
+#|   lo = K*q^(n - 1)
+#|   hi = K*q^n
+#|   ziel = (floor(lo/10) + 1)*10
+#|   bedingung: ziel <= hi
+Ein Guthaben von ${{K}}$ € wird mit ${{p}}\,\%$ verzinst (Zinseszins). Nach wie vielen Jahren sind es erstmals mindestens ${{ziel}}$ €?
+
+_[{{n}}] Jahre
+#| loesung
+Nach ${{n - 1}}$ Jahren: ${{K}} \cdot {{q}}^{ {{n - 1}} } = {{lo|2}}$ €, das reicht noch nicht.
+
+Nach ${{n}}$ Jahren: ${{K}} \cdot {{q}}^{ {{n}} } = {{hi|2}}$ €, das Ziel ist erreicht.
+```
+
+::: {.hint}
+Probiere mit Schritten von etwa 3 bis 5 Jahren und taste dich dann an die Stelle heran, an der das Ziel überschritten wird.
+:::
+
+**Aufgabe 3** ★★ 🎮 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-39
+#| mode: numeric
+#| zufall: |
+#|   name = {"Jan", "Mira", "Tarik", "Eva"}
+#|   K = {800, 1000, 1500, 2000}
+#|   p = {2, 3, 4, 5}
+#|   n = 4..12
+#|   q = round(1 + p/100, 4)
+#|   lo = K*q^(n - 1)
+#|   hi = K*q^n
+#|   ziel = (floor(lo/10) + 1)*10
+#|   bedingung: ziel <= hi
+{{name}} spart auf einen Gaming-PC für ${{ziel}}$ €. Heute sind ${{K}}$ € auf dem Konto, verzinst mit ${{p}}\,\%$ (Zinseszins, keine weiteren Einzahlungen). Nach wie vielen Jahren reicht das Geld erstmals?
+
+_[{{n}}] Jahre
+#| loesung
+Nach ${{n - 1}}$ Jahren: ${{lo|2}}$ € (zu wenig). Nach ${{n}}$ Jahren: ${{hi|2}}$ € (genug).
+```
+
+::: {.hint}
+Das Geld muss mindestens so viel wie der Preis sein.
+:::
+
+**Aufgabe 4** ★★★ Verdopplung
+
+```{math-exercise}
+#| label: k8-zins-40
+#| mode: numeric
+#| zufall: |
+#|   K = {1000, 2000, 2500, 4000}
+#|   p = {3, 4, 5, 6, 8, 10, 12}
+#|   n = (p == 3 and 24) or (p == 4 and 18) or (p == 5 and 15) or (p == 6 and 12) or (p == 8 and 10) or (p == 10 and 8) or 7
+#|   q = round(1 + p/100, 4)
+#|   E1 = round(K*q^(n - 1), 2)
+#|   E2 = round(K*q^n, 2)
+#|   D = 2*K
+Wie viele Jahre dauert es, bis sich ein Guthaben von ${{K}}$ €, das in einem Aktienfonds mit durchschnittlich ${{p}}\,\%$ Wachstum pro Jahr (Zinseszins-Rechnung) angelegt ist, verdoppelt hat, also mindestens ${{D}}$ € erreicht?
+
+_[{{n}}] Jahre
+#| loesung
+Nach ${{n - 1}}$ Jahren: ${{E1|2}}$ € (noch keine ${{D}}$ €). Nach ${{n}}$ Jahren: ${{E2|2}}$ € – verdoppelt.
+```
+
+::: {.hint}
+Es hilft, zuerst nur mit dem Faktor zu rechnen: Wann ist $q^n$ zum ersten Mal mindestens $2$?
+:::
+
+**Aufgabe 5** ★★★ Wann überholt A die Bank B?
+
+```{math-exercise}
+#| label: k8-zins-41
+#| mode: numeric
+#| zufall: |
+#|   KA = {1000, 1500, 2000}
+#|   KB = {1500, 2000, 2500}
+#|   pA = {8, 10}
+#|   pB = {2, 3}
+#|   n = 1..12
+#|   E1A = round(KA*(1 + pA/100)^(n - 1), 2)
+#|   E1B = round(KB*(1 + pB/100)^(n - 1), 2)
+#|   E2A = round(KA*(1 + pA/100)^n, 2)
+#|   E2B = round(KB*(1 + pB/100)^n, 2)
+#|   bedingung: E1A < E1B
+#|   bedingung: E2A >= E2B
+Zwei Geldanlagen (Zinseszins-Rechnung, keine Einzahlungen): Anlage A (Aktienfonds) hat ${{KA}}$ € und ${{pA}}\,\%$ Wachstum pro Jahr, Konto B hat ${{KB}}$ € und ${{pB}}\,\%$ Zinsen. Nach wie vielen Jahren hat Anlage A zum ersten Mal mindestens so viel Geld wie Konto B?
+
+_[{{n}}] Jahre
+#| loesung
+Nach ${{n - 1}}$ Jahren: A ${{E1A|2}}$ €, B ${{E1B|2}}$ € (A liegt noch zurück).
+
+Nach ${{n}}$ Jahren: A ${{E2A|2}}$ €, B ${{E2B|2}}$ € – A hat B eingeholt.
+```
+
+::: {.hint}
+Rechne beide Kontostände jeweils für dasselbe $n$ aus und vergleiche.
+:::
+
+## 2 · Welcher Zinssatz? (Zinssatz durch Probieren)
+
+::: {.merke}
+Gesucht ist $q$ in $K_0 \cdot q^n = K_n$. Probiere ganze Prozentsätze ($q = 1{,}02;\ 1{,}03;\ 1{,}04 \dots$),
+bis $K_0 \cdot q^n$ genau das gegebene Endkapital ergibt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Zinssatz war es?"}
+Aus $2\,000$ € wurden in 3 Jahren $2\,315{,}25$ € (Zinseszins). Wie hoch war der Zinssatz?
+
+::: {.schritt frage="Womit startest du?"}
+Du probierst einen Zinssatz, zum Beispiel $3\,\%$: $2\,000 \cdot 1{,}03^3 \approx 2\,185{,}45$. Das ist zu wenig, der Zinssatz muss höher sein.
+:::
+
+::: {.schritt}
+$4\,\%$: $2\,000 \cdot 1{,}04^3 \approx 2\,249{,}73$. Immer noch zu wenig.
+:::
+
+::: {.schritt}
+$5\,\%$: $2\,000 \cdot 1{,}05^3 = 2\,315{,}25$. Das passt genau.
+
+**Ergebnis:** Der Zinssatz betrug $5\,\%$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k8-zins-42
+#| mode: numeric
+#| zufall: |
+#|   K = {1000, 2000, 2500, 5000}
+#|   p = 2..8
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q^2, 2)
+Aus ${{K}}$ € werden in 2 Jahren ${{E|2}}$ € (Zinseszins, ganzer Prozentsatz). Wie hoch ist der Zinssatz?
+
+_[{{p}}] %
+#| loesung
+Probe: ${{K}} \cdot {{q}}^2 = {{E|2}}$ €. Der Zinssatz beträgt ${{p}}\,\%$.
+```
+
+::: {.hint}
+Rechne mit dem Taschenrechner $K \cdot q^2$ für $q = 1{,}02;\ 1{,}03 \dots$ und vergleiche mit dem Endkapital.
+:::
+
+**Aufgabe 7** ★★
+
+```{math-exercise}
+#| label: k8-zins-43
+#| mode: numeric
+#| zufall: |
+#|   K = {1500, 2000, 3000, 4000, 6000}
+#|   p = 2..9
+#|   n = 4..8
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q^n, 2)
+Ein Guthaben von ${{K}}$ € ist in ${{n}}$ Jahren auf ${{E|2}}$ € angewachsen (Zinseszins, ganzer Prozentsatz). Wie hoch war der Zinssatz?
+
+_[{{p}}] %
+#| loesung
+Probe: ${{K}} \cdot {{q}}^{ {{n}} } = {{E|2}}$ €. Der Zinssatz beträgt ${{p}}\,\%$.
+```
+
+::: {.hint}
+Beginne in der Mitte (etwa $5\,\%$) und schau, ob das Ergebnis zu groß oder zu klein ist. Dann geht es nach oben oder unten weiter.
+:::
+
+**Aufgabe 8** ★★ 🚲 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-44
+#| mode: numeric
+#| zufall: |
+#|   name = {"Ayla", "Moritz", "Fenja", "Dario"}
+#|   K = {1200, 1800, 2400, 3000}
+#|   p = 2..6
+#|   n = 3..6
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q^n, 2)
+{{name}} hat vor ${{n}}$ Jahren ${{K}}$ € für ein E-Bike angelegt. Heute sind es ${{E|2}}$ €. Die Bank hat in dieser Zeit immer denselben ganzen Zinssatz gezahlt, die Zinsen blieben auf dem Konto. Welcher Zinssatz war das?
+
+_[{{p}}] %
+#| loesung
+Probe: ${{K}} \cdot {{q}}^{ {{n}} } = {{E|2}}$ €. Es waren ${{p}}\,\%$.
+```
+
+::: {.hint}
+Probiere ganze Zinssätze durch, bis das Endkapital genau stimmt.
+:::
+
+**Aufgabe 9** ★★★ Halbe Prozent
+
+```{math-exercise}
+#| label: k8-zins-45
+#| mode: numeric
+#| zufall: |
+#|   K = {2000, 2500, 4000, 5000}
+#|   p = {1.5, 2.5, 3.5, 4.5, 5.5}
+#|   n = 3..5
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q^n, 2)
+Aus ${{K}}$ € werden in ${{n}}$ Jahren ${{E|2}}$ € (Zinseszins). Der Zinssatz ist keine ganze Zahl, aber ein halber Prozentsatz (also $\dots,5\,\%$). Wie hoch ist er?
+
+_[{{p}}] %
+#| loesung
+Probe: ${{K}} \cdot {{q}}^{ {{n}} } = {{E|2}}$ €. Der Zinssatz beträgt ${{p}}\,\%$.
+```
+
+::: {.hint}
+Zuerst die beiden ganzen Prozentsätze finden, zwischen denen das Ergebnis liegt. Dazwischen liegt der gesuchte Wert mit ,5.
+:::
+
+**Aufgabe 10** ★★★ Vom Wachstumsfaktor zum Zinssatz
+
+```{math-exercise}
+#| label: k8-zins-46
+#| mode: numeric
+#| zufall: |
+#|   p = {2, 3, 4, 5, 6, 7}
+#|   n = {8, 10, 12}
+#|   Q = round((1 + p/100)^n, 4)
+Ein Guthaben ist in ${{n}}$ Jahren (Zinseszins) auf das ${{Q}}$-Fache gewachsen. Wie hoch war der jährliche Zinssatz (ganzer Prozentsatz)?
+
+_[{{p}}] %
+#| loesung
+Gesucht ist $q$ mit $q^{ {{n}} } = {{Q}}$. Probe: ${{round(1 + p/100, 4)}}^{ {{n}} } = {{Q}}$. Der Zinssatz beträgt ${{p}}\,\%$.
+```
+
+::: {.hint}
+Du brauchst kein Anfangskapital: Probiere $q^n$ für verschiedene $q$ aus.
+:::
+
+## 3 · Welches Anfangskapital? (Zurückrechnen)
+
+Manchmal ist das Ziel bekannt: Wie viel muss ich **heute** anlegen, damit nach $n$ Jahren $K_n$ da sind?
+Vorwärts hast du mit $q^n$ **malgenommen** – rückwärts **teilst** du durch $q^n$.
+
+::: {.merke}
+$$K_0 = \frac{K_n}{q^n}$$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wie viel heute anlegen?"}
+In 5 Jahren sollen $5\,000$ € auf dem Konto sein. Das Konto wird mit $3\,\%$ verzinst (Zinseszins). Wie viel muss man heute einzahlen?
+
+::: {.schritt frage="Welcher Faktor wirkt in 5 Jahren?"}
+$q^5 = 1{,}03^5 \approx 1{,}159274$.
+:::
+
+::: {.schritt}
+Vorwärts hieße $K_0 \cdot 1{,}159274 = 5\,000$. Rückwärts also $K_0 = 5\,000 : 1{,}159274 \approx 4\,313{,}04$.
+:::
+
+::: {.schritt frage="Wie kontrollierst du?"}
+Probe: $4\,313{,}04 \cdot 1{,}03^5 \approx 5\,000$ ✓. Man muss heute etwa $4\,313{,}04$ € einzahlen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Ein Jahr zurück
+
+```{math-exercise}
+#| label: k8-zins-47
+#| mode: numeric
+#| zufall: |
+#|   K0 = {1000, 1500, 2000, 2500, 4000, 5000}
+#|   p = {2, 4, 5, 8, 10}
+#|   K1 = K0*(100 + p)//100
+Nach einem Jahr (${{p}}\,\%$ Zinsen) sind auf einem Konto ${{K1}}$ €. Wie viel Euro waren es am Jahresanfang?
+
+_[{{K0}}] €
+#| loesung
+$q = {{round(1 + p/100, 2)}}$. $K_0 = {{K1}} : {{round(1 + p/100, 2)}} = {{K0}}$ €.
+```
+
+::: {.hint}
+Wenn $K_0 \cdot q = K_1$ gilt, dann ist $K_0 = K_1 : q$.
+:::
+
+**Aufgabe 12** ★★
+
+```{math-exercise}
+#| label: k8-zins-48
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K0 = {1000, 1500, 2000, 2500, 4000}
+#|   p = {2, 3, 4, 5}
+#|   n = {2, 3, 4, 5}
+#|   q = round(1 + p/100, 4)
+#|   Kn = round(K0*q^n, 2)
+Ein Guthaben ist nach ${{n}}$ Jahren bei ${{p}}\,\%$ Zinseszins auf ${{Kn|2}}$ € angewachsen. Wie hoch war das Anfangskapital?
+
+_[{{K0}}] €
+#| loesung
+$K_0 = {{Kn|2}} : {{q}}^{ {{n}} } = {{K0}}$ €.
+```
+
+::: {.hint}
+Teile das Endkapital durch $q^n$.
+:::
+
+**Aufgabe 13** ★★ 🏍️ Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-49
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   name = {"Nils", "Sarah", "Emir", "Clara"}
+#|   Kn = {2500, 3000, 3500, 4000}
+#|   p = {2, 3, 4}
+#|   n = {3, 4, 5, 6}
+#|   q = round(1 + p/100, 4)
+#|   K0 = round(Kn/q^n, 2)
+{{name}} will in ${{n}}$ Jahren den Führerschein bezahlen und braucht dann ${{Kn}}$ €. Das Geld wird heute einmalig bei ${{p}}\,\%$ Zinseszins angelegt. Wie viel Euro muss {{name}} heute einzahlen (auf Cent genau)?
+
+_[{{K0}}] €
+#| loesung
+$K_0 = {{Kn}} : {{q}}^{ {{n}} } = {{K0|2}}$ €.
+```
+
+::: {.hint}
+Das Ziel ist das Endkapital $K_n$.
+:::
+
+**Aufgabe 14** ★★★ Zwei Ergebnisse
+
+```{math-exercise}
+#| label: k8-zins-50
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Anfangskapital, Zinsen insgesamt
+#| zufall: |
+#|   K0 = {1200, 2000, 3000, 5000}
+#|   p = {3, 4, 5}
+#|   n = {6, 8, 10}
+#|   q = round(1 + p/100, 4)
+#|   Kn = round(K0*q^n, 2)
+#|   Z = round(Kn - K0, 2)
+Ein Sparvertrag mit ${{p}}\,\%$ Zinseszins zahlt nach ${{n}}$ Jahren ${{Kn|2}}$ € aus. Wie hoch war die Einzahlung zu Beginn, und wie viel davon sind Zinsen?
+
+Anfangskapital: _[{{K0}}] €
+
+Zinsen insgesamt: _[{{Z}}] €
+#| loesung
+$K_0 = {{Kn|2}} : {{q}}^{ {{n}} } = {{K0}}$ €.
+
+Zinsen: ${{Kn|2}} - {{K0}} = {{Z|2}}$ €.
+```
+
+::: {.hint}
+Die Zinsen sind das, was zum Anfangskapital dazugekommen ist.
+:::
+
+**Aufgabe 15** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k8-zins-51
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   Kn = {3000, 5000, 8000}
+#|   p = {3, 4, 5}
+#|   n = {4, 5, 6}
+#|   q = round(1 + p/100, 4)
+#|   falsch = round(Kn*q^n, 2)
+#|   K0 = round(Kn/q^n, 2)
+Tom will wissen, wie viel er heute für ein Ziel von ${{Kn}}$ € in ${{n}}$ Jahren anlegen muss (${{p}}\,\%$ Zinseszins). Er rechnet ${{Kn}} \cdot {{q}}^{ {{n}} } = {{falsch|2}}$ und freut sich, dass er mehr als ${{Kn}}$ € einzahlen soll. Das ist falsch. Wie viel Euro muss er heute wirklich einzahlen (auf Cent genau)?
+
+_[{{K0}}] €
+#| loesung
+Tom hat vorwärts gerechnet. Das Anfangskapital ist **kleiner** als das Ziel, also wird durch $q^n$ geteilt.
+
+$K_0 = {{Kn}} : {{q}}^{ {{n}} } = {{K0|2}}$ €.
+```
+
+::: {.hint}
+Das Anfangskapital muss kleiner sein als das Ziel – die Zinsen kommen ja noch dazu.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt steht nicht mehr dabei, welche Rechenart gefragt ist. Lies genau, was gegeben und was gesucht ist,
+und entscheide: Jahreszinsen, Monate, Zinssatz, Kapital, Zinseszins oder Probieren?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Erst nachdenken, dann rechnen"}
+Eine Schule hat $8\,000$ € auf dem Konto. Nach 9 Monaten sind $120$ € Zinsen gutgeschrieben worden. Wie hoch ist der Zinssatz?
+
+::: {.schritt frage="Was ist gegeben, was gesucht?"}
+Gegeben: $K = 8\,000$, $t = 9$ Monate, $Z = 120$. Gesucht: $p$. Es geht um einfache Zinsen für Monate, nicht um Zinseszins.
+:::
+
+::: {.schritt}
+Zinsen für ein ganzes Jahr: $120 \cdot \frac{12}{9} = 160$ €.
+:::
+
+::: {.schritt}
+$p = \frac{160}{8\,000} \cdot 100 = 2$. Der Zinssatz beträgt $2\,\%$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★★ ⚽ Vereinskasse
+
+```{math-exercise}
+#| label: k8-zins-52
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K = {2400, 3600, 4800, 6000}
+#|   p = {1.5, 2, 2.5, 3}
+#|   t = {3, 4, 6, 9}
+#|   Z = round(K*p*t/1200, 2)
+Die Kasse eines Fußballvereins hat ${{K}}$ € auf einem Festgeldkonto zu ${{p}}\,\%$. Wie viel Zinsen bekommt der Verein für ${{t}}$ Monate?
+
+_[{{Z}}] €
+#| loesung
+Einfache Zinsen für Monate: ${{K}} \cdot \frac{ {{p}} }{100} \cdot \frac{ {{t}} }{12} = {{Z|2}}$ €.
+```
+
+::: {.hint}
+Es steht nichts von „Zinsen bleiben liegen“ – und die Zeit ist kürzer als ein Jahr.
+:::
+
+**Aufgabe 17** ★★ 🎪 Zinssatz gesucht
+
+```{math-exercise}
+#| label: k8-zins-53
+#| mode: numeric
+#| zufall: |
+#|   K = {2400, 3600, 4800, 6000, 7200}
+#|   p = {1, 2, 3, 4}
+#|   t = {6, 9, 3, 4}
+#|   Z = round(K*p*t/1200, 2)
+Eine Klassenkasse hat ${{K}}$ € angelegt. Nach ${{t}}$ Monaten sind ${{Z|2}}$ € Zinsen gutgeschrieben worden. Wie hoch ist der Zinssatz?
+
+_[{{p}}] %
+#| loesung
+Zinsen für ein Jahr: ${{Z|2}} \cdot \frac{12}{ {{t}} } = {{round(Z*12/t, 2)}}$ €.
+
+$p = \frac{ {{round(Z*12/t, 2)}} }{ {{K}} } \cdot 100 = {{p}}$. Der Zinssatz beträgt ${{p}}\,\%$.
+```
+
+::: {.hint}
+Rechne zuerst auf Jahreszinsen hoch.
+:::
+
+**Aufgabe 18** ★★ 🎤 Zinseszins
+
+```{math-exercise}
+#| label: k8-zins-54
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K = {800, 1000, 1500, 2000}
+#|   p = {2, 3, 4, 5}
+#|   n = {3, 4, 5, 6, 7}
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q^n, 2)
+Für ein Festival-Wochenende in ${{n}}$ Jahren legt eine Clique ${{K}}$ € zu ${{p}}\,\%$ an. Die Zinsen bleiben auf dem Konto. Wie viel Geld ist am Ende da (auf Cent genau)?
+
+_[{{E}}] €
+#| loesung
+Die Zinsen werden mitverzinst: ${{K}} \cdot {{q}}^{ {{n}} } = {{E|2}}$ €.
+```
+
+::: {.hint}
+Bleiben die Zinsen auf dem Konto, rechnet man mit der Potenz $q^n$.
+:::
+
+**Aufgabe 19** ★★★ Kapital gesucht
+
+```{math-exercise}
+#| label: k8-zins-55
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Kapital
+#| zufall: |
+#|   K = {3000, 3600, 6000, 7500, 9000}
+#|   p = {2, 3, 4, 5}
+#|   t = {2, 4, 6, 8, 10}
+#|   Z = round(K*p*t/1200, 2)
+Ein Sparer bekommt für einen Zeitraum von ${{t}}$ Monaten bei ${{p}}\,\%$ Zinssatz ${{Z|2}}$ € Zinsen. Wie viel Geld hat er angelegt?
+
+_[{{K}}] €
+#| loesung
+Zinsen für ein Jahr: ${{Z|2}} \cdot \frac{12}{ {{t}} } = {{round(Z*12/t, 2)}}$ €.
+
+${{p}}\,\%$ davon sind ${{round(Z*12/t, 2)}}$ €, also ist das Kapital ${{round(Z*12/t, 2)}} \cdot \frac{100}{ {{p}} } = {{K}}$ €.
+```
+
+::: {.hint}
+Erst die Jahreszinsen bestimmen, dann vom Zinssatz auf das Kapital zurückrechnen.
+:::
+
+**Aufgabe 20** ⭐ Knobelaufgabe: zwei Phasen
+
+```{math-exercise}
+#| label: k8-zins-56
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: nach den ersten 3 Jahren, am Ende
+$2\,000$ € werden zuerst 3 Jahre lang zu $2\,\%$ angelegt (Zinseszins). Danach wechselt die Bank den Zinssatz: Die nächsten 2 Jahre gibt es $4\,\%$ (ebenfalls mit Zinseszins). Wie viel Geld ist nach den ersten 3 Jahren und wie viel nach insgesamt 5 Jahren auf dem Konto?
+
+Nach 3 Jahren: _[2122.42] €
+
+Nach 5 Jahren: _[2295.61] €
+```
+
+::: {.hint}
+Das Endkapital der ersten Phase ist das Anfangskapital der zweiten Phase.
+:::
+
+::: {.solution}
+$2\,000 \cdot 1{,}02^3 \approx 2\,122{,}42$ €. Dann $2\,122{,}42 \cdot 1{,}04^2 \approx 2\,295{,}61$ €.
+:::
