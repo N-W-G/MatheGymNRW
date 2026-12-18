@@ -200,10 +200,11 @@ Aus $\frac{3}{4}$ kg Teig sollen 6 gleich große Muffins werden. Wie viel Teig k
 #| mode: exact
 #| zufall: |
 #|   name = {"Emil", "Noah", "Ben", "Aylin"}
-#|   n = {3, 4, 6, 8}
-#|   a = 1..7
+#|   n = {2, 3, 4, 6}
+#|   a = 1..5
 #|   k = 3..8
 #|   bedingung: a < n
+#|   bedingung: 4*a <= 3*n
 #|   bedingung: ggT(a, n) == 1
 #|   g = ggT(a*k, n)
 #|   bedingung: n//g > 1
@@ -221,12 +222,12 @@ Dieselbe Zeit kommt mehrmals vor. Überlege, ob du malnehmen oder teilen musst.
 
 **Aufgabe 2** ★ 🧁 Muffins
 
-Aus $\frac{3}{4}$ kg Teig werden 6 gleich große Muffins gebacken. Wie viel Teig steckt in einem Muffin? Kürze vollständig.
+Aus $\frac{4}{5}$ kg Teig werden 8 gleich große Muffins gebacken. Wie viel Teig steckt in einem Muffin? Kürze vollständig.
 
 ```{math-exercise}
 #| label: k6-mult-gsach-2
 #| mode: exact
-_[1/8] kg
+_[1/10] kg
 ```
 
 ::: {.hint}
@@ -234,7 +235,7 @@ Wird der Teig vermehrt oder auf mehrere Muffins verteilt?
 :::
 
 ::: {.solution}
-Verteilen heißt teilen: $\frac{3}{4} : 6 = \frac{3}{24} = \frac{1}{8}$ kg.
+Verteilen heißt teilen: $\frac{4}{5} : 8 = \frac{4}{40} = \frac{1}{10}$ kg.
 :::
 
 **Aufgabe 3** ★★ 🥛 Kakao

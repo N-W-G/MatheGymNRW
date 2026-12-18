@@ -149,10 +149,10 @@ Wenn eine Stelle nicht aufgeht, schreibst du im Ergebnis eine Null und teilst be
 #| tolerance: 0.01
 #| zufall: |
 #|   name = {"Ben", "Lea", "Noah", "Aylin"}
-#|   T = 10..50
+#|   T = 5..20
 #|   k = {3, 6, 7}
 #|   bedingung: T % k != 0
-{{name}} und die anderen {{k - 1}} Kinder teilen sich {{T}} € Eisgeld gerecht auf.
+{{name}} und die anderen {{k - 1}} Kinder teilen sich {{T}} € aus der Ausflugskasse gerecht auf.
 Wie viel Euro bekommt jedes Kind? Runde auf Cent.
 
 Antwort: _[{{round(T/k, 2)}}] €
@@ -248,8 +248,9 @@ Verschiebe das Komma bei beiden Zahlen um gleich viele Stellen, bis der Teiler e
 #| zufall: |
 #|   name = {"Emil", "Mia", "Ben", "Aylin"}
 #|   b = {2, 3, 4, 5, 6, 8}
-#|   q = 4..15
+#|   q = 4..9
 #|   a = b*q
+#|   bedingung: a <= 40
 Im Werkunterricht sägt {{name}} aus einer Leiste von ${{a/10}}$ m Länge Stücke von je ${{b/10}}$ m ab.
 Wie viele Stücke werden es?
 
@@ -282,7 +283,7 @@ ${{a/100|2}} : {{b/100|2}} = {{a}} : {{b}} = {{q}}$ Stück
 Wie oft passt der Preis eines Kaugummis in das Geld? Rechne beide Zahlen in Cent oder verschiebe das Komma.
 :::
 
-**Aufgabe 6** ★★★ Das Ergebnis ist keine ganze Zahl.
+**Aufgabe 6** ★★ Das Ergebnis ist keine ganze Zahl.
 
 ```{math-exercise}
 #| label: k6-mult-ddd-6
