@@ -1,0 +1,696 @@
+---
+title: "Graph zeichnen und ablesen"
+description: "Lineare Funktionen mit Steigungsdreieck zeichnen, Werte aus dem Graphen ablesen und Punkte prüfen."
+engine: markdown
+---
+
+Der Graph einer linearen Funktion ist eine **Gerade**. Zum Zeichnen reichen zwei Punkte – am schnellsten
+bekommst du sie mit dem **y-Achsenabschnitt** und dem **Steigungsdreieck**.
+
+::: {.merke}
+**Gerade zeichnen:**
+
+1. Markiere $(0 \mid b)$ auf der y-Achse.
+2. Gehe vom Punkt ein Stück nach rechts und dann $m$ nach oben (bei $m < 0$ nach unten). Bei $m = \frac{p}{q}$ gehst du $q$ nach rechts und $p$ nach oben.
+3. Zeichne die Gerade durch die beiden Punkte und verlängere sie.
+:::
+
+Nutze den Plotter als Zeichenblock und zur Kontrolle: Gib die Funktion ein, probiere $m$ und $b$ und vergleiche mit deiner Rechnung.
+
+```{plotter}
+#| bereich: -6, 6, -5, 7
+#| hoehe: 360
+#| parameter: f
+#| werte: f
+f(x) = m*x + b | m = 0.5, b = -1
+```
+
+## 1 · Graph zeichnen: Punkte mit dem Steigungsdreieck
+
+### Vorgemacht
+
+::: {.schrittweise titel="f(x) = 2x - 1 zeichnen"}
+Zeichne den Graphen von $f(x) = 2x - 1$ und gib zwei weitere Punkte an.
+
+::: {.schritt frage="Wo beginnst du?"}
+$b = -1$: Der erste Punkt ist $(0 \mid -1)$ auf der y-Achse.
+:::
+
+::: {.schritt}
+$m = 2$: Ein Schritt nach rechts, zwei nach oben. Zweiter Punkt: $(1 \mid 1)$. Noch einmal: $(2 \mid 3)$.
+
+::: {.warum}
+$m = 2$ bedeutet: Wenn $x$ um $1$ wächst, wächst $y$ um $2$. Zur Kontrolle: $f(2) = 2 \cdot 2 - 1 = 3$ ✓
+:::
+:::
+
+::: {.schritt}
+Verbinde die Punkte mit dem Lineal und verlängere die Gerade in beide Richtungen.
+:::
+:::
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-lin-gr-1
+#| field-labels: f(1), f(2)
+#| zufall: |
+#|   m = {1, 2, 3, 4}
+#|   b = {-4, -3, -2, -1, 1, 2, 3}
+Zeichne den Graphen von $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Starte bei $(0 \mid {{b}})$ und gehe mit dem Steigungsdreieck weiter.
+
+Der Punkt bei $x = 1$ ist $(1 \mid$ _[{{b+m}}]$)$
+Der Punkt bei $x = 2$ ist $(2 \mid$ _[{{b+2*m}}]$)$
+#| loesung
+Von $(0 \mid {{b}})$ geht es je Schritt nach rechts um ${{m}}$ nach oben: $(1 \mid {{b+m}})$, $(2 \mid {{b+2*m}})$.
+```
+
+::: {.hint}
+Jeder Schritt nach rechts erhöht $y$ um $m$.
+:::
+
+**Aufgabe 2** ★ Nach links gehen
+
+```{math-exercise}
+#| label: k8-lin-gr-2
+#| field-labels: f(-1), f(-2)
+#| zufall: |
+#|   m = {-3, -2, -1, 2, 3}
+#|   b = {-3, -2, 1, 2, 4}
+Zeichne den Graphen von $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Einen Schritt nach **links** ändert sich $y$ um $-m$.
+
+Punkt bei $x = -1$: $(-1 \mid$ _[{{b-m}}]$)$
+Punkt bei $x = -2$: $(-2 \mid$ _[{{b-2*m}}]$)$
+#| loesung
+Nach links gehst du entgegengesetzt: $f(-1) = {{b}} - ({{m}}) = {{b-m}}$ und $f(-2) = {{b}} - 2 \cdot ({{m}}) = {{b-2*m}}$.
+```
+
+::: {.hint}
+Du kannst auch einsetzen: $f(-1) = m \cdot (-1) + b$.
+:::
+
+**Aufgabe 3** ★★ Bruch als Steigung
+
+```{math-exercise}
+#| label: k8-lin-gr-3
+#| field-labels: f(q), f(2q)
+#| zufall: |
+#|   p = {-3, -2, -1, 1, 2, 3, 4}
+#|   q = {2, 3}
+#|   b = {-3, -1, 1, 2}
+Zeichne den Graphen von $f(x) = \frac{ {{p}} }{ {{q}} }x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Von $(0 \mid {{b}})$ gehst du ${{q}}$ nach rechts und dann ${{abs(p)}}$ nach {{p > 0 and "oben" or "unten"}}.
+
+Punkt bei $x = {{q}}$: $({{q}} \mid$ _[{{b+p}}]$)$
+Punkt bei $x = {{2*q}}$: $({{2*q}} \mid$ _[{{b+2*p}}]$)$
+#| loesung
+Bei $m = \dfrac{ {{p}} }{ {{q}} }$ gehst du ${{q}}$ nach rechts und ${{p}}$ in $y$-Richtung: $({{q}} \mid {{b+p}})$. Ein weiterer Schritt: $({{2*q}} \mid {{b+2*p}})$.
+```
+
+::: {.hint}
+Der Nenner sagt, wie weit du nach rechts gehst, der Zähler, wie weit nach oben (negativ: nach unten).
+:::
+
+**Aufgabe 4** ★★ 🛴 Roller-Verleih
+
+```{math-exercise}
+#| label: k8-lin-gr-4
+#| field-labels: Minuten
+#| zufall: |
+#|   m = {0.5, 1, 2}
+#|   b = {2, 4, 6}
+#|   x0 = 6..16
+#|   y = m*x0 + b
+Ein Verleih berechnet für einen E-Roller $K(x) = {{m}}x + {{b}}$ (Euro, $x$ in Minuten). Zeichne den Graphen im Plotter oben (Funktion $f(x) = m \cdot x + b$ mit passenden Werten) und lies ab: Nach wie vielen Minuten sind ${{y}}\,€$ erreicht?
+
+$x =$ _[{{x0}}] Minuten
+#| loesung
+Setze $K(x) = {{y}}$: ${{m}}x + {{b}} = {{y}}$, also ${{m}}x = {{y-b}}$ und $x = {{x0}}$. Am Graphen: waagerecht bei ${{y}}$ zur Geraden, dann nach unten.
+```
+
+::: {.hint}
+Der Graph zeigt den Preis zu jeder Dauer. Gehe von $y$ nach rechts zur Geraden und dann nach unten zu $x$ – oder rechne die Gleichung.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-lin-gr-5
+#| field-labels: Nullstelle, f(-q)
+#| zufall: |
+#|   p = {1, 2, 3, 4}
+#|   q = {2, 3}
+#|   k = 1..4
+#|   b = p*k
+Zeichne $f(x) = -\frac{ {{p}} }{ {{q}} }x + {{b}}$ und bestimme, wo der Graph die x-Achse schneidet.
+
+Nullstelle $x_0 =$ _[{{q*k}}]
+Funktionswert $f(-{{q}}) =$ _[{{b+p}}]
+#| loesung
+Die Gerade fällt mit Steigung $-\dfrac{ {{p}} }{ {{q}} }$. Nullstelle: $-\dfrac{ {{p}} }{ {{q}} }x + {{b}} = 0$ führt zu $x = {{q*k}}$. $f(-{{q}}) = {{p}} + {{b}} = {{b+p}}$.
+```
+
+::: {.hint}
+Löse $f(x) = 0$ nach $x$ auf – multipliziere dazu beide Seiten mit dem Nenner.
+:::
+
+## 2 · Graph ablesen
+
+Aus einer gezeichneten Geraden liest du ab: den **y-Achsenabschnitt** (Schnitt mit der y-Achse) und die
+**Steigung** (Steigungsdreieck zwischen zwei Gitterpunkten). Beides zusammen ergibt die Gleichung.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleichung aus dem Graphen"}
+Lies aus dem Graphen die Funktionsgleichung ab.
+
+```{=html}
+<svg viewBox="0 0 290 346" style="max-width:290px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer linearen Funktion" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="34.0" y1="14" x2="34.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="34.0" y="333" text-anchor="middle">-3</text>
+<line x1="68.0" y1="14" x2="68.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="68.0" y="333" text-anchor="middle">-2</text>
+<line x1="102.0" y1="14" x2="102.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="102.0" y="333" text-anchor="middle">-1</text>
+<line x1="136.0" y1="14" x2="136.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="136.0" y="333" text-anchor="middle">0</text>
+<line x1="170.0" y1="14" x2="170.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="170.0" y="333" text-anchor="middle">1</text>
+<line x1="204.0" y1="14" x2="204.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="204.0" y="333" text-anchor="middle">2</text>
+<line x1="238.0" y1="14" x2="238.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="238.0" y="333" text-anchor="middle">3</text>
+<line x1="272.0" y1="14" x2="272.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="272.0" y="333" text-anchor="middle">4</text>
+<line x1="34" y1="320.0" x2="272" y2="320.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="324.0" text-anchor="end">-3</text>
+<line x1="34" y1="286.0" x2="272" y2="286.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="290.0" text-anchor="end">-2</text>
+<line x1="34" y1="252.0" x2="272" y2="252.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="256.0" text-anchor="end">-1</text>
+<line x1="34" y1="218.0" x2="272" y2="218.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="222.0" text-anchor="end">0</text>
+<line x1="34" y1="184.0" x2="272" y2="184.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="188.0" text-anchor="end">1</text>
+<line x1="34" y1="150.0" x2="272" y2="150.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="154.0" text-anchor="end">2</text>
+<line x1="34" y1="116.0" x2="272" y2="116.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="120.0" text-anchor="end">3</text>
+<line x1="34" y1="82.0" x2="272" y2="82.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="86.0" text-anchor="end">4</text>
+<line x1="34" y1="48.0" x2="272" y2="48.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="52.0" text-anchor="end">5</text>
+<line x1="34" y1="14.0" x2="272" y2="14.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="18.0" text-anchor="end">6</text>
+<line x1="34" y1="218.0" x2="272" y2="218.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="14" x2="136.0" y2="320" stroke="currentColor" stroke-width="1.6"/>
+<text x="272" y="213.0" text-anchor="end" font-style="italic">x</text>
+<text x="142.0" y="22" font-style="italic">y</text>
+<line x1="85.0" y1="14.0" x2="238.0" y2="320.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<text x="232.0" y="334.0" text-anchor="end" fill="#1f6fd1" font-weight="bold" font-size="13">f</text>
+<circle cx="136.0" cy="116.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+<circle cx="170.0" cy="184.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+</svg>
+```
+
+::: {.schritt frage="Wo schneidet die Gerade die y-Achse?"}
+Bei $(0 \mid 3)$, also $b = 3$.
+:::
+
+::: {.schritt}
+Vom Punkt $(0 \mid 3)$ geht es einen Schritt nach rechts zu $(1 \mid 1)$: zwei nach **unten**, also $m = -2$.
+
+::: {.warum}
+Geht es beim Schritt nach rechts nach unten, ist die Steigung negativ. Die Gerade fällt.
+:::
+:::
+
+::: {.schritt}
+Gleichung: $f(x) = -2x + 3$.
+:::
+:::
+
+**Aufgabe 6** ★ Lies Steigung und y-Achsenabschnitt der Geraden ab. Die roten Punkte liegen auf Gitterpunkten.
+
+```{=html}
+<svg viewBox="0 0 290 346" style="max-width:290px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer linearen Funktion" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="34.0" y1="14" x2="34.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="34.0" y="333" text-anchor="middle">-3</text>
+<line x1="68.0" y1="14" x2="68.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="68.0" y="333" text-anchor="middle">-2</text>
+<line x1="102.0" y1="14" x2="102.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="102.0" y="333" text-anchor="middle">-1</text>
+<line x1="136.0" y1="14" x2="136.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="136.0" y="333" text-anchor="middle">0</text>
+<line x1="170.0" y1="14" x2="170.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="170.0" y="333" text-anchor="middle">1</text>
+<line x1="204.0" y1="14" x2="204.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="204.0" y="333" text-anchor="middle">2</text>
+<line x1="238.0" y1="14" x2="238.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="238.0" y="333" text-anchor="middle">3</text>
+<line x1="272.0" y1="14" x2="272.0" y2="320" stroke="currentColor" stroke-opacity=".15"/>
+<text x="272.0" y="333" text-anchor="middle">4</text>
+<line x1="34" y1="320.0" x2="272" y2="320.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="324.0" text-anchor="end">-4</text>
+<line x1="34" y1="286.0" x2="272" y2="286.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="290.0" text-anchor="end">-3</text>
+<line x1="34" y1="252.0" x2="272" y2="252.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="256.0" text-anchor="end">-2</text>
+<line x1="34" y1="218.0" x2="272" y2="218.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="222.0" text-anchor="end">-1</text>
+<line x1="34" y1="184.0" x2="272" y2="184.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="188.0" text-anchor="end">0</text>
+<line x1="34" y1="150.0" x2="272" y2="150.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="154.0" text-anchor="end">1</text>
+<line x1="34" y1="116.0" x2="272" y2="116.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="120.0" text-anchor="end">2</text>
+<line x1="34" y1="82.0" x2="272" y2="82.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="86.0" text-anchor="end">3</text>
+<line x1="34" y1="48.0" x2="272" y2="48.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="52.0" text-anchor="end">4</text>
+<line x1="34" y1="14.0" x2="272" y2="14.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="18.0" text-anchor="end">5</text>
+<line x1="34" y1="184.0" x2="272" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="14" x2="136.0" y2="320" stroke="currentColor" stroke-width="1.6"/>
+<text x="272" y="179.0" text-anchor="end" font-style="italic">x</text>
+<text x="142.0" y="22" font-style="italic">y</text>
+<line x1="85.0" y1="320.0" x2="238.0" y2="14.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="136.0" cy="218.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+<circle cx="170.0" cy="150.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lin-gr-6
+#| field-labels: m, b
+$m =$ _[2]
+$b =$ _[-1]
+```
+
+::: {.hint}
+Beginne beim roten Punkt auf der y-Achse. Wie weit geht es zum zweiten Punkt nach rechts und nach oben?
+:::
+
+::: {.solution}
+$b = -1$ (Schnitt mit der y-Achse bei $-1$). Von $(0 \mid -1)$ nach $(1 \mid 1)$: ein Schritt nach rechts, zwei nach oben, also $m = 2$.
+:::
+
+**Aufgabe 7** ★ Diese Gerade fällt.
+
+```{=html}
+<svg viewBox="0 0 324 278" style="max-width:324px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer linearen Funktion" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="34.0" y1="14" x2="34.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="34.0" y="265" text-anchor="middle">-3</text>
+<line x1="68.0" y1="14" x2="68.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="68.0" y="265" text-anchor="middle">-2</text>
+<line x1="102.0" y1="14" x2="102.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="102.0" y="265" text-anchor="middle">-1</text>
+<line x1="136.0" y1="14" x2="136.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="136.0" y="265" text-anchor="middle">0</text>
+<line x1="170.0" y1="14" x2="170.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="170.0" y="265" text-anchor="middle">1</text>
+<line x1="204.0" y1="14" x2="204.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="204.0" y="265" text-anchor="middle">2</text>
+<line x1="238.0" y1="14" x2="238.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="238.0" y="265" text-anchor="middle">3</text>
+<line x1="272.0" y1="14" x2="272.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="272.0" y="265" text-anchor="middle">4</text>
+<line x1="306.0" y1="14" x2="306.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="306.0" y="265" text-anchor="middle">5</text>
+<line x1="34" y1="252.0" x2="306" y2="252.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="256.0" text-anchor="end">-2</text>
+<line x1="34" y1="218.0" x2="306" y2="218.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="222.0" text-anchor="end">-1</text>
+<line x1="34" y1="184.0" x2="306" y2="184.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="188.0" text-anchor="end">0</text>
+<line x1="34" y1="150.0" x2="306" y2="150.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="154.0" text-anchor="end">1</text>
+<line x1="34" y1="116.0" x2="306" y2="116.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="120.0" text-anchor="end">2</text>
+<line x1="34" y1="82.0" x2="306" y2="82.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="86.0" text-anchor="end">3</text>
+<line x1="34" y1="48.0" x2="306" y2="48.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="52.0" text-anchor="end">4</text>
+<line x1="34" y1="14.0" x2="306" y2="14.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="18.0" text-anchor="end">5</text>
+<line x1="34" y1="184.0" x2="306" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="14" x2="136.0" y2="252" stroke="currentColor" stroke-width="1.6"/>
+<text x="306" y="179.0" text-anchor="end" font-style="italic">x</text>
+<text x="142.0" y="22" font-style="italic">y</text>
+<line x1="68.0" y1="14.0" x2="306.0" y2="252.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="136.0" cy="82.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+<circle cx="204.0" cy="150.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lin-gr-7
+#| field-labels: m, b
+$m =$ _[-1]
+$b =$ _[3]
+```
+
+::: {.hint}
+Geht es von links nach rechts bergab, ist $m$ negativ.
+:::
+
+::: {.solution}
+$b = 3$. Von $(0 \mid 3)$ nach $(2 \mid 1)$: zwei nach rechts, zwei nach unten, also $m = \frac{-2}{2} = -1$.
+:::
+
+**Aufgabe 8** ★★ Gleichung aufstellen
+
+```{=html}
+<svg viewBox="0 0 392 278" style="max-width:392px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer linearen Funktion" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="34.0" y1="14" x2="34.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="34.0" y="265" text-anchor="middle">-4</text>
+<line x1="68.0" y1="14" x2="68.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="68.0" y="265" text-anchor="middle">-3</text>
+<line x1="102.0" y1="14" x2="102.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="102.0" y="265" text-anchor="middle">-2</text>
+<line x1="136.0" y1="14" x2="136.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="136.0" y="265" text-anchor="middle">-1</text>
+<line x1="170.0" y1="14" x2="170.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="170.0" y="265" text-anchor="middle">0</text>
+<line x1="204.0" y1="14" x2="204.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="204.0" y="265" text-anchor="middle">1</text>
+<line x1="238.0" y1="14" x2="238.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="238.0" y="265" text-anchor="middle">2</text>
+<line x1="272.0" y1="14" x2="272.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="272.0" y="265" text-anchor="middle">3</text>
+<line x1="306.0" y1="14" x2="306.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="306.0" y="265" text-anchor="middle">4</text>
+<line x1="340.0" y1="14" x2="340.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="340.0" y="265" text-anchor="middle">5</text>
+<line x1="374.0" y1="14" x2="374.0" y2="252" stroke="currentColor" stroke-opacity=".15"/>
+<text x="374.0" y="265" text-anchor="middle">6</text>
+<line x1="34" y1="252.0" x2="374" y2="252.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="256.0" text-anchor="end">-4</text>
+<line x1="34" y1="218.0" x2="374" y2="218.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="222.0" text-anchor="end">-3</text>
+<line x1="34" y1="184.0" x2="374" y2="184.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="188.0" text-anchor="end">-2</text>
+<line x1="34" y1="150.0" x2="374" y2="150.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="154.0" text-anchor="end">-1</text>
+<line x1="34" y1="116.0" x2="374" y2="116.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="120.0" text-anchor="end">0</text>
+<line x1="34" y1="82.0" x2="374" y2="82.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="86.0" text-anchor="end">1</text>
+<line x1="34" y1="48.0" x2="374" y2="48.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="52.0" text-anchor="end">2</text>
+<line x1="34" y1="14.0" x2="374" y2="14.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="18.0" text-anchor="end">3</text>
+<line x1="34" y1="116.0" x2="374" y2="116.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="14" x2="170.0" y2="252" stroke="currentColor" stroke-width="1.6"/>
+<text x="374" y="111.0" text-anchor="end" font-style="italic">x</text>
+<text x="176.0" y="22" font-style="italic">y</text>
+<line x1="34.0" y1="252.0" x2="374.0" y2="82.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="170.0" cy="184.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+<circle cx="306.0" cy="116.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lin-gr-8
+#| vars: x
+#| field-labels: f(x), f(6)
+Bestimme die Funktionsgleichung der Geraden.
+
+$f(x) =$ __[0.5*x - 2]
+Funktionswert $f(6) =$ _[1]
+```
+
+::: {.hint}
+Die beiden roten Punkte sind $(0 \mid -2)$ und $(4 \mid 0)$. Steigungsdreieck: $4$ nach rechts, $2$ nach oben.
+:::
+
+::: {.solution}
+$b = -2$, $m = \frac{2}{4} = \frac12$: $f(x) = \frac12 x - 2$. $f(6) = 3 - 2 = 1$.
+:::
+
+**Aufgabe 9** ★★ 🚴 Radtour
+
+```{=html}
+<svg viewBox="0 0 252 360" style="max-width:252px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer linearen Funktion" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="34.0" y1="14" x2="34.0" y2="334" stroke="currentColor" stroke-opacity=".15"/>
+<text x="34.0" y="347" text-anchor="middle">0</text>
+<line x1="74.0" y1="14" x2="74.0" y2="334" stroke="currentColor" stroke-opacity=".15"/>
+<text x="74.0" y="347" text-anchor="middle">1</text>
+<line x1="114.0" y1="14" x2="114.0" y2="334" stroke="currentColor" stroke-opacity=".15"/>
+<text x="114.0" y="347" text-anchor="middle">2</text>
+<line x1="154.0" y1="14" x2="154.0" y2="334" stroke="currentColor" stroke-opacity=".15"/>
+<text x="154.0" y="347" text-anchor="middle">3</text>
+<line x1="194.0" y1="14" x2="194.0" y2="334" stroke="currentColor" stroke-opacity=".15"/>
+<text x="194.0" y="347" text-anchor="middle">4</text>
+<line x1="234.0" y1="14" x2="234.0" y2="334" stroke="currentColor" stroke-opacity=".15"/>
+<text x="234.0" y="347" text-anchor="middle">5</text>
+<line x1="34" y1="334.0" x2="234" y2="334.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="338.0" text-anchor="end">0</text>
+<line x1="34" y1="294.0" x2="234" y2="294.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="298.0" text-anchor="end">10</text>
+<line x1="34" y1="254.0" x2="234" y2="254.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="258.0" text-anchor="end">20</text>
+<line x1="34" y1="214.0" x2="234" y2="214.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="218.0" text-anchor="end">30</text>
+<line x1="34" y1="174.0" x2="234" y2="174.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="178.0" text-anchor="end">40</text>
+<line x1="34" y1="134.0" x2="234" y2="134.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="138.0" text-anchor="end">50</text>
+<line x1="34" y1="94.0" x2="234" y2="94.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="98.0" text-anchor="end">60</text>
+<line x1="34" y1="54.0" x2="234" y2="54.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="58.0" text-anchor="end">70</text>
+<line x1="34" y1="14.0" x2="234" y2="14.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="18.0" text-anchor="end">80</text>
+<line x1="34" y1="334.0" x2="234" y2="334.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="34.0" y1="14" x2="34.0" y2="334" stroke="currentColor" stroke-width="1.6"/>
+<text x="234" y="329.0" text-anchor="end" font-style="italic">t in h</text>
+<text x="40.0" y="22" font-style="italic">s in km</text>
+<line x1="34.0" y1="294.0" x2="220.7" y2="14.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="34.0" cy="294.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+<circle cx="114.0" cy="174.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lin-gr-9
+#| field-labels: Start, Geschwindigkeit, Strecke nach 4 h
+Eine Radlerin fährt gleichmäßig. Der Graph zeigt ihre Entfernung $s$ vom Schwimmbad (in km) nach $t$ Stunden.
+
+Entfernung beim Start: _[10] km
+Geschwindigkeit: _[15] km pro Stunde
+Entfernung nach 4 Stunden: _[70] km
+```
+
+::: {.hint}
+Die Startentfernung ist der Wert bei $t = 0$. Die Geschwindigkeit ist die Steigung: Wie viele km kommen pro Stunde dazu?
+:::
+
+::: {.solution}
+Bei $t = 0$ ist $s = 10$. Nach einer Stunde kommen $15$ km dazu, also $m = 15$: $s(t) = 15t + 10$. Nach $4$ h: $15 \cdot 4 + 10 = 70$ km.
+:::
+
+**Aufgabe 10** ★★★ Zwei Geraden
+
+```{=html}
+<svg viewBox="0 0 324 312" style="max-width:324px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer linearen Funktion" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="34.0" y1="14" x2="34.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="34.0" y="299" text-anchor="middle">-2</text>
+<line x1="68.0" y1="14" x2="68.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="68.0" y="299" text-anchor="middle">-1</text>
+<line x1="102.0" y1="14" x2="102.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="102.0" y="299" text-anchor="middle">0</text>
+<line x1="136.0" y1="14" x2="136.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="136.0" y="299" text-anchor="middle">1</text>
+<line x1="170.0" y1="14" x2="170.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="170.0" y="299" text-anchor="middle">2</text>
+<line x1="204.0" y1="14" x2="204.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="204.0" y="299" text-anchor="middle">3</text>
+<line x1="238.0" y1="14" x2="238.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="238.0" y="299" text-anchor="middle">4</text>
+<line x1="272.0" y1="14" x2="272.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="272.0" y="299" text-anchor="middle">5</text>
+<line x1="306.0" y1="14" x2="306.0" y2="286" stroke="currentColor" stroke-opacity=".15"/>
+<text x="306.0" y="299" text-anchor="middle">6</text>
+<line x1="34" y1="286.0" x2="306" y2="286.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="290.0" text-anchor="end">-3</text>
+<line x1="34" y1="252.0" x2="306" y2="252.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="256.0" text-anchor="end">-2</text>
+<line x1="34" y1="218.0" x2="306" y2="218.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="222.0" text-anchor="end">-1</text>
+<line x1="34" y1="184.0" x2="306" y2="184.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="188.0" text-anchor="end">0</text>
+<line x1="34" y1="150.0" x2="306" y2="150.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="154.0" text-anchor="end">1</text>
+<line x1="34" y1="116.0" x2="306" y2="116.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="120.0" text-anchor="end">2</text>
+<line x1="34" y1="82.0" x2="306" y2="82.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="86.0" text-anchor="end">3</text>
+<line x1="34" y1="48.0" x2="306" y2="48.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="52.0" text-anchor="end">4</text>
+<line x1="34" y1="14.0" x2="306" y2="14.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="18.0" text-anchor="end">5</text>
+<line x1="34" y1="184.0" x2="306" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="102.0" y1="14" x2="102.0" y2="286" stroke="currentColor" stroke-width="1.6"/>
+<text x="306" y="179.0" text-anchor="end" font-style="italic">x</text>
+<text x="108.0" y="22" font-style="italic">y</text>
+<line x1="34.0" y1="286.0" x2="306.0" y2="14.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<text x="300.0" y="10.0" text-anchor="end" fill="#1f6fd1" font-weight="bold" font-size="13">f</text>
+<line x1="34.0" y1="14.0" x2="306.0" y2="286.0" stroke="#1e9e5a" stroke-width="2.4" stroke-linecap="round"/>
+<text x="300.0" y="300.0" text-anchor="end" fill="#1e9e5a" font-weight="bold" font-size="13">g</text>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lin-gr-10
+#| vars: x
+#| field-labels: f(x), g(x), x, y
+Der Graph zeigt zwei Geraden $f$ (blau) und $g$ (grün). Beide schneiden die y-Achse in einem Gitterpunkt und laufen durch weitere Gitterpunkte.
+
+$f(x) =$ __[x - 1]
+$g(x) =$ __[-x + 3]
+Schnittpunkt $S($_[2]$\mid$_[1]$)$
+```
+
+::: {.hint}
+Bestimme für jede Gerade $b$ und $m$ einzeln. Der Schnittpunkt ist dort, wo sich beide Geraden kreuzen – prüfe ihn, indem du in beide Gleichungen einsetzt.
+:::
+
+::: {.solution}
+$f$: $b = -1$, $m = 1$. $g$: $b = 3$, $m = -1$. Sie kreuzen sich bei $S(2 \mid 1)$. Probe: $f(2) = 1$ ✓ und $g(2) = -2 + 3 = 1$ ✓.
+:::
+
+## 3 · Punkte prüfen und ergänzen
+
+Ein Punkt $P(x \mid y)$ liegt **auf dem Graphen**, wenn die **Punktprobe** stimmt: Setze $x$ ein und prüfe, ob
+$f(x) = y$ herauskommt. Fehlt eine Koordinate, rechnest du sie aus.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Punktprobe bei f(x) = 3x - 2"}
+Liegt $P(2 \mid 5)$ auf dem Graphen von $f(x) = 3x - 2$? Welches $y$ hat der Punkt $Q(4 \mid y)$?
+
+::: {.schritt frage="Wie machst du die Punktprobe?"}
+Setze $x = 2$ ein: $f(2) = 3 \cdot 2 - 2 = 4$. Der Punkt hätte $y = 4$, nicht $5$. Also liegt $P$ **nicht** auf dem Graphen.
+:::
+
+::: {.schritt}
+Für $Q$: $y = f(4) = 3 \cdot 4 - 2 = 10$, also $Q(4 \mid 10)$.
+
+::: {.warum}
+Jeder Punkt des Graphen hat die Form $(x \mid f(x))$. Ist $y$ gesucht, setzt du $x$ ein; ist $x$ gesucht, löst du $f(x) = y$ nach $x$ auf.
+:::
+:::
+:::
+
+**Aufgabe 11** ★ Punktprobe
+
+```{math-exercise}
+#| label: k8-lin-gr-11
+#| zufall: |
+#|   m = {-3, -2, 2, 3, 4}
+#|   b = {-4, -2, 1, 3, 5}
+#|   a1 = -3..-1
+#|   a2 = 1..2
+#|   a3 = 3..5
+#|   k = {1, 2, 3}
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   y1 = m*a1 + b + (k == 1 and 0 or d)
+#|   y2 = m*a2 + b + (k == 2 and 0 or d)
+#|   y3 = m*a3 + b + (k == 3 and 0 or d)
+Gegeben ist $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Genau einer der drei Punkte liegt auf dem Graphen:
+
+(1) $P_1({{a1}} \mid {{y1}})$
+
+(2) $P_2({{a2}} \mid {{y2}})$
+
+(3) $P_3({{a3}} \mid {{y3}})$
+
+Nummer: _[{{k}}]
+#| loesung
+Punktprobe: $f({{a1}}) = {{m*a1+b}}$, $f({{a2}}) = {{m*a2+b}}$, $f({{a3}}) = {{m*a3+b}}$. Nur bei Punkt ({{k}}) stimmt der $y$-Wert.
+```
+
+::: {.hint}
+Setze jeweils den $x$-Wert ein und vergleiche mit dem angegebenen $y$-Wert.
+:::
+
+**Aufgabe 12** ★ Fehlendes $y$
+
+```{math-exercise}
+#| label: k8-lin-gr-12
+#| zufall: |
+#|   m = {-4, -3, -2, 2, 3, 5}
+#|   b = {-6, -3, -1, 2, 4, 7}
+#|   a = {-4, -3, -2, 2, 3, 5}
+Der Punkt $P({{a}} \mid y)$ liegt auf dem Graphen von $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+
+$y =$ _[{{m*a+b}}]
+#| loesung
+$y = f({{a}}) = {{m}} \cdot ({{a}}) {{b < 0 and "-" or "+"}} {{abs(b)}} = {{m*a+b}}$
+```
+
+::: {.hint}
+Der $y$-Wert eines Punktes auf dem Graphen ist der Funktionswert an seiner $x$-Stelle.
+:::
+
+**Aufgabe 13** ★★ Fehlendes $x$
+
+```{math-exercise}
+#| label: k8-lin-gr-13
+#| zufall: |
+#|   m = {-4, -3, -2, 2, 3, 5}
+#|   b = {-6, -3, -1, 2, 4, 7}
+#|   x0 = {-5, -3, -2, 1, 2, 4, 6}
+#|   y = m*x0 + b
+Der Punkt $Q(x \mid {{y}})$ liegt auf dem Graphen von $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+
+$x =$ _[{{x0}}]
+#| loesung
+${{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}} = {{y}}$, also ${{m}}x = {{y-b}}$ und $x = {{x0}}$.
+```
+
+::: {.hint}
+Setze $f(x)$ gleich dem gegebenen $y$-Wert und löse nach $x$ auf.
+:::
+
+**Aufgabe 14** ★★ 🛴 Stimmt die Rechnung?
+
+```{math-exercise}
+#| label: k8-lin-gr-14
+#| field-labels: richtiger Preis, Unterschied
+#| zufall: |
+#|   m = {0.25, 0.3, 0.5}
+#|   x0 = {20, 30, 40}
+#|   z = {1, 2, 3}
+#|   y = m*x0 + 1
+Ein E-Roller kostet $K(x) = {{m}}x + 1$ Euro bei $x$ Minuten. Auf der Abrechnung steht für ${{x0}}$ Minuten ein Preis von ${{y+z}}\,€$.
+
+Richtiger Preis: _[{{y}}] €
+Zu viel berechnet: _[{{z}}] €
+#| loesung
+$K({{x0}}) = {{m}} \cdot {{x0}} + 1 = {{y}}$. Berechnet wurden ${{y+z}}\,€$, das sind ${{z}}\,€$ zu viel. Der Punkt $({{x0}} \mid {{y+z}})$ liegt **nicht** auf dem Graphen.
+```
+
+::: {.hint}
+Berechne den Preis selbst und vergleiche mit der Abrechnung.
+:::
+
+**Aufgabe 15** ★★★ Den y-Achsenabschnitt bestimmen
+
+```{math-exercise}
+#| label: k8-lin-gr-15
+#| zufall: |
+#|   m = {-3, -2, 2, 3, 4}
+#|   b = {-6, -4, -1, 2, 5, 7}
+#|   p = {-3, -2, 1, 2, 3, 4}
+#|   q = m*p + b
+Der Graph von $f(x) = {{m}}x + b$ geht durch den Punkt $P({{p}} \mid {{q}})$. Bestimme $b$.
+
+$b =$ _[{{b}}]
+#| loesung
+Punktprobe rückwärts: ${{q}} = {{m}} \cdot ({{p}}) + b$, also ${{q}} = {{m*p}} + b$ und $b = {{b}}$.
+```
+
+::: {.hint}
+Setze die Koordinaten von $P$ in $y = m \cdot x + b$ ein und löse nach $b$ auf.
+:::

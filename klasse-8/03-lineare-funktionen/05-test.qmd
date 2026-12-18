@@ -1,0 +1,223 @@
+---
+title: "Test: Lineare Funktionen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Funktionswerte** (3 P.)
+
+Gegeben ist $f(x) = -2x + 7$.
+
+```{math-exercise}
+#| label: k8-lin-test-1
+#| thema: klasse-8/03-lineare-funktionen/00-funktionsbegriff
+#| field-labels: f(3), f(-4), x für f(x) = -5
+$f(3) =$ _[1]
+
+$f(-4) =$ _[15]
+
+Für welches $x$ gilt $f(x) = -5$? $x =$ _[6]
+```
+
+::: {.solution}
+$f(3) = -6 + 7 = 1$; $f(-4) = 8 + 7 = 15$; $-2x + 7 = -5$ führt zu $-2x = -12$, also $x = 6$.
+:::
+
+**Aufgabe 2 – Funktion oder nicht?** (2 P.)
+
+Eine Zuordnung hat die Wertepaare $(1 \mid 3)$, $(2 \mid 5)$, $(3 \mid 3)$, $(2 \mid 7)$, $(4 \mid 9)$. Gib bei der zweiten Frage **1 für ja** und **0 für nein** ein.
+
+```{math-exercise}
+#| label: k8-lin-test-2
+#| thema: klasse-8/03-lineare-funktionen/00-funktionsbegriff
+#| field-labels: doppelter x-Wert, Funktion (1 oder 0)
+Welcher $x$-Wert kommt mit zwei verschiedenen $y$-Werten vor? $x =$ _[2]
+
+Ist die Zuordnung eine Funktion (1 = ja, 0 = nein)? _[0]
+```
+
+::: {.solution}
+Zu $x = 2$ gehören $5$ und $7$. Deshalb ist es keine Funktion. Dass $y = 3$ zweimal vorkommt, stört nicht.
+:::
+
+**Aufgabe 3 – Steigung und y-Achsenabschnitt** (2 P.)
+
+```{math-exercise}
+#| label: k8-lin-test-3
+#| thema: klasse-8/03-lineare-funktionen/01-steigung-achsenabschnitt
+#| field-labels: m, b
+Lies bei $g(x) = 4 - 3x$ ab:
+
+$m =$ _[-3]
+
+$b =$ _[4]
+```
+
+::: {.solution}
+Die Reihenfolge der Summanden ist vertauscht: $g(x) = -3x + 4$, also $m = -3$ und $b = 4$.
+:::
+
+**Aufgabe 4 – Gleichung aus zwei Punkten** (2 P.)
+
+```{math-exercise}
+#| label: k8-lin-test-4
+#| thema: klasse-8/03-lineare-funktionen/03-gleichung-aufstellen
+#| vars: x
+#| field-labels: m, f(x)
+Eine Gerade geht durch $A(-2 \mid -3)$ und $B(2 \mid 5)$.
+
+$m =$ _[2]
+
+$f(x) =$ __[2*x + 1]
+```
+
+::: {.solution}
+$m = \frac{5 - (-3)}{2 - (-2)} = \frac84 = 2$. Mit $B$: $5 = 2 \cdot 2 + b$, also $b = 1$ und $f(x) = 2x + 1$.
+:::
+
+**Aufgabe 5 – Graph ablesen** (3 P.)
+
+```{=html}
+<svg viewBox="0 0 324 244" style="max-width:324px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer linearen Funktion" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="34.0" y1="14" x2="34.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="34.0" y="231" text-anchor="middle">-3</text>
+<line x1="68.0" y1="14" x2="68.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="68.0" y="231" text-anchor="middle">-2</text>
+<line x1="102.0" y1="14" x2="102.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="102.0" y="231" text-anchor="middle">-1</text>
+<line x1="136.0" y1="14" x2="136.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="136.0" y="231" text-anchor="middle">0</text>
+<line x1="170.0" y1="14" x2="170.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="170.0" y="231" text-anchor="middle">1</text>
+<line x1="204.0" y1="14" x2="204.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="204.0" y="231" text-anchor="middle">2</text>
+<line x1="238.0" y1="14" x2="238.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="238.0" y="231" text-anchor="middle">3</text>
+<line x1="272.0" y1="14" x2="272.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="272.0" y="231" text-anchor="middle">4</text>
+<line x1="306.0" y1="14" x2="306.0" y2="218" stroke="currentColor" stroke-opacity=".15"/>
+<text x="306.0" y="231" text-anchor="middle">5</text>
+<line x1="34" y1="218.0" x2="306" y2="218.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="222.0" text-anchor="end">-2</text>
+<line x1="34" y1="184.0" x2="306" y2="184.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="188.0" text-anchor="end">-1</text>
+<line x1="34" y1="150.0" x2="306" y2="150.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="154.0" text-anchor="end">0</text>
+<line x1="34" y1="116.0" x2="306" y2="116.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="120.0" text-anchor="end">1</text>
+<line x1="34" y1="82.0" x2="306" y2="82.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="86.0" text-anchor="end">2</text>
+<line x1="34" y1="48.0" x2="306" y2="48.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="52.0" text-anchor="end">3</text>
+<line x1="34" y1="14.0" x2="306" y2="14.0" stroke="currentColor" stroke-opacity=".15"/>
+<text x="29" y="18.0" text-anchor="end">4</text>
+<line x1="34" y1="150.0" x2="306" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="14" x2="136.0" y2="218" stroke="currentColor" stroke-width="1.6"/>
+<text x="306" y="145.0" text-anchor="end" font-style="italic">x</text>
+<text x="142.0" y="22" font-style="italic">y</text>
+<line x1="34.0" y1="65.0" x2="306.0" y2="201.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="136.0" cy="116.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+<circle cx="204.0" cy="150.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+<circle cx="68.0" cy="82.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lin-test-5
+#| thema: klasse-8/03-lineare-funktionen/02-graph
+#| field-labels: m, b, Nullstelle
+Die Gerade geht durch die roten Gitterpunkte. Bestimme
+
+die Steigung $m =$ _[-0.5]
+
+den y-Achsenabschnitt $b =$ _[1]
+
+die Nullstelle $x_0 =$ _[2]
+```
+
+::: {.solution}
+Von $(0 \mid 1)$ nach $(2 \mid 0)$: zwei nach rechts, eins nach unten, also $m = -\frac12$. $b = 1$. Die Gerade schneidet die x-Achse bei $x_0 = 2$.
+:::
+
+**Aufgabe 6 – Punkte auf dem Graphen** (3 P.)
+
+Gegeben ist $f(x) = 3x - 4$. Bei der dritten Frage gib **1 für ja** und **0 für nein** ein.
+
+```{math-exercise}
+#| label: k8-lin-test-6
+#| thema: klasse-8/03-lineare-funktionen/02-graph
+#| field-labels: y von P, x von Q, R auf dem Graphen
+Der Punkt $P(5 \mid y)$ liegt auf dem Graphen. $y =$ _[11]
+
+Der Punkt $Q(x \mid -10)$ liegt auf dem Graphen. $x =$ _[-2]
+
+Liegt $R(3 \mid 6)$ auf dem Graphen (1 = ja, 0 = nein)? _[0]
+```
+
+::: {.solution}
+$f(5) = 11$. $3x - 4 = -10$ führt zu $x = -2$. $f(3) = 5 \ne 6$, also liegt $R$ nicht auf dem Graphen.
+:::
+
+**Aufgabe 7 – Achsenschnittpunkte** (2 P.)
+
+```{math-exercise}
+#| label: k8-lin-test-7
+#| thema: klasse-8/03-lineare-funktionen/01-steigung-achsenabschnitt
+#| mode: exact
+#| field-labels: y-Achse, x-Achse
+Der Graph von $h(x) = -4x + 10$ schneidet die y-Achse bei $y_0$ und die x-Achse bei $x_0$. (Bruch erlaubt, z. B. 7/2.)
+
+$y_0 =$ _[10]
+
+$x_0 =$ _[5/2]
+```
+
+::: {.solution}
+$y_0 = h(0) = 10$. $-4x + 10 = 0$ führt zu $x_0 = \frac{10}{4} = \frac52$.
+:::
+
+**Aufgabe 8 – 🛴 Zwei Roller-Verleihe** (3 P.)
+
+Anbieter $X$ verlangt $1\,€$ Startgebühr und $0{,}25\,€$ je Minute, Anbieter $Y$ verlangt $3\,€$ Startgebühr und $0{,}15\,€$ je Minute.
+
+```{math-exercise}
+#| label: k8-lin-test-8
+#| thema: klasse-8/03-lineare-funktionen/04-anwendungen
+#| vars: x
+#| field-labels: X(x), Y(x), Minuten
+$X(x) =$ __[0.25*x + 1]
+
+$Y(x) =$ __[0.15*x + 3]
+
+Nach wie vielen Minuten kosten beide gleich viel? _[20] Minuten
+```
+
+::: {.solution}
+$X(x) = 0{,}25x + 1$, $Y(x) = 0{,}15x + 3$. Gleichsetzen: $0{,}1x = 2$, also $x = 20$. Dort kosten beide $6\,€$.
+:::
+
+**Aufgabe 9 – 🌨️ Schneehöhe** (3 P.)
+
+Um 6 Uhr liegen $12$ cm Schnee, um 10 Uhr $20$ cm. Der Schnee wächst gleichmäßig. $t$ ist die Zeit in Stunden nach 6 Uhr.
+
+```{math-exercise}
+#| label: k8-lin-test-9
+#| thema: klasse-8/03-lineare-funktionen/03-gleichung-aufstellen
+#| vars: t
+#| field-labels: m, S(t), S(9)
+Zuwachs pro Stunde: $m =$ _[2] cm
+
+$S(t) =$ __[2*t + 12]
+
+Schneehöhe um 15 Uhr: $S(9) =$ _[30] cm
+```
+
+::: {.solution}
+$m = \frac{20 - 12}{4} = 2$ cm pro Stunde. Bei $t = 0$ sind es $12$ cm, also $S(t) = 2t + 12$. Um 15 Uhr ist $t = 9$: $S(9) = 30$ cm.
+:::
+
+:::

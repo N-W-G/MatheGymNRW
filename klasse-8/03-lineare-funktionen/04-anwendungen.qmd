@@ -1,0 +1,286 @@
+---
+title: "Anwendungen: Tarife und Sachaufgaben"
+description: "Tarife vergleichen, Funktionen aus Texten aufstellen und gemischte Sachaufgaben mit linearen Funktionen lösen."
+engine: markdown
+---
+
+Viele Preise im Alltag sind **linear**: Eine feste Grundgebühr plus ein Preis pro Einheit. Mit der
+Funktionsgleichung $K(x) = m \cdot x + b$ kannst du Tarife berechnen und **vergleichen**.
+
+::: {.merke}
+**Tarife vergleichen**
+
+- Gleich teuer sind zwei Tarife dort, wo $K_A(x) = K_B(x)$ gilt – dort schneiden sich die Graphen.
+- Davor ist der Tarif mit der **kleineren Grundgebühr** günstiger, danach der mit dem **kleineren Preis pro Einheit**.
+:::
+
+```{plotter}
+#| bereich: 0, 12, 0, 60
+#| hoehe: 340
+#| bearbeiten: false
+#| werte: A
+A(x) = 8x
+B(x) = 2x + 30
+```
+
+Im Bild: Tarif A kostet $8\,€$ je Besuch, Tarif B hat $30\,€$ Grundgebühr und $2\,€$ je Besuch. Die Graphen
+schneiden sich bei $x = 5$. Bei weniger Besuchen ist A günstiger, bei mehr B.
+
+## 1 · Tarife aufstellen und vergleichen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wann sind zwei Tarife gleich teuer?"}
+Tarif A: $5\,€$ Grundgebühr und $4\,€$ je Stunde. Tarif B: $17\,€$ Grundgebühr und $1\,€$ je Stunde. Ab wann ist B günstiger?
+
+::: {.schritt frage="Wie lauten die Funktionen?"}
+$K_A(x) = 4x + 5$ und $K_B(x) = x + 17$.
+:::
+
+::: {.schritt frage="Wann sind beide gleich?"}
+$4x + 5 = x + 17$ führt zu $3x = 12$, also $x = 4$. Bei $4$ Stunden kosten beide $21\,€$.
+:::
+
+::: {.schritt}
+Für mehr als $4$ Stunden ist B günstiger, denn B hat den kleineren Preis pro Stunde. Zum Beispiel $x = 5$: $K_A = 25$, $K_B = 22$.
+
+::: {.warum}
+Am Anfang spart A die hohe Grundgebühr, aber jede Stunde ist teurer. Irgendwann holt B das auf – am Schnittpunkt der Graphen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🚲 Fahrradverleih
+
+```{math-exercise}
+#| label: k8-lin-an-1
+#| vars: x
+#| field-labels: A(x), B(x)
+#| zufall: |
+#|   b1 = {0, 3, 5}
+#|   m1 = {4, 5, 6}
+#|   b2 = {10, 12, 15}
+#|   m2 = {1, 2, 3}
+Ein Fahrradverleih bietet zwei Tarife für $x$ Stunden an. **Tarif A:** ${{b1}}\,€$ Grundgebühr und ${{m1}}\,€$ pro Stunde. **Tarif B:** ${{b2}}\,€$ Grundgebühr und ${{m2}}\,€$ pro Stunde.
+
+$A(x) =$ __[{{m1}}*x + {{b1}}]
+$B(x) =$ __[{{m2}}*x + {{b2}}]
+#| loesung
+Grundgebühr = Zahl ohne $x$, Preis pro Stunde = Zahl vor $x$: $A(x) = {{m1}}x + {{b1}}$ und $B(x) = {{m2}}x + {{b2}}$.
+```
+
+::: {.hint}
+Die Grundgebühr zahlst du immer, der Preis pro Stunde wird mit der Stundenzahl malgenommen.
+:::
+
+**Aufgabe 2** ★ 🖨️ 3D-Druck
+
+```{math-exercise}
+#| label: k8-lin-an-2
+#| field-labels: Kosten A, Kosten B, günstiger (1 = A, 2 = B)
+#| zufall: |
+#|   b1 = {2, 5}
+#|   m1 = {0.2, 0.3}
+#|   b2 = {10, 12}
+#|   m2 = {0.05, 0.1}
+#|   g = {60, 80, 100}
+#|   a = m1*g + b1
+#|   b = m2*g + b2
+#|   bedingung: a != b
+Ein Druckservice berechnet für ${{g}}$ Gramm Material: **Tarif A** mit ${{b1}}\,€$ Grundgebühr und ${{m1}}\,€$ je Gramm, **Tarif B** mit ${{b2}}\,€$ Grundgebühr und ${{m2}}\,€$ je Gramm.
+
+Kosten bei Tarif A: _[{{a}}] €
+Kosten bei Tarif B: _[{{b}}] €
+Günstiger ist Tarif (1 = A, 2 = B): _[{{a < b and 1 or 2}}]
+#| loesung
+$A = {{m1}} \cdot {{g}} + {{b1}} = {{a}}$ und $B = {{m2}} \cdot {{g}} + {{b2}} = {{b}}$. Der kleinere Preis gewinnt: Tarif {{a < b and "A" or "B"}}, also die Nummer {{a < b and 1 or 2}}.
+```
+
+::: {.hint}
+Setze die Grammzahl in beide Funktionen ein und vergleiche die Ergebnisse.
+:::
+
+**Aufgabe 3** ★★ 🧗 Kletterhalle
+
+```{math-exercise}
+#| label: k8-lin-an-3
+#| field-labels: Besuche, Kosten
+#| zufall: |
+#|   m2 = {2, 3, 4}
+#|   d = {2, 3, 4}
+#|   x0 = 3..9
+#|   b1 = {0, 5}
+#|   m1 = m2 + d
+#|   b2 = b1 + d*x0
+Eine Kletterhalle bietet an: **Tarif Flex** mit ${{b1}}\,€$ Grundgebühr und ${{m1}}\,€$ je Besuch, **Tarif Fan** mit ${{b2}}\,€$ Grundgebühr und ${{m2}}\,€$ je Besuch. Bei wie vielen Besuchen sind beide Tarife gleich teuer, und was kostet es dann?
+
+Anzahl Besuche: _[{{x0}}]
+Kosten dann: _[{{m1*x0+b1}}] €
+#| loesung
+${{m1}}x + {{b1}} = {{m2}}x + {{b2}}$ führt zu ${{d}}x = {{d*x0}}$, also $x = {{x0}}$. Kosten: ${{m1}} \cdot {{x0}} + {{b1}} = {{m1*x0+b1}}$.
+```
+
+::: {.hint}
+Gleich teuer heißt: Beide Funktionsterme sind gleich. Löse die Gleichung nach $x$.
+:::
+
+**Aufgabe 4** ★★ 🛶 Mit festem Budget
+
+```{math-exercise}
+#| label: k8-lin-an-4
+#| field-labels: Stunden
+#| zufall: |
+#|   b = {8, 10, 12}
+#|   m = {5, 6, 8}
+#|   x0 = 3..7
+#|   bud = b + m*x0
+Ein Kanu-Verleih verlangt ${{b}}\,€$ Grundgebühr und ${{m}}\,€$ pro Stunde. Wie viele Stunden kannst du für ${{bud}}\,€$ höchstens ausleihen?
+
+Höchstens _[{{x0}}] Stunden
+#| loesung
+${{m}}x + {{b}} = {{bud}}$ führt zu ${{m}}x = {{bud-b}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Setze die Kostenfunktion gleich dem Budget und löse nach $x$.
+:::
+
+**Aufgabe 5** ★★★ 🎮 Ab wann lohnt sich das Abo?
+
+```{math-exercise}
+#| label: k8-lin-an-5
+#| field-labels: erste volle Anzahl Monate
+#| zufall: |
+#|   m2 = {1, 2, 3}
+#|   d = {2, 3, 4}
+#|   x0 = 3..8
+#|   m1 = m2 + d
+#|   b2 = d*x0
+Ein Spiele-Dienst hat zwei Modelle. **Einzelkäufe:** ${{m1}}\,€$ pro Monat. **Abo:** ${{b2}}\,€$ Startgebühr und ${{m2}}\,€$ pro Monat. Nach wie vielen Monaten ist das Abo **echt günstiger** als die Einzelkäufe? Gib die kleinste ganze Monatszahl an.
+
+Nach _[{{x0+1}}] Monaten
+#| loesung
+${{m1}}x = {{m2}}x + {{b2}}$ führt zu $x = {{x0}}$: Dort sind beide gleich teuer. Echt günstiger ist das Abo erst im nächsten Monat, also bei ${{x0+1}}$ Monaten.
+```
+
+::: {.hint}
+Zuerst herausfinden, wo beide gleich teuer sind. Dann überlegen, was danach gilt.
+:::
+
+## 2 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir die Aufgabe nicht, was du tun sollst. Überlege: Brauche ich eine **Funktionsgleichung**? Setze ich einen
+Wert **ein** oder muss ich eine Gleichung **lösen**? Bei zwei Punkten bestimmst du erst $m$ und $b$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Pool füllen"}
+Ein Pool enthält $40$ Liter Wasser, pro Minute laufen $15$ Liter dazu. Wann sind es $190$ Liter?
+
+::: {.schritt frage="Was ist Anfangswert, was ändert sich pro Minute?"}
+$b = 40$ und $m = 15$, also $V(t) = 15t + 40$.
+:::
+
+::: {.schritt}
+Gesucht ist $t$ mit $V(t) = 190$: $15t + 40 = 190$, also $15t = 150$ und $t = 10$ Minuten.
+:::
+:::
+
+**Aufgabe 6** ★★ 🏊 Planschbecken
+
+```{math-exercise}
+#| label: k8-lin-an-6
+#| field-labels: Höhe nach 10 Minuten
+Ein Planschbecken enthält $20$ cm Wasser. Mit dem Gartenschlauch steigt der Wasserstand um $3$ cm pro Minute.
+
+Wasserhöhe nach 10 Minuten: _[50] cm
+```
+
+::: {.hint}
+Anfangswert plus Änderung mal Zeit.
+:::
+
+::: {.solution}
+$h(t) = 3t + 20$, also $h(10) = 50$ cm.
+:::
+
+**Aufgabe 7** ★★ 🐷 Sparschwein
+
+```{math-exercise}
+#| label: k8-lin-an-7
+#| field-labels: Wochen
+Lea hat $35\,€$ im Sparschwein und spart jede Woche $5\,€$. Nach wie vielen Wochen hat sie $80\,€$?
+
+Nach _[9] Wochen
+```
+
+::: {.hint}
+Stelle $S(x) = 5x + 35$ auf und setze $80$ ein.
+:::
+
+::: {.solution}
+$5x + 35 = 80$ führt zu $5x = 45$, also $x = 9$.
+:::
+
+**Aufgabe 8** ★★ 📦 Lieferdienst – zwei Angaben
+
+```{math-exercise}
+#| label: k8-lin-an-8
+#| field-labels: Grundpreis, Preis je km, Preis für 12 km
+Ein Lieferdienst berechnet eine Grundpauschale plus einen festen Preis je km. Für $5$ km zahlt man $11{,}50\,€$, für $10$ km $19\,€$.
+
+Preis je km: _[1.5] €
+Grundpreis: _[4] €
+Preis für 12 km: _[22] €
+```
+
+::: {.hint}
+Zwei Punkte $(5 \mid 11{,}5)$ und $(10 \mid 19)$: Erst die Steigung, dann $b$ durch Einsetzen.
+:::
+
+::: {.solution}
+$m = \frac{19 - 11{,}5}{10 - 5} = 1{,}5$. Mit $(5 \mid 11{,}5)$: $11{,}5 = 1{,}5 \cdot 5 + b$, also $b = 4$. $K(12) = 1{,}5 \cdot 12 + 4 = 22$.
+:::
+
+**Aufgabe 9** ★★★ 📶 Datenvolumen
+
+```{math-exercise}
+#| label: k8-lin-an-9
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Verbrauch pro Tag, Anfangsvolumen, Aufgebraucht nach
+Am Montagabend ($t = 1$) sind noch $17$ GB übrig, am Mittwochabend ($t = 3$) noch $11$ GB. Der Verbrauch ist jeden Tag gleich.
+
+Verbrauch pro Tag: _[3] GB
+Volumen bei $t = 0$: _[20] GB
+Das Volumen ist aufgebraucht nach _[6.67] Tagen (auf zwei Nachkommastellen)
+```
+
+::: {.hint}
+Zwei Punkte $(1 \mid 17)$ und $(3 \mid 11)$. Die Steigung ist negativ. „Aufgebraucht“ ist die Nullstelle.
+:::
+
+::: {.solution}
+$m = \frac{11 - 17}{3 - 1} = -3$, $b = 17 + 3 = 20$: $V(t) = -3t + 20$. Nullstelle: $t = \frac{20}{3} \approx 6{,}67$.
+:::
+
+**Aufgabe 10** ★★★ 🎋 Zwei Pflanzen
+
+```{math-exercise}
+#| label: k8-lin-an-10
+#| field-labels: Woche, Höhe
+Bambus A ist $20$ cm hoch und wächst $6$ cm pro Woche. Bambus B ist $56$ cm hoch und wächst $2$ cm pro Woche. Nach wie vielen Wochen sind beide gleich hoch, und wie hoch sind sie dann?
+
+Nach _[9] Wochen
+Höhe dann: _[74] cm
+```
+
+::: {.hint}
+Stelle für beide Pflanzen eine Funktion auf und setze sie gleich.
+:::
+
+::: {.solution}
+$A(x) = 6x + 20$, $B(x) = 2x + 56$. Gleichsetzen: $4x = 36$, $x = 9$. Höhe: $6 \cdot 9 + 20 = 74$ cm.
+:::

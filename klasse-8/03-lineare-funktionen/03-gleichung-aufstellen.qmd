@@ -1,0 +1,313 @@
+---
+title: "Funktionsgleichung aufstellen"
+description: "Aus Steigung und einem Punkt oder aus zwei Punkten die Gleichung f(x) = mx + b bestimmen."
+engine: markdown
+---
+
+Eine Gerade ist festgelegt, wenn du **genug Angaben** hast: entweder die Steigung und einen Punkt oder
+zwei Punkte. Daraus bestimmst du $m$ und $b$ und schreibst die Funktionsgleichung auf.
+
+::: {.merke}
+**Gleichung $f(x) = m \cdot x + b$ aufstellen**
+
+1. $m$ bestimmen (gegeben oder $m = \dfrac{y_2 - y_1}{x_2 - x_1}$).
+2. Die Koordinaten eines Punktes in $y = m \cdot x + b$ einsetzen und nach $b$ auflösen.
+3. $m$ und $b$ in $f(x) = m \cdot x + b$ eintragen und mit dem zweiten Punkt prüfen.
+:::
+
+## 1 · Aus Steigung und einem Punkt
+
+### Vorgemacht
+
+::: {.schrittweise titel="m = 3 und P(2|1)"}
+Eine Gerade hat die Steigung $m = 3$ und geht durch $P(2 \mid 1)$. Bestimme $f(x)$.
+
+::: {.schritt frage="Was ist schon bekannt?"}
+$f(x) = 3x + b$. Es fehlt nur noch $b$.
+:::
+
+::: {.schritt frage="Wie bekommst du b?"}
+Setze $P$ ein, also $x = 2$ und $y = 1$: $1 = 3 \cdot 2 + b$, also $1 = 6 + b$ und $b = -5$.
+:::
+
+::: {.schritt}
+$f(x) = 3x - 5$. Probe: $f(2) = 6 - 5 = 1$ ✓
+
+::: {.warum}
+Der Punkt liegt auf dem Graphen. Also muss seine $y$-Koordinate herauskommen, wenn du die $x$-Koordinate einsetzt. Das ist die Punktprobe, nur rückwärts gerechnet.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-lin-ge-1
+#| vars: x
+#| field-labels: b, f(x)
+#| zufall: |
+#|   m = {2, 3, 4, 5}
+#|   b = {-5, -3, -1, 2, 4, 6}
+#|   p = 1..4
+#|   q = m*p + b
+Eine Gerade hat die Steigung $m = {{m}}$ und geht durch $P({{p}} \mid {{q}})$.
+
+$b =$ _[{{b}}]
+$f(x) =$ __[{{m}}*x + ({{b}})]
+#| loesung
+${{q}} = {{m}} \cdot {{p}} + b$ führt zu ${{q}} = {{m*p}} + b$, also $b = {{b}}$. Damit $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+```
+
+::: {.hint}
+Setze die Koordinaten von $P$ in $y = m \cdot x + b$ ein und löse nach $b$ auf.
+:::
+
+**Aufgabe 2** ★ Die Steigung ist negativ.
+
+```{math-exercise}
+#| label: k8-lin-ge-2
+#| vars: x
+#| field-labels: b, f(x)
+#| zufall: |
+#|   m = {-4, -3, -2, -1}
+#|   b = {-4, -2, 1, 3, 5, 7}
+#|   p = -3..4
+#|   q = m*p + b
+Eine Gerade hat die Steigung $m = {{m}}$ und geht durch $P({{p}} \mid {{q}})$.
+
+$b =$ _[{{b}}]
+$f(x) =$ __[{{m}}*x + ({{b}})]
+#| loesung
+${{q}} = {{m}} \cdot ({{p}}) + b$ führt zu ${{q}} = {{m*p}} + b$, also $b = {{b}}$. Damit $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+```
+
+::: {.hint}
+Achte auf die Klammern beim Einsetzen negativer Zahlen: $m \cdot (-2)$.
+:::
+
+**Aufgabe 3** ★★ 🕯️ Kerze
+
+```{math-exercise}
+#| label: k8-lin-ge-3
+#| vars: t
+#| field-labels: Anfangshöhe, h(t)
+#| zufall: |
+#|   m = {-1, -1.5, -2}
+#|   b = {18, 20, 24, 30}
+#|   p = {2, 4}
+#|   q = b + m*p
+Eine Kerze brennt gleichmäßig ab, pro Stunde um ${{abs(m)}}$ cm. Nach ${{p}}$ Stunden ist sie noch ${{q}}$ cm hoch. Die Höhe $h(t)$ in cm nach $t$ Stunden ist eine lineare Funktion.
+
+Anfangshöhe: _[{{b}}] cm
+$h(t) =$ __[{{m}}*t + {{b}}]
+#| loesung
+Die Steigung ist $m = {{m}}$ (die Kerze wird niedriger). Aus $h({{p}}) = {{q}}$ folgt ${{q}} = {{m}} \cdot {{p}} + b$, also $b = {{b}}$. Damit $h(t) = {{m}}t + {{b}}$.
+```
+
+::: {.hint}
+Wird etwas weniger, ist die Steigung negativ. $b$ ist die Höhe zu Beginn, bei $t = 0$.
+:::
+
+**Aufgabe 4** ★★★ Steigung als Bruch
+
+```{math-exercise}
+#| label: k8-lin-ge-4
+#| vars: x
+#| field-labels: f(x)
+#| zufall: |
+#|   dx = {2, 3, 4}
+#|   dy = {-3, -1, 1, 3, 5}
+#|   k = {-1, 1, 2}
+#|   b = {-2, 1, 3}
+#|   p = k*dx
+#|   q = dy*k + b
+Eine Gerade geht durch $P({{p}} \mid {{q}})$. Wenn du ${{dx}}$ Einheiten nach rechts gehst, ändert sich $y$ um ${{dy}}$.
+
+$f(x) =$ __[{{dy}}/{{dx}}*x + ({{b}})]
+#| loesung
+$m = \dfrac{ {{dy}} }{ {{dx}} }$. Einsetzen von $P$: ${{q}} = \dfrac{ {{dy}} }{ {{dx}} } \cdot ({{p}}) + b = {{dy*k}} + b$, also $b = {{b}}$.
+```
+
+::: {.hint}
+Die Steigung ist „Änderung von $y$ durch Änderung von $x$“. Danach wie bisher $b$ bestimmen.
+:::
+
+**Aufgabe 5** ★★★ Parallele Gerade
+
+```{math-exercise}
+#| label: k8-lin-ge-5
+#| vars: x
+#| field-labels: g(x)
+#| zufall: |
+#|   m = {-3, -2, 2, 3, 4}
+#|   c = {-4, -1, 2, 5}
+#|   b = {-6, -3, 1, 4, 7}
+#|   p = {-2, -1, 1, 2, 3}
+#|   q = m*p + b
+Der Graph von $f(x) = {{m}}x {{c < 0 and "-" or "+"}} {{abs(c)}}$ ist eine Gerade. Die Gerade $g$ verläuft **parallel** zu $f$ und geht durch $P({{p}} \mid {{q}})$.
+
+$g(x) =$ __[{{m}}*x + ({{b}})]
+#| loesung
+Parallele Geraden haben dieselbe Steigung, also $m = {{m}}$. Einsetzen von $P$: ${{q}} = {{m}} \cdot ({{p}}) + b$, also $b = {{b}}$ und $g(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+```
+
+::: {.hint}
+Parallele Geraden steigen gleich stark. Der y-Achsenabschnitt unterscheidet sich.
+:::
+
+## 2 · Aus zwei Punkten
+
+### Vorgemacht
+
+::: {.schrittweise titel="A(1|2) und B(3|8)"}
+Bestimme die Funktionsgleichung der Geraden durch $A(1 \mid 2)$ und $B(3 \mid 8)$.
+
+::: {.schritt frage="Wie groß ist die Steigung?"}
+$m = \dfrac{8 - 2}{3 - 1} = \dfrac{6}{2} = 3$.
+:::
+
+::: {.schritt frage="Wie findest du b?"}
+Setze $A$ in $y = 3x + b$ ein: $2 = 3 \cdot 1 + b$, also $b = -1$.
+:::
+
+::: {.schritt}
+$f(x) = 3x - 1$. Probe mit $B$: $f(3) = 9 - 1 = 8$ ✓
+
+::: {.warum}
+Die Probe mit dem zweiten Punkt fängt Rechenfehler ab: Erst wenn **beide** Punkte stimmen, ist die Gleichung richtig.
+:::
+:::
+:::
+
+**Aufgabe 6** ★ Ein Punkt liegt auf der y-Achse.
+
+```{math-exercise}
+#| label: k8-lin-ge-6
+#| vars: x
+#| field-labels: m, f(x)
+#| zufall: |
+#|   b = {-4, -2, 1, 3, 5}
+#|   m = {-3, -2, 2, 3, 4}
+#|   dx = 1..4
+Die Gerade geht durch $A(0 \mid {{b}})$ und $B({{dx}} \mid {{b+m*dx}})$.
+
+$m =$ _[{{m}}]
+$f(x) =$ __[{{m}}*x + ({{b}})]
+#| loesung
+$A$ liegt auf der y-Achse, also $b = {{b}}$. $m = \dfrac{ {{b+m*dx}} - ({{b}}) }{ {{dx}} - 0 } = {{m}}$. Damit $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+```
+
+::: {.hint}
+Der Punkt mit $x = 0$ verrät sofort den y-Achsenabschnitt.
+:::
+
+**Aufgabe 7** ★ Zwei Punkte, ein Schritt nach rechts
+
+```{math-exercise}
+#| label: k8-lin-ge-7
+#| vars: x
+#| field-labels: m, f(x)
+#| zufall: |
+#|   x1 = -3..3
+#|   m = {-4, -3, -2, 2, 3, 5}
+#|   y1 = -5..6
+#|   b = y1 - m*x1
+Die Gerade geht durch $A({{x1}} \mid {{y1}})$ und $B({{x1+1}} \mid {{y1+m}})$.
+
+$m =$ _[{{m}}]
+$f(x) =$ __[{{m}}*x + ({{b}})]
+#| loesung
+$m = {{y1+m}} - ({{y1}}) = {{m}}$. Einsetzen von $A$: ${{y1}} = {{m}} \cdot ({{x1}}) + b$, also $b = {{b}}$.
+```
+
+::: {.hint}
+Wenn $x$ um $1$ wächst, ist die Änderung von $y$ schon die Steigung.
+:::
+
+**Aufgabe 8** ★★ 🌡️ Temperatur am Vormittag
+
+```{math-exercise}
+#| label: k8-lin-ge-8
+#| vars: t
+#| field-labels: m, T(t)
+#| zufall: |
+#|   dt = {2, 4, 6}
+#|   m = {0.5, 1, 1.5}
+#|   T0 = 8..14
+Um 8 Uhr ($t = 0$) zeigt das Thermometer ${{T0}}\,°C$, ${{dt}}$ Stunden später ${{T0+m*dt}}\,°C$. Die Temperatur steigt gleichmäßig. $t$ ist die Zeit in Stunden nach 8 Uhr.
+
+Anstieg in °C pro Stunde: $m =$ _[{{m}}]
+$T(t) =$ __[{{m}}*t + {{T0}}]
+#| loesung
+$T_0 = {{T0}}$ ist der Wert bei $t = 0$, also $b = {{T0}}$. $m = \dfrac{ {{T0+m*dt}} - {{T0}} }{ {{dt}} } = {{m}}$. Damit $T(t) = {{m}}t + {{T0}}$.
+```
+
+::: {.hint}
+Der Wert bei $t = 0$ ist der y-Achsenabschnitt. Die Steigung ist der Anstieg pro Stunde.
+:::
+
+**Aufgabe 9** ★★★ Bruch als Steigung
+
+```{math-exercise}
+#| label: k8-lin-ge-9
+#| vars: x
+#| field-labels: f(x)
+#| zufall: |
+#|   dx = {2, 3, 4}
+#|   dy = {-5, -3, -1, 1, 3, 5}
+#|   k = {-1, 0, 1}
+#|   y1 = {-2, 0, 3}
+#|   x1 = k*dx
+#|   b = y1 - dy*k
+Die Gerade geht durch $A({{x1}} \mid {{y1}})$ und $B({{x1+dx}} \mid {{y1+dy}})$.
+
+$f(x) =$ __[{{dy}}/{{dx}}*x + ({{b}})]
+#| loesung
+$m = \dfrac{ {{y1+dy}} - ({{y1}}) }{ {{x1+dx}} - ({{x1}}) } = \dfrac{ {{dy}} }{ {{dx}} }$. Einsetzen von $A$: ${{y1}} = \dfrac{ {{dy}} }{ {{dx}} } \cdot ({{x1}}) + b = {{dy*k}} + b$, also $b = {{b}}$.
+```
+
+::: {.hint}
+Lass die Steigung als Bruch stehen und setze einen der beiden Punkte ein.
+:::
+
+**Aufgabe 10** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k8-lin-ge-10
+#| vars: x
+#| field-labels: richtiges m, f(x)
+Tim soll die Gerade durch $A(1 \mid 2)$ und $B(3 \mid 8)$ bestimmen. Er rechnet $m = \dfrac{8 - 2}{1 - 3} = -3$. Hier steckt ein Fehler. Bestimme die richtige Gleichung.
+
+$m =$ _[3]
+$f(x) =$ __[3*x - 1]
+```
+
+::: {.hint}
+Beim Bilden der Differenzen muss die Reihenfolge bei $x$ und $y$ gleich sein: Punkt $B$ minus Punkt $A$ – oder beides umgekehrt.
+:::
+
+::: {.solution}
+Tim hat oben $B - A$, unten aber $A - B$ gerechnet. Richtig: $m = \frac{8-2}{3-1} = 3$. Mit $A$: $2 = 3 \cdot 1 + b$, also $b = -1$ und $f(x) = 3x - 1$.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k8-lin-ge-11
+#| mode: numeric
+#| field-labels: x-Achsenabschnitt, Flächeninhalt
+Die Gerade $g(x) = -2x + 6$ schneidet die beiden Koordinatenachsen. Zusammen mit dem Ursprung $(0 \mid 0)$ entsteht ein rechtwinkliges Dreieck.
+
+Die Gerade schneidet die x-Achse bei $x =$ _[3]
+Flächeninhalt des Dreiecks (in Flächeneinheiten): _[9]
+```
+
+::: {.hint}
+Die Katheten liegen auf den Achsen. Die eine Länge ist $b$, die andere die Nullstelle. Fläche: $\frac12 \cdot g \cdot h$.
+:::
+
+::: {.solution}
+$-2x + 6 = 0$ gibt $x = 3$. Katheten $3$ und $6$: $A = \frac12 \cdot 3 \cdot 6 = 9$.
+:::

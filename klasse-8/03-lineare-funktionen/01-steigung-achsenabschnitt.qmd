@@ -1,6 +1,6 @@
 ---
 title: "Steigung und y-Achsenabschnitt"
-description: "Lineare Funktionen f(x) = mx + b verstehen und am Graphen ablesen."
+description: "Lineare Funktionen f(x) = mx + b verstehen: Steigung, y-Achsenabschnitt, Nullstelle und ihre Bedeutung in Sachaufgaben."
 engine: markdown
 ---
 
@@ -21,13 +21,38 @@ Probier es aus: Öffne **Parameter** und verändere $m$ und $b$. Mit **Skizziere
 f(x) = 0,5x + 1
 ```
 
-## Deine Aufgaben
+## 1 · Steigung und y-Achsenabschnitt ablesen
 
-**Aufgabe 1:** Lies Steigung und y-Achsenabschnitt ab: $f(x) = -2x + 5$.
+Steht die Funktion schon in der Form $m \cdot x + b$, kannst du $m$ und $b$ direkt ablesen. Achte auf die
+**Vorzeichen**: Sie gehören zur Zahl dahinter.
+
+### Vorgemacht
+
+::: {.schrittweise titel="m und b ablesen"}
+Lies bei $f(x) = -3x + 4$ die Steigung und den y-Achsenabschnitt ab.
+
+::: {.schritt frage="Wo steht m?"}
+$m$ ist die Zahl **vor dem $x$**: $m = -3$. Der Graph **fällt**, weil $m$ negativ ist.
+:::
+
+::: {.schritt}
+$b$ ist die Zahl **ohne $x$**: $b = 4$. Die Gerade schneidet die y-Achse im Punkt $(0 \mid 4)$.
+
+::: {.warum}
+Bei $x = 0$ fällt der Term $m \cdot x$ weg: $f(0) = m \cdot 0 + b = b$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k8-lin-mb-1
 #| field-labels: m, b
+Lies Steigung und y-Achsenabschnitt ab: $f(x) = -2x + 5$.
+
 $m =$ _[-2]
 $b =$ _[5]
 ```
@@ -40,12 +65,196 @@ Vergleiche mit $m \cdot x + b$.
 $m = -2$, $b = 5$.
 :::
 
-**Aufgabe 2:** Eine Gerade geht durch $A(1 \mid 3)$ und $B(4 \mid 9)$. Bestimme die Steigung und die Funktionsgleichung.
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-lin-st-1
+#| field-labels: m, b
+#| zufall: |
+#|   m = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   b = {-7, -5, -3, -1, 1, 2, 4, 6}
+Lies Steigung und y-Achsenabschnitt ab: $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+
+$m =$ _[{{m}}]
+$b =$ _[{{b}}]
+#| loesung
+Vor dem $x$ steht ${{m}}$, ohne $x$ steht ${{b}}$: $m = {{m}}$ und $b = {{b}}$. Die Gerade {{m > 0 and "steigt" or "fällt"}}.
+```
+
+::: {.hint}
+Das Vorzeichen gehört zur Zahl dahinter – bei „$- 3$“ ist $b = -3$.
+:::
+
+**Aufgabe 3** ★★ Hier steht die Zahl ohne $x$ vorn.
+
+```{math-exercise}
+#| label: k8-lin-st-2
+#| field-labels: m, b
+#| zufall: |
+#|   m = {-5, -4, -3, -2, -1, 2, 3, 4}
+#|   b = {-6, -4, -2, 1, 3, 5, 7}
+Lies Steigung und y-Achsenabschnitt ab: $f(x) = {{b}} {{m < 0 and "-" or "+"}} {{abs(m)}}x$.
+
+$m =$ _[{{m}}]
+$b =$ _[{{b}}]
+#| loesung
+Die Reihenfolge der Summanden darf man vertauschen: $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Also $m = {{m}}$ und $b = {{b}}$.
+```
+
+::: {.hint}
+Sortiere gedanklich um: erst der Summand mit $x$, dann der ohne.
+:::
+
+**Aufgabe 4** ★★ Steigung aus einem Schritt
+
+```{math-exercise}
+#| label: k8-lin-st-3
+#| zufall: |
+#|   dx = {2, 4, 5}
+#|   dy = {-8, -6, -3, -2, 1, 3, 5, 6, 10}
+Von einem Punkt einer Geraden gehst du ${{dx}}$ Einheiten nach rechts und musst dann ${{abs(dy)}}$ Einheiten nach {{dy > 0 and "oben" or "unten"}}, um wieder auf der Geraden zu landen.
+
+Steigung $m =$ _[{{dy}}/{{dx}}]
+#| loesung
+$m = \dfrac{ \text{Höhenänderung} }{ \text{Schritt nach rechts} } = \dfrac{ {{dy}} }{ {{dx}} }$. Der Wert darf ein Bruch oder eine Dezimalzahl sein.
+```
+
+::: {.hint}
+Teile die Änderung nach oben (bzw. unten, dann negativ) durch den Schritt nach rechts.
+:::
+
+**Aufgabe 5** ★★★ Ein Parameter ist unbekannt.
+
+```{math-exercise}
+#| label: k8-lin-st-4
+#| field-labels: a (Steigung 3 gewünscht), a (waagerecht)
+#| zufall: |
+#|   c = 2..6
+#|   k = {-2, 2, 3, 4}
+Gegeben ist $f(x) = (a - {{c}})x + 2$.
+
+Für welches $a$ hat der Graph die Steigung ${{k}}$? $a =$ _[{{k+c}}]
+Für welches $a$ verläuft der Graph waagerecht? $a =$ _[{{c}}]
+#| loesung
+Die Steigung ist $a - {{c}}$. Soll sie ${{k}}$ sein, ist $a = {{k}} + {{c}} = {{k+c}}$. Waagerecht heißt Steigung $0$: $a - {{c}} = 0$, also $a = {{c}}$.
+```
+
+::: {.hint}
+Die Zahl vor dem $x$ ist die Steigung. Setze sie gleich dem gewünschten Wert.
+:::
+
+## 2 · Steigung aus zwei Punkten
+
+Kennst du zwei Punkte $P(x_1 \mid y_1)$ und $Q(x_2 \mid y_2)$ der Geraden, bildest du das **Steigungsdreieck**:
+Höhenunterschied geteilt durch Schritt nach rechts.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Steigung durch P(1|2) und Q(4|8)"}
+Bestimme die Steigung der Geraden durch $P(1 \mid 2)$ und $Q(4 \mid 8)$.
+
+::: {.schritt frage="Wie weit gehst du nach rechts und nach oben?"}
+Nach rechts: $4 - 1 = 3$. Nach oben: $8 - 2 = 6$.
+:::
+
+::: {.schritt}
+$m = \dfrac{6}{3} = 2$.
+
+::: {.warum}
+Die Differenzen müssen in **derselben Reihenfolge** gebildet werden: erst $Q$ minus $P$ bei $y$, dann auch $Q$ minus $P$ bei $x$. Vertauschst du nur eine davon, kommt das falsche Vorzeichen heraus.
+:::
+:::
+:::
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k8-lin-st-5
+#| zufall: |
+#|   x1 = 0..3
+#|   dx = 1..4
+#|   m = 1..4
+#|   y1 = 0..5
+Die Gerade geht durch $P({{x1}} \mid {{y1}})$ und $Q({{x1+dx}} \mid {{y1+m*dx}})$.
+
+Steigung $m =$ _[{{m}}]
+#| loesung
+$m = \dfrac{ {{y1+m*dx}} - {{y1}} }{ {{x1+dx}} - {{x1}} } = \dfrac{ {{m*dx}} }{ {{dx}} } = {{m}}$
+```
+
+::: {.hint}
+Rechne $y_2 - y_1$ und $x_2 - x_1$ und teile.
+:::
+
+**Aufgabe 7** ★ Diesmal fällt die Gerade.
+
+```{math-exercise}
+#| label: k8-lin-st-6
+#| zufall: |
+#|   x1 = -2..2
+#|   dx = 1..4
+#|   m = {-4, -3, -2, -1}
+#|   y1 = 2..9
+Die Gerade geht durch $P({{x1}} \mid {{y1}})$ und $Q({{x1+dx}} \mid {{y1+m*dx}})$.
+
+Steigung $m =$ _[{{m}}]
+#| loesung
+$m = \dfrac{ {{y1+m*dx}} - {{y1}} }{ {{x1+dx}} - ({{x1}}) } = \dfrac{ {{m*dx}} }{ {{dx}} } = {{m}}$
+```
+
+::: {.hint}
+Wenn $y$ kleiner wird, ist die Steigung negativ.
+:::
+
+**Aufgabe 8** ★★ Die Steigung ist kein ganzer Wert.
+
+```{math-exercise}
+#| label: k8-lin-st-7
+#| zufall: |
+#|   x1 = -3..2
+#|   dx = {2, 4, 5}
+#|   dy = {-7, -3, -1, 1, 3, 7}
+#|   y1 = -2..4
+Die Gerade geht durch $P({{x1}} \mid {{y1}})$ und $Q({{x1+dx}} \mid {{y1+dy}})$.
+
+Steigung $m =$ _[{{dy}}/{{dx}}]
+#| loesung
+$m = \dfrac{ {{y1+dy}} - ({{y1}}) }{ {{x1+dx}} - ({{x1}}) } = \dfrac{ {{dy}} }{ {{dx}} }$
+```
+
+::: {.hint}
+Das Ergebnis darf ein Bruch sein. Schreibe ihn als $\frac{\text{Zähler}}{\text{Nenner}}$ oder als Dezimalzahl.
+:::
+
+**Aufgabe 9** ★★ 🛹 Rampe im Skatepark
+
+```{math-exercise}
+#| label: k8-lin-st-8
+#| field-labels: m, Prozent
+#| zufall: |
+#|   dx = {2, 4, 5, 10}
+#|   p = {10, 20, 25, 50}
+#|   h = p*dx/100
+Eine Rampe überwindet auf ${{dx}}$ m waagerechter Strecke ${{h}}$ m Höhe.
+
+Steigung $m =$ _[{{p/100}}]
+Das entspricht _[{{p}}] % Steigung.
+#| loesung
+$m = \dfrac{ {{h}} }{ {{dx}} } = {{p/100}}$. Als Prozentwert: ${{p/100}} = {{p}}\,\%$.
+```
+
+::: {.hint}
+Teile die Höhe durch die waagerechte Länge. Prozent bedeutet Hundertstel.
+:::
+
+**Aufgabe 10** ★★★
 
 ```{math-exercise}
 #| label: k8-lin-mb-2
 #| vars: x
 #| field-labels: m, f(x)
+Eine Gerade geht durch $A(1 \mid 3)$ und $B(4 \mid 9)$. Bestimme die Steigung und die Funktionsgleichung.
+
 $m =$ _[2]
 $f(x) =$ __[2*x + 1]
 ```
@@ -58,12 +267,60 @@ $m = \frac{9 - 3}{4 - 1}$; dann $3 = 2 \cdot 1 + b$.
 $m = 2$, $b = 1$: $f(x) = 2x + 1$.
 :::
 
-**Aufgabe 3:** Berechne für $f(x) = 3x - 4$: den Funktionswert $f(5)$ und die Nullstelle.
+## 3 · Funktionswert und Nullstelle
+
+Die **Nullstelle** ist die Stelle $x$, an der der Funktionswert $0$ ist: $f(x) = 0$. Dort schneidet der Graph die
+**x-Achse**. Den Schnittpunkt mit der y-Achse kennst du schon: $(0 \mid b)$.
+
+::: {.merke}
+Nullstelle: $m \cdot x + b = 0 \;\Rightarrow\; x = -\dfrac{b}{m}$. Schnittpunkte mit den Achsen: $S_y(0 \mid b)$ und $S_x(-\tfrac{b}{m} \mid 0)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nullstelle von f(x) = 2x - 6"}
+Bestimme die Nullstelle von $f(x) = 2x - 6$.
+
+::: {.schritt frage="Was bedeutet Nullstelle?"}
+Gesucht ist das $x$ mit $f(x) = 0$: $2x - 6 = 0$.
+:::
+
+::: {.schritt}
+Löse die Gleichung: $2x = 6$, also $x = 3$. Der Graph schneidet die x-Achse im Punkt $(3 \mid 0)$.
+
+::: {.warum}
+Auf der x-Achse ist die Höhe $y = 0$. Deshalb setzt man den Funktionswert gleich $0$.
+:::
+:::
+:::
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k8-lin-st-9
+#| zufall: |
+#|   m = {-5, -3, -2, 2, 3, 4, 5}
+#|   x0 = 1..8
+#|   b = -m*x0
+Bestimme die Nullstelle von $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+
+$x =$ _[{{x0}}]
+#| loesung
+${{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}} = 0$ führt zu ${{m}}x = {{-b}}$ und $x = {{x0}}$.
+```
+
+::: {.hint}
+Setze $f(x) = 0$ und löse die Gleichung.
+:::
+
+**Aufgabe 12** ★★
 
 ```{math-exercise}
 #| label: k8-lin-mb-3
 #| mode: exact
 #| field-labels: f(5), Nullstelle
+Berechne für $f(x) = 3x - 4$: den Funktionswert $f(5)$ und die Nullstelle.
+
 $f(5) =$ _[11]
 Nullstelle $x =$ _[4/3]
 ```
@@ -76,12 +333,138 @@ Nullstelle: $3x - 4 = 0$.
 $f(5) = 11$; $x = \frac43$.
 :::
 
-**Aufgabe 4:** Ein Handytarif kostet $8\,€$ Grundgebühr und $0{,}10\,€$ pro Minute. Gib die Funktion $K(x)$ für die Kosten bei $x$ Minuten an und berechne die Kosten für 120 Minuten.
+**Aufgabe 13** ★★ Schnittpunkte mit den Achsen
+
+```{math-exercise}
+#| label: k8-lin-st-10
+#| field-labels: y-Achse, x-Achse
+#| zufall: |
+#|   m = {-4, -3, -2, 2, 3, 4}
+#|   b = {-6, -3, 3, 4, 6, 9}
+Gegeben ist $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Der Graph schneidet die y-Achse im Punkt $(0 \mid y_0)$ und die x-Achse im Punkt $(x_0 \mid 0)$. (Brüche sind erlaubt.)
+
+$y_0 =$ _[{{b}}]
+$x_0 =$ _[{{-b}}/{{m}}]
+#| loesung
+$y_0 = f(0) = {{b}}$. Für $x_0$: ${{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}} = 0$, also $x_0 = \dfrac{ {{-b}} }{ {{m}} }$.
+```
+
+::: {.hint}
+Der y-Achsenabschnitt ist $b$. Die Nullstelle ergibt sich aus $f(x) = 0$.
+:::
+
+**Aufgabe 14** ★★ 💧 Wassertank
+
+```{math-exercise}
+#| label: k8-lin-st-11
+#| field-labels: Nach 4 Minuten, Leer nach
+#| zufall: |
+#|   r = {20, 25, 40, 50}
+#|   k = 6..16
+#|   v = r*k
+Ein Tank enthält am Anfang ${{v}}$ Liter. Dann läuft er pro Minute um ${{r}}$ Liter leer: $V(t) = {{v}} - {{r}}t$.
+
+Inhalt nach 4 Minuten: _[{{v-4*r}}] Liter
+Der Tank ist leer nach _[{{k}}] Minuten.
+#| loesung
+$V(4) = {{v}} - {{r}} \cdot 4 = {{v-4*r}}$. Leer heißt $V(t) = 0$: ${{v}} = {{r}}t$, also $t = {{k}}$. Das ist die Nullstelle.
+```
+
+::: {.hint}
+„Leer“ bedeutet Inhalt $0$ – also die Nullstelle.
+:::
+
+**Aufgabe 15** ★★★
+
+```{math-exercise}
+#| label: k8-lin-st-12
+#| zufall: |
+#|   x0 = {2, 3, 4, 5}
+#|   m = {-5, -4, -3, -2}
+#|   c = -m*x0
+Die Funktion $f(x) = a \cdot x + {{c}}$ hat die Nullstelle $x = {{x0}}$.
+
+$a =$ _[{{m}}]
+#| loesung
+Setze $x = {{x0}}$ ein: $a \cdot {{x0}} + {{c}} = 0$, also $a \cdot {{x0}} = {{-c}}$ und $a = {{m}}$.
+```
+
+::: {.hint}
+An der Nullstelle ist der Funktionswert $0$. Setze $x$ und $f(x) = 0$ ein und löse nach $a$.
+:::
+
+## 4 · Steigung und y-Achsenabschnitt im Sachzusammenhang
+
+In Sachaufgaben haben $m$ und $b$ eine **Bedeutung**: $b$ ist der Anfangswert (Startgebühr, Startwert bei $x = 0$),
+$m$ die Änderung **pro Einheit** (Preis pro Minute, Verbrauch pro Stunde).
+
+### Vorgemacht
+
+::: {.schrittweise titel="Taxi: 3 € Grundpreis, 2 € je Kilometer"}
+Stelle die Kostenfunktion $K(x)$ für $x$ Kilometer auf und berechne die Kosten für $5$ km.
+
+::: {.schritt frage="Was ist der Anfangswert, was ändert sich pro Kilometer?"}
+Anfangswert (bei $0$ km): $b = 3$. Änderung pro km: $m = 2$. Also $K(x) = 2x + 3$.
+:::
+
+::: {.schritt}
+$K(5) = 2 \cdot 5 + 3 = 13$. Die Fahrt kostet $13\,€$.
+
+::: {.warum}
+Die Grundgebühr zahlst du immer, egal wie weit du fährst – sie ist die Zahl ohne $x$.
+:::
+:::
+:::
+
+**Aufgabe 16** ★ 🏋️ Fitnessstudio
+
+```{math-exercise}
+#| label: k8-lin-st-13
+#| vars: x
+#| field-labels: K(x)
+#| zufall: |
+#|   b = {10, 20, 30}
+#|   m = {15, 20, 25, 30}
+Ein Fitnessstudio verlangt einmalig ${{b}}\,€$ Anmeldegebühr und danach ${{m}}\,€$ pro Monat. Gib die Kosten $K(x)$ nach $x$ Monaten an.
+
+$K(x) =$ __[{{m}}*x + {{b}}]
+#| loesung
+Anmeldegebühr = Anfangswert $b = {{b}}$, Monatsbeitrag = Steigung $m = {{m}}$: $K(x) = {{m}}x + {{b}}$.
+```
+
+::: {.hint}
+Was zahlst du einmal (ohne $x$), was jeden Monat (mit $x$)?
+:::
+
+**Aufgabe 17** ★ 🚕 Taxi
+
+```{math-exercise}
+#| label: k8-lin-st-14
+#| field-labels: Grundpreis, Preis pro km, Kosten für 8 km
+#| zufall: |
+#|   b = {3, 4, 5}
+#|   m = {1.5, 2, 2.5, 3}
+Die Kosten einer Taxifahrt betragen $K(x) = {{m}}x + {{b}}$ (in Euro, $x$ in Kilometern).
+
+Grundpreis: _[{{b}}] €
+Preis pro Kilometer: _[{{m}}] €
+Kosten für 8 km: _[{{m*8+b}}] €
+#| loesung
+Die Zahl ohne $x$ ist der Grundpreis (${{b}}\,€$), die Zahl vor $x$ der Preis pro km (${{m}}\,€$). $K(8) = {{m}} \cdot 8 + {{b}} = {{m*8+b}}$.
+```
+
+::: {.hint}
+Deute $m$ und $b$ wie in der Merkbox: $b$ ist der Anfangswert, $m$ die Änderung je Einheit.
+:::
+
+**Aufgabe 18** ★★ 📞 Handytarif
 
 ```{math-exercise}
 #| label: k8-lin-mb-4
 #| vars: x
 #| field-labels: K(x), 120 min
+Ein Handytarif kostet $8\,€$ Grundgebühr und $0{,}10\,€$ pro Minute. Gib die Funktion $K(x)$ für die Kosten bei $x$ Minuten an und berechne die Kosten für 120 Minuten.
+
 $K(x) =$ __[0.1*x + 8]
 120 min: _[20] €
 ```
@@ -94,11 +477,59 @@ $m$ ist der Preis pro Minute, $b$ die Grundgebühr.
 $K(x) = 0{,}1x + 8$; $K(120) = 20\,€$.
 :::
 
-**Aufgabe 5:** ⭐ Die Geraden $f(x) = 2x - 1$ und $g(x) = -x + 5$ schneiden sich. Wo?
+**Aufgabe 19** ★★ 🔋 Akku entlädt sich
+
+```{math-exercise}
+#| label: k8-lin-st-15
+#| field-labels: Nach 3 Stunden, Leer nach
+#| zufall: |
+#|   m = {5, 10, 20, 25}
+#|   k = 100/m
+Ein Akku zeigt anfangs $100\,\%$ und verliert pro Stunde ${{m}}$ Prozentpunkte: $A(t) = 100 - {{m}}t$.
+
+Ladestand nach 3 Stunden: _[{{100-3*m}}] %
+Der Akku ist leer nach _[{{k}}] Stunden.
+#| loesung
+$A(3) = 100 - {{m}} \cdot 3 = {{100-3*m}}$. Leer: $100 - {{m}}t = 0$ führt zu $t = {{k}}$.
+```
+
+::: {.hint}
+Die Steigung ist hier negativ, weil der Akku sich entlädt. „Leer“ ist die Nullstelle.
+:::
+
+**Aufgabe 20** ★★★ Aussagen prüfen
+
+```{math-exercise}
+#| label: k8-lin-st-16
+#| field-labels: Nummer
+Ein Akku zeigt $A(t) = 80 - 4t$ (in Prozent, $t$ in Stunden). Welche Aussage ist **falsch**?
+
+(1) Zu Beginn ($t = 0$) zeigt der Akku nur $4\,\%$.
+
+(2) Der Akku verliert $4$ Prozentpunkte pro Stunde.
+
+(3) Nach $20$ Stunden ist der Akku leer.
+
+(4) Nach einer Stunde zeigt er $76\,\%$.
+
+Nummer: _[1]
+```
+
+::: {.hint}
+Setze $t = 0$, $t = 1$ und $t = 20$ ein. Der Anfangswert ist die Zahl ohne $t$.
+:::
+
+::: {.solution}
+Zu Beginn zeigt der Akku $A(0) = 80\,\%$, nicht $4\,\%$. Die anderen drei Aussagen stimmen: $m = -4$, $A(20) = 0$, $A(1) = 76$.
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe
 
 ```{math-exercise}
 #| label: k8-lin-mb-5
 #| field-labels: x, y
+Die Geraden $f(x) = 2x - 1$ und $g(x) = -x + 5$ schneiden sich. Wo?
+
 $S($_[2]$\mid$_[3]$)$
 ```
 
