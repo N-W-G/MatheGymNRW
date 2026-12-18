@@ -80,3 +80,34 @@ save('sprung-plus', 'Zahlengerade: Sprung von minus 3 um 5 nach rechts auf 2',
 save('sprung-minus', 'Zahlengerade: Sprung von 2 um 5 nach links auf minus 3',
      achse() + [f'<circle cx="{f(X(2))}" cy="{Y}" r="5.5" fill="{RD}"/>', f'<circle cx="{f(X(-3))}" cy="{Y}" r="5.5" fill="{GR}"/>'] +
      bogen(2, -3, MINUS + ' 5', OR), h=110)
+
+# Brüche ordnen: Zahlengerade von -2 bis 2 mit Vierteln, Punkte -5/6 und -3/4 (als A, B)
+BX0, BDX = 60, 100
+
+
+def BXv(v):
+    return BX0 + (v + 2) * BDX
+
+
+def brueche_achse():
+    o = [f'<line x1="14" y1="{Y}" x2="{W - 8}" y2="{Y}" stroke="{TX}" stroke-width="1.5"/>',
+         f'<polygon points="{W - 4},{Y} {W - 14},{Y - 5} {W - 14},{Y + 5}" fill="{TX}"/>']
+    for q in range(-8, 9):
+        v = q / 4
+        ganz = q % 4 == 0
+        h = 6 if ganz else 4
+        o.append(f'<line x1="{f(BXv(v))}" y1="{Y - h}" x2="{f(BXv(v))}" y2="{Y + h}" stroke="{TX}" stroke-width="{2 if q == 0 else 1}"/>')
+        if ganz:
+            o.append(f'<text x="{f(BXv(v))}" y="{Y + 24}" text-anchor="middle" font-size="13" {"font-weight=\"700\"" if q == 0 else ""}>{num(v)}</text>')
+    return o
+
+
+def bpunkt(v, name, color):
+    return [f'<circle cx="{f(BXv(v))}" cy="{Y}" r="5.5" fill="{color}"/>',
+            f'<text x="{f(BXv(v))}" y="{Y - 14}" text-anchor="middle" font-size="15" font-weight="700" fill="{color}">{name}</text>']
+
+
+save('brueche', 'Zahlengerade von minus 2 bis 2 mit Vierteln: minus drei Viertel liegt rechts von minus fünf Sechsteln',
+     brueche_achse() + bpunkt(-5 / 6, MINUS + '5/6', RD) + bpunkt(-0.75, MINUS + '3/4', BL) +
+     [f'<text x="14" y="20" font-size="13" fill="{GY}">← kleiner</text>',
+      f'<text x="{W - 14}" y="20" font-size="13" fill="{GY}" text-anchor="end">größer →</text>'], h=100)

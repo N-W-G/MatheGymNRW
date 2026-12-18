@@ -180,12 +180,15 @@ Das ist das Verteilungsgesetz rückwärts: $a \cdot b + a \cdot c = a \cdot (b +
 #|   f = 2..9
 #|   g = 12..90
 #|   h = 2..9
+#|   k1 = 2..9
+#|   k2 = 2..9
+#|   k3 = 2..9
 a) $-{{a}} + {{b}} + {{a}} =$ _[{{b}}]
-b) ${{c}} + (-{{d}}) + (-{{c}}) + {{d+3}} =$ _[3]
-c) $-{{e}} - {{f}} + {{e}} + {{f}} + 5 =$ _[5]
-d) $-{{g}} + {{h}} + {{g}} - {{h}} =$ _[0]
+b) ${{c}} + (-{{d}}) + (-{{c}}) + {{d+k1}} =$ _[{{k1}}]
+c) $-{{e}} - {{f}} + {{e}} + {{f}} + {{k2}} =$ _[{{k2}}]
+d) $-{{g}} + {{h}} + {{g}} - {{h+k3}} =$ _[{{-k3}}]
 #| loesung
-Gegenzahlen heben sich auf: a) ${{b}}$ b) $3$ c) $5$ d) $0$.
+Gegenzahlen heben sich auf: a) ${{b}}$ b) ${{k1}}$ c) ${{k2}}$ d) ${{-k3}}$.
 ```
 
 ::: {.hint}
