@@ -152,7 +152,7 @@ Achte auf Punkte, die genau auf einer Achse liegen: Eine Koordinate ist dann $0$
 #|   sx = p == 1 and -1 or 1
 #|   sy = q == 1 and -1 or 1
 #|   n = {"Mia", "Ben", "Aylin", "Emil"}
-Auf dem Stadtplan ist der Marktplatz der Ursprung $O(0 \mid 0)$, ein Kästchen steht für $100\,\text{m}$. {{n}} geht vom Marktplatz ${{a}}$ Kästchen nach {{rx}} und dann ${{b}}$ Kästchen nach {{ry}}. Wo liegt {{n}}s Ziel?
+Auf dem Stadtplan ist der Marktplatz der Ursprung $O(0 \mid 0)$. {{n}} geht vom Marktplatz ${{a}}$ Kästchen nach {{rx}} und dann ${{b}}$ Kästchen nach {{ry}}. Wo liegt {{n}}s Ziel?
 
 Ziel: $($_[{{sx*a}}]$\mid$_[{{sy*b}}]$)$
 #| loesung
@@ -165,7 +165,7 @@ Das Ziel liegt bei $({{sx*a}} \mid {{sy*b}})$.
 Links und unten sind negative Richtungen, rechts und oben positive.
 :::
 
-**Aufgabe 5** ★★★ 📏 Wie lang ist die Strecke?
+**Aufgabe 5** ★★ 📏 Wie lang ist die Strecke?
 
 ```{math-exercise}
 #| label: k6-ganz-ko-5
@@ -344,6 +344,7 @@ Welche Koordinate ist $0$? Wer nichts nach oben oder unten geht, bleibt auf der 
 #|   y3 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
 #|   x4 = {-6, -5, -4, -3, -2, 2, 3, 4, 5, 6}
 #|   y4 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   bedingung: (x1 != x2 or y1 != y2) and (x1 != x3 or y1 != y3) and (x1 != x4 or y1 != y4) and (x2 != x3 or y2 != y3) and (x2 != x4 or y2 != y4) and (x3 != x4 or y3 != y4)
 #|   l = (x1 < 0 and 1 or 0) + (x2 < 0 and 1 or 0) + (x3 < 0 and 1 or 0) + (x4 < 0 and 1 or 0)
 #|   u = (y1 < 0 and 1 or 0) + (y2 < 0 and 1 or 0) + (y3 < 0 and 1 or 0) + (y4 < 0 and 1 or 0)
 Auf der Gartenskizze ist das Gartentor der Ursprung $(0 \mid 0)$. Die Skizze zeigt: Apfelbaum $({{x1}} \mid {{y1}})$, Gemüsebeet $({{x2}} \mid {{y2}})$, Teich $({{x3}} \mid {{y3}})$ und Sitzbank $({{x4}} \mid {{y4}})$.
@@ -386,7 +387,7 @@ Im Quadranten {{r}} sind $x$ {{sx == 1 and "positiv" or "negativ"}} und $y$ {{sy
 Vorsicht: Der Abstand zur $x$-Achse ist die $y$-Koordinate (und umgekehrt). Die Vorzeichen kommen vom Quadranten.
 :::
 
-## 3 · Spiegeln an den Achsen
+## 3 · Spiegeln und Rechtecke
 
 Eine Achse wirkt wie ein Spiegel. Beim Spiegeln an der **$x$-Achse** wechselt die $y$-Koordinate ihr Vorzeichen, beim Spiegeln an der **$y$-Achse** die $x$-Koordinate.
 
@@ -507,7 +508,7 @@ Bei einem Rechteck mit achsenparallelen Seiten teilt jede Ecke eine Koordinate m
 #| field-labels: Länge, Breite
 #| zufall: |
 #|   a = 10..20
-#|   b = 6..12
+#|   b = 6..9
 Ein Hallenfußballfeld ist im Koordinatensystem eingezeichnet (ein Kästchen ist $1\,\text{m}$). Seine Ecken sind $(-{{a}} \mid -{{b}})$, $({{a}} \mid -{{b}})$, $({{a}} \mid {{b}})$ und $(-{{a}} \mid {{b}})$. Wie lang und wie breit ist das Feld?
 
 Länge (in $x$-Richtung): _[{{2*a}}] m Breite (in $y$-Richtung): _[{{2*b}}] m

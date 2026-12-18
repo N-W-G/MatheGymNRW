@@ -135,7 +135,7 @@ Die Wasseroberfläche ist die $0$. Aufsteigen bringt die Zahl nach rechts.
 #| label: k6-ganz-zust-5
 #| zufall: |
 #|   e = -12..8
-#|   d = 4..15
+#|   d = 3..9
 #|   bedingung: e - d < -1
 #|   n = {"Emil", "Mia", "Ben"}
 Bei {{n}} steigt die Temperatur über Nacht um ${{d}}$ Grad. Morgens zeigt das Thermometer ${{e}}\,°\text{C}$. Wie warm war es abends davor?
@@ -247,7 +247,7 @@ Wenn mehr abgebucht wird, als da ist, rutscht der Kontostand unter null.
 #| zufall: |
 #|   e = 1..4
 #|   f = 3..7
-#|   bedingung: f > e
+#|   bedingung: f > e and f <= e + 3
 #|   n = {"Emil", "Mia", "Noah"}
 Das Parkhaus hat Ebenen über und unter der Erde. {{n}} steht auf Ebene ${{e}}$ und fährt mit dem Aufzug ${{f}}$ Ebenen nach unten. Auf welcher Ebene kommt {{n}} an?
 
@@ -363,11 +363,11 @@ Die $0$ liegt zwischen den Temperaturen: Beide Wege zusammenzählen.
 ```{math-exercise}
 #| label: k6-ganz-zust-12
 #| zufall: |
-#|   a = 6..30
+#|   a = 6..25
 #|   b = 2..25
-#|   bedingung: b < a
+#|   bedingung: b < a and a - b <= 8
 #|   n = {"Noah", "Aylin", "Ben"}
-In {{n}}s Gefrierschrank waren es ${{-a}}\,°\text{C}$. Nach einer Stunde sind es ${{-b}}\,°\text{C}$. Um wie viel Grad ist es wärmer geworden?
+Das Außenthermometer von {{n}} zeigt morgens ${{-a}}\,°\text{C}$. Mittags sind es ${{-b}}\,°\text{C}$. Um wie viel Grad ist es wärmer geworden?
 
 _[{{a-b}}] Grad
 #| loesung
@@ -386,7 +386,7 @@ Beide Zahlen haben dasselbe Vorzeichen: Die Beträge werden abgezogen, nicht add
 #| label: k6-ganz-zust-13
 #| zufall: |
 #|   h = 20..250
-#|   t = 80..800
+#|   t = 80..400
 Ein Besucherbergwerk hat seinen Eingang auf einer Höhe von ${{h}}\,\text{m}$ über dem Meeresspiegel. Die tiefste Sohle liegt bei ${{-t}}\,\text{m}$. Wie viele Meter liegen zwischen Eingang und tiefster Sohle?
 
 _[{{h+t}}] m

@@ -33,7 +33,7 @@ Bis zur $0$ sind es $3$ Schritte, dann bleiben $8 - 3 = 5$. Also $-3 + 8 = 5$.
 Du bist links der $0$ und gehst weiter nach links: $6 + 5 = 11$ Schritte von der $0$, also $-6 - 5 = -11$.
 
 ::: {.warum}
-Bei Plus und Minus mit positiver Zahl dahinter zählst du Schritte auf der Zahlengeraden. Ob du Schritte addierst oder abziehst, hängt davon ab, ob du die $0$ überquerst.
+Bei Plus und Minus mit positiver Zahl dahinter zählst du Schritte auf der Zahlengeraden. Über die $0$ rechnest du zwei Wegstücke; sonst Beträge abziehen oder addieren, je nach Richtung.
 :::
 :::
 :::
@@ -117,7 +117,7 @@ a) ${{a1+b1}}$ b) ${{a2+b2}}$ c) ${{a3+b3}}$ d) ${{a4+b4}}$
 
 e) ${{a5-b5}}$ f) ${{a6-b6}}$ g) ${{a7-b7}}$ h) ${{a8-b8}}$
 
-Bei Plus gehst du nach rechts, bei Minus nach links. Bei Beträgen über der $0$ teilst du den Weg.
+Bei Plus gehst du nach rechts, bei Minus nach links. Wenn du über die $0$ gehst, teilst du den Weg.
 ```
 
 ::: {.hint}
@@ -280,7 +280,7 @@ Wärmer: nach rechts. Kälter: nach links.
 #|   s = {1, -1}
 #|   w = s == 1 and "eingezahlt" or "abgebucht"
 #|   n = {"Noah", "Lea", "Aylin", "Ben"}
-Auf {{n}}s Konto stehen ${{z}}\,€$. Es werden ${{d}}\,€$ {{w}}. Wie hoch ist der Kontostand danach?
+Der Kontostand von {{n}} ist ${{z}}\,€$. Es werden ${{d}}\,€$ {{w}}. Wie hoch ist der Kontostand danach?
 
 _[{{z+s*d}}] €
 #| loesung
@@ -301,6 +301,7 @@ Einzahlung: der Kontostand steigt. Abbuchung: er sinkt.
 #|   t = 8..25
 #|   d = 4..15
 #|   s = {1, -1}
+#|   bedingung: s == -1 or d < t
 #|   r = s == 1 and "auf" or "ab"
 #|   n = {"Lea", "Emil", "Mia", "Noah"}
 {{n}} taucht in einem See und ist bei $-{{t}}\,\text{m}$. Dann taucht {{n}} um ${{d}}\,\text{m}$ {{r}}. Bei welcher Zahl ist {{n}} jetzt?
@@ -346,9 +347,9 @@ Rechne zwei Schritte nacheinander. Das Ergebnis vom ersten Schritt ist der Start
 #| field-labels: Kontostand, Schulden
 #| zufall: |
 #|   k = 20..80
-#|   a = 30..95
-#|   b = 15..60
-#|   c = 10..50
+#|   a = 20..45
+#|   b = 10..30
+#|   c = 10..30
 #|   bedingung: k - a < 0
 #|   bedingung: k - a - b + c < 0
 #|   n = {"Lea", "Noah", "Aylin", "Emil"}
@@ -365,11 +366,11 @@ Der Kontostand ist ${{k-a-b+c}}\,€$, die Schulden sind der Betrag: ${{a+b-c-k}
 Zwei Buchungen lassen den Kontostand sinken, eine lässt ihn steigen. Die Schulden sind der Betrag des negativen Kontostands.
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: Ein Taucher ist bei $-18\,\text{m}$. Er taucht $7\,\text{m}$ auf, dann $12\,\text{m}$ ab. Wo ist er jetzt?
+**Aufgabe 6** ⭐ Knobelaufgabe: Ein Taucher ist bei $-18\,\text{m}$. Er taucht $7\,\text{m}$ auf, dann $12\,\text{m}$ ab. Wie viele Meter muss er danach auftauchen, um bei $-5\,\text{m}$ zu sein?
 
 ```{math-exercise}
 #| label: k6-ganz-neg-5
-_[-23] m
+_[18] m
 ```
 
 ::: {.hint}
@@ -377,5 +378,5 @@ Auftauchen: nach oben (+), abtauchen: nach unten (−).
 :::
 
 ::: {.solution}
-$-18 + 7 - 12 = -23\,\text{m}$.
+$-18 + 7 - 12 = -23$. Von $-23$ bis $-5$ sind es $23 - 5 = 18\,\text{m}$.
 :::

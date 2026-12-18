@@ -70,7 +70,7 @@ Den Unterschied zählst du in Schritten – über die 0 hinweg.
 ```
 
 ::: {.bsp-cap}
-$-2$ liegt weiter rechts als $-7$, also $-7 < -2$.
+$-2$ liegt weiter rechts als $-7$, also $-7 \lt -2$.
 :::
 ::::
 
@@ -80,7 +80,7 @@ $-2$ liegt weiter rechts als $-7$, also $-7 < -2$.
 ```
 
 ::: {.bsp-cap}
-Jede negative Zahl ist kleiner als $0$: $-4 < 0$.
+Jede negative Zahl ist kleiner als $0$: $-4 \lt 0$.
 :::
 ::::
 
@@ -90,7 +90,7 @@ Jede negative Zahl ist kleiner als $0$: $-4 < 0$.
 ```
 
 ::: {.bsp-cap}
-Jede negative Zahl ist kleiner als jede positive: $-3 < 2$.
+Jede negative Zahl ist kleiner als jede positive: $-3 \lt 2$.
 :::
 ::::
 
@@ -155,7 +155,7 @@ Der **Betrag** ist dieser Abstand zur 0, ohne Richtung: $|-5| = 5$.
 
 ::: {.merke}
 - Die **ganzen Zahlen** sind $\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots$
-- Auf der **Zahlengeraden** liegen negative Zahlen links von 0. Je weiter links, desto kleiner: $-7 < -2$.
+- Auf der **Zahlengeraden** liegen negative Zahlen links von 0. Je weiter links, desto kleiner: $-7 \lt -2$.
 - **Gegenzahlen** liegen gleich weit von 0 entfernt: $5$ und $-5$.
 - Der **Betrag** ist der Abstand zur 0: $|-5| = 5$.
 :::
@@ -324,8 +324,8 @@ $-6 + 8 = 2$.
 Welche Zahl ist größer? Auf der Zahlengeraden gilt: **Je weiter rechts, desto größer.** Jede negative Zahl ist kleiner als $0$, und jede positive Zahl ist größer als jede negative.
 
 ::: {.merke}
-- $\text{negativ} < 0 < \text{positiv}$.
-- Bei zwei negativen Zahlen ist die mit dem **größeren Betrag** die **kleinere**: $-7 < -2$.
+- $\text{negativ} \lt 0 \lt \text{positiv}$.
+- Bei zwei negativen Zahlen ist die mit dem **größeren Betrag** die **kleinere**: $-7 \lt -2$.
 :::
 
 ### Vorgemacht
@@ -342,7 +342,7 @@ Weiter rechts liegt $-2$. Weiter rechts bedeutet größer.
 :::
 
 ::: {.schritt}
-Also gilt $-7 < -2$.
+Also gilt $-7 \lt -2$.
 
 ::: {.warum}
 Am Thermometer ist es bei $-2\,°\text{C}$ wärmer als bei $-7\,°\text{C}$. Wärmer heißt größer.
@@ -370,7 +370,7 @@ Auf der Zahlengeraden: Weiter rechts ist größer.
 a) $-3$ b) $0$ c) $4$
 :::
 
-**Aufgabe 2** ★ Setze das richtige Zeichen ein: $<$, $>$ oder $=$. Wähle im Menü.
+**Aufgabe 2** ★ Setze das richtige Zeichen ein: $\lt $, $\gt $ oder $=$. Wähle im Menü.
 
 ```{math-exercise}
 #| label: k6-ganz-vgl-1
@@ -424,7 +424,7 @@ Zeichne dir die Zahlengerade im Kopf. Was weiter links liegt, ist kleiner.
 #|   x4 = ({b,c,a})[o]
 Ordne die Zahlen ${{x1}}$, ${{x2}}$, ${{x3}}$ und ${{x4}}$ von der kleinsten zur größten.
 
-_[{{a}}] $<$ _[{{b}}] $<$ _[{{c}}] $<$ _[{{d}}]
+_[{{a}}] $\lt $ _[{{b}}] $\lt $ _[{{c}}] $\lt $ _[{{d}}]
 #| loesung
 Erst die negativen Zahlen (die mit dem größeren Betrag ist kleiner), dann die $0$ und die positiven:
 
@@ -472,10 +472,10 @@ Tiefste Temperatur heißt kleinste Zahl – bei negativen Zahlen also die mit de
 #|   m = 1..9
 Gib an:
 
-a) Die **kleinste ganze Zahl**, die größer ist als ${{-k}}{,}5$: _[{{-k+1}}]
+a) Die **kleinste ganze Zahl**, die größer ist als ${{-k}}{,}5$: _[{{-k}}]
 b) Die **größte ganze Zahl**, die kleiner ist als ${{-m}}{,}5$: _[{{-m-1}}]
 #| loesung
-a) ${{-k}}{,}5$ liegt zwischen ${{-k}}$ und ${{-k+1}}$. Rechts davon liegt als erste ganze Zahl ${{-k+1}}$.
+a) ${{-k}}{,}5$ liegt zwischen ${{-k-1}}$ und ${{-k}}$. Rechts davon liegt als erste ganze Zahl ${{-k}}$.
 
 b) ${{-m}}{,}5$ liegt zwischen ${{-m-1}}$ und ${{-m}}$. Links davon liegt als erste ganze Zahl ${{-m-1}}$.
 ```
@@ -569,14 +569,16 @@ Du spiegelst die Zahl an der $0$: aus plus wird minus und aus minus wird plus.
 #|   b = 1..9
 #|   c = 10..19
 #|   d = 1..9
+#|   p = 10..19
+#|   q = 1..9
 #|   bedingung: d < c
 a) $|-{{a}}| + |{{b}}| =$ _[{{a+b}}]
 b) $|-{{c}}| - |-{{d}}| =$ _[{{c-d}}]
-c) $|-{{a}}| \cdot |-{{b}}| =$ _[{{a*b}}]
+c) $|{{p}}| - |-{{q}}| =$ _[{{p-q}}]
 #| loesung
 Erst die Beträge bestimmen, dann rechnen:
 
-a) ${{a}} + {{b}} = {{a+b}}$ b) ${{c}} - {{d}} = {{c-d}}$ c) ${{a}} \cdot {{b}} = {{a*b}}$
+a) ${{a}} + {{b}} = {{a+b}}$ b) ${{c}} - {{d}} = {{c-d}}$ c) ${{p}} - {{q}} = {{p-q}}$
 ```
 
 ::: {.hint}
