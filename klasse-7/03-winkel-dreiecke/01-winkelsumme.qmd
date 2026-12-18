@@ -1,6 +1,6 @@
 ---
-title: "Winkel an Geraden und Winkelsumme im Dreieck"
-description: "Scheitel-, Neben-, Stufen- und Wechselwinkel; Innenwinkelsumme 180°."
+title: "Winkel an Geraden und Winkelsumme"
+description: "Neben- und Scheitelwinkel, Stufen- und Wechselwinkel an Parallelen, Innenwinkelsumme im Dreieck und Viereck."
 engine: markdown
 ---
 
@@ -311,28 +311,50 @@ $$\alpha + \beta + \gamma = 180°$$
 - Im Viereck ist die Innenwinkelsumme $360°$.
 :::
 
-## Deine Aufgaben
+Die Skizzen in dieser Lektion sind **nicht maßstabsgetreu**: Du sollst nicht messen, sondern **rechnen**. Kennst du ein paar Winkel, findest du die anderen mit den Regeln aus „Im Bild“.
 
-**Aufgabe 1:** In einem Dreieck sind $\alpha = 48°$ und $\beta = 77°$. Berechne $\gamma$.
+## 1 · Neben- und Scheitelwinkel
 
-```{math-exercise}
-#| label: k7-winkel-summe-1
-$\gamma =$ _[55]°
-```
+Schneiden sich zwei Geraden, entstehen vier Winkel. Je zwei **nebeneinander** ergeben zusammen eine gerade Linie ($180°$), je zwei **gegenüber** sind gleich groß.
 
-::: {.hint}
-$180° - 48° - 77°$.
+::: {.merke}
+- Nebenwinkel: $\alpha + \beta = 180°$
+- Scheitelwinkel: $\alpha = \gamma$
 :::
 
-::: {.solution}
-$\gamma = 55°$.
+### Vorgemacht
+
+::: {.schrittweise titel="Alle Winkel an einer Kreuzung"}
+Zwei Geraden schneiden sich. Es ist $\alpha = 68°$. Berechne $\beta$, $\gamma$ und $\delta$.
+
+{{< include _svg/kreuz.html >}}
+
+::: {.schritt frage="Wie liegt β zu α?"}
+$\beta$ liegt direkt neben $\alpha$, die beiden bilden eine gerade Linie. Also $\beta = 180° - 68° = 112°$.
 :::
 
-**Aufgabe 2:** Zwei Geraden schneiden sich, ein Winkel ist $35°$. Wie groß sind sein Nebenwinkel und sein Scheitelwinkel?
+::: {.schritt frage="Wie liegt γ zu α?"}
+$\gamma$ liegt $\alpha$ genau gegenüber (Scheitelwinkel). Also $\gamma = 68°$.
+:::
+
+::: {.schritt}
+$\delta$ liegt $\beta$ gegenüber, also $\delta = 112°$.
+
+::: {.warum}
+Probe: Alle vier Winkel zusammen ergeben $68° + 112° + 68° + 112° = 360°$ – einmal rundherum.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k7-winkel-summe-2
 #| field-labels: Nebenwinkel, Scheitelwinkel
+Zwei Geraden schneiden sich, ein Winkel ist $35°$. Wie groß sind sein Nebenwinkel und sein Scheitelwinkel?
+
 Nebenwinkel: _[145]°
 Scheitelwinkel: _[35]°
 ```
@@ -345,25 +367,387 @@ Nebenwinkel ergänzen sich zu $180°$.
 $145°$ und $35°$.
 :::
 
-**Aufgabe 3:** Ein gleichschenkliges Dreieck hat an der Spitze den Winkel $40°$. Wie groß sind die beiden Basiswinkel?
+**Aufgabe 2** ★
+
+{{< include _svg/kreuz.html >}}
 
 ```{math-exercise}
-#| label: k7-winkel-summe-3
-je _[70]°
+#| label: k7-winkel-kreuz-1
+#| field-labels: β, γ, δ
+#| zufall: |
+#|   a = 25..80
+Zwei Geraden schneiden sich, es ist $\alpha = {{a}}°$. Berechne die anderen drei Winkel.
+
+$\beta =$ _[{{180-a}}]°
+$\gamma =$ _[{{a}}]°
+$\delta =$ _[{{180-a}}]°
+#| loesung
+$\beta = 180° - {{a}}° = {{180-a}}°$ (Nebenwinkel), $\gamma = {{a}}°$ (Scheitelwinkel zu $\alpha$), $\delta = {{180-a}}°$ (Scheitelwinkel zu $\beta$).
 ```
 
 ::: {.hint}
-Die Basiswinkel sind gleich groß: $(180° - 40°) : 2$.
+$\beta$ liegt neben $\alpha$, $\gamma$ liegt gegenüber.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/kreuz.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-kreuz-2
+#| field-labels: α, γ, δ
+#| zufall: |
+#|   b = 100..155
+In der Skizze ist jetzt $\beta = {{b}}°$ gegeben. Berechne $\alpha$, $\gamma$ und $\delta$.
+
+$\alpha =$ _[{{180-b}}]°
+$\gamma =$ _[{{180-b}}]°
+$\delta =$ _[{{b}}]°
+#| loesung
+$\alpha = 180° - {{b}}° = {{180-b}}°$ (Nebenwinkel von $\beta$), $\gamma = \alpha = {{180-b}}°$ (Scheitelwinkel), $\delta = \beta = {{b}}°$ (Scheitelwinkel).
+```
+
+::: {.hint}
+Starte bei dem Winkel, der neben $\beta$ liegt. Die anderen folgen mit „gegenüber ist gleich“.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k7-winkel-kreuz-3
+#| field-labels: kleiner Winkel, größerer Winkel
+#| zufall: |
+#|   h = 5..40
+#|   d = 2*h
+Zwei Nebenwinkel unterscheiden sich um ${{d}}°$. Wie groß ist jeder der beiden?
+
+kleiner Winkel: _[{{90-h}}]°
+größerer Winkel: _[{{90+h}}]°
+#| loesung
+Die Hälfte von $180°$ ist $90°$. Der Unterschied ${{d}}°$ verteilt sich je zur Hälfte (${{h}}°$) auf beide Seiten: $90° - {{h}}° = {{90-h}}°$ und $90° + {{h}}° = {{90+h}}°$.
+
+Probe: ${{90-h}}° + {{90+h}}° = 180°$.
+```
+
+::: {.hint}
+Zusammen sind es $180°$. Wären beide gleich, wären es je $90°$. Wie verschiebt der Unterschied das?
+:::
+
+**Aufgabe 5** ★★ 🚦 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-kreuz-4
+#| field-labels: spitze Winkel, stumpfe Winkel
+#| zufall: |
+#|   a = 35..80
+Zwei gerade Straßen kreuzen sich. Die Stadtplanerin misst an der Kreuzung einen spitzen Winkel von ${{a}}°$. Auf dem Plan hat die Kreuzung vier Ecken. Wie groß sind die spitzen und wie groß die stumpfen Winkel?
+
+spitze Winkel (je): _[{{a}}]°
+stumpfe Winkel (je): _[{{180-a}}]°
+#| loesung
+Gegenüberliegende Winkel sind gleich: zwei Winkel haben ${{a}}°$. Die anderen beiden sind Nebenwinkel davon: $180° - {{a}}° = {{180-a}}°$.
+```
+
+::: {.hint}
+Zeichne dir die Kreuzung als zwei sich schneidende Geraden auf und trage den gegebenen Winkel ein.
+:::
+
+**Aufgabe 6** ★★★
+
+```{math-exercise}
+#| label: k7-winkel-kreuz-5
+#| field-labels: kleiner Winkel, größerer Winkel
+#| zufall: |
+#|   k = {2, 3, 4, 5, 8}
+Bei zwei sich schneidenden Geraden ist ein Winkel genau ${{k}}$-mal so groß wie sein Nebenwinkel. Wie groß sind die beiden Winkel?
+
+kleiner Winkel: _[{{180//(k+1)}}]°
+größerer Winkel: _[{{180//(k+1)*k}}]°
+#| loesung
+Der kleinere Winkel ist ein Teil, der größere sind ${{k}}$ Teile: zusammen ${{k+1}}$ Teile $= 180°$. Ein Teil ist $180° : {{k+1}} = {{180//(k+1)}}°$, der größere Winkel ist ${{k}} \cdot {{180//(k+1)}}° = {{180//(k+1)*k}}°$.
+```
+
+::: {.hint}
+Wie viele gleich große „Teile“ sind die beiden Nebenwinkel zusammen? Das ist $180°$.
+:::
+
+## 2 · Stufen- und Wechselwinkel an Parallelen
+
+Wird ein Paar **paralleler** Geraden $g \parallel h$ von einer dritten Geraden $t$ geschnitten, ergeben sich acht Winkel. **Stufenwinkel** (F-Figur) und **Wechselwinkel** (Z-Figur) sind gleich groß – aber **nur**, wenn $g \parallel h$ ist.
+
+::: {.merke}
+- Stufenwinkel: $\alpha = \beta$ (gleiche Stelle)
+- Wechselwinkel: $\alpha = \beta$ (zwischen den Parallelen, verschiedene Seiten)
+- Dazu weiter: Nebenwinkel $180°$, Scheitelwinkel gleich
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkel an Parallelen"}
+Es ist $g \parallel h$ und $\alpha = 58°$. Berechne $\beta$, $\gamma$ und $\delta$.
+
+{{< include _svg/par_a.html >}}
+
+::: {.schritt frage="β und α liegen an der gleichen Stelle. Wie heißen sie?"}
+$\alpha$ und $\beta$ sind **Stufenwinkel** (beide rechts oberhalb ihrer Gerade). Also $\beta = 58°$.
+:::
+
+::: {.schritt frage="Wie liegt γ zu α?"}
+$\gamma$ ist der **Nebenwinkel** von $\alpha$: $\gamma = 180° - 58° = 122°$.
+:::
+
+::: {.schritt}
+$\delta$ und $\gamma$ liegen zwischen den Parallelen auf verschiedenen Seiten von $t$: **Wechselwinkel**. Also $\delta = 122°$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/par_a.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-par-1
+#| field-labels: β, γ, δ
+#| zufall: |
+#|   a = 35..75
+Es ist $g \parallel h$ und $\alpha = {{a}}°$. Berechne $\beta$, $\gamma$ und $\delta$.
+
+$\beta =$ _[{{a}}]°
+$\gamma =$ _[{{180-a}}]°
+$\delta =$ _[{{180-a}}]°
+#| loesung
+$\beta = \alpha = {{a}}°$ (Stufenwinkel), $\gamma = 180° - {{a}}° = {{180-a}}°$ (Nebenwinkel von $\alpha$), $\delta = \gamma = {{180-a}}°$ (Wechselwinkel).
+```
+
+::: {.hint}
+$\alpha$ und $\beta$ liegen an der gleichen Stelle. $\delta$ ist der Wechselwinkel zu $\gamma$.
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/par_a.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-par-2
+#| field-labels: α, β, γ
+#| zufall: |
+#|   d = 105..145
+Es ist $g \parallel h$. Diesmal ist $\delta = {{d}}°$ gegeben. Berechne $\alpha$, $\beta$ und $\gamma$.
+
+$\alpha =$ _[{{180-d}}]°
+$\beta =$ _[{{180-d}}]°
+$\gamma =$ _[{{d}}]°
+#| loesung
+$\gamma = \delta = {{d}}°$ (Wechselwinkel). $\alpha = 180° - {{d}}° = {{180-d}}°$ (Nebenwinkel von $\gamma$). $\beta = \alpha = {{180-d}}°$ (Stufenwinkel).
+```
+
+::: {.hint}
+Finde zuerst den Winkel, der $\delta$ als Wechselwinkel entspricht.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/par_b.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-par-3
+#| field-labels: α, γ
+#| zufall: |
+#|   b = 100..150
+Es ist $g \parallel h$ und $\beta = {{b}}°$. Berechne $\alpha$ und $\gamma$.
+
+$\alpha =$ _[{{180-b}}]°
+$\gamma =$ _[{{180-b}}]°
+#| loesung
+Der Nebenwinkel von $\alpha$ liegt zwischen den Parallelen und ist Wechselwinkel zu $\beta$, also $180° - \alpha = {{b}}°$ und $\alpha = {{180-b}}°$. $\gamma$ und $\alpha$ sind Scheitelwinkel: $\gamma = {{180-b}}°$.
+```
+
+::: {.hint}
+Zwischen $\alpha$ und $\beta$ brauchst du einen Zwischenschritt: Wechselwinkel und dann Nebenwinkel.
+:::
+
+**Aufgabe 4** ★★
+
+{{< include _svg/par_c.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-par-4
+#| field-labels: γ, ε
+#| zufall: |
+#|   a = 35..75
+Es ist $g \parallel h$ und $\alpha = {{a}}°$. Berechne $\gamma$ und $\varepsilon$.
+
+$\gamma =$ _[{{a}}]°
+$\varepsilon =$ _[{{180-a}}]°
+#| loesung
+Der Stufenwinkel zu $\alpha$ an $h$ ist ${{a}}°$. $\gamma$ liegt diesem gegenüber (Scheitelwinkel): $\gamma = {{a}}°$. $\varepsilon$ ist sein Nebenwinkel: $\varepsilon = 180° - {{a}}° = {{180-a}}°$.
+```
+
+::: {.hint}
+Übertrage $\alpha$ zuerst mit dem Stufenwinkel nach unten auf $h$.
+:::
+
+**Aufgabe 5** ★★ 🚂 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-par-5
+#| field-labels: spitzer Winkel, stumpfer Winkel
+#| zufall: |
+#|   a = 40..80
+Zwei Bahngleise verlaufen parallel. Eine gerade Straße kreuzt beide Gleise. Am ersten Gleis bildet sie mit den Schienen auf der einen Seite einen spitzen Winkel von ${{a}}°$. Wie groß ist der spitze und wie groß der stumpfe Winkel am zweiten Gleis?
+
+spitzer Winkel: _[{{a}}]°
+stumpfer Winkel: _[{{180-a}}]°
+#| loesung
+Am zweiten Gleis liegen dieselben Winkel an der gleichen Stelle (Stufenwinkel): spitz ${{a}}°$, stumpf $180° - {{a}}° = {{180-a}}°$.
+```
+
+::: {.hint}
+Skizziere die beiden Gleise und die Straße. Stufenwinkel sind gleich groß.
+:::
+
+**Aufgabe 6** ★★★
+
+```{math-exercise}
+#| label: k7-winkel-par-6
+#| field-labels: Wechselwinkel (je), Nebenwinkel
+#| zufall: |
+#|   w = 30..80
+#|   s = 2*w
+Zwei Wechselwinkel an Parallelen ergeben zusammen ${{s}}°$. Wie groß ist jeder der beiden? Wie groß ist ein Nebenwinkel davon?
+
+Wechselwinkel (je): _[{{w}}]°
+Nebenwinkel: _[{{180-w}}]°
+#| loesung
+Wechselwinkel sind gleich groß: ${{s}}° : 2 = {{w}}°$ je Winkel. Der Nebenwinkel dazu: $180° - {{w}}° = {{180-w}}°$.
+```
+
+::: {.hint}
+Wechselwinkel sind gleich groß – du kannst die Summe also einfach teilen.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+{{< include _svg/zickzack.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-par-7
+#| zufall: |
+#|   a = 20..50
+#|   b = 20..65
+Es ist $g \parallel h$. Der Knick bei $P$ liegt zwischen den Parallelen. Es ist $\alpha = {{a}}°$ und $\beta = {{b}}°$ (jeweils zwischen der Geraden und dem Strahl nach $P$). Wie groß ist $\varphi$?
+
+$\varphi =$ _[{{a+b}}]°
+#| loesung
+Zeichne durch $P$ eine Parallele zu $g$ und $h$. Sie zerlegt $\varphi$ in zwei Teile: Der obere ist Wechselwinkel zu $\alpha$, der untere Wechselwinkel zu $\beta$. Also $\varphi = {{a}}° + {{b}}° = {{a+b}}°$.
+```
+
+::: {.hint}
+Eine Hilfslinie durch $P$ parallel zu $g$ hilft.
+:::
+
+## 3 · Winkelsumme im Dreieck und Viereck
+
+Wie du in „Im Bild“ gesehen hast, ergeben die drei Innenwinkel eines Dreiecks **immer** $180°$. Im Viereck sind es $360°$, denn jedes Viereck lässt sich in zwei Dreiecke zerlegen.
+
+::: {.merke}
+- Dreieck: $\alpha + \beta + \gamma = 180°$
+- Viereck: $\alpha + \beta + \gamma + \delta = 360°$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fehlenden Winkel berechnen"}
+Im Dreieck $ABC$ ist $\alpha = 52°$ und $\beta = 71°$. Berechne $\gamma$.
+
+{{< include _svg/tri_abc.html >}}
+
+::: {.schritt frage="Was weißt du über alle drei Winkel zusammen?"}
+Ihre Summe ist $180°$.
+:::
+
+::: {.schritt}
+Die beiden bekannten Winkel zusammen: $52° + 71° = 123°$.
+:::
+
+::: {.schritt}
+$\gamma = 180° - 123° = 57°$.
+
+::: {.warum}
+Probe: $52° + 71° + 57° = 180°$ ✓
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k7-winkel-summe-1
+In einem Dreieck sind $\alpha = 48°$ und $\beta = 77°$. Berechne $\gamma$.
+
+$\gamma =$ _[55]°
+```
+
+::: {.hint}
+$180° - 48° - 77°$.
 :::
 
 ::: {.solution}
-je $70°$.
+$\gamma = 55°$.
 :::
 
-**Aufgabe 4:** Ein Viereck hat die Winkel $90°$, $110°$ und $75°$. Wie groß ist der vierte Winkel?
+**Aufgabe 2** ★
+
+{{< include _svg/tri_abc.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-summe-6
+#| zufall: |
+#|   a = 30..90
+#|   b = 25..80
+#|   bedingung: a + b < 160
+Im Dreieck $ABC$ sind $\alpha = {{a}}°$ und $\beta = {{b}}°$. Berechne $\gamma$.
+
+$\gamma =$ _[{{180-a-b}}]°
+#| loesung
+$\alpha + \beta = {{a}}° + {{b}}° = {{a+b}}°$, also $\gamma = 180° - {{a+b}}° = {{180-a-b}}°$.
+```
+
+::: {.hint}
+Die drei Winkel ergeben zusammen $180°$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k7-winkel-summe-7
+#| field-labels: β, γ
+#| zufall: |
+#|   a = 30..60
+#|   d = 10..40
+#|   bedingung: 180 - 2*a - d > 10
+Im Dreieck $ABC$ ist $\alpha = {{a}}°$. Der Winkel $\beta$ ist um ${{d}}°$ größer als $\alpha$. Berechne $\beta$ und $\gamma$.
+
+$\beta =$ _[{{a+d}}]°
+$\gamma =$ _[{{180-2*a-d}}]°
+#| loesung
+$\beta = {{a}}° + {{d}}° = {{a+d}}°$. Dann $\gamma = 180° - {{a}}° - {{a+d}}° = {{180-2*a-d}}°$.
+```
+
+::: {.hint}
+Berechne zuerst $\beta$. Danach fehlt nur noch ein Winkel.
+:::
+
+**Aufgabe 4** ★★
 
 ```{math-exercise}
 #| label: k7-winkel-summe-4
+Ein Viereck hat die Winkel $90°$, $110°$ und $75°$. Wie groß ist der vierte Winkel?
+
 _[85]°
 ```
 
@@ -375,10 +759,58 @@ Winkelsumme im Viereck: $360°$.
 $360° - 275° = 85°$.
 :::
 
-**Aufgabe 5:** ⭐ Wie groß ist jeder Innenwinkel in einem regelmäßigen Sechseck? (Tipp: Zerlege das Sechseck vom Mittelpunkt aus in Dreiecke – oder von einer Ecke aus.)
+**Aufgabe 5** ★★ 🌷 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-summe-8
+#| zufall: |
+#|   a = 70..110
+#|   b = 80..120
+#|   c = 60..100
+#|   bedingung: 360 - a - b - c > 50
+#|   bedingung: 360 - a - b - c < 130
+Ein viereckiges Blumenbeet hat an drei Ecken die Winkel ${{a}}°$, ${{b}}°$ und ${{c}}°$. Wie groß ist der Winkel an der vierten Ecke?
+
+_[{{360-a-b-c}}]°
+#| loesung
+Im Viereck sind es $360°$: ${{a}}° + {{b}}° + {{c}}° = {{a+b+c}}°$, also $360° - {{a+b+c}}° = {{360-a-b-c}}°$.
+```
+
+::: {.hint}
+Die vier Winkel im Viereck ergeben zusammen $360°$.
+:::
+
+**Aufgabe 6** ★★★
+
+```{math-exercise}
+#| label: k7-winkel-summe-9
+#| field-labels: α, β, γ
+#| zufall: |
+#|   p = 1..5
+#|   q = 2..6
+#|   r = 3..8
+#|   bedingung: p < q
+#|   bedingung: q < r
+#|   bedingung: 180 % (p+q+r) == 0
+Die drei Winkel eines Dreiecks verhalten sich wie ${{p}} : {{q}} : {{r}}$. Berechne $\alpha$, $\beta$ und $\gamma$.
+
+$\alpha =$ _[{{180//(p+q+r)*p}}]°
+$\beta =$ _[{{180//(p+q+r)*q}}]°
+$\gamma =$ _[{{180//(p+q+r)*r}}]°
+#| loesung
+Zusammen sind es ${{p}} + {{q}} + {{r}} = {{p+q+r}}$ Teile. Ein Teil ist $180° : {{p+q+r}} = {{180//(p+q+r)}}°$. Damit $\alpha = {{180//(p+q+r)*p}}°$, $\beta = {{180//(p+q+r)*q}}°$, $\gamma = {{180//(p+q+r)*r}}°$.
+```
+
+::: {.hint}
+Wie viele gleich große Teile sind es insgesamt? Diese Teile ergeben $180°$.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
 
 ```{math-exercise}
 #| label: k7-winkel-summe-5
+Wie groß ist jeder Innenwinkel in einem regelmäßigen Sechseck? (Tipp: Zerlege das Sechseck vom Mittelpunkt aus in Dreiecke – oder von einer Ecke aus.)
+
 _[120]°
 ```
 

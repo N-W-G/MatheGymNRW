@@ -1,0 +1,290 @@
+---
+title: "Satz des Thales und gemischte Aufgaben"
+description: "Rechter Winkel im Halbkreis, seine Umkehrung und Aufgaben, bei denen du die Regel selbst wählst."
+engine: markdown
+---
+
+Der griechische Mathematiker **Thales** hat entdeckt: Zeichnet man über einer Strecke $AB$ einen Halbkreis und wählt darauf einen beliebigen Punkt $C$, ist der Winkel bei $C$ **immer** ein rechter Winkel. Die Skizzen sind nicht maßstabsgetreu.
+
+## 1 · Satz des Thales
+
+::: {.merke}
+- Liegt $C$ auf dem Halbkreis über dem Durchmesser $AB$, ist $\gamma = 90°$.
+- Umkehrung: Ist $\gamma = 90°$, liegt $C$ auf dem Kreis mit Durchmesser $AB$. Der Mittelpunkt $M$ ist die Mitte der Hypotenuse.
+- Dann gilt $|MA| = |MB| = |MC|$ (Radius).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Thales anwenden"}
+$AB$ ist der Durchmesser des Halbkreises, $C$ liegt auf dem Kreis. Es ist $\alpha = 35°$. Berechne $\gamma$ und $\beta$.
+
+{{< include _svg/thales.html >}}
+
+::: {.schritt frage="Wie groß ist γ?"}
+$C$ liegt auf dem Halbkreis über dem Durchmesser $AB$: Nach dem Satz des Thales ist $\gamma = 90°$.
+:::
+
+::: {.schritt}
+Die Winkelsumme im Dreieck ist $180°$: $\beta = 180° - 90° - 35° = 55°$.
+
+::: {.warum}
+Das ist ein rechtwinkliges Dreieck: $\alpha + \beta = 90°$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/thales.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-thales-1
+#| field-labels: γ, β
+#| zufall: |
+#|   a = 25..65
+$AB$ ist der Durchmesser des Halbkreises, $C$ liegt auf dem Kreis, $\alpha = {{a}}°$. Berechne $\gamma$ und $\beta$.
+
+$\gamma =$ _[90]°
+$\beta =$ _[{{90-a}}]°
+#| loesung
+Satz des Thales: $\gamma = 90°$. Dann $\beta = 180° - 90° - {{a}}° = {{90-a}}°$.
+```
+
+::: {.hint}
+Welchen Winkel hat ein Dreieck, dessen Spitze auf dem Halbkreis über $AB$ liegt?
+:::
+
+**Aufgabe 2** ★ 📏 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-thales-2
+#| field-labels: Länge der Schnur in m, Winkel bei C
+#| zufall: |
+#|   h = 3..10
+#|   d = 2*h
+Im Garten soll ein rechter Winkel abgesteckt werden. Zwei Pflöcke $A$ und $B$ stehen ${{d}}$ m auseinander. Aylin befestigt eine Schnur in der Mitte $M$ zwischen den Pflöcken und spannt sie als Zirkel, sodass sie genau bis zu $A$ und $B$ reicht. Ben steht mit gespannter Schnur an einem Punkt $C$ der Kreislinie. Wie lang ist die Schnur? Wie groß ist der Winkel bei $C$ im Dreieck $ABC$?
+
+Länge der Schnur in m: _[{{h}}]
+Winkel bei $C$ in Grad: _[90]
+#| loesung
+Die Schnur ist der Radius: ${{d}} \text{ m} : 2 = {{h}} \text{ m}$. $AB$ ist ein Durchmesser, also ist der Winkel bei $C$ nach dem Satz des Thales $90°$.
+```
+
+::: {.hint}
+Der Radius ist die Hälfte des Durchmessers. Die Strecke $AB$ ist der Durchmesser des Kreises.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k7-winkel-thales-3
+#| mode: string
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a1 = 30..60
+#|   b1 = 30..60
+#|   a2 = 30..60
+#|   b2 = 30..60
+#|   a3 = 30..60
+#|   b3 = 30..60
+#|   a4 = 30..60
+#|   b4 = 30..60
+#|   z1 = a1 + b1 < 90 and "<" or (a1 + b1 > 90 and ">" or "=")
+#|   z2 = a2 + b2 < 90 and "<" or (a2 + b2 > 90 and ">" or "=")
+#|   z3 = a3 + b3 < 90 and "<" or (a3 + b3 > 90 and ">" or "=")
+#|   z4 = a4 + b4 < 90 and "<" or (a4 + b4 > 90 and ">" or "=")
+In Dreiecken $ABC$ sind $\alpha$ und $\beta$ gemessen. Vergleiche $\alpha + \beta$ mit $90°$. Nur wenn die Summe genau $90°$ ist, liegt $C$ auf dem Kreis mit Durchmesser $AB$.
+
+a) $\alpha = {{a1}}°$, $\beta = {{b1}}°$: $\alpha + \beta$ _[{{z1}}] $90°$
+b) $\alpha = {{a2}}°$, $\beta = {{b2}}°$: $\alpha + \beta$ _[{{z2}}] $90°$
+c) $\alpha = {{a3}}°$, $\beta = {{b3}}°$: $\alpha + \beta$ _[{{z3}}] $90°$
+d) $\alpha = {{a4}}°$, $\beta = {{b4}}°$: $\alpha + \beta$ _[{{z4}}] $90°$
+#| loesung
+Rechne jeweils $\alpha + \beta$ aus: a) ${{a1+b1}}°$ b) ${{a2+b2}}°$ c) ${{a3+b3}}°$ d) ${{a4+b4}}°$. Genau bei $90°$ ist $\gamma = 90°$, und $C$ liegt auf dem Thaleskreis.
+```
+
+::: {.hint}
+Rechne zuerst $\alpha + \beta$. Dann siehst du, ob die Summe kleiner, größer oder gleich $90°$ ist.
+:::
+
+**Aufgabe 4** ★★
+
+{{< include _svg/thales_m.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-thales-4
+#| field-labels: ε, ζ, μ
+#| zufall: |
+#|   a = 25..65
+$AB$ ist Durchmesser, $M$ der Mittelpunkt, $C$ liegt auf dem Kreis, $\alpha = {{a}}°$. Die Strecken $MA$, $MB$ und $MC$ sind gleich lang (Radius). Berechne $\varepsilon$, $\zeta$ und $\mu$.
+
+$\varepsilon =$ _[{{a}}]°
+$\zeta =$ _[{{90-a}}]°
+$\mu =$ _[{{180-2*a}}]°
+#| loesung
+Dreieck $AMC$ ist gleichschenklig ($|MA| = |MC|$), also $\varepsilon = \alpha = {{a}}°$ (Basiswinkel). Bei $C$ gilt $\varepsilon + \zeta = 90°$ (Thales), also $\zeta = {{90-a}}°$. Der Winkel $\mu$ an der Spitze: $180° - 2 \cdot {{a}}° = {{180-2*a}}°$.
+```
+
+::: {.hint}
+Das Dreieck $AMC$ hat zwei gleich lange Seiten, also gleich große Basiswinkel.
+:::
+
+**Aufgabe 5** ★★★
+
+{{< include _svg/thales_m.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-thales-5
+#| field-labels: α, ζ
+#| zufall: |
+#|   j = 40..80
+#|   m = 2*j
+Gleiche Skizze, aber jetzt ist $\mu = {{m}}°$ gegeben. Berechne $\alpha$ und $\zeta$.
+
+$\alpha =$ _[{{90-j}}]°
+$\zeta =$ _[{{j}}]°
+#| loesung
+Dreieck $AMC$ ist gleichschenklig mit Spitze $\mu = {{m}}°$, also $\alpha = (180° - {{m}}°) : 2 = {{90-j}}°$. Nach Thales ist $\varepsilon + \zeta = 90°$ und $\varepsilon = \alpha$, also $\zeta = 90° - {{90-j}}° = {{j}}°$.
+```
+
+::: {.hint}
+Beginne im Dreieck $AMC$: Es ist gleichschenklig, und $\mu$ ist der Winkel an der Spitze.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-thales-6
+#| field-labels: Abstand von M zu B, Abstand von M zu D
+#| zufall: |
+#|   h = 4..15
+#|   d = 2*h
+Ein Rechteck $ABCD$ hat die Diagonale $AC$ mit der Länge ${{d}}$ cm. Die Diagonalen schneiden sich in $M$. Weil bei $B$ und $D$ rechte Winkel sind, liegen beide Ecken auf dem Thaleskreis über $AC$. Wie weit sind $B$ und $D$ von $M$ entfernt?
+
+Abstand von $M$ zu $B$ in cm: _[{{h}}]
+Abstand von $M$ zu $D$ in cm: _[{{h}}]
+#| loesung
+$B$ und $D$ liegen auf dem Kreis mit Durchmesser $AC$. Sein Mittelpunkt ist die Mitte von $AC$, also $M$. Der Radius ist ${{d}} \text{ cm} : 2 = {{h}} \text{ cm}$. Also ist $|MB| = |MD| = {{h}}$ cm.
+```
+
+::: {.hint}
+Zeichne das Rechteck mit Diagonalen und den Kreis durch alle vier Ecken. Wo liegt sein Mittelpunkt?
+:::
+
+## 2 · Gemischte Aufgaben – entscheide selbst
+
+Jetzt kommt alles zusammen: Neben- und Scheitelwinkel, Parallelen, Winkelsumme, gleichschenklige Dreiecke, Thales. Überlege bei jeder Aufgabe zuerst, **welche Regel** du brauchst – manchmal sind es zwei hintereinander.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Regel passt?"}
+In einem gleichschenkligen Dreieck $ABC$ mit der Spitze $C$ ist $\gamma = 80°$. Verlängert man die Seite $AB$ über $B$ hinaus, entsteht neben $\beta$ ein Winkel $\beta'$. Wie groß ist $\beta'$?
+
+::: {.schritt frage="Was brauchst du zuerst?"}
+Zuerst den Basiswinkel: $\beta = (180° - 80°) : 2 = 50°$ (Winkelsumme und gleichschenklig).
+:::
+
+::: {.schritt frage="Und was ist β′?"}
+$\beta'$ ist der **Nebenwinkel** von $\beta$: $\beta' = 180° - 50° = 130°$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-misch-1
+#| zufall: |
+#|   a = 12..30
+Eine Rampe im Skatepark steigt gegenüber dem waagerechten Boden um ${{a}}°$ an. Sie endet an einer senkrechten Wand. Wie groß ist der Winkel zwischen Rampe und Wand?
+
+_[{{90-a}}]°
+#| loesung
+Boden, Wand und Rampe bilden ein rechtwinkliges Dreieck. Die beiden spitzen Winkel ergeben $90°$: $90° - {{a}}° = {{90-a}}°$.
+```
+
+::: {.hint}
+Welche Form bilden Boden, Wand und Rampe? Wo ist der rechte Winkel?
+:::
+
+**Aufgabe 2** ★★ 🌳 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-misch-2
+#| field-labels: γ, δ
+#| zufall: |
+#|   a = 45..75
+#|   b = 40..70
+Eine dreieckige Wiese $ABC$ hat bei $A$ den Winkel ${{a}}°$ und bei $B$ den Winkel ${{b}}°$. Verlängert man den Weg $AC$ über $C$ hinaus, entsteht neben dem Wiesenwinkel $\gamma$ der Winkel $\delta$. Berechne $\gamma$ und $\delta$.
+
+$\gamma =$ _[{{180-a-b}}]°
+$\delta =$ _[{{a+b}}]°
+#| loesung
+$\gamma = 180° - {{a}}° - {{b}}° = {{180-a-b}}°$. $\delta$ ist der Nebenwinkel von $\gamma$: $\delta = 180° - {{180-a-b}}° = {{a+b}}°$.
+```
+
+::: {.hint}
+Berechne erst $\gamma$ im Dreieck. Dann fragt die Aufgabe nach dem Nebenwinkel.
+:::
+
+**Aufgabe 3** ★★ ⛺ Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-misch-3
+#| field-labels: Basiswinkel, Nebenwinkel
+#| zufall: |
+#|   h = 15..35
+#|   g = 2*h
+Ein Zelt hat vorne die Form eines gleichschenkligen Dreiecks mit dem Winkel ${{g}}°$ an der Spitze. Die Zeltbahn wird am Boden nach außen weitergeführt (Verlängerung der Grundseite). Wie groß ist ein Basiswinkel, und wie groß ist der Winkel zwischen Zeltwand und der Verlängerung?
+
+Basiswinkel: _[{{90-h}}]°
+Winkel außen: _[{{90+h}}]°
+#| loesung
+Basiswinkel: $(180° - {{g}}°) : 2 = {{90-h}}°$. Der Winkel außen ist sein Nebenwinkel: $180° - {{90-h}}° = {{90+h}}°$.
+```
+
+::: {.hint}
+Zuerst die Basiswinkel (Winkelsumme, gleichschenklig), dann der Nebenwinkel.
+:::
+
+**Aufgabe 4** ★★★
+
+```{math-exercise}
+#| label: k7-winkel-misch-4
+#| field-labels: ∠ACM
+#| zufall: |
+#|   b = 25..65
+Im Dreieck $ABC$ liegt $C$ auf dem Kreis mit dem Durchmesser $AB$. $M$ ist der Mittelpunkt von $AB$. Es ist $\beta = {{b}}°$. Wie groß ist der Winkel $\angle ACM$ (zwischen $CA$ und $CM$)?
+
+$\angle ACM =$ _[{{90-b}}]°
+#| loesung
+Nach Thales ist $\gamma = 90°$, also $\alpha = 90° - {{b}}° = {{90-b}}°$. Das Dreieck $AMC$ ist gleichschenklig ($|MA| = |MC|$), also ist der Basiswinkel bei $C$ gleich $\alpha$: $\angle ACM = {{90-b}}°$.
+```
+
+::: {.hint}
+Zwei Schritte: Erst $\alpha$ mit Thales und Winkelsumme, dann das gleichschenklige Dreieck $AMC$.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k7-winkel-misch-5
+#| field-labels: β, γ, δ
+#| zufall: |
+#|   a = 45..80
+In einem Parallelogramm $ABCD$ ist $AB \parallel CD$ und $AD \parallel BC$. Der Winkel bei $A$ ist $\alpha = {{a}}°$. Wie groß sind die Winkel $\beta$, $\gamma$ und $\delta$ bei $B$, $C$ und $D$?
+
+$\beta =$ _[{{180-a}}]°
+$\gamma =$ _[{{a}}]°
+$\delta =$ _[{{180-a}}]°
+#| loesung
+$AD \parallel BC$ und $AB$ schneidet beide: $\alpha$ und $\beta$ liegen zwischen den Parallelen auf der gleichen Seite von $AB$, sie ergänzen sich zu $180°$: $\beta = {{180-a}}°$. Genauso $\delta = {{180-a}}°$. $\gamma = {{a}}°$, weil die Winkelsumme $360°$ ist: ${{a}}° + {{180-a}}° + {{a}}° + {{180-a}}° = 360°$.
+```
+
+::: {.hint}
+Verlängere $AB$ und denke an Stufen- und Nebenwinkel. Am Ende muss die Winkelsumme im Viereck $360°$ ergeben.
+:::
