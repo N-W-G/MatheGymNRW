@@ -147,7 +147,9 @@ Nach einer Pause: diese Tabelle lesen, offene Schritte fortsetzen (Branches/work
 | 3 | K5 00 Grundlagen + 04 Rechnen (nur Regel „nicht abwechselnd“) | `w3-k5-*` | ✓ | – | – | gemergt + gepusht 18.12. |
 | 4 | K6 01 Teiler, 02 Ganze Zahlen, 03 Quader, 06 Winkel/Symmetrie | `w4-k6-*` | ✓ | ✓ | ✓ | lokal gemergt, NICHT gepusht (18.12.) |
 | 5 | K6 Rest: 00 Grundlagen, 07 Multiplizieren, 08 Daten, 09 Zahlenfolgen, 10 Abbildungen | `w5-k6-*` | ✓ | ✓ (Stichprobe ab Multiplizieren) | ✓ (A + wichtige B) | gemergt 18.12., nativ 0 Fehler (61 Seiten, 896 Aufgaben), 5 Tests 100 % |
-| 6+ | Klasse 7, 8, … je 4 parallel | | | | | |
+| 6a | K7 01 Zuordnungen, 02 Prozente, 03 Winkel/Dreiecke | `w6-k7-*` | ✓ | ✓ (Stichprobe) | ✓ (A + wichtige B) | gemergt 18.12., nativ 0 Fehler (K7: 18 Seiten, 187 Aufgaben); Befunde `berichte/w6/` |
+| 6b | K7 00 Grundlagen, 04 Rationale Zahlen, 05 Terme, 06 Gleichungen, 07 Wahrscheinlichkeit | | | | | offen (je ≤ 3 parallel) |
+| 7+ | Klasse 8, … | | | | | |
 
 **Pause 17.12. (Noah):** Uncommittet in main: Feedback ohne Anthropic-Vorauswahl (`ai-feedback.js`, `_quarto.yml`),
 kein coi-Neuladen + Python-Vorladen (`lernpfad.js`, `math-exercise.js` warmup) – Vorladen-Fix (requestIdleCallback-Argument)
@@ -218,3 +220,5 @@ Nach Abschluss aller Wellen (oder wenn Zeit ist) abarbeiten. Je Punkt: Ort – P
 **Prozess**
 - Browserläufe warten auf die rechnerweite Sperre (je ~30 min); 4 Agenten parallel ist zu viel Wartezeit → native Prüfung genügt, Browser nur 1× am Ende je Welle zentral.
 - Befundlisten der Prüfer: `berichte/w4/BEFUNDE-*.md`.
+
+**Stand 18.12. (Welle 6a):** K7 Zuordnungen/Prozente/Winkel-Dreiecke fertig und gemergt, Seitenleiste neu. Nächster Schritt: Welle 6b = restliche 5 K7-Themenfelder (Reihenfolge: 04 Rationale Zahlen, 05 Terme, 06 Gleichungen; dann 00 Grundlagen, 07 Wahrscheinlichkeit). Offen: Browser-Stichprobe nach Nachbesserung (Plotter-/SVG-Darstellung K7 Zuordnungen, Winkel) nicht gefahren; C-Befunde in `berichte/w6/`.
