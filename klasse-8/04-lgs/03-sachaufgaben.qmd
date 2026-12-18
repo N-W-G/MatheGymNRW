@@ -1,0 +1,379 @@
+---
+title: "Verfahren wählen und Sachaufgaben"
+description: "Das passende Verfahren auswählen und Textaufgaben mit zwei Unbekannten lösen."
+engine: markdown
+---
+
+Du kennst jetzt drei Verfahren. Welches am besten passt, siehst du an der Form der Gleichungen. Danach geht es um Sachaufgaben: Du übersetzt einen Text in zwei Gleichungen und löst sie mit einem Verfahren deiner Wahl.
+
+::: {.merke}
+| Form der Gleichungen | Verfahren |
+|---|---|
+| beide $y = \dots$ oder beide $x = \dots$ | Gleichsetzen |
+| eine Gleichung nach $x$ oder $y$ aufgelöst | Einsetzen |
+| beide $ax + by = c$ | Addition |
+:::
+
+## 1 · Das passende Verfahren wählen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Verfahren auswählen"}
+Welches Verfahren passt jeweils am besten?
+
+::: {.schritt frage="(a) y = 2x + 1 und y = −x + 7"}
+Beide Gleichungen haben $y$ allein auf der linken Seite: **Gleichsetzen**.
+:::
+
+::: {.schritt frage="(b) y = 3x − 2 und 4x + 5y = 22"}
+Die erste ist schon nach $y$ aufgelöst: **Einsetzen** – $y$ in der zweiten durch $3x - 2$ ersetzen.
+:::
+
+::: {.schritt frage="(c) 3x + 2y = 16 und 5x − 2y = 8"}
+Bei $y$ stehen $+2y$ und $-2y$ (Gegenzahlen): **Addition** – I + II.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ Löse die vier Systeme. Such dir selbst das Verfahren aus, das gut passt (sortiert nach Form).
+
+```{math-exercise}
+#| label: k8-lgs-pk-1
+#| field-labels: a) x, a) y, b) x, b) y, c) x, c) y, d) x, d) y
+#| zufall: |
+#|   xa = -3..6
+#|   ma1 = 1..4
+#|   ma2 = -3..-1
+#|   ba1 = -5..7
+#|   bedingung: ba1 != 0
+#|   ya = ma1*xa + ba1
+#|   ba2 = ya - ma2*xa
+#|   bedingung: ba2 != 0 and abs(ba2) <= 12
+#|   xb = -3..6
+#|   mb = 1..3
+#|   bb = -5..7
+#|   ab = 2..4
+#|   cb = 2..4
+#|   bedingung: bb != 0
+#|   yb = mb*xb + bb
+#|   rb = ab*xb + cb*yb
+#|   xc = -5..6
+#|   yc = -5..6
+#|   pc = 1..5
+#|   qc = 1..5
+#|   rc = 1..5
+#|   bedingung: xc != 0 and yc != 0
+#|   r1c = pc*xc + qc*yc
+#|   r2c = rc*xc - qc*yc
+#|   xd = -5..6
+#|   yd = -5..6
+#|   pd = 1..4
+#|   qd = 1..4
+#|   kd = 2..3
+#|   td = 1..6
+#|   bedingung: xd != 0 and yd != 0 and td != kd*qd
+#|   r1d = pd*xd + qd*yd
+#|   r2d = kd*pd*xd + td*yd
+#|   Ea1 = "y = " .. (((ma1)==1) and "" or (((ma1)==-1) and "-" or (ma1))) .. "x" .. (((ba1)<0) and " - " or " + ") .. abs(ba1)
+#|   Ea2 = "y = " .. (((ma2)==1) and "" or (((ma2)==-1) and "-" or (ma2))) .. "x" .. (((ba2)<0) and " - " or " + ") .. abs(ba2)
+#|   Eb1 = "y = " .. (((mb)==1) and "" or (((mb)==-1) and "-" or (mb))) .. "x" .. (((bb)<0) and " - " or " + ") .. abs(bb)
+#|   Eb2 = (((ab)==1) and "" or (((ab)==-1) and "-" or (ab))) .. "x" .. (((cb)<0) and " - " or " + ") .. ((abs(cb)==1) and "" or abs(cb)) .. "y = " .. (rb)
+#|   Ec1 = (((pc)==1) and "" or (((pc)==-1) and "-" or (pc))) .. "x" .. (((qc)<0) and " - " or " + ") .. ((abs(qc)==1) and "" or abs(qc)) .. "y = " .. (r1c)
+#|   Ec2 = (((rc)==1) and "" or (((rc)==-1) and "-" or (rc))) .. "x" .. (((-qc)<0) and " - " or " + ") .. ((abs(-qc)==1) and "" or abs(-qc)) .. "y = " .. (r2c)
+#|   Ed1 = (((pd)==1) and "" or (((pd)==-1) and "-" or (pd))) .. "x" .. (((qd)<0) and " - " or " + ") .. ((abs(qd)==1) and "" or abs(qd)) .. "y = " .. (r1d)
+#|   Ed2 = (((kd*pd)==1) and "" or (((kd*pd)==-1) and "-" or (kd*pd))) .. "x" .. (((td)<0) and " - " or " + ") .. ((abs(td)==1) and "" or abs(td)) .. "y = " .. (r2d)
+**a)** I: ${{Ea1}}$, II: ${{Ea2}}$
+
+**b)** I: ${{Eb1}}$, II: ${{Eb2}}$
+
+**c)** I: ${{Ec1}}$, II: ${{Ec2}}$
+
+**d)** I: ${{Ed1}}$, II: ${{Ed2}}$
+
+a) $x =$ _[{{xa}}] $y =$ _[{{ya}}]
+
+b) $x =$ _[{{xb}}] $y =$ _[{{yb}}]
+
+c) $x =$ _[{{xc}}] $y =$ _[{{yc}}]
+
+d) $x =$ _[{{xd}}] $y =$ _[{{yd}}]
+#| loesung
+a) Gleichsetzen ergibt $({{xa}} \mid {{ya}})$. b) Einsetzen von I in II ergibt $({{xb}} \mid {{yb}})$. c) I + II lässt $y$ wegfallen: $({{xc}} \mid {{yc}})$. d) I mal ${{kd}}$ und II abziehen lässt $x$ wegfallen: $({{xd}} \mid {{yd}})$.
+```
+
+::: {.hint}
+Schau bei jedem System zuerst auf die Form: Steht schon $y = \dots$ da? Gibt es Gegenzahlen oder gleiche Zahlen?
+:::
+
+**Aufgabe 2** ★★★ Noch ein Päckchen, diesmal mit Systemen in anderer Form und mit negativen Lösungen.
+
+```{math-exercise}
+#| label: k8-lgs-pk-2
+#| field-labels: a) x, a) y, b) x, b) y, c) x, c) y, d) x, d) y
+#| zufall: |
+#|   ya = -4..6
+#|   ca1 = -3..4
+#|   ca2 = -3..4
+#|   da1 = -6..8
+#|   bedingung: ca1 != 0 and ca2 != 0 and ca1 != ca2 and da1 != 0
+#|   xa = ca1*ya + da1
+#|   da2 = xa - ca2*ya
+#|   bedingung: da2 != 0 and abs(da2) <= 15
+#|   xb = -3..7
+#|   yb = -3..7
+#|   q1b = {1, 2, 3}
+#|   pb = 2..4
+#|   qb = -3..5
+#|   bedingung: qb != 0 and qb - pb*q1b != 0
+#|   r1b = xb + q1b*yb
+#|   r2b = pb*xb + qb*yb
+#|   a1c = {2, 3, 4}
+#|   a2c = {3, 5, 7}
+#|   q1c = -5..6
+#|   q2c = -5..6
+#|   xc = -6..6
+#|   yc = -6..6
+#|   bedingung: a1c != a2c and ggT(a1c, a2c) == 1 and q1c != 0 and q2c != 0 and a2c*q1c != a1c*q2c and xc != 0 and yc != 0
+#|   r1c = a1c*xc + q1c*yc
+#|   r2c = a2c*xc + q2c*yc
+#|   gd = {2, 3}
+#|   ud = {2, 3, 4}
+#|   vd = {3, 5}
+#|   p1d = 1..6
+#|   p2d = 1..6
+#|   xd = -4..6
+#|   yd = -4..6
+#|   bedingung: ud != vd and ggT(ud, vd) == 1 and xd != 0 and yd != 0 and p1d*vd != p2d*ud
+#|   q1d = gd*ud
+#|   q2d = gd*vd
+#|   r1d = p1d*xd + q1d*yd
+#|   r2d = p2d*xd + q2d*yd
+#|   Ea1 = "x = " .. (((ca1)==1) and "" or (((ca1)==-1) and "-" or (ca1))) .. "y" .. (((da1)<0) and " - " or " + ") .. abs(da1)
+#|   Ea2 = "x = " .. (((ca2)==1) and "" or (((ca2)==-1) and "-" or (ca2))) .. "y" .. (((da2)<0) and " - " or " + ") .. abs(da2)
+#|   Eb1 = (((1)==1) and "" or (((1)==-1) and "-" or (1))) .. "x" .. (((q1b)<0) and " - " or " + ") .. ((abs(q1b)==1) and "" or abs(q1b)) .. "y = " .. (r1b)
+#|   Eb2 = (((pb)==1) and "" or (((pb)==-1) and "-" or (pb))) .. "x" .. (((qb)<0) and " - " or " + ") .. ((abs(qb)==1) and "" or abs(qb)) .. "y = " .. (r2b)
+#|   Ec1 = (((a1c)==1) and "" or (((a1c)==-1) and "-" or (a1c))) .. "x" .. (((q1c)<0) and " - " or " + ") .. ((abs(q1c)==1) and "" or abs(q1c)) .. "y = " .. (r1c)
+#|   Ec2 = (((a2c)==1) and "" or (((a2c)==-1) and "-" or (a2c))) .. "x" .. (((q2c)<0) and " - " or " + ") .. ((abs(q2c)==1) and "" or abs(q2c)) .. "y = " .. (r2c)
+#|   Ed1 = (((p1d)==1) and "" or (((p1d)==-1) and "-" or (p1d))) .. "x" .. (((q1d)<0) and " - " or " + ") .. ((abs(q1d)==1) and "" or abs(q1d)) .. "y = " .. (r1d)
+#|   Ed2 = (((p2d)==1) and "" or (((p2d)==-1) and "-" or (p2d))) .. "x" .. (((q2d)<0) and " - " or " + ") .. ((abs(q2d)==1) and "" or abs(q2d)) .. "y = " .. (r2d)
+**a)** I: ${{Ea1}}$, II: ${{Ea2}}$
+
+**b)** I: ${{Eb1}}$, II: ${{Eb2}}$
+
+**c)** I: ${{Ec1}}$, II: ${{Ec2}}$
+
+**d)** I: ${{Ed1}}$, II: ${{Ed2}}$
+
+a) $x =$ _[{{xa}}] $y =$ _[{{ya}}]
+
+b) $x =$ _[{{xb}}] $y =$ _[{{yb}}]
+
+c) $x =$ _[{{xc}}] $y =$ _[{{yc}}]
+
+d) $x =$ _[{{xd}}] $y =$ _[{{yd}}]
+#| loesung
+a) Beide nach $x$ aufgelöst: Gleichsetzen ergibt $({{xa}} \mid {{ya}})$. b) I nach $x$ auflösen und in II einsetzen: $({{xb}} \mid {{yb}})$. c) I mal ${{a2c}}$, II mal ${{a1c}}$ und subtrahieren: $({{xc}} \mid {{yc}})$. d) Mit dem kleinsten gemeinsamen Vielfachen der Zahlen bei $y$ vervielfachen: $({{xd}} \mid {{yd}})$.
+```
+
+::: {.hint}
+Bei c) und d) stehen bei $x$ oder $y$ verschiedene Zahlen – dann musst du beide Gleichungen vervielfachen.
+:::
+
+## 2 · Sachaufgaben – entscheide selbst
+
+Bei Textaufgaben gehst du immer gleich vor: (1) Unbekannte festlegen, (2) zwei Gleichungen aufstellen, (3) mit einem Verfahren lösen, (4) Probe am **Text** und Antwortsatz.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Sachaufgabe lösen"}
+Jonas hat nur 5-€- und 10-€-Scheine: zusammen 14 Scheine im Wert von 95 €. Wie viele Scheine von jeder Sorte?
+
+::: {.schritt frage="Was sind die Unbekannten?"}
+$x$ = Anzahl der 5-€-Scheine, $y$ = Anzahl der 10-€-Scheine.
+:::
+
+::: {.schritt frage="Welche zwei Aussagen stehen im Text?"}
+Anzahl: $\;x + y = 14$. Wert: $\;5x + 10y = 95$.
+:::
+
+::: {.schritt frage="Welches Verfahren?"}
+I nach $x$ auflösen: $x = 14 - y$ → in II: $5(14 - y) + 10y = 95 \;\Rightarrow\; 70 + 5y = 95 \;\Rightarrow\; y = 5$, $x = 9$.
+:::
+
+::: {.schritt}
+**Probe am Text:** $9 + 5 = 14$ Scheine, $9 \cdot 5 + 5 \cdot 10 = 95$ €. Antwort: 9 Fünfer und 5 Zehner.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 3** ★★ 🎟️ Im Kino kosten 2 Erwachsenen- und 3 Kinderkarten $41\,€$, 1 Erwachsenen- und 2 Kinderkarten $24\,€$. Was kostet jede Karte?
+
+```{math-exercise}
+#| label: k8-lgs-gl-4
+#| field-labels: Erwachsene, Kinder
+Erwachsene: _[10] €
+Kinder: _[7] €
+```
+
+::: {.hint}
+$2e + 3k = 41$, $e + 2k = 24$. Zweite Gleichung mal 2 und abziehen.
+:::
+
+::: {.solution}
+$2e + 4k = 48$, davon die erste Gleichung abziehen: $k = 7\,€$, dann $e = 24 - 14 = 10\,€$.
+:::
+
+**Aufgabe 4** ★★ 🎮 Zwei Spielerinnen kaufen im Handyspiel Beute-Kisten und Heiltränke mit Spielmünzen. Wie viele Münzen kostet jedes?
+
+```{math-exercise}
+#| label: k8-lgs-sa-4
+#| field-labels: Kiste, Trank
+#| zufall: |
+#|   k = 20..60 schritt 10
+#|   t = 10..40 schritt 10
+#|   A = 3*k + 2*t
+#|   B = k + 4*t
+Mia zahlt für $3$ Kisten und $2$ Tränke ${{A}}$ Münzen. Ben zahlt für $1$ Kiste und $4$ Tränke ${{B}}$ Münzen.
+
+Preis einer Kiste: _[{{k}}] Münzen
+
+Preis eines Tranks: _[{{t}}] Münzen
+#| loesung
+Kiste $k$, Trank $t$: $3k + 2t = {{A}}$ und $k + 4t = {{B}}$. Zweite Gleichung mal $3$: $3k + 12t = {{3*B}}$. Subtrahieren: $10t = {{3*B - A}}$, also $t = {{t}}$. Dann $k = {{B}} - 4 \cdot {{t}} = {{k}}$.
+```
+
+::: {.hint}
+Zwei Unbekannte, zwei Einkäufe: je Einkauf eine Gleichung. Welche Zahl bei der Kiste ist die einfachere?
+:::
+
+**Aufgabe 5** ★★ 🎡 Bei der Tombola auf dem Schulfest gibt es Lose zu 2 € und zu 5 €. Wie viele Lose von jeder Sorte wurden verkauft?
+
+```{math-exercise}
+#| label: k8-lgs-sa-5
+#| field-labels: 2-€-Lose, 5-€-Lose
+#| zufall: |
+#|   x0 = 8..24
+#|   y0 = 4..14
+#|   n = x0 + y0
+#|   M = 2*x0 + 5*y0
+Es wurden insgesamt ${{n}}$ Lose verkauft und ${{M}}$ € eingenommen.
+
+Lose zu 2 €: _[{{x0}}]
+
+Lose zu 5 €: _[{{y0}}]
+#| loesung
+$x + y = {{n}}$ und $2x + 5y = {{M}}$. Aus I: $x = {{n}} - y$. Einsetzen: $2({{n}} - y) + 5y = {{M}}$, also $3y = {{M - 2*n}}$ und $y = {{y0}}$. Dann $x = {{x0}}$.
+```
+
+::: {.hint}
+Eine Gleichung für die Anzahl, eine für das Geld. Im Geld-Term muss jede Sorte mit ihrem Preis multipliziert werden.
+:::
+
+**Aufgabe 6** ★★ 📐 Ein rechteckiges Beet soll eingezäunt werden. Der Zaun ist so lang wie der Umfang. Wie lang und wie breit ist das Beet?
+
+```{math-exercise}
+#| label: k8-lgs-sa-6
+#| field-labels: Länge, Breite
+#| zufall: |
+#|   b = 3..9
+#|   d = 2..6
+#|   l = b + d
+#|   U = 2*(l + b)
+Der Zaun ist ${{U}}$ m lang. Das Beet ist ${{d}}$ m länger als breit.
+
+Länge: _[{{l}}] m
+
+Breite: _[{{b}}] m
+#| loesung
+$2l + 2b = {{U}}$ und $l = b + {{d}}$. Einsetzen: $2(b + {{d}}) + 2b = {{U}}$, also $4b = {{U - 2*d}}$ und $b = {{b}}$. Dann $l = {{l}}$.
+```
+
+::: {.hint}
+Der Umfang eines Rechtecks ist $2 \cdot (\text{Länge} + \text{Breite})$.
+:::
+
+**Aufgabe 7** ★★★ 👩‍👧 Altersaufgabe: Wie alt sind beide heute?
+
+```{math-exercise}
+#| label: k8-lgs-sa-7
+#| field-labels: Tochter, Mutter
+#| zufall: |
+#|   n = {12, 14, 16, 18, 20}
+#|   T = n // 2
+#|   M = 4*T
+Eine Mutter ist heute viermal so alt wie ihre Tochter. In ${{n}}$ Jahren ist sie nur noch doppelt so alt.
+
+Alter der Tochter heute: _[{{T}}] Jahre
+
+Alter der Mutter heute: _[{{M}}] Jahre
+#| loesung
+Mutter $m$, Tochter $t$: $m = 4t$ und $m + {{n}} = 2(t + {{n}})$. Einsetzen: $4t + {{n}} = 2t + {{2*n}}$, also $2t = {{n}}$ und $t = {{T}}$. Dann $m = {{M}}$.
+```
+
+::: {.hint}
+In ein paar Jahren sind **beide** um dieselbe Zahl älter – auch in der zweiten Gleichung.
+:::
+
+**Aufgabe 8** ★★★ 🥤 Zwei Fruchtsäfte sollen gemischt werden. Wie viele Liter von jedem Saft braucht man?
+
+```{math-exercise}
+#| label: k8-lgs-sa-8
+#| field-labels: Liter erster Saft, Liter zweiter Saft
+#| zufall: |
+#|   p1 = {20, 40}
+#|   p2 = {60, 80}
+#|   x0 = 2..8
+#|   y0 = 10 - x0
+#|   ziel = (p1*x0 + p2*y0) // 10
+Saft A hat einen Fruchtanteil von ${{p1}}\,\%$, Saft B von ${{p2}}\,\%$. Daraus sollen $10$ Liter Mischung mit einem Fruchtanteil von ${{ziel}}\,\%$ entstehen.
+
+Liter von Saft A: _[{{x0}}]
+
+Liter von Saft B: _[{{y0}}]
+#| loesung
+$x + y = 10$ und $\frac{ {{p1}} }{100}x + \frac{ {{p2}} }{100}y = \frac{ {{ziel}} }{100} \cdot 10$. Mit $100$ multipliziert: ${{p1}}x + {{p2}}y = {{ziel*10}}$. Aus I: $x = 10 - y$; eingesetzt: ${{p1*10}} + {{p2 - p1}}y = {{ziel*10}}$, also $y = {{y0}}$ und $x = {{x0}}$.
+```
+
+::: {.hint}
+Eine Gleichung für die Liter, eine für die Menge reinen Fruchtsaft (Liter mal Anteil).
+:::
+
+**Aufgabe 9** ★★★ 🔢 Zahlenrätsel: Eine zweistellige Zahl hat eine bestimmte Quersumme. Vertauscht man ihre Ziffern, wird die Zahl kleiner. Wie heißen die beiden Ziffern?
+
+```{math-exercise}
+#| label: k8-lgs-sa-9
+#| field-labels: Zehnerziffer, Einerziffer
+#| zufall: |
+#|   z = 5..9
+#|   e = 1..4
+#|   Q = z + e
+#|   D = 9*(z - e)
+Die Quersumme ist ${{Q}}$. Die Zahl ist um ${{D}}$ größer als die Zahl mit vertauschten Ziffern.
+
+Zehnerziffer: _[{{z}}]
+
+Einerziffer: _[{{e}}]
+#| loesung
+Zehnerziffer $z$, Einerziffer $e$: $z + e = {{Q}}$. Die Zahl ist $10z + e$, vertauscht $10e + z$: $(10z + e) - (10e + z) = {{D}}$, also $9z - 9e = {{D}}$ und $z - e = {{z - e}}$. Addieren: $2z = {{Q + z - e}}$, also $z = {{z}}$ und $e = {{e}}$.
+```
+
+::: {.hint}
+Eine zweistellige Zahl mit den Ziffern $z$ und $e$ hat den Wert $10z + e$.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe: Ein Bauernhof hat Hühner und Kaninchen: zusammen 30 Köpfe und 84 Beine. Wie viele Kaninchen sind es?
+
+```{math-exercise}
+#| label: k8-lgs-gl-5
+_[12] Kaninchen
+```
+
+::: {.hint}
+$h + k = 30$, $2h + 4k = 84$.
+:::
+
+::: {.solution}
+$2 \cdot 30 = 60$ Beine, wenn alle Hühner wären; jedes Kaninchen bringt 2 mehr: $24 : 2 = 12$.
+:::

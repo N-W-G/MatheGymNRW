@@ -1,0 +1,221 @@
+---
+title: "Test: Lineare Gleichungssysteme"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Punktprobe** (2 P.)
+
+Ist $P(3 \mid 1)$ eine Lösung des Gleichungssystems I: $2x + y = 7$ und II: $x + 2y = 4$? Setze $P$ ein und vergleiche die linke mit der rechten Seite.
+
+```{math-exercise}
+#| label: k8-lgs-test-1
+#| thema: klasse-8/04-lgs/00-grafisch
+#| mode: string
+#| field-labels: Gleichung I, Gleichung II
+Linke Seite von I: _[=] $7$
+
+Linke Seite von II: _[>] $4$
+```
+
+::: {.solution}
+I: $2 \cdot 3 + 1 = 7$ ✓. II: $3 + 2 \cdot 1 = 5$, und $5 > 4$. Also ist $P$ **keine** Lösung, weil II nicht stimmt.
+:::
+
+**Aufgabe 2 – Grafisch lösen** (3 P.)
+
+Lies den Schnittpunkt der Geraden $g$ und $h$ ab und gib den y-Achsenabschnitt von $g$ an.
+
+```{=html}
+<svg viewBox="0 0 300 356" style="max-width:300px;width:100%;height:auto;color:inherit" role="img" aria-label="Zwei Geraden im Koordinatensystem" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<clipPath id="c4315"><rect x="30" y="12" width="256" height="320"/></clipPath>
+<line x1="30" y1="12" x2="30" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="30" y="346" text-anchor="middle">−2</text>
+<line x1="62" y1="12" x2="62" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="62" y="346" text-anchor="middle">−1</text>
+<line x1="94" y1="12" x2="94" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<line x1="126" y1="12" x2="126" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="126" y="346" text-anchor="middle">1</text>
+<line x1="158" y1="12" x2="158" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="158" y="346" text-anchor="middle">2</text>
+<line x1="190" y1="12" x2="190" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="190" y="346" text-anchor="middle">3</text>
+<line x1="222" y1="12" x2="222" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="222" y="346" text-anchor="middle">4</text>
+<line x1="254" y1="12" x2="254" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="254" y="346" text-anchor="middle">5</text>
+<line x1="286" y1="12" x2="286" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="286" y="346" text-anchor="middle">6</text>
+<line x1="30" y1="332" x2="286" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="336" text-anchor="end">−3</text>
+<line x1="30" y1="300" x2="286" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="304" text-anchor="end">−2</text>
+<line x1="30" y1="268" x2="286" y2="268" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="272" text-anchor="end">−1</text>
+<line x1="30" y1="236" x2="286" y2="236" stroke="currentColor" stroke-opacity=".18"/>
+<line x1="30" y1="204" x2="286" y2="204" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="208" text-anchor="end">1</text>
+<line x1="30" y1="172" x2="286" y2="172" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="176" text-anchor="end">2</text>
+<line x1="30" y1="140" x2="286" y2="140" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="144" text-anchor="end">3</text>
+<line x1="30" y1="108" x2="286" y2="108" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="112" text-anchor="end">4</text>
+<line x1="30" y1="76" x2="286" y2="76" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="80" text-anchor="end">5</text>
+<line x1="30" y1="44" x2="286" y2="44" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="48" text-anchor="end">6</text>
+<line x1="30" y1="12" x2="286" y2="12" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="16" text-anchor="end">7</text>
+<line x1="30" y1="236" x2="286" y2="236" stroke="currentColor" stroke-width="1.6"/>
+<line x1="94" y1="332" x2="94" y2="12" stroke="currentColor" stroke-width="1.6"/>
+<text x="282" y="230" text-anchor="end" font-style="italic">x</text>
+<text x="101" y="22" font-style="italic">y</text>
+<line x1="30" y1="396" x2="286" y2="-116" stroke="#2b6cb0" stroke-width="2.2" clip-path="url(#c4315)"/>
+<text x="215.0" y="38.0" fill="#2b6cb0" font-weight="bold" font-size="13" text-anchor="middle">g</text>
+<line x1="30" y1="12" x2="286" y2="268" stroke="#c05621" stroke-width="2.2" clip-path="url(#c4315)"/>
+<text x="279.0" y="246.0" fill="#c05621" font-weight="bold" font-size="13" text-anchor="middle">h</text>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lgs-test-2
+#| thema: klasse-8/04-lgs/00-grafisch
+#| field-labels: x, y, b von g
+$x =$ _[2]
+
+$y =$ _[3]
+
+$b =$ _[-1]
+```
+
+::: {.solution}
+Schnittpunkt $(2 \mid 3)$, die Gerade $g$ schneidet die y-Achse bei $-1$.
+:::
+
+**Aufgabe 3 – Gleichsetzen** (2 P.)
+
+Löse: I: $y = 2x - 3$ und II: $y = -x + 6$.
+
+```{math-exercise}
+#| label: k8-lgs-test-3
+#| thema: klasse-8/04-lgs/01-gleichsetzen-einsetzen
+#| field-labels: x, y
+$x =$ _[3]
+
+$y =$ _[3]
+```
+
+::: {.solution}
+$2x - 3 = -x + 6$, also $3x = 9$ und $x = 3$. Dann $y = 2 \cdot 3 - 3 = 3$.
+:::
+
+**Aufgabe 4 – Einsetzen** (2 P.)
+
+Löse: I: $x = y + 3$ und II: $2x + 3y = 16$.
+
+```{math-exercise}
+#| label: k8-lgs-test-4
+#| thema: klasse-8/04-lgs/01-gleichsetzen-einsetzen
+#| field-labels: x, y
+$x =$ _[5]
+
+$y =$ _[2]
+```
+
+::: {.solution}
+$2(y + 3) + 3y = 16$, also $5y + 6 = 16$ und $y = 2$. Dann $x = 2 + 3 = 5$.
+:::
+
+**Aufgabe 5 – Additionsverfahren** (2 P.)
+
+Löse: I: $3x + 2y = 7$ und II: $5x - 2y = 17$.
+
+```{math-exercise}
+#| label: k8-lgs-test-5
+#| thema: klasse-8/04-lgs/02-additionsverfahren
+#| field-labels: x, y
+$x =$ _[3]
+
+$y =$ _[-1]
+```
+
+::: {.solution}
+I + II: $8x = 24$, also $x = 3$. In I: $9 + 2y = 7$, also $y = -1$.
+:::
+
+**Aufgabe 6 – Beide Gleichungen vervielfachen** (2 P.)
+
+Löse: I: $3x + 2y = 12$ und II: $2x + 5y = 19$.
+
+```{math-exercise}
+#| label: k8-lgs-test-6
+#| thema: klasse-8/04-lgs/02-additionsverfahren
+#| field-labels: x, y
+$x =$ _[2]
+
+$y =$ _[3]
+```
+
+::: {.solution}
+I mal 2: $6x + 4y = 24$. II mal 3: $6x + 15y = 57$. Subtrahieren: $11y = 33$, also $y = 3$. In I: $3x + 6 = 12$, also $x = 2$.
+:::
+
+**Aufgabe 7 – Sachaufgabe Freibad** (2 P.)
+
+Zwei Gruppen kaufen Eintrittskarten für das Freibad. Gruppe A zahlt für 2 Erwachsene und 3 Kinder $19\,€$. Gruppe B zahlt für 3 Erwachsene und 2 Kinder $21\,€$. Was kostet eine Karte für Erwachsene, was für Kinder?
+
+```{math-exercise}
+#| label: k8-lgs-test-7
+#| thema: klasse-8/04-lgs/03-sachaufgaben
+#| field-labels: Erwachsene, Kinder
+Erwachsene: _[5] €
+
+Kinder: _[3] €
+```
+
+::: {.solution}
+$2e + 3k = 19$ und $3e + 2k = 21$. I mal 3: $6e + 9k = 57$; II mal 2: $6e + 4k = 42$. Subtrahieren: $5k = 15$, also $k = 3$. Dann $2e = 10$ und $e = 5$.
+:::
+
+**Aufgabe 8 – Sachaufgabe Zahlen** (2 P.)
+
+Zwei Zahlen haben die Summe $23$. Die erste ist um $7$ größer als die zweite. Wie heißen die beiden Zahlen?
+
+```{math-exercise}
+#| label: k8-lgs-test-8
+#| thema: klasse-8/04-lgs/03-sachaufgaben
+#| field-labels: erste Zahl, zweite Zahl
+Erste Zahl: _[15]
+
+Zweite Zahl: _[8]
+```
+
+::: {.solution}
+$x + y = 23$ und $x = y + 7$. Einsetzen: $2y + 7 = 23$, also $y = 8$ und $x = 15$.
+:::
+
+**Aufgabe 9 – Sonderfälle** (2 P.)
+
+a) Für welchen Wert von $c$ hat das System I: $y = 2x + 1$ und II: $2y = 4x + c$ unendlich viele Lösungen?
+
+b) Wie viele Lösungen hat das System I: $y = 3x - 2$ und II: $y = 3x + 5$?
+
+```{math-exercise}
+#| label: k8-lgs-test-9
+#| thema: klasse-8/04-lgs/00-grafisch
+#| field-labels: c, Anzahl der Lösungen
+a) $c =$ _[2]
+
+b) Anzahl: _[0]
+```
+
+::: {.solution}
+a) II durch 2: $y = 2x + \frac{c}{2}$. Dieselbe Gerade wie I, wenn $\frac{c}{2} = 1$, also $c = 2$. b) Gleiche Steigung, verschiedene y-Achsenabschnitte: parallele Geraden, keine Lösung.
+:::
+
+:::
