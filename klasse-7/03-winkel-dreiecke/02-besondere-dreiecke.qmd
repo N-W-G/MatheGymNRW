@@ -1,0 +1,323 @@
+---
+title: "Gleichschenklige und besondere Dreiecke"
+description: "Basiswinkel im gleichschenkligen Dreieck, gleichseitige und rechtwinklige Dreiecke."
+engine: markdown
+---
+
+Manche Dreiecke haben Eigenschaften, die dir beim Rechnen viel Arbeit sparen. Du kennst die **Innenwinkelsumme** von $180°$ – dazu kommen jetzt Regeln für **gleichschenklige**, **gleichseitige** und **rechtwinklige** Dreiecke. Die Skizzen sind nicht maßstabsgetreu.
+
+## 1 · Basiswinkel im gleichschenkligen Dreieck
+
+Ein Dreieck mit **zwei gleich langen Seiten** (den **Schenkeln**) heißt gleichschenklig. Die dritte Seite ist die **Basis**, die Ecke gegenüber die **Spitze**. Die beiden Winkel an der Basis, die **Basiswinkel**, sind gleich groß.
+
+::: {.merke}
+- Gleich lange Seiten $\Rightarrow$ gleich große Winkel gegenüber.
+- Basiswinkel: $\alpha = \beta$
+- Dazu: $\gamma + 2 \cdot \alpha = 180°$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Spitze aus dem Basiswinkel"}
+Im gleichschenkligen Dreieck $ABC$ mit $|AC| = |BC|$ ist ein Basiswinkel $\alpha = 65°$. Berechne $\beta$ und $\gamma$.
+
+{{< include _svg/tri_gs.html >}}
+
+::: {.schritt frage="Wie groß ist der andere Basiswinkel?"}
+Die Basiswinkel sind gleich groß, also $\beta = 65°$.
+:::
+
+::: {.schritt frage="Wie berechnest du γ?"}
+Die drei Winkel ergeben $180°$: $\gamma = 180° - 65° - 65° = 50°$.
+
+::: {.warum}
+Du kannst auch zuerst $2 \cdot 65° = 130°$ rechnen und von $180°$ abziehen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k7-winkel-summe-3
+Ein gleichschenkliges Dreieck hat an der Spitze den Winkel $40°$. Wie groß sind die beiden Basiswinkel?
+
+je _[70]°
+```
+
+::: {.hint}
+Die Basiswinkel sind gleich groß: $(180° - 40°) : 2$.
+:::
+
+::: {.solution}
+je $70°$.
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/tri_gs.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-gs-1
+#| zufall: |
+#|   b = 40..80
+Im gleichschenkligen Dreieck $ABC$ mit $|AC| = |BC|$ ist $\alpha = {{b}}°$. Berechne $\gamma$.
+
+$\gamma =$ _[{{180-2*b}}]°
+#| loesung
+$\beta = \alpha = {{b}}°$ (Basiswinkel). $\gamma = 180° - {{b}}° - {{b}}° = {{180-2*b}}°$.
+```
+
+::: {.hint}
+Beide Basiswinkel sind so groß wie $\alpha$.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/tri_gs.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-gs-2
+#| field-labels: α, β
+#| zufall: |
+#|   h = 50..70
+#|   g = 2*h
+Im gleichschenkligen Dreieck $ABC$ mit $|AC| = |BC|$ ist $\gamma = {{g}}°$. Berechne $\alpha$ und $\beta$.
+
+$\alpha =$ _[{{90-h}}]°
+$\beta =$ _[{{90-h}}]°
+#| loesung
+$\alpha + \beta = 180° - {{g}}° = {{180-g}}°$. Beide sind gleich groß: $\alpha = \beta = {{180-g}}° : 2 = {{90-h}}°$.
+```
+
+::: {.hint}
+Ziehe $\gamma$ von $180°$ ab und teile den Rest gerecht auf die beiden Basiswinkel.
+:::
+
+**Aufgabe 4** ★★ 🏠 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-gs-3
+#| zufall: |
+#|   b = 25..55
+Der Giebel eines Hauses hat die Form eines gleichschenkligen Dreiecks. Beide Dachflächen sind gegen die Waagerechte um ${{b}}°$ geneigt. Wie groß ist der Winkel am First (an der Spitze)?
+
+_[{{180-2*b}}]°
+#| loesung
+Die Dachneigungen sind die Basiswinkel: $180° - 2 \cdot {{b}}° = {{180-2*b}}°$.
+```
+
+::: {.hint}
+Die Neigung der Dachflächen entspricht den Basiswinkeln.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k7-winkel-gs-4
+#| field-labels: Spitze, Basiswinkel
+#| zufall: |
+#|   h = 20..40
+#|   w = 2*h
+Ein gleichschenkliges Dreieck hat einen Winkel von ${{w}}°$. Das kann ein Basiswinkel oder der Winkel an der Spitze sein. Berechne für beide Fälle den fehlenden Winkel.
+
+Spitze, wenn ${{w}}°$ ein Basiswinkel ist: _[{{180-2*w}}]°
+Basiswinkel, wenn ${{w}}°$ der Spitzenwinkel ist: _[{{90-h}}]°
+#| loesung
+Fall 1: ${{w}}°$ ist Basiswinkel, also Spitze $= 180° - 2 \cdot {{w}}° = {{180-2*w}}°$.
+
+Fall 2: ${{w}}°$ ist Spitzenwinkel, also Basiswinkel $= (180° - {{w}}°) : 2 = {{90-h}}°$.
+```
+
+::: {.hint}
+Es gibt zwei Möglichkeiten, wo der gegebene Winkel im Dreieck sitzt. Rechne beide durch.
+:::
+
+**Aufgabe 6** ★★★
+
+```{math-exercise}
+#| label: k7-winkel-gs-5
+#| field-labels: Basiswinkel, Spitze
+#| zufall: |
+#|   k = 3..15
+#|   d = 3*k
+Im gleichschenkligen Dreieck ist der Winkel an der Spitze um ${{d}}°$ kleiner als ein Basiswinkel. Berechne die Winkel.
+
+Basiswinkel (je): _[{{60+k}}]°
+Spitze: _[{{60-2*k}}]°
+#| loesung
+Wäre die Spitze so groß wie ein Basiswinkel, wäre das Dreieck gleichseitig. Zählt man ${{d}}°$ zur Spitze dazu, sind alle drei Winkel gleich groß: $180° + {{d}}° = {{180+d}}°$, geteilt durch $3$ ergibt $\;{{60+k}}°$ als Basiswinkel. Die Spitze ist ${{60+k}}° - {{d}}° = {{60-2*k}}°$.
+
+Probe: $2 \cdot {{60+k}}° + {{60-2*k}}° = 180°$.
+```
+
+::: {.hint}
+Stell dir vor, die Spitze wäre genauso groß wie die Basiswinkel. Wie viel müsste dann zur Winkelsumme dazukommen?
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-gs-6
+#| field-labels: Basiswinkel, Spitze
+#| zufall: |
+#|   k = {3, 4, 7, 10}
+Im gleichschenkligen Dreieck ist der Winkel an der Spitze genau ${{k}}$-mal so groß wie ein Basiswinkel. Wie groß sind die Winkel?
+
+Basiswinkel (je): _[{{180//(k+2)}}]°
+Spitze: _[{{180//(k+2)*k}}]°
+#| loesung
+Ein Basiswinkel ist ein Teil, die Spitze sind ${{k}}$ Teile, der andere Basiswinkel noch ein Teil: zusammen ${{k+2}}$ Teile $= 180°$. Ein Teil: $180° : {{k+2}} = {{180//(k+2)}}°$. Die Spitze: ${{k}} \cdot {{180//(k+2)}}° = {{180//(k+2)*k}}°$.
+```
+
+::: {.hint}
+Wie viele gleich große Teile ergeben sich insgesamt, wenn du alle drei Winkel in „Basiswinkel-Stücken“ zählst?
+:::
+
+## 2 · Rechtwinklige und gleichseitige Dreiecke
+
+Bei einem **rechtwinkligen** Dreieck ist ein Winkel $90°$. Die beiden anderen ergeben zusammen **auch $90°$**, denn $180° - 90° = 90°$. Beim **gleichseitigen** Dreieck sind alle drei Seiten gleich lang, deshalb ist jeder Winkel $60°$.
+
+::: {.merke}
+- Rechtwinklig: $\alpha + \beta = 90°$ (der rechte Winkel liegt bei $C$)
+- Gleichseitig: $\alpha = \beta = \gamma = 60°$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Im rechtwinkligen Dreieck"}
+Im Dreieck $ABC$ ist der Winkel bei $C$ ein rechter Winkel und $\alpha = 37°$. Berechne $\beta$.
+
+{{< include _svg/tri_re.html >}}
+
+::: {.schritt frage="Wie viel bleibt für α und β zusammen?"}
+$180° - 90° = 90°$.
+:::
+
+::: {.schritt}
+$\beta = 90° - 37° = 53°$.
+
+::: {.warum}
+Probe: $90° + 37° + 53° = 180°$ ✓
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/tri_re.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-bes-1
+#| zufall: |
+#|   a = 20..70
+Im Dreieck $ABC$ ist der Winkel bei $C$ ein rechter Winkel und $\alpha = {{a}}°$. Berechne $\beta$.
+
+$\beta =$ _[{{90-a}}]°
+#| loesung
+Die spitzen Winkel ergeben zusammen $90°$: $\beta = 90° - {{a}}° = {{90-a}}°$.
+```
+
+::: {.hint}
+Die beiden spitzen Winkel im rechtwinkligen Dreieck ergeben zusammen $90°$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k7-winkel-bes-2
+Dein Geodreieck ist ein rechtwinkliges, gleichschenkliges Dreieck. Wie groß sind seine beiden spitzen Winkel?
+
+je _[45]°
+```
+
+::: {.hint}
+Die beiden spitzen Winkel sind gleich groß und ergeben zusammen $90°$.
+:::
+
+::: {.solution}
+$90° : 2 = 45°$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k7-winkel-bes-3
+#| field-labels: kleiner Winkel, größerer Winkel
+#| zufall: |
+#|   k = {2, 4, 5, 8, 9}
+Im rechtwinkligen Dreieck ist ein spitzer Winkel genau ${{k}}$-mal so groß wie der andere spitze Winkel. Wie groß sind die beiden?
+
+kleiner Winkel: _[{{90//(k+1)}}]°
+größerer Winkel: _[{{90//(k+1)*k}}]°
+#| loesung
+Die beiden spitzen Winkel haben zusammen $90°$ und bestehen aus ${{k+1}}$ gleich großen Teilen. Ein Teil: $90° : {{k+1}} = {{90//(k+1)}}°$. Der größere Winkel: ${{k}} \cdot {{90//(k+1)}}° = {{90//(k+1)*k}}°$.
+```
+
+::: {.hint}
+Wie viele gleich große Teile sind es zusammen? Diese ergeben $90°$.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k7-winkel-bes-4
+#| field-labels: an der Spitze, am Fußpunkt, an der Basis
+Im gleichseitigen Dreieck $ABC$ halbiert die Höhe von $C$ aus die Spitze und trifft die Seite $AB$ im rechten Winkel. Sie teilt das Dreieck in zwei gleiche rechtwinklige Dreiecke. Wie groß sind die Winkel in einem davon?
+
+an der Spitze: _[30]°
+am Fußpunkt: _[90]°
+an der Basis: _[60]°
+```
+
+::: {.hint}
+Der Winkel an der Spitze wird halbiert, die Basiswinkel bleiben unverändert.
+:::
+
+::: {.solution}
+Spitze: $60° : 2 = 30°$. Fußpunkt: $90°$. Basis: $60°$. Probe: $30° + 90° + 60° = 180°$.
+:::
+
+**Aufgabe 5** ★★ 🪜 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-winkel-bes-5
+#| zufall: |
+#|   w = 55..80
+Eine Leiter lehnt an einer senkrechten Hauswand und steht auf waagerechtem Boden. Zwischen Leiter und Boden misst man ${{w}}°$. Wie groß ist der Winkel zwischen Leiter und Wand?
+
+_[{{90-w}}]°
+#| loesung
+Wand und Boden stehen senkrecht aufeinander, Wand, Boden und Leiter bilden ein rechtwinkliges Dreieck. Der gesuchte Winkel ist $90° - {{w}}° = {{90-w}}°$.
+```
+
+::: {.hint}
+Zeichne Wand, Boden und Leiter als Dreieck mit einem rechten Winkel.
+:::
+
+**Aufgabe 6** ★★★
+
+{{< include _svg/tri_hoehe.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-bes-6
+#| field-labels: φ, ψ, γ
+#| zufall: |
+#|   a = 40..70
+#|   b = 40..70
+Im Dreieck $ABC$ ist $CD$ die Höhe auf die Seite $AB$, sie steht also senkrecht auf $AB$. Es ist $\alpha = {{a}}°$ und $\beta = {{b}}°$. Berechne $\varphi$, $\psi$ und $\gamma$.
+
+$\varphi =$ _[{{90-a}}]°
+$\psi =$ _[{{90-b}}]°
+$\gamma =$ _[{{180-a-b}}]°
+#| loesung
+Im rechtwinkligen Dreieck $ADC$: $\varphi = 90° - {{a}}° = {{90-a}}°$. Im rechtwinkligen Dreieck $DBC$: $\psi = 90° - {{b}}° = {{90-b}}°$. Zusammen $\gamma = \varphi + \psi = {{180-a-b}}°$ – das stimmt mit $180° - {{a}}° - {{b}}°$ überein.
+```
+
+::: {.hint}
+Die Höhe zerlegt das Dreieck in zwei rechtwinklige Dreiecke. In jedem ergeben die spitzen Winkel $90°$.
+:::

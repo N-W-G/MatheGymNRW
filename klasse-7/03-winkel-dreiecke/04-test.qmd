@@ -1,0 +1,135 @@
+---
+title: "Test: Winkel und Dreiecke"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+Die Skizzen sind nicht maßstabsgetreu. Gib alle Winkel in Grad an.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Winkel an Parallelen** (3 P.): Es ist $g \parallel h$ und $\alpha = 64°$.
+
+{{< include _svg/par_a.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-test-1
+#| thema: klasse-7/03-winkel-dreiecke/01-winkelsumme
+#| field-labels: β, γ, δ
+$\beta =$ _[64]°
+$\gamma =$ _[116]°
+$\delta =$ _[116]°
+```
+
+::: {.solution}
+$\beta = 64°$ (Stufenwinkel), $\gamma = 180° - 64° = 116°$ (Nebenwinkel), $\delta = \gamma = 116°$ (Wechselwinkel).
+:::
+
+**Aufgabe 2 – Winkelsumme** (3 P.)
+
+```{math-exercise}
+#| label: k7-winkel-test-2
+#| thema: klasse-7/03-winkel-dreiecke/01-winkelsumme
+#| field-labels: a, b, c
+a) Im Dreieck sind $\alpha = 63°$ und $\beta = 48°$. Dann ist $\gamma =$ _[69]°
+b) Ein Viereck hat die Winkel $85°$, $120°$ und $70°$. Der vierte Winkel ist _[85]°
+c) Die Winkel eines Dreiecks verhalten sich wie $1 : 2 : 3$. Der kleinste Winkel ist _[30]°
+```
+
+::: {.solution}
+a) $180° - 111° = 69°$ b) $360° - 275° = 85°$ c) $6$ Teile $= 180°$, ein Teil $30°$.
+:::
+
+**Aufgabe 3 – Gleichschenkliges Dreieck** (3 P.)
+
+```{math-exercise}
+#| label: k7-winkel-test-3
+#| thema: klasse-7/03-winkel-dreiecke/02-besondere-dreiecke
+#| field-labels: a, b, c
+a) Der Winkel an der Spitze ist $48°$. Ein Basiswinkel ist _[66]°
+b) Ein Basiswinkel ist $71°$. Der Winkel an der Spitze ist _[38]°
+c) Ein Winkel ist $110°$. Dann ist ein Basiswinkel _[35]°
+```
+
+::: {.solution}
+a) $(180° - 48°) : 2 = 66°$ b) $180° - 142° = 38°$ c) $110°$ kann nur die Spitze sein (sonst wäre die Summe zu groß): $(180° - 110°) : 2 = 35°$.
+:::
+
+**Aufgabe 4 – Rechtwinklig und gleichseitig** (3 P.)
+
+```{math-exercise}
+#| label: k7-winkel-test-4
+#| thema: klasse-7/03-winkel-dreiecke/02-besondere-dreiecke
+#| field-labels: a, b, c
+a) In einem rechtwinkligen Dreieck ist ein spitzer Winkel $28°$. Der andere spitze Winkel ist _[62]°
+b) Ein spitzer Winkel ist doppelt so groß wie der andere. Der kleinere ist _[30]°
+c) Die Höhe halbiert im gleichseitigen Dreieck den Winkel an der Spitze. Jeder Teilwinkel ist _[30]°
+```
+
+::: {.solution}
+a) $90° - 28° = 62°$ b) drei gleiche Teile $= 90°$, also $30°$ c) $60° : 2 = 30°$.
+:::
+
+**Aufgabe 5 – Satz des Thales** (2 P.): $AB$ ist Durchmesser des Halbkreises, $C$ liegt auf dem Kreis, $\alpha = 40°$.
+
+{{< include _svg/thales.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-test-5
+#| thema: klasse-7/03-winkel-dreiecke/03-thales
+#| field-labels: γ, β
+$\gamma =$ _[90]°
+$\beta =$ _[50]°
+```
+
+::: {.solution}
+Nach Thales ist $\gamma = 90°$, dann $\beta = 180° - 90° - 40° = 50°$.
+:::
+
+**Aufgabe 6 – Liegt C auf dem Thaleskreis?** (3 P.): Vergleiche $\alpha + \beta$ mit $90°$. Nur bei Gleichheit liegt $C$ auf dem Kreis mit Durchmesser $AB$.
+
+```{math-exercise}
+#| label: k7-winkel-test-6
+#| thema: klasse-7/03-winkel-dreiecke/03-thales
+#| mode: string
+#| field-labels: a, b, c
+a) $\alpha = 35°$, $\beta = 55°$: $\alpha + \beta$ _[=] $90°$
+b) $\alpha = 40°$, $\beta = 60°$: $\alpha + \beta$ _[>] $90°$
+c) $\alpha = 25°$, $\beta = 50°$: $\alpha + \beta$ _[<] $90°$
+```
+
+::: {.solution}
+a) $90°$ b) $100°$ c) $75°$.
+:::
+
+**Aufgabe 7 – Wimpel** 🚩 (2 P.): Ein Wimpel ist ein gleichschenkliges Dreieck mit dem Winkel $36°$ an der Spitze.
+
+```{math-exercise}
+#| label: k7-winkel-test-7
+#| thema: klasse-7/03-winkel-dreiecke/02-besondere-dreiecke
+#| field-labels: Basiswinkel, Winkel außen
+a) Wie groß ist ein Basiswinkel? _[72]°
+b) Verlängert man die Grundseite, entsteht neben einem Basiswinkel ein Nebenwinkel. Wie groß ist er? _[108]°
+```
+
+::: {.solution}
+a) $(180° - 36°) : 2 = 72°$ b) $180° - 72° = 108°$.
+:::
+
+**Aufgabe 8 – Knick zwischen Parallelen** (1 P.): Es ist $g \parallel h$, $\alpha = 32°$ und $\beta = 41°$.
+
+{{< include _svg/zickzack.html >}}
+
+```{math-exercise}
+#| label: k7-winkel-test-8
+#| thema: klasse-7/03-winkel-dreiecke/01-winkelsumme
+$\varphi =$ _[73]°
+```
+
+::: {.solution}
+Eine Parallele durch $P$ teilt $\varphi$ in zwei Wechselwinkel: $\varphi = 32° + 41° = 73°$.
+:::
+
+:::
