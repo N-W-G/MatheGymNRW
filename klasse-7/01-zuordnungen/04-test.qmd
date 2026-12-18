@@ -1,0 +1,164 @@
+---
+title: "Test: Zuordnungen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Term aus der Tabelle** (3 P.)
+
+Gegeben sind die Wertepaare $(0 \mid 4)$, $(1 \mid 7)$, $(2 \mid 10)$, $(3 \mid 13)$ einer Zuordnung $y = m \cdot x + b$.
+
+```{math-exercise}
+#| label: k7-zuord-test-1
+#| thema: klasse-7/01-zuordnungen/00-darstellen
+#| mode: numeric
+#| field-labels: m, b, y bei x gleich 10
+$m =$ _[3]
+
+$b =$ _[4]
+
+$y(10) =$ _[34]
+```
+
+::: {.solution}
+$y$ wächst um $3$ je Schritt, bei $x = 0$ steht $4$: $y = 3x + 4$. Für $x = 10$: $34$.
+:::
+
+**Aufgabe 2 – Wertetabelle** (3 P.)
+
+Ein Handy-Akku lädt nach $y = 0{,}5x + 2$ (Ladestand in Prozent, $x$ in Minuten).
+
+```{math-exercise}
+#| label: k7-zuord-test-2
+#| thema: klasse-7/01-zuordnungen/00-darstellen
+#| mode: numeric
+#| field-labels: x gleich 2, x gleich 4, x gleich 10
+$y(2) =$ _[3]
+
+$y(4) =$ _[4]
+
+$y(10) =$ _[7]
+```
+
+::: {.solution}
+$0{,}5 \cdot 2 + 2 = 3$, $0{,}5 \cdot 4 + 2 = 4$, $0{,}5 \cdot 10 + 2 = 7$.
+:::
+
+**Aufgabe 3 – Proportional?** (4 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-3
+#| thema: klasse-7/01-zuordnungen/01-proportional
+#| mode: string_ci
+#| field-labels: a, b, c, d
+Ist die Zuordnung proportional? Schreibe *ja* oder *nein*.
+
+a) Anzahl Tickets → Gesamtpreis: _[ja]
+b) Alter eines Kindes → Gewicht: _[nein]
+c) Fahrzeit → Strecke bei gleichbleibendem Tempo: _[ja]
+d) Seitenlänge eines Quadrats → Flächeninhalt: _[nein]
+```
+
+::: {.solution}
+a) ja b) nein c) ja d) nein (doppelte Seite: vierfache Fläche)
+:::
+
+**Aufgabe 4 – Proportionalitätsfaktor** (2 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-4
+#| thema: klasse-7/01-zuordnungen/01-proportional
+#| mode: numeric
+#| field-labels: k, 10 Stunden
+Beim Gaming werden in $6$ Stunden $4{,}5$ GB Daten verbraucht (proportional).
+
+$k =$ _[0.75] GB pro Stunde
+
+Verbrauch in $10$ Stunden: _[7.5] GB
+```
+
+::: {.solution}
+$k = 4{,}5 : 6 = 0{,}75$, dann $0{,}75 \cdot 10 = 7{,}5$ GB.
+:::
+
+**Aufgabe 5 – Antiproportional** (3 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-5
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+#| mode: numeric
+#| field-labels: Produkt c, y bei x gleich 4, y bei x gleich 12
+Eine antiproportionale Zuordnung hat das Wertepaar $(3 \mid 20)$.
+
+$c =$ _[60]
+
+$y(4) =$ _[15]
+
+$y(12) =$ _[5]
+```
+
+::: {.solution}
+$c = 3 \cdot 20 = 60$, $y(4) = 60 : 4 = 15$, $y(12) = 60 : 12 = 5$.
+:::
+
+**Aufgabe 6 – Helfer** (1 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-6
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+#| mode: numeric
+#| field-labels: Stunden
+$9$ Helfer bauen eine Skate-Rampe in $8$ Stunden auf. Wie lange brauchen $6$ Helfer?
+
+_[12] Stunden
+```
+
+::: {.solution}
+$9 \cdot 8 = 72$ Arbeitsstunden, $72 : 6 = 12$ Stunden.
+:::
+
+**Aufgabe 7 – Dreisatz** (2 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-7
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| mode: numeric
+#| field-labels: 36 Minuten, 15 km
+Lena radelt gleichmäßig und schafft in $24$ Minuten $6$ km.
+
+Strecke in $36$ Minuten: _[9] km
+
+Zeit für $15$ km: _[60] Minuten
+```
+
+::: {.solution}
+Pro Minute $0{,}25$ km. $36 \cdot 0{,}25 = 9$ km und $15 : 0{,}25 = 60$ Minuten.
+:::
+
+**Aufgabe 8 – Art bestimmen und rechnen** (4 P.)
+
+Gib an: 1 = proportional, 2 = antiproportional.
+
+```{math-exercise}
+#| label: k7-zuord-test-8
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| mode: numeric
+#| field-labels: Art a, Ergebnis a, Art b, Ergebnis b
+a) Eine Klasse mit $24$ Kindern teilt die Busmiete von $360\,€$. $4$ Kinder fallen aus. Wie viel zahlt jedes Kind jetzt?
+
+Art: _[2]  Betrag: _[18] €
+
+b) Für $6$ Karten im Spiel zahlt Aylin $15\,€$. Wie viel kosten $10$ Karten?
+
+Art: _[1]  Betrag: _[25] €
+```
+
+::: {.solution}
+a) Antiproportional: $360 : 20 = 18\,€$. b) Proportional: $15 : 6 = 2{,}50$, mal $10$ ergibt $25\,€$.
+:::
+
+:::

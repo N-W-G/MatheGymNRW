@@ -1,0 +1,322 @@
+---
+title: "Zuordnungen darstellen"
+description: "Tabelle, Term und Graph: dieselbe Zuordnung auf drei Arten aufschreiben und ablesen."
+engine: markdown
+---
+
+Eine **Zuordnung** ordnet jedem Wert $x$ genau einen Wert $y$ zu: Minuten → Akkustand, Stunden → Preis,
+Kilometer → Fahrpreis. Du kannst sie auf drei Arten zeigen, und jede hat ihren Vorteil.
+
+::: {.merke}
+**Drei Darstellungen**
+
+- **Wertetabelle:** Wertepaare $(x \mid y)$ nebeneinander.
+- **Term:** eine Rechenvorschrift, z. B. $y = 3x + 2$.
+- **Graph:** Punkte im Koordinatensystem. Hier siehst du den Verlauf auf einen Blick.
+
+Eindeutig heißt: Zu jedem $x$ gehört **genau ein** $y$.
+:::
+
+## 1 · Tabelle und Term
+
+### Vorgemacht
+
+::: {.schrittweise titel="Von der Tabelle zum Term"}
+Ein Skatepark verlangt für jede Stunde die gleiche Gebühr plus einen festen Eintritt:
+
+| Stunden $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Preis $y$ in € | 4 | 7 | 10 | 13 |
+
+Gib den Term an und berechne den Preis für 10 Stunden.
+
+::: {.schritt frage="Um wie viel wächst y, wenn x um 1 größer wird?"}
+Von Spalte zu Spalte kommen immer $3$ dazu. Also steckt $3 \cdot x$ im Term.
+:::
+
+::: {.schritt frage="Was gehört zu x = 0?"}
+Bei $x = 0$ steht $y = 4$. Das ist der feste Eintritt.
+:::
+
+::: {.schritt}
+Term: $y = 3x + 4$.
+:::
+
+::: {.schritt}
+Für 10 Stunden: $y = 3 \cdot 10 + 4 = 34$. Der Preis ist $34\,€$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🛹 Skatepark
+
+```{math-exercise}
+#| label: k7-zuord-dar-1
+#| mode: numeric
+#| field-labels: 2 Tickets, 3 Tickets, 5 Tickets
+#| zufall: |
+#|   p = {3, 4, 6, 7}
+Ein Ticket für den Skatepark kostet ${{p}}\,€$. Wie viel Euro kosten:
+
+2 Tickets: _[{{2*p}}] €
+
+3 Tickets: _[{{3*p}}] €
+
+5 Tickets: _[{{5*p}}] €
+#| loesung
+Preis für ein Ticket mal Anzahl: ${{p}} \cdot 2 = {{2*p}}$, ${{p}} \cdot 3 = {{3*p}}$ und ${{p}} \cdot 5 = {{5*p}}$.
+```
+
+::: {.hint}
+Die Tabelle entsteht, indem du den Preis für ein Ticket mit der Anzahl malnimmst.
+:::
+
+**Aufgabe 2** ★ 📹 Videoaufnahme
+
+```{math-exercise}
+#| label: k7-zuord-dar-2
+#| vars: x
+#| field-labels: Term
+Eine Videoaufnahme verbraucht $60$ MB Speicher pro Minute. Gib einen Term für den Speicher $y$ (in MB) nach $x$ Minuten an.
+
+$y =$ __[60*x]
+```
+
+::: {.hint}
+Wie oft passen die $60$ MB hinein? Genau $x$-mal.
+:::
+
+::: {.solution}
+Jede Minute kommen $60$ MB dazu, nach $x$ Minuten sind es $y = 60 \cdot x$.
+:::
+
+**Aufgabe 3** ★★ Eindeutig oder nicht?
+
+```{math-exercise}
+#| label: k7-zuord-dar-3
+#| mode: string_ci
+#| field-labels: a, b, c, d
+Ist die Zuordnung eindeutig? Schreibe *ja* oder *nein*.
+
+a) Schülerin → ihr Geburtstag: _[ja]
+b) Geburtstag → Schülerinnen deiner Klasse, die an dem Tag Geburtstag haben: _[nein]
+c) Zahl → ihr Doppeltes: _[ja]
+d) Quersumme → Zahl mit dieser Quersumme: _[nein]
+```
+
+::: {.hint}
+Frage dich bei jeder Zuordnung: Kann ein $x$ zwei verschiedene $y$-Werte haben?
+:::
+
+::: {.solution}
+a) ja, jede Person hat genau einen Geburtstag. b) nein, an einem Tag können mehrere oder niemand Geburtstag haben. c) ja. d) nein, zur Quersumme $5$ gehören z. B. $14$ und $23$.
+:::
+
+**Aufgabe 4** ★★ 🛴 Roller ausleihen
+
+```{math-exercise}
+#| label: k7-zuord-dar-4
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   g = {1, 1.5, 2}
+#|   p = {0.2, 0.25, 0.3}
+#|   x = 12..30
+Ein Leih-Roller kostet ${{g|2}}\,€$ Startgebühr plus ${{p|2}}\,€$ pro Minute. Der Term lautet $y = {{p|2}} \cdot x + {{g|2}}$. Wie viel Euro kostet eine Fahrt von ${{x}}$ Minuten?
+
+Preis: _[{{p*x+g}}] €
+#| loesung
+Setze $x = {{x}}$ ein: $y = {{p|2}} \cdot {{x}} + {{g|2}} = {{p*x+g|2}}$. Die Fahrt kostet ${{p*x+g|2}}\,€$.
+```
+
+::: {.hint}
+Setze die Minuten für $x$ ein und rechne mit Punkt vor Strich.
+:::
+
+**Aufgabe 5** ★★★ Term aus der Tabelle
+
+```{math-exercise}
+#| label: k7-zuord-dar-5
+#| mode: numeric
+#| field-labels: Zuwachs je Schritt, Wert bei x gleich 0
+#| zufall: |
+#|   m = 2..6
+#|   b = 1..9
+Die Wertepaare gehören zu einem Term $y = m \cdot x + b$.
+
+Wertepaare $(x \mid y)$: $(1 \mid {{m+b}})$, $(2 \mid {{2*m+b}})$, $(3 \mid {{3*m+b}})$, $(4 \mid {{4*m+b}})$.
+
+$m =$ _[{{m}}]
+
+$b =$ _[{{b}}]
+#| loesung
+Von einer Spalte zur nächsten wächst $y$ um ${{m}}$, also $m = {{m}}$.
+
+Bei $x = 1$ steht ${{m+b}}$. Ein Schritt zurück zu $x = 0$ ergibt ${{m+b}} - {{m}} = {{b}}$, also $b = {{b}}$.
+```
+
+::: {.hint}
+Bestimme zuerst, um wie viel $y$ von Spalte zu Spalte wächst. Dann geh in der Tabelle einen Schritt zurück bis $x = 0$.
+:::
+
+## 2 · Der Graph
+
+### Vorgemacht
+
+Der Graph zeigt, wie sich ein Handy-Akku lädt: $y$ ist der Ladestand in Prozent, $x$ die Zeit in Minuten.
+
+```{plotter}
+#| bereich: -2, 50, -10, 110
+#| hoehe: 320
+#| skizze: false
+#| bearbeiten: false
+f(x) = 2x + 10
+```
+
+::: {.schrittweise titel="Werte aus dem Graphen ablesen"}
+Wie hoch ist der Ladestand nach 20 Minuten, und wann sind 70 % erreicht?
+
+::: {.schritt frage="Wo startest du auf der x-Achse?"}
+Bei $x = 20$ gehst du nach oben bis zum Graphen und dann nach links zur $y$-Achse: etwa $50$.
+:::
+
+::: {.schritt}
+Für die zweite Frage gehst du umgekehrt: Bei $y = 70$ nach rechts bis zum Graphen und dann nach unten: $x = 30$.
+:::
+
+::: {.schritt}
+Zur Kontrolle mit dem Term $y = 2x + 10$: $2 \cdot 20 + 10 = 50$ und $2 \cdot 30 + 10 = 70$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 🔋 Akku-Graph ablesen
+
+Benutze den Graphen von oben.
+
+```{math-exercise}
+#| label: k7-zuord-dar-6
+#| mode: numeric
+#| field-labels: Start, Nach 15 min, 100 Prozent bei
+Ladestand beim Start: _[10] %
+
+Ladestand nach $15$ Minuten: _[40] %
+
+Der Akku ist nach _[45] Minuten voll.
+```
+
+::: {.hint}
+Beim Start ist $x = 0$. Bei „voll“ ist $y = 100$.
+:::
+
+::: {.solution}
+Start: $y = 10$. Bei $x = 15$: $2 \cdot 15 + 10 = 40$. Voll bei $2x + 10 = 100$, also $x = 45$.
+:::
+
+**Aufgabe 7** ★ Liegt der Punkt auf dem Graphen?
+
+```{math-exercise}
+#| label: k7-zuord-dar-7
+#| mode: string_ci
+#| field-labels: Antwort
+#| zufall: |
+#|   m = 2..4
+#|   b = 0..5
+#|   x = 1..8
+#|   d = {0, 0, 1, -1, 2}
+#|   y = m*x + b + d
+#|   z = d == 0 and "ja" or "nein"
+Der Graph gehört zu $y = {{m}}x + {{b}}$. Liegt der Punkt $P({{x}} \mid {{y}})$ auf dem Graphen? Schreibe *ja* oder *nein*.
+
+_[{{z}}]
+#| loesung
+Setze $x = {{x}}$ ein: ${{m}} \cdot {{x}} + {{b}} = {{m*x+b}}$. Der Punkt hat aber $y = {{y}}$. Also: {{z}}.
+```
+
+::: {.hint}
+Setze die $x$-Koordinate in den Term ein und vergleiche mit der $y$-Koordinate des Punktes.
+:::
+
+**Aufgabe 8** ★★ 🛹 Zwei Tarife im Vergleich
+
+Ein Leihladen verleiht Skateboards. Tarif A: $4\,€$ Gebühr plus $2\,€$ pro Stunde. Tarif B: $4\,€$ pro Stunde ohne Gebühr.
+
+```{plotter}
+#| bereich: -1, 8, -2, 25
+#| hoehe: 340
+#| skizze: false
+#| bearbeiten: false
+f(x) = 2x + 4
+g(x) = 4x
+```
+
+```{math-exercise}
+#| label: k7-zuord-dar-8
+#| mode: numeric
+#| field-labels: Stunden, Preis
+Beide Tarife kosten gleich viel nach _[2] Stunden.
+
+Der Preis beträgt dann _[8] €.
+```
+
+::: {.hint}
+Wo schneiden sich die beiden Graphen?
+:::
+
+::: {.solution}
+Die Graphen treffen sich bei $(2 \mid 8)$. Probe: $2 \cdot 2 + 4 = 8$ und $4 \cdot 2 = 8$.
+:::
+
+**Aufgabe 9** ★★★ Term aus dem Graphen
+
+```{plotter}
+#| bereich: -1, 12, -2, 24
+#| hoehe: 340
+#| skizze: false
+#| bearbeiten: false
+f(x) = 1,5x + 3
+```
+
+```{math-exercise}
+#| label: k7-zuord-dar-9
+#| mode: numeric
+#| field-labels: Startwert, Zuwachs je Einheit, y bei x gleich 10
+Der Graph gehört zu $y = m \cdot x + b$. Lies ab und rechne:
+
+$b =$ _[3]
+
+$m =$ _[1.5]
+
+$y(10) =$ _[18]
+```
+
+::: {.hint}
+$b$ ist der Wert bei $x = 0$. Lies einen zweiten Punkt ab, z. B. bei $x = 4$, und überlege, wie viel $y$ pro Schritt wächst.
+:::
+
+::: {.solution}
+Bei $x = 0$ ist $y = 3$, also $b = 3$. Bei $x = 4$ ist $y = 9$, das sind $6$ mehr bei $4$ Schritten, also $m = 1{,}5$. Dann $y(10) = 1{,}5 \cdot 10 + 3 = 18$.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe: Quersumme
+
+```{math-exercise}
+#| label: k7-zuord-dar-10
+#| mode: string_ci
+#| field-labels: Umgekehrt eindeutig, Anzahl
+Jeder Zahl wird ihre Quersumme zugeordnet, z. B. $47 \mapsto 11$.
+
+Ist die umgekehrte Zuordnung (Quersumme → Zahl) eindeutig? _[nein]
+
+Wie viele Zahlen von $1$ bis $100$ haben die Quersumme $10$? _[9]
+```
+
+::: {.hint}
+Schreibe die Zahlen mit Quersumme $10$ der Reihe nach auf: $19, 28, \dots$
+:::
+
+::: {.solution}
+Nein, zur Quersumme $10$ gehören mehrere Zahlen. Es sind $19, 28, 37, 46, 55, 64, 73, 82, 91$, also $9$ Zahlen. Die $100$ hat die Quersumme $1$.
+:::

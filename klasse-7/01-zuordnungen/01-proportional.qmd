@@ -22,14 +22,40 @@ Im Plotter siehst du $f(x) = k \cdot x$. Öffne **Parameter** und verändere $k$
 f(x) = k*x | k = 1.5
 ```
 
-## Deine Aufgaben
+## 1 · Proportional erkennen
 
-**Aufgabe 1:** Ist die Zuordnung proportional? Schreibe *ja* oder *nein*.
+### Vorgemacht
+
+::: {.schrittweise titel="Ist die Tabelle proportional?"}
+Ein Streamingdienst lädt Videos. Gemessen wurde:
+
+| Minuten $x$ | 2 | 5 | 8 |
+|---|---|---|---|
+| Daten $y$ in MB | 30 | 75 | 120 |
+
+::: {.schritt frage="Was musst du für jedes Paar berechnen?"}
+Den Quotienten $\frac{y}{x}$.
+:::
+
+::: {.schritt}
+$30 : 2 = 15$, $75 : 5 = 15$, $120 : 8 = 15$.
+:::
+
+::: {.schritt}
+Alle Quotienten sind gleich, die Zuordnung ist **proportional** mit $k = 15$ MB pro Minute.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k7-zuord-prop-1
 #| mode: string_ci
 #| field-labels: a, b, c
+Ist die Zuordnung proportional? Schreibe *ja* oder *nein*.
+
 a) Brötchen → Preis: _[ja]
 b) Alter → Körpergröße: _[nein]
 c) Liter Benzin → Preis: _[ja]
@@ -43,7 +69,122 @@ Gilt „doppelt so viel → doppelt so viel“ immer?
 a) ja b) nein (mit 20 ist man nicht doppelt so groß wie mit 10) c) ja
 :::
 
-**Aufgabe 2:** 5 kg Äpfel kosten $12{,}50\,€$. Bestimme den Proportionalitätsfaktor (Preis pro kg) und den Preis für 8 kg.
+**Aufgabe 2** ★ Prüfe die Tabelle auf Quotientengleichheit: $x$: 2, 3, 5 → $y$: 7, 10,5, 17,5. Wie groß ist $k$?
+
+```{math-exercise}
+#| label: k7-zuord-prop-3
+#| mode: numeric
+$k =$ _[3.5]
+```
+
+::: {.hint}
+Teile jeweils $y$ durch $x$.
+:::
+
+::: {.solution}
+$7 : 2 = 10{,}5 : 3 = 17{,}5 : 5 = 3{,}5$ – proportional mit $k = 3{,}5$.
+:::
+
+**Aufgabe 3** ★★ Tabelle prüfen
+
+```{math-exercise}
+#| label: k7-zuord-prop-6
+#| mode: string_ci
+#| field-labels: Antwort
+#| zufall: |
+#|   k = {2, 3, 4, 6}
+#|   d = {0, 0, 1, 2}
+#|   y1 = 2*k
+#|   y2 = 3*k + d
+#|   y3 = 5*k
+#|   z = d == 0 and "ja" or "nein"
+Für drei Werte von $x$ wurde $y$ gemessen: $x = 2$ gibt $y = {{y1}}$, $x = 3$ gibt $y = {{y2}}$, $x = 5$ gibt $y = {{y3}}$. Ist die Zuordnung proportional? Schreibe *ja* oder *nein*.
+
+_[{{z}}]
+#| loesung
+Quotienten: ${{y1}} : 2 = {{k}}$, ${{y2}} : 3 = {{y2/3}}$, ${{y3}} : 5 = {{k}}$. Antwort: {{z}}.
+```
+
+::: {.hint}
+Berechne alle drei Quotienten $y : x$ und vergleiche sie.
+:::
+
+**Aufgabe 4** ★★ Tabelle ergänzen
+
+```{math-exercise}
+#| label: k7-zuord-prop-7
+#| mode: numeric
+#| field-labels: x gleich 4, x gleich 7, x gleich 10
+#| zufall: |
+#|   k = {1.5, 2, 2.5, 3, 4}
+#|   x0 = {2, 3, 5}
+#|   y0 = k*x0
+Eine proportionale Zuordnung hat die Tabelle: $x = {{x0}}$ gehört zu $y = {{y0}}$. Berechne $y$ für $x = 4$, $x = 7$ und $x = 10$.
+
+$y(4) =$ _[{{4*k}}]
+
+$y(7) =$ _[{{7*k}}]
+
+$y(10) =$ _[{{10*k}}]
+#| loesung
+$k = {{y0}} : {{x0}} = {{k}}$. Dann ${{k}} \cdot 4 = {{4*k}}$, ${{k}} \cdot 7 = {{7*k}}$ und ${{k}} \cdot 10 = {{10*k}}$.
+```
+
+::: {.hint}
+Berechne zuerst den Proportionalitätsfaktor $k = y : x$.
+:::
+
+**Aufgabe 5** ★★★ Fehler in der Tabelle finden
+
+```{math-exercise}
+#| label: k7-zuord-prop-8
+#| mode: numeric
+#| field-labels: falsches x, richtiges y
+#| zufall: |
+#|   k = {2.5, 3, 4, 6}
+#|   j = 1..4
+#|   d = {3, -2, 4, -3}
+#|   y1 = 2*k + (j == 1 and d or 0)
+#|   y2 = 4*k + (j == 2 and d or 0)
+#|   y3 = 5*k + (j == 3 and d or 0)
+#|   y4 = 8*k + (j == 4 and d or 0)
+#|   wx = j == 1 and 2 or (j == 2 and 4 or (j == 3 and 5 or 8))
+Die Zuordnung soll proportional sein, aber ein Wert ist falsch: $x = 2$ gibt ${{y1}}$, $x = 4$ gibt ${{y2}}$, $x = 5$ gibt ${{y3}}$, $x = 8$ gibt ${{y4}}$.
+
+Bei $x =$ _[{{wx}}] steht ein falscher Wert. Richtig wäre $y =$ _[{{wx*k}}]
+#| loesung
+Drei Werte haben denselben Quotienten ${{k}}$, nur bei $x = {{wx}}$ nicht. Dort muss $y = {{wx}} \cdot {{k}} = {{wx*k}}$ stehen.
+```
+
+::: {.hint}
+Berechne alle Quotienten. Drei davon stimmen überein, der vierte nicht.
+:::
+
+## 2 · Rechnen mit dem Proportionalitätsfaktor
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit k rechnen"}
+7 kg Kartoffeln kosten $10{,}50\,€$. Was kosten 12 kg?
+
+::: {.schritt frage="Wie bekommst du k?"}
+$k = 10{,}50 : 7 = 1{,}50$ €/kg.
+:::
+
+::: {.schritt}
+Term: $y = 1{,}5 \cdot x$.
+:::
+
+::: {.schritt}
+$y = 1{,}5 \cdot 12 = 18$. Die 12 kg kosten $18\,€$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 🍎 Äpfel
+
+5 kg Äpfel kosten $12{,}50\,€$. Bestimme den Proportionalitätsfaktor (Preis pro kg) und den Preis für 8 kg.
 
 ```{math-exercise}
 #| label: k7-zuord-prop-2
@@ -61,23 +202,9 @@ $k = \frac{12{,}50}{5}$.
 $k = 2{,}50\,€/\text{kg}$; $8 \cdot 2{,}50 = 20\,€$.
 :::
 
-**Aufgabe 3:** Prüfe die Tabelle auf Quotientengleichheit: $x$: 2, 3, 5 → $y$: 7, 10,5, 17,5. Wie groß ist $k$?
+**Aufgabe 7** ★★ 🚗 Autofahrt
 
-```{math-exercise}
-#| label: k7-zuord-prop-3
-#| mode: numeric
-$k =$ _[3.5]
-```
-
-::: {.hint}
-Teile jeweils $y$ durch $x$.
-:::
-
-::: {.solution}
-$7 : 2 = 10{,}5 : 3 = 17{,}5 : 5 = 3{,}5$ – proportional mit $k = 3{,}5$.
-:::
-
-**Aufgabe 4:** Ein Auto fährt mit konstanter Geschwindigkeit in 3 Stunden $240\,\text{km}$. Wie weit kommt es in 5 Stunden? Gib auch die Gleichung $y = k \cdot x$ an.
+Ein Auto fährt mit konstanter Geschwindigkeit in 3 Stunden $240\,\text{km}$. Wie weit kommt es in 5 Stunden? Gib auch die Gleichung $y = k \cdot x$ an.
 
 ```{math-exercise}
 #| label: k7-zuord-prop-4
@@ -95,7 +222,31 @@ Geschwindigkeit $k = 240 : 3$.
 $k = 80$, $y = 80 \cdot x$; $400\,\text{km}$.
 :::
 
-**Aufgabe 5:** ⭐ Bei einer proportionalen Zuordnung gehört zu $x = 4$ der Wert $y = 6$. Welcher $x$-Wert gehört zu $y = 15$?
+**Aufgabe 8** ★★ 📶 Datenvolumen
+
+```{math-exercise}
+#| label: k7-zuord-prop-9
+#| mode: numeric
+#| field-labels: Verbrauch
+#| zufall: |
+#|   a = {20, 30, 40, 45}
+#|   r = {1.5, 2, 2.5, 3}
+#|   b = {50, 70, 90, 120}
+#|   m = a*r
+Beim Videochat werden in ${{a}}$ Minuten ${{m}}$ MB Daten verbraucht. Wie viele MB sind es in ${{b}}$ Minuten?
+
+_[{{b*r}}] MB
+#| loesung
+$k = {{m}} : {{a}} = {{r}}$ MB pro Minute. Dann ${{r}} \cdot {{b}} = {{b*r}}$ MB.
+```
+
+::: {.hint}
+Wie viele MB sind es in einer Minute?
+:::
+
+**Aufgabe 9** ★★ Umgekehrt gefragt
+
+Bei einer proportionalen Zuordnung gehört zu $x = 4$ der Wert $y = 6$. Welcher $x$-Wert gehört zu $y = 15$?
 
 ```{math-exercise}
 #| label: k7-zuord-prop-5
@@ -108,4 +259,44 @@ $k = \frac64 = 1{,}5$. Dann $x = y : k$.
 
 ::: {.solution}
 $15 : 1{,}5 = 10$.
+:::
+
+**Aufgabe 10** ★★★ 📺 Ab wann reicht es nicht mehr?
+
+```{math-exercise}
+#| label: k7-zuord-prop-10
+#| mode: numeric
+#| field-labels: volle Stunden
+#| zufall: |
+#|   k = {1.5, 2.4, 3.5, 0.7}
+#|   v = {30}
+#|   n = floor(v/k) + 1
+Streamst du Serien, verbrauchst du ${{k}}$ GB pro Stunde. Dein Datenvolumen beträgt ${{v}}$ GB. Nach wie vielen vollen Stunden hast du das Volumen **überschritten**?
+
+_[{{n}}] Stunden
+#| loesung
+$y = {{k}} \cdot x$. Es gilt ${{v}} : {{k}} \approx {{floor(v/k*100)/100}}$. Nach ${{n-1}}$ Stunden reicht das Volumen gerade noch, nach ${{n}}$ vollen Stunden ist es überschritten.
+```
+
+::: {.hint}
+Wann ist $k \cdot x$ zum ersten Mal größer als das Volumen? Rechne $v : k$ und runde sinnvoll.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe: Das Quadrat
+
+```{math-exercise}
+#| label: k7-zuord-prop-11
+#| mode: numeric
+#| field-labels: Umfang, Fläche
+Die Seitenlänge eines Quadrats wird verdoppelt. Auf das Wievielfache wächst
+der Umfang? _[2]
+die Fläche? _[4]
+```
+
+::: {.hint}
+Probiere es mit einer Seite von $3$ cm und von $6$ cm aus.
+:::
+
+::: {.solution}
+Der Umfang $4 \cdot a$ ist proportional zu $a$: doppelte Seite, doppelter Umfang. Die Fläche $a \cdot a$ wird vierfach, sie ist **nicht** proportional zur Seite.
 :::

@@ -1,0 +1,321 @@
+---
+title: "Antiproportionale Zuordnungen"
+description: "Je mehr, desto weniger: Produktgleichheit und Hyperbel."
+engine: markdown
+---
+
+Mehr Helfer, weniger Zeit. Mehr Tempo, kürzere Fahrt. Mehr Kinder, weniger Kuchen für jedes. Hier geht es
+in die Gegenrichtung: Wird das eine **doppelt** so groß, wird das andere **halb** so groß.
+
+::: {.merke}
+Eine Zuordnung $x \mapsto y$ ist **antiproportional**, wenn gilt:
+
+- Zum Doppelten von $x$ gehört die Hälfte von $y$ (zum Dreifachen ein Drittel …).
+- **Produktgleichheit:** $x \cdot y$ ist immer gleich, also $y = \frac{c}{x}$.
+- Der **Graph** ist eine **Hyperbel**: Er sinkt und berührt keine Achse.
+:::
+
+```{plotter}
+#| bereich: -1, 13, -1, 13
+#| hoehe: 340
+#| skizze: false
+#| parameter: f
+f(x) = c/x | c = 12
+```
+
+## 1 · Antiproportional erkennen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Produkt statt Quotient"}
+Ein Skatepark wird von Helfern aufgebaut:
+
+| Helfer $x$ | 2 | 3 | 4 | 6 |
+|---|---|---|---|---|
+| Stunden $y$ | 12 | 8 | 6 | 4 |
+
+::: {.schritt frage="Was musst du diesmal rechnen?"}
+Das **Produkt** $x \cdot y$, nicht den Quotienten.
+:::
+
+::: {.schritt}
+$2 \cdot 12 = 24$, $3 \cdot 8 = 24$, $4 \cdot 6 = 24$, $6 \cdot 4 = 24$.
+:::
+
+::: {.schritt}
+Alle Produkte sind gleich: **antiproportional** mit $c = 24$. Insgesamt sind es also $24$ Arbeitsstunden.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k7-zuord-anti-1
+#| mode: string_ci
+#| field-labels: a, b, c
+Ist die Zuordnung antiproportional? Schreibe *ja* oder *nein*.
+
+a) Tempo → Fahrzeit (feste Strecke): _[ja]
+b) Anzahl Kinobesucher → Gesamteinnahmen: _[nein]
+c) Anzahl Pumpen → Zeit, bis ein Becken voll ist: _[ja]
+```
+
+::: {.hint}
+Mehr vom einen, weniger vom anderen, und zwar im gleichen Verhältnis?
+:::
+
+::: {.solution}
+a) ja b) nein (mehr Besucher, mehr Geld: proportional) c) ja
+:::
+
+**Aufgabe 2** ★ Produkt berechnen
+
+```{math-exercise}
+#| label: k7-zuord-anti-2
+#| mode: numeric
+#| field-labels: Produkt
+#| zufall: |
+#|   c = {24, 36, 48, 60, 72}
+Gegeben sind die Wertepaare $(2 \mid {{c//2}})$, $(3 \mid {{c//3}})$, $(4 \mid {{c//4}})$, $(6 \mid {{c//6}})$. Die Zuordnung ist antiproportional. Wie groß ist das Produkt $x \cdot y$?
+
+$c =$ _[{{c}}]
+#| loesung
+$2 \cdot {{c//2}} = {{c}}$, $3 \cdot {{c//3}} = {{c}}$, $4 \cdot {{c//4}} = {{c}}$, $6 \cdot {{c//6}} = {{c}}$.
+```
+
+::: {.hint}
+Multipliziere $x$ und $y$ eines Paares.
+:::
+
+**Aufgabe 3** ★★ Tabelle ergänzen
+
+```{math-exercise}
+#| label: k7-zuord-anti-3
+#| mode: numeric
+#| field-labels: x gleich 3, x gleich 4, x gleich 12
+#| zufall: |
+#|   c = {24, 36, 48, 60, 72}
+#|   x0 = {1, 2}
+#|   y0 = c//x0
+Eine antiproportionale Zuordnung hat das Wertepaar $({{x0}} \mid {{y0}})$. Berechne $y$ für $x = 3$, $x = 4$ und $x = 12$.
+
+$y(3) =$ _[{{c//3}}]
+
+$y(4) =$ _[{{c//4}}]
+
+$y(12) =$ _[{{c//12}}]
+#| loesung
+$c = {{x0}} \cdot {{y0}} = {{c}}$. Dann $y = {{c}} : x$: ${{c}} : 3 = {{c//3}}$, ${{c}} : 4 = {{c//4}}$ und ${{c}} : 12 = {{c//12}}$.
+```
+
+::: {.hint}
+Bestimme zuerst das Produkt $c$. Dann ist $y = c : x$.
+:::
+
+**Aufgabe 4** ★★ Welche Art ist es?
+
+```{math-exercise}
+#| label: k7-zuord-anti-4
+#| mode: numeric
+#| field-labels: Art
+#| zufall: |
+#|   t = 1..3
+#|   k = {3, 5, 7}
+#|   m = {2, 3, 5}
+#|   y2 = t == 1 and 2*k or (t == 2 and 6*m or 2 + k)
+#|   y3 = t == 1 and 3*k or (t == 2 and 4*m or 3 + k)
+#|   y4 = t == 1 and 4*k or (t == 2 and 3*m or 4 + k)
+#|   y6 = t == 1 and 6*k or (t == 2 and 2*m or 6 + k)
+Welche Art von Zuordnung ist es? Gib **1** ein für proportional, **2** für antiproportional und **3** für keins von beiden.
+
+$x = 2, 3, 4, 6$ gehört zu $y = {{y2}}, {{y3}}, {{y4}}, {{y6}}$.
+
+Art: _[{{t}}]
+#| loesung
+Quotienten $y : x$: ${{y2/2}}$, ${{y3/3}}$, ${{y4/4}}$, ${{y6/6}}$. Produkte $x \cdot y$: ${{2*y2}}$, ${{3*y3}}$, ${{4*y4}}$, ${{6*y6}}$. Es ist die Art {{t}}.
+```
+
+::: {.hint}
+Rechne beides aus: die Quotienten und die Produkte. Sind eine der beiden Reihen gleich?
+:::
+
+**Aufgabe 5** ★★★ Fehler in der Tabelle finden
+
+```{math-exercise}
+#| label: k7-zuord-anti-5
+#| mode: numeric
+#| field-labels: falsches x, richtiges y
+#| zufall: |
+#|   c = {24, 36, 48, 60}
+#|   j = 1..4
+#|   d = {3, -2, 4, -3}
+#|   y1 = c//2 + (j == 1 and d or 0)
+#|   y2 = c//3 + (j == 2 and d or 0)
+#|   y3 = c//4 + (j == 3 and d or 0)
+#|   y4 = c//6 + (j == 4 and d or 0)
+#|   wx = j == 1 and 2 or (j == 2 and 3 or (j == 3 and 4 or 6))
+Die Zuordnung soll antiproportional sein, aber ein Wert stimmt nicht: $x = 2$ gibt ${{y1}}$, $x = 3$ gibt ${{y2}}$, $x = 4$ gibt ${{y3}}$, $x = 6$ gibt ${{y4}}$.
+
+Bei $x =$ _[{{wx}}] steht ein falscher Wert. Richtig wäre $y =$ _[{{c//wx}}]
+#| loesung
+Drei Produkte ergeben ${{c}}$, nur bei $x = {{wx}}$ nicht. Dort muss $y = {{c}} : {{wx}} = {{c//wx}}$ stehen.
+```
+
+::: {.hint}
+Bilde alle vier Produkte. Drei davon sind gleich.
+:::
+
+## 2 · Rechnen mit der Produktgleichheit
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit c rechnen"}
+Zwei Helfer brauchen für einen Rampenbau 15 Stunden. Wie lange brauchen fünf Helfer bei gleichem Tempo?
+
+::: {.schritt frage="Wie viel Arbeit steckt insgesamt darin?"}
+$c = 2 \cdot 15 = 30$ Arbeitsstunden.
+:::
+
+::: {.schritt}
+Term: $y = \frac{30}{x}$.
+:::
+
+::: {.schritt}
+$y = \frac{30}{5} = 6$. Fünf Helfer brauchen $6$ Stunden.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Term lesen
+
+```{math-exercise}
+#| label: k7-zuord-anti-6
+#| mode: numeric
+#| field-labels: y bei x gleich 5, y bei x gleich 8
+#| zufall: |
+#|   c = {40, 80, 120, 200}
+Eine Zuordnung hat den Term $y = \frac{ {{c}} }{x}$. Berechne:
+
+$y(5) =$ _[{{c//5}}]
+
+$y(8) =$ _[{{c/8}}]
+#| loesung
+$y(5) = {{c}} : 5 = {{c//5}}$ und $y(8) = {{c}} : 8 = {{c/8}}$.
+```
+
+::: {.hint}
+Setze für $x$ ein und teile.
+:::
+
+**Aufgabe 7** ★★ 🛹 Skatepark aufbauen
+
+```{math-exercise}
+#| label: k7-zuord-anti-7
+#| mode: numeric
+#| field-labels: Stunden
+#| zufall: |
+#|   n = {3, 4, 6}
+#|   t = {8, 10, 12}
+#|   c = n*t
+#|   m = {2, 5, 8, 9}
+#|   bedingung: c % m == 0
+Für den Aufbau eines Skateparks brauchen ${{n}}$ Helfer ${{t}}$ Stunden. Alle arbeiten gleich schnell. Wie lange brauchen ${{m}}$ Helfer?
+
+_[{{c//m}}] Stunden
+#| loesung
+Gesamtarbeit: ${{n}} \cdot {{t}} = {{c}}$ Arbeitsstunden. Dann ${{c}} : {{m}} = {{c//m}}$ Stunden.
+```
+
+::: {.hint}
+Wie viele Arbeitsstunden stecken insgesamt im Aufbau?
+:::
+
+**Aufgabe 8** ★★ ⬇️ Download
+
+```{math-exercise}
+#| label: k7-zuord-anti-8
+#| mode: numeric
+#| field-labels: Dauer langsam, Dauer schnell
+#| zufall: |
+#|   c = {600, 1200, 1800}
+#|   v1 = {5, 10}
+#|   v2 = {20, 30, 40, 60}
+Ein Spiele-Update hat ${{c}}$ MB. Bei ${{v1}}$ MB pro Sekunde dauert der Download
+
+_[{{c//v1}}] Sekunden,
+
+bei ${{v2}}$ MB pro Sekunde nur _[{{c//v2}}] Sekunden.
+#| loesung
+Datenmenge durch Tempo: ${{c}} : {{v1}} = {{c//v1}}$ und ${{c}} : {{v2}} = {{c//v2}}$.
+```
+
+::: {.hint}
+Die Datenmenge bleibt gleich, also teilst du sie durch die Übertragungsrate.
+:::
+
+**Aufgabe 9** ★★ Term aufstellen
+
+```{math-exercise}
+#| label: k7-zuord-anti-9
+#| vars: x
+#| field-labels: Term, Wert
+Eine antiproportionale Zuordnung enthält das Wertepaar $(4 \mid 15)$.
+
+$y =$ __[60/x]
+
+$y(12) =$ _[5]
+```
+
+::: {.hint}
+Das Produkt $x \cdot y$ des bekannten Paares ist $c$.
+:::
+
+::: {.solution}
+$c = 4 \cdot 15 = 60$, also $y = \frac{60}{x}$ und $y(12) = 60 : 12 = 5$.
+:::
+
+**Aufgabe 10** ★★★ 🐕 Vorrat reicht nicht mehr so lange
+
+```{math-exercise}
+#| label: k7-zuord-anti-10
+#| mode: numeric
+#| field-labels: Tage
+#| zufall: |
+#|   n = {6, 8, 10, 12}
+#|   k = n//2
+#|   T = {24, 30}
+#|   t0 = {6, 9}
+#|   bedingung: (T - t0) % 3 == 0
+#|   r = n*(T - t0)
+Ein Tierheim hat Futter für ${{n}}$ Hunde, das ${{T}}$ Tage reicht. Nach ${{t0}}$ Tagen kommen ${{k}}$ Hunde dazu. Wie viele Tage reicht der Rest des Futters jetzt noch?
+
+_[{{r//(n+k)}}] Tage
+#| loesung
+Nach ${{t0}}$ Tagen bleiben ${{T-t0}}$ Tage für ${{n}}$ Hunde, das sind ${{n}} \cdot {{T-t0}} = {{r}}$ Hundetage. Jetzt fressen ${{n+k}}$ Hunde: ${{r}} : {{n+k}} = {{r//(n+k)}}$ Tage.
+```
+
+::: {.hint}
+Rechne zuerst aus, wie viel Futter noch übrig ist (in Hundetagen).
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe: Hin und zurück
+
+```{math-exercise}
+#| label: k7-zuord-anti-11
+#| mode: numeric
+#| field-labels: km/h
+Auf der Strecke von A nach B fährt Lea mit $20$ km/h, zurück mit $30$ km/h. Wie schnell ist sie im Durchschnitt, gemessen über Hin- und Rückfahrt? Tipp: Nimm eine Strecke von $60$ km.
+
+Durchschnitt: _[24] km/h
+```
+
+::: {.hint}
+Es ist nicht $25$ km/h. Berechne die Gesamtzeit für Hin- und Rückweg und teile die Gesamtstrecke durch die Gesamtzeit.
+:::
+
+::: {.solution}
+Hinweg $60 : 20 = 3$ h, Rückweg $60 : 30 = 2$ h, zusammen $5$ h für $120$ km: $120 : 5 = 24$ km/h. Das Tempo ist antiproportional zur Zeit, deshalb zählt die langsamere Hinfahrt mehr.
+:::
