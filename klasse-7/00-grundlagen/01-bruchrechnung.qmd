@@ -1,22 +1,43 @@
 ---
 title: "Bruchrechnung auffrischen"
-description: "Wiederholung aus Klasse 6: Brüche kürzen, addieren, multiplizieren, dividieren."
+description: "Wiederholung aus Klasse 6: Brüche addieren, subtrahieren, multiplizieren, dividieren und Dezimalzahlen."
 engine: markdown
 ---
 
+Brüche begleiten dich durch die ganze Klasse 7. Hier holst du dir das Wichtigste aus Klasse 6 kurz zurück. Brüche tippst du mit Schrägstrich, zum Beispiel 3/8.
+
+## 1 · Brüche addieren und subtrahieren
+
 ::: {.merke}
-- **Addieren/Subtrahieren**: gleichnamig machen, dann Zähler verrechnen.
-- **Multiplizieren**: Zähler mal Zähler, Nenner mal Nenner.
-- **Dividieren**: mit dem **Kehrwert** multiplizieren: $\frac{2}{3} : \frac{4}{5} = \frac{2}{3} \cdot \frac{5}{4} = \frac{10}{12} = \frac{5}{6}$.
+Erst **gleichnamig** machen (Hauptnenner), dann nur die Zähler verrechnen. Der Nenner bleibt. Danach kürzen.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Berechne.
+::: {.schrittweise titel="Zwei Brüche mit verschiedenen Nennern"}
+Berechne $\frac{1}{4} + \frac{1}{6}$.
+
+::: {.schritt frage="Welcher Nenner passt zu 4 und 6?"}
+Das kleinste gemeinsame Vielfache ist $12$. Das ist der **Hauptnenner**.
+:::
+
+::: {.schritt}
+Erweitern: $\frac{1}{4} = \frac{3}{12}$ und $\frac{1}{6} = \frac{2}{12}$.
+:::
+
+::: {.schritt}
+Zähler addieren: $\frac{3}{12} + \frac{2}{12} = \frac{5}{12}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne. Erst das Plus, dann das Minus.
 
 ```{math-exercise}
 #| label: k7-grund-bruch-1
 #| mode: exact
+#| thema: klasse-6/05-addieren
 #| field-labels: a, b
 a) $\frac{1}{3} + \frac{1}{4} =$ _[7/12]
 b) $\frac{5}{6} - \frac{1}{2} =$ _[1/3]
@@ -30,11 +51,166 @@ Hauptnenner a) 12 b) 6.
 a) $\frac{7}{12}$ b) $\frac{2}{6} = \frac13$
 :::
 
-**Aufgabe 2:** Berechne.
+**Aufgabe 2** ★ Gleicher Nenner
+
+```{math-exercise}
+#| label: k7-grund-bruch-5
+#| mode: exact
+#| zufall: |
+#|   n = {5, 6, 7, 8, 9, 10, 12}
+#|   a = 1..11
+#|   b = 1..11
+#|   bedingung: a + b < n
+#|   g = ggT(a + b, n)
+Berechne $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} }$. Kürze vollständig.
+
+_[{{(a+b)//g}}/{{n//g}}]
+#| loesung
+$\frac{ {{a}} + {{b}} }{ {{n}} } = \frac{ {{a+b}} }{ {{n}} } = \frac{ {{(a+b)//g}} }{ {{n//g}} }$
+```
+
+::: {.hint}
+Nur die Zähler addieren, der Nenner bleibt. Dann kürzen.
+:::
+
+**Aufgabe 3** ★★ Ein Nenner ist Vielfaches des anderen
+
+```{math-exercise}
+#| label: k7-grund-bruch-6
+#| mode: exact
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   k = {2, 3}
+#|   m = n*k
+#|   a = 1..4
+#|   b = 1..14
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: a*k + b < m
+#|   bedingung: ggT(b, m) == 1
+#|   g = ggT(a*k + b, m)
+Berechne $\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{m}} }$. Kürze vollständig.
+
+_[{{(a*k+b)//g}}/{{m//g}}]
+#| loesung
+Hauptnenner ${{m}}$: $\frac{ {{a*k}} }{ {{m}} } + \frac{ {{b}} }{ {{m}} } = \frac{ {{a*k+b}} }{ {{m}} } = \frac{ {{(a*k+b)//g}} }{ {{m//g}} }$
+```
+
+::: {.hint}
+Erweitere den Bruch mit dem kleineren Nenner auf den größeren Nenner.
+:::
+
+**Aufgabe 4** ★★ Subtrahieren mit zwei verschiedenen Nennern
+
+```{math-exercise}
+#| label: k7-grund-bruch-7
+#| mode: exact
+#| zufall: |
+#|   n = {3, 4, 5, 6}
+#|   m = {2, 3, 4, 5, 7}
+#|   a = 1..5
+#|   b = 1..6
+#|   bedingung: n != m
+#|   bedingung: ggT(n, m) == 1
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+#|   z = a*m - b*n
+#|   bedingung: z > 0
+#|   g = ggT(z, n*m)
+Berechne $\frac{ {{a}} }{ {{n}} } - \frac{ {{b}} }{ {{m}} }$. Kürze vollständig.
+
+_[{{z//g}}/{{n*m//g}}]
+#| loesung
+Hauptnenner ${{n*m}}$: $\frac{ {{a*m}} }{ {{n*m}} } - \frac{ {{b*n}} }{ {{n*m}} } = \frac{ {{z}} }{ {{n*m}} } = \frac{ {{z//g}} }{ {{n*m//g}} }$
+```
+
+::: {.hint}
+Haben die Nenner keinen gemeinsamen Teiler, ist ihr Produkt ein Hauptnenner.
+:::
+
+**Aufgabe 5** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-grund-bruch-8
+#| mode: exact
+#| zufall: |
+#|   a = 1..3
+#|   b = 1..5
+#|   s = 3*a + 2*b
+#|   bedingung: s < 12
+#|   g = ggT(s, 12)
+Lea übt im Skatepark ${{a}}$ Viertelstunden an der Rampe und ${{b}}$ Sechstelstunden am Geländer. Welchen Bruchteil einer Stunde übt sie insgesamt? Kürze vollständig.
+
+_[{{s//g}}/{{12//g}}]
+#| loesung
+$\frac{ {{a}} }{ 4 } + \frac{ {{b}} }{ 6 } = \frac{ {{3*a}} }{ 12 } + \frac{ {{2*b}} }{ 12 } = \frac{ {{s}} }{ 12 } = \frac{ {{s//g}} }{ {{12//g}} }$ einer Stunde.
+```
+
+::: {.hint}
+Hauptnenner von 4 und 6 ist 12.
+:::
+
+**Aufgabe 6** ★★★ Welcher Bruch fehlt?
+
+```{math-exercise}
+#| label: k7-grund-bruch-9
+#| mode: exact
+#| zufall: |
+#|   n = {2, 3, 4}
+#|   k = {2, 3}
+#|   m = n*k
+#|   a = 1..3
+#|   b = 1..11
+#|   bedingung: a < n
+#|   bedingung: b > a*k
+#|   bedingung: b < m
+#|   g = ggT(b - a*k, m)
+Es gilt $\frac{ {{a}} }{ {{n}} } + \square = \frac{ {{b}} }{ {{m}} }$. Welcher Bruch steht im Kästchen? Kürze vollständig.
+
+_[{{(b-a*k)//g}}/{{m//g}}]
+#| loesung
+$\square = \frac{ {{b}} }{ {{m}} } - \frac{ {{a}} }{ {{n}} } = \frac{ {{b}} }{ {{m}} } - \frac{ {{a*k}} }{ {{m}} } = \frac{ {{b-a*k}} }{ {{m}} } = \frac{ {{(b-a*k)//g}} }{ {{m//g}} }$
+```
+
+::: {.hint}
+Umkehraufgabe: Subtrahiere den bekannten Summanden von der Summe.
+:::
+
+## 2 · Brüche multiplizieren und dividieren
+
+::: {.merke}
+- **Mal:** Zähler mal Zähler, Nenner mal Nenner (vorher kürzen spart Arbeit).
+- **Geteilt:** mit dem **Kehrwert** multiplizieren: $\frac{2}{3} : \frac{4}{5} = \frac{2}{3} \cdot \frac{5}{4} = \frac{5}{6}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Bruch geteilt durch Bruch"}
+Berechne $\frac{3}{4} : \frac{3}{8}$.
+
+::: {.schritt frage="Was ist der Kehrwert von 3/8?"}
+Zähler und Nenner tauschen: $\frac{8}{3}$.
+:::
+
+::: {.schritt}
+Mal Kehrwert: $\frac{3}{4} \cdot \frac{8}{3} = \frac{24}{12}$.
+:::
+
+::: {.schritt}
+Kürzen: $\frac{24}{12} = 2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne. Erst das Mal, dann das Geteilt.
 
 ```{math-exercise}
 #| label: k7-grund-bruch-2
 #| mode: exact
+#| thema: klasse-6/07-multiplizieren
 #| field-labels: a, b
 a) $\frac{3}{5} \cdot \frac{10}{9} =$ _[2/3]
 b) $\frac{3}{4} : \frac{3}{8} =$ _[2]
@@ -48,11 +224,165 @@ b) Mit dem Kehrwert $\frac83$ multiplizieren.
 a) $\frac{30}{45} = \frac23$ b) $\frac34 \cdot \frac83 = 2$
 :::
 
-**Aufgabe 3:** Schreibe $\frac{3}{8}$ als Dezimalzahl.
+**Aufgabe 2** ★ Zahl mal Bruch
+
+```{math-exercise}
+#| label: k7-grund-bruch-10
+#| zufall: |
+#|   b = 2..9
+#|   n = {3, 4, 5, 6, 8}
+#|   a = 1..7
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) == 1
+Berechne ${{b}} \cdot \frac{ {{a}} }{ {{n}} }$. Gib das Ergebnis als Bruch an.
+
+_[{{a*b}}/{{n}}]
+#| loesung
+${{b}} \cdot \frac{ {{a}} }{ {{n}} } = \frac{ {{b}} \cdot {{a}} }{ {{n}} } = \frac{ {{a*b}} }{ {{n}} }$
+```
+
+::: {.hint}
+Die ganze Zahl wird nur mit dem Zähler multipliziert.
+:::
+
+**Aufgabe 3** ★★ Bruch mal Bruch
+
+```{math-exercise}
+#| label: k7-grund-bruch-11
+#| zufall: |
+#|   n = {3, 4, 5, 6, 7, 8, 9}
+#|   d = {3, 4, 5, 7, 8, 9}
+#|   a = 1..8
+#|   c = 1..8
+#|   bedingung: a < n
+#|   bedingung: c < d
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(c, d) == 1
+#|   g = ggT(a*c, n*d)
+Berechne $\frac{ {{a}} }{ {{n}} } \cdot \frac{ {{c}} }{ {{d}} }$.
+
+_[{{a*c//g}}/{{n*d//g}}]
+#| loesung
+$\frac{ {{a}} \cdot {{c}} }{ {{n}} \cdot {{d}} } = \frac{ {{a*c}} }{ {{n*d}} } = \frac{ {{a*c//g}} }{ {{n*d//g}} }$
+```
+
+::: {.hint}
+Zähler mal Zähler, Nenner mal Nenner.
+:::
+
+**Aufgabe 4** ★★ Bruch durch Bruch
+
+```{math-exercise}
+#| label: k7-grund-bruch-12
+#| zufall: |
+#|   n = {3, 4, 5, 6, 7, 8, 9}
+#|   d = {3, 4, 5, 7, 8, 9}
+#|   a = 1..8
+#|   c = 1..8
+#|   bedingung: a < n
+#|   bedingung: c < d
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(c, d) == 1
+#|   bedingung: a*d != n*c
+#|   g = ggT(a*d, n*c)
+Berechne $\frac{ {{a}} }{ {{n}} } : \frac{ {{c}} }{ {{d}} }$. Gib das Ergebnis als Bruch an.
+
+_[{{a*d//g}}/{{n*c//g}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } \cdot \frac{ {{d}} }{ {{c}} } = \frac{ {{a*d}} }{ {{n*c}} } = \frac{ {{a*d//g}} }{ {{n*c//g}} }$
+```
+
+::: {.hint}
+Mit dem Kehrwert des zweiten Bruchs multiplizieren.
+:::
+
+**Aufgabe 5** ★★ 🥤 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-grund-bruch-4
+#| thema: klasse-6/07-multiplizieren
+Wie viele $\frac{1}{4}$-Liter-Gläser kann man aus $3$ Litern füllen?
+
+_[12]
+```
+
+::: {.hint}
+$3 : \frac14 = 3 \cdot 4$.
+:::
+
+::: {.solution}
+$12$ Gläser.
+:::
+
+**Aufgabe 6** ★★★ Welcher Faktor fehlt?
+
+```{math-exercise}
+#| label: k7-grund-bruch-13
+#| zufall: |
+#|   n = {3, 4, 5, 7}
+#|   d = {2, 3, 5}
+#|   a = 1..4
+#|   c = 1..5
+#|   bedingung: a < n
+#|   bedingung: ggT(c, d) == 1
+#|   bedingung: ggT(a*c, n*d) == 1
+Mit welchem Bruch muss man $\frac{ {{a}} }{ {{n}} }$ multiplizieren, um $\frac{ {{a*c}} }{ {{n*d}} }$ zu erhalten?
+
+_[{{c}}/{{d}}]
+#| loesung
+Gesucht ist $\frac{ {{a*c}} }{ {{n*d}} } : \frac{ {{a}} }{ {{n}} } = \frac{ {{a*c}} }{ {{n*d}} } \cdot \frac{ {{n}} }{ {{a}} } = \frac{ {{c}} }{ {{d}} }$.
+```
+
+::: {.hint}
+Umkehraufgabe: Teile das Ergebnis durch den bekannten Faktor.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Der Kuchen
+
+```{math-exercise}
+#| label: k7-grund-bruch-14
+#| field-labels: Lea, Emil, übrig
+Ein Kuchen wird aufgeteilt. Ben isst $\frac{1}{4}$ des ganzen Kuchens. Lea isst $\frac{1}{3}$ **vom Rest**. Emil isst $\frac{2}{3}$ von dem, was dann noch übrig ist. Welchen Anteil **des ganzen Kuchens** essen Lea und Emil, und wie viel bleibt übrig?
+
+Lea: _[1/4] Emil: _[1/3] übrig: _[1/6]
+```
+
+::: {.hint}
+Rechne Schritt für Schritt: Wie viel ist nach Ben noch da? Dann nimm davon den Bruchteil.
+:::
+
+::: {.solution}
+Nach Ben: $\frac34$ übrig. Lea: $\frac13 \cdot \frac34 = \frac14$. Rest: $\frac34 - \frac14 = \frac12$. Emil: $\frac23 \cdot \frac12 = \frac13$. Übrig: $\frac12 - \frac13 = \frac16$.
+:::
+
+## 3 · Brüche und Dezimalzahlen
+
+::: {.merke}
+Bruch → Dezimalzahl: **Zähler durch Nenner** teilen, oder auf Zehntel/Hundertstel erweitern. Dezimalzahl → Bruch: Stellen ablesen ($0{,}35 = \frac{35}{100}$) und kürzen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Bruch in Dezimalzahl"}
+Schreibe $\frac{7}{20}$ als Dezimalzahl.
+
+::: {.schritt frage="Mit welcher Zahl erweiterst du auf Hundertstel?"}
+$20 \cdot 5 = 100$, also mit $5$.
+:::
+
+::: {.schritt}
+$\frac{7}{20} = \frac{35}{100} = 0{,}35$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schreibe $\frac{3}{8}$ als Dezimalzahl.
 
 ```{math-exercise}
 #| label: k7-grund-bruch-3
 #| mode: numeric
+#| thema: klasse-6/04-bruchdarstellungen/03-dezimalzahlen
 _[0.375]
 ```
 
@@ -64,17 +394,101 @@ $3 : 8$.
 $0{,}375$.
 :::
 
-**Aufgabe 4:** Wie viele $\frac{1}{4}$-Liter-Gläser kann man aus $3$ Litern füllen?
+**Aufgabe 2** ★ Bruch als Dezimalzahl
 
 ```{math-exercise}
-#| label: k7-grund-bruch-4
-_[12]
+#| label: k7-grund-bruch-15
+#| mode: numeric
+#| zufall: |
+#|   n = {2, 4, 5, 10, 20, 25}
+#|   f = 100//n
+#|   a = 1..24
+#|   bedingung: a < n
+#|   v = a*f
+Schreibe $\frac{ {{a}} }{ {{n}} }$ als Dezimalzahl.
+
+_[{{v/100}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = \frac{ {{v}} }{100} = {{v/100}}$
 ```
 
 ::: {.hint}
-$3 : \frac14 = 3 \cdot 4$.
+Erweitere auf Hundertstel oder teile Zähler durch Nenner.
+:::
+
+**Aufgabe 3** ★★ Dezimalzahl als Bruch
+
+```{math-exercise}
+#| label: k7-grund-bruch-16
+#| mode: exact
+#| zufall: |
+#|   v = 5..95
+#|   bedingung: v % 5 == 0
+#|   bedingung: v % 10 != 0
+#|   g = ggT(v, 100)
+Schreibe ${{v/100}}$ als vollständig gekürzten Bruch.
+
+_[{{v//g}}/{{100//g}}]
+#| loesung
+${{v/100}} = \frac{ {{v}} }{100} = \frac{ {{v//g}} }{ {{100//g}} }$
+```
+
+::: {.hint}
+Lies die Hundertstel ab und kürze dann.
+:::
+
+**Aufgabe 4** ★★ Vergleiche
+
+```{math-exercise}
+#| label: k7-grund-bruch-17
+#| mode: string
+#| field-labels: a, b, c, d
+a) $\frac{3}{4}$ _[>] $0{,}7$
+b) $\frac{2}{5}$ _[<] $0{,}45$
+c) $\frac{7}{20}$ _[=] $0{,}35$
+d) $0{,}6$ _[<] $\frac{5}{8}$
+```
+
+::: {.hint}
+Schreibe den Bruch erst als Dezimalzahl.
 :::
 
 ::: {.solution}
-$12$ Gläser.
+a) $0{,}75 \gt 0{,}7$ b) $0{,}4 \lt 0{,}45$ c) $0{,}35 = 0{,}35$ d) $\frac58 = 0{,}625$, also $0{,}6 \lt 0{,}625$
+:::
+
+**Aufgabe 5** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-grund-bruch-18
+#| mode: numeric
+Ein Skateboard-Deck ist $\frac{7}{8}$ m lang. Wie viele Zentimeter sind das?
+
+_[87.5] cm
+```
+
+::: {.hint}
+Erst $\frac78$ als Dezimalzahl, dann mal $100$.
+:::
+
+::: {.solution}
+$7 : 8 = 0{,}875$ m, also $87{,}5$ cm.
+:::
+
+**Aufgabe 6** ★★★ Welche Zahl fehlt?
+
+```{math-exercise}
+#| label: k7-grund-bruch-19
+#| field-labels: a, b, c
+a) $\frac{3}{\square} = 0{,}15$, der Nenner ist _[20]
+b) $\frac{\square}{8} = 0{,}625$, der Zähler ist _[5]
+c) $\frac{9}{\square} = 0{,}45$, der Nenner ist _[20]
+```
+
+::: {.hint}
+Schreibe die Dezimalzahl als Bruch und vergleiche.
+:::
+
+::: {.solution}
+a) $0{,}15 = \frac{3}{20}$ b) $0{,}625 = \frac{5}{8}$ c) $0{,}45 = \frac{9}{20}$
 :::

@@ -1,0 +1,169 @@
+---
+title: "Winkel auffrischen"
+description: "Wiederholung aus Klasse 6: Nebenwinkel, Scheitelwinkel und Winkelsummen."
+engine: markdown
+---
+
+Winkel brauchst du bald bei den Dreiecken in Klasse 7. Hier die Grundregeln.
+
+## 1 · Winkel berechnen
+
+::: {.merke}
+- **Nebenwinkel** ergänzen sich zu $180°$.
+- **Scheitelwinkel** sind gleich groß.
+- Dreieck: Winkelsumme $180°$. Viereck: $360°$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkel im Dreieck"}
+Ein Dreieck hat $\alpha = 50°$ und $\beta = 70°$. Wie groß ist $\gamma$?
+
+::: {.schritt frage="Wie groß ist die Winkelsumme?"}
+Im Dreieck gilt $\alpha + \beta + \gamma = 180°$.
+:::
+
+::: {.schritt}
+$\gamma = 180° - 50° - 70° = 60°$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Nebenwinkel
+
+```{math-exercise}
+#| label: k7-grund-wink-1
+#| thema: klasse-6/06-winkel-symmetrie/02-winkel-berechnen
+#| zufall: |
+#|   a = 20..160
+#|   bedingung: a != 90
+Zwei Winkel sind Nebenwinkel. Der eine ist ${{a}}°$ groß. Wie groß ist der andere?
+
+_[{{180-a}}]°
+#| loesung
+$180° - {{a}}° = {{180-a}}°$
+```
+
+::: {.hint}
+Nebenwinkel ergeben zusammen eine gestreckte Linie.
+:::
+
+**Aufgabe 2** ★ Zwei Geraden schneiden sich
+
+```{math-exercise}
+#| label: k7-grund-wink-2
+#| thema: klasse-6/06-winkel-symmetrie/02-winkel-berechnen
+#| field-labels: Nebenwinkel, Scheitelwinkel
+#| zufall: |
+#|   a = 25..155
+#|   bedingung: a != 90
+Zwei Geraden schneiden sich. Ein Winkel misst ${{a}}°$.
+
+Nebenwinkel: _[{{180-a}}]° Scheitelwinkel: _[{{a}}]°
+#| loesung
+Nebenwinkel: $180° - {{a}}° = {{180-a}}°$. Der Scheitelwinkel ist gleich groß: ${{a}}°$.
+```
+
+::: {.hint}
+Der Scheitelwinkel liegt genau gegenüber.
+:::
+
+**Aufgabe 3** ★★ Dreieck
+
+```{math-exercise}
+#| label: k7-grund-wink-3
+#| thema: klasse-6/06-winkel-symmetrie/02-winkel-berechnen
+#| zufall: |
+#|   a = 25..90
+#|   b = 25..90
+#|   bedingung: a + b < 160
+Im Dreieck ist $\alpha = {{a}}°$ und $\beta = {{b}}°$. Berechne $\gamma$.
+
+_[{{180-a-b}}]°
+#| loesung
+$\gamma = 180° - {{a}}° - {{b}}° = {{180-a-b}}°$
+```
+
+::: {.hint}
+Winkelsumme im Dreieck: $180°$.
+:::
+
+**Aufgabe 4** ★★ Viereck
+
+```{math-exercise}
+#| label: k7-grund-wink-4
+#| thema: klasse-6/06-winkel-symmetrie/02-winkel-berechnen
+#| zufall: |
+#|   a = 60..120
+#|   b = 70..110
+#|   c = 60..120
+#|   bedingung: a + b + c < 300
+Ein Viereck hat die Winkel $\alpha = {{a}}°$, $\beta = {{b}}°$ und $\gamma = {{c}}°$. Berechne $\delta$.
+
+_[{{360-a-b-c}}]°
+#| loesung
+$\delta = 360° - {{a}}° - {{b}}° - {{c}}° = {{360-a-b-c}}°$
+```
+
+::: {.hint}
+Winkelsumme im Viereck: $360°$.
+:::
+
+**Aufgabe 5** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-grund-wink-5
+#| thema: klasse-6/06-winkel-symmetrie/02-winkel-berechnen
+#| zufall: |
+#|   a = 15..40
+Eine Skate-Rampe bildet mit dem Boden einen Winkel von ${{a}}°$. Wo die Rampe oben endet, steht eine senkrechte Wand. Wie groß ist der dritte Winkel des Dreiecks aus Boden, Rampe und Wand?
+
+_[{{90-a}}]°
+#| loesung
+Boden und Wand stehen senkrecht ($90°$): $180° - 90° - {{a}}° = {{90-a}}°$.
+```
+
+::: {.hint}
+Der Winkel zwischen Boden und Wand ist ein rechter Winkel.
+:::
+
+**Aufgabe 6** ★★★ Winkel mit Beziehung
+
+```{math-exercise}
+#| label: k7-grund-wink-6
+#| thema: klasse-6/06-winkel-symmetrie/02-winkel-berechnen
+#| field-labels: Beta, Gamma
+#| zufall: |
+#|   a = 30..65
+#|   d = {10, 15, 20, 25}
+#|   bedingung: 2*a + d < 160
+Im Dreieck ist $\alpha = {{a}}°$. Der Winkel $\beta$ ist um ${{d}}°$ größer als $\alpha$. Berechne $\beta$ und $\gamma$.
+
+$\beta =$ _[{{a+d}}]° $\gamma =$ _[{{180-2*a-d}}]°
+#| loesung
+$\beta = {{a}}° + {{d}}° = {{a+d}}°$. $\gamma = 180° - {{a}}° - {{a+d}}° = {{180-2*a-d}}°$.
+```
+
+::: {.hint}
+Rechne erst $\beta$ aus, dann $\gamma$ mit der Winkelsumme.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Uhrzeiger
+
+```{math-exercise}
+#| label: k7-grund-wink-7
+#| thema: klasse-6/06-winkel-symmetrie/01-winkel
+#| field-labels: um 4:00, um 7:00, um 3:30
+Eine Uhr hat $12$ Zahlen im Kreis, zwischen zwei Zahlen liegen $30°$. Wie groß ist der kleinere Winkel zwischen Stunden- und Minutenzeiger?
+
+um 4:00 Uhr: _[120]° um 7:00 Uhr: _[150]° um 3:30 Uhr: _[75]°
+```
+
+::: {.hint}
+Um 3:30 Uhr steht der Stundenzeiger genau zwischen der 3 und der 4.
+:::
+
+::: {.solution}
+4:00: $4 \cdot 30° = 120°$. 7:00: $5 \cdot 30° = 150°$ (kleinerer Winkel, denn $7 \cdot 30° = 210°$). 3:30: Minutenzeiger bei $180°$, Stundenzeiger bei $3{,}5 \cdot 30° = 105°$, Unterschied $75°$.
+:::

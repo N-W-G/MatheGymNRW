@@ -1,0 +1,129 @@
+---
+title: "Eingangstest: Was kannst du aus Klasse 5 und 6?"
+description: "Wiederholungstest zu Klasse 5 und 6: Brüche, ganze Zahlen, Winkel, Häufigkeiten und Dreisatz."
+test: eingang
+engine: markdown
+---
+
+Hier testest du, was du aus Klasse 5 und 6 mitbringst. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest, ganz ohne Note. Brüche gibst du mit Schrägstrich ein, zum Beispiel 3/8 (auch bei Ergebnissen größer als 1, zum Beispiel 7/4).
+
+::: {.lp-test}
+
+**Aufgabe 1 – Brüche addieren und subtrahieren**
+
+```{math-exercise}
+#| label: k7-grund-eingang-1
+#| thema: klasse-6/05-addieren
+#| field-labels: a, b
+a) $\frac{2}{3} + \frac{1}{6} =$ _[5/6]
+b) $\frac{3}{4} - \frac{1}{3} =$ _[5/12]
+```
+
+::: {.solution}
+a) $\frac{4}{6} + \frac{1}{6} = \frac{5}{6}$ b) $\frac{9}{12} - \frac{4}{12} = \frac{5}{12}$
+:::
+
+**Aufgabe 2 – Brüche multiplizieren und dividieren**
+
+```{math-exercise}
+#| label: k7-grund-eingang-2
+#| thema: klasse-6/07-multiplizieren
+#| field-labels: a, b
+a) $\frac{2}{5} \cdot \frac{3}{4} =$ _[3/10]
+b) $\frac{3}{5} : \frac{9}{10} =$ _[2/3]
+```
+
+::: {.solution}
+a) $\frac{6}{20} = \frac{3}{10}$ b) $\frac{3}{5} \cdot \frac{10}{9} = \frac{30}{45} = \frac{2}{3}$
+:::
+
+**Aufgabe 3 – Brüche und Dezimalzahlen**
+
+```{math-exercise}
+#| label: k7-grund-eingang-3
+#| thema: klasse-6/04-bruchdarstellungen
+#| field-labels: a, b
+a) $\frac{3}{20}$ als Dezimalzahl: _[0.15]
+b) $0{,}35$ als gekürzter Bruch: _[7/20]
+```
+
+::: {.solution}
+a) $\frac{15}{100} = 0{,}15$ b) $\frac{35}{100} = \frac{7}{20}$
+:::
+
+**Aufgabe 4 – Ganze Zahlen**
+
+```{math-exercise}
+#| label: k7-grund-eingang-4
+#| thema: klasse-6/02-ganze-zahlen
+#| field-labels: a, b, c, d
+a) $-5 + 8 =$ _[3]
+b) $-4 - 6 =$ _[-10]
+c) $3 - 9 =$ _[-6]
+d) $2 - (-7) =$ _[9]
+```
+
+::: {.solution}
+a) $3$ b) $-10$ c) $-6$ d) $2 + 7 = 9$
+:::
+
+**Aufgabe 5 – Sachaufgabe: Temperatur** 🌡️
+
+```{math-exercise}
+#| label: k7-grund-eingang-5
+#| thema: klasse-6/02-ganze-zahlen
+Am Morgen sind es $-6$ °C. Bis mittags steigt die Temperatur um $11$ °C, bis abends fällt sie um $9$ °C. Wie warm ist es abends?
+
+_[-4] °C
+```
+
+::: {.solution}
+$-6 + 11 = 5$, dann $5 - 9 = -4$ °C.
+:::
+
+**Aufgabe 6 – Winkel**
+
+```{math-exercise}
+#| label: k7-grund-eingang-6
+#| thema: klasse-6/06-winkel-symmetrie
+#| field-labels: Nebenwinkel, Dreieck, Viereck
+a) Ein Winkel misst $65°$. Sein Nebenwinkel: _[115]°
+b) Im Dreieck ist $\alpha = 48°$ und $\beta = 77°$. Dann ist $\gamma =$ _[55]°
+c) Im Viereck sind drei Winkel $90°$, $80°$ und $100°$. Der vierte: _[90]°
+```
+
+::: {.solution}
+a) $180° - 65° = 115°$ b) $180° - 48° - 77° = 55°$ c) $360° - 270° = 90°$
+:::
+
+**Aufgabe 7 – Relative Häufigkeit**
+
+```{math-exercise}
+#| label: k7-grund-eingang-7
+#| thema: klasse-6/08-daten/01-relative-haeufigkeit
+#| field-labels: Bruch, Dezimalzahl
+Von $25$ Kindern fahren $7$ mit dem Rad zur Schule. Gib die relative Häufigkeit an.
+
+als Bruch: _[7/25] als Dezimalzahl: _[0.28]
+```
+
+::: {.solution}
+$\frac{7}{25} = \frac{28}{100} = 0{,}28$.
+:::
+
+**Aufgabe 8 – Dreisatz: Sachaufgabe** 🍕
+
+```{math-exercise}
+#| label: k7-grund-eingang-8
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| field-labels: Preis, Menge
+$5$ Pizzabrötchen kosten $6{,}50$ €.
+
+$8$ Stück kosten _[10.4] €. Für $15{,}60$ € bekommt man _[12] Stück.
+```
+
+::: {.solution}
+Ein Stück kostet $6{,}50 : 5 = 1{,}30$ €. $8 \cdot 1{,}30 = 10{,}40$ €. $15{,}60 : 1{,}30 = 12$ Stück.
+:::
+
+:::

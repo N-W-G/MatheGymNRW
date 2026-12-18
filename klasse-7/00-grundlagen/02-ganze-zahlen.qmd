@@ -1,0 +1,171 @@
+---
+title: "Ganze Zahlen auffrischen"
+description: "Wiederholung aus Klasse 6: Addieren und Subtrahieren mit negativen Zahlen."
+engine: markdown
+---
+
+Negative Zahlen kennst du von Temperaturen und Kontoständen. Hier rechnest du noch einmal sicher damit.
+
+## 1 · Ganze Zahlen addieren und subtrahieren
+
+::: {.merke}
+- Plus eine negative Zahl = **minus**: $5 + (-3) = 5 - 3$.
+- Minus eine negative Zahl = **plus**: $5 - (-3) = 5 + 3$.
+- Am Zahlenstrahl: Plus nach rechts, Minus nach links.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Unter null"}
+Berechne $-4 - 6$.
+
+::: {.schritt frage="Wohin geht es am Zahlenstrahl?"}
+Start bei $-4$, Minus heißt nach links.
+:::
+
+::: {.schritt}
+$6$ Schritte nach links: $-4 - 6 = -10$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Addieren
+
+```{math-exercise}
+#| label: k7-grund-ganz-1
+#| thema: klasse-6/02-ganze-zahlen
+#| zufall: |
+#|   a = 2..15
+#|   b = 1..12
+#|   c = 0 - b
+Berechne ${{a}} + ({{c}})$.
+
+_[{{a-b}}]
+#| loesung
+${{a}} + ({{c}}) = {{a}} - {{b}} = {{a-b}}$
+```
+
+::: {.hint}
+Plus eine negative Zahl heißt: diese Zahl abziehen.
+:::
+
+**Aufgabe 2** ★ Addieren, beide Zahlen negativ
+
+```{math-exercise}
+#| label: k7-grund-ganz-2
+#| thema: klasse-6/02-ganze-zahlen
+#| zufall: |
+#|   a = 1..12
+#|   b = 1..12
+#|   c = 0 - a
+#|   d = 0 - b
+Berechne $({{c}}) + ({{d}})$.
+
+_[{{0-a-b}}]
+#| loesung
+$({{c}}) + ({{d}}) = -{{a}} - {{b}} = {{0-a-b}}$
+```
+
+::: {.hint}
+Beide Beträge zusammenzählen, das Vorzeichen bleibt Minus.
+:::
+
+**Aufgabe 3** ★★ Subtrahieren
+
+```{math-exercise}
+#| label: k7-grund-ganz-3
+#| thema: klasse-6/02-ganze-zahlen
+#| zufall: |
+#|   a = 1..9
+#|   b = 2..15
+#|   bedingung: b > a
+Berechne ${{a}} - {{b}}$.
+
+_[{{a-b}}]
+#| loesung
+${{a}} - {{b}}$: Von ${{a}}$ geht es ${{b}}$ Schritte nach links, also ${{a-b}}$.
+```
+
+::: {.hint}
+Das Ergebnis liegt unter null.
+:::
+
+**Aufgabe 4** ★★ Minus eine negative Zahl
+
+```{math-exercise}
+#| label: k7-grund-ganz-4
+#| thema: klasse-6/02-ganze-zahlen
+#| zufall: |
+#|   a = 1..12
+#|   b = 1..12
+#|   c = 0 - b
+Berechne ${{a}} - ({{c}})$.
+
+_[{{a+b}}]
+#| loesung
+${{a}} - ({{c}}) = {{a}} + {{b}} = {{a+b}}$
+```
+
+::: {.hint}
+Minus eine negative Zahl wird zu Plus.
+:::
+
+**Aufgabe 5** ★★ 🌡️ Sachaufgabe
+
+```{math-exercise}
+#| label: k7-grund-ganz-5
+#| thema: klasse-6/02-ganze-zahlen
+#| field-labels: Temperatur
+#| zufall: |
+#|   t = {4, 5, 6, 7, 8, 9}
+#|   d = 3..12
+#|   e = 4..15
+#|   c = 0 - t
+An einem Wintermorgen sind es ${{c}}$ °C. Bis mittags steigt die Temperatur um ${{d}}$ °C, bis abends fällt sie um ${{e}}$ °C. Wie warm ist es abends?
+
+_[{{d-t-e}}] °C
+#| loesung
+${{c}} + {{d}} = {{d-t}}$, dann ${{d-t}} - {{e}} = {{d-t-e}}$ °C.
+```
+
+::: {.hint}
+Zwei Schritte nacheinander, am Zahlenstrahl hilft es.
+:::
+
+**Aufgabe 6** ★★★ Welche Zahl fehlt?
+
+```{math-exercise}
+#| label: k7-grund-ganz-6
+#| thema: klasse-6/02-ganze-zahlen
+#| field-labels: a, b, c
+a) $\square + (-7) = -12$, die Zahl ist _[-5]
+b) $4 - \square = -3$, die Zahl ist _[7]
+c) $\square - (-6) = 2$, die Zahl ist _[-4]
+```
+
+::: {.hint}
+Umkehraufgabe: Rechne vom Ergebnis rückwärts.
+:::
+
+::: {.solution}
+a) $-12 + 7 = -5$ b) $4 - (-3) = 7$ c) $2 - 6 = -4$
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-grund-ganz-7
+#| field-labels: größere, kleinere
+Zwei ganze Zahlen haben die Summe $-2$. Zieht man die kleinere von der größeren ab, erhält man $8$. Wie heißen die beiden Zahlen?
+
+größere Zahl: _[3] kleinere Zahl: _[-5]
+```
+
+::: {.hint}
+Probiere Paare mit Summe $-2$ und prüfe die Differenz.
+:::
+
+::: {.solution}
+$3 + (-5) = -2$ und $3 - (-5) = 8$.
+:::
