@@ -1,0 +1,492 @@
+---
+title: "Trapez, zusammengesetzte Figuren und gemischte Aufgaben"
+description: "Flächeninhalt von Trapezen, Figuren zerlegen und ergänzen, Sachaufgaben mit selbst gewählter Formel."
+engine: markdown
+---
+
+Auf dieser Seite kommt das **Trapez** dazu. Danach setzt du Figuren aus mehreren Teilen zusammen und entscheidest zum Schluss selbst, welche Formel passt. Die Skizzen sind nicht maßstabsgetreu.
+
+## 3 · Trapez
+
+Ein Trapez hat zwei **parallele** Seiten $a$ und $c$. Ihr Abstand ist die Höhe $h$. Die **Mittellinie** $m$ verbindet die Mitten der beiden anderen Seiten (der Schenkel) und ist der Mittelwert der parallelen Seiten.
+
+::: {.merke}
+$A = \frac12 \cdot (a + c) \cdot h$
+
+Mit der Mittellinie $m = \frac{a + c}{2}$ wird daraus $A = m \cdot h$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Trapez berechnen"}
+Ein Trapez hat die parallelen Seiten $a = 8\,\text{cm}$ und $c = 4\,\text{cm}$ und die Höhe $h = 5\,\text{cm}$. Berechne den Flächeninhalt.
+
+::: {.schritt frage="Was setzt du in die Klammer ein?"}
+Die Summe der beiden **parallelen** Seiten: $a + c = 8 + 4 = 12$.
+:::
+
+::: {.schritt}
+$A = \frac12 \cdot 12\,\text{cm} \cdot 5\,\text{cm} = 6\,\text{cm} \cdot 5\,\text{cm} = 30\,\text{cm}^2$.
+
+::: {.warum}
+$m = 12 : 2 = 6\,\text{cm}$ ist die Mittellinie. Ein Rechteck mit der Länge $m$ und der Breite $h$ hat denselben Flächeninhalt wie das Trapez.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-geo-tra-1
+#| zufall: |
+#|   a = 6..14
+#|   c = 2..8
+#|   h = 3..9
+#|   bedingung: c < a
+#|   bedingung: (a + c) % 2 == 0
+Ein Trapez hat die parallelen Seiten $a = {{a}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Berechne den Flächeninhalt.
+
+_[{{(a+c)*h/2}}] cm²
+#| loesung
+$A = \frac12 \cdot (a + c) \cdot h = \frac12 \cdot ({{a}} + {{c}}) \cdot {{h}} = \frac12 \cdot {{a+c}} \cdot {{h}} = {{(a+c)*h/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Zuerst die beiden parallelen Seiten addieren.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-geo-tra-2
+#| zufall: |
+#|   i = 1..5
+#|   b = ({5, 5, 10, 10, 13})[i]
+#|   h = ({4, 3, 8, 6, 12})[i]
+#|   s = ({3, 4, 6, 8, 5})[i]
+#|   c = 3..8
+#|   a = c + 2*s
+Ein gleichschenkliges Trapez hat die parallelen Seiten $a = {{a}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Die beiden Schenkel sind je ${{b}}\,\text{cm}$ lang, die Höhe beträgt ${{h}}\,\text{cm}$. Wie groß ist der Flächeninhalt?
+
+_[{{(a+c)*h/2}}] cm²
+#| loesung
+Gebraucht werden nur die parallelen Seiten und die Höhe, die Schenkel ${{b}}\,\text{cm}$ nicht:
+
+$A = \frac12 \cdot ({{a}} + {{c}}) \cdot {{h}} = {{(a+c)*h/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Die Schenkel sind nicht die Höhe. Welche Seiten sind parallel?
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-geo-tra-3
+#| zufall: |
+#|   m = 3.5..11.5 schritt 0.5
+#|   h = 3..8
+Die Mittellinie eines Trapezes ist $m = {{m}}\,\text{cm}$ lang, die Höhe beträgt $h = {{h}}\,\text{cm}$. Wie groß ist der Flächeninhalt?
+
+_[{{m*h}}] cm²
+#| loesung
+Mit der Mittellinie gilt $A = m \cdot h = {{m}} \cdot {{h}} = {{m*h}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Die Mittellinie ist der Mittelwert von $a$ und $c$. Dann bleibt ein „Rechteck“ übrig.
+:::
+
+**Aufgabe 4** ★★★
+
+```{math-exercise}
+#| label: k8-geo-tra-4
+#| zufall: |
+#|   a = 6..14
+#|   c = 2..8
+#|   h = 2..8
+#|   bedingung: c < a
+#|   bedingung: ((a + c) * h) % 2 == 0
+#|   A = (a + c) * h / 2
+Ein Trapez hat den Flächeninhalt $A = {{A}}\,\text{cm}^2$, die Höhe $h = {{h}}\,\text{cm}$ und die parallele Seite $a = {{a}}\,\text{cm}$. Wie lang ist die andere parallele Seite $c$?
+
+$c =$ _[{{c}}] cm
+#| loesung
+${{A}} = \frac12 \cdot ({{a}} + c) \cdot {{h}}$
+
+Beide Seiten mal $2$ und durch ${{h}}$: ${{a}} + c = {{2*A}} : {{h}} = {{a+c}}$.
+
+Also $c = {{a+c}} - {{a}} = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne rückwärts: Mal $2$, geteilt durch $h$ ergibt die Summe $a + c$.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-geo-tra-5
+#| zufall: |
+#|   a = 6..14
+#|   c = 2..8
+#|   h = 3..8
+#|   bedingung: c < a
+#|   bedingung: (a + c) % 2 == 0
+Ein Trapez hat die parallelen Seiten $a = {{a}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Ein Parallelogramm hat dieselbe Höhe und denselben Flächeninhalt. Wie lang ist seine Grundseite?
+
+$g =$ _[{{(a+c)/2}}] cm
+#| loesung
+Trapez: $A = \frac12 \cdot ({{a}} + {{c}}) \cdot {{h}} = {{(a+c)*h/2}}\,\text{cm}^2$.
+
+Parallelogramm: ${{(a+c)*h/2}} = g \cdot {{h}}$, also $g = {{(a+c)/2}}\,\text{cm}$. Das ist genau die Mittellinie des Trapezes.
+```
+
+::: {.hint}
+Setze die beiden Flächeninhalte gleich. Die Höhe ist in beiden Formeln gleich.
+:::
+
+**Aufgabe 6** ★★ 🏡 Sachaufgabe
+
+Ein Grundstück hat die Form eines Trapezes: parallele Seiten $40\,\text{m}$ und $30\,\text{m}$, Abstand $25\,\text{m}$. Wie groß ist es? Was kostet es bei $150$ € pro m²?
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-3
+#| field-labels: Fläche, Preis
+Fläche: _[875] m²
+Preis: _[131250] €
+```
+
+::: {.hint}
+$\frac12 \cdot 70 \cdot 25$.
+:::
+
+::: {.solution}
+$875\,\text{m}^2$; $131\,250$ €.
+:::
+
+## 4 · Zusammengesetzte Figuren
+
+Viele Figuren sind weder Dreieck noch Trapez, sondern aus mehreren Teilen gebaut. Dann hilft eine von zwei Ideen: **zerlegen** (Teilflächen berechnen und addieren) oder **ergänzen** (erst ein größeres Rechteck berechnen, dann das Fehlende abziehen).
+
+::: {.merke}
+- **Zerlegen:** Teilflächen berechnen und **addieren**.
+- **Ergänzen:** Gesamtfläche minus fehlendes Stück.
+- Auch hier gilt: Skizze machen, Teile benennen, Maße eintragen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Haus mit Giebel"}
+Die Vorderseite eines Hauses besteht aus einem Rechteck und einem aufgesetzten Dreieck (Giebel). Es ist $b = 8\,\text{m}$, $h_1 = 5\,\text{m}$ und $h_2 = 3\,\text{m}$. Berechne die Fläche der ganzen Vorderseite.
+
+{{< include _svg/haus_b.html >}}
+
+::: {.schritt frage="Wie zerlegst du die Figur?"}
+In ein **Rechteck** (Breite $b$, Höhe $h_1$) und ein **Dreieck** (Grundseite $b$, Höhe $h_2$).
+:::
+
+::: {.schritt}
+Rechteck: $8 \cdot 5 = 40\,\text{m}^2$.
+
+Dreieck: $\frac12 \cdot 8 \cdot 3 = 12\,\text{m}^2$.
+:::
+
+::: {.schritt}
+Zusammen: $40 + 12 = 52\,\text{m}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/haus_b.html >}}
+
+```{math-exercise}
+#| label: k8-geo-zus-1
+#| field-labels: Rechteck, Dreieck, Gesamt
+#| zufall: |
+#|   b = {4, 6, 8, 10}
+#|   h1 = 3..7
+#|   h2 = 2..6
+Eine Figur besteht aus einem Rechteck und einem aufgesetzten Dreieck wie in der Skizze: $b = {{b}}\,\text{cm}$, $h_1 = {{h1}}\,\text{cm}$, $h_2 = {{h2}}\,\text{cm}$.
+
+Rechteck: _[{{b*h1}}] cm²
+Dreieck: _[{{b*h2/2}}] cm²
+Gesamt: _[{{b*h1 + b*h2/2}}] cm²
+#| loesung
+Rechteck: ${{b}} \cdot {{h1}} = {{b*h1}}\,\text{cm}^2$
+
+Dreieck: $\frac12 \cdot {{b}} \cdot {{h2}} = {{b*h2/2}}\,\text{cm}^2$
+
+Gesamt: ${{b*h1}} + {{b*h2/2}} = {{b*h1 + b*h2/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Das Dreieck sitzt auf der Seite $b$ des Rechtecks: Beide haben dieselbe Grundseite.
+:::
+
+**Aufgabe 2** ★★
+
+{{< include _svg/lform_b.html >}}
+
+```{math-exercise}
+#| label: k8-geo-zus-2
+#| zufall: |
+#|   a = 8..14
+#|   h = 6..12
+#|   c = 2..5
+#|   d = 2..5
+Die L-förmige Figur entsteht aus einem Rechteck mit $a = {{a}}\,\text{cm}$ und $h = {{h}}\,\text{cm}$, aus dem unten rechts ein Rechteck mit $c = {{c}}\,\text{cm}$ und $d = {{d}}\,\text{cm}$ herausgeschnitten wurde. Wie groß ist die Figur?
+
+_[{{a*h - c*d}}] cm²
+#| loesung
+Großes Rechteck: ${{a}} \cdot {{h}} = {{a*h}}\,\text{cm}^2$
+
+Fehlendes Stück: ${{c}} \cdot {{d}} = {{c*d}}\,\text{cm}^2$
+
+Rest: ${{a*h}} - {{c*d}} = {{a*h - c*d}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Ergänzen ist hier einfacher als Zerlegen: erst das ganze Rechteck, dann das fehlende Stück abziehen.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-geo-zus-3
+#| zufall: |
+#|   a = {20, 30}
+#|   b = {20, 24}
+#|   g = {10, 12, 14}
+#|   h = {8, 10, 12}
+Aus einem rechteckigen Blech mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$ wird in der Mitte ein Dreieck mit der Grundseite ${{g}}\,\text{cm}$ und der Höhe ${{h}}\,\text{cm}$ ausgesägt. Wie groß ist das Blech danach?
+
+_[{{a*b - g*h/2}}] cm²
+#| loesung
+Blech: ${{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$
+
+Dreieck: $\frac12 \cdot {{g}} \cdot {{h}} = {{g*h/2}}\,\text{cm}^2$
+
+Rest: ${{a*b}} - {{g*h/2}} = {{a*b - g*h/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Hier wird etwas weggenommen: Gesamtfläche minus Ausschnitt.
+:::
+
+**Aufgabe 4** ★★★
+
+{{< include _svg/haus_b.html >}}
+
+```{math-exercise}
+#| label: k8-geo-zus-4
+#| zufall: |
+#|   b = {4, 6, 8, 10}
+#|   h1 = 3..6
+#|   h2 = 2..5
+#|   Ages = b*h1 + b*h2/2
+Die Figur aus Rechteck und Dreieck (siehe Skizze) hat die Breite $b = {{b}}\,\text{cm}$, die Rechteckhöhe $h_1 = {{h1}}\,\text{cm}$ und insgesamt den Flächeninhalt ${{Ages}}\,\text{cm}^2$. Wie hoch ist das aufgesetzte Dreieck?
+
+$h_2 =$ _[{{h2}}] cm
+#| loesung
+Rechteck: ${{b}} \cdot {{h1}} = {{b*h1}}\,\text{cm}^2$.
+
+Für das Dreieck bleibt ${{Ages}} - {{b*h1}} = {{b*h2/2}}\,\text{cm}^2$ übrig.
+
+${{b*h2/2}} = \frac12 \cdot {{b}} \cdot h_2$, also $h_2 = {{b*h2}} : {{b}} = {{h2}}\,\text{cm}$.
+```
+
+::: {.hint}
+Ziehe zuerst die Rechteckfläche von der Gesamtfläche ab. Was übrig bleibt, ist das Dreieck.
+:::
+
+**Aufgabe 5** ★★ 🎨 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-geo-zus-5
+#| field-labels: Wandfläche, Eimer
+#| zufall: |
+#|   b = {6, 8, 10}
+#|   h1 = {4, 5}
+#|   h2 = {2, 3}
+#|   fw = {1, 2}
+#|   fh = {1, 2}
+#|   W = b*h1 + b*h2/2 - 2*fw*fh
+Die Giebelwand eines Hauses ist ein Rechteck (${{b}}\,\text{m}$ breit, ${{h1}}\,\text{m}$ hoch) mit einem aufgesetzten Dreieck (Höhe ${{h2}}\,\text{m}$). Zwei gleiche rechteckige Fenster (je ${{fw}}\,\text{m}$ breit und ${{fh}}\,\text{m}$ hoch) werden nicht gestrichen. Ein Eimer Farbe reicht für $12\,\text{m}^2$. Wie groß ist die Fläche, die gestrichen wird, und wie viele Eimer braucht man mindestens?
+
+Wandfläche: _[{{W}}] m²
+Eimer: _[{{ceil(W/12)}}]
+#| loesung
+Rechteck: ${{b*h1}}\,\text{m}^2$. Dreieck: $\frac12 \cdot {{b}} \cdot {{h2}} = {{b*h2/2}}\,\text{m}^2$.
+
+Fenster: $2 \cdot {{fw}} \cdot {{fh}} = {{2*fw*fh}}\,\text{m}^2$.
+
+Wand: ${{b*h1}} + {{b*h2/2}} - {{2*fw*fh}} = {{W}}\,\text{m}^2$.
+
+Eimer: ${{W}} : 12 = {{round(W/12, 2)}}$, aufgerundet **{{ceil(W/12)}}** Eimer.
+```
+
+::: {.hint}
+Erst Rechteck und Dreieck addieren, dann die Fenster abziehen. Bei den Eimern aufrunden.
+:::
+
+## 5 · Alles gemischt
+
+Jetzt kommen alle Figuren durcheinander. Erst erkennst du die Figur, dann wählst du die passende Formel. Mit der Skizze fällt das leichter.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Formel passt?"}
+Ein Fenster hat die Form eines Trapezes. Die parallelen Seiten sind $1{,}2\,\text{m}$ und $0{,}8\,\text{m}$ lang, ihr Abstand beträgt $0{,}9\,\text{m}$. Wie groß ist die Glasfläche?
+
+::: {.schritt frage="Welche Figur ist es, und was ist gegeben?"}
+Ein **Trapez** (zwei parallele Seiten, Abstand = Höhe): $a = 1{,}2\,\text{m}$, $c = 0{,}8\,\text{m}$, $h = 0{,}9\,\text{m}$.
+:::
+
+::: {.schritt}
+$A = \frac12 \cdot (1{,}2 + 0{,}8) \cdot 0{,}9 = \frac12 \cdot 2 \cdot 0{,}9 = 0{,}9\,\text{m}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Päckchen
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-1
+#| field-labels: a, b, c
+a) Dreieck, $g = 8\,\text{cm}$, $h = 5\,\text{cm}$: _[20] cm²
+b) Parallelogramm, $g = 7\,\text{cm}$, $h = 4\,\text{cm}$: _[28] cm²
+c) Trapez, $a = 9$, $c = 5$, $h = 4$ (cm): _[28] cm²
+```
+
+::: {.hint}
+Formeln aus dem Merkkasten.
+:::
+
+::: {.solution}
+a) 20 b) 28 c) $\frac12 \cdot 14 \cdot 4 = 28$
+:::
+
+Ab hier steht nicht mehr dabei, welche Figur gemeint ist – das erkennst du selbst. Die Aufgaben 2 bis 6 sind **gemischte Sachaufgaben**.
+
+**Aufgabe 2** ★★ 🌞 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-geo-mix-2
+#| zufall: |
+#|   g = {4, 6, 8}
+#|   h = {3, 4, 5}
+Ein dreieckiges Sonnensegel über der Terrasse hat eine Kante von ${{g}}\,\text{m}$ Länge, die gegenüberliegende Ecke liegt ${{h}}\,\text{m}$ von dieser Kante entfernt (senkrecht gemessen). Wie viele Quadratmeter Stoff werden gebraucht?
+
+_[{{g*h/2}}] m²
+#| loesung
+Es ist ein Dreieck: $A = \frac12 \cdot {{g}} \cdot {{h}} = {{g*h/2}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Welche Figur ist ein Sonnensegel mit drei Ecken?
+:::
+
+**Aufgabe 3** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-geo-mix-3
+#| field-labels: Fläche, Kosten
+#| zufall: |
+#|   a = {20, 24, 28}
+#|   c = {12, 16}
+#|   h = {10, 12}
+#|   p = {30, 40}
+Der Boden eines Skateparks ist ein Trapez: Die parallelen Seiten sind ${{a}}\,\text{m}$ und ${{c}}\,\text{m}$ lang, ihr Abstand beträgt ${{h}}\,\text{m}$. Der Beton kostet ${{p}}$ € pro m². Wie groß ist die Fläche, und was kostet der Beton?
+
+Fläche: _[{{(a+c)*h/2}}] m²
+Kosten: _[{{(a+c)*h/2*p}}] €
+#| loesung
+$A = \frac12 \cdot ({{a}} + {{c}}) \cdot {{h}} = {{(a+c)*h/2}}\,\text{m}^2$
+
+Kosten: ${{(a+c)*h/2}} \cdot {{p}} = {{(a+c)*h/2*p}}$ €
+```
+
+::: {.hint}
+Zuerst die Fläche, dann den Preis pro m² einsetzen.
+:::
+
+**Aufgabe 4** ★★ 🪟 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-geo-mix-4
+#| zufall: |
+#|   n = {4, 6, 8}
+#|   g = {1.5, 2.5}
+#|   h = {2, 3}
+Eine Glasfassade besteht aus ${{n}}$ gleichen parallelogrammförmigen Scheiben. Jede Scheibe hat die Grundseite ${{g}}\,\text{m}$ und die Höhe ${{h}}\,\text{m}$. Wie groß ist die gesamte Glasfläche?
+
+_[{{n*g*h}}] m²
+#| loesung
+Eine Scheibe: ${{g}} \cdot {{h}} = {{g*h}}\,\text{m}^2$.
+
+Alle ${{n}}$ Scheiben: ${{n}} \cdot {{g*h}} = {{n*g*h}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Parallelogramm: Grundseite mal Höhe, dann mal die Anzahl der Scheiben.
+:::
+
+**Aufgabe 5** ★★★ 🌱 Sachaufgabe
+
+Ein Garten ist ein Trapez mit den parallelen Seiten $18\,\text{m}$ und $10\,\text{m}$ und dem Abstand $12\,\text{m}$. Ein Drittel davon wird Rasen, der Rest Gemüsebeet. Wie groß ist das Gemüsebeet?
+
+```{math-exercise}
+#| label: k8-geo-mix-5
+_[112] m²
+```
+
+::: {.hint}
+Zwei Schritte: Erst die Gartenfläche, dann der Anteil, der übrig bleibt ($\frac23$).
+:::
+
+::: {.solution}
+$A = \frac12 \cdot (18 + 10) \cdot 12 = 168\,\text{m}^2$. Rasen: $168 : 3 = 56\,\text{m}^2$. Beet: $168 - 56 = 112\,\text{m}^2$.
+:::
+
+**Aufgabe 6** ★★★ ✂️ Sachaufgabe
+
+Lea schneidet aus parallelogrammförmigem Bastelpapier ($A = 96\,\text{cm}^2$, Grundseite $12\,\text{cm}$) ein Dreieck mit **derselben Grundseite und derselben Höhe** heraus. Wie hoch ist das Papier, und wie groß ist das Dreieck?
+
+```{math-exercise}
+#| label: k8-geo-mix-6
+#| field-labels: Höhe, Dreieck
+Höhe: _[8] cm
+Dreieck: _[48] cm²
+```
+
+::: {.hint}
+Erst die Höhe aus dem Parallelogramm. Das Dreieck hat dieselben Maße, aber den Faktor $\frac12$.
+:::
+
+::: {.solution}
+$h = 96 : 12 = 8\,\text{cm}$. Dreieck: $\frac12 \cdot 12 \cdot 8 = 48\,\text{cm}^2$ (die Hälfte des Parallelogramms).
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+Ein Drachenviereck hat die Diagonalen $e = 12\,\text{cm}$ und $f = 7\,\text{cm}$. Zerlege es in zwei Dreiecke und berechne die Fläche.
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-5
+_[42] cm²
+```
+
+::: {.hint}
+Die Diagonale $e$ ist Grundseite beider Dreiecke, ihre Höhen ergeben zusammen $f$.
+:::
+
+::: {.solution}
+$\frac12 \cdot e \cdot f = 42\,\text{cm}^2$.
+:::

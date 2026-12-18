@@ -1,0 +1,133 @@
+---
+title: "Test: Dreiecke und Vierecke"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Die Skizzen sind nicht maßstabsgetreu. Zahlenantworten ohne Einheit, die Einheit steht hinter dem Feld. Bei den Kongruenzsätzen schreibst du `SSS`, `SWS`, `WSW` oder `SsW`.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Flächeninhalte** (3 P.)
+
+```{math-exercise}
+#| label: k8-geo-test-1
+#| thema: klasse-8/02-dreiecke-vierecke/01-flaechen
+#| field-labels: a, b, c
+a) Dreieck mit $g = 12\,\text{cm}$ und $h = 7\,\text{cm}$: _[42] cm²
+b) Parallelogramm mit $g = 8\,\text{cm}$ und $h = 7{,}5\,\text{cm}$: _[60] cm²
+c) Trapez mit $a = 11\,\text{cm}$, $c = 7\,\text{cm}$ und $h = 6\,\text{cm}$: _[54] cm²
+```
+
+::: {.solution}
+a) $\frac12 \cdot 12 \cdot 7 = 42$ b) $8 \cdot 7{,}5 = 60$ c) $\frac12 \cdot (11 + 7) \cdot 6 = 54$
+:::
+
+**Aufgabe 2 – Höhe gesucht** (2 P.)
+
+```{math-exercise}
+#| label: k8-geo-test-2
+#| thema: klasse-8/02-dreiecke-vierecke/01-flaechen
+#| field-labels: a, b
+a) Ein Dreieck hat die Fläche $45\,\text{cm}^2$ und die Grundseite $9\,\text{cm}$. Die Höhe ist _[10] cm
+b) Ein Trapez hat die Fläche $70\,\text{cm}^2$ und die parallelen Seiten $12\,\text{cm}$ und $8\,\text{cm}$. Die Höhe ist _[7] cm
+```
+
+::: {.solution}
+a) $h = 2 \cdot 45 : 9 = 10$ b) $70 = \frac12 \cdot 20 \cdot h$, also $h = 7$.
+:::
+
+**Aufgabe 3 – Zusammengesetzte Figur** (3 P.): Ein Rechteck ($10\,\text{cm}$ breit, $6\,\text{cm}$ hoch) trägt oben ein Dreieck mit derselben Grundseite und der Höhe $4\,\text{cm}$.
+
+```{math-exercise}
+#| label: k8-geo-test-3
+#| thema: klasse-8/02-dreiecke-vierecke/02-trapez-zusammengesetzt
+#| field-labels: Rechteck, Dreieck, Gesamt
+Rechteck: _[60] cm²
+Dreieck: _[20] cm²
+Gesamt: _[80] cm²
+```
+
+::: {.solution}
+Rechteck: $10 \cdot 6 = 60$. Dreieck: $\frac12 \cdot 10 \cdot 4 = 20$. Gesamt: $80\,\text{cm}^2$.
+:::
+
+**Aufgabe 4 – Kongruenzsätze** (4 P.): Zwei Dreiecke stimmen jeweils in diesen Stücken überein. Welcher Satz gilt?
+
+```{math-exercise}
+#| label: k8-geo-test-4
+#| thema: klasse-8/02-dreiecke-vierecke/03-kongruenz
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) $b = 6\,\text{cm}$, $c = 9\,\text{cm}$, $\alpha = 35°$ (zwischen $b$ und $c$): _[SWS]
+b) $a = 5\,\text{cm}$, $b = 7\,\text{cm}$, $c = 8\,\text{cm}$: _[SSS]
+c) $c = 7\,\text{cm}$, $\alpha = 50°$, $\beta = 60°$: _[WSW]
+d) $a = 8\,\text{cm}$, $b = 5\,\text{cm}$, $\alpha = 40°$ ($a$ ist die längere Seite): _[SsW]
+```
+
+::: {.solution}
+a) SWS (Winkel zwischen den Seiten) b) SSS c) WSW d) SsW (Winkel liegt der längeren Seite gegenüber).
+:::
+
+**Aufgabe 5 – Entsprechende Stücke** (3 P.): Es gilt $\triangle ABC \cong \triangle XYZ$ mit $|AB| = 7\,\text{cm}$, $|BC| = 9\,\text{cm}$ und $\gamma = 55°$ (Winkel bei $C$).
+
+```{math-exercise}
+#| label: k8-geo-test-5
+#| thema: klasse-8/02-dreiecke-vierecke/03-kongruenz
+#| field-labels: XY, YZ, ζ
+$|XY| =$ _[7] cm
+$|YZ| =$ _[9] cm
+Der Winkel $\zeta$ bei $Z$ ist _[55]°
+```
+
+::: {.solution}
+$A \leftrightarrow X$, $B \leftrightarrow Y$, $C \leftrightarrow Z$: $|XY| = |AB| = 7$, $|YZ| = |BC| = 9$, $\zeta = \gamma = 55°$.
+:::
+
+**Aufgabe 6 – Mittelsenkrechte und Umkreis** (3 P.)
+
+```{math-exercise}
+#| label: k8-geo-test-6
+#| thema: klasse-8/02-dreiecke-vierecke/04-mittelsenkrechte-umkreis
+#| field-labels: a, b, c
+a) $P$ liegt auf der Mittelsenkrechten von $AB$, $|PA| = 8{,}5\,\text{cm}$. Dann ist $|PB| =$ _[8.5] cm
+b) Ein rechtwinkliges Dreieck hat die Hypotenuse $26\,\text{cm}$. Der Umkreisradius ist _[13] cm
+c) $M$ ist der Umkreismittelpunkt, $\angle AMB = 70°$. Dann ist $\angle MAB =$ _[55]°
+```
+
+::: {.solution}
+a) $8{,}5$ b) $26 : 2 = 13$ c) Das Dreieck $ABM$ ist gleichschenklig: $(180° - 70°) : 2 = 55°$.
+:::
+
+**Aufgabe 7 – Winkelhalbierende und Inkreis** (3 P.)
+
+```{math-exercise}
+#| label: k8-geo-test-7
+#| thema: klasse-8/02-dreiecke-vierecke/05-winkelhalbierende-inkreis
+#| field-labels: a, b, c
+a) Eine Winkelhalbierende teilt einen Winkel von $84°$. Jeder Teilwinkel ist _[42]°
+b) Im Dreieck $ABC$ ist $\alpha = 58°$ und $\beta = 72°$. Die Winkelhalbierenden schneiden sich in $I$. Dann ist $\angle AIB =$ _[115]°
+c) Ein Dreieck hat die Seiten $7\,\text{cm}$, $24\,\text{cm}$ und $25\,\text{cm}$ und die Fläche $84\,\text{cm}^2$. Der Inkreisradius ist _[3] cm
+```
+
+::: {.solution}
+a) $84° : 2 = 42°$ b) $\angle IAB = 29°$, $\angle IBA = 36°$, also $180° - 29° - 36° = 115°$ c) $u = 56\,\text{cm}$, $\rho = 2A : u = 168 : 56 = 3\,\text{cm}$.
+:::
+
+**Aufgabe 8 – Sachaufgabe Garten** (2 P.): Ein Garten ist ein Trapez mit den parallelen Seiten $20\,\text{m}$ und $14\,\text{m}$ und dem Abstand $9\,\text{m}$. Rollrasen kostet $2$ € pro m².
+
+```{math-exercise}
+#| label: k8-geo-test-8
+#| thema: klasse-8/02-dreiecke-vierecke/02-trapez-zusammengesetzt
+#| field-labels: Fläche, Kosten
+Fläche: _[153] m²
+Kosten: _[306] €
+```
+
+::: {.solution}
+$A = \frac12 \cdot (20 + 14) \cdot 9 = 153\,\text{m}^2$. Kosten: $153 \cdot 2 = 306$ €.
+:::
+
+:::

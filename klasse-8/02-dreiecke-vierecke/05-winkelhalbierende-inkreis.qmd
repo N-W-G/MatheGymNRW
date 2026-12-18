@@ -1,0 +1,440 @@
+---
+title: "Winkelhalbierende und Inkreis"
+description: "Winkelhalbierende, Schnittpunkt der Winkelhalbierenden im Dreieck und der Inkreis."
+engine: markdown
+---
+
+Zwei Straßen kreuzen sich, und ein Spielplatz soll von beiden Straßen gleich weit entfernt liegen. Oder: Aus einer dreieckigen Holzplatte soll die größte runde Scheibe gesägt werden. Dafür brauchst du **Winkelhalbierende** und den **Inkreis**. Die Skizzen sind nicht maßstabsgetreu.
+
+## Im Bild
+
+Mit **‹ ›** siehst du jeweils weitere Beispiele.
+
+:::::::: {.panel-tabset}
+
+### Winkelhalbierende
+
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
+{{< include _svg/wh_1.html >}}
+
+::: {.bsp-cap}
+Ein Winkel von $60°$: $w$ teilt ihn in zweimal $30°$. Die roten Striche zeigen gleiche Abstände von $P$ zu den Schenkeln.
+:::
+::::
+
+:::: {.ib-bsp}
+{{< include _svg/wh_2.html >}}
+
+::: {.bsp-cap}
+Ein rechter Winkel: zweimal $45°$.
+:::
+::::
+
+:::: {.ib-bsp}
+{{< include _svg/wh_3.html >}}
+
+::: {.bsp-cap}
+Ein stumpfer Winkel von $120°$: zweimal $60°$.
+:::
+::::
+
+:::::
+
+::: {.be-text}
+Die **Winkelhalbierende** $w$ teilt einen Winkel in zwei gleich große Teile.
+
+Jeder Punkt $P$ auf $w$ hat von **beiden Schenkeln denselben Abstand**. Der Abstand wird immer **senkrecht** zum Schenkel gemessen.
+:::
+::::::
+
+### Inkreis
+
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
+{{< include _svg/ik_1.html >}}
+
+::: {.bsp-cap}
+Spitzwinkliges Dreieck: Die drei Winkelhalbierenden treffen sich im Punkt $I$.
+:::
+::::
+
+:::: {.ib-bsp}
+{{< include _svg/ik_2.html >}}
+
+::: {.bsp-cap}
+Rechtwinkliges Dreieck: Der Kreis berührt alle drei Seiten.
+:::
+::::
+
+:::: {.ib-bsp}
+{{< include _svg/ik_3.html >}}
+
+::: {.bsp-cap}
+Auch beim stumpfwinkligen Dreieck liegt $I$ **innerhalb** und der Inkreis im Dreieck.
+:::
+::::
+
+:::::
+
+::: {.be-text}
+Die drei Winkelhalbierenden eines Dreiecks schneiden sich in **einem** Punkt $I$. Er hat von allen drei **Seiten** denselben Abstand $\rho$ (sprich: „rho“).
+
+Der Kreis um $I$ mit dem Radius $\rho$ berührt alle drei Seiten: der **Inkreis**. Er liegt immer im Dreieck.
+:::
+::::::
+
+::::::::
+
+## 3 · Winkelhalbierende
+
+::: {.merke}
+Die Winkelhalbierende $w$ eines Winkels
+
+- teilt ihn in **zwei gleich große** Winkel,
+- besteht aus allen Punkten, die von **beiden Schenkeln** gleich weit entfernt sind (Abstand senkrecht gemessen).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkelhalbierende nutzen"}
+Zwei Strahlen bilden einen Winkel von $68°$. Der Punkt $P$ liegt auf der Winkelhalbierenden und ist $3\,\text{cm}$ vom einen Schenkel entfernt. Wie groß ist der Winkel zwischen $w$ und einem Schenkel, und wie weit ist $P$ vom anderen Schenkel entfernt?
+
+::: {.schritt frage="Wie teilt w den Winkel?"}
+In zwei gleich große Teile: $68° : 2 = 34°$. Der Winkel zwischen $w$ und jedem Schenkel ist $34°$.
+:::
+
+::: {.schritt}
+Jeder Punkt auf $w$ hat von beiden Schenkeln **denselben** Abstand. Also ist $P$ auch vom anderen Schenkel $3\,\text{cm}$ entfernt.
+:::
+:::
+
+::: {.schrittweise titel="Winkelhalbierende zeichnen"}
+Wie halbierst du einen Winkel mit Zirkel und Lineal?
+
+::: {.schritt frage="Womit fängst du an?"}
+Stich in den Scheitel $S$ und zeichne einen Kreisbogen, der beide Schenkel schneidet.
+:::
+
+::: {.schritt}
+Stich in beide Schnittpunkte nacheinander ein und zeichne mit **demselben Radius** zwei Bögen, die sich innerhalb des Winkels schneiden.
+:::
+
+::: {.schritt}
+Verbinde den Scheitel mit diesem Schnittpunkt: Das ist die Winkelhalbierende.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-geo-wh-1
+#| zufall: |
+#|   a = {30, 40, 50, 64, 70, 80, 90, 110, 120}
+Ein Winkel ist ${{a}}°$ groß. Die Winkelhalbierende teilt ihn in zwei Teilwinkel. Wie groß ist jeder?
+
+_[{{a/2}}]°
+#| loesung
+${{a}}° : 2 = {{a/2}}°$
+```
+
+::: {.hint}
+Halbierende heißt: durch zwei teilen.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-geo-wh-2
+#| zufall: |
+#|   x = 15..65
+Die Winkelhalbierende teilt einen Winkel in zwei Teilwinkel von je ${{x}}°$. Wie groß ist der ganze Winkel?
+
+_[{{2*x}}]°
+#| loesung
+Zwei gleich große Teile: $2 \cdot {{x}}° = {{2*x}}°$.
+```
+
+::: {.hint}
+Das ist die Umkehrung: Zwei gleiche Teile ergeben den ganzen Winkel.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-geo-wh-3
+#| field-labels: Abstand, Winkel
+#| zufall: |
+#|   d = {2, 2.5, 3, 4, 4.5, 6}
+#|   a = {40, 50, 60, 80, 100, 120}
+Der Punkt $P$ liegt auf der Winkelhalbierenden eines Winkels von ${{a}}°$. Er ist ${{d}}\,\text{cm}$ vom ersten Schenkel entfernt.
+
+Abstand zum zweiten Schenkel: _[{{d}}] cm
+Winkel zwischen $w$ und dem zweiten Schenkel: _[{{a/2}}]°
+#| loesung
+Alle Punkte auf $w$ haben von beiden Schenkeln denselben Abstand: ${{d}}\,\text{cm}$.
+
+Der Winkel zwischen $w$ und jedem Schenkel ist die Hälfte: ${{a}}° : 2 = {{a/2}}°$.
+```
+
+::: {.hint}
+Zwei Eigenschaften der Winkelhalbierenden: gleiche Abstände, gleich große Teilwinkel.
+:::
+
+**Aufgabe 4** ★★ 🛝 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-geo-wh-4
+#| field-labels: Abstand, Winkel
+#| zufall: |
+#|   a = {40, 60, 80, 100}
+#|   d = {60, 80, 120, 150}
+Zwei gerade Straßen kreuzen sich unter einem Winkel von ${{a}}°$. Ein Spielplatz soll in diesem Winkel liegen und von beiden Straßen gleich weit entfernt sein. Er liegt ${{d}}\,\text{m}$ von der ersten Straße entfernt (senkrecht gemessen).
+
+Abstand zur zweiten Straße: _[{{d}}] m
+Winkel zwischen erster Straße und Verbindungsweg Kreuzung–Spielplatz: _[{{a/2}}]°
+#| loesung
+Der Spielplatz liegt auf der Winkelhalbierenden des Kreuzungswinkels. Also ist er auch ${{d}}\,\text{m}$ von der zweiten Straße entfernt.
+
+Der Weg von der Kreuzung zum Spielplatz liegt auf der Winkelhalbierenden: ${{a}}° : 2 = {{a/2}}°$.
+```
+
+::: {.hint}
+Auf welcher Linie liegen alle Punkte, die von zwei Geraden gleich weit entfernt sind?
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-geo-wh-5
+#| field-labels: Nebenwinkel, Winkel zwischen den Halbierenden
+#| zufall: |
+#|   a = {40, 50, 60, 70, 80, 110}
+Zwei Geraden schneiden sich. Ein Winkel ist $\alpha = {{a}}°$, sein Nebenwinkel heißt $\beta$. Man zeichnet die Winkelhalbierende von $\alpha$ und die von $\beta$.
+
+$\beta =$ _[{{180 - a}}]°
+Winkel zwischen den beiden Winkelhalbierenden: _[90]°
+#| loesung
+Nebenwinkel ergänzen sich zu $180°$: $\beta = 180° - {{a}}° = {{180 - a}}°$.
+
+Die Winkelhalbierenden bilden die Winkel $\alpha : 2 = {{a/2}}°$ und $\beta : 2 = {{(180 - a)/2}}°$, die nebeneinander liegen: ${{a/2}}° + {{(180 - a)/2}}° = 90°$.
+
+Das gilt für jeden Winkel $\alpha$: $\frac{\alpha + \beta}{2} = \frac{180°}{2} = 90°$.
+```
+
+::: {.hint}
+Die beiden Teilwinkel liegen nebeneinander. Was ergeben sie zusammen?
+:::
+
+## 4 · Inkreis
+
+::: {.merke}
+- Die drei Winkelhalbierenden eines Dreiecks schneiden sich in **einem** Punkt $I$.
+- $I$ hat von allen drei **Seiten** denselben Abstand $\rho$.
+- Der Kreis um $I$ mit Radius $\rho$ ist der **Inkreis**. Er berührt alle drei Seiten und liegt immer im Dreieck.
+- Umfang $u = a + b + c$, dann gilt $A = \frac12 \cdot \rho \cdot u$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkel am Inkreismittelpunkt"}
+Im Dreieck $ABC$ sind $\alpha = 64°$ und $\beta = 48°$. Die Winkelhalbierenden von $\alpha$ und $\beta$ schneiden sich im Punkt $I$. Wie groß ist $\varphi = \angle AIB$?
+
+{{< include _svg/inkreis_winkel.html >}}
+
+::: {.schritt frage="Welche Winkel hat das Dreieck ABI?"}
+Bei $A$ steht die Hälfte von $\alpha$: $64° : 2 = 32°$. Bei $B$ steht die Hälfte von $\beta$: $48° : 2 = 24°$.
+:::
+
+::: {.schritt}
+Winkelsumme im Dreieck $ABI$: $\varphi = 180° - 32° - 24° = 124°$.
+:::
+:::
+
+::: {.schrittweise titel="Fläche mit dem Inkreisradius"}
+Ein Dreieck hat die Seiten $a = 13\,\text{cm}$, $b = 14\,\text{cm}$ und $c = 15\,\text{cm}$. Der Inkreisradius ist $\rho = 4\,\text{cm}$. Wie groß ist der Flächeninhalt?
+
+{{< include _svg/ik_zerlegt.html >}}
+
+::: {.schritt frage="Wie zerlegst du das Dreieck?"}
+Verbinde $I$ mit den drei Ecken. Es entstehen drei Teildreiecke. Ihre Grundseiten sind $a$, $b$ und $c$, ihre Höhe ist jeweils der Inkreisradius $\rho$.
+:::
+
+::: {.schritt}
+$A = \frac12 \rho a + \frac12 \rho b + \frac12 \rho c = \frac12 \cdot \rho \cdot (a + b + c) = \frac12 \cdot \rho \cdot u$
+:::
+
+::: {.schritt}
+Umfang: $u = 13 + 14 + 15 = 42\,\text{cm}$.
+
+$A = \frac12 \cdot 4 \cdot 42 = 84\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-geo-ik-1
+#| field-labels: Seite a, Seite b, Seite c, Durchmesser
+#| zufall: |
+#|   r = 2..9
+Der Inkreis eines Dreiecks hat den Radius $\rho = {{r}}\,\text{cm}$. Wie weit ist der Mittelpunkt $I$ von jeder Seite entfernt (senkrecht gemessen)? Wie groß ist der Durchmesser des Inkreises?
+
+Abstand zu $a$: _[{{r}}] cm
+Abstand zu $b$: _[{{r}}] cm
+Abstand zu $c$: _[{{r}}] cm
+Durchmesser: _[{{2*r}}] cm
+#| loesung
+$I$ hat von allen drei Seiten denselben Abstand, nämlich den Radius $\rho = {{r}}\,\text{cm}$.
+
+Durchmesser: $2 \cdot {{r}} = {{2*r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Der Inkreis berührt jede Seite. Wie groß ist der Abstand vom Mittelpunkt zu einem Berührpunkt?
+:::
+
+**Aufgabe 2** ★ Umkreis oder Inkreis?
+
+Schreibe `Umkreis` oder `Inkreis`.
+
+```{math-exercise}
+#| label: k8-geo-ik-2
+#| mode: string_ci
+#| field-labels: a, b, c, d, e
+a) Der Kreis geht durch alle drei Ecken des Dreiecks. _[Umkreis]
+b) Der Kreis berührt alle drei Seiten des Dreiecks. _[Inkreis]
+c) Der Mittelpunkt ist der Schnittpunkt der Winkelhalbierenden. _[Inkreis]
+d) Der Mittelpunkt ist der Schnittpunkt der Mittelsenkrechten. _[Umkreis]
+e) Der Mittelpunkt kann außerhalb des Dreiecks liegen. _[Umkreis]
+```
+
+::: {.hint}
+Winkelhalbierende gehören zum Inkreis, Mittelsenkrechte zum Umkreis. Der Inkreis liegt immer im Dreieck.
+:::
+
+::: {.solution}
+a) Umkreis, b) Inkreis, c) Inkreis, d) Umkreis, e) Umkreis: Bei einem stumpfen Winkel liegt $M$ außerhalb. Der Inkreismittelpunkt liegt immer innen.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/inkreis_winkel.html >}}
+
+```{math-exercise}
+#| label: k8-geo-ik-3
+#| field-labels: Winkel IAB, Winkel IBA, φ
+#| zufall: |
+#|   a = {50, 60, 70, 80, 90}
+#|   b = {40, 50, 60, 70}
+Im Dreieck $ABC$ ist $\alpha = {{a}}°$ und $\beta = {{b}}°$. Die Winkelhalbierenden von $\alpha$ und $\beta$ schneiden sich im Inkreismittelpunkt $I$.
+
+$\angle IAB =$ _[{{a/2}}]°
+$\angle IBA =$ _[{{b/2}}]°
+$\varphi = \angle AIB =$ _[{{180 - a/2 - b/2}}]°
+#| loesung
+$\angle IAB = {{a}}° : 2 = {{a/2}}°$ und $\angle IBA = {{b}}° : 2 = {{b/2}}°$.
+
+Winkelsumme im Dreieck $ABI$: $\varphi = 180° - {{a/2}}° - {{b/2}}° = {{180 - a/2 - b/2}}°$.
+```
+
+::: {.hint}
+Im Dreieck $ABI$ kennst du zwei Winkel. Der dritte ist der gesuchte.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k8-geo-ik-4
+#| zufall: |
+#|   i = 1..6
+#|   a = ({3, 6, 5, 9, 8, 13})[i]
+#|   b = ({4, 8, 12, 12, 15, 14})[i]
+#|   c = ({5, 10, 13, 15, 17, 15})[i]
+#|   r = ({1, 2, 2, 3, 3, 4})[i]
+#|   u = a + b + c
+Ein Dreieck hat die Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Sein Inkreis hat den Radius $\rho = {{r}}\,\text{cm}$. Wie groß ist der Flächeninhalt?
+
+_[{{r*u/2}}] cm²
+#| loesung
+Umfang: $u = {{a}} + {{b}} + {{c}} = {{u}}\,\text{cm}$.
+
+$A = \frac12 \cdot \rho \cdot u = \frac12 \cdot {{r}} \cdot {{u}} = {{r*u/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Verwende $A = \frac12 \cdot \rho \cdot u$ mit dem Umfang $u$.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-geo-ik-5
+#| zufall: |
+#|   i = 1..6
+#|   a = ({3, 6, 5, 9, 8, 13})[i]
+#|   b = ({4, 8, 12, 12, 15, 14})[i]
+#|   c = ({5, 10, 13, 15, 17, 15})[i]
+#|   r = ({1, 2, 2, 3, 3, 4})[i]
+#|   u = a + b + c
+#|   A = r*u/2
+Ein Dreieck hat die Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$ und den Flächeninhalt $A = {{A}}\,\text{cm}^2$. Wie groß ist der Radius $\rho$ seines Inkreises?
+
+$\rho =$ _[{{r}}] cm
+#| loesung
+Umfang: $u = {{a}} + {{b}} + {{c}} = {{u}}\,\text{cm}$.
+
+${{A}} = \frac12 \cdot \rho \cdot {{u}}$, also $\rho = {{2*A}} : {{u}} = {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Stelle $A = \frac12 \cdot \rho \cdot u$ nach $\rho$ um.
+:::
+
+**Aufgabe 6** ★★★ 🪵 Sachaufgabe
+
+Eine dreieckige Holzplatte hat einen rechten Winkel und die Seiten $15\,\text{cm}$, $20\,\text{cm}$ und $25\,\text{cm}$. Aus ihr soll die **größte** runde Scheibe gesägt werden. Sie muss alle drei Kanten berühren. Welchen Durchmesser hat sie?
+
+```{math-exercise}
+#| label: k8-geo-ik-6
+_[10] cm
+```
+
+::: {.hint}
+Die größte Scheibe hat den Inkreis als Rand. Berechne zuerst die Fläche (die beiden kürzeren Seiten stehen senkrecht aufeinander), dann $\rho$.
+:::
+
+::: {.solution}
+$A = \frac12 \cdot 15 \cdot 20 = 150\,\text{cm}^2$, $u = 15 + 20 + 25 = 60\,\text{cm}$.
+
+$\rho = 2A : u = 300 : 60 = 5\,\text{cm}$. Durchmesser: $2 \cdot 5 = 10\,\text{cm}$.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+Ein rechtwinkliges Dreieck hat die Seiten $6\,\text{cm}$, $8\,\text{cm}$ und $10\,\text{cm}$. Bestimme den Radius $R$ seines Umkreises und den Radius $\rho$ seines Inkreises.
+
+```{math-exercise}
+#| label: k8-geo-ik-7
+#| field-labels: R, ρ
+$R =$ _[5] cm
+$\rho =$ _[2] cm
+```
+
+::: {.hint}
+Der Umkreis eines rechtwinkligen Dreiecks hat die Hypotenuse als Durchmesser. Für den Inkreis brauchst du die Fläche und den Umfang.
+:::
+
+::: {.solution}
+$R = 10 : 2 = 5\,\text{cm}$. $A = \frac12 \cdot 6 \cdot 8 = 24\,\text{cm}^2$, $u = 24\,\text{cm}$, also $\rho = 2 \cdot 24 : 24 = 2\,\text{cm}$.
+:::
