@@ -1,0 +1,351 @@
+---
+title: "Ordnen und Betrag"
+description: "Rationale Zahlen vergleichen, ordnen und am Zahlenstrahl ablesen; Betrag und Gegenzahl."
+engine: markdown
+---
+
+Du kennst ganze Zahlen aus Klasse 6, Brüche und Dezimalzahlen ebenfalls. Zusammen heißen sie **rationale Zahlen**: alle Zahlen, die sich als Bruch schreiben lassen, positiv und negativ. Auf der Zahlengeraden hat jede von ihnen ihren Platz.
+
+::: {.merke}
+- Je weiter **rechts** auf der Zahlengeraden, desto **größer** die Zahl.
+- Jede negative Zahl ist kleiner als $0$ und kleiner als jede positive.
+- Von zwei negativen Zahlen ist die mit dem **kleineren Betrag** größer: $-2 \gt -5$.
+:::
+
+## 1 · Vergleichen und ordnen
+
+{{< include _svg/ordnen.html >}}
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ordne −3, 2, −7 und −0,5"}
+Ordne die Zahlen $-3$, $2$, $-7$ und $-0{,}5$ von der kleinsten zur größten.
+
+::: {.schritt frage="Welche Zahlen sind negativ, welche positiv?"}
+Negativ sind $-3$, $-7$ und $-0{,}5$, positiv ist nur $2$. Also ist $2$ die größte Zahl.
+:::
+
+::: {.schritt frage="Wie ordnest du die negativen Zahlen?"}
+Je größer der Betrag, desto weiter links liegt die Zahl: $-7$ ist am weitesten links, dann $-3$, dann $-0{,}5$.
+:::
+
+::: {.schritt}
+Reihenfolge: $-7 \lt -3 \lt -0{,}5 \lt 2$.
+
+::: {.warum}
+$-0{,}5$ liegt nur einen halben Schritt links der $0$, also ist es die größte der drei negativen Zahlen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zeichen einsetzen
+
+```{math-exercise}
+#| label: k7-rat-ordnen-1
+#| mode: string
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a1 = -9..-1
+#|   b1 = 1..9
+#|   a2 = -9..-1
+#|   b2 = -9..-1
+#|   a3 = 1..9
+#|   b3 = -9..-1
+#|   a4 = -9..-1
+#|   b4 = -9..-1
+#|   bedingung: a2 != b2
+#|   bedingung: a4 != b4
+#|   c2 = a2 < b2 and "<" or ">"
+#|   c4 = a4 < b4 and "<" or ">"
+#|   w2 = a2 < b2 and "kleiner" or "größer"
+#|   w4 = a4 < b4 and "kleiner" or "größer"
+Setze das richtige Zeichen ein.
+
+a) ${{a1}}$ _[<] ${{b1}}$
+b) ${{a2}}$ _[{{c2}}] ${{b2}}$
+c) ${{a3}}$ _[>] ${{b3}}$
+d) ${{a4}}$ _[{{c4}}] ${{b4}}$
+#| loesung
+a) Negativ ist kleiner als positiv: ${{a1}} \lt {{b1}}$.
+b) Der Betrag ${{abs(a2)}}$ gegen ${{abs(b2)}}$: Bei negativen Zahlen ist die mit dem kleineren Betrag größer. Also ist ${{a2}}$ {{w2}} als ${{b2}}$.
+c) Positiv ist größer als negativ: ${{a3}} \gt {{b3}}$.
+d) Bei negativen Zahlen gewinnt der kleinere Betrag: ${{a4}}$ ist {{w4}} als ${{b4}}$.
+```
+
+::: {.hint}
+Stell dir die Zahlengerade vor: Was weiter rechts liegt, ist größer. Bei zwei negativen Zahlen hilft der Betrag.
+:::
+
+**Aufgabe 2** ★ Zahlen ordnen
+
+```{math-exercise}
+#| label: k7-rat-ordnen-2
+#| field-labels: 1., 2., 3., 4.
+#| zufall: |
+#|   s1 = -12..-3
+#|   g1 = 1..4
+#|   g2 = 1..4
+#|   g3 = 1..4
+#|   s2 = s1 + g1
+#|   s3 = s2 + g2
+#|   s4 = s3 + g3
+#|   o = 1..3
+#|   x1 = o == 1 and s3 or (o == 2 and s2 or s4)
+#|   x2 = o == 1 and s1 or (o == 2 and s4 or s1)
+#|   x3 = o == 1 and s4 or (o == 2 and s1 or s2)
+#|   x4 = o == 1 and s2 or (o == 2 and s3 or s3)
+Ordne die Zahlen ${{x1}}$, ${{x2}}$, ${{x3}}$ und ${{x4}}$ von der **kleinsten** zur **größten**. Trage sie der Reihe nach ein.
+
+_[{{s1}}] _[{{s2}}] _[{{s3}}] _[{{s4}}]
+#| loesung
+Je weiter links auf der Zahlengeraden, desto kleiner: ${{s1}} \lt {{s2}} \lt {{s3}} \lt {{s4}}$.
+```
+
+::: {.hint}
+Beginne bei der Zahl mit dem größten Betrag unter den negativen: Sie liegt ganz links.
+:::
+
+**Aufgabe 3** ★★ Am Zahlenstrahl ablesen
+
+{{< include _svg/ablesen.html >}}
+
+Welche Zahlen gehören zu den Punkten A bis D? Zwischen zwei ganzen Zahlen liegt jeweils ein halber Strich.
+
+```{math-exercise}
+#| label: k7-rat-ordnen-3
+#| field-labels: A, B, C, D
+A: _[-3.5]  B: _[-1]  C: _[0.5]  D: _[3.5]
+```
+
+::: {.hint}
+Zähle von der $0$ aus: Ein halber Strich ist $0{,}5$. Links der $0$ werden die Zahlen negativ.
+:::
+
+::: {.solution}
+A $= -3{,}5$, B $= -1$, C $= 0{,}5$, D $= 3{,}5$.
+:::
+
+**Aufgabe 4** ★★ Dezimalzahlen vergleichen
+
+```{math-exercise}
+#| label: k7-rat-ordnen-4
+#| mode: string
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   p1 = 1..9
+#|   q1 = 11..99
+#|   p2 = 1..9
+#|   q2 = 11..99
+#|   p3 = 1..9
+#|   q3 = 11..99
+#|   p4 = 1..9
+#|   q4 = 11..99
+#|   bedingung: q1 % 10 != 0
+#|   bedingung: q2 % 10 != 0
+#|   bedingung: q3 % 10 != 0
+#|   bedingung: q4 % 10 != 0
+#|   c1 = p1*10 > q1 and "<" or ">"
+#|   c2 = p2*10 > q2 and "<" or ">"
+#|   c3 = p3*10 > q3 and "<" or ">"
+#|   c4 = p4*10 > q4 and "<" or ">"
+Setze das richtige Zeichen ein.
+
+a) $-0{,}{{p1}}$ _[{{c1}}] $-0{,}{{q1}}$
+b) $-0{,}{{p2}}$ _[{{c2}}] $-0{,}{{q2}}$
+c) $-0{,}{{p3}}$ _[{{c3}}] $-0{,}{{q3}}$
+d) $-0{,}{{p4}}$ _[{{c4}}] $-0{,}{{q4}}$
+#| loesung
+Schreibe auf gleiche Stellen: $-0{,}{{p1}} = -0{,}{{p1}}0$ gegen $-0{,}{{q1}}$. Bei negativen Zahlen ist die mit dem kleineren Betrag größer.
+```
+
+::: {.hint}
+Erst die Beträge vergleichen (Hundertstel auffüllen), dann das Vorzeichen bedenken: Der größere Betrag bedeutet bei negativen Zahlen die kleinere Zahl.
+:::
+
+**Aufgabe 5** ★★ 🌡️ Wetterbericht
+
+```{math-exercise}
+#| label: k7-rat-ordnen-5
+#| zufall: |
+#|   a = -12..8
+#|   b = -12..8
+#|   c = -12..8
+#|   d = -12..8
+#|   bedingung: a != b and a != c and a != d and b != c and b != d and c != d
+Im Winter melden vier Wetterstationen um 6 Uhr die Temperaturen ${{a}}\,°\text{C}$, ${{b}}\,°\text{C}$, ${{c}}\,°\text{C}$ und ${{d}}\,°\text{C}$. Welche der Temperaturen ist die **niedrigste**?
+
+_[{{min(a,b,c,d)}}] °C
+#| loesung
+Die niedrigste Temperatur liegt auf der Zahlengeraden am weitesten links: ${{min(a,b,c,d)}}\,°\text{C}$.
+```
+
+::: {.hint}
+Die kälteste Temperatur ist die kleinste Zahl, also die ganz links.
+:::
+
+**Aufgabe 6** ★★★ Zwischen zwei Zahlen
+
+```{math-exercise}
+#| label: k7-rat-ordnen-6
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+Wie viele **ganze Zahlen** liegen zwischen $-{{a}}$ und ${{b}}$? (Die beiden Randzahlen zählen nicht mit.)
+
+Anzahl: _[{{a+b-1}}]
+#| loesung
+Gezählt werden $-{{a-1}}, \dots, -1, 0, 1, \dots, {{b-1}}$: negativ ${{a-1}}$ Zahlen, die $0$, positiv ${{b-1}}$ Zahlen, zusammen ${{a-1}} + 1 + {{b-1}} = {{a+b-1}}$.
+```
+
+::: {.hint}
+Vergiss die $0$ nicht – sie liegt auch dazwischen.
+:::
+
+## 2 · Betrag und Gegenzahl
+
+{{< include _svg/betrag.html >}}
+
+Der **Betrag** einer Zahl ist ihr Abstand zur $0$ auf der Zahlengeraden. Abstände sind nie negativ. Die **Gegenzahl** liegt auf der anderen Seite der $0$ im gleichen Abstand.
+
+::: {.merke}
+- Betrag: $|-4| = 4$, $|4| = 4$, $|0| = 0$.
+- Gegenzahl von $a$ ist $-a$: von $5$ ist es $-5$, von $-2$ ist es $2$.
+- $-4$ und $4$ haben denselben Betrag und sind Gegenzahlen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Betrag und Gegenzahl von −6"}
+Bestimme $|-6|$ und die Gegenzahl von $-6$.
+
+::: {.schritt frage="Wie weit ist −6 von der 0 entfernt?"}
+Sechs Schritte, also $|-6| = 6$.
+:::
+
+::: {.schritt frage="Wo liegt die Zahl auf der anderen Seite der 0?"}
+Spiegle $-6$ an der $0$: Die Gegenzahl ist $6$.
+
+::: {.warum}
+Die Gegenzahl dreht nur das Vorzeichen um. Der Betrag bleibt gleich: $|6| = 6$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Beträge
+
+```{math-exercise}
+#| label: k7-rat-ordnen-7
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 1..15
+#|   b = 1..15
+#|   c = 1..9
+#|   h = 0..9
+a) $|-{{a}}| =$ _[{{a}}]
+b) $|{{b}}| =$ _[{{b}}]
+c) $-|-{{c}}| =$ _[{{-c}}]
+d) $|-{{h}}{,}5| =$ _[{{h}}.5]
+#| loesung
+a) ${{a}}$ b) ${{b}}$ c) ${{-c}}$ d) ${{h}}{,}5$. Der Betrag ist der Abstand zur $0$ und nie negativ. Bei c) steht das Minus **vor** dem Betrag: erst $|-{{c}}| = {{c}}$, dann das Minus davor: $-{{c}}$.
+```
+
+::: {.hint}
+Betrag = Abstand zur $0$. Ein Minus **vor** den Betragsstrichen bleibt stehen.
+:::
+
+**Aufgabe 8** ★ Gegenzahlen
+
+```{math-exercise}
+#| label: k7-rat-ordnen-8
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 1..20
+#|   b = 1..20
+#|   c = 1..9
+#|   d = 1..9
+a) Gegenzahl von ${{a}}$: _[{{-a}}]
+b) Gegenzahl von $-{{b}}$: _[{{b}}]
+c) Gegenzahl von $-{{c}}{,}5$: _[{{c}}.5]
+d) Gegenzahl von ${{d}}{,}5$: _[{{-d}}.5]
+#| loesung
+a) ${{-a}}$ b) ${{b}}$ c) ${{c}}{,}5$ d) ${{-d}}{,}5$. Die Gegenzahl hat das **umgekehrte Vorzeichen**: Aus Plus wird Minus und aus Minus wird Plus.
+```
+
+::: {.hint}
+Dreh nur das Vorzeichen um, die Ziffern bleiben gleich.
+:::
+
+**Aufgabe 9** ★★ Gleicher Betrag
+
+```{math-exercise}
+#| label: k7-rat-ordnen-9
+#| field-labels: kleinere Zahl, größere Zahl
+#| zufall: |
+#|   n = 2..25
+Es gibt zwei Zahlen mit dem Betrag ${{n}}$. Wie heißen sie?
+
+_[{{-n}}] und _[{{n}}]
+#| loesung
+Gesucht sind die Zahlen im Abstand ${{n}}$ von der $0$: links ${{-n}}$, rechts ${{n}}$.
+```
+
+::: {.hint}
+Gehe von der $0$ aus je einmal nach links und nach rechts.
+:::
+
+**Aufgabe 10** ★★ 🛗 Im Parkhaus
+
+```{math-exercise}
+#| label: k7-rat-ordnen-10
+#| zufall: |
+#|   a = 1..4
+#|   b = 2..7
+#|   bedingung: a + b >= 4
+In einem Einkaufszentrum fährt ein Aufzug zwischen dem Tiefgaragen-Geschoss ${{-a}}$ und dem Geschoss ${{b}}$. Das Geschoss $0$ ist das Erdgeschoss. Wie viele Geschosse fährt der Aufzug von ganz unten nach ganz oben?
+
+_[{{a+b}}] Geschosse
+#| loesung
+Von ${{-a}}$ bis $0$ sind es ${{a}}$ Geschosse, von $0$ bis ${{b}}$ weitere ${{b}}$: zusammen ${{a}} + {{b}} = {{a+b}}$.
+```
+
+::: {.hint}
+Zerlege den Weg an der $0$ in zwei Stücke.
+:::
+
+**Aufgabe 11** ★★★ Welche Zahlen passen?
+
+```{math-exercise}
+#| label: k7-rat-ordnen-11
+#| zufall: |
+#|   n = 3..9
+Für wie viele **ganze Zahlen** $x$ gilt $|x| \lt {{n}}$?
+
+Anzahl: _[{{2*n-1}}]
+#| loesung
+Alle ganzen Zahlen von ${{-(n-1)}}$ bis ${{n-1}}$ haben einen Abstand kleiner als ${{n}}$ zur $0$: ${{n-1}}$ negative, die $0$ und ${{n-1}}$ positive, also ${{2*n-1}}$.
+```
+
+::: {.hint}
+Die Randzahl selbst gehört nicht dazu, dort gilt $|x| = n$, nicht kleiner.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe
+
+Eine Zahl hat zu $-4$ und zu $10$ **denselben Abstand**. Welche Zahl ist das?
+
+```{math-exercise}
+#| label: k7-rat-ordnen-12
+_[3]
+```
+
+::: {.hint}
+Die gesuchte Zahl liegt genau in der Mitte der beiden. Wie lang ist die Strecke von $-4$ bis $10$?
+:::
+
+::: {.solution}
+Die Strecke ist $14$ lang, die Hälfte ist $7$. Von $-4$ aus sieben Schritte nach rechts: $-4 + 7 = 3$. Probe: $3$ hat den Abstand $7$ zu $-4$ und $7$ zu $10$.
+:::

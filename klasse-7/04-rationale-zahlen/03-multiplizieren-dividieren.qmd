@@ -1,0 +1,384 @@
+---
+title: "Multiplizieren und Dividieren"
+description: "Vorzeichenregeln beim Multiplizieren und Dividieren rationaler Zahlen."
+engine: markdown
+---
+
+Beim Multiplizieren und Dividieren musst du nur zwei Dinge tun: den **Betrag** wie gewohnt ausrechnen und das **Vorzeichen** bestimmen. Das Vorzeichen hängt nur davon ab, ob die Vorzeichen der beiden Zahlen gleich oder verschieden sind.
+
+::: {.merke}
+- Gleiche Vorzeichen → Ergebnis **positiv**: $(-4) \cdot (-3) = 12$.
+- Verschiedene Vorzeichen → Ergebnis **negativ**: $(-4) \cdot 3 = -12$.
+- Für das Dividieren gilt dieselbe Regel: $(-20) : 5 = -4$, $(-20) : (-5) = 4$.
+:::
+
+## 1 · Multiplizieren
+
+Eine Multiplikation ist eine wiederholte Addition: $3 \cdot (-4) = (-4) + (-4) + (-4) = -12$. Daraus folgt: Plus mal Minus ergibt Minus. Minus mal Minus ergibt Plus, weil das Vorzeichen zweimal umgedreht wird.
+
+### Vorgemacht
+
+::: {.schrittweise titel="(−6) · 7 und (−6) · (−7)"}
+Berechne $(-6) \cdot 7$ und $(-6) \cdot (-7)$.
+
+::: {.schritt frage="Welchen Betrag hat das Produkt?"}
+In beiden Fällen $6 \cdot 7 = 42$.
+:::
+
+::: {.schritt frage="Sind die Vorzeichen gleich oder verschieden?"}
+Bei $(-6) \cdot 7$ sind sie verschieden, das Produkt ist negativ: $-42$.
+:::
+
+::: {.schritt}
+Bei $(-6) \cdot (-7)$ sind beide negativ, also gleich: Das Produkt ist positiv, $42$.
+
+::: {.warum}
+Minus bedeutet „drehe die Richtung um“. Wenn du zweimal umdrehst, zeigst du wieder nach vorn.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Verschiedene Vorzeichen
+
+```{math-exercise}
+#| label: k7-rat-mult-1
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+#|   d = 2..9
+#|   e = 2..9
+#|   f = 2..9
+a) $(-{{a}}) \cdot {{b}} =$ _[{{-a*b}}]
+b) ${{c}} \cdot (-{{d}}) =$ _[{{-c*d}}]
+c) $(-{{e}}) \cdot {{f}} =$ _[{{-e*f}}]
+d) ${{b}} \cdot (-{{e}}) =$ _[{{-b*e}}]
+#| loesung
+Verschiedene Vorzeichen: Das Produkt ist negativ. a) ${{-a*b}}$ b) ${{-c*d}}$ c) ${{-e*f}}$ d) ${{-b*e}}$.
+```
+
+::: {.hint}
+Betrag ausrechnen, dann das Minus davor.
+:::
+
+**Aufgabe 2** ★ Gleiche Vorzeichen
+
+```{math-exercise}
+#| label: k7-rat-mult-2
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 2..12
+#|   b = 2..12
+#|   c = 2..12
+#|   d = 2..12
+a) $(-{{a}}) \cdot (-{{b}}) =$ _[{{a*b}}]
+b) $(-{{c}}) \cdot (-{{d}}) =$ _[{{c*d}}]
+c) $(-{{a}}) \cdot (-{{d}}) =$ _[{{a*d}}]
+d) $(-{{b}}) \cdot (-{{c}}) =$ _[{{b*c}}]
+#| loesung
+Gleiche Vorzeichen: Das Produkt ist positiv. a) ${{a*b}}$ b) ${{c*d}}$ c) ${{a*d}}$ d) ${{b*c}}$.
+```
+
+::: {.hint}
+Minus mal Minus ist Plus.
+:::
+
+**Aufgabe 3** ★★ Dezimalzahlen
+
+```{math-exercise}
+#| label: k7-rat-mult-3
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 0.5..4.5 schritt 0.5
+#|   b = 2..8
+#|   c = 0.5..4.5 schritt 0.5
+#|   d = 2..8
+#|   e = 0.5..4.5 schritt 0.5
+#|   f = 2..8
+#|   g = 0.5..4.5 schritt 0.5
+#|   h = 2..8
+a) $(-{{a}}) \cdot {{b}} =$ _[{{round(-a*b,1)}}]
+b) ${{d}} \cdot (-{{c}}) =$ _[{{round(-c*d,1)}}]
+c) $(-{{e}}) \cdot (-{{f}}) =$ _[{{round(e*f,1)}}]
+d) $(-{{h}}) \cdot {{g}} =$ _[{{round(-g*h,1)}}]
+#| loesung
+Betrag ausrechnen, dann Vorzeichen bestimmen. a) ${{round(-a*b,1)}}$ b) ${{round(-c*d,1)}}$ c) ${{round(e*f,1)}}$ d) ${{round(-g*h,1)}}$.
+```
+
+::: {.hint}
+Rechne zuerst ohne Vorzeichen, z. B. $2{,}5 \cdot 4 = 10$, und setze dann das Vorzeichen.
+:::
+
+**Aufgabe 4** ★★ Drei Faktoren
+
+```{math-exercise}
+#| label: k7-rat-mult-4
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..5
+#|   c = 2..5
+#|   d = 2..5
+#|   e = 2..5
+#|   f = 2..5
+#|   g = 2..5
+#|   h = 2..5
+#|   i = 2..5
+a) $(-{{a}}) \cdot (-{{b}}) \cdot (-{{c}}) =$ _[{{-a*b*c}}]
+b) $(-{{d}}) \cdot {{e}} \cdot (-{{f}}) =$ _[{{d*e*f}}]
+c) $(-{{g}}) \cdot (-{{h}}) \cdot {{i}} =$ _[{{g*h*i}}]
+#| loesung
+Zähle die negativen Faktoren: Gerade Anzahl → positiv, ungerade → negativ. a) drei negative: ${{-a*b*c}}$ b) zwei negative: ${{d*e*f}}$ c) zwei negative: ${{g*h*i}}$.
+```
+
+::: {.hint}
+Zähle die Minuszeichen: bei gerader Anzahl Plus, bei ungerader Minus.
+:::
+
+**Aufgabe 5** ★★★ Potenzen
+
+```{math-exercise}
+#| label: k7-rat-mult-5
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..4
+#|   n = 11..40
+a) $(-{{a}})^2 =$ _[{{a*a}}]
+b) $-{{b}}^2 =$ _[{{-b*b}}]
+c) $(-{{c}})^3 =$ _[{{-c*c*c}}]
+d) $(-1)^{ {{n}} } =$ _[{{n % 2 == 0 and 1 or -1}}]
+#| loesung
+a) $(-{{a}}) \cdot (-{{a}}) = {{a*a}}$ b) Das Quadrat gilt nur für ${{b}}$: $-({{b}} \cdot {{b}}) = {{-b*b}}$ c) ${{-c*c*c}}$ d) ${{n}}$ ist {{n % 2 == 0 and "gerade, also" or "ungerade, also"}} ${{n % 2 == 0 and 1 or -1}}$.
+```
+
+::: {.hint}
+Bei a) steht die Klammer um das Minus mit im Quadrat, bei b) nicht. Bei d) zählt nur, ob der Exponent gerade ist.
+:::
+
+**Aufgabe 6** ★★ 🔋 Akku-Verbrauch
+
+```{math-exercise}
+#| label: k7-rat-mult-6
+#| zufall: |
+#|   p = 3..12
+#|   h = 2..7
+Der Akku eines Handys verliert beim Streamen pro Stunde ${{p}}$ Prozentpunkte. Das schreibst du als Änderung $-{{p}}$ je Stunde. Wie ändert sich der Akkustand in ${{h}}$ Stunden? Gib die Änderung mit Vorzeichen an.
+
+_[{{-p*h}}] Prozentpunkte
+#| loesung
+${{h}} \cdot (-{{p}}) = {{-p*h}}$ Prozentpunkte: Der Akku verliert ${{p*h}}$ Prozentpunkte.
+```
+
+::: {.hint}
+Die Änderung pro Stunde ist negativ, mal die Stundenzahl.
+:::
+
+## 2 · Dividieren
+
+Dividieren ist die Umkehrung des Multiplizierens. Deshalb gelten dieselben Vorzeichenregeln: Probe mit der Multiplikation.
+
+### Vorgemacht
+
+::: {.schrittweise titel="(−42) : 6 und (−42) : (−6)"}
+Berechne $(-42) : 6$ und $(-42) : (-6)$.
+
+::: {.schritt frage="Welchen Betrag hat der Quotient?"}
+$42 : 6 = 7$.
+:::
+
+::: {.schritt frage="Welches Vorzeichen?"}
+Bei $(-42) : 6$ sind die Vorzeichen verschieden: $-7$. Probe: $(-7) \cdot 6 = -42$.
+:::
+
+::: {.schritt}
+Bei $(-42) : (-6)$ sind sie gleich: $+7$. Probe: $7 \cdot (-6) = -42$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Mit negativem Dividenden
+
+```{math-exercise}
+#| label: k7-rat-mult-7
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   q1 = 2..12
+#|   b1 = 2..9
+#|   q2 = 2..12
+#|   b2 = 2..9
+#|   q3 = 2..12
+#|   b3 = 2..9
+#|   q4 = 2..12
+#|   b4 = 2..9
+a) $(-{{q1*b1}}) : {{b1}} =$ _[{{-q1}}]
+b) $(-{{q2*b2}}) : {{b2}} =$ _[{{-q2}}]
+c) $(-{{q3*b3}}) : {{b3}} =$ _[{{-q3}}]
+d) $(-{{q4*b4}}) : {{b4}} =$ _[{{-q4}}]
+#| loesung
+Verschiedene Vorzeichen: Der Quotient ist negativ. a) ${{-q1}}$ b) ${{-q2}}$ c) ${{-q3}}$ d) ${{-q4}}$.
+```
+
+::: {.hint}
+Rechne den Betrag, dann das Minus davor. Probe mit der Multiplikation.
+:::
+
+**Aufgabe 8** ★ Zwei negative Zahlen
+
+```{math-exercise}
+#| label: k7-rat-mult-8
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   q1 = 2..12
+#|   b1 = 2..9
+#|   q2 = 2..12
+#|   b2 = 2..9
+#|   q3 = 2..12
+#|   b3 = 2..9
+#|   q4 = 2..12
+#|   b4 = 2..9
+a) $(-{{q1*b1}}) : (-{{b1}}) =$ _[{{q1}}]
+b) $(-{{q2*b2}}) : (-{{b2}}) =$ _[{{q2}}]
+c) ${{q3*b3}} : (-{{b3}}) =$ _[{{-q3}}]
+d) ${{q4*b4}} : (-{{b4}}) =$ _[{{-q4}}]
+#| loesung
+a) ${{q1}}$ b) ${{q2}}$ c) ${{-q3}}$ d) ${{-q4}}$. Gleiche Vorzeichen: positiv, verschiedene: negativ.
+```
+
+::: {.hint}
+Gleiche Vorzeichen: Plus. Verschiedene Vorzeichen: Minus.
+:::
+
+**Aufgabe 9** ★★ Dezimalzahlen
+
+```{math-exercise}
+#| label: k7-rat-mult-9
+#| field-labels: a, b, c
+#| zufall: |
+#|   q1 = 0.5..9.5 schritt 0.5
+#|   b1 = 2..8
+#|   q2 = 0.5..9.5 schritt 0.5
+#|   b2 = 2..8
+#|   q3 = 0.5..9.5 schritt 0.5
+#|   b3 = 2..8
+a) $(-{{round(q1*b1,1)}}) : {{b1}} =$ _[{{-q1}}]
+b) $(-{{round(q2*b2,1)}}) : (-{{b2}}) =$ _[{{q2}}]
+c) ${{round(q3*b3,1)}} : (-{{b3}}) =$ _[{{-q3}}]
+#| loesung
+Teile die Beträge, dann das Vorzeichen: a) ${{-q1}}$ b) ${{q2}}$ c) ${{-q3}}$.
+```
+
+::: {.hint}
+Teile zuerst die Beträge, z. B. $7{,}5 : 3 = 2{,}5$, und bestimme dann das Vorzeichen.
+:::
+
+**Aufgabe 10** ★★★ Fehlende Zahl
+
+```{math-exercise}
+#| label: k7-rat-mult-10
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   q = 2..9
+#|   b = 2..9
+#|   r = 2..9
+#|   c = 2..9
+#|   s = 2..9
+a) $\square : (-{{a}}) = {{q}}$: _[{{-a*q}}]
+b) $(-{{b*r}}) : \square = {{r}}$: _[{{-b}}]
+c) $(-{{c}}) \cdot \square = {{c*s}}$: _[{{-s}}]
+#| loesung
+Rechne rückwärts mit der Umkehrung: a) ${{q}} \cdot (-{{a}}) = {{-a*q}}$ b) $(-{{b*r}}) : {{r}} = {{-b}}$ c) ${{c*s}} : (-{{c}}) = {{-s}}$.
+```
+
+::: {.hint}
+Bei der fehlenden Zahl hilft die Probe: Setze deine Zahl ein und prüfe die Vorzeichen.
+:::
+
+**Aufgabe 11** ★★ 🛹 Gemeinsame Schulden
+
+```{math-exercise}
+#| label: k7-rat-mult-11
+#| zufall: |
+#|   q = 4..15
+#|   n = 3..8
+Die Kasse einer Skate-Gruppe mit ${{n}}$ Mitgliedern steht nach dem Kauf von Schutzausrüstung bei $-{{q*n}}\,€$. Die Schulden werden gleichmäßig verteilt. Welcher Kontostand entfällt auf ein Mitglied?
+
+_[{{-q}}] €
+#| loesung
+$(-{{q*n}}) : {{n}} = {{-q}}$ Euro je Mitglied. Probe: ${{n}} \cdot (-{{q}}) = {{-q*n}}$.
+```
+
+::: {.hint}
+Das Gesamtminus wird durch die Anzahl der Mitglieder geteilt.
+:::
+
+## 3 · Päckchen: Multiplizieren und Dividieren
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein Päckchen ordnen"}
+Berechne $(-3) \cdot (-8)$ und $(-24) : 8$.
+
+::: {.schritt frage="Wie lautet das erste Ergebnis?"}
+Gleiche Vorzeichen, $3 \cdot 8 = 24$: Das Produkt ist $24$.
+:::
+
+::: {.schritt frage="Und das zweite?"}
+Verschiedene Vorzeichen, $24 : 8 = 3$: Der Quotient ist $-3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★★ Malnehmen (a–d), dann Teilen (e–h)
+
+```{math-exercise}
+#| label: k7-rat-rechnen-2
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   a = 2..12
+#|   b = 2..12
+#|   c = 2..12
+#|   d = 2..12
+#|   e = 2..12
+#|   f = 2..12
+#|   g = 2..12
+#|   h = 2..12
+a) $(-{{a}}) \cdot {{b}} =$ _[{{-a*b}}]
+b) $(-{{c}}) \cdot (-{{d}}) =$ _[{{c*d}}]
+c) ${{e}} \cdot (-{{f}}) =$ _[{{-e*f}}]
+d) $(-{{g}}) \cdot (-{{h}}) =$ _[{{g*h}}]
+e) $(-{{a*b}}) : {{b}} =$ _[{{-a}}]
+f) $(-{{c*d}}) : (-{{d}}) =$ _[{{c}}]
+g) ${{e*f}} : (-{{f}}) =$ _[{{-e}}]
+h) $(-{{g*h}}) : (-{{g}}) =$ _[{{h}}]
+#| loesung
+a) ${{-a*b}}$ b) ${{c*d}}$ c) ${{-e*f}}$ d) ${{g*h}}$ e) ${{-a}}$ f) ${{c}}$ g) ${{-e}}$ h) ${{h}}$.
+```
+
+::: {.hint}
+Bei jeder Zeile: Betrag rechnen, Vorzeichen nach der Regel „gleich = plus, verschieden = minus“.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe
+
+Das Produkt von 5 Zahlen ist negativ. Wie viele der Zahlen können negativ sein? Gib die größtmögliche Anzahl an.
+
+```{math-exercise}
+#| label: k7-rat-rechnen-5
+_[5]
+```
+
+::: {.hint}
+Bei einer ungeraden Anzahl negativer Faktoren ist das Produkt negativ.
+:::
+
+::: {.solution}
+1, 3 oder 5 negative Faktoren sind möglich, also höchstens **5**.
+:::

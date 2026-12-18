@@ -1,0 +1,136 @@
+---
+title: "Test: Rationale Zahlen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Vergleichen** (4 P.): Setze das richtige Zeichen ein. Wähle im Menü.
+
+```{math-exercise}
+#| label: k7-rat-test-1
+#| thema: klasse-7/04-rationale-zahlen/01-ordnen-betrag
+#| mode: string
+#| field-labels: a, b, c, d
+a) $-8$ _[<] $-3$
+b) $-0{,}4$ _[>] $-0{,}45$
+c) $2$ _[>] $-9$
+d) $|-6|$ _[=] $6$
+```
+
+::: {.solution}
+a) $-8 \lt -3$ b) $-0{,}4 \gt -0{,}45$ c) $2 \gt -9$ d) $|-6| = 6$
+:::
+
+**Aufgabe 2 – Ordnen** (5 P.): Ordne die Zahlen $-2{,}5$; $3$; $-7$; $0$ und $-0{,}5$ von der **kleinsten** zur **größten**. Trage sie der Reihe nach ein (Dezimalzahlen mit Komma).
+
+```{math-exercise}
+#| label: k7-rat-test-2
+#| thema: klasse-7/04-rationale-zahlen/01-ordnen-betrag
+#| field-labels: 1., 2., 3., 4., 5.
+_[-7] _[-2.5] _[-0.5] _[0] _[3]
+```
+
+::: {.solution}
+$-7 \lt -2{,}5 \lt -0{,}5 \lt 0 \lt 3$
+:::
+
+**Aufgabe 3 – Betrag und Gegenzahl** (5 P.)
+
+```{math-exercise}
+#| label: k7-rat-test-3
+#| thema: klasse-7/04-rationale-zahlen/01-ordnen-betrag
+#| field-labels: a, b, c, kleinere Zahl, größere Zahl
+a) $|-13| =$ _[13]
+b) $-|-4| =$ _[-4]
+c) Gegenzahl von $-9{,}5$: _[9.5]
+d) Es gibt zwei Zahlen mit dem Betrag $8$. Die kleinere ist _[-8], die größere ist _[8].
+```
+
+::: {.solution}
+a) $13$ b) $-4$ c) $9{,}5$ d) $-8$ und $8$
+:::
+
+**Aufgabe 4 – Addieren** (4 P.): Brüche gibst du als Bruch an.
+
+```{math-exercise}
+#| label: k7-rat-test-4
+#| thema: klasse-7/04-rationale-zahlen/02-addieren-subtrahieren
+#| field-labels: a, b, c, d
+a) $-14 + 9 =$ _[-5]
+b) $-6 + (-17) =$ _[-23]
+c) $8{,}5 + (-12) =$ _[-3.5]
+d) $-\frac{3}{8} + \frac{7}{8} =$ _[1/2]
+```
+
+::: {.solution}
+a) $-5$ b) $-23$ c) $-3{,}5$ d) $\frac{4}{8} = \frac{1}{2}$
+:::
+
+**Aufgabe 5 – Subtrahieren** (4 P.)
+
+```{math-exercise}
+#| label: k7-rat-test-5
+#| thema: klasse-7/04-rationale-zahlen/02-addieren-subtrahieren
+#| field-labels: a, b, c, d
+a) $5 - 12 =$ _[-7]
+b) $-9 - 6 =$ _[-15]
+c) $-4 - (-11) =$ _[7]
+d) $2{,}5 - (-1{,}5) =$ _[4]
+```
+
+::: {.solution}
+a) $-7$ b) $-15$ c) $-4 + 11 = 7$ d) $2{,}5 + 1{,}5 = 4$
+:::
+
+**Aufgabe 6 – Multiplizieren (a–c) und Dividieren (d–f)** (6 P.)
+
+```{math-exercise}
+#| label: k7-rat-test-6
+#| thema: klasse-7/04-rationale-zahlen/03-multiplizieren-dividieren
+#| field-labels: a, b, c, d, e, f
+a) $(-7) \cdot 6 =$ _[-42]
+b) $(-9) \cdot (-4) =$ _[36]
+c) $2{,}5 \cdot (-6) =$ _[-15]
+d) $(-72) : 8 =$ _[-9]
+e) $(-45) : (-5) =$ _[9]
+f) $48 : (-6) =$ _[-8]
+```
+
+::: {.solution}
+a) $-42$ b) $36$ c) $-15$ d) $-9$ e) $9$ f) $-8$
+:::
+
+**Aufgabe 7 – Reihenfolge und geschicktes Rechnen** (3 P.)
+
+```{math-exercise}
+#| label: k7-rat-test-7
+#| thema: klasse-7/04-rationale-zahlen/04-rechengesetze
+#| field-labels: a, b, c
+a) $-3 + 4 \cdot (-5) =$ _[-23]
+b) $(-3 + 7) \cdot (-6) =$ _[-24]
+c) $(-18) \cdot 7 + (-18) \cdot 3 =$ _[-180]
+```
+
+::: {.solution}
+a) $-3 - 20 = -23$ b) $4 \cdot (-6) = -24$ c) $(-18) \cdot 10 = -180$
+:::
+
+**Aufgabe 8 – 🧊 Stromausfall** (2 P.): In einer Tiefkühltruhe herrschen $-18\,°\text{C}$. Bei einem Stromausfall steigt die Temperatur gleichmäßig um $3$ Grad pro Stunde.
+
+```{math-exercise}
+#| label: k7-rat-test-8
+#| thema: klasse-7/04-rationale-zahlen/02-addieren-subtrahieren
+#| field-labels: Temperatur nach 4 Stunden, Stunden bis 0 °C
+a) Temperatur nach $4$ Stunden: _[-6] °C
+b) Nach wie vielen Stunden erreicht die Truhe $0\,°\text{C}$? _[6] Stunden
+```
+
+::: {.solution}
+a) $-18 + 4 \cdot 3 = -18 + 12 = -6$ b) $18 : 3 = 6$ Stunden
+:::
+
+:::

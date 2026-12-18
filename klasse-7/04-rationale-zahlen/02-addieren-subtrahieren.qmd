@@ -1,0 +1,442 @@
+---
+title: "Addieren und Subtrahieren"
+description: "Rationale Zahlen addieren und subtrahieren; Subtrahieren als Addieren der Gegenzahl."
+engine: markdown
+---
+
+In Klasse 6 hast du mit ganzen Zahlen Zustände und Änderungen betrachtet. Jetzt rechnest du mit beliebigen rationalen Zahlen: auch **negative Zahlen kommen als Summanden vor**, und das Minuszeichen kann doppelt auftauchen.
+
+::: {.merke}
+- **Addieren**: gleiche Vorzeichen → Beträge addieren, Vorzeichen behalten. Verschiedene Vorzeichen → Beträge subtrahieren, Vorzeichen der Zahl mit dem größeren Betrag.
+- **Subtrahieren** heißt: die **Gegenzahl addieren**. $a - b = a + (-b)$ und $a - (-b) = a + b$.
+:::
+
+## 1 · Addieren
+
+{{< include _svg/sprung-plus.html >}}
+
+Addieren schiebt dich auf der Zahlengeraden nach rechts, wenn der zweite Summand positiv ist, und nach links, wenn er negativ ist. Du kannst dir zwei Fälle merken: gleiche Vorzeichen (Beträge zusammen) und verschiedene (Beträge gegeneinander).
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Fälle: −5 + (−3) und −5 + 8"}
+Berechne $-5 + (-3)$ und danach $-5 + 8$.
+
+::: {.schritt frage="Haben −5 und −3 gleiche Vorzeichen?"}
+Ja, beide sind negativ. Beträge addieren: $5 + 3 = 8$. Das Vorzeichen bleibt: $-5 + (-3) = -8$.
+:::
+
+::: {.schritt frage="Und bei −5 und 8?"}
+Verschiedene Vorzeichen. Beträge subtrahieren: $8 - 5 = 3$. Die Zahl mit dem größeren Betrag ist $8$, positiv: $-5 + 8 = 3$.
+
+::: {.warum}
+Auf der Zahlengeraden: Von $-5$ gehst du $8$ Schritte nach rechts, davon $5$ bis zur $0$ und noch $3$ darüber hinaus.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Gleiche Vorzeichen
+
+```{math-exercise}
+#| label: k7-rat-addsub-1
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 1..12
+#|   b = 1..12
+#|   c = 1..12
+#|   d = 1..12
+#|   e = 11..30
+#|   f = 11..30
+a) $-{{a}} + (-{{b}}) =$ _[{{-a-b}}]
+b) $(-{{c}}) + (-{{d}}) =$ _[{{-c-d}}]
+c) $-{{c}} + (-{{a}}) =$ _[{{-c-a}}]
+d) $(-{{e}}) + (-{{f}}) =$ _[{{-e-f}}]
+#| loesung
+Gleiche Vorzeichen: Beträge addieren, Minus bleibt. a) ${{-a-b}}$ b) ${{-c-d}}$ c) ${{-c-a}}$ d) ${{-e-f}}$.
+```
+
+::: {.hint}
+Zwei negative Zahlen: Du gehst zweimal nach links, die Summe wird noch kleiner.
+:::
+
+**Aufgabe 2** ★ Verschiedene Vorzeichen
+
+```{math-exercise}
+#| label: k7-rat-addsub-2
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a1 = 1..8
+#|   b1 = 9..20
+#|   a2 = 9..20
+#|   b2 = 1..8
+#|   a3 = 9..20
+#|   b3 = 1..8
+#|   a4 = 1..8
+#|   b4 = 9..20
+a) $-{{a1}} + {{b1}} =$ _[{{b1-a1}}]
+b) ${{a2}} + (-{{b2}}) =$ _[{{a2-b2}}]
+c) $-{{a3}} + {{b3}} =$ _[{{b3-a3}}]
+d) ${{a4}} + (-{{b4}}) =$ _[{{a4-b4}}]
+#| loesung
+Verschiedene Vorzeichen: Beträge subtrahieren, das Vorzeichen der Zahl mit dem größeren Betrag nehmen. a) ${{b1-a1}}$ b) ${{a2-b2}}$ c) ${{b3-a3}}$ d) ${{a4-b4}}$.
+```
+
+::: {.hint}
+Welche der beiden Zahlen hat den größeren Betrag? Ihr Vorzeichen hat das Ergebnis.
+:::
+
+**Aufgabe 3** ★★ Dezimalzahlen
+
+```{math-exercise}
+#| label: k7-rat-addsub-3
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 0.5..9.5 schritt 0.5
+#|   b = 0.5..9.5 schritt 0.5
+#|   c = 0.5..9.5 schritt 0.5
+#|   d = 0.5..9.5 schritt 0.5
+#|   e = 0.5..9.5 schritt 0.5
+#|   f = 0.5..9.5 schritt 0.5
+#|   g = 0.5..9.5 schritt 0.5
+#|   h = 0.5..9.5 schritt 0.5
+a) $-{{a}} + {{b}} =$ _[{{round(b-a,1)}}]
+b) ${{c}} + (-{{d}}) =$ _[{{round(c-d,1)}}]
+c) $-{{e}} + (-{{f}}) =$ _[{{round(-e-f,1)}}]
+d) $-{{g}} + {{h}} =$ _[{{round(h-g,1)}}]
+#| loesung
+a) ${{round(b-a,1)}}$ b) ${{round(c-d,1)}}$ c) ${{round(-e-f,1)}}$ d) ${{round(h-g,1)}}$. Rechne die Beträge wie bei natürlichen Zahlen und achte dann auf das Vorzeichen.
+```
+
+::: {.hint}
+Das Komma ändert nichts an den Regeln für die Vorzeichen.
+:::
+
+**Aufgabe 4** ★★ Brüche mit gleichem Nenner
+
+Gib Ergebnisse als Bruch an, auch wenn der Betrag größer als $1$ ist (z. B. $-9/7$).
+
+```{math-exercise}
+#| label: k7-rat-addsub-4
+#| field-labels: a, b
+#| zufall: |
+#|   n = {5, 6, 7, 8, 9, 10}
+#|   a = 1..9
+#|   b = 1..9
+#|   c = 1..9
+#|   d = 1..9
+#|   bedingung: a < n and b < n and a != b
+#|   bedingung: c < n and d < n and c + d > n
+a) $-\frac{ {{a}} }{ {{n}} } + \frac{ {{b}} }{ {{n}} } =$ _[{{b-a}}/{{n}}]
+b) $-\frac{ {{c}} }{ {{n}} } + (-\frac{ {{d}} }{ {{n}} }) =$ _[{{-c-d}}/{{n}}]
+#| loesung
+Der Nenner bleibt, die Zähler werden wie ganze Zahlen addiert. a) $\frac{ {{b-a}} }{ {{n}} }$ b) $\frac{ {{-c-d}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Bei gleichem Nenner rechnest du nur mit den Zählern, mit denselben Vorzeichenregeln wie bei ganzen Zahlen.
+:::
+
+**Aufgabe 5** ★★ Fehlende Zahl
+
+```{math-exercise}
+#| label: k7-rat-addsub-5
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..12
+#|   c = -9..9
+#|   b = 2..12
+#|   d = -9..9
+a) $-{{a}} + \square = {{c}}$: _[{{c+a}}]
+b) $\square + (-{{b}}) = {{d}}$: _[{{d+b}}]
+#| loesung
+Rechne rückwärts: a) ${{c}} + {{a}} = {{c+a}}$ b) ${{d}} + {{b}} = {{d+b}}$. Probe: Setze die Zahl ein.
+```
+
+::: {.hint}
+Mit welcher Rechnung machst du die Addition rückgängig? Die Umkehrung von „$-5$ dazu“ ist „$+5$ dazu“.
+:::
+
+**Aufgabe 6** ★★ 🎮 Punktestand im Level
+
+```{math-exercise}
+#| label: k7-rat-addsub-6
+#| zufall: |
+#|   a = 10..60
+#|   b = 20..90
+#|   bedingung: b > a
+#|   n = {"Mia", "Ben", "Lea", "Emil"}
+{{n}} hat bei einem Rätselspiel Fehler gemacht und steht bei ${{-a}}$ Punkten. Für den nächsten Level gibt es ${{b}}$ Punkte. Wie ist der neue Punktestand?
+
+_[{{b-a}}] Punkte
+#| loesung
+${{-a}} + {{b}} = {{b-a}}$. Erst ${{a}}$ Punkte gleichen den Rückstand aus, die restlichen ${{b-a}}$ sind Plus.
+```
+
+::: {.hint}
+Verschiedene Vorzeichen: Beträge gegeneinander rechnen.
+:::
+
+## 2 · Subtrahieren
+
+{{< include _svg/sprung-minus.html >}}
+
+Subtrahieren ist die Umkehrung des Addierens. Du kannst jede Subtraktion in eine Addition verwandeln: **Statt eine Zahl abzuziehen, addierst du ihre Gegenzahl.**
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Fälle: 2 − 5 und −3 − (−7)"}
+Berechne $2 - 5$ und danach $-3 - (-7)$.
+
+::: {.schritt frage="Wie lautet 2 − 5 als Addition?"}
+Statt $5$ abzuziehen, addierst du die Gegenzahl $-5$: $2 + (-5) = -3$.
+:::
+
+::: {.schritt frage="Und −3 − (−7)? Was ist die Gegenzahl von −7?"}
+Die Gegenzahl von $-7$ ist $7$. Also $-3 - (-7) = -3 + 7 = 4$.
+
+::: {.warum}
+Eine Schuld abziehen heißt: Du hast danach mehr. Ziehst du $-7$ ab, wird es um $7$ mehr.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Ins Negative
+
+```{math-exercise}
+#| label: k7-rat-addsub-7
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 1..9
+#|   b = 10..20
+#|   c = 1..9
+#|   d = 10..20
+#|   e = 11..30
+#|   f = 11..30
+a) ${{a}} - {{b}} =$ _[{{a-b}}]
+b) ${{c}} - {{d}} =$ _[{{c-d}}]
+c) $0 - {{b}} =$ _[{{-b}}]
+d) ${{e}} - {{e+f}} =$ _[{{-f}}]
+#| loesung
+Ist die abgezogene Zahl größer, wird das Ergebnis negativ. a) ${{a-b}}$ b) ${{c-d}}$ c) ${{-b}}$ d) ${{-f}}$.
+```
+
+::: {.hint}
+Du gehst zuerst bis zur $0$ und dann noch so weit nach links, wie noch übrig ist.
+:::
+
+**Aufgabe 8** ★ Von einer negativen Zahl abziehen
+
+```{math-exercise}
+#| label: k7-rat-addsub-8
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 1..12
+#|   b = 1..12
+#|   c = 1..12
+#|   d = 1..12
+a) $-{{a}} - {{b}} =$ _[{{-a-b}}]
+b) $-{{c}} - {{d}} =$ _[{{-c-d}}]
+c) $-{{b}} - {{c}} =$ _[{{-b-c}}]
+d) $-{{d}} - {{a}} =$ _[{{-d-a}}]
+#| loesung
+Von einer negativen Zahl abziehen heißt weiter nach links gehen. a) ${{-a-b}}$ b) ${{-c-d}}$ c) ${{-b-c}}$ d) ${{-d-a}}$.
+```
+
+::: {.hint}
+Minus eine positive Zahl = nach links. Die Beträge werden addiert.
+:::
+
+**Aufgabe 9** ★★ Eine negative Zahl abziehen
+
+```{math-exercise}
+#| label: k7-rat-addsub-9
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 1..12
+#|   b = 1..12
+#|   c = 1..12
+#|   d = 1..12
+#|   e = 1..12
+#|   bedingung: d > e
+a) ${{a}} - (-{{b}}) =$ _[{{a+b}}]
+b) $-{{c}} - (-{{d}}) =$ _[{{d-c}}]
+c) ${{e}} - (-{{c}}) =$ _[{{e+c}}]
+d) $-{{d}} - (-{{e}}) =$ _[{{e-d}}]
+#| loesung
+Gegenzahl addieren: a) ${{a}} + {{b}} = {{a+b}}$ b) $-{{c}} + {{d}} = {{d-c}}$ c) ${{e}} + {{c}} = {{e+c}}$ d) $-{{d}} + {{e}} = {{e-d}}$.
+```
+
+::: {.hint}
+Minus Minus wird Plus: Ersetze $- (-b)$ durch $+ b$.
+:::
+
+**Aufgabe 10** ★★ Dezimalzahlen
+
+```{math-exercise}
+#| label: k7-rat-addsub-10
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 0.5..9.5 schritt 0.5
+#|   b = 0.5..9.5 schritt 0.5
+#|   c = 0.5..9.5 schritt 0.5
+#|   d = 0.5..9.5 schritt 0.5
+#|   e = 0.5..9.5 schritt 0.5
+#|   f = 0.5..9.5 schritt 0.5
+a) $-{{a}} - {{b}} =$ _[{{round(-a-b,1)}}]
+b) ${{c}} - (-{{d}}) =$ _[{{round(c+d,1)}}]
+c) $-{{e}} - (-{{f}}) =$ _[{{round(f-e,1)}}]
+#| loesung
+a) ${{round(-a-b,1)}}$ b) ${{round(c+d,1)}}$ c) ${{round(f-e,1)}}$. Zuerst Minus-Minus in Plus verwandeln, dann nach den Regeln fürs Addieren rechnen.
+```
+
+::: {.hint}
+Aus „minus eine negative Zahl“ wird „plus die Gegenzahl“.
+:::
+
+**Aufgabe 11** ★★ Fehler finden
+
+```{math-exercise}
+#| label: k7-rat-addsub-11
+#| zufall: |
+#|   a = 2..9
+#|   b = 3..14
+#|   bedingung: b > a
+#|   n = {"Mia", "Ben", "Lea", "Emil"}
+{{n}} rechnet $-{{a}} - (-{{b}}) = {{-a-b}}$. Das ist falsch. Wie lautet das richtige Ergebnis?
+
+_[{{b-a}}]
+#| loesung
+{{n}} hat das Minus vor der Klammer ignoriert. Richtig: $-{{a}} - (-{{b}}) = -{{a}} + {{b}} = {{b-a}}$.
+```
+
+::: {.hint}
+Wandle die Subtraktion in eine Addition der Gegenzahl um.
+:::
+
+**Aufgabe 12** ★★ 🌡️ Temperaturunterschied
+
+```{math-exercise}
+#| label: k7-rat-addsub-12
+#| zufall: |
+#|   t = 2..14
+#|   n = 3..16
+#|   bedingung: t + n > 8
+Am Mittag zeigt das Thermometer ${{t}}\,°\text{C}$, in der Nacht ${{-n}}\,°\text{C}$. Wie viel Grad ist die Temperatur gefallen?
+
+_[{{t+n}}] Grad
+#| loesung
+Unterschied $= {{t}} - (-{{n}}) = {{t}} + {{n}} = {{t+n}}$ Grad.
+```
+
+::: {.hint}
+Unterschied = Anfangswert minus Endwert. Beachte das doppelte Minus.
+:::
+
+## 3 · Päckchen: Plus und Minus
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein Päckchen von oben nach unten"}
+Berechne $-7 + 4$ und danach $-7 - 4$.
+
+::: {.schritt frage="Wie rechnest du −7 + 4?"}
+Verschiedene Vorzeichen: $7 - 4 = 3$, das Vorzeichen der $7$ ist negativ: $-3$.
+:::
+
+::: {.schritt}
+$-7 - 4$: Beide Zahlen gehen nach links, die Beträge werden addiert: $-11$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★★ Plus (a–d), dann Minus (e–h)
+
+```{math-exercise}
+#| label: k7-rat-rechnen-1
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   a = 1..15
+#|   b = 1..15
+#|   c = 1..15
+#|   d = 1..15
+#|   e = 1..15
+#|   f = 1..15
+#|   g = 1..15
+#|   h = 1..15
+a) $-{{a}} + {{b}} =$ _[{{b-a}}]
+b) ${{c}} + (-{{d}}) =$ _[{{c-d}}]
+c) $-{{e}} + (-{{f}}) =$ _[{{-e-f}}]
+d) $-{{g}} + {{h}} =$ _[{{h-g}}]
+e) ${{a}} - {{c}} =$ _[{{a-c}}]
+f) $-{{b}} - {{d}} =$ _[{{-b-d}}]
+g) ${{e}} - (-{{g}}) =$ _[{{e+g}}]
+h) $-{{f}} - (-{{h}}) =$ _[{{h-f}}]
+#| loesung
+a) ${{b-a}}$ b) ${{c-d}}$ c) ${{-e-f}}$ d) ${{h-g}}$ e) ${{a-c}}$ f) ${{-b-d}}$ g) ${{e+g}}$ h) ${{h-f}}$.
+```
+
+::: {.hint}
+Bei jeder Zeile zuerst entscheiden: Plus oder Minus, gleiches oder verschiedenes Vorzeichen.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir die Aufgabe nicht, ob du addieren oder subtrahieren musst. Entscheide selbst.
+
+**Aufgabe 14** ★★ 💶 Kontostand
+
+Ein Konto steht bei $-120\,€$. Es werden $85\,€$ abgebucht und $300\,€$ eingezahlt. Neuer Kontostand?
+
+```{math-exercise}
+#| label: k7-rat-rechnen-3
+_[95] €
+```
+
+::: {.hint}
+$-120 - 85 + 300$.
+:::
+
+::: {.solution}
+$-120 - 85 = -205$, dann $-205 + 300 = 95$. Neuer Kontostand: $95\,€$.
+:::
+
+**Aufgabe 15** ★★ 🤿 Tauchgang
+
+```{math-exercise}
+#| label: k7-rat-addsub-15
+#| zufall: |
+#|   t = 12..30
+#|   a = 4..10
+#|   bedingung: a < t
+Ein Tauchgang beginnt an der Wasseroberfläche (Höhe $0$). Die Taucherin sinkt auf ${{t}}$ m Tiefe (das ist die Höhe ${{-t}}$ m). Danach steigt sie ${{a}}$ m auf. In welcher Höhe zum Meeresspiegel ist sie jetzt? (Tiefe = negative Höhe)
+
+_[{{-t+a}}] m
+#| loesung
+${{-t}} + {{a}} = {{-t+a}}$ m.
+```
+
+::: {.hint}
+Aufsteigen heißt nach oben, also dazurechnen.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe
+
+Zwei ganze Zahlen haben die Summe $-3$. Ihre Differenz (größere minus kleinere) ist $7$. Wie lautet die größere Zahl?
+
+```{math-exercise}
+#| label: k7-rat-addsub-16
+_[2]
+```
+
+::: {.hint}
+Probiere: Die kleinere Zahl ist negativ. Welche Zahl x erfüllt x + (x − 7) = −3?
+:::
+
+::: {.solution}
+Größere Zahl $g$, kleinere $k = g - 7$. Dann $g + (g - 7) = -3$, also $2g = 4$ und $g = 2$. Probe: $2 + (-5) = -3$ und $2 - (-5) = 7$.
+:::
