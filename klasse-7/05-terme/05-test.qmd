@@ -45,12 +45,14 @@ a) $15 + 8 = 23$ b) $36 - 24 + 1 = 13$ c) $8 + 21 = 29$
 #| label: k7-terme-test-3
 #| thema: klasse-7/05-terme/02-vereinfachen
 #| vars: x, a, b
-#| field-labels: a, b, c, d, e
-a) $7x + 5 - 3x + 2 =$ _[4*x+7]
-b) $9a + 4b - 5a - b =$ _[4*a+3*b]
-c) $6x \cdot 4 =$ _[24*x]
-d) $3a \cdot 5b =$ _[15*a*b]
-e) $4x^2 \cdot 3x =$ _[12*x^3]
+#| field-labels: a x, a Zahl, b a, b b, c Zahl, d Zahl, e Zahl, e Exponent
+Trage die Zahlen ein.
+
+a) $7x + 5 - 3x + 2 =$ _[4] $x +$ _[7]
+b) $9a + 4b - 5a - b =$ _[4] $a +$ _[3] $b$
+c) $6x \cdot 4 =$ _[24] $x$
+d) $3a \cdot 5b =$ _[15] $ab$
+e) $4x^2 \cdot 3x =$ _[12] $\cdot x^{$ _[3] $}$
 ```
 
 ::: {.solution}
@@ -63,11 +65,13 @@ a) $4x + 7$ b) $4a + 3b$ c) $24x$ d) $15ab$ e) $12x^3$
 #| label: k7-terme-test-4
 #| thema: klasse-7/05-terme/03-klammern
 #| vars: x
-#| field-labels: a, b, c, d
-a) $5x + (3x - 2) =$ _[8*x-2]
-b) $9x - (4x + 6) =$ _[5*x-6]
-c) $4(x + 7) =$ _[4*x+28]
-d) $3(2x - 5) =$ _[6*x-15]
+#| field-labels: a x, a Zahl, b x, b Zahl, c x, c Zahl, d x, d Zahl
+Trage die Zahlen ein.
+
+a) $5x + (3x - 2) =$ _[8] $x -$ _[2]
+b) $9x - (4x + 6) =$ _[5] $x -$ _[6]
+c) $4(x + 7) =$ _[4] $x +$ _[28]
+d) $3(2x - 5) =$ _[6] $x -$ _[15]
 ```
 
 ::: {.solution}
@@ -119,11 +123,11 @@ a) $x^2 + 12x + 36$ b) $x^2 - 10x + 25$ c) $x^2 - 64$ d) $4x^2 + 12x + 9$
 #| field-labels: a, b, c
 a) $x^2 + 14x + 49 =$ _[(x+7)^2]
 b) $x^2 - 100 =$ _[(x+10)*(x-10)]
-c) $9x^2 - 12x + 4 =$ _[(3*x-2)^2]
+c) $9x^2 + 12x + 4 =$ _[(3*x+2)^2]
 ```
 
 ::: {.solution}
-a) $(x + 7)^2$ b) $(x + 10)(x - 10)$ c) $(3x - 2)^2$
+a) $(x + 7)^2$ b) $(x + 10)(x - 10)$ c) $(3x + 2)^2$
 :::
 
 **Aufgabe 8 – Sachaufgabe Beet** (3 P.): Ein rechteckiges Beet ist $x$ m breit und $(x + 5)$ m lang. Gib den Umfang und die Fläche als ausmultiplizierten Term an, dann die Fläche für $x = 3$.
@@ -132,6 +136,7 @@ a) $(x + 7)^2$ b) $(x + 10)(x - 10)$ c) $(3x - 2)^2$
 #| label: k7-terme-test-8
 #| thema: klasse-7/05-terme/01-aufstellen
 #| vars: x
+#| form: expanded
 #| field-labels: Umfang (m), Fläche (m²), Fläche für x=3 (m²)
 Umfang: _[4*x+10]
 Fläche: _[x^2+5*x]

@@ -153,11 +153,12 @@ a) ${{a}}^2 = {{a*a}}$ und $2 \cdot {{a}} = {{2*a}}$ b) ${{b}}^2 = {{b*b}}$ c) $
 Das letzte Glied im Ergebnis ist das Quadrat der gesuchten Zahl.
 :::
 
-**Aufgabe 6** ★★★ Differenz zweier Quadrate
+**Aufgabe 6** ★★★ Zwei Binome im Quadrat subtrahieren
 
 ```{math-exercise}
 #| label: k7-terme-bin-6
 #| vars: x
+#| form: expanded
 #| zufall: |
 #|   a = 2..9
 Vereinfache $(x + {{a}})^2 - (x - {{a}})^2$.
@@ -272,7 +273,7 @@ Quadriere die ganzen Glieder: $(4x)^2 = 16x^2$.
 #| form: expanded
 #| zufall: |
 #|   a = 1..4
-Ein quadratisches Beet hat die Seitenlänge $x$ m. Es wird in der einen Richtung um ${{a}}$ m verlängert und in der anderen um ${{a}}$ m verkürzt. Gib die neue Fläche als ausmultiplizierten Term an.
+Ein quadratisches Beet hat die Seitenlänge $x$ m (mit $x > 4$). Es wird in der einen Richtung um ${{a}}$ m verlängert und in der anderen um ${{a}}$ m verkürzt. Gib die neue Fläche als ausmultiplizierten Term an.
 
 Fläche (m²): _[x^2-{{a*a}}]
 #| loesung
@@ -445,6 +446,7 @@ Prüfe: Gibt es drei Glieder (erste oder zweite Formel) oder nur zwei mit Minus 
 ```{math-exercise}
 #| label: k7-terme-bin-17
 #| vars: n
+#| form: expanded
 #| field-labels: Term, Zahl
 #| zufall: |
 #|   m = 20..60

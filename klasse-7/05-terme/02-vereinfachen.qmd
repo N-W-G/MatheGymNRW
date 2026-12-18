@@ -41,9 +41,11 @@ $3x$, $4y$ und $4$ sind nicht gleichartig: Du kannst sie nicht weiter zusammenfa
 ```{math-exercise}
 #| label: k7-term-verein-1
 #| vars: x, a, b
-#| field-labels: a, b
-a) $4x + 7x - 2x =$ __[9*x]
-b) $5a + 3b - 2a + b =$ __[3*a + 4*b]
+#| field-labels: a x, b a, b b
+Trage die Zahlen ein.
+
+a) $4x + 7x - 2x =$ _[9] $x$
+b) $5a + 3b - 2a + b =$ _[3] $a +$ _[4] $b$
 ```
 
 ::: {.hint}
@@ -68,9 +70,11 @@ a) $9x$ b) $3a + 4b$
 #|   n = 1..4
 #|   bedingung: a > b
 #|   bedingung: k + m > n
-a) ${{a}}x + {{b}}x =$ _[{{a+b}}*x]
-b) ${{a}}y - {{b}}y =$ _[{{a-b}}*y]
-c) ${{k}}a + {{m}}a - {{n}}a =$ _[{{k+m-n}}*a]
+Trage die Zahlen ein.
+
+a) ${{a}}x + {{b}}x =$ _[{{a+b}}] $x$
+b) ${{a}}y - {{b}}y =$ _[{{a-b}}] $y$
+c) ${{k}}a + {{m}}a - {{n}}a =$ _[{{k+m-n}}] $a$
 #| loesung
 a) ${{a+b}}x$ b) ${{a-b}}y$ c) ${{k+m-n}}a$
 ```
@@ -93,9 +97,11 @@ Nur die Zahlen vor der gleichen Variable werden verrechnet, die Variable bleibt 
 #|   e = 4..9
 #|   bedingung: a > c
 #|   bedingung: e > c
-a) ${{a}}x + {{b}} + {{c}}x + {{d}} =$ _[{{a+c}}*x+{{b+d}}]
-b) ${{a}}x + {{b}}y - {{c}}x + {{d}}y =$ _[{{a-c}}*x+{{b+d}}*y]
-c) ${{e}}x^2 + {{b}}x - {{c}}x^2 + {{d}}x =$ _[{{e-c}}*x^2+{{b+d}}*x]
+Trage die Zahlen ein.
+
+a) ${{a}}x + {{b}} + {{c}}x + {{d}} =$ _[{{a+c}}] $x +$ _[{{b+d}}]
+b) ${{a}}x + {{b}}y - {{c}}x + {{d}}y =$ _[{{a-c}}] $x +$ _[{{b+d}}] $y$
+c) ${{e}}x^2 + {{b}}x - {{c}}x^2 + {{d}}x =$ _[{{e-c}}] $x^2 +$ _[{{b+d}}] $x$
 #| loesung
 a) ${{a+c}}x + {{b+d}}$ b) ${{a-c}}x + {{b+d}}y$ c) ${{e-c}}x^2 + {{b+d}}x$ ($x^2$ und $x$ sind nicht gleichartig).
 ```
@@ -116,7 +122,7 @@ $x$ und $x^2$ sind verschiedene Arten, sie dürfen nicht zusammengefasst werden.
 #|   b = 1..5
 Eine Skate-Bahn hat drei Abschnitte. Der erste ist $x$ m lang, der zweite ${{k}}x + {{a}}$ m, der dritte ${{m}}x - {{b}}$ m. Wie lang ist die Bahn insgesamt? Gib einen vereinfachten Term in Metern an.
 
-Gesamtlänge: _[{{1+k+m}}*x+{{a-b}}]
+Gesamtlänge: _[{{1+k+m}}] $x +$ _[{{a-b}}]
 #| loesung
 $x + ({{k}}x + {{a}}) + ({{m}}x - {{b}}) = {{1+k+m}}x + {{a-b}}$.
 ```
@@ -178,9 +184,11 @@ $x \cdot x^2 = x^3$ (Exponenten addieren, denn $x \cdot x \cdot x$ sind drei $x$
 #| label: k7-term-verein-2
 #| vars: x, a, b, y
 #| field-labels: a, b, c
-a) $3x \cdot 6 =$ __[18*x]
-b) $2a \cdot 7b =$ __[14*a*b]
-c) $4y \cdot 3y =$ __[12*y^2]
+Trage die Zahlen ein.
+
+a) $3x \cdot 6 =$ _[18] $x$
+b) $2a \cdot 7b =$ _[14] $ab$
+c) $4y \cdot 3y =$ _[12] $y^2$
 ```
 
 ::: {.hint}
@@ -200,9 +208,11 @@ a) $18x$ b) $14ab$ c) $12y^2$
 #| zufall: |
 #|   p = 2..9
 #|   q = 2..9
-a) ${{p}}m \cdot {{q}} =$ _[{{p*q}}*m]
-b) ${{p}}a \cdot {{q}}b =$ _[{{p*q}}*a*b]
-c) ${{p}}n \cdot {{q}}n =$ _[{{p*q}}*n^2]
+Trage die Zahlen ein.
+
+a) ${{p}}m \cdot {{q}} =$ _[{{p*q}}] $m$
+b) ${{p}}a \cdot {{q}}b =$ _[{{p*q}}] $ab$
+c) ${{p}}n \cdot {{q}}n =$ _[{{p*q}}] $n^2$
 #| loesung
 a) ${{p*q}}m$ b) ${{p*q}}ab$ c) ${{p*q}}n^2$
 ```
@@ -219,8 +229,8 @@ Ein Rechteck hat die Seiten $3x$ und $5$. Gib den Umfang und den Flächeninhalt 
 #| label: k7-term-verein-3
 #| vars: x
 #| field-labels: Umfang, Fläche
-Umfang: __[6*x + 10]
-Fläche: __[15*x]
+Umfang: _[6] $x +$ _[10]
+Fläche: _[15] $x$
 ```
 
 ::: {.hint}
