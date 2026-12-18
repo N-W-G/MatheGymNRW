@@ -180,3 +180,27 @@ Seitenleiste (Daten/Zahlen). Danach: messen, committen, pushen; Größen/Geometr
 **Stand 18.12.:** Klasse 5 komplett ausgebaut, alles gepusht. Nächster Schritt: Welle 4 = Klasse 6 Rest (9 Themenfelder, je 4 parallel; Prüfer + Nachbesserung wie gehabt).
 
 **Stand 18.12. (Welle 4):** 4 Themenfelder K6 gemergt (Seitenleiste neu, nativ 0 Fehler), NICHT gepusht. Offen: Browser-Sicht auf SVGs (Geodreieck K6 Winkel) nicht angesehen. Nächster Schritt: Welle 5 = K6 Rest (5 Themenfelder). Neue worktrees unter dem Scratchpad der aktuellen Sitzung anlegen.
+
+## Offene Punkte zum späteren Überarbeiten (gesammelt 18.12., nach Welle 4)
+
+Nach Abschluss aller Wellen (oder wenn Zeit ist) abarbeiten. Je Punkt: Ort – Problem.
+
+**Technisch / Prüfung**
+- K6 Winkel: SVGs (Geodreieck, Figuren mit Achsen, Koordinatengitter) wurden von keinem Agenten im Browser angesehen, nur Code gelesen → einmal im Browser (auch Handy 400 px) anschauen.
+- K6 Winkel 01/02: Browser-Stichprobe der Autoren war unvollständig (Sperre); Nachbesserung lief grün, Darstellung trotzdem nur Stichprobe.
+- K6 Teiler 01/02: Autor wertete Browser-Lauf nicht aus; Nachbesserung lief grün (Lektionen 0 Fehler).
+- Grafiken sind überall feste SVGs, kein JSXGraph: Schrägbilder (K6 Quader) und Koordinatensystem „Punkte eintragen“ (K6 Ganze Zahlen) wären interaktiv besser (Plotter-Baustein?).
+- SVG-Generatoren liegen nur im Scratchpad (`gen/`, `k6q/svgs.py`), nicht im Repo → bei Änderungen an den Bildern gehen sie verloren; ggf. nach `scripts/` übernehmen.
+
+**Inhalt (von Nachbesserung bewusst nicht erledigt, nur C)**
+- K6 Ganze Zahlen: `vgl-1` a) und d) liefern immer „<“; `vgl-2` nur 3 Anordnungen (o = 1..3); Parkhaus-Kontext in `zust-9` und `bet-2` doppelt.
+- K6 Teiler: `gk-4`/`gk-13` fast gleichartig; die vier „wann wieder gleichzeitig“-Aufgaben nur teilweise variiert; Label-Reihenfolge in 01 (kosmetisch).
+- K6 Winkel: Labels `art`/`berech`/`dreh` nicht umbenannt; Hinweis zu Modul 10 (Spiegeln an Koordinatenachsen) fehlt; Anmerkung zu `benennen-1/-2`. „Winkel zeichnen“ nur als Satz im Index (auf Papier mit Geodreieck), keine Aufgabe.
+- K6 Quader: überschneidet sich teils mit K5 `09-koerper` (Netze, Oberfläche, Aquarium) – nach Nachbesserung nur teilweise vertieft; Test-Aufgabe 8 (Treppe als Ergänzung) optional nicht gemacht; Hinweis „Wiederholung aus Klasse 5“ im Index fehlt.
+- Buchstaben-Aufgaben (Achsensymmetrie) sind schriftabhängig („Druckbuchstaben ohne Verzierung“).
+- K6 Ganze Zahlen: Addieren/Subtrahieren negativer Zahlen bewusst weggelassen (laut Autor/Prüfer K7 „Rationale Zahlen“) – bei Bedarf als Vorgriff ergänzen.
+- Potenzschreibweise `2^3` ist erst in K6 Teiler (Merke) eingeführt, K5 kennt sie nicht → ggf. in K5 ergänzen oder PLANUNG anpassen (Vermerk steht in PLANUNG.md Z. 78).
+
+**Prozess**
+- Browserläufe warten auf die rechnerweite Sperre (je ~30 min); 4 Agenten parallel ist zu viel Wartezeit → native Prüfung genügt, Browser nur 1× am Ende je Welle zentral.
+- Befundlisten der Prüfer: `berichte/w4/BEFUNDE-*.md`.
