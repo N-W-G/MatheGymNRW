@@ -1,0 +1,379 @@
+---
+title: "Kreisdiagramme"
+description: "Winkel für Kreisdiagramme berechnen und Kreisdiagramme lesen."
+engine: markdown
+---
+
+Ein **Kreisdiagramm** zeigt Anteile als „Tortenstücke“. Je größer das Stück, desto größer der Anteil. Besonders gut siehst du, was **ein Teil vom Ganzen** ist. 🥧
+
+```{=html}
+<svg viewBox="0 0 360 215" width="360" role="img" aria-label="Kreisdiagramm Lieblingstier: Hund 50 Prozent, Katze 25, Fisch 15, Hamster 10">
+  <g font-size="12" fill="#2b3648">
+    <path d="M105,105 L105.0,10.0 A95,95 0 0 1 105.0,200.0 Z" fill="#3b5bdb" stroke="#fff" stroke-width="2"/>
+    <text x="169.6" y="109.0" text-anchor="middle" fill="#fff" font-weight="bold">50 %</text>
+    <rect x="225" y="49" width="14" height="14" fill="#3b5bdb"/><text x="246" y="60">Hund</text>
+    <path d="M105,105 L105.0,200.0 A95,95 0 0 1 10.0,105.0 Z" fill="#e8590c" stroke="#fff" stroke-width="2"/>
+    <text x="59.3" y="154.7" text-anchor="middle" fill="#fff" font-weight="bold">25 %</text>
+    <rect x="225" y="77" width="14" height="14" fill="#e8590c"/><text x="246" y="88">Katze</text>
+    <path d="M105,105 L10.0,105.0 A95,95 0 0 1 49.2,28.1 Z" fill="#2b8a3e" stroke="#fff" stroke-width="2"/>
+    <text x="47.4" y="79.7" text-anchor="middle" fill="#fff" font-weight="bold">15 %</text>
+    <rect x="225" y="105" width="14" height="14" fill="#2b8a3e"/><text x="246" y="116">Fisch</text>
+    <path d="M105,105 L49.2,28.1 A95,95 0 0 1 105.0,10.0 Z" fill="#a61e4d" stroke="#fff" stroke-width="2"/>
+    <text x="85.0" y="47.6" text-anchor="middle" fill="#fff" font-weight="bold">10 %</text>
+    <rect x="225" y="133" width="14" height="14" fill="#a61e4d"/><text x="246" y="144">Hamster</text>
+  </g>
+</svg>
+```
+
+*Lieblingstier der Klasse 6c*
+
+::: {.merke}
+Der ganze Kreis ist $360^\circ$ und steht für $100\,\%$ (alle Daten).
+
+$\text{Winkel} = \text{relative Häufigkeit} \cdot 360^\circ$
+
+Wichtige Werte: $50\,\% \to 180^\circ$, $25\,\% \to 90^\circ$, $10\,\% \to 36^\circ$, $1\,\% \to 3{,}6^\circ$.
+:::
+
+Das Zeichnen mit Geodreieck und Zirkel machst du im Heft. Hier trainierst du das **Rechnen**: Wenn du die Winkel richtig ausrechnest, gelingt dir auch das Diagramm.
+
+## 1 · Winkel berechnen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Haustier-Umfrage"}
+Von 20 Kindern haben 5 einen Hund. Wie groß ist der Winkel im Kreisdiagramm?
+
+::: {.schritt frage="Welchen Anteil bilden die Hunde?"}
+$\frac{5}{20} = \frac14$.
+:::
+
+::: {.schritt frage="Wie groß ist ein Viertel von $360^\circ$?"}
+$360^\circ : 4 = 90^\circ$.
+:::
+
+::: {.schritt}
+Der Hunde-Sektor hat einen Winkel von $90^\circ$ (ein rechter Winkel).
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne den Winkel.
+
+```{math-exercise}
+#| label: k6-daten-kreis-1
+#| zufall: |
+#|   p = {10, 20, 25, 30, 40, 50, 60, 75, 80}
+#|   w = p * 36 // 10
+${{p}}\,\%$ der Kinder: _[{{w}}]$^\circ$
+#| loesung
+${{p}}\,\% = \frac{ {{p}} }{100}$. Winkel: $\frac{ {{p}} }{100} \cdot 360^\circ = {{p}} \cdot 3{,}6^\circ = {{w}}^\circ$.
+```
+
+::: {.hint}
+$1\,\%$ entspricht $3{,}6^\circ$. Oder rechne erst $10\,\% = 36^\circ$.
+:::
+
+**Aufgabe 2** ★ Berechne den Winkel.
+
+```{math-exercise}
+#| label: k6-daten-kreis-2
+#| zufall: |
+#|   n = {10, 12, 20, 24, 30, 36, 40, 60}
+#|   a = 1..30
+#|   bedingung: a < n
+#|   bedingung: (a * 360) % n == 0
+#|   w = a * 360 // n
+{{a}} von {{n}} Kindern: _[{{w}}]$^\circ$
+#| loesung
+$\frac{ {{a}} }{ {{n}} } \cdot 360^\circ = {{a}} \cdot 360^\circ : {{n}} = {{w}}^\circ$
+```
+
+::: {.hint}
+Teile $360^\circ$ durch die Gesamtzahl: So groß ist der Winkel für **ein** Kind.
+:::
+
+**Aufgabe 3** ★★ ⚽ Die 24 Kinder einer AG wählen ihre Lieblingsstation. Berechne die vier Winkel für das Kreisdiagramm.
+
+```{math-exercise}
+#| label: k6-daten-kreis-3
+#| field-labels: Fußball, Schwimmen, Reiten, Tennis
+Fußball (12 Kinder): _[180]$^\circ$
+Schwimmen (6 Kinder): _[90]$^\circ$
+Reiten (4 Kinder): _[60]$^\circ$
+Tennis (2 Kinder): _[30]$^\circ$
+```
+
+::: {.hint}
+Ein Kind entspricht $360^\circ : 24$. Kontrolle: Alle Winkel zusammen sind $360^\circ$.
+:::
+
+::: {.solution}
+$360^\circ : 24 = 15^\circ$ je Kind. Fußball $12 \cdot 15^\circ = 180^\circ$, Schwimmen $6 \cdot 15^\circ = 90^\circ$, Reiten $4 \cdot 15^\circ = 60^\circ$, Tennis $2 \cdot 15^\circ = 30^\circ$. Summe: $360^\circ$.
+:::
+
+**Aufgabe 4** ★★ 🛍️ Sachaufgabe: Berechne den Winkel.
+
+```{math-exercise}
+#| label: k6-daten-kreis-4
+#| zufall: |
+#|   T = {20, 30, 40, 50, 60}
+#|   a = 2..40
+#|   bedingung: a < T
+#|   bedingung: (a * 360) % T == 0
+#|   w = a * 360 // T
+Mia hat {{T}} Euro Taschengeld im Monat. Davon gibt sie {{a}} Euro für Süßigkeiten aus. Wie groß ist der Winkel für „Süßigkeiten“ in einem Kreisdiagramm ihrer Ausgaben?
+
+Winkel: _[{{w}}]$^\circ$
+#| loesung
+$\frac{ {{a}} }{ {{T}} } \cdot 360^\circ = {{w}}^\circ$
+```
+
+::: {.hint}
+Das Ganze ist das gesamte Taschengeld, also $360^\circ$.
+:::
+
+**Aufgabe 5** ★★★ 🥧 Kreisdiagramm mit vier Sektoren, einer fehlt.
+
+```{math-exercise}
+#| label: k6-daten-kreis-5
+#| zufall: |
+#|   p1 = {10, 15, 20, 25, 30}
+#|   p2 = {10, 15, 20, 25, 30}
+#|   p3 = {10, 15, 20, 25, 30}
+#|   bedingung: p1 + p2 + p3 <= 90
+#|   r = 100 - p1 - p2 - p3
+#|   w = r * 36 // 10
+Die drei Sektoren sind {{p1}} %, {{p2}} % und {{p3}} % groß. Der vierte Sektor ist der Rest.
+
+Winkel des vierten Sektors: _[{{w}}]$^\circ$
+#| loesung
+Rest: $100\,\% - {{p1}}\,\% - {{p2}}\,\% - {{p3}}\,\% = {{r}}\,\%$. Winkel: ${{r}} \cdot 3{,}6^\circ = {{w}}^\circ$.
+```
+
+::: {.hint}
+Erst den fehlenden Anteil bestimmen, dann den Winkel.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Ein Kreisdiagramm hat drei Sektoren A, B und C. Sektor A ist doppelt so groß wie B, und B ist dreimal so groß wie C. Wie groß ist der Winkel von C?
+
+```{math-exercise}
+#| label: k6-daten-kreis-6
+_[36]$^\circ$
+```
+
+::: {.hint}
+Schreibe A und B mithilfe von C. Wie viele „C-Stücke“ ergeben den ganzen Kreis?
+:::
+
+::: {.solution}
+B ist $3$ C-Stücke, A ist $2 \cdot 3 = 6$ C-Stücke. Zusammen $6 + 3 + 1 = 10$ C-Stücke $= 360^\circ$. Ein C-Stück: $360^\circ : 10 = 36^\circ$.
+:::
+
+## 2 · Kreisdiagramme lesen
+
+Ein fertiges Kreisdiagramm sagt dir den Anteil jedes Sektors. Aus dem Winkel bekommst du den **Anteil**, und mit der Gesamtzahl auch die **Anzahl**.
+
+::: {.merke}
+$\text{Anteil} = \dfrac{\text{Winkel}}{360^\circ}$, $\ \text{Anzahl} = \text{Anteil} \cdot \text{Gesamtzahl}$.
+:::
+
+### Vorgemacht
+
+```{=html}
+<svg viewBox="0 0 360 215" width="360" role="img" aria-label="Kreisdiagramm Lieblingseis von 40 Kindern mit Winkeln 180, 90, 54 und 36 Grad">
+  <g font-size="12" fill="#2b3648">
+    <path d="M105,105 L105.0,10.0 A95,95 0 0 1 105.0,200.0 Z" fill="#3b5bdb" stroke="#fff" stroke-width="2"/>
+    <text x="169.6" y="109.0" text-anchor="middle" fill="#fff" font-weight="bold">180°</text>
+    <rect x="225" y="49" width="14" height="14" fill="#3b5bdb"/><text x="246" y="60">Schoko</text>
+    <path d="M105,105 L105.0,200.0 A95,95 0 0 1 10.0,105.0 Z" fill="#e8590c" stroke="#fff" stroke-width="2"/>
+    <text x="59.3" y="154.7" text-anchor="middle" fill="#fff" font-weight="bold">90°</text>
+    <rect x="225" y="77" width="14" height="14" fill="#e8590c"/><text x="246" y="88">Vanille</text>
+    <path d="M105,105 L10.0,105.0 A95,95 0 0 1 49.2,28.1 Z" fill="#2b8a3e" stroke="#fff" stroke-width="2"/>
+    <text x="47.4" y="79.7" text-anchor="middle" fill="#fff" font-weight="bold">54°</text>
+    <rect x="225" y="105" width="14" height="14" fill="#2b8a3e"/><text x="246" y="116">Erdbeere</text>
+    <path d="M105,105 L49.2,28.1 A95,95 0 0 1 105.0,10.0 Z" fill="#a61e4d" stroke="#fff" stroke-width="2"/>
+    <text x="85.0" y="47.6" text-anchor="middle" fill="#fff" font-weight="bold">36°</text>
+    <rect x="225" y="133" width="14" height="14" fill="#a61e4d"/><text x="246" y="144">Zitrone</text>
+  </g>
+</svg>
+```
+
+*Lieblingseis von 40 Kindern*
+
+::: {.schrittweise titel="Aus dem Diagramm lesen"}
+Wie viele der 40 Kinder mögen Zitroneneis am liebsten?
+
+::: {.schritt frage="Welchen Anteil hat der Zitronen-Sektor?"}
+$36^\circ$ von $360^\circ$: $\frac{36}{360} = \frac{1}{10} = 10\,\%$.
+:::
+
+::: {.schritt frage="Wie viele Kinder sind $\frac{1}{10}$ von 40?"}
+$40 : 10 = 4$.
+:::
+
+::: {.schritt}
+4 Kinder mögen Zitroneneis am liebsten.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Lies das Kreisdiagramm „Lieblingseis“ oben ab. Gib die Anteile in Prozent an.
+
+```{math-exercise}
+#| label: k6-daten-kreis-7
+#| field-labels: Schoko, Vanille, Erdbeere, Zitrone
+Schoko: _[50] %
+Vanille: _[25] %
+Erdbeere: _[15] %
+Zitrone: _[10] %
+```
+
+::: {.hint}
+$\frac{\text{Winkel}}{360^\circ}$ rechnen. Der Winkel $90^\circ$ ist ein Viertel.
+:::
+
+::: {.solution}
+$\frac{180}{360} = 50\,\%$, $\frac{90}{360} = 25\,\%$, $\frac{54}{360} = \frac{15}{100} = 15\,\%$, $\frac{36}{360} = 10\,\%$.
+:::
+
+**Aufgabe 2** ★ Wie viele der 40 Kinder haben diese Eissorte gewählt?
+
+```{math-exercise}
+#| label: k6-daten-kreis-8
+#| field-labels: Vanille, Erdbeere
+Vanille: _[10] Kinder
+Erdbeere: _[6] Kinder
+```
+
+::: {.hint}
+Nimm die Anteile aus Aufgabe 1: $25\,\%$ von 40 und $15\,\%$ von 40.
+:::
+
+::: {.solution}
+Vanille: $\frac14 \cdot 40 = 10$. Erdbeere: $15\,\%$ von $40$ ist $0{,}15 \cdot 40 = 6$.
+:::
+
+**Aufgabe 3** ★★ Berechne die Anzahl der Kinder.
+
+```{math-exercise}
+#| label: k6-daten-kreis-9
+#| zufall: |
+#|   n = {20, 30, 40, 60}
+#|   w = {18, 36, 45, 54, 60, 72, 90, 120, 144, 180}
+#|   bedingung: (w * n) % 360 == 0
+#|   a = w * n // 360
+In einem Kreisdiagramm hat ein Sektor den Winkel ${{w}}^\circ$. Insgesamt wurden {{n}} Kinder befragt.
+
+Anzahl der Kinder im Sektor: _[{{a}}]
+#| loesung
+$\frac{ {{w}} }{360} \cdot {{n}} = {{w}} \cdot {{n}} : 360 = {{a}}$
+```
+
+::: {.hint}
+Rechne zuerst den Anteil $\frac{\text{Winkel}}{360^\circ}$ aus und kürze.
+:::
+
+**Aufgabe 4** ★★ 🎨 Sachaufgabe: 30 Kinder der Klasse 6c wurden nach ihrem liebsten Hobby gefragt.
+
+```{=html}
+<svg viewBox="0 0 360 215" width="360" role="img" aria-label="Kreisdiagramm Freizeit von 30 Kindern mit Winkeln 120, 108, 72 und 60 Grad">
+  <g font-size="12" fill="#2b3648">
+    <path d="M105,105 L105.0,10.0 A95,95 0 0 1 187.3,152.5 Z" fill="#3b5bdb" stroke="#fff" stroke-width="2"/>
+    <text x="160.9" y="76.7" text-anchor="middle" fill="#fff" font-weight="bold">120°</text>
+    <rect x="225" y="49" width="14" height="14" fill="#3b5bdb"/><text x="246" y="60">Sport</text>
+    <path d="M105,105 L187.3,152.5 A95,95 0 0 1 34.4,168.6 Z" fill="#e8590c" stroke="#fff" stroke-width="2"/>
+    <text x="111.8" y="173.2" text-anchor="middle" fill="#fff" font-weight="bold">108°</text>
+    <rect x="225" y="77" width="14" height="14" fill="#e8590c"/><text x="246" y="88">Musik</text>
+    <path d="M105,105 L34.4,168.6 A95,95 0 0 1 22.7,57.5 Z" fill="#2b8a3e" stroke="#fff" stroke-width="2"/>
+    <text x="40.8" y="115.8" text-anchor="middle" fill="#fff" font-weight="bold">72°</text>
+    <rect x="225" y="105" width="14" height="14" fill="#2b8a3e"/><text x="246" y="116">Lesen</text>
+    <path d="M105,105 L22.7,57.5 A95,95 0 0 1 105.0,10.0 Z" fill="#a61e4d" stroke="#fff" stroke-width="2"/>
+    <text x="72.7" y="53.1" text-anchor="middle" fill="#fff" font-weight="bold">60°</text>
+    <rect x="225" y="133" width="14" height="14" fill="#a61e4d"/><text x="246" y="144">Basteln</text>
+  </g>
+</svg>
+```
+
+```{math-exercise}
+#| label: k6-daten-kreis-10
+#| field-labels: Sport, Musik, Lesen, Basteln
+Wie viele Kinder haben jeweils gewählt?
+
+Sport: _[10]
+Musik: _[9]
+Lesen: _[6]
+Basteln: _[5]
+```
+
+::: {.hint}
+Ein Kind entspricht $360^\circ : 30$. Kontrolle: Die vier Zahlen ergeben zusammen 30.
+:::
+
+::: {.solution}
+Ein Kind: $360^\circ : 30 = 12^\circ$. Sport $120 : 12 = 10$, Musik $108 : 12 = 9$, Lesen $72 : 12 = 6$, Basteln $60 : 12 = 5$. Summe: $30$.
+:::
+
+**Aufgabe 5** ★★★ 🐕 Zwei Klassen haben gefragt, wer einen Hund hat. In Diagramm A (20 befragte Kinder) hat der Sektor „Mit Hund“ $90^\circ$. In Diagramm B (60 befragte Kinder) hat er $60^\circ$. Der Sektor in B ist kleiner – aber in welcher Klasse haben mehr Kinder einen Hund?
+
+```{=html}
+<svg viewBox="0 0 360 215" width="360" role="img" aria-label="Diagramm A: Hund 90 Grad, Rest 270 Grad">
+  <g font-size="12" fill="#2b3648">
+    <path d="M105,105 L105.0,10.0 A95,95 0 0 1 200.0,105.0 Z" fill="#3b5bdb" stroke="#fff" stroke-width="2"/>
+    <text x="150.7" y="63.3" text-anchor="middle" fill="#fff" font-weight="bold">90°</text>
+    <rect x="225" y="49" width="14" height="14" fill="#3b5bdb"/><text x="246" y="60">Mit Hund</text>
+    <path d="M105,105 L200.0,105.0 A95,95 0 1 1 105.0,10.0 Z" fill="#e8590c" stroke="#fff" stroke-width="2"/>
+    <text x="59.3" y="154.7" text-anchor="middle" fill="#fff" font-weight="bold">270°</text>
+    <rect x="225" y="77" width="14" height="14" fill="#e8590c"/><text x="246" y="88">Ohne Hund</text>
+  </g>
+</svg>
+```
+
+*Diagramm A (20 Kinder)*
+
+```{=html}
+<svg viewBox="0 0 360 215" width="360" role="img" aria-label="Diagramm B: Hund 60 Grad, Rest 300 Grad">
+  <g font-size="12" fill="#2b3648">
+    <path d="M105,105 L105.0,10.0 A95,95 0 0 1 187.3,57.5 Z" fill="#3b5bdb" stroke="#fff" stroke-width="2"/>
+    <text x="137.3" y="53.1" text-anchor="middle" fill="#fff" font-weight="bold">60°</text>
+    <rect x="225" y="49" width="14" height="14" fill="#3b5bdb"/><text x="246" y="60">Mit Hund</text>
+    <path d="M105,105 L187.3,57.5 A95,95 0 1 1 105.0,10.0 Z" fill="#e8590c" stroke="#fff" stroke-width="2"/>
+    <text x="72.7" y="164.9" text-anchor="middle" fill="#fff" font-weight="bold">300°</text>
+    <rect x="225" y="77" width="14" height="14" fill="#e8590c"/><text x="246" y="88">Ohne Hund</text>
+  </g>
+</svg>
+```
+
+*Diagramm B (60 Kinder)*
+
+```{math-exercise}
+#| label: k6-daten-kreis-11
+#| field-labels: A, B
+Kinder mit Hund in A: _[5]
+Kinder mit Hund in B: _[10]
+```
+
+::: {.hint}
+Die Winkel zeigen nur den **Anteil**. Wie viele Kinder das sind, hängt von der Gesamtzahl ab.
+:::
+
+::: {.solution}
+A: $\frac{90}{360} = \frac14$ von $20 = 5$. B: $\frac{60}{360} = \frac16$ von $60 = 10$. In B haben mehr Kinder einen Hund, obwohl der Sektor kleiner ist.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Ein Tag hat 24 Stunden. Mia stellt ihn als Kreisdiagramm dar: Schlafen 9 h, Schule 6 h, Essen und Pausen 2 h, den Rest nennt sie „Freizeit“. Wie groß ist der Winkel für die Freizeit?
+
+```{math-exercise}
+#| label: k6-daten-kreis-12
+_[105]$^\circ$
+```
+
+::: {.hint}
+Wie viele Stunden bleiben für die Freizeit? Eine Stunde entspricht $360^\circ : 24$.
+:::
+
+::: {.solution}
+Freizeit: $24 - 9 - 6 - 2 = 7$ Stunden. Eine Stunde sind $15^\circ$. $7 \cdot 15^\circ = 105^\circ$.
+:::

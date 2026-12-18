@@ -1,20 +1,48 @@
 ---
 title: "Relative Häufigkeiten"
-description: "Anteile in Umfragen vergleichen – auch wenn die Gruppen verschieden groß sind."
+description: "Anteile in Umfragen angeben – als Bruch, Dezimalzahl und in Prozent."
 engine: markdown
 ---
 
-Klasse 6a: 12 von 30 Kindern spielen ein Instrument. Klasse 6b: 10 von 20. Welche Klasse ist „musikalischer“? Die **absolute** Zahl 12 ist größer – aber in 6b spielt die **Hälfte** ein Instrument, in 6a nur $\frac{12}{30} = \frac25$.
+Klasse 6a: 12 von 30 Kindern spielen ein Instrument. Klasse 6b: 10 von 20. Welche Klasse ist „musikalischer“? Die **absolute** Zahl 12 ist größer – aber in 6b spielt die **Hälfte** ein Instrument, in 6a nur $\frac{12}{30} = \frac25$. 🎵
+
+In Klasse 5 hast du Häufigkeiten gezählt und Diagramme gelesen. Jetzt kommt ein Maß dazu, mit dem du auch **verschieden große Gruppen** fair vergleichst.
 
 ::: {.merke}
 **Relative Häufigkeit** $= \dfrac{\text{absolute Häufigkeit}}{\text{Gesamtzahl}}$ – als Bruch, Dezimalzahl oder in Prozent.
 
-$\frac{12}{30} = 0{,}4 = 40\,\%$. Die relativen Häufigkeiten aller Antworten ergeben zusammen $1 = 100\,\%$.
+$\frac{12}{30} = 0{,}4 = 40\,\%$. Alle relativen Häufigkeiten zusammen ergeben $1 = 100\,\%$.
 :::
 
-## Deine Aufgaben
+## 1 · Als Bruch und Dezimalzahl
 
-**Aufgabe 1:** Gib die relative Häufigkeit als Dezimalzahl an.
+Die relative Häufigkeit ist ein **Anteil**: Du teilst die Anzahl der Treffer durch die Gesamtzahl. Als Bruch kürzt du, als Dezimalzahl rechnest du „Zähler geteilt durch Nenner“.
+
+::: {.merke}
+$\text{relative Häufigkeit} = \text{Anzahl} : \text{Gesamtzahl}$ (Bruch kürzen oder Dezimalzahl ausrechnen).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="14 von 40 Autos sind rot"}
+Mia zählt 40 Autos. 14 davon sind rot. Wie groß ist die relative Häufigkeit der roten Autos?
+
+::: {.schritt frage="Was kommt in den Zähler, was in den Nenner?"}
+Im Zähler steht die Anzahl der roten Autos (14), im Nenner die Gesamtzahl (40): $\frac{14}{40}$.
+:::
+
+::: {.schritt frage="Wie kürzt du?"}
+Beide Zahlen sind durch 2 teilbar: $\frac{14}{40} = \frac{7}{20}$.
+:::
+
+::: {.schritt}
+Als Dezimalzahl: $14 : 40 = 0{,}35$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Gib die relative Häufigkeit als Dezimalzahl an.
 
 ```{math-exercise}
 #| label: k6-daten-rel-1
@@ -33,7 +61,145 @@ Teile: a) $6 : 24$.
 a) $0{,}25$ b) $0{,}45$ c) $0{,}7$
 :::
 
-**Aufgabe 2:** In einer Umfrage antworten 50 Kinder. 18 wählen Pizza. Wie viel Prozent sind das?
+**Aufgabe 2** ★ 🍎 Gib die relative Häufigkeit als **vollständig gekürzten Bruch** an.
+
+```{math-exercise}
+#| label: k6-daten-rel-6
+#| mode: exact
+#| zufall: |
+#|   n = {10, 12, 15, 20, 24, 25, 30, 40, 50}
+#|   a = 2..48
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) > 1
+#|   g = ggT(a, n)
+Von {{n}} befragten Kindern essen {{a}} am liebsten Äpfel. Wie groß ist die relative Häufigkeit?
+
+_[{{a//g}}/{{n//g}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = \frac{ {{a//g}} }{ {{n//g}} }$, denn beide Zahlen sind durch ${{g}}$ teilbar.
+```
+
+::: {.hint}
+Anzahl durch Gesamtzahl, dann kürzen.
+:::
+
+**Aufgabe 3** ★★ Bei 40 Würfen kam 8-mal eine Sechs. Wie groß ist die relative Häufigkeit der Sechs (als Bruch, gekürzt)?
+
+```{math-exercise}
+#| label: k6-daten-rel-3
+#| mode: exact
+_[1/5]
+```
+
+::: {.hint}
+$\frac{8}{40}$ kürzen.
+:::
+
+::: {.solution}
+$\frac{8}{40} = \frac15 = 0{,}2$.
+:::
+
+**Aufgabe 4** ★★ Gib die relative Häufigkeit als Dezimalzahl an.
+
+```{math-exercise}
+#| label: k6-daten-rel-7
+#| mode: numeric
+#| zufall: |
+#|   n = {4, 5, 8, 10, 20, 25, 40, 50}
+#|   a = 1..49
+#|   bedingung: a < n
+#|   r = round(a / n, 3)
+{{a}} von {{n}}: _[{{r}}]
+#| loesung
+${{a}} : {{n}} = {{r}}$
+```
+
+::: {.hint}
+Zähler durch Nenner teilen – wie in Klasse 5 schriftlich dividieren.
+:::
+
+**Aufgabe 5** ★★ 🚗 Sachaufgabe (gekürzter Bruch)
+
+```{math-exercise}
+#| label: k6-daten-rel-8
+#| mode: exact
+#| zufall: |
+#|   n = {20, 24, 30, 40, 50}
+#|   a = 4..36
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) > 1
+#|   g = ggT(a, n)
+Emil zählt am Schulparkplatz {{n}} Autos. {{a}} davon sind weiß. Wie groß ist die relative Häufigkeit der weißen Autos?
+
+_[{{a//g}}/{{n//g}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = \frac{ {{a//g}} }{ {{n//g}} }$
+```
+
+::: {.hint}
+Gesamtzahl ist die Zahl **aller** Autos.
+:::
+
+**Aufgabe 6** ★★★ 🐾 Lieblingstier-Umfrage: Gesucht ist der Anteil aller übrigen Tiere.
+
+```{math-exercise}
+#| label: k6-daten-rel-9
+#| mode: numeric
+#| zufall: |
+#|   h1 = 10..40
+#|   h2 = 10..40
+#|   h3 = 5..30
+#|   bedingung: h1 + h2 + h3 <= 90
+#|   r = round((100 - h1 - h2 - h3) / 100, 2)
+Eine Umfrage nach dem Lieblingstier ergibt: Hund: ${{round(h1/100,2)}}$, Katze: ${{round(h2/100,2)}}$, Pferd: ${{round(h3/100,2)}}$. Alle übrigen Tiere zusammen: _[{{r}}]
+#| loesung
+Alle Anteile zusammen ergeben $1$: $1 - {{round(h1/100,2)}} - {{round(h2/100,2)}} - {{round(h3/100,2)}} = {{r}}$.
+```
+
+::: {.hint}
+Alle relativen Häufigkeiten ergeben zusammen $1$.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Bei einer Umfrage ist die relative Häufigkeit für „Eis“ genau $0{,}3$. Wie viele Kinder wurden **mindestens** befragt?
+
+```{math-exercise}
+#| label: k6-daten-rel-10
+_[10] Kinder
+```
+
+::: {.hint}
+Es muss ein Bruch mit ganzer Zahl im Zähler und Nenner herauskommen: $0{,}3 = \frac{3}{10}$. Geht es auch mit weniger?
+:::
+
+::: {.solution}
+$0{,}3 = \frac{3}{10}$. Mit weniger als 10 Kindern ist der Anteil $0{,}3$ nicht möglich. Es waren mindestens 10 Kinder.
+:::
+
+## 2 · In Prozent angeben
+
+Prozent heißt „von Hundert“. Willst du eine relative Häufigkeit in Prozent angeben, schreibst du sie als Bruch mit dem Nenner $100$ – du erweiterst oder kürzt.
+
+::: {.merke}
+$\frac{18}{50} = \frac{36}{100} = 36\,\%$ (erweitern mit $2$).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Pizza-Umfrage"}
+50 Kinder antworten, 18 wählen Pizza. Wie viel Prozent sind das?
+
+::: {.schritt frage="Womit erweiterst du den Nenner 50 auf 100?"}
+Mit $2$: $50 \cdot 2 = 100$.
+:::
+
+::: {.schritt}
+Zähler auch mit $2$: $\frac{18}{50} = \frac{36}{100} = 36\,\%$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🍕 In einer Umfrage antworten 50 Kinder. 18 wählen Pizza. Wie viel Prozent sind das?
 
 ```{math-exercise}
 #| label: k6-daten-rel-2
@@ -48,50 +214,99 @@ $\frac{18}{50} = \frac{36}{100}$.
 $36\,\%$.
 :::
 
-**Aufgabe 3:** Bei 40 Würfen kam 8-mal eine Sechs. Wie groß ist die relative Häufigkeit der Sechs (als Bruch, gekürzt)?
+**Aufgabe 2** ★ Gib die relative Häufigkeit in Prozent an.
 
 ```{math-exercise}
-#| label: k6-daten-rel-3
-#| mode: exact
-_[1/5]
+#| label: k6-daten-rel-11
+#| zufall: |
+#|   n = {10, 20, 25, 50}
+#|   a = 1..49
+#|   bedingung: a < n
+#|   p = a * 100 // n
+{{a}} von {{n}}: _[{{p}}] %
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = \frac{ {{p}} }{100} = {{p}}\,\%$
 ```
 
 ::: {.hint}
-$\frac{8}{40}$ kürzen.
+Mit welcher Zahl erweiterst du den Nenner auf $100$?
 :::
 
-::: {.solution}
-$\frac15 = 20\,\%$.
-:::
-
-**Aufgabe 4:** Team A gewann 15 von 25 Spielen, Team B 13 von 20. Gib beide Gewinnquoten in Prozent an.
+**Aufgabe 3** ★★ Gib die relative Häufigkeit in Prozent an.
 
 ```{math-exercise}
-#| label: k6-daten-rel-4
-#| field-labels: A, B
-A: _[60] %
-B: _[65] %
+#| label: k6-daten-rel-12
+#| zufall: |
+#|   n = {200, 250, 400, 500}
+#|   a = 5..250
+#|   bedingung: a < n
+#|   bedingung: (a * 100) % n == 0
+#|   p = a * 100 // n
+{{a}} von {{n}}: _[{{p}}] %
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = {{p}}\,\%$, denn ${{a}} \cdot 100 : {{n}} = {{p}}$.
 ```
 
 ::: {.hint}
-Erweitere auf Hundertstel.
+Hier ist der Nenner **größer** als $100$. Kürze auf den Nenner $100$ oder rechne $\text{Anzahl} \cdot 100 : \text{Gesamtzahl}$.
 :::
 
-::: {.solution}
-A: $\frac{60}{100} = 60\,\%$, B: $\frac{65}{100} = 65\,\%$ – B war erfolgreicher.
-:::
-
-**Aufgabe 5:** ⭐ In einer Klasse mit 25 Kindern haben $40\,\%$ ein Haustier. Wie viele Kinder sind das?
+**Aufgabe 4** ★★ 🥨 Sachaufgabe
 
 ```{math-exercise}
-#| label: k6-daten-rel-5
-_[10] Kinder
+#| label: k6-daten-rel-13
+#| zufall: |
+#|   n = {20, 25, 40, 50}
+#|   a = 3..45
+#|   bedingung: a < n
+#|   bedingung: (a * 100) % n == 0
+#|   p = a * 100 // n
+Am Schulkiosk wurden {{n}} Brötchen verkauft, {{a}} davon waren Laugenbrötchen.
+
+Anteil der Laugenbrötchen: _[{{p}}] %
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = {{p}}\,\%$
 ```
 
 ::: {.hint}
-$40\,\% = \frac{40}{100} = \frac25$.
+Gesamtzahl sind **alle** verkauften Brötchen.
+:::
+
+**Aufgabe 5** ★★★ 🍓 Die Urliste der Lieblingsfrüchte von 20 Kindern ist gegeben. Zähle mit der Strichliste und gib die relative Häufigkeit in Prozent an.
+
+> Apfel, Banane, Erdbeere, Banane, Apfel, Apfel, Erdbeere, Banane, Apfel, Kiwi, Banane, Apfel, Erdbeere, Apfel, Banane, Kiwi, Apfel, Banane, Apfel, Erdbeere
+
+::: {.strichliste zeilen="Apfel, Banane, Erdbeere, Kiwi"}
+:::
+
+```{math-exercise}
+#| label: k6-daten-rel-14
+#| field-labels: Apfel, Banane, Erdbeere, Kiwi
+Apfel: _[40] %
+Banane: _[30] %
+Erdbeere: _[20] %
+Kiwi: _[10] %
+```
+
+::: {.hint}
+Zähle erst jede Frucht. Die Gesamtzahl ist $20$. Prüfe zum Schluss: Alle Prozentzahlen ergeben zusammen $100\,\%$.
 :::
 
 ::: {.solution}
-$\frac25$ von 25 $= 10$ Kinder.
+Apfel 8, Banane 6, Erdbeere 4, Kiwi 2 (zusammen 20). Prozent: $\frac{8}{20} = 40\,\%$, $\frac{6}{20} = 30\,\%$, $\frac{4}{20} = 20\,\%$, $\frac{2}{20} = 10\,\%$.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: 🗳️ Bei der Klassensprecherwahl in einer Klasse mit 25 Kindern bekommt Mia 11 Stimmen, Ben 9 Stimmen. Der Rest der Stimmen geht an Lea. Wie viel Prozent der Stimmen bekommt Lea?
+
+```{math-exercise}
+#| label: k6-daten-rel-15
+_[20] %
+```
+
+::: {.hint}
+Wie viele Stimmen bleiben für Lea übrig?
+:::
+
+::: {.solution}
+$25 - 11 - 9 = 5$ Stimmen. $\frac{5}{25} = \frac{20}{100} = 20\,\%$.
 :::

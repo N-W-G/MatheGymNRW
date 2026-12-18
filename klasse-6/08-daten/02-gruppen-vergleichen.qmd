@@ -1,0 +1,368 @@
+---
+title: "Gruppen vergleichen und Anzahlen berechnen"
+description: "Verschieden große Gruppen mit relativen Häufigkeiten vergleichen und aus einem Anteil die Anzahl berechnen."
+engine: markdown
+---
+
+Zwei Mannschaften, zwei Umfragen, zwei Klassen – selten sind die Gruppen gleich groß. Dann hilft die **relative Häufigkeit**: Sie rechnet beide Gruppen auf „von 100“ um, und du kannst fair vergleichen. ⚖️
+
+::: {.merke}
+Gruppen **verschiedener Größe** vergleichst du nie mit den absoluten Zahlen, sondern mit den **relativen Häufigkeiten** (am besten in Prozent).
+
+Aus einem Anteil die Anzahl: $\text{Anzahl} = \text{Anteil} \cdot \text{Gesamtzahl}$.
+:::
+
+## 1 · Gruppen vergleichen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wer wirft besser?"}
+Mia trifft 15 von 25 Körben, Ben trifft 13 von 20. Wer hat die bessere Trefferquote?
+
+::: {.schritt frage="Warum reicht es nicht, 15 und 13 zu vergleichen?"}
+Mia hat öfter geworfen als Ben (25 gegen 20 Würfe). Die Gruppen sind verschieden groß.
+:::
+
+::: {.schritt frage="Wie rechnest du beide auf Prozent um?"}
+Mia: $\frac{15}{25} = \frac{60}{100} = 60\,\%$. Ben: $\frac{13}{20} = \frac{65}{100} = 65\,\%$.
+:::
+
+::: {.schritt}
+$65\,\% > 60\,\%$ – Ben trifft besser, obwohl er weniger Körbe hat.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Setze das richtige Zeichen ein. Wähle im Menü. Tipp: Vergleiche die Anteile, nicht die Zahlen.
+
+```{math-exercise}
+#| label: k6-daten-vgl-1
+#| mode: string
+#| field-labels: a, b, c, d
+a) $\frac{3}{5}$ _[>] $\frac{5}{10}$
+b) $\frac{9}{10}$ _[<] $\frac{20}{20}$
+c) $\frac{6}{12}$ _[=] $\frac{25}{50}$
+d) $\frac{7}{20}$ _[<] $\frac{4}{10}$
+```
+
+::: {.hint}
+Erweitere auf den gleichen Nenner, z. B. auf 10 oder 100.
+:::
+
+::: {.solution}
+a) $0{,}6 \gt 0{,}5$ b) $0{,}9 \lt 1$ c) beide $= 0{,}5$ d) $0{,}35 \lt 0{,}4$
+:::
+
+**Aufgabe 2** ★ 🏀 Gib beide Trefferquoten in Prozent an.
+
+```{math-exercise}
+#| label: k6-daten-rel-4
+#| field-labels: Team A, Team B
+Team A gewann 15 von 25 Spielen, Team B 13 von 20.
+
+Team A: _[60] %
+Team B: _[65] %
+```
+
+::: {.hint}
+Erweitere auf Hundertstel.
+:::
+
+::: {.solution}
+A: $\frac{60}{100} = 60\,\%$, B: $\frac{65}{100} = 65\,\%$ – B war erfolgreicher.
+:::
+
+**Aufgabe 3** ★★ ⚽ Sachaufgabe: Wer hat die bessere Quote? Gib beide Werte in Prozent an.
+
+```{math-exercise}
+#| label: k6-daten-vgl-2
+#| zufall: |
+#|   n1 = {20, 25}
+#|   n2 = {40, 50}
+#|   a = 2..24
+#|   b = 2..48
+#|   bedingung: a < n1
+#|   bedingung: b < n2
+#|   bedingung: (b * 100) % n2 == 0
+#|   p = a * 100 // n1
+#|   q = b * 100 // n2
+#|   bedingung: p != q
+#|   name1 = {"Ben", "Emil"}
+#|   name2 = {"Lea", "Aylin"}
+Beim Elfmeterschießen der Fußball-AG trifft {{name1}} {{a}}-mal bei {{n1}} Schüssen, {{name2}} trifft {{b}}-mal bei {{n2}} Schüssen.
+
+{{name1}}: _[{{p}}] %
+{{name2}}: _[{{q}}] %
+#| loesung
+{{name1}}: $\frac{ {{a}} }{ {{n1}} } = {{p}}\,\%$. {{name2}}: $\frac{ {{b}} }{ {{n2}} } = {{q}}\,\%$. Die bessere Quote hat {{p > q and name1 or name2}}.
+```
+
+::: {.hint}
+Rechne beide Quoten einzeln aus und vergleiche erst dann.
+:::
+
+**Aufgabe 4** ★★★ 🎒 Drei Klassen werden gefragt, wer mit dem Rad zur Schule kommt. Klasse 6a: 9 von 12 Kindern. Klasse 6b: 14 von 20. Klasse 6c: 19 von 25. Welche Klasse hat den **größten** Anteil? Gib die Nummer an (1 = 6a, 2 = 6b, 3 = 6c).
+
+```{math-exercise}
+#| label: k6-daten-vgl-3
+Klasse (1, 2 oder 3): _[3]
+```
+
+::: {.hint}
+Die Anteile liegen dicht beieinander. Rechne alle drei in Prozent um – bei 12 und 25 hilft eine Dezimalzahl.
+:::
+
+::: {.solution}
+6a: $9 : 12 = 0{,}75 = 75\,\%$. 6b: $\frac{14}{20} = 70\,\%$. 6c: $\frac{19}{25} = 76\,\%$. Der größte Anteil ist $76\,\%$ in Klasse 6c.
+:::
+
+**Aufgabe 5** ⭐ Knobelaufgabe: Klasse 6a hat 30 Kinder, davon haben 12 ein Haustier. Klasse 6b hat 20 Kinder, davon 10. Wie viel Prozent der Kinder haben ein Haustier, wenn man beide Klassen **zusammen** betrachtet?
+
+```{math-exercise}
+#| label: k6-daten-vgl-4
+_[44] %
+```
+
+::: {.hint}
+Zähle erst die Kinder und die Haustier-Besitzer zusammen. Nicht einfach die Prozentwerte mitteln.
+:::
+
+::: {.solution}
+Zusammen: $12 + 10 = 22$ Kinder mit Haustier von $30 + 20 = 50$ Kindern. $\frac{22}{50} = \frac{44}{100} = 44\,\%$.
+:::
+
+## 2 · Aus dem Anteil die Anzahl berechnen
+
+Oft kennst du den Anteil und die Gesamtzahl und suchst die **absolute Häufigkeit**: „40 % von 25 Kindern“. Du rechnest den Bruch (oder die Dezimalzahl) mal die Gesamtzahl.
+
+::: {.merke}
+$40\,\% = \frac{40}{100} = \frac25$, also $\frac25$ von $25 = 25 : 5 \cdot 2 = 10$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="35 % von 60"}
+In einer Umfrage mit 60 Kindern wählen $35\,\%$ Eis. Wie viele Kinder sind das?
+
+::: {.schritt frage="Wie schreibst du 35 % als Bruch?"}
+$35\,\% = \frac{35}{100} = \frac{7}{20}$.
+:::
+
+::: {.schritt frage="Wie berechnest du $\frac{7}{20}$ von 60?"}
+Erst durch den Nenner teilen: $60 : 20 = 3$. Dann mal den Zähler: $3 \cdot 7 = 21$.
+:::
+
+::: {.schritt}
+$21$ Kinder wählen Eis.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne die Anzahl.
+
+```{math-exercise}
+#| label: k6-daten-vgl-5
+#| zufall: |
+#|   p = {10, 20, 25, 50}
+#|   n = {20, 40, 60, 80, 100, 200}
+#|   bedingung: n * p % 100 == 0
+#|   a = n * p // 100
+${{p}}\,\%$ von ${{n}}$ Kindern: _[{{a}}] Kinder
+#| loesung
+${{p}}\,\% = \frac{ {{p}} }{100}$, und $\frac{ {{p}} }{100}$ von ${{n}}$ sind ${{n}} \cdot {{p}} : 100 = {{a}}$.
+```
+
+::: {.hint}
+$50\,\%$ ist die Hälfte, $25\,\%$ ein Viertel, $10\,\%$ ein Zehntel.
+:::
+
+**Aufgabe 2** ★★ 🐕 In einer Klasse mit 25 Kindern haben $40\,\%$ ein Haustier. Wie viele Kinder sind das?
+
+```{math-exercise}
+#| label: k6-daten-rel-5
+_[10] Kinder
+```
+
+::: {.hint}
+$40\,\% = \frac{40}{100} = \frac25$.
+:::
+
+::: {.solution}
+$\frac25$ von 25 $= 10$ Kinder.
+:::
+
+**Aufgabe 3** ★★ Berechne die Anzahl.
+
+```{math-exercise}
+#| label: k6-daten-vgl-6
+#| zufall: |
+#|   p = {5, 15, 30, 35, 40, 45, 60, 65, 70, 75, 80, 90}
+#|   n = {20, 40, 60, 80, 200}
+#|   bedingung: n * p % 100 == 0
+#|   a = n * p // 100
+${{p}}\,\%$ von ${{n}}$: _[{{a}}]
+#| loesung
+${{n}} \cdot {{p}} : 100 = {{a}}$
+```
+
+::: {.hint}
+Zuerst ein Hundertstel ausrechnen, dann mit dem Prozentwert malnehmen – oder den Bruch kürzen.
+:::
+
+**Aufgabe 4** ★★ 🎪 Sachaufgabe: Berechne die Anzahl.
+
+```{math-exercise}
+#| label: k6-daten-vgl-7
+#| zufall: |
+#|   t = 1..9
+#|   n = {20, 30, 40, 50, 60, 80}
+#|   bedingung: n * t % 10 == 0
+#|   a = n * t // 10
+Beim Schulzirkus sehen sich {{n}} Kinder die Vorstellung an. Die relative Häufigkeit der Kinder, die Jonglage am besten fanden, ist ${{t/10}}$. Wie viele Kinder sind das?
+
+Anzahl: _[{{a}}] Kinder
+#| loesung
+${{t/10}} = \frac{ {{t}} }{10}$, und $\frac{ {{t}} }{10}$ von ${{n}}$ sind ${{n}} : 10 \cdot {{t}} = {{a}}$.
+```
+
+::: {.hint}
+$0{,}3$ sind drei Zehntel.
+:::
+
+**Aufgabe 5** ★★★ 🏟️ Umkehraufgabe: Bei einem Sportfest sind $a$ Kinder in der Staffel. Das sind $p\,\%$ aller Kinder. Wie viele Kinder nehmen am Sportfest teil?
+
+```{math-exercise}
+#| label: k6-daten-vgl-8
+#| zufall: |
+#|   p = {10, 20, 25, 30, 40, 50, 75}
+#|   n = {40, 60, 80, 120, 200}
+#|   bedingung: n * p % 100 == 0
+#|   a = n * p // 100
+Bei einem Sportfest sind {{a}} Kinder in der Staffel. Das sind ${{p}}\,\%$ aller Kinder.
+
+Alle Kinder zusammen: _[{{n}}]
+#| loesung
+${{p}}\,\% = \frac{ {{p}} }{100}$ sind ${{a}}$ Kinder. Ein Hundertstel sind ${{a}} : {{p}}$ Kinder, alle $100$ Hundertstel sind ${{n}}$ Kinder. Probe: ${{n}} \cdot {{p}} : 100 = {{a}}$.
+```
+
+::: {.hint}
+Du suchst die **Gesamtzahl**. Wie viele Kinder sind $10\,\%$ oder $1\,\%$?
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: In einer Klasse mit 25 Kindern haben $40\,\%$ einen Hund, $24\,\%$ eine Katze und $20\,\%$ einen Fisch. Alle anderen Kinder haben kein Haustier. Wie viele Kinder haben kein Haustier?
+
+```{math-exercise}
+#| label: k6-daten-vgl-9
+_[4] Kinder
+```
+
+::: {.hint}
+Wie viel Prozent bleiben übrig? Dann diese Prozent von 25 berechnen.
+:::
+
+::: {.solution}
+$40 + 24 + 20 = 84$, also bleiben $16\,\%$. $\frac{16}{100} \cdot 25 = 4$ Kinder.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir die Aufgabe nicht, was du rechnen sollst. Frag dich: Suche ich den **Anteil** (relative Häufigkeit), die **Anzahl** oder muss ich **vergleichen**?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Anteil oder Anzahl?"}
+Im Schulchor singen 24 Kinder. $75\,\%$ davon sind Mädchen. Wie viele Jungen singen mit?
+
+::: {.schritt frage="Was ist gegeben, was gesucht?"}
+Gegeben: Anteil der Mädchen und Gesamtzahl. Gesucht: eine **Anzahl** (Jungen) – es ist also der Weg „Anteil mal Gesamtzahl“.
+:::
+
+::: {.schritt frage="Wie viel Prozent sind die Jungen?"}
+$100\,\% - 75\,\% = 25\,\%$. $25\,\%$ von 24 ist $24 : 4 = 6$.
+:::
+
+::: {.schritt}
+Es singen 6 Jungen mit.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🎟️ Beim Schulfest wurden 80 Lose verkauft. $20\,\%$ der Lose gewinnen. Wie viele Gewinnlose gibt es?
+
+```{math-exercise}
+#| label: k6-daten-misch-1
+_[16] Gewinnlose
+```
+
+::: {.hint}
+Suchst du einen Anteil oder eine Anzahl?
+:::
+
+::: {.solution}
+$20\,\% = \frac15$, $80 : 5 = 16$ Gewinnlose.
+:::
+
+**Aufgabe 2** ★★ 🎭 Für das Theater gibt es 40 Karten. 30 sind schon verkauft. Wie viel Prozent der Karten sind verkauft?
+
+```{math-exercise}
+#| label: k6-daten-misch-2
+_[75] %
+```
+
+::: {.hint}
+Hier sind Anzahl und Gesamtzahl gegeben.
+:::
+
+::: {.solution}
+$\frac{30}{40} = \frac{3}{4} = 75\,\%$.
+:::
+
+**Aufgabe 3** ★★ 🧁 Aylin backt 20 Muffins, 14 davon werden verkauft. Bei Emil sind es 15 Muffins, davon 12 verkauft. Wie viel Prozent haben beide verkauft?
+
+```{math-exercise}
+#| label: k6-daten-misch-3
+#| field-labels: Aylin, Emil
+Aylin: _[70] %
+Emil: _[80] %
+```
+
+::: {.hint}
+Zwei Gruppen verschiedener Größe – du musst vergleichbare Anteile ausrechnen.
+:::
+
+::: {.solution}
+Aylin: $\frac{14}{20} = 70\,\%$. Emil: $\frac{12}{15} = \frac{4}{5} = 80\,\%$.
+:::
+
+**Aufgabe 4** ★★★ 🚲 An einer Schule mit 400 Kindern fahren $35\,\%$ mit dem Rad zur Schule. Wie viele Kinder fahren **nicht** mit dem Rad?
+
+```{math-exercise}
+#| label: k6-daten-misch-4
+_[260] Kinder
+```
+
+::: {.hint}
+Zwei Schritte: Radfahrer ausrechnen, dann den Rest bestimmen. Oder erst den Rest in Prozent.
+:::
+
+::: {.solution}
+$35\,\%$ von 400 sind $140$ Kinder. $400 - 140 = 260$. (Oder: $65\,\%$ von $400 = 260$.)
+:::
+
+**Aufgabe 5** ★★★ 🎲 Ben würfelt 30-mal und bekommt 12-mal eine Sechs. Wie viele Sechsen würde er bei 50 Würfen mit **derselben relativen Häufigkeit** erwarten?
+
+```{math-exercise}
+#| label: k6-daten-misch-5
+_[20] Sechsen
+```
+
+::: {.hint}
+Rechne zuerst die relative Häufigkeit aus, dann „Anteil mal neue Gesamtzahl“.
+:::
+
+::: {.solution}
+$\frac{12}{30} = \frac25 = 40\,\%$. $\frac25$ von $50 = 20$ Sechsen.
+:::
