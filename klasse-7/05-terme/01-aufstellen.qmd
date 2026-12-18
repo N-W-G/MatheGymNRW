@@ -130,6 +130,7 @@ Erst ausrechnen, was die Tränke zusammen kosten. Ausgaben ziehst du ab, die Bel
 ```{math-exercise}
 #| label: k7-terme-auf-5
 #| vars: x
+#| form: expanded
 #| field-labels: Umfang, Fläche
 #| zufall: |
 #|   a = 2..9
@@ -176,14 +177,14 @@ Punkt vor Strich: $36 - 9 + 5 = 32$.
 
 **Aufgabe 6** ★
 
-Term: $T = {{k}}x + {{a}}$
-
 ```{math-exercise}
 #| label: k7-terme-auf-6
 #| field-labels: x=1, x=2, x=5
 #| zufall: |
 #|   k = 2..9
 #|   a = 1..12
+Term: $T = {{k}}x + {{a}}$
+
 a) $x = 1$: _[{{k+a}}]
 b) $x = 2$: _[{{2*k+a}}]
 c) $x = 5$: _[{{5*k+a}}]
@@ -288,4 +289,168 @@ $({{k}}x + {{k*m}}) : {{k}} - x = x + {{m}} - x = {{m}}$. Das Ergebnis ist immer
 
 ::: {.hint}
 Stelle erst einen Term auf (Klammer um die Summe vor dem Teilen!) und vereinfache ihn dann.
+:::
+
+## 3 · Zwei Variablen und negative Zahlen
+
+::: {.merke}
+- Terme können mehrere Variablen haben, z. B. $3a + 2b$. Beim Einsetzen bekommt **jede** Variable ihre Zahl.
+- Negative Zahlen beim Einsetzen **immer in Klammern**: $x^2$ für $x = -3$ ist $(-3)^2 = 9$, aber $-3^2 = -9$.
+- Minus mal Minus ergibt Plus: $4 \cdot (-3) = -12$, aber $-4 \cdot (-3) = 12$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Variablen, negative Werte"}
+Berechne $T = 2a - 3b + ab$ für $a = -2$ und $b = 4$.
+
+::: {.schritt frage="Wie setzt du ein?"}
+Beide Zahlen in Klammern: $2 \cdot (-2) - 3 \cdot 4 + (-2) \cdot 4$.
+:::
+
+::: {.schritt}
+Rechne jedes Produkt einzeln: $-4 - 12 - 8$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $T = -24$.
+
+::: {.warum}
+Ohne Klammern entstehen leicht Fehler wie „$2 - 2$“ statt $2 \cdot (-2)$. Die Klammer zeigt, dass die Zahl negativ **ist** und nicht abgezogen wird.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Negative Zahl einsetzen
+
+```{math-exercise}
+#| label: k7-terme-auf-12
+#| field-labels: x=-1, x=-2, x=-4
+#| zufall: |
+#|   k = 2..6
+#|   a = 7..15
+Term: $T = {{k}}x + {{a}}$
+
+a) $x = -1$: _[{{a-k}}]
+b) $x = -2$: _[{{a-2*k}}]
+c) $x = -4$: _[{{a-4*k}}]
+#| loesung
+${{k}} \cdot (-1) + {{a}} = {{a-k}}$; ${{k}} \cdot (-2) + {{a}} = {{a-2*k}}$; ${{k}} \cdot (-4) + {{a}} = {{a-4*k}}$.
+```
+
+::: {.hint}
+Setze die negative Zahl in Klammern ein: erst mal, dann plus. Plus mal Minus ergibt Minus.
+:::
+
+**Aufgabe 13** ★★ Quadrat einer negativen Zahl
+
+```{math-exercise}
+#| label: k7-terme-auf-13
+#| field-labels: a, b
+#| zufall: |
+#|   k = 2..5
+#|   a = 1..9
+#|   w = 2..5
+#|   v = 2..5
+#|   bedingung: w != v
+a) Berechne $T = x^2 - {{k}}x + {{a}}$ für $x = -{{w}}$: _[{{w*w+k*w+a}}]
+b) Berechne $T = x^2 - {{k}}x + {{a}}$ für $x = -{{v}}$: _[{{v*v+k*v+a}}]
+#| loesung
+a) $(-{{w}})^2 - {{k}} \cdot (-{{w}}) + {{a}} = {{w*w}} + {{k*w}} + {{a}} = {{w*w+k*w+a}}$ b) ${{v*v}} + {{k*v}} + {{a}} = {{v*v+k*v+a}}$
+```
+
+::: {.hint}
+$(-3)^2 = 9$, denn Minus mal Minus ergibt Plus. Und $-k \cdot (-w)$ ist positiv.
+:::
+
+**Aufgabe 14** ★★ Zwei Variablen einsetzen
+
+```{math-exercise}
+#| label: k7-terme-auf-14
+#| field-labels: a und b positiv, a negativ, beide negativ
+#| zufall: |
+#|   k = 2..6
+#|   m = 2..6
+#|   p = 2..6
+#|   q = 2..6
+Term: $T = {{k}}a - {{m}}b$
+
+a) $a = {{p}}$, $b = {{q}}$: _[{{k*p-m*q}}]
+b) $a = -{{p}}$, $b = {{q}}$: _[{{-k*p-m*q}}]
+c) $a = -{{p}}$, $b = -{{q}}$: _[{{-k*p+m*q}}]
+#| loesung
+a) ${{k}} \cdot {{p}} - {{m}} \cdot {{q}} = {{k*p-m*q}}$ b) ${{k}} \cdot (-{{p}}) - {{m}} \cdot {{q}} = {{-k*p-m*q}}$ c) ${{k}} \cdot (-{{p}}) - {{m}} \cdot (-{{q}}) = {{-k*p+m*q}}$
+```
+
+::: {.hint}
+Setze beide Zahlen in Klammern ein. $-m \cdot (-q)$ wird zu $+mq$.
+:::
+
+**Aufgabe 15** ★★ 🎬 Aufstellen mit zwei Variablen
+
+```{math-exercise}
+#| label: k7-terme-auf-17
+#| vars: x, y
+#| field-labels: Term, Wert
+#| zufall: |
+#|   a = 8..12
+#|   b = 4..7
+#|   s = 3..9
+#|   t = 2..8
+Im Kino kostet eine Erwachsenenkarte {{a}} € und eine Kinderkarte {{b}} €. Es kommen $x$ Erwachsene und $y$ Kinder.
+
+Term für die Gesamtkosten (€): _[{{a}}*x+{{b}}*y]
+Kosten für $x = {{s}}$ und $y = {{t}}$ (€): _[{{a*s+b*t}}]
+#| loesung
+Erwachsene: ${{a}}x$, Kinder: ${{b}}y$. Zusammen ${{a}}x + {{b}}y$. Für $x = {{s}}$, $y = {{t}}$: ${{a*s}} + {{b*t}} = {{a*s+b*t}}$ €.
+```
+
+::: {.hint}
+Jede Personengruppe hat ihren eigenen Posten: Preis mal Anzahl. Dann addierst du.
+:::
+
+**Aufgabe 16** ★★★ Quadrate und Vorzeichen
+
+```{math-exercise}
+#| label: k7-terme-auf-15
+#| field-labels: Term 1, Term 2, Term 3
+#| zufall: |
+#|   p = 2..6
+#|   q = 2..6
+#|   bedingung: p != q
+Setze $a = -{{p}}$ und $b = -{{q}}$ ein und berechne den Wert.
+
+a) $a^2 - 2ab + b^2 =$ _[{{(p-q)*(p-q)}}]
+b) $(a - b)^2 =$ _[{{(p-q)*(p-q)}}]
+c) $a^2 - b^2 =$ _[{{p*p-q*q}}]
+#| loesung
+a) ${{p*p}} - 2 \cdot {{p*q}} + {{q*q}} = {{(p-q)*(p-q)}}$ b) $(-{{p}} + {{q}})^2 = {{(p-q)*(p-q)}}$. Beide Terme haben denselben Wert (erste binomische Formel für $(a - b)^2$)! c) ${{p*p}} - {{q*q}} = {{p*p-q*q}}$
+```
+
+::: {.hint}
+Bei a): $(-p)(-q) = pq$, also $-2ab = -2pq$. Bei b) zuerst die Klammer ausrechnen.
+:::
+
+**Aufgabe 17** ★★★ 🧊 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-auf-16
+#| field-labels: nach p Stunden, nach q Stunden
+#| zufall: |
+#|   a = 2..10
+#|   k = 3..6
+#|   p = 2..4
+#|   q = 5..8
+In einer Kühlanlage ist es zu Beginn ${{a}}$ °C warm. Jede Stunde sinkt die Temperatur um ${{k}}$ °C. Nach $t$ Stunden gilt $T = {{a}} - {{k}}t$ (in °C).
+
+Temperatur nach {{p}} Stunden (°C): _[{{a-k*p}}]
+Temperatur nach {{q}} Stunden (°C): _[{{a-k*q}}]
+#| loesung
+${{a}} - {{k}} \cdot {{p}} = {{a-k*p}}$ °C und ${{a}} - {{k}} \cdot {{q}} = {{a-k*q}}$ °C. Negative Ergebnisse bedeuten Temperaturen unter $0$ °C.
+```
+
+::: {.hint}
+Setze die Stundenzahl für $t$ ein. Wenn $k \cdot t$ größer als $a$ ist, wird das Ergebnis negativ.
 :::

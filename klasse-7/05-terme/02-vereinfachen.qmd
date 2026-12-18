@@ -41,11 +41,12 @@ $3x$, $4y$ und $4$ sind nicht gleichartig: Du kannst sie nicht weiter zusammenfa
 ```{math-exercise}
 #| label: k7-term-verein-1
 #| vars: x, a, b
-#| field-labels: a x, b a, b b
-Trage die Zahlen ein.
+#| form: simplified
+#| field-labels: a, b
+Vereinfache und schreibe das Ergebnis auf.
 
-a) $4x + 7x - 2x =$ _[9] $x$
-b) $5a + 3b - 2a + b =$ _[3] $a +$ _[4] $b$
+a) $4x + 7x - 2x =$ _[9*x]
+b) $5a + 3b - 2a + b =$ _[3*a+4*b]
 ```
 
 ::: {.hint}
@@ -61,6 +62,7 @@ a) $9x$ b) $3a + 4b$
 ```{math-exercise}
 #| label: k7-terme-ver-1
 #| vars: x, y, a
+#| form: simplified
 #| field-labels: a, b, c
 #| zufall: |
 #|   a = 3..9
@@ -70,11 +72,11 @@ a) $9x$ b) $3a + 4b$
 #|   n = 1..4
 #|   bedingung: a > b
 #|   bedingung: k + m > n
-Trage die Zahlen ein.
+Vereinfache.
 
-a) ${{a}}x + {{b}}x =$ _[{{a+b}}] $x$
-b) ${{a}}y - {{b}}y =$ _[{{a-b}}] $y$
-c) ${{k}}a + {{m}}a - {{n}}a =$ _[{{k+m-n}}] $a$
+a) ${{a}}x + {{b}}x =$ _[{{a+b}}*x]
+b) ${{a}}y - {{b}}y =$ _[{{a-b}}*y]
+c) ${{k}}a + {{m}}a - {{n}}a =$ _[{{k+m-n}}*a]
 #| loesung
 a) ${{a+b}}x$ b) ${{a-b}}y$ c) ${{k+m-n}}a$
 ```
@@ -88,6 +90,7 @@ Nur die Zahlen vor der gleichen Variable werden verrechnet, die Variable bleibt 
 ```{math-exercise}
 #| label: k7-terme-ver-2
 #| vars: x, y
+#| form: simplified
 #| field-labels: a, b, c
 #| zufall: |
 #|   a = 3..9
@@ -97,11 +100,11 @@ Nur die Zahlen vor der gleichen Variable werden verrechnet, die Variable bleibt 
 #|   e = 4..9
 #|   bedingung: a > c
 #|   bedingung: e > c
-Trage die Zahlen ein.
+Fasse so weit wie möglich zusammen.
 
-a) ${{a}}x + {{b}} + {{c}}x + {{d}} =$ _[{{a+c}}] $x +$ _[{{b+d}}]
-b) ${{a}}x + {{b}}y - {{c}}x + {{d}}y =$ _[{{a-c}}] $x +$ _[{{b+d}}] $y$
-c) ${{e}}x^2 + {{b}}x - {{c}}x^2 + {{d}}x =$ _[{{e-c}}] $x^2 +$ _[{{b+d}}] $x$
+a) ${{a}}x + {{b}} + {{c}}x + {{d}} =$ _[{{a+c}}*x+{{b+d}}]
+b) ${{a}}x + {{b}}y - {{c}}x + {{d}}y =$ _[{{a-c}}*x+{{b+d}}*y]
+c) ${{e}}x^2 + {{b}}x - {{c}}x^2 + {{d}}x =$ _[{{e-c}}*x^2+{{b+d}}*x]
 #| loesung
 a) ${{a+c}}x + {{b+d}}$ b) ${{a-c}}x + {{b+d}}y$ c) ${{e-c}}x^2 + {{b+d}}x$ ($x^2$ und $x$ sind nicht gleichartig).
 ```
@@ -115,6 +118,7 @@ $x$ und $x^2$ sind verschiedene Arten, sie dürfen nicht zusammengefasst werden.
 ```{math-exercise}
 #| label: k7-terme-ver-3
 #| vars: x
+#| form: simplified
 #| zufall: |
 #|   k = 2..4
 #|   m = 2..4
@@ -122,7 +126,7 @@ $x$ und $x^2$ sind verschiedene Arten, sie dürfen nicht zusammengefasst werden.
 #|   b = 1..5
 Eine Skate-Bahn hat drei Abschnitte. Der erste ist $x$ m lang, der zweite ${{k}}x + {{a}}$ m, der dritte ${{m}}x - {{b}}$ m. Wie lang ist die Bahn insgesamt? Gib einen vereinfachten Term in Metern an.
 
-Gesamtlänge: _[{{1+k+m}}] $x +$ _[{{a-b}}]
+Gesamtlänge (m): _[{{1+k+m}}*x+{{a-b}}]
 #| loesung
 $x + ({{k}}x + {{a}}) + ({{m}}x - {{b}}) = {{1+k+m}}x + {{a-b}}$.
 ```
@@ -136,6 +140,7 @@ Addiere die drei Längen und fasse zusammen. Vergiss nicht, dass $x$ allein $1x$
 ```{math-exercise}
 #| label: k7-terme-ver-4
 #| vars: x
+#| form: simplified
 #| field-labels: Zahl, Term
 #| zufall: |
 #|   a = 2..6
@@ -183,12 +188,13 @@ $x \cdot x^2 = x^3$ (Exponenten addieren, denn $x \cdot x \cdot x$ sind drei $x$
 ```{math-exercise}
 #| label: k7-term-verein-2
 #| vars: x, a, b, y
+#| form: simplified
 #| field-labels: a, b, c
-Trage die Zahlen ein.
+Vereinfache.
 
-a) $3x \cdot 6 =$ _[18] $x$
-b) $2a \cdot 7b =$ _[14] $ab$
-c) $4y \cdot 3y =$ _[12] $y^2$
+a) $3x \cdot 6 =$ _[18*x]
+b) $2a \cdot 7b =$ _[14*a*b]
+c) $4y \cdot 3y =$ _[12*y^2]
 ```
 
 ::: {.hint}
@@ -204,15 +210,16 @@ a) $18x$ b) $14ab$ c) $12y^2$
 ```{math-exercise}
 #| label: k7-terme-ver-5
 #| vars: a, b, m, n
+#| form: simplified
 #| field-labels: a, b, c
 #| zufall: |
 #|   p = 2..9
 #|   q = 2..9
-Trage die Zahlen ein.
+Vereinfache.
 
-a) ${{p}}m \cdot {{q}} =$ _[{{p*q}}] $m$
-b) ${{p}}a \cdot {{q}}b =$ _[{{p*q}}] $ab$
-c) ${{p}}n \cdot {{q}}n =$ _[{{p*q}}] $n^2$
+a) ${{p}}m \cdot {{q}} =$ _[{{p*q}}*m]
+b) ${{p}}a \cdot {{q}}b =$ _[{{p*q}}*a*b]
+c) ${{p}}n \cdot {{q}}n =$ _[{{p*q}}*n^2]
 #| loesung
 a) ${{p*q}}m$ b) ${{p*q}}ab$ c) ${{p*q}}n^2$
 ```
@@ -228,9 +235,10 @@ Ein Rechteck hat die Seiten $3x$ und $5$. Gib den Umfang und den Flächeninhalt 
 ```{math-exercise}
 #| label: k7-term-verein-3
 #| vars: x
+#| form: simplified
 #| field-labels: Umfang, Fläche
-Umfang: _[6] $x +$ _[10]
-Fläche: _[15] $x$
+Umfang: _[6*x+10]
+Fläche: _[15*x]
 ```
 
 ::: {.hint}
@@ -246,6 +254,7 @@ $u = 6x + 10$, $A = 15x$.
 ```{math-exercise}
 #| label: k7-terme-ver-6
 #| vars: x, y
+#| form: simplified
 #| field-labels: a, b, c
 #| zufall: |
 #|   e = 2..4
@@ -268,6 +277,7 @@ Gleiche Variablen: Exponenten addieren. $x$ allein hat den Exponenten 1.
 ```{math-exercise}
 #| label: k7-terme-ver-7
 #| vars: x
+#| form: simplified
 #| field-labels: Volumen, Oberfläche
 #| zufall: |
 #|   a = 2..4
@@ -290,6 +300,7 @@ Der Quader hat drei verschiedene Seitenflächen, jede kommt zweimal vor. Fasse a
 ```{math-exercise}
 #| label: k7-terme-ver-8
 #| vars: x
+#| form: simplified
 #| zufall: |
 #|   a = 2..6
 #|   m = 2..5
@@ -303,4 +314,159 @@ ${{a*m+c}}x^2 - {{c}}x^2 = {{a*m}}x^2$. Es gilt ${{a}}x \cdot {{m}}x = {{a*m}}x^
 
 ::: {.hint}
 Ziehe zuerst den Summanden ab, den du kennst. Womit musst du $ax$ multiplizieren, um den Rest zu bekommen? Prüfe zum Schluss durch Einsetzen.
+:::
+
+## 3 · Vorzeichen und zwei Variablen
+
+::: {.merke}
+- Das Vorzeichen gehört zum Term dahinter: $3x - 5x = -2x$ und $-3x - 5x = -8x$.
+- Ein $x$ allein ist $1x$, ein $-x$ ist $-1x$: $x - 3x = -2x$.
+- Minus mal Minus gibt Plus: $(-2a) \cdot (-3b) = 6ab$. Minus mal Plus gibt Minus.
+- Terme mit $x$ und mit $y$ sind verschiedene Arten und bleiben getrennt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit negativem Ergebnis"}
+Vereinfache $3x - 7y - 5x + 2y$.
+
+::: {.schritt frage="Wie sortierst du?"}
+Jedes Vorzeichen bleibt am Term dahinter: $(3x - 5x) + (-7y + 2y)$.
+:::
+
+::: {.schritt}
+$3x - 5x = -2x$ und $-7y + 2y = -5y$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $-2x - 5y$.
+
+::: {.warum}
+Auf dem Zahlenstrahl: Von $3$ gehst du $5$ nach links und landest bei $-2$. Dasselbe gilt für die Faktoren vor $x$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k7-terme-ver-9
+#| vars: x, y
+#| form: simplified
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..6
+#|   d = 1..5
+#|   b = a + d
+#|   c = 2..6
+#|   e = 2..6
+#|   k = 2..9
+Vereinfache.
+
+a) ${{a}}x - {{b}}x =$ _[-{{d}}*x]
+b) $-{{c}}y - {{e}}y =$ _[-{{c+e}}*y]
+c) $x - {{k}}x =$ _[-{{k-1}}*x]
+#| loesung
+a) ${{a}} - {{b}} = -{{d}}$, also $-{{d}}x$. b) Beide Zahlen sind negativ: $-{{c+e}}y$. c) $x = 1x$, also $1 - {{k}} = -{{k-1}}$: $-{{k-1}}x$.
+```
+
+::: {.hint}
+Rechne nur mit den Zahlen vor der Variable und achte auf das Vorzeichen: $2 - 5 = -3$.
+:::
+
+**Aufgabe 13** ★★ Zwei Variablen
+
+```{math-exercise}
+#| label: k7-terme-ver-10
+#| vars: x, y
+#| form: simplified
+#| field-labels: a, b
+#| zufall: |
+#|   a = 5..9
+#|   c = 2..4
+#|   b = 2..5
+#|   d = 6..9
+#|   p = 2..5
+#|   q = 6..9
+#|   r = 2..9
+a) ${{a}}x + {{b}}y - {{c}}x - {{d}}y =$ _[{{a-c}}*x-{{d-b}}*y]
+b) $-{{p}}x + {{r}}y + {{q}}x - y =$ _[{{q-p}}*x+{{r-1}}*y]
+#| loesung
+a) $x$ und $y$ getrennt: ${{a-c}}x - {{d-b}}y$. b) ${{q-p}}x + {{r-1}}y$ (das $y$ allein ist $1y$).
+```
+
+::: {.hint}
+Fasse erst alle $x$-Terme, dann alle $y$-Terme zusammen.
+:::
+
+**Aufgabe 14** ★★ Produkte mit Minus
+
+```{math-exercise}
+#| label: k7-terme-ver-11
+#| vars: x, a, b
+#| form: simplified
+#| field-labels: a, b, c
+#| zufall: |
+#|   p = 2..9
+#|   q = 2..9
+a) $-{{p}}x \cdot {{q}} =$ _[-{{p*q}}*x]
+b) $(-{{p}}a) \cdot (-{{q}}b) =$ _[{{p*q}}*a*b]
+c) ${{p}}x^2 \cdot (-{{q}}x) =$ _[-{{p*q}}*x^3]
+#| loesung
+a) $-{{p*q}}x$ b) Minus mal Minus ergibt Plus: ${{p*q}}ab$ c) $-{{p*q}}x^3$ ($x^2 \cdot x = x^3$).
+```
+
+::: {.hint}
+Erst das Vorzeichen bestimmen (gleiche Vorzeichen: Plus, verschiedene: Minus), dann Zahlen und Variablen.
+:::
+
+**Aufgabe 15** ★★ 🛍️ Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-ver-12
+#| vars: x, y
+#| form: simplified
+#| field-labels: Gewinn-Term, Gewinn
+#| zufall: |
+#|   a = 12..20
+#|   c = 5..9
+#|   b = 8..12
+#|   d = 3..6
+#|   s = 10..30
+#|   t = 5..15
+Ein Händler verkauft $x$ T-Shirts für je {{a}} € (Einkauf: {{c}} € je Stück) und $y$ Mützen für je {{b}} € (Einkauf: {{d}} € je Stück). Der Gewinn ist Einnahmen minus Einkaufskosten. Gib ihn als vereinfachten Term an und berechne ihn für $x = {{s}}$ und $y = {{t}}$.
+
+Gewinn-Term (€): _[{{a-c}}*x+{{b-d}}*y]
+Gewinn für $x = {{s}}$, $y = {{t}}$ (€): _[{{(a-c)*s+(b-d)*t}}]
+#| loesung
+Einnahmen ${{a}}x + {{b}}y$, Einkauf ${{c}}x + {{d}}y$. Gewinn: ${{a}}x + {{b}}y - {{c}}x - {{d}}y = {{a-c}}x + {{b-d}}y$. Für $x = {{s}}$, $y = {{t}}$: ${{(a-c)*s+(b-d)*t}}$ €.
+```
+
+::: {.hint}
+Stelle erst Einnahmen und Einkaufskosten als Terme auf und ziehe dann ab. Beim Abziehen beide Variablen getrennt fassen.
+:::
+
+**Aufgabe 16** ★★★ Mit Potenzen und Vorzeichen
+
+```{math-exercise}
+#| label: k7-terme-ver-13
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   a = 6..9
+#|   c = 2..4
+#|   b = 6..9
+#|   d = 2..4
+#|   e = 2..9
+Vereinfache $-{{c}}x^2 + {{b}}x - {{e}} + {{a}}x^2 - {{d}}x - x$.
+
+Ergebnis: _[{{a-c}}*x^2+{{b-d-1}}*x-{{e}}]
+#| loesung
+$x^2$-Terme: $-{{c}} + {{a}} = {{a-c}}$. $x$-Terme: ${{b}} - {{d}} - 1 = {{b-d-1}}$. Zahl: $-{{e}}$. Ergebnis: ${{a-c}}x^2 + {{b-d-1}}x - {{e}}$.
+```
+
+::: {.hint}
+Drei Arten: $x^2$, $x$ und reine Zahlen. Das einzelne $-x$ zählt als $-1x$.
 :::
