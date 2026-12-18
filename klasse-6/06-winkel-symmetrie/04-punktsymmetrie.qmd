@@ -128,7 +128,7 @@ Punktsymmetrisch sind Quadrat, Rechteck, Raute und Parallelogramm – das sind $
 ```{math-exercise}
 #| label: k6-sym-punkt-5
 #| zufall: |
-#|   n = {8, 12, 16, 20, 24}
+#|   n = {12, 16, 20, 24}
 #|   k = 1..4
 Ein Riesenrad hat ${{n}}$ gleich weit verteilte Gondeln, die der Reihe nach von $1$ bis ${{n}}$ nummeriert sind. Welche Gondel liegt der Gondel ${{k}}$ genau gegenüber?
 
@@ -209,7 +209,7 @@ Am Ursprung wechseln beide Koordinaten das Vorzeichen: $P'({{-a}} \mid {{-b}})$.
 Der Gegenpunkt liegt auf der anderen Seite in beide Richtungen.
 :::
 
-**Aufgabe 2** ★ Zentrum $Z(m \mid n)$, Bildpunkt bleibt im positiven Bereich
+**Aufgabe 2** ★ Punkt links unten vom Zentrum $Z(m \mid n)$
 
 ```{math-exercise}
 #| label: k6-sym-pspieg-2
@@ -224,7 +224,7 @@ Spiegle $P({{a}} \mid {{b}})$ am Zentrum $Z({{m}} \mid {{n}})$.
 
 $P'$: x = _[{{2 * m - a}}], y = _[{{2 * n - b}}]
 #| loesung
-$x$: ${{m}} - {{a}} = {{m - a}}$ nach links, also ${{m}} + {{m - a}} = {{2 * m - a}}$. $y$: ${{n}} - {{b}} = {{n - b}}$ nach unten, also ${{n}} + {{n - b}} = {{2 * n - b}}$.
+$x$: ${{m}} - {{a}} = {{m - a}}$ nach links ($P$ liegt ${{m - a}}$ links von $Z$, also liegt $P'$ ${{m - a}}$ rechts von $Z$), also ${{m}} + {{m - a}} = {{2 * m - a}}$. $y$: ${{n}} - {{b}} = {{n - b}}$ nach unten, also ${{n}} + {{n - b}} = {{2 * n - b}}$.
 ```
 
 ::: {.hint}
@@ -253,7 +253,7 @@ $2 \cdot {{m}} - {{a}} = {{2 * m - a}}$ und $2 \cdot {{n}} - {{b}} = {{2 * n - b
 Rechne für beide Koordinaten: doppelte Zentrumskoordinate minus Punktkoordinate.
 :::
 
-**Aufgabe 4** ★★ Eine Strecke spiegeln
+**Aufgabe 4** ★ Eine Strecke spiegeln
 
 ```{math-exercise}
 #| label: k6-sym-pspieg-4
@@ -277,7 +277,7 @@ Am Ursprung wechseln die Vorzeichen: $A'({{-a1}} \mid {{-b1}})$ und $B'({{-a2}} 
 Spiegle beide Endpunkte einzeln.
 :::
 
-**Aufgabe 5** ★★ ⚽ Sachaufgabe
+**Aufgabe 5** ★★ 🏖 Sachaufgabe
 
 ```{math-exercise}
 #| label: k6-sym-pspieg-5
@@ -287,15 +287,15 @@ Spiegle beide Endpunkte einzeln.
 #|   n = 3..7
 #|   a = 1..3
 #|   b = 1..2
-Beim Fußball-Training ist die Spielfeldmitte der Punkt $Z({{m}} \mid {{n}})$ (ein Kästchen entspricht $5\,\text{m}$). Ein Hütchen steht bei $H({{a}} \mid {{b}})$. Ein zweites Hütchen soll genau gegenüber stehen (punktsymmetrisch zur Mitte). Wo?
+Auf dem Spielplatz ist die Mitte des runden Sandkastens der Punkt $Z({{m}} \mid {{n}})$ (ein Kästchen entspricht $1\,\text{m}$). Ein Eimer steht bei $E({{a}} \mid {{b}})$. Ein zweiter Eimer soll genau gegenüber stehen (punktsymmetrisch zur Mitte). Wo?
 
-Zweites Hütchen: x = _[{{2 * m - a}}], y = _[{{2 * n - b}}]
+Zweiter Eimer: x = _[{{2 * m - a}}], y = _[{{2 * n - b}}]
 #| loesung
 $2 \cdot {{m}} - {{a}} = {{2 * m - a}}$ und $2 \cdot {{n}} - {{b}} = {{2 * n - b}}$.
 ```
 
 ::: {.hint}
-Die Mitte liegt genau zwischen den beiden Hütchen.
+Die Mitte liegt genau zwischen den beiden Eimern.
 :::
 
 **Aufgabe 6** ★★★ Zweimal an verschiedenen Zentren
@@ -419,7 +419,7 @@ Gegenüberliegende Ecken haben dieselbe Mitte, also ist $x_B + x_D = x_A + x_C$.
 $D$ ist das Bild von $B$ am Zentrum. Das Zentrum ist die Mitte von $A$ und $C$.
 :::
 
-**Aufgabe 4** ★★ Abstand
+**Aufgabe 4** ★ Abstand
 
 ```{math-exercise}
 #| label: k6-sym-zentrum-4
@@ -475,20 +475,22 @@ $x$ stimmt: $(2 + 6) : 2 = 4$. Aber $y$: $(3 + 9) : 2 = 6 \neq 5$. Richtig wäre
 
 **Aufgabe 7** ⭐ Knobelaufgabe
 
-Das Quadrat $ABCD$ hat die Ecken $A(1 \mid 1)$ und $C(5 \mid 5)$ (gegenüberliegend). Es wird an seinem Symmetriezentrum gespiegelt. Wo liegt das Bild von $A$?
+Der Punkt $P(2 \mid 3)$ wird an einem Zentrum $Z$ gespiegelt. Das Bild ist $P'(8 \mid b)$. Das Zentrum $Z$ liegt auf der $x$-Achse (seine $y$-Koordinate ist $0$). Wo liegt $Z$, und wie groß ist $b$?
 
 ```{math-exercise}
 #| label: k6-sym-zentrum-7
-#| field-labels: x, y
-Bild von $A$: x = _[5], y = _[5]
+#| field-labels: Z x, Z y, b
+Zentrum: x = _[5], y = _[0]
+
+Bild: $b =$ _[-3]
 ```
 
 ::: {.hint}
-Das Zentrum liegt in der Mitte von $A$ und $C$. Welcher Punkt wird bei der Spiegelung auf $A$ abgebildet?
+$Z$ liegt in der Mitte von $P$ und $P'$. Mit der $x$-Koordinate beginnst du, die $y$-Koordinate von $Z$ ist schon bekannt.
 :::
 
 ::: {.solution}
-Zentrum $Z(3 \mid 3)$. Spiegelt man das Quadrat an $Z$, geht $A$ in den gegenüberliegenden Punkt $C(5 \mid 5)$ über.
+$x$: $(2 + 8) : 2 = 5$. Für $y$ gilt $(3 + b) : 2 = 0$, also $b = -3$. Das Zentrum ist $Z(5 \mid 0)$.
 :::
 
 ## 4 · Gemischte Aufgaben – entscheide selbst
@@ -522,7 +524,7 @@ $x =$ _[5]
 ```
 
 ::: {.hint}
-Eine Linie zwischen zwei gespiegelten Punkten ist die Achse in der Mitte.
+Die Achse liegt in der Mitte zwischen $A$ und $B$.
 :::
 
 ::: {.solution}
@@ -585,14 +587,15 @@ Zuerst Achse, dann Punkt: Jede Spiegelung einzeln rechnen.
 $A'(2 \cdot 4 - 1 \mid 2) = (7 \mid 2)$. Am Ursprung: $A''(-7 \mid -2)$.
 :::
 
-**Aufgabe 5** ★★★ Rechteck: Achsen und Zentrum
+**Aufgabe 5** ★★ Rechteck: Achsen und Zentrum
 
 ```{math-exercise}
 #| label: k6-sym-misch-5
+#| mode: string_ci
 #| field-labels: Achsen, punktsymmetrisch
-Ein Rechteck ist kein Quadrat. Wie viele Symmetrieachsen hat es? _[2]
+Ein Rechteck ist kein Quadrat. Wie viele Symmetrieachsen hat es? __[2]
 
-Ist es punktsymmetrisch? Schreibe $1$ für *ja* und $0$ für *nein*: _[1]
+Ist es punktsymmetrisch? Schreibe *ja* oder *nein*: __[ja]
 ```
 
 ::: {.hint}

@@ -14,6 +14,7 @@ Buchstabe A sind so gebaut.
 - **Symmetrieachse:** Faltlinie, bei der beide Hälften deckungsgleich aufeinanderliegen.
 - Eine Figur kann **keine**, **eine** oder **mehrere** Achsen haben.
 - Quadrat: $4$ Achsen. Rechteck: $2$. Gleichseitiges Dreieck: $3$.
+- Drachen (Viereck mit zwei Paaren gleich langer Nachbarseiten): $1$ Achse, die lange Diagonale. Ein rechtwinkliges Trapez hat $0$ Achsen.
 :::
 
 ### Vorgemacht
@@ -46,8 +47,8 @@ Nein. Faltest du entlang einer Diagonale, stehen die Ecken über. Die Diagonalen
 #| label: k6-sym-achs-1
 #| mode: string_ci
 #| zufall: |
-#|   L = {"A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
-#|   ja = (L == "A" or L == "B" or L == "C" or L == "D" or L == "E" or L == "H" or L == "K" or L == "M" or L == "O" or L == "T" or L == "U" or L == "V" or L == "W" or L == "X" or L == "Y") and "ja" or "nein"
+#|   L = {"A", "C", "D", "E", "F", "H", "L", "N", "O", "P", "S", "T", "U", "V", "W", "X", "Y", "Z"}
+#|   ja = (L == "A" or L == "C" or L == "D" or L == "E" or L == "H" or L == "O" or L == "T" or L == "U" or L == "V" or L == "W" or L == "X" or L == "Y") and "ja" or "nein"
 Ist der Buchstabe **{{L}}** achsensymmetrisch? Schreibe *ja* oder *nein*.
 
 Antwort: __[{{ja}}]
@@ -64,13 +65,14 @@ Achsen können senkrecht oder waagerecht liegen. Denk dir den Buchstaben gefalte
 ```{math-exercise}
 #| label: k6-sym-achs-2
 #| zufall: |
-#|   L = {"A", "B", "C", "D", "E", "H", "K", "M", "O", "T", "U", "V", "W", "X", "Y"}
+#|   L = {"A", "C", "D", "E", "H", "O", "T", "U", "V", "W", "X", "Y"}
 #|   n = (L == "H" or L == "O" or L == "X") and 2 or 1
+#|   ach = n == 1 and "Symmetrieachse" or "Symmetrieachsen"
 Wie viele Symmetrieachsen hat der Druckbuchstabe **{{L}}**?
 
 Anzahl: _[{{n}}]
 #| loesung
-Der Buchstabe {{L}} hat {{n}} Symmetrieachse(n).
+Der Buchstabe {{L}} hat {{n}} {{ach}}.
 ```
 
 ::: {.hint}
@@ -98,7 +100,7 @@ d) Parallelogramm: _[0]
 ```
 
 ::: {.hint}
-Beim Parallelogramm liegt keine Faltlinie so, dass die Hälften aufeinanderpassen.
+Probiere bei jeder Figur senkrechte, waagerechte und schräge Faltlinien.
 :::
 
 ::: {.solution}
@@ -126,17 +128,17 @@ Schau dir an, wie viele Achsen Dreieck und Quadrat haben.
 
 ```{math-exercise}
 #| label: k6-sym-achs-5
-Aylin faltet ein quadratisches Blatt Papier so, dass beide Hälften genau aufeinanderliegen. Auf wie viele verschiedene Arten kann sie das tun?
+Aylin faltet ein DIN-A4-Blatt (ein Rechteck, aber kein Quadrat) so, dass beide Hälften genau aufeinanderliegen. Auf wie viele verschiedene Arten kann sie das tun?
 
-Anzahl: _[4]
+Anzahl: _[2]
 ```
 
 ::: {.hint}
-Jede mögliche Faltlinie ist eine Symmetrieachse des Quadrats.
+Jede mögliche Faltlinie ist eine Symmetrieachse des Rechtecks. Eine Diagonale geht hier nicht.
 :::
 
 ::: {.solution}
-Zwei Mal durch die Mitten der Seiten und zwei Mal entlang der Diagonalen: $4$ Arten.
+Einmal der Länge nach und einmal der Breite nach durch die Mitten der Seiten: $2$ Arten.
 :::
 
 **Aufgabe 6** ★★★ Fehler finden
@@ -156,21 +158,21 @@ Falte eine Diagonale: Liegen die beiden Dreiecke aufeinander oder nur gedreht?
 Faltest du entlang einer Diagonale, passen die Hälften nicht: Man müsste sie *drehen*, nicht *falten*. Das Parallelogramm hat $0$ Achsen (aber es ist punktsymmetrisch – das lernst du auf der nächsten Seite).
 :::
 
-**Aufgabe 7** ★★★ Wie viele?
+**Aufgabe 7** ★★ Waagerechte Achse
 
 ```{math-exercise}
 #| label: k6-sym-achs-7
-Wie viele der Druckbuchstaben **A, B, C, D, N, S, T, Z** sind achsensymmetrisch?
+Wie viele der Druckbuchstaben **A, C, E, H, T, X, Y** haben eine **waagerechte** Symmetrieachse?
 
-Anzahl: _[5]
+Anzahl: _[4]
 ```
 
 ::: {.hint}
-Prüfe jeden Buchstaben einzeln: senkrechte oder waagerechte Faltlinie?
+Falte den Buchstaben im Kopf von oben nach unten: Liegen obere und untere Hälfte aufeinander?
 :::
 
 ::: {.solution}
-Achsensymmetrisch sind A, B, C, D und T. N, S und Z nicht. Das sind $5$ Buchstaben.
+Eine waagerechte Achse haben C, E, H und X. A, T und Y haben nur eine senkrechte Achse. Das sind $4$ Buchstaben.
 :::
 
 ## 2 · Punkte an einer Achse spiegeln
@@ -182,6 +184,7 @@ Achsen, die senkrecht ($x = c$) oder waagerecht ($y = c$) verlaufen.
 ::: {.merke}
 - Achse $x = c$: Der Punkt $P(a \mid b)$ wird zu $P'(2c - a \mid b)$. Die $y$-Koordinate bleibt.
 - Achse $y = c$: Der Punkt $P(a \mid b)$ wird zu $P'(a \mid 2c - b)$. Die $x$-Koordinate bleibt.
+- Beispiel mit negativem Ergebnis: $P(9 \mid 2)$ an $x = 3$ wird zu $P'(2 \cdot 3 - 9 \mid 2) = P'(-3 \mid 2)$.
 :::
 
 ### Vorgemacht
@@ -248,7 +251,7 @@ Abstand zur Achse: ${{c}} - {{b}} = {{c - b}}$. Auf der anderen Seite: $y = {{c}
 Bei einer waagerechten Achse ändert sich $x$ nicht.
 :::
 
-**Aufgabe 3** ★★ Punkt auf beiden Seiten, auch negative Ergebnisse
+**Aufgabe 3** ★★ Punkt rechts der Achse
 
 ```{math-exercise}
 #| label: k6-sym-spieg-3
@@ -257,7 +260,7 @@ Bei einer waagerechten Achse ändert sich $x$ nicht.
 #|   c = 2..8
 #|   a = 1..14
 #|   b = 1..9
-#|   bedingung: a != c
+#|   bedingung: a > c
 Spiegle $P({{a}} \mid {{b}})$ an der Achse $x = {{c}}$.
 
 $P'$: x = _[{{2 * c - a}}], y = _[{{b}}]
@@ -266,7 +269,7 @@ Rechne $2 \cdot {{c}} - {{a}} = {{2 * c - a}}$. Die $y$-Koordinate bleibt ${{b}}
 ```
 
 ::: {.hint}
-Liegt der Punkt rechts von der Achse, liegt der Bildpunkt links – vielleicht sogar im negativen Bereich.
+Liegt der Punkt rechts von der Achse, liegt der Bildpunkt links – manchmal sogar im negativen Bereich.
 :::
 
 **Aufgabe 4** ★★ Eine Strecke spiegeln
@@ -301,11 +304,11 @@ Spiegle beide Endpunkte einzeln.
 #| zufall: |
 #|   c = 6..10
 #|   a = 1..5
-Ein Schmetterling ist achsensymmetrisch. Seine Symmetrieachse ist die Linie $x = {{c}}$ (ein Kästchen entspricht $1\,\text{cm}$). Ein Fleck im linken Flügel liegt bei $x = {{a}}$, der passende Fleck im rechten Flügel genau gegenüber. Wie weit sind die beiden Flecken voneinander entfernt?
+Ein Schmetterling ist achsensymmetrisch. Seine Symmetrieachse ist die Linie $x = {{c}}$ (zwei Kästchen entsprechen $1\,\text{cm}$). Ein Fleck im linken Flügel liegt bei $x = {{a}}$, der passende Fleck im rechten Flügel genau gegenüber. Wie weit sind die beiden Flecken voneinander entfernt?
 
-Abstand: _[{{2 * (c - a)}}] cm
+Abstand: _[{{c - a}}] cm
 #| loesung
-Jeder Fleck ist ${{c}} - {{a}} = {{c - a}}\,\text{cm}$ von der Achse entfernt. Zusammen: $2 \cdot {{c - a}} = {{2 * (c - a)}}\,\text{cm}$.
+Jeder Fleck ist ${{c}} - {{a}} = {{c - a}}$ Kästchen von der Achse entfernt. Zusammen sind das $2 \cdot {{c - a}} = {{2 * (c - a)}}$ Kästchen. Zwei Kästchen sind $1\,\text{cm}$, also ${{c - a}}\,\text{cm}$.
 ```
 
 ::: {.hint}
@@ -414,6 +417,7 @@ Die Achse liegt in der Mitte zwischen den beiden $y$-Koordinaten.
 #|   w = {2, 4, 6, 8}
 #|   y0 = 1..4
 #|   h = {2, 4, 6}
+#|   bedingung: w != h
 Ein Rechteck hat die Ecken $A({{x0}} \mid {{y0}})$, $B({{x0 + w}} \mid {{y0}})$, $C({{x0 + w}} \mid {{y0 + h}})$ und $D({{x0}} \mid {{y0 + h}})$. Gib seine beiden Symmetrieachsen an.
 
 senkrechte Achse $x =$ _[{{x0 + w // 2}}]
@@ -452,18 +456,18 @@ Die Spitze liegt über der Mitte der Basis.
 ```{math-exercise}
 #| label: k6-sym-achse-5
 #| zufall: |
-#|   a = 1..6
-#|   d = 2..5
+#|   c = 5..9
+#|   a = 1..4
 #|   b = 2..8
-Auf einem Gitterplan (ein Kästchen entspricht $10\,\text{m}$) steht ein Zelt bei $A({{a}} \mid {{b}})$ und ein zweites bei $B({{a + 2*d}} \mid {{b}})$. Beide stehen gleich weit von einem geraden Bach entfernt, der von Norden nach Süden (senkrecht) fließt. Bei welchem $x$ fließt der Bach?
+Auf einem Gitterplan (ein Kästchen entspricht $10\,\text{m}$) steht ein Zelt bei $A({{a}} \mid {{b}})$. Ein gerader Bach fließt von Norden nach Süden (senkrecht) bei $x = {{c}}$. Ein zweites Zelt soll auf der anderen Seite des Bachs genau gleich weit entfernt stehen, auf gleicher Höhe. Bei welchem $x$ steht es?
 
-$x =$ _[{{a + d}}]
+$x =$ _[{{2 * c - a}}]
 #| loesung
-Der Bach liegt genau in der Mitte: $({{a}} + {{a + 2*d}}) : 2 = {{a + d}}$.
+Das erste Zelt ist ${{c}} - {{a}} = {{c - a}}$ Kästchen vom Bach entfernt. Das zweite steht ebenso weit auf der anderen Seite: ${{c}} + {{c - a}} = {{2 * c - a}}$.
 ```
 
 ::: {.hint}
-Ein Bach, der von Norden nach Süden fließt, ist eine senkrechte Linie $x = \ldots$
+Ein Bach, der von Norden nach Süden fließt, ist eine senkrechte Linie $x = \ldots$ Das Zelt wird an dieser Linie gespiegelt.
 :::
 
 **Aufgabe 6** ★★★ Fehler finden

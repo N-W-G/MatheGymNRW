@@ -529,9 +529,9 @@ a) spitz (enger als eine Papierecke) b) recht (Quadrat im Winkel) c) stumpf (wei
 #| mode: string_ci
 #| zufall: |
 #|   name = {"Aylin", "Ben", "Mia", "Emil", "Lea"}
-#|   w = {30, 60, 90, 120, 150, 180}
-#|   art = w < 90 and "spitz" or (w == 90 and "recht" or (w < 180 and "stumpf" or "gestreckt"))
-{{name}} öffnet die Klassentür um ${{w}}°$. Welche Winkelart bilden Tür und geschlossene Tür?
+#|   w = {30, 45, 60, 90, 100, 120}
+#|   art = w < 90 and "spitz" or (w == 90 and "recht" or "stumpf")
+{{name}} öffnet die Klassentür um ${{w}}°$. Welche Winkelart bildet die geöffnete Tür mit der geschlossenen Tür (dem Türrahmen)?
 
 Winkelart: __[{{art}}]
 #| loesung
@@ -854,9 +854,9 @@ Der Bildschirm steht weiter offen als eine Papierecke, ist aber noch weit von ei
 Der Winkel ist stumpf und liegt etwas über einer Papierecke: $110°$.
 :::
 
-**Aufgabe 6** ★★★ Wer schätzt besser?
+**Aufgabe 6** ★★ Wer schätzt besser?
 
-Mia schätzt den Winkel auf $100°$, Ben schätzt ihn auf $60°$.
+Mia schätzt den Winkel auf $50°$, Ben schätzt ihn auf $75°$.
 
 ```{=html}
 <svg viewBox="0 0 200 130" width="200" style="max-width:100%;height:auto;" role="img" aria-label="Ein Winkel"><g font-family="inherit" font-size="14" fill="#2b3648"><path d="M80.0 100.0 A30 30 0 0 0 62.7 72.8" fill="none" stroke="#e8590c" stroke-width="2"/><line x1="50.0" y1="100.0" x2="170.0" y2="100.0" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="50.0" y1="100.0" x2="100.7" y2="-8.8" stroke="#2b8a3e" stroke-width="2.5" stroke-linecap="round"/><circle cx="50.0" cy="100.0" r="3" fill="#2b3648"/></g></svg>
@@ -869,9 +869,9 @@ Wer liegt näher am echten Wert (*Mia* oder *Ben*)? __[Ben]
 ```
 
 ::: {.hint}
-Der Winkel im Bild ist spitz. Eine der beiden Schätzungen ist sogar stumpf.
+Schätze den Winkel zuerst selbst, dann vergleiche mit den beiden Schätzungen.
 :::
 
 ::: {.solution}
-Der Winkel ist spitz, etwa $65°$. Bens $60°$ passt fast, Mias $100°$ ist sogar stumpf. Ben liegt näher.
+Der Winkel ist etwa $65°$. Mia liegt mit $50°$ um $15°$ daneben, Ben mit $75°$ um $10°$ daneben. Ben liegt näher.
 :::
