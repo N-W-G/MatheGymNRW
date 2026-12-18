@@ -1,0 +1,311 @@
+---
+title: "Prozente auffrischen"
+description: "Wiederholung aus Klasse 7: Prozentwert, Prozentsatz, Grundwert, Rabatt, Mehrwertsteuer und prozentuale Veränderung."
+engine: markdown
+---
+
+Prozente begegnen dir bei Rabatten, Akkus und Statistiken. Mit ihnen rechnest du in Klasse 8 weiter, zum Beispiel bei der Zinsrechnung.
+
+## 1 · Prozentwert, Prozentsatz und Grundwert
+
+::: {.merke}
+$W = G \cdot \frac{p}{100}$. Dabei ist $G$ der **Grundwert** (das Ganze, $100\,\%$), $p$ der **Prozentsatz** und $W$ der **Prozentwert** (der Teil).
+
+- Prozentwert: $G$ mal $\frac{p}{100}$.
+- Prozentsatz: $\frac{W}{G}$, als Dezimalzahl mal $100$.
+- Grundwert: $W : \frac{p}{100}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Grundwert gesucht"}
+$15\,\%$ eines Preises sind $30$ €. Wie hoch ist der Preis?
+
+::: {.schritt frage="Was entspricht 1 %?"}
+$30 : 15 = 2$ €.
+:::
+
+::: {.schritt}
+$100\,\%$ sind $100 \cdot 2 = 200$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1:** ★ Wie viel sind 35 % von 240?
+
+```{math-exercise}
+#| label: k8-grund-tg-3
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+_[84]
+```
+
+::: {.hint}
+$240 \cdot 0{,}35$.
+:::
+
+::: {.solution}
+$84$.
+:::
+
+**Aufgabe 2** ★ Päckchen: Prozentwert
+
+```{math-exercise}
+#| label: k8-grund-pr-1
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| field-labels: a, b, c
+#| zufall: |
+#|   G = {200, 400, 600, 800}
+#|   q = {20, 25, 50}
+#|   r = {5, 15, 30, 75}
+Berechne.
+
+a) $10\,\%$ von ${{G}}$ sind _[{{G//10}}]
+b) ${{q}}\,\%$ von ${{G}}$ sind _[{{G*q//100}}]
+c) ${{r}}\,\%$ von ${{G}}$ sind _[{{G*r//100}}]
+#| loesung
+a) ${{G}} \cdot 0{,}1 = {{G//10}}$ b) ${{G}} \cdot {{q/100}} = {{G*q//100}}$ c) ${{G}} \cdot {{r/100}} = {{G*r//100}}$
+```
+
+::: {.hint}
+Prozentsatz als Dezimalzahl schreiben und mit dem Grundwert multiplizieren.
+:::
+
+**Aufgabe 3** ★★ Päckchen: Prozentsatz
+
+```{math-exercise}
+#| label: k8-grund-pr-2
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| field-labels: a, b, c
+#| zufall: |
+#|   G = {200, 400, 600}
+#|   p1 = {5, 10, 15}
+#|   p2 = {20, 25, 30}
+#|   p3 = {40, 60, 75}
+Wie viel Prozent sind das? Gib nur die Zahl ein, das Prozentzeichen steht schon da.
+
+a) ${{G*p1//100}}$ von ${{G}}$ sind _[{{p1}}] %
+b) ${{G*p2//100}}$ von ${{G}}$ sind _[{{p2}}] %
+c) ${{G*p3//100}}$ von ${{G}}$ sind _[{{p3}}] %
+#| loesung
+a) $\frac{ {{G*p1//100}} }{ {{G}} } = {{p1/100}}$, also ${{p1}}\,\%$ b) ${{p2}}\,\%$ c) ${{p3}}\,\%$
+```
+
+::: {.hint}
+Teile den Prozentwert durch den Grundwert und rechne die Dezimalzahl in Prozent um.
+:::
+
+**Aufgabe 4** ★★ Päckchen: Grundwert
+
+```{math-exercise}
+#| label: k8-grund-pr-3
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| field-labels: a, b, c
+#| zufall: |
+#|   G1 = {50, 80, 120, 200}
+#|   p2 = {20, 25, 50}
+#|   G2 = {80, 120, 200, 400}
+#|   p3 = {40, 60, 75}
+#|   G3 = {100, 200, 300}
+Berechne den Grundwert.
+
+a) $10\,\%$ sind ${{G1//10}}$. Der Grundwert ist _[{{G1}}]
+b) ${{p2}}\,\%$ sind ${{G2*p2//100}}$. Der Grundwert ist _[{{G2}}]
+c) ${{p3}}\,\%$ sind ${{G3*p3//100}}$. Der Grundwert ist _[{{G3}}]
+#| loesung
+a) ${{G1//10}} : 0{,}1 = {{G1}}$ b) ${{G2*p2//100}} : {{p2/100}} = {{G2}}$ c) ${{G3*p3//100}} : {{p3/100}} = {{G3}}$
+```
+
+::: {.hint}
+Erst $1\,\%$ ausrechnen (durch den Prozentsatz teilen), dann mal $100$.
+:::
+
+**Aufgabe 5** ★★ 📱 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-grund-pr-4
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| field-labels: verbraucht, übrig
+#| zufall: |
+#|   V = {20, 40, 60, 80}
+#|   p = {15, 25, 30, 40, 60, 70}
+Dein Tarif hat ${{V}}$ GB Datenvolumen im Monat. Bis zur Monatsmitte sind ${{p}}\,\%$ verbraucht. Wie viel GB sind das, wie viel sind noch übrig?
+
+verbraucht: _[{{V*p//100}}] GB übrig: _[{{V - V*p//100}}] GB
+#| loesung
+${{V}} \cdot {{p/100}} = {{V*p//100}}$ GB verbraucht, übrig: ${{V}} - {{V*p//100}} = {{V - V*p//100}}$ GB.
+```
+
+::: {.hint}
+Gesamtes Volumen ist der Grundwert.
+:::
+
+**Aufgabe 6** ★★★ 🔋 Akku
+
+```{math-exercise}
+#| label: k8-grund-pr-5
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| field-labels: voller Akku, verbraucht
+#| zufall: |
+#|   G = {3000, 4000, 5000}
+#|   p = {20, 25, 30, 40}
+Der Akku eines Handys zeigt noch ${{p}}\,\%$ an. Das entspricht ${{G*p//100}}$ mAh. Wie viel mAh fasst der volle Akku? Wie viel mAh sind schon verbraucht?
+
+voller Akku: _[{{G}}] mAh verbraucht: _[{{G - G*p//100}}] mAh
+#| loesung
+${{G*p//100}} : {{p/100}} = {{G}}$ mAh. Verbraucht: ${{G}} - {{G*p//100}} = {{G - G*p//100}}$ mAh.
+```
+
+::: {.hint}
+Die angezeigten Prozent gehören zu dem Wert, der noch übrig ist, nicht zum verbrauchten.
+:::
+
+## 2 · Rabatt, Preiserhöhung und prozentuale Veränderung
+
+::: {.merke}
+- Rabatt von $p\,\%$: Neuer Preis $=$ alter Preis $\cdot \left(1 - \frac{p}{100}\right)$. Aufschlag entsprechend mit $1 + \frac{p}{100}$.
+- Mehrwertsteuer $19\,\%$: Bruttopreis $=$ Nettopreis $\cdot\, 1{,}19$.
+- Veränderung in Prozent: $\frac{\text{neu} - \text{alt}}{\text{alt}}$. Der Bezug ist immer der **alte** Wert.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Rabatt"}
+Ein Skateboard kostet $80$ €. Es gibt $25\,\%$ Rabatt. Neuer Preis?
+
+::: {.schritt frage="Wie viel Prozent bezahlst du noch?"}
+$100\,\% - 25\,\% = 75\,\%$, also Faktor $0{,}75$.
+:::
+
+::: {.schritt}
+$80 \cdot 0{,}75 = 60$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ 🛹 Rabatt
+
+```{math-exercise}
+#| label: k8-grund-pr-6
+#| thema: klasse-7/02-prozente/03-rabatt-mwst
+#| field-labels: Ersparnis, Neuer Preis
+#| zufall: |
+#|   alt = {40, 60, 80, 120, 160, 200}
+#|   p = {10, 20, 25, 30, 50}
+Ein Paar Skateschuhe kostet ${{alt}}$ €. Im Sale gibt es ${{p}}\,\%$ Rabatt.
+
+Ersparnis: _[{{alt*p//100}}] € neuer Preis: _[{{alt - alt*p//100}}] €
+#| loesung
+${{alt}} \cdot {{p/100}} = {{alt*p//100}}$ € gespart. Neuer Preis: ${{alt}} - {{alt*p//100}} = {{alt - alt*p//100}}$ €.
+```
+
+::: {.hint}
+Der Rabatt ist ein Prozentwert vom alten Preis.
+:::
+
+**Aufgabe 8** ★ 📺 Preiserhöhung
+
+```{math-exercise}
+#| label: k8-grund-pr-7
+#| thema: klasse-7/02-prozente/03-rabatt-mwst
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   alt = {8, 10, 12, 15, 20}
+#|   p = {10, 20, 25, 50}
+Das Monatsabo eines Streamingdienstes kostet ${{alt}}$ €. Es wird um ${{p}}\,\%$ teurer. Wie viel kostet es danach?
+
+_[{{alt*(100+p)/100}}] €
+#| loesung
+${{alt}} \cdot {{(100+p)/100}} = {{alt*(100+p)/100}}$ €.
+```
+
+::: {.hint}
+Neuer Preis: $100\,\% + p\,\%$ vom alten Preis.
+:::
+
+**Aufgabe 9** ★★ 🎧 Mehrwertsteuer
+
+```{math-exercise}
+#| label: k8-grund-pr-8
+#| thema: klasse-7/02-prozente/03-rabatt-mwst
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Steuer, Brutto
+#| zufall: |
+#|   netto = {50, 100, 150, 200, 250, 400}
+Ein Kopfhörer kostet netto ${{netto}}$ €. Dazu kommen $19\,\%$ Mehrwertsteuer. Wie hoch ist die Steuer, wie hoch der Preis im Laden (brutto)?
+
+Steuer: _[{{netto*19/100}}] € brutto: _[{{netto*119/100}}] €
+#| loesung
+${{netto}} \cdot 0{,}19 = {{netto*19/100}}$ € Steuer. Brutto: ${{netto}} + {{netto*19/100}} = {{netto*119/100}}$ €.
+```
+
+::: {.hint}
+Die Steuer sind $19\,\%$ vom Nettopreis.
+:::
+
+**Aufgabe 10** ★★ Prozentuale Veränderung
+
+```{math-exercise}
+#| label: k8-grund-pr-9
+#| thema: klasse-7/02-prozente/02-veraenderung
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Zunahme, Abnahme
+#| zufall: |
+#|   alt = {40, 60, 80, 120, 200}
+#|   p1 = {10, 15, 20, 25, 50}
+#|   p2 = {10, 20, 25, 30}
+#|   neu1 = alt*(100+p1)//100
+#|   neu2 = alt*(100-p2)//100
+a) Die Zahl der Follower steigt von ${{alt}}$ auf ${{neu1}}$. Um wie viel Prozent?
+b) Eine Zahl sinkt von ${{alt}}$ auf ${{neu2}}$. Um wie viel Prozent?
+
+a) _[{{p1}}] % b) _[{{p2}}] %
+#| loesung
+a) $\frac{ {{neu1-alt}} }{ {{alt}} } = {{p1/100}}$, also ${{p1}}\,\%$ mehr. b) $\frac{ {{alt-neu2}} }{ {{alt}} } = {{p2/100}}$, also ${{p2}}\,\%$ weniger.
+```
+
+::: {.hint}
+Rechne den Unterschied aus und teile ihn durch den **alten** Wert.
+:::
+
+**Aufgabe 11** ★★★ 👟 Ausgangspreis gesucht
+
+```{math-exercise}
+#| label: k8-grund-pr-10
+#| thema: klasse-7/02-prozente/03-rabatt-mwst
+#| zufall: |
+#|   alt = {40, 60, 80, 120, 160, 200}
+#|   p = {20, 25, 40, 50}
+Nach einem Rabatt von ${{p}}\,\%$ kostet eine Jacke nur noch ${{alt*(100-p)//100}}$ €. Was kostete sie vorher?
+
+_[{{alt}}] €
+#| loesung
+Bezahlt werden ${{100-p}}\,\%$ des alten Preises: ${{alt*(100-p)//100}} : {{(100-p)/100}} = {{alt}}$ €.
+```
+
+::: {.hint}
+Der reduzierte Preis ist nicht $100\,\%$, sondern $100\,\% - p\,\%$ des alten Preises.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe: Rauf und wieder runter
+
+```{math-exercise}
+#| label: k8-grund-pr-11
+#| thema: klasse-7/02-prozente/02-veraenderung
+#| field-labels: Endpreis, Prozent vom Anfangspreis
+Ein Spiel kostet $50$ €. Der Preis steigt um $20\,\%$. Später sinkt der neue Preis um $20\,\%$. Wie viel kostet es am Ende? Wie viel Prozent des ursprünglichen Preises sind das?
+
+Endpreis: _[48] € Prozent: _[96] %
+```
+
+::: {.hint}
+Die zweiten $20\,\%$ beziehen sich auf den **neuen** Preis, nicht auf den alten.
+:::
+
+::: {.solution}
+$50 \cdot 1{,}2 = 60$ €, dann $60 \cdot 0{,}8 = 48$ €. $\frac{48}{50} = 0{,}96 = 96\,\%$.
+:::

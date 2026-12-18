@@ -1,0 +1,336 @@
+---
+title: "Zuordnungen auffrischen"
+description: "Wiederholung aus Klasse 7: proportionale und antiproportionale Zuordnungen, Dreisatz."
+engine: markdown
+---
+
+Mehr Kunden, mehr Umsatz. Mehr Helfer, weniger Zeit. Solche Zuordnungen brauchst du bei Funktionen in Klasse 8 wieder.
+
+## 1 · Proportionale Zuordnungen
+
+::: {.merke}
+**Proportional:** Doppelte Menge, doppelter Wert. Der Quotient $\frac{y}{x}$ ist immer gleich (Proportionalitätsfaktor). Rechnen mit dem Dreisatz: erst auf **eine Einheit** teilen, dann malnehmen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Datenvolumen"}
+$4$ GB kosten $12$ €. Wie viel kosten $7$ GB?
+
+::: {.schritt frage="Was kostet 1 GB?"}
+$12 : 4 = 3$ €.
+:::
+
+::: {.schritt}
+$7 \cdot 3 = 21$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 📶
+
+```{math-exercise}
+#| label: k8-grund-zu-1
+#| thema: klasse-7/01-zuordnungen/01-proportional
+#| field-labels: 1 GB, mehr GB
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+#|   n = {3, 4, 5, 6}
+#|   m = 7..12
+#|   y = k*n
+Ein Handytarif berechnet ${{n}}$ GB für ${{y}}$ €. Was kostet $1$ GB, was kosten ${{m}}$ GB?
+
+$1$ GB: _[{{k}}] € ${{m}}$ GB: _[{{k*m}}] €
+#| loesung
+${{y}} : {{n}} = {{k}}$ € je GB, dann ${{m}} \cdot {{k}} = {{k*m}}$ €.
+```
+
+::: {.hint}
+Erst auf $1$ GB zurückrechnen (teilen).
+:::
+
+**Aufgabe 2** ★★ 🎮
+
+```{math-exercise}
+#| label: k8-grund-zu-2
+#| thema: klasse-7/01-zuordnungen/01-proportional
+#| field-labels: 5 Stunden, 8 Stunden, Stunden für Ziel
+#| zufall: |
+#|   k = {40, 50, 60, 75}
+#|   h = {3, 4}
+#|   h2 = {5, 6}
+#|   h3 = {8, 9}
+#|   z = {12, 15}
+In einem Spiel gibt es gleichmäßig XP. Nach ${{h}}$ Stunden hast du ${{k*h}}$ XP gesammelt.
+
+Nach ${{h2}}$ Stunden: _[{{k*h2}}] XP, nach ${{h3}}$ Stunden: _[{{k*h3}}] XP. Für ${{k*z}}$ XP brauchst du _[{{z}}] Stunden.
+#| loesung
+${{k*h}} : {{h}} = {{k}}$ XP je Stunde. ${{h2}} \cdot {{k}} = {{k*h2}}$, ${{h3}} \cdot {{k}} = {{k*h3}}$ und ${{k*z}} : {{k}} = {{z}}$.
+```
+
+::: {.hint}
+XP je Stunde bestimmen, dann mit der Stundenzahl malnehmen oder durch den Faktor teilen.
+:::
+
+**Aufgabe 3** ★★ 🎬 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-grund-zu-3
+#| thema: klasse-7/01-zuordnungen/01-proportional
+#| field-labels: 1 Stunde, Minuten
+#| zufall: |
+#|   r = {20, 30, 40}
+#|   t = {10, 15}
+#|   m = {45, 60, 75, 100}
+Ein Videostream verbraucht in ${{t}}$ Minuten ${{r*t}}$ MB. Wie viel MB sind es in $1$ Stunde? Wie lange kannst du mit ${{r*m}}$ MB streamen?
+
+$1$ Stunde: _[{{r*60}}] MB ${{r*m}}$ MB reichen für _[{{m}}] Minuten
+#| loesung
+${{r*t}} : {{t}} = {{r}}$ MB je Minute. In $60$ Minuten: ${{r*60}}$ MB. ${{r*m}} : {{r}} = {{m}}$ Minuten.
+```
+
+::: {.hint}
+Rechne zuerst auf eine Minute. Eine Stunde hat $60$ Minuten.
+:::
+
+**Aufgabe 4** ★★★ 🥤 Mischung
+
+```{math-exercise}
+#| label: k8-grund-zu-4
+#| thema: klasse-7/01-zuordnungen/01-proportional
+#| field-labels: Sirup, Mischung
+#| zufall: |
+#|   z = {1, 2, 3}
+#|   w = {4, 5}
+#|   m = {20, 30, 40}
+Für einen Saft mischt du ${{z}}$ Teile Sirup mit ${{w}}$ Teilen Wasser. Du hast ${{w*m}}$ ml Wasser abgefüllt. Wie viel Sirup brauchst du, und wie viel Mischung entsteht insgesamt?
+
+Sirup: _[{{z*m}}] ml Mischung: _[{{(z+w)*m}}] ml
+#| loesung
+${{w*m}} : {{w}} = {{m}}$ ml je Teil. Sirup: ${{z}} \cdot {{m}} = {{z*m}}$ ml. Insgesamt ${{z+w}}$ Teile: ${{(z+w)*m}}$ ml.
+```
+
+::: {.hint}
+Wie viel ml ist ein Teil? Die Menge Wasser verrät es.
+:::
+
+## 2 · Antiproportionale Zuordnungen
+
+::: {.merke}
+**Antiproportional:** Doppelte Menge, halber Wert. Das **Produkt** $x \cdot y$ bleibt gleich. Dreisatz: erst das Produkt (Gesamtaufwand) berechnen, dann teilen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Aufbau fürs Schulfest"}
+$4$ Helfer brauchen $6$ Stunden. Wie lange brauchen $8$ Helfer?
+
+::: {.schritt frage="Wie viele Helferstunden sind es insgesamt?"}
+$4 \cdot 6 = 24$ Helferstunden.
+:::
+
+::: {.schritt}
+$24 : 8 = 3$ Stunden.
+
+::: {.warum}
+Mehr Helfer bedeuten weniger Zeit, deshalb teilen wir durch die neue Helferzahl.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 5** ★ 🎪
+
+```{math-exercise}
+#| label: k8-grund-zu-5
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+#| zufall: |
+#|   P = {24, 36, 48, 60}
+#|   a = {2, 3, 4}
+#|   b = {6, 8, 12}
+#|   bedingung: P % a == 0
+#|   bedingung: P % b == 0
+${{a}}$ Helfer bauen den Stand in ${{P//a}}$ Stunden auf. Wie lange brauchen ${{b}}$ Helfer?
+
+_[{{P//b}}] Stunden
+#| loesung
+${{a}} \cdot {{P//a}} = {{P}}$ Helferstunden, ${{P}} : {{b}} = {{P//b}}$ Stunden.
+```
+
+::: {.hint}
+Helferzahl mal Zeit bleibt gleich.
+:::
+
+**Aufgabe 6** ★★ 🚗
+
+```{math-exercise}
+#| label: k8-grund-zu-6
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+#| field-labels: schnell, langsam
+#| zufall: |
+#|   S = {120, 240}
+#|   v1 = {40, 60}
+#|   v2 = {80, 120}
+#|   v3 = {20, 30}
+Eine Strecke ist ${{S}}$ km lang. Bei ${{v1}}$ km/h dauert die Fahrt ${{S*60//v1}}$ Minuten.
+
+Bei ${{v2}}$ km/h dauert sie _[{{S*60//v2}}] Minuten, bei ${{v3}}$ km/h _[{{S*60//v3}}] Minuten.
+#| loesung
+Produkt: ${{v1}} \cdot {{S*60//v1}} = {{S*60}}$. Bei ${{v2}}$ km/h: ${{S*60}} : {{v2}} = {{S*60//v2}}$ Minuten, bei ${{v3}}$ km/h: ${{S*60}} : {{v3}} = {{S*60//v3}}$ Minuten.
+```
+
+::: {.hint}
+Doppelt so schnell heißt nur halb so lange. Das Produkt aus Geschwindigkeit und Zeit bleibt gleich.
+:::
+
+**Aufgabe 7** ★★ 🚌 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-grund-zu-7
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+#| field-labels: Gesamtkosten, Preis pro Kind
+#| zufall: |
+#|   K = {240, 360, 480, 600}
+#|   n1 = {20, 24, 30}
+#|   n2 = {15, 16, 18, 20}
+#|   bedingung: K % n1 == 0
+#|   bedingung: K % n2 == 0
+#|   bedingung: n2 < n1
+Für die Klassenfahrt wird ein Bus gemietet. Bei ${{n1}}$ Kindern zahlt jedes ${{K//n1}}$ €. Wie teuer ist der Bus insgesamt? Wie viel zahlt jedes Kind, wenn nur ${{n2}}$ mitfahren?
+
+Bus: _[{{K}}] € pro Kind: _[{{K//n2}}] €
+#| loesung
+${{n1}} \cdot {{K//n1}} = {{K}}$ €. ${{K}} : {{n2}} = {{K//n2}}$ € je Kind.
+```
+
+::: {.hint}
+Die Gesamtkosten bleiben gleich, egal wie viele mitfahren.
+:::
+
+**Aufgabe 8** ★★★ 🎪 Wie viele Helfer?
+
+```{math-exercise}
+#| label: k8-grund-zu-8
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+#| field-labels: Helfer insgesamt, zusätzliche Helfer
+#| zufall: |
+#|   a = {3, 4, 5}
+#|   t = {8, 12, 16}
+#|   t2 = {2, 3, 4}
+#|   bedingung: (a*t) % t2 == 0
+#|   bedingung: t2 < t
+${{a}}$ Helfer würden den Aufbau in ${{t}}$ Stunden schaffen. Das Fest beginnt aber schon in ${{t2}}$ Stunden. Wie viele Helfer brauchst du insgesamt, und wie viele müssen noch dazukommen?
+
+insgesamt: _[{{a*t//t2}}] zusätzlich: _[{{a*t//t2-a}}]
+#| loesung
+${{a}} \cdot {{t}} = {{a*t}}$ Helferstunden. ${{a*t}} : {{t2}} = {{a*t//t2}}$ Helfer, das sind ${{a*t//t2}} - {{a}} = {{a*t//t2-a}}$ mehr.
+```
+
+::: {.hint}
+Rechne zuerst den Gesamtaufwand in Helferstunden aus. Dann fragst du: Wie viele Helfer schaffen das in der kürzeren Zeit?
+:::
+
+## 3 · Gemischte Sachaufgaben: entscheide selbst
+
+Hier steht nicht dabei, ob die Zuordnung proportional oder antiproportional ist. Frage dich immer: Wird mit mehr Menge der Wert **mehr** oder **weniger**?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Zuordnung?"}
+$3$ Maler streichen ein Haus in $8$ Tagen. Wie lange brauchen $6$ Maler?
+
+::: {.schritt frage="Mehr Maler: mehr oder weniger Tage?"}
+Weniger Tage. Also antiproportional: Produkt $3 \cdot 8 = 24$ Malertage.
+:::
+
+::: {.schritt}
+$24 : 6 = 4$ Tage.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 9** ★★ 🛒
+
+```{math-exercise}
+#| label: k8-grund-zu-9
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| zufall: |
+#|   n = {4, 5, 6}
+#|   y = {10, 15, 20}
+#|   m = 9..12
+#|   bedingung: (y*m) % n == 0
+${{n}}$ Packungen Karten kosten ${{y}}$ €. Wie viel kosten ${{m}}$ Packungen?
+
+_[{{y*m//n}}] €
+#| loesung
+${{y}} : {{n}}$ € je Packung, mal ${{m}}$: ${{y*m//n}}$ € (proportional).
+```
+
+::: {.hint}
+Mehr Packungen kosten mehr, die Zuordnung ist also proportional. Erst auf eine Packung zurückrechnen.
+:::
+
+**Aufgabe 10** ★★ 🍕
+
+```{math-exercise}
+#| label: k8-grund-zu-10
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| zufall: |
+#|   a = {3, 4, 6}
+#|   t = {8, 12, 18}
+#|   b = {2, 9, 12}
+#|   bedingung: (a*t) % b == 0
+#|   bedingung: a != b
+Ein Vorrat reicht für ${{a}}$ Personen ${{t}}$ Tage. Wie lange reicht er für ${{b}}$ Personen?
+
+_[{{a*t//b}}] Tage
+#| loesung
+Mehr Personen, weniger Tage (antiproportional): ${{a}} \cdot {{t}} = {{a*t}}$, ${{a*t}} : {{b}} = {{a*t//b}}$ Tage.
+```
+
+::: {.hint}
+Wird der Vorrat bei mehr oder bei weniger Personen schneller aufgebraucht?
+:::
+
+**Aufgabe 11** ★★★ 🖌️ Zwei Schritte
+
+```{math-exercise}
+#| label: k8-grund-zu-11
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| zufall: |
+#|   a = {4, 6}
+#|   t = {3, 5, 6}
+#|   b = {3, 6, 9}
+#|   w2 = {3, 4}
+#|   bedingung: (a*t*w2) % (2*b) == 0
+${{a}}$ Helfer streichen in ${{t}}$ Stunden $2$ Wände. Wie lange brauchen ${{b}}$ Helfer für ${{w2}}$ Wände?
+
+_[{{a*t*w2//(2*b)}}] Stunden
+#| loesung
+Für $2$ Wände: ${{a}} \cdot {{t}} = {{a*t}}$ Helferstunden, für ${{w2}}$ Wände ${{a*t*w2//2}}$ Helferstunden. Geteilt durch ${{b}}$ Helfer: ${{a*t*w2//(2*b)}}$ Stunden.
+```
+
+::: {.hint}
+Zwei Schritte: Erst die Wandzahl (proportional), dann die Helferzahl (antiproportional).
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe: Zwei Pumpen
+
+```{math-exercise}
+#| label: k8-grund-zu-12
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+Pumpe A füllt ein Becken allein in $6$ Stunden, Pumpe B allein in $3$ Stunden. Wie lange brauchen beide zusammen?
+
+_[2] Stunden
+```
+
+::: {.hint}
+Welcher Bruchteil des Beckens wird pro Stunde gefüllt?
+:::
+
+::: {.solution}
+A schafft $\frac16$ pro Stunde, B schafft $\frac13 = \frac26$. Zusammen $\frac36 = \frac12$ pro Stunde, also $2$ Stunden.
+:::
