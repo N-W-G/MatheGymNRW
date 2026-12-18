@@ -80,11 +80,11 @@ Volumen des Quaders: _[240] cm³
 
 Volumen des Würfels: _[216] cm³
 
-Ein Aquarium ist $5\,\text{dm}$ lang, $4\,\text{dm}$ breit und $3\,\text{dm}$ hoch. Wie viele Liter fasst es? _[60]
+Ein Pflanzkasten ist $7\,\text{dm}$ lang, $4\,\text{dm}$ breit und $3\,\text{dm}$ hoch. Wie viele Liter Erde fasst er? _[84]
 ```
 
 ::: {.solution}
-$12 \cdot 5 \cdot 4 = 240$; $6^3 = 216$; $5 \cdot 4 \cdot 3 = 60\,\text{dm}^3 = 60$ Liter.
+$12 \cdot 5 \cdot 4 = 240$; $6^3 = 216$; $7 \cdot 4 \cdot 3 = 84\,\text{dm}^3 = 84$ Liter.
 :::
 
 **Aufgabe 5 – Fehlende Kante (2 P.)**
@@ -107,20 +107,20 @@ $105 : 15 = 7$. Wegen $4 \cdot 4 \cdot 4 = 64$ ist die Kante $4\,\text{cm}$.
 ```{math-exercise}
 #| label: k6-quader-test-6
 #| thema: klasse-6/03-quader/04-oberflaeche
-#| field-labels: Quader, Würfel, Aquarium, Kante
+#| field-labels: Quader, Würfel, Kiste, Kante
 Berechne die Oberfläche.
 
 Quader ($9\,\text{cm} \times 5\,\text{cm} \times 4\,\text{cm}$): _[202] cm²
 
 Würfel ($7\,\text{cm}$ Kante): _[294] cm²
 
-Ein Aquarium ($6\,\text{dm} \times 4\,\text{dm} \times 3\,\text{dm}$) hat keinen Deckel. Glas: _[84] dm²
+Eine Holzkiste ($8\,\text{dm} \times 3\,\text{dm} \times 4\,\text{dm}$) hat keinen Deckel. Holz: _[112] dm²
 
 Ein Würfel hat die Oberfläche $216\,\text{cm}^2$. Seine Kante: _[6] cm
 ```
 
 ::: {.solution}
-$2 \cdot (45 + 36 + 20) = 202$. $6 \cdot 49 = 294$. $24 + 36 + 24 = 84$. $216 : 6 = 36 = 6 \cdot 6$, also $6\,\text{cm}$.
+$2 \cdot (45 + 36 + 20) = 202$. $6 \cdot 49 = 294$. $24 + 64 + 24 = 112$. $216 : 6 = 36 = 6 \cdot 6$, also $6\,\text{cm}$.
 :::
 
 **Aufgabe 7 – Zusammengesetzter Körper: Volumen (4 P.)**
@@ -159,15 +159,15 @@ $O =$ _[90] cm²
 Zwei Würfel: $2 \cdot 54 = 108$. Zwei Quadrate à $9$ liegen innen: $108 - 18 = 90\,\text{cm}^2$.
 :::
 
-**Aufgabe 9 – Sachaufgabe: Schwimmbecken (2 P.)**
+**Aufgabe 9 – Sachaufgabe: Zisterne (2 P.)**
 
 ```{math-exercise}
 #| label: k6-quader-test-9
 #| thema: klasse-6/03-quader/06-gemischte-sachaufgaben
 #| field-labels: Wasser, Streichfläche
-Ein Becken ist $10\,\text{m}$ lang, $5\,\text{m}$ breit und $2\,\text{m}$ tief gefüllt. Wie viele Liter Wasser enthält es? _[100000]
+Eine Zisterne ist $10\,\text{m}$ lang, $5\,\text{m}$ breit und $2\,\text{m}$ tief und randvoll mit Regenwasser gefüllt. Wie viele Liter Wasser enthält sie? _[100000]
 
-Boden und Wände (ohne Deckel) sollen gestrichen werden. Wie viele $\text{m}^2$? _[110]
+Boden und Wände (ohne Deckel) sollen innen abgedichtet werden. Wie viele $\text{m}^2$? _[110]
 ```
 
 ::: {.solution}

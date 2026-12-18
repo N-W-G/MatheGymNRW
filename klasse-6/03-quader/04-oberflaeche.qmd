@@ -255,19 +255,19 @@ Teile zuerst durch die Anzahl der Flächen. Dann suchst du die Seitenlänge eine
 
 ## 3 · Sachaufgaben zur Oberfläche
 
-Manchmal fehlt eine Fläche: Ein Aquarium ist oben offen, ein Zimmer hat keinen Anstrich auf dem Boden. Dann **zählst du nur die Flächen, die wirklich da sind**.
+Manchmal fehlt eine Fläche: Eine Kiste ist oben offen, ein Zimmer hat keinen Anstrich auf dem Boden. Dann **zählst du nur die Flächen, die wirklich da sind**.
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Offenes Aquarium"}
-Ein Aquarium ist $6\,\text{dm}$ lang, $4\,\text{dm}$ breit und $3\,\text{dm}$ hoch und hat oben keine Glasplatte. Wie viel Glas ist nötig?
+::: {.schrittweise titel="Offene Holzkiste"}
+Eine Holzkiste ist $6\,\text{dm}$ lang, $4\,\text{dm}$ breit und $3\,\text{dm}$ hoch und hat oben keinen Deckel. Wie viel Holz ist nötig?
 
 ::: {.schritt frage="Welche Flächen gibt es?"}
 Der Boden ($6 \cdot 4 = 24$), zwei lange Wände ($2 \cdot 6 \cdot 3 = 36$) und zwei kurze Wände ($2 \cdot 4 \cdot 3 = 24$), alles in $\text{dm}^2$. Der Deckel fehlt.
 :::
 
 ::: {.schritt}
-$24 + 36 + 24 = 84$. Man braucht $84\,\text{dm}^2$ Glas.
+$24 + 36 + 24 = 84$. Man braucht $84\,\text{dm}^2$ Holz.
 :::
 :::
 
@@ -315,11 +315,12 @@ Rundherum heißt: alle sechs Flächen.
 
 ```{math-exercise}
 #| label: k6-quader-ober-13
+#| mode: numeric
 #| zufall: |
 #|   l = {4, 5, 6}
 #|   b = {3, 4}
-#|   h = {2, 3}
-#|   f = {2, 3, 4}
+#|   h = {2.5, 3}
+#|   f = {4, 5, 6}
 Ein Zimmer ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{m}$ breit und ${{h}}\,\text{m}$ hoch. Wände und Decke werden gestrichen, der Boden nicht. Fenster und Tür (zusammen ${{f}}\,\text{m}^2$) werden nicht gestrichen. Wie viele $\text{m}^2$ sind zu streichen?
 
 _[{{l*b+2*l*h+2*b*h-f}}] m²
@@ -355,15 +356,15 @@ $O = 2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{O}}\,\text{dm}^2$. Kosten: ${{O}}
 Zuerst die Oberfläche, dann mal den Preis für ein $\text{dm}^2$.
 :::
 
-**Aufgabe 5** ★★★ 🏊 Becken fliesen
+**Aufgabe 5** ★★★ 🚿 Duschkabine fliesen
 
 ```{math-exercise}
 #| label: k6-quader-ober-15
 #| zufall: |
-#|   l = {4, 5, 6, 8}
-#|   b = {2, 3, 4}
-#|   h = {1, 2}
-Ein Becken ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{m}$ breit und ${{h}}\,\text{m}$ tief. Boden und Wände (ohne Deckel) werden mit quadratischen Fliesen der Kantenlänge $20\,\text{cm}$ belegt. Wie viele Fliesen braucht man?
+#|   l = {1, 1.5, 2}
+#|   b = {1, 1.5, 2}
+#|   h = {2}
+Eine Duschkabine ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{m}$ breit und ${{h}}\,\text{m}$ hoch. Boden und Wände (ohne Decke) werden mit quadratischen Fliesen der Kantenlänge $20\,\text{cm}$ belegt. Wie viele Fliesen braucht man?
 
 _[{{(l*b+2*l*h+2*b*h)*25}}] Fliesen
 #| loesung
@@ -374,17 +375,17 @@ Fläche: ${{l*b}} + {{2*l*h}} + {{2*b*h}} = {{l*b+2*l*h+2*b*h}}\,\text{m}^2$. Ei
 Wie viele $20$-cm-Fliesen passen auf einen Quadratmeter? Denke an $5 \cdot 5$.
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: Ein Würfel hat die Oberfläche $96\,\text{cm}^2$. Wie groß ist die Oberfläche eines Würfels, dessen Kanten doppelt so lang sind?
+**Aufgabe 6** ⭐ Knobelaufgabe: Ein Würfel mit der Kantenlänge $5\,\text{cm}$ wird mit einem geraden Schnitt in zwei gleich große Quader zerlegt. Um wie viele $\text{cm}^2$ wächst die gesamte Oberfläche?
 
 ```{math-exercise}
 #| label: k6-quader-ober-16
-_[384] cm²
+_[50] cm²
 ```
 
 ::: {.hint}
-Wie lang ist die Kante des ersten Würfels?
+Welche neuen Flächen entstehen durch den Schnitt?
 :::
 
 ::: {.solution}
-$96 : 6 = 16$, also $a = 4\,\text{cm}$. Doppelte Kante $8\,\text{cm}$: $6 \cdot 8 \cdot 8 = 384\,\text{cm}^2$. Die Oberfläche ist $4$-mal so groß.
+Durch den Schnitt entstehen zwei neue Quadrate mit je $5 \cdot 5 = 25\,\text{cm}^2$. Die Oberfläche wächst um $2 \cdot 25 = 50\,\text{cm}^2$.
 :::

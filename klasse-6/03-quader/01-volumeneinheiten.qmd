@@ -309,7 +309,7 @@ Ein Liter ist ein $\text{dm}^3$. Von $\text{dm}^3$ nach $\text{cm}^3$ mal $1\,00
 ```{math-exercise}
 #| label: k6-quader-vol-18
 #| zufall: |
-#|   a = 2..9
+#|   a = 10..30
 Ein Tankwagen hat ${{a}}\,\text{m}^3$ Wasser geladen. Wie viele Liter sind das?
 
 _[{{a*1000}}] Liter
@@ -412,7 +412,7 @@ $1\,\text{m}^3 = 1\,000$ Liter.
 18 Eimer; $0{,}18\,\text{m}^3$.
 :::
 
-**Aufgabe 4** ★★ 🌱 Regentonne
+**Aufgabe 4** ★★ 🏕️ Wassertank im Zeltlager
 
 ```{math-exercise}
 #| label: k6-quader-vol-21
@@ -421,7 +421,7 @@ $1\,\text{m}^3 = 1\,000$ Liter.
 #|   k = {5, 8, 10, 20}
 #|   v = t*100
 #|   bedingung: v % k == 0
-Eine Regentonne fasst $0{,}{{t}}\,\text{m}^3$. Eine Gießkanne fasst ${{k}}$ Liter. Wie oft kannst du die Gießkanne aus der vollen Tonne füllen?
+Der Wassertank im Zeltlager fasst $0{,}{{t}}\,\text{m}^3$. Ein Kanister fasst ${{k}}$ Liter. Wie oft kannst du den Kanister aus dem vollen Tank füllen?
 
 _[{{v//k}}]-mal
 #| loesung
@@ -429,7 +429,7 @@ $0{,}{{t}}\,\text{m}^3 = {{v}}\,\text{dm}^3 = {{v}}$ Liter. ${{v}} : {{k}} = {{v
 ```
 
 ::: {.hint}
-Rechne erst die Tonne in Liter um, dann teile.
+Rechne erst den Tank in Liter um, dann teile.
 :::
 
 **Aufgabe 5** ★★★ 🚰 Tropfender Wasserhahn
@@ -555,15 +555,15 @@ Frage dich bei jeder Zeile: Will ich zur größeren oder zur kleineren Einheit?
 #| label: k6-quader-vol-24
 #| mode: numeric
 #| zufall: |
-#|   a = 3..9
-#|   b = {2500, 3500, 4500}
-#|   c = {1, 2}
-#|   m = max(a*1000, b, c*1000000)
+#|   a = 2..9
+#|   b = {1500, 2500, 3500, 4500, 8500}
+#|   c = 1..9
+#|   m = max(a, b/1000, c)
 Vergleiche: $A = {{a*1000}}\,\text{cm}^3$, $B = {{b}}\,\text{ml}$, $C = {{c*1000000}}\,\text{mm}^3$. Wie groß ist die größte Angabe in $\text{dm}^3$?
 
-_[{{m/1000}}] dm³
+_[{{m}}] dm³
 #| loesung
-$A = {{a}}\,\text{dm}^3$, $B = {{b/1000}}\,\text{dm}^3$, $C = {{c*1000000}}\,\text{mm}^3 = {{c}}\,\text{dm}^3$. Die größte Angabe ist {{m/1000}} dm³.
+$A = {{a}}\,\text{dm}^3$, $B = {{b/1000}}\,\text{dm}^3$, $C = {{c}}\,\text{dm}^3$. Die größte Angabe ist {{m}} dm³.
 ```
 
 ::: {.hint}

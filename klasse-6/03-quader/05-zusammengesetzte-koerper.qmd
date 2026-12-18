@@ -152,6 +152,8 @@ Ziehe das bekannte Teilvolumen vom Gesamtvolumen ab, dann teilst du durch die Gr
 
 ::: {.merke}
 Fehlt ein Stück (Nut, Loch, abgeschnittene Ecke), berechnest du das Volumen des **ganzen** Quaders und ziehst das des **fehlenden Stücks ab**: $V = V_{\text{ganz}} - V_{\text{Stück}}$.
+
+Taucht ein Körper ganz ins Wasser, verdrängt er so viel Wasser, wie er selbst Volumen hat. Der Wasserspiegel steigt um eine flache Schicht: Grundfläche des Gefäßes mal Anstieg.
 :::
 
 ### Vorgemacht
@@ -240,7 +242,7 @@ Grundfläche ohne Loch: ${{l}} \cdot {{b}} - {{a}} \cdot {{a}} = {{l*b-a*a}}\,\t
 Das Loch geht durch die ganze Höhe. Berechne die Grundfläche ohne Loch und multipliziere mit der Höhe.
 :::
 
-**Aufgabe 4** ★★ 🪨 Stein im Aquarium
+**Aufgabe 4** ★★ 🪨 Stein in der Wanne
 
 ```{math-exercise}
 #| label: k6-quader-zus-9
@@ -248,7 +250,7 @@ Das Loch geht durch die ganze Höhe. Berechne die Grundfläche ohne Loch und mul
 #|   l = {40, 50, 60}
 #|   b = {30, 40}
 #|   d = 1..3
-Ein Stein wird in ein Aquarium (Grundfläche ${{l}}\,\text{cm} \times {{b}}\,\text{cm}$) gelegt. Das Wasser steigt dadurch um ${{d}}\,\text{cm}$. Wie groß ist das Volumen des Steins?
+Ein Stein wird in eine wassergefüllte Wanne (Grundfläche ${{l}}\,\text{cm} \times {{b}}\,\text{cm}$) gelegt und ist ganz unter Wasser. Der Wasserspiegel steigt dadurch um ${{d}}\,\text{cm}$. Wie groß ist das Volumen des Steins?
 
 _[{{l*b*d}}] cm³
 #| loesung
@@ -256,7 +258,7 @@ Der Stein verdrängt so viel Wasser wie eine Wasserschicht ${{d}}\,\text{cm}$ ho
 ```
 
 ::: {.hint}
-Das verdrängte Wasser bildet einen flachen Quader mit der Grundfläche des Aquariums.
+Das verdrängte Wasser bildet einen flachen Quader mit der Grundfläche der Wanne.
 :::
 
 **Aufgabe 5** ★★★ 🥡 Offener Kasten
@@ -321,10 +323,14 @@ Zwei Quadrate liegen nach dem Kleben innen und zählen nicht zur Oberfläche.
 
 **Aufgabe 2** ★★ Treppe
 
+```{=html}
+<figure style="margin:0;text-align:center"><svg viewBox="0 0 217 119" width="217" role="img" aria-label="Treppenkörper im Schrägbild"><polygon points="130.0,91.5 130.0,73.5 155.5,48.0 155.5,66.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="130.0,73.5 94.0,73.5 119.5,48.0 155.5,48.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="94.0,73.5 94.0,55.5 119.5,30.0 119.5,48.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="94.0,55.5 58.0,55.5 83.5,30.0 119.5,30.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="58.0,55.5 58.0,37.5 83.5,12.0 83.5,30.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="58.0,37.5 22.0,37.5 47.5,12.0 83.5,12.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="22.0,91.5 130.0,91.5 130.0,73.5 94.0,73.5 94.0,55.5 58.0,55.5 58.0,37.5 22.0,37.5" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/></svg></figure>
+```
+
 ```{math-exercise}
 #| label: k6-quader-zus-12
 #| field-labels: Fläche vorn, Umfang, O
-Betrachte die Treppe aus Abschnitt 1 ($4\,\text{cm}$ tief). Ihre Vorderfläche hat den Flächeninhalt $12\,\text{cm}^2$ und den Umfang $18\,\text{cm}$.
+Betrachte die Treppe ($4\,\text{cm}$ tief, siehe Bild). Ihre Vorderfläche hat den Flächeninhalt $12\,\text{cm}^2$ und den Umfang $18\,\text{cm}$.
 
 Vorderseite und Rückseite zusammen: _[24] cm²
 Mantel (Umfang mal Tiefe): _[72] cm²

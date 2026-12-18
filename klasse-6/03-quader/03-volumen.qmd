@@ -106,7 +106,7 @@ $V = {{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}\,\text{dm}^3$. Weil $1\,\text{dm}
 $1\,\text{dm}^3$ ist genau ein Liter.
 :::
 
-**Aufgabe 5** ★★★ Gemischte Einheiten
+**Aufgabe 5** ★★ Gemischte Einheiten
 
 ```{math-exercise}
 #| label: k6-quader-volumen-5
@@ -175,23 +175,31 @@ Grundfläche: ${{l}} \cdot {{b}} = {{l*b}}\,\text{cm}^2$. Höhe: ${{V}} : {{l*b}
 Rechne zuerst die Grundfläche aus.
 :::
 
-**Aufgabe 2** ★ Aus der Grundfläche
+**Aufgabe 2** ★★ ⚖️ Welcher Quader fasst mehr?
 
 ```{math-exercise}
 #| label: k6-quader-volumen-7
+#| field-labels: Volumen A, Volumen B, Unterschied
 #| zufall: |
-#|   G = {12, 15, 20, 24, 30, 36, 40}
-#|   h = 3..9
-#|   V = G*h
-Ein Quader hat die Grundfläche ${{G}}\,\text{cm}^2$ und das Volumen ${{V}}\,\text{cm}^3$.
-
-$h =$ _[{{h}}] cm
+#|   a1 = 4..9
+#|   a2 = 3..6
+#|   a3 = 2..5
+#|   b1 = 3..8
+#|   b2 = 3..6
+#|   b3 = 3..6
+#|   VA = a1*a2*a3
+#|   VB = b1*b2*b3
+#|   bedingung: VB > VA
+Quader A misst ${{a1}}\,\text{cm} \times {{a2}}\,\text{cm} \times {{a3}}\,\text{cm}$, Quader B misst ${{b1}}\,\text{cm} \times {{b2}}\,\text{cm} \times {{b3}}\,\text{cm}$. Berechne beide Volumen und den Unterschied.
+$V_A =$ _[{{VA}}] cm³
+$V_B =$ _[{{VB}}] cm³
+Unterschied: _[{{VB-VA}}] cm³
 #| loesung
-${{V}} : {{G}} = {{h}}$, also $h = {{h}}\,\text{cm}$.
+$V_A = {{a1}} \cdot {{a2}} \cdot {{a3}} = {{VA}}\,\text{cm}^3$, $V_B = {{b1}} \cdot {{b2}} \cdot {{b3}} = {{VB}}\,\text{cm}^3$. Unterschied: ${{VB}} - {{VA}} = {{VB-VA}}\,\text{cm}^3$.
 ```
 
 ::: {.hint}
-$V = G \cdot h$ – was musst du tun, um $h$ zu erhalten?
+Rechne beide Volumen einzeln aus und ziehe das kleinere vom größeren ab.
 :::
 
 **Aufgabe 3** ★★ Wie lang ist der Quader?
@@ -214,7 +222,7 @@ ${{b}} \cdot {{h}} = {{b*h}}$. $l = {{V}} : {{b*h}} = {{l}}\,\text{cm}$.
 Die beiden bekannten Kanten multiplizierst du, dann teilst du das Volumen durch das Ergebnis.
 :::
 
-**Aufgabe 4** ★★ 🐠 Wasserstand im Aquarium
+**Aufgabe 4** ★★ 🌷 Erde im Pflanzkasten
 
 ```{math-exercise}
 #| label: k6-quader-volumen-9
@@ -224,11 +232,11 @@ Die beiden bekannten Kanten multiplizierst du, dann teilst du das Volumen durch 
 #|   b = {2, 3, 4, 5}
 #|   h = {1, 2, 3}
 #|   V = l*b*h
-In ein Aquarium mit der Grundfläche ${{l}}\,\text{dm} \times {{b}}\,\text{dm}$ werden ${{V}}$ Liter Wasser gefüllt. Wie hoch steht das Wasser (in $\text{cm}$)?
+In einen Pflanzkasten mit der Grundfläche ${{l}}\,\text{dm} \times {{b}}\,\text{dm}$ werden ${{V}}$ Liter Blumenerde gefüllt. Wie hoch steht die Erde (in $\text{cm}$)?
 
 _[{{h*10}}] cm
 #| loesung
-${{V}}$ Liter $= {{V}}\,\text{dm}^3$. Höhe: ${{V}} : ({{l}} \cdot {{b}}) = {{h}}\,\text{dm} = {{h*10}}\,\text{cm}$.
+${{V}}$ Liter $= {{V}}\,\text{dm}^3$. Höhe der Erde: ${{V}} : ({{l}} \cdot {{b}}) = {{h}}\,\text{dm} = {{h*10}}\,\text{cm}$.
 ```
 
 ::: {.hint}
@@ -250,7 +258,7 @@ Gesucht ist die Zahl, die dreimal mit sich selbst multipliziert ${{V}}$ ergibt. 
 ```
 
 ::: {.hint}
-Probiere Zahlen aus: Welche Zahl ergibt, mal sich selbst und noch einmal mal sich selbst, das Volumen?
+Probiere Zahlen aus. Hilfe, die Kubikzahlen: $2^3 = 8$, $3^3 = 27$, $4^3 = 64$, $5^3 = 125$, $6^3 = 216$, $7^3 = 343$, $8^3 = 512$, $9^3 = 729$, $10^3 = 1\,000$.
 :::
 
 ## 3 · Sachaufgaben zum Rauminhalt
@@ -350,7 +358,7 @@ $V = {{l}} \cdot {{b}} \cdot {{h}} = {{V}}\,\text{cm}^3 = {{V}}\,\text{ml}$. Ein
 $0{,}5$ Liter sind $500\,\text{ml}$ und $1\,\text{ml} = 1\,\text{cm}^3$.
 :::
 
-**Aufgabe 5** ★★★ 🚚 Laderaum
+**Aufgabe 5** ★★ 🚚 Laderaum
 
 ```{math-exercise}
 #| label: k6-quader-volumen-15

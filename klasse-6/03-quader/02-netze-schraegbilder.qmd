@@ -37,7 +37,7 @@ Deckel ($3$), vorn ($2$), Boden ($3$): $3 + 2 + 3 = 8\,\text{cm}$, also $2 \cdot
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ Wie viele Rechtecke hat das Netz eines Quaders, und wie viele Paare gleich großer Rechtecke gibt es meistens?
+**Aufgabe 1** ★ Wie viele Rechtecke hat das Netz eines Quaders, und wie viele Paare gleich großer Rechtecke gibt es?
 
 ```{math-exercise}
 #| label: k6-quader-netz-1
@@ -78,26 +78,25 @@ Boden: ${{l}} \cdot {{b}} = {{l*b}}$. Vorn: ${{l}} \cdot {{h}} = {{l*h}}$. Recht
 Die Fläche ist Länge mal Breite des jeweiligen Rechtecks. Nenne zuerst die beiden Kantenlängen der Fläche.
 :::
 
-**Aufgabe 3** ★★ Wie breit und hoch ist das Kreuznetz?
+**Aufgabe 3** ★★ 🔎 Fehler finden: Breite des Netzes
 
 ```{math-exercise}
 #| label: k6-quader-netz-3
-#| field-labels: Breite, Höhe
+#| field-labels: Fehler, richtige Breite
 #| zufall: |
+#|   n = {"Tom", "Lina", "Yusuf", "Mara"}
 #|   l = 4..10
 #|   b = 2..7
-#|   h = 1..6
-Quader: $l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$.
-
-Breite des Netzes: _[{{2*l+2*b}}] cm
-
-Höhe des Netzes: _[{{2*b+h}}] cm
+#|   bedingung: l > b
+{{n}} soll die Breite des Kreuznetzes für einen Quader mit $l = {{l}}\,\text{cm}$ und $b = {{b}}\,\text{cm}$ angeben und rechnet ${{l}} + {{b}} + {{l}} = {{2*l+b}}\,\text{cm}$. Um wie viele $\text{cm}$ ist die Breite falsch, und wie breit ist das Netz richtig?
+Fehler: _[{{b}}] cm
+richtige Breite: _[{{2*l+2*b}}] cm
 #| loesung
-Breite: $2 \cdot {{l}} + 2 \cdot {{b}} = {{2*l+2*b}}$. Höhe: $2 \cdot {{b}} + {{h}} = {{2*b+h}}$.
+In der Reihe liegen vier Flächen: ${{l}} + {{b}} + {{l}} + {{b}} = {{2*l+2*b}}\,\text{cm}$. {{n}} hat die vierte Fläche vergessen, also fehlen ${{b}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-Die Breite besteht aus vier Flächen nebeneinander, die Höhe aus drei übereinander.
+Zähle, wie viele Flächen in der waagerechten Reihe nebeneinander liegen.
 :::
 
 **Aufgabe 4** ★★ 🎁 Passt das Netz auf die Pappe?
@@ -149,7 +148,7 @@ Stelle die Formeln für Breite und Höhe auf und löse zuerst nach $b$ auf, dann
 
 ## 2 · Würfelnetze und Kantenmodell
 
-Ein Würfel hat $6$ gleich große Quadrate, $12$ gleich lange Kanten und $8$ Ecken. Nicht jede Anordnung von $6$ Quadraten ist ein Netz: Kein $2 \times 2$-Block, nicht mehr als $4$ Quadrate in einer Reihe.
+Ein Würfel hat $6$ gleich große Quadrate, $12$ gleich lange Kanten und $8$ Ecken. Nicht jede Anordnung von $6$ Quadraten ist ein Netz. Daran erkennst du Nicht-Netze: ein $2 \times 2$-Block oder mehr als $4$ Quadrate in einer Reihe. Sieht beides gut aus, falte in Gedanken.
 
 ### Vorgemacht
 
@@ -184,7 +183,7 @@ D: __[nein]
 ```
 
 ::: {.hint}
-Suche einen $2 \times 2$-Block und Reihen mit mehr als $4$ Quadraten – dann ist es kein Netz.
+Suche einen $2 \times 2$-Block und Reihen mit mehr als $4$ Quadraten – dann ist es kein Netz. Sonst falte in Gedanken: Landen zwei Quadrate übereinander?
 :::
 
 ::: {.solution}
@@ -339,22 +338,23 @@ Zähle die gestrichelten Kanten im Bild. Die anderen sind sichtbar.
 $3$ gestrichelte Kanten, also $12 - 3 = 9$ sichtbare.
 :::
 
-**Aufgabe 3** ★★ Wahre Maße aus dem Schrägbild
+**Aufgabe 3** ★★ 🔎 Fehler im Schrägbild
 
 ```{math-exercise}
 #| label: k6-quader-schraeg-3
-#| field-labels: wahre Tiefe
+#| field-labels: richtige Tiefenkante, zu lang um
 #| zufall: |
-#|   t = 2..7
-Im Schrägbild eines Quaders ist die Tiefenkante ${{t}}\,\text{cm}$ lang gezeichnet. Wie tief ist der Quader in Wirklichkeit?
-
-_[{{2*t}}] cm
+#|   n = {"Ben", "Ida", "Paul", "Nele"}
+#|   t = {4, 6, 8, 10, 12}
+{{n}} zeichnet das Schrägbild eines Quaders, der ${{t}}\,\text{cm}$ tief ist, und zeichnet die Tiefenkante in voller Länge. Wie lang müsste sie sein, und um wie viele $\text{cm}$ ist sie zu lang?
+richtige Tiefenkante: _[{{t//2}}] cm
+zu lang um: _[{{t//2}}] cm
 #| loesung
-Die Tiefe wurde halbiert. Wahre Tiefe: $2 \cdot {{t}} = {{2*t}}\,\text{cm}$.
+Die Tiefe wird halbiert: ${{t}} : 2 = {{t//2}}\,\text{cm}$. {{n}} hat ${{t}}\,\text{cm}$ gezeichnet, also ${{t}} - {{t//2}} = {{t//2}}\,\text{cm}$ zu viel.
 ```
 
 ::: {.hint}
-Rückwärts: Was wurde bei der Zeichnung mit der Tiefe gemacht?
+Rückwärts gedacht: Was passiert im Schrägbild mit der Tiefe?
 :::
 
 **Aufgabe 4** ★★ 🎲 Würfel im Schrägbild
@@ -402,17 +402,17 @@ Wahre Tiefe: $2 \cdot {{t}} = {{2*t}}\,\text{cm}$. Volumen: ${{l}} \cdot {{2*t}}
 Rechne erst die gezeichnete Tiefe in die wahre um. Das Volumen ist Länge mal Breite mal Höhe.
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: Bei einem Schrägbild ist die gezeichnete Tiefenkante genauso lang wie die vordere Kante, nämlich $5\,\text{cm}$. Die Höhe ist $3\,\text{cm}$. Wie viel Volumen hat der Quader?
+**Aufgabe 6** ⭐ Knobelaufgabe: Im Schrägbild eines Würfels hat die vordere Fläche den Flächeninhalt $36\,\text{cm}^2$. Wie lang zeichnest du eine Tiefenkante?
 
 ```{math-exercise}
 #| label: k6-quader-schraeg-6
-_[150] cm³
+_[3] cm
 ```
 
 ::: {.hint}
-Die wahre Tiefe ist doppelt so lang wie die gezeichnete.
+Erst die Kantenlänge des Würfels bestimmen, dann die Tiefe halbieren.
 :::
 
 ::: {.solution}
-Wahre Tiefe $2 \cdot 5 = 10\,\text{cm}$. $V = 5 \cdot 10 \cdot 3 = 150\,\text{cm}^3$.
+$a \cdot a = 36$, also $a = 6\,\text{cm}$. Tiefenkante: $6 : 2 = 3\,\text{cm}$.
 :::
