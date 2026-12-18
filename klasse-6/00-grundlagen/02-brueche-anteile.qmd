@@ -12,6 +12,8 @@ Brüche brauchst du in Klasse 6 ständig. Hier holst du dir zurück, was ein Bru
 
 ## 1 · Anteile als Bruch schreiben
 
+Brüche tippst du in die Antwortfelder mit Schrägstrich, zum Beispiel 3/8.
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Pizza"}
@@ -51,7 +53,7 @@ ${{a}}$ von ${{n}}$ Stücken: $\frac{ {{a}} }{ {{n}} }$.
 Tippe den Bruch mit Schrägstrich, zum Beispiel 3/8.
 :::
 
-**Aufgabe 2** ★ 🍕
+**Aufgabe 2** ★ 🍫
 
 ```{math-exercise}
 #| label: k6-grund-bruch-2
@@ -59,7 +61,7 @@ Tippe den Bruch mit Schrägstrich, zum Beispiel 3/8.
 #|   n = {4, 6, 8, 10, 12}
 #|   a = 1..11
 #|   bedingung: a < n
-Eine Pizza ist in ${{n}}$ gleich große Stücke geschnitten. Ben isst ${{a}}$ Stücke. Welcher Anteil der Pizza ist übrig?
+Eine Tafel Schokolade ist in ${{n}}$ gleich große Stücke geteilt. Ben isst ${{a}}$ Stücke. Welcher Anteil der Tafel ist übrig?
 
 _[{{n - a}}/{{n}}]
 #| loesung
@@ -122,6 +124,7 @@ Frage nach den Jungen, nicht nach den Mädchen!
 #|   n = {12, 16, 20}
 #|   a = 3..7
 #|   b = 2..5
+#|   bedingung: n - a - b >= 2
 Zu Aylins Geburtstag wird eine Torte in ${{n}}$ gleich große Stücke geschnitten. Die Gäste essen ${{a}}$ Stücke, ${{b}}$ Stücke bekommt Aylins Oma mit nach Hause. Welcher Anteil der Torte ist noch auf dem Teller?
 
 _[{{n - a - b}}/{{n}}]
@@ -192,7 +195,7 @@ ${{a}} : {{n}} = {{q}}$ €.
 ```
 
 ::: {.hint}
-Ein Stammbruch heißt: nur teilen, kein Mal.
+Bei $1$ im Zähler wird nur geteilt.
 :::
 
 **Aufgabe 2** ★ 💶
@@ -262,10 +265,12 @@ Das Ganze sind die Gesamtkosten.
 ```{math-exercise}
 #| label: k6-grund-bruch-11
 #| zufall: |
-#|   n = {3, 4, 5, 6, 8}
+#|   n = {4, 5, 8}
 #|   z = 2..7
-#|   q = 3..12
+#|   q = 10..30
 #|   bedingung: z < n
+#|   bedingung: n * q >= 80
+#|   bedingung: n * q <= 120
 #|   w = z * q
 #|   g = n * q
 Von einer Tafel Schokolade sind $\frac{ {{z}} }{ {{n}} }$ gegessen. Das sind ${{w}}$ Gramm. Wie schwer war die ganze Tafel?
@@ -283,7 +288,7 @@ Rechne rückwärts: Erst ein Teil, dann das Ganze.
 
 ```{math-exercise}
 #| label: k6-grund-bruch-12
-Eine Torte hat $24$ Stücke. Mia isst $\frac{1}{4}$ der Torte. Ben isst danach die Hälfte vom Rest. Wie viele Stücke bleiben übrig?
+Ein Blechkuchen vom Schulfest ist in $24$ Stücke geschnitten. Mia isst $\frac{1}{4}$ des Kuchens. Ben isst danach die Hälfte vom Rest. Wie viele Stücke bleiben übrig?
 
 _[9] Stücke
 ```

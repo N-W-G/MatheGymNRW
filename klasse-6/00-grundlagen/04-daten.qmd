@@ -40,9 +40,9 @@ Es wurden $19$ Kinder befragt.
 ```{math-exercise}
 #| label: k6-grund-daten-1
 #| zufall: |
-#|   h = 5..12
-#|   k = 3..10
-#|   f = 1..6
+#|   h = 8..12
+#|   k = 6..10
+#|   f = 3..6
 Die Klasse 6a wurde nach ihrem Lieblingstier gefragt.
 
 | Tier | Hund | Katze | Fisch |
@@ -65,9 +65,9 @@ Jedes Kind hat eine Stimme abgegeben.
 ```{math-exercise}
 #| label: k6-grund-daten-2
 #| zufall: |
-#|   h = 5..12
-#|   k = 3..10
-#|   f = 1..6
+#|   h = 8..12
+#|   k = 6..10
+#|   f = 3..6
 Die Klasse 6a wurde nach ihrem Lieblingstier gefragt.
 
 | Tier | Hund | Katze | Fisch |
@@ -89,6 +89,9 @@ Du kannst auch die Gesamtzahl berechnen und die Hunde abziehen.
 
 ```{=html}
 <svg viewBox="0 0 300 170" width="300" role="img" aria-label="Säulendiagramm: Blau 8 Kinder, Rot 5 Kinder, Grün 3 Kinder, Gelb 6 Kinder">
+  <g stroke="#c9d1de" stroke-width="1" fill="none">
+    <path d="M30 131H290M30 122H290M30 113H290M30 104H290M30 95H290M30 86H290M30 77H290M30 68H290M30 59H290M30 50H290"/>
+  </g>
   <g stroke="#2b3648" stroke-width="1.5" fill="none">
     <path d="M30 10V140H290"/>
   </g>
@@ -102,19 +105,22 @@ Du kannst auch die Gesamtzahl berechnen und die Hunde abziehen.
     <text x="62" y="156">Blau</text><text x="117" y="156">Rot</text><text x="172" y="156">Grün</text><text x="227" y="156">Gelb</text>
   </g>
   <g font-size="11" fill="#2b3648" text-anchor="end">
-    <text x="25" y="144">0</text><text x="25" y="99">5</text><text x="25" y="54">10</text>
-      </g>
-  <g stroke="#2b3648" stroke-width="1"><path d="M27 140H33M27 95H33M27 50H33"/></g>
+    <text x="25" y="144">0</text><text x="25" y="126">2</text><text x="25" y="108">4</text><text x="25" y="90">6</text><text x="25" y="72">8</text><text x="25" y="54">10</text>
+  </g>
+  <g stroke="#2b3648" stroke-width="1"><path d="M27 140H33M27 131H33M27 122H33M27 113H33M27 104H33M27 95H33M27 86H33M27 77H33M27 68H33M27 59H33M27 50H33"/></g>
 </svg>
 ```
 
 ```{math-exercise}
 #| label: k6-grund-daten-3
-Wie viele Kinder haben Blau gewählt? _[8] Wie viele Kinder wurden insgesamt befragt? _[22]
+#| field-labels: Blau, insgesamt
+Wie viele Kinder haben Blau gewählt? _[8]
+
+Wie viele Kinder wurden insgesamt befragt? _[22]
 ```
 
 ::: {.hint}
-Lies die Höhe jeder Säule an der Achse links ab. Die Striche stehen bei $0$, $5$ und $10$.
+Lies die Höhe jeder Säule an der Achse links ab. Zwischen den Beschriftungen liegt jeweils ein Strich für eine ungerade Zahl.
 :::
 
 ::: {.solution}
@@ -168,23 +174,31 @@ Vanille und Schoko: ${{v}} + {{s}} = {{v + s}}$. Erdbeere: ${{g}} - {{v + s}} = 
 Ziehe von der Gesamtzahl alles ab, was du schon weißt.
 :::
 
-**Aufgabe 6** ★★★ Aussage prüfen
+**Aufgabe 6** ★★★ Fehler finden
 
 ```{math-exercise}
 #| label: k6-grund-daten-6
-#| mode: string
-#| field-labels: richtig oder falsch
-Ben sagt: „Hund $9$, Katze $7$, Fisch $3$ – also wurden $3$ Tiere gewählt, weil es drei Spalten gibt.“ Ist die Aussage über die Zahl der **befragten Kinder** richtig? Tippe „nein“, wenn sie falsch ist, sonst „ja“.
+#| zufall: |
+#|   h = 4..9
+#|   k = 3..8
+#|   f = 2..6
+#|   bedingung: h > k
+#|   bedingung: k > f
+Ben schaut auf diese Tabelle der Lieblingstiere:
 
-_[nein]
+| Tier | Hund | Katze | Fisch |
+|---|---|---|---|
+| Kinder | {{h}} | {{k}} | {{f}} |
+
+Ben sagt: „Es wurden $3$ Kinder befragt, weil es drei Spalten gibt.“ Das ist falsch. Wie viele Kinder wurden wirklich befragt?
+
+_[{{h + k + f}}] Kinder
+#| loesung
+Die drei Spalten sind drei Tierarten, nicht drei Kinder. Jede Zahl zählt Kinder: ${{h}} + {{k}} + {{f}} = {{h + k + f}}$ Kinder.
 ```
 
 ::: {.hint}
 Was zählen die Zahlen in der Tabelle: Tiere oder Kinder?
-:::
-
-::: {.solution}
-Falsch. Die Tabelle hat drei Spalten, aber die Zahlen zählen Kinder: $9 + 7 + 3 = 19$ Kinder wurden befragt.
 :::
 
 ## 2 · Spannweite
@@ -222,7 +236,18 @@ Spannweite: $3{,}9 - 2{,}8 = 1{,}1$ m.
 #|   bedingung: k1 < s
 #|   bedingung: k2 < s
 #|   bedingung: k3 < s
-Fünf Kinder haben ${{lo + k1}}$, ${{lo + s}}$, ${{lo + k2}}$, ${{lo}}$ und ${{lo + k3}}$ Punkte beim Dosenwerfen. Bestimme die Spannweite.
+#|   w0 = lo
+#|   w1 = lo + k1
+#|   w2 = lo + k2
+#|   w3 = lo + k3
+#|   w4 = lo + s
+#|   pm = 1..6
+#|   d1 = pm == 1 and w3 or (pm == 2 and w1 or (pm == 3 and w4 or (pm == 4 and w2 or (pm == 5 and w0 or w3))))
+#|   d2 = pm == 1 and w4 or (pm == 2 and w0 or (pm == 3 and w2 or (pm == 4 and w3 or (pm == 5 and w1 or w0))))
+#|   d3 = pm == 1 and w0 or (pm == 2 and w2 or (pm == 3 and w3 or (pm == 4 and w4 or (pm == 5 and w4 or w1))))
+#|   d4 = pm == 1 and w1 or (pm == 2 and w4 or (pm == 3 and w1 or (pm == 4 and w0 or (pm == 5 and w2 or w4))))
+#|   d5 = pm == 1 and w2 or (pm == 2 and w3 or (pm == 3 and w0 or (pm == 4 and w1 or (pm == 5 and w3 or w2))))
+Fünf Kinder haben ${{d1}}$, ${{d2}}$, ${{d3}}$, ${{d4}}$ und ${{d5}}$ Punkte beim Dosenwerfen. Bestimme die Spannweite.
 
 _[{{s}}]
 #| loesung
@@ -245,7 +270,16 @@ Suche den größten und den kleinsten Wert.
 #|   k2 = 1..7
 #|   bedingung: k1 < s
 #|   bedingung: k2 < s
-Die Zahlen sind ${{lo + k1}}$, ${{lo}}$, ${{lo + s}}$ und ${{lo + k2}}$.
+#|   w0 = lo
+#|   w1 = lo + k1
+#|   w2 = lo + k2
+#|   w3 = lo + s
+#|   pm = 1..6
+#|   d1 = pm == 1 and w1 or (pm == 2 and w3 or (pm == 3 and w0 or (pm == 4 and w2 or (pm == 5 and w1 or w2))))
+#|   d2 = pm == 1 and w0 or (pm == 2 and w2 or (pm == 3 and w3 or (pm == 4 and w1 or (pm == 5 and w3 or w0))))
+#|   d3 = pm == 1 and w3 or (pm == 2 and w1 or (pm == 3 and w2 or (pm == 4 and w0 or (pm == 5 and w0 or w1))))
+#|   d4 = pm == 1 and w2 or (pm == 2 and w0 or (pm == 3 and w1 or (pm == 4 and w3 or (pm == 5 and w2 or w3))))
+Die Zahlen sind ${{d1}}$, ${{d2}}$, ${{d3}}$ und ${{d4}}$.
 
 Kleinster Wert: _[{{lo}}] Größter Wert: _[{{lo + s}}]
 #| loesung
@@ -261,15 +295,26 @@ Vergleiche alle Zahlen miteinander.
 ```{math-exercise}
 #| label: k6-grund-daten-9
 #| zufall: |
-#|   lo = 8..16
-#|   s = 6..14
-#|   k1 = 1..5
-#|   k2 = 1..5
-#|   k3 = 1..5
+#|   lo = 5..11
+#|   s = 5..10
+#|   k1 = 1..4
+#|   k2 = 1..4
+#|   k3 = 1..4
 #|   bedingung: k1 < s
 #|   bedingung: k2 < s
 #|   bedingung: k3 < s
-An fünf Tagen im April wurden mittags ${{lo + k1}}$ °C, ${{lo + k2}}$ °C, ${{lo + s}}$ °C, ${{lo + k3}}$ °C und ${{lo}}$ °C gemessen. Wie groß ist der Temperaturunterschied zwischen dem wärmsten und dem kältesten Tag?
+#|   w0 = lo
+#|   w1 = lo + k1
+#|   w2 = lo + k2
+#|   w3 = lo + k3
+#|   w4 = lo + s
+#|   pm = 1..6
+#|   d1 = pm == 1 and w1 or (pm == 2 and w4 or (pm == 3 and w2 or (pm == 4 and w0 or (pm == 5 and w3 or w1))))
+#|   d2 = pm == 1 and w2 or (pm == 2 and w0 or (pm == 3 and w4 or (pm == 4 and w3 or (pm == 5 and w1 or w4))))
+#|   d3 = pm == 1 and w4 or (pm == 2 and w1 or (pm == 3 and w3 or (pm == 4 and w1 or (pm == 5 and w0 or w2))))
+#|   d4 = pm == 1 and w3 or (pm == 2 and w2 or (pm == 3 and w0 or (pm == 4 and w4 or (pm == 5 and w2 or w0))))
+#|   d5 = pm == 1 and w0 or (pm == 2 and w3 or (pm == 3 and w1 or (pm == 4 and w2 or (pm == 5 and w4 or w3))))
+An fünf Tagen im April wurden mittags ${{d1}}$ °C, ${{d2}}$ °C, ${{d3}}$ °C, ${{d4}}$ °C und ${{d5}}$ °C gemessen. Wie groß ist der Temperaturunterschied zwischen dem wärmsten und dem kältesten Tag?
 
 _[{{s}}] °C
 #| loesung
@@ -298,7 +343,7 @@ Größter Wert = kleinster Wert + Spannweite: ${{lo}} + {{s}} = {{lo + s}}$.
 Spannweite = größter Wert − kleinster Wert. Stelle die Rechnung um.
 :::
 
-**Aufgabe 5** ★★★ Wer streut mehr?
+**Aufgabe 5** ★★★ Wer hat die größere Spannweite?
 
 ```{math-exercise}
 #| label: k6-grund-daten-11
@@ -389,28 +434,28 @@ Summe: ${{a}} + {{b}} + {{c}} + {{d}} + {{e}} = {{5*m}}$. Geteilt durch $5$: ${{
 Diesmal sind es fünf Werte: Durch wie viel musst du teilen?
 :::
 
-**Aufgabe 3** ★★ ⚽ Sachaufgabe
+**Aufgabe 3** ★★ 🏀 Sachaufgabe
 
 ```{math-exercise}
 #| label: k6-grund-daten-14
 #| zufall: |
-#|   m = 2..6
-#|   a = 0..8
-#|   b = 0..8
-#|   c = 0..8
-#|   d = 0..8
+#|   m = 10..22
+#|   a = 6..30
+#|   b = 6..30
+#|   c = 6..30
+#|   d = 6..30
 #|   e = 5*m - a - b - c - d
-#|   bedingung: e >= 0
-#|   bedingung: e <= 8
-Die Fußball-AG hat in fünf Spielen ${{a}}$, ${{b}}$, ${{c}}$, ${{d}}$ und ${{e}}$ Tore geschossen. Wie viele Tore waren das im Mittel pro Spiel?
+#|   bedingung: e >= 6
+#|   bedingung: e <= 30
+Die Basketball-AG hat in fünf Spielen ${{a}}$, ${{b}}$, ${{c}}$, ${{d}}$ und ${{e}}$ Punkte erzielt. Wie viele Punkte waren das im Mittel pro Spiel?
 
-_[{{m}}] Tore
+_[{{m}}] Punkte
 #| loesung
-Summe: ${{5*m}}$ Tore in $5$ Spielen. ${{5*m}} : 5 = {{m}}$ Tore pro Spiel.
+Summe: ${{5*m}}$ Punkte in $5$ Spielen. ${{5*m}} : 5 = {{m}}$ Punkte pro Spiel.
 ```
 
 ::: {.hint}
-Auch ein Spiel ohne Tor (eine $0$) zählt als Spiel.
+Addiere die Punkte aller Spiele und teile durch die Anzahl der Spiele.
 :::
 
 **Aufgabe 4** ★★ Fehlenden Wert finden
@@ -436,7 +481,7 @@ Die Summe aller vier Zahlen ist ${{4*m}}$ (denn ${{m}} \cdot 4 = {{4*m}}$). Die 
 Rechne rückwärts: Wie groß muss die Summe sein, damit der Mittelwert stimmt?
 :::
 
-**Aufgabe 5** ★★★ Neuer Mittelwert
+**Aufgabe 5** ★★ Neuer Mittelwert
 
 ```{math-exercise}
 #| label: k6-grund-daten-16
@@ -461,17 +506,18 @@ Die vier ersten Werte kennst du nicht einzeln, aber ihre Summe kannst du aus dem
 
 ```{math-exercise}
 #| label: k6-grund-daten-17
-Fünf Zahlen haben den Mittelwert $8$. Vier davon sind $4$, $6$, $8$ und $10$. Wie heißt die fünfte Zahl?
+#| field-labels: Abstand, kleinste Zahl
+Fünf verschiedene Zahlen werden der Größe nach immer um denselben Abstand größer. Ihr Mittelwert ist $8$, die größte Zahl ist $12$. Wie groß ist der Abstand zwischen zwei benachbarten Zahlen, und wie heißt die kleinste Zahl?
 
-_[12]
+Abstand: _[2] kleinste Zahl: _[4]
 ```
 
 ::: {.hint}
-Wie groß ist die Summe aller fünf Zahlen?
+Bei gleichen Abständen liegt der Mittelwert genau bei der mittleren der fünf Zahlen.
 :::
 
 ::: {.solution}
-Summe: $5 \cdot 8 = 40$. Die vier bekannten Zahlen ergeben $28$. Die fünfte Zahl ist $40 - 28 = 12$.
+Die mittlere (dritte) Zahl ist der Mittelwert $8$. Von $8$ bis zur größten Zahl $12$ sind es zwei Schritte: $12 - 8 = 4$, also ist ein Schritt $4 : 2 = 2$. Die Zahlen sind $4$, $6$, $8$, $10$, $12$. Probe: $(4 + 6 + 8 + 10 + 12) : 5 = 40 : 5 = 8$.
 :::
 
 ## 4 · Median
@@ -508,7 +554,14 @@ Median: $1$ Geschwister.
 #|   m = 10..40
 #|   p = 1..8
 #|   q = 1..8
-Bestimme den Median von ${{m + q}}$, ${{m - p}}$ und ${{m}}$.
+#|   s1 = m - p
+#|   s2 = m
+#|   s3 = m + q
+#|   pm = 1..6
+#|   d1 = pm == 1 and s3 or (pm == 2 and s2 or (pm == 3 and s1 or (pm == 4 and s3 or (pm == 5 and s2 or s1))))
+#|   d2 = pm == 1 and s1 or (pm == 2 and s3 or (pm == 3 and s3 or (pm == 4 and s2 or (pm == 5 and s1 or s2))))
+#|   d3 = pm == 1 and s2 or (pm == 2 and s1 or (pm == 3 and s2 or (pm == 4 and s1 or (pm == 5 and s3 or s3))))
+Bestimme den Median von ${{d1}}$, ${{d2}}$ und ${{d3}}$.
 
 _[{{m}}]
 #| loesung
@@ -529,7 +582,18 @@ Ordne die Zahlen zuerst.
 #|   q = 1..6
 #|   r = 1..6
 #|   t = 1..6
-Bestimme den Median von ${{m + r}}$, ${{m - p}}$, ${{m + r + t}}$, ${{m}}$ und ${{m - p - q}}$.
+#|   s1 = m - p - q
+#|   s2 = m - p
+#|   s3 = m
+#|   s4 = m + r
+#|   s5 = m + r + t
+#|   pm = 1..7
+#|   d1 = pm == 1 and s4 or (pm == 2 and s5 or (pm == 3 and s2 or (pm == 4 and s3 or (pm == 5 and s1 or (pm == 6 and s4 or s2)))))
+#|   d2 = pm == 1 and s2 or (pm == 2 and s1 or (pm == 3 and s4 or (pm == 4 and s5 or (pm == 5 and s3 or (pm == 6 and s1 or s5)))))
+#|   d3 = pm == 1 and s5 or (pm == 2 and s3 or (pm == 3 and s1 or (pm == 4 and s2 or (pm == 5 and s4 or (pm == 6 and s3 or s4)))))
+#|   d4 = pm == 1 and s3 or (pm == 2 and s2 or (pm == 3 and s5 or (pm == 4 and s1 or (pm == 5 and s2 or (pm == 6 and s5 or s3)))))
+#|   d5 = pm == 1 and s1 or (pm == 2 and s4 or (pm == 3 and s3 or (pm == 4 and s4 or (pm == 5 and s5 or (pm == 6 and s2 or s1)))))
+Bestimme den Median von ${{d1}}$, ${{d2}}$, ${{d3}}$, ${{d4}}$ und ${{d5}}$.
 
 _[{{m}}]
 #| loesung
@@ -549,7 +613,16 @@ Bei fünf Werten ist der Median der dritte Wert der geordneten Liste.
 #|   k = 1..5
 #|   p = 1..6
 #|   r = 1..6
-Bestimme den Median von ${{a + k*2 + r}}$, ${{a}}$, ${{a - p}}$ und ${{a + k*2}}$.
+#|   s1 = a - p
+#|   s2 = a
+#|   s3 = a + k*2
+#|   s4 = a + k*2 + r
+#|   pm = 1..6
+#|   d1 = pm == 1 and s4 or (pm == 2 and s2 or (pm == 3 and s3 or (pm == 4 and s1 or (pm == 5 and s4 or s2))))
+#|   d2 = pm == 1 and s2 or (pm == 2 and s4 or (pm == 3 and s1 or (pm == 4 and s3 or (pm == 5 and s3 or s1))))
+#|   d3 = pm == 1 and s1 or (pm == 2 and s3 or (pm == 3 and s4 or (pm == 4 and s2 or (pm == 5 and s2 or s4))))
+#|   d4 = pm == 1 and s3 or (pm == 2 and s1 or (pm == 3 and s2 or (pm == 4 and s4 or (pm == 5 and s1 or s3))))
+Bestimme den Median von ${{d1}}$, ${{d2}}$, ${{d3}}$ und ${{d4}}$.
 
 _[{{a + k}}]
 #| loesung
@@ -565,13 +638,26 @@ Bei vier Werten liegen zwei Werte in der Mitte. Der Median liegt genau zwischen 
 ```{math-exercise}
 #| label: k6-grund-daten-21
 #| zufall: |
-#|   a = 10..30
-#|   k = 1..5
-#|   p = 1..4
-#|   q = 1..4
-#|   r = 1..4
-#|   t = 1..4
-Sechs Hunde im Tierheim wiegen ${{a + k*2 + r}}$ kg, ${{a - p - q}}$ kg, ${{a + k*2}}$ kg, ${{a - p}}$ kg, ${{a}}$ kg und ${{a + k*2 + r + t}}$ kg. Wie viel kg beträgt der Median?
+#|   a = 14..30
+#|   k = 1..3
+#|   p = 1..3
+#|   q = 1..3
+#|   r = 1..3
+#|   t = 1..3
+#|   s1 = a - p - q
+#|   s2 = a - p
+#|   s3 = a
+#|   s4 = a + k*2
+#|   s5 = a + k*2 + r
+#|   s6 = a + k*2 + r + t
+#|   pm = 1..6
+#|   d1 = pm == 1 and s5 or (pm == 2 and s3 or (pm == 3 and s2 or (pm == 4 and s6 or (pm == 5 and s4 or s1))))
+#|   d2 = pm == 1 and s1 or (pm == 2 and s6 or (pm == 3 and s4 or (pm == 4 and s3 or (pm == 5 and s2 or s5))))
+#|   d3 = pm == 1 and s4 or (pm == 2 and s1 or (pm == 3 and s6 or (pm == 4 and s5 or (pm == 5 and s3 or s2))))
+#|   d4 = pm == 1 and s2 or (pm == 2 and s5 or (pm == 3 and s3 or (pm == 4 and s1 or (pm == 5 and s6 or s4))))
+#|   d5 = pm == 1 and s3 or (pm == 2 and s2 or (pm == 3 and s1 or (pm == 4 and s4 or (pm == 5 and s5 or s6))))
+#|   d6 = pm == 1 and s6 or (pm == 2 and s4 or (pm == 3 and s5 or (pm == 4 and s2 or (pm == 5 and s1 or s3))))
+Sechs Hunde im Tierheim wiegen ${{d1}}$ kg, ${{d2}}$ kg, ${{d3}}$ kg, ${{d4}}$ kg, ${{d5}}$ kg und ${{d6}}$ kg. Wie viel kg beträgt der Median?
 
 _[{{a + k}}] kg
 #| loesung
@@ -582,20 +668,20 @@ Geordnet: ${{a - p - q}}$, ${{a - p}}$, ${{a}}$, ${{a + k*2}}$, ${{a + k*2 + r}}
 Bei sechs Werten sind es der dritte und der vierte Wert der geordneten Liste.
 :::
 
-**Aufgabe 5** ★★★ Median oder Mittelwert?
+**Aufgabe 5** ★★★ Ausreißer
 
 ```{math-exercise}
 #| label: k6-grund-daten-22
-#| field-labels: Median, Mittelwert
-Fünf Kinder haben $2$, $3$, $4$, $5$ und $36$ Sticker. Der Wert $36$ ist ein „Ausreißer“.
+#| field-labels: Median, Mittelwert, Mittelwert ohne die 36
+Fünf Kinder haben $4$, $36$, $2$, $5$ und $3$ Sticker. Der Wert $36$ ist ein „Ausreißer“: Er liegt weit weg von den anderen Werten.
 
-Median: _[4] Mittelwert: _[10]
+Median: _[4] Mittelwert: _[10] Mittelwert ohne die $36$: _[3.5]
 ```
 
 ::: {.hint}
-Ordne die Werte für den Median. Addiere für den Mittelwert alle fünf Werte und teile durch $5$.
+Ordne die Werte für den Median. Addiere für den Mittelwert alle Werte und teile durch ihre Anzahl. Beim dritten Wert lässt du die $36$ ganz weg.
 :::
 
 ::: {.solution}
-Median: der dritte Wert, $4$. Mittelwert: $(2 + 3 + 4 + 5 + 36) : 5 = 50 : 5 = 10$. Der Median beschreibt die meisten Kinder besser, weil der Ausreißer ihn nicht verzieht.
+Median: geordnet $2$, $3$, $4$, $5$, $36$, der dritte Wert ist $4$. Mittelwert: $(2 + 3 + 4 + 5 + 36) : 5 = 50 : 5 = 10$. Ohne die $36$: $(2 + 3 + 4 + 5) : 4 = 14 : 4 = 3{,}5$. Der Median ($4$) liegt nah bei dem, was die meisten Kinder haben; der Mittelwert ($10$) wird vom Ausreißer nach oben gezogen.
 :::

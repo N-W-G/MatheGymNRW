@@ -103,7 +103,7 @@ Schau auf die Zehntausenderstelle (8).
 $2\,500\,000$.
 :::
 
-**Aufgabe 5** ★★★ Eine Zahl wurde auf Hunderter gerundet und ergibt das Ergebnis unten. Wie klein und wie groß kann die ursprüngliche Zahl höchstens gewesen sein?
+**Aufgabe 5** ★★★ Eine Zahl wurde auf Hunderter gerundet und ergibt das Ergebnis unten. Welche Zahlen können es gewesen sein? Gib die kleinste und die größte an.
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-8
@@ -134,7 +134,7 @@ Abgerundet wird bis $49$: Die größte Zahl ist ${{gr}}$.
 #| zufall: |
 #|   n = 10001..49999
 #|   z = (n + 500) // 1000 * 1000
-Beim Pokalspiel der Fußball-AG-Stars kamen genau ${{n}}$ Zuschauer. Die Zeitung schreibt die Zahl auf Tausender gerundet. Welche Zahl steht in der Zeitung?
+Beim Pokalspiel des Stadtvereins kamen genau ${{n}}$ Zuschauer. Die Zeitung schreibt die Zahl auf Tausender gerundet. Welche Zahl steht in der Zeitung?
 
 Zeitung: _[{{z}}] Zuschauer
 #| loesung
@@ -254,7 +254,7 @@ Rechne erst die Mal- und die Geteilt-Aufgabe, dann von links nach rechts.
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-13
-#| field-labels: a, b, c, d, e, f
+#| field-labels: a, b, c, d, e, f, g, h
 #| zufall: |
 #|   a = 20..60
 #|   b = 2..9
@@ -265,20 +265,30 @@ Rechne erst die Mal- und die Geteilt-Aufgabe, dann von links nach rechts.
 #|   g = 30..90
 #|   h = 2..9
 #|   bedingung: h * 5 < g
+#|   p = 3..9
+#|   q = 3..9
+#|   r = 2..9
+#|   kq = 3..12
+#|   wd = 2..6
+#|   uu = 2..9
+#|   tt = uu + wd
+#|   ss = kq * wd
 Erst Punkt vor Strich, dann mit Klammern:
 
 a) ${{a}} + {{b}} \cdot {{c}} =$ _[{{a + b*c}}]
 b) ${{d}} + {{e}} \cdot {{f}} =$ _[{{d + e*f}}]
 c) ${{g}} - {{h}} \cdot 5 =$ _[{{g - h*5}}]
-d) $({{a}} + {{b}}) \cdot {{c}} =$ _[{{(a + b)*c}}]
-e) $({{d}} + {{e}}) \cdot {{f}} =$ _[{{(d + e)*f}}]
-f) $({{g}} - {{h}}) \cdot 5 =$ _[{{(g - h)*5}}]
+d) ${{p}} \cdot {{q}} - {{r}} =$ _[{{p*q - r}}]
+e) $({{a}} + {{b}}) \cdot {{c}} =$ _[{{(a + b)*c}}]
+f) $({{d}} + {{e}}) \cdot {{f}} =$ _[{{(d + e)*f}}]
+g) $({{g}} - {{h}}) \cdot 5 =$ _[{{(g - h)*5}}]
+h) ${{ss}} : ({{tt}} - {{uu}}) =$ _[{{kq}}]
 #| loesung
-a) ${{a + b*c}}$ b) ${{d + e*f}}$ c) ${{g - h*5}}$ d) ${{(a + b)*c}}$ e) ${{(d + e)*f}}$ f) ${{(g - h)*5}}$
+a) ${{a + b*c}}$ b) ${{d + e*f}}$ c) ${{g - h*5}}$ d) ${{p*q - r}}$ e) ${{(a + b)*c}}$ f) ${{(d + e)*f}}$ g) ${{(g - h)*5}}$ h) ${{kq}}$
 ```
 
 ::: {.hint}
-In a) bis c) gilt Punkt vor Strich, in d) bis f) die Klammer zuerst.
+In a) bis d) gilt Punkt vor Strich, in e) bis h) die Klammer zuerst.
 :::
 
 **Aufgabe 6** ★★★ Fehler finden
@@ -410,24 +420,21 @@ Verteilungsgesetz rückwärts: ${{a}} \cdot ({{x}} + {{y}}) = {{a}} \cdot 10 = {
 Die Zahl vor dem Malpunkt ist gleich: Klammere sie aus.
 :::
 
-**Aufgabe 5** ★★★ Ergänze die beiden fehlenden Zahlen.
+**Aufgabe 5** ★★★ Fehler finden
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-19
-#| field-labels: Summe in der Klammer, Ergebnis
 #| zufall: |
 #|   a = 13..49
-#|   x = 21..79
-#|   y = 100 - x
-${{a}} \cdot {{x}} + {{a}} \cdot {{y}} = {{a}} \cdot (\ldots) = \ldots$
+Mia rechnet: ${{a}} \cdot 99 = {{a}} \cdot 100 + {{a}} = {{a*101}}$. Das stimmt nicht. Wie lautet das richtige Ergebnis von ${{a}} \cdot 99$?
 
-Klammer: _[100] Ergebnis: _[{{a*100}}]
+_[{{a*99}}]
 #| loesung
-${{x}} + {{y}} = 100$, also ${{a}} \cdot 100 = {{a*100}}$.
+$99$ ist eins **weniger** als $100$. Also muss man ${{a}}$ abziehen, nicht addieren: ${{a}} \cdot 100 - {{a}} = {{a*100}} - {{a}} = {{a*99}}$.
 ```
 
 ::: {.hint}
-Was ergeben die beiden Zahlen in der Klammer zusammen?
+Ist $99$ größer oder kleiner als $100$? Was folgt daraus für die zweite Zahl?
 :::
 
 **Aufgabe 6** 📚 Sachaufgabe
@@ -469,7 +476,7 @@ $48 : 6 = 8$. Jede bekommt $8$ Sticker.
 
 ### Deine Aufgaben
 
-**Aufgabe 1** 🏊 Ein Schwimmbad hatte im Juli $12\,480$ Besucher, im August $9\,875$. Wie viele mehr waren es im Juli?
+**Aufgabe 1** ★ 🏊 Ein Schwimmbad hatte im Juli $12\,480$ Besucher, im August $9\,875$. Wie viele mehr waren es im Juli?
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-4
@@ -477,14 +484,14 @@ _[2605] mehr
 ```
 
 ::: {.hint}
-$12\,480 - 9\,875$.
+Wird etwas zusammengezählt, verglichen oder verteilt?
 :::
 
 ::: {.solution}
 $2\,605$.
 :::
 
-**Aufgabe 2** 🚌
+**Aufgabe 2** ★ 🚌
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-21
@@ -502,7 +509,7 @@ ${{n}} \cdot {{p}} = {{n*p}}$ €.
 Jedes Kind zahlt gleich viel.
 :::
 
-**Aufgabe 3** 🃏 Zwei Schritte
+**Aufgabe 3** ★★ 🃏 Zwei Schritte
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-22
@@ -511,7 +518,7 @@ Jedes Kind zahlt gleich viel.
 #|   b = 20..60
 #|   c = 10..80
 #|   bedingung: c < a + b
-Ben hat ${{a}}$ Sammelkarten. Zum Geburtstag bekommt er ${{b}}$ dazu und tauscht ${{c}}$ Karten an Emil weg. Wie viele Karten hat Ben danach?
+Ben hat ${{a}}$ Sammelkarten. Zum Geburtstag bekommt er ${{b}}$ dazu und verschenkt ${{c}}$ Karten an Emil. Wie viele Karten hat Ben danach?
 
 _[{{a + b - c}}] Karten
 #| loesung
@@ -522,7 +529,7 @@ ${{a}} + {{b}} = {{a + b}}$, dann ${{a + b}} - {{c}} = {{a + b - c}}$ Karten.
 Überlege, bei welchem Vorgang die Zahl größer und bei welchem kleiner wird.
 :::
 
-**Aufgabe 4** 📖 Zwei Schritte
+**Aufgabe 4** ★★ 📖 Zwei Schritte
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-23
@@ -542,7 +549,7 @@ Gelesen: ${{d}} \cdot {{n}} = {{d*n}}$ Seiten. Rest: ${{s}} - {{d*n}} = {{s - d*
 Erst ausrechnen, wie viel sie schon gelesen hat.
 :::
 
-**Aufgabe 5** 🔮
+**Aufgabe 5** ★★ 🔮
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-24
@@ -558,7 +565,7 @@ ${{n}} : {{k}} = {{q}}$ Murmeln.
 ```
 
 ::: {.hint}
-Gleich große Beutel heißt: Es wird gerecht verteilt.
+Überlege: Wird etwas zusammengefasst oder verteilt?
 :::
 
 **Aufgabe 6** ⭐ Knobelaufgabe
