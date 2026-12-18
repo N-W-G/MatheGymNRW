@@ -146,7 +146,7 @@ Nach einer Pause: diese Tabelle lesen, offene Schritte fortsetzen (Branches/work
 | 2 | K5 06 Umfang/Fläche, 07 Dreisatz, 08 Brüche, 09 Körper | `w2-k5-*` | ✓ | ✓ | ✓ | gemergt + gepusht 18.12. |
 | 3 | K5 00 Grundlagen + 04 Rechnen (nur Regel „nicht abwechselnd“) | `w3-k5-*` | ✓ | – | – | gemergt + gepusht 18.12. |
 | 4 | K6 01 Teiler, 02 Ganze Zahlen, 03 Quader, 06 Winkel/Symmetrie | `w4-k6-*` | ✓ | ✓ | ✓ | lokal gemergt, NICHT gepusht (18.12.) |
-| 5 | K6 Rest: 00 Grundlagen, 07 Multiplizieren, 08 Daten, 09 Zahlenfolgen, 10 Abbildungen | | | | | |
+| 5 | K6 Rest: 00 Grundlagen, 07 Multiplizieren, 08 Daten, 09 Zahlenfolgen, 10 Abbildungen | `w5-k6-*` | ✓ | ✓ (Stichprobe ab Multiplizieren) | ✓ (A + wichtige B) | gemergt 18.12., nativ 0 Fehler (61 Seiten, 896 Aufgaben), 5 Tests 100 % |
 | 6+ | Klasse 7, 8, … je 4 parallel | | | | | |
 
 **Pause 17.12. (Noah):** Uncommittet in main: Feedback ohne Anthropic-Vorauswahl (`ai-feedback.js`, `_quarto.yml`),
@@ -180,6 +180,20 @@ Seitenleiste (Daten/Zahlen). Danach: messen, committen, pushen; Größen/Geometr
 **Stand 18.12.:** Klasse 5 komplett ausgebaut, alles gepusht. Nächster Schritt: Welle 4 = Klasse 6 Rest (9 Themenfelder, je 4 parallel; Prüfer + Nachbesserung wie gehabt).
 
 **Stand 18.12. (Welle 4):** 4 Themenfelder K6 gemergt (Seitenleiste neu, nativ 0 Fehler), NICHT gepusht. Offen: Browser-Sicht auf SVGs (Geodreieck K6 Winkel) nicht angesehen. Nächster Schritt: Welle 5 = K6 Rest (5 Themenfelder). Neue worktrees unter dem Scratchpad der aktuellen Sitzung anlegen.
+
+**Stand 18.12. (Welle 5):** Klasse 6 komplett (alle 11 Themenfelder), gemergt. **Neue Regeln (Noah, 18.12., Tokens sparen):**
+höchstens 60 Aufgaben je Themenfeld (ab Klasse 7), Prüfer nur Stichprobe (2–3 Lektionen + Test), Nachbesserung nur A + wichtige B
+(kein C), höchstens 3 Agenten parallel, Browser-Stichprobe bleibt. Rollen: `tools/agenten/*.md` (Abschnitt „Umfang“).
+Nächster Schritt: Welle 6 = Klasse 7 (Themenfelder laut PLANUNG §3, je ≤ 60 Aufgaben). Berichte: `berichte/w5/`.
+
+## Offene Punkte aus Welle 5 (nicht erledigt, nur notiert)
+
+- K6 Grundlagen: C `zahlen-5/6/7` zusammenfassen, `zahlen-16`, Eingangstest ohne `zeit:`; Seiten 01/02 nur nativ geprüft.
+- K6 Daten: in 01 §2 und 03 §1 fehlt eine echte ★★★; B12 („Anteil gleich 1“); Browserlauf nach dem Streichen nicht wiederholt.
+- K6 Abbildungen: keine Gitterbild-Ablese-Aufgabe zum Drehen (neues SVG nötig); Drehbogen-Label und ViewBox des Sechsecks.
+- K6 Multiplizieren / Zahlenfolgen: nur Stichprobe geprüft (Multiplizieren: 01, 02 teils ungeprüft); C-Befunde in `berichte/w5/`.
+- Aufgabenzahlen über 60 (Altbestand): Multiplizieren 94, Grundlagen 86, Zahlenfolgen 76, Abbildungen 63.
+- Alle SVGs der Welle 5 nur im Code geprüft, nicht im Browser angesehen (auch 400 px).
 
 ## Offene Punkte zum späteren Überarbeiten (gesammelt 18.12., nach Welle 4)
 
