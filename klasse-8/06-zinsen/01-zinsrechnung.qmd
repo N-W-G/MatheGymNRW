@@ -223,7 +223,7 @@ $\frac{420}{6000} = 0{,}07 = 7\,\%$.
 #| mode: numeric
 #| zufall: |
 #|   K = {800, 1250, 1600, 2400, 3200, 4000, 5000}
-#|   p = {0.5, 1.5, 2.5, 3.5, 4.5, 6, 7.5}
+#|   p = {0.5, 1, 1.5, 2.5, 3.5, 4, 4.5}
 #|   Z = round(K*p/100, 2)
 Auf einem Konto liegen ${{K}}$ €. Nach einem Jahr werden ${{Z|2}}$ € Zinsen gutgeschrieben. Wie hoch ist der Zinssatz (in Prozent)?
 
@@ -249,7 +249,7 @@ _[2250] €
 ```
 
 ::: {.hint}
-$1\,\%$ sind $22{,}50$ €.
+Bestimme zuerst, wie viel $1\,\%$ des Kapitals sind.
 :::
 
 ::: {.solution}

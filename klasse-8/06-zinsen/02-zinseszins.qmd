@@ -432,7 +432,7 @@ Erst $q$ bestimmen, dann $K_0 \cdot q^n$ in den Taschenrechner eintippen.
 #| tolerance: 0.01
 #| zufall: |
 #|   K = {1200, 1800, 2400, 3500, 6000}
-#|   p = {1.5, 2.5, 3.5, 4.5, 6}
+#|   p = {1, 1.5, 2.5, 3.5, 4}
 #|   n = {5, 8, 10, 12, 15}
 #|   q = round(1 + p/100, 4)
 #|   E = round(K*q^n, 2)
