@@ -1,0 +1,749 @@
+---
+title: "Bruchgleichungen lösen"
+description: "Mit dem Hauptnenner multiplizieren, lösen und die Probe machen – auch wenn eine Scheinlösung auftaucht."
+engine: markdown
+---
+
+Eine **Bruchgleichung** ist eine Gleichung, in der die Unbekannte im Nenner steht. Der Trick: Du machst die Brüche
+**weg**, indem du die ganze Gleichung mit dem Hauptnenner multiplizierst. Danach bleibt eine Gleichung wie aus
+Klasse 7 übrig.
+
+::: {.merke}
+**So löst du eine Bruchgleichung**
+
+1. **Definitionsmenge** bestimmen (Nenner $\neq 0$).
+2. Beide Seiten mit dem **Hauptnenner** multiplizieren – jeder Bruch verliert seinen Nenner.
+3. Die entstandene Gleichung lösen.
+4. **Prüfen**, ob die Lösung in $D$ liegt (und am besten eine Probe machen).
+:::
+
+## 1 · Die Unbekannte steht nur im Nenner $x$
+
+### Vorgemacht
+
+::: {.schrittweise titel="Bruchgleichung mit Nenner x"}
+Löse $\frac{8}{x} + 1 = 3$.
+
+::: {.schritt frage="Was darf x nicht sein?"}
+Der Nenner ist $x$, also $D = \mathbb{Q} \setminus \{0\}$.
+:::
+
+::: {.schritt frage="Womit multiplizierst du?"}
+Mit dem Hauptnenner $x$ – **jeder** Summand wird mit $x$ multipliziert: $\frac{8}{x} \cdot x + 1 \cdot x = 3 \cdot x$.
+:::
+
+::: {.schritt}
+Das ergibt $8 + x = 3x$. Daraus: $8 = 2x$, also $x = 4$.
+
+::: {.warum}
+Das $1$ wird auch mit $x$ multipliziert, daraus wird $x$. Wer das vergisst, bekommt eine falsche Lösung.
+:::
+:::
+
+::: {.schritt frage="Passt die Lösung?"}
+$4 \in D$ ✓. Probe: $\frac{8}{4} + 1 = 2 + 1 = 3$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Löse: $\frac{12}{x} = 4$.
+
+```{math-exercise}
+#| label: k8-bruchgl-2
+$x =$ _[3]
+```
+
+::: {.hint}
+Mal $x$.
+:::
+
+::: {.solution}
+$12 = 4x$, $x = 3$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-bruch-gl-1
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   p = 2..9
+#|   r = 2..6
+#|   a = p*r
+#|   q = 2..9
+#|   s = 2..6
+#|   e = 2*q*s
+#|   m = 1..5
+#|   u = 2..5
+#|   w = 2..7
+#|   f = m*w
+Löse.
+
+a) $\frac{ {{a}} }{x} = {{r}}$, also $x =$ _[{{p}}]
+b) $\frac{ {{e}} }{2x} = {{s}}$, also $x =$ _[{{q}}]
+c) $\frac{ {{f}} }{x} = \frac{ {{w}} }{ {{u}} }$, also $x =$ _[{{m*u}}]
+#| loesung
+a) Mal $x$: ${{a}} = {{r}}x$, also $x = {{a}} : {{r}} = {{p}}$.
+
+b) Mal $2x$: ${{e}} = {{s}} \cdot 2x$, also $x = {{e}} : {{2*s}} = {{q}}$.
+
+c) Mal $x$ und mal ${{u}}$: ${{f}} \cdot {{u}} = {{w}}x$, also $x = {{f*u}} : {{w}} = {{m*u}}$.
+```
+
+::: {.hint}
+Multipliziere mit dem Nenner, in dem das $x$ steht. Bei c) hilft es, über Kreuz zu multiplizieren.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-bruchgl-4
+$x =$ _[2]
+```
+
+::: {.hint}
+$\frac3x = \frac32$.
+:::
+
+::: {.solution}
+Löse: $\frac{3}{x} + \frac{1}{2} = 2$. Mit dem Hauptnenner $2x$: $6 + x = 4x$, also $x = 2$.
+:::
+
+**Aufgabe 4** ★★ Zwei Brüche mit gleichem Nenner
+
+```{math-exercise}
+#| label: k8-bruch-gl-2
+#| mode: numeric
+#| zufall: |
+#|   s = 2..8
+#|   c = 2..5
+#|   t = c*s
+#|   a = 1..9
+#|   bedingung: a < t
+Löse: $\frac{ {{a}} }{x} + \frac{ {{t-a}} }{x} = {{c}}$
+
+$x =$ _[{{s}}]
+#| loesung
+Fasse links zusammen: $\frac{ {{a}} + {{t-a}} }{x} = \frac{ {{t}} }{x} = {{c}}$.
+
+Mal $x$: ${{t}} = {{c}}x$, also $x = {{t}} : {{c}} = {{s}}$.
+```
+
+::: {.hint}
+Beide Brüche haben den Nenner $x$: Erst zusammenfassen, dann mit $x$ multiplizieren.
+:::
+
+**Aufgabe 5** ★★ 💾 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-bruch-gl-3
+#| mode: numeric
+#| zufall: |
+#|   x0 = 4..12
+#|   p = {5, 6, 8, 9, 10, 12}
+#|   g = {10, 20}
+#|   K = p*x0 + g
+Eine Gaming-Gruppe teilt sich die Serverkosten von {{K}} € im Monat. Ein Sponsor übernimmt davon {{g}} €. Den Rest zahlen alle Mitglieder gleichmäßig: Jedes Mitglied zahlt {{p}} €.
+
+Wie viele Mitglieder hat die Gruppe? Die Gleichung lautet $\frac{ {{K}} - {{g}} }{x} = {{p}}$.
+
+_[{{x0}}] Mitglieder
+#| loesung
+Rechne den Zähler aus: ${{K}} - {{g}} = {{K-g}}$. Dann gilt $\frac{ {{K-g}} }{x} = {{p}}$.
+
+Mal $x$: ${{K-g}} = {{p}}x$, also $x = {{K-g}} : {{p}} = {{x0}}$ Mitglieder.
+```
+
+::: {.hint}
+Rechne zuerst aus, wie viel Geld die Mitglieder zusammen zahlen müssen.
+:::
+
+**Aufgabe 6** ★★★ Hauptnenner $2x$
+
+```{math-exercise}
+#| label: k8-bruch-gl-4
+#| mode: numeric
+#| zufall: |
+#|   x0 = {3, 5, 7, 9}
+#|   c = {3, 5}
+#|   b = 1..4
+#|   a = c*x0 - 2*b
+Löse: $\frac{ {{a}} }{2x} + \frac{ {{b}} }{x} = \frac{ {{c}} }{2}$
+
+$x =$ _[{{x0}}]
+#| loesung
+Hauptnenner ist $2x$. Mit $2x$ multiplizieren:
+
+${{a}} + {{2*b}} = {{c}}x$, also ${{a+2*b}} = {{c}}x$.
+
+Daraus $x = {{a+2*b}} : {{c}} = {{x0}}$.
+
+Probe: $\frac{ {{a}} }{ {{2*x0}} } + \frac{ {{b}} }{ {{x0}} } = \frac{ {{c}} }{2}$ ✓
+```
+
+::: {.hint}
+Jeder Summand wird mit $2x$ multipliziert – auch die rechte Seite $\frac{c}{2}$.
+:::
+
+## 2 · Die Unbekannte steht in einem Nenner wie $x - 3$
+
+Steht im Nenner eine Summe oder Differenz wie $x - 3$, multiplizierst du mit der **ganzen Klammer**. Aus dem
+Nenner wird dann eine Klammer, die du beim Ausmultiplizieren mitnehmen musst. Ob die Lösung die Definitionsmenge verletzt,
+prüfst du am Schluss.
+
+::: {.merke}
+- $D$ zuerst bestimmen: bei $\frac{6}{x - 2}$ gilt $x \neq 2$.
+- Mit der **Klammer** multiplizieren: $\frac{6}{x - 2} = 3 \;\mid \cdot (x - 2)$ ergibt $6 = 3(x - 2)$.
+- Zwei Brüche gleichgesetzt: **über Kreuz** multiplizieren, $\frac{A}{B} = \frac{C}{D} \Rightarrow A \cdot D = C \cdot B$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nenner mit Klammer"}
+Löse $\frac{6}{x - 2} = 3$.
+
+::: {.schritt frage="Was ist verboten?"}
+$x - 2 = 0$ gilt für $x = 2$. Also $D = \mathbb{Q} \setminus \{2\}$.
+:::
+
+::: {.schritt}
+Multipliziere mit $(x - 2)$: $6 = 3(x - 2)$. Klammer auflösen: $6 = 3x - 6$.
+:::
+
+::: {.schritt frage="Und weiter?"}
+$12 = 3x$, also $x = 4$. Wegen $4 \in D$ ist $L = \{4\}$. Probe: $\frac{6}{4 - 2} = \frac{6}{2} = 3$ ✓
+:::
+:::
+
+::: {.schrittweise titel="Zwei Bruchterme gleichsetzen"}
+Löse $\frac{4}{x + 1} = \frac{2}{x - 1}$.
+
+::: {.schritt frage="Wie bekommst du die Nenner weg?"}
+$D = \mathbb{Q} \setminus \{-1, 1\}$. Über Kreuz multiplizieren: $4(x - 1) = 2(x + 1)$.
+:::
+
+::: {.schritt}
+Ausmultiplizieren: $4x - 4 = 2x + 2$. Dann $2x = 6$, also $x = 3$.
+
+::: {.warum}
+Über Kreuz multiplizieren ist dasselbe wie die Gleichung mit beiden Nennern $(x + 1)(x - 1)$ zu multiplizieren und zu kürzen.
+:::
+:::
+
+::: {.schritt frage="Probe?"}
+$3 \in D$ ✓. $\frac{4}{4} = 1$ und $\frac{2}{2} = 1$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Löse: $\frac{10}{x - 1} = 5$.
+
+```{math-exercise}
+#| label: k8-bruchgl-3
+$x =$ _[3]
+```
+
+::: {.hint}
+Mal $(x - 1)$: $10 = 5(x - 1)$.
+:::
+
+::: {.solution}
+$10 = 5x - 5$, $x = 3$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-bruch-gl-5
+#| mode: numeric
+#| zufall: |
+#|   x0 = 1..8
+#|   b = 1..5
+#|   c = 2..5
+#|   a = c*(x0+b)
+Löse: $\frac{ {{a}} }{x + {{b}}} = {{c}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+$D = \mathbb{Q} \setminus \{-{{b}}\}$. Mal $(x + {{b}})$: ${{a}} = {{c}}(x + {{b}})$, also ${{a}} = {{c}}x + {{c*b}}$.
+
+Daraus ${{c}}x = {{a-c*b}}$ und $x = {{x0}}$. Es gilt ${{x0}} \in D$ ✓
+```
+
+::: {.hint}
+Multipliziere mit dem ganzen Nenner und löse die Klammer auf.
+:::
+
+**Aufgabe 3** ★★ Nenner mit Faktor vor dem $x$
+
+```{math-exercise}
+#| label: k8-bruch-gl-6
+#| mode: numeric
+#| zufall: |
+#|   x0 = 2..9
+#|   b = 1..4
+#|   c = 2..5
+#|   q = 2*x0 - b
+#|   a = c*q
+Löse: $\frac{ {{a}} }{2x - {{b}}} = {{c}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+Mal $(2x - {{b}})$: ${{a}} = {{c}}(2x - {{b}}) = {{2*c}}x - {{c*b}}$.
+
+Dann ${{a+c*b}} = {{2*c}}x$ und $x = {{a+c*b}} : {{2*c}} = {{x0}}$.
+
+Probe: $\frac{ {{a}} }{ {{2*x0}} - {{b}} } = \frac{ {{a}} }{ {{q}} } = {{c}}$ ✓
+```
+
+::: {.hint}
+Beim Auflösen der Klammer wird der Faktor $c$ mit **beiden** Gliedern multipliziert.
+:::
+
+**Aufgabe 4** ★★ Variable auch im Zähler
+
+```{math-exercise}
+#| label: k8-bruch-gl-7
+#| mode: numeric
+#| zufall: |
+#|   x0 = 5..10
+#|   b = 1..3
+#|   c = 2..3
+#|   a = (c-1)*x0 - c*b
+#|   bedingung: a >= 1
+Löse: $\frac{x + {{a}}}{x - {{b}}} = {{c}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+$D = \mathbb{Q} \setminus \{ {{b}} \}$. Mal $(x - {{b}})$: $x + {{a}} = {{c}}(x - {{b}})$, also $x + {{a}} = {{c}}x - {{c*b}}$.
+
+Sortieren: ${{a+c*b}} = {{c-1}}x$, also $x = {{x0}}$. Probe: $\frac{ {{x0+a}} }{ {{x0-b}} } = {{c}}$ ✓
+```
+
+::: {.hint}
+Das $x$ im Zähler bleibt stehen. Nach dem Ausmultiplizieren sammelst du alle $x$ auf einer Seite.
+:::
+
+**Aufgabe 5** ★★ Über Kreuz multiplizieren
+
+```{math-exercise}
+#| label: k8-bruch-gl-8
+#| mode: numeric
+#| zufall: |
+#|   x0 = 3..9
+#|   b = 1..3
+#|   d = 1..2
+#|   m = 2..3
+#|   a = m*(x0+b)
+#|   c = m*(x0-d)
+Löse: $\frac{ {{a}} }{x + {{b}}} = \frac{ {{c}} }{x - {{d}}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+$D = \mathbb{Q} \setminus \{-{{b}}, {{d}}\}$. Über Kreuz: ${{a}}(x - {{d}}) = {{c}}(x + {{b}})$.
+
+Ausmultiplizieren: ${{a}}x - {{a*d}} = {{c}}x + {{c*b}}$. Sortieren: ${{a-c}}x = {{c*b+a*d}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Multipliziere jeden Zähler mit dem Nenner der anderen Seite.
+:::
+
+**Aufgabe 6** ★★ 🎪 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-bruch-gl-9
+#| mode: numeric
+#| zufall: |
+#|   K = {120, 240}
+#|   b = {2, 3}
+#|   q = {4, 5, 6, 8, 10}
+#|   p = K//q
+Für den Ausflug zu einem Festival mietet die Stufe einen Bus für {{K}} €. Weil {{b}} Personen kurzfristig absagen, zahlt jede der übrigen Personen {{p}} €. Die Gleichung ist $\frac{ {{K}} }{x - {{b}}} = {{p}}$.
+
+Wie viele Personen hatten sich ursprünglich angemeldet?
+
+_[{{q+b}}] Personen
+#| loesung
+Mal $(x - {{b}})$: ${{K}} = {{p}}(x - {{b}})$. Teile durch ${{p}}$: ${{q}} = x - {{b}}$.
+
+Also $x = {{q}} + {{b}} = {{q+b}}$ Personen. Probe: ${{K}} : {{q}} = {{p}}$ € ✓
+```
+
+::: {.hint}
+$x - b$ ist die Zahl der Personen, die tatsächlich mitfahren.
+:::
+
+## 3 · Hauptnenner und Zahlenbrüche
+
+Jetzt kommen mehrere Brüche zusammen, auch mit gewöhnlichen Zahlen im Nenner. Du suchst einen Hauptnenner, den **alle**
+Nenner teilen, und multiplizierst die Gleichung damit.
+
+::: {.merke}
+- Hauptnenner aus allen Nennern bilden, z. B. für $\frac{1}{x}$, $\frac{1}{3}$ und $\frac{1}{6}$ der Term $6x$.
+- Bei $\frac{x + 1}{x - 2} = \frac{x + 3}{x - 1}$ fällt nach dem Ausmultiplizieren das $x^2$ **weg**: Es bleibt eine lineare Gleichung.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nenner x und 2"}
+Löse $\frac{x + 2}{x} = \frac{3}{2}$.
+
+::: {.schritt frage="Hauptnenner?"}
+Die Nenner sind $x$ und $2$, der Hauptnenner ist $2x$. Mal $2x$: $2(x + 2) = 3x$.
+:::
+
+::: {.schritt}
+$2x + 4 = 3x$, also $x = 4$. Probe: $\frac{4 + 2}{4} = \frac{6}{4} = \frac{3}{2}$ ✓
+:::
+:::
+
+::: {.schrittweise titel="Das x² fällt weg"}
+Löse $\frac{x + 1}{x - 2} = \frac{x + 3}{x - 1}$.
+
+::: {.schritt frage="Wie multiplizierst du?"}
+$D = \mathbb{Q} \setminus \{1, 2\}$. Über Kreuz: $(x + 1)(x - 1) = (x + 3)(x - 2)$.
+:::
+
+::: {.schritt}
+Ausmultiplizieren: $x^2 - 1 = x^2 + x - 6$. Das $x^2$ steht auf beiden Seiten und fällt weg: $-1 = x - 6$, also $x = 5$.
+
+::: {.warum}
+Wenn sich ein $x^2$ auf beiden Seiten aufhebt, bleibt eine lineare Gleichung. Wäre ein $x^2$ übrig, bräuchte man Klasse 9.
+:::
+:::
+
+::: {.schritt frage="Probe?"}
+$\frac{6}{3} = 2$ und $\frac{8}{4} = 2$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechte Seite mit Zahlenbrüchen
+
+```{math-exercise}
+#| label: k8-bruch-gl-11
+#| mode: numeric
+#| zufall: |
+#|   p = {2, 3, 4, 5}
+#|   k = 1..4
+Löse: $\frac{ {{3*k}} }{x} = \frac{1}{ {{p}} } + \frac{1}{ {{2*p}} }$
+
+$x =$ _[{{2*p*k}}]
+#| loesung
+Rechte Seite: $\frac{ {{2}} }{ {{2*p}} } + \frac{1}{ {{2*p}} } = \frac{3}{ {{2*p}} }$.
+
+Also $\frac{ {{3*k}} }{x} = \frac{3}{ {{2*p}} }$. Über Kreuz: ${{3*k}} \cdot {{2*p}} = 3x$, also $x = {{2*p*k}}$.
+```
+
+::: {.hint}
+Fasse zuerst die Brüche auf der rechten Seite zu **einem** Bruch zusammen.
+:::
+
+**Aufgabe 2** ★★ Gleichnamige Brüche mit $x - d$
+
+```{math-exercise}
+#| label: k8-bruch-gl-12
+#| mode: numeric
+#| zufall: |
+#|   d = 1..3
+#|   q = 1..4
+#|   c = 2..4
+#|   b = 1..5
+#|   a = b + c*q
+Löse: $\frac{ {{a}} }{x - {{d}}} - \frac{ {{b}} }{x - {{d}}} = {{c}}$
+
+$x =$ _[{{d+q}}]
+#| loesung
+$D = \mathbb{Q} \setminus \{ {{d}} \}$. Fasse links zusammen: $\frac{ {{a-b}} }{x - {{d}}} = {{c}}$.
+
+Mal $(x - {{d}})$: ${{a-b}} = {{c}}(x - {{d}})$. Also $x - {{d}} = {{q}}$ und $x = {{d+q}}$.
+```
+
+::: {.hint}
+Beide Brüche haben denselben Nenner: Subtrahiere zuerst die Zähler.
+:::
+
+**Aufgabe 3** ★★ Eins plus Bruchterm
+
+```{math-exercise}
+#| label: k8-bruch-gl-13
+#| mode: numeric
+#| zufall: |
+#|   c = {2, 3, 4}
+#|   e = 1..3
+#|   t = 1..4
+#|   a = t*e
+#|   b = c + e
+#|   bedingung: ggT(b, c) == 1
+Löse: $\frac{x + {{a}}}{x} = \frac{ {{b}} }{ {{c}} }$
+
+$x =$ _[{{c*t}}]
+#| loesung
+Hauptnenner: ${{c}}x$. Mal ${{c}}x$: ${{c}}(x + {{a}}) = {{b}}x$, also ${{c}}x + {{c*a}} = {{b}}x$.
+
+Daraus ${{c*a}} = {{b-c}}x$ und $x = {{c*t}}$. Probe: $\frac{ {{c*t+a}} }{ {{c*t}} } = \frac{ {{b}} }{ {{c}} }$ ✓
+```
+
+::: {.hint}
+Der Hauptnenner besteht aus beiden Nennern, die verschieden sind: Zahl und $x$.
+:::
+
+**Aufgabe 4** ★★ Zwei Zahlen, ein Ergebnis
+
+```{math-exercise}
+#| label: k8-bruch-gl-14
+#| mode: numeric
+#| zufall: |
+#|   n = {2, 3}
+#|   r = {1, 2, 3}
+#|   c = n*r
+#|   s = n*r*(n+1)
+#|   b = r*(n+1)
+Löse: $\frac{1}{x} + \frac{1}{ {{b}} } = \frac{1}{ {{c}} }$
+
+$x =$ _[{{s}}]
+#| loesung
+Hauptnenner: ${{b*c}}x$. Mal ${{b*c}}x$: ${{b*c}} + {{c}}x = {{b}}x$.
+
+Also ${{b*c}} = {{b-c}}x$ und $x = {{b*c}} : {{b-c}} = {{s}}$.
+
+Probe: $\frac{1}{ {{s}} } + \frac{1}{ {{b}} } = \frac{1}{ {{c}} }$ ✓
+```
+
+::: {.hint}
+Multipliziere mit dem Produkt aller drei Nenner und kürze, bevor du sortierst.
+:::
+
+**Aufgabe 5** ★★★ Das $x^2$ fällt weg
+
+```{math-exercise}
+#| label: k8-bruch-gl-15
+#| mode: numeric
+#| zufall: |
+#|   a = 1..6
+#|   b = 1..6
+#|   c = 1..6
+#|   d = 1..6
+#|   bedingung: a != c
+#|   bedingung: a + b != c + d
+#|   bedingung: (a*d - b*c) % (a + b - c - d) == 0
+#|   x0 = (a*d - b*c) // (a + b - c - d)
+#|   bedingung: x0 > b
+#|   bedingung: x0 > d
+#|   bedingung: x0 <= 15
+Löse: $\frac{x + {{a}}}{x - {{b}}} = \frac{x + {{c}}}{x - {{d}}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+$D = \mathbb{Q} \setminus \{ {{b}}, {{d}} \}$. Über Kreuz: $(x + {{a}})(x - {{d}}) = (x + {{c}})(x - {{b}})$.
+
+Ausmultiplizieren: $x^2 + {{a-d}}x - {{a*d}} = x^2 + {{c-b}}x - {{b*c}}$. Das $x^2$ fällt weg.
+
+Sortieren ergibt $x = {{x0}}$ (Probe: beide Seiten sind gleich).
+```
+
+::: {.hint}
+Multipliziere beide Klammern aus. Das $x^2$ steht links und rechts und hebt sich auf.
+:::
+
+**Aufgabe 6** ★★ 🎬 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-bruch-gl-16
+#| mode: numeric
+#| zufall: |
+#|   g = {12, 20, 24, 30, 40, 60}
+#|   x0 = {4, 5, 6, 8, 10, 12}
+#|   bedingung: g % x0 == 0
+#|   p = 2..5
+#|   A = p + g//x0
+Ein Filmclub verlangt {{g}} € Jahresbeitrag und zusätzlich {{p}} € Eintritt pro Film. Lena hat im Durchschnitt {{A}} € pro Film bezahlt (Beitrag eingerechnet). Mit $x$ gesehenen Filmen gilt $\frac{ {{g}} + {{p}}x }{x} = {{A}}$.
+
+Wie viele Filme hat Lena gesehen?
+
+_[{{x0}}] Filme
+#| loesung
+Mal $x$: ${{g}} + {{p}}x = {{A}}x$. Also ${{g}} = {{A-p}}x$ und $x = {{g}} : {{A-p}} = {{x0}}$.
+
+Probe: $\frac{ {{g}} + {{p*x0}} }{ {{x0}} } = \frac{ {{g+p*x0}} }{ {{x0}} } = {{A}}$ ✓
+```
+
+::: {.hint}
+Multipliziere die Gleichung mit $x$ und bringe alle Terme mit $x$ auf eine Seite.
+:::
+
+## 4 · Probe und Scheinlösungen
+
+Das Ergebnis einer Bruchgleichung muss in der Definitionsmenge liegen. Manchmal liefert die Rechnung eine Zahl, die
+der Nenner **verbietet**. Dann ist das keine echte Lösung (**Scheinlösung**) und die Gleichung hat keine Lösung.
+
+::: {.merke}
+- Prüfe jede Lösung: Liegt sie in $D$? Macht sie keinen Nenner zu 0?
+- Verbotene Zahl als Ergebnis → **Scheinlösung** → $L = \{\ \}$ (keine Lösung).
+- Zur **Probe** setzt du die Lösung in die ursprüngliche Gleichung ein: Beide Seiten müssen gleich sein.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Eine Scheinlösung erkennen"}
+Löse $\frac{x}{x - 3} = \frac{3}{x - 3}$.
+
+::: {.schritt frage="Was ist verboten?"}
+$D = \mathbb{Q} \setminus \{3\}$.
+:::
+
+::: {.schritt}
+Mal $(x - 3)$: $x = 3$.
+:::
+
+::: {.schritt frage="Liegt 3 in D?"}
+Nein! $3$ ist verboten, weil dort der Nenner null wird. Die Rechnung liefert nur eine **Scheinlösung**.
+
+::: {.warum}
+Beim Multiplizieren mit $(x - 3)$ hat man mit einer Zahl multipliziert, die für $x = 3$ gleich 0 ist. Aus der neuen Gleichung kann dann etwas herauskommen, das in der alten gar nicht erlaubt war.
+:::
+:::
+
+::: {.schritt}
+Die Gleichung hat **keine Lösung**: $L = \{\ \}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Probe
+
+```{math-exercise}
+#| label: k8-bruch-gl-17
+#| mode: numeric
+#| field-labels: linke Seite, rechte Seite, Ist es eine Lösung
+#| zufall: |
+#|   b = 1..4
+#|   c = 2..4
+#|   x0 = 1..8
+#|   s = {0, 1}
+#|   a = c*(x0+b) + 2*(1-s)
+Prüfe, ob $x = {{x0}}$ die Gleichung $\frac{ {{a}} }{x + {{b}}} = {{c}}$ löst. Setze $x = {{x0}}$ ein.
+
+Linke Seite: _[{{a}}/{{x0+b}}] Rechte Seite: _[{{c}}]
+
+Ist $x = {{x0}}$ eine Lösung? Trage 1 für ja und 0 für nein ein: _[{{s}}]
+#| loesung
+Linke Seite: $\frac{ {{a}} }{ {{x0}} + {{b}} } = \frac{ {{a}} }{ {{x0+b}} }$. Rechte Seite: ${{c}}$.
+
+Sind beide Seiten gleich? Das ist genau dann so, wenn die Zahl eine Lösung ist. Ergebnis: ${{s}}$ (1 = ja, 0 = nein).
+```
+
+::: {.hint}
+Rechne beide Seiten getrennt aus. Nur wenn dieselbe Zahl herauskommt, ist $x$ eine Lösung.
+:::
+
+**Aufgabe 2** ★★ Scheinlösung erkennen
+
+```{math-exercise}
+#| label: k8-bruch-gl-18
+#| mode: numeric
+#| field-labels: Ergebnis der Rechnung, Anzahl Lösungen
+#| zufall: |
+#|   a = 2..7
+#|   m = 1..4
+Löse $\frac{x + {{m}}}{x - {{a}}} = \frac{ {{a+m}} }{x - {{a}}}$.
+
+Nach dem Multiplizieren mit dem Nenner ergibt sich $x =$ _[{{a}}]
+
+Wie viele Lösungen hat die Gleichung? _[0]
+#| loesung
+$D = \mathbb{Q} \setminus \{ {{a}} \}$. Mal $(x - {{a}})$: $x + {{m}} = {{a+m}}$, also $x = {{a}}$.
+
+${{a}}$ liegt nicht in $D$: Das ist eine Scheinlösung. Es gibt $0$ Lösungen.
+```
+
+::: {.hint}
+Vergleiche das Ergebnis mit der Zahl, die der Nenner verbietet.
+:::
+
+**Aufgabe 3** ★★ Päckchen: lösen oder keine Lösung?
+
+```{math-exercise}
+#| label: k8-bruch-gl-19
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   q = 1..4
+#|   r = 2..5
+#|   d = 1..5
+#|   x0 = q + d
+#|   p = r*d
+#|   c = 2..5
+#|   a = 2..6
+#|   s0 = 2..9
+#|   w = 2..5
+#|   u = 1..3
+#|   v = w*s0 - u
+Löse. Hat die Gleichung keine Lösung, trage $0$ ein.
+
+a) $\frac{ {{p}} }{x - {{q}}} = {{r}}$, also $x =$ _[{{x0}}]
+b) $\frac{ {{c}}x }{x - {{a}}} = \frac{ {{c*a}} }{x - {{a}}}$, also $x =$ _[0]
+c) $\frac{ {{u}} }{x} + \frac{ {{v}} }{x} = {{w}}$, also $x =$ _[{{s0}}]
+#| loesung
+a) Mal $(x - {{q}})$: ${{p}} = {{r}}(x - {{q}})$, also $x - {{q}} = {{d}}$ und $x = {{x0}}$.
+
+b) Mal $(x - {{a}})$: ${{c}}x = {{c*a}}$, also $x = {{a}}$. Das ist verboten ($D = \mathbb{Q} \setminus \{ {{a}} \}$): keine Lösung, also $0$.
+
+c) Zusammenfassen: $\frac{ {{u+v}} }{x} = {{w}}$. Mal $x$: ${{u+v}} = {{w}}x$, also $x = {{s0}}$.
+```
+
+::: {.hint}
+Bestimme zuerst $D$. Ein Ergebnis, das nicht in $D$ liegt, ist keine Lösung.
+:::
+
+**Aufgabe 4** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k8-bruch-gl-20
+#| mode: numeric
+#| zufall: |
+#|   b = 2..6
+#|   r = 7..12
+Für welchen Wert von $a$ hat die Gleichung $\frac{x + a}{x - {{b}}} = \frac{ {{r}} }{x - {{b}}}$ **keine** Lösung?
+
+$a =$ _[{{r-b}}]
+#| loesung
+Mal $(x - {{b}})$: $x + a = {{r}}$, also $x = {{r}} - a$.
+
+Keine Lösung gibt es, wenn dieses $x$ verboten ist: $x = {{b}}$. Also ${{r}} - a = {{b}}$ und $a = {{r-b}}$.
+```
+
+::: {.hint}
+Löse die Gleichung allgemein nach $x$ auf. Wann ist das Ergebnis die verbotene Zahl?
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k8-bruch-gl-21
+#| mode: numeric
+#| field-labels: richtige Lösung, Mias falsches Ergebnis
+#| zufall: |
+#|   c = 2..5
+#|   x0 = 2..9
+#|   a = (c-1)*x0
+Mia löst $\frac{ {{a}} }{x} + 1 = {{c}}$. Sie multipliziert nur den Bruch mit $x$ und schreibt ${{a}} + 1 = {{c}}x$ auf.
+
+Richtige Lösung: $x =$ _[{{x0}}]
+
+Mias falsches Ergebnis (als Bruch): $x =$ _[{{a+1}}/{{c}}]
+#| loesung
+Richtig: Auch die $1$ wird mit $x$ multipliziert: ${{a}} + x = {{c}}x$. Daraus ${{a}} = {{c-1}}x$ und $x = {{x0}}$.
+
+Mias Fehler: Aus ${{a}} + 1 = {{c}}x$ folgt $x = \frac{ {{a+1}} }{ {{c}} }$ – das stimmt nicht.
+```
+
+::: {.hint}
+Beim Multiplizieren mit dem Hauptnenner müssen **alle** Summanden der Gleichung mit ihm multipliziert werden.
+:::

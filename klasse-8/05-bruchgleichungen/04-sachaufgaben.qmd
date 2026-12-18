@@ -1,0 +1,486 @@
+---
+title: "Sachaufgaben mit Bruchgleichungen"
+description: "Zusammenarbeiten, gleiche Zeit, Verhältnisse und Mischungen mit Bruchgleichungen lösen."
+engine: markdown
+---
+
+In vielen Alltagsaufgaben steckt eine Bruchgleichung: Wenn zwei Personen zusammenarbeiten, wenn beide gleich lange
+unterwegs sind oder wenn etwas gemischt wird. Das Vorgehen ist immer gleich.
+
+::: {.merke}
+**Sachaufgabe mit Bruchgleichung**
+
+1. Unbekannte festlegen („$x$ ist die Zeit in Stunden“).
+2. Gleichung aufstellen.
+3. Mit dem Hauptnenner multiplizieren und lösen.
+4. **Probe** am Text und Antwortsatz mit Einheit.
+:::
+
+## 1 · Gemeinsam arbeiten
+
+Wenn eine Maschine eine Arbeit in $a$ Stunden schafft, schafft sie in **einer** Stunde $\frac{1}{a}$ davon. In
+$t$ Stunden sind es $\frac{t}{a}$. Wenn zwei zusammenarbeiten, addierst du ihre Anteile – und zusammen sind sie bei $1$ (ganze Arbeit).
+
+::: {.merke}
+- Anteil in $t$ Stunden: $\frac{t}{a}$ (allein) bzw. $\frac{t}{a} + \frac{t}{b}$ (zu zweit).
+- Die Arbeit ist fertig, wenn der Gesamtanteil $1$ erreicht: $\frac{t}{a} + \frac{t}{b} = 1$.
+- Wird etwas abgepumpt oder entleert, **subtrahierst** du den Anteil.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Drucker"}
+Ein Drucker schafft einen Auftrag in 4 Stunden, ein zweiter in 12 Stunden. Wie lange brauchen beide zusammen?
+
+::: {.schritt frage="Welchen Anteil schafft jeder in t Stunden?"}
+Der erste $\frac{t}{4}$, der zweite $\frac{t}{12}$.
+:::
+
+::: {.schritt}
+Gleichung aufstellen – zusammen ist alles geschafft: $\frac{t}{4} + \frac{t}{12} = 1$.
+:::
+
+::: {.schritt frage="Wie löst du sie?"}
+Hauptnenner $12$: $3t + t = 12$, also $4t = 12$ und $t = 3$.
+
+::: {.warum}
+Die Gleichung mit 12 multiplizieren heißt: jeden Bruch mit 12 malnehmen, die rechte $1$ wird zu $12$.
+:::
+:::
+
+::: {.schritt frage="Passt das?"}
+Probe: In 3 Stunden schafft der erste $\frac{3}{4}$, der zweite $\frac{3}{12} = \frac{1}{4}$ – zusammen $1$ ✓. Antwort: **3 Stunden**.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Eine Pumpe füllt ein Becken in 6 Stunden, eine zweite in 3 Stunden. Wie lange brauchen beide zusammen? (Tipp: Pro Stunde schafft die erste $\frac16$ des Beckens.)
+
+```{math-exercise}
+#| label: k8-bruchgl-5
+_[2] Stunden
+```
+
+::: {.hint}
+$\frac{t}{6} + \frac{t}{3} = 1$.
+:::
+
+::: {.solution}
+$\frac{t}{6} + \frac{2t}{6} = 1 \Rightarrow t = 2$ Stunden.
+:::
+
+**Aufgabe 2** ★ 🎨 Wandbild
+
+```{math-exercise}
+#| label: k8-bruch-sa-1
+#| mode: numeric
+#| zufall: |
+#|   n = {2, 3}
+#|   r = {1, 2}
+#|   a = n*r*(n+1)
+#|   b = r*(n+1)
+#|   t = n*r
+Lea würde ein Wandbild an der Turnhalle allein in {{a}} Tagen malen, Ben allein in {{b}} Tagen. Wie lange brauchen die beiden, wenn sie gemeinsam malen?
+
+Gleichung: $\frac{t}{ {{a}} } + \frac{t}{ {{b}} } = 1$
+
+_[{{t}}] Tage
+#| loesung
+Hauptnenner ${{a}}$: $t + {{a//b}}t = {{a}}$, also ${{1+a//b}}t = {{a}}$ und $t = {{a}} : {{1+a//b}} = {{t}}$ Tage.
+
+Probe: $\frac{ {{t}} }{ {{a}} } + \frac{ {{t}} }{ {{b}} } = 1$ ✓
+```
+
+::: {.hint}
+Beide Brüche haben die Zeit $t$ im Zähler. Multipliziere mit dem größeren Nenner, wenn er ein Vielfaches des kleineren ist.
+:::
+
+**Aufgabe 3** ★★ 🚧 Wer hilft mit?
+
+```{math-exercise}
+#| label: k8-bruch-sa-2
+#| mode: numeric
+#| zufall: |
+#|   n = {2, 3}
+#|   r = {1, 2}
+#|   a = n*r*(n+1)
+#|   t = n*r
+#|   b = r*(n+1)
+Mia würde die Rampe im Skatepark allein in {{a}} Tagen bauen. Zusammen mit Ben ist sie in {{t}} Tagen fertig. Wie lange würde Ben die Rampe allein bauen?
+
+Gleichung: $\frac{1}{ {{a}} } + \frac{1}{x} = \frac{1}{ {{t}} }$ (Anteil pro Tag)
+
+_[{{b}}] Tage
+#| loesung
+Hauptnenner ${{a}}x$: $x + {{a}} = {{a//t}}x$, also ${{a}} = {{a//t-1}}x$ und $x = {{a}} : {{a//t-1}} = {{b}}$ Tage.
+
+Probe: $\frac{1}{ {{a}} } + \frac{1}{ {{b}} } = \frac{1}{ {{t}} }$ ✓
+```
+
+::: {.hint}
+Pro Tag schaffen beide zusammen $\frac{1}{t}$ der Rampe. Davon schafft Mia $\frac{1}{a}$, der Rest bleibt für Ben.
+:::
+
+**Aufgabe 4** ★★★ 🛁 Zulauf und Abfluss
+
+```{math-exercise}
+#| label: k8-bruch-sa-3
+#| mode: numeric
+#| zufall: |
+#|   a = {4, 6, 8}
+#|   m = {2, 3}
+#|   b = m*a
+#|   t = m*a//(m-1)
+Eine Wanne wird bei offenem Hahn in {{a}} Minuten gefüllt. Bei gezogenem Stöpsel und geschlossenem Hahn läuft die volle Wanne in {{b}} Minuten leer. Nun ist **beides** offen. Nach wie vielen Minuten ist die leere Wanne voll?
+
+Gleichung: $\frac{t}{ {{a}} } - \frac{t}{ {{b}} } = 1$
+
+_[{{t}}] Minuten
+#| loesung
+Hauptnenner ${{b}}$: ${{m}}t - t = {{b}}$, also ${{m-1}}t = {{b}}$ und $t = {{b}} : {{m-1}} = {{t}}$ Minuten.
+
+Probe: $\frac{ {{t}} }{ {{a}} } - \frac{ {{t}} }{ {{b}} } = 1$ ✓
+```
+
+::: {.hint}
+Was abfließt, wird vom Zulauf abgezogen: Subtrahiere den Anteil des Abflusses.
+:::
+
+**Aufgabe 5** ★★★ 💧 Eine Pumpe startet später
+
+```{math-exercise}
+#| label: k8-bruch-sa-4
+#| mode: numeric
+#| zufall: |
+#|   b = {3, 6, 9, 12}
+#|   a = 2*b
+#|   t = (2*b+6)//3
+Ein Becken wird von Pumpe A allein in {{a}} Stunden gefüllt, von Pumpe B allein in {{b}} Stunden. Pumpe A startet zuerst, Pumpe B wird erst **3 Stunden später** zugeschaltet. Nach wie vielen Stunden (ab dem Start von A) ist das Becken voll?
+
+Gleichung: $\frac{t}{ {{a}} } + \frac{t - 3}{ {{b}} } = 1$
+
+_[{{t}}] Stunden
+#| loesung
+Hauptnenner ${{a}}$: $t + {{2}}(t - 3) = {{a}}$, also $3t - 6 = {{a}}$ und $t = {{a+6}} : 3 = {{t}}$ Stunden.
+
+Probe: $\frac{ {{t}} }{ {{a}} } + \frac{ {{t-3}} }{ {{b}} } = 1$ ✓
+```
+
+::: {.hint}
+Pumpe B läuft nur $t - 3$ Stunden. Setze diese Zeit in ihren Anteil ein.
+:::
+
+## 2 · Gleiche Zeit, Verhältnisse und Zahlenrätsel
+
+Viele Bruchgleichungen entstehen, weil zwei Brüche **gleich** sind: gleiche Fahrzeit, gleiches Verhältnis, gleicher Bruch.
+
+::: {.merke}
+- **Gleiche Zeit:** Zeit $=$ Strecke : Geschwindigkeit. Sind die Zeiten gleich, setzt du $\frac{s_1}{v_1} = \frac{s_2}{v_2}$.
+- **Verhältnisse:** Zwei Verhältnisse sind gleich, z. B. „Mehl pro Portion“ bleibt gleich, wenn man die Menge vergrößert.
+- Bei Zahlenrätseln übersetzt du den Text Stück für Stück in einen Bruchterm.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleiche Zeit"}
+Zwei Skater fahren gleich lange. Anna schafft 18 km, Ben 24 km. Ben ist 2 km/h schneller als Anna. Wie schnell ist Anna?
+
+::: {.schritt frage="Was gilt für die Zeiten?"}
+Anna fährt mit $x$ km/h und braucht $\frac{18}{x}$ Stunden. Ben fährt mit $x + 2$ km/h und braucht $\frac{24}{x + 2}$ Stunden. Die Zeiten sind gleich:
+$\frac{18}{x} = \frac{24}{x + 2}$
+:::
+
+::: {.schritt frage="Und das Lösen?"}
+Über Kreuz: $18(x + 2) = 24x$, also $18x + 36 = 24x$ und $x = 6$.
+:::
+
+::: {.schritt frage="Probe?"}
+Anna: $18 : 6 = 3$ Stunden. Ben: $24 : 8 = 3$ Stunden ✓. Anna fährt mit **6 km/h**.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 📶 Datenvolumen
+
+```{math-exercise}
+#| label: k8-bruch-sa-5
+#| mode: numeric
+#| zufall: |
+#|   d = {5, 10, 15, 30}
+#|   g = {1, 2, 3}
+#|   V = d*g
+Im Urlaub hat Aylin ein Datenvolumen von {{V}} GB, das für {{d}} Tage reichen soll. Sie will jeden Tag gleich viel verbrauchen. Wie viel GB darf sie pro Tag nutzen?
+
+Gleichung: $\frac{ {{V}} }{x} = {{d}}$ (Tage)
+
+_[{{g}}] GB pro Tag
+#| loesung
+Mal $x$: ${{V}} = {{d}}x$, also $x = {{V}} : {{d}} = {{g}}$ GB pro Tag.
+
+Probe: ${{V}} : {{g}} = {{d}}$ Tage ✓
+```
+
+::: {.hint}
+Die Zahl der Tage ist der Wert des Bruchs.
+:::
+
+**Aufgabe 2** ★ 🍝 Verhältnis
+
+```{math-exercise}
+#| label: k8-bruch-sa-6
+#| mode: numeric
+#| zufall: |
+#|   m = {75, 100, 125}
+#|   p = {2, 4}
+#|   x0 = {6, 8, 10, 12}
+#|   g0 = m*p
+#|   g1 = m*x0
+Für {{p}} Portionen Nudeln braucht man {{g0}} g Mehl. Wie viele Portionen kann man mit {{g1}} g Mehl machen?
+
+Gleichung: $\frac{ {{g0}} }{ {{p}} } = \frac{ {{g1}} }{x}$ (Gramm pro Portion)
+
+_[{{x0}}] Portionen
+#| loesung
+Über Kreuz: ${{g0}}x = {{g1}} \cdot {{p}} = {{g1*p}}$, also $x = {{g1*p}} : {{g0}} = {{x0}}$ Portionen.
+```
+
+::: {.hint}
+Das Verhältnis „Mehl pro Portion“ muss auf beiden Seiten gleich sein.
+:::
+
+**Aufgabe 3** ★★ 🚣 Boot und Strömung
+
+```{math-exercise}
+#| label: k8-bruch-sa-7
+#| mode: numeric
+#| zufall: |
+#|   x0 = 6..12
+#|   c = 1..2
+#|   T = {1, 2}
+#|   s1 = T*(x0+c)
+#|   s2 = T*(x0-c)
+Ein Ruderboot fährt auf einem Fluss mit {{c}} km/h Strömung. In derselben Zeit fährt es {{s1}} km flussab oder {{s2}} km flussauf. Wie schnell fährt das Boot in ruhigem Wasser?
+
+Gleichung: $\frac{ {{s1}} }{x + {{c}}} = \frac{ {{s2}} }{x - {{c}}}$
+
+_[{{x0}}] km/h
+#| loesung
+Über Kreuz: ${{s1}}(x - {{c}}) = {{s2}}(x + {{c}})$, also ${{s1}}x - {{s1*c}} = {{s2}}x + {{s2*c}}$.
+
+Daraus ${{s1-s2}}x = {{s1*c+s2*c}}$ und $x = {{x0}}$ km/h. Probe: ${{s1}} : {{x0+c}} = {{T}}$ Stunden und ${{s2}} : {{x0-c}} = {{T}}$ Stunden ✓
+```
+
+::: {.hint}
+Flussab addiert sich die Strömung zur Bootsgeschwindigkeit, flussauf wird sie abgezogen.
+:::
+
+**Aufgabe 4** ★★★ Zahlenrätsel
+
+```{math-exercise}
+#| label: k8-bruch-sa-8
+#| mode: numeric
+#| zufall: |
+#|   p = 2..4
+#|   m = 2..5
+#|   e = 2..3
+#|   x0 = (p+1)*m - e
+Bei einem Bruch ist der Zähler um {{m}} kleiner als der Nenner. Addiert man zu Zähler **und** Nenner die Zahl {{e}}, erhält man $\frac{ {{p}} }{ {{p+1}} }$. Wie lautet der Nenner des ursprünglichen Bruchs?
+
+Gleichung (Nenner $x$): $\frac{x - {{m}} + {{e}}}{x + {{e}}} = \frac{ {{p}} }{ {{p+1}} }$
+
+$x =$ _[{{x0}}]
+#| loesung
+Über Kreuz: ${{p+1}}(x - {{m}} + {{e}}) = {{p}}(x + {{e}})$, also ${{p+1}}x - {{(p+1)*m}} + {{(p+1)*e}} = {{p}}x + {{p*e}}$.
+
+Daraus $x = {{(p+1)*m}} - {{e}} = {{x0}}$. Der ursprüngliche Bruch ist $\frac{ {{x0-m}} }{ {{x0}} }$, und $\frac{ {{x0-m+e}} }{ {{x0+e}} } = \frac{ {{p}} }{ {{p+1}} }$ ✓
+```
+
+::: {.hint}
+Der ursprüngliche Zähler ist $x$ minus die gegebene Zahl. Nach dem Addieren kommen beide um denselben Betrag hinzu.
+:::
+
+**Aufgabe 5** ★★★ 🚲 Gleiche Zeit, zwei Geschwindigkeiten
+
+```{math-exercise}
+#| label: k8-bruch-sa-9
+#| mode: numeric
+#| field-labels: Anna, Ben
+#| zufall: |
+#|   x0 = {12, 15, 16, 18, 20}
+#|   d = 2..4
+#|   T = {2, 3}
+#|   s1 = T*x0
+#|   s2 = T*(x0+d)
+Anna und Ben fahren gleichzeitig los und sind genau gleich lange mit dem Rad unterwegs. Anna schafft {{s1}} km, Ben {{s2}} km. Ben fährt {{d}} km/h schneller als Anna.
+
+Gleichung: $\frac{ {{s1}} }{x} = \frac{ {{s2}} }{x + {{d}}}$
+
+Annas Geschwindigkeit: _[{{x0}}] km/h Bens Geschwindigkeit: _[{{x0+d}}] km/h
+#| loesung
+Über Kreuz: ${{s1}}(x + {{d}}) = {{s2}}x$, also ${{s1}}x + {{s1*d}} = {{s2}}x$ und ${{s1*d}} = {{s2-s1}}x$.
+
+Anna: $x = {{x0}}$ km/h. Ben: ${{x0}} + {{d}} = {{x0+d}}$ km/h. Beide fahren ${{T}}$ Stunden.
+```
+
+::: {.hint}
+Ben fährt $x + d$ km/h. Zwei Schritte: erst Annas Geschwindigkeit, dann Bens.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir keine Überschrift, welche Art von Aufgabe es ist. Lies genau, überlege, welche Größe du $x$ nennst, und stelle
+die Gleichung selbst auf. Du kannst die Gleichung oft aus den vorherigen Abschnitten ableiten.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Typ ist das?"}
+Lea und Ben streichen zusammen einen Zaun. Lea würde allein 6 Tage brauchen, Ben allein 3 Tage. Nach einem Tag gemeinsamer Arbeit geht Ben nach Hause. Wie lange braucht Lea noch allein?
+
+::: {.schritt frage="Woran erkennst du den Typ?"}
+Zwei Personen arbeiten (erst zusammen, dann eine allein): Das ist eine **Arbeitsaufgabe**. Anteile pro Tag: Lea $\frac{1}{6}$, Ben $\frac{1}{3}$.
+:::
+
+::: {.schritt frage="Gleichung?"}
+Am ersten Tag schaffen beide $\frac{1}{6} + \frac{1}{3} = \frac{1}{2}$. Lea schafft in $y$ Tagen noch $\frac{y}{6}$. Zusammen ergibt das $1$:
+$\frac{1}{2} + \frac{y}{6} = 1$.
+:::
+
+::: {.schritt}
+Mal $6$: $3 + y = 6$, also $y = 3$. Lea braucht noch **3 Tage**, insgesamt dauert es $4$ Tage.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🏡 Erst zu zweit, dann allein
+
+```{math-exercise}
+#| label: k8-bruch-sa-10
+#| mode: numeric
+#| field-labels: noch allein, insgesamt
+#| zufall: |
+#|   b = {3, 4, 5, 6}
+#|   m = {2, 3}
+#|   a = m*b
+#|   y = a - 1 - m
+Mia und Noah legen ein Gemüsebeet an. Mia würde allein {{a}} Tage brauchen, Noah allein {{b}} Tage. Einen Tag arbeiten beide zusammen, dann hört Noah auf, und Mia arbeitet allein weiter.
+
+Wie viele Tage braucht Mia noch? _[{{y}}] Tage
+
+Wie viele Tage dauert die Arbeit insgesamt? _[{{y+1}}] Tage
+#| loesung
+Am ersten Tag schaffen beide $\frac{1}{ {{a}} } + \frac{1}{ {{b}} } = \frac{ {{1+m}} }{ {{a}} }$. Mia schafft in $y$ Tagen $\frac{y}{ {{a}} }$.
+
+$\frac{ {{1+m}} }{ {{a}} } + \frac{y}{ {{a}} } = 1$. Mal ${{a}}$: ${{1+m}} + y = {{a}}$, also $y = {{y}}$ Tage.
+
+Insgesamt: $1 + {{y}} = {{y+1}}$ Tage.
+```
+
+::: {.hint}
+Rechne zuerst aus, welchen Anteil beide am ersten Tag schaffen. Der Rest bleibt für Mia.
+:::
+
+**Aufgabe 2** ★★ 🥜 Mischung zum Selbstkostenpreis
+
+```{math-exercise}
+#| label: k8-bruch-sa-11
+#| mode: numeric
+#| zufall: |
+#|   p1 = {4, 6, 8}
+#|   m1 = {4, 6, 8, 10}
+#|   p2 = p1 + 6
+#|   q = p1 + 2
+#|   x0 = m1//2
+Eine Schülerfirma mischt Studentenfutter: {{m1}} kg Nüsse zu je {{p1}} € pro kg werden mit Trockenfrüchten zu {{p2}} € pro kg gemischt. Die Mischung soll {{q}} € pro kg kosten.
+
+Wie viele kg Trockenfrüchte werden gebraucht?
+
+_[{{x0}}] kg
+#| loesung
+Gesamtpreis geteilt durch Gesamtmasse ergibt den Kilopreis: $\frac{ {{m1*p1}} + {{p2}}x }{ {{m1}} + x } = {{q}}$.
+
+Mal $({{m1}} + x)$: ${{m1*p1}} + {{p2}}x = {{q*m1}} + {{q}}x$. Also ${{p2-q}}x = {{q*m1-m1*p1}}$ und $x = {{x0}}$ kg.
+```
+
+::: {.hint}
+Der Kilopreis der Mischung ist der Gesamtpreis geteilt durch die Gesamtmasse.
+:::
+
+**Aufgabe 3** ★★★ 🏀 Trefferquote
+
+```{math-exercise}
+#| label: k8-bruch-sa-12
+#| mode: numeric
+#| zufall: |
+#|   c = {2, 3, 4}
+#|   d = c + 1
+#|   t = 8..16
+#|   x0 = 2..10
+#|   bedingung: (d*t + x0) % c == 0
+#|   s = (d*t + x0) // c
+Ein Basketballer hat von {{s}} Würfen {{t}} getroffen. Wie viele Treffer **in Folge** (jeder dieser Würfe trifft) braucht er, damit seine Quote $\frac{ {{c}} }{ {{d}} }$ beträgt?
+
+_[{{x0}}] Treffer
+#| loesung
+Nach $x$ weiteren Treffern sind es ${{t}} + x$ Treffer bei ${{s}} + x$ Würfen: $\frac{ {{t}} + x }{ {{s}} + x } = \frac{ {{c}} }{ {{d}} }$.
+
+Über Kreuz: ${{d}}({{t}} + x) = {{c}}({{s}} + x)$, also ${{d*t}} + {{d}}x = {{c*s}} + {{c}}x$. Daraus $x = {{c*s-d*t}}$.
+
+Probe: $\frac{ {{t+x0}} }{ {{s+x0}} } = \frac{ {{c}} }{ {{d}} }$ ✓
+```
+
+::: {.hint}
+Bei jedem weiteren Treffer erhöhen sich Treffer **und** Würfe um 1.
+:::
+
+**Aufgabe 4** ★★★ 🥤 Saftschorle
+
+```{math-exercise}
+#| label: k8-bruch-sa-13
+#| mode: numeric
+#| field-labels: reiner Saft, Gesamtmenge danach
+#| zufall: |
+#|   V = {3, 6, 9, 12}
+Eine Saftschorle von {{V}} Litern enthält 20 % Fruchtsaft. Es wird reiner Fruchtsaft zugegossen, bis die Mischung 40 % Fruchtsaft enthält.
+
+Wie viele Liter reinen Saft muss man zugießen? _[{{V//3}}] Liter
+
+Wie viele Liter hat die Mischung danach? _[{{V+V//3}}] Liter
+#| loesung
+Saftanteil: $\frac{0{,}2 \cdot {{V}} + x}{ {{V}} + x } = 0{,}4$. Mal $({{V}} + x)$: $0{,}2 \cdot {{V}} + x = 0{,}4 \cdot ({{V}} + x)$.
+
+Also $0{,}6x = 0{,}2 \cdot {{V}}$ und $x = {{V//3}}$ Liter. Insgesamt ${{V}} + {{V//3}} = {{V+V//3}}$ Liter.
+```
+
+::: {.hint}
+Die Menge an Saft wächst um $x$, die Gesamtmenge ebenfalls um $x$.
+:::
+
+**Aufgabe 5** ⭐ Knobelaufgabe: Hin und zurück
+
+```{math-exercise}
+#| label: k8-bruch-sa-14
+#| mode: numeric
+#| zufall: |
+#|   m = {2, 3, 4}
+#|   v = 15*m
+#|   av = 12*m
+#|   x0 = 10*m
+Ein Bus fährt auf dem Hinweg mit durchschnittlich {{v}} km/h. Auf dem Rückweg (gleiche Strecke) ist er langsamer. Für Hin- und Rückweg zusammen beträgt die Durchschnittsgeschwindigkeit {{av}} km/h.
+
+Mit welcher Geschwindigkeit fährt der Bus zurück?
+
+_[{{x0}}] km/h
+#| loesung
+Wähle die Strecke, z. B. $60$ km pro Weg. Zeit hin: $\frac{60}{ {{v}} }$ h, Zeit zurück: $\frac{60}{x}$ h. Insgesamt $120$ km:
+
+Gesamtzeit mal Durchschnitt ergibt die Strecke: $\left(\frac{60}{ {{v}} } + \frac{60}{x}\right) \cdot {{av}} = 120$. Teile durch $60$: $\frac{1}{ {{v}} } + \frac{1}{x} = \frac{2}{ {{av}} } = \frac{1}{ {{av//2}} }$.
+
+Also $\frac{1}{x} = \frac{1}{ {{av//2}} } - \frac{1}{ {{v}} } = \frac{1}{ {{x0}} }$ und $x = {{x0}}$ km/h. Die Strecke kürzt sich immer heraus.
+```
+
+::: {.hint}
+Die Durchschnittsgeschwindigkeit ist Gesamtstrecke : Gesamtzeit. Wähle eine feste Strecke, z. B. 60 km – das Ergebnis hängt nicht davon ab.  Die Durchschnittsgeschwindigkeit ist **nicht** einfach der Mittelwert beider Geschwindigkeiten.
+:::

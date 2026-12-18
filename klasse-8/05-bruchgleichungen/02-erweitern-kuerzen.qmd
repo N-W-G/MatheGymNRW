@@ -1,0 +1,632 @@
+---
+title: "Bruchterme erweitern, kürzen und addieren"
+description: "Bruchterme mit Termen erweitern, mit Ausklammern und binomischen Formeln kürzen, gleichnamig machen und addieren."
+engine: markdown
+---
+
+Mit Bruchtermen rechnest du genauso wie mit Brüchen aus Klasse 6: Man darf **erweitern** und **kürzen**, und zum
+Addieren braucht man gleiche Nenner. Neu ist nur: Zähler und Nenner können jetzt Terme mit $x$ sein.
+
+::: {.merke}
+- **Erweitern:** Zähler **und** Nenner mit demselben Term (nicht 0) multiplizieren.
+- **Kürzen:** Zähler **und** Nenner durch denselben **Faktor** teilen. Erst **ausklammern** oder eine
+  **binomische Formel** nutzen, damit Faktoren sichtbar werden.
+- **Nie** einzelne Summanden kürzen: $\frac{x + 4}{4} \neq x$.
+- Gekürzte und ungekürzte Terme haben dieselben Werte – außer an den Stellen, die vorher schon verboten waren.
+:::
+
+## 1 · Bruchterme erweitern
+
+Erweitern brauchst du, um Bruchterme **gleichnamig** zu machen. Dazu multiplizierst du Zähler und Nenner mit dem Faktor,
+der im Nenner noch fehlt.
+
+::: {.merke}
+$\frac{3}{x - 1} = \frac{3 \cdot (x + 2)}{(x - 1)(x + 2)}$ – der Wert bleibt gleich. Beim Erweitern mit $(x + 2)$
+kommt aber eine neue verbotene Zahl dazu: $x \neq -2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit einem Term erweitern"}
+Erweitere $\frac{3}{x - 1}$ mit $(x + 2)$.
+
+::: {.schritt frage="Was wird multipliziert?"}
+Zähler **und** Nenner werden mit $(x + 2)$ malgenommen: $\frac{3 \cdot (x + 2)}{(x - 1) \cdot (x + 2)}$.
+:::
+
+::: {.schritt}
+Den Zähler multiplizierst du aus: $3 \cdot (x + 2) = 3x + 6$.
+
+::: {.warum}
+Der Nenner darf als Produkt $(x - 1)(x + 2)$ stehen bleiben – das ist beim Weiterrechnen oft sogar nützlicher.
+:::
+:::
+
+::: {.schritt frage="Wie lautet das Ergebnis?"}
+$\frac{3}{x - 1} = \frac{3x + 6}{(x - 1)(x + 2)}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-bruch-erw-1
+#| vars: x
+#| field-labels: Zähler, Nenner
+#| zufall: |
+#|   k = 2..5
+#|   a = 1..9
+#|   b = 1..6
+Erweitere mit ${{k}}$ und multipliziere aus:
+
+$\frac{ {{a}} }{x + {{b}}} = \frac{\square}{\square}$
+
+Zähler: _[{{a*k}}] Nenner: _[{{k}}*x+{{k*b}}]
+#| loesung
+Zähler und Nenner mit ${{k}}$ malnehmen:
+
+Zähler: ${{a}} \cdot {{k}} = {{a*k}}$
+
+Nenner: ${{k}} \cdot (x + {{b}}) = {{k}}x + {{k*b}}$
+```
+
+::: {.hint}
+Der Nenner ist eine Summe: Die Zahl muss mit **beiden** Summanden multipliziert werden.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-bruch-erw-2
+#| vars: x
+#| field-labels: Zähler, Nenner
+#| zufall: |
+#|   a = 2..9
+#|   b = 1..6
+Erweitere mit $x$ und multipliziere aus:
+
+$\frac{ {{a}} }{x + {{b}}} = \frac{\square}{\square}$
+
+Zähler: _[{{a}}*x] Nenner: _[x^2+{{b}}*x]
+#| loesung
+Zähler: ${{a}} \cdot x = {{a}}x$
+
+Nenner: $(x + {{b}}) \cdot x = x^2 + {{b}}x$
+```
+
+::: {.hint}
+$x \cdot x = x^2$. Multipliziere im Nenner beide Summanden mit $x$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-bruch-erw-3
+#| vars: x
+#| zufall: |
+#|   a = 2..7
+#|   b = 1..5
+#|   c = 1..5
+Erweitere $\frac{ {{a}} }{x - {{b}}}$ mit $(x + {{c}})$. Der Nenner ist dann $(x - {{b}})(x + {{c}})$.
+
+Zähler (ausmultipliziert): _[{{a}}*x+{{a*c}}]
+#| loesung
+Der Zähler wird mit $(x + {{c}})$ multipliziert: ${{a}} \cdot (x + {{c}}) = {{a}}x + {{a*c}}$.
+
+Also $\frac{ {{a}} }{x - {{b}}} = \frac{ {{a}}x + {{a*c}} }{(x - {{b}})(x + {{c}})}$.
+```
+
+::: {.hint}
+Der Zähler muss mit demselben Term multipliziert werden wie der Nenner.
+:::
+
+**Aufgabe 4** ★★ Gleichnamig machen
+
+```{math-exercise}
+#| label: k8-bruch-erw-4
+#| vars: x
+#| field-labels: Zähler links, Zähler rechts
+#| zufall: |
+#|   a = 2..7
+#|   b = 2..7
+#|   c = 1..5
+Mache die beiden Bruchterme gleichnamig. Der gemeinsame Nenner ist $x(x + {{c}})$.
+
+$\frac{ {{a}} }{x} = \frac{\square}{x(x + {{c}})} \qquad \frac{ {{b}} }{x + {{c}}} = \frac{\square}{x(x + {{c}})}$
+
+Zähler links: _[{{a}}*x+{{a*c}}] Zähler rechts: _[{{b}}*x]
+#| loesung
+Der linke Bruchterm wird mit $(x + {{c}})$ erweitert: ${{a}} \cdot (x + {{c}}) = {{a}}x + {{a*c}}$.
+
+Der rechte Bruchterm wird mit $x$ erweitert: ${{b}} \cdot x = {{b}}x$.
+```
+
+::: {.hint}
+Was fehlt jedem Nenner, um zum gemeinsamen Nenner zu werden? Damit erweiterst du.
+:::
+
+**Aufgabe 5** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k8-bruch-erw-5
+#| vars: x
+#| zufall: |
+#|   a = 2..6
+#|   b = 1..4
+#|   e = 1..3
+#|   c = b + e
+Ein Bruchterm wurde erweitert:
+
+$\frac{ {{a}} }{x - {{b}}} = \frac{ {{a}}x + {{a*c}} }{x^2 + {{e}}x - {{b*c}}}$
+
+Mit welchem Term wurde erweitert? Gib ihn in der Form $x + \dots$ an.
+
+_[x+{{c}}]
+#| loesung
+Der Zähler ${{a}}x + {{a*c}} = {{a}} \cdot (x + {{c}})$ verrät es: Es wurde mit $(x + {{c}})$ erweitert.
+
+Probe im Nenner: $(x - {{b}})(x + {{c}}) = x^2 + {{e}}x - {{b*c}}$ ✓
+```
+
+::: {.hint}
+Klammere im Zähler die Zahl aus. Welcher Term bleibt in der Klammer?
+:::
+
+## 2 · Bruchterme kürzen
+
+Beim Kürzen teilst du Zähler und Nenner durch denselben Faktor. Dafür muss der Faktor in **beiden** vorkommen – oft siehst
+du das erst nach dem **Ausklammern** oder mit einer **binomischen Formel**.
+
+::: {.merke}
+- Ausklammern: $\frac{6x + 12}{3x + 6} = \frac{6(x + 2)}{3(x + 2)} = 2$
+- 3. binomische Formel: $x^2 - a^2 = (x - a)(x + a)$
+- 1. und 2. binomische Formel: $x^2 \pm 2ax + a^2 = (x \pm a)^2$
+- Gekürzt wird nur ein **Faktor**, niemals ein einzelner Summand.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ausklammern und kürzen"}
+Kürze $\frac{4x + 8}{x^2 + 2x}$.
+
+::: {.schritt frage="Was haben Zähler und Nenner gemeinsam?"}
+Klammere aus: im Zähler $4$, im Nenner $x$: $\frac{4(x + 2)}{x(x + 2)}$.
+:::
+
+::: {.schritt}
+Der Faktor $(x + 2)$ steht in Zähler und Nenner. Kürze ihn: $\frac{4}{x}$.
+
+::: {.warum}
+Man darf nur kürzen, wenn der Faktor im **ganzen** Zähler und im **ganzen** Nenner als Faktor steht – also als Produkt, nicht als Summand.
+:::
+:::
+
+::: {.schritt frage="Gilt das für jede Zahl?"}
+Der ungekürzte Term ist für $x = 0$ und $x = -2$ nicht definiert. Diese Einschränkung bleibt auch für den gekürzten Term $\frac{4}{x}$ im Hinterkopf.
+:::
+:::
+
+::: {.schrittweise titel="Binomische Formel nutzen"}
+Kürze $\frac{x^2 - 9}{x + 3}$.
+
+::: {.schritt frage="Welche Formel passt?"}
+Im Zähler steht $x^2 - 3^2$: die 3. binomische Formel. Also $x^2 - 9 = (x - 3)(x + 3)$.
+:::
+
+::: {.schritt}
+$\frac{(x - 3)(x + 3)}{x + 3} = x - 3$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Gemeinsamen Faktor kürzen
+
+```{math-exercise}
+#| label: k8-bruch-kue-1
+#| vars: x
+#| form: lowest_terms
+#| field-labels: a, b, c
+#| zufall: |
+#|   k = 2..9
+#|   a = 1..6
+#|   l = 2..9
+#|   b = 1..6
+#|   m = 2..5
+#|   n = 2..7
+#|   c = 1..6
+#|   bedingung: ggT(m, n) == 1
+Kürze vollständig.
+
+a) $\frac{ {{k}}x + {{k*a}} }{x + {{a}}} =$ _[{{k}}]
+b) $\frac{ {{l}}x - {{l*b}} }{x - {{b}}} =$ _[{{l}}]
+c) $\frac{ {{m}}x + {{m*c}} }{ {{n}}x + {{n*c}} } =$ _[{{m}}/{{n}}]
+#| loesung
+a) ${{k}}x + {{k*a}} = {{k}}(x + {{a}})$, also $\frac{ {{k}}(x + {{a}}) }{x + {{a}}} = {{k}}$.
+
+b) ${{l}}x - {{l*b}} = {{l}}(x - {{b}})$, also $\frac{ {{l}}(x - {{b}}) }{x - {{b}}} = {{l}}$.
+
+c) Zähler ${{m}}(x + {{c}})$, Nenner ${{n}}(x + {{c}})$: Gekürzt bleibt $\frac{ {{m}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Klammere im Zähler und im Nenner die Zahl aus, die vor dem $x$ steht. Dann erkennst du den gemeinsamen Faktor.
+:::
+
+**Aufgabe 2** ★ Ausklammern mit $x$
+
+```{math-exercise}
+#| label: k8-bruch-kue-2
+#| vars: x
+#| form: lowest_terms
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..6
+#|   c = 1..6
+a) $\frac{x^2 + {{a}}x}{x} =$ _[x+{{a}}]
+b) $\frac{ {{b}}x + {{b*c}} }{x^2 + {{c}}x} =$ _[{{b}}/x]
+#| loesung
+a) $x^2 + {{a}}x = x(x + {{a}})$, also $\frac{x(x + {{a}})}{x} = x + {{a}}$.
+
+b) Zähler: ${{b}}(x + {{c}})$. Nenner: $x(x + {{c}})$. Gekürzt: $\frac{ {{b}} }{x}$.
+```
+
+::: {.hint}
+Klammere im Nenner $x$ aus und im Zähler die Zahl, bis dieselbe Klammer entsteht.
+:::
+
+**Aufgabe 3** ★★ Dritte binomische Formel
+
+```{math-exercise}
+#| label: k8-bruch-kue-3
+#| vars: x
+#| form: lowest_terms
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   e = 2..7
+a) $\frac{x^2 - {{a*a}}}{x + {{a}}} =$ _[x-{{a}}]
+b) $\frac{x^2 - {{b*b}}}{x - {{b}}} =$ _[x+{{b}}]
+c) $\frac{x^2 - {{e*e}}}{x^2 + {{e}}x} =$ _[(x-{{e}})/x]
+#| loesung
+a) $x^2 - {{a*a}} = (x - {{a}})(x + {{a}})$, also bleibt $x - {{a}}$.
+
+b) $x^2 - {{b*b}} = (x - {{b}})(x + {{b}})$, also bleibt $x + {{b}}$.
+
+c) Zähler: $(x - {{e}})(x + {{e}})$. Nenner: $x(x + {{e}})$. Gekürzt: $\frac{x - {{e}}}{x}$.
+```
+
+::: {.hint}
+Schreibe $x^2 - \text{Zahl}$ als Produkt zweier Klammern. Danach siehst du, was sich kürzen lässt.
+:::
+
+**Aufgabe 4** ★★ Ausklammern und binomische Formel
+
+```{math-exercise}
+#| label: k8-bruch-kue-4
+#| vars: x
+#| form: lowest_terms
+#| field-labels: a, b
+#| zufall: |
+#|   k = 2..9
+#|   a = 2..8
+#|   m = 2..9
+#|   b = 2..8
+a) $\frac{ {{k}}x + {{k*a}} }{x^2 - {{a*a}}} =$ _[{{k}}/(x-{{a}})]
+b) $\frac{ {{m}}x - {{m*b}} }{x^2 - {{b*b}}} =$ _[{{m}}/(x+{{b}})]
+#| loesung
+a) Zähler: ${{k}}(x + {{a}})$. Nenner: $(x - {{a}})(x + {{a}})$. Gekürzt: $\frac{ {{k}} }{x - {{a}}}$.
+
+b) Zähler: ${{m}}(x - {{b}})$. Nenner: $(x - {{b}})(x + {{b}})$. Gekürzt: $\frac{ {{m}} }{x + {{b}}}$.
+```
+
+::: {.hint}
+Zerlege den Nenner mit der 3. binomischen Formel und klammere im Zähler die Zahl aus.
+:::
+
+**Aufgabe 5** ★★ Erste und zweite binomische Formel
+
+```{math-exercise}
+#| label: k8-bruch-kue-5
+#| vars: x
+#| form: lowest_terms
+#| field-labels: a, b
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+a) $\frac{x^2 + {{2*a}}x + {{a*a}}}{x + {{a}}} =$ _[x+{{a}}]
+b) $\frac{x^2 - {{2*b}}x + {{b*b}}}{x - {{b}}} =$ _[x-{{b}}]
+#| loesung
+a) $x^2 + {{2*a}}x + {{a*a}} = (x + {{a}})^2$. Also $\frac{(x + {{a}})^2}{x + {{a}}} = x + {{a}}$.
+
+b) $x^2 - {{2*b}}x + {{b*b}} = (x - {{b}})^2$. Also $\frac{(x - {{b}})^2}{x - {{b}}} = x - {{b}}$.
+```
+
+::: {.hint}
+Erkenne im Zähler eine binomische Formel: Das Quadrat der Klammer ergibt zwei gleiche Faktoren.
+:::
+
+**Aufgabe 6** ★★★ Beide Seiten zerlegen
+
+```{math-exercise}
+#| label: k8-bruch-kue-6
+#| vars: x
+#| form: lowest_terms
+#| field-labels: a, b
+#| zufall: |
+#|   c = 2..8
+#|   d = 2..8
+a) $\frac{x^2 - {{c*c}}}{x^2 + {{2*c}}x + {{c*c}}} =$ _[(x-{{c}})/(x+{{c}})]
+b) $\frac{x^2 - {{2*d}}x + {{d*d}}}{x^2 - {{d*d}}} =$ _[(x-{{d}})/(x+{{d}})]
+#| loesung
+a) Zähler: $(x - {{c}})(x + {{c}})$. Nenner: $(x + {{c}})^2$. Gekürzt: $\frac{x - {{c}}}{x + {{c}}}$.
+
+b) Zähler: $(x - {{d}})^2$. Nenner: $(x - {{d}})(x + {{d}})$. Gekürzt: $\frac{x - {{d}}}{x + {{d}}}$.
+```
+
+::: {.hint}
+Zerlege Zähler **und** Nenner jeweils mit der passenden binomischen Formel.
+:::
+
+**Aufgabe 7** ★★★ Gekürzt – und was ist verboten?
+
+```{math-exercise}
+#| label: k8-bruch-kue-7
+#| vars: x
+#| form: lowest_terms
+#| field-labels: gekürzter Term, ausgeschlossene Zahl
+#| zufall: |
+#|   a = 2..9
+Kürze $\frac{x^2 - {{a*a}}}{x - {{a}}}$. Welche Zahl darf für $x$ im **ursprünglichen** Term nicht eingesetzt werden?
+
+Gekürzter Term: _[x+{{a}}] Ausgeschlossene Zahl: _[{{a}}]
+#| loesung
+$\frac{(x - {{a}})(x + {{a}})}{x - {{a}}} = x + {{a}}$.
+
+Im ursprünglichen Term ist der Nenner für $x = {{a}}$ gleich 0. Diese Zahl bleibt verboten, auch wenn der gekürzte Term $x + {{a}}$ dort einen Wert hätte.
+```
+
+::: {.hint}
+Die Definitionsmenge bestimmst du immer am ursprünglichen Term, bevor du kürzt.
+:::
+
+**Aufgabe 8** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k8-bruch-kue-8
+#| mode: numeric
+#| field-labels: richtiger Wert, Bens Ergebnis
+#| zufall: |
+#|   a = {8, 12, 16, 20}
+Ben kürzt $\frac{x + 4}{4}$ und schreibt das Ergebnis $x$ auf. Prüfe das mit $x = {{a}}$.
+
+Richtiger Wert von $\frac{x + 4}{4}$: _[{{(a+4)//4}}] Bens Ergebnis: _[{{a}}]
+#| loesung
+Richtig: $\frac{ {{a}} + 4 }{4} = \frac{ {{a+4}} }{4} = {{(a+4)//4}}$.
+
+Bens Ergebnis wäre ${{a}}$ – das stimmt nicht. Man darf nicht den Summanden $4$ im Zähler gegen den Nenner kürzen, sondern nur einen **Faktor**, der in der ganzen Summe steckt.
+```
+
+::: {.hint}
+Setze die Zahl in den Originalterm ein und rechne ihn aus.
+:::
+
+**Aufgabe 9** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-bruch-kue-9
+#| vars: x
+#| form: lowest_terms
+#| field-labels: Preis pro Person, Gesamtpreis bei 10 Personen
+#| zufall: |
+#|   k = {6, 8, 9, 12, 15}
+#|   a = 2..6
+Eine Gruppe fährt zum Skatepark. Bei $x + {{a}}$ Personen kostet die Fahrt insgesamt $({{k}}x + {{k*a}})$ Euro. Jede Person zahlt gleich viel.
+
+a) Gib den Preis pro Person als gekürzten Term an: _[{{k}}] €
+b) Wie viel kostet die Fahrt insgesamt bei $x = 10$? _[{{k*10+k*a}}] €
+#| loesung
+a) $\frac{ {{k}}x + {{k*a}} }{x + {{a}}} = \frac{ {{k}}(x + {{a}}) }{x + {{a}}} = {{k}}$ Euro. Der Preis pro Person hängt gar nicht von $x$ ab.
+
+b) ${{k}} \cdot 10 + {{k*a}} = {{k*10+k*a}}$ Euro.
+```
+
+::: {.hint}
+Preis pro Person = Gesamtpreis geteilt durch die Anzahl der Personen. Klammere im Gesamtpreis aus.
+:::
+
+## 3 · Bruchterme addieren und subtrahieren
+
+Bruchterme addierst du wie Brüche: erst **gleichnamig** machen, dann die Zähler addieren (oder subtrahieren) und den
+gemeinsamen Nenner behalten.
+
+::: {.merke}
+- Gleicher Nenner: $\frac{A}{N} + \frac{B}{N} = \frac{A + B}{N}$
+- Verschiedene Nenner: **Hauptnenner** bilden (Produkt oder kleinstes gemeinsames Vielfaches), jeden Term passend erweitern.
+- Bei Subtraktion Klammern setzen: $\frac{A - (B)}{N}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Bruchterme addieren"}
+Berechne $\frac{2}{x} + \frac{3}{x + 1}$.
+
+::: {.schritt frage="Welcher Hauptnenner passt?"}
+Die Nenner $x$ und $x + 1$ haben keinen gemeinsamen Faktor. Hauptnenner ist das Produkt: $x(x + 1)$.
+:::
+
+::: {.schritt}
+Erweitere: $\frac{2}{x} = \frac{2(x + 1)}{x(x + 1)} = \frac{2x + 2}{x(x + 1)}$ und $\frac{3}{x + 1} = \frac{3x}{x(x + 1)}$.
+:::
+
+::: {.schritt frage="Und jetzt?"}
+Addiere die Zähler: $\frac{2x + 2 + 3x}{x(x + 1)} = \frac{5x + 2}{x(x + 1)}$.
+
+::: {.warum}
+Erst wenn die Nenner gleich sind, darf man die Zähler zusammenzählen – nie die Nenner.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Gleicher Nenner
+
+```{math-exercise}
+#| label: k8-bruch-add-1
+#| vars: x
+#| form: single_fraction
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..7
+#|   b = 1..6
+#|   c = 1..9
+#|   d = 2..7
+#|   e = 1..6
+#|   f = 1..9
+#|   g = 2..5
+#|   h = 1..6
+#|   i = 2..5
+#|   j = 1..6
+#|   bedingung: ggT(a, c) == 1
+#|   bedingung: ggT(d, f) == 1
+Fasse zu einem Bruchterm zusammen.
+
+a) $\frac{ {{a}}x }{x + {{b}}} + \frac{ {{c}} }{x + {{b}}} =$ _[({{a}}*x+{{c}})/(x+{{b}})]
+b) $\frac{ {{d}}x }{x - {{e}}} - \frac{ {{f}} }{x - {{e}}} =$ _[({{d}}*x-{{f}})/(x-{{e}})]
+c) $\frac{ {{g}}x + {{h}} }{x - {{j}}} + \frac{ {{i}}x - {{h}} }{x - {{j}}} =$ _[({{g+i}}*x)/(x-{{j}})]
+#| loesung
+a) Nenner bleibt, Zähler addieren: $\frac{ {{a}}x + {{c}} }{x + {{b}}}$.
+
+b) Zähler subtrahieren: $\frac{ {{d}}x - {{f}} }{x - {{e}}}$.
+
+c) $\frac{ {{g}}x + {{h}} + {{i}}x - {{h}} }{x - {{j}}} = \frac{ {{g+i}}x }{x - {{j}}}$. Die Zahlen ${{h}}$ und $-{{h}}$ heben sich auf.
+```
+
+::: {.hint}
+Der Nenner ist in beiden Brüchen gleich. Schreibe die Zähler über **einen** Bruchstrich und fasse zusammen.
+:::
+
+**Aufgabe 2** ★ Hauptnenner mit Zahl
+
+```{math-exercise}
+#| label: k8-bruch-add-2
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+Der Hauptnenner von $\frac{ {{a}} }{2x} + \frac{ {{b}} }{x}$ ist $2x$. Erweitere den zweiten Bruchterm und addiere:
+
+$\frac{ {{a}} }{2x} + \frac{ {{b}} }{x} = \frac{\square}{2x}$
+
+Zähler: _[{{a+2*b}}]
+#| loesung
+$\frac{ {{b}} }{x} = \frac{ {{b}} \cdot 2 }{x \cdot 2} = \frac{ {{2*b}} }{2x}$.
+
+Zähler: ${{a}} + {{2*b}} = {{a+2*b}}$.
+```
+
+::: {.hint}
+Erweitere den Bruchterm, dessen Nenner nur $x$ ist, mit $2$.
+:::
+
+**Aufgabe 3** ★★ Nenner $x$ und $x + c$
+
+```{math-exercise}
+#| label: k8-bruch-add-3
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 2..7
+#|   b = 2..7
+#|   c = 1..5
+Addiere:
+
+$\frac{ {{a}} }{x} + \frac{ {{b}} }{x + {{c}}} = \frac{\square}{x(x + {{c}})}$
+
+Zähler (ausmultipliziert und zusammengefasst): _[{{a+b}}*x+{{a*c}}]
+#| loesung
+Erweitere: $\frac{ {{a}}(x + {{c}}) }{x(x + {{c}})} + \frac{ {{b}}x }{x(x + {{c}})}$.
+
+Zähler: ${{a}}x + {{a*c}} + {{b}}x = {{a+b}}x + {{a*c}}$.
+```
+
+::: {.hint}
+Jeder Bruchterm wird mit dem Nenner des anderen erweitert. Dann fasst du gleichartige Summanden zusammen.
+:::
+
+**Aufgabe 4** ★★ Subtraktion
+
+```{math-exercise}
+#| label: k8-bruch-add-4
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   b = 1..5
+#|   d = 1..5
+#|   a = b + d
+Subtrahiere:
+
+$\frac{ {{a}} }{x - 1} - \frac{ {{b}} }{x + 1} = \frac{\square}{(x - 1)(x + 1)}$
+
+Zähler (ausmultipliziert und zusammengefasst): _[{{a-b}}*x+{{a+b}}]
+#| loesung
+Erweitere: $\frac{ {{a}}(x + 1) - {{b}}(x - 1) }{(x - 1)(x + 1)}$.
+
+Zähler: ${{a}}x + {{a}} - {{b}}x + {{b}} = {{a-b}}x + {{a+b}}$.
+```
+
+::: {.hint}
+Beim Subtrahieren gilt das Minus für den **ganzen** zweiten Zähler: Setze eine Klammer und beachte die Vorzeichen.
+:::
+
+**Aufgabe 5** ★★★ Hauptnenner $x^2 - a^2$
+
+```{math-exercise}
+#| label: k8-bruch-add-5
+#| vars: x
+#| form: single_fraction
+#| zufall: |
+#|   a = 1..6
+Fasse zu einem Bruchterm zusammen:
+
+$\frac{1}{x - {{a}}} - \frac{1}{x + {{a}}}$
+
+_[{{2*a}}/(x^2-{{a*a}})]
+#| loesung
+Hauptnenner: $(x - {{a}})(x + {{a}}) = x^2 - {{a*a}}$.
+
+$\frac{(x + {{a}}) - (x - {{a}})}{x^2 - {{a*a}}} = \frac{ {{2*a}} }{x^2 - {{a*a}}}$
+```
+
+::: {.hint}
+Der Hauptnenner ist das Produkt der beiden Nenner. Subtrahiere die Zähler mit Klammern.
+:::
+
+**Aufgabe 6** ★★ 📚 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-bruch-add-6
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   c = 2..5
+Mia liest ein Buch in $x$ Tagen, Ben braucht für dasselbe Buch $x + {{c}}$ Tage. Mia schafft pro Tag $\frac{1}{x}$ des Buches, Ben $\frac{1}{x + {{c}}}$.
+
+Wie viel vom Buch schaffen beide **zusammen** an einem Tag? Gib den Anteil mit dem Nenner $x(x + {{c}})$ an:
+
+$\frac{1}{x} + \frac{1}{x + {{c}}} = \frac{\square}{x(x + {{c}})}$
+
+Zähler: _[2*x+{{c}}]
+#| loesung
+$\frac{x + {{c}}}{x(x + {{c}})} + \frac{x}{x(x + {{c}})} = \frac{2x + {{c}}}{x(x + {{c}})}$.
+```
+
+::: {.hint}
+Beide Bruchterme müssen auf den Hauptnenner erweitert werden, bevor du die Zähler addierst.
+:::

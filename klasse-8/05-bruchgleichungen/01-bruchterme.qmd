@@ -1,8 +1,11 @@
 ---
-title: "Bruchterme und Bruchgleichungen"
-description: "Definitionsmenge bestimmen und einfache Bruchgleichungen lösen."
+title: "Bruchterme und Definitionsmenge"
+description: "Werte in Bruchterme einsetzen und die Definitionsmenge bestimmen."
 engine: markdown
 ---
+
+Bisher standen in Brüchen nur Zahlen. Jetzt darf im **Nenner** eine Variable stehen, z. B. $\frac{3}{x - 2}$. Je nachdem,
+welche Zahl du für $x$ einsetzt, kommt ein anderer Wert heraus – und manche Zahlen sind verboten.
 
 ::: {.merke}
 - In einem **Bruchterm** steht die Variable im Nenner, z. B. $\frac{3}{x - 2}$.
@@ -14,9 +17,204 @@ engine: markdown
 $\frac{6}{x} = 2 \;\mid \cdot x \;\Rightarrow\; 6 = 2x \;\Rightarrow\; x = 3 \in D$ ✓
 :::
 
-## Deine Aufgaben
+## 1 · Werte in Bruchterme einsetzen
 
-**Aufgabe 1:** Welche Zahl muss man aus der Definitionsmenge ausschließen?
+### Vorgemacht
+
+::: {.schrittweise titel="Bruchterm auswerten"}
+Berechne für $T(x) = \frac{12}{x - 2}$ die Werte $T(5)$ und $T(-1)$.
+
+::: {.schritt frage="Was passiert mit dem x?"}
+Ersetze jedes $x$ durch die Zahl, am besten **in Klammern**: $T(5) = \frac{12}{5 - 2}$.
+:::
+
+::: {.schritt}
+Rechne den Nenner aus: $T(5) = \frac{12}{3} = 4$.
+:::
+
+::: {.schritt frage="Und bei einer negativen Zahl?"}
+$T(-1) = \frac{12}{-1 - 2} = \frac{12}{-3} = -4$.
+
+::: {.warum}
+Ein Bruch mit negativem Nenner ist negativ, wenn der Zähler positiv ist. Die Klammer verhindert, dass du
+das Minuszeichen verlierst.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-bruch-ein-1
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   n = {12, 24, 60}
+#|   p = {2, 3}
+#|   q = {4, 6}
+Gegeben ist $T(x) = \frac{ {{n}} }{x}$. Berechne:
+
+a) $T({{p}}) =$ _[{{n//p}}]
+b) $T({{q}}) =$ _[{{n//q}}]
+c) $T(12) =$ _[{{n//12}}]
+#| loesung
+Setze die Zahl für $x$ ein und teile:
+
+a) $T({{p}}) = \frac{ {{n}} }{ {{p}} } = {{n//p}}$
+b) $T({{q}}) = \frac{ {{n}} }{ {{q}} } = {{n//q}}$
+c) $T(12) = \frac{ {{n}} }{12} = {{n//12}}$
+```
+
+::: {.hint}
+Ersetze $x$ durch die Zahl und rechne den Bruch aus.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-bruch-ein-2
+#| mode: numeric
+#| field-labels: a, b
+#| zufall: |
+#|   b = 4..8
+#|   d = 1..3
+#|   r = 2..6
+#|   a = d*r
+Gegeben ist $T(x) = \frac{ {{a}} }{x - {{b}}}$. Berechne:
+
+a) $T({{b+d}}) =$ _[{{r}}]
+b) $T({{b-d}}) =$ _[-{{r}}]
+#| loesung
+a) $T({{b+d}}) = \frac{ {{a}} }{ {{b+d}} - {{b}} } = \frac{ {{a}} }{ {{d}} } = {{r}}$
+
+b) $T({{b-d}}) = \frac{ {{a}} }{ {{b-d}} - {{b}} } = \frac{ {{a}} }{ -{{d}} } = -{{r}}$
+```
+
+::: {.hint}
+Rechne zuerst den Nenner aus. Beachte das Vorzeichen, wenn der Nenner negativ wird.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-bruch-ein-3
+#| mode: numeric
+#| field-labels: a, b
+#| zufall: |
+#|   c = 2..5
+#|   d = 1..4
+#|   u = 2..9
+Gegeben ist $T(x) = \frac{ {{c}}x }{x + {{d}}}$. Gib die Werte als Bruch oder Dezimalzahl an.
+
+a) $T({{u}}) =$ _[{{c*u}}/{{u+d}}]
+b) $T(0) =$ _[0]
+#| loesung
+a) $T({{u}}) = \frac{ {{c}} \cdot {{u}} }{ {{u}} + {{d}} } = \frac{ {{c*u}} }{ {{u+d}} }$
+
+b) $T(0) = \frac{ {{c}} \cdot 0 }{0 + {{d}}} = \frac{0}{ {{d}} } = 0$. Im Zähler darf $0$ stehen, im Nenner nicht.
+```
+
+::: {.hint}
+Die Variable kommt hier im Zähler **und** im Nenner vor: Ersetze beide.
+:::
+
+**Aufgabe 4** ★★ 🍕 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-bruch-ein-4
+#| mode: numeric
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   K = {60, 120, 180}
+#|   p = {10, 12, 15}
+Die Klasse bestellt für die Abschlussfeier Pizza für {{K}} € und teilt die Rechnung gerecht auf. Bei $x$ Personen
+zahlt jede Person $\frac{ {{K}} }{x}$ Euro.
+
+Wie viel zahlt jede Person bei
+
+a) 3 Personen? _[{{K//3}}] €
+b) 4 Personen? _[{{K//4}}] €
+c) 6 Personen? _[{{K//6}}] €
+
+d) Wie viele Personen sind es, wenn jede Person {{p}} € zahlt? _[{{K//p}}] Personen
+#| loesung
+a) ${{K}} : 3 = {{K//3}}$ €
+
+b) ${{K}} : 4 = {{K//4}}$ €
+
+c) ${{K}} : 6 = {{K//6}}$ €
+
+d) Gesucht ist $x$ mit $\frac{ {{K}} }{x} = {{p}}$. Das gilt für $x = {{K}} : {{p}} = {{K//p}}$ Personen.
+```
+
+::: {.hint}
+Für Teil d) fragst du: „Wie oft passt der Beitrag in die Rechnung?“
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-bruch-ein-5
+#| mode: numeric
+#| zufall: |
+#|   b = 1..4
+#|   d = 2..6
+#|   r = 2..5
+#|   a = d*r
+Für welchen Wert von $x$ hat der Term $\frac{ {{a}} }{x - {{b}}}$ den Wert ${{r}}$?
+
+$x =$ _[{{b+d}}]
+#| loesung
+Der Nenner muss ${{a}} : {{r}} = {{d}}$ sein, denn $\frac{ {{a}} }{ {{d}} } = {{r}}$.
+
+Aus $x - {{b}} = {{d}}$ folgt $x = {{b+d}}$.
+
+Probe: $\frac{ {{a}} }{ {{b+d}} - {{b}} } = \frac{ {{a}} }{ {{d}} } = {{r}}$ ✓
+```
+
+::: {.hint}
+Frage dich: Durch welche Zahl muss man den Zähler teilen, damit der Wert herauskommt? Das ist der Nenner.
+:::
+
+## 2 · Definitionsmenge bestimmen
+
+Die **Definitionsmenge** $D$ enthält alle Zahlen, die man für $x$ einsetzen darf. Für Bruchterme gilt:
+**Der Nenner darf nicht null werden.** Du suchst also die Zahlen, bei denen der Nenner 0 ist, und schließt sie aus.
+
+::: {.merke}
+- Nenner **gleich 0 setzen** und lösen → diese Zahlen werden ausgeschlossen.
+- Ein **Produkt** ist 0, wenn ein Faktor 0 ist: $(x - 1)(x + 3) = 0$ gilt für $x = 1$ und $x = -3$.
+- $x^2 - a^2 = (x - a)(x + a)$ liefert zwei ausgeschlossene Zahlen: $a$ und $-a$.
+- Der **Zähler** spielt für $D$ keine Rolle.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Definitionsmenge eines Produkts"}
+Bestimme die Definitionsmenge von $\frac{5}{(x - 1)(x + 3)}$.
+
+::: {.schritt frage="Wann ist der Nenner null?"}
+Der Nenner darf nicht 0 sein: $(x - 1)(x + 3) \neq 0$.
+:::
+
+::: {.schritt}
+Ein Produkt ist 0, wenn ein Faktor 0 ist. Aus $x - 1 = 0$ folgt $x = 1$, aus $x + 3 = 0$ folgt $x = -3$.
+
+::: {.warum}
+Beide Zahlen machen den Nenner null, also müssen beide ausgeschlossen werden – nicht nur eine.
+:::
+:::
+
+::: {.schritt frage="Wie schreibt man das auf?"}
+$D = \mathbb{Q} \setminus \{-3, 1\}$. Der Zähler $5$ ist egal.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Welche Zahl muss man aus der Definitionsmenge ausschließen?
 
 ```{math-exercise}
 #| label: k8-bruchgl-1
@@ -33,62 +231,164 @@ Setze den Nenner gleich 0.
 a) $-4$ b) $3$
 :::
 
-**Aufgabe 2:** Löse: $\frac{12}{x} = 4$.
+**Aufgabe 2** ★ Welche Zahl wird jeweils ausgeschlossen? Der Zähler darf dich nicht ablenken.
 
 ```{math-exercise}
-#| label: k8-bruchgl-2
-$x =$ _[3]
+#| label: k8-bruch-def-2
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..6
+#|   c = 1..5
+#|   d = 1..9
+#|   e = 2..5
+a) $\frac{x - {{a}}}{x + {{b}}}$: _[-{{b}}]
+b) $\frac{x + {{c}}}{x - {{d}}}$: _[{{d}}]
+c) $\frac{ {{e}}x - 1}{x}$: _[0]
+#| loesung
+a) $x + {{b}} = 0$ ergibt $x = -{{b}}$.
+
+b) $x - {{d}} = 0$ ergibt $x = {{d}}$.
+
+c) Der Nenner ist $x$, also wird $0$ ausgeschlossen.
 ```
 
 ::: {.hint}
-Mal $x$.
+Nur der Nenner zählt. Der Zähler darf null sein, der Nenner nicht.
 :::
 
-::: {.solution}
-$12 = 4x$, $x = 3$.
-:::
-
-**Aufgabe 3:** Löse: $\frac{10}{x - 1} = 5$.
+**Aufgabe 3** ★★ Nenner als Produkt
 
 ```{math-exercise}
-#| label: k8-bruchgl-3
-$x =$ _[3]
+#| label: k8-bruch-def-3
+#| mode: numeric
+#| field-labels: kleinere Zahl, größere Zahl
+#| zufall: |
+#|   c = {1, 2, 3, 5, 7}
+#|   a = 1..6
+#|   b = 1..6
+Welche zwei Zahlen werden bei $\frac{ {{c}} }{(x - {{a}})(x + {{b}})}$ ausgeschlossen?
+
+Kleinere Zahl: _[-{{b}}] Größere Zahl: _[{{a}}]
+#| loesung
+Der Nenner ist 0, wenn ein Faktor 0 ist: $x - {{a}} = 0$ ergibt $x = {{a}}$, und $x + {{b}} = 0$ ergibt $x = -{{b}}$.
+
+Also $D = \mathbb{Q} \setminus \{-{{b}}, {{a}}\}$.
 ```
 
 ::: {.hint}
-Mal $(x - 1)$: $10 = 5(x - 1)$.
+Setze jeden Faktor einzeln gleich 0.
 :::
 
-::: {.solution}
-$10 = 5x - 5$, $x = 3$.
-:::
-
-**Aufgabe 4:** Löse: $\frac{3}{x} + \frac{1}{2} = 2$.
+**Aufgabe 4** ★★ Nenner mit $x^2$
 
 ```{math-exercise}
-#| label: k8-bruchgl-4
-$x =$ _[2]
+#| label: k8-bruch-def-4
+#| mode: numeric
+#| field-labels: kleinere Zahl, größere Zahl
+#| zufall: |
+#|   c = {1, 2, 3, 5}
+#|   a = 2..9
+Welche zwei Zahlen werden bei $\frac{ {{c}} }{x^2 - {{a*a}}}$ ausgeschlossen?
+
+Kleinere Zahl: _[-{{a}}] Größere Zahl: _[{{a}}]
+#| loesung
+$x^2 - {{a*a}} = 0$ ergibt $x^2 = {{a*a}}$, also $x = {{a}}$ oder $x = -{{a}}$.
+
+Auch mit der dritten binomischen Formel: $x^2 - {{a*a}} = (x - {{a}})(x + {{a}})$.
 ```
 
 ::: {.hint}
-$\frac3x = \frac32$.
+Welche Zahlen ergeben beim Quadrieren den Wert, der hinter dem Minus steht? Es gibt zwei.
 :::
 
-::: {.solution}
-$x = 2$.
-:::
-
-**Aufgabe 5:** ⭐ Eine Pumpe füllt ein Becken in 6 Stunden, eine zweite in 3 Stunden. Wie lange brauchen beide zusammen? (Tipp: Pro Stunde schafft die erste $\frac16$ des Beckens.)
+**Aufgabe 5** ★★ Ausgeschlossen ist ein Bruch
 
 ```{math-exercise}
-#| label: k8-bruchgl-5
-_[2] Stunden
+#| label: k8-bruch-def-5
+#| mode: numeric
+#| zufall: |
+#|   k = 2..5
+#|   m = 1..9
+#|   bedingung: ggT(k, m) == 1
+Welche Zahl wird bei $\frac{7}{ {{k}}x - {{m}} }$ ausgeschlossen? Gib sie als Bruch an.
+
+_[{{m}}/{{k}}]
+#| loesung
+${{k}}x - {{m}} = 0$ ergibt ${{k}}x = {{m}}$, also $x = \frac{ {{m}} }{ {{k}} }$.
 ```
 
 ::: {.hint}
-$\frac{t}{6} + \frac{t}{3} = 1$.
+Setze den Nenner gleich 0 und löse nach $x$ auf – das Ergebnis ist hier keine ganze Zahl.
 :::
 
-::: {.solution}
-$\frac{t}{6} + \frac{2t}{6} = 1 \Rightarrow t = 2$ Stunden.
+**Aufgabe 6** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k8-bruch-def-6
+#| mode: numeric
+#| zufall: |
+#|   a = 2..9
+Tom sagt: „Bei $\frac{x + {{a}}}{x - {{a}}}$ muss man $x = {{a}}$ und $x = -{{a}}$ ausschließen, weil beide Zahlen im Term vorkommen.“
+
+Eine der beiden Zahlen schließt Tom zu Unrecht aus. Welche?
+
+_[-{{a}}]
+#| loesung
+Nur der **Nenner** entscheidet: $x - {{a}} = 0$ gilt für $x = {{a}}$. Das ist die einzige verbotene Zahl.
+
+$x = -{{a}}$ macht den Zähler zu 0 – das ist erlaubt. Zu Unrecht ausgeschlossen: $-{{a}}$.
+```
+
+::: {.hint}
+Prüfe für jede der beiden Zahlen, ob sie den Nenner zu 0 macht.
+:::
+
+**Aufgabe 7** ★★★ Wie viele Zahlen werden ausgeschlossen?
+
+```{math-exercise}
+#| label: k8-bruch-def-7
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   c = 2..6
+#|   k = 1..6
+a) $\frac{1}{x^2 + {{c*c}}}$: _[0]
+b) $\frac{1}{(x - {{k}})^2}$: _[1]
+c) $\frac{1}{x^2 - {{c*c}}}$: _[2]
+#| loesung
+a) $x^2 + {{c*c}}$ ist immer größer als 0: Es wird keine Zahl ausgeschlossen, also $0$ Zahlen.
+
+b) $(x - {{k}})^2 = 0$ nur für $x = {{k}}$: genau $1$ Zahl.
+
+c) $x^2 - {{c*c}} = 0$ für $x = {{c}}$ und $x = -{{c}}$: $2$ Zahlen.
+```
+
+::: {.hint}
+Ein Quadrat ist nie negativ. Überlege, wann $x^2 + \text{Zahl}$ gleich 0 werden könnte.
+:::
+
+**Aufgabe 8** ★★ 🏆 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-bruch-def-8
+#| mode: numeric
+#| field-labels: a, b
+#| zufall: |
+#|   K = {60, 120, 180}
+#|   d = 2..6
+Bei einem Gaming-Turnier mit $x$ Anmeldungen bekommt der Sieger einen Pokal. Das Preisgeld von {{K}} € wird gleichmäßig
+auf alle **anderen** Teilnehmenden verteilt. Jede Person bekommt also $\frac{ {{K}} }{x - 1}$ Euro.
+
+a) Welche Anmeldezahl $x$ ergibt keinen Sinn (der Nenner wäre 0)? _[1]
+b) Wie viel Euro bekommt jede Person bei {{d+1}} Anmeldungen? _[{{K//d}}] €
+#| loesung
+a) $x - 1 = 0$ gilt für $x = 1$: Mit nur einer Anmeldung gibt es niemanden, an den man das Geld verteilt.
+
+b) $\frac{ {{K}} }{ {{d+1}} - 1 } = \frac{ {{K}} }{ {{d}} } = {{K//d}}$ €
+```
+
+::: {.hint}
+Bei $x$ Anmeldungen bleiben $x - 1$ Personen übrig.
 :::

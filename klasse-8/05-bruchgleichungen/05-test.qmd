@@ -1,0 +1,159 @@
+---
+title: "Test: Bruchterme und Bruchgleichungen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+Eingabe: Brüche als `3/4`, Terme z. B. als `5*x+3` oder `5x+3`, Nenner mit Klammern, z. B. `(x-4)/(x+4)`.
+Hat eine Gleichung keine Lösung, trage `0` ein.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Definitionsmenge** (3 P.): Welche Zahlen müssen aus der Definitionsmenge ausgeschlossen werden?
+
+```{math-exercise}
+#| label: k8-bruch-test-1
+#| thema: klasse-8/05-bruchgleichungen/01-bruchterme
+#| mode: numeric
+#| field-labels: a, b (kleinere Zahl), b (größere Zahl)
+a) $\frac{4}{x - 5}$: _[5]
+
+b) $\frac{1}{(x + 2)(x - 3)}$: kleinere Zahl _[-2] größere Zahl _[3]
+```
+
+::: {.solution}
+a) $x - 5 = 0$ gilt für $x = 5$. b) Der Nenner ist 0 für $x = -2$ und $x = 3$.
+:::
+
+**Aufgabe 2 – Einsetzen** (2 P.): Gegeben ist $T(x) = \frac{18}{x - 3}$. Berechne:
+
+```{math-exercise}
+#| label: k8-bruch-test-2
+#| thema: klasse-8/05-bruchgleichungen/01-bruchterme
+#| mode: numeric
+#| field-labels: T(6), T(1)
+a) $T(6) =$ _[6]
+
+b) $T(1) =$ _[-9]
+```
+
+::: {.solution}
+a) $\frac{18}{6 - 3} = \frac{18}{3} = 6$. b) $\frac{18}{1 - 3} = \frac{18}{-2} = -9$.
+:::
+
+**Aufgabe 3 – Erweitern** (2 P.): Erweitere $\frac{5}{x + 2}$ mit $(x - 1)$. Der neue Nenner ist $(x + 2)(x - 1)$.
+
+```{math-exercise}
+#| label: k8-bruch-test-3
+#| thema: klasse-8/05-bruchgleichungen/02-erweitern-kuerzen
+#| vars: x
+#| field-labels: Zähler, neue verbotene Zahl
+Zähler (ausmultipliziert): _[5*x-5]
+
+Welche Zahl wird durch das Erweitern zusätzlich ausgeschlossen? _[1]
+```
+
+::: {.solution}
+Zähler: $5 \cdot (x - 1) = 5x - 5$. Neu ausgeschlossen ist $x = 1$, denn dort wird $x - 1 = 0$.
+:::
+
+**Aufgabe 4 – Kürzen** (3 P.): Kürze vollständig.
+
+```{math-exercise}
+#| label: k8-bruch-test-4
+#| thema: klasse-8/05-bruchgleichungen/02-erweitern-kuerzen
+#| vars: x
+#| form: lowest_terms
+#| field-labels: a, b, c
+a) $\frac{3x + 12}{x + 4} =$ _[3]
+
+b) $\frac{x^2 - 16}{x + 4} =$ _[x-4]
+
+c) $\frac{x^2 + 6x + 9}{x^2 - 9} =$ _[(x+3)/(x-3)]
+```
+
+::: {.solution}
+a) $3(x + 4) : (x + 4) = 3$. b) $(x - 4)(x + 4) : (x + 4) = x - 4$. c) $\frac{(x + 3)^2}{(x - 3)(x + 3)} = \frac{x + 3}{x - 3}$.
+:::
+
+**Aufgabe 5 – Addieren** (2 P.): Fasse zusammen.
+
+```{math-exercise}
+#| label: k8-bruch-test-5
+#| thema: klasse-8/05-bruchgleichungen/02-erweitern-kuerzen
+#| vars: x
+#| field-labels: Zähler, b
+a) $\frac{3}{x} + \frac{2}{x + 1} = \frac{\square}{x(x + 1)}$. Zähler: _[5*x+3]
+
+b) $\frac{2x}{x - 1} - \frac{2}{x - 1} =$ _[2]
+```
+
+::: {.solution}
+a) $\frac{3(x + 1) + 2x}{x(x + 1)} = \frac{5x + 3}{x(x + 1)}$. b) $\frac{2x - 2}{x - 1} = \frac{2(x - 1)}{x - 1} = 2$.
+:::
+
+**Aufgabe 6 – Bruchgleichungen lösen** (4 P.): Löse.
+
+```{math-exercise}
+#| label: k8-bruch-test-6
+#| thema: klasse-8/05-bruchgleichungen/03-bruchgleichungen-loesen
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) $\frac{24}{x} = 6$, also $x =$ _[4]
+
+b) $\frac{10}{x - 2} = 2$, also $x =$ _[7]
+
+c) $\frac{5}{x} + \frac{1}{2} = 3$, also $x =$ _[2]
+
+d) $\frac{3}{x + 1} = \frac{6}{x + 4}$, also $x =$ _[2]
+```
+
+::: {.solution}
+a) $24 = 6x$, $x = 4$. b) $10 = 2(x - 2)$, $x = 7$. c) Mal $2x$: $10 + x = 6x$, $x = 2$ (Probe: $2{,}5 + 0{,}5 = 3$). d) Über Kreuz: $3(x + 4) = 6(x + 1)$, $3x + 12 = 6x + 6$, $x = 2$.
+:::
+
+**Aufgabe 7 – Scheinlösung** (2 P.): Löse $\frac{x + 1}{x - 4} = \frac{5}{x - 4}$.
+
+```{math-exercise}
+#| label: k8-bruch-test-7
+#| thema: klasse-8/05-bruchgleichungen/03-bruchgleichungen-loesen
+#| mode: numeric
+#| field-labels: Ergebnis der Rechnung, Anzahl Lösungen
+Nach dem Multiplizieren mit dem Nenner ergibt sich $x =$ _[4]
+
+Anzahl der Lösungen der Gleichung: _[0]
+```
+
+::: {.solution}
+Mal $(x - 4)$: $x + 1 = 5$, also $x = 4$. Diese Zahl ist verboten ($x - 4 = 0$): Scheinlösung, es gibt keine Lösung.
+:::
+
+**Aufgabe 8 – Zusammen arbeiten** (1 P.): 💧 Eine Pumpe leert einen Tank in 12 Stunden, eine zweite in 4 Stunden. Wie lange brauchen beide zusammen?
+
+```{math-exercise}
+#| label: k8-bruch-test-8
+#| thema: klasse-8/05-bruchgleichungen/04-sachaufgaben
+#| mode: numeric
+_[3] Stunden
+```
+
+::: {.solution}
+$\frac{t}{12} + \frac{t}{4} = 1$. Mal $12$: $t + 3t = 12$, also $t = 3$ Stunden.
+:::
+
+**Aufgabe 9 – Gruppenreise** (1 P.): 🚌 Für eine Fahrt wird ein Bus für 360 € gemietet. Weil 3 Personen absagen, zahlt jede der übrigen Personen 30 €. Wie viele Personen hatten sich ursprünglich angemeldet? (Gleichung: $\frac{360}{x - 3} = 30$)
+
+```{math-exercise}
+#| label: k8-bruch-test-9
+#| thema: klasse-8/05-bruchgleichungen/03-bruchgleichungen-loesen
+#| mode: numeric
+_[15] Personen
+```
+
+::: {.solution}
+$360 = 30(x - 3)$, also $x - 3 = 12$ und $x = 15$ Personen.
+:::
+
+:::
