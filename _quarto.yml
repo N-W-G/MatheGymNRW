@@ -164,7 +164,11 @@ website:
         - section: "Grundlagen"
           href: klasse-6/00-grundlagen/index.qmd
           contents:
+            - klasse-6/00-grundlagen/00-eingangstest.qmd
             - klasse-6/00-grundlagen/01-zahlen-rechengesetze.qmd
+            - klasse-6/00-grundlagen/02-brueche-anteile.qmd
+            - klasse-6/00-grundlagen/03-flaechen-einheiten.qmd
+            - klasse-6/00-grundlagen/04-daten.qmd
         - section: "1 · Teiler und Primzahlen"
           href: klasse-6/01-teiler/index.qmd
           contents:
@@ -221,18 +225,36 @@ website:
           href: klasse-6/07-multiplizieren/index.qmd
           contents:
             - klasse-6/07-multiplizieren/01-bruch-mal-zahl.qmd
+            - klasse-6/07-multiplizieren/02-bruch-mal-bruch.qmd
+            - klasse-6/07-multiplizieren/03-durch-brueche-teilen.qmd
+            - klasse-6/07-multiplizieren/04-dezimalzahlen-multiplizieren.qmd
+            - klasse-6/07-multiplizieren/05-dezimalzahlen-dividieren.qmd
+            - klasse-6/07-multiplizieren/06-sachaufgaben-paeckchen.qmd
+            - klasse-6/07-multiplizieren/07-test.qmd
         - section: "8 · Daten auswerten"
           href: klasse-6/08-daten/index.qmd
           contents:
             - klasse-6/08-daten/01-relative-haeufigkeit.qmd
+            - klasse-6/08-daten/02-gruppen-vergleichen.qmd
+            - klasse-6/08-daten/03-kreisdiagramme.qmd
+            - klasse-6/08-daten/04-quartile-boxplot.qmd
+            - klasse-6/08-daten/05-test.qmd
         - section: "9 · Muster und Zahlenfolgen"
           href: klasse-6/09-zahlenfolgen/index.qmd
           contents:
             - klasse-6/09-zahlenfolgen/01-folgen.qmd
+            - klasse-6/09-zahlenfolgen/02-mal-und-teilen.qmd
+            - klasse-6/09-zahlenfolgen/03-plaettchenmuster.qmd
+            - klasse-6/09-zahlenfolgen/04-terme.qmd
+            - klasse-6/09-zahlenfolgen/05-gemischt.qmd
+            - klasse-6/09-zahlenfolgen/06-test.qmd
         - section: "10 · Abbildungen"
           href: klasse-6/10-abbildungen/index.qmd
           contents:
             - klasse-6/10-abbildungen/01-verschieben-spiegeln.qmd
+            - klasse-6/10-abbildungen/02-drehen.qmd
+            - klasse-6/10-abbildungen/03-parkettierungen.qmd
+            - klasse-6/10-abbildungen/04-test.qmd
     - id: klasse-7
       title: "Klasse 7"
       style: docked
