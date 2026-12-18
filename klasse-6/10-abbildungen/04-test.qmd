@@ -1,0 +1,149 @@
+---
+title: "Test: Abbildungen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Verschieben** (4 P.): Verschiebe die Punkte. Trage jeweils die Koordinaten des Bildpunkts ein.
+
+```{math-exercise}
+#| label: k6-abb-test-1
+#| thema: klasse-6/10-abbildungen/01-verschieben-spiegeln
+#| field-labels: A'x, A'y, B'x, B'y
+a) $A(2 \mid -3)$ um 4 nach links und 5 nach oben: $A'($_[-2]$\mid$_[2]$)$
+
+b) $B(-1 \mid 4)$ um 3 nach rechts und 6 nach unten: $B'($_[2]$\mid$_[-2]$)$
+```
+
+::: {.solution}
+a) $A'(2 - 4 \mid -3 + 5) = (-2 \mid 2)$ b) $B'(-1 + 3 \mid 4 - 6) = (2 \mid -2)$
+:::
+
+**Aufgabe 2 – Die Verschiebung bestimmen** (2 P.): Der Punkt $P(-3 \mid 2)$ wird auf $P'(4 \mid -1)$ abgebildet. Gib die Verschiebung an: rechts und oben positiv, links und unten negativ.
+
+```{math-exercise}
+#| label: k6-abb-test-2
+#| thema: klasse-6/10-abbildungen/01-verschieben-spiegeln
+#| field-labels: x-Richtung, y-Richtung
+$x$-Richtung: _[7] $y$-Richtung: _[-3]
+```
+
+::: {.solution}
+$4 - (-3) = 7$ und $-1 - 2 = -3$: 7 nach rechts und 3 nach unten.
+:::
+
+**Aufgabe 3 – Spiegeln** (4 P.): Spiegle $Q(-4 \mid 5)$ an den Koordinatenachsen.
+
+```{math-exercise}
+#| label: k6-abb-test-3
+#| thema: klasse-6/10-abbildungen/01-verschieben-spiegeln
+#| field-labels: y-Achse x, y-Achse y, x-Achse x, x-Achse y
+an der $y$-Achse: $Q'($_[4]$\mid$_[5]$)$
+
+an der $x$-Achse: $Q''($_[-4]$\mid$_[-5]$)$
+```
+
+::: {.solution}
+An der $y$-Achse wechselt $x$ das Vorzeichen: $(4 \mid 5)$. An der $x$-Achse wechselt $y$ das Vorzeichen: $(-4 \mid -5)$.
+:::
+
+**Aufgabe 4 – Zurück zum Original** (2 P.): Ein Punkt wurde an der $x$-Achse gespiegelt und liegt jetzt bei $(3 \mid -6)$. Wo lag er vorher?
+
+```{math-exercise}
+#| label: k6-abb-test-4
+#| thema: klasse-6/10-abbildungen/01-verschieben-spiegeln
+#| field-labels: x, y
+$($_[3]$\mid$_[6]$)$
+```
+
+::: {.solution}
+Noch einmal an der $x$-Achse spiegeln: $(3 \mid 6)$.
+:::
+
+**Aufgabe 5 – Drehen um den Ursprung** (4 P.): Drehe jeden Punkt um $90^\circ$ gegen den Uhrzeigersinn um den Ursprung.
+
+```{math-exercise}
+#| label: k6-abb-test-5
+#| thema: klasse-6/10-abbildungen/02-drehen
+#| field-labels: P'x, P'y, Q'x, Q'y
+$P(5 \mid -2)$: $P'($_[2]$\mid$_[5]$)$
+
+$Q(-3 \mid 4)$: $Q'($_[-4]$\mid$_[-3]$)$
+```
+
+::: {.solution}
+Regel: $(x \mid y) \to (-y \mid x)$. $P'(2 \mid 5)$, $Q'(-4 \mid -3)$.
+:::
+
+**Aufgabe 6 – Drehwinkel** (3 P.): Um wie viel Grad dreht sich …
+
+```{math-exercise}
+#| label: k6-abb-test-6
+#| thema: klasse-6/10-abbildungen/02-drehen
+#| field-labels: Stundenzeiger, Minutenzeiger, Windrad
+a) der Stundenzeiger von 2 Uhr bis 6 Uhr? _[120]$^\circ$
+
+b) der Minutenzeiger in 25 Minuten? _[150]$^\circ$
+
+c) ein regelmäßiges Fünfeck um seinen Mittelpunkt bis zur nächsten Deckungslage (kleinster Drehwinkel)? _[72]$^\circ$
+```
+
+::: {.solution}
+a) $4 \cdot 30^\circ = 120^\circ$ b) $25 \cdot 6^\circ = 150^\circ$ c) $360^\circ : 5 = 72^\circ$
+:::
+
+**Aufgabe 7 – Winkel um einen Punkt** (4 P.):
+
+```{math-exercise}
+#| label: k6-abb-test-7
+#| thema: klasse-6/10-abbildungen/03-parkettierungen
+#| field-labels: Quadrate, Sechsecke, Fehlender Winkel, Lücke
+a) Wie viele Quadrate passen genau um einen Punkt? _[4]
+
+b) Wie viele regelmäßige Sechsecke ($120^\circ$) passen genau um einen Punkt? _[3]
+
+c) Ein Quadrat ($90^\circ$), ein Sechseck ($120^\circ$) und ein Dreieck ($60^\circ$) liegen an einem Punkt. Wie groß ist der Winkel, der bis $360^\circ$ fehlt? _[90]$^\circ$
+
+d) Drei regelmäßige Fünfecke ($108^\circ$) liegen an einem Punkt. Wie groß ist die Lücke? _[36]$^\circ$
+```
+
+::: {.solution}
+a) $360 : 90 = 4$ b) $360 : 120 = 3$ c) $360 - 90 - 120 - 60 = 90$ d) $360 - 3 \cdot 108 = 36$
+:::
+
+**Aufgabe 8 – Parkettiert das Vieleck allein?** (3 P.): Schreibe jeweils *ja* oder *nein*.
+
+```{math-exercise}
+#| label: k6-abb-test-8
+#| thema: klasse-6/10-abbildungen/03-parkettierungen
+#| mode: string_ci
+#| field-labels: Dreieck, Achteck, Sechseck
+a) gleichseitiges Dreieck ($60^\circ$): __[ja]
+
+b) regelmäßiges Achteck ($135^\circ$): __[nein]
+
+c) regelmäßiges Sechseck ($120^\circ$): __[ja]
+```
+
+::: {.solution}
+a) $360 : 60 = 6$, geht auf: ja. b) $360 : 135 = 2{,}67$, geht nicht auf: nein. c) $360 : 120 = 3$: ja.
+:::
+
+**Aufgabe 9 – 🏔️ Sachaufgabe** (4 P.): Ein Berggipfel liegt bei $G(-3 \mid 4)$. Die Seeoberfläche ist die $x$-Achse, ein Kästchen sind $10\,\text{m}$. Das Spiegelbild im See entsteht durch Spiegelung an der $x$-Achse. Gib die Koordinaten von $G'$ an und wie weit $G$ und $G'$ voneinander entfernt sind.
+
+```{math-exercise}
+#| label: k6-abb-test-9
+#| thema: klasse-6/10-abbildungen/01-verschieben-spiegeln
+#| field-labels: x, y, Abstand
+$G'($_[-3]$\mid$_[-4]$)$ Abstand: _[80] m
+```
+
+::: {.solution}
+$G'(-3 \mid -4)$. Der Abstand ist $4 + 4 = 8$ Kästchen, also $80\,\text{m}$.
+:::
+
+:::
