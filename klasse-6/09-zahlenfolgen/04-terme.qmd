@@ -1,0 +1,506 @@
+---
+title: "Folgen mit Termen beschreiben"
+description: "Die n-te Zahl einer Folge mit einer Rechenvorschrift (Term) beschreiben, berechnen und finden."
+engine: markdown
+---
+
+Wer die **100. Zahl** einer Folge braucht, möchte nicht 99 Zahlen davor aufschreiben. Besser ist eine
+**Rechenvorschrift**, mit der man jede Zahl der Folge direkt ausrechnet. Sie heißt **Term**; der Buchstabe
+$n$ steht dabei für die **Nummer** der Zahl (1., 2., 3., …).
+
+::: {.merke}
+Die Folge $5, 8, 11, 14, \ldots$ hat den Term $3 \cdot n + 2$:
+
+- $n = 1$: $3 \cdot 1 + 2 = 5$ (1. Zahl)
+- $n = 2$: $3 \cdot 2 + 2 = 8$ (2. Zahl)
+- $n = 10$: $3 \cdot 10 + 2 = 32$ (10. Zahl)
+:::
+
+## 1 · Zahlen einer Folge mit dem Term berechnen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term 4·n + 1"}
+Die $n$-te Zahl einer Folge ist $4 \cdot n + 1$. Berechne die 1., die 5. und die 20. Zahl.
+
+::: {.schritt frage="Was setzt du für n ein?"}
+Die Nummer der Zahl: bei der 5. Zahl ist $n = 5$.
+:::
+
+::: {.schritt}
+1. Zahl: $4 \cdot 1 + 1 = 5$. 5. Zahl: $4 \cdot 5 + 1 = 21$. 20. Zahl: $4 \cdot 20 + 1 = 81$.
+
+::: {.warum}
+Erst malnehmen, dann dazuzählen: Punktrechnung kommt vor Strichrechnung.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-folgen-ein-1
+#| field-labels: 1. Zahl, 2. Zahl, 3. Zahl
+#| zufall: |
+#|   a = 2..5
+#|   b = 1..6
+Die $n$-te Zahl einer Folge ist ${{a}} \cdot n + {{b}}$. Berechne die ersten drei Zahlen.
+
+1. Zahl: _[{{a+b}}] 2. Zahl: _[{{2*a+b}}] 3. Zahl: _[{{3*a+b}}]
+#| loesung
+${{a}} \cdot 1 + {{b}} = {{a+b}}$, ${{a}} \cdot 2 + {{b}} = {{2*a+b}}$, ${{a}} \cdot 3 + {{b}} = {{3*a+b}}$.
+```
+
+::: {.hint}
+Setze nacheinander $n = 1$, $n = 2$ und $n = 3$ ein.
+:::
+
+**Aufgabe 2** ★ Mit Minus
+
+```{math-exercise}
+#| label: k6-folgen-ein-2
+#| field-labels: 1. Zahl, 2. Zahl, 3. Zahl
+#| zufall: |
+#|   a = 3..8
+#|   b = 1..2
+Die $n$-te Zahl einer Folge ist ${{a}} \cdot n - {{b}}$. Berechne die ersten drei Zahlen.
+
+1. Zahl: _[{{a-b}}] 2. Zahl: _[{{2*a-b}}] 3. Zahl: _[{{3*a-b}}]
+#| loesung
+${{a}} \cdot 1 - {{b}} = {{a-b}}$, ${{a}} \cdot 2 - {{b}} = {{2*a-b}}$, ${{a}} \cdot 3 - {{b}} = {{3*a-b}}$.
+```
+
+::: {.hint}
+Malnehmen zuerst, dann abziehen.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k6-folgen-fort-2
+#| field-labels: 1., 10., 100.
+Die $n$-te Zahl einer Folge ist $5 \cdot n - 2$. Berechne die 1., die 10. und die 100. Zahl.
+
+1.: _[3]
+10.: _[48]
+100.: _[498]
+```
+
+::: {.hint}
+Setze $n = 1$, $n = 10$, $n = 100$ ein.
+:::
+
+::: {.solution}
+$3$; $48$; $498$.
+:::
+
+**Aufgabe 4** ★★ Spätere Zahlen
+
+```{math-exercise}
+#| label: k6-folgen-ein-3
+#| field-labels: 10. Zahl, 50. Zahl
+#| zufall: |
+#|   a = 2..9
+#|   b = 1..9
+Die $n$-te Zahl einer Folge ist ${{a}} \cdot n + {{b}}$.
+
+Die 10. Zahl: _[{{10*a+b}}] Die 50. Zahl: _[{{50*a+b}}]
+#| loesung
+${{a}} \cdot 10 + {{b}} = {{10*a}} + {{b}} = {{10*a+b}}$.
+
+${{a}} \cdot 50 + {{b}} = {{50*a}} + {{b}} = {{50*a+b}}$.
+```
+
+::: {.hint}
+Setze $n = 10$ und $n = 50$ ein.
+:::
+
+**Aufgabe 5** ★★★ Zwei Folgen vergleichen
+
+```{math-exercise}
+#| label: k6-folgen-ein-4
+#| mode: string
+#| field-labels: n = 1, n = 10
+#| zufall: |
+#|   a = 2..5
+#|   c = 2..6
+#|   b = 5..30
+#|   d = 1..30
+#|   bedingung: a != c
+#|   bedingung: a + b != c + d
+#|   bedingung: 10*a + b != 10*c + d
+#|   s1 = (a + b > c + d) and ">" or "<"
+#|   s2 = (10*a + b > 10*c + d) and ">" or "<"
+Folge A hat den Term ${{a}} \cdot n + {{b}}$, Folge B hat den Term ${{c}} \cdot n + {{d}}$.
+
+Setze $>$ oder $<$ ein. Für $n = 1$ ist A _[{{s1}}] B. Für $n = 10$ ist A _[{{s2}}] B.
+#| loesung
+$n = 1$: A: ${{a}} + {{b}} = {{a+b}}$, B: ${{c}} + {{d}} = {{c+d}}$. Also A ${{s1}}$ B.
+
+$n = 10$: A: ${{10*a+b}}$, B: ${{10*c+d}}$. Also A ${{s2}}$ B.
+```
+
+::: {.hint}
+Rechne für jeden Wert von $n$ beide Folgen aus und vergleiche die Ergebnisse.
+:::
+
+**Aufgabe 6** ★★ 🚲 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-folgen-ein-5
+#| field-labels: 2 Stunden, 5 Stunden, 8 Stunden
+#| zufall: |
+#|   g = 3..5
+#|   p = 2..4
+Ein Fahrradverleih rechnet so: ${{g}}$ € Grundgebühr und ${{p}}$ € für **jede** Stunde. Die Kosten für $n$ Stunden sind also ${{p}} \cdot n + {{g}}$ (in Euro).
+
+Kosten für 2 Stunden: _[{{2*p+g}}] € Für 5 Stunden: _[{{5*p+g}}] € Für 8 Stunden: _[{{8*p+g}}] €
+#| loesung
+${{p}} \cdot 2 + {{g}} = {{2*p+g}}$, ${{p}} \cdot 5 + {{g}} = {{5*p+g}}$, ${{p}} \cdot 8 + {{g}} = {{8*p+g}}$.
+```
+
+::: {.hint}
+Für $n$ setzt du die Anzahl der Stunden ein.
+:::
+
+## 2 · Den Term zu einer Folge finden
+
+Jetzt andersherum: Die Zahlen sind gegeben, du suchst die Rechenvorschrift. Gib sie mit dem Buchstaben `n` ein.
+
+::: {.merke}
+Bei der Folge $5, 8, 11, 14, \ldots$ ist der Abstand $3$. Also kommt im Term „$3 \cdot n$“ vor.
+
+Vergleiche $3 \cdot n$ mit der Folge: Für $n = 1$ ergibt es $3$, aber die 1. Zahl ist $5$. Es fehlen $2$, also
+lautet der Term $3 \cdot n + 2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term zur Folge 7, 11, 15, 19"}
+Finde einen Term für die $n$-te Zahl der Folge $7, 11, 15, 19, \ldots$
+
+::: {.schritt frage="Wie groß ist der Abstand?"}
+$11 - 7 = 4$. Der Term beginnt mit $4 \cdot n$.
+:::
+
+::: {.schritt frage="Was passt für n = 1?"}
+$4 \cdot 1 = 4$, aber die 1. Zahl ist $7$. Es fehlen $7 - 4 = 3$.
+:::
+
+::: {.schritt}
+Term: $4 \cdot n + 3$. Probe: $n = 2$: $4 \cdot 2 + 3 = 11$ ✓
+
+::: {.warum}
+Mit einer **Probe** bei einer zweiten Zahl merkst du, ob der Term wirklich passt.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Vielfache
+
+```{math-exercise}
+#| label: k6-folgen-term-1
+#| vars: n
+#| zufall: |
+#|   a = 3..9
+Gib einen Term für die $n$-te Zahl der Folge ${{a}}, {{2*a}}, {{3*a}}, {{4*a}}, \ldots$ an.
+
+Term: __[{{a}}*n]
+#| loesung
+Die Folge wächst um ${{a}}$. Für $n = 1$ ergibt ${{a}} \cdot 1 = {{a}}$ schon die 1. Zahl. Term: ${{a}} \cdot n$.
+```
+
+::: {.hint}
+Wie groß ist der Abstand? Passt dieser Faktor schon zur 1. Zahl?
+:::
+
+**Aufgabe 2** ★ Mit Zusatz
+
+```{math-exercise}
+#| label: k6-folgen-term-2
+#| vars: n
+#| zufall: |
+#|   a = 2..5
+#|   b = 1..3
+Gib einen Term für die $n$-te Zahl der Folge ${{a+b}}, {{2*a+b}}, {{3*a+b}}, {{4*a+b}}, \ldots$ an.
+
+Term: __[{{a}}*n + {{b}}]
+#| loesung
+Abstand: ${{a}}$, also ${{a}} \cdot n$. Für $n = 1$ ergibt das ${{a}}$, die 1. Zahl ist ${{a+b}}$. Es fehlen ${{b}}$.
+
+Term: ${{a}} \cdot n + {{b}}$.
+```
+
+::: {.hint}
+Zuerst den Abstand bestimmen, dann prüfen, was für $n = 1$ noch fehlt.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k6-folgen-fort-3
+#| vars: n
+Gib einen Term für die $n$-te Zahl der Folge $6, 8, 10, 12, \ldots$ an.
+
+Term: __[2*n + 4]
+```
+
+::: {.hint}
+Die Folge wächst um 2. Vergleiche mit $2 \cdot n$: $2, 4, 6, \ldots$
+:::
+
+::: {.solution}
+$2 \cdot n + 4$.
+:::
+
+**Aufgabe 4** ★★ Größere Zahlen
+
+```{math-exercise}
+#| label: k6-folgen-term-3
+#| vars: n
+#| zufall: |
+#|   a = 3..9
+#|   b = 4..9
+Gib einen Term für die $n$-te Zahl der Folge ${{a+b}}, {{2*a+b}}, {{3*a+b}}, {{4*a+b}}, \ldots$ an.
+
+Term: __[{{a}}*n + {{b}}]
+#| loesung
+Abstand: ${{a}}$, also ${{a}} \cdot n$. Für $n = 1$ ergibt das ${{a}}$, die 1. Zahl ist ${{a+b}}$. Es fehlen ${{b}}$.
+
+Term: ${{a}} \cdot n + {{b}}$. Probe: $n = 2$: ${{a}} \cdot 2 + {{b}} = {{2*a+b}}$ ✓
+```
+
+::: {.hint}
+Wenn dein Term für $n = 1$ nicht die 1. Zahl ergibt, fehlt noch eine Zahl zum Dazuzählen.
+:::
+
+**Aufgabe 5** ★★ Mit Minus
+
+```{math-exercise}
+#| label: k6-folgen-term-4
+#| vars: n
+#| zufall: |
+#|   a = 4..9
+#|   b = 1..3
+Gib einen Term für die $n$-te Zahl der Folge ${{a-b}}, {{2*a-b}}, {{3*a-b}}, {{4*a-b}}, \ldots$ an.
+
+Term: __[{{a}}*n - {{b}}]
+#| loesung
+Abstand: ${{a}}$, also ${{a}} \cdot n$. Für $n = 1$ ergibt das ${{a}}$, die 1. Zahl ist ${{a-b}}$. Es sind ${{b}}$ zu viel.
+
+Term: ${{a}} \cdot n - {{b}}$. Probe: $n = 2$: ${{a}} \cdot 2 - {{b}} = {{2*a-b}}$ ✓
+```
+
+::: {.hint}
+Ist die 1. Zahl kleiner als der Abstand, musst du etwas abziehen.
+:::
+
+**Aufgabe 6** ★★★ Fallende Folge
+
+```{math-exercise}
+#| label: k6-folgen-term-5
+#| vars: n
+#| zufall: |
+#|   a = 2..5
+#|   b = 20..30
+Eine Folge fällt: ${{b-a}}, {{b-2*a}}, {{b-3*a}}, {{b-4*a}}, \ldots$ Sie beginnt bei ${{b-a}}$.
+
+Gib einen Term für die $n$-te Zahl an: __[{{b}} - {{a}}*n]
+#| loesung
+Die Zahlen fallen jedes Mal um ${{a}}$. Starte bei ${{b}}$ und ziehe ${{a}} \cdot n$ ab.
+
+Probe: $n = 1$: ${{b}} - {{a}} = {{b-a}}$ ✓, $n = 2$: ${{b}} - {{2*a}} = {{b-2*a}}$ ✓
+```
+
+::: {.hint}
+Hier wird nicht mehr dazugezählt, sondern abgezogen. Von welcher Zahl aus startet das Abziehen?
+:::
+
+**Aufgabe 7** ★★ 🃏 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-folgen-term-6
+#| vars: n
+#| field-labels: Term, Nach 10 Wochen
+#| zufall: |
+#|   s = 10..20
+#|   d = 3..6
+Lea hat schon ${{s}}$ Sammelkarten und kauft jede Woche ${{d}}$ neue dazu. Nach $n$ Wochen hat sie $T(n)$ Karten.
+
+Gib einen Term für $T(n)$ an: __[{{s}} + {{d}}*n] Wie viele Karten hat sie nach 10 Wochen? _[{{s+10*d}}]
+#| loesung
+${{s}} + {{d}} \cdot n$. Für $n = 10$: ${{s}} + {{d}} \cdot 10 = {{s}} + {{10*d}} = {{s+10*d}}$ Karten.
+```
+
+::: {.hint}
+Für die Rechnung nach 10 Wochen setzt du in deinen Term $n = 10$ ein.
+:::
+
+## 3 · Den Term zu einem Plättchenmuster finden
+
+Auch für Plättchenmuster kannst du einen Term angeben: Er sagt dir, wie viele Plättchen die **$n$-te Figur** hat.
+
+::: {.merke}
+Zuerst zählen, **wie viele Plättchen jedes Mal dazukommen** ($d$ = Abstand). Dann $d \cdot n$ mit der Anzahl in Figur 1 vergleichen und ergänzen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term für das Winkelmuster"}
+```{=html}
+<svg viewBox="0 0 272 126" width="272" role="img" aria-label="Winkelmuster aus Plättchen: Figur 1 hat 3, Figur 2 hat 5, Figur 3 hat 7 Plättchen"><circle cx="18" cy="84" r="8" fill="#3b5bdb"/><circle cx="18" cy="62" r="8" fill="#3b5bdb"/><circle cx="40" cy="84" r="8" fill="#3b5bdb"/><text x="29.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="92" cy="84" r="8" fill="#3b5bdb"/><circle cx="92" cy="62" r="8" fill="#3b5bdb"/><circle cx="92" cy="40" r="8" fill="#3b5bdb"/><circle cx="114" cy="84" r="8" fill="#3b5bdb"/><circle cx="136" cy="84" r="8" fill="#3b5bdb"/><text x="114.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="188" cy="84" r="8" fill="#3b5bdb"/><circle cx="188" cy="62" r="8" fill="#3b5bdb"/><circle cx="188" cy="40" r="8" fill="#3b5bdb"/><circle cx="188" cy="18" r="8" fill="#3b5bdb"/><circle cx="210" cy="84" r="8" fill="#3b5bdb"/><circle cx="232" cy="84" r="8" fill="#3b5bdb"/><circle cx="254" cy="84" r="8" fill="#3b5bdb"/><text x="221.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+Gib einen Term für die Anzahl der Plättchen der $n$-ten Figur an.
+
+::: {.schritt frage="Zahlenfolge und Abstand?"}
+$3, 5, 7, \ldots$ Der Abstand ist $2$, der Term beginnt mit $2 \cdot n$.
+:::
+
+::: {.schritt frage="Was fehlt für n = 1?"}
+$2 \cdot 1 = 2$, aber Figur 1 hat $3$ Plättchen. Es fehlt $1$.
+:::
+
+::: {.schritt}
+Term: $2 \cdot n + 1$. Figur 10: $2 \cdot 10 + 1 = 21$ Plättchen.
+
+::: {.warum}
+Man sieht es auch am Bild: Jeder Arm des Winkels hat $n$ Plättchen, dazu kommt das eine Eck-Plättchen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Kreuz
+
+```{=html}
+<svg viewBox="0 0 392 192" width="392" role="img" aria-label="Kreuzmuster aus Plättchen: Figur 1 hat 5, Figur 2 hat 9, Figur 3 hat 13 Plättchen"><circle cx="18" cy="128" r="8" fill="#3b5bdb"/><circle cx="40" cy="150" r="8" fill="#3b5bdb"/><circle cx="40" cy="128" r="8" fill="#3b5bdb"/><circle cx="40" cy="106" r="8" fill="#3b5bdb"/><circle cx="62" cy="128" r="8" fill="#3b5bdb"/><text x="40.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="108" cy="106" r="8" fill="#3b5bdb"/><circle cx="130" cy="106" r="8" fill="#3b5bdb"/><circle cx="152" cy="150" r="8" fill="#3b5bdb"/><circle cx="152" cy="128" r="8" fill="#3b5bdb"/><circle cx="152" cy="106" r="8" fill="#3b5bdb"/><circle cx="152" cy="84" r="8" fill="#3b5bdb"/><circle cx="152" cy="62" r="8" fill="#3b5bdb"/><circle cx="174" cy="106" r="8" fill="#3b5bdb"/><circle cx="196" cy="106" r="8" fill="#3b5bdb"/><text x="152.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="242" cy="84" r="8" fill="#3b5bdb"/><circle cx="264" cy="84" r="8" fill="#3b5bdb"/><circle cx="286" cy="84" r="8" fill="#3b5bdb"/><circle cx="308" cy="150" r="8" fill="#3b5bdb"/><circle cx="308" cy="128" r="8" fill="#3b5bdb"/><circle cx="308" cy="106" r="8" fill="#3b5bdb"/><circle cx="308" cy="84" r="8" fill="#3b5bdb"/><circle cx="308" cy="62" r="8" fill="#3b5bdb"/><circle cx="308" cy="40" r="8" fill="#3b5bdb"/><circle cx="308" cy="18" r="8" fill="#3b5bdb"/><circle cx="330" cy="84" r="8" fill="#3b5bdb"/><circle cx="352" cy="84" r="8" fill="#3b5bdb"/><circle cx="374" cy="84" r="8" fill="#3b5bdb"/><text x="308.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-plm-1
+#| vars: n
+#| field-labels: Term, Figur 20
+Term: __[4*n + 1] Wie viele Plättchen hat Figur 20? _[81]
+```
+
+::: {.hint}
+Wie viele Plättchen kommen jedes Mal dazu? Wie viele hat Figur 1?
+:::
+
+::: {.solution}
+$4 \cdot n + 1$. Figur 20: $4 \cdot 20 + 1 = 81$.
+:::
+
+**Aufgabe 2** ★ Zwei Reihen
+
+```{=html}
+<svg viewBox="0 0 272 82" width="272" role="img" aria-label="Zwei Reihen aus Plättchen: Figur 1 hat 4, Figur 2 hat 6, Figur 3 hat 8 Plättchen"><circle cx="18" cy="40" r="8" fill="#3b5bdb"/><circle cx="18" cy="18" r="8" fill="#3b5bdb"/><circle cx="40" cy="40" r="8" fill="#3b5bdb"/><circle cx="40" cy="18" r="8" fill="#3b5bdb"/><text x="29.0" y="72" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="92" cy="40" r="8" fill="#3b5bdb"/><circle cx="92" cy="18" r="8" fill="#3b5bdb"/><circle cx="114" cy="40" r="8" fill="#3b5bdb"/><circle cx="114" cy="18" r="8" fill="#3b5bdb"/><circle cx="136" cy="40" r="8" fill="#3b5bdb"/><circle cx="136" cy="18" r="8" fill="#3b5bdb"/><text x="114.0" y="72" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="188" cy="40" r="8" fill="#3b5bdb"/><circle cx="188" cy="18" r="8" fill="#3b5bdb"/><circle cx="210" cy="40" r="8" fill="#3b5bdb"/><circle cx="210" cy="18" r="8" fill="#3b5bdb"/><circle cx="232" cy="40" r="8" fill="#3b5bdb"/><circle cx="232" cy="18" r="8" fill="#3b5bdb"/><circle cx="254" cy="40" r="8" fill="#3b5bdb"/><circle cx="254" cy="18" r="8" fill="#3b5bdb"/><text x="221.0" y="72" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-plm-2
+#| vars: n
+#| field-labels: Term, Figur 15
+Term: __[2*n + 2] Wie viele Plättchen hat Figur 15? _[32]
+```
+
+::: {.hint}
+Das Muster wächst um eine Spalte. Wie viele Plättchen hat sie? Vergleiche mit $2 \cdot n$.
+:::
+
+::: {.solution}
+$2 \cdot n + 2$. Figur 15: $2 \cdot 15 + 2 = 32$.
+:::
+
+**Aufgabe 3** ★★ Beet
+
+```{=html}
+<svg viewBox="0 0 344 148" width="344" role="img" aria-label="Gepflasterte Beete: Beet 1 mal 1 hat 8, Beet 2 mal 2 hat 12, Beet 3 mal 3 hat 16 Pflastersteine am Rand"><rect x="10" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="10" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="10" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="32" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="32" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="32" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="54" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="54" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="54" y="54" width="20" height="20" fill="#3b5bdb"/><text x="43.0" y="138" text-anchor="middle" font-size="13" fill="#2b3648">Beet 1×1</text><rect x="106" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="106" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="106" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="106" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="128" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="128" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="128" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="128" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="150" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="150" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="150" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="150" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="172" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="172" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="172" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="172" y="76" width="20" height="20" fill="#3b5bdb"/><text x="150.0" y="138" text-anchor="middle" font-size="13" fill="#2b3648">Beet 2×2</text><rect x="224" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="224" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="224" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="224" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="224" y="98" width="20" height="20" fill="#3b5bdb"/><rect x="246" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="246" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="246" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="246" y="76" width="20" height="20" fill="#d3f0d3"/><rect x="246" y="98" width="20" height="20" fill="#3b5bdb"/><rect x="268" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="268" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="268" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="268" y="76" width="20" height="20" fill="#d3f0d3"/><rect x="268" y="98" width="20" height="20" fill="#3b5bdb"/><rect x="290" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="290" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="290" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="290" y="76" width="20" height="20" fill="#d3f0d3"/><rect x="290" y="98" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="98" width="20" height="20" fill="#3b5bdb"/><text x="279.0" y="138" text-anchor="middle" font-size="13" fill="#2b3648">Beet 3×3</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-plm-3
+#| vars: n
+#| field-labels: Term, Beet 25×25
+Term für die Pflastersteine um ein Beet $n \times n$: __[4*n + 4]
+
+Wie viele Steine braucht ein Beet $25 \times 25$? _[104]
+```
+
+::: {.hint}
+Wie viele Steine kommen jedes Mal dazu? Wie viele sind es bei Beet $1 \times 1$?
+:::
+
+::: {.solution}
+$8, 12, 16, \ldots$ Abstand $4$, also $4 \cdot n$. Für $n = 1$ fehlen $4$: Term $4 \cdot n + 4$. Beet $25 \times 25$: $4 \cdot 25 + 4 = 104$.
+:::
+
+**Aufgabe 4** ★★ Kopfrechnen mit Term
+
+```{math-exercise}
+#| label: k6-folgen-plm-4
+#| field-labels: Figur 10, Figur 30
+#| zufall: |
+#|   a = 2..6
+#|   b = 1..4
+In einem Muster hat die $n$-te Figur ${{a}} \cdot n + {{b}}$ Plättchen. Figur 1 hat ${{a+b}}$ Plättchen.
+
+Figur 10: _[{{10*a+b}}] Figur 30: _[{{30*a+b}}]
+#| loesung
+${{a}} \cdot 10 + {{b}} = {{10*a+b}}$ und ${{a}} \cdot 30 + {{b}} = {{30*a+b}}$.
+```
+
+::: {.hint}
+Setze die Nummer der Figur für $n$ ein.
+:::
+
+**Aufgabe 5** ★★★ Streichholz-Häuser
+
+Aus Streichhölzern wird eine Kette von Häuschen gelegt. Jedes Häuschen hat ein Quadrat und ein Dach.
+
+```{=html}
+<svg viewBox="0 0 280 94" width="280" role="img" aria-label="Kette aus Häuschen, gelegt mit Streichhölzern: Figur 1 hat 6, Figur 2 hat 11, Figur 3 hat 16 Hölzer"><line x1="10" y1="26" x2="10" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="40" y1="26" x2="40" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="10" y1="56" x2="40" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="10" y1="26" x2="40" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="10" y1="26" x2="25.0" y2="6" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="25.0" y1="6" x2="40" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><text x="25.0" y="84" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><line x1="80" y1="26" x2="80" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="26" x2="110" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="140" y1="26" x2="140" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="80" y1="56" x2="110" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="80" y1="26" x2="110" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="80" y1="26" x2="95.0" y2="6" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="95.0" y1="6" x2="110" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="56" x2="140" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="26" x2="140" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="26" x2="125.0" y2="6" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="125.0" y1="6" x2="140" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><text x="110.0" y="84" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><line x1="180" y1="26" x2="180" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="210" y1="26" x2="210" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="240" y1="26" x2="240" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="270" y1="26" x2="270" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="180" y1="56" x2="210" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="180" y1="26" x2="210" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="180" y1="26" x2="195.0" y2="6" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="195.0" y1="6" x2="210" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="210" y1="56" x2="240" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="210" y1="26" x2="240" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="210" y1="26" x2="225.0" y2="6" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="225.0" y1="6" x2="240" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="240" y1="56" x2="270" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="240" y1="26" x2="270" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="240" y1="26" x2="255.0" y2="6" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="255.0" y1="6" x2="270" y2="26" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><text x="225.0" y="84" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-plm-5
+#| vars: n
+#| field-labels: Term, 12 Häuschen
+Term für die Anzahl der Hölzer bei $n$ Häuschen: __[5*n + 1]
+
+Wie viele Hölzer braucht eine Kette aus 12 Häuschen? _[61]
+```
+
+::: {.hint}
+Zähle die Hölzer für 1, 2 und 3 Häuschen. Das erste Haus braucht mehr Hölzer als jedes weitere. Warum?
+:::
+
+::: {.solution}
+$6, 11, 16, \ldots$ Abstand $5$: Jedes weitere Haus braucht $5$ Hölzer (gemeinsame Wand). Term: $5 \cdot n + 1$.
+
+12 Häuschen: $5 \cdot 12 + 1 = 61$ Hölzer.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+Zwei Folgen haben die Terme $3 \cdot n + 10$ und $5 \cdot n$. Die zweite beginnt kleiner, wird aber schneller größer. Bei welcher Nummer $n$ sind **beide Zahlen gleich**?
+
+```{math-exercise}
+#| label: k6-folgen-term-7
+#| field-labels: n
+n = _[5]
+```
+
+::: {.hint}
+Rechne für $n = 1, 2, 3, \ldots$ beide Terme aus, bis sie gleich sind.
+:::
+
+::: {.solution}
+$n = 5$: $3 \cdot 5 + 10 = 25$ und $5 \cdot 5 = 25$.
+:::

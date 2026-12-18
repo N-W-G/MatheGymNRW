@@ -1,0 +1,412 @@
+---
+title: "Folgen mit Malnehmen und Teilen"
+description: "Folgen, bei denen jede Zahl mit demselben Faktor multipliziert oder durch dieselbe Zahl geteilt wird."
+engine: markdown
+---
+
+Nicht jede Folge wächst durch Plus. Manche Folgen **vervielfachen** sich: Eine Zahl wird immer mit derselben
+Zahl malgenommen. Das geht sehr schnell: Wer $1$ immer verdoppelt, ist nach 9 Schritten schon bei $512$.
+Andere Folgen werden immer wieder **geteilt** und schrumpfen.
+
+::: {.merke}
+- Prüfe, ob zwischen den Nachbarzahlen **mal** oder **geteilt** gerechnet wird, nicht nur plus oder minus.
+- Den Faktor findest du so: $\text{zweite} : \text{erste}$.
+:::
+
+## 1 · Immer mal dieselbe Zahl
+
+### Vorgemacht
+
+::: {.schrittweise titel="3, 6, 12, 24, … fortsetzen"}
+Setze die Folge $3, 6, 12, 24, \ldots$ fort: die nächsten beiden Zahlen.
+
+::: {.schritt frage="Ist es ein Plus-Abstand?"}
+$6 - 3 = 3$, aber $12 - 6 = 6$. Der Abstand ist **nicht** gleich, also ist es keine Plus-Folge.
+:::
+
+::: {.schritt frage="Welcher Faktor passt?"}
+$3 \cdot 2 = 6$, $6 \cdot 2 = 12$, $12 \cdot 2 = 24$. Jede Zahl wird mit $2$ malgenommen.
+
+::: {.warum}
+Teile die zweite Zahl durch die erste: $6 : 3 = 2$. So erkennst du den Faktor direkt.
+:::
+:::
+
+::: {.schritt}
+$24 \cdot 2 = 48$ und $48 \cdot 2 = 96$. Die Folge lautet $3, 6, 12, 24, 48, 96, \ldots$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-folgen-mal-1
+#| field-labels: 5. Zahl, 6. Zahl
+#| zufall: |
+#|   s = 1..5
+#|   k = {2, 3}
+Setze fort: ${{s}}, {{s*k}}, {{s*k*k}}, {{s*k*k*k}}, \ldots$
+
+Die nächsten beiden Zahlen: _[{{s*k*k*k*k}}] _[{{s*k*k*k*k*k}}]
+#| loesung
+Der Faktor ist ${{s*k}} : {{s}} = {{k}}$.
+
+${{s*k*k*k}} \cdot {{k}} = {{s*k*k*k*k}}$ und ${{s*k*k*k*k}} \cdot {{k}} = {{s*k*k*k*k*k}}$.
+```
+
+::: {.hint}
+Wie oft passt die erste Zahl in die zweite? Mit dieser Zahl immer weiter malnehmen.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-folgen-mal-2
+#| field-labels: 5. Zahl, 6. Zahl
+#| zufall: |
+#|   s = 1..3
+#|   k = {4, 5}
+Setze fort: ${{s}}, {{s*k}}, {{s*k*k}}, {{s*k*k*k}}, \ldots$
+
+Die nächsten beiden Zahlen: _[{{s*k*k*k*k}}] _[{{s*k*k*k*k*k}}]
+#| loesung
+Der Faktor ist ${{s*k}} : {{s}} = {{k}}$.
+
+${{s*k*k*k}} \cdot {{k}} = {{s*k*k*k*k}}$ und ${{s*k*k*k*k}} \cdot {{k}} = {{s*k*k*k*k*k}}$.
+```
+
+::: {.hint}
+Der Faktor ist hier größer. Rechne Schritt für Schritt, jeweils die letzte Zahl mal den Faktor.
+:::
+
+**Aufgabe 3** ★★ Faktor finden
+
+```{math-exercise}
+#| label: k6-folgen-mal-3
+#| field-labels: Faktor, 4. Zahl, 5. Zahl
+#| zufall: |
+#|   s = 2..9
+#|   k = 2..5
+Die Folge beginnt mit ${{s}}, {{s*k}}, {{s*k*k}}, \ldots$
+
+Mit welchem Faktor wird jedes Mal malgenommen? _[{{k}}] Die nächsten beiden Zahlen: _[{{s*k*k*k}}] _[{{s*k*k*k*k}}]
+#| loesung
+Faktor: ${{s*k}} : {{s}} = {{k}}$. Probe: ${{s*k}} \cdot {{k}} = {{s*k*k}}$ ✓
+
+${{s*k*k}} \cdot {{k}} = {{s*k*k*k}}$ und ${{s*k*k*k}} \cdot {{k}} = {{s*k*k*k*k}}$.
+```
+
+::: {.hint}
+Teile eine Zahl durch ihre linke Nachbarzahl. Mache zur Sicherheit die Probe mit dem nächsten Paar.
+:::
+
+**Aufgabe 4** ★★ Lücken füllen
+
+```{math-exercise}
+#| label: k6-folgen-mal-4
+#| field-labels: 2. Zahl, 4. Zahl
+#| zufall: |
+#|   s = 1..6
+#|   k = 2..4
+Zwei Zahlen fehlen: ${{s}}, \square, {{s*k*k}}, \square, {{s*k*k*k*k}}, \ldots$
+
+Fehlende Zahlen: _[{{s*k}}] _[{{s*k*k*k}}]
+#| loesung
+Von ${{s}}$ bis ${{s*k*k}}$ sind es zwei Schritte: ${{s*k*k}} : {{s}} = {{k*k}}$. Das ist ${{k}} \cdot {{k}}$, der Faktor je Schritt ist also ${{k}}$.
+
+${{s}} \cdot {{k}} = {{s*k}}$ und ${{s*k*k}} \cdot {{k}} = {{s*k*k*k}}$.
+```
+
+::: {.hint}
+Zwei Schritte mit demselben Faktor ergeben zusammen „Faktor mal Faktor“. Welche Zahl mal sich selbst gibt das?
+:::
+
+**Aufgabe 5** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k6-folgen-mal-5
+#| field-labels: 2 Schritte davor, 1 Schritt davor
+#| zufall: |
+#|   s = 2..9
+#|   k = 2..4
+Welche beiden Zahlen stehen **vor** der Folge $\ldots, \square, \square, {{s*k*k}}, {{s*k*k*k}}, {{s*k*k*k*k}}, \ldots$?
+
+Von links nach rechts: _[{{s}}] _[{{s*k}}]
+#| loesung
+Der Faktor ist ${{k}}$. Rückwärts wird **geteilt**: ${{s*k*k}} : {{k}} = {{s*k}}$ und ${{s*k}} : {{k}} = {{s}}$.
+```
+
+::: {.hint}
+Wer vorwärts malnimmt, muss rückwärts teilen.
+:::
+
+**Aufgabe 6** ★★ 🌿 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-folgen-mal-6
+#| field-labels: Tag 6
+#| zufall: |
+#|   s = 2..5
+Wasserlinsen vermehren sich schnell: Ihre Zahl **verdoppelt** sich jeden Tag. In Leas Aquarium schwimmen am 1. Tag ${{s}}$ Pflänzchen, am 2. Tag ${{2*s}}$, am 3. Tag ${{4*s}}$.
+
+Wie viele Pflänzchen sind es am 6. Tag? _[{{32*s}}]
+#| loesung
+Immer mal $2$: ${{s}}, {{2*s}}, {{4*s}}, {{8*s}}, {{16*s}}, {{32*s}}$.
+
+Am 6. Tag sind es ${{32*s}}$ Pflänzchen.
+```
+
+::: {.hint}
+Verdoppeln heißt: mal 2. Schreibe die Zahlen für jeden Tag auf.
+:::
+
+## 2 · Immer geteilt durch dieselbe Zahl
+
+Die Folge kann auch **schrumpfen**: Jede Zahl wird durch dieselbe Zahl geteilt.
+
+::: {.merke}
+Teilen statt Malnehmen: $\text{erste} : \text{zweite} = \text{Teiler}$ ergibt den Teiler, den du in jedem Schritt benutzt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="486, 162, 54, 18, … fortsetzen"}
+Setze die Folge $486, 162, 54, 18, \ldots$ fort: die nächsten beiden Zahlen.
+
+::: {.schritt frage="Durch welche Zahl wird geteilt?"}
+$486 : 162 = 3$, $162 : 54 = 3$, $54 : 18 = 3$. Jede Zahl wird durch $3$ geteilt.
+:::
+
+::: {.schritt}
+$18 : 3 = 6$ und $6 : 3 = 2$. Die Folge lautet $486, 162, 54, 18, 6, 2, \ldots$
+
+::: {.warum}
+Die Folge geht nur so lange glatt auf, bis du bei einer kleinen Zahl bist. Hier endet es bei $2$ (die nächste Zahl wäre kein ganzer Wert mehr).
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-folgen-teil-1
+#| field-labels: 5. Zahl, 6. Zahl
+#| zufall: |
+#|   c = 1..4
+#|   k = {2, 3}
+Setze fort: ${{c*k^5}}, {{c*k^4}}, {{c*k^3}}, {{c*k^2}}, \ldots$
+
+Die nächsten beiden Zahlen: _[{{c*k}}] _[{{c}}]
+#| loesung
+Es wird immer durch ${{k}}$ geteilt: ${{c*k^5}} : {{k}} = {{c*k^4}}$.
+
+${{c*k^2}} : {{k}} = {{c*k}}$ und ${{c*k}} : {{k}} = {{c}}$.
+```
+
+::: {.hint}
+Teile die erste Zahl durch die zweite. Wie oft passt die zweite in die erste?
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-folgen-teil-2
+#| field-labels: 4. Zahl, 5. Zahl
+#| zufall: |
+#|   c = 1..9
+#|   k = {4, 5, 10}
+Setze fort: ${{c*k^4}}, {{c*k^3}}, {{c*k^2}}, \ldots$
+
+Die nächsten beiden Zahlen: _[{{c*k}}] _[{{c}}]
+#| loesung
+Es wird immer durch ${{k}}$ geteilt: ${{c*k^4}} : {{k}} = {{c*k^3}}$.
+
+${{c*k^2}} : {{k}} = {{c*k}}$ und ${{c*k}} : {{k}} = {{c}}$.
+```
+
+::: {.hint}
+Wie viele Stellen oder wie viel Wert geht von Zahl zu Zahl verloren? Das zeigt dir den Teiler.
+:::
+
+**Aufgabe 3** ★★ Teiler finden
+
+```{math-exercise}
+#| label: k6-folgen-teil-3
+#| field-labels: Teiler, 4. Zahl, 5. Zahl
+#| zufall: |
+#|   c = 2..6
+#|   k = 2..5
+Die Folge beginnt mit ${{c*k^4}}, {{c*k^3}}, {{c*k^2}}, \ldots$
+
+Durch welche Zahl wird jedes Mal geteilt? _[{{k}}] Die nächsten beiden Zahlen: _[{{c*k}}] _[{{c}}]
+#| loesung
+Teiler: ${{c*k^4}} : {{c*k^3}} = {{k}}$. Probe: ${{c*k^3}} : {{k}} = {{c*k^2}}$ ✓
+
+${{c*k^2}} : {{k}} = {{c*k}}$ und ${{c*k}} : {{k}} = {{c}}$.
+```
+
+::: {.hint}
+Teile eine Zahl durch die rechte Nachbarzahl.
+:::
+
+**Aufgabe 4** ★★ 🏀 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-folgen-teil-4
+#| field-labels: Nach dem 3. Aufprall, Nach dem 5. Aufprall
+#| zufall: |
+#|   c = 5..12
+Ein Gummiball wird aus ${{32*c}}\,\text{cm}$ Höhe fallen gelassen. Nach jedem Aufprall springt er nur **halb so hoch** wie beim Sprung davor.
+
+Wie hoch springt er nach dem 3. Aufprall? _[{{4*c}}] cm Und nach dem 5. Aufprall? _[{{c}}] cm
+#| loesung
+Immer geteilt durch $2$: ${{32*c}}, {{16*c}}, {{8*c}}, {{4*c}}, {{2*c}}, {{c}}$.
+
+Nach dem 1. Aufprall ${{16*c}}\,\text{cm}$, nach dem 3. ${{4*c}}\,\text{cm}$, nach dem 5. ${{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Fallhöhe ist der Start. „Halb so hoch“ heißt: durch 2 teilen. Wie oft musst du teilen?
+:::
+
+**Aufgabe 5** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k6-folgen-teil-5
+#| field-labels: 2 Schritte davor, 1 Schritt davor
+#| zufall: |
+#|   c = 2..9
+#|   k = 2..4
+Welche beiden Zahlen stehen **vor** der Folge $\ldots, \square, \square, {{c*k^2}}, {{c*k}}, {{c}}, \ldots$?
+
+Von links nach rechts: _[{{c*k^4}}] _[{{c*k^3}}]
+#| loesung
+Es wird immer durch ${{k}}$ geteilt. Rückwärts wird **malgenommen**: ${{c*k^2}} \cdot {{k}} = {{c*k^3}}$ und ${{c*k^3}} \cdot {{k}} = {{c*k^4}}$.
+```
+
+::: {.hint}
+Wer vorwärts teilt, muss rückwärts malnehmen.
+:::
+
+## 3 · Päckchen gemischt
+
+Hier sind die Folgen **gemischt**: Entscheide bei jeder, ob **plus**, **mal**, **geteilt** oder ein **wachsender Abstand** dahintersteckt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Regel steckt dahinter?"}
+Setze die Folge $5, 6, 8, 11, \ldots$ fort.
+
+::: {.schritt frage="Schau auf die Abstände."}
+$6 - 5 = 1$, $8 - 6 = 2$, $11 - 8 = 3$. Die Abstände sind **nicht** gleich, aber sie wachsen um $1$.
+:::
+
+::: {.schritt}
+Der nächste Abstand ist $4$: $11 + 4 = 15$.
+
+::: {.warum}
+Erst Plus-Abstand prüfen. Ist er nicht gleich, den Faktor prüfen (Teilen). Passt auch das nicht: Abstände der Abstände.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ Welche Regel?
+
+```{math-exercise}
+#| label: k6-folgen-fort-1
+#| field-labels: a1, a2, b1, b2, c1, c2
+a) $5, 9, 13, 17,$ _[21], _[25]
+b) $3, 6, 12, 24,$ _[48], _[96]
+c) $1, 4, 9, 16,$ _[25], _[36]
+```
+
+::: {.hint}
+Prüfe zuerst die Abstände. Passen sie nicht, prüfe, ob malgenommen wird. Eine Folge besteht aus besonderen Zahlen, die du als Fläche von Quadraten kennst.
+:::
+
+::: {.solution}
+a) 21, 25 b) 48, 96 c) 25, 36
+:::
+
+**Aufgabe 2** ★★ Ein Päckchen für dich
+
+Setze jede Folge um **eine** Zahl fort. Erst drei Plus- bzw. Minus-Folgen, dann drei Mal-Folgen, dann drei Teil-Folgen, zuletzt drei mit wachsendem Abstand.
+
+```{math-exercise}
+#| label: k6-folgen-pack-1
+#| varianten: 20
+#| field-labels: a, b, c, d, e, f, g, h, i, j, k, l
+#| zufall: |
+#|   sa = 1..30
+#|   da = 2..9
+#|   sb = 10..60
+#|   db = 3..9
+#|   sc = 60..99
+#|   dc = 3..9
+#|   sd = 1..4
+#|   kd = {2, 3}
+#|   se = 2..5
+#|   ke = {2, 3}
+#|   sf = 1..2
+#|   kf = {4, 5}
+#|   gc = 1..4
+#|   hc = 1..5
+#|   ic = 1..3
+#|   ik = {4, 5}
+#|   sj = 1..9
+#|   sk = 2..12
+#|   sl = 1..20
+a) ${{sa}}, {{sa+da}}, {{sa+2*da}}, \ldots$ _[{{sa+3*da}}]
+b) ${{sb}}, {{sb+db}}, {{sb+2*db}}, \ldots$ _[{{sb+3*db}}]
+c) ${{sc}}, {{sc-dc}}, {{sc-2*dc}}, \ldots$ _[{{sc-3*dc}}]
+d) ${{sd}}, {{sd*kd}}, {{sd*kd*kd}}, {{sd*kd*kd*kd}}, \ldots$ _[{{sd*kd*kd*kd*kd}}]
+e) ${{se}}, {{se*ke}}, {{se*ke*ke}}, {{se*ke*ke*ke}}, \ldots$ _[{{se*ke*ke*ke*ke}}]
+f) ${{sf}}, {{sf*kf}}, {{sf*kf*kf}}, {{sf*kf*kf*kf}}, \ldots$ _[{{sf*kf*kf*kf*kf}}]
+g) ${{gc*2^4}}, {{gc*2^3}}, {{gc*2^2}}, {{gc*2}}, \ldots$ _[{{gc}}]
+h) ${{hc*3^4}}, {{hc*3^3}}, {{hc*3^2}}, {{hc*3}}, \ldots$ _[{{hc}}]
+i) ${{ic*ik^4}}, {{ic*ik^3}}, {{ic*ik^2}}, {{ic*ik}}, \ldots$ _[{{ic}}]
+j) ${{sj}}, {{sj+1}}, {{sj+3}}, {{sj+6}}, \ldots$ _[{{sj+10}}]
+k) ${{sk}}, {{sk+2}}, {{sk+6}}, {{sk+12}}, \ldots$ _[{{sk+20}}]
+l) ${{sl}}, {{sl+3}}, {{sl+7}}, {{sl+12}}, \ldots$ _[{{sl+18}}]
+#| loesung
+Plus oder Minus mit gleichem Abstand: a) ${{sa+3*da}}$ b) ${{sb+3*db}}$ c) ${{sc-3*dc}}$.
+
+Immer mal denselben Faktor: d) ${{sd*kd*kd*kd*kd}}$ e) ${{se*ke*ke*ke*ke}}$ f) ${{sf*kf*kf*kf*kf}}$.
+
+Immer durch denselben Teiler: g) ${{gc}}$ h) ${{hc}}$ i) ${{ic}}$.
+
+Der Abstand wächst: j) ${{sj+10}}$ (Abstände $1, 2, 3, 4$), k) ${{sk+20}}$ (Abstände $2, 4, 6, 8$), l) ${{sl+18}}$ (Abstände $3, 4, 5, 6$).
+```
+
+::: {.hint}
+Prüfe bei jeder Folge zuerst den Plus-Abstand. Ist er nicht gleich, prüfe malnehmen oder teilen, sonst den wachsenden Abstand.
+:::
+
+**Aufgabe 3** ★★ Welche Folge passt nicht?
+
+```{math-exercise}
+#| label: k6-folgen-pack-2
+#| field-labels: Nummer
+Vier Folgen:
+
+1) $7, 14, 21, 28, \ldots$
+2) $3, 6, 12, 24, \ldots$
+3) $5, 10, 15, 20, \ldots$
+4) $2, 4, 6, 8, \ldots$
+
+Bei welcher Folge wird **nicht** immer derselbe Wert dazugezählt? Nummer: _[2]
+```
+
+::: {.hint}
+Bestimme bei jeder Folge die Abstände. Eine Folge hat nicht immer denselben Abstand.
+:::
+
+::: {.solution}
+Bei Folge 2) ($3, 6, 12, 24$): Die Abstände sind $3, 6, 12$, hier wird immer mit $2$ malgenommen. Bei den anderen Folgen ist der Abstand immer gleich ($7$, $5$, $2$).
+:::

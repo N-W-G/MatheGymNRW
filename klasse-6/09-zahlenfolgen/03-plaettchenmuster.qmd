@@ -1,0 +1,355 @@
+---
+title: "Plättchenmuster"
+description: "Figuren aus Plättchen fortsetzen, Plättchen zählen und die Anzahl für spätere Figuren bestimmen."
+engine: markdown
+---
+
+Aus **Plättchen** (kleine Spielsteine) lassen sich Muster legen, die Figur für Figur wachsen. Auch hinter
+solchen Mustern steckt eine Zahlenfolge: die Anzahl der Plättchen in Figur 1, Figur 2, Figur 3 …
+
+::: {.merke}
+- Zähle die Plättchen jeder Figur: Das ergibt eine **Zahlenfolge**.
+- Schau, **was dazukommt**: Welche Plättchen sind in der nächsten Figur neu?
+:::
+
+## 1 · Figuren fortsetzen und Plättchen zählen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Das Winkelmuster"}
+Die Figuren bestehen aus einem Winkel. **Orange** Plättchen sind neu gegenüber der Figur davor.
+
+```{=html}
+<svg viewBox="0 0 272 126" width="272" role="img" aria-label="Winkelmuster, neue Plättchen orange: Figur 1 hat 3, Figur 2 hat 5, Figur 3 hat 7"><circle cx="18" cy="84" r="8" fill="#3b5bdb"/><circle cx="18" cy="62" r="8" fill="#3b5bdb"/><circle cx="40" cy="84" r="8" fill="#3b5bdb"/><text x="29.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="92" cy="84" r="8" fill="#3b5bdb"/><circle cx="92" cy="62" r="8" fill="#3b5bdb"/><circle cx="92" cy="40" r="8" fill="#e8590c"/><circle cx="114" cy="84" r="8" fill="#3b5bdb"/><circle cx="136" cy="84" r="8" fill="#e8590c"/><text x="114.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="188" cy="84" r="8" fill="#3b5bdb"/><circle cx="188" cy="62" r="8" fill="#3b5bdb"/><circle cx="188" cy="40" r="8" fill="#3b5bdb"/><circle cx="188" cy="18" r="8" fill="#e8590c"/><circle cx="210" cy="84" r="8" fill="#3b5bdb"/><circle cx="232" cy="84" r="8" fill="#3b5bdb"/><circle cx="254" cy="84" r="8" fill="#e8590c"/><text x="221.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+Wie viele Plättchen hat Figur 4?
+
+::: {.schritt frage="Wie viele Plättchen haben Figur 1, 2 und 3?"}
+Figur 1: $3$, Figur 2: $5$, Figur 3: $7$. Die Folge lautet $3, 5, 7, \ldots$
+:::
+
+::: {.schritt frage="Was kommt von Figur zu Figur dazu?"}
+Immer **2** neue (orange) Plättchen: eines oben am Winkel, eines rechts am Winkel.
+:::
+
+::: {.schritt}
+Figur 4: $7 + 2 = 9$ Plättchen.
+
+::: {.warum}
+Du musst nicht jede Figur neu zeichnen oder zählen. Es reicht zu wissen, wie viele Plättchen jedes Mal dazukommen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Winkelmuster
+
+```{=html}
+<svg viewBox="0 0 272 126" width="272" role="img" aria-label="Winkelmuster aus Plättchen: Figur 1 hat 3, Figur 2 hat 5, Figur 3 hat 7 Plättchen"><circle cx="18" cy="84" r="8" fill="#3b5bdb"/><circle cx="18" cy="62" r="8" fill="#3b5bdb"/><circle cx="40" cy="84" r="8" fill="#3b5bdb"/><text x="29.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="92" cy="84" r="8" fill="#3b5bdb"/><circle cx="92" cy="62" r="8" fill="#3b5bdb"/><circle cx="92" cy="40" r="8" fill="#3b5bdb"/><circle cx="114" cy="84" r="8" fill="#3b5bdb"/><circle cx="136" cy="84" r="8" fill="#3b5bdb"/><text x="114.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="188" cy="84" r="8" fill="#3b5bdb"/><circle cx="188" cy="62" r="8" fill="#3b5bdb"/><circle cx="188" cy="40" r="8" fill="#3b5bdb"/><circle cx="188" cy="18" r="8" fill="#3b5bdb"/><circle cx="210" cy="84" r="8" fill="#3b5bdb"/><circle cx="232" cy="84" r="8" fill="#3b5bdb"/><circle cx="254" cy="84" r="8" fill="#3b5bdb"/><text x="221.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+Wie viele Plättchen haben Figur 4 und Figur 5?
+
+```{math-exercise}
+#| label: k6-folgen-pl-1
+#| field-labels: Figur 4, Figur 5
+Figur 4: _[9] Figur 5: _[11]
+```
+
+::: {.hint}
+Zähle zuerst die Plättchen der drei gezeigten Figuren. Wie viele kommen jedes Mal dazu?
+:::
+
+::: {.solution}
+$3, 5, 7, 9, 11$. Es kommen immer $2$ Plättchen dazu.
+:::
+
+**Aufgabe 2** ★ Kreuzmuster
+
+```{=html}
+<svg viewBox="0 0 392 192" width="392" role="img" aria-label="Kreuzmuster aus Plättchen: Figur 1 hat 5, Figur 2 hat 9, Figur 3 hat 13 Plättchen"><circle cx="18" cy="128" r="8" fill="#3b5bdb"/><circle cx="40" cy="150" r="8" fill="#3b5bdb"/><circle cx="40" cy="128" r="8" fill="#3b5bdb"/><circle cx="40" cy="106" r="8" fill="#3b5bdb"/><circle cx="62" cy="128" r="8" fill="#3b5bdb"/><text x="40.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="108" cy="106" r="8" fill="#3b5bdb"/><circle cx="130" cy="106" r="8" fill="#3b5bdb"/><circle cx="152" cy="150" r="8" fill="#3b5bdb"/><circle cx="152" cy="128" r="8" fill="#3b5bdb"/><circle cx="152" cy="106" r="8" fill="#3b5bdb"/><circle cx="152" cy="84" r="8" fill="#3b5bdb"/><circle cx="152" cy="62" r="8" fill="#3b5bdb"/><circle cx="174" cy="106" r="8" fill="#3b5bdb"/><circle cx="196" cy="106" r="8" fill="#3b5bdb"/><text x="152.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="242" cy="84" r="8" fill="#3b5bdb"/><circle cx="264" cy="84" r="8" fill="#3b5bdb"/><circle cx="286" cy="84" r="8" fill="#3b5bdb"/><circle cx="308" cy="150" r="8" fill="#3b5bdb"/><circle cx="308" cy="128" r="8" fill="#3b5bdb"/><circle cx="308" cy="106" r="8" fill="#3b5bdb"/><circle cx="308" cy="84" r="8" fill="#3b5bdb"/><circle cx="308" cy="62" r="8" fill="#3b5bdb"/><circle cx="308" cy="40" r="8" fill="#3b5bdb"/><circle cx="308" cy="18" r="8" fill="#3b5bdb"/><circle cx="330" cy="84" r="8" fill="#3b5bdb"/><circle cx="352" cy="84" r="8" fill="#3b5bdb"/><circle cx="374" cy="84" r="8" fill="#3b5bdb"/><text x="308.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+Wie viele Plättchen haben Figur 4 und Figur 5?
+
+```{math-exercise}
+#| label: k6-folgen-pl-2
+#| field-labels: Figur 4, Figur 5
+Figur 4: _[17] Figur 5: _[21]
+```
+
+::: {.hint}
+Wie viele Arme hat das Kreuz? Um wie viel wächst jeder Arm?
+:::
+
+::: {.solution}
+$5, 9, 13, 17, 21$. Jeder der $4$ Arme wird um ein Plättchen länger, also kommen $4$ Plättchen dazu.
+:::
+
+**Aufgabe 3** ★★ Zwei Reihen
+
+```{=html}
+<svg viewBox="0 0 272 82" width="272" role="img" aria-label="Zwei Reihen aus Plättchen: Figur 1 hat 4, Figur 2 hat 6, Figur 3 hat 8 Plättchen"><circle cx="18" cy="40" r="8" fill="#3b5bdb"/><circle cx="18" cy="18" r="8" fill="#3b5bdb"/><circle cx="40" cy="40" r="8" fill="#3b5bdb"/><circle cx="40" cy="18" r="8" fill="#3b5bdb"/><text x="29.0" y="72" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="92" cy="40" r="8" fill="#3b5bdb"/><circle cx="92" cy="18" r="8" fill="#3b5bdb"/><circle cx="114" cy="40" r="8" fill="#3b5bdb"/><circle cx="114" cy="18" r="8" fill="#3b5bdb"/><circle cx="136" cy="40" r="8" fill="#3b5bdb"/><circle cx="136" cy="18" r="8" fill="#3b5bdb"/><text x="114.0" y="72" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="188" cy="40" r="8" fill="#3b5bdb"/><circle cx="188" cy="18" r="8" fill="#3b5bdb"/><circle cx="210" cy="40" r="8" fill="#3b5bdb"/><circle cx="210" cy="18" r="8" fill="#3b5bdb"/><circle cx="232" cy="40" r="8" fill="#3b5bdb"/><circle cx="232" cy="18" r="8" fill="#3b5bdb"/><circle cx="254" cy="40" r="8" fill="#3b5bdb"/><circle cx="254" cy="18" r="8" fill="#3b5bdb"/><text x="221.0" y="72" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+Wie viele Plättchen haben Figur 4 und Figur 6?
+
+```{math-exercise}
+#| label: k6-folgen-pl-3
+#| field-labels: Figur 4, Figur 6
+Figur 4: _[10] Figur 6: _[14]
+```
+
+::: {.hint}
+In jeder Figur kommt eine neue Spalte dazu. Wie viele Plättchen hat eine Spalte?
+:::
+
+::: {.solution}
+$4, 6, 8, 10, 12, 14$. Jede neue Spalte hat $2$ Plättchen.
+:::
+
+**Aufgabe 4** ★★ Quadrate
+
+Die Plättchen bilden Quadrate. In jeder Figur sind die neuen Plättchen orange.
+
+```{=html}
+<svg viewBox="0 0 300 126" width="300" role="img" aria-label="Quadrate aus Plättchen: Figur 1 hat 1, Figur 2 hat 4, Figur 3 hat 9, Figur 4 hat 16 Plättchen"><circle cx="18" cy="84" r="8" fill="#3b5bdb"/><text x="18.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="62" cy="84" r="8" fill="#3b5bdb"/><circle cx="62" cy="62" r="8" fill="#e8590c"/><circle cx="84" cy="84" r="8" fill="#e8590c"/><circle cx="84" cy="62" r="8" fill="#e8590c"/><text x="73.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="128" cy="84" r="8" fill="#3b5bdb"/><circle cx="128" cy="62" r="8" fill="#3b5bdb"/><circle cx="128" cy="40" r="8" fill="#e8590c"/><circle cx="150" cy="84" r="8" fill="#3b5bdb"/><circle cx="150" cy="62" r="8" fill="#3b5bdb"/><circle cx="150" cy="40" r="8" fill="#e8590c"/><circle cx="172" cy="84" r="8" fill="#e8590c"/><circle cx="172" cy="62" r="8" fill="#e8590c"/><circle cx="172" cy="40" r="8" fill="#e8590c"/><text x="150.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text><circle cx="216" cy="84" r="8" fill="#3b5bdb"/><circle cx="216" cy="62" r="8" fill="#3b5bdb"/><circle cx="216" cy="40" r="8" fill="#3b5bdb"/><circle cx="216" cy="18" r="8" fill="#e8590c"/><circle cx="238" cy="84" r="8" fill="#3b5bdb"/><circle cx="238" cy="62" r="8" fill="#3b5bdb"/><circle cx="238" cy="40" r="8" fill="#3b5bdb"/><circle cx="238" cy="18" r="8" fill="#e8590c"/><circle cx="260" cy="84" r="8" fill="#3b5bdb"/><circle cx="260" cy="62" r="8" fill="#3b5bdb"/><circle cx="260" cy="40" r="8" fill="#3b5bdb"/><circle cx="260" cy="18" r="8" fill="#e8590c"/><circle cx="282" cy="84" r="8" fill="#e8590c"/><circle cx="282" cy="62" r="8" fill="#e8590c"/><circle cx="282" cy="40" r="8" fill="#e8590c"/><circle cx="282" cy="18" r="8" fill="#e8590c"/><text x="249.0" y="116" text-anchor="middle" font-size="13" fill="#2b3648">Figur 4</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-pl-4
+#| field-labels: Plättchen Figur 5, Neue Plättchen
+Wie viele Plättchen hat Figur 5? _[25] Wie viele davon sind neu gegenüber Figur 4? _[9]
+```
+
+::: {.hint}
+Die Anzahl der neuen Plättchen wird jedes Mal größer. Schau dir die Abstände $3, 5, 7, \ldots$ an.
+:::
+
+::: {.solution}
+$1, 4, 9, 16, 25$ sind die Quadratzahlen. Die Abstände sind $3, 5, 7, 9$: Von Figur 4 zu Figur 5 kommen $9$ Plättchen dazu.
+:::
+
+**Aufgabe 5** ★★★ Wachsende Rechtecke
+
+Hier wächst die Figur in beide Richtungen.
+
+```{=html}
+<svg viewBox="0 0 260 104" width="260" role="img" aria-label="Rechtecke aus Plättchen: Figur 1 hat 2, Figur 2 hat 6, Figur 3 hat 12 Plättchen"><circle cx="18" cy="62" r="8" fill="#3b5bdb"/><circle cx="40" cy="62" r="8" fill="#3b5bdb"/><text x="29.0" y="94" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="86" cy="62" r="8" fill="#3b5bdb"/><circle cx="86" cy="40" r="8" fill="#3b5bdb"/><circle cx="108" cy="62" r="8" fill="#3b5bdb"/><circle cx="108" cy="40" r="8" fill="#3b5bdb"/><circle cx="130" cy="62" r="8" fill="#3b5bdb"/><circle cx="130" cy="40" r="8" fill="#3b5bdb"/><text x="108.0" y="94" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="176" cy="62" r="8" fill="#3b5bdb"/><circle cx="176" cy="40" r="8" fill="#3b5bdb"/><circle cx="176" cy="18" r="8" fill="#3b5bdb"/><circle cx="198" cy="62" r="8" fill="#3b5bdb"/><circle cx="198" cy="40" r="8" fill="#3b5bdb"/><circle cx="198" cy="18" r="8" fill="#3b5bdb"/><circle cx="220" cy="62" r="8" fill="#3b5bdb"/><circle cx="220" cy="40" r="8" fill="#3b5bdb"/><circle cx="220" cy="18" r="8" fill="#3b5bdb"/><circle cx="242" cy="62" r="8" fill="#3b5bdb"/><circle cx="242" cy="40" r="8" fill="#3b5bdb"/><circle cx="242" cy="18" r="8" fill="#3b5bdb"/><text x="209.0" y="94" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-pl-5
+#| field-labels: Figur 4, Figur 5
+Figur 4: _[20] Figur 5: _[30]
+```
+
+::: {.hint}
+Zähle die Plättchen von Figur 1 bis 3 und schreibe die Abstände auf. Wachsen sie gleichmäßig?
+:::
+
+::: {.solution}
+$2, 6, 12, 20, 30$. Die Abstände sind $4, 6, 8, 10$: Sie wachsen jedes Mal um $2$.
+:::
+
+**Aufgabe 6** ★★ 🧱 Sachaufgabe
+
+Herr Kaya pflastert quadratische Beete. Rund um jedes Beet (grün) kommt ein Rand aus Pflastersteinen (blau).
+
+```{=html}
+<svg viewBox="0 0 344 148" width="344" role="img" aria-label="Gepflasterte Beete: Beet 1 mal 1 hat 8, Beet 2 mal 2 hat 12, Beet 3 mal 3 hat 16 Pflastersteine am Rand"><rect x="10" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="10" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="10" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="32" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="32" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="32" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="54" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="54" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="54" y="54" width="20" height="20" fill="#3b5bdb"/><text x="43.0" y="138" text-anchor="middle" font-size="13" fill="#2b3648">Beet 1×1</text><rect x="106" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="106" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="106" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="106" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="128" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="128" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="128" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="128" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="150" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="150" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="150" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="150" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="172" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="172" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="172" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="172" y="76" width="20" height="20" fill="#3b5bdb"/><text x="150.0" y="138" text-anchor="middle" font-size="13" fill="#2b3648">Beet 2×2</text><rect x="224" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="224" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="224" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="224" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="224" y="98" width="20" height="20" fill="#3b5bdb"/><rect x="246" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="246" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="246" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="246" y="76" width="20" height="20" fill="#d3f0d3"/><rect x="246" y="98" width="20" height="20" fill="#3b5bdb"/><rect x="268" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="268" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="268" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="268" y="76" width="20" height="20" fill="#d3f0d3"/><rect x="268" y="98" width="20" height="20" fill="#3b5bdb"/><rect x="290" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="290" y="32" width="20" height="20" fill="#d3f0d3"/><rect x="290" y="54" width="20" height="20" fill="#d3f0d3"/><rect x="290" y="76" width="20" height="20" fill="#d3f0d3"/><rect x="290" y="98" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="10" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="32" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="54" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="76" width="20" height="20" fill="#3b5bdb"/><rect x="312" y="98" width="20" height="20" fill="#3b5bdb"/><text x="279.0" y="138" text-anchor="middle" font-size="13" fill="#2b3648">Beet 3×3</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-pl-6
+#| field-labels: Beet 4×4, Beet 6×6
+Wie viele Pflastersteine braucht er für ein Beet $4 \times 4$? _[20] Und für ein Beet $6 \times 6$? _[28]
+```
+
+::: {.hint}
+Zähle für die drei gezeigten Beete die Steine. Wie viele kommen dazu, wenn das Beet eine Reihe breiter wird?
+:::
+
+::: {.solution}
+Beet $1 \times 1$: $8$, $2 \times 2$: $12$, $3 \times 3$: $16$. Es kommen immer $4$ Steine dazu.
+
+$4 \times 4$: $20$ Steine, $5 \times 5$: $24$ Steine, $6 \times 6$: $28$ Steine.
+:::
+
+## 2 · Wie viele kommen jedes Mal dazu? Weit vorausrechnen
+
+Meistens kommt in jeder Figur **gleich viel** dazu. Dann kannst du eine späte Figur berechnen, ohne alle
+Figuren davor zu zeichnen.
+
+::: {.merke}
+Figur 1 hat $s$ Plättchen, in jeder Figur kommen $d$ dazu. Bis zur Figur 10 sind es **9 Schritte**:
+
+$\text{Figur 10} = s + 9 \cdot d$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Figur 10 vom Winkelmuster"}
+Das Winkelmuster hat in Figur 1 genau $3$ Plättchen, in jeder Figur kommen $2$ dazu. Wie viele Plättchen hat Figur 10?
+
+::: {.schritt frage="Wie viele Schritte sind es von Figur 1 bis Figur 10?"}
+$10 - 1 = 9$ Schritte.
+:::
+
+::: {.schritt}
+In jedem Schritt kommen $2$ Plättchen dazu: $9 \cdot 2 = 18$.
+
+::: {.warum}
+Es sind 9 Schritte, nicht 10, denn Figur 1 ist schon da.
+:::
+:::
+
+::: {.schritt}
+$3 + 18 = 21$ Plättchen in Figur 10.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-folgen-zu-1
+#| zufall: |
+#|   s = 2..9
+#|   d = 2..4
+Figur 1 hat ${{s}}$ Plättchen. In jeder Figur kommen ${{d}}$ Plättchen dazu.
+
+Wie viele Plättchen hat Figur 5? _[{{s+4*d}}]
+#| loesung
+Von Figur 1 bis Figur 5 sind es $4$ Schritte: $4 \cdot {{d}} = {{4*d}}$.
+
+${{s}} + {{4*d}} = {{s+4*d}}$ Plättchen.
+```
+
+::: {.hint}
+Zähle die Schritte von Figur 1 bis zur gesuchten Figur. Figur 1 selbst ist kein Schritt.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-folgen-zu-2
+#| zufall: |
+#|   s = 3..12
+#|   d = 2..5
+Figur 1 hat ${{s}}$ Plättchen. In jeder Figur kommen ${{d}}$ Plättchen dazu.
+
+Wie viele Plättchen hat Figur 8? _[{{s+7*d}}]
+#| loesung
+Von Figur 1 bis Figur 8 sind es $7$ Schritte: $7 \cdot {{d}} = {{7*d}}$.
+
+${{s}} + {{7*d}} = {{s+7*d}}$ Plättchen.
+```
+
+::: {.hint}
+Wie viele Schritte liegen zwischen Figur 1 und Figur 8?
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k6-folgen-zu-3
+#| zufall: |
+#|   s = 2..9
+#|   d = 3..7
+Figur 1 hat ${{s}}$ Plättchen. In jeder Figur kommen ${{d}}$ Plättchen dazu.
+
+Wie viele Plättchen hat Figur 10? _[{{s+9*d}}]
+#| loesung
+Von Figur 1 bis Figur 10 sind es $9$ Schritte: $9 \cdot {{d}} = {{9*d}}$.
+
+${{s}} + {{9*d}} = {{s+9*d}}$ Plättchen.
+```
+
+::: {.hint}
+Es sind 9 Schritte, nicht 10.
+:::
+
+**Aufgabe 4** ★★ Kreuzmuster
+
+```{=html}
+<svg viewBox="0 0 392 192" width="392" role="img" aria-label="Kreuzmuster aus Plättchen: Figur 1 hat 5, Figur 2 hat 9, Figur 3 hat 13 Plättchen"><circle cx="18" cy="128" r="8" fill="#3b5bdb"/><circle cx="40" cy="150" r="8" fill="#3b5bdb"/><circle cx="40" cy="128" r="8" fill="#3b5bdb"/><circle cx="40" cy="106" r="8" fill="#3b5bdb"/><circle cx="62" cy="128" r="8" fill="#3b5bdb"/><text x="40.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="108" cy="106" r="8" fill="#3b5bdb"/><circle cx="130" cy="106" r="8" fill="#3b5bdb"/><circle cx="152" cy="150" r="8" fill="#3b5bdb"/><circle cx="152" cy="128" r="8" fill="#3b5bdb"/><circle cx="152" cy="106" r="8" fill="#3b5bdb"/><circle cx="152" cy="84" r="8" fill="#3b5bdb"/><circle cx="152" cy="62" r="8" fill="#3b5bdb"/><circle cx="174" cy="106" r="8" fill="#3b5bdb"/><circle cx="196" cy="106" r="8" fill="#3b5bdb"/><text x="152.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="242" cy="84" r="8" fill="#3b5bdb"/><circle cx="264" cy="84" r="8" fill="#3b5bdb"/><circle cx="286" cy="84" r="8" fill="#3b5bdb"/><circle cx="308" cy="150" r="8" fill="#3b5bdb"/><circle cx="308" cy="128" r="8" fill="#3b5bdb"/><circle cx="308" cy="106" r="8" fill="#3b5bdb"/><circle cx="308" cy="84" r="8" fill="#3b5bdb"/><circle cx="308" cy="62" r="8" fill="#3b5bdb"/><circle cx="308" cy="40" r="8" fill="#3b5bdb"/><circle cx="308" cy="18" r="8" fill="#3b5bdb"/><circle cx="330" cy="84" r="8" fill="#3b5bdb"/><circle cx="352" cy="84" r="8" fill="#3b5bdb"/><circle cx="374" cy="84" r="8" fill="#3b5bdb"/><text x="308.0" y="182" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-zu-4
+#| field-labels: Figur 10, Figur 20
+Figur 10: _[41] Figur 20: _[81]
+```
+
+::: {.hint}
+Wie viele Plättchen hat Figur 1? Wie viele kommen jedes Mal dazu?
+:::
+
+::: {.solution}
+Figur 1 hat $5$ Plättchen, jedes Mal kommen $4$ dazu.
+
+Figur 10: $5 + 9 \cdot 4 = 41$. Figur 20: $5 + 19 \cdot 4 = 81$.
+:::
+
+**Aufgabe 5** ★★★ Aus zwei Figuren rückwärts
+
+```{math-exercise}
+#| label: k6-folgen-zu-5
+#| field-labels: Neue Plättchen, Figur 1, Figur 10
+#| zufall: |
+#|   s = 2..9
+#|   d = 2..7
+Von einer Figurenfolge kennst du nur Figur 2 mit ${{s+d}}$ Plättchen und Figur 3 mit ${{s+2*d}}$ Plättchen. In jeder Figur kommt gleich viel dazu.
+
+Wie viele Plättchen kommen jedes Mal dazu? _[{{d}}] Wie viele hat Figur 1? _[{{s}}] Und Figur 10? _[{{s+9*d}}]
+#| loesung
+Es kommen ${{s+2*d}} - {{s+d}} = {{d}}$ Plättchen dazu.
+
+Figur 1: ${{s+d}} - {{d}} = {{s}}$ Plättchen. Figur 10: ${{s}} + 9 \cdot {{d}} = {{s+9*d}}$ Plättchen.
+```
+
+::: {.hint}
+Der Unterschied zweier Nachbarfiguren zeigt, wie viele Plättchen jedes Mal dazukommen.
+:::
+
+**Aufgabe 6** ★★ 🪑 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-folgen-zu-6
+#| field-labels: Plätze
+#| zufall: |
+#|   t = 6..12
+Für das Schulfest stellt die Klasse Tische zu einer langen Reihe zusammen. Ein einzelner Tisch hat $6$ Plätze. Jeder weitere Tisch, der angestellt wird, bringt $4$ Plätze dazu.
+
+Wie viele Plätze hat eine Reihe aus {{t}} Tischen? _[{{6+4*(t-1)}}]
+#| loesung
+Der erste Tisch hat $6$ Plätze, dazu kommen ${{t-1}}$ weitere Tische mit je $4$ Plätzen.
+
+$6 + {{t-1}} \cdot 4 = 6 + {{4*(t-1)}} = {{6+4*(t-1)}}$ Plätze.
+```
+
+::: {.hint}
+Der erste Tisch ist besonders: Er bringt mehr Plätze mit als die weiteren Tische.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+Aylin hat für ein Beet noch genau $40$ Pflastersteine übrig (Muster wie in Abschnitt 1, Aufgabe 6). Für welches Beet reichen sie **genau**?
+
+```{math-exercise}
+#| label: k6-folgen-pl-7
+#| field-labels: Beetbreite
+Es ist ein Beet $\square \times \square$. Breite: _[9]
+```
+
+::: {.hint}
+Setze die Folge $8, 12, 16, \ldots$ so lange fort, bis du bei $40$ ankommst. Das wie vielte Beet ist das?
+:::
+
+::: {.solution}
+$8, 12, 16, 20, 24, 28, 32, 36, 40$: Das ist das 9. Beet, also $9 \times 9$.
+:::

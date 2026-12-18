@@ -1,0 +1,146 @@
+---
+title: "Test: Muster und Zahlenfolgen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Gleicher Abstand** (4 P.): Setze fort: die nächsten beiden Zahlen. Erst eine steigende, dann eine fallende Folge.
+
+```{math-exercise}
+#| label: k6-folgen-test-1
+#| thema: klasse-6/09-zahlenfolgen/01-folgen
+#| field-labels: a1, a2, b1, b2
+a) $6, 11, 16, 21,$ _[26], _[31]
+b) $85, 78, 71, 64,$ _[57], _[50]
+```
+
+::: {.solution}
+a) Abstand $+5$: $26, 31$. b) Abstand $-7$: $57, 50$.
+:::
+
+**Aufgabe 2 – Malnehmen und Teilen** (4 P.): Setze fort: die nächsten beiden Zahlen. Erst eine Mal-Folge, dann eine Teil-Folge.
+
+```{math-exercise}
+#| label: k6-folgen-test-2
+#| thema: klasse-6/09-zahlenfolgen/02-mal-und-teilen
+#| field-labels: a1, a2, b1, b2
+a) $2, 6, 18, 54,$ _[162], _[486]
+b) $640, 320, 160, 80,$ _[40], _[20]
+```
+
+::: {.solution}
+a) immer mal $3$: $162, 486$. b) immer geteilt durch $2$: $40, 20$.
+:::
+
+**Aufgabe 3 – Wachsender Abstand** (2 P.): Die Abstände dieser Folge wachsen regelmäßig. Setze fort: $3, 4, 6, 9, 13, \ldots$
+
+```{math-exercise}
+#| label: k6-folgen-test-3
+#| thema: klasse-6/09-zahlenfolgen/01-folgen
+#| field-labels: 6. Zahl, 7. Zahl
+Die nächsten beiden Zahlen: _[18] _[24]
+```
+
+::: {.solution}
+Abstände $1, 2, 3, 4, \ldots$ Dann $5$ und $6$: $13 + 5 = 18$, $18 + 6 = 24$.
+:::
+
+**Aufgabe 4 – Lücken und rückwärts** (4 P.): Ergänze die Folgen.
+
+```{math-exercise}
+#| label: k6-folgen-test-4
+#| thema: klasse-6/09-zahlenfolgen/01-folgen
+#| field-labels: a1, a2, b1, b2
+a) $5, \square, 17, \square, 29, \ldots$ Fehlende Zahlen: _[11], _[23]
+b) $\ldots, \square, \square, 30, 36, 42, \ldots$ Davor (von links): _[18], _[24]
+```
+
+::: {.solution}
+a) Abstand $6$: $5 + 6 = 11$, $17 + 6 = 23$. b) Abstand $6$, rückwärts abziehen: $30 - 6 = 24$, $24 - 6 = 18$.
+:::
+
+**Aufgabe 5 – Term einsetzen** (3 P.): Die $n$-te Zahl einer Folge ist $6 \cdot n + 4$. Berechne die 1., die 10. und die 50. Zahl.
+
+```{math-exercise}
+#| label: k6-folgen-test-5
+#| thema: klasse-6/09-zahlenfolgen/04-terme
+#| field-labels: 1., 10., 50.
+1. Zahl: _[10]
+10. Zahl: _[64]
+50. Zahl: _[304]
+```
+
+::: {.solution}
+$6 \cdot 1 + 4 = 10$, $6 \cdot 10 + 4 = 64$, $6 \cdot 50 + 4 = 304$.
+:::
+
+**Aufgabe 6 – Term finden** (3 P.): Gib für die $n$-te Zahl jeder Folge einen Term an. Schreibe den Buchstaben `n`, das Malzeichen ist `*` (z. B. `3*n + 2`).
+
+```{math-exercise}
+#| label: k6-folgen-test-6
+#| thema: klasse-6/09-zahlenfolgen/04-terme
+#| vars: n
+#| field-labels: a, b, c
+a) $4, 7, 10, 13, \ldots$ Term: __[3*n + 1]
+b) $7, 12, 17, 22, \ldots$ Term: __[5*n + 2]
+c) $3, 7, 11, 15, \ldots$ Term: __[4*n - 1]
+```
+
+::: {.solution}
+a) $3 \cdot n + 1$ b) $5 \cdot n + 2$ c) $4 \cdot n - 1$
+:::
+
+**Aufgabe 7 – Plättchenmuster** (3 P.): Drei Reihen aus Plättchen.
+
+```{=html}
+<svg viewBox="0 0 272 104" width="272" role="img" aria-label="Drei Reihen aus Plättchen: Figur 1 hat 6, Figur 2 hat 9, Figur 3 hat 12 Plättchen"><circle cx="18" cy="62" r="8" fill="#3b5bdb"/><circle cx="18" cy="40" r="8" fill="#3b5bdb"/><circle cx="18" cy="18" r="8" fill="#3b5bdb"/><circle cx="40" cy="62" r="8" fill="#3b5bdb"/><circle cx="40" cy="40" r="8" fill="#3b5bdb"/><circle cx="40" cy="18" r="8" fill="#3b5bdb"/><text x="29.0" y="94" text-anchor="middle" font-size="13" fill="#2b3648">Figur 1</text><circle cx="92" cy="62" r="8" fill="#3b5bdb"/><circle cx="92" cy="40" r="8" fill="#3b5bdb"/><circle cx="92" cy="18" r="8" fill="#3b5bdb"/><circle cx="114" cy="62" r="8" fill="#3b5bdb"/><circle cx="114" cy="40" r="8" fill="#3b5bdb"/><circle cx="114" cy="18" r="8" fill="#3b5bdb"/><circle cx="136" cy="62" r="8" fill="#3b5bdb"/><circle cx="136" cy="40" r="8" fill="#3b5bdb"/><circle cx="136" cy="18" r="8" fill="#3b5bdb"/><text x="114.0" y="94" text-anchor="middle" font-size="13" fill="#2b3648">Figur 2</text><circle cx="188" cy="62" r="8" fill="#3b5bdb"/><circle cx="188" cy="40" r="8" fill="#3b5bdb"/><circle cx="188" cy="18" r="8" fill="#3b5bdb"/><circle cx="210" cy="62" r="8" fill="#3b5bdb"/><circle cx="210" cy="40" r="8" fill="#3b5bdb"/><circle cx="210" cy="18" r="8" fill="#3b5bdb"/><circle cx="232" cy="62" r="8" fill="#3b5bdb"/><circle cx="232" cy="40" r="8" fill="#3b5bdb"/><circle cx="232" cy="18" r="8" fill="#3b5bdb"/><circle cx="254" cy="62" r="8" fill="#3b5bdb"/><circle cx="254" cy="40" r="8" fill="#3b5bdb"/><circle cx="254" cy="18" r="8" fill="#3b5bdb"/><text x="221.0" y="94" text-anchor="middle" font-size="13" fill="#2b3648">Figur 3</text></svg>
+```
+
+```{math-exercise}
+#| label: k6-folgen-test-7
+#| thema: klasse-6/09-zahlenfolgen/03-plaettchenmuster
+#| vars: n
+#| field-labels: Figur 4, Term, Figur 10
+Plättchen in Figur 4: _[15]
+
+Term für die $n$-te Figur: __[3*n + 3]
+
+Plättchen in Figur 10: _[33]
+```
+
+::: {.solution}
+$6, 9, 12, 15$: Es kommen immer $3$ Plättchen dazu. Term $3 \cdot n + 3$. Figur 10: $3 \cdot 10 + 3 = 33$.
+:::
+
+**Aufgabe 8 – Sachaufgabe Eisbahn** (2 P.): Auf der Eisbahn kostet der Eintritt $6$ €. Dazu kommen $3$ € für **jede** Stunde Schlittschuh-Leihe. Gib einen Term für die Kosten nach $n$ Stunden an und berechne die Kosten für 3 und 6 Stunden.
+
+```{math-exercise}
+#| label: k6-folgen-test-8
+#| thema: klasse-6/09-zahlenfolgen/04-terme
+#| vars: n
+#| field-labels: Term, 3 Stunden, 6 Stunden
+Term: __[3*n + 6] Kosten für 3 Stunden: _[15] € Kosten für 6 Stunden: _[24] €
+```
+
+::: {.solution}
+Term $3 \cdot n + 6$. $3 \cdot 3 + 6 = 15$ und $3 \cdot 6 + 6 = 24$.
+:::
+
+**Aufgabe 9 – Sachaufgabe Papierstapel** (2 P.): Ein Stapel mit $480$ Blättern wird immer wieder in der Mitte geteilt und nur eine Hälfte behalten: erst $240$ Blätter, dann $120$, …
+
+```{math-exercise}
+#| label: k6-folgen-test-9
+#| thema: klasse-6/09-zahlenfolgen/02-mal-und-teilen
+#| field-labels: Nach 3 Teilungen, Nach 5 Teilungen
+Nach 3 Teilungen: _[60] Blätter. Nach 5 Teilungen: _[15] Blätter.
+```
+
+::: {.solution}
+$480, 240, 120, 60, 30, 15$: Immer geteilt durch $2$.
+:::
+
+:::

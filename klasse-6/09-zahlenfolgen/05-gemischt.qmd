@@ -1,0 +1,188 @@
+---
+title: "Gemischte Aufgaben – entscheide selbst"
+description: "Sachaufgaben zu Zahlenfolgen: Du entscheidest, welche Regel dahintersteckt und wie du rechnest."
+engine: markdown
+---
+
+Hier sagt dir keiner, welche Regel hinter der Folge steckt. **Du entscheidest selbst**: Wird immer dasselbe
+dazugezählt? Wird malgenommen oder geteilt? Wächst der Abstand? Oder gibt es sogar einen Term?
+
+::: {.merke}
+**Vorgehen**
+
+1. Schreibe die Zahlen als Folge auf.
+2. Bestimme die **Abstände** und prüfe: gleich? wachsend? Oder gilt Mal/Geteilt?
+3. Setze fort, oder stelle einen Term auf und setze die gesuchte Nummer ein.
+:::
+
+## 1 · Sachaufgaben aus dem Alltag
+
+### Vorgemacht
+
+::: {.schrittweise titel="Der Fanclub wächst"}
+Im Fanclub sind im 1. Monat $20$ Mitglieder, im 2. Monat $26$, im 3. Monat $32$. Wie viele sind es im 8. Monat?
+
+::: {.schritt frage="Welche Art von Folge ist das?"}
+Abstände: $26 - 20 = 6$ und $32 - 26 = 6$. Es kommen jeden Monat $6$ Mitglieder dazu.
+:::
+
+::: {.schritt frage="Wie rechnest du zum 8. Monat?"}
+Vom 1. bis zum 8. Monat sind es $7$ Schritte: $20 + 7 \cdot 6 = 20 + 42 = 62$.
+:::
+
+::: {.schritt}
+Als Term: $6 \cdot n + 14$. Probe: $n = 8$: $6 \cdot 8 + 14 = 62$ ✓
+
+::: {.warum}
+Beide Wege führen zum selben Ergebnis. Der Term ist praktisch, wenn mehrere Monate gefragt sind.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ ⚽ Fußball-AG
+
+```{math-exercise}
+#| label: k6-folgen-ges-1
+#| zufall: |
+#|   s = 10..14
+#|   d = 1..3
+In der Fußball-AG sind im 1. Monat ${{s}}$ Kinder, im 2. Monat ${{s+d}}$, im 3. Monat ${{s+2*d}}$. So geht es weiter.
+
+Wie viele Kinder sind im 6. Monat dabei? _[{{s+5*d}}]
+#| loesung
+Es kommen jeden Monat ${{d}}$ Kinder dazu. Vom 1. bis zum 6. Monat sind es $5$ Schritte.
+
+${{s}} + 5 \cdot {{d}} = {{s}} + {{5*d}} = {{s+5*d}}$ Kinder.
+```
+
+::: {.hint}
+Prüfe, ob der Abstand gleich bleibt, und wie viele Schritte du gehen musst.
+:::
+
+**Aufgabe 2** ★★ 🤫 Das Geheimnis
+
+```{math-exercise}
+#| label: k6-folgen-ges-2
+#| zufall: |
+#|   r = 3..5
+Aylin erzählt ein Geheimnis $2$ Freunden (Runde 1). In jeder weiteren Runde erzählt **jedes** Kind, das es neu erfahren hat, es wieder $2$ Kindern weiter, die es noch nicht kennen.
+
+In Runde 1 erfahren es $2$ Kinder, in Runde 2 sind es $4$. Wie viele Kinder erfahren es in Runde {{r}} neu? _[{{2^r}}]
+#| loesung
+Immer mal $2$: $2, 4, 8, 16, 32, \ldots$
+
+In Runde {{r}} erfahren es ${{2^r}}$ Kinder neu.
+```
+
+::: {.hint}
+Wird hier immer dasselbe dazugezählt oder malgenommen?
+:::
+
+**Aufgabe 3** ★★ 🎄 Lichterkette
+
+```{math-exercise}
+#| label: k6-folgen-ges-3
+#| zufall: |
+#|   a = 15..25 schritt 5
+#|   b = 40..80 schritt 10
+Bei einer Lichterkette sitzt die 1. Lampe ${{b}}\,\text{cm}$ vom Stecker entfernt. Von Lampe zu Lampe sind es immer ${{a}}\,\text{cm}$.
+
+Wie weit ist die 12. Lampe vom Stecker entfernt? _[{{b+11*a}}] cm
+#| loesung
+Von der 1. bis zur 12. Lampe sind es $11$ Abstände: $11 \cdot {{a}} = {{11*a}}$.
+
+${{b}} + {{11*a}} = {{b+11*a}}$ cm.
+```
+
+::: {.hint}
+Wie viele Abstände liegen zwischen der 1. und der 12. Lampe?
+:::
+
+**Aufgabe 4** ★★ 🧱 Treppenturm
+
+```{math-exercise}
+#| label: k6-folgen-ges-4
+#| zufall: |
+#|   g = 6..8
+Beim Bau eines Turms aus Ziegeln braucht die 1. Stufe $2$ Ziegel, die 1. und 2. Stufe zusammen $5$ Ziegel, die ersten 3 Stufen zusammen $9$ Ziegel, die ersten 4 Stufen zusammen $14$ Ziegel.
+
+Wie viele Ziegel braucht man für die ersten {{g}} Stufen zusammen? _[{{g*(g+3)//2}}]
+#| loesung
+Die Abstände sind $3, 4, 5, \ldots$ Sie wachsen jedes Mal um $1$.
+
+Ziegel: $2, 5, 9, 14, 20, 27, 35, 44$ (für $1, 2, 3, \ldots$ Stufen).
+
+Für {{g}} Stufen: ${{g*(g+3)//2}}$ Ziegel.
+```
+
+::: {.hint}
+Schreibe die Zahlen und ihre Abstände auf. Bleibt der Abstand gleich?
+:::
+
+**Aufgabe 5** ★★ 💰 Sparplan im Vergleich
+
+```{math-exercise}
+#| label: k6-folgen-ges-5
+#| field-labels: Lea, Emil, Unterschied
+#| zufall: |
+#|   a = 3..5
+#|   b = 10..20
+#|   c = 6..8
+#|   d = 2..6
+#|   bedingung: 10*c + d > 10*a + b
+Lea hat nach $n$ Wochen ${{a}} \cdot n + {{b}}$ Euro gespart, Emil hat nach $n$ Wochen ${{c}} \cdot n + {{d}}$ Euro gespart.
+
+Wie viel Euro haben beide nach 10 Wochen? Lea: _[{{10*a+b}}] Emil: _[{{10*c+d}}]
+
+Wie viel Euro hat Emil dann mehr als Lea? _[{{10*c+d-10*a-b}}]
+#| loesung
+Lea: ${{a}} \cdot 10 + {{b}} = {{10*a+b}}$ Euro. Emil: ${{c}} \cdot 10 + {{d}} = {{10*c+d}}$ Euro.
+
+Unterschied: ${{10*c+d}} - {{10*a+b}} = {{10*c+d-10*a-b}}$ Euro.
+```
+
+::: {.hint}
+Zwei Schritte: erst beide Beträge mit dem Term ausrechnen, dann den Unterschied bilden.
+:::
+
+**Aufgabe 6** ★★ 🚴 Trainingsplan
+
+```{math-exercise}
+#| label: k6-folgen-ges-6
+#| vars: n
+#| field-labels: Term, Woche 10
+#| zufall: |
+#|   a = 2..4
+#|   b = 8..15
+Ben steigert sein Radtraining: In der 1. Woche fährt er ${{a+b}}$ Minuten am Stück, in der 2. Woche ${{2*a+b}}$, in der 3. Woche ${{3*a+b}}$ Minuten, und so weiter.
+
+Gib einen Term für die Minuten in der $n$-ten Woche ein: __[{{a}}*n + {{b}}] Wie viele Minuten fährt er in der 10. Woche? _[{{10*a+b}}]
+#| loesung
+Abstand: ${{a}}$, also ${{a}} \cdot n$. Für $n = 1$ fehlen noch ${{b}}$: Term ${{a}} \cdot n + {{b}}$.
+
+10. Woche: ${{a}} \cdot 10 + {{b}} = {{10*a+b}}$ Minuten.
+```
+
+::: {.hint}
+Bestimme den Abstand und prüfe, was für $n = 1$ noch fehlt.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+Mia schreibt die Folge $2, 5, 11, 23, \ldots$ Jede Zahl entsteht aus der davor, immer nach derselben Regel mit **zwei** Rechenschritten. Wie heißen die nächsten beiden Zahlen?
+
+```{math-exercise}
+#| label: k6-folgen-ges-7
+#| field-labels: 5. Zahl, 6. Zahl
+5. Zahl: _[47] 6. Zahl: _[95]
+```
+
+::: {.hint}
+Der Abstand ist nicht gleich. Gibt es dennoch ein Muster, zum Beispiel in den Abständen oder beim Malnehmen?
+:::
+
+::: {.solution}
+Regel: mal $2$, dann plus $1$. $2 \cdot 2 + 1 = 5$, $5 \cdot 2 + 1 = 11$, $11 \cdot 2 + 1 = 23$, $23 \cdot 2 + 1 = 47$, $47 \cdot 2 + 1 = 95$.
+:::
