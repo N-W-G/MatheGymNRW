@@ -1,71 +1,210 @@
 ---
-title: "Zinsrechnung"
-description: "Jahreszinsen, Monats- und Tageszinsen berechnen."
+title: "Zinsen und Zinssatz"
+description: "Jahreszinsen, Kapital und Zinssatz, Monats- und Tageszinsen berechnen."
 engine: markdown
 ---
 
+Wer Geld auf die Bank bringt, bekommt dafür **Zinsen**. Wer sich Geld leiht, zahlt Zinsen. Das ist
+Prozentrechnung mit neuen Namen – du kennst das Prinzip schon.
+
 ::: {.merke}
-Zinsrechnung ist Prozentrechnung mit neuen Namen: Kapital $K$ (Grundwert), Zinssatz $p\,\%$, Zinsen $Z$ (Prozentwert).
+Kapital $K$ (Grundwert) · Zinssatz $p\,\%$ (Prozentsatz) · Zinsen $Z$ (Prozentwert)
 
-$$Z = K \cdot \frac{p}{100} \qquad \text{für } t \text{ Monate: } Z = K \cdot \frac{p}{100} \cdot \frac{t}{12}$$
+$$Z = K \cdot \frac{p}{100}$$
 
-Bei Banken gilt oft: 1 Jahr = 360 Tage, 1 Monat = 30 Tage.
+Die Zinsen gelten für **ein Jahr**. Für $t$ Monate: $Z = K \cdot \frac{p}{100} \cdot \frac{t}{12}$.
+Bei Banken: 1 Monat = 30 Tage, 1 Jahr = 360 Tage.
 :::
 
-## Deine Aufgaben
+## 1 · Jahreszinsen berechnen
 
-**Aufgabe 1:** Berechne die Jahreszinsen.
+### Vorgemacht
+
+::: {.schrittweise titel="Zinsen für ein Jahr"}
+Auf einem Konto liegen $2\,400$ € zu $2{,}5\,\%$ Zinsen. Wie viel Zinsen gibt es in einem Jahr?
+
+::: {.schritt frage="Was ist das Kapital, was der Zinssatz?"}
+$K = 2\,400$ und $p = 2{,}5$.
+:::
+
+::: {.schritt}
+Erst $1\,\%$ berechnen: $2\,400 : 100 = 24$. Dann mal $2{,}5$: $24 \cdot 2{,}5 = 60$.
+
+::: {.warum}
+Das ist der Weg über $1\,\%$ aus der Prozentrechnung. Die Formel $K \cdot \frac{p}{100}$ rechnet genau dasselbe.
+:::
+:::
+
+::: {.schritt}
+**Ergebnis:** Es gibt $60$ € Zinsen im Jahr.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne die Jahreszinsen.
 
 ```{math-exercise}
 #| label: k8-zins-1
 #| mode: numeric
 #| field-labels: a, b
-a) $2\,000\,€$ zu 3 %: _[60] €
-b) $750\,€$ zu 2,4 %: _[18] €
+a) $2\,000$ € zu 3 %: _[60] €
+b) $750$ € zu 2,4 %: _[18] €
 ```
 
 ::: {.hint}
-$K \cdot \frac{p}{100}$.
+Rechne $K \cdot \frac{p}{100}$ oder erst $1\,\%$ und dann mal $p$.
 :::
 
 ::: {.solution}
-a) $60\,€$ b) $18\,€$
+a) $2\,000 \cdot 0{,}03 = 60$ €  b) $750 \cdot 0{,}024 = 18$ €
 :::
 
-**Aufgabe 2:** Wie viel Zinsen bringen $4\,800\,€$ zu 2,5 % in 5 Monaten?
+**Aufgabe 2** ★
 
 ```{math-exercise}
-#| label: k8-zins-2
-_[50] €
+#| label: k8-zins-6
+#| mode: numeric
+#| zufall: |
+#|   K = {400, 500, 800, 1000, 1200, 1500, 2000, 2500}
+#|   p = 1..5
+#|   Z = K*p//100
+Auf einem Sparbuch liegen ${{K}}$ € zu ${{p}}\,\%$. Wie viel Zinsen gibt es in einem Jahr?
+
+_[{{Z}}] €
+#| loesung
+$1\,\%$ von ${{K}}$ sind ${{K//100}}$. Mal ${{p}}$: ${{K//100}} \cdot {{p}} = {{Z}}$.
+
+Es gibt ${{Z}}$ € Zinsen.
 ```
 
 ::: {.hint}
-Jahreszinsen: $120\,€$, davon $\frac{5}{12}$.
+Erst ein Prozent des Kapitals ausrechnen.
 :::
 
-::: {.solution}
-$120 \cdot \frac{5}{12} = 50\,€$.
-:::
-
-**Aufgabe 3:** Für ein Kapital gibt es bei 4 % Zinssatz $90\,€$ Jahreszinsen. Wie groß ist das Kapital?
+**Aufgabe 3** ★★
 
 ```{math-exercise}
-#| label: k8-zins-3
-_[2250] €
+#| label: k8-zins-7
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K = {350, 450, 640, 720, 850, 1250, 2400, 3600, 4800}
+#|   p = 0.5..4.5 schritt 0.5
+#|   Z = round(K*p/100, 2)
+Ein Tagesgeldkonto mit ${{K}}$ € verzinst mit ${{p}}\,\%$. Berechne die Zinsen für ein Jahr (in Euro, auf Cent genau).
+
+_[{{Z}}] €
+#| loesung
+$Z = {{K}} \cdot \frac{ {{p}} }{100} = {{K}} \cdot {{round(p/100, 4)}} = {{Z|2}}$
+
+Die Zinsen betragen ${{Z|2}}$ €.
 ```
 
 ::: {.hint}
-$1\,\%$ sind $22{,}50\,€$.
+Den Zinssatz als Dezimalzahl schreiben ($3\,\% = 0{,}03$) und mit dem Kapital malnehmen.
 :::
 
-::: {.solution}
-$2\,250\,€$.
+**Aufgabe 4** ★★★ Zwei Angebote vergleichen
+
+```{math-exercise}
+#| label: k8-zins-8
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Zinsen Angebot A, Zinsen Angebot B, Unterschied
+#| zufall: |
+#|   K1 = {1000, 1500, 2000, 2500, 4000}
+#|   p1 = {1.5, 2, 2.5, 3, 3.5}
+#|   K2 = {800, 1200, 1800, 3000, 5000}
+#|   p2 = {1, 2, 2.5, 3, 4}
+#|   Z1 = round(K1*p1/100, 2)
+#|   Z2 = round(K2*p2/100, 2)
+#|   D = round(abs(Z1 - Z2), 2)
+#|   bedingung: Z1 != Z2
+Zwei Banken bieten Tagesgeld an:
+
+Angebot A: ${{K1}}$ € zu ${{p1}}\,\%$. Angebot B: ${{K2}}$ € zu ${{p2}}\,\%$.
+
+Zinsen A in einem Jahr: _[{{Z1}}] €
+
+Zinsen B in einem Jahr: _[{{Z2}}] €
+
+Unterschied der Zinsen: _[{{D}}] €
+#| loesung
+A: ${{K1}} \cdot {{round(p1/100, 4)}} = {{Z1|2}}$ €. B: ${{K2}} \cdot {{round(p2/100, 4)}} = {{Z2|2}}$ €.
+
+Unterschied: ${{D|2}}$ €.
+```
+
+::: {.hint}
+Rechne beide Jahreszinsen getrennt aus und bilde dann den Unterschied (immer die kleinere von der größeren Zahl abziehen).
 :::
 
-**Aufgabe 4:** Ein Kredit über $6\,000\,€$ kostet in einem Jahr $420\,€$ Zinsen. Wie hoch ist der Zinssatz?
+**Aufgabe 5** ★★ 🎁 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-9
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Zinsen, Kontostand nach einem Jahr
+#| zufall: |
+#|   name = {"Lina", "Jonas", "Aylin", "Tim"}
+#|   K = {600, 900, 1200, 1500, 1800}
+#|   p = {1, 1.5, 2, 2.5, 3}
+#|   Z = round(K*p/100, 2)
+#|   E = round(K + Z, 2)
+{{name}} bekommt zur Konfirmation ${{K}}$ € geschenkt und legt das Geld ein Jahr lang auf einem Sparkonto mit ${{p}}\,\%$ Zinsen an.
+
+Zinsen nach einem Jahr: _[{{Z}}] €
+
+Kontostand nach einem Jahr: _[{{E}}] €
+#| loesung
+Zinsen: ${{K}} \cdot {{round(p/100, 4)}} = {{Z|2}}$ €.
+
+Kontostand: ${{K}} + {{Z|2}} = {{E|2}}$ €.
+```
+
+::: {.hint}
+Der Kontostand ist das alte Kapital plus die Zinsen.
+:::
+
+## 2 · Zinssatz und Kapital berechnen
+
+Oft ist nicht $Z$ gesucht, sondern etwas anderes. Du stellst die Formel um – oder denkst wieder in Prozentrechnung:
+Zinsen sind der **Prozentwert**, das Kapital der **Grundwert**.
+
+::: {.merke}
+Zinssatz: $p = \dfrac{Z}{K} \cdot 100$  ·  Kapital: $K = \dfrac{Z \cdot 100}{p}$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zinssatz gesucht"}
+Ein Kredit über $2\,400$ € kostet in einem Jahr $84$ € Zinsen. Wie hoch ist der Zinssatz?
+
+::: {.schritt frage="Was ist gegeben, was gesucht?"}
+$K = 2\,400$ und $Z = 84$. Gesucht ist $p$.
+:::
+
+::: {.schritt}
+$\dfrac{84}{2\,400} = 0{,}035$. Das sind $3{,}5\,\%$.
+:::
+
+::: {.schritt frage="Und wenn das Kapital gesucht ist?"}
+Bei $4\,\%$ Zinssatz und $90$ € Zinsen: $4\,\%$ des Kapitals sind $90$ €, also ist $1\,\%$ gleich $22{,}50$ €.
+Das ganze Kapital ($100\,\%$) ist $2\,250$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
 
 ```{math-exercise}
 #| label: k8-zins-4
+#| mode: numeric
+Ein Kredit über $6\,000$ € kostet in einem Jahr $420$ € Zinsen. Wie hoch ist der Zinssatz (in Prozent)?
+
 _[7] %
 ```
 
@@ -77,18 +216,402 @@ $p = \frac{Z}{K} \cdot 100$.
 $\frac{420}{6000} = 0{,}07 = 7\,\%$.
 :::
 
-**Aufgabe 5:** ⭐ $1\,000\,€$ werden 2 Jahre zu 5 % angelegt, die Zinsen bleiben auf dem Konto und werden mitverzinst (Zinseszins). Wie viel Geld ist nach 2 Jahren da?
+**Aufgabe 7** ★★
 
 ```{math-exercise}
-#| label: k8-zins-5
+#| label: k8-zins-10
 #| mode: numeric
-_[1102.50] €
+#| zufall: |
+#|   K = {800, 1250, 1600, 2400, 3200, 4000, 5000}
+#|   p = {0.5, 1.5, 2.5, 3.5, 4.5, 6, 7.5}
+#|   Z = round(K*p/100, 2)
+Auf einem Konto liegen ${{K}}$ €. Nach einem Jahr werden ${{Z|2}}$ € Zinsen gutgeschrieben. Wie hoch ist der Zinssatz (in Prozent)?
+
+_[{{p}}] %
+#| loesung
+$p = \frac{ {{Z}} }{ {{K}} } \cdot 100 = {{round(Z/K, 4)}} \cdot 100 = {{p}}$
+
+Der Zinssatz beträgt ${{p}}\,\%$.
 ```
 
 ::: {.hint}
-Nach 1 Jahr: $1\,050\,€$. Im 2. Jahr gibt es 5 % von $1\,050\,€$.
+Zinsen geteilt durch Kapital ergibt eine Dezimalzahl – die musst du noch in Prozent umwandeln.
+:::
+
+**Aufgabe 8** ★
+
+```{math-exercise}
+#| label: k8-zins-3
+#| mode: numeric
+Für ein Kapital gibt es bei 4 % Zinssatz $90$ € Jahreszinsen. Wie groß ist das Kapital?
+
+_[2250] €
+```
+
+::: {.hint}
+$1\,\%$ sind $22{,}50$ €.
 :::
 
 ::: {.solution}
-$1\,050 \cdot 1{,}05 = 1\,102{,}50\,€$.
+$90 : 4 = 22{,}50$ sind $1\,\%$, also $100\,\% = 2\,250$ €.
+:::
+
+**Aufgabe 9** ★★
+
+```{math-exercise}
+#| label: k8-zins-11
+#| mode: numeric
+#| zufall: |
+#|   K = {800, 1200, 1500, 2000, 2500, 3000, 4000, 6000}
+#|   p = {1.5, 2, 2.5, 3, 3.5, 4, 5}
+#|   Z = round(K*p/100, 2)
+Ein Sparer bekommt bei ${{p}}\,\%$ Zinssatz in einem Jahr ${{Z|2}}$ € Zinsen. Wie viel Euro hat er angelegt?
+
+_[{{K}}] €
+#| loesung
+${{p}}\,\%$ des Kapitals sind ${{Z|2}}$ €. Also ist $1\,\%$ gleich ${{Z|2}} : {{p}} = {{round(Z/p, 2)}}$ €.
+
+Das Kapital ($100\,\%$) ist ${{round(Z/p, 2)}} \cdot 100 = {{K}}$ €.
+```
+
+::: {.hint}
+Rechne vom Prozentwert auf $1\,\%$ und dann auf $100\,\%$ zurück.
+:::
+
+**Aufgabe 10** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k8-zins-12
+#| mode: numeric
+#| zufall: |
+#|   K = {1000, 1500, 2000, 2500, 4000, 5000}
+#|   p = {2, 2.5, 3, 4, 5}
+#|   Z = round(K*p/100, 2)
+#|   falsch = round(Z*p/100, 2)
+Max soll das Kapital berechnen: Bei ${{p}}\,\%$ Zinssatz gibt es ${{Z|2}}$ € Jahreszinsen. Er rechnet $Z \cdot \frac{p}{100}$ und erhält ${{falsch|2}}$ €. Das kann nicht stimmen. Wie viel Euro beträgt das Kapital wirklich?
+
+_[{{K}}] €
+#| loesung
+Max hat die Formel für die Zinsen benutzt, gesucht ist aber das Kapital.
+
+${{Z|2}} : {{p}} = {{round(Z/p, 2)}}$ sind $1\,\%$, also ${{round(Z/p, 2)}} \cdot 100 = {{K}}$ €.
+```
+
+::: {.hint}
+Zinsen sind immer deutlich kleiner als das Kapital. Welche Rechnung passt dazu, dass das Kapital größer sein muss?
+:::
+
+**Aufgabe 11** ★★★ 🛵 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-13
+#| mode: numeric
+#| zufall: |
+#|   name = {"Kai", "Selin", "Emre", "Nora"}
+#|   K = {1200, 1500, 1800, 2400, 3000}
+#|   p = {6, 7, 8, 9, 10}
+#|   Z = K*p//100
+#|   R = K + Z
+{{name}} leiht sich für einen gebrauchten E-Roller ${{K}}$ € und zahlt nach genau einem Jahr ${{R}}$ € zurück. Wie hoch ist der Zinssatz (in Prozent)?
+
+_[{{p}}] %
+#| loesung
+Gezahlte Zinsen: ${{R}} - {{K}} = {{Z}}$ €.
+
+$p = \frac{ {{Z}} }{ {{K}} } \cdot 100 = {{p}}$
+
+Der Zinssatz beträgt ${{p}}\,\%$.
+```
+
+::: {.hint}
+Zuerst die Zinsen bestimmen: Wie viel hat er mehr zurückgezahlt, als er geliehen hat?
+:::
+
+## 3 · Zinsen für Monate
+
+Liegt das Geld nur einen Teil des Jahres auf dem Konto, gibt es auch nur einen Teil der Jahreszinsen:
+für $t$ Monate den Bruchteil $\frac{t}{12}$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zinsen für 8 Monate"}
+$1\,800$ € liegen 8 Monate zu $3\,\%$ auf einem Konto. Wie hoch sind die Zinsen?
+
+::: {.schritt frage="Wie viel Zinsen gibt es für ein ganzes Jahr?"}
+$1\,800 \cdot 0{,}03 = 54$ €.
+:::
+
+::: {.schritt frage="Welcher Teil des Jahres ist das?"}
+8 Monate sind $\frac{8}{12} = \frac{2}{3}$ Jahr.
+:::
+
+::: {.schritt}
+$54 \cdot \frac{2}{3} = 36$. Es gibt $36$ € Zinsen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k8-zins-14
+#| mode: numeric
+#| zufall: |
+#|   K = {1200, 2400, 3600, 4800, 6000}
+#|   p = 1..5
+#|   t = 2..11
+#|   Z = K//1200*p*t
+Ein Konto mit ${{K}}$ € wird mit ${{p}}\,\%$ verzinst. Wie viel Zinsen gibt es für ${{t}}$ Monate?
+
+_[{{Z}}] €
+#| loesung
+Jahreszinsen: ${{K}} \cdot {{round(p/100, 2)}} = {{K*p//100}}$ €.
+
+Für ${{t}}$ Monate: ${{K*p//100}} \cdot \frac{ {{t}} }{12} = {{Z}}$ €.
+```
+
+::: {.hint}
+Erst die Jahreszinsen, dann den Bruchteil $\frac{t}{12}$ davon.
+:::
+
+**Aufgabe 13** ★★
+
+```{math-exercise}
+#| label: k8-zins-2
+#| mode: numeric
+Wie viel Zinsen bringen $4\,800$ € zu 2,5 % in 5 Monaten?
+
+_[50] €
+```
+
+::: {.hint}
+Jahreszinsen: $120$ €, davon $\frac{5}{12}$.
+:::
+
+::: {.solution}
+$120 \cdot \frac{5}{12} = 50$ €.
+:::
+
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k8-zins-15
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K = {1500, 2500, 3000, 4500, 7500}
+#|   p = {1.5, 2.5, 3.5}
+#|   t = {1, 2, 3, 4, 5, 7, 9, 10, 11}
+#|   Z = round(K*p*t/1200, 2)
+Ein Festgeldkonto: ${{K}}$ € zu ${{p}}\,\%$ für ${{t}}$ Monate. Berechne die Zinsen (auf Cent genau).
+
+_[{{Z}}] €
+#| loesung
+$Z = {{K}} \cdot \frac{ {{p}} }{100} \cdot \frac{ {{t}} }{12} = {{Z|2}}$
+
+Die Zinsen betragen ${{Z|2}}$ €.
+```
+
+::: {.hint}
+$K \cdot \frac{p}{100} \cdot \frac{t}{12}$ – am besten in den Taschenrechner in einem Zug eintippen.
+:::
+
+**Aufgabe 15** ★★★ Wie lange?
+
+```{math-exercise}
+#| label: k8-zins-16
+#| mode: numeric
+#| zufall: |
+#|   K = {1200, 2400, 3600, 4800}
+#|   p = {2, 3, 4, 5}
+#|   t = {3, 4, 5, 6, 8, 9, 10}
+#|   Z = K//1200*p*t
+Auf einem Konto liegen ${{K}}$ € zu ${{p}}\,\%$. Nach einer gewissen Zeit sind ${{Z}}$ € Zinsen angefallen. Wie viele Monate hat das Geld auf dem Konto gelegen?
+
+_[{{t}}] Monate
+#| loesung
+Jahreszinsen: ${{K*p//100}}$ €. Pro Monat: ${{K*p//100}} : 12 = {{K//1200*p}}$ €.
+
+${{Z}} : {{K//1200*p}} = {{t}}$, also ${{t}}$ Monate.
+```
+
+::: {.hint}
+Rechne aus, wie viel Zinsen es für einen einzigen Monat gibt.
+:::
+
+**Aufgabe 16** ★★ 💶 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-17
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Zinsen, Kontostand
+#| zufall: |
+#|   name = {"Mara", "Leon", "Defne", "Paul"}
+#|   K = {1800, 2400, 3000, 3600}
+#|   p = {2, 2.5, 3, 3.5}
+#|   t = {3, 4, 6, 9}
+#|   Z = round(K*p*t/1200, 2)
+#|   E = round(K + Z, 2)
+{{name}} hat im Ferienjob ${{K}}$ € verdient und legt das Geld für ${{t}}$ Monate zu ${{p}}\,\%$ Zinsen an.
+
+Zinsen: _[{{Z}}] €
+
+Kontostand nach ${{t}}$ Monaten: _[{{E}}] €
+#| loesung
+Zinsen: ${{K}} \cdot \frac{ {{p}} }{100} \cdot \frac{ {{t}} }{12} = {{Z|2}}$ €.
+
+Kontostand: ${{K}} + {{Z|2}} = {{E|2}}$ €.
+```
+
+::: {.hint}
+Erst die Zinsen für die Monate, dann zum Kapital addieren.
+:::
+
+## 4 · Zinsen für Tage
+
+Für kurze Zeiträume (Überziehung, Tagesgeld) rechnet die Bank mit Tagen: $\frac{t}{360}$ vom Jahr.
+
+::: {.merke}
+$Z = K \cdot \frac{p}{100} \cdot \frac{t}{360}$ für $t$ Tage. Jeder Monat zählt 30 Tage.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zinsen für 45 Tage"}
+$1\,200$ € werden 45 Tage zu $3\,\%$ verzinst. Wie hoch sind die Zinsen?
+
+::: {.schritt frage="Jahreszinsen?"}
+$1\,200 \cdot 0{,}03 = 36$ €.
+:::
+
+::: {.schritt frage="Welcher Teil des Jahres?"}
+$\frac{45}{360} = \frac{1}{8}$.
+:::
+
+::: {.schritt}
+$36 \cdot \frac{1}{8} = 4{,}50$. Die Zinsen betragen $4{,}50$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 17** ★
+
+```{math-exercise}
+#| label: k8-zins-18
+#| mode: numeric
+#| zufall: |
+#|   K = {1200, 3600, 6000, 7200}
+#|   p = {2, 3, 4, 5}
+#|   t = {30, 60, 90, 120}
+#|   Z = K*p*t//36000
+${{K}}$ € werden ${{t}}$ Tage zu ${{p}}\,\%$ verzinst. Wie hoch sind die Zinsen?
+
+_[{{Z}}] €
+#| loesung
+Jahreszinsen: ${{K*p//100}}$ €. Teil des Jahres: $\frac{ {{t}} }{360} = \frac{ {{t//30}} }{12}$.
+
+${{K*p//100}} \cdot \frac{ {{t//30}} }{12} = {{Z}}$ €.
+```
+
+::: {.hint}
+30 Tage sind ein Bankmonat – du kannst auch in Monaten rechnen.
+:::
+
+**Aufgabe 18** ★★
+
+```{math-exercise}
+#| label: k8-zins-19
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K = {1800, 3600, 5400, 7200, 9000}
+#|   p = {1, 2, 3, 4}
+#|   t = {10, 15, 20, 25, 40, 50, 75, 100}
+#|   Z = round(K*p*t/36000, 2)
+Tagesgeld: ${{K}}$ € zu ${{p}}\,\%$ für ${{t}}$ Tage. Berechne die Zinsen (auf Cent genau).
+
+_[{{Z}}] €
+#| loesung
+$Z = {{K}} \cdot \frac{ {{p}} }{100} \cdot \frac{ {{t}} }{360} = {{Z|2}}$
+
+Die Zinsen betragen ${{Z|2}}$ €.
+```
+
+::: {.hint}
+Das Jahr hat bei der Bank 360 Tage.
+:::
+
+**Aufgabe 19** ★★★ Vom Datum zu den Tagen
+
+```{math-exercise}
+#| label: k8-zins-20
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Anzahl Tage, Zinsen
+#| zufall: |
+#|   K = {3600, 5400, 7200, 9000}
+#|   p = {2, 3, 4, 5}
+#|   m1 = 1..6
+#|   d1 = 1..20
+#|   m2 = 7..12
+#|   d2 = 1..28
+#|   t = (m2 - m1)*30 + (d2 - d1)
+#|   Z = round(K*p*t/36000, 2)
+Ein Geldbetrag von ${{K}}$ € wird vom ${{d1}}.{{m1}}.$ bis zum ${{d2}}.{{m2}}.$ (im selben Jahr) zu ${{p}}\,\%$ verzinst. Die Bank rechnet jeden Monat mit 30 Tagen.
+
+Anzahl der Zinstage: _[{{t}}]
+
+Zinsen: _[{{Z}}] €
+#| loesung
+Monate: ${{m2}} - {{m1}} = {{m2-m1}}$, das sind ${{(m2-m1)*30}}$ Tage. Dazu ${{d2}} - {{d1}} = {{d2-d1}}$ Tage: zusammen ${{t}}$ Tage.
+
+$Z = {{K}} \cdot \frac{ {{p}} }{100} \cdot \frac{ {{t}} }{360} = {{Z|2}}$ €.
+```
+
+::: {.hint}
+Zähle die ganzen Monate mal 30 und addiere den Unterschied der Tage.
+:::
+
+**Aufgabe 20** ★★ 🏦 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-21
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   name = {"Lena", "Ole", "Sami", "Ida"}
+#|   K = {400, 600, 800, 1200}
+#|   t = {10, 15, 20, 30, 45}
+#|   p = {10, 11, 12}
+#|   Z = round(K*p*t/36000, 2)
+{{name}} überzieht das Konto um ${{K}}$ € für ${{t}}$ Tage. Die Bank verlangt dafür ${{p}}\,\%$ Dispozinsen. Wie viel Euro Zinsen sind das (auf Cent genau)?
+
+_[{{Z}}] €
+#| loesung
+$Z = {{K}} \cdot \frac{ {{p}} }{100} \cdot \frac{ {{t}} }{360} = {{Z|2}}$ €.
+```
+
+::: {.hint}
+Die Überziehung ist hier das Kapital.
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k8-zins-22
+#| mode: numeric
+Auf einem Konto liegen $2\,000$ € zu $3\,\%$. Wie viel Euro müsste man bei $2\,\%$ Zinssatz anlegen, um in nur 9 Monaten dieselben Zinsen zu bekommen wie bei dem ersten Konto in einem ganzen Jahr?
+
+_[4000] €
+```
+
+::: {.hint}
+Rechne zuerst aus, wie viel Zinsen das erste Konto im Jahr bringt. Dann: Wie viel bringt $1$ € in 9 Monaten bei $2\,\%$?
+:::
+
+::: {.solution}
+Erstes Konto: $2\,000 \cdot 0{,}03 = 60$ €. Bei $2\,\%$ bringt $1$ € in 9 Monaten $0{,}02 \cdot \frac{9}{12} = 0{,}015$ €. Also $60 : 0{,}015 = 4\,000$ €.
 :::

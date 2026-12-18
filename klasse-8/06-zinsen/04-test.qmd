@@ -1,0 +1,175 @@
+---
+title: "Test: Zinsrechnung"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Jahreszinsen (3 P.)**
+
+Berechne die Zinsen für ein Jahr.
+
+```{math-exercise}
+#| label: k8-zins-test-1
+#| thema: klasse-8/06-zinsen/01-zinsrechnung
+#| mode: numeric
+#| field-labels: a, b, c
+a) $3\,600$ € zu 2,5 %: _[90] €
+b) $1\,200$ € zu 4 %: _[48] €
+c) $2\,400$ € zu 1,5 %: _[36] €
+```
+
+::: {.solution}
+a) $3\,600 \cdot 0{,}025 = 90$ €  b) $1\,200 \cdot 0{,}04 = 48$ €  c) $2\,400 \cdot 0{,}015 = 36$ €
+:::
+
+**Aufgabe 2 – Monate und Tage (2 P.)** Rechne mit 30 Tagen je Monat und 360 Tagen je Jahr.
+
+```{math-exercise}
+#| label: k8-zins-test-2
+#| thema: klasse-8/06-zinsen/01-zinsrechnung
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a, b
+a) $1\,800$ € zu 3 % für 7 Monate: _[31.50] €
+b) $2\,400$ € zu 4 % für 45 Tage: _[12] €
+```
+
+::: {.solution}
+a) Jahreszinsen $54$ €, davon $\frac{7}{12}$: $31{,}50$ €.  b) Jahreszinsen $96$ €, davon $\frac{45}{360}$: $12$ €.
+:::
+
+**Aufgabe 3 – Zinssatz und Kapital (2 P.)**
+
+```{math-exercise}
+#| label: k8-zins-test-3
+#| thema: klasse-8/06-zinsen/01-zinsrechnung
+#| mode: numeric
+#| field-labels: Zinssatz, Kapital
+a) Auf $5\,000$ € gibt es in einem Jahr $175$ € Zinsen. Zinssatz: _[3.5] %
+
+b) Bei 3 % Zinssatz gibt es in einem Jahr $96$ € Zinsen. Kapital: _[3200] €
+```
+
+::: {.solution}
+a) $\frac{175}{5\,000} = 0{,}035 = 3{,}5\,\%$.  b) $96 : 3 = 32$ sind $1\,\%$, also $3\,200$ €.
+:::
+
+**Aufgabe 4 – Sparbuch (2 P.)** 🐖
+
+Mara legt $3\,200$ € für ein Jahr auf ein Tagesgeldkonto mit 1,5 % Zinsen.
+
+```{math-exercise}
+#| label: k8-zins-test-4
+#| thema: klasse-8/06-zinsen/01-zinsrechnung
+#| mode: numeric
+#| field-labels: Zinsen, Kontostand
+Zinsen: _[48] €
+
+Kontostand nach einem Jahr: _[3248] €
+```
+
+::: {.solution}
+$3\,200 \cdot 0{,}015 = 48$ €. Kontostand: $3\,200 + 48 = 3\,248$ €.
+:::
+
+**Aufgabe 5 – Zinseszins (3 P.)**
+
+$1\,500$ € werden zu 4 % angelegt, die Zinsen bleiben auf dem Konto. Runde auf Cent.
+
+```{math-exercise}
+#| label: k8-zins-test-5
+#| thema: klasse-8/06-zinsen/02-zinseszins
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: nach 1 Jahr, nach 2 Jahren, nach 3 Jahren
+Nach 1 Jahr: _[1560] €
+
+Nach 2 Jahren: _[1622.40] €
+
+Nach 3 Jahren: _[1687.30] €
+```
+
+::: {.solution}
+$1\,500 \cdot 1{,}04 = 1\,560$ €; $1\,560 \cdot 1{,}04 = 1\,622{,}40$ €; $1\,622{,}40 \cdot 1{,}04 \approx 1\,687{,}30$ €.
+:::
+
+**Aufgabe 6 – Wachstumsfaktor (4 P.)**
+
+```{math-exercise}
+#| label: k8-zins-test-6
+#| thema: klasse-8/06-zinsen/02-zinseszins
+#| mode: numeric
+#| field-labels: a, b, c, d
+Gib den Wachstumsfaktor $q$ an:
+
+a) 3,5 %: $q =$ _[1.035]
+
+b) 12 %: $q =$ _[1.12]
+
+Gib den Zinssatz in Prozent an:
+
+c) $q = 1{,}045$: $p =$ _[4.5] %
+
+d) $q = 1{,}008$: $p =$ _[0.8] %
+```
+
+::: {.solution}
+a) $1 + 0{,}035 = 1{,}035$  b) $1{,}12$  c) $0{,}045 = 4{,}5\,\%$  d) $0{,}008 = 0{,}8\,\%$
+:::
+
+**Aufgabe 7 – Sparvertrag (2 P.)** 🎓
+
+Ein Sparvertrag über $1\,500$ € läuft 10 Jahre zu 3 % mit Zinseszins. Runde auf Cent.
+
+```{math-exercise}
+#| label: k8-zins-test-7
+#| thema: klasse-8/06-zinsen/02-zinseszins
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Endkapital, Zinsen insgesamt
+Endkapital: _[2015.87] €
+
+Zinsen insgesamt: _[515.87] €
+```
+
+::: {.solution}
+$1\,500 \cdot 1{,}03^{10} \approx 2\,015{,}87$ €. Zinsen: $2\,015{,}87 - 1\,500 = 515{,}87$ €.
+:::
+
+**Aufgabe 8 – Laufzeit (1 P.)** 🧳
+
+$2\,000$ € werden zu 6 % mit Zinseszins angelegt. Nach wie vielen Jahren sind es erstmals mindestens $3\,000$ €? Probiere mit dem Taschenrechner.
+
+```{math-exercise}
+#| label: k8-zins-test-8
+#| thema: klasse-8/06-zinsen/03-laufzeit
+#| mode: numeric
+_[7] Jahre
+```
+
+::: {.solution}
+Nach 6 Jahren: $2\,000 \cdot 1{,}06^6 \approx 2\,837{,}04$ € (zu wenig). Nach 7 Jahren: $\approx 3\,007{,}26$ € – erstmals mehr als $3\,000$ €.
+:::
+
+**Aufgabe 9 – Zinssatz und Anfangskapital (2 P.)**
+
+```{math-exercise}
+#| label: k8-zins-test-9
+#| thema: klasse-8/06-zinsen/03-laufzeit
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Zinssatz, Anfangskapital
+a) Aus $2\,500$ € werden in 4 Jahren (Zinseszins) $3\,038{,}77$ €. Zinssatz (ganze Prozent): _[5] %
+
+b) Nach 4 Jahren mit 4 % Zinseszins sollen $3\,000$ € auf dem Konto sein. Wie viel muss man heute anlegen (auf Cent)? _[2564.41] €
+```
+
+::: {.solution}
+a) $2\,500 \cdot 1{,}05^4 \approx 3\,038{,}77$ €, also $5\,\%$.  b) $3\,000 : 1{,}04^4 \approx 2\,564{,}41$ €.
+:::
+
+:::

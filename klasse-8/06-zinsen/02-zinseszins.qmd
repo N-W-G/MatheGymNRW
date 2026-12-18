@@ -1,0 +1,540 @@
+---
+title: "Zinseszins und Wachstumsfaktor"
+description: "Zinsen mitverzinsen, den Wachstumsfaktor q bestimmen und mit K · q^n rechnen."
+engine: markdown
+---
+
+Lässt du das Geld länger liegen, bleiben die Zinsen auf dem Konto. Im nächsten Jahr werden dann
+**auch die Zinsen verzinst**. So wächst ein Guthaben immer schneller – das ist der **Zinseszins**.
+
+## 1 · Zinseszins Jahr für Jahr
+
+::: {.merke}
+Jedes Jahr gilt: neues Kapital = altes Kapital + Zinsen. Die Zinsen des nächsten Jahres werden vom
+**neuen, größeren** Kapital berechnet.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Drei Jahre Zinseszins"}
+$2\,000$ € werden zu $4\,\%$ angelegt, die Zinsen bleiben auf dem Konto. Wie viel Geld ist nach 3 Jahren da?
+
+::: {.schritt frage="Und nach dem ersten Jahr?"}
+Zinsen: $2\,000 \cdot 0{,}04 = 80$ €. Kontostand: $2\,000 + 80 = 2\,080$ €.
+:::
+
+::: {.schritt frage="Wie geht es im zweiten Jahr weiter?"}
+Jetzt zählt der neue Stand: $2\,080 \cdot 0{,}04 = 83{,}20$ €. Kontostand: $2\,163{,}20$ €.
+
+::: {.warum}
+Im zweiten Jahr gibt es mehr Zinsen als im ersten ($83{,}20$ € statt $80$ €), weil auch die Zinsen aus dem
+ersten Jahr mitverzinst werden.
+:::
+:::
+
+::: {.schritt}
+Drittes Jahr: $2\,163{,}20 \cdot 0{,}04 = 86{,}528 \approx 86{,}53$ €. Kontostand: $2\,163{,}20 + 86{,}53 = 2\,249{,}73$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-zins-5
+#| mode: numeric
+$1\,000$ € werden 2 Jahre zu 5 % angelegt, die Zinsen bleiben auf dem Konto und werden mitverzinst (Zinseszins). Wie viel Geld ist nach 2 Jahren da?
+
+_[1102.50] €
+```
+
+::: {.hint}
+Nach 1 Jahr: $1\,050$ €. Im 2. Jahr gibt es 5 % von $1\,050$ €.
+:::
+
+::: {.solution}
+$1\,050 \cdot 1{,}05 = 1\,102{,}50$ €.
+:::
+
+**Aufgabe 2** ★ Mehr Zinsen im zweiten Jahr
+
+```{math-exercise}
+#| label: k8-zins-23
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Zinsen im 1. Jahr, Zinsen im 2. Jahr
+#| zufall: |
+#|   K = {500, 1000, 1500, 2000, 2500, 4000}
+#|   p = {2, 3, 4, 5, 6, 8}
+#|   Z1 = K*p//100
+#|   E1 = K + Z1
+#|   Z2 = round(E1*p/100, 2)
+${{K}}$ € werden zu ${{p}}\,\%$ angelegt, die Zinsen bleiben auf dem Konto.
+
+Zinsen im 1. Jahr: _[{{Z1}}] €
+
+Zinsen im 2. Jahr: _[{{Z2}}] €
+#| loesung
+1. Jahr: ${{K}} \cdot {{round(p/100, 2)}} = {{Z1}}$ €. Kontostand: ${{E1}}$ €.
+
+2. Jahr: ${{E1}} \cdot {{round(p/100, 2)}} = {{Z2|2}}$ € – mehr als im 1. Jahr, weil die Zinsen mitverzinst werden.
+```
+
+::: {.hint}
+Im zweiten Jahr zählt nicht das Anfangskapital, sondern der Kontostand nach dem ersten Jahr.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-zins-24
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: nach 1 Jahr, nach 2 Jahren, nach 3 Jahren
+#| zufall: |
+#|   K = {1000, 2000, 2500, 3000, 5000}
+#|   p = {2, 3, 4, 5}
+#|   E1 = K + K*p//100
+#|   E2 = round(E1*(100 + p)/100, 2)
+#|   E3 = round(E2*(100 + p)/100, 2)
+Ein Guthaben von ${{K}}$ € wird mit ${{p}}\,\%$ pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Runde nach jedem Jahr auf Cent.
+
+Kontostand nach 1 Jahr: _[{{E1}}] €
+
+Kontostand nach 2 Jahren: _[{{E2}}] €
+
+Kontostand nach 3 Jahren: _[{{E3}}] €
+#| loesung
+1 Jahr: ${{K}} + {{K*p//100}} = {{E1}}$ €.
+
+2 Jahre: ${{E1}} + {{round(E1*p/100, 2)}} = {{E2|2}}$ €.
+
+3 Jahre: ${{E2|2}} + {{round(E2*p/100, 2)}} = {{E3|2}}$ €.
+```
+
+::: {.hint}
+Jedes Jahr dasselbe: Zinsen vom aktuellen Kontostand berechnen und dazuzählen.
+:::
+
+**Aufgabe 4** ★★★ Mit und ohne Zinseszins
+
+```{math-exercise}
+#| label: k8-zins-25
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: ohne Zinseszins, mit Zinseszins, Unterschied
+#| zufall: |
+#|   K = {1000, 2000, 2500, 4000, 5000}
+#|   p = {3, 4, 5, 6}
+#|   A = K + 3*(K*p//100)
+#|   E2 = round((K + K*p//100)*(100 + p)/100, 2)
+#|   E3 = round(E2*(100 + p)/100, 2)
+#|   D = round(E3 - A, 2)
+Ein Konto mit ${{K}}$ € wird 3 Jahre lang mit ${{p}}\,\%$ verzinst. Im ersten Fall werden die Zinsen **jedes Jahr abgehoben** (die Zinsen bleiben nicht auf dem Konto), im zweiten Fall bleiben sie liegen. Berechne den Gesamtbetrag (Kapital plus alle Zinsen) in beiden Fällen und den Unterschied.
+
+Ohne Zinseszins: _[{{A}}] €
+
+Mit Zinseszins: _[{{E3}}] €
+
+Unterschied: _[{{D}}] €
+#| loesung
+Ohne Zinseszins gibt es jedes Jahr ${{K*p//100}}$ €, in 3 Jahren ${{3*(K*p//100)}}$ €. Gesamt: ${{K}} + {{3*(K*p//100)}} = {{A}}$ €.
+
+Mit Zinseszins: ${{K + K*p//100}}$ € nach 1 Jahr, ${{E2|2}}$ € nach 2 Jahren, ${{E3|2}}$ € nach 3 Jahren.
+
+Unterschied: ${{E3|2}} - {{A}} = {{D|2}}$ €.
+```
+
+::: {.hint}
+Ohne Zinseszins sind die Zinsen in jedem Jahr gleich hoch.
+:::
+
+**Aufgabe 5** ★★ 🐷 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-26
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   name = {"Hanna", "Ben", "Yasmin", "Luca"}
+#|   K = {800, 1200, 1600, 2000, 2400}
+#|   p = {2, 2.5, 3, 4}
+#|   E1 = round(K*(100 + p)/100, 2)
+#|   E2 = round(E1*(100 + p)/100, 2)
+{{name}} spart ${{K}}$ € aus dem Taschengeld und Nebenjobs und legt das Geld zu ${{p}}\,\%$ an. Die Zinsen bleiben auf dem Konto. Wie viel Geld hat {{name}} nach 2 Jahren (auf Cent genau)?
+
+_[{{E2}}] €
+#| loesung
+Nach 1 Jahr: ${{K}} + {{round(K*p/100, 2)}} = {{E1|2}}$ €.
+
+Nach 2 Jahren: ${{E1|2}} + {{round(E1*p/100, 2)}} = {{E2|2}}$ €.
+```
+
+::: {.hint}
+Zwei Jahre heißt: zweimal Zinsen berechnen – beim zweiten Mal vom größeren Betrag.
+:::
+
+## 2 · Der Wachstumsfaktor q
+
+Jedes Jahr „Kapital plus Zinsen“ zu rechnen ist mühsam. Es geht kürzer: Kapital plus $3\,\%$ davon sind
+$103\,\%$ des Kapitals. Man rechnet in einem Schritt mal $1{,}03$.
+
+::: {.merke}
+**Wachstumsfaktor** $q = 1 + \dfrac{p}{100}$, zum Beispiel $p = 3\,\%$ gibt $q = 1{,}03$.
+
+Kapital nach 1 Jahr: $K_1 = K_0 \cdot q$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit dem Wachstumsfaktor rechnen"}
+$1\,500$ € werden zu $3\,\%$ verzinst. Wie viel ist nach einem Jahr da?
+
+::: {.schritt frage="Wie lautet der Wachstumsfaktor?"}
+$q = 1 + \frac{3}{100} = 1{,}03$.
+:::
+
+::: {.schritt}
+$1\,500 \cdot 1{,}03 = 1\,545$. Nach einem Jahr sind es $1\,545$ €.
+
+::: {.warum}
+$1\,500$ sind $100\,\%$. Mit den Zinsen sind es $103\,\%$. Und $103\,\% = 1{,}03$ als Faktor.
+:::
+:::
+
+::: {.schritt frage="Und rückwärts: q = 1,045. Welcher Zinssatz ist das?"}
+$1{,}045 - 1 = 0{,}045$, also $p = 4{,}5\,\%$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Vom Zinssatz zu q
+
+```{math-exercise}
+#| label: k8-zins-27
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+#| zufall: |
+#|   p1 = {1, 2, 3}
+#|   p2 = {4, 5, 6}
+#|   p3 = {7, 8, 9}
+#|   p4 = {1.5, 2.5, 3.5}
+#|   p5 = {0.5, 0.2, 0.8}
+#|   p6 = {10, 12, 15}
+#|   q1 = round(1 + p1/100, 4)
+#|   q2 = round(1 + p2/100, 4)
+#|   q3 = round(1 + p3/100, 4)
+#|   q4 = round(1 + p4/100, 4)
+#|   q5 = round(1 + p5/100, 4)
+#|   q6 = round(1 + p6/100, 4)
+Gib den Wachstumsfaktor $q$ zum Zinssatz an.
+
+a) ${{p1}}\,\%$: $q =$ _[{{q1}}]
+
+b) ${{p2}}\,\%$: $q =$ _[{{q2}}]
+
+c) ${{p3}}\,\%$: $q =$ _[{{q3}}]
+
+d) ${{p4}}\,\%$: $q =$ _[{{q4}}]
+
+e) ${{p5}}\,\%$: $q =$ _[{{q5}}]
+
+f) ${{p6}}\,\%$: $q =$ _[{{q6}}]
+#| loesung
+$q = 1 + \frac{p}{100}$: a) ${{q1}}$ b) ${{q2}}$ c) ${{q3}}$ d) ${{q4}}$ e) ${{q5}}$ f) ${{q6}}$
+```
+
+::: {.hint}
+Rechne $p$ in eine Dezimalzahl um ($4\,\% = 0{,}04$) und addiere $1$.
+:::
+
+**Aufgabe 7** ★ Von q zum Zinssatz
+
+```{math-exercise}
+#| label: k8-zins-28
+#| mode: numeric
+#| field-labels: a, b, c, d, e
+#| zufall: |
+#|   q1 = {1.02, 1.03, 1.04}
+#|   q2 = {1.05, 1.06, 1.07}
+#|   q3 = {1.08, 1.09, 1.1}
+#|   q4 = {1.015, 1.025, 1.035}
+#|   q5 = {1.005, 1.002, 1.008}
+Welcher Zinssatz (in Prozent) gehört zum Wachstumsfaktor?
+
+a) $q = {{q1}}$: $p =$ _[{{round((q1 - 1)*100, 4)}}] %
+
+b) $q = {{q2}}$: $p =$ _[{{round((q2 - 1)*100, 4)}}] %
+
+c) $q = {{q3}}$: $p =$ _[{{round((q3 - 1)*100, 4)}}] %
+
+d) $q = {{q4}}$: $p =$ _[{{round((q4 - 1)*100, 4)}}] %
+
+e) $q = {{q5}}$: $p =$ _[{{round((q5 - 1)*100, 4)}}] %
+#| loesung
+$p = (q - 1) \cdot 100$:
+
+a) ${{round((q1 - 1)*100, 4)}}\,\%$ b) ${{round((q2 - 1)*100, 4)}}\,\%$ c) ${{round((q3 - 1)*100, 4)}}\,\%$ d) ${{round((q4 - 1)*100, 4)}}\,\%$ e) ${{round((q5 - 1)*100, 4)}}\,\%$
+```
+
+::: {.hint}
+Die Zahl vor dem Komma ist das Kapital selbst (die $1$). Was hinter der $1$ kommt, sind die Zinsen.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k8-zins-29
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Wachstumsfaktor q, Kapital nach 1 Jahr
+#| zufall: |
+#|   K = {750, 1250, 1800, 2400, 3200, 4500}
+#|   p = {1.5, 2.5, 3, 3.5, 4, 4.5}
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q, 2)
+Ein Kapital von ${{K}}$ € wird mit ${{p}}\,\%$ verzinst.
+
+Wachstumsfaktor: $q =$ _[{{q}}]
+
+Kapital nach einem Jahr (in Euro): _[{{E}}] €
+#| loesung
+$q = 1 + \frac{ {{p}} }{100} = {{q}}$
+
+$K_1 = {{K}} \cdot {{q}} = {{E|2}}$ €.
+```
+
+::: {.hint}
+Mit dem Faktor $q$ sind Kapital und Zinsen in einer einzigen Multiplikation enthalten.
+:::
+
+**Aufgabe 9** ★★★ Von zwei Kontoständen zu q
+
+```{math-exercise}
+#| label: k8-zins-30
+#| mode: numeric
+#| field-labels: Wachstumsfaktor q, Zinssatz in Prozent
+#| zufall: |
+#|   K = {800, 1000, 1500, 2000, 2500, 4000}
+#|   p = {1.5, 2, 2.5, 3, 4, 5, 6}
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q, 2)
+Am Jahresanfang hat ein Konto ${{K}}$ €, am Jahresende ${{E|2}}$ € (ohne Einzahlungen oder Abhebungen).
+
+Wachstumsfaktor: $q =$ _[{{q}}]
+
+Zinssatz: _[{{p}}] %
+#| loesung
+$q = \frac{ {{E|2}} }{ {{K}} } = {{q}}$
+
+$p = ({{q}} - 1) \cdot 100 = {{p}}\,\%$
+```
+
+::: {.hint}
+Der Faktor, mit dem man das Anfangskapital malnehmen muss, um das Endkapital zu erhalten, ist $q$.
+:::
+
+**Aufgabe 10** ★★ 🏦 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-31
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Guthaben bei Bank A, Guthaben bei Bank B
+#| zufall: |
+#|   K = {1000, 2000, 3000, 5000}
+#|   qA = {1.02, 1.025, 1.03, 1.035}
+#|   pB = {1.5, 2, 3.5, 4}
+#|   EA = round(K*qA, 2)
+#|   EB = round(K*(1 + pB/100), 2)
+Mia vergleicht zwei Banken für ${{K}}$ €. Bank A rechnet mit dem Wachstumsfaktor ${{qA}}$ pro Jahr. Bank B bietet ${{pB}}\,\%$ Zinsen. Wie hoch ist das Guthaben nach einem Jahr?
+
+Bank A: _[{{EA}}] €
+
+Bank B: _[{{EB}}] €
+#| loesung
+Bank A: ${{K}} \cdot {{qA}} = {{EA|2}}$ €.
+
+Bank B: $q = {{round(1 + pB/100, 4)}}$, also ${{K}} \cdot {{round(1 + pB/100, 4)}} = {{EB|2}}$ €.
+```
+
+::: {.hint}
+Bei einer Bank ist $q$ schon gegeben, bei der anderen musst du es erst aus dem Zinssatz bestimmen.
+:::
+
+## 3 · Die Formel $K_n = K_0 \cdot q^n$
+
+Nach 2 Jahren rechnest du $K_0 \cdot q \cdot q$, nach 3 Jahren $K_0 \cdot q \cdot q \cdot q$. Das ist eine Potenz.
+
+::: {.merke}
+$$K_n = K_0 \cdot q^n$$
+
+$K_0$ Anfangskapital · $q$ Wachstumsfaktor · $n$ Jahre · $K_n$ Kapital nach $n$ Jahren
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kapital nach 6 Jahren"}
+$1\,500$ € werden 6 Jahre lang zu $3\,\%$ verzinst, mit Zinseszins. Wie viel Geld ist dann da?
+
+::: {.schritt frage="Welche Werte setzt du ein?"}
+$K_0 = 1\,500$, $q = 1{,}03$, $n = 6$.
+:::
+
+::: {.schritt}
+$K_6 = 1\,500 \cdot 1{,}03^6$. Taschenrechner: $1{,}03^6 \approx 1{,}1941$.
+:::
+
+::: {.schritt}
+$1\,500 \cdot 1{,}1941 \approx 1\,791{,}08$. Nach 6 Jahren sind es etwa $1\,791{,}08$ €.
+
+::: {.warum}
+Erst die Potenz $q^n$ ausrechnen, dann mit $K_0$ malnehmen. Auf den Taschenrechner kannst du
+$1500 \cdot 1{,}03^6$ auch in einem Zug eintippen. Gerundet wird erst am Ende.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k8-zins-32
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K = {1000, 2000, 2500, 5000}
+#|   p = {2, 3, 4, 5}
+#|   n = {2, 3, 4}
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q^n, 2)
+$K_0 = {{K}}$ € werden mit ${{p}}\,\%$ pro Jahr verzinst, ${{n}}$ Jahre lang (Zinseszins). Berechne $K_{ {{n}} }$ auf Cent genau.
+
+_[{{E}}] €
+#| loesung
+$q = {{q}}$
+
+$K_{ {{n}} } = {{K}} \cdot {{q}}^{ {{n}} } = {{E|2}}$ €.
+```
+
+::: {.hint}
+Erst $q$ bestimmen, dann $K_0 \cdot q^n$ in den Taschenrechner eintippen.
+:::
+
+**Aufgabe 12** ★★
+
+```{math-exercise}
+#| label: k8-zins-33
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K = {1200, 1800, 2400, 3500, 6000}
+#|   p = {1.5, 2.5, 3.5, 4.5, 6}
+#|   n = {5, 8, 10, 12, 15}
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q^n, 2)
+Ein Guthaben von ${{K}}$ € wird ${{n}}$ Jahre lang mit ${{p}}\,\%$ verzinst (Zinseszins). Wie hoch ist es am Ende (auf Cent genau)?
+
+_[{{E}}] €
+#| loesung
+$K_{ {{n}} } = {{K}} \cdot {{q}}^{ {{n}} } = {{E|2}}$ €.
+```
+
+::: {.hint}
+Bei größeren $n$ lohnt sich die Potenztaste deines Taschenrechners.
+:::
+
+**Aufgabe 13** ★★ 👶 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-zins-34
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Kontostand, Zinsen insgesamt
+#| zufall: |
+#|   K = {1000, 1500, 2000, 2500}
+#|   p = {2, 2.5, 3, 3.5}
+#|   n = {18, 20}
+#|   q = round(1 + p/100, 4)
+#|   E = round(K*q^n, 2)
+#|   Z = round(E - K, 2)
+Zur Geburt legt eine Großmutter ${{K}}$ € für ihr Enkelkind an. Das Geld wird mit ${{p}}\,\%$ pro Jahr verzinst und nicht angetastet. Wie viel Geld ist nach ${{n}}$ Jahren auf dem Konto, und wie viel davon sind Zinsen?
+
+Kontostand: _[{{E}}] €
+
+Zinsen insgesamt: _[{{Z}}] €
+#| loesung
+$K_{ {{n}} } = {{K}} \cdot {{q}}^{ {{n}} } = {{E|2}}$ €.
+
+Zinsen: ${{E|2}} - {{K}} = {{Z|2}}$ €.
+```
+
+::: {.hint}
+Die Zinsen insgesamt sind Endkapital minus Anfangskapital.
+:::
+
+**Aufgabe 14** ★★★ Zwei Anlagen vergleichen
+
+```{math-exercise}
+#| label: k8-zins-35
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Anlage A, Anlage B, Unterschied
+#| zufall: |
+#|   K = {2000, 3000, 4000, 5000}
+#|   pA = {2, 3}
+#|   nA = {10, 12, 15}
+#|   pB = {4, 5}
+#|   nB = {6, 7, 8}
+#|   EA = round(K*(1 + pA/100)^nA, 2)
+#|   EB = round(K*(1 + pB/100)^nB, 2)
+#|   D = round(abs(EA - EB), 2)
+Zwei Anlagen mit demselben Startkapital von ${{K}}$ €, Zinseszins:
+
+Anlage A: ${{pA}}\,\%$ für ${{nA}}$ Jahre. Anlage B: ${{pB}}\,\%$ für ${{nB}}$ Jahre.
+
+Endkapital A: _[{{EA}}] €
+
+Endkapital B: _[{{EB}}] €
+
+Unterschied: _[{{D}}] €
+#| loesung
+A: ${{K}} \cdot {{round(1 + pA/100, 4)}}^{ {{nA}} } = {{EA|2}}$ €.
+
+B: ${{K}} \cdot {{round(1 + pB/100, 4)}}^{ {{nB}} } = {{EB|2}}$ €.
+
+Unterschied: ${{D|2}}$ €.
+```
+
+::: {.hint}
+Eine Anlage hat den höheren Zinssatz, die andere die längere Laufzeit. Rechne beide aus.
+:::
+
+**Aufgabe 15** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k8-zins-36
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   K = {1000, 2000, 5000}
+#|   p = {4, 5, 6, 8}
+#|   n = {5, 8, 10}
+#|   q = round(1 + p/100, 4)
+#|   falsch = round(K*q*n, 2)
+#|   E = round(K*q^n, 2)
+Lisa will wissen, wie viel aus ${{K}}$ € nach ${{n}}$ Jahren bei ${{p}}\,\%$ Zinseszins wird. Sie rechnet ${{K}} \cdot {{q}} \cdot {{n}} = {{falsch|2}}$. Das ist falsch. Wie viel Euro sind es wirklich (auf Cent genau)?
+
+_[{{E}}] €
+#| loesung
+Lisa hat mal $n$ gerechnet. Richtig ist aber $q$ **hoch** $n$, denn der Faktor $q$ kommt in jedem Jahr dazu.
+
+${{K}} \cdot {{q}}^{ {{n}} } = {{E|2}}$ €.
+```
+
+::: {.hint}
+Wie oft wird mit $q$ multipliziert? Und wie schreibt man das kurz?
+:::
