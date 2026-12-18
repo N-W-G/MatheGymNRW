@@ -1,0 +1,264 @@
+---
+title: "Zufallsexperimente: Ergebnisse und Ereignisse"
+description: "Mögliche Ergebnisse eines Zufallsexperiments bestimmen und Ereignisse als Ergebnis-Gruppen verstehen."
+engine: markdown
+---
+
+Beim Würfeln, beim Münzwurf oder beim Glücksrad weißt du vorher nicht, was herauskommt. Solche Vorgänge
+heißen **Zufallsexperimente**. Bevor du über Wahrscheinlichkeiten sprichst, musst du ordnen: Was kann
+überhaupt passieren?
+
+::: {.merke}
+**Ergebnis:** ein einzelner möglicher Ausgang, z. B. „Augenzahl 4“.
+
+**Ergebnismenge:** alle möglichen Ergebnisse, z. B. $\{1,2,3,4,5,6\}$.
+
+**Ereignis:** eine Gruppe von Ergebnissen, z. B. „gerade Zahl“ $=\{2,4,6\}$. Die Ergebnisse darin heißen **günstig**.
+:::
+
+## 1 · Ergebnisse zählen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Münzen"}
+Zwei Münzen werden nacheinander geworfen. Wie viele Ergebnisse gibt es?
+
+::: {.schritt frage="Wie schreibst du ein Ergebnis auf?"}
+Mit K (Kopf) und Z (Zahl), in der Reihenfolge der Würfe, z. B. KZ.
+:::
+
+::: {.schritt}
+Erster Wurf K: KK, KZ. Erster Wurf Z: ZK, ZZ.
+:::
+
+::: {.schritt}
+Es gibt $2 \cdot 2 = 4$ Ergebnisse.
+
+::: {.warum}
+Zu jedem der 2 Ergebnisse des ersten Wurfs gibt es wieder 2 Ergebnisse des zweiten Wurfs. Deshalb wird multipliziert.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🎡
+
+```{math-exercise}
+#| label: k7-wahr-zuf-1
+#| zufall: |
+#|   n = 4..12
+Ein Glücksrad hat {{n}} gleich große Felder, die mit $0$ bis ${{n-1}}$ nummeriert sind. Wie viele mögliche Ergebnisse hat ein Dreh?
+
+Anzahl: _[{{n}}]
+#| loesung
+Jedes Feld ist ein mögliches Ergebnis, also gibt es {{n}} Ergebnisse.
+```
+
+::: {.hint}
+Jedes Feld ist ein eigenes Ergebnis.
+:::
+
+**Aufgabe 2** ★★ 🪙
+
+```{math-exercise}
+#| label: k7-wahr-zuf-2
+#| zufall: |
+#|   k = 2..5
+#|   e = 2^k
+Eine Münze wird {{k}}-mal nacheinander geworfen. Wie viele Ergebnisse (Reihenfolge zählt) gibt es?
+
+Anzahl: _[{{e}}]
+#| loesung
+Bei jedem Wurf gibt es 2 Möglichkeiten. Bei {{k}} Würfen: ${{e}}$ Ergebnisse (jeweils mal 2 für jeden weiteren Wurf).
+```
+
+::: {.hint}
+Bei jedem weiteren Wurf verdoppelt sich die Anzahl der Ergebnisse.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k7-wahr-zuf-3
+#| zufall: |
+#|   a = {4, 6, 8}
+#|   b = {6, 8, 10, 12}
+#|   bedingung: a != b
+Ein Würfel hat {{a}} Seiten, ein anderer hat {{b}} Seiten. Beide werden gleichzeitig geworfen, Ergebnis ist das Paar der Augenzahlen (Würfel 1 | Würfel 2). Wie viele Ergebnisse gibt es?
+
+Anzahl: _[{{a*b}}]
+#| loesung
+Zu jeder der {{a}} Zahlen des ersten Würfels gibt es {{b}} Zahlen des zweiten: ${{a}} \cdot {{b}} = {{a*b}}$.
+```
+
+::: {.hint}
+Wie bei den zwei Münzen: Möglichkeiten malnehmen.
+:::
+
+**Aufgabe 4** ★★ 🍦 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-wahr-zuf-4
+#| zufall: |
+#|   s = 5..9
+#|   w = {2, 3}
+Am Eisstand kann man eine Kugel aus {{s}} Sorten wählen und dazu zwischen {{w}} Behältern (z. B. Waffel, Becher). Wie viele verschiedene Bestellungen sind möglich?
+
+Anzahl: _[{{s*w}}]
+#| loesung
+${{s}} \cdot {{w}} = {{s*w}}$ Bestellungen.
+```
+
+::: {.hint}
+Zu jeder Sorte kannst du jeden Behälter wählen.
+:::
+
+**Aufgabe 5** ★★★ 🔢
+
+```{math-exercise}
+#| label: k7-wahr-zuf-5
+#| zufall: |
+#|   n = 4..8
+In einer Urne liegen {{n}} nummerierte Kugeln. Du ziehst nacheinander zwei Kugeln **ohne Zurücklegen**. Das Ergebnis ist das Zahlenpaar in der Reihenfolge des Ziehens (z. B. 2 und dann 5). Wie viele Ergebnisse gibt es?
+
+Anzahl: _[{{n*(n-1)}}]
+#| loesung
+Erste Kugel: {{n}} Möglichkeiten. Danach liegen nur noch {{n-1}} Kugeln in der Urne: ${{n}} \cdot {{n-1}} = {{n*(n-1)}}$.
+```
+
+::: {.hint}
+Die erste gezogene Kugel kann nicht noch einmal gezogen werden.
+:::
+
+## 2 · Ereignisse und günstige Ergebnisse
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ereignis „gerade Zahl“"}
+Ein Würfel wird geworfen. Wie viele Ergebnisse sind für das Ereignis „gerade Zahl“ günstig?
+
+::: {.schritt frage="Welche Augenzahlen sind gerade?"}
+$2$, $4$ und $6$.
+:::
+
+::: {.schritt}
+Das sind **3 günstige Ergebnisse** von 6 möglichen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k7-wahr-zuf-6
+#| zufall: |
+#|   k = 1..4
+Ein normaler Würfel wird geworfen. Wie viele Ergebnisse sind günstig für „Augenzahl größer als {{k}}“?
+
+Anzahl: _[{{6-k}}]
+#| loesung
+Günstig sind die Zahlen {{k+1}} bis 6, also {{6-k}} Ergebnisse.
+```
+
+::: {.hint}
+„Größer als“ zählt die Zahl selbst nicht mit.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k7-wahr-zuf-7
+#| zufall: |
+#|   n = {12, 15, 18, 20, 24}
+#|   d = {2, 3, 4, 5}
+#|   bedingung: n % d == 0
+Ein Glücksrad hat die Felder $1$ bis ${{n}}$. Wie viele Felder sind günstig für „Zahl ist durch {{d}} teilbar“?
+
+Anzahl: _[{{n//d}}]
+#| loesung
+Die Vielfachen von {{d}} bis {{n}}: {{n//d}} Felder.
+```
+
+::: {.hint}
+Zähle die Vielfachen der Zahl: $d, 2d, 3d, \dots$
+:::
+
+**Aufgabe 8** ★★ 🎟️
+
+```{math-exercise}
+#| label: k7-wahr-zuf-8
+#| field-labels: rot oder blau, nicht grün
+#| zufall: |
+#|   r = 2..7
+#|   b = 2..6
+#|   g = 2..5
+In einer Urne liegen {{r}} rote, {{b}} blaue und {{g}} grüne Kugeln. Eine Kugel wird gezogen. Wie viele Kugeln sind günstig für …
+
+a) „rot oder blau“: _[{{r+b}}]
+
+b) „nicht grün“: _[{{r+b}}]
+#| loesung
+a) ${{r}} + {{b}} = {{r+b}}$.
+
+b) „Nicht grün“ heißt rot oder blau, also ebenfalls {{r+b}}.
+```
+
+::: {.hint}
+Zähle die Kugeln aller passenden Farben zusammen.
+:::
+
+**Aufgabe 9** ★★ 🎮 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-wahr-zuf-9
+#| zufall: |
+#|   t = {10, 12, 15, 20}
+#|   s = 2..4
+#|   n = {"Mia", "Ben", "Aylin", "Emil"}
+Beim Spiel öffnet {{n}} eine Truhe. In der Truhe liegen {{t}} Gegenstände, davon sind {{s}} selten. Zufällig wird ein Gegenstand gezogen. Für das Ereignis „kein seltener Gegenstand“:
+
+günstige Ergebnisse: _[{{t-s}}]
+#| loesung
+Günstig sind alle Gegenstände außer den seltenen: ${{t}} - {{s}} = {{t-s}}$. Möglich sind alle {{t}}.
+```
+
+::: {.hint}
+Günstig sind alle Gegenstände, die nicht selten sind.
+:::
+
+**Aufgabe 10** ★★★ 🎲🎲
+
+```{math-exercise}
+#| label: k7-wahr-zuf-10
+#| zufall: |
+#|   s = {3, 4, 5, 6, 8, 9, 10, 11}
+#|   g = 6 - abs(s - 7)
+Zwei Würfel werden geworfen. Wie viele der 36 Ergebnisse (Paare) haben die Augensumme {{s}}?
+
+Anzahl: _[{{g}}]
+#| loesung
+Alle Paare (erster | zweiter Würfel) mit Summe {{s}} aufschreiben, z. B. beginnend mit dem kleinsten möglichen ersten Würfel. Es sind {{g}} Paare.
+```
+
+::: {.hint}
+Gehe den ersten Würfel von 1 bis 6 durch und überlege, welche Zahl der zweite Würfel haben müsste.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-wahr-zuf-11
+Zwei Würfel werden geworfen. Bei wie vielen der 36 Ergebnisse ist das **Produkt** der Augenzahlen ungerade?
+
+Anzahl: _[9]
+```
+
+::: {.hint}
+Ein Produkt ist nur ungerade, wenn beide Zahlen ungerade sind.
+:::
+
+::: {.solution}
+Beide Würfel müssen ungerade sein (1, 3 oder 5): $3 \cdot 3 = 9$ Ergebnisse.
+:::

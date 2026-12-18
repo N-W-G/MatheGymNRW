@@ -1,0 +1,167 @@
+---
+title: "Test: Zufall und Wahrscheinlichkeit"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 30
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Ergebnisse zählen (3 P.)**
+
+```{math-exercise}
+#| label: k7-wahr-test-1
+#| thema: klasse-7/07-wahrscheinlichkeit/01-zufallsexperimente
+#| field-labels: Münzen, Glücksrad, Würfel
+Wie viele Ergebnisse gibt es?
+
+Drei Münzen nacheinander: _[8]
+
+Ein Glücksrad mit 9 Feldern und danach ein Würfel mit 6 Seiten: _[54]
+
+Ein Würfel zweimal geworfen: _[36]
+```
+
+::: {.solution}
+$2 \cdot 2 \cdot 2 = 8$; $9 \cdot 6 = 54$; $6 \cdot 6 = 36$.
+:::
+
+**Aufgabe 2 – Günstige Ergebnisse (3 P.)**
+
+```{math-exercise}
+#| label: k7-wahr-test-2
+#| thema: klasse-7/07-wahrscheinlichkeit/01-zufallsexperimente
+#| field-labels: ungerade, Primzahl, nicht durch 3 teilbar
+Ein Glücksrad hat die Felder 1 bis 12. Wie viele Felder sind günstig für …
+
+„ungerade Zahl“: _[6]
+
+„Primzahl“: _[5]
+
+„nicht durch 3 teilbar“: _[8]
+```
+
+::: {.solution}
+Ungerade: 1, 3, 5, 7, 9, 11 (6). Primzahlen: 2, 3, 5, 7, 11 (5). Durch 3 teilbar: 3, 6, 9, 12, also $12 - 4 = 8$.
+:::
+
+**Aufgabe 3 – Relative Häufigkeit (3 P.)**
+
+```{math-exercise}
+#| label: k7-wahr-test-3
+#| thema: klasse-7/07-wahrscheinlichkeit/02-relative-haeufigkeit
+#| mode: exact
+#| field-labels: Anteil gekürzt, in Prozent, Anzahl bei 400
+Beim Torwandschießen trifft Ali 12-mal bei 40 Schüssen.
+
+relative Häufigkeit als vollständig gekürzter Bruch: _[3/10]
+
+in Prozent: _[30] %
+
+Wie viele Treffer erwartest du bei 400 weiteren Schüssen? _[120]
+```
+
+::: {.solution}
+$\frac{12}{40} = \frac{3}{10} = 30\,\%$; $0{,}3 \cdot 400 = 120$.
+:::
+
+**Aufgabe 4 – Gesetz der großen Zahlen (3 P.)**
+
+```{math-exercise}
+#| label: k7-wahr-test-4
+#| thema: klasse-7/07-wahrscheinlichkeit/02-relative-haeufigkeit
+#| mode: numeric
+#| field-labels: h bei 20, h bei 2000, erwartet bei 6000
+Ein Würfel wurde geworfen. Die Sechs fiel bei 20 Würfen 6-mal, bei 2000 Würfen 340-mal.
+
+relative Häufigkeit bei 20 Würfen (Dezimalzahl): _[0.3]
+
+relative Häufigkeit bei 2000 Würfen (Dezimalzahl): _[0.17]
+
+Wie oft erwartest du die Sechs bei 6000 Würfen (ungefähr, aus der besseren Schätzung)? _[1020]
+```
+
+::: {.solution}
+$\frac{6}{20} = 0{,}3$; $\frac{340}{2000} = 0{,}17$. Die zweite Schätzung ist besser (mehr Würfe): $0{,}17 \cdot 6000 = 1020$.
+:::
+
+**Aufgabe 5 – Laplace (4 P.)**
+
+```{math-exercise}
+#| label: k7-wahr-test-5
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| mode: exact
+#| field-labels: gerade, größer als 6, durch 3 teilbar, die Zahl 9
+Ein fairer Würfel mit 8 Seiten (Zahlen 1 bis 8) wird geworfen. Gib die Wahrscheinlichkeit gekürzt als Bruch an.
+
+„gerade Zahl“: _[1/2]
+
+„Zahl größer als 6“: _[1/4]
+
+„Zahl ist durch 3 teilbar“: _[1/4]
+
+„die Zahl 9“: _[0]
+```
+
+::: {.solution}
+Gerade: 4 von 8. Größer als 6: 7, 8 (2 von 8). Durch 3: 3, 6 (2 von 8). Die 9 gibt es nicht: unmöglich, $P = 0$.
+:::
+
+**Aufgabe 6 – Urne (3 P.)** 🎱
+
+```{math-exercise}
+#| label: k7-wahr-test-6
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| field-labels: rot, nicht rot, gelb oder grün
+In einer Urne liegen 6 rote, 5 gelbe und 4 grüne Kugeln. Eine Kugel wird gezogen.
+
+$P(\text{rot})$: _[2/5]
+
+$P(\text{nicht rot})$: _[3/5]
+
+$P(\text{gelb oder grün})$: _[3/5]
+```
+
+::: {.solution}
+15 Kugeln. Rot: $\frac{6}{15} = \frac25$. Nicht rot: $1 - \frac25 = \frac35$ (ebenso $\frac{9}{15}$).
+:::
+
+**Aufgabe 7 – Sachaufgabe (3 P.)** 🎟️
+
+```{math-exercise}
+#| label: k7-wahr-test-7
+#| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
+#| mode: numeric
+#| field-labels: Gewinn in %, Niete in %, erwartete Nieten
+Bei einer Tombola gibt es 80 Lose, davon sind 16 Gewinne. Du ziehst ein Los.
+
+Wahrscheinlichkeit für einen Gewinn in Prozent: _[20] %
+
+Wahrscheinlichkeit für eine Niete in Prozent: _[80] %
+
+Wie viele Nieten erwartest du bei 10 Losen (ungefähr, ganze Zahl)? _[8]
+```
+
+::: {.solution}
+$\frac{16}{80} = 20\,\%$; Niete $80\,\%$; $0{,}8 \cdot 10 = 8$.
+:::
+
+**Aufgabe 8 – Entscheide selbst (3 P.)** 🎡
+
+```{math-exercise}
+#| label: k7-wahr-test-8
+#| thema: klasse-7/07-wahrscheinlichkeit
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: Reißzwecke, Würfel
+a) Eine Reißzwecke wurde 500-mal geworfen, 215-mal lag sie mit der Spitze nach oben. Schätze die Wahrscheinlichkeit für „Spitze oben“ (Dezimalzahl): _[0.43]
+
+b) Ein fairer Würfel wird 300-mal geworfen. Wie oft erwartest du eine Zahl größer als 4? _[100]
+```
+
+::: {.solution}
+a) $\frac{215}{500} = 0{,}43$. b) $P = \frac26 = \frac13$, also $\frac13 \cdot 300 = 100$.
+:::
+
+:::

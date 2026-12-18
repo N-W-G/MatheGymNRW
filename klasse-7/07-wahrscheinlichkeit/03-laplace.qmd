@@ -1,0 +1,408 @@
+---
+title: "Laplace-Wahrscheinlichkeit"
+description: "Wahrscheinlichkeiten berechnen, wenn alle Ergebnisse gleich wahrscheinlich sind – auch mit Gegenereignis."
+engine: markdown
+---
+
+Bei manchen Zufallsexperimenten brauchst du keine Versuchsreihe: Wenn alle Ergebnisse **gleich wahrscheinlich**
+sind, kannst du die Wahrscheinlichkeit ausrechnen.
+
+::: {.merke}
+Bei einem **Laplace-Experiment** sind alle Ergebnisse gleich wahrscheinlich (fairer Würfel, faire Münze, gut gemischte Karten).
+
+$$P(E) = \frac{\text{Anzahl der günstigen Ergebnisse}}{\text{Anzahl aller möglichen Ergebnisse}}$$
+
+Beispiel Würfel: $P(\text{gerade Zahl}) = \frac{3}{6} = \frac12$.
+
+Wahrscheinlichkeiten liegen zwischen $0$ (unmöglich) und $1$ (sicher).
+:::
+
+## 1 · Wahrscheinlichkeit berechnen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kugel ziehen"}
+In einer Urne liegen 4 rote und 6 blaue Kugeln. Wie wahrscheinlich ist eine rote Kugel?
+
+::: {.schritt frage="Wie viele Ergebnisse sind günstig, wie viele möglich?"}
+Günstig: 4 rote. Möglich: $4 + 6 = 10$ Kugeln.
+:::
+
+::: {.schritt}
+$P(\text{rot}) = \frac{4}{10} = \frac{2}{5} = 40\,\%$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Ein fairer Würfel wird geworfen. Berechne die Wahrscheinlichkeit (gekürzt).
+
+```{math-exercise}
+#| label: k7-wkt-laplace-1
+#| mode: exact
+#| field-labels: a, b, c
+a) eine 6: _[1/6]
+b) eine Zahl größer als 4: _[1/3]
+c) eine Primzahl: _[1/2]
+```
+
+::: {.hint}
+Primzahlen auf dem Würfel: 2, 3, 5.
+:::
+
+::: {.solution}
+a) $\frac16$ b) $\frac26 = \frac13$ c) $\frac36 = \frac12$
+:::
+
+**Aufgabe 2** ★ 🎡
+
+```{math-exercise}
+#| label: k7-wahr-lap-1
+#| mode: exact
+#| zufall: |
+#|   n = {6, 8, 10, 12}
+#|   k = 1..5
+#|   bedingung: k < n
+#|   g = ggT(k, n)
+#|   bedingung: g > 1
+Ein Glücksrad hat {{n}} gleich große Felder, {{k}} davon sind Gewinnfelder. Wie wahrscheinlich ist ein Gewinn? (vollständig gekürzt)
+
+$P =$ _[{{k//g}}/{{n//g}}]
+#| loesung
+$P = \frac{ {{k}} }{ {{n}} } = \frac{ {{k//g}} }{ {{n//g}} }$
+```
+
+::: {.hint}
+Günstig geteilt durch möglich, dann kürzen.
+:::
+
+**Aufgabe 3** ★★
+
+In einer Lostrommel sind 5 rote, 3 blaue und 2 grüne Kugeln. Wie wahrscheinlich ist eine blaue Kugel?
+
+```{math-exercise}
+#| label: k7-wkt-laplace-2
+_[3/10]
+```
+
+::: {.hint}
+Insgesamt sind es 10 Kugeln.
+:::
+
+::: {.solution}
+$\frac{3}{10}$.
+:::
+
+**Aufgabe 4** ★★
+
+Wie wahrscheinlich ist es, aus einem Skatblatt (32 Karten, davon 4 Asse) ein Ass zu ziehen?
+
+```{math-exercise}
+#| label: k7-wkt-laplace-3
+_[1/8]
+```
+
+::: {.hint}
+$\frac{4}{32}$.
+:::
+
+::: {.solution}
+$\frac18 = 12{,}5\,\%$.
+:::
+
+**Aufgabe 5** ★★ In Prozent
+
+```{math-exercise}
+#| label: k7-wahr-lap-2
+#| zufall: |
+#|   n = {4, 5, 10, 20, 25, 50}
+#|   k = 1..3
+#|   bedingung: k < n
+Auf einem Spielplan gibt es {{n}} gleich große Felder, {{k}} davon sind Bonusfelder. Ein Spielstein landet zufällig auf einem Feld. Wie wahrscheinlich ist ein Bonusfeld, in Prozent?
+
+$P =$ _[{{k*100//n}}] %
+#| loesung
+$\frac{ {{k}} }{ {{n}} } = {{k*100//n}}\,\%$
+```
+
+::: {.hint}
+Bruch bilden und in Prozent umrechnen.
+:::
+
+**Aufgabe 6** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k7-wahr-lap-3
+#| zufall: |
+#|   n = {10, 12, 15, 20}
+#|   z = {1, 2, 3}
+#|   q = {2, 3, 5}
+#|   bedingung: z < q
+#|   bedingung: n % q == 0
+#|   r = n*z//q
+In einem Beutel sind {{n}} Kugeln. Die Wahrscheinlichkeit, eine rote zu ziehen, soll $\frac{ {{z}} }{ {{q}} }$ betragen. Wie viele Kugeln müssen rot sein?
+
+Anzahl: _[{{r}}]
+#| loesung
+${{n}} \cdot \frac{ {{z}} }{ {{q}} } = {{r}}$ rote Kugeln.
+```
+
+::: {.hint}
+Anteil mal Gesamtzahl.
+:::
+
+**Aufgabe 7** ★★ 🎟️ Sachaufgabe
+
+```{math-exercise}
+#| label: k7-wahr-lap-4
+#| zufall: |
+#|   n = {50, 100, 200}
+#|   g = {10, 20, 25}
+#|   bedingung: g < n
+#|   w = n - g
+Auf dem Schulfest liegen {{n}} Lose in der Trommel, {{g}} davon sind Nieten. Wie wahrscheinlich ist ein Gewinn mit dem ersten Los, in Prozent?
+
+$P =$ _[{{w*100//n}}] %
+#| loesung
+Gewinne: ${{n}} - {{g}} = {{w}}$. $\frac{ {{w}} }{ {{n}} } = {{w*100//n}}\,\%$
+```
+
+::: {.hint}
+Günstige Lose durch alle Lose.
+:::
+
+## 2 · Gegenereignis
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nicht gewinnen"}
+Ein Glücksrad gewinnt mit $P = \frac{3}{8}$. Wie wahrscheinlich ist es, nicht zu gewinnen?
+
+::: {.schritt frage="Wie hängen „gewinnen“ und „nicht gewinnen“ zusammen?"}
+Eins von beiden passiert immer, die Wahrscheinlichkeiten ergeben zusammen $1$.
+:::
+
+::: {.schritt}
+$1 - \frac{3}{8} = \frac{5}{8}$
+:::
+:::
+
+::: {.merke}
+**Gegenereignis:** $P(\text{nicht } E) = 1 - P(E)$.
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★
+
+Die Wahrscheinlichkeit, mit einem Glücksrad zu gewinnen, ist $\frac{2}{5}$. Wie groß ist die Wahrscheinlichkeit, nicht zu gewinnen?
+
+```{math-exercise}
+#| label: k7-wkt-laplace-4
+_[3/5]
+```
+
+::: {.hint}
+Gegenereignis: $1 - P$.
+:::
+
+::: {.solution}
+$1 - \frac25 = \frac35$.
+:::
+
+**Aufgabe 9** ★
+
+```{math-exercise}
+#| label: k7-wahr-lap-5
+#| zufall: |
+#|   n = {5, 7, 8, 9, 10, 11}
+#|   k = 1..4
+#|   bedingung: k < n
+#|   g = ggT(n-k, n)
+Ein Ereignis tritt mit der Wahrscheinlichkeit $\frac{ {{k}} }{ {{n}} }$ ein. Wie groß ist die Wahrscheinlichkeit, dass es nicht eintritt?
+
+$P =$ _[{{(n-k)//g}}/{{n//g}}]
+#| loesung
+$1 - \frac{ {{k}} }{ {{n}} } = \frac{ {{n-k}} }{ {{n}} }$
+```
+
+::: {.hint}
+Von $1 = \frac{n}{n}$ abziehen.
+:::
+
+**Aufgabe 10** ★★
+
+```{math-exercise}
+#| label: k7-wahr-lap-6
+#| mode: exact
+#| zufall: |
+#|   n = {6, 8, 10, 12, 20}
+Ein fairer Würfel mit {{n}} Seiten (Zahlen 1 bis {{n}}) wird geworfen. Wie wahrscheinlich ist „mindestens eine 2“? Tipp: Gegenereignis.
+
+$P =$ _[{{n-1}}/{{n}}]
+#| loesung
+Gegenereignis „eine 1“: $\frac{1}{ {{n}} }$. Also $1 - \frac{1}{ {{n}} } = \frac{ {{n-1}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Welches einzelne Ergebnis ist das Gegenereignis?
+:::
+
+**Aufgabe 11** ★★ 🎡 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-wahr-lap-7
+#| mode: exact
+#| zufall: |
+#|   n = {10, 12, 15, 20}
+#|   g = {2, 3, 4, 5}
+#|   j = 1
+#|   t = n - g - j
+#|   d = ggT(t, n)
+Ein Glücksrad hat {{n}} gleich große Felder: {{g}} Gewinnfelder, ein Joker-Feld und der Rest sind Nieten. Wie wahrscheinlich ist eine Niete? (vollständig gekürzt)
+
+$P =$ _[{{t//d}}/{{n//d}}]
+#| loesung
+Nieten: ${{n}} - {{g}} - 1 = {{t}}$. $P = \frac{ {{t}} }{ {{n}} } = \frac{ {{t//d}} }{ {{n//d}} }$.
+```
+
+::: {.hint}
+Erst die Anzahl der Nieten bestimmen.
+:::
+
+**Aufgabe 12** ★★★ 🎲🎲
+
+```{math-exercise}
+#| label: k7-wahr-lap-8
+Zwei faire Würfel werden geworfen. Wie wahrscheinlich ist „Augensumme mindestens 3“? Tipp: Gegenereignis.
+
+$P =$ _[35/36]
+```
+
+::: {.hint}
+Wie viele der 36 Ergebnisse haben eine Summe unter 3?
+:::
+
+::: {.solution}
+Nur $1+1 = 2$ hat Summe unter 3: $1 - \frac{1}{36} = \frac{35}{36}$.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe
+
+Zwei Münzen werden geworfen. Wie wahrscheinlich ist „einmal Kopf, einmal Zahl“? (Tipp: Schreibe alle Ergebnisse auf.)
+
+```{math-exercise}
+#| label: k7-wkt-laplace-5
+_[1/2]
+```
+
+::: {.hint}
+Ergebnisse: KK, KZ, ZK, ZZ.
+:::
+
+::: {.solution}
+KZ und ZK: $\frac24 = \frac12$.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir niemand, ob du zählen, rechnen oder aus Versuchen schätzen musst.
+
+**Aufgabe 14** ★★ 🎲
+
+```{math-exercise}
+#| label: k7-wahr-mix-1
+Bei einem Brettspiel darfst du ziehen, wenn der Würfel eine Zahl kleiner als 3 zeigt. Wie wahrscheinlich ist das?
+
+$P =$ _[1/3]
+```
+
+::: {.hint}
+Ist der Würfel fair? Dann kannst du zählen statt zu messen.
+:::
+
+::: {.solution}
+Günstig: 1 und 2, also $\frac26 = \frac13$.
+:::
+
+**Aufgabe 15** ★★ 📌
+
+```{math-exercise}
+#| label: k7-wahr-mix-2
+#| mode: numeric
+#| tolerance: 5%
+Ein Radiergummi wurde 400-mal geworfen. Er landete 130-mal auf der breiten Seite. Wie viele breite Landungen erwartest du bei 1000 weiteren Würfen?
+
+ungefähr _[325]
+```
+
+::: {.hint}
+Eine Seite des Gummis ist nicht gleich wahrscheinlich wie die andere – Versuchsreihe nutzen.
+:::
+
+::: {.solution}
+$h = \frac{130}{400} = 0{,}325$, also $1000 \cdot 0{,}325 = 325$.
+:::
+
+**Aufgabe 16** ★★ 🧦
+
+```{math-exercise}
+#| label: k7-wahr-mix-3
+#| field-labels: P(blau), P(nicht blau)
+In einer Schublade liegen 5 blaue, 4 weiße und 3 schwarze Socken. Du greifst blind eine heraus.
+
+blau: _[5/12]
+
+nicht blau: _[7/12]
+```
+
+::: {.hint}
+Zähle alle Socken.
+:::
+
+::: {.solution}
+$\frac{5}{12}$; Gegenereignis $1 - \frac{5}{12} = \frac{7}{12}$.
+:::
+
+**Aufgabe 17** ★★★ 🎮
+
+```{math-exercise}
+#| label: k7-wahr-mix-4
+#| mode: numeric
+#| field-labels: Anzahl Zahlen, Wahrscheinlichkeit in %
+Ein Zufallsgenerator in einem Spiel wählt eine ganze Zahl von 1 bis 50. Ein Bonus gibt es bei Vielfachen von 5.
+
+Wie viele günstige Zahlen? _[10]
+
+Wahrscheinlichkeit in Prozent: _[20] %
+```
+
+::: {.hint}
+Vielfache von 5 bis 50: 5, 10, 15, …
+:::
+
+::: {.solution}
+$50 : 5 = 10$ Zahlen, $\frac{10}{50} = 20\,\%$.
+:::
+
+**Aufgabe 18** ★★★ ⚠️ Laplace anwenden
+
+```{math-exercise}
+#| label: k7-wahr-mix-5
+#| field-labels: Wahrscheinlichkeit, Anzahl bei 600
+Ein Würfel hat auf 3 Seiten eine Eins und auf 3 Seiten eine Zwei (fairer Würfel, 6 Seiten). Wie wahrscheinlich ist eine Zwei? Wie oft erwartest du sie bei 600 Würfen?
+
+$P$ = _[0.5]
+
+Anzahl: _[300]
+```
+
+::: {.hint}
+Seiten zählen: Hier sind die Ergebnisse „Seite“ gleich wahrscheinlich.
+:::
+
+::: {.solution}
+$\frac36 = \frac12$; bei 600 Würfen ungefähr $300$.
+:::

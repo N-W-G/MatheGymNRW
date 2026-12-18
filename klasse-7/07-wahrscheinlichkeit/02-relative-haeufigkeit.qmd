@@ -1,0 +1,314 @@
+---
+title: "Relative Häufigkeit und das Gesetz der großen Zahlen"
+description: "Zufallsexperimente auswerten: relative Häufigkeiten bestimmen und sehen, wie sie sich bei vielen Versuchen einpendeln."
+engine: markdown
+---
+
+Wenn du ein Experiment nicht berechnen kannst (z. B. eine Reißzwecke werfen), hilft nur eins: **ausprobieren und zählen**.
+Die relative Häufigkeit kennst du schon aus der Datenauswertung.
+
+::: {.merke}
+**Relative Häufigkeit** $=\dfrac{\text{Anzahl der Treffer}}{\text{Anzahl der Versuche}}$
+
+**Gesetz der großen Zahlen:** Je mehr Versuche, desto stabiler wird die relative Häufigkeit. Sie pendelt sich bei einem festen Wert ein – der **Wahrscheinlichkeit**.
+:::
+
+## 1 · Relative Häufigkeiten bestimmen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Münzwurf"}
+Bei 50 Münzwürfen fällt 27-mal Kopf. Wie groß ist die relative Häufigkeit?
+
+::: {.schritt frage="Was ist die Anzahl der Versuche, was die der Treffer?"}
+Versuche: 50, Treffer (Kopf): 27.
+:::
+
+::: {.schritt}
+$h = \frac{27}{50} = 0{,}54 = 54\,\%$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🪙
+
+```{math-exercise}
+#| label: k7-wahr-rel-1
+#| zufall: |
+#|   n = {20, 25, 40, 50, 100}
+#|   k = 5..19
+#|   bedingung: k < n
+Eine Münze wird {{n}}-mal geworfen, dabei fällt {{k}}-mal Kopf. Gib die relative Häufigkeit für Kopf als Bruch oder Dezimalzahl an.
+
+$h =$ _[{{k}}/{{n}}]
+#| loesung
+$h = \frac{ {{k}} }{ {{n}} }$ (als Dezimalzahl gerundet auf 3 Stellen: ${{round(k/n,3)}}$).
+```
+
+::: {.hint}
+Treffer geteilt durch Versuche.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k7-wahr-rel-2
+#| zufall: |
+#|   n = {20, 25, 50, 100}
+#|   k = 3..17
+Bei {{n}} Würfen mit einem Würfel fällt {{k}}-mal eine Sechs. Wie groß ist die relative Häufigkeit in Prozent?
+
+$h =$ _[{{k*100//n}}] %
+#| loesung
+$\frac{ {{k}} }{ {{n}} } = {{k*100//n}}\,\%$.
+```
+
+::: {.hint}
+Bruch bilden, dann in Prozent umrechnen (auf Hundertstel erweitern oder kürzen).
+:::
+
+**Aufgabe 3** ★★
+
+Ein Würfel wurde 60-mal geworfen:
+
+| Augenzahl | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Anzahl | 8 | 11 | 9 | 12 | 10 | 10 |
+
+```{math-exercise}
+#| label: k7-wahr-rel-3
+#| field-labels: Zahl 1, Zahl 6, gerade Zahl
+Gib die relativen Häufigkeiten als Bruch an.
+
+Zahl 1: _[8/60]
+
+Zahl 6: _[10/60]
+
+gerade Zahl: _[33/60]
+#| loesung
+Zahl 1: $\frac{8}{60}=\frac{2}{15}$; Zahl 6: $\frac{10}{60}=\frac16$; gerade Zahl: $2$, $4$, $6$ kamen $11+12+10 = 33$-mal, also $\frac{33}{60}=\frac{11}{20}$.
+```
+
+::: {.hint}
+Für „gerade Zahl“ zählst du die Anzahlen von 2, 4 und 6 zusammen.
+:::
+
+**Aufgabe 4** ★★ 🏀 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-wahr-rel-4
+#| field-labels: Lena in %, Ben in %
+#| zufall: |
+#|   n = {20, 25, 50}
+#|   p = {20, 25, 50}
+#|   k = 6..16
+#|   m = 4..22
+#|   bedingung: k < n
+#|   bedingung: m < p
+Beim Basketball-Training werfen Lena {{n}}-mal und Ben {{p}}-mal auf den Korb. Lena trifft {{k}}-mal, Ben {{m}}-mal. Wie groß ist die Trefferquote (relative Häufigkeit in Prozent)?
+
+Lena: _[{{k*100//n}}] %
+
+Ben: _[{{m*100//p}}] %
+#| loesung
+Lena: $\frac{ {{k}} }{ {{n}} } = {{k*100//n}}\,\%$. Ben: $\frac{ {{m}} }{ {{p}} } = {{m*100//p}}\,\%$.
+```
+
+::: {.hint}
+Rechne für jede Person einzeln: Treffer geteilt durch Würfe.
+:::
+
+**Aufgabe 5** ★★★ Lücken füllen
+
+Bei einem Münzwurf-Versuch (Kopf zählt als Treffer) wurde eine Tabelle angelegt, aber Teile fehlen:
+
+| Würfe | 20 | 50 | 100 |
+|---|---|---|---|
+| Kopf | ? | 27 | ? |
+| relative Häufigkeit | 0,4 | ? | 0,52 |
+
+```{math-exercise}
+#| label: k7-wahr-rel-5
+#| field-labels: Kopf bei 20, h bei 50, Kopf bei 100
+Ergänze die fehlenden Werte (h als Dezimalzahl).
+
+Kopf bei 20 Würfen: _[8]
+
+h bei 50 Würfen: _[0.54]
+
+Kopf bei 100 Würfen: _[52]
+```
+
+::: {.hint}
+Treffer = relative Häufigkeit mal Anzahl der Würfe.
+:::
+
+::: {.solution}
+$0{,}4 \cdot 20 = 8$; $\frac{27}{50} = 0{,}54$; $0{,}52 \cdot 100 = 52$.
+:::
+
+## 2 · Das Gesetz der großen Zahlen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wahrscheinlichkeit schätzen"}
+Ein Drehrad wurde 1000-mal gedreht, 253-mal blieb es auf Rot stehen. Schätze die Wahrscheinlichkeit für Rot und sage voraus, wie oft Rot bei 4000 Drehungen kommt.
+
+::: {.schritt frage="Warum darfst du die relative Häufigkeit als Schätzung nehmen?"}
+Weil 1000 Versuche viele sind: Die relative Häufigkeit ist dann schon nahe bei der Wahrscheinlichkeit.
+:::
+
+::: {.schritt}
+$h = \frac{253}{1000} \approx 0{,}25$, also $P(\text{Rot}) \approx 25\,\%$.
+:::
+
+::: {.schritt}
+Bei 4000 Drehungen: etwa $0{,}25 \cdot 4000 = 1000$-mal Rot.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+Beim Münzwurf wurde immer weiter gezählt:
+
+| Würfe | 10 | 100 | 1000 | 10000 |
+|---|---|---|---|---|
+| Kopf | 7 | 56 | 507 | 4986 |
+
+```{math-exercise}
+#| label: k7-wahr-rel-6
+#| field-labels: bei 10 Würfen, bei 1000 Würfen, bei 10000 Würfen
+Gib die relative Häufigkeit für Kopf als Dezimalzahl an.
+
+bei 10 Würfen: _[0.7]
+
+bei 1000 Würfen: _[0.507]
+
+bei 10000 Würfen: _[0.4986]
+```
+
+::: {.hint}
+Du siehst: Je mehr Würfe, desto näher an $0{,}5$.
+:::
+
+::: {.solution}
+$\frac{7}{10}=0{,}7$; $\frac{507}{1000}=0{,}507$; $\frac{4986}{10000}=0{,}4986$. Die Werte nähern sich $0{,}5$.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k7-wahr-rel-7
+#| mode: numeric
+#| tolerance: 5%
+#| zufall: |
+#|   p = {0.2, 0.25, 0.4, 0.5}
+#|   m = {200, 400, 1000}
+#|   e = p*m
+Ein Glücksrad gewinnt mit der Wahrscheinlichkeit ${{p}}$. Es wird {{m}}-mal gedreht. Wie oft gewinnt es ungefähr?
+
+ungefähr _[{{e}}]-mal
+#| loesung
+${{p}} \cdot {{m}} = {{e}}$ (ungefähr, der Zufall schwankt etwas).
+```
+
+::: {.hint}
+Anteil mal Anzahl der Versuche.
+:::
+
+**Aufgabe 8** ★★ 🎮 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-wahr-rel-8
+#| field-labels: P in %, Anzahl bei 10000
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   n = {1000, 2000, 5000}
+#|   p = {4, 5, 6, 8}
+#|   k = n*p//100
+#|   e = 100*p
+Eine Spielefirma testet ihre Beutekisten: Von {{n}} geöffneten Kisten enthielten {{k}} einen seltenen Gegenstand. Schätze die Wahrscheinlichkeit für einen seltenen Gegenstand (in Prozent) und sage voraus, wie viele seltene Gegenstände in 10000 Kisten zu erwarten sind.
+
+Wahrscheinlichkeit: _[{{p}}] %
+
+Anzahl bei 10000 Kisten: _[{{e}}]
+#| loesung
+$\frac{ {{k}} }{ {{n}} } = {{p}}\,\%$. Bei 10000 Kisten: ${{p}}\,\% \cdot 10000 = {{e}}$.
+```
+
+::: {.hint}
+Die relative Häufigkeit bei vielen Versuchen ist eine gute Schätzung für die Wahrscheinlichkeit.
+:::
+
+**Aufgabe 9** ★★ 📌 Kein Laplace-Experiment
+
+Eine Reißzwecke wurde geworfen. Sie kann mit der Spitze nach oben oder zur Seite liegen. Die Seiten sind **nicht** gleich wahrscheinlich.
+
+| Würfe | 50 | 200 | 1000 |
+|---|---|---|---|
+| Spitze oben | 18 | 79 | 412 |
+
+```{math-exercise}
+#| label: k7-wahr-rel-9
+#| field-labels: Wahrscheinlichkeit, Anzahl bei 5000 Würfen
+#| mode: numeric
+#| tolerance: 5%
+Schätze mit dem zuverlässigsten Wert (den meisten Würfen) die Wahrscheinlichkeit für „Spitze oben“ (Dezimalzahl) und sage vorher, wie oft das bei 5000 Würfen vorkommt.
+
+$P \approx$ _[0.41]
+
+ungefähr _[2050]-mal
+```
+
+::: {.hint}
+Nimm die relative Häufigkeit bei 1000 Würfen.
+:::
+
+::: {.solution}
+$\frac{412}{1000} \approx 0{,}41$. Bei 5000 Würfen: $0{,}41 \cdot 5000 \approx 2050$.
+:::
+
+**Aufgabe 10** ★★★ Fairer Würfel?
+
+```{math-exercise}
+#| label: k7-wahr-rel-10
+#| field-labels: h für Sechs, erwartet, Abweichung
+#| mode: numeric
+Ein Würfel wird 600-mal geworfen, dabei fällt 150-mal die Sechs. Bei einem fairen Würfel würde man etwa $\frac{1}{6}$ Sechsen erwarten.
+
+relative Häufigkeit der Sechs: _[0.25]
+
+erwartete Anzahl bei einem fairen Würfel: _[100]
+
+Abweichung (Anzahl): _[50]
+```
+
+::: {.hint}
+Erwartet: $\frac16 \cdot 600$. Die Abweichung ist der Unterschied zur tatsächlichen Anzahl. Ist sie für Zufall allein zu groß?
+:::
+
+::: {.solution}
+$\frac{150}{600} = 0{,}25$; $\frac{1}{6} \cdot 600 = 100$; Abweichung $150 - 100 = 50$. Das ist viel zu viel für Zufall – der Würfel ist vermutlich gezinkt.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-wahr-rel-11
+#| mode: exact
+Eine faire Münze fiel fünfmal hintereinander auf Kopf. Wie groß ist die Wahrscheinlichkeit, dass sie beim 6. Wurf wieder auf Kopf fällt?
+
+$P =$ _[1/2]
+```
+
+::: {.hint}
+Hat die Münze ein Gedächtnis?
+:::
+
+::: {.solution}
+Jeder Wurf ist neu: $\frac12$. Das Gesetz der großen Zahlen gleicht frühere Würfe nicht aus; es wird nur der Anteil über sehr viele Würfe stabil.
+:::
