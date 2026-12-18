@@ -1,0 +1,191 @@
+---
+title: "Test: Brüche und Dezimalzahlen multiplizieren und dividieren"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Bruch mal Zahl** (3 P.): Berechne und gib das Ergebnis als **vollständig gekürzten Bruch** an,
+auch wenn er größer als 1 ist (z. B. `7/4`).
+
+```{math-exercise}
+#| label: k6-mult-test-1
+#| thema: klasse-6/07-multiplizieren/01-bruch-mal-zahl
+#| mode: exact
+#| field-labels: a, b, c
+a) $\frac{3}{8} \cdot 5 =$ _[15/8]
+b) $\frac{5}{12} \cdot 4 =$ _[5/3]
+c) $\frac{7}{10} \cdot 6 =$ _[21/5]
+```
+
+::: {.solution}
+a) $\frac{15}{8}$ b) $\frac{20}{12} = \frac{5}{3}$ c) $\frac{42}{10} = \frac{21}{5}$
+:::
+
+**Aufgabe 2 – Bruchteil von einer Größe** (3 P.): Berechne. Das Ergebnis ist eine natürliche Zahl.
+
+```{math-exercise}
+#| label: k6-mult-test-2
+#| thema: klasse-6/07-multiplizieren/01-bruch-mal-zahl
+#| field-labels: a, b, c
+a) $\frac{3}{4}$ von $20 =$ _[15]
+b) $\frac{2}{3}$ von $18 =$ _[12]
+c) $\frac{5}{6}$ von $42 =$ _[35]
+```
+
+::: {.solution}
+a) $20 : 4 = 5$, $5 \cdot 3 = 15$ b) $18 : 3 = 6$, $6 \cdot 2 = 12$ c) $42 : 6 = 7$, $7 \cdot 5 = 35$
+:::
+
+**Aufgabe 3 – Bruch mal Bruch** (6 P.): Ergebnis als vollständig gekürzter Bruch.
+
+```{math-exercise}
+#| label: k6-mult-test-3
+#| thema: klasse-6/07-multiplizieren/02-bruch-mal-bruch
+#| mode: exact
+#| field-labels: a, b, c, d, e, f
+a) $\frac{2}{5} \cdot \frac{3}{7} =$ _[6/35]
+b) $\frac{3}{4} \cdot \frac{5}{9} =$ _[5/12]
+c) $\frac{4}{9} \cdot \frac{3}{8} =$ _[1/6]
+d) $\frac{5}{6} \cdot \frac{12}{25} =$ _[2/5]
+e) $\frac{9}{10} \cdot \frac{5}{6} =$ _[3/4]
+f) $\frac{14}{15} \cdot \frac{5}{7} =$ _[2/3]
+```
+
+::: {.solution}
+a) $\frac{6}{35}$ b) $\frac{15}{36} = \frac{5}{12}$ c) $\frac{12}{72} = \frac{1}{6}$ d) $\frac{60}{150} = \frac{2}{5}$ e) $\frac{45}{60} = \frac{3}{4}$ f) $\frac{70}{105} = \frac{2}{3}$
+:::
+
+**Aufgabe 4 – Gemischte Zahlen** (2 P.): Gib das Ergebnis als gekürzten **unechten Bruch** an (z. B. `9/4`).
+
+```{math-exercise}
+#| label: k6-mult-test-4
+#| thema: klasse-6/07-multiplizieren/02-bruch-mal-bruch
+#| mode: exact
+#| field-labels: a, b
+a) $1\frac{1}{2} \cdot 2\frac{1}{3} =$ _[7/2]
+b) $3\frac{1}{2} \cdot 1\frac{2}{5} =$ _[49/10]
+```
+
+::: {.solution}
+a) $\frac{3}{2} \cdot \frac{7}{3} = \frac{7}{2}$ b) $\frac{7}{2} \cdot \frac{7}{5} = \frac{49}{10}$
+:::
+
+**Aufgabe 5 – Brüche dividieren** (6 P.): Ergebnis als vollständig gekürzter Bruch (auch größer als 1, z. B. `9/8`).
+Erst Bruch durch Zahl, dann Bruch durch Bruch.
+
+```{math-exercise}
+#| label: k6-mult-test-5
+#| thema: klasse-6/07-multiplizieren/03-durch-brueche-teilen
+#| mode: exact
+#| field-labels: a, b, c, d, e, f
+a) $\frac{8}{9} : 4 =$ _[2/9]
+b) $\frac{3}{5} : 6 =$ _[1/10]
+c) $\frac{4}{7} : 8 =$ _[1/14]
+d) $\frac{3}{4} : \frac{2}{3} =$ _[9/8]
+e) $\frac{5}{6} : \frac{10}{9} =$ _[3/4]
+f) $\frac{2}{5} : \frac{4}{15} =$ _[3/2]
+```
+
+::: {.solution}
+a) $\frac{8}{36} = \frac{2}{9}$ b) $\frac{3}{30} = \frac{1}{10}$ c) $\frac{4}{56} = \frac{1}{14}$ d) $\frac{3}{4} \cdot \frac{3}{2} = \frac{9}{8}$ e) $\frac{5}{6} \cdot \frac{9}{10} = \frac{45}{60} = \frac{3}{4}$ f) $\frac{2}{5} \cdot \frac{15}{4} = \frac{30}{20} = \frac{3}{2}$
+:::
+
+**Aufgabe 6 – Dezimalzahlen multiplizieren** (6 P.): Tippe Kommazahlen mit Komma ein, z. B. `10,8`.
+
+```{math-exercise}
+#| label: k6-mult-test-6
+#| thema: klasse-6/07-multiplizieren/04-dezimalzahlen-multiplizieren
+#| field-labels: a, b, c, d, e, f
+a) $2{,}7 \cdot 4 =$ _[10.8]
+b) $0{,}35 \cdot 6 =$ _[2.1]
+c) $12{,}5 \cdot 100 =$ _[1250]
+d) $0{,}6 \cdot 0{,}7 =$ _[0.42]
+e) $1{,}4 \cdot 0{,}25 =$ _[0.35]
+f) $3{,}2 \cdot 0{,}05 =$ _[0.16]
+```
+
+::: {.solution}
+a) $27 \cdot 4 = 108 \to 10{,}8$ b) $35 \cdot 6 = 210 \to 2{,}10$ c) Komma zwei Stellen nach rechts: $1250$ d) $6 \cdot 7 = 42 \to 0{,}42$ e) $14 \cdot 25 = 350 \to 0{,}350$ f) $32 \cdot 5 = 160 \to 0{,}160$
+:::
+
+**Aufgabe 7 – Dezimalzahlen dividieren** (6 P.): Tippe Kommazahlen mit Komma ein, z. B. `0,08`.
+
+```{math-exercise}
+#| label: k6-mult-test-7
+#| thema: klasse-6/07-multiplizieren/05-dezimalzahlen-dividieren
+#| field-labels: a, b, c, d, e, f
+a) $8{,}4 : 4 =$ _[2.1]
+b) $0{,}72 : 9 =$ _[0.08]
+c) $5{,}3 : 100 =$ _[0.053]
+d) $4{,}8 : 0{,}6 =$ _[8]
+e) $1{,}05 : 0{,}15 =$ _[7]
+f) $9 : 0{,}25 =$ _[36]
+```
+
+::: {.solution}
+a) $84 : 4 = 21 \to 2{,}1$ b) $72 : 9 = 8 \to 0{,}08$ c) Komma zwei Stellen nach links: $0{,}053$ d) $48 : 6 = 8$ e) $105 : 15 = 7$ f) $900 : 25 = 36$
+:::
+
+**Aufgabe 8 – Saftparty** (2 P.): Emil hat $\frac{3}{4}$ Liter Saft. Er füllt Gläser mit je $\frac{1}{8}$ Liter. Seine Schwester trinkt später $\frac{2}{3}$ des Safts. Gib Brüche als `a/b` ein.
+
+```{math-exercise}
+#| label: k6-mult-test-8
+#| thema: klasse-6/07-multiplizieren/03-durch-brueche-teilen
+#| mode: exact
+#| field-labels: Gläser, Schwester
+Wie viele Gläser kann er füllen? _[6]
+Wie viel Liter trinkt seine Schwester? _[1/2]
+```
+
+::: {.solution}
+Gläser: $\frac{3}{4} : \frac{1}{8} = \frac{3}{4} \cdot 8 = 6$. Schwester: $\frac{2}{3} \cdot \frac{3}{4} = \frac{6}{12} = \frac{1}{2}$ Liter.
+:::
+
+**Aufgabe 9 – Einkauf** (2 P.): Aylin kauft $1{,}5$ kg Tomaten zu $2{,}40$ € je Kilogramm. Außerdem kostet eine Packung mit 12 Muffins $4{,}80$ €.
+
+```{math-exercise}
+#| label: k6-mult-test-9
+#| thema: klasse-6/07-multiplizieren/06-sachaufgaben-paeckchen
+#| field-labels: Tomaten, Muffin
+Was kosten die Tomaten? (in €) _[3.6]
+Was kostet ein einzelner Muffin? (in €) _[0.4]
+```
+
+::: {.solution}
+Tomaten: $1{,}5 \cdot 2{,}40 = 3{,}60$ €. Muffin: $4{,}80 : 12 = 0{,}40$ €.
+:::
+
+**Aufgabe 10 – Schulgarten, entscheide selbst** (2 P.): Ein Beet im Schulgarten ist $2{,}5$ m lang und $1{,}2$ m breit.
+Für jeden Quadratmeter braucht man $0{,}4$ kg Dünger.
+
+```{math-exercise}
+#| label: k6-mult-test-10
+#| thema: klasse-6/07-multiplizieren/06-sachaufgaben-paeckchen
+#| field-labels: Fläche, Dünger
+Wie groß ist die Fläche? (in m²) _[3]
+Wie viel Dünger braucht man? (in kg) _[1.2]
+```
+
+::: {.solution}
+Fläche: $2{,}5 \cdot 1{,}2 = 3$ m². Dünger: $3 \cdot 0{,}4 = 1{,}2$ kg.
+:::
+
+**Aufgabe 11 – Knobelaufgabe** (2 P.): Welche Zahl fehlt? Tippe Kommazahlen mit Komma ein.
+
+```{math-exercise}
+#| label: k6-mult-test-11
+#| thema: klasse-6/07-multiplizieren/05-dezimalzahlen-dividieren
+#| field-labels: a, b
+a) $\square \cdot 0{,}25 = 3$ _[12]
+b) $\square : 0{,}25 = 3$ _[0.75]
+```
+
+::: {.solution}
+a) $3 : 0{,}25 = 12$ (Probe: $12 \cdot 0{,}25 = 3$). b) $3 \cdot 0{,}25 = 0{,}75$ (Probe: $0{,}75 : 0{,}25 = 3$).
+:::
+
+:::

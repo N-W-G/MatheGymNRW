@@ -1,0 +1,503 @@
+---
+title: "Bruch mal Bruch"
+description: "Brüche mit Brüchen malnehmen, vorher kürzen und gemischte Zahlen multiplizieren – mit Schokolade, Wiese und Zaun."
+engine: markdown
+---
+
+Von einer Tafel Schokolade ist noch $\frac{3}{4}$ übrig. Ben isst davon $\frac{2}{3}$. Das ist ein Bruchteil von einem Bruchteil.
+Das Bild zeigt es: Die Tafel hat 4 Spalten und 3 Zeilen, also 12 Stücke. Von den $\frac{3}{4}$ (blau, 3 Spalten) sind $\frac{2}{3}$
+(orange, 2 Zeilen) gegessen. Es bleiben **6 von 12** Stücken doppelt gefärbt, das ist $\frac{6}{12} = \frac{1}{2}$.
+
+<svg viewBox="0 0 220 150" width="220" role="img" aria-label="Rechteck mit 4 mal 3 Feldern: drei Spalten blau, zwei Zeilen orange, sechs Felder überlappen">
+<rect x="10" y="10" width="120" height="90" fill="#cfe3ff" stroke="none"/>
+<rect x="10" y="10" width="160" height="60" fill="#ffd9b0" fill-opacity="0.75" stroke="none"/>
+<g stroke="#444" stroke-width="1.5" fill="none">
+<rect x="10" y="10" width="160" height="90"/>
+<path d="M50 10V100M90 10V100M130 10V100M10 40H170M10 70H170"/>
+</g>
+<text x="10" y="122" font-size="13" fill="#333">blau: 3/4 der Breite · orange: 2/3 der Höhe</text>
+<text x="10" y="140" font-size="13" fill="#333">beides zusammen: 6 von 12 Feldern</text>
+</svg>
+
+::: {.merke}
+**Bruch mal Bruch**
+
+- **Zähler mal Zähler, Nenner mal Nenner:** $\frac{2}{3} \cdot \frac{4}{5} = \frac{2 \cdot 4}{3 \cdot 5} = \frac{8}{15}$.
+- **Vor dem Ausrechnen kürzen** spart Arbeit: Ein Zähler und ein Nenner (auch über Kreuz) werden durch dieselbe Zahl geteilt.
+- „$\frac{2}{3}$ **von** $\frac{3}{4}$“ heißt „$\frac{2}{3} \cdot \frac{3}{4}$“.
+:::
+
+Gib Brüche als `a/b` ein, z. B. `8/15`. Bei „vollständig gekürzt“ muss der Bruch ganz gekürzt sein.
+
+## 1 · Bruch mal Bruch
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zähler mal Zähler, Nenner mal Nenner"}
+Berechne $\frac{2}{3} \cdot \frac{4}{5}$.
+
+::: {.schritt frage="Was wird mit den Zählern gemacht, was mit den Nennern?"}
+**Beide Zähler malnehmen, beide Nenner malnehmen:**
+$\frac{2}{3} \cdot \frac{4}{5} = \frac{2 \cdot 4}{3 \cdot 5} = \frac{8}{15}$.
+
+::: {.warum}
+Du teilst jedes Stück noch einmal: Aus Dritteln und Fünfteln werden $3 \cdot 5 = 15$ kleine Stücke (Fünfzehntel).
+Von diesen kleinen Stücken sind $2 \cdot 4 = 8$ gefärbt.
+:::
+:::
+
+::: {.schritt frage="Kann man kürzen?"}
+**Kürzen?** 8 und 15 haben keinen gemeinsamen Teiler. Das Ergebnis ist $\frac{8}{15}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-mult-bb-1
+#| zufall: |
+#|   n = {3, 4, 5, 7}
+#|   m = {3, 4, 5, 7}
+#|   a = 1..2
+#|   b = 1..3
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: ggT(a*b, n*m) == 1
+Berechne: $\frac{ {{a}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{m}} } =$ _[{{a*b}}/{{n*m}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{m}} } = \frac{ {{a}} \cdot {{b}} }{ {{n}} \cdot {{m}} } = \frac{ {{a*b}} }{ {{n*m}} }$
+```
+
+::: {.hint}
+Zähler mal Zähler, Nenner mal Nenner.
+:::
+
+**Aufgabe 2** ★ Ein Bruchteil von einem Bruch
+
+```{math-exercise}
+#| label: k6-mult-bb-2
+#| zufall: |
+#|   z = {2, 3, 4}
+#|   n = {5, 7, 8, 9}
+#|   a = 1..6
+#|   bedingung: a < n
+#|   bedingung: ggT(a, z*n) == 1
+Berechne $\frac{1}{ {{z}} }$ von $\frac{ {{a}} }{ {{n}} }$.
+
+Antwort: _[{{a}}/{{z*n}}]
+#| loesung
+$\frac{1}{ {{z}} } \cdot \frac{ {{a}} }{ {{n}} } = \frac{1 \cdot {{a}} }{ {{z}} \cdot {{n}} } = \frac{ {{a}} }{ {{z*n}} }$
+```
+
+::: {.hint}
+„Von“ heißt „mal“. Der Zähler 1 verändert den Zähler des anderen Bruchs nicht.
+:::
+
+**Aufgabe 3** ★★ 🍫 Schokolade
+
+```{math-exercise}
+#| label: k6-mult-bb-3
+#| mode: exact
+#| zufall: |
+#|   name = {"Ben", "Lea", "Emil", "Mia"}
+#|   n = {3, 4, 5, 6, 8}
+#|   a = 1..7
+#|   m = {2, 3, 4}
+#|   b = 1..3
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+#|   g = ggT(a*b, n*m)
+Von einer Tafel Schokolade ist noch $\frac{ {{a}} }{ {{n}} }$ übrig. {{name}} isst davon $\frac{ {{b}} }{ {{m}} }$.
+Welcher Bruchteil der **ganzen** Tafel ist das? Kürze vollständig.
+
+Antwort: _[{{a*b//g}}/{{n*m//g}}] der Tafel
+#| loesung
+$\frac{ {{b}} }{ {{m}} } \cdot \frac{ {{a}} }{ {{n}} } = \frac{ {{b*a}} }{ {{m*n}} } = \frac{ {{a*b//g}} }{ {{n*m//g}} }$ der Tafel
+```
+
+::: {.hint}
+Gesucht ist ein Bruchteil von einem Bruchteil: Malnehmen.
+:::
+
+**Aufgabe 4** ★★ Größere Nenner
+
+```{math-exercise}
+#| label: k6-mult-bb-4
+#| zufall: |
+#|   n = {7, 8, 9, 10, 11}
+#|   m = {7, 8, 9, 10, 11}
+#|   a = 1..9
+#|   b = 1..9
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: ggT(a*b, n*m) == 1
+Berechne: $\frac{ {{a}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{m}} } =$ _[{{a*b}}/{{n*m}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{m}} } = \frac{ {{a*b}} }{ {{n*m}} }$
+```
+
+::: {.hint}
+Rechne Zähler mal Zähler und Nenner mal Nenner, jede Rechnung für sich.
+:::
+
+**Aufgabe 5** ★★★ Größer, kleiner oder gleich?
+
+Entscheide **ohne zu rechnen**, ob das Produkt links größer, kleiner oder gleich dem Bruch rechts ist.
+
+```{math-exercise}
+#| label: k6-mult-bb-5
+#| mode: string
+#| field-labels: a, b, c, d
+a) $\frac{3}{4} \cdot \frac{2}{5}$ _[<] $\frac{2}{5}$
+b) $\frac{5}{4} \cdot \frac{2}{5}$ _[>] $\frac{2}{5}$
+c) $\frac{7}{7} \cdot \frac{2}{5}$ _[=] $\frac{2}{5}$
+d) $\frac{2}{9} \cdot \frac{8}{3}$ _[<] $\frac{8}{3}$
+```
+
+::: {.hint}
+Mal einem Bruch, der kleiner als 1 ist, wird das Ergebnis kleiner. Mal 1 ändert nichts. Mal einem Bruch, der größer als 1 ist, wird es größer.
+:::
+
+::: {.solution}
+a) $\frac{3}{4} < 1$, also wird $\frac{2}{5}$ kleiner. b) $\frac{5}{4} > 1$, also größer.
+c) $\frac{7}{7} = 1$, also gleich. d) $\frac{2}{9} < 1$, also kleiner als $\frac{8}{3}$.
+:::
+
+**Aufgabe 6** ★★★ Welcher Zähler fehlt?
+
+```{math-exercise}
+#| label: k6-mult-bb-6
+#| zufall: |
+#|   n = {3, 4, 5, 7}
+#|   m = {5, 7, 8, 9}
+#|   a = 1..3
+#|   b = 2..6
+#|   bedingung: a < n
+#|   bedingung: b < m
+Im Kasten fehlt ein Zähler: $\frac{ {{a}} }{ {{n}} } \cdot \frac{\square}{ {{m}} } = \frac{ {{a*b}} }{ {{n*m}} }$
+
+Antwort: _[{{b}}]
+#| loesung
+Die Nenner passen: ${{n}} \cdot {{m}} = {{n*m}}$. Beim Zähler muss ${{a}} \cdot \text{?} = {{a*b}}$ gelten, also ist $\text{?} = {{b}}$.
+```
+
+::: {.hint}
+Der Nenner rechts entsteht aus den Nennern links. Was muss man mit dem Zähler $a$ malnehmen, um den Zähler rechts zu bekommen?
+:::
+
+## 2 · Vor dem Multiplizieren kürzen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Über Kreuz kürzen"}
+Berechne $\frac{3}{4} \cdot \frac{8}{9}$ und kürze **vor** dem Ausrechnen.
+
+::: {.schritt frage="Wie sieht die Rechnung als ein Bruch aus?"}
+**Alles auf einen Bruchstrich:** $\frac{3}{4} \cdot \frac{8}{9} = \frac{3 \cdot 8}{4 \cdot 9}$.
+:::
+
+::: {.schritt frage="Welche Zahlen haben einen gemeinsamen Teiler?"}
+**Kürzen:** 3 und 9 sind beide durch 3 teilbar, 8 und 4 beide durch 4:
+$\frac{3 \cdot 8}{4 \cdot 9} = \frac{1 \cdot 2}{1 \cdot 3}$.
+
+::: {.warum}
+Ein Faktor, der oben und unten vorkommt, darf weggestrichen werden. Das ist dasselbe wie Kürzen am Ende,
+nur sind die Zahlen kleiner. Es darf auch „über Kreuz“ sein, weil die Zähler (und die Nenner) nur Faktoren eines Produkts sind.
+:::
+:::
+
+::: {.schritt}
+**Ausrechnen:** $\frac{1 \cdot 2}{1 \cdot 3} = \frac{2}{3}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne und kürze.
+
+```{math-exercise}
+#| label: k6-mult-bruch-2
+#| mode: exact
+#| field-labels: a, b
+a) $\frac{2}{3} \cdot \frac{3}{4} =$ _[1/2]
+b) $\frac{5}{6} \cdot \frac{9}{10} =$ _[3/4]
+```
+
+::: {.hint}
+Vorher kürzen: a) 3 gegen 3, 2 gegen 4.
+:::
+
+::: {.solution}
+a) $\frac{6}{12} = \frac12$ b) $\frac{45}{60} = \frac34$
+:::
+
+**Aufgabe 2** ★ Über Kreuz kürzen
+
+```{math-exercise}
+#| label: k6-mult-kuerz-1
+#| mode: exact
+#| zufall: |
+#|   c = {2, 3, 4, 5}
+#|   u = 1..3
+#|   v = {7, 9, 11, 13}
+#|   w = 1..5
+#|   t = {3, 5, 7}
+#|   bedingung: c*u < v
+#|   bedingung: w < c*t
+#|   bedingung: ggT(c*u, v) == 1
+#|   bedingung: ggT(w, c*t) == 1
+#|   bedingung: ggT(u*w, v*t) == 1
+Berechne: $\frac{ {{c*u}} }{ {{v}} } \cdot \frac{ {{w}} }{ {{c*t}} } =$ _[{{u*w}}/{{v*t}}]
+#| loesung
+${{c*u}}$ und ${{c*t}}$ sind beide durch ${{c}}$ teilbar:
+
+$\frac{ {{c*u}} }{ {{v}} } \cdot \frac{ {{w}} }{ {{c*t}} } = \frac{ {{u}} \cdot {{w}} }{ {{v}} \cdot {{t}} } = \frac{ {{u*w}} }{ {{v*t}} }$
+```
+
+::: {.hint}
+Suche eine Zahl, durch die ein Zähler und ein Nenner teilbar sind (auch über Kreuz).
+:::
+
+**Aufgabe 3** ★★ Wie viel ist $\frac{3}{4}$ von $\frac{2}{5}$ kg?
+
+```{math-exercise}
+#| label: k6-mult-bruch-3
+#| mode: exact
+_[3/10] kg
+```
+
+::: {.hint}
+$\frac34 \cdot \frac25$.
+:::
+
+::: {.solution}
+$\frac{6}{20} = \frac{3}{10}$ kg.
+:::
+
+**Aufgabe 4** ★★ 🌷 Ein Beet ist $\frac{3}{4}\,\text{m}$ lang und $\frac{2}{3}\,\text{m}$ breit. Wie groß ist der Flächeninhalt?
+
+```{math-exercise}
+#| label: k6-mult-bruch-4
+#| mode: exact
+_[1/2] m²
+```
+
+::: {.hint}
+Länge mal Breite.
+:::
+
+::: {.solution}
+$\frac34 \cdot \frac23 = \frac12\,\text{m}^2$.
+:::
+
+**Aufgabe 5** ★★ 🏃 Laufrunde
+
+```{math-exercise}
+#| label: k6-mult-kuerz-2
+#| mode: exact
+#| zufall: |
+#|   name = {"Aylin", "Noah", "Mia", "Emil"}
+#|   n = {4, 5, 6, 10, 12}
+#|   a = 1..3
+#|   m = {2, 3, 4, 5}
+#|   b = 1..4
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: b < m
+#|   bedingung: ggT(b, m) == 1
+#|   g = ggT(a*b, n*m)
+{{name}} braucht für einen Kilometer $\frac{ {{a}} }{ {{n}} }$ Stunde. Heute läuft {{name}} $\frac{ {{b}} }{ {{m}} }$ km.
+Wie viele Stunden braucht {{name}} dafür? Kürze vollständig.
+
+Antwort: _[{{a*b//g}}/{{n*m//g}}] Stunden
+#| loesung
+Zeit für $\frac{ {{b}} }{ {{m}} }$ km: $\frac{ {{b}} }{ {{m}} } \cdot \frac{ {{a}} }{ {{n}} } = \frac{ {{a*b}} }{ {{n*m}} } = \frac{ {{a*b//g}} }{ {{n*m//g}} }$ Stunden
+```
+
+::: {.hint}
+Für einen ganzen Kilometer braucht man eine bestimmte Zeit. Für einen Bruchteil davon wird es entsprechend weniger.
+:::
+
+**Aufgabe 6** ★★★ Eine Kette von Brüchen
+
+```{math-exercise}
+#| label: k6-mult-kuerz-3
+#| mode: exact
+#| zufall: |
+#|   p = 1..4
+#|   q = 2..8
+#|   r = 3..10
+#|   s = 4..11
+#|   bedingung: p < q
+#|   bedingung: q < r
+#|   bedingung: r < s
+#|   bedingung: ggT(p, s) == 1
+Berechne und kürze zuerst: $\frac{ {{p}} }{ {{q}} } \cdot \frac{ {{r}} }{ {{s}} } \cdot \frac{ {{q}} }{ {{r}} } =$ _[{{p}}/{{s}}]
+#| loesung
+Es kommen ${{q}}$ und ${{r}}$ oben und unten vor und kürzen sich weg:
+
+$\frac{ {{p}} \cdot {{r}} \cdot {{q}} }{ {{q}} \cdot {{s}} \cdot {{r}} } = \frac{ {{p}} }{ {{s}} }$
+```
+
+::: {.hint}
+Schreibe alles auf einen Bruchstrich. Welche Zahlen stehen oben und unten?
+:::
+
+## 3 · Gemischte Zahlen multiplizieren
+
+Gemischte Zahlen multiplizierst du, indem du sie **vorher in unechte Brüche** umwandelst.
+Das Ergebnis darfst du als unechten Bruch angeben, z. B. `7/2`.
+
+::: {.merke}
+**Gemischte Zahlen malnehmen**
+
+- Erst in unechte Brüche umwandeln: $1\frac{1}{2} = \frac{3}{2}$.
+- Dann wie gewohnt: Zähler mal Zähler, Nenner mal Nenner (vorher kürzen!).
+- Nicht „Ganze mal Ganze“ und „Bruch mal Bruch“ getrennt rechnen!
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gemischte Zahlen malnehmen"}
+Berechne $1\frac{1}{2} \cdot 2\frac{2}{3}$.
+
+::: {.schritt frage="Wie wandelst du gemischte Zahlen um?"}
+**Unechte Brüche bilden:** $1\frac{1}{2} = \frac{1 \cdot 2 + 1}{2} = \frac{3}{2}$ und $2\frac{2}{3} = \frac{2 \cdot 3 + 2}{3} = \frac{8}{3}$.
+:::
+
+::: {.schritt frage="Kannst du vor dem Multiplizieren kürzen?"}
+**Malnehmen und kürzen:** $\frac{3}{2} \cdot \frac{8}{3} = \frac{3 \cdot 8}{2 \cdot 3} = \frac{1 \cdot 4}{1 \cdot 1} = 4$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Gemischte Zahl mal natürliche Zahl
+
+```{math-exercise}
+#| label: k6-mult-gem-1
+#| mode: exact
+#| zufall: |
+#|   w = 1..3
+#|   n = {2, 3, 4, 5}
+#|   b = 1..4
+#|   k = 2..5
+#|   bedingung: b < n
+#|   bedingung: ggT(b, n) == 1
+#|   N = w*n + b
+#|   g = ggT(N*k, n)
+#|   bedingung: n//g > 1
+Berechne als gekürzten unechten Bruch: ${{w}}\frac{ {{b}} }{ {{n}} } \cdot {{k}} =$ _[{{N*k//g}}/{{n//g}}]
+#| loesung
+${{w}}\frac{ {{b}} }{ {{n}} } = \frac{ {{N}} }{ {{n}} }$, also $\frac{ {{N}} }{ {{n}} } \cdot {{k}} = \frac{ {{N*k}} }{ {{n}} } = \frac{ {{N*k//g}} }{ {{n//g}} }$
+```
+
+::: {.hint}
+Wandle zuerst die gemischte Zahl in einen unechten Bruch um.
+:::
+
+**Aufgabe 2** ★★ Gemischte Zahl mal Bruch
+
+```{math-exercise}
+#| label: k6-mult-gem-2
+#| mode: exact
+#| zufall: |
+#|   w = 1..3
+#|   n = {2, 3, 4, 5}
+#|   b = 1..4
+#|   c = 1..5
+#|   m = {2, 3, 4, 5, 6}
+#|   bedingung: b < n
+#|   bedingung: ggT(b, n) == 1
+#|   bedingung: c < m
+#|   bedingung: ggT(c, m) == 1
+#|   N = w*n + b
+#|   g = ggT(N*c, n*m)
+#|   bedingung: n*m//g > 1
+Berechne als gekürzten Bruch: ${{w}}\frac{ {{b}} }{ {{n}} } \cdot \frac{ {{c}} }{ {{m}} } =$ _[{{N*c//g}}/{{n*m//g}}]
+#| loesung
+${{w}}\frac{ {{b}} }{ {{n}} } = \frac{ {{N}} }{ {{n}} }$, also $\frac{ {{N}} }{ {{n}} } \cdot \frac{ {{c}} }{ {{m}} } = \frac{ {{N*c}} }{ {{n*m}} } = \frac{ {{N*c//g}} }{ {{n*m//g}} }$
+```
+
+::: {.hint}
+Erst umwandeln, dann Zähler mal Zähler und Nenner mal Nenner. Zum Schluss kürzen.
+:::
+
+**Aufgabe 3** ★★ 🪵 Zaun
+
+```{math-exercise}
+#| label: k6-mult-gem-3
+#| zufall: |
+#|   w = 1..3
+#|   n = {2, 4}
+#|   b = {1, 3}
+#|   bedingung: b < n
+#|   k = 3..8
+Für einen Zaun werden {{k}} Bretter gebraucht. Jedes Brett ist ${{w}}\frac{ {{b}} }{ {{n}} }$ m lang.
+Wie viele Meter Holz braucht man? Gib das Ergebnis als Dezimalzahl an.
+
+Antwort: _[{{(w*n+b)*k/n}}] m
+#| loesung
+${{w}}\frac{ {{b}} }{ {{n}} } = {{(w*n+b)/n}}$ m, also ${{k}} \cdot {{(w*n+b)/n}} = {{(w*n+b)*k/n}}$ m. (Mit Bruch: $\frac{ {{w*n+b}} }{ {{n}} } \cdot {{k}} = \frac{ {{(w*n+b)*k}} }{ {{n}} }$.)
+```
+
+::: {.hint}
+Rechne mit dem unechten Bruch und wandle das Ergebnis am Ende in eine Dezimalzahl um (oder umgekehrt).
+:::
+
+**Aufgabe 4** ★★ 🌳 Wiese
+
+```{math-exercise}
+#| label: k6-mult-gem-4
+#| mode: exact
+#| zufall: |
+#|   w1 = 1..3
+#|   n = {2, 3, 4}
+#|   b1 = 1..3
+#|   w2 = 1..2
+#|   m = {2, 3, 5}
+#|   b2 = 1..4
+#|   bedingung: b1 < n
+#|   bedingung: b2 < m
+#|   bedingung: ggT(b1, n) == 1
+#|   bedingung: ggT(b2, m) == 1
+#|   N1 = w1*n + b1
+#|   N2 = w2*m + b2
+#|   g = ggT(N1*N2, n*m)
+#|   bedingung: n*m//g > 1
+Eine Wiese ist ${{w1}}\frac{ {{b1}} }{ {{n}} }$ km lang und ${{w2}}\frac{ {{b2}} }{ {{m}} }$ km breit.
+Wie groß ist die Fläche? Gib sie als gekürzten Bruch an.
+
+Antwort: _[{{N1*N2//g}}/{{n*m//g}}] km²
+#| loesung
+Länge $= \frac{ {{N1}} }{ {{n}} }$ km, Breite $= \frac{ {{N2}} }{ {{m}} }$ km.
+
+$\frac{ {{N1}} }{ {{n}} } \cdot \frac{ {{N2}} }{ {{m}} } = \frac{ {{N1*N2}} }{ {{n*m}} } = \frac{ {{N1*N2//g}} }{ {{n*m//g}} }$ km²
+```
+
+::: {.hint}
+Fläche eines Rechtecks: Länge mal Breite. Wandle beide Maße in unechte Brüche um.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+Ben rechnet $2\frac{1}{2} \cdot 3 = 6\frac{1}{2}$. Er hat nur die 2 mit der 3 multipliziert und den Bruchteil übersehen.
+Wie lautet das richtige Ergebnis? Gib es als gemischte Zahl an.
+
+```{math-exercise}
+#| label: k6-mult-gem-5
+#| field-labels: Ganze, Zähler, Nenner
+Ganze: _[7] Zähler: _[1] Nenner: _[2]
+```
+
+::: {.hint}
+Wandle $2\frac{1}{2}$ in einen unechten Bruch um und multipliziere. Dann das Ergebnis wieder als gemischte Zahl schreiben.
+:::
+
+::: {.solution}
+$2\frac{1}{2} = \frac{5}{2}$, also $\frac{5}{2} \cdot 3 = \frac{15}{2} = 7\frac{1}{2}$.
+Ben hat vergessen, dass auch der Bruchteil $\frac{1}{2}$ dreimal vorkommt: $3 \cdot \frac{1}{2} = 1\frac{1}{2}$.
+:::

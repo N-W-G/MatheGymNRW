@@ -1,0 +1,369 @@
+---
+title: "Päckchen und Sachaufgaben"
+description: "Rechenpäckchen wie im Heft – und gemischte Sachaufgaben, bei denen du selbst entscheidest, ob du malnimmst oder teilst."
+engine: markdown
+---
+
+Jetzt wendest du alles an. Zuerst kommen **Päckchen**: viele Aufgaben auf einmal, erst alle mit einer Rechenart, dann alle mit
+der anderen. Danach gibt es Sachaufgaben, bei denen **du** entscheidest, ob du malnimmst oder teilst.
+
+::: {.merke}
+**Malnehmen oder teilen? Fragen helfen**
+
+- **Mal:** Gleiche Teile werden mehrfach genommen („5 Packungen zu je …“) oder ein **Bruchteil von** etwas gesucht.
+- **Geteilt:** Etwas wird **gerecht verteilt** („auf 4 Kinder“) oder gefragt, **wie oft** etwas hineinpasst („wie viele Gläser?“).
+- **Brüche:** Mal $\frac{a}{b}$ heißt Zähler mal Zähler, Nenner mal Nenner. Geteilt durch einen Bruch: mit dem Kehrbruch malnehmen.
+- **Kommazahlen:** Mal: ohne Komma rechnen, Stellen zählen. Geteilt: Komma bei beiden gleich weit verschieben.
+- **Immer:** Überschlag und Einheit nicht vergessen.
+:::
+
+Gib Brüche als `a/b` ein (auch größer als 1, z. B. `7/2`), Kommazahlen mit Komma.
+
+## 1 · Päckchen
+
+### Vorgemacht
+
+::: {.schrittweise titel="So gehst du ein Päckchen an"}
+Ein Päckchen besteht aus gleichartigen Aufgaben, z. B. $\frac{2}{3} \cdot \frac{3}{4}$, $\frac{1}{2} \cdot \frac{4}{5}$, …
+
+::: {.schritt frage="Was fällt dir an den Aufgaben auf?"}
+**Typ erkennen:** Alle Aufgaben in einer Gruppe haben dieselbe Rechenart, z. B. Bruch mal Bruch.
+Wende **dieselbe Regel** immer wieder an.
+:::
+
+::: {.schritt frage="Wie sparst du Arbeit?"}
+**Kürzen vor dem Malnehmen:** $\frac{2}{3} \cdot \frac{3}{4}$: Die 3 oben und unten kürzt sich, 2 und 4 kürzen mit 2:
+$\frac{1}{1} \cdot \frac{1}{2} = \frac{1}{2}$.
+:::
+
+::: {.schritt}
+**Muster entdecken:** Oft hängen Aufgaben zusammen: $4{,}5 \cdot 10$ und $4{,}5 : 10$ unterscheiden sich nur in der Richtung, in die das Komma wandert.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Brüche malnehmen: erst Bruch mal Zahl, dann Bruch mal Bruch. Kürze vollständig.
+
+```{math-exercise}
+#| label: k6-mult-pack-1
+#| mode: exact
+#| field-labels: a, b, c, d, e, f, g, h
+a) $\frac{2}{9} \cdot 4 =$ _[8/9]
+b) $\frac{3}{7} \cdot 2 =$ _[6/7]
+c) $\frac{5}{8} \cdot 3 =$ _[15/8]
+d) $\frac{7}{10} \cdot 5 =$ _[7/2]
+e) $\frac{1}{2} \cdot \frac{1}{3} =$ _[1/6]
+f) $\frac{2}{3} \cdot \frac{3}{5} =$ _[2/5]
+g) $\frac{3}{4} \cdot \frac{2}{9} =$ _[1/6]
+h) $\frac{5}{6} \cdot \frac{4}{15} =$ _[2/9]
+```
+
+::: {.hint}
+a) bis d): Zähler mal Zahl. e) bis h): Zähler mal Zähler, Nenner mal Nenner, am besten vorher kürzen.
+:::
+
+::: {.solution}
+a) $\frac{8}{9}$ b) $\frac{6}{7}$ c) $\frac{15}{8}$ d) $\frac{35}{10} = \frac{7}{2}$ e) $\frac{1}{6}$ f) $\frac{6}{15} = \frac{2}{5}$ g) $\frac{6}{36} = \frac{1}{6}$ h) $\frac{20}{90} = \frac{2}{9}$
+:::
+
+**Aufgabe 2** ★★ Brüche teilen: erst Bruch durch Zahl, dann Bruch durch Bruch. Kürze vollständig.
+
+```{math-exercise}
+#| label: k6-mult-pack-2
+#| mode: exact
+#| field-labels: a, b, c, d, e, f, g, h
+a) $\frac{6}{7} : 3 =$ _[2/7]
+b) $\frac{3}{5} : 2 =$ _[3/10]
+c) $\frac{4}{9} : 6 =$ _[2/27]
+d) $\frac{5}{8} : 5 =$ _[1/8]
+e) $\frac{3}{4} : \frac{1}{2} =$ _[3/2]
+f) $\frac{2}{3} : \frac{4}{5} =$ _[5/6]
+g) $\frac{5}{6} : \frac{5}{9} =$ _[3/2]
+h) $\frac{3}{10} : \frac{9}{5} =$ _[1/6]
+```
+
+::: {.hint}
+a) bis d): Nenner mal Zahl (oder Zähler teilen, wenn es aufgeht). e) bis h): Kehrbruch malnehmen.
+:::
+
+::: {.solution}
+a) $\frac{2}{7}$ b) $\frac{3}{10}$ c) $\frac{4}{54} = \frac{2}{27}$ d) $\frac{1}{8}$ e) $\frac{3}{4} \cdot \frac{2}{1} = \frac{3}{2}$ f) $\frac{2}{3} \cdot \frac{5}{4} = \frac{10}{12} = \frac{5}{6}$ g) $\frac{5}{6} \cdot \frac{9}{5} = \frac{3}{2}$ h) $\frac{3}{10} \cdot \frac{5}{9} = \frac{15}{90} = \frac{1}{6}$
+:::
+
+**Aufgabe 3** ★★ Kommazahlen: erst malnehmen, dann teilen.
+
+```{math-exercise}
+#| label: k6-mult-pack-3
+#| field-labels: a, b, c, d, e, f, g, h
+a) $3{,}6 \cdot 4 =$ _[14.4]
+b) $0{,}25 \cdot 6 =$ _[1.5]
+c) $2{,}4 \cdot 0{,}3 =$ _[0.72]
+d) $1{,}5 \cdot 0{,}08 =$ _[0.12]
+e) $7{,}5 : 5 =$ _[1.5]
+f) $0{,}96 : 8 =$ _[0.12]
+g) $4{,}5 : 0{,}9 =$ _[5]
+h) $1{,}44 : 0{,}12 =$ _[12]
+```
+
+::: {.hint}
+Beim Malnehmen zählst du die Nachkommastellen. Beim Teilen durch eine Kommazahl verschiebst du das Komma bei beiden Zahlen.
+:::
+
+::: {.solution}
+a) $36 \cdot 4 = 144 \to 14{,}4$ b) $25 \cdot 6 = 150 \to 1{,}50$ c) $24 \cdot 3 = 72 \to 0{,}72$ d) $15 \cdot 8 = 120 \to 0{,}120$
+e) $75 : 5 = 15 \to 1{,}5$ f) $96 : 8 = 12 \to 0{,}12$ g) $45 : 9 = 5$ h) $144 : 12 = 12$
+:::
+
+**Aufgabe 4** ★ Das Komma wandert (zufällige Zahlen)
+
+```{math-exercise}
+#| label: k6-mult-pack-4
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   a = 105..999
+#|   b = 105..999
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+a) ${{a/100}} \cdot 10 =$ _[{{a/10}}]
+b) ${{a/100}} \cdot 100 =$ _[{{a}}]
+c) ${{a/100}} \cdot 1000 =$ _[{{a*10}}]
+d) ${{b/100}} : 10 =$ _[{{b/1000}}]
+e) ${{b/100}} : 100 =$ _[{{b/10000}}]
+f) ${{b/100}} : 1000 =$ _[{{b/100000}}]
+g) ${{b/100}} \cdot 0{,}1 =$ _[{{b/1000}}]
+h) ${{b/100}} \cdot 0{,}01 =$ _[{{b/10000}}]
+#| loesung
+a) bis c): mal 10, 100, 1000: Komma nach rechts. d) bis f): durch 10, 100, 1000: Komma nach links.
+g) und h): mal $0{,}1$ und mal $0{,}01$ ist dasselbe wie durch 10 und durch 100.
+
+${{a/100}} \cdot 10 = {{a/10}}$; ${{a/100}} \cdot 100 = {{a}}$; ${{a/100}} \cdot 1000 = {{a*10}}$;
+${{b/100}} : 10 = {{b/1000}}$; ${{b/100}} : 100 = {{b/10000}}$; ${{b/100}} : 1000 = {{b/100000}}$;
+${{b/100}} \cdot 0{,}1 = {{b/1000}}$; ${{b/100}} \cdot 0{,}01 = {{b/10000}}$
+```
+
+::: {.hint}
+Zähle die Nullen. Mal: Komma nach rechts. Geteilt (oder mal 0,1 / 0,01): Komma nach links. Fehlende Stellen füllst du mit Nullen auf.
+:::
+
+**Aufgabe 5** ★★★ Verkettete Rechnungen (von links nach rechts)
+
+```{math-exercise}
+#| label: k6-mult-pack-5
+#| field-labels: a, b, c, d
+a) $\frac{2}{3} \cdot \frac{3}{4} : \frac{1}{2} =$ _[1]
+b) $\frac{3}{4} : \frac{3}{8} \cdot \frac{1}{4} =$ _[1/2]
+c) $4 \cdot \frac{3}{8} : 3 =$ _[1/2]
+d) $0{,}5 \cdot 0{,}6 : 0{,}2 =$ _[1.5]
+```
+
+::: {.hint}
+Rechne Schritt für Schritt von links nach rechts und schreibe die Zwischenergebnisse auf.
+:::
+
+::: {.solution}
+a) $\frac{2}{3} \cdot \frac{3}{4} = \frac{1}{2}$, dann $\frac{1}{2} : \frac{1}{2} = 1$.
+b) $\frac{3}{4} : \frac{3}{8} = \frac{3}{4} \cdot \frac{8}{3} = 2$, dann $2 \cdot \frac{1}{4} = \frac{1}{2}$.
+c) $4 \cdot \frac{3}{8} = \frac{3}{2}$, dann $\frac{3}{2} : 3 = \frac{1}{2}$.
+d) $0{,}5 \cdot 0{,}6 = 0{,}3$, dann $0{,}3 : 0{,}2 = 3 : 2 = 1{,}5$.
+:::
+
+## 2 · Gemischte Sachaufgaben: Entscheide selbst
+
+Hier steht nicht dabei, ob du malnehmen oder teilen musst. Lies die Geschichte, überlege mit den Fragen im Merkkasten oben
+und entscheide **selbst**. Manche Aufgaben haben zwei Schritte.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Malnehmen oder teilen?"}
+Aus $\frac{3}{4}$ kg Teig sollen 6 gleich große Muffins werden. Wie viel Teig kommt in einen Muffin?
+
+::: {.schritt frage="Was passiert mit dem Teig – wird er vermehrt oder gerecht verteilt?"}
+**Entscheiden:** Der Teig wird **gerecht auf 6 Muffins verteilt**. Das ist eine Division: $\frac{3}{4} : 6$.
+:::
+
+::: {.schritt}
+**Rechnen:** Bruch durch Zahl: $\frac{3}{4 \cdot 6} = \frac{3}{24} = \frac{1}{8}$.
+:::
+
+::: {.schritt}
+**Antwort mit Einheit:** In jeden Muffin kommt $\frac{1}{8}$ kg Teig (das sind 125 g).
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🚲 Radtour
+
+```{math-exercise}
+#| label: k6-mult-gsach-1
+#| mode: exact
+#| zufall: |
+#|   name = {"Emil", "Noah", "Ben", "Aylin"}
+#|   n = {3, 4, 6, 8}
+#|   a = 1..7
+#|   k = 3..8
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) == 1
+#|   g = ggT(a*k, n)
+#|   bedingung: n//g > 1
+{{name}} fährt in den Ferien {{k}} Tage lang jeden Tag $\frac{ {{a}} }{ {{n}} }$ Stunde mit dem Rad zum Schwimmbad.
+Wie viele Stunden sind das insgesamt? Gib das Ergebnis als gekürzten Bruch an.
+
+Antwort: _[{{a*k//g}}/{{n//g}}] Stunden
+#| loesung
+Gleiche Zeit mehrmals: malnehmen. ${{k}} \cdot \frac{ {{a}} }{ {{n}} } = \frac{ {{a*k}} }{ {{n}} } = \frac{ {{a*k//g}} }{ {{n//g}} }$ Stunden
+```
+
+::: {.hint}
+Dieselbe Zeit kommt mehrmals vor. Überlege, ob du malnehmen oder teilen musst.
+:::
+
+**Aufgabe 2** ★ 🧁 Muffins
+
+Aus $\frac{3}{4}$ kg Teig werden 6 gleich große Muffins gebacken. Wie viel Teig steckt in einem Muffin? Kürze vollständig.
+
+```{math-exercise}
+#| label: k6-mult-gsach-2
+#| mode: exact
+_[1/8] kg
+```
+
+::: {.hint}
+Wird der Teig vermehrt oder auf mehrere Muffins verteilt?
+:::
+
+::: {.solution}
+Verteilen heißt teilen: $\frac{3}{4} : 6 = \frac{3}{24} = \frac{1}{8}$ kg.
+:::
+
+**Aufgabe 3** ★★ 🥛 Kakao
+
+```{math-exercise}
+#| label: k6-mult-gsach-3
+#| zufall: |
+#|   name = {"Aylin", "Mia", "Lea", "Ben"}
+#|   b = {20, 25, 30, 35, 40, 45}
+#|   k = 3..8
+Ein Becher Kakao fasst ${{b/100}}$ Liter. {{name}} schenkt {{k}} Becher ein. Wie viele Liter Kakao sind das?
+
+Antwort: _[{{b*k/100}}] Liter
+#| loesung
+Mehrere gleiche Becher: ${{k}} \cdot {{b/100}} = {{b*k/100}}$ Liter. (Ohne Komma: ${{k}} \cdot {{b}} = {{k*b}}$, zwei Nachkommastellen.)
+```
+
+::: {.hint}
+Ein Becher fasst eine bestimmte Menge, und es gibt mehrere Becher.
+:::
+
+**Aufgabe 4** ★★ 📚 Heftstapel
+
+```{math-exercise}
+#| label: k6-mult-gsach-4
+#| zufall: |
+#|   name = {"Emil", "Lea", "Noah", "Mia"}
+#|   k = {10, 12, 15, 20, 25}
+#|   q = {2, 3, 4, 5}
+#|   h = k*q
+Ein Stapel mit {{k}} gleichen Heften ist ${{h/10}}$ cm hoch. {{name}} fragt sich, wie dick ein einzelnes Heft ist.
+
+Antwort: _[{{q/10}}] cm
+#| loesung
+Die Höhe verteilt sich gleichmäßig auf {{k}} Hefte: ${{h/10}} : {{k}} = {{q/10}}$ cm. Probe: ${{q/10}} \cdot {{k}} = {{h/10}}$ cm.
+```
+
+::: {.hint}
+Die Gesamthöhe ist gegeben. Gesucht ist die Dicke eines einzelnen Hefts.
+:::
+
+**Aufgabe 5** ★★ 🍯 Honigglas
+
+Ein Glas Honig wiegt $\frac{3}{4}$ kg. In einem Rezept werden $\frac{3}{20}$ kg Honig gebraucht.
+Für wie viele Rezepte reicht das Glas?
+
+```{math-exercise}
+#| label: k6-mult-gsach-5
+_[5] Rezepte
+```
+
+::: {.hint}
+Wie oft passt die Menge für ein Rezept in das Glas?
+:::
+
+::: {.solution}
+„Wie oft passt …“ heißt teilen: $\frac{3}{4} : \frac{3}{20} = \frac{3}{4} \cdot \frac{20}{3} = \frac{60}{12} = 5$.
+:::
+
+**Aufgabe 6** ★★ 🖼️ Poster
+
+Ein Poster ist $0{,}6$ m lang und $0{,}45$ m breit. Wie groß ist seine Fläche in Quadratmetern?
+
+```{math-exercise}
+#| label: k6-mult-gsach-6
+_[0.27] m²
+```
+
+::: {.hint}
+Fläche eines Rechtecks: Länge mal Breite.
+:::
+
+::: {.solution}
+$0{,}6 \cdot 0{,}45$: ohne Komma $6 \cdot 45 = 270$, drei Nachkommastellen: $0{,}270 = 0{,}27$ m².
+:::
+
+**Aufgabe 7** ★★★ ✏️ Zwei Schritte: Papeterie
+
+Aylin kauft 3 Packungen Buntstifte zu je $1{,}25$ €. Sie bezahlt mit einem 5-€-Schein. Wie viel Rückgeld bekommt sie?
+
+```{math-exercise}
+#| label: k6-mult-gsach-7
+#| field-labels: Gesamtpreis, Rückgeld
+Gesamtpreis in €: _[3.75]
+Rückgeld in €: _[1.25]
+```
+
+::: {.hint}
+Erst den Gesamtpreis bestimmen, dann vom Schein abziehen.
+:::
+
+::: {.solution}
+Gesamtpreis: $3 \cdot 1{,}25 = 3{,}75$ €. Rückgeld: $5{,}00 - 3{,}75 = 1{,}25$ €.
+:::
+
+**Aufgabe 8** ★★★ 🏫 Zwei Schritte: Schulweg
+
+Emil läuft jeden Schultag $\frac{2}{3}$ km zur Schule und auf demselben Weg zurück. Wie viele Kilometer sind das an 5 Schultagen?
+Gib das Ergebnis als unechten Bruch an.
+
+```{math-exercise}
+#| label: k6-mult-gsach-8
+#| mode: exact
+_[20/3] km
+```
+
+::: {.hint}
+Wie weit ist es an einem Tag (Hin- und Rückweg)? Dann alle Tage zusammen.
+:::
+
+::: {.solution}
+Pro Tag: $2 \cdot \frac{2}{3} = \frac{4}{3}$ km. An 5 Tagen: $5 \cdot \frac{4}{3} = \frac{20}{3}$ km (das sind $6\frac{2}{3}$ km).
+:::
+
+**Aufgabe 9** ⭐ Knobelaufgabe: Kuchen teilen
+
+Mia isst $\frac{1}{3}$ eines Kuchens. Von dem, was übrig bleibt, isst Ben die Hälfte. Welcher Bruchteil des ganzen Kuchens ist dann noch übrig?
+
+```{math-exercise}
+#| label: k6-mult-gsach-9
+#| mode: exact
+_[1/3] des Kuchens
+```
+
+::: {.hint}
+Wie viel bleibt nach Mia? Und was ist die Hälfte davon?
+:::
+
+::: {.solution}
+Nach Mia bleiben $1 - \frac{1}{3} = \frac{2}{3}$. Ben isst die Hälfte davon: $\frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}$.
+Also isst Ben $\frac{1}{3}$, und $\frac{1}{3}$ des Kuchens bleibt übrig.
+:::

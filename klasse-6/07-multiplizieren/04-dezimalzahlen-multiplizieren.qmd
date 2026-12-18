@@ -1,0 +1,319 @@
+---
+title: "Dezimalzahlen multiplizieren"
+description: "Kommazahlen malnehmen: mit natürlichen Zahlen, mit 10, 100, 1000 und mit anderen Kommazahlen."
+engine: markdown
+---
+
+Eine Packung Sammelkarten kostet $1{,}45$ €. Mia kauft 4 Packungen. Das lässt sich mit Dezimalzahlen genauso rechnen wie mit
+natürlichen Zahlen – du musst nur am Ende das **Komma** richtig setzen.
+
+::: {.merke}
+**Dezimalzahlen multiplizieren**
+
+- **Rechne zuerst ohne Komma** (als wären es natürliche Zahlen).
+- **Setze dann das Komma:** Das Ergebnis hat **so viele Nachkommastellen wie beide Faktoren zusammen**.
+- Mal 10, 100, 1000: Das Komma wandert **nach rechts** (um 1, 2, 3 Stellen). Mal 0,1 oder 0,01: Das Komma wandert **nach links**.
+- Zur Kontrolle: **Überschlag.** $3{,}4 \cdot 6$ ist ungefähr $3 \cdot 6 = 18$.
+:::
+
+Tippe Kommazahlen mit Komma ein, z. B. `20,4`.
+
+## 1 · Dezimalzahl mal natürliche Zahl
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ohne Komma rechnen, Komma setzen"}
+Berechne $3{,}4 \cdot 6$.
+
+::: {.schritt frage="Wie rechnest du zuerst?"}
+**Ohne Komma:** $34 \cdot 6 = 204$.
+:::
+
+::: {.schritt frage="Wie viele Nachkommastellen hat das Ergebnis?"}
+**Komma setzen:** $3{,}4$ hat eine Nachkommastelle, die 6 hat keine. Also hat das Ergebnis **eine** Nachkommastelle:
+$3{,}4 \cdot 6 = 20{,}4$.
+
+::: {.warum}
+$3{,}4$ sind 34 Zehntel. Sechsmal 34 Zehntel sind 204 Zehntel, und das schreibt man als $20{,}4$.
+:::
+:::
+
+::: {.schritt frage="Passt das zum Überschlag?"}
+**Überschlag:** $3 \cdot 6 = 18$ – $20{,}4$ liegt in der Nähe. Passt.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-mult-dmz-1
+#| zufall: |
+#|   a = 11..49
+#|   k = 2..5
+#|   bedingung: a % 10 != 0
+Berechne: ${{a/10}} \cdot {{k}} =$ _[{{a*k/10}}]
+#| loesung
+Ohne Komma: ${{a}} \cdot {{k}} = {{a*k}}$. Eine Nachkommastelle: ${{a/10}} \cdot {{k}} = {{a*k/10}}$
+```
+
+::: {.hint}
+Rechne so, als gäbe es kein Komma, und setze es am Ende wieder an die richtige Stelle.
+:::
+
+**Aufgabe 2** ★ Das Komma wandert.
+
+```{math-exercise}
+#| label: k6-mult-dmz-2
+#| zufall: |
+#|   a = 105..999
+#|   f = {10, 100, 1000}
+#|   bedingung: a % 10 != 0
+Berechne: ${{a/100}} \cdot {{f}} =$ _[{{a*f/100}}]
+#| loesung
+Mal ${{f}}$: Das Komma wandert um so viele Stellen nach rechts, wie die ${{f}}$ Nullen hat. ${{a/100}} \cdot {{f}} = {{a*f/100}}$
+```
+
+::: {.hint}
+Zähle die Nullen von 10, 100 oder 1000. So viele Stellen wandert das Komma nach rechts. Fehlende Stellen füllst du mit Nullen.
+:::
+
+**Aufgabe 3** ★★ Zwei Nachkommastellen
+
+```{math-exercise}
+#| label: k6-mult-dmz-3
+#| zufall: |
+#|   a = 111..499
+#|   k = 3..9
+#|   bedingung: a % 10 != 0
+Berechne: ${{a/100}} \cdot {{k}} =$ _[{{a*k/100}}]
+#| loesung
+Ohne Komma: ${{a}} \cdot {{k}} = {{a*k}}$. Zwei Nachkommastellen: ${{a/100}} \cdot {{k}} = {{a*k/100}}$
+```
+
+::: {.hint}
+Wie viele Nachkommastellen hat der Faktor mit Komma? So viele hat auch das Ergebnis.
+:::
+
+**Aufgabe 4** ★★ 🃏 Sammelkarten
+
+```{math-exercise}
+#| label: k6-mult-dmz-4
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil", "Aylin", "Noah"}
+#|   a = 105..395
+#|   k = 3..9
+#|   bedingung: a % 5 == 0
+#|   p = a/100
+Eine Packung Sammelkarten kostet {{p|2}} €. {{name}} kauft {{k}} Packungen.
+Wie viel Euro muss {{name}} bezahlen?
+
+Antwort: _[{{a*k/100}}] €
+#| loesung
+${{p|2}} \cdot {{k}}$: ohne Komma ${{a}} \cdot {{k}} = {{a*k}}$, zwei Nachkommastellen: ${{a*k/100|2}}$ €
+```
+
+::: {.hint}
+Mehrere gleiche Packungen: Du nimmst den Preis mal die Anzahl.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k6-mult-dmz-5
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil"}
+#|   a = 12..49
+#|   k = 3..9
+#|   bedingung: a % 10 != 0
+#|   bedingung: (a*k) % 10 != 0
+{{name}} rechnet: ${{a/10}} \cdot {{k}} = {{a*k/100}}$. Mit den Ziffern stimmt alles, aber das Komma steht falsch.
+Wie lautet das richtige Ergebnis?
+
+Antwort: _[{{a*k/10}}]
+#| loesung
+Ohne Komma: ${{a}} \cdot {{k}} = {{a*k}}$. ${{a/10}}$ hat **eine** Nachkommastelle, die ${{k}}$ keine. Also eine Nachkommastelle: ${{a*k/10}}$.
+
+Überschlag: ${{floor(a/10+0.5)}} \cdot {{k}}$ ist etwa ${{floor(a/10+0.5)*k}}$.
+```
+
+::: {.hint}
+Mache einen Überschlag: Stimmt die Größenordnung des „Ergebnisses“ überhaupt?
+:::
+
+## 2 · Dezimalzahl mal Dezimalzahl
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nachkommastellen zählen"}
+Berechne $1{,}2 \cdot 0{,}35$.
+
+::: {.schritt frage="Wie rechnest du zuerst?"}
+**Ohne Komma:** $12 \cdot 35 = 420$.
+:::
+
+::: {.schritt frage="Wie viele Nachkommastellen muss das Ergebnis haben?"}
+**Stellen zählen:** $1{,}2$ hat eine, $0{,}35$ hat zwei Nachkommastellen. Zusammen $1 + 2 = 3$ Stellen:
+$1{,}2 \cdot 0{,}35 = 0{,}420 = 0{,}42$.
+
+::: {.warum}
+$1{,}2 = \frac{12}{10}$ und $0{,}35 = \frac{35}{100}$. Malnehmen ergibt $\frac{12 \cdot 35}{10 \cdot 100} = \frac{420}{1000}$, also drei Nachkommastellen.
+:::
+:::
+
+::: {.schritt}
+**Überschlag:** $1 \cdot 0{,}4 = 0{,}4$ – passt zu $0{,}42$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-mult-dmd-1
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+Berechne: ${{a/10}} \cdot {{b/10}} =$ _[{{a*b/100}}]
+#| loesung
+Ohne Komma: ${{a}} \cdot {{b}} = {{a*b}}$. Zwei Nachkommastellen: ${{a/10}} \cdot {{b/10}} = {{a*b/100}}$
+```
+
+::: {.hint}
+Beide Zahlen haben eine Nachkommastelle. Wie viele sind es im Ergebnis? Fehlende Stellen vorne mit Nullen auffüllen.
+:::
+
+**Aufgabe 2** ★ Mal 0,1 und mal 0,01
+
+```{math-exercise}
+#| label: k6-mult-dmd-2
+#| zufall: |
+#|   a = 11..99
+#|   p = {10, 100}
+#|   bedingung: a % 10 != 0
+Berechne: ${{a/10}} \cdot {{1/p}} =$ _[{{a/(10*p)}}]
+#| loesung
+Mal ${{1/p}}$ heißt durch ${{p}}$ teilen: Das Komma wandert um so viele Stellen nach links, wie die ${{p}}$ Nullen hat.
+${{a/10}} \cdot {{1/p}} = {{a/(10*p)}}$
+```
+
+::: {.hint}
+Rechne ohne Komma und zähle die Nachkommastellen beider Faktoren zusammen.
+:::
+
+**Aufgabe 3** ★★ Verschieden viele Nachkommastellen
+
+```{math-exercise}
+#| label: k6-mult-dmd-3
+#| zufall: |
+#|   a = 11..99
+#|   b = 2..9
+#|   bedingung: a % 10 != 0
+Berechne: ${{a/100}} \cdot {{b/10}} =$ _[{{a*b/1000}}]
+#| loesung
+Ohne Komma: ${{a}} \cdot {{b}} = {{a*b}}$. Stellen: $2 + 1 = 3$. ${{a/100}} \cdot {{b/10}} = {{a*b/1000}}$
+```
+
+::: {.hint}
+Zähle die Nachkommastellen beider Faktoren zusammen. Eventuell musst du mit einer Null auffüllen.
+:::
+
+**Aufgabe 4** ★★ 🌷 Beet im Schulgarten
+
+```{math-exercise}
+#| label: k6-mult-dmd-4
+#| zufall: |
+#|   a = 15..49
+#|   b = 12..39
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+Ein Beet im Schulgarten ist ${{a/10}}$ m lang und ${{b/10}}$ m breit. Wie viele Quadratmeter hat es?
+
+Antwort: _[{{a*b/100}}] m²
+#| loesung
+Fläche gleich Länge mal Breite: ${{a/10}} \cdot {{b/10}}$. Ohne Komma ${{a}} \cdot {{b}} = {{a*b}}$, zwei Nachkommastellen: ${{a*b/100}}$ m²
+```
+
+::: {.hint}
+Fläche eines Rechtecks: Länge mal Breite.
+:::
+
+**Aufgabe 5** ★★ 🍎 Obststand
+
+```{math-exercise}
+#| label: k6-mult-dmd-5
+#| zufall: |
+#|   name = {"Aylin", "Noah", "Lea", "Ben"}
+#|   a = 12..45
+#|   b = 12..49
+#|   bedingung: a % 10 != 0
+#|   bedingung: b % 10 != 0
+{{name}} kauft ${{a/10}}$ kg Äpfel. Ein Kilogramm kostet ${{b/10}}$ €. Wie viel muss {{name}} bezahlen?
+
+Antwort: _[{{a*b/100}}] €
+#| loesung
+${{a/10}} \cdot {{b/10}}$: ohne Komma ${{a}} \cdot {{b}} = {{a*b}}$, zwei Nachkommastellen: ${{a*b/100|2}}$ €
+```
+
+::: {.hint}
+Menge mal Preis pro Kilogramm. Das Ergebnis sind Euro und Cent.
+:::
+
+**Aufgabe 6** ★★★ Drei Faktoren
+
+```{math-exercise}
+#| label: k6-mult-dmd-6
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+Berechne: ${{a/10}} \cdot {{b/10}} \cdot {{c/10}} =$ _[{{a*b*c/1000}}]
+#| loesung
+Ohne Komma: ${{a}} \cdot {{b}} \cdot {{c}} = {{a*b*c}}$. Jeder Faktor hat eine Nachkommastelle, also drei Stellen: ${{a*b*c/1000}}$
+```
+
+::: {.hint}
+Wie viele Nachkommastellen haben alle drei Faktoren zusammen?
+:::
+
+**Aufgabe 7** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k6-mult-dmd-7
+#| zufall: |
+#|   name = {"Lea", "Emil", "Mia", "Noah"}
+#|   a = 3..9
+#|   b = 3..9
+#|   bedingung: a*b > 10
+{{name}} rechnet: ${{a/10}} \cdot {{b/10}} = {{a*b/10}}$. Das kann nicht stimmen. Wie lautet das richtige Ergebnis?
+
+Antwort: _[{{a*b/100}}]
+#| loesung
+Ohne Komma: ${{a}} \cdot {{b}} = {{a*b}}$. Beide Faktoren haben eine Nachkommastelle, also zwei im Ergebnis: ${{a*b/100}}$.
+
+Überschlag: ${{a/10}} \cdot {{b/10}}$ ist kleiner als $1 \cdot 1 = 1$.
+```
+
+::: {.hint}
+Beide Faktoren sind kleiner als 1. Kann das Produkt größer als 1 sein?
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe: Komma-Zauber
+
+Ich denke mir eine Zahl, multipliziere sie erst mit $0{,}01$ und danach mit $1000$. Das Ergebnis ist $25$. Welche Zahl habe ich mir gedacht?
+
+```{math-exercise}
+#| label: k6-mult-dmd-8
+_[2.5]
+```
+
+::: {.hint}
+Was bewirken die beiden Schritte zusammen auf das Komma? Gehe rückwärts.
+:::
+
+::: {.solution}
+Mal $0{,}01$: Komma zwei Stellen nach links. Mal $1000$: Komma drei Stellen nach rechts. Zusammen wandert es eine Stelle nach rechts, also mal 10.
+Rückwärts: $25 : 10 = 2{,}5$.
+:::
