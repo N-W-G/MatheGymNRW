@@ -2,10 +2,13 @@
 title: "Test: Umfang und Flächeninhalt"
 description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
 test: klassenarbeit
+zeit: 25
 engine: markdown
 ---
 
 ::: {.lp-test}
+
+Dezimalzahlen darfst du mit Komma oder Punkt eingeben.
 
 **Aufgabe 1 – Einheiten (3 P.)**
 
@@ -41,20 +44,20 @@ Seite eines Quadrats mit gleichem Umfang: _[9.5] cm
 $u = 24 + 14 = 38$; $A = 84$; $38 : 4 = 9{,}5\,\text{cm}$.
 :::
 
-**Aufgabe 3 – Zusammengesetzte Figur (2 P.)**
+**Aufgabe 3 – L-Figur (2 P.)**
 
 ```{math-exercise}
 #| label: k5-flaeche-test-3
 #| thema: klasse-5/06-umfang-flaeche/03-dreiecke-zusammengesetzt
 #| field-labels: Fläche, Umfang
-Ein Garten besteht aus einem Rechteck $10\,\text{m} \times 6\,\text{m}$, aus dem in einer Ecke ein Quadrat $3\,\text{m} \times 3\,\text{m}$ für einen Schuppen herausgenommen ist.
+Ein Sandkasten auf dem Spielplatz ist L-förmig: unten $9\,\text{m}$ breit und $3\,\text{m}$ tief, links schließt ein Teil an, der $4\,\text{m}$ breit ist, sodass der Sandkasten dort insgesamt $7\,\text{m}$ tief ist.
 
-Gartenfläche: _[51] m²
-Umfang des Gartens: _[32] m
+Fläche: _[43] m²
+Umfang: _[32] m
 ```
 
 ::: {.solution}
-$60 - 9 = 51\,\text{m}^2$. Der Umfang ändert sich durch die herausgenommene Ecke nicht: $2 \cdot 10 + 2 \cdot 6 = 32\,\text{m}$.
+Unten $9 \cdot 3 = 27$, oben $4 \cdot (7 - 3) = 16$, zusammen $43\,\text{m}^2$. Umfang wie beim Rechteck $9 \times 7$: $2 \cdot 9 + 2 \cdot 7 = 32\,\text{m}$.
 :::
 
 **Aufgabe 4 – Dreieck (2 P.)**
@@ -71,6 +74,22 @@ Fläche des Rechtecks aus zwei solchen Dreiecken: _[72] cm²
 
 ::: {.solution}
 $9 \cdot 8 : 2 = 36$; Rechteck $72\,\text{cm}^2$.
+:::
+
+**Aufgabe 5 – Sachaufgabe (2 P.)**
+
+```{math-exercise}
+#| label: k5-flaeche-test-5
+#| thema: klasse-5/06-umfang-flaeche/02-rechteck
+#| field-labels: Zaun, Samen
+Mias Beet ist $9\,\text{m}$ lang und $4\,\text{m}$ breit. Sie zäunt es ein und streut Samen, die pro $\text{m}^2$ eine Packung brauchen.
+
+Zaun: _[26] m
+Packungen: _[36]
+```
+
+::: {.solution}
+Zaun (Umfang): $2 \cdot 9 + 2 \cdot 4 = 26\,\text{m}$. Samen (Fläche): $9 \cdot 4 = 36$ Packungen.
 :::
 
 :::

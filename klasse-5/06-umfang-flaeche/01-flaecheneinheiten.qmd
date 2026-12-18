@@ -1,6 +1,6 @@
 ---
 title: "Flächen vergleichen und Flächeneinheiten"
-description: "Flächen mit Einheitsquadraten messen und Flächeneinheiten umrechnen."
+description: "Flächen mit Einheitsquadraten auszählen und Flächeneinheiten umrechnen."
 engine: markdown
 ---
 
@@ -14,100 +14,463 @@ $1\,\text{a}$ (Ar) $= 100\,\text{m}^2$ $\quad 1\,\text{ha}$ (Hektar) $= 100\,\te
 Bei Flächeneinheiten ist der Umrechnungsfaktor **100**, weil ein Quadrat mit $1\,\text{cm}$ Seitenlänge $10 \cdot 10 = 100$ Quadrate mit $1\,\text{mm}$ Seitenlänge enthält.
 :::
 
-## Deine Aufgaben
+## 1 · Flächen auszählen und Reihen zählen
 
-**Aufgabe 1:** Rechne um.
+Eine Fläche kannst du mit Kästchen messen. Halbe Kästchen zählst du zusammen: Zwei halbe ergeben ein ganzes.
+
+### Vorgemacht
+
+```{=html}
+<svg viewBox="0 0 190 100" width="190" role="img" aria-label="Figur aus 9 ganzen Kästchen (3 mal 3, blau) und 4 halben Kästchen (rechts davon, hellblau)">
+  <g stroke="#3b5bdb" stroke-width="1.5">
+    <g fill="#dbe4ff"><rect x="10" y="10" width="26" height="26"/><rect x="36" y="10" width="26" height="26"/><rect x="62" y="10" width="26" height="26"/><rect x="10" y="36" width="26" height="26"/><rect x="36" y="36" width="26" height="26"/><rect x="62" y="36" width="26" height="26"/><rect x="10" y="62" width="26" height="26"/><rect x="36" y="62" width="26" height="26"/><rect x="62" y="62" width="26" height="26"/></g>
+    <g fill="#edf2ff"><rect x="88" y="10" width="13" height="26"/><rect x="88" y="36" width="13" height="26"/><rect x="88" y="62" width="13" height="26"/><rect x="101" y="10" width="13" height="26"/></g>
+  </g>
+  <text x="125" y="55" font-size="12" fill="#2b3648">9 ganze + 4 halbe</text>
+</svg>
+```
+
+::: {.schrittweise titel="Ganze und halbe Kästchen"}
+Eine Figur besteht aus $9$ ganzen und $4$ halben Kästchen. Jedes Kästchen hat $1\,\text{cm}^2$. Wie groß ist die Fläche?
+
+::: {.schritt frage="Wie viele ganze Kästchen sind es?"}
+Die ganzen Kästchen zählen direkt: $9\,\text{cm}^2$.
+:::
+
+::: {.schritt frage="Was machst du mit den halben Kästchen?"}
+$4$ halbe Kästchen ergeben $4 : 2 = 2$ ganze Kästchen.
+
+::: {.warum}
+Zwei Hälften passen zusammen zu einem ganzen Quadrat. Du teilst die Anzahl der halben also durch $2$.
+:::
+:::
+
+::: {.schritt}
+Zusammen: $9 + 2 = 11$, also $A = 11\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🧩 Ein Puzzle besteht aus Kästchen zu je $1\,\text{cm}^2$: Es sind Reihen mit jeweils gleich vielen Kästchen.
 
 ```{math-exercise}
-#| label: k5-flaeche-einheit-1
-#| field-labels: cm², dm², m²
-$5\,\text{dm}^2 =$ _[500] cm²
-$3\,\text{m}^2 =$ _[30000] cm²
-$800\,\text{dm}^2 =$ _[8] m²
+#| label: k5-flaeche-einheit-a1
+#| zufall: |
+#|   r = 3..8
+#|   k = 4..9
+Das Puzzle hat ${{r}}$ Reihen mit je ${{k}}$ Kästchen. Wie groß ist seine Fläche?
+
+Fläche: _[{{r*k}}] cm²
+#| loesung
+${{r}} \cdot {{k}} = {{r*k}}$, also ${{r*k}}\,\text{cm}^2$.
 ```
 
 ::: {.hint}
-Von m² nach cm² sind es **zwei** Schritte (m² → dm² → cm²), also mal $100 \cdot 100$.
+Du musst nicht einzeln zählen: Reihen mal Kästchen je Reihe.
 :::
 
-::: {.solution}
-$500\,\text{cm}^2$; $30\,000\,\text{cm}^2$; $8\,\text{m}^2$.
-:::
-
-**Aufgabe 2:** Ein Bauernhof hat $3\,\text{ha}$ Wiese. Wie viele m² sind das?
-
-```{math-exercise}
-#| label: k5-flaeche-einheit-2
-$3\,\text{ha} =$ __[30000] m²
-```
-
-::: {.hint}
-$1\,\text{ha} = 100\,\text{a} = 100 \cdot 100\,\text{m}^2$.
-:::
-
-::: {.solution}
-$1\,\text{ha} = 10\,000\,\text{m}^2$, also $3\,\text{ha} = 30\,000\,\text{m}^2$.
-:::
-
-**Aufgabe 3:** Eine Figur besteht aus Kästchen mit $1\,\text{cm}^2$: Sie hat $14$ ganze Kästchen und $6$ halbe Kästchen. Wie groß ist ihr Flächeninhalt?
+**Aufgabe 2** ★ Eine Figur besteht aus Kästchen mit $1\,\text{cm}^2$.
 
 ```{math-exercise}
 #| label: k5-flaeche-einheit-3
-Flächeninhalt: _[17] cm²
+#| zufall: |
+#|   g = 8..30
+#|   h = {2, 4, 6, 8, 10, 12}
+Die Figur hat ${{g}}$ ganze und ${{h}}$ halbe Kästchen. Wie groß ist ihr Flächeninhalt?
+
+Flächeninhalt: _[{{g + h//2}}] cm²
+#| loesung
+${{h}}$ halbe Kästchen sind ${{h//2}}$ ganze. ${{g}} + {{h//2}} = {{g + h//2}}\,\text{cm}^2$.
 ```
 
 ::: {.hint}
 Zwei halbe Kästchen ergeben zusammen ein ganzes.
 :::
 
-::: {.solution}
-$14 + 6 : 2 = 14 + 3 = 17\,\text{cm}^2$.
+**Aufgabe 3** ★★ Welche Fläche ist größer? Wähle $<$, $>$ oder $=$.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-a3
+#| mode: string
+#| zufall: |
+#|   p = 10..24
+#|   q = 6..20
+#|   h = {2, 4, 6}
+#|   z = p < q + h//2 and "<" or (p > q + h//2 and ">" or "=")
+Figur A: ${{p}}$ ganze Kästchen. Figur B: ${{q}}$ ganze und ${{h}}$ halbe Kästchen.
+
+Fläche A _[{{z}}] Fläche B
+#| loesung
+B hat ${{q}} + {{h//2}} = {{q + h//2}}$ Kästchen, A hat ${{p}}$ Kästchen.
+```
+
+::: {.hint}
+Rechne die halben Kästchen von B zuerst in ganze um.
 :::
 
-**Aufgabe 4:** Rechne in die nächstkleinere Einheit um.
+**Aufgabe 4** ★★ 🎨 Aylin legt ein Mosaik aus quadratischen Kacheln.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-a5
+#| zufall: |
+#|   s = {2, 3, 5}
+#|   n = 3..9
+Jede Kachel hat die Seitenlänge ${{s}}\,\text{cm}$. Das Mosaik besteht aus ${{n}}$ Kacheln. Wie groß ist die Fläche des Mosaiks?
+
+Fläche: _[{{n*s*s}}] cm²
+#| loesung
+Eine Kachel: ${{s}} \cdot {{s}} = {{s*s}}\,\text{cm}^2$. Alle: ${{n}} \cdot {{s*s}} = {{n*s*s}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Wie groß ist eine einzelne Kachel? Ein Quadrat mit Seite $s$ hat die Fläche $s \cdot s$.
+:::
+
+**Aufgabe 5** ★★ 🖼️ Ben beklebt ein Plakat mit Aufklebern.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-a6
+#| zufall: |
+#|   f = {2, 3, 4, 6}
+#|   n = 8..20
+Jeder Aufkleber ist ${{f}}\,\text{cm}^2$ groß, es sind ${{n}}$ Aufkleber. Wie viele $\text{cm}^2$ bedecken sie zusammen?
+
+Fläche: _[{{f*n}}] cm²
+#| loesung
+${{n}} \cdot {{f}} = {{f*n}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Anzahl mal Fläche eines Aufklebers.
+:::
+
+**Aufgabe 6** ★★★ Ein Rechteck aus Kästchen hat einen bekannten Flächeninhalt.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-a4
+#| zufall: |
+#|   b = 4..9
+#|   r = 3..9
+#|   a = b*r
+Ein Rechteck aus Kästchen ($1\,\text{cm}^2$) hat die Fläche ${{a}}\,\text{cm}^2$ und ist ${{b}}$ Kästchen breit. Wie viele Reihen hat es?
+
+Reihen: _[{{r}}]
+#| loesung
+${{a}} : {{b}} = {{r}}$ Reihen.
+```
+
+::: {.hint}
+Breite mal Reihen ergibt die Fläche. Was musst du also rechnen, wenn die Reihen gesucht sind?
+:::
+
+## 2 · In kleinere Einheiten umrechnen
+
+Willst du eine Fläche in einer **kleineren** Einheit angeben, brauchst du mehr davon: Du rechnest **mal $100$** je Schritt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="4 m² in cm²"}
+Wandle $4\,\text{m}^2$ in $\text{cm}^2$ um.
+
+::: {.schritt frage="Welche Einheiten liegen dazwischen?"}
+$\text{m}^2 \to \text{dm}^2 \to \text{cm}^2$: Das sind **zwei** Schritte.
+:::
+
+::: {.schritt}
+Erster Schritt: $4 \cdot 100 = 400\,\text{dm}^2$.
+:::
+
+::: {.schritt}
+Zweiter Schritt: $400 \cdot 100 = 40\,000\,\text{cm}^2$.
+
+::: {.warum}
+Bei Längen ist der Faktor $10$. Bei Flächen liegen $10$ Reihen mit je $10$ Quadraten nebeneinander, also $10 \cdot 10 = 100$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-b1
+#| zufall: |
+#|   x = 2..9
+${{x}}\,\text{dm}^2 =$ _[{{x*100}}] cm²
+#| loesung
+${{x}} \cdot 100 = {{x*100}}$, also ${{x}}\,\text{dm}^2 = {{x*100}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Von dm² nach cm² ist es ein Schritt: mal $100$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-b2
+#| zufall: |
+#|   x = 3..25
+${{x}}\,\text{cm}^2 =$ _[{{x*100}}] mm²
+#| loesung
+${{x}} \cdot 100 = {{x*100}}\,\text{mm}^2$.
+```
+
+::: {.hint}
+Ein Schritt: mal $100$.
+:::
+
+**Aufgabe 3** ★★ Rechne um.
 
 ```{math-exercise}
 #| label: k5-flaeche-einheit-4
 #| field-labels: a, b, c
-a) $7\,\text{m}^2 =$ _[700] dm²
-b) $4\,\text{a} =$ _[400] m²
-c) $12\,\text{cm}^2 =$ _[1200] mm²
+#| zufall: |
+#|   x = 2..9
+#|   y = 3..48
+#|   z = 5..30
+a) ${{x}}\,\text{m}^2 =$ _[{{x*100}}] dm²
+b) ${{y}}\,\text{a} =$ _[{{y*100}}] m²
+c) ${{z}}\,\text{cm}^2 =$ _[{{z*100}}] mm²
+#| loesung
+a) ${{x*100}}$ b) ${{y*100}}$ c) ${{z*100}}$ – jeweils ein Schritt, also mal $100$.
 ```
 
 ::: {.hint}
-Bei Flächeneinheiten ist die Umrechnungszahl immer 100.
+Bei Flächeneinheiten ist die Umrechnungszahl immer $100$.
 :::
 
-::: {.solution}
-a) $700$ b) $400$ c) $1\,200$
+**Aufgabe 4** ★★ 🌾 Ein Bauernhof hat eine Wiese.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-2
+#| zufall: |
+#|   x = 2..9
+Die Wiese hat ${{x}}\,\text{ha}$. Wie viele $\text{m}^2$ sind das?
+
+${{x}}\,\text{ha} =$ _[{{x*10000}}] m²
+#| loesung
+$1\,\text{ha} = 100\,\text{a} = 10\,000\,\text{m}^2$, also ${{x}} \cdot 10\,000 = {{x*10000}}\,\text{m}^2$.
+```
+
+::: {.hint}
+$1\,\text{ha} = 100\,\text{a} = 100 \cdot 100\,\text{m}^2$.
 :::
 
-**Aufgabe 5:** Ein Fußballfeld ist ungefähr $7\,000\,\text{m}^2$ groß. Wie viele Ar sind das?
+**Aufgabe 5** ★★ Zwei Schritte auf einmal.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-1
+#| field-labels: a, b, c
+#| zufall: |
+#|   x = 2..9
+#|   y = 2..9
+#|   z = 2..9
+a) ${{x}}\,\text{m}^2 =$ _[{{x*100}}] dm²
+b) ${{y}}\,\text{dm}^2 =$ _[{{y*100}}] cm²
+c) ${{z}}\,\text{m}^2 =$ _[{{z*10000}}] cm²
+#| loesung
+a) ${{x*100}}$ b) ${{y*100}}$ c) ${{z}} \cdot 100 \cdot 100 = {{z*10000}}$
+```
+
+::: {.hint}
+Von m² nach cm² sind es **zwei** Schritte (m² → dm² → cm²), also mal $100 \cdot 100$.
+:::
+
+**Aufgabe 6** ★★★ Finde den Fehler. 🧐
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-b6
+#| zufall: |
+#|   x = 2..9
+Ben rechnet: „${{x}}\,\text{m}^2 = {{x*10}}\,\text{dm}^2$, denn bei Längen ist der Faktor $10$.“ Wie viele $\text{dm}^2$ sind es wirklich?
+
+Richtig: _[{{x*100}}] dm²
+#| loesung
+Bei Flächen ist der Faktor $100$ (nicht $10$): ${{x}} \cdot 100 = {{x*100}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Überlege, wie viele kleine Quadrate in ein großes passen: Reihen mal Spalten.
+:::
+
+**Aufgabe 7** ★★ 🧶 Im Matheheft rechnet Lea die Teppichgröße in $\text{dm}^2$ um.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-b7
+#| zufall: |
+#|   x = 3..9
+Der Teppich ist ${{x}}\,\text{m}^2$ groß. Lea schreibt die Größe in $\text{dm}^2$ auf. Was schreibt sie?
+
+Größe: _[{{x*100}}] dm²
+#| loesung
+${{x}} \cdot 100 = {{x*100}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Von $\text{m}^2$ zu $\text{dm}^2$: ein Schritt.
+:::
+
+## 3 · In größere Einheiten umrechnen
+
+Geht es zu einer **größeren** Einheit, brauchst du weniger davon: **geteilt durch $100$** je Schritt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="30 000 cm² in m²"}
+Wandle $30\,000\,\text{cm}^2$ in $\text{m}^2$ um.
+
+::: {.schritt frage="Wie viele Schritte sind es?"}
+$\text{cm}^2 \to \text{dm}^2 \to \text{m}^2$: zwei Schritte, also zweimal durch $100$.
+:::
+
+::: {.schritt}
+$30\,000 : 100 = 300\,\text{dm}^2$.
+:::
+
+::: {.schritt}
+$300 : 100 = 3$, also $30\,000\,\text{cm}^2 = 3\,\text{m}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-c1
+#| zufall: |
+#|   x = 2..9
+${{x*100}}\,\text{cm}^2 =$ _[{{x}}] dm²
+#| loesung
+${{x*100}} : 100 = {{x}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Eine größere Einheit bedeutet: durch $100$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-c2
+#| zufall: |
+#|   x = 3..40
+${{x*100}}\,\text{mm}^2 =$ _[{{x}}] cm²
+#| loesung
+${{x*100}} : 100 = {{x}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Ein Schritt: durch $100$.
+:::
+
+**Aufgabe 3** ★★ ⚽ Ein Fußballfeld hat eine bestimmte Größe.
 
 ```{math-exercise}
 #| label: k5-flaeche-einheit-5
-_[70] a
+#| zufall: |
+#|   x = 40..90
+Ein Spielfeld ist ${{x*100}}\,\text{m}^2$ groß. Wie viele Ar sind das?
+
+_[{{x}}] a
+#| loesung
+${{x*100}} : 100 = {{x}}\,\text{a}$.
 ```
 
 ::: {.hint}
 $1\,\text{a} = 100\,\text{m}^2$.
 :::
 
-::: {.solution}
-$7\,000 : 100 = 70\,\text{a}$.
+**Aufgabe 4** ★★ Rechne um.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-c4
+#| field-labels: a, b, c
+#| zufall: |
+#|   x = 2..9
+#|   y = 2..9
+#|   z = 3..30
+a) ${{x*100}}\,\text{dm}^2 =$ _[{{x}}] m²
+b) ${{y*100}}\,\text{a} =$ _[{{y}}] ha
+c) ${{z*100}}\,\text{cm}^2 =$ _[{{z}}] dm²
+#| loesung
+a) ${{x}}$ b) ${{y}}$ c) ${{z}}$ – jeweils durch $100$.
+```
+
+::: {.hint}
+Eine Einheit weiter: durch $100$.
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: Wie viele Fliesen mit $20\,\text{cm}$ Seitenlänge braucht man für einen Boden von $1\,\text{m}^2$?
+**Aufgabe 5** ★★ Zwei Schritte.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-c5
+#| field-labels: a, b
+#| zufall: |
+#|   x = 2..9
+#|   y = 2..9
+a) ${{x*10000}}\,\text{cm}^2 =$ _[{{x}}] m²
+b) ${{y*10000}}\,\text{m}^2 =$ _[{{y}}] ha
+#| loesung
+a) ${{x*10000}} : 100 : 100 = {{x}}$ b) ${{y*10000}} : 100 : 100 = {{y}}$
+```
+
+::: {.hint}
+Zweimal durch $100$, also durch $10\,000$.
+:::
+
+**Aufgabe 6** ★★ Welche Fläche ist größer? Rechne beide in dieselbe Einheit um.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-c6
+#| mode: string
+#| zufall: |
+#|   x = 2..6
+#|   y = 150..750 schritt 50
+#|   z = x*100 < y and "<" or (x*100 > y and ">" or "=")
+${{x}}\,\text{m}^2$ _[{{z}}] ${{y}}\,\text{dm}^2$
+#| loesung
+${{x}}\,\text{m}^2 = {{x*100}}\,\text{dm}^2$, verglichen mit ${{y}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Wandle beide Angaben in $\text{dm}^2$ um, dann kannst du die Zahlen vergleichen.
+:::
+
+**Aufgabe 7** ★★ 🏡 Ein Bauplatz wird in Ar angegeben.
+
+```{math-exercise}
+#| label: k5-flaeche-einheit-c7
+#| zufall: |
+#|   x = 4..12
+#|   y = x*100
+Der Bauplatz hat ${{y}}\,\text{m}^2$. Im Kaufvertrag steht die Größe in Ar. Wie viele Ar sind es?
+
+Größe: _[{{x}}] a
+#| loesung
+${{y}} : 100 = {{x}}\,\text{a}$.
+```
+
+::: {.hint}
+$1\,\text{a} = 100\,\text{m}^2$.
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe: Wie viele Fliesen braucht man für einen Boden von $1\,\text{m}^2$?
 
 ```{math-exercise}
 #| label: k5-flaeche-einheit-6
-Fliesen: _[25]
+#| zufall: |
+#|   s = {10, 20, 25, 50}
+Eine Fliese hat die Seitenlänge ${{s}}\,\text{cm}$. Wie viele Fliesen braucht man für einen Boden von $1\,\text{m}^2$?
+
+Fliesen: _[{{(100//s)*(100//s)}}]
+#| loesung
+${{100//s}}$ Fliesen pro Reihe, ${{100//s}}$ Reihen: ${{100//s}} \cdot {{100//s}} = {{(100//s)*(100//s)}}$ Fliesen.
 ```
 
 ::: {.hint}
 Wie viele Fliesen passen an eine $1\,\text{m}$ lange Seite?
-:::
-
-::: {.solution}
-$100 : 20 = 5$ Fliesen pro Reihe, 5 Reihen: $5 \cdot 5 = 25$ Fliesen.
 :::

@@ -15,123 +15,546 @@ Quadrat mit der Seite $a$: $u = 4 \cdot a$, $\;A = a \cdot a$.
 Beide Seiten müssen in **derselben Einheit** stehen!
 :::
 
-::: {.beispiel}
-Rechteck $a = 6\,\text{cm}$, $b = 4\,\text{cm}$: $u = 12 + 8 = 20\,\text{cm}$, $A = 6 \cdot 4 = 24\,\text{cm}^2$.
+```{=html}
+<svg viewBox="0 0 240 130" width="240" role="img" aria-label="Rechteck mit Seite a unten und b rechts">
+  <g font-size="14" fill="#2b3648">
+    <rect x="20" y="15" width="170" height="85" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2"/>
+    <text x="100" y="120">a</text><text x="200" y="62">b</text><text x="95" y="62">A</text>
+  </g>
+</svg>
+```
+
+## 1 · Umfang berechnen
+
+Der **Umfang** ist die Länge des Wegs einmal um die Figur herum. Beim Rechteck gibt es zwei Seiten $a$ und zwei Seiten $b$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Umfang eines Rechtecks"}
+Ein Rechteck ist $9\,\text{cm}$ lang und $5\,\text{cm}$ breit. Wie groß ist der Umfang?
+
+::: {.schritt frage="Wie oft kommt jede Seite vor?"}
+Jede Länge kommt zweimal vor: $2 \cdot 9$ und $2 \cdot 5$.
 :::
 
-## Deine Aufgaben
+::: {.schritt}
+$u = 2 \cdot 9 + 2 \cdot 5 = 18 + 10 = 28\,\text{cm}$.
 
-**Aufgabe 1:** Ein Rechteck ist $9\,\text{cm}$ lang und $5\,\text{cm}$ breit. Berechne Umfang und Flächeninhalt.
+::: {.warum}
+Du kannst auch erst $9 + 5 = 14$ rechnen und dann verdoppeln: $2 \cdot 14 = 28$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-flaeche-umfang-1
+#| zufall: |
+#|   a = 5..15
+#|   b = 2..9
+#|   bedingung: a > b
+Ein Rechteck ist ${{a}}\,\text{cm}$ lang und ${{b}}\,\text{cm}$ breit.
+
+Umfang: _[{{2*a + 2*b}}] cm
+#| loesung
+$u = 2 \cdot {{a}} + 2 \cdot {{b}} = {{2*a}} + {{2*b}} = {{2*a + 2*b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Jede Seitenlänge kommt zweimal vor.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k5-flaeche-umfang-2
+#| zufall: |
+#|   a = 3..25
+Ein Quadrat hat die Seitenlänge ${{a}}\,\text{m}$.
+
+Umfang: _[{{4*a}}] m
+#| loesung
+$u = 4 \cdot {{a}} = {{4*a}}\,\text{m}$.
+```
+
+::: {.hint}
+Ein Quadrat hat vier gleich lange Seiten.
+:::
+
+**Aufgabe 3** ★★ 🐕 Aylin zäunt für ihren Hund ein Gehege ein.
+
+```{math-exercise}
+#| label: k5-flaeche-umfang-3
+#| zufall: |
+#|   a = 8..24
+#|   b = 4..12
+#|   bedingung: a > b
+Das Gehege ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Wie viele Meter Zaun braucht sie?
+
+Zaun: _[{{2*a + 2*b}}] m
+#| loesung
+$u = 2 \cdot {{a}} + 2 \cdot {{b}} = {{2*a + 2*b}}\,\text{m}$.
+```
+
+::: {.hint}
+Der Zaun läuft einmal um das ganze Gehege: Das ist der Umfang.
+:::
+
+**Aufgabe 4** ★★ 🖼️ Ein Bilderrahmen soll mit einer Zierleiste eingefasst werden.
+
+```{math-exercise}
+#| label: k5-flaeche-umfang-4
+#| zufall: |
+#|   a = 3..9
+#|   b = 20..70 schritt 10
+Der Rahmen ist ${{a}}\,\text{dm}$ breit und ${{b}}\,\text{cm}$ hoch. Wie viele Zentimeter Leiste braucht man?
+
+Leiste: _[{{2*a*10 + 2*b}}] cm
+#| loesung
+${{a}}\,\text{dm} = {{a*10}}\,\text{cm}$. $u = 2 \cdot {{a*10}} + 2 \cdot {{b}} = {{2*a*10 + 2*b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Beide Seiten müssen in derselben Einheit stehen. Rechne $\text{dm}$ in $\text{cm}$ um.
+:::
+
+**Aufgabe 5** ★★ Ein Quadrat hat einen bekannten Umfang.
+
+```{math-exercise}
+#| label: k5-flaeche-umfang-6
+#| zufall: |
+#|   a = 4..30
+#|   u = 4*a
+Ein Quadrat hat den Umfang ${{u}}\,\text{m}$. Wie lang ist eine Seite?
+
+Seite: _[{{a}}] m
+#| loesung
+${{u}} : 4 = {{a}}\,\text{m}$.
+```
+
+::: {.hint}
+Vier gleich lange Seiten: Teile den Umfang durch $4$.
+:::
+
+**Aufgabe 6** ★★★ Eine Seite fehlt.
+
+```{math-exercise}
+#| label: k5-flaeche-umfang-5
+#| zufall: |
+#|   a = 6..20
+#|   b = 3..12
+#|   bedingung: a > b
+#|   u = 2*a + 2*b
+Ein Rechteck hat den Umfang ${{u}}\,\text{cm}$ und ist ${{a}}\,\text{cm}$ lang. Wie breit ist es?
+
+Breite: _[{{b}}] cm
+#| loesung
+Halber Umfang: ${{u}} : 2 = {{u//2}}$. Davon die Länge abziehen: ${{u//2}} - {{a}} = {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Länge plus Breite ergibt den halben Umfang.
+:::
+
+## 2 · Flächeninhalt berechnen
+
+Der **Flächeninhalt** sagt, wie viele Einheitsquadrate in die Figur passen. Beim Rechteck: Reihen mal Quadrate je Reihe.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fläche eines Rechtecks"}
+Ein Zimmer ist $4\,\text{m}$ lang und $350\,\text{cm}$ breit. Wie viel Teppich braucht man?
+
+::: {.schritt frage="Stehen beide Seiten in derselben Einheit?"}
+Nein. Rechne $350\,\text{cm}$ in Meter um: $350\,\text{cm} = 3\,\text{m}\ 50\,\text{cm} = 3{,}5\,\text{m}$.
+:::
+
+::: {.schritt}
+$A = a \cdot b = 4 \cdot 3{,}5 = 14$, also $A = 14\,\text{m}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k5-flaeche-flaeche-1
+#| zufall: |
+#|   a = 4..16
+#|   b = 3..9
+Ein Rechteck ist ${{a}}\,\text{cm}$ lang und ${{b}}\,\text{cm}$ breit.
+
+Flächeninhalt: _[{{a*b}}] cm²
+#| loesung
+$A = {{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Länge mal Breite.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k5-flaeche-flaeche-2
+#| zufall: |
+#|   a = 3..15
+Ein Quadrat hat die Seitenlänge ${{a}}\,\text{cm}$.
+
+Flächeninhalt: _[{{a*a}}] cm²
+#| loesung
+$A = {{a}} \cdot {{a}} = {{a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Beim Quadrat sind beide Seiten gleich lang: Seite mal Seite.
+:::
+
+**Aufgabe 3** ★★ 🧶 Ein Zimmer soll einen Teppich bekommen.
+
+```{math-exercise}
+#| label: k5-flaeche-recht-4
+#| mode: numeric
+#| zufall: |
+#|   a = 3..6
+#|   b = {250, 300, 350, 400, 450}
+#|   f = a*b/100
+Ein Zimmer ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{cm}$ breit. Wie viele $\text{m}^2$ Teppich braucht man?
+
+Teppich: _[{{f}}] m²
+#| loesung
+${{b}}\,\text{cm} = {{b/100}}\,\text{m}$. $A = {{a}} \cdot {{b/100}} = {{f}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Rechne zuerst die Zentimeter in Meter um.
+:::
+
+**Aufgabe 4** ★★ 🎨 Eine Wand wird gestrichen, die Tür bleibt frei.
+
+```{math-exercise}
+#| label: k5-flaeche-recht-6
+#| zufall: |
+#|   a = 4..8
+#|   h = 3..4
+
+Die Wand ist ${{a}}\,\text{m}$ breit und ${{h}}\,\text{m}$ hoch. Darin ist eine Tür ($1\,\text{m} \times 2\,\text{m}$). Wie viele $\text{m}^2$ müssen gestrichen werden?
+
+Fläche: _[{{a*h - 2}}] m²
+#| loesung
+Wand: ${{a}} \cdot {{h}} = {{a*h}}\,\text{m}^2$. Tür: $1 \cdot 2 = 2\,\text{m}^2$. ${{a*h}} - 2 = {{a*h - 2}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Wandfläche minus Türfläche.
+:::
+
+**Aufgabe 5** ★★ 🍰 Emil backt Kuchen auf einem Blech.
+
+```{math-exercise}
+#| label: k5-flaeche-flaeche-6
+#| zufall: |
+#|   a = {30, 36, 40, 45}
+#|   b = {20, 24, 25, 30}
+
+Das Blech ist ${{a}}\,\text{cm}$ lang und ${{b}}\,\text{cm}$ breit. Wie viele $\text{cm}^2$ Fläche hat der Kuchen?
+
+Fläche: _[{{a*b}}] cm²
+#| loesung
+$A = {{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Länge mal Breite, beide in $\text{cm}$.
+:::
+
+**Aufgabe 6** ★★★ Eine Seite fehlt.
+
+```{math-exercise}
+#| label: k5-flaeche-flaeche-5
+#| zufall: |
+#|   a = 6..16
+#|   b = 4..12
+#|   A = a*b
+Ein Rechteck hat den Flächeninhalt ${{A}}\,\text{cm}^2$ und ist ${{a}}\,\text{cm}$ lang. Wie breit ist es?
+
+Breite: _[{{b}}] cm
+#| loesung
+${{A}} : {{a}} = {{b}}\,\text{cm}$, denn ${{a}} \cdot {{b}} = {{A}}$.
+```
+
+::: {.hint}
+Aus $A = a \cdot b$ wird $b = A : a$.
+:::
+
+## 3 · Umfang oder Fläche?
+
+Hier musst du erst überlegen, was gefragt ist: **Außen herum** (Zaun, Rahmen, Leiste) ist der Umfang, **Fläche bedecken** (streichen, belegen) ist der Flächeninhalt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Umfang und Fläche zusammen"}
+Ein Garten ist $12\,\text{m}$ lang und hat den Flächeninhalt $96\,\text{m}^2$. Wie breit ist er, und wie viel Zaun braucht man?
+
+::: {.schritt frage="Welche Seite fehlt?"}
+Die Breite: $b = A : a = 96 : 12 = 8\,\text{m}$.
+:::
+
+::: {.schritt frage="Zaun – Umfang oder Fläche?"}
+Der Zaun läuft außen herum, also der Umfang: $u = 2 \cdot 12 + 2 \cdot 8 = 40\,\text{m}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k5-flaeche-recht-1
 #| field-labels: u, A
-$u =$ _[28] cm
-$A =$ _[45] cm²
+#| zufall: |
+#|   a = 6..14
+#|   b = 3..9
+#|   bedingung: a > b
+Ein Rechteck ist ${{a}}\,\text{cm}$ lang und ${{b}}\,\text{cm}$ breit. Berechne Umfang und Flächeninhalt.
+
+$u =$ _[{{2*a + 2*b}}] cm
+$A =$ _[{{a*b}}] cm²
+#| loesung
+$u = 2 \cdot {{a}} + 2 \cdot {{b}} = {{2*a+2*b}}\,\text{cm}$, $A = {{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$.
 ```
 
 ::: {.hint}
-$u = 2 \cdot 9 + 2 \cdot 5$.
+$u = 2 \cdot a + 2 \cdot b$ und $A = a \cdot b$.
 :::
 
-::: {.solution}
-$u = 18 + 10 = 28\,\text{cm}$, $A = 9 \cdot 5 = 45\,\text{cm}^2$.
-:::
-
-**Aufgabe 2:** Ein Quadrat hat den Umfang $36\,\text{m}$. Wie lang ist eine Seite, und wie groß ist der Flächeninhalt?
+**Aufgabe 2** ★★ Ein Quadrat hat einen bekannten Umfang.
 
 ```{math-exercise}
 #| label: k5-flaeche-recht-2
 #| field-labels: a, A
-$a =$ _[9] m
-$A =$ _[81] m²
+#| zufall: |
+#|   a = 3..15
+#|   u = 4*a
+Ein Quadrat hat den Umfang ${{u}}\,\text{m}$. Wie lang ist eine Seite, und wie groß ist der Flächeninhalt?
+
+$a =$ _[{{a}}] m
+$A =$ _[{{a*a}}] m²
+#| loesung
+$a = {{u}} : 4 = {{a}}\,\text{m}$, $A = {{a}} \cdot {{a}} = {{a*a}}\,\text{m}^2$.
 ```
 
 ::: {.hint}
-Ein Quadrat hat 4 gleich lange Seiten: $36 : 4$.
+Ein Quadrat hat $4$ gleich lange Seiten.
 :::
 
-::: {.solution}
-$a = 9\,\text{m}$, $A = 9 \cdot 9 = 81\,\text{m}^2$.
-:::
-
-**Aufgabe 3:** Ein rechteckiger Garten ist $12\,\text{m}$ lang und hat den Flächeninhalt $96\,\text{m}^2$. Wie breit ist er? Wie viel Meter Zaun braucht man, um ihn einzuzäunen?
+**Aufgabe 3** ★★ 🌷 Ein Beet ist rechteckig.
 
 ```{math-exercise}
 #| label: k5-flaeche-recht-3
 #| field-labels: Breite, Zaun
-Breite: _[8] m
-Zaun: _[40] m
+#| zufall: |
+#|   a = 8..16
+#|   b = 4..9
+#|   bedingung: a > b
+#|   A = a*b
+Ein Beet ist ${{a}}\,\text{m}$ lang und hat den Flächeninhalt ${{A}}\,\text{m}^2$. Wie breit ist es? Wie viel Meter Zaun braucht man, um es einzuzäunen?
+
+Breite: _[{{b}}] m
+Zaun: _[{{2*a + 2*b}}] m
+#| loesung
+$b = {{A}} : {{a}} = {{b}}\,\text{m}$, Zaun $= 2 \cdot {{a}} + 2 \cdot {{b}} = {{2*a+2*b}}\,\text{m}$.
 ```
 
 ::: {.hint}
 $A = a \cdot b$, also $b = A : a$. Der Zaun ist der Umfang.
 :::
 
-::: {.solution}
-$b = 96 : 12 = 8\,\text{m}$, Zaun $= 2 \cdot 12 + 2 \cdot 8 = 40\,\text{m}$.
-:::
-
-**Aufgabe 4:** Ein Zimmer ist $4\,\text{m}$ lang und $350\,\text{cm}$ breit. Wie viele m² Teppich braucht man?
+**Aufgabe 4** ★★★ Umfang und Fläche sind nicht dasselbe.
 
 ```{math-exercise}
-#| label: k5-flaeche-recht-4
-#| mode: numeric
-Teppich: _[14] m²
+#| label: k5-flaeche-umfang-7
+#| mode: string
+#| field-labels: Umfang, Fläche
+#| zufall: |
+#|   a = 8..12
+#|   b = 2..4
+#|   c = 5..9
+#|   d = 2..9
+#|   bedingung: c != a or d != b
+#|   u1 = 2*a + 2*b
+#|   u2 = 2*c + 2*d
+#|   f1 = a*b
+#|   f2 = c*d
+#|   z1 = u1 < u2 and "<" or (u1 > u2 and ">" or "=")
+#|   z2 = f1 < f2 and "<" or (f1 > f2 and ">" or "=")
+Rechteck A: ${{a}}\,\text{cm} \times {{b}}\,\text{cm}$. Rechteck B: ${{c}}\,\text{cm} \times {{d}}\,\text{cm}$. Wähle jeweils $<$, $>$ oder $=$.
+
+Umfang A _[{{z1}}] Umfang B
+Fläche A _[{{z2}}] Fläche B
+#| loesung
+Umfang A ${{u1}}$, Umfang B ${{u2}}$; Fläche A ${{f1}}$, Fläche B ${{f2}}$.
 ```
 
 ::: {.hint}
-Rechne zuerst $350\,\text{cm}$ in Meter um.
+Berechne beide Umfänge und beide Flächen, dann vergleiche.
 :::
 
-::: {.solution}
-$350\,\text{cm} = 3{,}5\,\text{m}$, $A = 4 \cdot 3{,}5 = 14\,\text{m}^2$.
-:::
-
-**Aufgabe 5:** Ein Rechteck hat den Umfang $30\,\text{cm}$ und ist $9\,\text{cm}$ lang. Wie breit ist es, und welchen Flächeninhalt hat es?
+**Aufgabe 5** ★★★ Zwei Rechtecke haben den gleichen Umfang.
 
 ```{math-exercise}
-#| label: k5-flaeche-recht-5
-#| field-labels: Breite, A
-Breite: _[6] cm
-Flächeninhalt: _[54] cm²
+#| label: k5-flaeche-umfang-8
+#| field-labels: Rechteck A, Rechteck B
+#| zufall: |
+#|   a = 2..4
+#|   b = 8..12
+#|   c = 5..7
+#|   s = a + b
+#|   bedingung: c < s and c != a and c != b
+Beide Rechtecke haben den Umfang ${{2*s}}\,\text{cm}$. Rechteck A ist ${{a}}\,\text{cm}$ breit, Rechteck B ist ${{c}}\,\text{cm}$ breit. Berechne jeweils den Flächeninhalt.
+
+Fläche A: _[{{a*b}}] cm²
+Fläche B: _[{{c*(s-c)}}] cm²
+#| loesung
+Länge A: ${{s}} - {{a}} = {{s-a}}$, also ${{a}} \cdot {{s-a}} = {{a*(s-a)}}$. Länge B: ${{s}} - {{c}} = {{s-c}}$, also ${{c}} \cdot {{s-c}} = {{c*(s-c)}}$.
 ```
 
 ::: {.hint}
-Länge + Breite ist der halbe Umfang.
+Länge plus Breite ist der halbe Umfang.
 :::
 
-::: {.solution}
-$30 : 2 = 15$, $15 - 9 = 6\,\text{cm}$; $A = 9 \cdot 6 = 54\,\text{cm}^2$.
-:::
-
-**Aufgabe 6:** Eine Wand ist $5\,\text{m}$ breit und $2{,}5\,\text{m}$ hoch. Darin ist eine Tür ($1\,\text{m} \times 2\,\text{m}$). Wie viele m² müssen gestrichen werden?
-
-```{math-exercise}
-#| label: k5-flaeche-recht-6
-#| mode: numeric
-Fläche: _[10.5] m²
-```
-
-::: {.hint}
-Wand minus Tür.
-:::
-
-::: {.solution}
-$5 \cdot 2{,}5 - 1 \cdot 2 = 12{,}5 - 2 = 10{,}5\,\text{m}^2$.
-:::
-
-**Aufgabe 7:** ⭐ Knobelaufgabe: Welche Rechtecke mit ganzzahligen Seiten (in cm) haben den Umfang $20\,\text{cm}$? Welches davon hat den größten Flächeninhalt? Gib den größten Flächeninhalt an.
+**Aufgabe 6** ⭐ Knobelaufgabe: Welche Rechtecke mit ganzzahligen Seiten (in cm) haben den Umfang $20\,\text{cm}$? Welches davon hat den größten Flächeninhalt?
 
 ```{math-exercise}
 #| label: k5-flaeche-recht-7
-größter Flächeninhalt: _[25] cm²
+#| field-labels: Länge, Breite, Fläche
+Das größte Rechteck: Länge _[5] cm, Breite _[5] cm, Fläche _[25] cm²
 ```
 
 ::: {.hint}
-Länge + Breite = 10: $1 \times 9$, $2 \times 8$, $3 \times 7$, …
+Länge + Breite = 10: $1 \times 9$, $2 \times 8$, $3 \times 7$, … Welche Form hat das größte Rechteck?
 :::
 
 ::: {.solution}
 $1 \cdot 9 = 9$, $2 \cdot 8 = 16$, $3 \cdot 7 = 21$, $4 \cdot 6 = 24$, $5 \cdot 5 = 25$: Das **Quadrat** hat den größten Flächeninhalt.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier steht nicht dabei, ob du Umfang oder Fläche brauchst. Überlege: Geht es um **außen herum** oder um das **Bedecken**?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Erst überlegen, dann rechnen"}
+Mia will eine rechteckige Wiese ($20\,\text{m} \times 15\,\text{m}$) mit Rasensamen besäen. Wie viele Quadratmeter sind das?
+
+::: {.schritt frage="Außen herum oder bedecken?"}
+Samen verteilt man auf der ganzen Fläche, also Flächeninhalt.
+:::
+
+::: {.schritt}
+$A = 20 \cdot 15 = 300\,\text{m}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🏫 Ben streicht die Wand seiner Klasse.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-1
+#| zufall: |
+#|   a = 5..9
+#|   h = 3..4
+Die Wand ist ${{a}}\,\text{m}$ breit und ${{h}}\,\text{m}$ hoch. Wie viele $\text{m}^2$ müssen gestrichen werden?
+
+Fläche: _[{{a*h}}] m²
+#| loesung
+Streichen betrifft die Fläche: ${{a}} \cdot {{h}} = {{a*h}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Soll die ganze Wand bedeckt werden oder nur der Rand?
+:::
+
+**Aufgabe 2** ★★ 🌳 Lea umzäunt den Schulgarten.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-2
+#| zufall: |
+#|   a = 10..25
+#|   b = 6..12
+#|   bedingung: a > b
+Der Schulgarten ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Wie viele Meter Zaun werden gebraucht?
+
+Zaun: _[{{2*a + 2*b}}] m
+#| loesung
+Der Zaun geht außen herum, also der Umfang: ${{2*a}} + {{2*b}} = {{2*a+2*b}}\,\text{m}$.
+```
+
+::: {.hint}
+Ein Zaun läuft außen entlang.
+:::
+
+**Aufgabe 3** ★★ 🔲 Aylin fliest ihr Bad.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-3
+#| zufall: |
+#|   a = 2..4
+#|   b = 3..5
+#|   bedingung: a < b
+Der Boden ist ${{a}}\,\text{m}$ breit und ${{b}}\,\text{m}$ lang. Eine Fliesenpackung deckt $1\,\text{m}^2$. Wie viele Packungen braucht sie?
+
+Packungen: _[{{a*b}}]
+#| loesung
+Fliesen decken die Fläche: ${{a}} \cdot {{b}} = {{a*b}}\,\text{m}^2$, also ${{a*b}}$ Packungen.
+```
+
+::: {.hint}
+Wird der Rand oder der ganze Boden bedeckt?
+:::
+
+**Aufgabe 4** ★★ 🏃 Emil läuft Runden um den Sportplatz.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-4
+#| zufall: |
+#|   a = {100, 120}
+#|   b = {50, 60, 80}
+#|   r = 3..6
+Der Platz ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Er läuft ${{r}}$ Runden am Rand entlang. Wie viele Meter läuft er?
+
+Strecke: _[{{r*(2*a + 2*b)}}] m
+#| loesung
+Eine Runde: $u = 2 \cdot {{a}} + 2 \cdot {{b}} = {{2*a+2*b}}\,\text{m}$. ${{r}}$ Runden: ${{r}} \cdot {{2*a+2*b}} = {{r*(2*a+2*b)}}\,\text{m}$.
+```
+
+::: {.hint}
+Eine Runde ist der Umfang. Dann mal die Anzahl der Runden.
+:::
+
+**Aufgabe 5** ★★★ 🌱 Der Sportverein legt eine kleine Rasenfläche an.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-5
+#| field-labels: Samen, Absperrband
+#| zufall: |
+#|   a = 6..12
+#|   b = 4..8
+#|   bedingung: a > b
+Die Fläche ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Die Samen reichen pro Packung für $1\,\text{m}^2$. Wie viele Packungen? Und wie viele Meter Absperrband für den Rand?
+
+Packungen: _[{{a*b}}]
+Absperrband: _[{{2*a + 2*b}}] m
+#| loesung
+Samen: $A = {{a}} \cdot {{b}} = {{a*b}}$ Packungen. Absperrband: $u = {{2*a+2*b}}\,\text{m}$.
+```
+
+::: {.hint}
+Eine der beiden Fragen braucht die Fläche, die andere den Umfang.
 :::
