@@ -138,7 +138,7 @@ Der Nenner bleibt, die Zähler werden wie ganze Zahlen addiert. a) $\frac{ {{b-a
 Bei gleichem Nenner rechnest du nur mit den Zählern, mit denselben Vorzeichenregeln wie bei ganzen Zahlen.
 :::
 
-**Aufgabe 5** ★★★ Fehlende Zahl
+**Aufgabe 5** ★★ Fehlende Zahl
 
 ```{math-exercise}
 #| label: k7-rat-addsub-5
@@ -197,7 +197,7 @@ Statt $5$ abzuziehen, addierst du die Gegenzahl $-5$: $2 + (-5) = -3$.
 Die Gegenzahl von $-7$ ist $7$. Also $-3 - (-7) = -3 + 7 = 4$.
 
 ::: {.warum}
-Minus mal Minus ergibt wieder Plus: Wer eine Schuld abzieht, hat danach mehr. Ziehst du $-7$ ab, wird es um $7$ mehr.
+Eine Schuld abziehen heißt: Du hast danach mehr. Ziehst du $-7$ ab, wird es um $7$ mehr.
 :::
 :::
 :::
@@ -297,7 +297,7 @@ a) ${{round(-a-b,1)}}$ b) ${{round(c+d,1)}}$ c) ${{round(f-e,1)}}$. Zuerst Minus
 Aus „minus eine negative Zahl“ wird „plus die Gegenzahl“.
 :::
 
-**Aufgabe 11** ★★★ Fehler finden
+**Aufgabe 11** ★★ Fehler finden
 
 ```{math-exercise}
 #| label: k7-rat-addsub-11
@@ -424,21 +424,19 @@ ${{-t}} + {{a}} = {{-t+a}}$ m.
 Aufsteigen heißt nach oben, also dazurechnen.
 :::
 
-**Aufgabe 16** ★★★ 📱 Datenkonto
+**Aufgabe 16** ⭐ Knobelaufgabe
+
+Zwei ganze Zahlen haben die Summe $-3$. Ihre Differenz (größere minus kleinere) ist $7$. Wie lautet die größere Zahl?
 
 ```{math-exercise}
 #| label: k7-rat-addsub-16
-#| zufall: |
-#|   v = 5..12
-#|   a = 1..3
-#|   x = 3..9
-Bei einem Handytarif hat Lea ihr Datenvolumen überzogen: Das Datenkonto zeigt $-{{a}}{,}5$ GB. Zum Monatsanfang schreibt der Anbieter ${{v}}$ GB gut. Danach werden ${{x}}$ GB verbraucht. Was zeigt das Konto zum Schluss?
-
-_[{{round(-a-0.5+v-x,1)}}] GB
-#| loesung
-$-{{a}}{,}5 + {{v}} - {{x}} = {{round(-a-0.5+v-x,1)}}$ GB.
+_[2]
 ```
 
 ::: {.hint}
-Rechne von links nach rechts: erst dazu, dann ab.
+Probiere: Die kleinere Zahl ist negativ. Welche Zahl x erfüllt x + (x − 7) = −3?
+:::
+
+::: {.solution}
+Größere Zahl $g$, kleinere $k = g - 7$. Dann $g + (g - 7) = -3$, also $2g = 4$ und $g = 2$. Probe: $2 + (-5) = -3$ und $2 - (-5) = 7$.
 :::
