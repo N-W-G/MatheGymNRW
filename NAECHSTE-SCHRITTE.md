@@ -141,10 +141,10 @@ Nach einer Pause: diese Tabelle lesen, offene Schritte fortsetzen (Branches/work
 |---|---|---|---|---|---|---|
 | 1 | K5 01 Daten | `w1-k5-daten` | ✓ | ✓ | ✓ 81436e8 | lokal gemergt, NICHT gepusht |
 | 1 | K5 02 Natürliche Zahlen | `w1-k5-zahlen` | ✓ | ✓ | ✓ 876a018 | lokal gemergt, NICHT gepusht |
-| 1 | K5 03 Größen | `w1-k5-groessen` | ✓ a0571fe | ✓ | ABGEBROCHEN (Pause) – Agent per SendMessage fortsetzen oder neu mit Befundliste | – |
-| 1 | K5 05 Geometrie-Grundbegriffe | `w1-k5-geo` | ✓ e685b6a | ✓ | fast fertig, UNCOMMITTET im worktree (Pause) | – |
-| 2 | K5 06 Umfang/Fläche, 07 Dreisatz, 08 Brüche, 09 Körper | | | | | |
-| 3 | K5 00 Grundlagen + 04 Rechnen (nur Regel „nicht abwechselnd“, Rest ist schon ausgebaut) | | | | | |
+| 1 | K5 03 Größen | `w1-k5-groessen` | ✓ a0571fe | ✓ | ✓ 06fde6c | gemergt + gepusht 18.12. |
+| 1 | K5 05 Geometrie-Grundbegriffe | `w1-k5-geo` | ✓ e685b6a | ✓ | ✓ 18e4a89 | gemergt + gepusht 18.12. |
+| 2 | K5 06 Umfang/Fläche, 07 Dreisatz, 08 Brüche, 09 Körper | `w2-k5-*` | ✓ | ✓ | ✓ | gemergt + gepusht 18.12. |
+| 3 | K5 00 Grundlagen + 04 Rechnen (nur Regel „nicht abwechselnd“) | `w3-k5-*` | ✓ | – | – | gemergt + gepusht 18.12. |
 | 4+ | Klasse 6 Rest (9 Themenfelder), dann 7, 8, … je 4 parallel | | | | | |
 
 **Pause 17.12. (Noah):** Uncommittet in main: Feedback ohne Anthropic-Vorauswahl (`ai-feedback.js`, `_quarto.yml`),
@@ -174,3 +174,5 @@ Seitenleiste (Daten/Zahlen). Danach: messen, committen, pushen; Größen/Geometr
    Ports 8781–8784, Präfixe wie vorhanden: k5-flaeche, k5-dreisatz, k5-bruch, k5-koerper). Danach Welle 3 (K5 00 + 04
    „nicht abwechselnd“), dann Klasse 6 Rest, 7, 8 …
 
+
+**Stand 18.12.:** Klasse 5 komplett ausgebaut, alles gepusht. Nächster Schritt: Welle 4 = Klasse 6 Rest (9 Themenfelder, je 4 parallel; Prüfer + Nachbesserung wie gehabt).
