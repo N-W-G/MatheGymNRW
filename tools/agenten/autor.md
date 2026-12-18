@@ -52,8 +52,9 @@ Große Ausgaben (Render, Browser-JSON) immer mit `grep`/`tail` kürzen, nicht ga
 - Was offen oder unsicher ist (didaktische Zweifel, technische Grenzen).
 - Commit-Hash.
 
-## Umfang (Vorgabe Noah, 18.12.2026 – Tokens sparen)
+## Umfang (Vorgabe Noah, 18.12.2026; Regel gelockert am selben Tag)
 
-**Höchstens 60 Aufgaben je Themenfeld** (alle Lektionen + Test zusammen). Pro Teilbereich bleiben ≥ 5 Aufgaben
-steigender Schwierigkeit, dazu Sachaufgaben, eine ⭐-Knobelaufgabe und der Test (7–9 Aufgaben); lieber weniger
-Teilbereiche/Lektionen als mehr. Keine Dopplungen „zur Sicherheit“. Browser-Stichprobe bleibt (`STICHPROBE=3`).
+Richtwert **60 Aufgaben je Themenfeld** (alle Lektionen + Test), **aber kein Stoff darf deswegen ausfallen**: Fehlen
+Inhalte laut PLANUNG §3 (Teilbereiche, ungleichnamige Brüche, Potenzen, …), gehen sie vor – dann darf das Themenfeld
+auch 70–80 Aufgaben haben. Pro Teilbereich bleiben ≥ 5 Aufgaben steigender Schwierigkeit, dazu Sachaufgaben, eine
+⭐-Knobelaufgabe und der Test (7–9 Aufgaben); keine Dopplungen „zur Sicherheit“. Browser-Stichprobe bleibt (`STICHPROBE=3`).

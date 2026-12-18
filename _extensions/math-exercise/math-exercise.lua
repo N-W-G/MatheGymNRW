@@ -63,7 +63,9 @@ local feedbackWanted = false
 --
 -- Form option (combinable with mode: equivalent/exact) requires the answer be
 -- correct AND already written in the given canonical form:
---   #| form: factored | expanded | single_fraction | lowest_terms
+--   #| form: factored | expanded | simplified | single_fraction | lowest_terms
+--   (expanded/simplified prüfen zusätzlich den eingetippten Text: keine Klammer mit Variable, keine
+--    unzusammengefassten Summanden, höchstens ein Zahlenfaktor je Summand – die Angabe abzutippen reicht nicht)
 --
 -- Optional human-readable labels for multi-field feedback:
 --   #| field-labels: S, E, M
