@@ -1,0 +1,112 @@
+---
+title: "Test: Teiler, Vielfache, Primzahlen, ggT und kgV"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Teiler und Vielfache** (6 P.): Bearbeite die drei Teile.
+
+```{math-exercise}
+#| label: k6-teiler-test-1
+#| thema: klasse-6/01-teiler/01-teiler-vielfache
+#| field-labels: a, b, c, d, e, f
+a) Wie viele Teiler hat $20$? _[6]
+b) Wie viele Teiler hat $29$? _[2]
+c) Der größte Teiler von $48$, der kleiner als $48$ ist: _[24]
+d) Das 9. Vielfache von $6$: _[54]
+e) Das kleinste Vielfache von $13$, das größer als $100$ ist: _[104]
+f) Das $6.$ Vielfache einer Zahl ist $42$. Die Zahl ist: _[7]
+```
+
+::: {.solution}
+a) $1, 2, 4, 5, 10, 20$ → 6 b) $1, 29$ → 2 c) $48 = 2 \cdot 24$ → 24 d) $9 \cdot 6 = 54$ e) $7 \cdot 13 = 91$, $8 \cdot 13 = 104$ f) $42 : 6 = 7$
+:::
+
+**Aufgabe 2 – Teilbarkeitsregeln** (6 P.): Gib jeweils die gesuchte Ziffer bzw. Zahl an.
+
+```{math-exercise}
+#| label: k6-teiler-test-2
+#| thema: klasse-6/01-teiler/02-teilbarkeitsregeln
+#| field-labels: a, b, c, d, e, f
+a) Quersumme von $7\,429$: _[22]
+b) Wie viele der Zahlen $135$, $246$, $370$, $508$ sind durch 2 teilbar? _[3]
+c) Kleinste Ziffer $x$, damit $4x6$ durch 3 teilbar ist: _[2]
+d) Ziffer $x$, damit $2x5$ durch 9 teilbar ist: _[2]
+e) Rest von $3\,518$ beim Teilen durch 4: _[2]
+f) Kleinste Zahl größer als $200$, die durch 4 und durch 6 teilbar ist: _[204]
+```
+
+::: {.solution}
+a) $7+4+2+9 = 22$ b) $246$, $370$, $508$ → 3 c) $4+6 = 10$, mit $x = 2$: $12$ ✓ d) $2+5 = 7$, mit $x = 2$ wird die Quersumme $9$ ✓ e) $18 : 4 = 4$ Rest $2$ f) $204 = 17 \cdot 12$
+:::
+
+**Aufgabe 3 – Primzahlen** (4 P.): Antworte.
+
+```{math-exercise}
+#| label: k6-teiler-test-3
+#| thema: klasse-6/01-teiler/03-primzahlen-primfaktoren
+#| field-labels: a, b, c, d
+a) Wie viele Primzahlen gibt es zwischen $1$ und $30$? _[10]
+b) Die kleinste Primzahl, die größer als $50$ ist: _[53]
+c) Der kleinste Teiler von $77$, der größer als $1$ ist: _[7]
+d) Wie viele gerade Primzahlen gibt es? _[1]
+```
+
+::: {.solution}
+a) $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$ → 10 b) $51 = 3 \cdot 17$, $52$ gerade, $53$ ist prim c) $77 = 7 \cdot 11$ d) nur die $2$
+:::
+
+**Aufgabe 4 – Primfaktorzerlegung** (4 P.): Schreibe die Primfaktoren **der Größe nach**.
+
+```{math-exercise}
+#| label: k6-teiler-test-4
+#| thema: klasse-6/01-teiler/03-primzahlen-primfaktoren
+#| field-labels: 1. Faktor, 2. Faktor, 3. Faktor, 4. Faktor
+Zerlege $90$ in vier Primfaktoren: _[2] $\cdot$ _[3] $\cdot$ _[3] $\cdot$ _[5]
+```
+
+::: {.solution}
+$90 : 2 = 45$, $45 : 3 = 15$, $15 : 3 = 5$, $5 : 5 = 1$ → $90 = 2 \cdot 3 \cdot 3 \cdot 5 = 2 \cdot 3^2 \cdot 5$
+:::
+
+**Aufgabe 5 – ggT und kgV** (8 P.): Erst die ggT-Aufgaben, dann die kgV-Aufgaben.
+
+```{math-exercise}
+#| label: k6-teiler-test-5
+#| thema: klasse-6/01-teiler/04-ggt-kgv
+#| field-labels: a, b, c, d, e, f, g, h
+a) $\text{ggT}(12, 30) =$ _[6]
+b) $\text{ggT}(28, 42) =$ _[14]
+c) $\text{ggT}(45, 75) =$ _[15]
+d) $\text{ggT}(16, 27) =$ _[1]
+e) $\text{kgV}(4, 10) =$ _[20]
+f) $\text{kgV}(6, 15) =$ _[30]
+g) $\text{kgV}(9, 12) =$ _[36]
+h) $\text{kgV}(7, 9) =$ _[63]
+```
+
+::: {.solution}
+a) $6$ b) $14$ c) $15$ d) $16 = 2^4$, $27 = 3^3$ – teilerfremd, $1$ – e) $20$ f) $30$ g) $36$ h) $63$
+:::
+
+**Aufgabe 6 – Sachaufgaben** (4 P.): Entscheide, ob du den ggT oder das kgV brauchst.
+
+```{math-exercise}
+#| label: k6-teiler-test-6
+#| thema: klasse-6/01-teiler/04-ggt-kgv
+#| field-labels: a, b, c, d
+a) Mia hat $36$ rote und $48$ gelbe Luftballons. Sie möchte möglichst viele gleiche Dekopakete machen, ohne dass Luftballons übrig bleiben. Wie viele Pakete? _[12]
+b) Radiergummis gibt es in Packungen zu $12$ Stück, Bleistifte in Packungen zu $18$ Stück. Die Klasse möchte von beiden Sorten gleich viele Stücke kaufen, ohne dass etwas übrig bleibt. Wie viele Stück von jeder Sorte sind es mindestens? _[36]
+c) Ein Rechteck ($60$ cm × $84$ cm) wird mit möglichst großen quadratischen Fliesen ohne Schnitte ausgelegt. Wie lang ist eine Fliesenseite in cm? _[12]
+d) Wie viele Fliesen werden dafür gebraucht? _[35]
+```
+
+::: {.solution}
+a) $\text{ggT}(36, 48) = 12$ Pakete b) $\text{kgV}(12, 18) = 36$ Stück c) $\text{ggT}(60, 84) = 12$ cm d) $60 : 12 = 5$, $84 : 12 = 7$, also $5 \cdot 7 = 35$ Fliesen
+:::
+
+:::

@@ -1,0 +1,587 @@
+---
+title: "ggT und kgV"
+description: "Größten gemeinsamen Teiler und kleinstes gemeinsames Vielfaches bestimmen und anwenden."
+engine: markdown
+---
+
+Zwei Zahlen haben oft **gemeinsame Teiler** und **gemeinsame Vielfache**. Wichtig sind der größte gemeinsame Teiler (ggT)
+und das kleinste gemeinsame Vielfache (kgV). Mit ihnen löst du Aufgaben wie „gleich verteilen“ und „wann treffen sich beide wieder?“.
+
+::: {.merke}
+- Der **ggT** von $a$ und $b$ ist die **größte** Zahl, die beide teilt: $\text{ggT}(a, b)$.
+- Das **kgV** von $a$ und $b$ ist die **kleinste** Zahl (größer als 0), die ein Vielfaches von beiden ist: $\text{kgV}(a, b)$.
+- Ist $\text{ggT}(a, b) = 1$, heißen $a$ und $b$ **teilerfremd**.
+- Mit der Primfaktorzerlegung: Für den ggT nimmst du die Primfaktoren, die in **beiden** Zahlen stecken (mit der kleineren Potenz).
+  Für das kgV nimmst du **alle** Primfaktoren (mit der größeren Potenz).
+- Für zwei Zahlen $a$ und $b$ gilt: $\text{ggT}(a, b) \cdot \text{kgV}(a, b) = a \cdot b$. Beispiel: $\text{ggT}(6, 8) \cdot \text{kgV}(6, 8) = 2 \cdot 24 = 48 = 6 \cdot 8$.
+:::
+
+## 1 · Der größte gemeinsame Teiler (ggT)
+
+### Vorgemacht
+
+::: {.schrittweise titel="ggT von 24 und 36"}
+Bestimme $\text{ggT}(24, 36)$.
+
+::: {.schritt frage="Wie findest du die Teiler?"}
+**Teilermengen:** $T_{24} = \{1, 2, 3, 4, 6, 8, 12, 24\}$ und $T_{36} = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$.
+:::
+
+::: {.schritt frage="Welche stehen in beiden Mengen?"}
+**Gemeinsame Teiler:** $1, 2, 3, 4, 6, 12$.
+:::
+
+::: {.schritt}
+**Der größte davon:** $\text{ggT}(24, 36) = 12$.
+
+::: {.warum}
+Mit Primfaktoren geht es auch: $24 = 2^3 \cdot 3$ und $36 = 2^2 \cdot 3^2$. In beiden stecken $2^2$ und $3$, also $2^2 \cdot 3 = 12$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-teiler-gk-1
+#| zufall: |
+#|   g = {2, 3, 4, 5, 6}
+#|   x = {2, 3, 4, 5}
+#|   y = {3, 4, 5, 6}
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+Bestimme $\text{ggT}({{a}}, {{b}})$.
+
+$\text{ggT}({{a}}, {{b}}) =$ _[{{g}}]
+#| loesung
+${{a}} = {{g}} \cdot {{x}}$ und ${{b}} = {{g}} \cdot {{y}}$. Die Zahlen ${{x}}$ und ${{y}}$ haben keinen weiteren gemeinsamen Teiler, also $\text{ggT}({{a}}, {{b}}) = {{g}}$.
+```
+
+::: {.hint}
+Schreibe die Teilermengen beider Zahlen auf und suche die größte Zahl, die in beiden vorkommt.
+:::
+
+**Aufgabe 2** ★ Gemeinsame Teiler
+
+```{math-exercise}
+#| label: k6-teiler-gk-2
+#| field-labels: Anzahl gemeinsamer Teiler, ggT
+Wie viele gemeinsame Teiler haben $12$ und $18$? Und wie heißt ihr ggT?
+
+Anzahl: _[4] ggT: _[6]
+#| loesung
+$T_{12} = \{1, 2, 3, 4, 6, 12\}$, $T_{18} = \{1, 2, 3, 6, 9, 18\}$. Gemeinsam sind $1, 2, 3, 6$ – das sind **4** Teiler, der größte ist $6$.
+```
+
+::: {.hint}
+Beide Teilermengen aufschreiben und vergleichen.
+:::
+
+**Aufgabe 3** ★★ Größere Zahlen
+
+```{math-exercise}
+#| label: k6-teiler-gk-3
+#| zufall: |
+#|   g = {6, 8, 9, 12, 15}
+#|   x = 2..9
+#|   y = 3..9
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+Bestimme $\text{ggT}({{a}}, {{b}})$.
+
+$\text{ggT}({{a}}, {{b}}) =$ _[{{g}}]
+#| loesung
+Mit Primfaktoren oder durch Probieren: ${{a}} = {{g}} \cdot {{x}}$ und ${{b}} = {{g}} \cdot {{y}}$. Der größte Teiler, der in beiden steckt, ist ${{g}}$.
+```
+
+::: {.hint}
+Zerlege beide Zahlen in Primfaktoren und nimm die, die in beiden vorkommen.
+:::
+
+**Aufgabe 4** ★★ 📿 Perlenarmbänder
+
+```{math-exercise}
+#| label: k6-teiler-gk-4
+#| field-labels: Armbänder, rote Perlen, blaue Perlen
+#| zufall: |
+#|   g = {3, 4, 5, 6, 8}
+#|   x = 3..6
+#|   y = 3..7
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+Mia hat ${{a}}$ rote und ${{b}}$ blaue Perlen. Sie fädelt möglichst viele **gleiche** Armbänder und verbraucht dabei alle Perlen.
+Wie viele Armbänder werden es? Wie viele rote und wie viele blaue Perlen hat jedes?
+
+Armbänder: _[{{g}}] rote pro Armband: _[{{x}}] blaue pro Armband: _[{{y}}]
+#| loesung
+Die Anzahl der Armbänder muss ein gemeinsamer Teiler von ${{a}}$ und ${{b}}$ sein, möglichst groß: $\text{ggT}({{a}}, {{b}}) = {{g}}$.
+Dann: ${{a}} : {{g}} = {{x}}$ rote und ${{b}} : {{g}} = {{y}}$ blaue Perlen pro Armband.
+```
+
+::: {.hint}
+Wie viele Armbänder höchstens? Es muss bei beiden Farben ohne Rest aufgehen.
+:::
+
+**Aufgabe 5** ★★ 🧵 Bänder zuschneiden
+
+```{math-exercise}
+#| label: k6-teiler-gk-5
+#| field-labels: Länge in cm, Stücke insgesamt
+#| zufall: |
+#|   g = {10, 15, 20, 25, 30}
+#|   x = {2, 3, 4, 5, 7}
+#|   y = {2, 3, 4, 5, 7}
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+Zwei Bänder, ${{a}}$ cm und ${{b}}$ cm lang, sollen ohne Rest in gleich lange Stücke geschnitten werden. Die Stücke sollen so lang wie möglich sein.
+Wie lang ist ein Stück? Wie viele Stücke entstehen insgesamt?
+
+Länge in cm: _[{{g}}] Stücke insgesamt: _[{{x+y}}]
+#| loesung
+Die Länge ist $\text{ggT}({{a}}, {{b}}) = {{g}}$ cm. Aus dem ersten Band werden ${{a}} : {{g}} = {{x}}$, aus dem zweiten ${{b}} : {{g}} = {{y}}$ Stücke, zusammen ${{x+y}}$.
+```
+
+::: {.hint}
+Die Stücke müssen in beide Längen genau passen. Wie viele Stücke je Band, wenn du die Länge kennst?
+:::
+
+**Aufgabe 6** ★★★ Drei Zahlen
+
+```{math-exercise}
+#| label: k6-teiler-gk-6
+#| zufall: |
+#|   g = {3, 4, 5, 6, 7}
+#|   x = {2, 3, 4}
+#|   y = {3, 4, 5, 6}
+#|   z = {4, 5, 6}
+#|   bedingung: x < y
+#|   bedingung: y < z
+#|   bedingung: ggT(ggT(x, y), z) == 1
+#|   a = g*x
+#|   b = g*y
+#|   c = g*z
+Bestimme den größten Teiler, der in allen drei Zahlen ${{a}}$, ${{b}}$ und ${{c}}$ steckt.
+
+Größter gemeinsamer Teiler: _[{{g}}]
+#| loesung
+${{a}} = {{g}} \cdot {{x}}$, ${{b}} = {{g}} \cdot {{y}}$, ${{c}} = {{g}} \cdot {{z}}$. Die Zahlen ${{x}}$, ${{y}}$ und ${{z}}$ haben zusammen keinen gemeinsamen Teiler über $1$, also ist ${{g}}$ der ggT.
+```
+
+::: {.hint}
+Bestimme zuerst den ggT von zwei Zahlen und dann den ggT dieses Ergebnisses mit der dritten Zahl.
+:::
+
+## 2 · Das kleinste gemeinsame Vielfache (kgV)
+
+### Vorgemacht
+
+::: {.schrittweise titel="kgV von 6 und 8"}
+Bestimme $\text{kgV}(6, 8)$.
+
+::: {.schritt frage="Wie findest du gemeinsame Vielfache?"}
+**Vielfache aufschreiben:** $V_{6} = \{6, 12, 18, 24, 30, \ldots\}$ und $V_{8} = \{8, 16, 24, 32, \ldots\}$.
+:::
+
+::: {.schritt frage="Welche Zahl steht in beiden Reihen als erste?"}
+**Erste Gemeinsamkeit:** $24$ ist das erste Vielfache, das in beiden vorkommt.
+:::
+
+::: {.schritt}
+**Ergebnis:** $\text{kgV}(6, 8) = 24$.
+
+::: {.warum}
+Mit Primfaktoren: $6 = 2 \cdot 3$ und $8 = 2^3$. Das kgV braucht $2^3$ (das größere von $2$ und $2^3$) und die $3$: $2^3 \cdot 3 = 24$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k6-teiler-gk-7
+#| zufall: |
+#|   a = {2, 3, 4, 5, 6}
+#|   b = {3, 4, 5, 6, 8}
+#|   bedingung: a < b
+#|   L = kgV(a, b)
+Bestimme $\text{kgV}({{a}}, {{b}})$.
+
+$\text{kgV}({{a}}, {{b}}) =$ _[{{L}}]
+#| loesung
+Das kleinste Vielfache, das in beiden Reihen vorkommt, ist ${{L}}$: ${{L}} = {{L//a}} \cdot {{a}}$ und ${{L}} = {{L//b}} \cdot {{b}}$.
+```
+
+::: {.hint}
+Schreibe von beiden Zahlen die Vielfachen auf, bis du eine Zahl findest, die in beiden Reihen steht.
+:::
+
+**Aufgabe 8** ★ Gemeinsame Vielfache
+
+```{math-exercise}
+#| label: k6-teiler-gk-8
+#| field-labels: kgV, zweites gemeinsames Vielfaches
+Die Vielfachen von $4$ und von $6$ haben gemeinsame Zahlen. Wie heißt das **kleinste** gemeinsame Vielfache, und wie das **zweitkleinste**?
+
+kgV: _[12] zweitkleinstes: _[24]
+#| loesung
+$V_{4} = \{4, 8, 12, 16, 20, 24, \ldots\}$, $V_{6} = \{6, 12, 18, 24, \ldots\}$. Gemeinsam sind $12$ und $24$ (dann $36$, …).
+```
+
+::: {.hint}
+Die weiteren gemeinsamen Vielfachen sind Vielfache des kgV.
+:::
+
+**Aufgabe 9** ★★ Größere Zahlen
+
+```{math-exercise}
+#| label: k6-teiler-gk-9
+#| zufall: |
+#|   a = {6, 8, 9, 10, 12, 15}
+#|   b = {8, 9, 10, 12, 14, 15, 18, 20}
+#|   bedingung: a < b
+#|   bedingung: a != 6 or b != 8
+#|   L = kgV(a, b)
+Bestimme $\text{kgV}({{a}}, {{b}})$.
+
+$\text{kgV}({{a}}, {{b}}) =$ _[{{L}}]
+#| loesung
+${{a}}$ und ${{b}}$ in Primfaktoren zerlegen und alle Primfaktoren mit der größeren Potenz zusammennehmen, oder die Vielfachenreihen vergleichen: ${{L}} = {{L//a}} \cdot {{a}} = {{L//b}} \cdot {{b}}$.
+```
+
+::: {.hint}
+Gehe die Vielfachen der größeren Zahl durch und prüfe, ob die kleinere Zahl aufgeht.
+:::
+
+**Aufgabe 10** ★★ 🚌 Zwei Buslinien
+
+```{math-exercise}
+#| label: k6-teiler-gk-10
+#| zufall: |
+#|   a = {6, 8, 10, 12}
+#|   b = {9, 10, 12, 15, 20}
+#|   bedingung: a < b
+#|   L = kgV(a, b)
+Linie A fährt alle ${{a}}$ Minuten, Linie B alle ${{b}}$ Minuten an der Haltestelle ab. Um 7:00 Uhr fahren beide gleichzeitig los.
+Nach wie vielen Minuten fahren sie das nächste Mal gleichzeitig ab?
+
+Nach _[{{L}}] Minuten
+#| loesung
+Gesucht ist $\text{kgV}({{a}}, {{b}}) = {{L}}$. Nach ${{L}}$ Minuten sind beide wieder gleichzeitig da (${{L//a}}$ Fahrten von A, ${{L//b}}$ Fahrten von B).
+```
+
+::: {.hint}
+Gleichzeitig heißt: Die Minutenzahl muss in beiden Einmaleins-Reihen stehen – und zwar zum ersten Mal.
+:::
+
+**Aufgabe 11** ★★★ Drei Zahlen
+
+```{math-exercise}
+#| label: k6-teiler-gk-11
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   b = {3, 4, 5}
+#|   c = {5, 6, 8}
+#|   bedingung: a < b
+#|   bedingung: b < c
+#|   L = kgV(kgV(a, b), c)
+Bestimme das kleinste gemeinsame Vielfache der drei Zahlen ${{a}}$, ${{b}}$ und ${{c}}$.
+
+kgV: _[{{L}}]
+#| loesung
+Erst $\text{kgV}({{a}}, {{b}}) = {{kgV(a, b)}}$, dann $\text{kgV}({{kgV(a, b)}}, {{c}}) = {{L}}$.
+```
+
+::: {.hint}
+Bestimme zuerst das kgV von zwei Zahlen und dann das kgV dieses Ergebnisses mit der dritten Zahl.
+:::
+
+**Aufgabe 12** ★★★ Die andere Zahl
+
+```{math-exercise}
+#| label: k6-teiler-gk-12
+#| zufall: |
+#|   g = {2, 3, 4}
+#|   x = {2, 3, 4}
+#|   y = {3, 4, 5}
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+#|   L = g*x*y
+Zwei Zahlen haben den ggT ${{g}}$ und das kgV ${{L}}$. Die eine Zahl ist ${{a}}$. Wie heißt die andere?
+
+Andere Zahl: _[{{b}}]
+#| loesung
+Es gilt $\text{ggT} \cdot \text{kgV} = a \cdot b$. Also ${{g}} \cdot {{L}} = {{g*L}} = {{a}} \cdot b$, und daraus $b = {{g*L}} : {{a}} = {{b}}$.
+```
+
+::: {.hint}
+Probiere mit zwei kleinen Zahlen aus, was das Produkt aus ggT und kgV mit dem Produkt der beiden Zahlen zu tun hat.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Bei diesen Aufgaben steht **nicht** dabei, ob du den ggT oder das kgV brauchst. Frage dich:
+
+- Soll etwas in **möglichst große gleiche Teile** zerlegt oder **gleich verteilt** werden? → **ggT**
+- Soll etwas **wieder gleichzeitig** passieren, oder wird etwas **aufgefüllt**, bis es passt? → **kgV**
+
+### Vorgemacht
+
+::: {.schrittweise titel="ggT oder kgV?"}
+Ben hat $18$ Äpfel und $24$ Birnen. Er will möglichst viele **gleiche** Obstteller packen, ohne dass etwas übrig bleibt. Wie viele Teller sind es, was kommt auf jeden?
+
+::: {.schritt frage="Wird verteilt oder wartet man auf ein Treffen?"}
+**Entscheiden:** Es wird auf gleiche Teller **verteilt** und es soll nichts übrig bleiben, also brauchen wir den **ggT**.
+:::
+
+::: {.schritt}
+**Rechnen:** $18 = 2 \cdot 3^2$ und $24 = 2^3 \cdot 3$, also $\text{ggT}(18, 24) = 2 \cdot 3 = 6$.
+:::
+
+::: {.schritt}
+**Antwort:** Es sind $6$ Teller mit je $18 : 6 = 3$ Äpfeln und $24 : 6 = 4$ Birnen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★ 🧁 Muffins und Kekse
+
+```{math-exercise}
+#| label: k6-teiler-gk-13
+#| zufall: |
+#|   g = {3, 4, 5, 6}
+#|   x = 2..7
+#|   y = 2..7
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+Lea hat ${{a}}$ Muffins und ${{b}}$ Kekse. Sie möchte möglichst viele gleiche Teller für ein Büfett machen, auf denen von beidem jeweils gleich viel liegt. Es soll nichts übrig bleiben.
+Wie viele Teller sind das?
+
+Teller: _[{{g}}]
+#| loesung
+Es wird gleichmäßig verteilt, also $\text{ggT}({{a}}, {{b}}) = {{g}}$. Auf jedem Teller liegen ${{x}}$ Muffins und ${{y}}$ Kekse.
+```
+
+::: {.hint}
+Überlege: Wird etwas aufgeteilt oder wartet man darauf, dass etwas zusammentrifft?
+:::
+
+**Aufgabe 14** ★ 🏃 Zwei Läufer
+
+```{math-exercise}
+#| label: k6-teiler-gk-14
+#| zufall: |
+#|   g = {20, 30}
+#|   x = {3, 4}
+#|   y = {4, 5}
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+#|   L = g*x*y
+Mia braucht für eine Runde auf der Bahn ${{a}}$ Sekunden, Ben ${{b}}$ Sekunden. Sie starten gleichzeitig an der Startlinie.
+Nach wie vielen Sekunden laufen beide zum ersten Mal wieder gleichzeitig über die Startlinie?
+
+Nach _[{{L}}] Sekunden
+#| loesung
+„Wieder gleichzeitig“ heißt kgV: $\text{kgV}({{a}}, {{b}}) = {{L}}$. Dann ist Mia ${{L//a}}$ Runden, Ben ${{L//b}}$ Runden gelaufen.
+```
+
+::: {.hint}
+Stelle dir die Zeitpunkte vor, an denen jeder über die Linie läuft. Wann stimmen beide Reihen zum ersten Mal überein?
+:::
+
+**Aufgabe 15** ★★ 🛢️ Zwei Regentonnen
+
+```{math-exercise}
+#| label: k6-teiler-gk-15
+#| zufall: |
+#|   g = {5, 6, 8, 10}
+#|   x = {3, 4, 5, 7}
+#|   y = {5, 7, 9}
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+In einer Regentonne sind ${{a}}$ Liter Wasser, in einer zweiten ${{b}}$ Liter. Emil will beide mit demselben Eimer genau ausschöpfen, ohne dass etwas übrig bleibt.
+Was ist der **größte** Eimer in Litern, der dafür geeignet ist?
+
+Eimer: _[{{g}}] Liter
+#| loesung
+Der Eimer muss in ${{a}}$ und in ${{b}}$ genau aufgehen, möglichst groß: $\text{ggT}({{a}}, {{b}}) = {{g}}$ Liter.
+```
+
+::: {.hint}
+Ein passender Eimer misst eine Zahl, die in beiden Mengen aufgeht.
+:::
+
+**Aufgabe 16** ★★ 🪴 Blumen gießen
+
+```{math-exercise}
+#| label: k6-teiler-gk-16
+#| zufall: |
+#|   a = {3, 4, 5, 6}
+#|   b = {4, 5, 6, 8, 9}
+#|   bedingung: a < b
+#|   L = kgV(a, b)
+Aylin gießt die Blumen im Klassenzimmer alle ${{a}}$ Tage, Noah gießt die Pflanzen auf dem Flur alle ${{b}}$ Tage. Heute haben beide gegossen.
+In wie vielen Tagen gießen sie zum nächsten Mal am selben Tag?
+
+In _[{{L}}] Tagen
+#| loesung
+Gesucht ist ein Tag, der in beiden Reihen vorkommt – das erste Mal: $\text{kgV}({{a}}, {{b}}) = {{L}}$.
+```
+
+::: {.hint}
+Gesucht ist eine Zahl, die in beiden Einmaleins-Reihen vorkommt.
+:::
+
+**Aufgabe 17** ★★ 🌭 Grillfest
+
+```{math-exercise}
+#| label: k6-teiler-gk-21
+#| field-labels: Würstchen, Packungen Würstchen, Tüten Brötchen
+#| zufall: |
+#|   a = {4, 6, 8, 10}
+#|   b = {6, 9, 10, 12, 14, 15}
+#|   bedingung: a < b
+#|   L = kgV(a, b)
+#|   bedingung: L != b
+#|   bedingung: L <= 90
+Würstchen gibt es nur in Packungen zu ${{a}}$ Stück, Brötchen nur in Tüten zu ${{b}}$ Stück. Für das Grillfest soll es **genau gleich viele** Würstchen und Brötchen geben, und es soll nichts übrig bleiben.
+Wie viele Würstchen sind es mindestens? Wie viele Packungen und Tüten muss man dafür kaufen?
+
+Würstchen: _[{{L}}] Packungen: _[{{L//a}}] Tüten: _[{{L//b}}]
+#| loesung
+Gesucht ist die kleinste Zahl, die in beiden Reihen vorkommt: $\text{kgV}({{a}}, {{b}}) = {{L}}$ Würstchen und ebenso viele Brötchen. Das sind ${{L}} : {{a}} = {{L//a}}$ Packungen Würstchen und ${{L}} : {{b}} = {{L//b}}$ Tüten Brötchen.
+```
+
+::: {.hint}
+Es wird aufgefüllt, bis beide Sorten gleich viele Stücke ergeben. Welche Zahl steht in beiden Einmaleins-Reihen?
+:::
+
+**Aufgabe 18** ★★★ 🟦 Kachelboden
+
+```{math-exercise}
+#| label: k6-teiler-gk-17
+#| field-labels: Seitenlänge in dm, Anzahl Fliesen
+#| zufall: |
+#|   g = {4, 5, 6}
+#|   x = {5, 6, 7}
+#|   y = {7, 8, 9}
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+Ein Rechteck-Boden im Bad ist ${{a}}$ dm lang und ${{b}}$ dm breit. Er soll mit quadratischen Fliesen **ohne Schnitte** ausgelegt werden. Die Fliesen sollen so groß wie möglich sein.
+Wie lang ist eine Fliesenseite? Wie viele Fliesen werden gebraucht?
+
+Seitenlänge: _[{{g}}] dm Anzahl: _[{{x*y}}]
+#| loesung
+Die Seitenlänge geht in beide Maße auf: $\text{ggT}({{a}}, {{b}}) = {{g}}$ dm. In der Länge liegen ${{a}} : {{g}} = {{x}}$, in der Breite ${{b}} : {{g}} = {{y}}$ Fliesen, zusammen ${{x}} \cdot {{y}} = {{x*y}}$.
+```
+
+::: {.hint}
+Zuerst die Fliesengröße bestimmen, dann zählen, wie viele in Länge und Breite nebeneinander liegen.
+:::
+
+**Aufgabe 19** ★★★ 💡 Zwei Leuchtbojen
+
+```{math-exercise}
+#| label: k6-teiler-gk-18
+#| field-labels: erstes gemeinsames Blinken, Anzahl
+#| zufall: |
+#|   g = {2, 3, 4, 5}
+#|   x = {2, 3, 4, 5}
+#|   y = {3, 4, 5}
+#|   bedingung: x < y
+#|   bedingung: ggT(x, y) == 1
+#|   a = g*x
+#|   b = g*y
+#|   L = g*x*y
+#|   z = 600//L
+Eine Leuchtboje blinkt alle ${{a}}$ Sekunden, eine zweite alle ${{b}}$ Sekunden. Beim Einschalten blinken beide gleichzeitig.
+Nach wie vielen Sekunden blinken sie das nächste Mal gleichzeitig? Wie oft blinken sie von Sekunde $1$ bis **einschließlich Sekunde $600$** (die ersten $10$ Minuten) gleichzeitig? (Das gemeinsame Blinken beim Einschalten, Sekunde $0$, zählt nicht mit.)
+
+Nach _[{{L}}] Sekunden Gleichzeitig: _[{{z}}] Mal
+#| loesung
+Das erste Mal wieder gleichzeitig: $\text{kgV}({{a}}, {{b}}) = {{L}}$ Sekunden. Danach alle ${{L}}$ Sekunden. In $600$ Sekunden passt ${{L}}$ genau ${{z}}$-mal hinein ($600 : {{L}} = {{z}}$ Rest ${{600%L}}$).
+```
+
+::: {.hint}
+Das kgV gibt den Abstand zwischen zwei gemeinsamen Blinkzeitpunkten an. Wie oft passt dieser Abstand in $600$ Sekunden?
+:::
+
+## 4 · Päckchen: erst ggT, dann kgV
+
+Jetzt kommen viele Aufgaben auf einmal – erst alle mit ggT, dann alle mit kgV.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein Päckchen"}
+Berechne $\text{ggT}(8, 12)$ und $\text{kgV}(3, 5)$.
+
+::: {.schritt}
+**ggT:** $T_8 = \{1, 2, 4, 8\}$ und $T_{12} = \{1, 2, 3, 4, 6, 12\}$ – größter gemeinsamer Teiler ist $4$.
+:::
+
+::: {.schritt}
+**kgV:** $3, 6, 9, 12, 15$ und $5, 10, 15$ – das erste gemeinsame Vielfache ist $15$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 20** ★★ Päckchen
+
+Die Aufgaben a) bis d) sind ggT, e) bis h) sind kgV.
+
+```{math-exercise}
+#| label: k6-teiler-gk-19
+#| field-labels: a, b, c, d, e, f, g, h
+a) $\text{ggT}(14, 21) =$ _[7]
+b) $\text{ggT}(15, 25) =$ _[5]
+c) $\text{ggT}(32, 48) =$ _[16]
+d) $\text{ggT}(36, 60) =$ _[12]
+e) $\text{kgV}(4, 7) =$ _[28]
+f) $\text{kgV}(6, 9) =$ _[18]
+g) $\text{kgV}(12, 16) =$ _[48]
+h) $\text{kgV}(10, 15) =$ _[30]
+#| loesung
+a) $7$ b) $5$ c) $16$ d) $12$ – e) $28$ f) $18$ g) $48$ h) $30$
+```
+
+::: {.hint}
+Bei ggT die Teiler aufschreiben, bei kgV die Vielfachen.
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe: Teilerfremd zu 30
+
+Wie viele Zahlen von $1$ bis $30$ sind **teilerfremd** zu $30$ (haben also mit $30$ den ggT $1$)?
+
+```{math-exercise}
+#| label: k6-teiler-gk-20
+Anzahl: _[8]
+#| loesung
+$30 = 2 \cdot 3 \cdot 5$. Teilerfremd sind nur Zahlen, die weder durch 2, noch durch 3, noch durch 5 teilbar sind: $1, 7, 11, 13, 17, 19, 23, 29$ – das sind **8** Zahlen.
+```
+
+::: {.hint}
+Eine Zahl ist teilerfremd zu $30$, wenn sie keinen der Primfaktoren von $30$ enthält.
+:::

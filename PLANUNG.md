@@ -75,7 +75,7 @@ Stochastik (S). Lektionen sind Vorschläge; jede bekommt 3–6 Aufgaben.
 
 ### Klasse 6
 0. **Grundlagen** (aus Kl. 5): Natürliche Zahlen & Rechengesetze · Brüche als Anteile · Flächen & Einheiten · Daten
-1. **Teiler und Primzahlen** (AA, 6.1): Teiler & Vielfache · Teilbarkeitsregeln · Primfaktorzerlegung (ggT/kgV)
+1. **Teiler und Primzahlen** (AA, 6.1): Teiler & Vielfache · Teilbarkeitsregeln · Primfaktorzerlegung (ggT/kgV) – Potenzschreibweise (Basis, Exponent) wird hier als Kurzschreibweise für gleiche Primfaktoren eingeführt (in Klasse 5 nicht vorgesehen); Potenzen als eigenes Thema erst in Klasse 9.
 2. **Ganze Zahlen** (AA, 6.2): Negative Zahlen & Zahlengerade · Zustände und Änderungen · Koordinaten in allen Quadranten
 3. **Quader und Würfel** (G, 6.3): Netze & Schrägbilder · Volumeneinheiten · Oberfläche und Volumen
 4. **Brüche, Dezimalzahlen, Prozente** (AA, 6.4): Kürzen & Erweitern · Brüche vergleichen ·
