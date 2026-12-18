@@ -1,0 +1,356 @@
+---
+title: "Prozentuale Veränderung und Wachstumsfaktor"
+description: "Zunahme und Abnahme in Prozent, schnell mit dem Wachstumsfaktor rechnen."
+engine: markdown
+---
+
+Preise steigen, Akkus werden schwächer, ein Kanal bekommt neue Abonnenten. Ob etwas **mehr** oder **weniger** geworden ist, sagt man gern in Prozent. Der Grundwert ist dabei immer der **alte** Wert.
+
+## 5 · Prozentuale Veränderung bestimmen
+
+::: {.merke}
+$$\text{Veränderung in } \% = \frac{\text{neuer Wert} - \text{alter Wert}}{\text{alter Wert}} \cdot 100$$
+
+Bei einer Abnahme rechnest du $\frac{\text{alter Wert} - \text{neuer Wert}}{\text{alter Wert}}$ – der Grundwert bleibt der **alte** Wert.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Um wie viel Prozent ist es mehr geworden?"}
+Ein Abo kostete $8\,€$ und kostet jetzt $10\,€$. Um wie viel Prozent ist es teurer geworden?
+
+::: {.schritt frage="Welcher Wert ist der Grundwert?"}
+**Grundwert** ist der **alte** Preis: $G = 8\,€$. Die Änderung (der Prozentwert) ist der Unterschied: $10 - 8 = 2\,€$.
+:::
+
+::: {.schritt}
+**Anteil bilden:** $\;\frac{2}{8} = \frac{1}{4} = \frac{25}{100} = 25\,\%$
+
+::: {.warum}
+Du fragst: Wie viel Prozent vom alten Preis ist die Änderung? Das ist genau die Aufgabe „Prozentsatz berechnen“ mit $W = 2$ und $G = 8$.
+:::
+:::
+
+::: {.schritt}
+**Antwort und Probe:** Das Abo ist um $25\,\%$ teurer geworden. $25\,\%$ von $8$ sind $2$, und $8 + 2 = 10$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 📺 Zunahme
+
+```{math-exercise}
+#| label: k7-proz-verae-1
+#| zufall: |
+#|   alt = {20, 25, 40, 50, 80, 100, 200}
+#|   p = {10, 20, 25, 50, 100}
+#|   bedingung: alt*p % 100 == 0
+#|   neu = alt + alt*p//100
+Ein Streaming-Abo kostet statt {{alt}} € jetzt {{neu}} € im Jahr. Um wie viel Prozent ist es teurer geworden?
+
+_[{{p}}] %
+#| loesung
+Änderung: ${{neu}} - {{alt}} = {{neu-alt}}$ €. Anteil am alten Preis: $\frac{ {{neu-alt}} }{ {{alt}} } = {{p}}\,\%$.
+```
+
+::: {.hint}
+Der alte Preis ist der Grundwert.
+:::
+
+**Aufgabe 2** ★ 🔋 Abnahme
+
+```{math-exercise}
+#| label: k7-proz-verae-2
+#| zufall: |
+#|   alt = {20, 40, 50, 80, 100, 200}
+#|   p = {10, 20, 25, 30, 40, 50, 60, 75}
+#|   bedingung: alt*p % 100 == 0
+#|   neu = alt - alt*p//100
+Die Akkulaufzeit eines alten Handys sinkt von {{alt}} Stunden auf {{neu}} Stunden. Um wie viel Prozent hat sie abgenommen?
+
+_[{{p}}] %
+#| loesung
+Änderung: ${{alt}} - {{neu}} = {{alt-neu}}$ Stunden. Anteil an der alten Laufzeit: $\frac{ {{alt-neu}} }{ {{alt}} } = {{p}}\,\%$.
+```
+
+::: {.hint}
+Auch bei einer Abnahme ist der alte Wert der Grundwert.
+:::
+
+**Aufgabe 3** ★★ 🏃 Gerundet
+
+```{math-exercise}
+#| label: k7-proz-verae-3
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   alt = 25..80
+#|   d = 3..30
+#|   bedingung: d*100 % alt != 0
+#|   neu = alt + d
+#|   p = round(d*100/alt, 1)
+Beim Lauftraining steigen die Wochenkilometer von {{alt}} km auf {{neu}} km. Um wie viel Prozent haben sie zugenommen? (auf eine Nachkommastelle runden)
+
+_[{{p}}] %
+#| loesung
+Zunahme: ${{neu}} - {{alt}} = {{d}}$ km. Anteil: $\frac{ {{d}} }{ {{alt}} } \approx {{p/100}}$, also etwa ${{p}}\,\%$.
+```
+
+::: {.hint}
+Zuerst den Unterschied, dann durch den alten Wert teilen.
+:::
+
+**Aufgabe 4** ★★ Päckchen
+
+Um wie viel Prozent hat sich der Wert verändert? Erst die **Zunahmen** (a–d), dann die **Abnahmen** (e–h).
+
+```{math-exercise}
+#| label: k7-proz-verae-4
+#| field-labels: a, b, c, d, e, f, g, h
+a) von $50$ auf $60$: _[20] % mehr
+b) von $80$ auf $100$: _[25] % mehr
+c) von $40$ auf $60$: _[50] % mehr
+d) von $25$ auf $50$: _[100] % mehr
+e) von $80$ auf $60$: _[25] % weniger
+f) von $200$ auf $150$: _[25] % weniger
+g) von $50$ auf $40$: _[20] % weniger
+h) von $120$ auf $30$: _[75] % weniger
+```
+
+::: {.hint}
+Immer: Unterschied durch **alten** Wert, dann als Prozent schreiben.
+:::
+
+::: {.solution}
+a) $\frac{10}{50} = 20\,\%$ b) $\frac{20}{80} = 25\,\%$ c) $\frac{20}{40} = 50\,\%$ d) $\frac{25}{25} = 100\,\%$ e) $\frac{20}{80} = 25\,\%$ f) $\frac{50}{200} = 25\,\%$ g) $\frac{10}{50} = 20\,\%$ h) $\frac{90}{120} = 75\,\%$
+:::
+
+**Aufgabe 5** ★★★ Hin und zurück
+
+```{math-exercise}
+#| label: k7-proz-verae-5
+#| field-labels: hoch, zurück
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   alt = {40, 60, 80, 100, 120, 160, 200}
+#|   p = {25, 100, 150, 300}
+#|   neu = alt + alt*p//100
+#|   q = round((neu-alt)*100/neu, 2)
+Ein Gaming-Controller kostet {{alt}} €. Durch den Neuheiten-Aufschlag steigt der Preis auf {{neu}} €. Später wird er wieder auf {{alt}} € gesenkt.
+
+Um wie viel Prozent ist er zuerst gestiegen, um wie viel Prozent danach gesunken?
+
+hoch: _[{{p}}] % zurück: _[{{q}}] %
+#| loesung
+Hoch: $\frac{ {{neu-alt}} }{ {{alt}} } = {{p}}\,\%$.
+
+Zurück: $\frac{ {{neu-alt}} }{ {{neu}} } = {{q}}\,\%$. Die Prozentzahlen sind verschieden, weil einmal der Grundwert ${{alt}}$ und einmal ${{neu}}$ ist.
+```
+
+::: {.hint}
+Beim Senken ist der **höhere** Preis der Grundwert.
+:::
+
+**Aufgabe 6** ★★ 🎥 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-proz-verae-6
+#| zufall: |
+#|   alt = {400, 500, 800, 1000, 1200, 2000}
+#|   p = {10, 15, 20, 25, 30, 40, 50}
+#|   bedingung: alt*p % 100 == 0
+#|   neu = alt + alt*p//100
+#|   name = {"Mia", "Ben", "Aylin", "Emil"}
+Der Kanal von {{name}} hatte im Januar {{alt}} Abonnenten, im Dezember sind es {{neu}}. Um wie viel Prozent ist die Zahl der Abonnenten gewachsen?
+
+_[{{p}}] %
+#| loesung
+Zuwachs: ${{neu}} - {{alt}} = {{neu-alt}}$. Anteil am Januar-Wert: $\frac{ {{neu-alt}} }{ {{alt}} } = {{p}}\,\%$.
+```
+
+::: {.hint}
+Der Wert im Januar ist der Grundwert.
+:::
+
+## 6 · Wachstumsfaktor
+
+::: {.merke}
+Statt „Prozentwert ausrechnen und dazu- oder abziehen“ geht es in **einem** Schritt:
+
+- Zunahme um $p\,\%$: Wachstumsfaktor $q = 1 + \frac{p}{100}$, neuer Wert $= \text{alt} \cdot q$
+- Abnahme um $p\,\%$: Wachstumsfaktor $q = 1 - \frac{p}{100}$, neuer Wert $= \text{alt} \cdot q$
+
+Beispiel: $+20\,\%$ heißt $q = 1{,}2$; $-20\,\%$ heißt $q = 0{,}8$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit dem Wachstumsfaktor rechnen"}
+Eine Jacke kostet $80\,€$ und wird um $15\,\%$ teurer. Wie viel kostet sie danach?
+
+::: {.schritt frage="Welcher Faktor gehört zu +15 %?"}
+**Faktor:** $100\,\% + 15\,\% = 115\,\% = 1{,}15$.
+:::
+
+::: {.schritt}
+**Rechnen:** $\;80 \cdot 1{,}15 = 92$ €.
+
+::: {.warum}
+$80 \cdot 1{,}15 = 80 \cdot 1 + 80 \cdot 0{,}15 = 80 + 12$: dieselbe Rechnung wie „$15\,\%$ ausrechnen und dazu“, nur in einem Zug.
+:::
+:::
+
+::: {.schritt}
+**Probe:** $15\,\%$ von $80$ sind $12$, und $80 + 12 = 92$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Faktor bei Zunahme
+
+```{math-exercise}
+#| label: k7-proz-faktor-1
+#| mode: numeric
+#| zufall: |
+#|   p = {2, 5, 8, 10, 12, 15, 20, 25, 30, 40, 50, 75}
+#|   q = (100+p)/100
+Ein Wert nimmt um ${{p}}\,\%$ zu. Wie lautet der Wachstumsfaktor?
+
+$q =$ _[{{q}}]
+#| loesung
+$100\,\% + {{p}}\,\% = {{100+p}}\,\%$, also $q = {{q}}$.
+```
+
+::: {.hint}
+Das Ganze ($100\,\%$) bleibt erhalten, dazu kommt die Zunahme.
+:::
+
+**Aufgabe 2** ★ Faktor bei Abnahme
+
+```{math-exercise}
+#| label: k7-proz-faktor-2
+#| mode: numeric
+#| zufall: |
+#|   p = {2, 5, 10, 15, 20, 25, 30, 40, 50, 60, 75}
+#|   q = (100-p)/100
+Ein Wert nimmt um ${{p}}\,\%$ ab. Wie lautet der Wachstumsfaktor?
+
+$q =$ _[{{q}}]
+#| loesung
+$100\,\% - {{p}}\,\% = {{100-p}}\,\%$, also $q = {{q}}$.
+```
+
+::: {.hint}
+Bei einer Abnahme ist der Faktor kleiner als 1.
+:::
+
+**Aufgabe 3** ★★ 🎧 Preiserhöhung
+
+```{math-exercise}
+#| label: k7-proz-faktor-3
+#| field-labels: Faktor, neuer Preis
+#| mode: numeric
+#| zufall: |
+#|   alt = 20..200 schritt 20
+#|   p = {5, 10, 15, 25, 30, 35, 45}
+#|   q = (100+p)/100
+#|   neu = alt*(100+p)//100
+Ein Kopfhörer kostet {{alt}} €. Der Händler erhöht den Preis um {{p}} %.
+
+Faktor: _[{{q}}] neuer Preis: _[{{neu}}] €
+#| loesung
+Faktor: $1 + \frac{ {{p}} }{100} = {{q}}$. Neuer Preis: ${{alt}} \cdot {{q}} = {{neu}}$ €.
+```
+
+::: {.hint}
+Neuer Preis = alter Preis mal Faktor.
+:::
+
+**Aufgabe 4** ★★ 🛹 Preissenkung
+
+```{math-exercise}
+#| label: k7-proz-faktor-4
+#| field-labels: Faktor, neuer Preis
+#| mode: numeric
+#| zufall: |
+#|   alt = 20..200 schritt 20
+#|   p = {5, 10, 15, 20, 25, 30, 40, 45}
+#|   q = (100-p)/100
+#|   neu = alt*(100-p)//100
+Ein Skateboard kostet {{alt}} €. Der Preis sinkt um {{p}} %.
+
+Faktor: _[{{q}}] neuer Preis: _[{{neu}}] €
+#| loesung
+Faktor: $1 - \frac{ {{p}} }{100} = {{q}}$. Neuer Preis: ${{alt}} \cdot {{q}} = {{neu}}$ €.
+```
+
+::: {.hint}
+Bei einer Senkung bleibt weniger als $100\,\%$ übrig.
+:::
+
+**Aufgabe 5** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k7-proz-faktor-5
+#| zufall: |
+#|   alt = {40, 60, 80, 100, 120, 150, 200, 250, 300}
+#|   p = {10, 20, 25, 50}
+#|   bedingung: alt*(100+p) % 100 == 0
+#|   neu = alt*(100+p)//100
+#|   q = (100+p)/100
+Durch eine Preiserhöhung um {{p}} % kostet ein Spiel jetzt {{neu}} €. Was kostete es vorher?
+
+_[{{alt}}] €
+#| loesung
+Es gilt: alt $\cdot {{q}} = {{neu}}$. Also alt $= {{neu}} : {{q}} = {{alt}}$ €.
+Probe: ${{alt}} \cdot {{q}} = {{neu}}$ ✓
+```
+
+::: {.hint}
+Umgekehrt zur Multiplikation mit dem Faktor: durch den Faktor teilen.
+:::
+
+**Aufgabe 6** ★★ 🎥 Sachaufgabe – zwei Jahre
+
+```{math-exercise}
+#| label: k7-proz-faktor-6
+#| field-labels: nach 1 Jahr, nach 2 Jahren
+#| mode: numeric
+#| zufall: |
+#|   A = {1000, 2000, 5000, 10000}
+#|   p = {10, 20, 50}
+#|   N1 = A*(100+p)//100
+#|   N2 = A*(100+p)*(100+p)//10000
+#|   q = (100+p)/100
+Die Aufrufe eines Kanals wachsen jedes Jahr um {{p}} %. Aktuell sind es {{A}} Aufrufe pro Monat. Wie viele sind es nach einem Jahr, wie viele nach zwei Jahren?
+
+nach 1 Jahr: _[{{N1}}] nach 2 Jahren: _[{{N2}}]
+#| loesung
+Nach 1 Jahr: ${{A}} \cdot {{q}} = {{N1}}$.
+
+Nach 2 Jahren: ${{N1}} \cdot {{q}} = {{N2}}$.
+```
+
+::: {.hint}
+Das zweite Jahr beginnt mit dem Wert des ersten Jahres – nicht wieder mit dem Startwert.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-proz-grund-5
+Ein Preis steigt erst um 10 %, dann sinkt er um 10 %. Vorher kostete die Ware $100\,€$. Was kostet sie am Ende?
+
+_[99] €
+```
+
+::: {.hint}
+Die 10 % beim Senken werden vom **neuen** Preis ($110\,€$) berechnet!
+:::
+
+::: {.solution}
+$100 \cdot 1{,}1 \cdot 0{,}9 = 99$ – $110\,€ - 11\,€ = 99\,€$, nicht wieder 100!
+:::

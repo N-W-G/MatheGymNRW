@@ -1,0 +1,322 @@
+---
+title: "Rabatte und Mehrwertsteuer"
+description: "Rabatt, Mehrwertsteuer und beides zusammen."
+engine: markdown
+---
+
+Im Laden steht ein Preis, an der Kasse ein anderer: Es gibt **Rabatt**, und auf fast alles kommt die **Mehrwertsteuer** (MwSt) dazu. Beides sind Prozent-Veränderungen – mit dem Wachstumsfaktor aus der letzten Lektion geht es schnell.
+
+## 7 · Rabatt und Mehrwertsteuer kombinieren
+
+::: {.merke}
+- **Rabatt** $r\,\%$: Preis nach Rabatt $= \text{Preis} \cdot \left(1 - \frac{r}{100}\right)$
+- **Mehrwertsteuer** (meist $19\,\%$): Bruttopreis $= \text{Nettopreis} \cdot 1{,}19$
+- **Netto** erhältst du aus dem Bruttopreis durch Teilen: $\text{Netto} = \text{Brutto} : 1{,}19$
+- Mehrere Veränderungen nacheinander: **Faktoren multiplizieren**, nicht Prozente addieren.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Netto, Mehrwertsteuer und Rabatt"}
+Ein Controller kostet netto $50\,€$. Dazu kommen $19\,\%$ MwSt. Auf den Bruttopreis gibt es $10\,\%$ Rabatt. Was zahlt man?
+
+::: {.schritt frage="Welcher Faktor gehört zur MwSt?"}
+**Brutto:** $\;50 \cdot 1{,}19 = 59{,}50$ €. (Die MwSt beträgt $50 \cdot 0{,}19 = 9{,}50$ €.)
+:::
+
+::: {.schritt}
+**Rabatt auf den Bruttopreis:** $\;59{,}50 \cdot 0{,}9 = 53{,}55$ €.
+
+::: {.warum}
+Der Rabatt bezieht sich auf den Preis, der **gerade** gilt – hier den Bruttopreis. Du darfst auch gleich rechnen: $50 \cdot 1{,}19 \cdot 0{,}9$.
+:::
+:::
+
+::: {.schritt}
+**Probe:** $10\,\%$ von $59{,}50$ sind $5{,}95$, und $59{,}50 - 5{,}95 = 53{,}55$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rabatt
+
+```{math-exercise}
+#| label: k7-proz-grund-4
+#| field-labels: Ersparnis, Preis
+Eine Jacke kostet $80\,€$ und wird um 25 % reduziert. Wie viel spart man, was kostet sie jetzt?
+
+Ersparnis: _[20] €
+neuer Preis: _[60] €
+```
+
+::: {.hint}
+25 % ist ein Viertel.
+:::
+
+::: {.solution}
+$20\,€$ gespart, $60\,€$ neuer Preis.
+:::
+
+**Aufgabe 2** ★ 🎧 Mehrwertsteuer aufschlagen
+
+```{math-exercise}
+#| label: k7-proz-mwst-2
+#| field-labels: MwSt, Bruttopreis
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   N = 20..400 schritt 20
+#|   m = N*19/100
+#|   B = N + m
+Ein Kopfhörer kostet netto {{N}} €. Die Mehrwertsteuer beträgt 19 %.
+
+MwSt: _[{{m}}] € Bruttopreis: _[{{B}}] €
+#| loesung
+MwSt: ${{N}} \cdot 0{,}19 = {{m|2}}$ €. Brutto: ${{N}} + {{m|2}} = {{B|2}}$ € (oder ${{N}} \cdot 1{,}19$).
+```
+
+::: {.hint}
+Die Mehrwertsteuer sind $19\,\%$ vom Nettopreis.
+:::
+
+**Aufgabe 3** ★★ Vom Brutto zum Netto
+
+```{math-exercise}
+#| label: k7-proz-mwst-3
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   N = {50, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000}
+#|   B = N*119/100
+Ein Laptop kostet im Laden {{B|2}} € (inklusive 19 % Mehrwertsteuer). Wie hoch ist der Nettopreis?
+
+_[{{N}}] €
+#| loesung
+Der Bruttopreis entspricht $119\,\%$: ${{B|2}} : 1{,}19 = {{N}}$ €.
+Probe: ${{N}} \cdot 1{,}19 = {{B|2}}$ ✓
+```
+
+::: {.hint}
+Netto ist **nicht** Brutto minus $19\,\%$ – der Bruttopreis ist $119\,\%$ vom Netto.
+:::
+
+**Aufgabe 4** ★★ 🛹 Zwei Rabatte
+
+```{math-exercise}
+#| label: k7-proz-mwst-4
+#| field-labels: nach 1. Rabatt, Endpreis
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   A = {80, 100, 120, 150, 200, 250, 300, 400}
+#|   r1 = {10, 20, 25, 30, 40, 50}
+#|   r2 = {5, 10, 20, 25}
+#|   bedingung: A*(100-r1) % 100 == 0
+#|   bedingung: A*(100-r1)*(100-r2) % 100 == 0
+#|   E1 = A*(100-r1)//100
+#|   E = A*(100-r1)*(100-r2)/10000
+Ein Skateboard kostet {{A}} €. Im Sale gibt es erst {{r1}} % Rabatt. An der Kasse gibt es auf den reduzierten Preis noch einmal {{r2}} % Rabatt.
+
+nach 1. Rabatt: _[{{E1}}] € Endpreis: _[{{E}}] €
+#| loesung
+Nach dem 1. Rabatt: ${{A}} \cdot {{(100-r1)/100}} = {{E1}}$ €.
+
+Endpreis: ${{E1}} \cdot {{(100-r2)/100}} = {{E|2}}$ €.
+
+Das sind nicht ${{r1+r2}}\,\%$ Rabatt, denn der zweite Rabatt bezieht sich auf den kleineren Preis.
+```
+
+::: {.hint}
+Der zweite Rabatt bezieht sich auf den schon reduzierten Preis.
+:::
+
+**Aufgabe 5** ★★★ Reihenfolge
+
+```{math-exercise}
+#| label: k7-proz-mwst-5
+#| field-labels: Weg A, Weg B
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   N = {100, 200, 250, 400, 500, 800}
+#|   r = {10, 20, 25, 50}
+#|   bedingung: N*(100-r)*119 % 100 == 0
+#|   E = N*(100-r)*119/10000
+Ein Gerät kostet netto {{N}} €, die Mehrwertsteuer beträgt 19 %, dazu gibt es {{r}} % Rabatt. Zwei Verkäufer rechnen verschieden:
+
+Weg A: erst den Rabatt auf den Nettopreis, dann die Mehrwertsteuer. Weg B: erst die Mehrwertsteuer, dann den Rabatt auf den Bruttopreis. Was ergibt jeder Weg?
+
+Weg A: _[{{E}}] € Weg B: _[{{E}}] €
+#| loesung
+Weg A: ${{N}} \cdot {{(100-r)/100}} \cdot 1{,}19 = {{E|2}}$ €.
+
+Weg B: ${{N}} \cdot 1{,}19 \cdot {{(100-r)/100}} = {{E|2}}$ €.
+
+Beide Wege geben dasselbe, weil man Faktoren in beliebiger Reihenfolge multiplizieren darf.
+```
+
+::: {.hint}
+Rechne jeden Weg als Produkt aus drei Zahlen – fällt dir etwas auf?
+:::
+
+**Aufgabe 6** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-proz-mwst-6
+#| field-labels: Ersparnis, Endpreis
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   N = {100, 200, 300, 400, 500, 600, 800}
+#|   r = {10, 20, 25, 30, 40, 50}
+#|   B = N*119//100
+#|   S = B*r/100
+#|   E = B*(100-r)/100
+#|   name = {"Mia", "Ben", "Lea", "Emil"}
+Im Skateshop kostet ein Rollen-Set laut Preisschild {{B}} € (inklusive Mehrwertsteuer). Diese Woche gibt {{name}}s Lieblingsladen {{r}} % Rabatt auf den Preis auf dem Schild.
+
+Ersparnis: _[{{S}}] € Endpreis: _[{{E}}] €
+#| loesung
+Ersparnis: ${{B}} \cdot {{r/100}} = {{S|2}}$ €.
+
+Endpreis: ${{B}} - {{S|2}} = {{E|2}}$ € (oder ${{B}} \cdot {{(100-r)/100}}$).
+```
+
+::: {.hint}
+Auf dem Preisschild steht immer der Bruttopreis – daran ändert sich beim Rabatt nichts.
+:::
+
+## 8 · Gemischte Sachaufgaben – entscheide selbst
+
+Prozentwert, Grundwert, Prozentsatz, Veränderung, Wachstumsfaktor, Mehrwertsteuer: Überlege jedes Mal, was gegeben und was gesucht ist.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welches Verfahren?"}
+Ein Pulli kostet nach $20\,\%$ Rabatt noch $64\,€$. Was kostete er vorher?
+
+::: {.schritt frage="Was ist der Grundwert – und welcher Prozentsatz gehört zu 64 €?"}
+**Sortieren:** Der alte Preis ist der Grundwert $G$. Nach dem Rabatt bleiben $100\,\% - 20\,\% = 80\,\%$ übrig, also $80\,\% \;\hat=\; 64\,€$.
+:::
+
+::: {.schritt}
+**Rechnen:** $1\,\% \;\hat=\; 64 : 80 = 0{,}8$ €, also $100\,\% \;\hat=\; 80$ €. Probe: $80 \cdot 0{,}8 = 64$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🎧
+
+```{math-exercise}
+#| label: k7-proz-mischsach-1
+#| mode: numeric
+#| tolerance: 0.01
+Kopfhörer kosten im Laden 59,50 € (inklusive 19 % Mehrwertsteuer). Wie hoch ist der Nettopreis?
+
+_[50] €
+```
+
+::: {.hint}
+Der Bruttopreis ist $119\,\%$.
+:::
+
+::: {.solution}
+$59{,}50 : 1{,}19 = 50$ €.
+:::
+
+**Aufgabe 2** ★★ 🥪
+
+```{math-exercise}
+#| label: k7-proz-mischsach-2
+#| mode: numeric
+#| tolerance: 0.01
+Am Schulkiosk kostet ein Wrap netto 4,00 €. Für Lebensmittel zum Mitnehmen gilt der ermäßigte Satz von 7 % Mehrwertsteuer. Was kostet der Wrap brutto?
+
+_[4.28] €
+```
+
+::: {.hint}
+Faktor: $100\,\% + 7\,\%$.
+:::
+
+::: {.solution}
+$4 \cdot 1{,}07 = 4{,}28$ €.
+:::
+
+**Aufgabe 3** ★★★ 🚲 Zwei Schritte
+
+```{math-exercise}
+#| label: k7-proz-mischsach-3
+#| mode: numeric
+#| tolerance: 0.01
+Ein Mountainbike kostet 600 €. Im Frühjahr steigt der Preis um 15 %, im Herbst sinkt der Frühjahrspreis um 15 %. Wie viel kostet es im Herbst?
+
+_[586.5] €
+```
+
+::: {.hint}
+Der zweite Prozentsatz bezieht sich auf den Frühjahrspreis.
+:::
+
+::: {.solution}
+$600 \cdot 1{,}15 = 690$, dann $690 \cdot 0{,}85 = 586{,}50$ €.
+:::
+
+**Aufgabe 4** ★★ 🏷️
+
+```{math-exercise}
+#| label: k7-proz-mischsach-4
+#| mode: numeric
+#| tolerance: 0.1
+Ein Spiel kostete 80 €, jetzt nur noch 62 €. Um wie viel Prozent wurde es billiger?
+
+_[22.5] %
+```
+
+::: {.hint}
+Wie viel Euro wurden gespart, und wie viel Prozent vom alten Preis ist das?
+:::
+
+::: {.solution}
+$80 - 62 = 18$ €, $\frac{18}{80} = 0{,}225 = 22{,}5\,\%$.
+:::
+
+**Aufgabe 5** ★★★ 🛍️ Zwei Schritte
+
+```{math-exercise}
+#| label: k7-proz-mischsach-5
+#| mode: numeric
+#| tolerance: 0.01
+Werbung im Shop: „Jetzt 30 % billiger – nur noch 84 €!“ Dazu kommen 5 € Versand. Wie viel kostete das Produkt ohne Rabatt, und was zahlt man insgesamt?
+
+Preis ohne Rabatt: _[120] € insgesamt: _[89] €
+```
+
+::: {.hint}
+Der Rabatt betrifft nur den Warenpreis, nicht den Versand.
+:::
+
+::: {.solution}
+$70\,\% \;\hat=\; 84$ €, also $84 : 0{,}7 = 120$ €. Insgesamt $84 + 5 = 89$ €.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-proz-knobel-1
+#| mode: numeric
+#| tolerance: 0.05
+Ein Händler wirbt: „Bei uns zahlen Sie keine Mehrwertsteuer!“ Er gibt dazu auf den Bruttopreis (Netto + 19 % MwSt) einen Rabatt, sodass man genau den Nettopreis zahlt. Wie viel Prozent Rabatt sind das? (auf zwei Nachkommastellen runden)
+
+_[15.97] %
+```
+
+::: {.hint}
+Wähle einen Nettopreis wie 100 €. Wie viel muss man vom Bruttopreis abziehen, und wie viel Prozent vom **Brutto** sind das?
+:::
+
+::: {.solution}
+Netto $100$ €, brutto $119$ €. Rabatt $19$ €, das sind $\frac{19}{119} \approx 0{,}1597 = 15{,}97\,\%$ – nicht $19\,\%$, weil der Grundwert der Bruttopreis ist.
+:::

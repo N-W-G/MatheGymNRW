@@ -4,6 +4,9 @@ description: "Die drei Grundaufgaben der Prozentrechnung."
 engine: markdown
 ---
 
+In Klasse 6 hast du gelernt: Prozent heißt **Hundertstel**, also $25\,\% = \frac{25}{100} = \frac14$. Darauf bauen wir jetzt auf:
+Mit Prozenten rechnest du den **Anteil** an einem Ganzen aus – oder das Ganze selbst.
+
 ::: {.merke}
 | Begriff | Bedeutung | Beispiel |
 |---|---|---|
@@ -18,7 +21,170 @@ $$p = \frac{W}{G} \cdot 100$$
 Merkhilfe: $1\,\% = \frac{1}{100}$ – erst 1 % ausrechnen, dann hochrechnen (Dreisatz).
 :::
 
-## Vorgemacht
+## 1 · Prozentwert berechnen
+
+Gesucht ist der **Teil** vom Ganzen: „Wie viel sind $15\,\%$ von $80$ kg?“ Du kennst $G$ und $p$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Prozentwert gesucht"}
+Ein Tarif hat $40$ GB Datenvolumen. Du hast $35\,\%$ davon verbraucht. Wie viele GB sind das?
+
+::: {.schritt frage="Was ist gegeben, was ist gesucht?"}
+**Sortieren:** Grundwert $G = 40$ GB (das Ganze), Prozentsatz $p = 35$, gesucht ist der Prozentwert $W$.
+:::
+
+::: {.schritt}
+**Dreisatz:** $\;100\,\% \;\hat=\; 40$ GB
+
+$$1\,\% \;\hat=\; 40 : 100 = 0{,}4 \text{ GB}$$
+$$35\,\% \;\hat=\; 0{,}4 \cdot 35 = 14 \text{ GB}$$
+
+::: {.warum}
+Du rechnest erst auf $1\,\%$ herunter und dann auf $35\,\%$ hoch. Als Formel: $W = 40 \cdot \frac{35}{100} = 14$.
+:::
+:::
+
+::: {.schritt}
+**Probe:** $14$ GB von $40$ GB sind $\frac{14}{40} = \frac{35}{100} = 35\,\%$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne den Prozentwert.
+
+```{math-exercise}
+#| label: k7-proz-grund-1
+#| mode: numeric
+#| field-labels: a, b, c
+a) 20 % von 350 €: _[70] €
+b) 15 % von 80 kg: _[12] kg
+c) 2,5 % von 1 200: _[30]
+```
+
+::: {.hint}
+$1\,\%$ von 350 ist 3,5.
+:::
+
+::: {.solution}
+a) $70$ b) $12$ c) $30$
+:::
+
+**Aufgabe 2** ★ 🎟️ Tickets
+
+```{math-exercise}
+#| label: k7-proz-wert-2
+#| zufall: |
+#|   G = {40, 60, 80, 120, 150, 200, 300, 400}
+#|   p = {10, 20, 25, 50}
+#|   bedingung: G*p % 100 == 0
+#|   W = G*p//100
+Zu einem Skatepark-Contest gibt es {{G}} Tickets. {{p}} % davon sind schon verkauft. Wie viele Tickets sind das?
+
+_[{{W}}] Tickets
+#| loesung
+$1\,\%$ sind ${{G}} : 100 = {{G/100}}$ Tickets, also ${{p}}\,\%$: ${{G/100}} \cdot {{p}} = {{W}}$ Tickets.
+```
+
+::: {.hint}
+Rechne erst $1\,\%$ aus oder verwende den Bruch zum Prozentsatz.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k7-proz-wert-3
+#| zufall: |
+#|   G = 20..500 schritt 5
+#|   p = {12, 15, 16, 24, 35, 45, 60, 70, 75, 80}
+#|   bedingung: G*p % 100 == 0
+#|   W = G*p//100
+Berechne ${{p}}\,\%$ von ${{G}}$ kg.
+
+_[{{W}}] kg
+#| loesung
+$W = {{G}} \cdot \frac{ {{p}} }{100} = {{G*p}} : 100 = {{W}}$ kg.
+```
+
+::: {.hint}
+Zuerst Grundwert mal Prozentsatz, dann durch 100.
+:::
+
+**Aufgabe 4** ★★ 💶 Taschengeld
+
+```{math-exercise}
+#| label: k7-proz-wert-4
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   G = 12..95
+#|   p = {4, 6, 8, 12, 15, 35}
+#|   W = G*p/100
+Dein Handyvertrag kostet {{G}} € im Monat. {{p}} % davon sind Gebühren für Zusatzoptionen. Wie viel Euro sind das? (Cent genau)
+
+_[{{W}}] €
+#| loesung
+$W = {{G}} \cdot \frac{ {{p}} }{100} = {{W|2}}$ €.
+```
+
+::: {.hint}
+Das Ergebnis darf Cent haben – zwei Nachkommastellen.
+:::
+
+**Aufgabe 5** ★★★ Anteil vom Anteil
+
+```{math-exercise}
+#| label: k7-proz-wert-5
+#| zufall: |
+#|   G = {160, 200, 240, 400, 800}
+#|   p = {10, 25, 50, 75}
+#|   q = {10, 20, 25, 50}
+#|   bedingung: G*p % 100 == 0
+#|   A = G*p//100
+#|   bedingung: A*q % 100 == 0
+#|   B = A*q//100
+#|   name = {"Mia", "Ben", "Aylin", "Emil"}
+Bei einer Umfrage mit {{G}} Jugendlichen sind {{p}} % unter 14 Jahre alt. Davon spielen {{q}} % mindestens eine Stunde am Tag. {{name}} fragt: Wie viele Jugendliche sind das?
+
+_[{{B}}] Jugendliche
+#| loesung
+Erst die unter 14-Jährigen: ${{p}}\,\%$ von ${{G}}$ sind ${{A}}$.
+
+Dann davon ${{q}}\,\%$: ${{q}}\,\%$ von ${{A}}$ sind ${{B}}$.
+```
+
+::: {.hint}
+Der zweite Prozentsatz bezieht sich nicht auf alle Befragten, sondern auf die Gruppe aus dem ersten Schritt.
+:::
+
+**Aufgabe 6** ★★ 📱 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-proz-wert-6
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   G = {5, 10, 20, 30, 40, 50}
+#|   p = {10, 20, 25, 40, 60, 70, 80}
+#|   W = G*p/100
+#|   name = {"Lea", "Noah", "Ben", "Aylin"}
+{{name}} hat ein Datenvolumen von {{G}} GB im Monat und schon {{p}} % davon verbraucht. Wie viele GB sind das?
+
+_[{{W}}] GB
+#| loesung
+$W = {{G}} \cdot \frac{ {{p}} }{100} = {{W}}$ GB verbraucht.
+```
+
+::: {.hint}
+Das Datenvolumen ist der Grundwert.
+:::
+
+## 2 · Grundwert berechnen
+
+Jetzt ist der **Teil** bekannt und das **Ganze** gesucht: „$30\,\%$ sind 45 Personen – wie viele sind es insgesamt?“
+
+### Vorgemacht
 
 ::: {.schrittweise titel="Grundwert gesucht"}
 Bei einer Umfrage antworten $42$ Personen mit „Ja“. Das sind $35\,\%$ aller Befragten. Wie viele Personen wurden befragt?
@@ -43,46 +209,14 @@ Erst auf $1\,\%$ herunterrechnen, dann auf $100\,\%$ hoch – das klappt bei jed
 :::
 :::
 
-## Deine Aufgaben
+### Deine Aufgaben
 
-**Aufgabe 1:** Berechne den Prozentwert.
-
-```{math-exercise}
-#| label: k7-proz-grund-1
-#| mode: numeric
-#| field-labels: a, b, c
-a) 20 % von 350 €: _[70] €
-b) 15 % von 80 kg: _[12] kg
-c) 2,5 % von 1 200: _[30]
-```
-
-::: {.hint}
-$1\,\%$ von 350 ist 3,5.
-:::
-
-::: {.solution}
-a) $70$ b) $12$ c) $30$
-:::
-
-**Aufgabe 2:** 18 von 24 Schülern haben die Hausaufgaben gemacht. Wie viel Prozent sind das?
-
-```{math-exercise}
-#| label: k7-proz-grund-2
-_[75] %
-```
-
-::: {.hint}
-$\frac{18}{24} = \frac34$.
-:::
-
-::: {.solution}
-$75\,\%$.
-:::
-
-**Aufgabe 3:** 30 % der Mitglieder eines Vereins sind Kinder, das sind 45 Kinder. Wie viele Mitglieder hat der Verein?
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k7-proz-grund-3
+30 % der Mitglieder eines Vereins sind Kinder, das sind 45 Kinder. Wie viele Mitglieder hat der Verein?
+
 _[150] Mitglieder
 ```
 
@@ -94,34 +228,379 @@ $1\,\%$ sind $45 : 30 = 1{,}5$ Mitglieder.
 $1{,}5 \cdot 100 = 150$.
 :::
 
-**Aufgabe 4:** Eine Jacke kostet $80\,€$ und wird um 25 % reduziert. Wie viel spart man, was kostet sie jetzt?
+**Aufgabe 2** ★ 🎮 Level
 
 ```{math-exercise}
-#| label: k7-proz-grund-4
-#| field-labels: Ersparnis, Preis
-Ersparnis: _[20] €
-neuer Preis: _[60] €
+#| label: k7-proz-gw-2
+#| zufall: |
+#|   G = {40, 80, 120, 160, 200, 240, 400, 500}
+#|   p = {10, 20, 25, 50}
+#|   bedingung: G*p % 100 == 0
+#|   W = G*p//100
+In einem Spiel hast du {{p}} % der Level geschafft, das sind {{W}} Level. Wie viele Level hat das Spiel insgesamt?
+
+_[{{G}}] Level
+#| loesung
+${{p}}\,\% \;\hat=\; {{W}}$, also $1\,\% \;\hat=\; {{W}} : {{p}} = {{W/p}}$ und $100\,\% \;\hat=\; {{W/p}} \cdot 100 = {{G}}$.
 ```
 
 ::: {.hint}
-25 % ist ein Viertel.
+Der Prozentwert gehört zum Prozentsatz – erst auf $1\,\%$ rechnen.
 :::
 
-::: {.solution}
-$20\,€$ gespart, $60\,€$ neuer Preis.
-:::
-
-**Aufgabe 5:** ⭐ Ein Preis steigt erst um 10 %, dann sinkt er um 10 %. Vorher kostete die Ware $100\,€$. Was kostet sie am Ende?
+**Aufgabe 3** ★★
 
 ```{math-exercise}
-#| label: k7-proz-grund-5
-_[99] €
+#| label: k7-proz-gw-3
+#| zufall: |
+#|   G = 20..400 schritt 10
+#|   p = {5, 8, 12, 15, 35, 40, 60, 75, 80}
+#|   bedingung: G*p % 100 == 0
+#|   W = G*p//100
+Es gilt ${{p}}\,\% \;\hat=\; {{W}}$ m. Wie viel Meter sind $100\,\%$?
+
+_[{{G}}] m
+#| loesung
+$1\,\% \;\hat=\; {{W}} : {{p}} = {{W/p}}$ m, also $100\,\% \;\hat=\; {{W/p}} \cdot 100 = {{G}}$ m.
+Probe: ${{p}}\,\%$ von ${{G}}$ sind ${{W}}$ ✓
 ```
 
 ::: {.hint}
-Die 10 % beim Senken werden vom **neuen** Preis ($110\,€$) berechnet!
+Teile den Prozentwert durch den Prozentsatz – das ergibt $1\,\%$.
+:::
+
+**Aufgabe 4** ★★ 🎧 Mehr als 100 %
+
+```{math-exercise}
+#| label: k7-proz-gw-4
+#| zufall: |
+#|   G = 20..200 schritt 10
+#|   p = {110, 120, 125, 150, 175, 200, 250}
+#|   bedingung: G*p % 100 == 0
+#|   W = G*p//100
+Das neue Modell eines Kopfhörers kostet {{p}} % des alten Preises, also {{W}} €. Was kostete das alte Modell?
+
+_[{{G}}] €
+#| loesung
+Der alte Preis ist der Grundwert ($100\,\%$). ${{p}}\,\% \;\hat=\; {{W}}$ €, also $1\,\% \;\hat=\; {{W}} : {{p}} = {{W/p}}$ € und $100\,\% \;\hat=\; {{G}}$ €.
+```
+
+::: {.hint}
+Wenn etwas mehr als $100\,\%$ ist, ist der Prozentwert größer als der Grundwert.
+:::
+
+**Aufgabe 5** ★★★ Nach dem Rabatt
+
+```{math-exercise}
+#| label: k7-proz-gw-5
+#| zufall: |
+#|   G = 20..300 schritt 10
+#|   r = {10, 20, 25, 30, 40, 50}
+#|   bedingung: G*(100-r) % 100 == 0
+#|   W = G*(100-r)//100
+#|   name = {"Mia", "Ben", "Lea", "Emil"}
+Nach {{r}} % Rabatt zahlt {{name}} für ein Skateboard-Zubehör {{W}} €. Wie viel kostete es vorher?
+
+_[{{G}}] €
+#| loesung
+Der Rabatt nimmt ${{r}}\,\%$ weg, es bleiben ${{100-r}}\,\%$. Also ${{100-r}}\,\% \;\hat=\; {{W}}$ €, $1\,\% \;\hat=\; {{W/(100-r)}}$ € und $100\,\% \;\hat=\; {{G}}$ €.
+```
+
+::: {.hint}
+Bezahlt wird nicht der volle Preis. Wie viel Prozent bleiben nach dem Rabatt übrig?
+:::
+
+**Aufgabe 6** ★★ 🎥 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-proz-gw-6
+#| zufall: |
+#|   G = {2000, 2500, 4000, 5000, 8000, 10000}
+#|   p = {10, 20, 25, 40, 50}
+#|   W = G*p//100
+Ein Video hat nach dem ersten Tag {{W}} Aufrufe. Das sind {{p}} % aller Aufrufe der ersten Woche. Wie viele Aufrufe hat das Video in der ersten Woche?
+
+_[{{G}}] Aufrufe
+#| loesung
+${{p}}\,\% \;\hat=\; {{W}}$, also $1\,\% \;\hat=\; {{W/p}}$ und $100\,\% \;\hat=\; {{W/p}} \cdot 100 = {{G}}$ Aufrufe.
+```
+
+::: {.hint}
+Die Aufrufe der ganzen Woche sind der Grundwert.
+:::
+
+## 3 · Prozentsatz berechnen
+
+Nun fragen wir nach dem **Anteil in Prozent**: „18 von 24 Schülern – wie viel Prozent?“ Du bildest den Bruch $\frac{W}{G}$ und machst daraus Hundertstel (wie in Klasse 6).
+
+### Vorgemacht
+
+::: {.schrittweise titel="Prozentsatz gesucht"}
+Im Skatepark sind $40$ Plätze im Kurs, $12$ davon sind noch frei. Wie viel Prozent der Plätze sind frei?
+
+::: {.schritt frage="Was ist Teil, was ist Ganzes?"}
+**Sortieren:** Prozentwert $W = 12$ (frei), Grundwert $G = 40$ (alle Plätze). Der Anteil ist der Bruch $\frac{12}{40}$.
+:::
+
+::: {.schritt}
+**Bruch kürzen oder erweitern, bis der Nenner 100 ist:**
+
+$$\frac{12}{40} = \frac{3}{10} = \frac{30}{100} = 30\,\%$$
+
+::: {.warum}
+Prozent sind Hundertstel – dieselbe Idee wie bei Brüchen. Geht der Nenner nicht glatt auf 100, dividiere: $\frac{W}{G} = 12 : 40 = 0{,}3 = 30\,\%$.
+:::
+:::
+
+::: {.schritt}
+**Probe:** $30\,\%$ von $40$ sind $12$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k7-proz-grund-2
+18 von 24 Schülern haben die Hausaufgaben gemacht. Wie viel Prozent sind das?
+
+_[75] %
+```
+
+::: {.hint}
+$\frac{18}{24} = \frac34$.
 :::
 
 ::: {.solution}
-$110\,€ - 11\,€ = 99\,€$ – nicht wieder 100!
+$75\,\%$.
+:::
+
+**Aufgabe 2** ★ 🎟️ Tickets
+
+```{math-exercise}
+#| label: k7-proz-satz-2
+#| zufall: |
+#|   G = {20, 25, 40, 50, 80, 200}
+#|   p = {5, 10, 15, 20, 25, 30, 40, 45, 60, 75, 80}
+#|   bedingung: G*p % 100 == 0
+#|   W = G*p//100
+Für ein Konzert gibt es {{G}} Plätze, davon sind {{W}} schon vergeben. Wie viel Prozent sind das?
+
+_[{{p}}] %
+#| loesung
+$\frac{ {{W}} }{ {{G}} } = {{W}} : {{G}} = {{p/100}} = {{p}}\,\%$.
+```
+
+::: {.hint}
+Teil durch Ganzes – das Ergebnis als Hundertstel schreiben.
+:::
+
+**Aufgabe 3** ★★ Brüche als Prozent
+
+```{math-exercise}
+#| label: k7-proz-satz-3
+#| zufall: |
+#|   n = {4, 5, 8, 10, 20, 25, 40, 50}
+#|   z = 1..49
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+#|   bedingung: z*100 % n == 0
+#|   p = z*100//n
+Schreibe den Bruch $\frac{ {{z}} }{ {{n}} }$ als Prozentsatz.
+
+_[{{p}}] %
+#| loesung
+$\frac{ {{z}} }{ {{n}} } = \frac{ {{p}} }{100} = {{p}}\,\%$, denn der Nenner ${{n}}$ wird mit ${{100/n}}$ zu $100$ erweitert.
+```
+
+::: {.hint}
+Erweitere den Bruch so, dass im Nenner 100 steht – oder dividiere Zähler durch Nenner.
+:::
+
+**Aufgabe 4** ★★ 🏀 Gerundet
+
+```{math-exercise}
+#| label: k7-proz-satz-4
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   G = 30..90
+#|   W = 11..79
+#|   bedingung: W < G
+#|   bedingung: W*100 % G != 0
+#|   p = round(W*100/G, 1)
+#|   name = {"Lea", "Ben", "Aylin", "Emil"}
+{{name}} trifft beim Training {{W}} von {{G}} Freiwürfen. Wie hoch ist die Trefferquote in Prozent? (auf eine Nachkommastelle runden)
+
+_[{{p}}] %
+#| loesung
+$\frac{ {{W}} }{ {{G}} } = {{W}} : {{G}} \approx {{p/100}}$, also etwa ${{p}}\,\%$.
+```
+
+::: {.hint}
+Dividiere im Taschenrechner und rechne mit 100 mal.
+:::
+
+**Aufgabe 5** ★★★ Zwei Quoten vergleichen
+
+```{math-exercise}
+#| label: k7-proz-satz-5
+#| field-labels: Ben, Lea, Unterschied
+#| zufall: |
+#|   G1 = {20, 25, 40, 50}
+#|   p1 = {20, 30, 40, 50, 60, 70, 80}
+#|   bedingung: G1*p1 % 100 == 0
+#|   G2 = {20, 25, 40, 50}
+#|   p2 = {20, 30, 40, 50, 60, 70, 80}
+#|   bedingung: G2*p2 % 100 == 0
+#|   bedingung: p1 > p2
+#|   W1 = G1*p1//100
+#|   W2 = G2*p2//100
+Ben löst {{W1}} von {{G1}} Aufgaben richtig, Lea löst {{W2}} von {{G2}} richtig. Wie viel Prozent hat jeder richtig? Und um wie viele Prozentpunkte liegt Ben vor Lea?
+
+Ben: _[{{p1}}] % Lea: _[{{p2}}] % Unterschied: _[{{p1-p2}}] Prozentpunkte
+#| loesung
+Ben: $\frac{ {{W1}} }{ {{G1}} } = {{p1}}\,\%$. Lea: $\frac{ {{W2}} }{ {{G2}} } = {{p2}}\,\%$.
+
+Unterschied: ${{p1}} - {{p2}} = {{p1-p2}}$ Prozentpunkte.
+```
+
+::: {.hint}
+Die Gesamtzahlen sind verschieden – vergleichen kannst du nur die Prozentsätze. Der Unterschied zweier Prozentsätze heißt Prozentpunkte.
+:::
+
+**Aufgabe 6** ★★ 🎮 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-proz-satz-6
+#| zufall: |
+#|   G = {200, 250, 400, 500, 800, 1000}
+#|   p = {10, 20, 25, 30, 40, 50, 60, 75}
+#|   bedingung: G*p % 100 == 0
+#|   W = G*p//100
+#|   f = 100 - p
+Für das nächste Level in einem Spiel braucht man {{G}} Erfahrungspunkte (XP). Du hast schon {{W}} XP. Wie viel Prozent fehlen noch?
+
+_[{{f}}] %
+#| loesung
+Schon geschafft: $\frac{ {{W}} }{ {{G}} } = {{p}}\,\%$.
+
+Es fehlen $100\,\% - {{p}}\,\% = {{f}}\,\%$.
+```
+
+::: {.hint}
+Zuerst ausrechnen, wie viel Prozent schon da sind.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier ist **nicht** vorgegeben, welche der drei Grundaufgaben es ist. Frag dich: Was ist das Ganze ($G$)? Was ist der Teil ($W$)? Und was ist gesucht?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Grundaufgabe ist das?"}
+Eine Klasse hat $25$ Kinder. $60\,\%$ fahren mit dem Rad zur Schule. Davon sind $20\,\%$ Mädchen. Wie viele Mädchen fahren mit dem Rad?
+
+::: {.schritt frage="Wie viele Kinder fahren mit dem Rad?"}
+**Erster Schritt:** Ganzes $G = 25$, Prozentsatz $60\,\%$, gesucht ist der Teil: $25 \cdot 0{,}6 = 15$ Kinder.
+:::
+
+::: {.schritt}
+**Zweiter Schritt:** Das Ganze ist jetzt nur die Gruppe mit Rad: $G = 15$, $p = 20$. Teil: $15 \cdot 0{,}2 = 3$ Mädchen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🔋
+
+```{math-exercise}
+#| label: k7-proz-misch-1
+#| mode: numeric
+Ein Handy-Akku hat 4 000 mAh Kapazität und zeigt 35 % an. Wie viele mAh sind noch geladen?
+
+_[1400] mAh
+```
+
+::: {.hint}
+Ist die Kapazität der Grundwert oder der Prozentwert?
+:::
+
+::: {.solution}
+$4\,000 \cdot 0{,}35 = 1\,400$ mAh.
+:::
+
+**Aufgabe 2** ★★ 🛹
+
+```{math-exercise}
+#| label: k7-proz-misch-2
+#| mode: numeric
+#| tolerance: 0.01
+Ein Skate-Verein hat 240 Mitglieder, 54 davon sind unter 14 Jahre alt. Wie viel Prozent sind das?
+
+_[22.5] %
+```
+
+::: {.hint}
+Gesucht ist ein Anteil in Prozent.
+:::
+
+::: {.solution}
+$\frac{54}{240} = 0{,}225 = 22{,}5\,\%$.
+:::
+
+**Aufgabe 3** ★★ 💶
+
+```{math-exercise}
+#| label: k7-proz-misch-3
+#| mode: numeric
+Lea gibt 40 % ihres Taschengelds für Snacks aus, das sind 14 €. Wie hoch ist ihr Taschengeld?
+
+_[35] €
+```
+
+::: {.hint}
+Das Taschengeld ist das Ganze.
+:::
+
+::: {.solution}
+$40\,\% \;\hat=\; 14$ €, $1\,\% \;\hat=\; 0{,}35$ €, $100\,\% \;\hat=\; 35$ €.
+:::
+
+**Aufgabe 4** ★★★ 📶 Zwei Schritte
+
+```{math-exercise}
+#| label: k7-proz-misch-4
+#| mode: numeric
+#| tolerance: 0.01
+Dein Tarif hat 20 GB. In der ersten Woche verbrauchst du 45 % davon, in der zweiten Woche die Hälfte (50 %) des Rests. Wie viele GB sind danach noch übrig?
+
+_[5.5] GB
+```
+
+::: {.hint}
+Die Hälfte bezieht sich auf den **Rest** nach Woche 1, nicht auf die 20 GB.
+:::
+
+::: {.solution}
+Woche 1: $20 \cdot 0{,}45 = 9$ GB, Rest $11$ GB. Woche 2: $50\,\%$ von $11 = 5{,}5$ GB verbraucht, Rest $5{,}5$ GB.
+:::
+
+**Aufgabe 5** ★★★ 🛹 Zwei Schritte
+
+```{math-exercise}
+#| label: k7-proz-misch-5
+#| mode: numeric
+Am Samstag besuchen 240 Leute den Skatepark. 35 % davon sind Kinder unter 12 Jahren. Von diesen Kindern leihen sich 25 % einen Helm. Wie viele Kinder leihen einen Helm?
+
+_[21] Kinder
+```
+
+::: {.hint}
+Der zweite Prozentsatz bezieht sich nur auf die Kinder, nicht auf alle Besucher.
+:::
+
+::: {.solution}
+Kinder: $240 \cdot 0{,}35 = 84$. Helm: $84 \cdot 0{,}25 = 21$.
 :::

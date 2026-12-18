@@ -1,0 +1,137 @@
+---
+title: "Test: Prozentrechnung"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+Dezimalzahlen darfst du mit Komma eingeben. Gib bei Geld Cent genau an, wenn nötig.
+
+**Aufgabe 1 – Prozentwert** (3 P.): Berechne.
+
+```{math-exercise}
+#| label: k7-proz-test-1
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| mode: numeric
+#| field-labels: a, b, c
+a) 30 % von 250 €: _[75] €
+b) 12 % von 150 kg: _[18] kg
+c) 7,5 % von 800: _[60]
+```
+
+::: {.solution}
+a) $250 \cdot 0{,}3 = 75$ b) $150 \cdot 0{,}12 = 18$ c) $800 \cdot 0{,}075 = 60$
+:::
+
+**Aufgabe 2 – Grundwert** (2 P.)
+
+```{math-exercise}
+#| label: k7-proz-test-2
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| mode: numeric
+#| field-labels: a, b
+a) 25 % einer Menge sind 45. Wie groß ist die ganze Menge? _[180]
+b) 8 % einer Strecke sind 36 m. Wie lang ist die ganze Strecke? _[450] m
+```
+
+::: {.solution}
+a) $45 : 25 \cdot 100 = 180$ b) $36 : 8 \cdot 100 = 450$
+:::
+
+**Aufgabe 3 – Prozentsatz** (3 P.): Wie viel Prozent?
+
+```{math-exercise}
+#| label: k7-proz-test-3
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| mode: numeric
+#| field-labels: a, b, c
+a) 27 von 36: _[75] %
+b) $\frac{3}{8}$: _[37.5] %
+c) 14 von 56: _[25] %
+```
+
+::: {.solution}
+a) $\frac{27}{36} = 0{,}75$ b) $3 : 8 = 0{,}375$ c) $\frac{14}{56} = \frac14 = 25\,\%$
+:::
+
+**Aufgabe 4 – Prozentuale Veränderung** (2 P.): Um wie viel Prozent hat sich der Wert verändert?
+
+```{math-exercise}
+#| label: k7-proz-test-4
+#| thema: klasse-7/02-prozente/02-veraenderung
+#| mode: numeric
+#| field-labels: a, b
+a) von 40 auf 52 (Zunahme): _[30] %
+b) von 150 auf 120 (Abnahme): _[20] %
+```
+
+::: {.solution}
+a) $\frac{12}{40} = 30\,\%$ b) $\frac{30}{150} = 20\,\%$
+:::
+
+**Aufgabe 5 – Wachstumsfaktor** (4 P.)
+
+```{math-exercise}
+#| label: k7-proz-test-5
+#| thema: klasse-7/02-prozente/02-veraenderung
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) Faktor bei einer Zunahme um 12 %: _[1.12]
+b) Faktor bei einer Abnahme um 35 %: _[0.65]
+c) 240 € steigen um 15 %. Neuer Wert: _[276] €
+d) 60 € sinken um 15 %. Neuer Wert: _[51] €
+```
+
+::: {.solution}
+a) $1{,}12$ b) $1 - 0{,}35 = 0{,}65$ c) $240 \cdot 1{,}15 = 276$ d) $60 \cdot 0{,}85 = 51$
+:::
+
+**Aufgabe 6 – Mehrwertsteuer und Rabatt** (2 P.): Ein Fahrradhelm kostet netto 300 €. Dazu kommen 19 % Mehrwertsteuer, danach gibt es 20 % Rabatt auf den Bruttopreis.
+
+```{math-exercise}
+#| label: k7-proz-test-6
+#| thema: klasse-7/02-prozente/03-rabatt-mwst
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Brutto, Endpreis
+Bruttopreis: _[357] € Endpreis: _[285.6] €
+```
+
+::: {.solution}
+$300 \cdot 1{,}19 = 357$ €, danach $357 \cdot 0{,}8 = 285{,}60$ €.
+:::
+
+**Aufgabe 7 – Rückwärts** (2 P.)
+
+```{math-exercise}
+#| label: k7-proz-test-7
+#| thema: klasse-7/02-prozente/03-rabatt-mwst
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a, b
+a) Nach 20 % Rabatt zahlt Aylin für ein Spiel 48 €. Preis vorher: _[60] €
+b) Ein Buch kostet brutto 10,70 € (7 % Mehrwertsteuer). Nettopreis: _[10] €
+```
+
+::: {.solution}
+a) $48 : 0{,}8 = 60$ b) $10{,}70 : 1{,}07 = 10$
+:::
+
+**Aufgabe 8 – Klasse 7c** (4 P.): In der Klasse 7c sind 28 Kinder. 25 % kommen mit dem Rad zur Schule, 50 % fahren mit dem Bus, die übrigen gehen zu Fuß.
+
+```{math-exercise}
+#| label: k7-proz-test-8
+#| thema: klasse-7/02-prozente/01-grundaufgaben
+#| mode: numeric
+#| field-labels: Rad, Bus, zu Fuß, Prozent zu Fuß
+Rad: _[7] Kinder Bus: _[14] Kinder zu Fuß: _[7] Kinder Anteil zu Fuß: _[25] %
+```
+
+::: {.solution}
+Rad: $28 \cdot 0{,}25 = 7$. Bus: $28 \cdot 0{,}5 = 14$. Zu Fuß: $28 - 7 - 14 = 7$, das sind $\frac{7}{28} = 25\,\%$.
+:::
+
+:::
