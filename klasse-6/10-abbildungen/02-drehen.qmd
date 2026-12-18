@@ -58,41 +58,47 @@ Eine Viertelumdrehung sind $90^\circ$: ${{n}} \cdot 90^\circ = {{90*n}}^\circ$.
 Eine Viertelumdrehung ist ein Viertel von $360^\circ$.
 :::
 
-**Aufgabe 2** ★ 🕐 Der Stundenzeiger
+**Aufgabe 2** ★ 🕐 Die Uhr
 
 ```{math-exercise}
 #| label: k6-abb-dr-2
 #| zufall: |
+#|   z = {1, 2}
 #|   h = 2..11
-Der Stundenzeiger einer Uhr läuft {{h}} Stunden weiter. Um wie viel Grad dreht er sich?
+#|   zw = z == 1 and "Stundenzeiger" or "Minutenzeiger"
+#|   anz = z == 1 and h or 5 * h
+#|   ein = z == 1 and "Stunden" or "Minuten"
+#|   pro = z == 1 and 30 or 6
+Der {{zw}} einer Uhr läuft {{anz}} {{ein}} weiter. Um wie viel Grad dreht er sich?
 
 _[{{30*h}}]$^\circ$
 #| loesung
-Eine Stunde sind $30^\circ$: ${{h}} \cdot 30^\circ = {{30*h}}^\circ$.
+{{z == 1 and "Eine Stunde sind $360^\\circ : 12 = 30^\\circ$." or "Eine Minute sind $360^\\circ : 60 = 6^\\circ$."}} ${{anz}} \cdot {{pro}}^\circ = {{30*h}}^\circ$.
 ```
 
 ::: {.hint}
-Das ganze Zifferblatt hat $12$ Stunden und $360^\circ$.
+Das Zifferblatt hat $12$ Stunden beziehungsweise $60$ Minuten, zusammen $360^\circ$.
 :::
 
-**Aufgabe 3** ★★ ⏱️ Der Minutenzeiger
+**Aufgabe 3** ★★ ⏱️ Wie lange hat sich der Zeiger gedreht?
 
 ```{math-exercise}
 #| label: k6-abb-dr-3
 #| zufall: |
-#|   m = {5, 10, 20, 25, 35, 40, 50, 55}
-Der Minutenzeiger läuft {{m}} Minuten weiter. Um wie viel Grad dreht er sich?
+#|   h = 2..11
+#|   w = 30 * h
+Der Stundenzeiger einer Uhr hat sich um ${{w}}^\circ$ gedreht. Wie viele Stunden sind vergangen?
 
-_[{{6*m}}]$^\circ$
+_[{{h}}] Stunden
 #| loesung
-Eine volle Stunde hat $60$ Minuten und $360^\circ$, also sind es $360^\circ : 60 = 6^\circ$ pro Minute. ${{m}} \cdot 6^\circ = {{6*m}}^\circ$.
+Eine Stunde sind $30^\circ$. ${{w}}^\circ : 30^\circ = {{h}}$.
 ```
 
 ::: {.hint}
-Erst ausrechnen, wie viel Grad eine Minute sind.
+Wie viel Grad ist eine Stunde? Wie oft passt das in den Winkel?
 :::
 
-**Aufgabe 4** ★★ 🎡 Sachaufgabe: Das Riesenrad
+**Aufgabe 4** ★★ 🎠 Sachaufgabe: Das Karussell
 
 ```{math-exercise}
 #| label: k6-abb-dr-4
@@ -100,15 +106,15 @@ Erst ausrechnen, wie viel Grad eine Minute sind.
 #|   n = {12, 15, 18, 20, 24}
 #|   k = 2..7
 #|   u = 360 // n
-Ein Riesenrad hat {{n}} gleich weit auseinander liegende Gondeln. Es dreht sich um {{k}} Gondelplätze weiter. Um wie viel Grad hat es sich gedreht?
+Ein Karussell hat {{n}} gleich weit auseinander stehende Sitze. Es dreht sich um {{k}} Sitzplätze weiter. Um wie viel Grad hat es sich gedreht?
 
 _[{{k*u}}]$^\circ$
 #| loesung
-Zwischen zwei Gondeln liegen $360^\circ : {{n}} = {{u}}^\circ$. ${{k}} \cdot {{u}}^\circ = {{k*u}}^\circ$.
+Zwischen zwei Sitzen liegen $360^\circ : {{n}} = {{u}}^\circ$. ${{k}} \cdot {{u}}^\circ = {{k*u}}^\circ$.
 ```
 
 ::: {.hint}
-Teile erst die volle Umdrehung durch die Zahl der Gondeln.
+Teile erst die volle Umdrehung durch die Zahl der Sitze.
 :::
 
 **Aufgabe 5** ★★★ Mehr als eine Umdrehung
@@ -140,6 +146,8 @@ Im Koordinatensystem ist der **Ursprung** $(0 \mid 0)$ ein bequemes Drehzentrum.
 ::: {.merke}
 - Drehung um $90^\circ$ gegen den Uhrzeigersinn um den Ursprung: $(x \mid y) \to (-y \mid x)$.
 - Zum Beispiel $P(3 \mid 1) \to P'(-1 \mid 3)$.
+- Drehung um $180^\circ$ um den Ursprung: $(x \mid y) \to (-x \mid -y)$.
+- Diese Regeln gelten **nur** für Drehungen **um den Ursprung** und **nur** um $90^\circ$ beziehungsweise $180^\circ$.
 - Der Abstand zum Ursprung bleibt gleich.
 :::
 
@@ -192,7 +200,7 @@ Aus $(x \mid y)$ wird $(-y \mid x)$: Mit $x = {{a}}$ und $y = {{b}}$ ist $P'({{-
 Koordinaten tauschen, dann bei der neuen $x$-Koordinate das Vorzeichen wechseln.
 :::
 
-**Aufgabe 2** ★ Eine Strecke drehen
+**Aufgabe 2** ★ Eine Strecke um $180^\circ$ drehen
 
 ```{math-exercise}
 #| label: k6-abb-dr-7
@@ -203,15 +211,17 @@ Koordinaten tauschen, dann bei der neuen $x$-Koordinate das Vorzeichen wechseln.
 #|   a2 = -5..5
 #|   b2 = -5..5
 #|   bedingung: a1 != a2 or b1 != b2
-Die Strecke $AB$ mit $A({{a1}} \mid {{b1}})$ und $B({{a2}} \mid {{b2}})$ wird um $90^\circ$ gegen den Uhrzeigersinn um den Ursprung gedreht.
+Die Strecke $AB$ mit $A({{a1}} \mid {{b1}})$ und $B({{a2}} \mid {{b2}})$ wird um $180^\circ$ (eine halbe Umdrehung) um den Ursprung gedreht.
 
-$A'($_[{{-b1}}]$\mid$_[{{a1}}]$)$ $B'($_[{{-b2}}]$\mid$_[{{a2}}]$)$
+$A'($_[{{-a1}}]$\mid$_[{{-b1}}]$)$ $B'($_[{{-a2}}]$\mid$_[{{-b2}}]$)$
 #| loesung
-$A'({{-b1}} \mid {{a1}})$ und $B'({{-b2}} \mid {{a2}})$.
+Bei $180^\circ$ wechseln beide Koordinaten das Vorzeichen: $(x \mid y) \to (-x \mid -y)$.
+
+$A'({{-a1}} \mid {{-b1}})$ und $B'({{-a2}} \mid {{-b2}})$.
 ```
 
 ::: {.hint}
-Beide Endpunkte werden nach derselben Regel gedreht.
+Eine halbe Umdrehung bringt jeden Punkt auf die andere Seite des Ursprungs, gleich weit entfernt.
 :::
 
 **Aufgabe 3** ★★ Ein Dreieck drehen
@@ -238,7 +248,7 @@ $A'({{-b1}} \mid {{a1}})$, $B'({{-b2}} \mid {{a2}})$, $C'({{-b3}} \mid {{a3}})$
 Dreh jede Ecke für sich – die Form des Dreiecks bleibt dabei erhalten.
 :::
 
-**Aufgabe 4** ★★ ♟️ Sachaufgabe: Das gedrehte Spielbrett
+**Aufgabe 4** ★★ ♟️ Sachaufgabe: Die Figur dreht sich
 
 ```{math-exercise}
 #| label: k6-abb-dr-9
@@ -249,7 +259,7 @@ Dreh jede Ecke für sich – die Form des Dreiecks bleibt dabei erhalten.
 #|   b = -4..4
 #|   bedingung: a != 0
 #|   bedingung: b != 0
-Beim Brettspiel liegt die Mitte des Bretts im Ursprung. {{name}}s Figur steht auf dem Feld $({{a}} \mid {{b}})$ (Spalte | Reihe). Dann wird das ganze Brett um eine Viertelumdrehung gegen den Uhrzeigersinn gedreht. Auf welchem Feld steht die Figur danach?
+Beim Brettspiel liegt die Mitte des Bretts im Ursprung. Das Brett bleibt liegen, die Felder behalten ihre Nummern. {{name}}s Figur steht auf dem Feld $({{a}} \mid {{b}})$ (Spalte | Reihe). Eine Zauberkarte dreht die **Figur** um eine Viertelumdrehung gegen den Uhrzeigersinn um die Brettmitte. Auf welchem Feld steht die Figur danach?
 
 Spalte: _[{{-b}}] Reihe: _[{{a}}]
 #| loesung
@@ -259,7 +269,7 @@ Die Figur steht auf $({{-b}} \mid {{a}})$.
 ```
 
 ::: {.hint}
-Eine Viertelumdrehung ist eine Drehung um $90^\circ$.
+Eine Viertelumdrehung ist eine Drehung um $90^\circ$ um den Ursprung.
 :::
 
 **Aufgabe 5** ★★★ Zurück zum Original
@@ -303,7 +313,7 @@ Der Punkt $P({{a}} \mid {{b}})$ wird {{n}}-mal hintereinander um $90^\circ$ gege
 
 $($_[{{rx}}]$\mid$_[{{ry}}]$)$
 #| loesung
-Vier Drehungen um $90^\circ$ ergeben $360^\circ$ – dann ist der Punkt wieder am Start. Von ${{n}}$ Drehungen bleiben ${{n}} \bmod 4 = {{q}}$ übrig.
+Vier Drehungen um $90^\circ$ ergeben $360^\circ$ – dann ist der Punkt wieder am Start. Von ${{n}}$ Drehungen bleiben ${{q}}$ übrig (Rest bei ${{n}} : 4$).
 
 Endpunkt: $({{rx}} \mid {{ry}})$
 ```
@@ -371,7 +381,7 @@ Teile die volle Umdrehung durch die Zahl der Ecken.
 #|   n = {4, 5, 6, 8, 10, 12}
 #|   k = 2..4
 #|   u = 360 // n
-Ein regelmäßiges Vieleck mit {{n}} Ecken wird um das {{k}}-Fache seines kleinsten Drehwinkels gedreht. Wie groß ist dieser Drehwinkel?
+Ein regelmäßiges Vieleck mit {{n}} Ecken wird um das {{k}}-Fache seines kleinsten Drehwinkels gedreht. Um wie viel Grad wird insgesamt gedreht?
 
 _[{{k*u}}]$^\circ$
 #| loesung
@@ -404,23 +414,22 @@ Wie oft passt der kleinste Winkel in die volle Umdrehung?
 
 ```{math-exercise}
 #| label: k6-abb-dr-15
-#| mode: string_ci
 #| zufall: |
-#|   n = {3, 4, 5, 6, 8}
+#|   n = {3, 4, 5, 6}
 #|   k = 1..4
 #|   m = {0, 1}
 #|   u = 360 // n
 #|   w = k * u + m * (u // 2)
-#|   ja = m == 0 and "ja" or "nein"
-Ein Windrad hat {{n}} gleiche Flügel. Der Wind dreht es um ${{w}}^\circ$. Sieht es danach genau so aus wie vorher? Schreibe *ja* oder *nein*.
+#|   r = (u - w % u) % u
+Ein Windrad hat {{n}} gleiche Flügel. Der Wind dreht es um ${{w}}^\circ$. Wie viele Grad muss es noch weitergedreht werden, bis es zum nächsten Mal genau so aussieht wie vorher? (Schreibe $0$, wenn es schon genau so aussieht.)
 
-Antwort: __[{{ja}}]
+_[{{r}}]$^\circ$
 #| loesung
-Der kleinste Drehwinkel ist $360^\circ : {{n}} = {{u}}^\circ$. ${{w}}^\circ$ ist {{ja == "ja" and "ein" or "kein"}} Vielfaches von ${{u}}^\circ$. Antwort: {{ja}}.
+Der kleinste Drehwinkel ist $360^\circ : {{n}} = {{u}}^\circ$. ${{w}}^\circ$ ist {{r == 0 and "ein" or "kein"}} Vielfaches von ${{u}}^\circ$.{{r == 0 and " Es fehlen $0^\\circ$." or " Das nächste Vielfache ist " .. (w + r) .. "°, es fehlen also noch " .. r .. "°."}}
 ```
 
 ::: {.hint}
-Prüfe, ob der Drehwinkel ein Vielfaches des kleinsten Winkels ist.
+Prüfe, ob der Drehwinkel ein Vielfaches des kleinsten Winkels ist. Wie weit ist das nächste Vielfache entfernt?
 :::
 
 **Aufgabe 5** ★★★ Bis zur Ausgangslage

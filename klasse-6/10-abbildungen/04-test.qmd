@@ -8,7 +8,7 @@ engine: markdown
 
 ::: {.lp-test}
 
-**Aufgabe 1 – Verschieben** (4 P.): Verschiebe die Punkte. Trage jeweils die Koordinaten des Bildpunkts ein.
+**Aufgabe 1 – Verschieben** (3 P.): Verschiebe die Punkte. Trage jeweils die Koordinaten des Bildpunkts ein.
 
 ```{math-exercise}
 #| label: k6-abb-test-1
@@ -36,7 +36,7 @@ $x$-Richtung: _[7] $y$-Richtung: _[-3]
 $4 - (-3) = 7$ und $-1 - 2 = -3$: 7 nach rechts und 3 nach unten.
 :::
 
-**Aufgabe 3 – Spiegeln** (4 P.): Spiegle $Q(-4 \mid 5)$ an den Koordinatenachsen.
+**Aufgabe 3 – Spiegeln** (3 P.): Spiegle $Q(-4 \mid 5)$ an den Koordinatenachsen.
 
 ```{math-exercise}
 #| label: k6-abb-test-3
@@ -64,7 +64,7 @@ $($_[3]$\mid$_[6]$)$
 Noch einmal an der $x$-Achse spiegeln: $(3 \mid 6)$.
 :::
 
-**Aufgabe 5 – Drehen um den Ursprung** (4 P.): Drehe jeden Punkt um $90^\circ$ gegen den Uhrzeigersinn um den Ursprung.
+**Aufgabe 5 – Drehen um den Ursprung** (3 P.): Drehe jeden Punkt um $90^\circ$ gegen den Uhrzeigersinn um den Ursprung.
 
 ```{math-exercise}
 #| label: k6-abb-test-5
@@ -84,7 +84,7 @@ Regel: $(x \mid y) \to (-y \mid x)$. $P'(2 \mid 5)$, $Q'(-4 \mid -3)$.
 ```{math-exercise}
 #| label: k6-abb-test-6
 #| thema: klasse-6/10-abbildungen/02-drehen
-#| field-labels: Stundenzeiger, Minutenzeiger, Windrad
+#| field-labels: Stundenzeiger, Minutenzeiger, Fünfeck
 a) der Stundenzeiger von 2 Uhr bis 6 Uhr? _[120]$^\circ$
 
 b) der Minutenzeiger in 25 Minuten? _[150]$^\circ$
@@ -96,54 +96,62 @@ c) ein regelmäßiges Fünfeck um seinen Mittelpunkt bis zur nächsten Deckungsl
 a) $4 \cdot 30^\circ = 120^\circ$ b) $25 \cdot 6^\circ = 150^\circ$ c) $360^\circ : 5 = 72^\circ$
 :::
 
-**Aufgabe 7 – Winkel um einen Punkt** (4 P.):
+**Aufgabe 7 – 🎡 Sachaufgabe zum Drehen** (4 P.): Ein Glücksrad hat 10 gleich große Felder und dreht sich um 4 Felder weiter. Wie viel Grad entspricht das, und wie viele Felder entsprechen einer halben Umdrehung?
+
+```{math-exercise}
+#| label: k6-abb-test-10
+#| thema: klasse-6/10-abbildungen/02-drehen
+#| field-labels: Winkel, Felder
+Winkel: _[144]$^\circ$ Felder bei halber Umdrehung: _[5]
+```
+
+::: {.solution}
+Ein Feld sind $360^\circ : 10 = 36^\circ$, also $4 \cdot 36^\circ = 144^\circ$. Eine halbe Umdrehung sind $180^\circ$: $180 : 36 = 5$ Felder.
+:::
+
+**Aufgabe 8 – Winkel um einen Punkt** (4 P.):
 
 ```{math-exercise}
 #| label: k6-abb-test-7
 #| thema: klasse-6/10-abbildungen/03-parkettierungen
-#| field-labels: Quadrate, Sechsecke, Fehlender Winkel, Lücke
+#| field-labels: Quadrate, Fehlender Winkel, Lücke
 a) Wie viele Quadrate passen genau um einen Punkt? _[4]
 
-b) Wie viele regelmäßige Sechsecke ($120^\circ$) passen genau um einen Punkt? _[3]
+b) Ein Quadrat ($90^\circ$), ein Sechseck ($120^\circ$) und ein Dreieck ($60^\circ$) liegen an einem Punkt. Wie groß ist der Winkel, der bis $360^\circ$ fehlt? _[90]$^\circ$
 
-c) Ein Quadrat ($90^\circ$), ein Sechseck ($120^\circ$) und ein Dreieck ($60^\circ$) liegen an einem Punkt. Wie groß ist der Winkel, der bis $360^\circ$ fehlt? _[90]$^\circ$
-
-d) Drei regelmäßige Fünfecke ($108^\circ$) liegen an einem Punkt. Wie groß ist die Lücke? _[36]$^\circ$
+c) Drei regelmäßige Fünfecke ($108^\circ$) liegen an einem Punkt. Wie groß ist die Lücke? _[36]$^\circ$
 ```
 
 ::: {.solution}
-a) $360 : 90 = 4$ b) $360 : 120 = 3$ c) $360 - 90 - 120 - 60 = 90$ d) $360 - 3 \cdot 108 = 36$
+a) $360 : 90 = 4$ b) $360 - 90 - 120 - 60 = 90$ c) $360 - 3 \cdot 108 = 36$
 :::
 
-**Aufgabe 8 – Parkettiert das Vieleck allein?** (3 P.): Schreibe jeweils *ja* oder *nein*.
+**Aufgabe 9 – Parkettiert das Vieleck allein?** (2 P.): Wie viele der folgenden regelmäßigen Vielecke passen genau um einen Punkt? Schreibe $0$, wenn es nicht genau aufgeht.
 
 ```{math-exercise}
 #| label: k6-abb-test-8
 #| thema: klasse-6/10-abbildungen/03-parkettierungen
-#| mode: string_ci
-#| field-labels: Dreieck, Achteck, Sechseck
-a) gleichseitiges Dreieck ($60^\circ$): __[ja]
+#| field-labels: Dreieck, Achteck
+a) gleichseitiges Dreieck ($60^\circ$): _[6] Stück
 
-b) regelmäßiges Achteck ($135^\circ$): __[nein]
-
-c) regelmäßiges Sechseck ($120^\circ$): __[ja]
+b) regelmäßiges Achteck ($135^\circ$): _[0] Stück
 ```
 
 ::: {.solution}
-a) $360 : 60 = 6$, geht auf: ja. b) $360 : 135 = 2{,}67$, geht nicht auf: nein. c) $360 : 120 = 3$: ja.
+a) $360 : 60 = 6$, geht auf. b) $360 : 135 = 2{,}67$, geht nicht auf: $0$.
 :::
 
-**Aufgabe 9 – 🏔️ Sachaufgabe** (4 P.): Ein Berggipfel liegt bei $G(-3 \mid 4)$. Die Seeoberfläche ist die $x$-Achse, ein Kästchen sind $10\,\text{m}$. Das Spiegelbild im See entsteht durch Spiegelung an der $x$-Achse. Gib die Koordinaten von $G'$ an und wie weit $G$ und $G'$ voneinander entfernt sind.
+**Aufgabe 10 – 🧱 Sachaufgabe zu Parkett** (4 P.): Beim Pflastern treffen sich an einer Ecke 2 Quadrate ($90^\circ$ je Stück) und 2 gleichseitige Dreiecke ($60^\circ$ je Stück). Wie groß ist die Lücke bis $360^\circ$, und wie viele weitere gleichseitige Dreiecke passen noch hinein?
 
 ```{math-exercise}
 #| label: k6-abb-test-9
-#| thema: klasse-6/10-abbildungen/01-verschieben-spiegeln
-#| field-labels: x, y, Abstand
-$G'($_[-3]$\mid$_[-4]$)$ Abstand: _[80] m
+#| thema: klasse-6/10-abbildungen/03-parkettierungen
+#| field-labels: Lücke, Dreiecke
+Lücke: _[60]$^\circ$ Weitere Dreiecke: _[1]
 ```
 
 ::: {.solution}
-$G'(-3 \mid -4)$. Der Abstand ist $4 + 4 = 8$ Kästchen, also $80\,\text{m}$.
+$2 \cdot 90^\circ + 2 \cdot 60^\circ = 300^\circ$. Lücke: $360^\circ - 300^\circ = 60^\circ$. Ein Dreieck hat $60^\circ$, also passt noch genau $1$ Dreieck.
 :::
 
 :::

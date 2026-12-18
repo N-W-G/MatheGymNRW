@@ -4,7 +4,7 @@ description: "Figuren im Koordinatensystem verschieben und an den Koordinatenach
 engine: markdown
 ---
 
-Wenn du eine Figur auf einen Stempel schiebst, ohne sie zu drehen, **verschiebst** du sie. Wenn du sie an einer Linie umklappst wie ein Blatt Papier, **spiegelst** du sie. In beiden Fällen entsteht ein **Bild**, das genauso aussieht wie das **Original** – nur an einer anderen Stelle. Im Koordinatensystem kannst du das mit Zahlen genau beschreiben.
+Wenn du eine Figur über den Tisch schiebst, ohne sie zu drehen, **verschiebst** du sie. Wenn du sie an einer Linie umklappst wie ein Blatt Papier, **spiegelst** du sie. In beiden Fällen entsteht ein **Bild**, das genauso aussieht wie das **Original** – nur an einer anderen Stelle. Im Koordinatensystem kannst du das mit Zahlen genau beschreiben.
 
 ::: {.merke}
 - **Verschiebung:** Jeder Punkt wandert gleich weit in dieselbe Richtung. Bei „3 nach rechts, 2 nach oben“ wird aus $P(1 \mid 1)$ der Punkt $P'(4 \mid 3)$.
@@ -157,7 +157,7 @@ Endfeld: $({{a+x1-x2}} \mid {{b+y1+y2}})$
 Rechne die beiden Züge nacheinander. Rechts und oben erhöhen, links verkleinert die Spalte.
 :::
 
-**Aufgabe 5** ★★★ Zurück zum Original
+**Aufgabe 5** ★★ Zurück zum Original
 
 ```{math-exercise}
 #| label: k6-abb-vs-7
@@ -251,7 +251,7 @@ Rechne „neu minus alt“ für jede Koordinate. Das Vorzeichen sagt dir die Ric
 <svg viewBox="0 0 342 256" width="342" style="max-width:100%;height:auto;" role="img" aria-label="Dreieck ABC und sein verschobenes Bild A Strich B Strich C Strich"><g font-family="inherit" font-size="12" fill="#2b3648"><line x1="20" y1="234" x2="20" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="48" y1="234" x2="48" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="76" y1="234" x2="76" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="104" y1="234" x2="104" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="132" y1="234" x2="132" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="160" y1="234" x2="160" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="188" y1="234" x2="188" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="216" y1="234" x2="216" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="244" y1="234" x2="244" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="272" y1="234" x2="272" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="300" y1="234" x2="300" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="328" y1="234" x2="328" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="234" x2="328" y2="234" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="206" x2="328" y2="206" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="178" x2="328" y2="178" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="150" x2="328" y2="150" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="122" x2="328" y2="122" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="94" x2="328" y2="94" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="66" x2="328" y2="66" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="38" x2="328" y2="38" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="10" x2="328" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="188" y1="234" x2="188" y2="4" stroke="#2b3648" stroke-width="1.8"/><polygon points="188,1 184.5,8 191.5,8" fill="#2b3648"/><text x="196" y="9" font-size="11" font-style="italic">y</text><line x1="20" y1="150" x2="334" y2="150" stroke="#2b3648" stroke-width="1.8"/><polygon points="337,150 330,146.5 330,153.5" fill="#2b3648"/><text x="331" y="144" font-size="11" font-style="italic">x</text><text x="20" y="161" font-size="10" text-anchor="middle" fill="#868e96">−6</text><text x="48" y="161" font-size="10" text-anchor="middle" fill="#868e96">−5</text><text x="76" y="161" font-size="10" text-anchor="middle" fill="#868e96">−4</text><text x="104" y="161" font-size="10" text-anchor="middle" fill="#868e96">−3</text><text x="132" y="161" font-size="10" text-anchor="middle" fill="#868e96">−2</text><text x="160" y="161" font-size="10" text-anchor="middle" fill="#868e96">−1</text><text x="216" y="161" font-size="10" text-anchor="middle" fill="#868e96">1</text><text x="244" y="161" font-size="10" text-anchor="middle" fill="#868e96">2</text><text x="272" y="161" font-size="10" text-anchor="middle" fill="#868e96">3</text><text x="300" y="161" font-size="10" text-anchor="middle" fill="#868e96">4</text><text x="328" y="161" font-size="10" text-anchor="middle" fill="#868e96">5</text><text x="183" y="237.5" font-size="10" text-anchor="end" fill="#868e96">−3</text><text x="183" y="209.5" font-size="10" text-anchor="end" fill="#868e96">−2</text><text x="183" y="181.5" font-size="10" text-anchor="end" fill="#868e96">−1</text><text x="183" y="125.5" font-size="10" text-anchor="end" fill="#868e96">1</text><text x="183" y="97.5" font-size="10" text-anchor="end" fill="#868e96">2</text><text x="183" y="69.5" font-size="10" text-anchor="end" fill="#868e96">3</text><text x="183" y="41.5" font-size="10" text-anchor="end" fill="#868e96">4</text><text x="183" y="13.5" font-size="10" text-anchor="end" fill="#868e96">5</text><text x="183" y="161" font-size="10" text-anchor="end" fill="#868e96">0</text><polygon points="48,206 132,206 76,150" fill="#d0ebff" fill-opacity=".7" stroke="#3b5bdb" stroke-width="2.2" stroke-linejoin="round"/><circle cx="48" cy="206" r="3.2" fill="#3b5bdb"/><text x="37.3" y="215.4" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">A</text><circle cx="132" cy="206" r="3.2" fill="#3b5bdb"/><text x="143.1" y="214.5" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">B</text><circle cx="76" cy="150" r="3.2" fill="#3b5bdb"/><text x="73.1" y="142.4" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">C</text><polygon points="216,94 300,94 244,38" fill="#ffe8cc" fill-opacity=".7" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round"/><circle cx="216" cy="94" r="3.2" fill="#e8590c"/><text x="205.3" y="103.4" font-size="13" font-weight="bold" fill="#e8590c" text-anchor="middle">A'</text><circle cx="300" cy="94" r="3.2" fill="#e8590c"/><text x="311.1" y="102.5" font-size="13" font-weight="bold" fill="#e8590c" text-anchor="middle">B'</text><circle cx="244" cy="38" r="3.2" fill="#e8590c"/><text x="241.1" y="30.4" font-size="13" font-weight="bold" fill="#e8590c" text-anchor="middle">C'</text></g></svg>
 ```
 
-Das Dreieck $ABC$ (blau) wird auf das Dreieck $A'B'C'$ (orange) verschoben. Beachte: $A(-5 \mid -2)$ und $A'(1 \mid 2)$.
+Das Dreieck $ABC$ (blau) wird auf das Dreieck $A'B'C'$ (orange) verschoben. Lies die Verschiebung ab: Wie viele Kästchen geht es von $A$ nach $A'$ in $x$-Richtung und in $y$-Richtung (rechts und oben positiv)?
 
 ```{math-exercise}
 #| label: k6-abb-vs-9
@@ -319,39 +319,31 @@ Negative Zahlen bedeuten Westen bzw. Süden.
 Ziel minus Start, getrennt für die $x$- und die $y$-Koordinate.
 :::
 
-**Aufgabe 5** ★★★ Zwei Verschiebungen hintereinander
+**Aufgabe 5** ★★★ Die zweite Verschiebung gesucht
 
 ```{math-exercise}
 #| label: k6-abb-vs-12
 #| field-labels: x-Richtung, y-Richtung
 #| zufall: |
-#|   p1 = 1..6
-#|   q1 = 1..6
-#|   p2 = 1..6
-#|   q2 = 1..6
-#|   r1 = {1, 2}
-#|   t1 = {1, 2}
-#|   r2 = {1, 2}
-#|   t2 = {1, 2}
-#|   w1x = r1 == 1 and "nach rechts" or "nach links"
-#|   w1y = t1 == 1 and "nach oben" or "nach unten"
-#|   w2x = r2 == 1 and "nach rechts" or "nach links"
-#|   w2y = t2 == 1 and "nach oben" or "nach unten"
-#|   s1x = r1 == 1 and p1 or -p1
-#|   s1y = t1 == 1 and q1 or -q1
-#|   s2x = r2 == 1 and p2 or -p2
-#|   s2y = t2 == 1 and q2 or -q2
-Ein Punkt wird zuerst um {{p1}} {{w1x}} und {{q1}} {{w1y}} verschoben, dann um {{p2}} {{w2x}} und {{q2}} {{w2y}}. Mit **einer einzigen** Verschiebung kommt man vom Start gleich zum Endpunkt. Wie lautet sie (rechts/oben positiv)?
+#|   s1x = -6..6
+#|   s1y = -6..6
+#|   gx = -8..8
+#|   gy = -8..8
+#|   bedingung: s1x != 0
+#|   bedingung: s1y != 0
+#|   bedingung: gx != s1x
+#|   bedingung: gy != s1y
+Ein Punkt wird zuerst um $({{s1x}} \mid {{s1y}})$ verschoben (rechts und oben positiv) und danach noch ein zweites Mal. Insgesamt hat er sich um $({{gx}} \mid {{gy}})$ bewegt. Wie lautet die **zweite** Verschiebung?
 
-$x$-Richtung: _[{{s1x+s2x}}] $y$-Richtung: _[{{s1y+s2y}}]
+$x$-Richtung: _[{{gx-s1x}}] $y$-Richtung: _[{{gy-s1y}}]
 #| loesung
-$x$: ${{s1x}} + ({{s2x}}) = {{s1x+s2x}}$. $y$: ${{s1y}} + ({{s2y}}) = {{s1y+s2y}}$.
+Gesamt minus erste Verschiebung. $x$: ${{gx}} - ({{s1x}}) = {{gx-s1x}}$, $y$: ${{gy}} - ({{s1y}}) = {{gy-s1y}}$.
 
-Die gesamte Verschiebung ist $({{s1x+s2x}} \mid {{s1y+s2y}})$.
+Die zweite Verschiebung ist $({{gx-s1x}} \mid {{gy-s1y}})$.
 ```
 
 ::: {.hint}
-Zähle alle Schritte nach rechts positiv, alle nach links negativ – und genauso oben und unten.
+Die beiden Verschiebungen zusammen ergeben die gesamte. Was fehlt noch zur gesamten Verschiebung?
 :::
 
 ## 3 · Figuren an den Koordinatenachsen spiegeln
@@ -362,6 +354,7 @@ Die $x$-Achse und die $y$-Achse wirken wie Spiegel. Ein Bildpunkt liegt auf der 
 - An der $y$-Achse: $(x \mid y) \to (-x \mid y)$.
 - An der $x$-Achse: $(x \mid y) \to (x \mid -y)$.
 - Punkte **auf** der Spiegelachse bleiben an ihrem Platz.
+- Das Spiegeln einzelner Punkte kennst du schon aus K6 › Ganze Zahlen. Hier geht es um die **Abbildung**: Original und Bild, ganze Figuren und das Rückgängigmachen.
 :::
 
 ### Vorgemacht
@@ -388,30 +381,7 @@ $B$ ist $4$ Kästchen von der $y$-Achse entfernt. $B'$ liegt auf der anderen Sei
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ Einen Punkt an beiden Achsen spiegeln
-
-```{math-exercise}
-#| label: k6-abb-vs-2
-#| field-labels: y-Achse x, y-Achse y, x-Achse x, x-Achse y
-#| zufall: |
-#|   a = -8..8
-#|   b = -8..8
-#|   bedingung: a != 0
-#|   bedingung: b != 0
-Spiegle $Q({{a}} \mid {{b}})$ einmal an der $y$-Achse und einmal an der $x$-Achse.
-
-an der $y$-Achse: $x =$ _[{{-a}}] $y =$ _[{{b}}]
-
-an der $x$-Achse: $x =$ _[{{a}}] $y =$ _[{{-b}}]
-#| loesung
-An der $y$-Achse wechselt $x$ das Vorzeichen: $({{-a}} \mid {{b}})$. An der $x$-Achse wechselt $y$ das Vorzeichen: $({{a}} \mid {{-b}})$.
-```
-
-::: {.hint}
-Siehe Merkkasten: Die Koordinate, die **nicht** zur Achse gehört, wechselt das Vorzeichen.
-:::
-
-**Aufgabe 2** ★ Ein Dreieck an der $y$-Achse
+**Aufgabe 1** ★ Ein Dreieck an der $y$-Achse
 
 ```{=html}
 <svg viewBox="0 0 258 224" width="258" style="max-width:100%;height:auto;" role="img" aria-label="Dreieck PQR im zweiten Quadranten"><g font-family="inherit" font-size="12" fill="#2b3648"><line x1="20" y1="202" x2="20" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="52" y1="202" x2="52" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="84" y1="202" x2="84" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="116" y1="202" x2="116" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="148" y1="202" x2="148" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="180" y1="202" x2="180" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="212" y1="202" x2="212" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="244" y1="202" x2="244" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="202" x2="244" y2="202" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="170" x2="244" y2="170" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="138" x2="244" y2="138" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="106" x2="244" y2="106" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="74" x2="244" y2="74" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="42" x2="244" y2="42" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="10" x2="244" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="212" y1="202" x2="212" y2="4" stroke="#2b3648" stroke-width="1.8"/><polygon points="212,1 208.5,8 215.5,8" fill="#2b3648"/><text x="220" y="9" font-size="11" font-style="italic">y</text><line x1="20" y1="170" x2="250" y2="170" stroke="#2b3648" stroke-width="1.8"/><polygon points="253,170 246,166.5 246,173.5" fill="#2b3648"/><text x="247" y="164" font-size="11" font-style="italic">x</text><text x="20" y="181" font-size="10" text-anchor="middle" fill="#868e96">−6</text><text x="52" y="181" font-size="10" text-anchor="middle" fill="#868e96">−5</text><text x="84" y="181" font-size="10" text-anchor="middle" fill="#868e96">−4</text><text x="116" y="181" font-size="10" text-anchor="middle" fill="#868e96">−3</text><text x="148" y="181" font-size="10" text-anchor="middle" fill="#868e96">−2</text><text x="180" y="181" font-size="10" text-anchor="middle" fill="#868e96">−1</text><text x="244" y="181" font-size="10" text-anchor="middle" fill="#868e96">1</text><text x="207" y="205.5" font-size="10" text-anchor="end" fill="#868e96">−1</text><text x="207" y="141.5" font-size="10" text-anchor="end" fill="#868e96">1</text><text x="207" y="109.5" font-size="10" text-anchor="end" fill="#868e96">2</text><text x="207" y="77.5" font-size="10" text-anchor="end" fill="#868e96">3</text><text x="207" y="45.5" font-size="10" text-anchor="end" fill="#868e96">4</text><text x="207" y="13.5" font-size="10" text-anchor="end" fill="#868e96">5</text><text x="207" y="181" font-size="10" text-anchor="end" fill="#868e96">0</text><polygon points="148,138 52,106 116,42" fill="#d0ebff" fill-opacity=".7" stroke="#3b5bdb" stroke-width="2.2" stroke-linejoin="round"/><circle cx="148" cy="138" r="3.2" fill="#3b5bdb"/><text x="156.5" y="150.5" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">P</text><circle cx="52" cy="106" r="3.2" fill="#3b5bdb"/><text x="40.2" y="112.4" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">Q</text><circle cx="116" cy="42" r="3.2" fill="#3b5bdb"/><text x="118.4" y="34.2" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">R</text></g></svg>
@@ -433,7 +403,7 @@ Lies zuerst $P$, $Q$ und $R$ ab. Dann wechselt bei jeder Ecke die $x$-Koordinate
 $P(-2 \mid 1)$, $Q(-5 \mid 2)$, $R(-3 \mid 4)$ werden zu $P'(2 \mid 1)$, $Q'(5 \mid 2)$, $R'(3 \mid 4)$.
 :::
 
-**Aufgabe 3** ★★ Ein Viereck an der $x$-Achse
+**Aufgabe 2** ★★ Ein Viereck an der $x$-Achse
 
 ```{=html}
 <svg viewBox="0 0 258 256" width="258" style="max-width:100%;height:auto;" role="img" aria-label="Viereck ABCD im ersten Quadranten"><g font-family="inherit" font-size="12" fill="#2b3648"><line x1="20" y1="234" x2="20" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="52" y1="234" x2="52" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="84" y1="234" x2="84" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="116" y1="234" x2="116" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="148" y1="234" x2="148" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="180" y1="234" x2="180" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="212" y1="234" x2="212" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="244" y1="234" x2="244" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="234" x2="244" y2="234" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="202" x2="244" y2="202" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="170" x2="244" y2="170" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="138" x2="244" y2="138" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="106" x2="244" y2="106" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="74" x2="244" y2="74" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="42" x2="244" y2="42" stroke="#d5deec" stroke-width="1"/><line x1="20" y1="10" x2="244" y2="10" stroke="#d5deec" stroke-width="1"/><line x1="52" y1="234" x2="52" y2="4" stroke="#2b3648" stroke-width="1.8"/><polygon points="52,1 48.5,8 55.5,8" fill="#2b3648"/><text x="60" y="9" font-size="11" font-style="italic">y</text><line x1="20" y1="202" x2="250" y2="202" stroke="#2b3648" stroke-width="1.8"/><polygon points="253,202 246,198.5 246,205.5" fill="#2b3648"/><text x="247" y="196" font-size="11" font-style="italic">x</text><text x="20" y="213" font-size="10" text-anchor="middle" fill="#868e96">−1</text><text x="84" y="213" font-size="10" text-anchor="middle" fill="#868e96">1</text><text x="116" y="213" font-size="10" text-anchor="middle" fill="#868e96">2</text><text x="148" y="213" font-size="10" text-anchor="middle" fill="#868e96">3</text><text x="180" y="213" font-size="10" text-anchor="middle" fill="#868e96">4</text><text x="212" y="213" font-size="10" text-anchor="middle" fill="#868e96">5</text><text x="244" y="213" font-size="10" text-anchor="middle" fill="#868e96">6</text><text x="47" y="237.5" font-size="10" text-anchor="end" fill="#868e96">−1</text><text x="47" y="173.5" font-size="10" text-anchor="end" fill="#868e96">1</text><text x="47" y="141.5" font-size="10" text-anchor="end" fill="#868e96">2</text><text x="47" y="109.5" font-size="10" text-anchor="end" fill="#868e96">3</text><text x="47" y="77.5" font-size="10" text-anchor="end" fill="#868e96">4</text><text x="47" y="45.5" font-size="10" text-anchor="end" fill="#868e96">5</text><text x="47" y="13.5" font-size="10" text-anchor="end" fill="#868e96">6</text><text x="47" y="213" font-size="10" text-anchor="end" fill="#868e96">0</text><polygon points="84,138 212,170 180,74 116,42" fill="#d0ebff" fill-opacity=".7" stroke="#3b5bdb" stroke-width="2.2" stroke-linejoin="round"/><circle cx="84" cy="138" r="3.2" fill="#3b5bdb"/><text x="73.3" y="147.4" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">A</text><circle cx="212" cy="170" r="3.2" fill="#3b5bdb"/><text x="220.5" y="182.5" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">B</text><circle cx="180" cy="74" r="3.2" fill="#3b5bdb"/><text x="188.5" y="69.5" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">C</text><circle cx="116" cy="42" r="3.2" fill="#3b5bdb"/><text x="110.6" y="35.3" font-size="13" font-weight="bold" fill="#3b5bdb" text-anchor="middle">D</text></g></svg>
@@ -455,6 +425,37 @@ An der $x$-Achse wechselt jedes Mal die $y$-Koordinate das Vorzeichen. Die $x$-K
 $A(1 \mid 2)$, $B(5 \mid 1)$, $C(4 \mid 4)$, $D(2 \mid 5)$ werden zu $A'(1 \mid -2)$, $B'(5 \mid -1)$, $C'(4 \mid -4)$, $D'(2 \mid -5)$.
 :::
 
+**Aufgabe 3** ★★ Welche Achse?
+
+```{math-exercise}
+#| label: k6-abb-vs-2
+#| field-labels: Q'x, Q'y
+#| zufall: |
+#|   a = -8..8
+#|   b = -8..8
+#|   e = -8..8
+#|   f = -8..8
+#|   p = {1, 2}
+#|   c = p == 1 and -a or a
+#|   d = p == 1 and b or -b
+#|   w = p == 1 and "$y$-Achse" or "$x$-Achse"
+#|   qx = p == 1 and -e or e
+#|   qy = p == 1 and f or -f
+#|   bedingung: a != 0
+#|   bedingung: b != 0
+#|   bedingung: e != 0
+#|   bedingung: f != 0
+Der Punkt $P({{a}} \mid {{b}})$ wird an einer der beiden Koordinatenachsen gespiegelt, sein Bild ist $P'({{c}} \mid {{d}})$. Welche Achse es war, steht nicht dabei. Spiegle $Q({{e}} \mid {{f}})$ an **derselben** Achse.
+
+$Q'($_[{{qx}}]$\mid$_[{{qy}}]$)$
+#| loesung
+Bei $P$ hat sich {{p == 1 and "die $x$-Koordinate" or "die $y$-Koordinate"}} im Vorzeichen geändert: Es war die {{w}}. Für $Q$ gilt dasselbe: $Q'({{qx}} \mid {{qy}})$.
+```
+
+::: {.hint}
+Vergleiche $P$ und $P'$: Welche Koordinate hat das Vorzeichen gewechselt?
+:::
+
 **Aufgabe 4** ★★ 🏔️ Sachaufgabe: Der Gipfel im See
 
 ```{math-exercise}
@@ -464,61 +465,73 @@ $A(1 \mid 2)$, $B(5 \mid 1)$, $C(4 \mid 4)$, $D(2 \mid 5)$ werden zu $A'(1 \mid 
 #|   a = -6..6
 #|   h = 2..8
 #|   bedingung: a != 0
-Ein Berggipfel spiegelt sich in einem ruhigen See. Die Seeoberfläche ist die $x$-Achse, ein Kästchen sind $10\,\text{m}$. Der Gipfel liegt bei $G({{a}} \mid {{h}})$. Wo liegt die Spitze des Spiegelbilds $G'$, und wie weit sind $G$ und $G'$ voneinander entfernt?
+Ein Berggipfel spiegelt sich in einem ruhigen See. Die Seeoberfläche ist die $x$-Achse, ein Kästchen sind $100\,\text{m}$. Der Gipfel liegt bei $G({{a}} \mid {{h}})$. Wo liegt die Spitze des Spiegelbilds $G'$, und wie weit sind $G$ und $G'$ voneinander entfernt?
 
-$G'($_[{{a}}]$\mid$_[{{-h}}]$)$ Abstand: _[{{20*h}}] m
+$G'($_[{{a}}]$\mid$_[{{-h}}]$)$ Abstand: _[{{200*h}}] m
 #| loesung
-Spiegelung an der $x$-Achse: $G'({{a}} \mid {{-h}})$. Der Gipfel ist ${{h}}$ Kästchen über dem See, das Spiegelbild ${{h}}$ Kästchen darunter, zusammen ${{2*h}}$ Kästchen, also ${{20*h}}\,\text{m}$.
+Spiegelung an der $x$-Achse: $G'({{a}} \mid {{-h}})$. Der Gipfel ist ${{h}}$ Kästchen über dem See, das Spiegelbild ${{h}}$ Kästchen darunter, zusammen ${{2*h}}$ Kästchen, also ${{200*h}}\,\text{m}$.
 ```
 
 ::: {.hint}
 Die Entfernung zwischen Original und Bild ist doppelt so groß wie der Abstand zur Spiegelachse.
 :::
 
-**Aufgabe 5** ★★★ Zurück zum Original
+**Aufgabe 5** ★★★ Fehler finden
 
 ```{math-exercise}
 #| label: k6-abb-vs-3
-#| field-labels: x, y
+#| field-labels: x, y, Achse
 #| zufall: |
-#|   c = -8..8
-#|   d = -8..8
+#|   name = {"Ben", "Mia", "Emil", "Aylin"}
+#|   a = -8..8
+#|   b = -8..8
 #|   p = {1, 2}
-#|   w = p == 1 and "$x$-Achse" or "$y$-Achse"
-#|   ox = p == 1 and c or -c
-#|   oy = p == 1 and -d or d
-#|   bedingung: c != 0
-#|   bedingung: d != 0
-Ein Punkt wurde an der {{w}} gespiegelt und liegt jetzt bei $({{c}} \mid {{d}})$. Wo lag er vorher?
+#|   w = p == 1 and "$y$-Achse" or "$x$-Achse"
+#|   an = p == 1 and "$x$-Achse" or "$y$-Achse"
+#|   gx = p == 1 and a or -a
+#|   gy = p == 1 and -b or b
+#|   fx = p == 1 and -a or a
+#|   fy = p == 1 and b or -b
+#|   bedingung: a != 0
+#|   bedingung: b != 0
+{{name}} soll $P({{a}} \mid {{b}})$ an der {{w}} spiegeln und schreibt $P'({{gx}} \mid {{gy}})$ auf. Das stimmt nicht: {{name}} hat an der **anderen** Achse gespiegelt. Wie lautet das richtige Bild, und an welcher Achse hat {{name}} tatsächlich gespiegelt (1 = $x$-Achse, 2 = $y$-Achse)?
 
-$($_[{{ox}}]$\mid$_[{{oy}}]$)$
+Richtig: $P'($_[{{fx}}]$\mid$_[{{fy}}]$)$ Achse: _[{{p}}]
 #| loesung
-Spiegeln rückgängig machen heißt: noch einmal an derselben Achse spiegeln.
-
-Ursprungspunkt: $({{ox}} \mid {{oy}})$
+Richtig ist die Spiegelung an der {{w}}: $P'({{fx}} \mid {{fy}})$. Bei $({{gx}} \mid {{gy}})$ hat sich dagegen die andere Koordinate verändert: Das ist die Spiegelung an der {{an}}, also Nummer {{p}}.
 ```
 
 ::: {.hint}
-Spiegelst du ein Bild noch einmal an derselben Achse, landest du wieder beim Original.
+Vergleiche Original und Bild: Welche Koordinate hat das Vorzeichen gewechselt, und zu welcher Achse gehört das?
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: Zweimal spiegeln
+**Aufgabe 6** ⭐ Knobelaufgabe: Dreimal spiegeln
 
 ```{math-exercise}
 #| label: k6-abb-vs-5
-#| field-labels: x, y
+#| field-labels: x, y, Achse
 #| zufall: |
 #|   a = -7..7
 #|   b = -7..7
+#|   f = {1, 2}
+#|   wf = f == 1 and "$x$-Achse" or "$y$-Achse"
+#|   wg = f == 1 and "$y$-Achse" or "$x$-Achse"
+#|   z1x = f == 1 and a or -a
+#|   z1y = f == 1 and -b or b
+#|   ex = f == 1 and -a or a
+#|   ey = f == 1 and b or -b
+#|   g = 3 - f
 #|   bedingung: a != 0
 #|   bedingung: b != 0
-Der Punkt $P({{a}} \mid {{b}})$ wird erst an der $y$-Achse und dann an der $x$-Achse gespiegelt. Wo liegt der Endpunkt $P''$? Er hätte auch mit **einer einzigen** Spiegelung am Ursprung entstehen können.
+Der Punkt $P({{a}} \mid {{b}})$ wird nacheinander an der {{wf}}, dann an der {{wg}} und danach noch einmal an der {{wf}} gespiegelt. Wo liegt der Endpunkt? Dasselbe Ergebnis erreichst du mit **einer einzigen** Spiegelung an einer der beiden Achsen. Gib deren Nummer an (1 = $x$-Achse, 2 = $y$-Achse).
 
-$($_[{{-a}}]$\mid$_[{{-b}}]$)$
+Endpunkt: $($_[{{ex}}]$\mid$_[{{ey}}]$)$ Achse: _[{{g}}]
 #| loesung
-Erst: $({{-a}} \mid {{b}})$. Dann: $({{-a}} \mid {{-b}})$. Beide Vorzeichen haben gewechselt – das ist die Spiegelung am Ursprung.
+Nach der ersten Spiegelung: $({{z1x}} \mid {{z1y}})$. Nach der zweiten: $({{-a}} \mid {{-b}})$. Nach der dritten: $({{ex}} \mid {{ey}})$.
+
+Von $({{a}} \mid {{b}})$ nach $({{ex}} \mid {{ey}})$ ändert sich nur eine Koordinate: Das ist die Spiegelung an der {{wg}}, also Nummer {{g}}.
 ```
 
 ::: {.hint}
-Schreibe den Zwischenpunkt auf. Welche Koordinaten haben nach den zwei Schritten ihr Vorzeichen gewechselt?
+Schreibe nach jedem Schritt den Zwischenpunkt auf und vergleiche am Ende Start und Endpunkt.
 :::

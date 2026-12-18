@@ -4,16 +4,17 @@ description: "Winkel um einen Punkt, regelmäßige Vielecke und die Frage, was l
 engine: markdown
 ---
 
-Bienenwaben, Badezimmerfliesen, Pflastersteine: Eine **Parkettierung** (auch Parkett) überdeckt eine Fläche **ohne Lücken** und **ohne Überlappung** mit lauter gleichen Formen. Damit das klappt, müssen sich an jeder Ecke die Winkel genau zu einer vollen Umdrehung ergänzen: $360^\circ$.
+Bienenwaben, Badezimmerfliesen, Pflastersteine: Eine **Parkettierung** (auch Parkett) überdeckt eine Fläche **ohne Lücken** und **ohne Überlappung** mit Formen (oft lauter gleichen). Damit das klappt, müssen sich an jeder Ecke die Winkel genau zu einer vollen Umdrehung ergänzen: $360^\circ$.
 
 ::: {.merke}
 - Um einen Punkt herum gehört der **Vollwinkel** $360^\circ$.
-- Innenwinkel regelmäßiger Vielecke:
-  - Dreieck $60^\circ$, Quadrat $90^\circ$
-  - Fünfeck $108^\circ$, Sechseck $120^\circ$
-  - Achteck $135^\circ$, Zehneck $144^\circ$
-  - Zwölfeck $150^\circ$
-- Allein parkettieren nur Dreieck, Quadrat und Sechseck.
+- Innenwinkel regelmäßiger Vielecke (**zum Nachschlagen** – wie man sie ausrechnet, lernst du erst in Klasse 7):
+
+  | Ecken | 3 | 4 | 5 | 6 | 8 | 10 | 12 |
+  |---|---|---|---|---|---|---|---|
+  | Innenwinkel | $60^\circ$ | $90^\circ$ | $108^\circ$ | $120^\circ$ | $135^\circ$ | $144^\circ$ | $150^\circ$ |
+
+- Von den regelmäßigen Vielecken parkettieren nur Dreieck, Quadrat und Sechseck allein.
 :::
 
 ## 1 · Wie viele Vielecke passen um einen Punkt?
@@ -122,7 +123,7 @@ ${{k}} \cdot 60^\circ = {{60*k}}^\circ$, also bleiben $360^\circ - {{60*k}}^\cir
 Jedes Dreieck belegt $60^\circ$ vom Vollwinkel.
 :::
 
-**Aufgabe 5** ★★★ Vom Muster auf das Vieleck schließen
+**Aufgabe 5** ★★ Vom Muster auf das Vieleck schließen
 
 ```{math-exercise}
 #| label: k6-abb-pk-5
@@ -301,15 +302,15 @@ Nein: Fünfecke parkettieren nicht allein.
 
 ```{math-exercise}
 #| label: k6-abb-pk-11
-#| mode: string_ci
 #| zufall: |
 #|   w = {60, 90, 108, 120, 135, 144}
-#|   ja = 360 % w == 0 and "ja" or "nein"
-Ein regelmäßiges Vieleck hat den Innenwinkel ${{w}}^\circ$. Kann man mit lauter gleichen solchen Vielecken parkettieren? Schreibe *ja* oder *nein*.
+#|   k = 360 // w
+#|   z = 360 % w == 0 and k or 0
+Ein regelmäßiges Vieleck hat den Innenwinkel ${{w}}^\circ$. Wie viele davon passen genau (ohne Lücke und ohne Überlappung) um einen Punkt? Schreibe $0$, wenn es nicht genau aufgeht.
 
-Antwort: __[{{ja}}]
+_[{{z}}] Stück
 #| loesung
-$360^\circ : {{w}}^\circ$ {{ja == "ja" and "geht auf" or "geht nicht auf"}}. Antwort: {{ja}}.
+$360^\circ : {{w}}^\circ$ {{z > 0 and "geht auf" or "geht nicht auf"}}: {{z > 0 and ("Es passen genau " .. z .. " Stück.") or "Antwort 0."}}
 ```
 
 ::: {.hint}
@@ -320,42 +321,40 @@ Prüfe, ob $360$ ohne Rest durch den Innenwinkel teilbar ist.
 
 ```{math-exercise}
 #| label: k6-abb-pk-12
-#| mode: string_ci
 #| zufall: |
 #|   n = {3, 4, 5, 6, 8, 10, 12}
 #|   w = n == 3 and 60 or (n == 4 and 90 or (n == 5 and 108 or (n == 6 and 120 or (n == 8 and 135 or (n == 10 and 144 or 150)))))
-#|   ja = 360 % w == 0 and "ja" or "nein"
-Kann man mit lauter gleichen regelmäßigen {{n}}-Ecken parkettieren? Schlage den Innenwinkel im Merkkasten nach. Schreibe *ja* oder *nein*.
+#|   z = 360 % w == 0 and 360 // w or 0
+Wie viele regelmäßige {{n}}-Ecke passen genau (ohne Lücke und ohne Überlappung) um einen Punkt? Schlage den Innenwinkel in der Tabelle im Merkkasten nach. Schreibe $0$, wenn es nicht genau aufgeht.
 
-Antwort: __[{{ja}}]
+_[{{z}}] Stück
 #| loesung
-Ein regelmäßiges {{n}}-Eck hat ${{w}}^\circ$. $360 : {{w}}$ {{ja == "ja" and "geht auf" or "geht nicht auf"}}. Antwort: {{ja}}.
+Ein regelmäßiges {{n}}-Eck hat ${{w}}^\circ$. $360 : {{w}}$ {{z > 0 and "geht auf" or "geht nicht auf"}}: {{z > 0 and ("Es passen genau " .. z .. " Stück.") or "Antwort 0."}}
 ```
 
 ::: {.hint}
 Suche zuerst den Innenwinkel in der Tabelle, dann prüfe, ob er in $360^\circ$ aufgeht.
 :::
 
-**Aufgabe 3** ★★ Zwei Sorten gemischt
+**Aufgabe 3** ★★ Wie viele parkettieren allein?
 
 ```{math-exercise}
 #| label: k6-abb-pk-13
-#| mode: string_ci
 #| zufall: |
-#|   a0 = {2, 4}
-#|   v = {0, 1}
-#|   b = a0 == 4 and 1 or 2
-#|   a = a0 + v
-#|   ja = v == 0 and "ja" or "nein"
-Um einen Punkt liegen {{a}} Dreiecke ($60^\circ$ je Stück) und {{b}} Sechsecke ($120^\circ$ je Stück). Schließen sie sich genau zu einem Vollwinkel ohne Lücke und ohne Überlappung? Schreibe *ja* oder *nein*.
+#|   s = 1..6
+#|   n1 = s == 1 and 3 or (s == 2 and 4 or (s == 3 and 5 or (s == 4 and 3 or (s == 5 and 6 or 4))))
+#|   n2 = s == 1 and 5 or (s == 2 and 6 or (s == 3 and 8 or (s == 4 and 4 or (s == 5 and 8 or 5))))
+#|   n3 = s == 1 and 8 or (s == 2 and 10 or (s == 3 and 12 or (s == 4 and 6 or (s == 5 and 10 or 12))))
+#|   z = s == 1 and 1 or (s == 2 and 2 or (s == 3 and 0 or (s == 4 and 3 or (s == 5 and 1 or 1))))
+Jemand will einen Boden mit lauter gleichen regelmäßigen Vielecken parkettieren. Zur Auswahl stehen Vielecke mit {{n1}}, {{n2}} und {{n3}} Ecken. Wie viele dieser drei Sorten gehen allein ohne Lücke auf? (Innenwinkel in der Tabelle im Merkkasten)
 
-Antwort: __[{{ja}}]
+_[{{z}}] Sorten
 #| loesung
-${{a}} \cdot 60^\circ + {{b}} \cdot 120^\circ = {{60*a}}^\circ + {{120*b}}^\circ = {{60*a+120*b}}^\circ$. {{ja == "ja" and "Das ist genau 360°." or "Das sind nicht 360°."}} Antwort: {{ja}}.
+Es parkettieren genau die Vielecke, deren Innenwinkel in $360^\circ$ aufgeht: Dreieck ($60^\circ$), Quadrat ($90^\circ$) und Sechseck ($120^\circ$). Von den drei Sorten sind das {{z}}.
 ```
 
 ::: {.hint}
-Rechne die Summe aus und vergleiche sie mit $360^\circ$.
+Prüfe für jede Sorte, ob $360$ ohne Rest durch den Innenwinkel teilbar ist.
 :::
 
 **Aufgabe 4** ★★ 🧱 Sachaufgabe: Das Bad wird gefliest
@@ -364,11 +363,11 @@ Rechne die Summe aus und vergleiche sie mit $360^\circ$.
 #| label: k6-abb-pk-14
 #| zufall: |
 #|   s = {20, 25, 50}
-#|   a = 2..6
-#|   b = 3..7
+#|   a = 2..3
+#|   b = 3..4
 #|   p = 100 // s
 #|   bedingung: a != b
-Im Bad soll ein Boden von ${{a}}\,\text{m}$ mal ${{b}}\,\text{m}$ mit quadratischen Fliesen (Kantenlänge ${{s}}\,\text{cm}$) ohne Lücken ausgelegt werden. Wie viele Fliesen braucht man?
+Quadrate parkettieren lückenlos, denn $4 \cdot 90^\circ = 360^\circ$. Im Bad soll deshalb ein Boden von ${{a}}\,\text{m}$ mal ${{b}}\,\text{m}$ mit quadratischen Fliesen (Kantenlänge ${{s}}\,\text{cm}$) ohne Lücken ausgelegt werden. Wie viele Fliesen braucht man?
 
 _[{{(a*p)*(b*p)}}] Fliesen
 #| loesung
@@ -381,24 +380,27 @@ ${{a*p}} \cdot {{b*p}} = {{(a*p)*(b*p)}}$ Fliesen.
 Wie viele Fliesen passen in einer Reihe an jeder Wand entlang? Dann multiplizierst du.
 :::
 
-**Aufgabe 5** ★★★ Warum klappt es nicht?
+**Aufgabe 5** ★★★ Fehler finden
 
 ```{math-exercise}
 #| label: k6-abb-pk-15
-#| field-labels: Lücke, Überlappung
+#| field-labels: Winkel, Lücke
 #| zufall: |
-#|   w = {108, 135, 144, 150}
-#|   nm = w == 108 and "Fünfecke" or (w == 135 and "Achtecke" or (w == 144 and "Zehnecke" or "Zwölfecke"))
-#|   k = 360 // w
-Regelmäßige {{nm}} (Innenwinkel ${{w}}^\circ$) sollen um einen Punkt gelegt werden. Mit {{k}} Stück bleibt eine Lücke. Mit {{k+1}} Stück überlappen sie sich. Wie groß ist die Lücke bei {{k}} Stück, und wie groß ist die Überlappung bei {{k+1}} Stück?
+#|   name = {"Emil", "Mia", "Ben", "Aylin"}
+#|   c = 1..4
+#|   v = c <= 2 and 108 or (c == 3 and 144 or 150)
+#|   vn = c <= 2 and "Fünfecken" or (c == 3 and "Zehnecken" or "Zwölfecken")
+#|   n = c == 2 and 3 or 2
+#|   s = n * v + 90
+{{name}} behauptet: „An einer Ecke passen {{n}} regelmäßige {{vn}} (je ${{v}}^\circ$) und ein Quadrat ($90^\circ$) genau zusammen, ohne Lücke und ohne Überlappung.“ Rechne nach: Wie groß ist die Winkelsumme, und wie viel fehlt bis $360^\circ$? (Negativ, wenn es überlappt.)
 
-Lücke: _[{{360-k*w}}]$^\circ$ Überlappung: _[{{(k+1)*w-360}}]$^\circ$
+Summe: _[{{s}}]$^\circ$ Es fehlen: _[{{360-s}}]$^\circ$
 #| loesung
-${{k}} \cdot {{w}}^\circ = {{k*w}}^\circ$, Lücke: $360^\circ - {{k*w}}^\circ = {{360-k*w}}^\circ$. ${{k+1}} \cdot {{w}}^\circ = {{(k+1)*w}}^\circ$, Überlappung: ${{(k+1)*w}}^\circ - 360^\circ = {{(k+1)*w-360}}^\circ$.
+${{n}} \cdot {{v}}^\circ + 90^\circ = {{s}}^\circ$. Das sind nicht $360^\circ$, sondern $360^\circ - {{s}}^\circ = {{360-s}}^\circ$ Unterschied. {{name}} hat also nicht recht.
 ```
 
 ::: {.hint}
-Ob es aufgeht, siehst du an der Lücke: Eine Parkettierung braucht Lücke $0^\circ$.
+Rechne die Winkelsumme an der Ecke aus und vergleiche sie mit dem Vollwinkel.
 :::
 
 **Aufgabe 6** ⭐ Knobelaufgabe: Dreiecke und Quadrate
@@ -421,7 +423,7 @@ $3 \cdot 60^\circ + 2 \cdot 90^\circ = 180^\circ + 180^\circ = 360^\circ$. Mit e
 
 ## 4 · Gemischte Sachaufgaben – entscheide selbst
 
-Hier steht nicht dabei, ob du verschieben, spiegeln, drehen oder Winkel um einen Punkt berechnen musst. Lies die Geschichte und überlege selbst, welche Abbildung gemeint ist.
+Hier steht nicht dabei, ob du verschieben, spiegeln, drehen oder Winkel um einen Punkt berechnen musst. Lies die Geschichte und überlege selbst, welche Abbildung gemeint ist. Achte auf Wörter wie „ein Stück weiter“ (verschieben), „gegenüber, auf der anderen Seite, gleich weit entfernt“ (spiegeln), „dreht sich, Umdrehung“ (drehen) und „treffen sich an einer Ecke“ (Winkel um einen Punkt).
 
 ### Vorgemacht
 
@@ -439,7 +441,7 @@ $(x \mid y) \to (-x \mid y)$ ergibt $B(-3 \mid 2)$.
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★★ 🗺️ Die Ereigniskarte
+**Aufgabe 1** ★ 🚌 Der Stadtplan
 
 ```{math-exercise}
 #| label: k6-abb-pk-17
@@ -449,7 +451,7 @@ $(x \mid y) \to (-x \mid y)$ ergibt $B(-3 \mid 2)$.
 #|   b = 4..8
 #|   x = 1..3
 #|   y = 1..3
-Bei einem Geländespiel steht Noah auf Feld $({{a}} \mid {{b}})$. Eine Karte sagt: „Geh {{x}} Felder zurück nach links und {{y}} Felder nach unten.“ Auf welchem Feld steht Noah danach?
+Auf dem Stadtplan mit Gitter liegt die Haltestelle „Markt“ bei $({{a}} \mid {{b}})$. Die nächste Haltestelle „Schule“ liegt {{x}} Kästchen weiter westlich (links) und {{y}} Kästchen weiter südlich (unten). Bei welchen Koordinaten liegt „Schule“?
 
 Spalte: _[{{a-x}}] Reihe: _[{{b-y}}]
 #| loesung
@@ -459,10 +461,10 @@ Feld $({{a-x}} \mid {{b-y}})$
 ```
 
 ::: {.hint}
-Überlege: Wird der Punkt gespiegelt, gedreht oder einfach um ein Stück verschoben?
+Überlege: Wird der Punkt gespiegelt, gedreht oder einfach ein Stück weitergeschoben?
 :::
 
-**Aufgabe 2** ★★ 🌉 Brücke über den Fluss
+**Aufgabe 2** ★★ 🌉 Gegenüber am Fluss
 
 ```{math-exercise}
 #| label: k6-abb-pk-18
@@ -503,7 +505,7 @@ ${{n}} \cdot {{w}}^\circ = {{t}}^\circ$. In ${{t}}^\circ$ stecken ${{t//360}}$ v
 Zuerst malnehmen, dann prüfen, wie oft $360^\circ$ hineinpassen.
 :::
 
-**Aufgabe 4** ★★★ 🧱 Schwierige Ecke
+**Aufgabe 4** ★★ 🧱 Pflasterecke
 
 ```{math-exercise}
 #| label: k6-abb-pk-20
@@ -511,7 +513,7 @@ Zuerst malnehmen, dann prüfen, wie oft $360^\circ$ hineinpassen.
 #| zufall: |
 #|   w = {108, 135}
 #|   g = 360 - 2 * w
-An einem Pfeiler laufen in einer Ecke zwei regelmäßige Vielecke zusammen, jedes mit ${{w}}^\circ$ Innenwinkel. In die restliche Lücke soll ein Quadrat ($90^\circ$) passen. Wie groß ist der Winkel, der nach den zwei Vielecken noch frei ist? Wie viel Lücke bleibt nach dem Quadrat?
+Beim Pflastern treffen sich an einer Ecke zwei regelmäßige Vielecke, jedes mit ${{w}}^\circ$ Innenwinkel. In die restliche Lücke soll ein Quadrat ($90^\circ$) passen. Wie groß ist der Winkel, der nach den zwei Vielecken noch frei ist? Wie viel Lücke bleibt nach dem Quadrat?
 
 Frei: _[{{g}}]$^\circ$ Lücke: _[{{g-90}}]$^\circ$
 #| loesung
@@ -522,7 +524,7 @@ ${{2*w}}^\circ$ sind belegt, frei bleiben $360^\circ - {{2*w}}^\circ = {{g}}^\ci
 Zwei gleiche Vielecke, ein Quadrat: addiere ihre Winkel und ziehe sie vom Vollwinkel ab.
 :::
 
-**Aufgabe 5** ★★★ 📐 Erst verschieben, dann spiegeln
+**Aufgabe 5** ★★★ 🤖 Der Staubsauger-Roboter
 
 ```{math-exercise}
 #| label: k6-abb-pk-21
@@ -534,13 +536,13 @@ Zwei gleiche Vielecke, ein Quadrat: addiere ihre Winkel und ziehe sie vom Vollwi
 #|   dy = 1..4
 #|   bx = a + dx
 #|   by = b - dy
-Ein Punkt $P({{a}} \mid {{b}})$ wird erst um {{dx}} nach rechts und {{dy}} nach unten verschoben und danach an der $x$-Achse gespiegelt. Wo liegt der Endpunkt?
+Ein Staubsauger-Roboter startet auf dem Gitterboden bei $P({{a}} \mid {{b}})$ und fährt {{dx}} Kästchen nach rechts und {{dy}} nach unten. Dann wird er genau auf die andere Seite der $x$-Achse gesetzt: gleich weit von der Achse entfernt und in derselben Spalte. Wo steht er jetzt?
 
 $($_[{{bx}}]$\mid$_[{{-by}}]$)$
 #| loesung
-Verschieben: $({{a}} + {{dx}} \mid {{b}} - {{dy}}) = ({{bx}} \mid {{by}})$. Spiegeln an der $x$-Achse: $y$ wechselt das Vorzeichen: $({{bx}} \mid {{-by}})$.
+Das Fahren ist eine Verschiebung: $({{a}} + {{dx}} \mid {{b}} - {{dy}}) = ({{bx}} \mid {{by}})$. „Andere Seite, gleich weit entfernt“ ist eine Spiegelung an der $x$-Achse: $y$ wechselt das Vorzeichen: $({{bx}} \mid {{-by}})$.
 ```
 
 ::: {.hint}
-Schreibe den Zwischenpunkt nach dem Verschieben auf.
+Schreibe den Punkt nach der Fahrt auf. Welche Abbildung beschreibt das Umsetzen?
 :::
