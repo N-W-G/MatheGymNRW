@@ -2,10 +2,13 @@
 title: "Test: Umfang und Flächeninhalt"
 description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
 test: klassenarbeit
+zeit: 25
 engine: markdown
 ---
 
 ::: {.lp-test}
+
+Dezimalzahlen darfst du mit Komma oder Punkt eingeben.
 
 **Aufgabe 1 – Einheiten (3 P.)**
 
@@ -41,20 +44,20 @@ Seite eines Quadrats mit gleichem Umfang: _[9.5] cm
 $u = 24 + 14 = 38$; $A = 84$; $38 : 4 = 9{,}5\,\text{cm}$.
 :::
 
-**Aufgabe 3 – Zusammengesetzte Figur (2 P.)**
+**Aufgabe 3 – L-Figur (2 P.)**
 
 ```{math-exercise}
 #| label: k5-flaeche-test-3
 #| thema: klasse-5/06-umfang-flaeche/03-dreiecke-zusammengesetzt
 #| field-labels: Fläche, Umfang
-Ein Schulhof ist ein Rechteck $15\,\text{m} \times 8\,\text{m}$, aus dem in einer Ecke ein Quadrat $4\,\text{m} \times 4\,\text{m}$ für ein Fahrradhaus herausgenommen ist.
+Ein Sandkasten auf dem Spielplatz ist L-förmig: unten $9\,\text{m}$ breit und $3\,\text{m}$ tief, links schließt ein Teil an, der $4\,\text{m}$ breit ist, sodass der Sandkasten dort insgesamt $7\,\text{m}$ tief ist.
 
-Fläche: _[104] m²
-Umfang: _[46] m
+Fläche: _[43] m²
+Umfang: _[32] m
 ```
 
 ::: {.solution}
-$120 - 16 = 104\,\text{m}^2$. Der Umfang ändert sich durch die herausgenommene Ecke nicht: $2 \cdot 15 + 2 \cdot 8 = 46\,\text{m}$.
+Unten $9 \cdot 3 = 27$, oben $4 \cdot (7 - 3) = 16$, zusammen $43\,\text{m}^2$. Umfang wie beim Rechteck $9 \times 7$: $2 \cdot 9 + 2 \cdot 7 = 32\,\text{m}$.
 :::
 
 **Aufgabe 4 – Dreieck (2 P.)**

@@ -16,6 +16,17 @@ Ein **rechtwinkliges Dreieck** ist genau ein halbes Rechteck: Zeichne die Diagon
 
 ### Vorgemacht
 
+```{=html}
+<svg viewBox="0 0 200 130" width="200" role="img" aria-label="Rechteck 8 cm mal 6 cm mit Diagonale, die zwei gleiche rechtwinklige Dreiecke bildet">
+  <g font-size="12" fill="#2b3648">
+    <polygon points="20,10 180,10 180,100 20,100" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+    <polygon points="20,10 20,100 180,100" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2"/>
+    <rect x="20" y="90" width="10" height="10" fill="none" stroke="#3b5bdb"/>
+    <text x="90" y="118">8 cm</text><text x="0" y="60">6</text>
+  </g>
+</svg>
+```
+
 ::: {.schrittweise titel="Fläche eines rechtwinkligen Dreiecks"}
 Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten $6\,\text{cm}$ und $8\,\text{cm}$.
 
@@ -53,7 +64,7 @@ ${{a}} \cdot {{b}} = {{a*b}}$, davon die Hälfte: ${{a*b//2}}\,\text{cm}^2$.
 Das Rechteck mit denselben Seiten ist doppelt so groß. Das Dreieck ist die Hälfte.
 :::
 
-**Aufgabe 2** ★
+**Aufgabe 2** ★ Das halbe Rechteck.
 
 ```{math-exercise}
 #| label: k5-flaeche-dreieck-5
@@ -61,36 +72,18 @@ Das Rechteck mit denselben Seiten ist doppelt so groß. Das Dreieck ist die Häl
 #|   a = 6..20
 #|   b = 3..9
 #|   bedingung: (a*b) % 2 == 0
-Ein rechtwinkliges Dreieck hat am rechten Winkel die Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$. Berechne den Flächeninhalt.
+Ein Rechteck hat den Flächeninhalt ${{a*b}}\,\text{cm}^2$. Es wird entlang der Diagonale in zwei Dreiecke geschnitten. Wie groß ist ein Dreieck?
 
 $A =$ _[{{a*b//2}}] cm²
 #| loesung
-${{a}} \cdot {{b}} : 2 = {{a*b}} : 2 = {{a*b//2}}\,\text{cm}^2$.
+Beide Dreiecke sind gleich groß, also ${{a*b}} : 2 = {{a*b//2}}\,\text{cm}^2$.
 ```
 
 ::: {.hint}
-Halbes Rechteck: Seite mal Seite, geteilt durch $2$.
+Die Diagonale teilt das Rechteck in zwei gleiche Teile.
 :::
 
-**Aufgabe 3** ★★ ⛵ Ein Segel ist ein rechtwinkliges Dreieck.
-
-```{math-exercise}
-#| label: k5-flaeche-dreieck-a3
-#| zufall: |
-#|   a = {2, 3, 4, 5, 6}
-#|   b = {4, 6, 8, 10}
-Das Segel ist am Mast ${{b}}\,\text{m}$ hoch und unten ${{a}}\,\text{m}$ breit. Wie viele $\text{m}^2$ Stoff braucht man?
-
-Stoff: _[{{a*b//2}}] m²
-#| loesung
-${{a}} \cdot {{b}} : 2 = {{a*b//2}}\,\text{m}^2$.
-```
-
-::: {.hint}
-Mast und Boden bilden den rechten Winkel. Das sind die beiden Seiten für die Formel.
-:::
-
-**Aufgabe 4** ★★ Passende Rechtecke.
+**Aufgabe 3** ★★ Passende Rechtecke.
 
 ```{math-exercise}
 #| label: k5-flaeche-dreieck-a4
@@ -109,6 +102,24 @@ Rechteck: ${{a*b}}\,\text{cm}^2$, ein Dreieck ist die Hälfte: ${{a*b//2}}\,\tex
 
 ::: {.hint}
 Die Diagonale teilt das Rechteck in zwei gleiche Dreiecke.
+:::
+
+**Aufgabe 4** ★★ ⛵ Ein Segel ist ein rechtwinkliges Dreieck.
+
+```{math-exercise}
+#| label: k5-flaeche-dreieck-a3
+#| zufall: |
+#|   a = {2, 3, 4, 5, 6}
+#|   b = {4, 6, 8, 10}
+Jedes Segel ist am Mast ${{b}}\,\text{m}$ hoch und unten ${{a}}\,\text{m}$ breit. Für zwei gleiche Segel: Wie viele $\text{m}^2$ Stoff braucht man?
+
+Stoff: _[{{a*b}}] m²
+#| loesung
+Ein Segel: ${{a}} \cdot {{b}} : 2 = {{a*b//2}}\,\text{m}^2$, zwei Segel: ${{a*b}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Mast und Boden bilden den rechten Winkel. Das sind die beiden Seiten für die Formel.
 :::
 
 **Aufgabe 5** ★★★ Eine Seite fehlt.
@@ -139,15 +150,16 @@ Verdopple die Dreiecksfläche, dann hast du das Rechteck. Danach wie bei einer f
 #|   a = 6..14
 #|   b = 4..10
 #|   bedingung: (a*b) % 2 == 0
-Ben rechnet für ein rechtwinkliges Dreieck mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$: „${{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$.“ Was ist der richtige Flächeninhalt?
+#|   bedingung: (a+b) % 2 == 0
+Ben rechnet für ein rechtwinkliges Dreieck mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$: „${{a}} + {{b}} = {{a+b}}$, geteilt durch $2$ sind ${{(a+b)//2}}\,\text{cm}^2$.“ Was ist der richtige Flächeninhalt?
 
 Richtig: _[{{a*b//2}}] cm²
 #| loesung
-Ben hat das Rechteck berechnet. Das Dreieck ist die Hälfte: ${{a*b//2}}\,\text{cm}^2$.
+Ben hat die Seiten addiert statt multipliziert. Richtig: ${{a}} \cdot {{b}} : 2 = {{a*b//2}}\,\text{cm}^2$.
 ```
 
 ::: {.hint}
-Welche Figur hat Ben ausgerechnet?
+Wie berechnet man die Fläche eines Rechtecks? Und was ist beim Dreieck anders?
 :::
 
 ## 2 · Zusammengesetzte Figuren zerlegen
@@ -241,15 +253,15 @@ Zwei Rechtecke. Die Höhe des oberen Rechtecks ist die Gesamttiefe minus die unt
 #|   b = {6, 8, 10}
 #|   h = 2..4
 #|   g = 2..4
-Ein Hausgiebel besteht aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{h}}\,\text{m}$ hoch) und darauf einem Dreieck aus zwei rechtwinkligen Dreiecken (je ${{b//2}}\,\text{m}$ breit, ${{g}}\,\text{m}$ hoch). Wie groß ist die Giebelfläche?
+Ein Hausgiebel besteht aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{h}}\,\text{m}$ hoch) und darauf einem Dreieck mit der Grundseite ${{b}}\,\text{m}$ und der Höhe ${{g}}\,\text{m}$. Das Dreieck besteht aus zwei rechtwinkligen Dreiecken (je ${{b//2}}\,\text{m}$ breit, ${{g}}\,\text{m}$ hoch). Wie groß ist die Giebelfläche?
 
-Fläche: _[{{b*h + b*g}}] m²
+Fläche: _[{{b*h + b*g//2}}] m²
 #| loesung
-Rechteck: ${{b*h}}$. Zwei Dreiecke: $2 \cdot ({{b//2}} \cdot {{g}} : 2) = {{b*g}}$. Zusammen ${{b*h + b*g}}\,\text{m}^2$.
+Rechteck: ${{b*h}}$. Zwei rechtwinklige Dreiecke zusammen: $2 \cdot ({{b//2}} \cdot {{g}} : 2) = {{b*g//2}}$ (das ist ${{b}} \cdot {{g}} : 2$). Zusammen ${{b*h + b*g//2}}\,\text{m}^2$.
 ```
 
 ::: {.hint}
-Rechteck plus zweimal ein halbes Rechteck.
+Jedes rechtwinklige Dreieck ist ein halbes Rechteck. Beide zusammen sind ein halbes Rechteck mit Breite $b$ und Höhe $g$.
 :::
 
 **Aufgabe 5** ★★★ Eine Treppe aus Quadraten. 🧱
@@ -266,7 +278,7 @@ Zwei solche Treppen ergeben ein Rechteck ${{k}} \times {{k+1}}$ mit ${{k*(k+1)}}
 ```
 
 ::: {.hint}
-Dreh eine zweite Treppe um und setz sie an: Es entsteht ein Rechteck.
+Was passiert, wenn du die Treppe doppelt hinlegst?
 :::
 
 ## 3 · Ergänzen und Abziehen
@@ -347,7 +359,7 @@ Außen: ${{a+2*r}} \cdot {{b+2*r}} = {{(a+2*r)*(b+2*r)}}$. Bild: ${{a*b}}$. Rahm
 ```
 
 ::: {.hint}
-Der Rahmen macht die Seiten auf beiden Seiten länger, also an jeder Richtung doppelt die Rahmenbreite.
+Jede Seite wird um die doppelte Rahmenbreite länger.
 :::
 
 **Aufgabe 4** ★★ Ein Rechteck mit Loch.
@@ -370,7 +382,7 @@ ${{a*b}} - {{c*d}} = {{a*b - c*d}}\,\text{cm}^2$.
 Ganze Platte minus Loch.
 :::
 
-**Aufgabe 5** ★★★ Der Umfang ändert sich nicht.
+**Aufgabe 5** ★★★ Fläche und Umfang.
 
 ```{math-exercise}
 #| label: k5-flaeche-erg-5
@@ -379,10 +391,10 @@ Ganze Platte minus Loch.
 #|   a = 10..16
 #|   b = 6..9
 #|   c = 2..4
-Ein Garten ist ein Rechteck ${{a}}\,\text{m} \times {{b}}\,\text{m}$, aus dem in einer Ecke ein Quadrat ${{c}}\,\text{m} \times {{c}}\,\text{m}$ herausgenommen ist (Schuppen).
+Ein Pausenhof ist ein Rechteck ${{a}}\,\text{m} \times {{b}}\,\text{m}$. In einer Ecke ist ein Quadrat ${{c}}\,\text{m} \times {{c}}\,\text{m}$ abgetrennt (Fahrradstand), der Rest ist ein L. Der Hof wird eingezäunt.
 
-Gartenfläche: _[{{a*b - c*c}}] m²
-Umfang des Gartens: _[{{2*a + 2*b}}] m
+Fläche des Hofs: _[{{a*b - c*c}}] m²
+Zaunlänge (Umfang): _[{{2*a + 2*b}}] m
 #| loesung
 Fläche: ${{a*b}} - {{c*c}} = {{a*b - c*c}}$. Der Umfang bleibt wie beim Rechteck: $2 \cdot {{a}} + 2 \cdot {{b}} = {{2*a+2*b}}\,\text{m}$.
 ```
@@ -430,7 +442,7 @@ Ein Wimpel: ${{a}} \cdot {{b}} : 2 = {{a*b//2}}$. ${{n}}$ Wimpel: ${{n*(a*b//2)}
 Erst ein Wimpel, dann mal die Anzahl.
 :::
 
-**Aufgabe 2** ★★ 🏀 Ein Spielfeld mit Ecke.
+**Aufgabe 2** ★★ 🏫 Die Pausenhofecke.
 
 ```{math-exercise}
 #| label: k5-flaeche-gem-7
@@ -439,7 +451,8 @@ Erst ein Wimpel, dann mal die Anzahl.
 #|   h = 8..12
 #|   w = 4..6
 #|   H = 12..16
-Eine Pausenhofecke ist L-förmig: unten ${{B}}\,\text{m}$ breit und ${{h}}\,\text{m}$ tief, links ein Teil ${{w}}\,\text{m}$ breit, insgesamt ${{H}}\,\text{m}$ tief. Sie wird eingezäunt. Wie viele Meter Zaun?
+#|   bedingung: H > h + 2
+Eine Pausenhofecke ist L-förmig: unten ${{B}}\,\text{m}$ breit und ${{h}}\,\text{m}$ tief, oben links schließt ein Teil an, der ${{w}}\,\text{m}$ breit ist, sodass die Ecke dort insgesamt ${{H}}\,\text{m}$ tief ist. Sie wird eingezäunt. Wie viele Meter Zaun?
 
 Zaun: _[{{2*B + 2*H}}] m
 #| loesung
@@ -450,34 +463,15 @@ Der L-Umfang ist wie der Umfang des umschließenden Rechtecks: $2 \cdot {{B}} + 
 Zaun heißt Umfang. Geh einmal außen herum und vergleiche mit einem passenden Rechteck.
 :::
 
-**Aufgabe 3** ★★★ 🎨 Aylin streicht eine Wand mit Giebel.
-
-```{math-exercise}
-#| label: k5-flaeche-gem-8
-#| zufall: |
-#|   b = {6, 8, 10}
-#|   h = 3..4
-#|   g = 2..3
-#|   f = 2..4
-Die Wand besteht aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{h}}\,\text{m}$ hoch) mit einem Dreiecksgiebel (zwei rechtwinklige Dreiecke, je ${{b//2}}\,\text{m}$ breit und ${{g}}\,\text{m}$ hoch). Ein Fenster ist ${{f}}\,\text{m}^2$ groß und bleibt ungestrichen. Wie viele $\text{m}^2$ werden gestrichen?
-
-Fläche: _[{{b*h + b*g - f}}] m²
-#| loesung
-Rechteck: ${{b*h}}$, Giebel: ${{b*g}}$, zusammen ${{b*h + b*g}}$, minus Fenster: ${{b*h + b*g - f}}\,\text{m}^2$.
-```
-
-::: {.hint}
-Erst zusammensetzen, dann das Fenster abziehen.
-:::
-
-**Aufgabe 4** ★★ 🍕 Pizza vom Blech.
+**Aufgabe 3** ★★ 🍕 Pizza vom Blech.
 
 ```{math-exercise}
 #| label: k5-flaeche-gem-9
 #| zufall: |
 #|   a = {30, 40}
-#|   b = {20, 30}
-#|   n = {4, 6, 8}
+#|   b = {20, 25}
+#|   n = {4, 5, 8, 10}
+#|   bedingung: (a*b) % n == 0
 Ein Pizzablech ist ${{a}}\,\text{cm}$ lang und ${{b}}\,\text{cm}$ breit und wird in ${{n}}$ gleich große Stücke geschnitten. Wie viele $\text{cm}^2$ hat ein Stück?
 
 Ein Stück: _[{{a*b//n}}] cm²
@@ -489,15 +483,15 @@ Blech: ${{a}} \cdot {{b}} = {{a*b}}$. Geteilt durch ${{n}}$: ${{a*b//n}}\,\text{
 Erst die ganze Fläche, dann teilen.
 :::
 
-**Aufgabe 5** ★★★ 🧱 Noah legt einen Weg.
+**Aufgabe 4** ★★ 🧱 Noah legt einen Weg.
 
 ```{math-exercise}
 #| label: k5-flaeche-gem-10
 #| zufall: |
 #|   L = {12, 16, 20}
 #|   w = {1, 2}
-#|   p = {2, 4}
-Ein Gartenweg ist ${{L}}\,\text{m}$ lang und ${{w}}\,\text{m}$ breit. Eine Pflasterplatte kostet {{p}} € und deckt $1\,\text{m}^2$. Wie viel kosten die Platten insgesamt?
+#|   p = {12, 15, 20}
+Ein Gartenweg ist ${{L}}\,\text{m}$ lang und ${{w}}\,\text{m}$ breit. Eine Pflasterplatte kostet ${{p}}\,\text{€}$ und deckt $1\,\text{m}^2$. Wie viel kosten die Platten insgesamt?
 
 Kosten: _[{{L*w*p}}] €
 #| loesung
@@ -506,4 +500,24 @@ Fläche: ${{L}} \cdot {{w}} = {{L*w}}\,\text{m}^2$, also ${{L*w}}$ Platten. ${{L
 
 ::: {.hint}
 Wie viele Platten braucht man? Das hängt von der Fläche ab.
+:::
+
+**Aufgabe 5** ★★★ 🎨 Aylin streicht eine Wand mit Giebel.
+
+```{math-exercise}
+#| label: k5-flaeche-gem-8
+#| zufall: |
+#|   b = {6, 8, 10}
+#|   h = 3..4
+#|   g = 2..3
+#|   f = 2..4
+Die Wand besteht aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{h}}\,\text{m}$ hoch) mit einem Dreiecksgiebel (Dreieck mit der Grundseite ${{b}}\,\text{m}$ und der Höhe ${{g}}\,\text{m}$). Ein Fenster ist ${{f}}\,\text{m}^2$ groß und bleibt ungestrichen. Wie viele $\text{m}^2$ werden gestrichen?
+
+Fläche: _[{{b*h + b*g//2 - f}}] m²
+#| loesung
+Rechteck: ${{b*h}}$, Giebel: ${{b}} \cdot {{g}} : 2 = {{b*g//2}}$, zusammen ${{b*h + b*g//2}}$, minus Fenster: ${{b*h + b*g//2 - f}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Das Giebeldreieck ist ein halbes Rechteck. Erst zusammensetzen, dann das Fenster abziehen.
 :::
