@@ -1,0 +1,382 @@
+---
+title: "Päckchen und Sachaufgaben"
+description: "Plus und Minus mit ganzen Zahlen im Päckchen üben und in Sachaufgaben selbst entscheiden."
+engine: markdown
+---
+
+Jetzt rechnest du ohne Hilfsbild: erst in **Päckchen**, dann in Sachaufgaben, bei denen **du** entscheidest, ob der Wert steigt oder sinkt.
+
+::: {.merke}
+- Rechne in Gedanken auf der Zahlengeraden: **plus** heißt nach rechts, **minus** nach links.
+- Geht der Weg über die $0$, teile ihn: erst bis zur $0$, dann den Rest.
+- Kontrolle: Passt das Vorzeichen des Ergebnisses zur Richtung?
+:::
+
+## 1 · Päckchen
+
+Ein Päckchen sind viele Rechnungen in einer Aufgabe, nach Art sortiert: zuerst alle mit Plus, dann alle mit Minus.
+
+### Vorgemacht
+
+::: {.schrittweise titel="📦 Ein kleines Päckchen"}
+Berechne $-7 + 4$, $-3 + 8$ und $-6 - 5$.
+
+::: {.schritt frage="Wie geht −7 + 4?"}
+$-7$ liegt $7$ Schritte links der $0$. Du gehst $4$ nach rechts: Du kommst bei $-3$ an. Also $-7 + 4 = -3$.
+:::
+
+::: {.schritt frage="Und −3 + 8?"}
+Bis zur $0$ sind es $3$ Schritte, dann bleiben $8 - 3 = 5$. Also $-3 + 8 = 5$.
+:::
+
+::: {.schritt frage="Und −6 − 5?"}
+Du bist links der $0$ und gehst weiter nach links: $6 + 5 = 11$ Schritte von der $0$, also $-6 - 5 = -11$.
+
+::: {.warum}
+Bei Plus und Minus mit positiver Zahl dahinter zählst du Schritte auf der Zahlengeraden. Über die $0$ rechnest du zwei Wegstücke; sonst Beträge abziehen oder addieren, je nach Richtung.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne. Erst vier Aufgaben mit Plus, dann vier mit Minus.
+
+```{math-exercise}
+#| label: k6-ganz-pk-1
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   a1 = -9..-2
+#|   b1 = 1..9
+#|   a2 = -9..-2
+#|   b2 = 1..9
+#|   a3 = -9..-2
+#|   b3 = 1..9
+#|   a4 = -9..-2
+#|   b4 = 1..9
+#|   a5 = 1..9
+#|   b5 = 1..12
+#|   a6 = -9..-1
+#|   b6 = 1..9
+#|   a7 = 1..9
+#|   b7 = 1..12
+#|   a8 = -9..-1
+#|   b8 = 1..9
+a) ${{a1}} + {{b1}} =$ _[{{a1+b1}}]
+b) ${{a2}} + {{b2}} =$ _[{{a2+b2}}]
+c) ${{a3}} + {{b3}} =$ _[{{a3+b3}}]
+d) ${{a4}} + {{b4}} =$ _[{{a4+b4}}]
+e) ${{a5}} - {{b5}} =$ _[{{a5-b5}}]
+f) ${{a6}} - {{b6}} =$ _[{{a6-b6}}]
+g) ${{a7}} - {{b7}} =$ _[{{a7-b7}}]
+h) ${{a8}} - {{b8}} =$ _[{{a8-b8}}]
+#| loesung
+a) ${{a1+b1}}$ b) ${{a2+b2}}$ c) ${{a3+b3}}$ d) ${{a4+b4}}$
+
+e) ${{a5-b5}}$ f) ${{a6-b6}}$ g) ${{a7-b7}}$ h) ${{a8-b8}}$
+
+Bei Plus gehst du nach rechts, bei Minus nach links.
+```
+
+::: {.hint}
+Bei a) bis d) gehst du nach rechts, bei e) bis h) nach links. Teile den Weg an der $0$, wenn nötig.
+:::
+
+**Aufgabe 2** ★★ Größere Zahlen. Erst Plus, dann Minus.
+
+```{math-exercise}
+#| label: k6-ganz-pk-2
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   a1 = -48..-12
+#|   b1 = 15..60
+#|   a2 = -90..-20
+#|   b2 = 15..95
+#|   a3 = -75..-25
+#|   b3 = 10..70
+#|   a4 = -120..-40
+#|   b4 = 30..110
+#|   a5 = 12..60
+#|   b5 = 25..95
+#|   a6 = -60..-12
+#|   b6 = 15..70
+#|   a7 = 20..80
+#|   b7 = 30..120
+#|   a8 = -85..-25
+#|   b8 = 20..90
+a) ${{a1}} + {{b1}} =$ _[{{a1+b1}}]
+b) ${{a2}} + {{b2}} =$ _[{{a2+b2}}]
+c) ${{a3}} + {{b3}} =$ _[{{a3+b3}}]
+d) ${{a4}} + {{b4}} =$ _[{{a4+b4}}]
+e) ${{a5}} - {{b5}} =$ _[{{a5-b5}}]
+f) ${{a6}} - {{b6}} =$ _[{{a6-b6}}]
+g) ${{a7}} - {{b7}} =$ _[{{a7-b7}}]
+h) ${{a8}} - {{b8}} =$ _[{{a8-b8}}]
+#| loesung
+a) ${{a1+b1}}$ b) ${{a2+b2}}$ c) ${{a3+b3}}$ d) ${{a4+b4}}$
+
+e) ${{a5-b5}}$ f) ${{a6-b6}}$ g) ${{a7-b7}}$ h) ${{a8-b8}}$
+
+Bei Plus gehst du nach rechts, bei Minus nach links. Wenn du über die $0$ gehst, teilst du den Weg.
+```
+
+::: {.hint}
+Überlege dir vor dem Rechnen: Wird das Ergebnis positiv oder negativ?
+:::
+
+**Aufgabe 3** ★★ Ketten mit zwei Schritten
+
+```{math-exercise}
+#| label: k6-ganz-pk-3
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a1 = -15..-5
+#|   b1 = 2..9
+#|   c1 = 2..9
+#|   a2 = -20..-8
+#|   b2 = 4..12
+#|   c2 = 4..12
+#|   a3 = 3..12
+#|   b3 = 4..12
+#|   c3 = 4..12
+#|   a4 = -9..-2
+#|   b4 = 3..12
+#|   c4 = 3..12
+Zuerst zwei Ketten mit Plus, dann zwei mit Minus.
+
+a) ${{a1}} + {{b1}} + {{c1}} =$ _[{{a1+b1+c1}}]
+b) ${{a2}} + {{b2}} + {{c2}} =$ _[{{a2+b2+c2}}]
+c) ${{a3}} - {{b3}} - {{c3}} =$ _[{{a3-b3-c3}}]
+d) ${{a4}} - {{b4}} - {{c4}} =$ _[{{a4-b4-c4}}]
+#| loesung
+Rechne von links nach rechts, Schritt für Schritt:
+
+a) ${{a1}} + {{b1}} = {{a1+b1}}$, dann ${{a1+b1}} + {{c1}} = {{a1+b1+c1}}$
+
+b) ${{a2}} + {{b2}} = {{a2+b2}}$, dann ${{a2+b2}} + {{c2}} = {{a2+b2+c2}}$
+
+c) ${{a3}} - {{b3}} = {{a3-b3}}$, dann ${{a3-b3}} - {{c3}} = {{a3-b3-c3}}$
+
+d) ${{a4}} - {{b4}} = {{a4-b4}}$, dann ${{a4-b4}} - {{c4}} = {{a4-b4-c4}}$
+```
+
+::: {.hint}
+Rechne die Kette in zwei Schritten und schreibe das Zwischenergebnis auf.
+:::
+
+**Aufgabe 4** ★★★ Lücken füllen
+
+```{math-exercise}
+#| label: k6-ganz-pk-4
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a1 = -12..-3
+#|   e1 = 2..9
+#|   a2 = -15..-4
+#|   e2 = -3..-1
+#|   a3 = 2..9
+#|   e3 = -9..-2
+#|   a4 = -8..-2
+#|   e4 = -16..-9
+#|   bedingung: e2 > a2
+#|   bedingung: e4 < a4
+Welche Zahl gehört in die Lücke? Erst zwei Plus-Aufgaben, dann zwei Minus-Aufgaben.
+
+a) ${{a1}} +$ _[{{e1-a1}}] $= {{e1}}$
+b) ${{a2}} +$ _[{{e2-a2}}] $= {{e2}}$
+c) ${{a3}} -$ _[{{a3-e3}}] $= {{e3}}$
+d) ${{a4}} -$ _[{{a4-e4}}] $= {{e4}}$
+#| loesung
+Wie viele Schritte brauchst du vom Start zum Ziel?
+
+a) ${{e1-a1}}$ nach rechts b) ${{e2-a2}}$ nach rechts c) ${{a3-e3}}$ nach links d) ${{a4-e4}}$ nach links
+```
+
+::: {.hint}
+Frag dich: Wie weit ist es vom Startwert zum Ergebnis, und in welche Richtung?
+:::
+
+**Aufgabe 5** ★★★ 🔍 Fehler finden
+
+```{math-exercise}
+#| label: k6-ganz-pk-5
+#| field-labels: richtig
+#| zufall: |
+#|   a = 4..16
+#|   b = 2..12
+#|   bedingung: b < a
+#|   n = {"Ben", "Lea", "Mia", "Emil"}
+{{n}} rechnet: $-{{a}} - {{b}} = -{{a-b}}$. Das ist falsch! Wie lautet das richtige Ergebnis?
+
+Richtig ist: _[{{-a-b}}]
+#| loesung
+${{-a}}$ liegt links von der $0$. Mit $- {{b}}$ gehst du noch weiter nach links, das Ergebnis wird also **kleiner**, nicht größer.
+
+${{-a}} - {{b}} = {{-a-b}}$. {{n}} hat die Beträge abgezogen statt addiert.
+```
+
+::: {.hint}
+Minus heißt nach links. Kann ein Ergebnis dann näher an der $0$ liegen als der Startwert?
+:::
+
+## 2 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier steht nicht dabei, ob du plus oder minus rechnen musst. Lies genau: **Steigt** der Wert (wärmer, Einzahlung, Aufstieg) oder **sinkt** er (kälter, Abbuchung, Abstieg)? Manche Aufgaben haben zwei Schritte.
+
+### Vorgemacht
+
+::: {.schrittweise titel="📒 Der Kontoauszug von Emil"}
+Emil hat $-12\,€$ auf dem Konto. Er bekommt $30\,€$ Taschengeld und bezahlt dann $25\,€$ für ein Geschenk. Wie ist der Kontostand zum Schluss?
+
+::: {.schritt frage="Was passiert zuerst?"}
+Taschengeld ist eine **Einzahlung**, der Kontostand steigt: $-12 + 30 = 18$.
+:::
+
+::: {.schritt frage="Und danach?"}
+Das Geschenk ist eine **Abbuchung**, der Kontostand sinkt: $18 - 25 = -7$.
+:::
+
+::: {.schritt}
+Zum Schluss steht Emils Konto bei $-7\,€$.
+
+::: {.warum}
+Bei Aufgaben mit zwei Schritten rechnest du nacheinander und merkst dir das Zwischenergebnis.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🌡️ Wärmer oder kälter?
+
+```{math-exercise}
+#| label: k6-ganz-sach-1
+#| zufall: |
+#|   z = -8..8
+#|   d = 3..14
+#|   s = {1, -1}
+#|   w = s == 1 and "wärmer" or "kälter"
+#|   n = {"Mia", "Ben", "Aylin", "Emil"}
+{{n}} liest ein Thermometer ab: ${{z}}\,°\text{C}$. Dann wird es ${{d}}$ Grad {{w}}. Wie viel Grad zeigt das Thermometer jetzt?
+
+_[{{z+s*d}}] °C
+#| loesung
+„{{w}}“ heißt: Die Temperatur {{s == 1 and "steigt" or "sinkt"}}. Du gehst ${{d}}$ Schritte {{s == 1 and "nach rechts" or "nach links"}}.
+
+${{z}} {{s == 1 and "+" or "-"}} {{d}} = {{z+s*d}}$
+```
+
+::: {.hint}
+Wärmer: nach rechts. Kälter: nach links.
+:::
+
+**Aufgabe 2** ★ 🏦 Einzahlung oder Abbuchung?
+
+```{math-exercise}
+#| label: k6-ganz-sach-2
+#| zufall: |
+#|   z = -40..40
+#|   d = 15..70
+#|   s = {1, -1}
+#|   w = s == 1 and "eingezahlt" or "abgebucht"
+#|   n = {"Noah", "Lea", "Aylin", "Ben"}
+Der Kontostand von {{n}} ist ${{z}}\,€$. Es werden ${{d}}\,€$ {{w}}. Wie hoch ist der Kontostand danach?
+
+_[{{z+s*d}}] €
+#| loesung
+„{{w}}“: Der Kontostand {{s == 1 and "steigt" or "sinkt"}}.
+
+${{z}} {{s == 1 and "+" or "-"}} {{d}} = {{z+s*d}}$, der Kontostand ist danach ${{z+s*d}}\,€$.
+```
+
+::: {.hint}
+Einzahlung: der Kontostand steigt. Abbuchung: er sinkt.
+:::
+
+**Aufgabe 3** ★★ 🦈 Auf- oder abtauchen?
+
+```{math-exercise}
+#| label: k6-ganz-sach-3
+#| zufall: |
+#|   t = 8..25
+#|   d = 4..15
+#|   s = {1, -1}
+#|   bedingung: s == -1 or d < t
+#|   r = s == 1 and "auf" or "ab"
+#|   n = {"Lea", "Emil", "Mia", "Noah"}
+{{n}} taucht in einem See und ist bei $-{{t}}\,\text{m}$. Dann taucht {{n}} um ${{d}}\,\text{m}$ {{r}}. Bei welcher Zahl ist {{n}} jetzt?
+
+_[{{-t+s*d}}] m
+#| loesung
+Wer **{{r}}taucht**, {{s == 1 and "bewegt sich nach oben, die Zahl steigt" or "bewegt sich nach unten, die Zahl sinkt"}}.
+
+${{-t}} {{s == 1 and "+" or "-"}} {{d}} = {{-t+s*d}}$
+```
+
+::: {.hint}
+Auftauchen heißt nach oben (die Zahl wird größer), abtauchen nach unten (die Zahl wird kleiner).
+:::
+
+**Aufgabe 4** ★★ 🌅 Ein Tag in zwei Schritten
+
+```{math-exercise}
+#| label: k6-ganz-sach-4
+#| field-labels: mittags, abends
+#| zufall: |
+#|   z = -12..-3
+#|   a = 5..16
+#|   b = 4..14
+#|   n = {"Aylin", "Ben", "Mia"}
+Bei {{n}} zeigt das Thermometer morgens ${{z}}\,°\text{C}$. Bis mittags steigt die Temperatur um ${{a}}$ Grad, bis abends sinkt sie um ${{b}}$ Grad.
+
+Mittags: _[{{z+a}}] °C Abends: _[{{z+a-b}}] °C
+#| loesung
+Mittags: ${{z}} + {{a}} = {{z+a}}$.
+
+Abends: ${{z+a}} - {{b}} = {{z+a-b}}$.
+```
+
+::: {.hint}
+Rechne zwei Schritte nacheinander. Das Ergebnis vom ersten Schritt ist der Startwert für den zweiten.
+:::
+
+**Aufgabe 5** ★★★ 📒 Kontoauszug mit drei Buchungen
+
+```{math-exercise}
+#| label: k6-ganz-sach-5
+#| field-labels: Kontostand, Schulden
+#| zufall: |
+#|   k = 20..80
+#|   a = 20..45
+#|   b = 10..30
+#|   c = 10..30
+#|   bedingung: k - a < 0
+#|   bedingung: k - a - b + c < 0
+#|   n = {"Lea", "Noah", "Aylin", "Emil"}
+{{n}} startet mit ${{k}}\,€$ auf dem Konto. Dann gibt es drei Buchungen: ${{a}}\,€$ für Kinokarten (abgebucht), ${{b}}\,€$ Handyguthaben (abgebucht) und ${{c}}\,€$ Taschengeld (eingezahlt).
+
+Kontostand am Schluss: _[{{k-a-b+c}}] € Schulden: _[{{a+b-c-k}}] €
+#| loesung
+${{k}} - {{a}} = {{k-a}}$, dann ${{k-a}} - {{b}} = {{k-a-b}}$, dann ${{k-a-b}} + {{c}} = {{k-a-b+c}}$.
+
+Der Kontostand ist ${{k-a-b+c}}\,€$, die Schulden sind der Betrag: ${{a+b-c-k}}\,€$.
+```
+
+::: {.hint}
+Zwei Buchungen lassen den Kontostand sinken, eine lässt ihn steigen. Die Schulden sind der Betrag des negativen Kontostands.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Ein Taucher ist bei $-18\,\text{m}$. Er taucht $7\,\text{m}$ auf, dann $12\,\text{m}$ ab. Wie viele Meter muss er danach auftauchen, um bei $-5\,\text{m}$ zu sein?
+
+```{math-exercise}
+#| label: k6-ganz-neg-5
+_[18] m
+```
+
+::: {.hint}
+Auftauchen: nach oben (+), abtauchen: nach unten (−).
+:::
+
+::: {.solution}
+$-18 + 7 - 12 = -23$. Von $-23$ bis $-5$ sind es $23 - 5 = 18\,\text{m}$.
+:::

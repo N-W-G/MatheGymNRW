@@ -70,7 +70,7 @@ Den Unterschied zählst du in Schritten – über die 0 hinweg.
 ```
 
 ::: {.bsp-cap}
-$-2$ liegt weiter rechts als $-7$, also $-7 < -2$.
+$-2$ liegt weiter rechts als $-7$, also $-7 \lt -2$.
 :::
 ::::
 
@@ -80,7 +80,7 @@ $-2$ liegt weiter rechts als $-7$, also $-7 < -2$.
 ```
 
 ::: {.bsp-cap}
-Jede negative Zahl ist kleiner als $0$: $-4 < 0$.
+Jede negative Zahl ist kleiner als $0$: $-4 \lt 0$.
 :::
 ::::
 
@@ -90,7 +90,7 @@ Jede negative Zahl ist kleiner als $0$: $-4 < 0$.
 ```
 
 ::: {.bsp-cap}
-Jede negative Zahl ist kleiner als jede positive: $-3 < 2$.
+Jede negative Zahl ist kleiner als jede positive: $-3 \lt 2$.
 :::
 ::::
 
@@ -155,14 +155,204 @@ Der **Betrag** ist dieser Abstand zur 0, ohne Richtung: $|-5| = 5$.
 
 ::: {.merke}
 - Die **ganzen Zahlen** sind $\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots$
-- Auf der **Zahlengeraden** liegen negative Zahlen links von 0. Je weiter links, desto kleiner: $-7 < -2$.
+- Auf der **Zahlengeraden** liegen negative Zahlen links von 0. Je weiter links, desto kleiner: $-7 \lt -2$.
 - **Gegenzahlen** liegen gleich weit von 0 entfernt: $5$ und $-5$.
 - Der **Betrag** ist der Abstand zur 0: $|-5| = 5$.
 :::
 
-## Deine Aufgaben
+## 1 · Zahlen auf der Zahlengeraden
 
-**Aufgabe 1:** Welche Zahl ist größer? Gib sie ein.
+Auf der Zahlengeraden sieht man auf einen Blick, wo eine Zahl liegt: rechts von der 0 die positiven, links die negativen Zahlen. Jeder Strich ist ein Schritt von $1$. Zahlen mit Minus gibt es überall im Alltag: Temperaturen unter null, Schulden auf dem Konto, Tiefen unter dem Meeresspiegel.
+
+### Vorgemacht
+
+```{=html}
+<svg viewBox="0 0 480 100" width="480" style="max-width:100%;height:auto;" role="img" aria-label="Zahlengerade von -10 bis 10 mit Punkten"><g font-family="inherit" font-size="12" fill="#2b3648"><line x1="8" y1="50" x2="472" y2="50" stroke="#2b3648" stroke-width="1.5"/><polygon points="478,50 468,45 468,55"/><line x1="20" y1="45" x2="20" y2="55" stroke="#2b3648" stroke-width="1"/><text x="20" y="72" text-anchor="middle" font-weight="400">−10</text><line x1="42" y1="45" x2="42" y2="55" stroke="#2b3648" stroke-width="1"/><text x="42" y="72" text-anchor="middle" font-weight="400">−9</text><line x1="64" y1="45" x2="64" y2="55" stroke="#2b3648" stroke-width="1"/><text x="64" y="72" text-anchor="middle" font-weight="400">−8</text><line x1="86" y1="45" x2="86" y2="55" stroke="#2b3648" stroke-width="1"/><text x="86" y="72" text-anchor="middle" font-weight="400">−7</text><line x1="108" y1="45" x2="108" y2="55" stroke="#2b3648" stroke-width="1"/><text x="108" y="72" text-anchor="middle" font-weight="400">−6</text><line x1="130" y1="45" x2="130" y2="55" stroke="#2b3648" stroke-width="1"/><text x="130" y="72" text-anchor="middle" font-weight="400">−5</text><line x1="152" y1="45" x2="152" y2="55" stroke="#2b3648" stroke-width="1"/><text x="152" y="72" text-anchor="middle" font-weight="400">−4</text><line x1="174" y1="45" x2="174" y2="55" stroke="#2b3648" stroke-width="1"/><text x="174" y="72" text-anchor="middle" font-weight="400">−3</text><line x1="196" y1="45" x2="196" y2="55" stroke="#2b3648" stroke-width="1"/><text x="196" y="72" text-anchor="middle" font-weight="400">−2</text><line x1="218" y1="45" x2="218" y2="55" stroke="#2b3648" stroke-width="1"/><text x="218" y="72" text-anchor="middle" font-weight="400">−1</text><line x1="240" y1="43" x2="240" y2="57" stroke="#2b3648" stroke-width="2"/><text x="240" y="72" text-anchor="middle" font-weight="700">0</text><line x1="262" y1="45" x2="262" y2="55" stroke="#2b3648" stroke-width="1"/><text x="262" y="72" text-anchor="middle" font-weight="400">1</text><line x1="284" y1="45" x2="284" y2="55" stroke="#2b3648" stroke-width="1"/><text x="284" y="72" text-anchor="middle" font-weight="400">2</text><line x1="306" y1="45" x2="306" y2="55" stroke="#2b3648" stroke-width="1"/><text x="306" y="72" text-anchor="middle" font-weight="400">3</text><line x1="328" y1="45" x2="328" y2="55" stroke="#2b3648" stroke-width="1"/><text x="328" y="72" text-anchor="middle" font-weight="400">4</text><line x1="350" y1="45" x2="350" y2="55" stroke="#2b3648" stroke-width="1"/><text x="350" y="72" text-anchor="middle" font-weight="400">5</text><line x1="372" y1="45" x2="372" y2="55" stroke="#2b3648" stroke-width="1"/><text x="372" y="72" text-anchor="middle" font-weight="400">6</text><line x1="394" y1="45" x2="394" y2="55" stroke="#2b3648" stroke-width="1"/><text x="394" y="72" text-anchor="middle" font-weight="400">7</text><line x1="416" y1="45" x2="416" y2="55" stroke="#2b3648" stroke-width="1"/><text x="416" y="72" text-anchor="middle" font-weight="400">8</text><line x1="438" y1="45" x2="438" y2="55" stroke="#2b3648" stroke-width="1"/><text x="438" y="72" text-anchor="middle" font-weight="400">9</text><line x1="460" y1="45" x2="460" y2="55" stroke="#2b3648" stroke-width="1"/><text x="460" y="72" text-anchor="middle" font-weight="400">10</text><circle cx="152" cy="50" r="5" fill="#c2255c"/><text x="152" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">P</text></g></svg>
+```
+
+::: {.schrittweise titel="🌡️ Welche Zahl gehört zum Punkt P?"}
+Auf der Zahlengeraden oben liegt der Punkt $P$ links von der $0$. Welche Zahl gehört zu ihm?
+
+::: {.schritt frage="Auf welcher Seite der 0 liegt P?"}
+$P$ liegt **links** von der $0$. Also ist die Zahl **negativ**.
+:::
+
+::: {.schritt frage="Wie weit ist P von der 0 entfernt?"}
+Zähle die Striche von der $0$ nach links bis zu $P$: Es sind $4$ Schritte.
+:::
+
+::: {.schritt}
+$4$ Schritte links von der $0$ ist die Zahl $-4$.
+
+::: {.warum}
+Die Zahl sagt zwei Dinge: das **Vorzeichen** (links oder rechts von der $0$) und den **Abstand** zur $0$ (wie viele Schritte).
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🔎 Lies die Zahl ab
+
+```{=html}
+<svg viewBox="0 0 480 100" width="480" style="max-width:100%;height:auto;" role="img" aria-label="Zahlengerade von -10 bis 10 mit Punkten"><g font-family="inherit" font-size="12" fill="#2b3648"><line x1="8" y1="50" x2="472" y2="50" stroke="#2b3648" stroke-width="1.5"/><polygon points="478,50 468,45 468,55"/><line x1="20" y1="45" x2="20" y2="55" stroke="#2b3648" stroke-width="1"/><text x="20" y="72" text-anchor="middle" font-weight="400">−10</text><line x1="42" y1="45" x2="42" y2="55" stroke="#2b3648" stroke-width="1"/><text x="42" y="72" text-anchor="middle" font-weight="400">−9</text><line x1="64" y1="45" x2="64" y2="55" stroke="#2b3648" stroke-width="1"/><text x="64" y="72" text-anchor="middle" font-weight="400">−8</text><line x1="86" y1="45" x2="86" y2="55" stroke="#2b3648" stroke-width="1"/><text x="86" y="72" text-anchor="middle" font-weight="400">−7</text><line x1="108" y1="45" x2="108" y2="55" stroke="#2b3648" stroke-width="1"/><text x="108" y="72" text-anchor="middle" font-weight="400">−6</text><line x1="130" y1="45" x2="130" y2="55" stroke="#2b3648" stroke-width="1"/><text x="130" y="72" text-anchor="middle" font-weight="400">−5</text><line x1="152" y1="45" x2="152" y2="55" stroke="#2b3648" stroke-width="1"/><text x="152" y="72" text-anchor="middle" font-weight="400">−4</text><line x1="174" y1="45" x2="174" y2="55" stroke="#2b3648" stroke-width="1"/><text x="174" y="72" text-anchor="middle" font-weight="400">−3</text><line x1="196" y1="45" x2="196" y2="55" stroke="#2b3648" stroke-width="1"/><text x="196" y="72" text-anchor="middle" font-weight="400">−2</text><line x1="218" y1="45" x2="218" y2="55" stroke="#2b3648" stroke-width="1"/><text x="218" y="72" text-anchor="middle" font-weight="400">−1</text><line x1="240" y1="43" x2="240" y2="57" stroke="#2b3648" stroke-width="2"/><text x="240" y="72" text-anchor="middle" font-weight="700">0</text><line x1="262" y1="45" x2="262" y2="55" stroke="#2b3648" stroke-width="1"/><text x="262" y="72" text-anchor="middle" font-weight="400">1</text><line x1="284" y1="45" x2="284" y2="55" stroke="#2b3648" stroke-width="1"/><text x="284" y="72" text-anchor="middle" font-weight="400">2</text><line x1="306" y1="45" x2="306" y2="55" stroke="#2b3648" stroke-width="1"/><text x="306" y="72" text-anchor="middle" font-weight="400">3</text><line x1="328" y1="45" x2="328" y2="55" stroke="#2b3648" stroke-width="1"/><text x="328" y="72" text-anchor="middle" font-weight="400">4</text><line x1="350" y1="45" x2="350" y2="55" stroke="#2b3648" stroke-width="1"/><text x="350" y="72" text-anchor="middle" font-weight="400">5</text><line x1="372" y1="45" x2="372" y2="55" stroke="#2b3648" stroke-width="1"/><text x="372" y="72" text-anchor="middle" font-weight="400">6</text><line x1="394" y1="45" x2="394" y2="55" stroke="#2b3648" stroke-width="1"/><text x="394" y="72" text-anchor="middle" font-weight="400">7</text><line x1="416" y1="45" x2="416" y2="55" stroke="#2b3648" stroke-width="1"/><text x="416" y="72" text-anchor="middle" font-weight="400">8</text><line x1="438" y1="45" x2="438" y2="55" stroke="#2b3648" stroke-width="1"/><text x="438" y="72" text-anchor="middle" font-weight="400">9</text><line x1="460" y1="45" x2="460" y2="55" stroke="#2b3648" stroke-width="1"/><text x="460" y="72" text-anchor="middle" font-weight="400">10</text><circle cx="64" cy="50" r="5" fill="#c2255c"/><text x="64" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">A</text><circle cx="130" cy="50" r="5" fill="#c2255c"/><text x="130" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">B</text><circle cx="174" cy="50" r="5" fill="#c2255c"/><text x="174" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">C</text><circle cx="218" cy="50" r="5" fill="#c2255c"/><text x="218" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">D</text><circle cx="284" cy="50" r="5" fill="#c2255c"/><text x="284" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">E</text><circle cx="328" cy="50" r="5" fill="#c2255c"/><text x="328" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">F</text><circle cx="394" cy="50" r="5" fill="#c2255c"/><text x="394" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">G</text><circle cx="438" cy="50" r="5" fill="#c2255c"/><text x="438" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">H</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k6-ganz-zg-1
+#| zufall: |
+#|   i = 1..8
+#|   name = ({"A","B","C","D","E","F","G","H"})[i]
+#|   v = ({-8,-5,-3,-1,2,4,7,9})[i]
+Welche Zahl gehört zum Punkt ${{name}}$?
+
+Punkt ${{name}}$ liegt bei _[{{v}}]
+#| loesung
+Der Punkt ${{name}}$ liegt {{v < 0 and "links" or "rechts"}} von der $0$, genau ${{abs(v)}}$ Schritte entfernt. Also gehört die Zahl ${{v}}$ zu ihm.
+```
+
+::: {.hint}
+Links von der $0$ stehen negative Zahlen. Zähle die Striche bis zur $0$.
+:::
+
+**Aufgabe 2** ★ 📍 Welcher Punkt liegt dort?
+
+```{=html}
+<svg viewBox="0 0 480 100" width="480" style="max-width:100%;height:auto;" role="img" aria-label="Zahlengerade von -10 bis 10 mit Punkten"><g font-family="inherit" font-size="12" fill="#2b3648"><line x1="8" y1="50" x2="472" y2="50" stroke="#2b3648" stroke-width="1.5"/><polygon points="478,50 468,45 468,55"/><line x1="20" y1="45" x2="20" y2="55" stroke="#2b3648" stroke-width="1"/><text x="20" y="72" text-anchor="middle" font-weight="400">−10</text><line x1="42" y1="45" x2="42" y2="55" stroke="#2b3648" stroke-width="1"/><text x="42" y="72" text-anchor="middle" font-weight="400">−9</text><line x1="64" y1="45" x2="64" y2="55" stroke="#2b3648" stroke-width="1"/><text x="64" y="72" text-anchor="middle" font-weight="400">−8</text><line x1="86" y1="45" x2="86" y2="55" stroke="#2b3648" stroke-width="1"/><text x="86" y="72" text-anchor="middle" font-weight="400">−7</text><line x1="108" y1="45" x2="108" y2="55" stroke="#2b3648" stroke-width="1"/><text x="108" y="72" text-anchor="middle" font-weight="400">−6</text><line x1="130" y1="45" x2="130" y2="55" stroke="#2b3648" stroke-width="1"/><text x="130" y="72" text-anchor="middle" font-weight="400">−5</text><line x1="152" y1="45" x2="152" y2="55" stroke="#2b3648" stroke-width="1"/><text x="152" y="72" text-anchor="middle" font-weight="400">−4</text><line x1="174" y1="45" x2="174" y2="55" stroke="#2b3648" stroke-width="1"/><text x="174" y="72" text-anchor="middle" font-weight="400">−3</text><line x1="196" y1="45" x2="196" y2="55" stroke="#2b3648" stroke-width="1"/><text x="196" y="72" text-anchor="middle" font-weight="400">−2</text><line x1="218" y1="45" x2="218" y2="55" stroke="#2b3648" stroke-width="1"/><text x="218" y="72" text-anchor="middle" font-weight="400">−1</text><line x1="240" y1="43" x2="240" y2="57" stroke="#2b3648" stroke-width="2"/><text x="240" y="72" text-anchor="middle" font-weight="700">0</text><line x1="262" y1="45" x2="262" y2="55" stroke="#2b3648" stroke-width="1"/><text x="262" y="72" text-anchor="middle" font-weight="400">1</text><line x1="284" y1="45" x2="284" y2="55" stroke="#2b3648" stroke-width="1"/><text x="284" y="72" text-anchor="middle" font-weight="400">2</text><line x1="306" y1="45" x2="306" y2="55" stroke="#2b3648" stroke-width="1"/><text x="306" y="72" text-anchor="middle" font-weight="400">3</text><line x1="328" y1="45" x2="328" y2="55" stroke="#2b3648" stroke-width="1"/><text x="328" y="72" text-anchor="middle" font-weight="400">4</text><line x1="350" y1="45" x2="350" y2="55" stroke="#2b3648" stroke-width="1"/><text x="350" y="72" text-anchor="middle" font-weight="400">5</text><line x1="372" y1="45" x2="372" y2="55" stroke="#2b3648" stroke-width="1"/><text x="372" y="72" text-anchor="middle" font-weight="400">6</text><line x1="394" y1="45" x2="394" y2="55" stroke="#2b3648" stroke-width="1"/><text x="394" y="72" text-anchor="middle" font-weight="400">7</text><line x1="416" y1="45" x2="416" y2="55" stroke="#2b3648" stroke-width="1"/><text x="416" y="72" text-anchor="middle" font-weight="400">8</text><line x1="438" y1="45" x2="438" y2="55" stroke="#2b3648" stroke-width="1"/><text x="438" y="72" text-anchor="middle" font-weight="400">9</text><line x1="460" y1="45" x2="460" y2="55" stroke="#2b3648" stroke-width="1"/><text x="460" y="72" text-anchor="middle" font-weight="400">10</text><circle cx="64" cy="50" r="5" fill="#c2255c"/><text x="64" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">A</text><circle cx="130" cy="50" r="5" fill="#c2255c"/><text x="130" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">B</text><circle cx="174" cy="50" r="5" fill="#c2255c"/><text x="174" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">C</text><circle cx="218" cy="50" r="5" fill="#c2255c"/><text x="218" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">D</text><circle cx="284" cy="50" r="5" fill="#c2255c"/><text x="284" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">E</text><circle cx="328" cy="50" r="5" fill="#c2255c"/><text x="328" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">F</text><circle cx="394" cy="50" r="5" fill="#c2255c"/><text x="394" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">G</text><circle cx="438" cy="50" r="5" fill="#c2255c"/><text x="438" y="38" text-anchor="middle" font-weight="700" fill="#c2255c" font-size="14">H</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k6-ganz-zg-2
+#| mode: string_ci
+#| zufall: |
+#|   i = 1..8
+#|   name = ({"A","B","C","D","E","F","G","H"})[i]
+#|   v = ({-8,-5,-3,-1,2,4,7,9})[i]
+Welcher Punkt liegt bei der Zahl ${{v}}$? Schreibe den Buchstaben.
+
+Punkt: __[{{name}}]
+#| loesung
+Die Zahl ${{v}}$ liegt {{v < 0 and "links" or "rechts"}} von der $0$, ${{abs(v)}}$ Schritte entfernt. Dort liegt der Punkt ${{name}}$.
+```
+
+::: {.hint}
+Erst entscheiden: links oder rechts von der $0$? Dann die Schritte abzählen.
+:::
+
+**Aufgabe 3** ★★ ↔️ Die Nachbarn einer Zahl
+
+```{math-exercise}
+#| label: k6-ganz-zg-3
+#| field-labels: Vorgänger, Nachfolger
+#| zufall: |
+#|   a = -19..-2
+Gib den **Vorgänger** und den **Nachfolger** von ${{a}}$ an. Der Vorgänger steht direkt links, der Nachfolger direkt rechts auf der Zahlengeraden.
+
+Vorgänger: _[{{a-1}}] Nachfolger: _[{{a+1}}]
+#| loesung
+Ein Schritt nach links: ${{a-1}}$. Ein Schritt nach rechts: ${{a+1}}$.
+
+Merke: Nach links werden die Zahlen **kleiner**, auch wenn die Ziffer größer aussieht.
+```
+
+::: {.hint}
+Ein Schritt nach links ist der Vorgänger, einer nach rechts der Nachfolger.
+:::
+
+**Aufgabe 4** ★★ 🥶 Mit Vorzeichen aufschreiben
+
+```{math-exercise}
+#| label: k6-ganz-zg-4
+#| field-labels: Gefrierfach, Meeresspiegel, Konto
+#| zufall: |
+#|   t = 12..24
+#|   h = 20..90
+#|   k = 15..80
+Schreibe jede Angabe als ganze Zahl (mit Vorzeichen).
+
+a) Im Gefrierfach sind es ${{t}}$ Grad **unter null**: _[{{-t}}] Grad
+b) Ein Taucher ist ${{h}}$ m **unter dem Meeresspiegel**: _[{{-h}}] m
+c) Auf dem Konto fehlen ${{k}}$ €, also **Schulden**: _[{{-k}}] €
+#| loesung
+„Unter null“, „unter dem Meeresspiegel“ und „Schulden“ sind jeweils **negative** Werte.
+
+a) ${{-t}}$ Grad b) ${{-h}}$ m c) ${{-k}}$ €
+```
+
+::: {.hint}
+„Unter“ und „fehlt“ bedeuten: links von der $0$, also ein Minus davor.
+:::
+
+**Aufgabe 5** ★★★ 🔢 Wie viele Zahlen liegen dazwischen?
+
+```{math-exercise}
+#| label: k6-ganz-zg-5
+#| field-labels: dazwischen, davon negativ
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+Wie viele ganze Zahlen $x$ gibt es mit $-{{a}} \lt x \lt {{b}}$? Die Randzahlen zählen **nicht** mit. Wie viele davon sind negativ?
+
+Insgesamt: _[{{a+b-1}}] davon negativ: _[{{a-1}}]
+#| loesung
+Gesucht sind die Zahlen von ${{-a+1}}$ bis ${{b-1}}$, also ${{a-1}}$ negative, die $0$ und ${{b-1}}$ positive.
+
+Insgesamt: ${{a-1}} + 1 + {{b-1}} = {{a+b-1}}$.
+```
+
+::: {.hint}
+Vergiss die $0$ nicht: Sie gehört auch zu den ganzen Zahlen.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Welche Zahl liegt genau in der Mitte zwischen $-6$ und $10$?
+
+```{math-exercise}
+#| label: k6-ganz-neg-3
+_[2]
+```
+
+::: {.hint}
+Der Abstand ist 16, die Hälfte ist 8.
+:::
+
+::: {.solution}
+$-6 + 8 = 2$.
+:::
+
+## 2 · Vergleichen und ordnen
+
+Welche Zahl ist größer? Auf der Zahlengeraden gilt: **Je weiter rechts, desto größer.** Jede negative Zahl ist kleiner als $0$, und jede positive Zahl ist größer als jede negative.
+
+::: {.merke}
+- $\text{negativ} \lt 0 \lt \text{positiv}$.
+- Bei zwei negativen Zahlen ist die mit dem **größeren Betrag** die **kleinere**: $-7 \lt -2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="🥶 Welche Zahl ist kleiner: −7 oder −2?"}
+Setze das richtige Zeichen: $-7 \;\square\; -2$.
+
+::: {.schritt frage="Wo liegen die Zahlen auf der Zahlengeraden?"}
+Beide liegen links von der $0$: $-2$ ist $2$ Schritte von der $0$ entfernt, $-7$ ist $7$ Schritte entfernt, also weiter links.
+:::
+
+::: {.schritt frage="Wer liegt weiter rechts?"}
+Weiter rechts liegt $-2$. Weiter rechts bedeutet größer.
+:::
+
+::: {.schritt}
+Also gilt $-7 \lt -2$.
+
+::: {.warum}
+Am Thermometer ist es bei $-2\,°\text{C}$ wärmer als bei $-7\,°\text{C}$. Wärmer heißt größer.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Welche Zahl ist größer? Gib sie ein.
 
 ```{math-exercise}
 #| label: k6-ganz-neg-1
@@ -180,37 +370,154 @@ Auf der Zahlengeraden: Weiter rechts ist größer.
 a) $-3$ b) $0$ c) $4$
 :::
 
-**Aufgabe 2:** Am Morgen sind es $-4\,°\text{C}$, mittags $7\,°\text{C}$. Um wie viel Grad ist es wärmer geworden?
+**Aufgabe 2** ★ Setze das richtige Zeichen ein: $\lt $, $\gt $ oder $=$. Wähle im Menü.
 
 ```{math-exercise}
-#| label: k6-ganz-neg-2
-_[11] Grad
+#| label: k6-ganz-vgl-1
+#| mode: string
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a1 = -9..-1
+#|   b1 = 1..9
+#|   a2 = -9..-1
+#|   b2 = -9..-1
+#|   a3 = -9..9
+#|   b3 = -9..9
+#|   a4 = -9..-1
+#|   b4 = 0..0
+#|   c1 = a1 < b1 and "<" or (a1 > b1 and ">" or "=")
+#|   l1 = a1 < b1 and "\\lt" or (a1 > b1 and "\\gt" or "=")
+#|   c2 = a2 < b2 and "<" or (a2 > b2 and ">" or "=")
+#|   l2 = a2 < b2 and "\\lt" or (a2 > b2 and "\\gt" or "=")
+#|   c3 = a3 < b3 and "<" or (a3 > b3 and ">" or "=")
+#|   l3 = a3 < b3 and "\\lt" or (a3 > b3 and "\\gt" or "=")
+#|   c4 = a4 < b4 and "<" or (a4 > b4 and ">" or "=")
+#|   l4 = a4 < b4 and "\\lt" or (a4 > b4 and "\\gt" or "=")
+a) ${{a1}}$ _[{{c1}}] ${{b1}}$
+b) ${{a2}}$ _[{{c2}}] ${{b2}}$
+c) ${{a3}}$ _[{{c3}}] ${{b3}}$
+d) ${{a4}}$ _[{{c4}}] ${{b4}}$
+#| loesung
+a) ${{a1}} {{l1}} {{b1}}$ b) ${{a2}} {{l2}} {{b2}}$ c) ${{a3}} {{l3}} {{b3}}$ d) ${{a4}} {{l4}} {{b4}}$
+
+Je weiter rechts auf der Zahlengeraden, desto größer.
 ```
 
 ::: {.hint}
-Von $-4$ bis $0$ sind es 4 Grad, dann noch bis 7.
+Zeichne dir die Zahlengerade im Kopf. Was weiter links liegt, ist kleiner.
 :::
 
-::: {.solution}
-$4 + 7 = 11$ Grad.
-:::
-
-**Aufgabe 3:** Welche Zahl liegt genau in der Mitte zwischen $-6$ und $10$?
+**Aufgabe 3** ★★ Ordne der Größe nach, beginne mit der **kleinsten** Zahl.
 
 ```{math-exercise}
-#| label: k6-ganz-neg-3
-_[2]
+#| label: k6-ganz-vgl-2
+#| field-labels: 1., 2., 3., 4.
+#| zufall: |
+#|   a = -9..-5
+#|   b = -4..-1
+#|   c = 0..4
+#|   d = 5..9
+#|   o = 1..3
+#|   x1 = ({c,a,d})[o]
+#|   x2 = ({a,d,b})[o]
+#|   x3 = ({d,b,c})[o]
+#|   x4 = ({b,c,a})[o]
+Ordne die Zahlen ${{x1}}$, ${{x2}}$, ${{x3}}$ und ${{x4}}$ von der kleinsten zur größten.
+
+_[{{a}}] $\lt $ _[{{b}}] $\lt $ _[{{c}}] $\lt $ _[{{d}}]
+#| loesung
+Erst die negativen Zahlen (die mit dem größeren Betrag ist kleiner), dann die $0$ und die positiven:
+
+${{a}} \lt {{b}} \lt {{c}} \lt {{d}}$
 ```
 
 ::: {.hint}
-Der Abstand ist 16, die Hälfte ist 8.
+Sortiere zuerst: negative links, positive rechts. Bei den negativen steht die mit der größeren Ziffer ganz links.
 :::
 
-::: {.solution}
-$-6 + 8 = 2$.
+**Aufgabe 4** ★★ ❄️ Die kälteste Nacht
+
+```{math-exercise}
+#| label: k6-ganz-vgl-3
+#| field-labels: tiefste, höchste
+#| zufall: |
+#|   t1 = -9..2
+#|   t2 = -9..2
+#|   t3 = -9..2
+#|   t4 = -9..2
+#|   t5 = -9..2
+#|   n = {"Mia", "Ben", "Aylin"}
+#|   tief = min(t1, t2, t3, t4, t5)
+#|   hoch = max(t1, t2, t3, t4, t5)
+{{n}} schreibt fünf Nächte lang die Temperatur auf: ${{t1}}\,°\text{C}$, ${{t2}}\,°\text{C}$, ${{t3}}\,°\text{C}$, ${{t4}}\,°\text{C}$ und ${{t5}}\,°\text{C}$.
+
+Tiefste Temperatur: _[{{tief}}] °C Höchste Temperatur: _[{{hoch}}] °C
+#| loesung
+Die tiefste Temperatur ist die kleinste Zahl, also die am weitesten links auf der Zahlengeraden: ${{tief}}\,°\text{C}$.
+
+Die höchste ist die größte Zahl: ${{hoch}}\,°\text{C}$.
+```
+
+::: {.hint}
+Tiefste Temperatur heißt kleinste Zahl – bei negativen Zahlen also die mit dem größten Betrag.
 :::
 
-**Aufgabe 4:** Gib den Betrag an.
+**Aufgabe 5** ★★★ Zwischen den ganzen Zahlen
+
+```{math-exercise}
+#| label: k6-ganz-vgl-4
+#| field-labels: kleinste, größte
+#| zufall: |
+#|   k = 1..9
+#|   m = 1..9
+Gib an:
+
+a) Die **kleinste ganze Zahl**, die größer ist als ${{-k}}{,}5$: _[{{-k}}]
+b) Die **größte ganze Zahl**, die kleiner ist als ${{-m}}{,}5$: _[{{-m-1}}]
+#| loesung
+a) ${{-k}}{,}5$ liegt zwischen ${{-k-1}}$ und ${{-k}}$. Rechts davon liegt als erste ganze Zahl ${{-k}}$.
+
+b) ${{-m}}{,}5$ liegt zwischen ${{-m-1}}$ und ${{-m}}$. Links davon liegt als erste ganze Zahl ${{-m-1}}$.
+```
+
+::: {.hint}
+Markiere die Zahl mit der $5$ nach dem Komma auf der Zahlengeraden – sie liegt genau zwischen zwei ganzen Zahlen.
+:::
+
+## 3 · Gegenzahl und Betrag
+
+Zu jeder Zahl gehört eine **Gegenzahl**: Sie liegt gleich weit von der $0$ entfernt, nur auf der anderen Seite. Der **Betrag** sagt dir, wie weit eine Zahl von der $0$ entfernt ist. Er ist nie negativ.
+
+::: {.merke}
+- Gegenzahl von $a$: $-a$. Die Gegenzahl von $-5$ ist $5$, die von $0$ ist $0$.
+- Betrag: $|-5| = |5| = 5$. Gegenzahlen haben denselben Betrag.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="🪞 Gegenzahl und Betrag von −6"}
+Gib die Gegenzahl von $-6$ an und berechne $|-6|$.
+
+::: {.schritt frage="Wo liegt −6 und wo die Gegenzahl?"}
+$-6$ liegt $6$ Schritte links von der $0$. Die Gegenzahl liegt $6$ Schritte **rechts**: $6$.
+:::
+
+::: {.schritt frage="Und der Betrag?"}
+Der Betrag ist der Abstand zur $0$, ohne Richtung: $|-6| = 6$.
+:::
+
+::: {.schritt}
+Gegenzahl: $6$. Betrag: $6$.
+
+::: {.warum}
+Die $0$ ist wie ein Spiegel: Beide Zahlen sind gleich weit weg, deshalb ist der Betrag gleich.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Gib den Betrag an.
 
 ```{math-exercise}
 #| label: k6-ganz-neg-4
@@ -228,17 +535,97 @@ Der Betrag ist immer der Abstand zur 0 – nie negativ.
 a) 9 b) 15 c) 0
 :::
 
-**Aufgabe 5:** ⭐ Ein Taucher ist bei $-18\,\text{m}$. Er taucht $7\,\text{m}$ auf, dann $12\,\text{m}$ ab. Wo ist er jetzt?
+**Aufgabe 2** ★ 🪞 Gib die Gegenzahl an.
 
 ```{math-exercise}
-#| label: k6-ganz-neg-5
-_[-23] m
+#| label: k6-ganz-geg-1
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = -20..-1
+#|   b = 1..20
+#|   c = -99..-21
+#|   d = 21..99
+a) Gegenzahl von ${{a}}$: _[{{-a}}]
+b) Gegenzahl von ${{b}}$: _[{{-b}}]
+c) Gegenzahl von ${{c}}$: _[{{-c}}]
+d) Gegenzahl von ${{d}}$: _[{{-d}}]
+#| loesung
+Das Vorzeichen wechselt, die Ziffern bleiben:
+
+a) ${{-a}}$ b) ${{-b}}$ c) ${{-c}}$ d) ${{-d}}$
 ```
 
 ::: {.hint}
-Auftauchen: nach oben (+), abtauchen: nach unten (−).
+Du spiegelst die Zahl an der $0$: aus plus wird minus und aus minus wird plus.
 :::
 
-::: {.solution}
-$-18 + 7 - 12 = -23\,\text{m}$.
+**Aufgabe 3** ★★ Berechne mit Beträgen.
+
+```{math-exercise}
+#| label: k6-ganz-bet-1
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+#|   c = 10..19
+#|   d = 1..9
+#|   p = 10..19
+#|   q = 1..9
+#|   bedingung: d < c
+a) $|-{{a}}| + |{{b}}| =$ _[{{a+b}}]
+b) $|-{{c}}| - |-{{d}}| =$ _[{{c-d}}]
+c) $|{{p}}| - |-{{q}}| =$ _[{{p-q}}]
+#| loesung
+Erst die Beträge bestimmen, dann rechnen:
+
+a) ${{a}} + {{b}} = {{a+b}}$ b) ${{c}} - {{d}} = {{c-d}}$ c) ${{p}} - {{q}} = {{p-q}}$
+```
+
+::: {.hint}
+Löse zuerst jeden Betrag einzeln auf, dann rechnest du nur mit Zahlen ohne Vorzeichen.
+:::
+
+**Aufgabe 4** ★★ 🤿 Wie weit weg?
+
+```{math-exercise}
+#| label: k6-ganz-bet-2
+#| field-labels: Taucherin, Parkhaus, Konto
+#| zufall: |
+#|   h = 8..40
+#|   e = 1..4
+#|   s = 12..95
+a) Eine Taucherin ist bei $-{{h}}\,\text{m}$. Wie viele Meter ist sie vom Meeresspiegel entfernt? _[{{h}}] m
+b) Ein Auto steht im Parkhaus auf Ebene $-{{e}}$. Wie viele Ebenen ist das vom Erdgeschoss (Ebene $0$) entfernt? _[{{e}}] Ebenen
+c) Der Kontostand ist $-{{s}}\,€$. Wie hoch sind die Schulden? _[{{s}}] €
+#| loesung
+Gefragt ist jeweils der **Betrag**, also der Abstand zur $0$:
+
+a) $|-{{h}}| = {{h}}$ b) $|-{{e}}| = {{e}}$ c) $|-{{s}}| = {{s}}$
+```
+
+::: {.hint}
+Entfernung und Schulden sind nie negativ: Lass das Minuszeichen weg.
+:::
+
+**Aufgabe 5** ★★★ Welche Zahlen passen?
+
+```{math-exercise}
+#| label: k6-ganz-bet-3
+#| field-labels: kleinere Zahl, größere Zahl, Anzahl
+#| zufall: |
+#|   a = 2..30
+#|   k = 2..6
+Zwei Zahlen haben den Betrag ${{a}}$.
+
+Die negative Zahl: _[{{-a}}] Die positive Zahl: _[{{a}}]
+
+Wie viele ganze Zahlen $x$ gibt es mit $|x| \lt {{k}}$? _[{{2*k-1}}]
+#| loesung
+Gegenzahlen haben denselben Betrag, also ${{-a}}$ und ${{a}}$.
+
+Für $|x| \lt {{k}}$ liegt $x$ weniger als ${{k}}$ Schritte von der $0$ entfernt: von ${{-k+1}}$ bis ${{k-1}}$, das sind ${{2*k-1}}$ Zahlen.
+```
+
+::: {.hint}
+Es gibt immer zwei Zahlen mit demselben Betrag, nur bei der $0$ nicht. Bei der Anzahl zählt die $0$ mit.
 :::
