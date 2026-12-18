@@ -1,0 +1,601 @@
+---
+title: "Daten lesen und auswerten"
+description: "Wiederholung aus Klasse 5: Häufigkeitstabellen und Diagramme lesen, Spannweite, Mittelwert und Median."
+engine: markdown
+---
+
+In Klasse 6 geht es mit relativen Häufigkeiten, Kreisdiagrammen und Boxplots weiter. Dafür brauchst du die Daten-Grundlagen aus Klasse 5. 📊
+
+::: {.merke}
+- **Häufigkeit:** Wie oft kommt ein Wert vor?
+- **Spannweite** = größter Wert − kleinster Wert.
+- **Mittelwert** = Summe aller Werte : Anzahl der Werte.
+- **Median:** der mittlere Wert der **geordneten** Liste (bei gerader Anzahl: Mitte der beiden mittleren Werte).
+:::
+
+## 1 · Häufigkeiten in Tabellen und Diagrammen lesen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Lieblingstiere"}
+In Leas Klasse wurde nach dem Lieblingstier gefragt: Hund $9$, Katze $7$, Fisch $3$. Wie viele Kinder wurden befragt?
+
+::: {.schritt frage="Was bedeutet eine Zahl in der Tabelle?"}
+Jede Zahl sagt, **wie viele Kinder** dieses Tier gewählt haben (die Häufigkeit).
+:::
+
+::: {.schritt}
+Jedes Kind hat genau eine Stimme abgegeben. Also addierst du alle Häufigkeiten: $9 + 7 + 3 = 19$.
+:::
+
+::: {.schritt}
+Es wurden $19$ Kinder befragt.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🐾
+
+```{math-exercise}
+#| label: k6-grund-daten-1
+#| zufall: |
+#|   h = 5..12
+#|   k = 3..10
+#|   f = 1..6
+Die Klasse 6a wurde nach ihrem Lieblingstier gefragt.
+
+| Tier | Hund | Katze | Fisch |
+|---|---|---|---|
+| Kinder | {{h}} | {{k}} | {{f}} |
+
+Wie viele Kinder wurden befragt?
+
+_[{{h + k + f}}] Kinder
+#| loesung
+${{h}} + {{k}} + {{f}} = {{h + k + f}}$ Kinder.
+```
+
+::: {.hint}
+Jedes Kind hat eine Stimme abgegeben.
+:::
+
+**Aufgabe 2** ★ 🐾
+
+```{math-exercise}
+#| label: k6-grund-daten-2
+#| zufall: |
+#|   h = 5..12
+#|   k = 3..10
+#|   f = 1..6
+Die Klasse 6a wurde nach ihrem Lieblingstier gefragt.
+
+| Tier | Hund | Katze | Fisch |
+|---|---|---|---|
+| Kinder | {{h}} | {{k}} | {{f}} |
+
+Wie viele Kinder haben **nicht** den Hund gewählt?
+
+_[{{k + f}}] Kinder
+#| loesung
+Katze und Fisch zusammen: ${{k}} + {{f}} = {{k + f}}$ Kinder.
+```
+
+::: {.hint}
+Du kannst auch die Gesamtzahl berechnen und die Hunde abziehen.
+:::
+
+**Aufgabe 3** ★ Das Säulendiagramm zeigt die Lieblingsfarben der Klasse 6b.
+
+```{=html}
+<svg viewBox="0 0 300 170" width="300" role="img" aria-label="Säulendiagramm: Blau 8 Kinder, Rot 5 Kinder, Grün 3 Kinder, Gelb 6 Kinder">
+  <g stroke="#2b3648" stroke-width="1.5" fill="none">
+    <path d="M30 10V140H290"/>
+  </g>
+  <g fill="#ffb84d" stroke="#2b3648" stroke-width="1.5">
+    <rect x="45" y="68" width="35" height="72"/>
+    <rect x="100" y="95" width="35" height="45"/>
+    <rect x="155" y="113" width="35" height="27"/>
+    <rect x="210" y="86" width="35" height="54"/>
+  </g>
+  <g font-size="12" fill="#2b3648" text-anchor="middle">
+    <text x="62" y="156">Blau</text><text x="117" y="156">Rot</text><text x="172" y="156">Grün</text><text x="227" y="156">Gelb</text>
+  </g>
+  <g font-size="11" fill="#2b3648" text-anchor="end">
+    <text x="25" y="144">0</text><text x="25" y="99">5</text><text x="25" y="54">10</text>
+      </g>
+  <g stroke="#2b3648" stroke-width="1"><path d="M27 140H33M27 95H33M27 50H33"/></g>
+</svg>
+```
+
+```{math-exercise}
+#| label: k6-grund-daten-3
+Wie viele Kinder haben Blau gewählt? _[8] Wie viele Kinder wurden insgesamt befragt? _[22]
+```
+
+::: {.hint}
+Lies die Höhe jeder Säule an der Achse links ab. Die Striche stehen bei $0$, $5$ und $10$.
+:::
+
+::: {.solution}
+Blau: $8$ Kinder. Insgesamt: $8 + 5 + 3 + 6 = 22$ Kinder.
+:::
+
+**Aufgabe 4** ★★ 🍦 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-daten-4
+#| zufall: |
+#|   v = 6..14
+#|   s = 4..12
+#|   e = 2..8
+#|   bedingung: e < s
+#|   bedingung: s < v
+Beim Schulfest wurden die Eissorten gezählt.
+
+| Sorte | Vanille | Schoko | Erdbeere |
+|---|---|---|---|
+| Kugeln | {{v}} | {{s}} | {{e}} |
+
+Wie viele Kugeln wurden **mehr** von der beliebtesten als von der unbeliebtesten Sorte gekauft?
+
+_[{{v - e}}] Kugeln mehr
+#| loesung
+Am meisten Vanille (${{v}}$), am wenigsten Erdbeere (${{e}}$). Unterschied: ${{v}} - {{e}} = {{v - e}}$.
+```
+
+::: {.hint}
+Finde zuerst die größte und die kleinste Zahl.
+:::
+
+**Aufgabe 5** ★★ 🍦
+
+```{math-exercise}
+#| label: k6-grund-daten-5
+#| zufall: |
+#|   v = 8..16
+#|   s = 4..12
+#|   e = 2..8
+#|   g = v + s + e
+Beim Schulfest wurden ${{g}}$ Kugeln Eis verkauft, davon ${{v}}$ Kugeln Vanille und ${{s}}$ Kugeln Schoko. Alle anderen waren Erdbeere. Wie viele Kugeln Erdbeere waren es?
+
+_[{{e}}] Kugeln
+#| loesung
+Vanille und Schoko: ${{v}} + {{s}} = {{v + s}}$. Erdbeere: ${{g}} - {{v + s}} = {{e}}$ Kugeln.
+```
+
+::: {.hint}
+Ziehe von der Gesamtzahl alles ab, was du schon weißt.
+:::
+
+**Aufgabe 6** ★★★ Aussage prüfen
+
+```{math-exercise}
+#| label: k6-grund-daten-6
+#| mode: string
+#| field-labels: richtig oder falsch
+Ben sagt: „Hund $9$, Katze $7$, Fisch $3$ – also wurden $3$ Tiere gewählt, weil es drei Spalten gibt.“ Ist die Aussage über die Zahl der **befragten Kinder** richtig? Tippe „nein“, wenn sie falsch ist, sonst „ja“.
+
+_[nein]
+```
+
+::: {.hint}
+Was zählen die Zahlen in der Tabelle: Tiere oder Kinder?
+:::
+
+::: {.solution}
+Falsch. Die Tabelle hat drei Spalten, aber die Zahlen zählen Kinder: $9 + 7 + 3 = 19$ Kinder wurden befragt.
+:::
+
+## 2 · Spannweite
+
+::: {.merke}
+**Spannweite** = größter Wert − kleinster Wert. Sie sagt, wie weit die Werte auseinanderliegen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Spannweite bestimmen"}
+Fünf Kinder springen weit: $3{,}2$ m, $2{,}8$ m, $3{,}9$ m, $3{,}1$ m, $3{,}5$ m. Wie groß ist die Spannweite?
+
+::: {.schritt frage="Größter und kleinster Wert?"}
+Größter Wert: $3{,}9$ m. Kleinster Wert: $2{,}8$ m.
+:::
+
+::: {.schritt}
+Spannweite: $3{,}9 - 2{,}8 = 1{,}1$ m.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-grund-daten-7
+#| zufall: |
+#|   lo = 3..20
+#|   s = 8..30
+#|   k1 = 1..7
+#|   k2 = 1..7
+#|   k3 = 1..7
+#|   bedingung: k1 < s
+#|   bedingung: k2 < s
+#|   bedingung: k3 < s
+Fünf Kinder haben ${{lo + k1}}$, ${{lo + s}}$, ${{lo + k2}}$, ${{lo}}$ und ${{lo + k3}}$ Punkte beim Dosenwerfen. Bestimme die Spannweite.
+
+_[{{s}}]
+#| loesung
+Größter Wert: ${{lo + s}}$, kleinster Wert: ${{lo}}$. Spannweite: ${{lo + s}} - {{lo}} = {{s}}$.
+```
+
+::: {.hint}
+Suche den größten und den kleinsten Wert.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-daten-8
+#| field-labels: kleinster Wert, größter Wert
+#| zufall: |
+#|   lo = 4..15
+#|   s = 8..25
+#|   k1 = 1..7
+#|   k2 = 1..7
+#|   bedingung: k1 < s
+#|   bedingung: k2 < s
+Die Zahlen sind ${{lo + k1}}$, ${{lo}}$, ${{lo + s}}$ und ${{lo + k2}}$.
+
+Kleinster Wert: _[{{lo}}] Größter Wert: _[{{lo + s}}]
+#| loesung
+Der kleinste Wert ist ${{lo}}$, der größte Wert ist ${{lo + s}}$.
+```
+
+::: {.hint}
+Vergleiche alle Zahlen miteinander.
+:::
+
+**Aufgabe 3** ★★ 🌡️ Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-daten-9
+#| zufall: |
+#|   lo = 8..16
+#|   s = 6..14
+#|   k1 = 1..5
+#|   k2 = 1..5
+#|   k3 = 1..5
+#|   bedingung: k1 < s
+#|   bedingung: k2 < s
+#|   bedingung: k3 < s
+An fünf Tagen im April wurden mittags ${{lo + k1}}$ °C, ${{lo + k2}}$ °C, ${{lo + s}}$ °C, ${{lo + k3}}$ °C und ${{lo}}$ °C gemessen. Wie groß ist der Temperaturunterschied zwischen dem wärmsten und dem kältesten Tag?
+
+_[{{s}}] °C
+#| loesung
+Wärmster Tag: ${{lo + s}}$ °C, kältester Tag: ${{lo}}$ °C. Spannweite: ${{s}}$ °C.
+```
+
+::: {.hint}
+Der Temperaturunterschied ist die Spannweite.
+:::
+
+**Aufgabe 4** ★★ Größten Wert finden
+
+```{math-exercise}
+#| label: k6-grund-daten-10
+#| zufall: |
+#|   lo = 5..25
+#|   s = 6..30
+Bei einer Liste von Zahlen ist der kleinste Wert ${{lo}}$ und die Spannweite ${{s}}$. Wie groß ist der größte Wert?
+
+_[{{lo + s}}]
+#| loesung
+Größter Wert = kleinster Wert + Spannweite: ${{lo}} + {{s}} = {{lo + s}}$.
+```
+
+::: {.hint}
+Spannweite = größter Wert − kleinster Wert. Stelle die Rechnung um.
+:::
+
+**Aufgabe 5** ★★★ Wer streut mehr?
+
+```{math-exercise}
+#| label: k6-grund-daten-11
+#| mode: string
+Mia hat beim Weitsprung $4{,}2$ m, $3{,}9$ m, $4{,}6$ m, $4{,}0$ m und $3{,}8$ m. Ben hat $3{,}5$ m, $4{,}4$ m, $4{,}1$ m, $3{,}7$ m und $3{,}6$ m. Vergleiche die Spannweiten:
+
+Spannweite Mia _[<] Spannweite Ben
+```
+
+::: {.hint}
+Rechne beide Spannweiten einzeln aus.
+:::
+
+::: {.solution}
+Mia: $4{,}6 - 3{,}8 = 0{,}8$ m. Ben: $4{,}4 - 3{,}5 = 0{,}9$ m. Also ist Mias Spannweite kleiner: $0{,}8 \lt 0{,}9$.
+:::
+
+## 3 · Mittelwert
+
+::: {.merke}
+**Mittelwert** = Summe aller Werte : Anzahl der Werte.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mittelwert bestimmen"}
+Emil hat in vier Spielen $6$, $9$, $4$ und $9$ Punkte erzielt. Wie viele Punkte sind das im Mittel?
+
+::: {.schritt frage="Erst was?"}
+Alle Werte addieren: $6 + 9 + 4 + 9 = 28$.
+:::
+
+::: {.schritt frage="Dann was?"}
+Durch die Anzahl der Werte teilen. Es sind $4$ Spiele: $28 : 4 = 7$.
+:::
+
+::: {.schritt}
+Im Mittel sind es $7$ Punkte pro Spiel.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-grund-daten-12
+#| zufall: |
+#|   m = 5..20
+#|   a = 1..30
+#|   b = 1..30
+#|   c = 1..30
+#|   d = 4*m - a - b - c
+#|   bedingung: d >= 1
+#|   bedingung: d <= 30
+Bestimme den Mittelwert von ${{a}}$, ${{b}}$, ${{c}}$ und ${{d}}$.
+
+_[{{m}}]
+#| loesung
+Summe: ${{a}} + {{b}} + {{c}} + {{d}} = {{4*m}}$. Geteilt durch $4$: ${{4*m}} : 4 = {{m}}$.
+```
+
+::: {.hint}
+Erst alle Zahlen addieren, dann durch ihre Anzahl teilen.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-daten-13
+#| zufall: |
+#|   m = 6..20
+#|   a = 1..30
+#|   b = 1..30
+#|   c = 1..30
+#|   d = 1..30
+#|   e = 5*m - a - b - c - d
+#|   bedingung: e >= 1
+#|   bedingung: e <= 30
+Bestimme den Mittelwert von ${{a}}$, ${{b}}$, ${{c}}$, ${{d}}$ und ${{e}}$.
+
+_[{{m}}]
+#| loesung
+Summe: ${{a}} + {{b}} + {{c}} + {{d}} + {{e}} = {{5*m}}$. Geteilt durch $5$: ${{5*m}} : 5 = {{m}}$.
+```
+
+::: {.hint}
+Diesmal sind es fünf Werte: Durch wie viel musst du teilen?
+:::
+
+**Aufgabe 3** ★★ ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-daten-14
+#| zufall: |
+#|   m = 2..6
+#|   a = 0..8
+#|   b = 0..8
+#|   c = 0..8
+#|   d = 0..8
+#|   e = 5*m - a - b - c - d
+#|   bedingung: e >= 0
+#|   bedingung: e <= 8
+Die Fußball-AG hat in fünf Spielen ${{a}}$, ${{b}}$, ${{c}}$, ${{d}}$ und ${{e}}$ Tore geschossen. Wie viele Tore waren das im Mittel pro Spiel?
+
+_[{{m}}] Tore
+#| loesung
+Summe: ${{5*m}}$ Tore in $5$ Spielen. ${{5*m}} : 5 = {{m}}$ Tore pro Spiel.
+```
+
+::: {.hint}
+Auch ein Spiel ohne Tor (eine $0$) zählt als Spiel.
+:::
+
+**Aufgabe 4** ★★ Fehlenden Wert finden
+
+```{math-exercise}
+#| label: k6-grund-daten-15
+#| zufall: |
+#|   m = 5..20
+#|   a = 1..30
+#|   b = 1..30
+#|   c = 1..30
+#|   d = 4*m - a - b - c
+#|   bedingung: d >= 1
+#|   bedingung: d <= 30
+Vier Zahlen haben den Mittelwert ${{m}}$. Drei davon sind ${{a}}$, ${{b}}$ und ${{c}}$. Wie heißt die vierte Zahl?
+
+_[{{d}}]
+#| loesung
+Die Summe aller vier Zahlen ist ${{4*m}}$ (denn ${{m}} \cdot 4 = {{4*m}}$). Die vierte Zahl: ${{4*m}} - {{a}} - {{b}} - {{c}} = {{d}}$.
+```
+
+::: {.hint}
+Rechne rückwärts: Wie groß muss die Summe sein, damit der Mittelwert stimmt?
+:::
+
+**Aufgabe 5** ★★★ Neuer Mittelwert
+
+```{math-exercise}
+#| label: k6-grund-daten-16
+#| zufall: |
+#|   m = 5..20
+#|   n = 5..20
+#|   x = 5*n - 4*m
+#|   bedingung: x >= 1
+#|   bedingung: x <= 40
+Nach vier Läufen hat Aylin im Mittel ${{m}}$ Punkte. Im fünften Lauf holt sie ${{x}}$ Punkte. Wie viele Punkte hat sie nach fünf Läufen im Mittel?
+
+_[{{n}}] Punkte
+#| loesung
+Summe der ersten vier Läufe: ${{m}} \cdot 4 = {{4*m}}$. Dazu ${{x}}$: ${{4*m + x}}$. Geteilt durch $5$: ${{n}}$ Punkte.
+```
+
+::: {.hint}
+Die vier ersten Werte kennst du nicht einzeln, aber ihre Summe kannst du aus dem Mittelwert berechnen.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-grund-daten-17
+Fünf Zahlen haben den Mittelwert $8$. Vier davon sind $4$, $6$, $8$ und $10$. Wie heißt die fünfte Zahl?
+
+_[12]
+```
+
+::: {.hint}
+Wie groß ist die Summe aller fünf Zahlen?
+:::
+
+::: {.solution}
+Summe: $5 \cdot 8 = 40$. Die vier bekannten Zahlen ergeben $28$. Die fünfte Zahl ist $40 - 28 = 12$.
+:::
+
+## 4 · Median
+
+::: {.merke}
+**Median:** Ordne die Werte der Größe nach. Der Median ist der Wert in der Mitte. Bei **gerader Anzahl** liegt er in der Mitte der beiden mittleren Werte.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Median bestimmen"}
+Fünf Kinder haben diese Anzahl Geschwister: $2$, $0$, $1$, $3$, $1$. Wie groß ist der Median?
+
+::: {.schritt frage="Erst was?"}
+Der Größe nach ordnen: $0$, $1$, $1$, $2$, $3$.
+:::
+
+::: {.schritt frage="Wo liegt die Mitte?"}
+Bei $5$ Werten ist es der dritte Wert: $1$.
+:::
+
+::: {.schritt}
+Median: $1$ Geschwister.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-grund-daten-18
+#| zufall: |
+#|   m = 10..40
+#|   p = 1..8
+#|   q = 1..8
+Bestimme den Median von ${{m + q}}$, ${{m - p}}$ und ${{m}}$.
+
+_[{{m}}]
+#| loesung
+Geordnet: ${{m - p}}$, ${{m}}$, ${{m + q}}$. In der Mitte steht ${{m}}$.
+```
+
+::: {.hint}
+Ordne die Zahlen zuerst.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-daten-19
+#| zufall: |
+#|   m = 14..40
+#|   p = 1..6
+#|   q = 1..6
+#|   r = 1..6
+#|   t = 1..6
+Bestimme den Median von ${{m + r}}$, ${{m - p}}$, ${{m + r + t}}$, ${{m}}$ und ${{m - p - q}}$.
+
+_[{{m}}]
+#| loesung
+Geordnet: ${{m - p - q}}$, ${{m - p}}$, ${{m}}$, ${{m + r}}$, ${{m + r + t}}$. In der Mitte steht ${{m}}$.
+```
+
+::: {.hint}
+Bei fünf Werten ist der Median der dritte Wert der geordneten Liste.
+:::
+
+**Aufgabe 3** ★★ Gerade Anzahl
+
+```{math-exercise}
+#| label: k6-grund-daten-20
+#| zufall: |
+#|   a = 10..40
+#|   k = 1..5
+#|   p = 1..6
+#|   r = 1..6
+Bestimme den Median von ${{a + k*2 + r}}$, ${{a}}$, ${{a - p}}$ und ${{a + k*2}}$.
+
+_[{{a + k}}]
+#| loesung
+Geordnet: ${{a - p}}$, ${{a}}$, ${{a + k*2}}$, ${{a + k*2 + r}}$. Die mittleren Werte sind ${{a}}$ und ${{a + k*2}}$. Mitte: $({{a}} + {{a + k*2}}) : 2 = {{a + k}}$.
+```
+
+::: {.hint}
+Bei vier Werten liegen zwei Werte in der Mitte. Der Median liegt genau zwischen ihnen.
+:::
+
+**Aufgabe 4** ★★ 🐕 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-daten-21
+#| zufall: |
+#|   a = 10..30
+#|   k = 1..5
+#|   p = 1..4
+#|   q = 1..4
+#|   r = 1..4
+#|   t = 1..4
+Sechs Hunde im Tierheim wiegen ${{a + k*2 + r}}$ kg, ${{a - p - q}}$ kg, ${{a + k*2}}$ kg, ${{a - p}}$ kg, ${{a}}$ kg und ${{a + k*2 + r + t}}$ kg. Wie viel kg beträgt der Median?
+
+_[{{a + k}}] kg
+#| loesung
+Geordnet: ${{a - p - q}}$, ${{a - p}}$, ${{a}}$, ${{a + k*2}}$, ${{a + k*2 + r}}$, ${{a + k*2 + r + t}}$. Die mittleren Werte sind ${{a}}$ und ${{a + k*2}}$: $({{a}} + {{a + k*2}}) : 2 = {{a + k}}$ kg.
+```
+
+::: {.hint}
+Bei sechs Werten sind es der dritte und der vierte Wert der geordneten Liste.
+:::
+
+**Aufgabe 5** ★★★ Median oder Mittelwert?
+
+```{math-exercise}
+#| label: k6-grund-daten-22
+#| field-labels: Median, Mittelwert
+Fünf Kinder haben $2$, $3$, $4$, $5$ und $36$ Sticker. Der Wert $36$ ist ein „Ausreißer“.
+
+Median: _[4] Mittelwert: _[10]
+```
+
+::: {.hint}
+Ordne die Werte für den Median. Addiere für den Mittelwert alle fünf Werte und teile durch $5$.
+:::
+
+::: {.solution}
+Median: der dritte Wert, $4$. Mittelwert: $(2 + 3 + 4 + 5 + 36) : 5 = 50 : 5 = 10$. Der Median beschreibt die meisten Kinder besser, weil der Ausreißer ihn nicht verzieht.
+:::

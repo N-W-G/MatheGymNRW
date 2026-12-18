@@ -1,0 +1,165 @@
+---
+title: "Eingangstest: Was kannst du aus Klasse 5?"
+description: "Wiederholungstest zu Klasse 5: Rechengesetze, Brüche, Flächen und Daten."
+test: eingang
+engine: markdown
+---
+
+Hier testest du, was du aus Klasse 5 mitbringst. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest – ganz ohne Note. Brüche gibst du mit Schrägstrich ein, zum Beispiel 3/8.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Runden**
+
+```{math-exercise}
+#| label: k6-grund-eingang-1
+#| thema: klasse-6/00-grundlagen/01-zahlen-rechengesetze
+#| field-labels: auf Zehner, auf Hunderter, auf Tausender
+Runde die Zahl $48\,762$:
+
+auf Zehner: _[48760] auf Hunderter: _[48800] auf Tausender: _[49000]
+```
+
+::: {.solution}
+$48\,760$, $48\,800$, $49\,000$.
+:::
+
+**Aufgabe 2 – Punkt vor Strich und Klammern**
+
+```{math-exercise}
+#| label: k6-grund-eingang-2
+#| thema: klasse-6/00-grundlagen/01-zahlen-rechengesetze
+#| field-labels: a, b, c, d
+a) $15 + 4 \cdot 6 =$ _[39]
+b) $(15 + 4) \cdot 6 =$ _[114]
+c) $80 - 36 : 4 =$ _[71]
+d) $(80 - 36) : 4 =$ _[11]
+```
+
+::: {.solution}
+a) $15 + 24 = 39$ b) $19 \cdot 6 = 114$ c) $80 - 9 = 71$ d) $44 : 4 = 11$
+:::
+
+**Aufgabe 3 – Geschickt rechnen**
+
+```{math-exercise}
+#| label: k6-grund-eingang-3
+#| thema: klasse-6/00-grundlagen/01-zahlen-rechengesetze
+#| field-labels: a, b
+a) $4 \cdot 37 \cdot 25 =$ _[3700]
+b) $26 \cdot 99 =$ _[2574]
+```
+
+::: {.solution}
+a) $(4 \cdot 25) \cdot 37 = 3\,700$ b) $26 \cdot 100 - 26 = 2\,574$
+:::
+
+**Aufgabe 4 – Sachaufgabe: Einkauf** 🥖
+
+```{math-exercise}
+#| label: k6-grund-eingang-4
+#| thema: klasse-6/00-grundlagen/01-zahlen-rechengesetze
+Mia kauft $5$ Brötchen für je $2$ € und eine Zeitschrift für $4$ €. Wie viel Euro bezahlt sie insgesamt?
+
+_[14] €
+```
+
+::: {.solution}
+$5 \cdot 2 + 4 = 10 + 4 = 14$ €.
+:::
+
+**Aufgabe 5 – Brüche als Anteile**
+
+```{math-exercise}
+#| label: k6-grund-eingang-5
+#| thema: klasse-6/00-grundlagen/02-brueche-anteile
+#| field-labels: gegessen, übrig
+Eine Pizza ist in $8$ gleich große Stücke geschnitten. Ben isst $3$ Stücke.
+
+Anteil gegessen: _[3/8] Anteil übrig: _[5/8]
+```
+
+::: {.solution}
+Gegessen: $\frac{3}{8}$. Übrig: $8 - 3 = 5$ Stücke, also $\frac{5}{8}$.
+:::
+
+**Aufgabe 6 – Bruchteile von Größen**
+
+```{math-exercise}
+#| label: k6-grund-eingang-6
+#| thema: klasse-6/00-grundlagen/02-brueche-anteile
+#| field-labels: a, b, c
+a) $\frac{1}{5}$ von $40$ € = _[8] €
+b) $\frac{3}{4}$ von $60$ kg = _[45] kg
+c) Von einer Tafel sind $\frac{2}{3}$ gegessen. Das sind $24$ g. Die ganze Tafel wiegt _[36] g.
+```
+
+::: {.solution}
+a) $40 : 5 = 8$ b) $60 : 4 = 15$, $15 \cdot 3 = 45$ c) $24 : 2 = 12$ ein Drittel, $3 \cdot 12 = 36$
+:::
+
+**Aufgabe 7 – Fläche und Umfang**
+
+```{math-exercise}
+#| label: k6-grund-eingang-7
+#| thema: klasse-6/00-grundlagen/03-flaechen-einheiten
+#| field-labels: Fläche, Umfang
+Ein Rechteck ist $9$ cm lang und $4$ cm breit.
+
+Fläche: _[36] $\text{cm}^2$ Umfang: _[26] cm
+```
+
+::: {.solution}
+$A = 9 \cdot 4 = 36\,\text{cm}^2$. $u = 2 \cdot (9 + 4) = 26$ cm.
+:::
+
+**Aufgabe 8 – Flächeneinheiten**
+
+```{math-exercise}
+#| label: k6-grund-eingang-8
+#| thema: klasse-6/00-grundlagen/03-flaechen-einheiten
+#| field-labels: a, b, c
+a) $5\,\text{m}^2 =$ _[500] $\text{dm}^2$
+b) $700\,\text{cm}^2 =$ _[7] $\text{dm}^2$
+c) $3\,\text{ha} =$ _[30000] $\text{m}^2$
+```
+
+::: {.solution}
+a) $500$ b) $7$ c) $30\,000$
+:::
+
+**Aufgabe 9 – Daten auswerten**
+
+```{math-exercise}
+#| label: k6-grund-eingang-9
+#| thema: klasse-6/00-grundlagen/04-daten
+#| field-labels: Spannweite, Mittelwert, Median
+Fünf Kinder haben diese Punktzahlen beim Dosenwerfen: $6$, $9$, $4$, $9$, $7$.
+
+Spannweite: _[5] Mittelwert: _[7] Median: _[7]
+```
+
+::: {.solution}
+Spannweite: $9 - 4 = 5$. Mittelwert: $35 : 5 = 7$. Geordnet: $4, 6, 7, 9, 9$ – der Median ist $7$.
+:::
+
+**Aufgabe 10 – Sachaufgabe: Tabelle lesen** 🍦
+
+```{math-exercise}
+#| label: k6-grund-eingang-10
+#| thema: klasse-6/00-grundlagen/04-daten
+#| field-labels: insgesamt, mehr
+Beim Schulfest wurden Eiskugeln gezählt:
+
+| Sorte | Vanille | Schoko | Erdbeere |
+|---|---|---|---|
+| Kugeln | 12 | 9 | 5 |
+
+Insgesamt wurden _[26] Kugeln verkauft. Von Vanille wurden _[3] Kugeln mehr verkauft als von Schoko.
+```
+
+::: {.solution}
+Insgesamt: $12 + 9 + 5 = 26$. Vanille mehr als Schoko: $12 - 9 = 3$.
+:::
+
+:::
