@@ -1,0 +1,293 @@
+---
+title: "Rechengesetze"
+description: "Reihenfolge, Klammern und geschicktes Rechnen mit rationalen Zahlen."
+engine: markdown
+---
+
+Die Regeln aus der Grundschule und Klasse 5 gelten auch für negative Zahlen: **Klammern zuerst, Potenzen, dann Punkt vor Strich**. Zusätzlich helfen dir die Rechengesetze, geschickt zu rechnen.
+
+::: {.merke}
+- Reihenfolge: Klammern → Potenzen → Punkt (·, :) → Strich (+, −).
+- Vertauschen und Zusammenfassen: $a + b = b + a$, $(a + b) + c = a + (b + c)$. Gilt auch für ${\cdot}$.
+- Verteilen: $a \cdot (b + c) = a \cdot b + a \cdot c$.
+:::
+
+## 1 · Reihenfolge und Klammern
+
+### Vorgemacht
+
+::: {.schrittweise titel="−2 + 3 · (−4)"}
+Berechne $-2 + 3 \cdot (-4)$.
+
+::: {.schritt frage="Was wird zuerst gerechnet?"}
+Punkt vor Strich: zuerst $3 \cdot (-4) = -12$.
+:::
+
+::: {.schritt}
+Dann die Subtraktion: $-2 + (-12) = -14$.
+
+::: {.warum}
+Würdest du von links rechnen, bekämst du $(-2 + 3) \cdot (-4) = -4$. Das ist falsch, weil Punkt vor Strich gilt.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Punkt vor Strich
+
+```{math-exercise}
+#| label: k7-rat-gesetz-1
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+#|   d = 10..30
+#|   e = 2..5
+#|   f = 2..5
+a) $-{{a}} + {{b}} \cdot (-{{c}}) =$ _[{{-a-b*c}}]
+b) ${{d}} - {{e}} \cdot {{f}} =$ _[{{d-e*f}}]
+c) $-{{e}} \cdot {{f}} + {{d}} =$ _[{{-e*f+d}}]
+d) ${{a}} - (-{{b}}) \cdot {{c}} =$ _[{{a+b*c}}]
+#| loesung
+Erst Malnehmen, dann Plus oder Minus. a) ${{-a-b*c}}$ b) ${{d-e*f}}$ c) ${{-e*f+d}}$ d) ${{a+b*c}}$.
+```
+
+::: {.hint}
+Rechne zuerst die Multiplikation aus und beachte das Vorzeichen des Produkts.
+:::
+
+**Aufgabe 2** ★ Klammern zuerst
+
+```{math-exercise}
+#| label: k7-rat-gesetz-2
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+#|   bedingung: a != b
+#|   d = 2..9
+#|   e = 2..9
+#|   q = 2..6
+#|   f = 2..5
+#|   bedingung: d + e == q*f
+#|   g = 2..6
+#|   h = 2..9
+a) $(-{{a}} + {{b}}) \cdot {{c}} =$ _[{{(b-a)*c}}]
+b) ${{g}} \cdot (-{{h}} - {{e}}) =$ _[{{-g*(h+e)}}]
+c) $(-{{d}} - {{e}}) : (-{{f}}) =$ _[{{q}}]
+#| loesung
+Die Klammer wird zuerst berechnet. a) $(-{{a}} + {{b}}) = {{b-a}}$, mal ${{c}}$ ergibt ${{(b-a)*c}}$. b) ${{-g*(h+e)}}$ c) $(-{{d}} - {{e}}) = {{-d-e}}$, geteilt durch $-{{f}}$ ergibt ${{q}}$.
+```
+
+::: {.hint}
+Klammer zuerst, dann den Rest. Bei einer Klammer mit zwei Minusgliedern: Beträge addieren.
+:::
+
+**Aufgabe 3** ★★ Zwei Produkte
+
+```{math-exercise}
+#| label: k7-rat-rechnen-4
+Berechne: $(-3) \cdot 4 - (-2) \cdot (-5)$.
+
+_[-22]
+```
+
+::: {.hint}
+Punkt vor Strich: $-12 - 10$.
+:::
+
+::: {.solution}
+$(-3) \cdot 4 = -12$ und $(-2) \cdot (-5) = 10$, also $-12 - 10 = -22$.
+:::
+
+**Aufgabe 4** ★★ 🎮 Punkte sammeln
+
+```{math-exercise}
+#| label: k7-rat-gesetz-4
+#| zufall: |
+#|   a = 2..6
+#|   x = 3..8
+#|   b = 5..12
+#|   y = 2..6
+#|   bedingung: b * y > a * x
+In einem Quiz gibt es für jede richtige Antwort ${{b}}$ Punkte und für jede falsche ${{a}}$ Punkte Abzug (also $-{{a}}$). Lena hat ${{y}}$ richtige und ${{x}}$ falsche Antworten. Wie viele Punkte hat sie insgesamt?
+
+_[{{b*y-a*x}}] Punkte
+#| loesung
+${{y}} \cdot {{b}} + {{x}} \cdot (-{{a}}) = {{b*y}} - {{a*x}} = {{b*y-a*x}}$ Punkte.
+```
+
+::: {.hint}
+Erst beide Produkte, dann zusammenrechnen.
+:::
+
+**Aufgabe 5** ★★★ Klammer und Potenz
+
+```{math-exercise}
+#| label: k7-rat-gesetz-5
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..9
+#|   c = 2..9
+#|   bedingung: b != c
+Berechne $-{{a}} \cdot (-{{b}} + {{c}})^2 =$
+
+_[{{-a*(c-b)^2}}]
+#| loesung
+Klammer: $-{{b}} + {{c}} = {{c-b}}$. Potenz: $({{c-b}})^2 = {{(c-b)^2}}$. Mal $-{{a}}$: ${{-a*(c-b)^2}}$.
+```
+
+::: {.hint}
+Klammer, dann Potenz, dann mal. Das Quadrat einer negativen Zahl ist positiv.
+:::
+
+## 2 · Geschickt rechnen
+
+### Vorgemacht
+
+::: {.schrittweise titel="(−25) · 17 + (−25) · 3"}
+Berechne $(-25) \cdot 17 + (-25) \cdot 3$ geschickt.
+
+::: {.schritt frage="Was haben beide Produkte gemeinsam?"}
+Den Faktor $-25$. Du kannst ihn ausklammern.
+:::
+
+::: {.schritt}
+$(-25) \cdot (17 + 3) = (-25) \cdot 20 = -500$.
+
+::: {.warum}
+Das ist das Verteilungsgesetz rückwärts: $a \cdot b + a \cdot c = a \cdot (b + c)$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Zahlen zusammenfassen
+
+```{math-exercise}
+#| label: k7-rat-gesetz-6
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 12..90
+#|   b = 2..9
+#|   c = 12..90
+#|   d = 2..9
+#|   e = 12..90
+#|   f = 2..9
+#|   g = 12..90
+#|   h = 2..9
+a) $-{{a}} + {{b}} + {{a}} =$ _[{{b}}]
+b) ${{c}} + (-{{d}}) + (-{{c}}) + {{d+3}} =$ _[3]
+c) $-{{e}} - {{f}} + {{e}} + {{f}} + 5 =$ _[5]
+d) $-{{g}} + {{h}} + {{g}} - {{h}} =$ _[0]
+#| loesung
+Gegenzahlen heben sich auf: a) ${{b}}$ b) $3$ c) $5$ d) $0$.
+```
+
+::: {.hint}
+Suche Zahlen, die Gegenzahlen sind: Sie ergeben zusammen $0$.
+:::
+
+**Aufgabe 7** ★★ Ausklammern
+
+```{math-exercise}
+#| label: k7-rat-gesetz-7
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..9
+#|   u = 3..9
+#|   v = 10 - u
+#|   m = 2..9
+#|   w = 25..75
+#|   x = 100 - w
+a) $(-{{a}}) \cdot {{u}} + (-{{a}}) \cdot {{v}} =$ _[{{-10*a}}]
+b) ${{w}} \cdot (-{{m}}) + {{x}} \cdot (-{{m}}) =$ _[{{-100*m}}]
+#| loesung
+Ausklammern: a) $(-{{a}}) \cdot ({{u}} + {{v}}) = (-{{a}}) \cdot 10 = {{-10*a}}$ b) $({{w}} + {{x}}) \cdot (-{{m}}) = 100 \cdot (-{{m}}) = {{-100*m}}$.
+```
+
+::: {.hint}
+Welcher Faktor steht in beiden Produkten? Klammere ihn aus.
+:::
+
+**Aufgabe 8** ★★ Fast runde Zahl
+
+```{math-exercise}
+#| label: k7-rat-gesetz-8
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+a) $(-{{a}}) \cdot 99 =$ _[{{-99*a}}]
+b) $(-{{b}}) \cdot 101 =$ _[{{-101*b}}]
+c) $(-{{c}}) \cdot 98 =$ _[{{-98*c}}]
+#| loesung
+a) $(-{{a}}) \cdot (100 - 1) = {{-100*a}} + {{a}} = {{-99*a}}$ b) $(-{{b}}) \cdot (100 + 1) = {{-100*b}} - {{b}} = {{-101*b}}$ c) $(-{{c}}) \cdot (100 - 2) = {{-98*c}}$.
+```
+
+::: {.hint}
+Zerlege $99 = 100 - 1$, $101 = 100 + 1$ und $98 = 100 - 2$.
+:::
+
+**Aufgabe 9** ★★★ Mit negativen Teilfaktoren
+
+```{math-exercise}
+#| label: k7-rat-gesetz-9
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..9
+#|   v = 3..9
+#|   u = 10 + v
+#|   m = 2..9
+#|   w = 20..80
+#|   x = w - 100
+a) $(-{{a}}) \cdot {{u}} + (-{{a}}) \cdot (-{{v}}) =$ _[{{-10*a}}]
+b) $(-{{m}}) \cdot {{w}} - (-{{m}}) \cdot {{x}} =$ _[{{-100*m}}]
+#| loesung
+a) $(-{{a}}) \cdot ({{u}} - {{v}}) = (-{{a}}) \cdot 10 = {{-10*a}}$ b) $(-{{m}}) \cdot ({{w}} - ({{x}})) = (-{{m}}) \cdot 100 = {{-100*m}}$.
+```
+
+::: {.hint}
+Klammere $-a$ aus. Vorsicht bei der zweiten Klammer: Du ziehst eine negative Zahl ab.
+:::
+
+**Aufgabe 10** ★★ 📺 Abo übers Jahr
+
+```{math-exercise}
+#| label: k7-rat-gesetz-10
+#| zufall: |
+#|   p = 8..19
+#|   g = 10..40
+#|   bedingung: 12 * p > g
+Ein Streamingdienst bucht ${{p}}\,€$ im Monat ab. Das Abo läuft ein Jahr (12 Monate), dazu gibt es einmal eine Gutschrift von ${{g}}\,€$. Die Abbuchung zählt als $-{{p}}$. Wie ändert sich das Konto insgesamt?
+
+_[{{g-12*p}}] €
+#| loesung
+$12 \cdot (-{{p}}) + {{g}} = {{-12*p}} + {{g}} = {{g-12*p}}$ Euro.
+```
+
+::: {.hint}
+Zwölf gleiche Abbuchungen sind ein Produkt, die Gutschrift kommt als Summand dazu.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+Zwei Zahlen haben die Summe $-2$ und das Produkt $-15$. Wie heißt die **größere** der beiden Zahlen?
+
+```{math-exercise}
+#| label: k7-rat-gesetz-11
+_[3]
+```
+
+::: {.hint}
+Probiere Paare mit dem Produkt $-15$: $1$ und $-15$, $3$ und $-5$ ... Welches Paar hat die Summe $-2$?
+:::
+
+::: {.solution}
+$3 + (-5) = -2$ und $3 \cdot (-5) = -15$. Die größere Zahl ist $3$.
+:::
