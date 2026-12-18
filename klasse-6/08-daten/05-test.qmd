@@ -35,11 +35,11 @@ a) $9 : 20 = 0{,}45$ b) $7 : 8 = 0{,}875$ c) $\frac{12}{30} = \frac25$ d) $\frac
 a) Trefferquote von Lea: _[60] %
 b) Trefferquote von Noah: _[55] %
 c) Wer hat die bessere Quote? (1 = Lea, 2 = Noah): _[1]
-d) Um wie viele Prozentpunkte? _[5]
+d) Wie viele Treffer hätte Lea bei 20 Schüssen mit ihrer Quote? _[12]
 ```
 
 ::: {.solution}
-a) $\frac{9}{15} = \frac35 = 60\,\%$ b) $\frac{11}{20} = 55\,\%$ c) $60\,\% > 55\,\%$, also Lea. d) $60 - 55 = 5$.
+a) $\frac{9}{15} = \frac35 = 60\,\%$ b) $\frac{11}{20} = 55\,\%$ c) $60\,\% > 55\,\%$, also Lea. d) $60\,\% = \frac35$ von $20$ sind $12$ Treffer.
 :::
 
 **Aufgabe 3 – Anzahl berechnen** (4 P.): Berechne die Anzahl.
@@ -50,28 +50,28 @@ a) $\frac{9}{15} = \frac35 = 60\,\%$ b) $\frac{11}{20} = 55\,\%$ c) $60\,\% > 55
 #| field-labels: a, b, c, d
 a) $30\,\%$ von 60 Kindern: _[18]
 b) $75\,\%$ von 80 Kindern: _[60]
-c) Zum Schulfest kommen 150 Kinder, $12\,\%$ davon helfen beim Aufbau. Wie viele helfen? _[18]
+c) Zum Schulfest kommen 150 Kinder, $20\,\%$ davon helfen beim Aufbau. Wie viele helfen? _[30]
 d) 15 Kinder sind $25\,\%$ aller Kinder einer Stufe. Wie viele Kinder hat die Stufe? _[60]
 ```
 
 ::: {.solution}
-a) $0{,}3 \cdot 60 = 18$ b) $\frac34 \cdot 80 = 60$ c) $150 : 100 \cdot 12 = 18$ d) $25\,\% = \frac14$, also $4 \cdot 15 = 60$.
+a) $0{,}3 \cdot 60 = 18$ b) $\frac34 \cdot 80 = 60$ c) $20\,\% = \frac15$, also $150 : 5 = 30$ d) $25\,\% = \frac14$, also $4 \cdot 15 = 60$.
 :::
 
-**Aufgabe 4 – Winkel berechnen** (4 P.): 🎨 20 Kinder wählen ihre Lieblingsfarbe: Blau 10, Grün 5, Rot 3, Gelb 2. Berechne die Winkel für ein Kreisdiagramm.
+**Aufgabe 4 – Winkel berechnen** (4 P.): 🎨 20 Kinder wählen ihre Lieblingsfarbe: Blau 9, Grün 6, Rot 3, Gelb 2. Berechne die Winkel für ein Kreisdiagramm.
 
 ```{math-exercise}
 #| label: k6-daten-test-4
 #| thema: klasse-6/08-daten/03-kreisdiagramme
 #| field-labels: Blau, Grün, Rot, Gelb
-Blau: _[180]$^\circ$
-Grün: _[90]$^\circ$
+Blau: _[162]$^\circ$
+Grün: _[108]$^\circ$
 Rot: _[54]$^\circ$
 Gelb: _[36]$^\circ$
 ```
 
 ::: {.solution}
-Ein Kind: $360^\circ : 20 = 18^\circ$. Blau $10 \cdot 18^\circ = 180^\circ$, Grün $5 \cdot 18^\circ = 90^\circ$, Rot $3 \cdot 18^\circ = 54^\circ$, Gelb $2 \cdot 18^\circ = 36^\circ$.
+Ein Kind: $360^\circ : 20 = 18^\circ$. Blau $9 \cdot 18^\circ = 162^\circ$, Grün $6 \cdot 18^\circ = 108^\circ$, Rot $3 \cdot 18^\circ = 54^\circ$, Gelb $2 \cdot 18^\circ = 36^\circ$.
 :::
 
 **Aufgabe 5 – Kreisdiagramm lesen** (4 P.): 🚲 24 Kinder wurden nach ihrem Schulweg gefragt.
@@ -109,35 +109,60 @@ Auto: _[7] Kinder
 Ein Kind: $360^\circ : 24 = 15^\circ$. Rad $120 : 15 = 8$, Bus $90 : 15 = 6$, Zu Fuß $45 : 15 = 3$, Auto $105 : 15 = 7$. Summe $24$.
 :::
 
-**Aufgabe 6 – Quartile** (3 P.): 🏃 Die Zeiten von 10 Kindern beim Sprint (in Sekunden): $12,\ 7,\ 15,\ 9,\ 20,\ 11,\ 8,\ 17,\ 14,\ 10$. Bestimme zuerst die Werte.
+**Aufgabe 6 – Quartile** (3 P.): 🏃 Die Zeiten von 9 Kindern beim Sprint (in Sekunden): $12,\ 7,\ 15,\ 9,\ 20,\ 11,\ 8,\ 17,\ 14$. Bestimme $Q_1$, den Median und $Q_3$. Dezimalzahlen kannst du mit Komma eingeben.
 
 ```{math-exercise}
 #| label: k6-daten-test-6
 #| thema: klasse-6/08-daten/04-quartile-boxplot
 #| mode: numeric
 #| field-labels: Q1, Median, Q3
-$Q_1$: _[9]
-Median: _[11.5]
-$Q_3$: _[15]
+$Q_1$: _[8.5]
+Median: _[12]
+$Q_3$: _[16]
 ```
 
 ::: {.solution}
-Geordnet: $7, 8, 9, 10, 11, 12, 14, 15, 17, 20$. $M = (11 + 12) : 2 = 11{,}5$. Untere Hälfte $7, 8, 9, 10, 11$: $Q_1 = 9$. Obere Hälfte $12, 14, 15, 17, 20$: $Q_3 = 15$.
+Geordnet: $7, 8, 9, 11, 12, 14, 15, 17, 20$. Median ist der 5. Wert: $M = 12$. Der Median bleibt draußen. Untere Hälfte $7, 8, 9, 11$: $Q_1 = (8 + 9) : 2 = 8{,}5$. Obere Hälfte $14, 15, 17, 20$: $Q_3 = (15 + 17) : 2 = 16$.
 :::
 
 **Aufgabe 7 – Boxplot** (4 P.): 🌡️ Der Boxplot zeigt 40 Temperaturmessungen (in °C).
 
 ```{=html}
-<svg viewBox="0 0 360 100" width="360" role="img" aria-label="Boxplot Test: Minimum 8, Q1 12, Median 15, Q3 21, Maximum 30">
+<svg viewBox="0 0 360 116" width="360" role="img" aria-label="Boxplot Test: Minimum 8, Q1 12, Median 15, Q3 21, Maximum 30">
   <g font-size="12" fill="#2b3648" stroke="#2b3648">
     <line x1="40" y1="70" x2="340" y2="70"/>
     <line x1="40.0" y1="70" x2="40.0" y2="75"/><line x1="40.0" y1="10" x2="40.0" y2="70" stroke="#d5dfee"/><text x="40.0" y="88" text-anchor="middle" stroke="none">5</text>
+    <line x1="50.0" y1="70" x2="50.0" y2="73"/>
+    <line x1="60.0" y1="70" x2="60.0" y2="73"/>
+    <line x1="70.0" y1="70" x2="70.0" y2="73"/>
+    <line x1="80.0" y1="70" x2="80.0" y2="73"/>
     <line x1="90.0" y1="70" x2="90.0" y2="75"/><line x1="90.0" y1="10" x2="90.0" y2="70" stroke="#d5dfee"/><text x="90.0" y="88" text-anchor="middle" stroke="none">10</text>
+    <line x1="100.0" y1="70" x2="100.0" y2="73"/>
+    <line x1="110.0" y1="70" x2="110.0" y2="73"/>
+    <line x1="120.0" y1="70" x2="120.0" y2="73"/>
+    <line x1="130.0" y1="70" x2="130.0" y2="73"/>
     <line x1="140.0" y1="70" x2="140.0" y2="75"/><line x1="140.0" y1="10" x2="140.0" y2="70" stroke="#d5dfee"/><text x="140.0" y="88" text-anchor="middle" stroke="none">15</text>
+    <line x1="150.0" y1="70" x2="150.0" y2="73"/>
+    <line x1="160.0" y1="70" x2="160.0" y2="73"/>
+    <line x1="170.0" y1="70" x2="170.0" y2="73"/>
+    <line x1="180.0" y1="70" x2="180.0" y2="73"/>
     <line x1="190.0" y1="70" x2="190.0" y2="75"/><line x1="190.0" y1="10" x2="190.0" y2="70" stroke="#d5dfee"/><text x="190.0" y="88" text-anchor="middle" stroke="none">20</text>
+    <line x1="200.0" y1="70" x2="200.0" y2="73"/>
+    <line x1="210.0" y1="70" x2="210.0" y2="73"/>
+    <line x1="220.0" y1="70" x2="220.0" y2="73"/>
+    <line x1="230.0" y1="70" x2="230.0" y2="73"/>
     <line x1="240.0" y1="70" x2="240.0" y2="75"/><line x1="240.0" y1="10" x2="240.0" y2="70" stroke="#d5dfee"/><text x="240.0" y="88" text-anchor="middle" stroke="none">25</text>
+    <line x1="250.0" y1="70" x2="250.0" y2="73"/>
+    <line x1="260.0" y1="70" x2="260.0" y2="73"/>
+    <line x1="270.0" y1="70" x2="270.0" y2="73"/>
+    <line x1="280.0" y1="70" x2="280.0" y2="73"/>
     <line x1="290.0" y1="70" x2="290.0" y2="75"/><line x1="290.0" y1="10" x2="290.0" y2="70" stroke="#d5dfee"/><text x="290.0" y="88" text-anchor="middle" stroke="none">30</text>
+    <line x1="300.0" y1="70" x2="300.0" y2="73"/>
+    <line x1="310.0" y1="70" x2="310.0" y2="73"/>
+    <line x1="320.0" y1="70" x2="320.0" y2="73"/>
+    <line x1="330.0" y1="70" x2="330.0" y2="73"/>
     <line x1="340.0" y1="70" x2="340.0" y2="75"/><line x1="340.0" y1="10" x2="340.0" y2="70" stroke="#d5dfee"/><text x="340.0" y="88" text-anchor="middle" stroke="none">35</text>
+    <text x="190.0" y="102" text-anchor="middle" stroke="none">Temperatur in °C</text>
     <line x1="70.0" y1="30" x2="110.0" y2="30" stroke-width="2"/><line x1="200.0" y1="30" x2="290.0" y2="30" stroke-width="2"/>
     <line x1="70.0" y1="22" x2="70.0" y2="38" stroke-width="2"/><line x1="290.0" y1="22" x2="290.0" y2="38" stroke-width="2"/>
     <rect x="110.0" y="16" width="90.0" height="28" fill="#bac8ff" stroke-width="2"/>

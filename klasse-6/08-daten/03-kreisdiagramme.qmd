@@ -94,7 +94,7 @@ $\frac{ {{a}} }{ {{n}} } \cdot 360^\circ = {{a}} \cdot 360^\circ : {{n}} = {{w}}
 Teile $360^\circ$ durch die Gesamtzahl: So groß ist der Winkel für **ein** Kind.
 :::
 
-**Aufgabe 3** ★★ ⚽ Die 24 Kinder einer AG wählen ihre Lieblingsstation. Berechne die vier Winkel für das Kreisdiagramm.
+**Aufgabe 3** ★★ ⚽ Die 24 Kinder einer AG wählen ihre Lieblingssportart. Berechne die vier Winkel für das Kreisdiagramm.
 
 ```{math-exercise}
 #| label: k6-daten-kreis-3
@@ -119,8 +119,8 @@ $360^\circ : 24 = 15^\circ$ je Kind. Fußball $12 \cdot 15^\circ = 180^\circ$, S
 #| label: k6-daten-kreis-4
 #| zufall: |
 #|   T = {20, 30, 40, 50, 60}
-#|   a = 2..40
-#|   bedingung: a < T
+#|   a = 2..30
+#|   bedingung: a * 2 <= T
 #|   bedingung: (a * 360) % T == 0
 #|   w = a * 360 // T
 Mia hat {{T}} Euro Taschengeld im Monat. Davon gibt sie {{a}} Euro für Süßigkeiten aus. Wie groß ist der Winkel für „Süßigkeiten“ in einem Kreisdiagramm ihrer Ausgaben?
@@ -134,7 +134,7 @@ $\frac{ {{a}} }{ {{T}} } \cdot 360^\circ = {{w}}^\circ$
 Das Ganze ist das gesamte Taschengeld, also $360^\circ$.
 :::
 
-**Aufgabe 5** ★★★ 🥧 Kreisdiagramm mit vier Sektoren, einer fehlt.
+**Aufgabe 5** ★★ 🥧 Kreisdiagramm mit vier Sektoren, einer fehlt.
 
 ```{math-exercise}
 #| label: k6-daten-kreis-5
@@ -182,16 +182,16 @@ $\text{Anteil} = \dfrac{\text{Winkel}}{360^\circ}$, $\ \text{Anzahl} = \text{Ant
 ### Vorgemacht
 
 ```{=html}
-<svg viewBox="0 0 360 215" width="360" role="img" aria-label="Kreisdiagramm Lieblingseis von 40 Kindern mit Winkeln 180, 90, 54 und 36 Grad">
+<svg viewBox="0 0 360 215" width="360" role="img" aria-label="Kreisdiagramm Lieblingseis von 40 Kindern mit Winkeln 144, 108, 72 und 36 Grad">
   <g font-size="12" fill="#2b3648">
-    <path d="M105,105 L105.0,10.0 A95,95 0 0 1 105.0,200.0 Z" fill="#3b5bdb" stroke="#fff" stroke-width="2"/>
-    <text x="169.6" y="109.0" text-anchor="middle" fill="#fff" font-weight="bold">180°</text>
+    <path d="M105,105 L105.0,10.0 A95,95 0 0 1 160.8,181.9 Z" fill="#3b5bdb" stroke="#fff" stroke-width="2"/>
+    <text x="166.4" y="89.0" text-anchor="middle" fill="#fff" font-weight="bold">144°</text>
     <rect x="225" y="49" width="14" height="14" fill="#3b5bdb"/><text x="246" y="60">Schoko</text>
-    <path d="M105,105 L105.0,200.0 A95,95 0 0 1 10.0,105.0 Z" fill="#e8590c" stroke="#fff" stroke-width="2"/>
-    <text x="59.3" y="154.7" text-anchor="middle" fill="#fff" font-weight="bold">90°</text>
+    <path d="M105,105 L160.8,181.9 A95,95 0 0 1 14.6,134.4 Z" fill="#e8590c" stroke="#fff" stroke-width="2"/>
+    <text x="85.0" y="170.4" text-anchor="middle" fill="#fff" font-weight="bold">108°</text>
     <rect x="225" y="77" width="14" height="14" fill="#e8590c"/><text x="246" y="88">Vanille</text>
-    <path d="M105,105 L10.0,105.0 A95,95 0 0 1 49.2,28.1 Z" fill="#2b8a3e" stroke="#fff" stroke-width="2"/>
-    <text x="47.4" y="79.7" text-anchor="middle" fill="#fff" font-weight="bold">54°</text>
+    <path d="M105,105 L14.6,134.4 A95,95 0 0 1 49.2,28.1 Z" fill="#2b8a3e" stroke="#fff" stroke-width="2"/>
+    <text x="43.6" y="89.0" text-anchor="middle" fill="#fff" font-weight="bold">72°</text>
     <rect x="225" y="105" width="14" height="14" fill="#2b8a3e"/><text x="246" y="116">Erdbeere</text>
     <path d="M105,105 L49.2,28.1 A95,95 0 0 1 105.0,10.0 Z" fill="#a61e4d" stroke="#fff" stroke-width="2"/>
     <text x="85.0" y="47.6" text-anchor="middle" fill="#fff" font-weight="bold">36°</text>
@@ -203,18 +203,18 @@ $\text{Anteil} = \dfrac{\text{Winkel}}{360^\circ}$, $\ \text{Anzahl} = \text{Ant
 *Lieblingseis von 40 Kindern*
 
 ::: {.schrittweise titel="Aus dem Diagramm lesen"}
-Wie viele der 40 Kinder mögen Zitroneneis am liebsten?
+Wie viele der 40 Kinder mögen Vanilleeis am liebsten?
 
-::: {.schritt frage="Welchen Anteil hat der Zitronen-Sektor?"}
-$36^\circ$ von $360^\circ$: $\frac{36}{360} = \frac{1}{10} = 10\,\%$.
+::: {.schritt frage="Welchen Anteil hat der Vanille-Sektor?"}
+$108^\circ$ von $360^\circ$: $\frac{108}{360} = \frac{3}{10} = 30\,\%$.
 :::
 
-::: {.schritt frage="Wie viele Kinder sind $\frac{1}{10}$ von 40?"}
-$40 : 10 = 4$.
+::: {.schritt frage="Wie viele Kinder sind $\frac{3}{10}$ von 40?"}
+$40 : 10 = 4$, und $3 \cdot 4 = 12$.
 :::
 
 ::: {.schritt}
-4 Kinder mögen Zitroneneis am liebsten.
+12 Kinder mögen Vanilleeis am liebsten.
 :::
 :::
 
@@ -225,35 +225,35 @@ $40 : 10 = 4$.
 ```{math-exercise}
 #| label: k6-daten-kreis-7
 #| field-labels: Schoko, Vanille, Erdbeere, Zitrone
-Schoko: _[50] %
-Vanille: _[25] %
-Erdbeere: _[15] %
+Schoko: _[40] %
+Vanille: _[30] %
+Erdbeere: _[20] %
 Zitrone: _[10] %
 ```
 
 ::: {.hint}
-$\frac{\text{Winkel}}{360^\circ}$ rechnen. Der Winkel $90^\circ$ ist ein Viertel.
+$\frac{\text{Winkel}}{360^\circ}$ rechnen. Der Winkel $36^\circ$ ist ein Zehntel.
 :::
 
 ::: {.solution}
-$\frac{180}{360} = 50\,\%$, $\frac{90}{360} = 25\,\%$, $\frac{54}{360} = \frac{15}{100} = 15\,\%$, $\frac{36}{360} = 10\,\%$.
+$\frac{144}{360} = \frac{4}{10} = 40\,\%$, $\frac{108}{360} = \frac{3}{10} = 30\,\%$, $\frac{72}{360} = \frac{2}{10} = 20\,\%$, $\frac{36}{360} = 10\,\%$.
 :::
 
 **Aufgabe 2** ★ Wie viele der 40 Kinder haben diese Eissorte gewählt?
 
 ```{math-exercise}
 #| label: k6-daten-kreis-8
-#| field-labels: Vanille, Erdbeere
-Vanille: _[10] Kinder
-Erdbeere: _[6] Kinder
+#| field-labels: Zitrone, Erdbeere
+Zitrone: _[4] Kinder
+Erdbeere: _[8] Kinder
 ```
 
 ::: {.hint}
-Nimm die Anteile aus Aufgabe 1: $25\,\%$ von 40 und $15\,\%$ von 40.
+Nimm die Anteile aus Aufgabe 1: $10\,\%$ von 40 und $20\,\%$ von 40.
 :::
 
 ::: {.solution}
-Vanille: $\frac14 \cdot 40 = 10$. Erdbeere: $15\,\%$ von $40$ ist $0{,}15 \cdot 40 = 6$.
+Zitrone: $\frac{1}{10} \cdot 40 = 4$. Erdbeere: $20\,\% = \frac15$, und $\frac15$ von $40$ ist $8$.
 :::
 
 **Aufgabe 3** ★★ Berechne die Anzahl der Kinder.
@@ -363,17 +363,17 @@ Die Winkel zeigen nur den **Anteil**. Wie viele Kinder das sind, hängt von der 
 A: $\frac{90}{360} = \frac14$ von $20 = 5$. B: $\frac{60}{360} = \frac16$ von $60 = 10$. In B haben mehr Kinder einen Hund, obwohl der Sektor kleiner ist.
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: Ein Tag hat 24 Stunden. Mia stellt ihn als Kreisdiagramm dar: Schlafen 9 h, Schule 6 h, Essen und Pausen 2 h, den Rest nennt sie „Freizeit“. Wie groß ist der Winkel für die Freizeit?
+**Aufgabe 6** ⭐ Knobelaufgabe: 🐴 In einem Kreisdiagramm hat der Sektor „Reiten“ einen Winkel von $30^\circ$. Der Sektor „Fußball“ ist dreimal so groß. $18$ Kinder haben Fußball gewählt. Wie viele Kinder wurden insgesamt befragt?
 
 ```{math-exercise}
-#| label: k6-daten-kreis-12
-_[105]$^\circ$
+#| label: k6-daten-kreis-14
+_[72] Kinder
 ```
 
 ::: {.hint}
-Wie viele Stunden bleiben für die Freizeit? Eine Stunde entspricht $360^\circ : 24$.
+Wie groß ist der Winkel für Fußball? Welcher Anteil vom ganzen Kreis ist das?
 :::
 
 ::: {.solution}
-Freizeit: $24 - 9 - 6 - 2 = 7$ Stunden. Eine Stunde sind $15^\circ$. $7 \cdot 15^\circ = 105^\circ$.
+Fußball: $3 \cdot 30^\circ = 90^\circ$, das ist ein Viertel des Kreises. $18$ Kinder sind ein Viertel, also waren es $4 \cdot 18 = 72$ Kinder.
 :::

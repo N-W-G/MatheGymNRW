@@ -41,7 +41,7 @@ $65\,\% > 60\,\%$ – Ben trifft besser, obwohl er weniger Körbe hat.
 #| mode: string
 #| field-labels: a, b, c, d
 a) $\frac{3}{5}$ _[>] $\frac{5}{10}$
-b) $\frac{9}{10}$ _[<] $\frac{20}{20}$
+b) $\frac{9}{10}$ _[<] $\frac{19}{20}$
 c) $\frac{6}{12}$ _[=] $\frac{25}{50}$
 d) $\frac{7}{20}$ _[<] $\frac{4}{10}$
 ```
@@ -51,18 +51,18 @@ Erweitere auf den gleichen Nenner, z. B. auf 10 oder 100.
 :::
 
 ::: {.solution}
-a) $0{,}6 \gt 0{,}5$ b) $0{,}9 \lt 1$ c) beide $= 0{,}5$ d) $0{,}35 \lt 0{,}4$
+a) $0{,}6 \gt 0{,}5$ b) $0{,}9 \lt 0{,}95$ c) beide $= 0{,}5$ d) $0{,}35 \lt 0{,}4$
 :::
 
-**Aufgabe 2** ★ 🏀 Gib beide Trefferquoten in Prozent an.
+**Aufgabe 2** ★ 🏀 Gib beide Siegquoten in Prozent an.
 
 ```{math-exercise}
-#| label: k6-daten-rel-4
+#| label: k6-daten-vgl-10
 #| field-labels: Team A, Team B
-Team A gewann 15 von 25 Spielen, Team B 13 von 20.
+Team A gewann 14 von 20 Spielen, Team B 18 von 25.
 
-Team A: _[60] %
-Team B: _[65] %
+Team A: _[70] %
+Team B: _[72] %
 ```
 
 ::: {.hint}
@@ -70,7 +70,7 @@ Erweitere auf Hundertstel.
 :::
 
 ::: {.solution}
-A: $\frac{60}{100} = 60\,\%$, B: $\frac{65}{100} = 65\,\%$ – B war erfolgreicher.
+A: $\frac{14}{20} = \frac{70}{100} = 70\,\%$, B: $\frac{18}{25} = \frac{72}{100} = 72\,\%$ – B war erfolgreicher.
 :::
 
 **Aufgabe 3** ★★ ⚽ Sachaufgabe: Wer hat die bessere Quote? Gib beide Werte in Prozent an.
@@ -78,19 +78,24 @@ A: $\frac{60}{100} = 60\,\%$, B: $\frac{65}{100} = 65\,\%$ – B war erfolgreich
 ```{math-exercise}
 #| label: k6-daten-vgl-2
 #| zufall: |
-#|   n1 = {20, 25}
-#|   n2 = {40, 50}
-#|   a = 2..24
-#|   b = 2..48
+#|   n1 = {10, 20}
+#|   n2 = {25, 40}
+#|   a = 2..19
+#|   b = 5..35
 #|   bedingung: a < n1
 #|   bedingung: b < n2
+#|   bedingung: (a * 100) % n1 == 0
 #|   bedingung: (b * 100) % n2 == 0
 #|   p = a * 100 // n1
 #|   q = b * 100 // n2
+#|   bedingung: p >= 25
+#|   bedingung: p <= 85
+#|   bedingung: q >= 25
+#|   bedingung: q <= 85
 #|   bedingung: p != q
 #|   name1 = {"Ben", "Emil"}
 #|   name2 = {"Lea", "Aylin"}
-Beim Elfmeterschießen der Fußball-AG trifft {{name1}} {{a}}-mal bei {{n1}} Schüssen, {{name2}} trifft {{b}}-mal bei {{n2}} Schüssen.
+Beim Torwandschießen im Training trifft {{name1}} {{a}}-mal bei {{n1}} Schüssen, {{name2}} trifft {{b}}-mal bei {{n2}} Schüssen.
 
 {{name1}}: _[{{p}}] %
 {{name2}}: _[{{q}}] %
@@ -178,19 +183,19 @@ ${{p}}\,\% = \frac{ {{p}} }{100}$, und $\frac{ {{p}} }{100}$ von ${{n}}$ sind ${
 $50\,\%$ ist die Hälfte, $25\,\%$ ein Viertel, $10\,\%$ ein Zehntel.
 :::
 
-**Aufgabe 2** ★★ 🐕 In einer Klasse mit 25 Kindern haben $40\,\%$ ein Haustier. Wie viele Kinder sind das?
+**Aufgabe 2** ★★ 📚 In einer Klasse mit 20 Kindern leihen $60\,\%$ ein Buch aus der Bücherei aus. Wie viele Kinder sind das?
 
 ```{math-exercise}
-#| label: k6-daten-rel-5
-_[10] Kinder
+#| label: k6-daten-vgl-11
+_[12] Kinder
 ```
 
 ::: {.hint}
-$40\,\% = \frac{40}{100} = \frac25$.
+$60\,\% = \frac{60}{100} = \frac35$.
 :::
 
 ::: {.solution}
-$\frac25$ von 25 $= 10$ Kinder.
+$\frac35$ von 20 $= 20 : 5 \cdot 3 = 12$ Kinder.
 :::
 
 **Aufgabe 3** ★★ Berechne die Anzahl.
@@ -236,19 +241,23 @@ $0{,}3$ sind drei Zehntel.
 ```{math-exercise}
 #| label: k6-daten-vgl-8
 #| zufall: |
-#|   p = {10, 20, 25, 30, 40, 50, 75}
+#|   p = {10, 20, 25, 50, 75}
 #|   n = {40, 60, 80, 120, 200}
 #|   bedingung: n * p % 100 == 0
 #|   a = n * p // 100
+#|   g = ggT(p, 100)
+#|   z = p // g
+#|   d = 100 // g
+#|   e = a // z
 Bei einem Sportfest sind {{a}} Kinder in der Staffel. Das sind ${{p}}\,\%$ aller Kinder.
 
 Alle Kinder zusammen: _[{{n}}]
 #| loesung
-${{p}}\,\% = \frac{ {{p}} }{100}$ sind ${{a}}$ Kinder. Ein Hundertstel sind ${{a}} : {{p}}$ Kinder, alle $100$ Hundertstel sind ${{n}}$ Kinder. Probe: ${{n}} \cdot {{p}} : 100 = {{a}}$.
+${{p}}\,\% = \frac{ {{z}} }{ {{d}} }$. Diese $\frac{ {{z}} }{ {{d}} }$ sind ${{a}}$ Kinder. Ein Teil ($\frac{1}{ {{d}} }$) sind ${{a}} : {{z}} = {{e}}$ Kinder, alle ${{d}}$ Teile sind ${{e}} \cdot {{d}} = {{n}}$ Kinder.
 ```
 
 ::: {.hint}
-Du suchst die **Gesamtzahl**. Wie viele Kinder sind $10\,\%$ oder $1\,\%$?
+Du suchst die **Gesamtzahl**. Schreibe die Prozentzahl als Bruch: Wie viele Kinder entsprechen einem Teil des Bruchs?
 :::
 
 **Aufgabe 6** ⭐ Knobelaufgabe: In einer Klasse mit 25 Kindern haben $40\,\%$ einen Hund, $24\,\%$ eine Katze und $20\,\%$ einen Fisch. Alle anderen Kinder haben kein Haustier. Wie viele Kinder haben kein Haustier?
@@ -337,26 +346,26 @@ Zwei Gruppen verschiedener Größe – du musst vergleichbare Anteile ausrechnen
 Aylin: $\frac{14}{20} = 70\,\%$. Emil: $\frac{12}{15} = \frac{4}{5} = 80\,\%$.
 :::
 
-**Aufgabe 4** ★★★ 🚲 An einer Schule mit 400 Kindern fahren $35\,\%$ mit dem Rad zur Schule. Wie viele Kinder fahren **nicht** mit dem Rad?
+**Aufgabe 4** ★★ 🍦 Zum Sommerfest kommen 240 Kinder. $25\,\%$ davon essen ein Eis. Wie viele Kinder essen **kein** Eis?
 
 ```{math-exercise}
 #| label: k6-daten-misch-4
-_[260] Kinder
+_[180] Kinder
 ```
 
 ::: {.hint}
-Zwei Schritte: Radfahrer ausrechnen, dann den Rest bestimmen. Oder erst den Rest in Prozent.
+Zwei Schritte: Eisesser ausrechnen, dann den Rest bestimmen. Oder erst den Rest in Prozent.
 :::
 
 ::: {.solution}
-$35\,\%$ von 400 sind $140$ Kinder. $400 - 140 = 260$. (Oder: $65\,\%$ von $400 = 260$.)
+$25\,\% = \frac14$ von 240 sind $60$ Kinder. $240 - 60 = 180$. (Oder: $75\,\%$ von $240 = 180$.)
 :::
 
-**Aufgabe 5** ★★★ 🎲 Ben würfelt 30-mal und bekommt 12-mal eine Sechs. Wie viele Sechsen würde er bei 50 Würfen mit **derselben relativen Häufigkeit** erwarten?
+**Aufgabe 5** ★★★ 🏀 Ben wirft beim Training 30-mal auf den Korb und trifft 12-mal. Wie viele Treffer würde er bei 50 Würfen mit **derselben Trefferquote** erwarten?
 
 ```{math-exercise}
 #| label: k6-daten-misch-5
-_[20] Sechsen
+_[20] Treffer
 ```
 
 ::: {.hint}
@@ -364,5 +373,5 @@ Rechne zuerst die relative Häufigkeit aus, dann „Anteil mal neue Gesamtzahl�
 :::
 
 ::: {.solution}
-$\frac{12}{30} = \frac25 = 40\,\%$. $\frac25$ von $50 = 20$ Sechsen.
+$\frac{12}{30} = \frac25 = 40\,\%$. $\frac25$ von $50 = 20$ Treffer.
 :::

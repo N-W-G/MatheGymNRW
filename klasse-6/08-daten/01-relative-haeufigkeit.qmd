@@ -42,6 +42,8 @@ Als Dezimalzahl: $14 : 40 = 0{,}35$.
 
 ### Deine Aufgaben
 
+Zuerst rechnest du Dezimalzahlen aus, dann gibst du Brüche an.
+
 **Aufgabe 1** ★ Gib die relative Häufigkeit als Dezimalzahl an.
 
 ```{math-exercise}
@@ -61,7 +63,46 @@ Teile: a) $6 : 24$.
 a) $0{,}25$ b) $0{,}45$ c) $0{,}7$
 :::
 
-**Aufgabe 2** ★ 🍎 Gib die relative Häufigkeit als **vollständig gekürzten Bruch** an.
+**Aufgabe 2** ★★ Gib die relative Häufigkeit als Dezimalzahl an.
+
+```{math-exercise}
+#| label: k6-daten-rel-7
+#| mode: numeric
+#| zufall: |
+#|   n = {4, 5, 8, 10, 20, 25, 40, 50}
+#|   a = 1..49
+#|   bedingung: a < n
+#|   r = round(a / n, 3)
+{{a}} von {{n}}: _[{{r}}]
+#| loesung
+${{a}} : {{n}} = {{r}}$
+```
+
+::: {.hint}
+Zähler durch Nenner teilen – wie in Klasse 5 schriftlich dividieren.
+:::
+
+**Aufgabe 3** ★★ 📚 Lieblingsbuch-Umfrage: Gesucht ist der Anteil aller übrigen Bücher (als Dezimalzahl).
+
+```{math-exercise}
+#| label: k6-daten-rel-9
+#| mode: numeric
+#| zufall: |
+#|   h1 = 10..40
+#|   h2 = 10..40
+#|   h3 = 5..30
+#|   bedingung: h1 + h2 + h3 <= 90
+#|   r = round((100 - h1 - h2 - h3) / 100, 2)
+Eine Umfrage nach dem Lieblingsbuch ergibt: Krimi: ${{round(h1/100,2)}}$, Fantasy: ${{round(h2/100,2)}}$, Comic: ${{round(h3/100,2)}}$. Alle übrigen Bücher zusammen: _[{{r}}]
+#| loesung
+Alle Anteile zusammen ergeben $1$: $1 - {{round(h1/100,2)}} - {{round(h2/100,2)}} - {{round(h3/100,2)}} = {{r}}$.
+```
+
+::: {.hint}
+Alle relativen Häufigkeiten ergeben zusammen $1$.
+:::
+
+**Aufgabe 4** ★ 🍎 Gib die relative Häufigkeit als **vollständig gekürzten Bruch** an.
 
 ```{math-exercise}
 #| label: k6-daten-rel-6
@@ -83,42 +124,7 @@ $\frac{ {{a}} }{ {{n}} } = \frac{ {{a//g}} }{ {{n//g}} }$, denn beide Zahlen sin
 Anzahl durch Gesamtzahl, dann kürzen.
 :::
 
-**Aufgabe 3** ★★ Bei 40 Würfen kam 8-mal eine Sechs. Wie groß ist die relative Häufigkeit der Sechs (als Bruch, gekürzt)?
-
-```{math-exercise}
-#| label: k6-daten-rel-3
-#| mode: exact
-_[1/5]
-```
-
-::: {.hint}
-$\frac{8}{40}$ kürzen.
-:::
-
-::: {.solution}
-$\frac{8}{40} = \frac15 = 0{,}2$.
-:::
-
-**Aufgabe 4** ★★ Gib die relative Häufigkeit als Dezimalzahl an.
-
-```{math-exercise}
-#| label: k6-daten-rel-7
-#| mode: numeric
-#| zufall: |
-#|   n = {4, 5, 8, 10, 20, 25, 40, 50}
-#|   a = 1..49
-#|   bedingung: a < n
-#|   r = round(a / n, 3)
-{{a}} von {{n}}: _[{{r}}]
-#| loesung
-${{a}} : {{n}} = {{r}}$
-```
-
-::: {.hint}
-Zähler durch Nenner teilen – wie in Klasse 5 schriftlich dividieren.
-:::
-
-**Aufgabe 5** ★★ 🚗 Sachaufgabe (gekürzter Bruch)
+**Aufgabe 5** ★★ 📖 Sachaufgabe (gekürzter Bruch)
 
 ```{math-exercise}
 #| label: k6-daten-rel-8
@@ -129,7 +135,7 @@ Zähler durch Nenner teilen – wie in Klasse 5 schriftlich dividieren.
 #|   bedingung: a < n
 #|   bedingung: ggT(a, n) > 1
 #|   g = ggT(a, n)
-Emil zählt am Schulparkplatz {{n}} Autos. {{a}} davon sind weiß. Wie groß ist die relative Häufigkeit der weißen Autos?
+In der Schulbücherei stehen {{n}} Bücher im Regal „Abenteuer“. {{a}} davon sind gerade ausgeliehen. Wie groß ist die relative Häufigkeit der ausgeliehenen Bücher?
 
 _[{{a//g}}/{{n//g}}]
 #| loesung
@@ -137,27 +143,24 @@ $\frac{ {{a}} }{ {{n}} } = \frac{ {{a//g}} }{ {{n//g}} }$
 ```
 
 ::: {.hint}
-Gesamtzahl ist die Zahl **aller** Autos.
+Gesamtzahl ist die Zahl **aller** Bücher im Regal.
 :::
 
-**Aufgabe 6** ★★★ 🐾 Lieblingstier-Umfrage: Gesucht ist der Anteil aller übrigen Tiere.
+**Aufgabe 6** ★★★ 🎲 Von 40 Würfen mit einem Würfel ist die relative Häufigkeit der Sechs genau $\frac15$. Wie oft kam die Sechs vor? Und wie viele Würfe lagen nicht auf der Sechs?
 
 ```{math-exercise}
-#| label: k6-daten-rel-9
-#| mode: numeric
-#| zufall: |
-#|   h1 = 10..40
-#|   h2 = 10..40
-#|   h3 = 5..30
-#|   bedingung: h1 + h2 + h3 <= 90
-#|   r = round((100 - h1 - h2 - h3) / 100, 2)
-Eine Umfrage nach dem Lieblingstier ergibt: Hund: ${{round(h1/100,2)}}$, Katze: ${{round(h2/100,2)}}$, Pferd: ${{round(h3/100,2)}}$. Alle übrigen Tiere zusammen: _[{{r}}]
-#| loesung
-Alle Anteile zusammen ergeben $1$: $1 - {{round(h1/100,2)}} - {{round(h2/100,2)}} - {{round(h3/100,2)}} = {{r}}$.
+#| label: k6-daten-rel-3
+#| field-labels: Sechsen, andere Zahlen
+Sechsen: _[8]
+Andere Zahlen: _[32]
 ```
 
 ::: {.hint}
-Alle relativen Häufigkeiten ergeben zusammen $1$.
+Die relative Häufigkeit ist ein Anteil der **Gesamtzahl** 40. Wie viele Würfe sind das, wenn du den Anteil kennst?
+:::
+
+::: {.solution}
+$\frac15$ von $40 = 40 : 5 = 8$ Sechsen. Die anderen Würfe: $40 - 8 = 32$.
 :::
 
 **Aufgabe 7** ⭐ Knobelaufgabe: Bei einer Umfrage ist die relative Häufigkeit für „Eis“ genau $0{,}3$. Wie viele Kinder wurden **mindestens** befragt?
@@ -214,25 +217,7 @@ $\frac{18}{50} = \frac{36}{100}$.
 $36\,\%$.
 :::
 
-**Aufgabe 2** ★ Gib die relative Häufigkeit in Prozent an.
-
-```{math-exercise}
-#| label: k6-daten-rel-11
-#| zufall: |
-#|   n = {10, 20, 25, 50}
-#|   a = 1..49
-#|   bedingung: a < n
-#|   p = a * 100 // n
-{{a}} von {{n}}: _[{{p}}] %
-#| loesung
-$\frac{ {{a}} }{ {{n}} } = \frac{ {{p}} }{100} = {{p}}\,\%$
-```
-
-::: {.hint}
-Mit welcher Zahl erweiterst du den Nenner auf $100$?
-:::
-
-**Aufgabe 3** ★★ Gib die relative Häufigkeit in Prozent an.
+**Aufgabe 2** ★★ Gib die relative Häufigkeit in Prozent an.
 
 ```{math-exercise}
 #| label: k6-daten-rel-12
@@ -251,7 +236,7 @@ $\frac{ {{a}} }{ {{n}} } = {{p}}\,\%$, denn ${{a}} \cdot 100 : {{n}} = {{p}}$.
 Hier ist der Nenner **größer** als $100$. Kürze auf den Nenner $100$ oder rechne $\text{Anzahl} \cdot 100 : \text{Gesamtzahl}$.
 :::
 
-**Aufgabe 4** ★★ 🥨 Sachaufgabe
+**Aufgabe 3** ★★ 🥨 Sachaufgabe
 
 ```{math-exercise}
 #| label: k6-daten-rel-13
@@ -272,7 +257,7 @@ $\frac{ {{a}} }{ {{n}} } = {{p}}\,\%$
 Gesamtzahl sind **alle** verkauften Brötchen.
 :::
 
-**Aufgabe 5** ★★★ 🍓 Die Urliste der Lieblingsfrüchte von 20 Kindern ist gegeben. Zähle mit der Strichliste und gib die relative Häufigkeit in Prozent an.
+**Aufgabe 4** ★★ 🍓 Die Urliste der Lieblingsfrüchte von 20 Kindern ist gegeben. Zähle mit der Strichliste und gib die relative Häufigkeit in Prozent an.
 
 > Apfel, Banane, Erdbeere, Banane, Apfel, Apfel, Erdbeere, Banane, Apfel, Kiwi, Banane, Apfel, Erdbeere, Apfel, Banane, Kiwi, Apfel, Banane, Apfel, Erdbeere
 
@@ -296,17 +281,17 @@ Zähle erst jede Frucht. Die Gesamtzahl ist $20$. Prüfe zum Schluss: Alle Proze
 Apfel 8, Banane 6, Erdbeere 4, Kiwi 2 (zusammen 20). Prozent: $\frac{8}{20} = 40\,\%$, $\frac{6}{20} = 30\,\%$, $\frac{4}{20} = 20\,\%$, $\frac{2}{20} = 10\,\%$.
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: 🗳️ Bei der Klassensprecherwahl in einer Klasse mit 25 Kindern bekommt Mia 11 Stimmen, Ben 9 Stimmen. Der Rest der Stimmen geht an Lea. Wie viel Prozent der Stimmen bekommt Lea?
+**Aufgabe 5** ⭐ Knobelaufgabe: 🏫 In einer Klasse sind weniger als 30 Kinder. Genau $12\,\%$ von ihnen kommen mit dem Roller. Wie viele Kinder sind in der Klasse?
 
 ```{math-exercise}
-#| label: k6-daten-rel-15
-_[20] %
+#| label: k6-daten-rel-16
+_[25] Kinder
 ```
 
 ::: {.hint}
-Wie viele Stimmen bleiben für Lea übrig?
+Schreibe $12\,\%$ als gekürzten Bruch. Welche Nenner sind möglich, damit der Anteil eine ganze Anzahl Kinder ergibt?
 :::
 
 ::: {.solution}
-$25 - 11 - 9 = 5$ Stimmen. $\frac{5}{25} = \frac{20}{100} = 20\,\%$.
+$12\,\% = \frac{12}{100} = \frac{3}{25}$. Die Kinderzahl muss ein Vielfaches von $25$ sein. Weniger als $30$ geht nur mit $25$ Kindern (3 Kinder).
 :::
