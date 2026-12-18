@@ -1,0 +1,390 @@
+---
+title: "Oberfläche von Quader und Würfel"
+description: "Die Oberfläche als Summe aller Flächen: Quader, Würfel, offene Körper und Sachaufgaben."
+engine: markdown
+---
+
+Die **Oberfläche** ist die Summe aller Flächen eines Körpers – so viel Papier brauchst du, um ihn rundherum zu bekleben, so viel Farbe, um ihn zu streichen. Sie wird in $\text{cm}^2$, $\text{dm}^2$ oder $\text{m}^2$ angegeben, nicht in $\text{cm}^3$.
+
+## 1 · Oberfläche eines Quaders
+
+::: {.merke}
+Ein Quader hat drei Paare gleicher Rechtecke:
+
+$O = 2 \cdot (l \cdot b + l \cdot h + b \cdot h)$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Oberfläche eines Quaders"}
+Ein Quader ist $5\,\text{cm}$ lang, $3\,\text{cm}$ breit und $2\,\text{cm}$ hoch.
+
+::: {.schritt frage="Welche drei verschiedenen Flächen gibt es?"}
+Boden (und Deckel): $5 \cdot 3 = 15$. Vorn (und hinten): $5 \cdot 2 = 10$. Seite (links und rechts): $3 \cdot 2 = 6$ (alle in $\text{cm}^2$).
+:::
+
+::: {.schritt frage="Wie setzt sich die Oberfläche zusammen?"}
+Jede Fläche gibt es zweimal: $O = 2 \cdot (15 + 10 + 6) = 2 \cdot 31 = 62$. Die Oberfläche ist $62\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schritt für Schritt
+
+```{math-exercise}
+#| label: k6-quader-ober-1
+#| field-labels: Boden, vorn, Seite, O
+#| zufall: |
+#|   l = 3..9
+#|   b = 2..6
+#|   h = 2..5
+#|   bedingung: l > b
+#|   bedingung: b > h
+Quader: $l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$.
+
+Boden $l \cdot b$: _[{{l*b}}] cm²
+Vorderseite $l \cdot h$: _[{{l*h}}] cm²
+Seite $b \cdot h$: _[{{b*h}}] cm²
+
+Oberfläche: _[{{2*(l*b+l*h+b*h)}}] cm²
+#| loesung
+$O = 2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = 2 \cdot {{l*b+l*h+b*h}} = {{2*(l*b+l*h+b*h)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Rechne erst die drei verschiedenen Flächen, zähle sie zusammen und verdopple.
+:::
+
+**Aufgabe 2** ★ Berechne die Oberfläche.
+
+```{math-exercise}
+#| label: k6-quader-ober-2
+#| zufall: |
+#|   l = 4..14
+#|   b = 2..9
+#|   h = 2..8
+Quader: $l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$.
+
+$O =$ _[{{2*(l*b+l*h+b*h)}}] cm²
+#| loesung
+$O = 2 \cdot ({{l}} \cdot {{b}} + {{l}} \cdot {{h}} + {{b}} \cdot {{h}}) = 2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{2*(l*b+l*h+b*h)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Es gibt sechs Flächen in drei Paaren.
+:::
+
+**Aufgabe 3** ★★ Mit Komma
+
+```{math-exercise}
+#| label: k6-quader-ober-3
+#| mode: numeric
+#| zufall: |
+#|   l = 2.5..7.5 schritt 0.5
+#|   b = 2..6
+#|   h = 1..4
+Ein Quader ist ${{l}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit und ${{h}}\,\text{dm}$ hoch.
+
+$O =$ _[{{2*(l*b+l*h+b*h)}}] dm²
+#| loesung
+$O = 2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{2*(l*b+l*h+b*h)}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Rechne wie mit ganzen Zahlen und achte auf das Komma bei der Multiplikation.
+:::
+
+**Aufgabe 4** ★★ 🎁 Geschenkpapier
+
+```{math-exercise}
+#| label: k6-quader-ober-4
+#| field-labels: in cm², in dm²
+#| zufall: |
+#|   l = {20, 30, 40}
+#|   b = {10, 20, 30}
+#|   h = {10, 20}
+#|   O = 2*(l*b+l*h+b*h)
+Eine Schachtel ist ${{l}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Wie viel Papier braucht man mindestens, um sie rundherum einzupacken?
+
+in $\text{cm}^2$: _[{{O}}]
+
+in $\text{dm}^2$: _[{{O//100}}]
+#| loesung
+$O = 2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{O}}\,\text{cm}^2$. Bei Flächen springt man mit $100$: ${{O}} : 100 = {{O//100}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Von $\text{cm}^2$ nach $\text{dm}^2$ teilst du durch $100$.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k6-quader-ober-5
+#| field-labels: richtig, Unterschied
+#| zufall: |
+#|   n = {"Ben", "Lea", "Emil", "Aylin"}
+#|   l = 4..10
+#|   b = 3..7
+#|   h = 2..5
+#|   bedingung: l > b
+#|   bedingung: b > h
+{{n}} berechnet die Oberfläche eines Quaders mit $l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$ so: $O = {{l}} \cdot {{b}} + {{l}} \cdot {{h}} + {{b}} \cdot {{h}} = {{l*b+l*h+b*h}}\,\text{cm}^2$.
+
+Richtige Oberfläche: _[{{2*(l*b+l*h+b*h)}}] cm²
+
+Um wie viel $\text{cm}^2$ war {{n}}s Ergebnis zu klein? _[{{l*b+l*h+b*h}}]
+#| loesung
+{{n}} hat die drei verschiedenen Flächen nur einmal gezählt. Jede gibt es aber zweimal: $2 \cdot {{l*b+l*h+b*h}} = {{2*(l*b+l*h+b*h)}}$. Unterschied: ${{l*b+l*h+b*h}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Wie oft kommt jede Fläche am Quader vor?
+:::
+
+## 2 · Oberfläche eines Würfels
+
+::: {.merke}
+Ein Würfel hat $6$ gleiche Quadrate: $O = 6 \cdot a \cdot a = 6\,a^2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Würfel mit Kante 4 cm"}
+Berechne die Oberfläche eines Würfels mit der Kantenlänge $4\,\text{cm}$.
+
+::: {.schritt frage="Wie groß ist eine Seitenfläche?"}
+Ein Quadrat: $4 \cdot 4 = 16\,\text{cm}^2$.
+:::
+
+::: {.schritt frage="Wie viele Seitenflächen gibt es?"}
+Ein Würfel hat $6$ Flächen: $6 \cdot 16 = 96\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne die Oberfläche.
+
+```{math-exercise}
+#| label: k6-quader-ober-6
+#| zufall: |
+#|   a = 2..15
+Würfel mit der Kantenlänge ${{a}}\,\text{cm}$:
+
+$O =$ _[{{6*a*a}}] cm²
+#| loesung
+$O = 6 \cdot {{a}} \cdot {{a}} = 6 \cdot {{a*a}} = {{6*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Sechs gleiche Quadrate.
+:::
+
+**Aufgabe 2** ★ Aus der Seitenfläche
+
+```{math-exercise}
+#| label: k6-quader-ober-7
+#| zufall: |
+#|   a = 3..12
+Eine Seitenfläche eines Würfels hat ${{a*a}}\,\text{cm}^2$. Wie groß ist die Oberfläche?
+
+$O =$ _[{{6*a*a}}] cm²
+#| loesung
+${{6}} \cdot {{a*a}} = {{6*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Du musst die Kantenlänge gar nicht kennen.
+:::
+
+**Aufgabe 3** ★★ Mit Komma
+
+```{math-exercise}
+#| label: k6-quader-ober-8
+#| mode: numeric
+#| zufall: |
+#|   a = 1.5..6.5 schritt 0.5
+Ein Würfel hat die Kantenlänge ${{a}}\,\text{dm}$.
+
+$O =$ _[{{6*a*a}}] dm²
+#| loesung
+${{a}} \cdot {{a}} = {{a*a}}$, dann $6 \cdot {{a*a}} = {{6*a*a}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Erst die Fläche eines Quadrats, dann mal $6$.
+:::
+
+**Aufgabe 4** ★★ 🎲 Würfel bekleben
+
+```{math-exercise}
+#| label: k6-quader-ober-9
+#| zufall: |
+#|   n = {"Noah", "Mia", "Lea", "Ben"}
+#|   a = {5, 8, 10, 12}
+{{n}} bastelt einen Würfel aus Pappe mit der Kantenlänge ${{a}}\,\text{cm}$ und beklebt ihn rundherum mit Buntpapier. Wie viele $\text{cm}^2$ Buntpapier braucht {{n}}?
+
+_[{{6*a*a}}] cm²
+#| loesung
+$6 \cdot {{a}} \cdot {{a}} = {{6*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Der ganze Würfel wird beklebt, also zählen alle $6$ Flächen.
+:::
+
+**Aufgabe 5** ★★★ Kante aus der Oberfläche
+
+```{math-exercise}
+#| label: k6-quader-ober-10
+#| zufall: |
+#|   a = 2..12
+#|   O = 6*a*a
+Ein Würfel hat die Oberfläche ${{O}}\,\text{cm}^2$. Wie lang ist eine Kante?
+
+$a =$ _[{{a}}] cm
+#| loesung
+Eine Fläche: ${{O}} : 6 = {{a*a}}\,\text{cm}^2$. Welche Zahl mal sich selbst ergibt ${{a*a}}$? Es ist ${{a}} \cdot {{a}} = {{a*a}}$, also $a = {{a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Teile zuerst durch die Anzahl der Flächen. Dann suchst du die Seitenlänge eines Quadrats mit dieser Fläche.
+:::
+
+## 3 · Sachaufgaben zur Oberfläche
+
+Manchmal fehlt eine Fläche: Ein Aquarium ist oben offen, ein Zimmer hat keinen Anstrich auf dem Boden. Dann **zählst du nur die Flächen, die wirklich da sind**.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Offenes Aquarium"}
+Ein Aquarium ist $6\,\text{dm}$ lang, $4\,\text{dm}$ breit und $3\,\text{dm}$ hoch und hat oben keine Glasplatte. Wie viel Glas ist nötig?
+
+::: {.schritt frage="Welche Flächen gibt es?"}
+Der Boden ($6 \cdot 4 = 24$), zwei lange Wände ($2 \cdot 6 \cdot 3 = 36$) und zwei kurze Wände ($2 \cdot 4 \cdot 3 = 24$), alles in $\text{dm}^2$. Der Deckel fehlt.
+:::
+
+::: {.schritt}
+$24 + 36 + 24 = 84$. Man braucht $84\,\text{dm}^2$ Glas.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🐟 Aquarium ohne Deckel
+
+```{math-exercise}
+#| label: k6-quader-ober-11
+#| zufall: |
+#|   l = {5, 6, 8, 10}
+#|   b = {3, 4, 5}
+#|   h = {3, 4, 5}
+Ein Aquarium ist ${{l}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit und ${{h}}\,\text{dm}$ hoch. Es hat keinen Deckel. Wie viele $\text{dm}^2$ Glas braucht man?
+
+_[{{l*b+2*l*h+2*b*h}}] dm²
+#| loesung
+Boden ${{l*b}}$, zwei lange Wände ${{2*l*h}}$, zwei kurze Wände ${{2*b*h}}$. Zusammen ${{l*b+2*l*h+2*b*h}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Zeichne dir den Quader auf und streiche die fehlende Fläche durch.
+:::
+
+**Aufgabe 2** ★ 🎨 Kiste streichen
+
+```{math-exercise}
+#| label: k6-quader-ober-12
+#| zufall: |
+#|   l = {6, 8, 10}
+#|   b = {4, 5}
+#|   h = {3, 4, 5}
+Eine Holzkiste ist ${{l}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit und ${{h}}\,\text{dm}$ hoch. Sie wird rundherum angestrichen, auch unten und oben. Wie viele $\text{dm}^2$ sind das?
+
+_[{{2*(l*b+l*h+b*h)}}] dm²
+#| loesung
+$O = 2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{2*(l*b+l*h+b*h)}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Rundherum heißt: alle sechs Flächen.
+:::
+
+**Aufgabe 3** ★★ 🏠 Zimmer streichen
+
+```{math-exercise}
+#| label: k6-quader-ober-13
+#| zufall: |
+#|   l = {4, 5, 6}
+#|   b = {3, 4}
+#|   h = {2, 3}
+#|   f = {2, 3, 4}
+Ein Zimmer ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{m}$ breit und ${{h}}\,\text{m}$ hoch. Wände und Decke werden gestrichen, der Boden nicht. Fenster und Tür (zusammen ${{f}}\,\text{m}^2$) werden nicht gestrichen. Wie viele $\text{m}^2$ sind zu streichen?
+
+_[{{l*b+2*l*h+2*b*h-f}}] m²
+#| loesung
+Decke: ${{l*b}}$. Wände: $2 \cdot {{l*h}} + 2 \cdot {{b*h}} = {{2*l*h+2*b*h}}$. Zusammen ${{l*b+2*l*h+2*b*h}}\,\text{m}^2$, davon Fenster und Tür weg: ${{l*b+2*l*h+2*b*h-f}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Wie viele Wände gibt es? Welche Flächen sind noch zu streichen?
+:::
+
+**Aufgabe 4** ★★ 💶 Pappkosten
+
+```{math-exercise}
+#| label: k6-quader-ober-14
+#| mode: numeric
+#| zufall: |
+#|   l = {2, 3, 4}
+#|   b = {2, 3}
+#|   h = {1, 2}
+#|   p = {2, 5, 10}
+#|   O = 2*(l*b+l*h+b*h)
+Eine Pralinenschachtel ist ${{l}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit und ${{h}}\,\text{dm}$ hoch. Ein $\text{dm}^2$ Pappe kostet ${{p}}$ Cent. Wie viel Pappe (in $\text{dm}^2$) braucht man, und wie viele Cent kostet sie?
+
+Pappe: _[{{O}}] dm²
+
+Kosten: _[{{O*p}}] Cent
+#| loesung
+$O = 2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{O}}\,\text{dm}^2$. Kosten: ${{O}} \cdot {{p}} = {{O*p}}$ Cent.
+```
+
+::: {.hint}
+Zuerst die Oberfläche, dann mal den Preis für ein $\text{dm}^2$.
+:::
+
+**Aufgabe 5** ★★★ 🏊 Becken fliesen
+
+```{math-exercise}
+#| label: k6-quader-ober-15
+#| zufall: |
+#|   l = {4, 5, 6, 8}
+#|   b = {2, 3, 4}
+#|   h = {1, 2}
+Ein Becken ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{m}$ breit und ${{h}}\,\text{m}$ tief. Boden und Wände (ohne Deckel) werden mit quadratischen Fliesen der Kantenlänge $20\,\text{cm}$ belegt. Wie viele Fliesen braucht man?
+
+_[{{(l*b+2*l*h+2*b*h)*25}}] Fliesen
+#| loesung
+Fläche: ${{l*b}} + {{2*l*h}} + {{2*b*h}} = {{l*b+2*l*h+2*b*h}}\,\text{m}^2$. Eine Fliese: $0{,}2 \cdot 0{,}2 = 0{,}04\,\text{m}^2$. Auf $1\,\text{m}^2$ passen $25$ Fliesen: ${{l*b+2*l*h+2*b*h}} \cdot 25 = {{(l*b+2*l*h+2*b*h)*25}}$.
+```
+
+::: {.hint}
+Wie viele $20$-cm-Fliesen passen auf einen Quadratmeter? Denke an $5 \cdot 5$.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Ein Würfel hat die Oberfläche $96\,\text{cm}^2$. Wie groß ist die Oberfläche eines Würfels, dessen Kanten doppelt so lang sind?
+
+```{math-exercise}
+#| label: k6-quader-ober-16
+_[384] cm²
+```
+
+::: {.hint}
+Wie lang ist die Kante des ersten Würfels?
+:::
+
+::: {.solution}
+$96 : 6 = 16$, also $a = 4\,\text{cm}$. Doppelte Kante $8\,\text{cm}$: $6 \cdot 8 \cdot 8 = 384\,\text{cm}^2$. Die Oberfläche ist $4$-mal so groß.
+:::

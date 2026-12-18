@@ -1,0 +1,177 @@
+---
+title: "Test: Quader und Würfel"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Volumeneinheiten (6 P.)**
+
+Rechne um. Bei Dezimalzahlen tippst du das Komma wie gewohnt.
+
+```{math-exercise}
+#| label: k6-quader-test-1
+#| thema: klasse-6/03-quader/01-volumeneinheiten
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) $7\,\text{dm}^3 =$ _[7000] cm³
+b) $3\,\text{cm}^3 =$ _[3000] mm³
+c) $2{,}5\,\text{m}^3 =$ _[2500] dm³
+
+d) $6\,000\,\text{cm}^3 =$ _[6] dm³
+e) $4\,500\,\text{ml} =$ _[4.5] l
+f) $3\,000\,\text{dm}^3 =$ _[3] m³
+```
+
+::: {.solution}
+a) $7 \cdot 1\,000 = 7\,000$ b) $3\,000$ c) $2\,500$ d) $6$ e) $4{,}5$ f) $3$.
+:::
+
+**Aufgabe 2 – Netz eines Quaders (3 P.)**
+
+```{math-exercise}
+#| label: k6-quader-test-2
+#| thema: klasse-6/03-quader/02-netze-schraegbilder
+#| field-labels: Breite, Höhe, Fläche Boden
+Ein Quader ist $6\,\text{cm}$ lang, $4\,\text{cm}$ breit und $3\,\text{cm}$ hoch. Sein Kreuznetz (links, vorn, rechts, hinten in einer Reihe, Deckel und Boden an der Vorderseite) ist
+
+Breite: _[20] cm
+
+Höhe: _[11] cm
+
+Der Boden hat die Fläche _[24] cm²
+```
+
+::: {.solution}
+Breite $2 \cdot 6 + 2 \cdot 4 = 20$. Höhe $2 \cdot 4 + 3 = 11$. Boden $6 \cdot 4 = 24\,\text{cm}^2$.
+:::
+
+**Aufgabe 3 – Schrägbild (3 P.)**
+
+```{math-exercise}
+#| label: k6-quader-test-3
+#| thema: klasse-6/03-quader/02-netze-schraegbilder
+#| field-labels: vorn, Tiefe, gestrichelt
+Ein Quader ist $8\,\text{cm}$ lang, $6\,\text{cm}$ tief und $5\,\text{cm}$ hoch. Du zeichnest ein Schrägbild.
+
+Länge der vorderen Kante: _[8] cm
+
+Länge einer Tiefenkante: _[3] cm
+
+Wie viele Kanten sind gestrichelt? _[3]
+```
+
+::: {.solution}
+Vorn in wahrer Länge ($8\,\text{cm}$); die Tiefe wird halbiert ($3\,\text{cm}$). Es sind $3$ verdeckte Kanten.
+:::
+
+**Aufgabe 4 – Volumen (3 P.)**
+
+```{math-exercise}
+#| label: k6-quader-test-4
+#| thema: klasse-6/03-quader/03-volumen
+#| field-labels: Quader, Würfel, Liter
+Ein Quader ist $12\,\text{cm}$ lang, $5\,\text{cm}$ breit und $4\,\text{cm}$ hoch. Ein Würfel hat die Kantenlänge $6\,\text{cm}$.
+
+Volumen des Quaders: _[240] cm³
+
+Volumen des Würfels: _[216] cm³
+
+Ein Aquarium ist $5\,\text{dm}$ lang, $4\,\text{dm}$ breit und $3\,\text{dm}$ hoch. Wie viele Liter fasst es? _[60]
+```
+
+::: {.solution}
+$12 \cdot 5 \cdot 4 = 240$; $6^3 = 216$; $5 \cdot 4 \cdot 3 = 60\,\text{dm}^3 = 60$ Liter.
+:::
+
+**Aufgabe 5 – Fehlende Kante (2 P.)**
+
+```{math-exercise}
+#| label: k6-quader-test-5
+#| thema: klasse-6/03-quader/03-volumen
+#| field-labels: Höhe, Kante
+Ein Quader hat die Grundfläche $15\,\text{cm}^2$ und das Volumen $105\,\text{cm}^3$. Wie hoch ist er? _[7] cm
+
+Ein Würfel hat das Volumen $64\,\text{cm}^3$. Wie lang ist eine Kante? _[4] cm
+```
+
+::: {.solution}
+$105 : 15 = 7$. Wegen $4 \cdot 4 \cdot 4 = 64$ ist die Kante $4\,\text{cm}$.
+:::
+
+**Aufgabe 6 – Oberfläche (4 P.)**
+
+```{math-exercise}
+#| label: k6-quader-test-6
+#| thema: klasse-6/03-quader/04-oberflaeche
+#| field-labels: Quader, Würfel, Aquarium, Kante
+Berechne die Oberfläche.
+
+Quader ($9\,\text{cm} \times 5\,\text{cm} \times 4\,\text{cm}$): _[202] cm²
+
+Würfel ($7\,\text{cm}$ Kante): _[294] cm²
+
+Ein Aquarium ($6\,\text{dm} \times 4\,\text{dm} \times 3\,\text{dm}$) hat keinen Deckel. Glas: _[84] dm²
+
+Ein Würfel hat die Oberfläche $216\,\text{cm}^2$. Seine Kante: _[6] cm
+```
+
+::: {.solution}
+$2 \cdot (45 + 36 + 20) = 202$. $6 \cdot 49 = 294$. $24 + 36 + 24 = 84$. $216 : 6 = 36 = 6 \cdot 6$, also $6\,\text{cm}$.
+:::
+
+**Aufgabe 7 – Zusammengesetzter Körper: Volumen (4 P.)**
+
+```{math-exercise}
+#| label: k6-quader-test-7
+#| thema: klasse-6/03-quader/05-zusammengesetzte-koerper
+#| field-labels: Quader 1, Quader 2, gesamt, Rest
+Ein Körper besteht aus zwei Quadern. Der erste ist $8\,\text{cm} \times 5\,\text{cm} \times 3\,\text{cm}$ groß. Auf ihm steht ein zweiter mit $4\,\text{cm} \times 5\,\text{cm} \times 2\,\text{cm}$.
+
+Volumen des ersten: _[120] cm³
+
+Volumen des zweiten: _[40] cm³
+
+Gesamtvolumen: _[160] cm³
+
+Aus einem Quader ($10\,\text{cm} \times 6\,\text{cm} \times 4\,\text{cm}$) wird ein Stück ($3\,\text{cm} \times 6\,\text{cm} \times 2\,\text{cm}$) herausgeschnitten. Restvolumen: _[204] cm³
+```
+
+::: {.solution}
+$8 \cdot 5 \cdot 3 = 120$; $4 \cdot 5 \cdot 2 = 40$; $160$. $240 - 36 = 204$.
+:::
+
+**Aufgabe 8 – Zusammengesetzter Körper: Oberfläche (1 P.)**
+
+```{math-exercise}
+#| label: k6-quader-test-8
+#| thema: klasse-6/03-quader/05-zusammengesetzte-koerper
+#| field-labels: O
+Zwei Würfel mit je $3\,\text{cm}$ Kantenlänge werden mit einer Fläche aneinandergeklebt. Wie groß ist die Oberfläche?
+
+$O =$ _[90] cm²
+```
+
+::: {.solution}
+Zwei Würfel: $2 \cdot 54 = 108$. Zwei Quadrate à $9$ liegen innen: $108 - 18 = 90\,\text{cm}^2$.
+:::
+
+**Aufgabe 9 – Sachaufgabe: Schwimmbecken (2 P.)**
+
+```{math-exercise}
+#| label: k6-quader-test-9
+#| thema: klasse-6/03-quader/06-gemischte-sachaufgaben
+#| field-labels: Wasser, Streichfläche
+Ein Becken ist $10\,\text{m}$ lang, $5\,\text{m}$ breit und $2\,\text{m}$ tief gefüllt. Wie viele Liter Wasser enthält es? _[100000]
+
+Boden und Wände (ohne Deckel) sollen gestrichen werden. Wie viele $\text{m}^2$? _[110]
+```
+
+::: {.solution}
+$10 \cdot 5 \cdot 2 = 100\,\text{m}^3 = 100\,000$ Liter. Boden $50$, lange Wände $2 \cdot 10 \cdot 2 = 40$, kurze Wände $2 \cdot 5 \cdot 2 = 20$: zusammen $110\,\text{m}^2$.
+:::
+
+:::

@@ -1,0 +1,268 @@
+---
+title: "Gemischte Sachaufgaben und Päckchen"
+description: "Volumen oder Oberfläche? Entscheide selbst – und zum Schluss Rechenpäckchen."
+engine: markdown
+---
+
+Jetzt entscheidest **du**, was gesucht ist. Frage dich bei jeder Aufgabe: Geht es um das, was **hineinpasst** (Volumen, $\text{cm}^3$), oder um das, was man **bedeckt oder streicht** (Oberfläche, $\text{cm}^2$)?
+
+::: {.merke}
+**Volumen** ($V = l \cdot b \cdot h$): füllen, wie viel passt hinein, Liter.
+
+**Oberfläche** ($O = 2 \cdot (lb + lh + bh)$): einpacken, streichen, bekleben, Pappe oder Glas.
+:::
+
+## 1 · Gemischte Sachaufgaben – entscheide selbst
+
+### Vorgemacht
+
+::: {.schrittweise titel="Volumen oder Oberfläche?"}
+Eine Kiste ist $5\,\text{dm}$ lang, $4\,\text{dm}$ breit und $3\,\text{dm}$ hoch. Sie soll mit Sand gefüllt werden. Wie viele Liter Sand passen hinein?
+
+::: {.schritt frage="Füllen oder bedecken?"}
+Es geht ums Füllen – gesucht ist das **Volumen**.
+:::
+
+::: {.schritt}
+$V = 5 \cdot 4 \cdot 3 = 60\,\text{dm}^3$, also $60$ Liter Sand.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🎨 Würfelkiste
+
+```{math-exercise}
+#| label: k6-quader-misch-1
+#| zufall: |
+#|   a = {4, 5, 6, 8}
+Lea streicht eine würfelförmige Spielzeugkiste (Kante ${{a}}\,\text{dm}$) rundherum an. Wie viele $\text{dm}^2$ streicht sie?
+
+_[{{6*a*a}}] dm²
+#| loesung
+Streichen betrifft die Oberfläche: $6 \cdot {{a}} \cdot {{a}} = {{6*a*a}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Streichen betrifft die Außenflächen.
+:::
+
+**Aufgabe 2** ★ 🛁 Badewanne
+
+```{math-exercise}
+#| label: k6-quader-misch-2
+#| zufall: |
+#|   l = {15, 16, 17}
+#|   b = {6, 7}
+#|   h = {4, 5}
+Eine Badewanne ist innen ${{l}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit und ${{h}}\,\text{dm}$ tief. Wie viele Liter passen höchstens hinein?
+
+_[{{l*b*h}}] Liter
+#| loesung
+Es passt etwas hinein: Volumen. ${{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}\,\text{dm}^3 = {{l*b*h}}$ Liter.
+```
+
+::: {.hint}
+Wie viel hineinpasst, ist eine Frage nach dem Volumen. $1\,\text{dm}^3$ ist ein Liter.
+:::
+
+**Aufgabe 3** ★★ 🎁 Verpackung
+
+```{math-exercise}
+#| label: k6-quader-misch-3
+#| zufall: |
+#|   l = {30, 40, 50}
+#|   b = {20, 30}
+#|   h = {10, 20}
+Ein Paket ist ${{l}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Es soll rundherum mit Folie umwickelt werden (ohne Überlappung). Wie viele $\text{cm}^2$ Folie braucht man?
+
+_[{{2*(l*b+l*h+b*h)}}] cm²
+#| loesung
+Umwickeln heißt: Oberfläche. $2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{2*(l*b+l*h+b*h)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Folie bedeckt die Außenseite.
+:::
+
+**Aufgabe 4** ★★ 🧊 Eiswürfel
+
+```{math-exercise}
+#| label: k6-quader-misch-4
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   n = {10, 12, 20}
+Eine Eiswürfelform macht Würfel mit der Kantenlänge ${{a}}\,\text{cm}$. Wie viele Milliliter Wasser braucht man für ${{n}}$ Eiswürfel?
+
+_[{{a*a*a*n}}] ml
+#| loesung
+Wasser, das hineinpasst: Volumen. Ein Würfel: ${{a}}^3 = {{a*a*a}}\,\text{cm}^3$, also ${{a*a*a}}\,\text{ml}$. ${{n}}$ Würfel: ${{a*a*a}} \cdot {{n}} = {{a*a*a*n}}\,\text{ml}$.
+```
+
+::: {.hint}
+$1\,\text{cm}^3$ ist ein Milliliter.
+:::
+
+**Aufgabe 5** ★★ 🐠 Aquarium: Glas und Wasser
+
+```{math-exercise}
+#| label: k6-quader-misch-5
+#| zufall: |
+#|   l = {6, 8, 10}
+#|   b = {4, 5}
+#|   h = {4, 5}
+Ein Aquarium ist ${{l}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit, ${{h}}\,\text{dm}$ hoch und oben offen. Wie viel Glas ($\text{dm}^2$) braucht man, und wie viele Liter Wasser passen bis zum Rand hinein?
+
+Glas: _[{{l*b+2*l*h+2*b*h}}] dm²
+
+Wasser: _[{{l*b*h}}] Liter
+#| loesung
+Glas (Boden und vier Wände): ${{l*b}} + {{2*l*h}} + {{2*b*h}} = {{l*b+2*l*h+2*b*h}}\,\text{dm}^2$. Wasser (Volumen): ${{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}\,\text{dm}^3 = {{l*b*h}}$ Liter.
+```
+
+::: {.hint}
+Zwei Fragen, zwei Größen: Eine betrifft die Fläche des Glases, die andere den Inhalt.
+:::
+
+**Aufgabe 6** ★★★ 🏠 Zwei Schritte: Zimmer und Luft
+
+```{math-exercise}
+#| label: k6-quader-misch-6
+#| zufall: |
+#|   l = {4, 5, 6}
+#|   b = {3, 4}
+#|   h = {2, 3}
+#|   t = {2, 3, 4}
+#|   bedingung: l*b*h % t == 0
+Ein Zimmer ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{m}$ breit und ${{h}}\,\text{m}$ hoch. Wie viel Luft ($\text{m}^3$) ist im Zimmer? Es schlafen ${{t}}$ Personen darin. Wie viele $\text{m}^3$ Luft hat jede Person?
+
+Luft im Zimmer: _[{{l*b*h}}] m³
+
+Pro Person: _[{{l*b*h//t}}] m³
+#| loesung
+$V = {{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}\,\text{m}^3$. Pro Person: ${{l*b*h}} : {{t}} = {{l*b*h//t}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Erst das Volumen berechnen, dann gerecht verteilen.
+:::
+
+**Aufgabe 7** ★★★ 🚚 Zwei Schritte: Kisten stapeln
+
+```{math-exercise}
+#| label: k6-quader-misch-7
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   n = {2, 3, 4}
+#|   h = {2, 3}
+Eine Umzugskiste ist ein Würfel mit der Kantenlänge ${{a}}\,\text{dm}$. Eine Palette trägt ${{n}} \cdot {{n}}$ Kisten in einer Schicht und ${{h}}$ Schichten übereinander. Wie viele Liter fasst die ganze Ladung? Wie viele $\text{dm}^2$ Folie braucht man, um **eine** Kiste einzupacken?
+
+Ladung: _[{{n*n*h*a*a*a}}] Liter
+
+Folie pro Kiste: _[{{6*a*a}}] dm²
+#| loesung
+Kisten: ${{n*n}} \cdot {{h}} = {{n*n*h}}$. Eine Kiste fasst ${{a}}^3 = {{a*a*a}}$ Liter, also ${{n*n*h*a*a*a}}$ Liter. Folie für eine Kiste (Oberfläche): $6 \cdot {{a*a}} = {{6*a*a}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Erst die Anzahl der Kisten, dann Volumen. Die Folie ist eine Frage nach der Fläche einer einzelnen Kiste.
+:::
+
+## 2 · Päckchen: Volumen und Oberfläche
+
+Viele Aufgaben auf einmal – erst alle Volumen, dann alle Oberflächen.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Päckchen sortiert"}
+Quader mit $l = 4\,\text{cm}$, $b = 3\,\text{cm}$, $h = 2\,\text{cm}$: a) Volumen b) Oberfläche.
+
+::: {.schritt frage="Welche Formel?"}
+a) $V = 4 \cdot 3 \cdot 2 = 24\,\text{cm}^3$
+:::
+
+::: {.schritt}
+b) $O = 2 \cdot (12 + 8 + 6) = 52\,\text{cm}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ Päckchen mit Quadern: erst alle Volumen (a bis f), dann alle Oberflächen (g bis l).
+
+```{math-exercise}
+#| label: k6-quader-misch-8
+#| field-labels: a, b, c, d, e, f, g, h, i, j, k, l
+#| zufall: |
+#|   a1 = 2..9
+#|   a2 = 2..9
+#|   b1 = 2..9
+#|   b2 = 2..9
+#|   b3 = 2..9
+#|   c1 = 2..9
+#|   c2 = 2..9
+#|   c3 = 2..9
+#|   d1 = 2..9
+#|   d2 = 2..9
+#|   d3 = 2..9
+#|   e1 = 2..9
+#|   e2 = 2..9
+#|   e3 = 2..9
+#|   w1 = 2..9
+#|   w2 = 2..9
+#|   w3 = 2..9
+#|   x = 2..9
+#|   y = 2..9
+Berechne (alle Angaben in $\text{cm}$).
+
+a) Würfel $a = {{a1}}$: $V =$ _[{{a1*a1*a1}}] cm³
+b) Würfel $a = {{a2}}$: $V =$ _[{{a2*a2*a2}}] cm³
+c) Quader ${{b1}} \times {{b2}} \times {{b3}}$: $V =$ _[{{b1*b2*b3}}] cm³
+d) Quader ${{c1}} \times {{c2}} \times {{c3}}$: $V =$ _[{{c1*c2*c3}}] cm³
+e) Quader ${{d1}} \times {{d2}} \times {{d3}}$: $V =$ _[{{d1*d2*d3}}] cm³
+f) Quader ${{e1}} \times {{e2}} \times {{e3}}$: $V =$ _[{{e1*e2*e3}}] cm³
+
+g) Würfel $a = {{x}}$: $O =$ _[{{6*x*x}}] cm²
+h) Würfel $a = {{y}}$: $O =$ _[{{6*y*y}}] cm²
+i) Quader ${{w1}} \times {{w2}} \times {{w3}}$: $O =$ _[{{2*(w1*w2+w1*w3+w2*w3)}}] cm²
+j) Quader ${{b1}} \times {{c2}} \times {{d3}}$: $O =$ _[{{2*(b1*c2+b1*d3+c2*d3)}}] cm²
+k) Quader ${{c1}} \times {{e2}} \times {{a1}}$: $O =$ _[{{2*(c1*e2+c1*a1+e2*a1)}}] cm²
+l) Quader ${{d1}} \times {{b2}} \times {{e3}}$: $O =$ _[{{2*(d1*b2+d1*e3+b2*e3)}}] cm²
+#| loesung
+Volumen (a bis f): {{a1*a1*a1}}; {{a2*a2*a2}}; {{b1*b2*b3}}; {{c1*c2*c3}}; {{d1*d2*d3}}; {{e1*e2*e3}}. Oberfläche (g bis l): {{6*x*x}}; {{6*y*y}}; {{2*(w1*w2+w1*w3+w2*w3)}}; {{2*(b1*c2+b1*d3+c2*d3)}}; {{2*(c1*e2+c1*a1+e2*a1)}}; {{2*(d1*b2+d1*e3+b2*e3)}}.
+```
+
+::: {.hint}
+Volumen: Maße multiplizieren. Oberfläche: drei Flächenpaare zusammenzählen und verdoppeln.
+:::
+
+**Aufgabe 2** ★★ Päckchen mit Einheiten: erst alle Volumen in Liter (a bis d), dann alle Flächen in $\text{dm}^2$ (e bis h).
+
+```{math-exercise}
+#| label: k6-quader-misch-9
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+#|   d = 2..9
+#|   e = 2..9
+#|   f = 2..9
+#|   g = 2..9
+#|   h = 2..9
+a) Würfel mit ${{a}}\,\text{dm}$ Kante: _[{{a*a*a}}] Liter
+b) Quader ${{b}}\,\text{dm} \times {{c}}\,\text{dm} \times {{d}}\,\text{dm}$: _[{{b*c*d}}] Liter
+c) Quader ${{c}}\,\text{dm} \times {{d}}\,\text{dm} \times {{e}}\,\text{dm}$: _[{{c*d*e}}] Liter
+d) Würfel mit ${{f}}\,\text{dm}$ Kante: _[{{f*f*f}}] Liter
+
+e) Würfel mit ${{g}}\,\text{dm}$ Kante, $O =$ _[{{6*g*g}}] dm²
+f) Würfel mit ${{h}}\,\text{dm}$ Kante, $O =$ _[{{6*h*h}}] dm²
+g) Quader ${{a}}\,\text{dm} \times {{e}}\,\text{dm} \times {{h}}\,\text{dm}$, $O =$ _[{{2*(a*e+a*h+e*h)}}] dm²
+h) Quader ${{b}}\,\text{dm} \times {{f}}\,\text{dm} \times {{g}}\,\text{dm}$, $O =$ _[{{2*(b*f+b*g+f*g)}}] dm²
+#| loesung
+Volumen in Liter: {{a*a*a}}; {{b*c*d}}; {{c*d*e}}; {{f*f*f}}. Oberflächen in $\text{dm}^2$: {{6*g*g}}; {{6*h*h}}; {{2*(a*e+a*h+e*h)}}; {{2*(b*f+b*g+f*g)}}.
+```
+
+::: {.hint}
+$1\,\text{dm}^3$ ist ein Liter.
+:::

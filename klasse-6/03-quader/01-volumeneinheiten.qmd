@@ -1,22 +1,495 @@
 ---
 title: "Volumeneinheiten"
-description: "Volumen messen und Volumeneinheiten umrechnen."
+description: "Volumen messen und Volumeneinheiten umrechnen – von mm³ bis m³ und Liter."
 engine: markdown
 ---
 
-Wie viel passt in einen Karton? Das **Volumen** misst man in Einheitswürfeln. Ein Würfel mit $1\,\text{cm}$ Kantenlänge hat $1\,\text{cm}^3$.
+Wie viel passt in einen Karton, in eine Badewanne, in einen Tankwagen? Das **Volumen** misst man in Einheitswürfeln. Ein Würfel mit $1\,\text{cm}$ Kantenlänge hat das Volumen $1\,\text{cm}^3$.
+
+Bei Längen springst du von Einheit zu Einheit mit $10$. Beim Volumen wächst ein Würfel in **drei** Richtungen gleichzeitig – deshalb springst du mit $10 \cdot 10 \cdot 10 = 1\,000$.
 
 ::: {.merke}
 $1\,\text{cm}^3 = 1\,000\,\text{mm}^3$ $\quad 1\,\text{dm}^3 = 1\,000\,\text{cm}^3$ $\quad 1\,\text{m}^3 = 1\,000\,\text{dm}^3$
 
 Für Flüssigkeiten: $1\,\text{Liter} = 1\,\text{dm}^3$, $\;1\,\text{ml} = 1\,\text{cm}^3$, $\;1\,\text{hl} = 100\,\text{l}$.
 
-Umrechnungszahl bei Volumen: **1 000** (denn $10 \cdot 10 \cdot 10 = 1\,000$).
+Umrechnungszahl bei Volumen: **1 000** (bei Flächen war es 100).
 :::
 
-## Deine Aufgaben
+## 1 · In eine kleinere Einheit umrechnen
 
-**Aufgabe 1:** Rechne um.
+Ein $\text{dm}^3$ ist größer als ein $\text{cm}^3$. Wer in die **kleinere** Einheit umrechnet, braucht **mehr** davon: Die Zahl wird mit $1\,000$ multipliziert.
+
+### Vorgemacht
+
+::: {.schrittweise titel="4 dm³ in cm³"}
+Rechne $4\,\text{dm}^3$ in $\text{cm}^3$ um.
+
+::: {.schritt frage="Wird die Zahl größer oder kleiner?"}
+$\text{dm}^3$ ist die **größere** Einheit, also wird die Zahl größer: mal $1\,000$.
+:::
+
+::: {.schritt}
+$4 \cdot 1\,000 = 4\,000$, also $4\,\text{dm}^3 = 4\,000\,\text{cm}^3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 📦 Rechne in $\text{cm}^3$ um.
+
+```{math-exercise}
+#| label: k6-quader-vol-6
+#| zufall: |
+#|   a = 2..30
+${{a}}\,\text{dm}^3 =$ _[{{a*1000}}] cm³
+#| loesung
+$\text{dm}^3 \to \text{cm}^3$: mal $1\,000$. ${{a}} \cdot 1\,000 = {{a*1000}}$, also ${{a}}\,\text{dm}^3 = {{a*1000}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Von der größeren zur kleineren Einheit: Die Zahl wird größer.
+:::
+
+**Aufgabe 2** ★ Rechne in $\text{mm}^3$ um.
+
+```{math-exercise}
+#| label: k6-quader-vol-7
+#| zufall: |
+#|   a = 3..45
+${{a}}\,\text{cm}^3 =$ _[{{a*1000}}] mm³
+#| loesung
+$\text{cm}^3 \to \text{mm}^3$: mal $1\,000$. ${{a}} \cdot 1\,000 = {{a*1000}}$.
+```
+
+::: {.hint}
+Ein $\text{cm}^3$ besteht aus $1\,000$ kleinen Würfeln von $1\,\text{mm}$ Kantenlänge.
+:::
+
+**Aufgabe 3** ★★ Rechne in $\text{dm}^3$ um (Komma beachten).
+
+```{math-exercise}
+#| label: k6-quader-vol-8
+#| mode: numeric
+#| zufall: |
+#|   x = 0.5..9.5 schritt 0.5
+#|   y = round(x*1000, 0)
+${{x}}\,\text{m}^3 =$ _[{{y}}] dm³
+#| loesung
+$\text{m}^3 \to \text{dm}^3$: mal $1\,000$. ${{x}} \cdot 1\,000 = {{y}}$.
+```
+
+::: {.hint}
+Mal $1\,000$ heißt: das Komma wandert um drei Stellen nach rechts.
+:::
+
+**Aufgabe 4** ★★ Zwei Sprünge auf einmal
+
+```{math-exercise}
+#| label: k6-quader-vol-9
+#| field-labels: in cm³, in mm³
+#| zufall: |
+#|   a = 2..9
+${{a}}\,\text{dm}^3$ sind
+
+_[{{a*1000}}] cm³
+
+und _[{{a*1000000}}] mm³.
+#| loesung
+${{a}}\,\text{dm}^3 = {{a}} \cdot 1\,000 = {{a*1000}}\,\text{cm}^3$ und weiter ${{a*1000}} \cdot 1\,000 = {{a*1000000}}\,\text{mm}^3$.
+```
+
+::: {.hint}
+Zuerst von $\text{dm}^3$ nach $\text{cm}^3$, dann von $\text{cm}^3$ nach $\text{mm}^3$.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k6-quader-vol-10
+#| field-labels: richtig, Faktor
+#| zufall: |
+#|   a = 2..9
+#|   n = {"Ben", "Lea", "Emil", "Aylin"}
+{{n}} rechnet: „${{a}}\,\text{dm}^3 = {{a*100}}\,\text{cm}^3$.“ Das ist falsch.
+
+Richtig sind _[{{a*1000}}] cm³.
+
+{{n}}s Ergebnis ist um den Faktor _[10] zu klein.
+#| loesung
+Bei Flächen springt man mit $100$, bei Volumen mit $1\,000$. Richtig: ${{a}} \cdot 1\,000 = {{a*1000}}\,\text{cm}^3$. Das Ergebnis ${{a*100}}$ ist $10$-mal zu klein.
+```
+
+::: {.hint}
+Wie viele Zehnerschritte stecken in einem Sprung von $\text{dm}$ nach $\text{cm}$? Das Volumen hat drei Richtungen.
+:::
+
+## 2 · In eine größere Einheit umrechnen
+
+Wer in die **größere** Einheit umrechnet, braucht **weniger** davon: Die Zahl wird durch $1\,000$ geteilt, das Komma wandert um drei Stellen nach links.
+
+### Vorgemacht
+
+::: {.schrittweise titel="2 500 cm³ in dm³"}
+Rechne $2\,500\,\text{cm}^3$ in $\text{dm}^3$ um.
+
+::: {.schritt frage="Größere oder kleinere Einheit?"}
+$\text{dm}^3$ ist **größer** als $\text{cm}^3$, also wird die Zahl kleiner: geteilt durch $1\,000$.
+:::
+
+::: {.schritt}
+$2\,500 : 1\,000 = 2{,}5$, also $2\,500\,\text{cm}^3 = 2{,}5\,\text{dm}^3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🧊 Rechne in $\text{dm}^3$ um.
+
+```{math-exercise}
+#| label: k6-quader-vol-11
+#| zufall: |
+#|   a = 2..40
+#|   v = a*1000
+${{v}}\,\text{cm}^3 =$ _[{{a}}] dm³
+#| loesung
+$\text{cm}^3 \to \text{dm}^3$: geteilt durch $1\,000$. ${{v}} : 1\,000 = {{a}}$.
+```
+
+::: {.hint}
+Von der kleineren zur größeren Einheit: Die Zahl wird kleiner.
+:::
+
+**Aufgabe 2** ★ Rechne in $\text{cm}^3$ um.
+
+```{math-exercise}
+#| label: k6-quader-vol-12
+#| zufall: |
+#|   a = 2..60
+#|   v = a*1000
+${{v}}\,\text{mm}^3 =$ _[{{a}}] cm³
+#| loesung
+$\text{mm}^3 \to \text{cm}^3$: geteilt durch $1\,000$. ${{v}} : 1\,000 = {{a}}$.
+```
+
+::: {.hint}
+Du teilst durch $1\,000$.
+:::
+
+**Aufgabe 3** ★★ Rechne in $\text{m}^3$ um (Ergebnis mit Komma).
+
+```{math-exercise}
+#| label: k6-quader-vol-13
+#| mode: numeric
+#| zufall: |
+#|   k = 1..39
+#|   v = k*250
+#|   y = round(v/1000, 3)
+${{v}}\,\text{dm}^3 =$ _[{{y}}] m³
+#| loesung
+$\text{dm}^3 \to \text{m}^3$: geteilt durch $1\,000$. ${{v}} : 1\,000 = {{y}}$.
+```
+
+::: {.hint}
+Das Komma wandert um drei Stellen nach links. Fehlende Stellen füllst du mit Nullen.
+:::
+
+**Aufgabe 4** ★★ Mehrteilige Angabe
+
+```{math-exercise}
+#| label: k6-quader-vol-14
+#| mode: numeric
+#| zufall: |
+#|   a = 1..9
+#|   b = {50, 100, 250, 500, 750}
+#|   y = round(a + b/1000, 3)
+${{a}}\,\text{dm}^3\ {{b}}\,\text{cm}^3 =$ _[{{y}}] dm³
+#| loesung
+${{b}}\,\text{cm}^3 = {{round(b/1000, 3)}}\,\text{dm}^3$. Zusammen: ${{a}} + {{round(b/1000, 3)}} = {{y}}\,\text{dm}^3$.
+```
+
+::: {.hint}
+Rechne nur den kleineren Teil um und zähle dann zusammen.
+:::
+
+**Aufgabe 5** ★★★ Lücke füllen: zwei Stufen zurück
+
+```{math-exercise}
+#| label: k6-quader-vol-15
+#| mode: numeric
+#| zufall: |
+#|   a = 1..9
+#|   v = a*1000000
+$x\,\text{dm}^3 = {{v}}\,\text{mm}^3$. Wie groß ist $x$?
+
+$x =$ _[{{a}}]
+#| loesung
+${{v}}\,\text{mm}^3 : 1\,000 = {{a*1000}}\,\text{cm}^3$ und weiter ${{a*1000}} : 1\,000 = {{a}}\,\text{dm}^3$. Also $x = {{a}}$.
+```
+
+::: {.hint}
+Gehe zwei Einheiten-Stufen zurück: $\text{mm}^3 \to \text{cm}^3 \to \text{dm}^3$.
+:::
+
+## 3 · Liter und Milliliter
+
+Flüssigkeiten misst man in Litern. Du musst dir nur zwei Gleichungen merken: $1\,\text{l} = 1\,\text{dm}^3$ und $1\,\text{ml} = 1\,\text{cm}^3$. Dazu kommt $1\,\text{l} = 1\,000\,\text{ml}$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="3 m³ in Liter"}
+Rechne $3\,\text{m}^3$ in Liter um.
+
+::: {.schritt frage="Wie viele dm³ sind das?"}
+$1\,\text{m}^3 = 1\,000\,\text{dm}^3$, also $3\,\text{m}^3 = 3\,000\,\text{dm}^3$.
+:::
+
+::: {.schritt}
+$1\,\text{dm}^3$ ist ein Liter. Also $3\,\text{m}^3 = 3\,000$ Liter.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🥤 Wie viele Milliliter sind $0{,}75$ Liter?
+
+```{math-exercise}
+#| label: k6-quader-vol-2
+_[750] ml
+```
+
+::: {.hint}
+$1\,\text{l} = 1\,000\,\text{ml}$.
+:::
+
+::: {.solution}
+$750\,\text{ml}$.
+:::
+
+**Aufgabe 2** ★ Rechne in Liter um.
+
+```{math-exercise}
+#| label: k6-quader-vol-16
+#| mode: numeric
+#| zufall: |
+#|   k = 1..19
+#|   v = k*250
+#|   y = round(v/1000, 3)
+${{v}}\,\text{ml} =$ _[{{y}}] l
+#| loesung
+${{v}}\,\text{ml} : 1\,000 = {{y}}\,\text{l}$.
+```
+
+::: {.hint}
+$1\,000\,\text{ml}$ sind ein Liter.
+:::
+
+**Aufgabe 3** ★ Wie viele $\text{cm}^3$ und wie viele $\text{dm}^3$ sind das?
+
+```{math-exercise}
+#| label: k6-quader-vol-17
+#| field-labels: cm³, dm³
+#| zufall: |
+#|   a = 2..40
+${{a}}$ Liter Wasser entsprechen
+
+_[{{a*1000}}] cm³
+
+und _[{{a}}] dm³.
+#| loesung
+$1\,\text{l} = 1\,\text{dm}^3$, also ${{a}}\,\text{l} = {{a}}\,\text{dm}^3 = {{a*1000}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Ein Liter ist ein $\text{dm}^3$. Von $\text{dm}^3$ nach $\text{cm}^3$ mal $1\,000$.
+:::
+
+**Aufgabe 4** ★★ 🚛 Tankwagen
+
+```{math-exercise}
+#| label: k6-quader-vol-18
+#| zufall: |
+#|   a = 2..9
+Ein Tankwagen hat ${{a}}\,\text{m}^3$ Wasser geladen. Wie viele Liter sind das?
+
+_[{{a*1000}}] Liter
+#| loesung
+$1\,\text{m}^3 = 1\,000\,\text{dm}^3 = 1\,000\,\text{l}$. ${{a}} \cdot 1\,000 = {{a*1000}}$ Liter.
+```
+
+::: {.hint}
+Erst nach $\text{dm}^3$ umrechnen, dann Liter.
+:::
+
+**Aufgabe 5** ★★★ Wie viele Milliliter passen in einen Würfel von $1\,\text{m}$ Kantenlänge?
+
+```{math-exercise}
+#| label: k6-quader-vol-19
+#| mode: numeric
+_[1000000] ml
+```
+
+::: {.hint}
+$1\,\text{m}^3 \to \text{dm}^3 \to \text{cm}^3$: zwei Sprünge, und $1\,\text{cm}^3 = 1\,\text{ml}$.
+:::
+
+::: {.solution}
+$1\,\text{m}^3 = 1\,000\,\text{dm}^3 = 1\,000\,000\,\text{cm}^3 = 1\,000\,000\,\text{ml}$.
+:::
+
+## 4 · Sachaufgaben zu Volumeneinheiten
+
+### Vorgemacht
+
+::: {.schrittweise titel="Regentonne"}
+Eine Regentonne fasst $0{,}2\,\text{m}^3$. Eine Gießkanne fasst $8$ Liter. Wie oft kannst du die Gießkanne vollmachen?
+
+::: {.schritt frage="Gleiche Einheit?"}
+Erst in Liter umrechnen: $0{,}2\,\text{m}^3 = 200\,\text{dm}^3 = 200$ Liter.
+:::
+
+::: {.schritt}
+**Teilen:** $200 : 8 = 25$. Die Gießkanne kann $25$-mal gefüllt werden.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🧊 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-quader-vol-3
+_[27] Liter
+```
+
+Ein Würfel hat $3\,\text{dm}$ Kantenlänge. Wie viele Liter passen hinein?
+
+::: {.hint}
+$V = 3 \cdot 3 \cdot 3\,\text{dm}^3$.
+:::
+
+::: {.solution}
+$27\,\text{dm}^3 = 27$ Liter.
+:::
+
+**Aufgabe 2** ★ 💧 Trinken
+
+```{math-exercise}
+#| label: k6-quader-vol-20
+#| zufall: |
+#|   n = {"Mia", "Noah", "Lea", "Ben"}
+#|   a = {250, 500, 750}
+#|   b = 4..8
+#|   v = a*b
+{{n}} trinkt jeden Tag {{b}} Gläser mit je ${{a}}\,\text{ml}$. Wie viele Milliliter sind das am Tag?
+
+_[{{v}}] ml
+#| loesung
+${{b}} \cdot {{a}} = {{v}}$ Milliliter.
+```
+
+::: {.hint}
+Es ist eine Mal-Aufgabe: Gläser mal Inhalt eines Glases.
+:::
+
+**Aufgabe 3** ★★ 🛁 Badewanne
+
+```{math-exercise}
+#| label: k6-quader-vol-4
+#| mode: numeric
+#| field-labels: Eimer, m³
+Eimer: _[18]
+m³: _[0.18]
+```
+
+Eine Badewanne fasst $180$ Liter. Mit einem $10$-Liter-Eimer: Wie oft musst du sie füllen? Wie viele $\text{m}^3$ sind $180$ Liter?
+
+::: {.hint}
+$1\,\text{m}^3 = 1\,000$ Liter.
+:::
+
+::: {.solution}
+18 Eimer; $0{,}18\,\text{m}^3$.
+:::
+
+**Aufgabe 4** ★★ 🌱 Regentonne
+
+```{math-exercise}
+#| label: k6-quader-vol-21
+#| zufall: |
+#|   t = {2, 3, 4, 5}
+#|   k = {5, 8, 10, 20}
+#|   v = t*100
+#|   bedingung: v % k == 0
+Eine Regentonne fasst $0{,}{{t}}\,\text{m}^3$. Eine Gießkanne fasst ${{k}}$ Liter. Wie oft kannst du die Gießkanne aus der vollen Tonne füllen?
+
+_[{{v//k}}]-mal
+#| loesung
+$0{,}{{t}}\,\text{m}^3 = {{v}}\,\text{dm}^3 = {{v}}$ Liter. ${{v}} : {{k}} = {{v//k}}$.
+```
+
+::: {.hint}
+Rechne erst die Tonne in Liter um, dann teile.
+:::
+
+**Aufgabe 5** ★★★ 🚰 Tropfender Wasserhahn
+
+```{math-exercise}
+#| label: k6-quader-vol-22
+#| mode: numeric
+#| zufall: |
+#|   t = {10, 20, 30, 40}
+#|   d = {2, 3, 4}
+#|   v = t*60*d*25
+#|   y = v/1000
+#|   bedingung: v % 1000 == 0
+Ein Wasserhahn tropft: ${{t}}$ Tropfen pro Minute, jeder Tropfen hat ${{d*25}}\,\text{mm}^3$. Wie viele $\text{cm}^3$ (also Milliliter) tropfen in einer Stunde?
+
+_[{{y}}] ml
+#| loesung
+In einer Stunde: ${{t}} \cdot 60 = {{t*60}}$ Tropfen. ${{t*60}} \cdot {{d*25}} = {{v}}\,\text{mm}^3$. Geteilt durch $1\,000$: ${{y}}\,\text{cm}^3 = {{y}}\,\text{ml}$.
+```
+
+::: {.hint}
+Erst die Tropfen pro Stunde, dann das Volumen, dann von $\text{mm}^3$ nach $\text{cm}^3$.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Wie viele Würfel mit $1\,\text{cm}$ Kantenlänge passen in einen Würfel mit $1\,\text{dm}$ Kantenlänge?
+
+```{math-exercise}
+#| label: k6-quader-vol-5
+_[1000]
+```
+
+::: {.hint}
+Wie viele passen an eine Kante? $1\,\text{dm} = 10\,\text{cm}$.
+:::
+
+::: {.solution}
+$10 \cdot 10 \cdot 10 = 1\,000$.
+:::
+
+## 5 · Päckchen: Umrechnen gemischt
+
+Hier sind die Einheiten im Päckchen gemischt – wie im Heft, erst alle Aufgaben einer Art, dann die nächste.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Päckchen sortiert lösen"}
+Rechne um: a) $3\,\text{dm}^3 =\ ?\ \text{cm}^3$ b) $7\,000\,\text{mm}^3 =\ ?\ \text{cm}^3$.
+
+::: {.schritt frage="Größer oder kleiner?"}
+a) $\text{dm}^3 \to \text{cm}^3$ geht zur **kleineren** Einheit: $3 \cdot 1\,000 = 3\,000$.
+:::
+
+::: {.schritt}
+b) $\text{mm}^3 \to \text{cm}^3$ geht zur **größeren** Einheit: $7\,000 : 1\,000 = 7$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechne um.
 
 ```{math-exercise}
 #| label: k6-quader-vol-1
@@ -35,65 +508,64 @@ Faktor 1 000 je Stufe; $1\,\text{Liter} = 1\,\text{dm}^3$.
 a) $4\,000$ b) $2{,}5$ c) $3\,000$
 :::
 
-**Aufgabe 2:** Wie viele Milliliter sind $0{,}75$ Liter?
+**Aufgabe 2** ★★ Päckchen: erst alle Aufgaben in die kleinere Einheit (a bis f), dann in die größere (g bis l).
 
 ```{math-exercise}
-#| label: k6-quader-vol-2
-_[750] ml
+#| label: k6-quader-vol-23
+#| field-labels: a, b, c, d, e, f, g, h, i, j, k, l
+#| zufall: |
+#|   a = 2..9
+#|   b = 11..39
+#|   c = 2..9
+#|   d = 2..9
+#|   e = 2..9
+#|   f = 11..39
+#|   g = 2..9
+#|   h = 2..9
+#|   i = 2..9
+#|   j = 2..9
+#|   k = 2..9
+#|   l = 2..9
+Rechne um. Erst alle Aufgaben in die kleinere Einheit, dann in die größere.
+
+a) ${{a}}\,\text{dm}^3 =$ _[{{a*1000}}] cm³
+b) ${{b}}\,\text{cm}^3 =$ _[{{b*1000}}] mm³
+c) ${{c}}\,\text{m}^3 =$ _[{{c*1000}}] dm³
+d) ${{d}}\,\text{l} =$ _[{{d*1000}}] ml
+e) ${{e}}\,\text{dm}^3 =$ _[{{e*1000}}] cm³
+f) ${{f}}\,\text{m}^3 =$ _[{{f*1000}}] l
+
+g) ${{g*1000}}\,\text{cm}^3 =$ _[{{g}}] dm³
+h) ${{h*1000}}\,\text{mm}^3 =$ _[{{h}}] cm³
+i) ${{i*1000}}\,\text{dm}^3 =$ _[{{i}}] m³
+j) ${{j*1000}}\,\text{ml} =$ _[{{j}}] l
+k) ${{k*1000}}\,\text{l} =$ _[{{k}}] m³
+l) ${{l*1000}}\,\text{cm}^3 =$ _[{{l}}] l
+#| loesung
+Kleinere Einheit: mal $1\,000$ (a bis f). Größere Einheit: geteilt durch $1\,000$ (g bis l). Ergebnisse: {{a*1000}}; {{b*1000}}; {{c*1000}}; {{d*1000}}; {{e*1000}}; {{f*1000}}; {{g}}; {{h}}; {{i}}; {{j}}; {{k}}; {{l}}.
 ```
 
 ::: {.hint}
-$1\,\text{l} = 1\,000\,\text{ml}$.
+Frage dich bei jeder Zeile: Will ich zur größeren oder zur kleineren Einheit?
 :::
 
-::: {.solution}
-$750\,\text{ml}$.
-:::
-
-**Aufgabe 3:** Ein Würfel hat $3\,\text{dm}$ Kantenlänge. Wie viele Liter passen hinein?
+**Aufgabe 3** ★★★ 🔎 Welche Angabe ist am größten? Schreibe die größte Angabe in $\text{dm}^3$.
 
 ```{math-exercise}
-#| label: k6-quader-vol-3
-_[27] Liter
-```
-
-::: {.hint}
-$V = 3 \cdot 3 \cdot 3\,\text{dm}^3$.
-:::
-
-::: {.solution}
-$27\,\text{dm}^3 = 27$ Liter.
-:::
-
-**Aufgabe 4:** Eine Badewanne fasst $180$ Liter. Mit einem $10$-Liter-Eimer: Wie oft musst du sie füllen? Wie viele $\text{m}^3$ sind $180$ Liter?
-
-```{math-exercise}
-#| label: k6-quader-vol-4
+#| label: k6-quader-vol-24
 #| mode: numeric
-#| field-labels: Eimer, m³
-Eimer: _[18]
-m³: _[0.18]
+#| zufall: |
+#|   a = 3..9
+#|   b = {2500, 3500, 4500}
+#|   c = {1, 2}
+#|   m = max(a*1000, b, c*1000000)
+Vergleiche: $A = {{a*1000}}\,\text{cm}^3$, $B = {{b}}\,\text{ml}$, $C = {{c*1000000}}\,\text{mm}^3$. Wie groß ist die größte Angabe in $\text{dm}^3$?
+
+_[{{m/1000}}] dm³
+#| loesung
+$A = {{a}}\,\text{dm}^3$, $B = {{b/1000}}\,\text{dm}^3$, $C = {{c*1000000}}\,\text{mm}^3 = {{c}}\,\text{dm}^3$. Die größte Angabe ist {{m/1000}} dm³.
 ```
 
 ::: {.hint}
-$1\,\text{m}^3 = 1\,000$ Liter.
-:::
-
-::: {.solution}
-18 Eimer; $0{,}18\,\text{m}^3$.
-:::
-
-**Aufgabe 5:** ⭐ Wie viele Würfel mit $1\,\text{cm}$ Kantenlänge passen in einen Würfel mit $1\,\text{dm}$ Kantenlänge?
-
-```{math-exercise}
-#| label: k6-quader-vol-5
-_[1000]
-```
-
-::: {.hint}
-Wie viele passen an eine Kante? $1\,\text{dm} = 10\,\text{cm}$.
-:::
-
-::: {.solution}
-$10 \cdot 10 \cdot 10 = 1\,000$.
+Rechne alle drei Angaben erst in dieselbe Einheit um.
 :::

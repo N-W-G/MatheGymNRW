@@ -1,0 +1,418 @@
+---
+title: "Netze und Schrägbilder"
+description: "Quader- und Würfelnetze, Kantenmodelle und Schrägbilder zeichnen und verstehen."
+engine: markdown
+---
+
+Schneidest du einen Karton entlang einiger Kanten auf und klappst ihn flach, entsteht ein **Netz**. Von der Seite betrachtet zeichnest du einen Körper als **Schrägbild**. In dieser Lektion übst du beides – für Quader und Würfel.
+
+## 1 · Quadernetze
+
+Ein Quader hat $6$ Rechtecke als Flächen. Je zwei gegenüberliegende sind gleich groß – es gibt also **drei Paare**. Hier ein Quader, der $4\,\text{cm}$ lang ($l$), $3\,\text{cm}$ breit ($b$) und $2\,\text{cm}$ hoch ($h$) ist:
+
+```{=html}
+<figure style="margin:0;text-align:center"><svg viewBox="0 0 244 148" width="244" role="img" aria-label="Kreuznetz eines Quaders 4 mal 3 mal 2"><rect x="58.0" y="10.0" width="64.0" height="48.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2"/><rect x="10.0" y="58.0" width="48.0" height="32.0" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2"/><rect x="58.0" y="58.0" width="64.0" height="32.0" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2"/><rect x="122.0" y="58.0" width="48.0" height="32.0" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2"/><rect x="170.0" y="58.0" width="64.0" height="32.0" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2"/><rect x="58.0" y="90.0" width="64.0" height="48.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2"/><text x="90.0" y="39.0" text-anchor="middle" font-size="12" fill="#2b3648" stroke="none">Deckel</text><text x="90.0" y="119.0" text-anchor="middle" font-size="12" fill="#2b3648" stroke="none">Boden</text><text x="90.0" y="79.0" text-anchor="middle" font-size="12" fill="#2b3648" stroke="none">vorn</text><text x="202.0" y="79.0" text-anchor="middle" font-size="12" fill="#2b3648" stroke="none">hinten</text><text x="34.0" y="79.0" text-anchor="middle" font-size="12" fill="#2b3648" stroke="none">links</text><text x="146.0" y="79.0" text-anchor="middle" font-size="12" fill="#2b3648" stroke="none">rechts</text></svg></figure>
+```
+
+::: {.merke}
+- Paar 1: Boden und Deckel, je $l \cdot b$.
+- Paar 2: vorn und hinten, je $l \cdot h$.
+- Paar 3: links und rechts, je $b \cdot h$.
+- Das Kreuznetz oben ist $2l + 2b$ breit und $2b + h$ hoch.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Maße des Netzes"}
+Ein Quader ist $5\,\text{cm}$ lang, $3\,\text{cm}$ breit und $2\,\text{cm}$ hoch. Wie breit und wie hoch ist das Kreuznetz?
+
+::: {.schritt frage="Was liegt in der waagerechten Reihe?"}
+Vier Flächen nebeneinander: links ($3$), vorn ($5$), rechts ($3$), hinten ($5$). Breite: $3 + 5 + 3 + 5 = 16\,\text{cm}$, also $2 \cdot 5 + 2 \cdot 3$.
+:::
+
+::: {.schritt frage="Was liegt in der senkrechten Reihe?"}
+Deckel ($3$), vorn ($2$), Boden ($3$): $3 + 2 + 3 = 8\,\text{cm}$, also $2 \cdot 3 + 2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Wie viele Rechtecke hat das Netz eines Quaders, und wie viele Paare gleich großer Rechtecke gibt es meistens?
+
+```{math-exercise}
+#| label: k6-quader-netz-1
+#| field-labels: Rechtecke, Paare
+Rechtecke: _[6]
+Paare: _[3]
+```
+
+::: {.hint}
+Schau dir das Netz oben an. Zähle die Rechtecke, dann gegenüberliegende zusammen.
+:::
+
+::: {.solution}
+$6$ Rechtecke; Boden/Deckel, vorn/hinten, links/rechts sind $3$ Paare.
+:::
+
+**Aufgabe 2** ★ 📏 Flächen im Netz
+
+```{math-exercise}
+#| label: k6-quader-netz-2
+#| field-labels: Boden, vorn, rechts
+#| zufall: |
+#|   l = 4..9
+#|   b = 2..8
+#|   h = 2..7
+#|   bedingung: l > b
+#|   bedingung: b > h or h > b
+Ein Quader ist ${{l}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Wie groß sind (in $\text{cm}^2$) diese Flächen im Netz?
+
+Boden: _[{{l*b}}]
+vordere Fläche: _[{{l*h}}]
+rechte Fläche: _[{{b*h}}]
+#| loesung
+Boden: ${{l}} \cdot {{b}} = {{l*b}}$. Vorn: ${{l}} \cdot {{h}} = {{l*h}}$. Rechts: ${{b}} \cdot {{h}} = {{b*h}}$ (alle in $\text{cm}^2$).
+```
+
+::: {.hint}
+Die Fläche ist Länge mal Breite des jeweiligen Rechtecks. Nenne zuerst die beiden Kantenlängen der Fläche.
+:::
+
+**Aufgabe 3** ★★ Wie breit und hoch ist das Kreuznetz?
+
+```{math-exercise}
+#| label: k6-quader-netz-3
+#| field-labels: Breite, Höhe
+#| zufall: |
+#|   l = 4..10
+#|   b = 2..7
+#|   h = 1..6
+Quader: $l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$.
+
+Breite des Netzes: _[{{2*l+2*b}}] cm
+
+Höhe des Netzes: _[{{2*b+h}}] cm
+#| loesung
+Breite: $2 \cdot {{l}} + 2 \cdot {{b}} = {{2*l+2*b}}$. Höhe: $2 \cdot {{b}} + {{h}} = {{2*b+h}}$.
+```
+
+::: {.hint}
+Die Breite besteht aus vier Flächen nebeneinander, die Höhe aus drei übereinander.
+:::
+
+**Aufgabe 4** ★★ 🎁 Passt das Netz auf die Pappe?
+
+```{math-exercise}
+#| label: k6-quader-netz-4
+#| mode: string_ci
+#| zufall: |
+#|   n = {"Mia", "Ben", "Aylin", "Emil"}
+#|   l = 5..10
+#|   b = 3..6
+#|   h = 2..5
+#|   P = {24, 28, 32, 36}
+#|   Q = {16, 20, 24}
+#|   z = (2*l+2*b <= P and 2*b+h <= Q) and "ja" or "nein"
+{{n}} will eine Geschenkschachtel mit $l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $h = {{h}}\,\text{cm}$ als Kreuznetz aus einem Stück Pappe von ${{P}}\,\text{cm} \times {{Q}}\,\text{cm}$ ausschneiden. Passt das Netz auf die Pappe? Antworte mit ja oder nein.
+
+__[{{z}}]
+#| loesung
+Netz: $2 \cdot {{l}} + 2 \cdot {{b}} = {{2*l+2*b}}\,\text{cm}$ breit und $2 \cdot {{b}} + {{h}} = {{2*b+h}}\,\text{cm}$ hoch. Pappe: ${{P}} \times {{Q}}$. Antwort: {{z}}.
+```
+
+::: {.hint}
+Berechne erst Breite und Höhe des Netzes und vergleiche beide mit der Pappe. Es müssen beide Maße passen.
+:::
+
+**Aufgabe 5** ★★★ Zurückrechnen
+
+```{math-exercise}
+#| label: k6-quader-netz-5
+#| field-labels: b, h
+#| zufall: |
+#|   l = 5..9
+#|   b = 2..6
+#|   h = 2..7
+#|   bedingung: b < l
+Ein Kreuznetz ist ${{2*l+2*b}}\,\text{cm}$ breit und ${{2*b+h}}\,\text{cm}$ hoch. Der Quader ist ${{l}}\,\text{cm}$ lang. Bestimme Breite und Höhe des Quaders.
+
+$b =$ _[{{b}}] cm
+
+$h =$ _[{{h}}] cm
+#| loesung
+Breite: ${{2*l+2*b}} = 2 \cdot {{l}} + 2b$, also $2b = {{2*b}}$ und $b = {{b}}$. Höhe: ${{2*b+h}} = 2 \cdot {{b}} + h$, also $h = {{h}}$.
+```
+
+::: {.hint}
+Stelle die Formeln für Breite und Höhe auf und löse zuerst nach $b$ auf, dann nach $h$.
+:::
+
+## 2 · Würfelnetze und Kantenmodell
+
+Ein Würfel hat $6$ gleich große Quadrate, $12$ gleich lange Kanten und $8$ Ecken. Nicht jede Anordnung von $6$ Quadraten ist ein Netz: Kein $2 \times 2$-Block, nicht mehr als $4$ Quadrate in einer Reihe.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kantenlänge eines Kantenmodells"}
+Für ein Kantenmodell eines Würfels mit $5\,\text{cm}$ Kante brauchst du Draht. Wie viel?
+
+::: {.schritt frage="Wie viele Kanten hat ein Würfel?"}
+$12$ gleich lange Kanten.
+:::
+
+::: {.schritt}
+$12 \cdot 5 = 60$. Du brauchst $60\,\text{cm}$ Draht.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Welche Figuren sind Würfelnetze? Antworte mit ja oder nein.
+
+```{=html}
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end"><figure style="margin:0;text-align:center"><svg viewBox="0 0 112 86" width="112" role="img" aria-label="Figur A"><rect x="4" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="4" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="82" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="82" y="56" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/></svg><figcaption><b>A</b></figcaption></figure><figure style="margin:0;text-align:center"><svg viewBox="0 0 138 60" width="138" role="img" aria-label="Figur B"><rect x="4" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="82" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="108" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/></svg><figcaption><b>B</b></figcaption></figure><figure style="margin:0;text-align:center"><svg viewBox="0 0 138 60" width="138" role="img" aria-label="Figur C"><rect x="4" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="82" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="108" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/></svg><figcaption><b>C</b></figcaption></figure><figure style="margin:0;text-align:center"><svg viewBox="0 0 86 86" width="86" role="img" aria-label="Figur D"><rect x="4" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="4" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="56" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/></svg><figcaption><b>D</b></figcaption></figure></div>
+```
+
+```{math-exercise}
+#| label: k6-quader-netz-6
+#| mode: string_ci
+#| field-labels: A, B, C, D
+A: __[ja]
+B: __[nein]
+C: __[ja]
+D: __[nein]
+```
+
+::: {.hint}
+Suche einen $2 \times 2$-Block und Reihen mit mehr als $4$ Quadraten – dann ist es kein Netz.
+:::
+
+::: {.solution}
+A ist ein Kreuznetz (ja). B hat $5$ Quadrate in einer Reihe (nein). C: zwei Dreierreihen, gegeneinander verschoben (ja). D hat einen $2 \times 2$-Block (nein).
+:::
+
+**Aufgabe 2** ★ 🔧 Würfel aus Draht
+
+```{math-exercise}
+#| label: k6-quader-netz-7
+#| zufall: |
+#|   a = 3..12
+Ein Würfel hat die Kantenlänge ${{a}}\,\text{cm}$. Du baust ein Kantenmodell aus Draht. Wie viele $\text{cm}$ Draht brauchst du?
+
+_[{{12*a}}] cm
+#| loesung
+$12$ Kanten: $12 \cdot {{a}} = {{12*a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Zähle die Kanten des Würfels.
+:::
+
+**Aufgabe 3** ★★ 🥢 Quader aus Draht
+
+```{math-exercise}
+#| label: k6-quader-netz-8
+#| zufall: |
+#|   l = 6..14
+#|   b = 3..8
+#|   h = 2..6
+Ein Quader ist ${{l}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Wie viel Draht brauchst du für alle Kanten?
+
+_[{{4*(l+b+h)}}] cm
+#| loesung
+Je $4$ Kanten sind gleich lang: $4 \cdot ({{l}} + {{b}} + {{h}}) = {{4*(l+b+h)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Es gibt je vier Kanten mit der Länge, der Breite und der Höhe.
+:::
+
+**Aufgabe 4** ★★ 🎀 Klebeband
+
+```{math-exercise}
+#| label: k6-quader-netz-9
+#| zufall: |
+#|   n = {"Lea", "Noah", "Mia", "Ben"}
+#|   a = 4..9
+#|   R = {150, 200, 250}
+#|   bedingung: 12*a < R
+{{n}} beklebt alle Kanten eines Würfels mit der Kantenlänge ${{a}}\,\text{cm}$. Eine Rolle Klebeband ist ${{R}}\,\text{cm}$ lang. Wie viele $\text{cm}$ bleiben übrig?
+
+_[{{R-12*a}}] cm
+#| loesung
+Kanten: $12 \cdot {{a}} = {{12*a}}\,\text{cm}$. Rest: ${{R}} - {{12*a}} = {{R-12*a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Wie viele Kanten gibt es insgesamt? Das ziehst du von der Rolle ab.
+:::
+
+**Aufgabe 5** ★★★ Umfang von Würfelnetzen
+
+```{math-exercise}
+#| label: k6-quader-netz-10
+#| zufall: |
+#|   a = 2..9
+Jedes Würfelnetz ist aus $6$ Quadraten (Kante ${{a}}\,\text{cm}$) zusammengesetzt, von denen $5$ Paare aneinanderstoßen. Wie lang ist der Umfang des Netzes?
+
+_[{{14*a}}] cm
+#| loesung
+Alle Quadrate einzeln: $6 \cdot 4 \cdot {{a}} = {{24*a}}\,\text{cm}$. Jede der $5$ Nahtstellen verdeckt zwei Kanten: $5 \cdot 2 \cdot {{a}} = {{10*a}}\,\text{cm}$. Umfang: ${{24*a}} - {{10*a}} = {{14*a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne alle Quadratseiten zusammen und ziehe die Kanten ab, die zwischen zwei Quadraten liegen und deshalb innen liegen.
+:::
+
+## 3 · Schrägbilder von Quadern
+
+Im **Schrägbild** zeichnest du die vordere Fläche in wahrer Größe. Die Kanten nach hinten gehen im Winkel von $45^\circ$ schräg nach oben rechts und werden nur **halb so lang** gezeichnet. Nicht sichtbare Kanten zeichnest du gestrichelt.
+
+```{=html}
+<figure style="margin:0;text-align:center"><svg viewBox="0 0 185 129" width="185" role="img" aria-label="Schrägbild eines Quaders mit gestrichelten verdeckten Kanten"><polygon points="20.0,39.5 110.0,39.5 135.5,14.0 45.5,14.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="110.0,93.5 135.5,68.0 135.5,14.0 110.0,39.5" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="20.0,93.5 110.0,93.5 110.0,39.5 20.0,39.5" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="45.5" y1="68.0" x2="20.0" y2="93.5" stroke="#3b5bdb" stroke-width="2" stroke-dasharray="5 4"/><line x1="45.5" y1="68.0" x2="135.5" y2="68.0" stroke="#3b5bdb" stroke-width="2" stroke-dasharray="5 4"/><line x1="45.5" y1="68.0" x2="45.5" y2="14.0" stroke="#3b5bdb" stroke-width="2" stroke-dasharray="5 4"/><text x="65.0" y="111.5" text-anchor="middle" font-size="14" fill="#2b3648" stroke="none">Länge</text><text x="140.7" y="57.7" text-anchor="start" font-size="14" fill="#2b3648" stroke="none">Tiefe</text><text x="14.0" y="71.5" text-anchor="end" font-size="14" fill="#2b3648" stroke="none">Höhe</text></svg></figure>
+```
+
+::: {.merke}
+- Vorne (Länge und Höhe): in **wahrer** Größe.
+- Tiefe: im Winkel von $45^\circ$, auf die **Hälfte** verkürzt.
+- Verdeckte Kanten: **gestrichelt**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schrägbild planen"}
+Ein Quader ist $6\,\text{cm}$ lang, $4\,\text{cm}$ tief und $3\,\text{cm}$ hoch. Welche Längen zeichnest du?
+
+::: {.schritt frage="Welche Maße bleiben?"}
+Länge $6\,\text{cm}$ und Höhe $3\,\text{cm}$ werden vorn in wahrer Größe gezeichnet.
+:::
+
+::: {.schritt frage="Und die Tiefe?"}
+Die Tiefe wird halbiert: $4 : 2 = 2\,\text{cm}$, im Winkel von $45^\circ$ nach hinten.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ ✏️ Wie lang zeichnest du die Kanten?
+
+```{math-exercise}
+#| label: k6-quader-schraeg-1
+#| field-labels: Länge, Höhe, Tiefe
+#| zufall: |
+#|   l = 4..12
+#|   h = 2..8
+#|   b = {2, 4, 6, 8, 10}
+Ein Quader ist ${{l}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ tief und ${{h}}\,\text{cm}$ hoch. Im Schrägbild zeichnest du:
+
+Länge: _[{{l}}] cm
+Höhe: _[{{h}}] cm
+Tiefenkante: _[{{b//2}}] cm
+#| loesung
+Länge und Höhe bleiben wahr: ${{l}}\,\text{cm}$ und ${{h}}\,\text{cm}$. Die Tiefe wird halbiert: ${{b}} : 2 = {{b//2}}\,\text{cm}$.
+```
+
+::: {.hint}
+Nur eine der drei Richtungen wird verkürzt.
+:::
+
+**Aufgabe 2** ★ 👀 Sichtbare und verdeckte Kanten
+
+```{=html}
+<figure style="margin:0;text-align:center"><svg viewBox="0 0 173 129" width="173" role="img" aria-label="Schrägbild eines Quaders"><polygon points="20.0,39.5 128.0,39.5 153.5,14.0 45.5,14.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="128.0,93.5 153.5,68.0 153.5,14.0 128.0,39.5" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="20.0,93.5 128.0,93.5 128.0,39.5 20.0,39.5" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="45.5" y1="68.0" x2="20.0" y2="93.5" stroke="#3b5bdb" stroke-width="2" stroke-dasharray="5 4"/><line x1="45.5" y1="68.0" x2="153.5" y2="68.0" stroke="#3b5bdb" stroke-width="2" stroke-dasharray="5 4"/><line x1="45.5" y1="68.0" x2="45.5" y2="14.0" stroke="#3b5bdb" stroke-width="2" stroke-dasharray="5 4"/></svg></figure>
+```
+
+```{math-exercise}
+#| label: k6-quader-schraeg-2
+#| field-labels: sichtbar, verdeckt
+Der Quader hat insgesamt $12$ Kanten.
+
+Gezeichnet durchgezogen: _[9]
+Gestrichelt: _[3]
+```
+
+::: {.hint}
+Zähle die gestrichelten Kanten im Bild. Die anderen sind sichtbar.
+:::
+
+::: {.solution}
+$3$ gestrichelte Kanten, also $12 - 3 = 9$ sichtbare.
+:::
+
+**Aufgabe 3** ★★ Wahre Maße aus dem Schrägbild
+
+```{math-exercise}
+#| label: k6-quader-schraeg-3
+#| field-labels: wahre Tiefe
+#| zufall: |
+#|   t = 2..7
+Im Schrägbild eines Quaders ist die Tiefenkante ${{t}}\,\text{cm}$ lang gezeichnet. Wie tief ist der Quader in Wirklichkeit?
+
+_[{{2*t}}] cm
+#| loesung
+Die Tiefe wurde halbiert. Wahre Tiefe: $2 \cdot {{t}} = {{2*t}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rückwärts: Was wurde bei der Zeichnung mit der Tiefe gemacht?
+:::
+
+**Aufgabe 4** ★★ 🎲 Würfel im Schrägbild
+
+```{math-exercise}
+#| label: k6-quader-schraeg-4
+#| mode: numeric
+#| field-labels: vordere Kante, Tiefenkante, Summe aller 12
+#| zufall: |
+#|   a = {4, 6, 8, 10}
+Du zeichnest das Schrägbild eines Würfels mit der Kantenlänge ${{a}}\,\text{cm}$.
+
+Wie lang zeichnest du eine vordere Kante? _[{{a}}] cm
+
+Wie lang zeichnest du eine Tiefenkante? _[{{a//2}}] cm
+
+Wie viele cm sind alle zwölf gezeichneten Kanten zusammen? _[{{8*a+4*(a//2)}}] cm
+#| loesung
+Vorn: ${{a}}\,\text{cm}$. Tiefe: ${{a}} : 2 = {{a//2}}\,\text{cm}$. Acht Kanten in wahrer Länge und vier Tiefenkanten: $8 \cdot {{a}} + 4 \cdot {{a//2}} = {{8*a+4*(a//2)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Acht der zwölf Kanten laufen waagerecht oder senkrecht, vier nach hinten.
+:::
+
+**Aufgabe 5** ★★★ Aus dem Schrägbild das Volumen
+
+```{math-exercise}
+#| label: k6-quader-schraeg-5
+#| field-labels: wahre Tiefe, Volumen
+#| zufall: |
+#|   l = 4..9
+#|   h = 2..6
+#|   t = 2..5
+In einem Schrägbild ist die vordere Kante ${{l}}\,\text{cm}$ lang, die Höhe ${{h}}\,\text{cm}$ und die Tiefenkante ${{t}}\,\text{cm}$. Bestimme die wahre Tiefe und das Volumen des Quaders.
+
+Tiefe: _[{{2*t}}] cm
+
+Volumen: _[{{l*h*2*t}}] cm³
+#| loesung
+Wahre Tiefe: $2 \cdot {{t}} = {{2*t}}\,\text{cm}$. Volumen: ${{l}} \cdot {{2*t}} \cdot {{h}} = {{l*h*2*t}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Rechne erst die gezeichnete Tiefe in die wahre um. Das Volumen ist Länge mal Breite mal Höhe.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Bei einem Schrägbild ist die gezeichnete Tiefenkante genauso lang wie die vordere Kante, nämlich $5\,\text{cm}$. Die Höhe ist $3\,\text{cm}$. Wie viel Volumen hat der Quader?
+
+```{math-exercise}
+#| label: k6-quader-schraeg-6
+_[150] cm³
+```
+
+::: {.hint}
+Die wahre Tiefe ist doppelt so lang wie die gezeichnete.
+:::
+
+::: {.solution}
+Wahre Tiefe $2 \cdot 5 = 10\,\text{cm}$. $V = 5 \cdot 10 \cdot 3 = 150\,\text{cm}^3$.
+:::

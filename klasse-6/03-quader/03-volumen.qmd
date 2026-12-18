@@ -1,0 +1,389 @@
+---
+title: "Volumen von Quader und Würfel"
+description: "Volumen berechnen, fehlende Kanten bestimmen und Sachaufgaben zum Rauminhalt lösen."
+engine: markdown
+---
+
+Das **Volumen** sagt, wie viel in einen Körper hineinpasst. Du zählst Einheitswürfel: Die Grundfläche wird mit Würfeln ausgelegt (Länge mal Breite), und dann stapelst du so viele Schichten, wie der Körper hoch ist.
+
+## 1 · Volumen berechnen
+
+::: {.merke}
+**Quader:** $V = l \cdot b \cdot h$ (Grundfläche mal Höhe). **Würfel:** $V = a \cdot a \cdot a = a^3$.
+
+Alle Maße müssen in **derselben Einheit** stehen. Das Ergebnis hat die Einheit $\text{cm}^3$, $\text{dm}^3$ oder $\text{m}^3$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Volumen eines Quaders"}
+Ein Quader ist $6\,\text{cm}$ lang, $4\,\text{cm}$ breit und $5\,\text{cm}$ hoch.
+
+::: {.schritt frage="Wie groß ist die Grundfläche?"}
+$6 \cdot 4 = 24\,\text{cm}^2$. Auf der Grundfläche liegen $24$ Einheitswürfel.
+:::
+
+::: {.schritt frage="Wie viele Schichten?"}
+$5\,\text{cm}$ hoch bedeutet $5$ Schichten: $24 \cdot 5 = 120$. Das Volumen ist $120\,\text{cm}^3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne das Volumen.
+
+```{math-exercise}
+#| label: k6-quader-volumen-1
+#| zufall: |
+#|   l = 3..12
+#|   b = 2..9
+#|   h = 2..8
+Quader: $l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$.
+
+$V =$ _[{{l*b*h}}] cm³
+#| loesung
+$V = {{l}} \cdot {{b}} \cdot {{h}}$. Erst die Grundfläche: ${{l}} \cdot {{b}} = {{l*b}}$, dann ${{l*b}} \cdot {{h}} = {{l*b*h}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Grundfläche mal Höhe.
+:::
+
+**Aufgabe 2** ★ 🎲 Würfel
+
+```{math-exercise}
+#| label: k6-quader-volumen-2
+#| zufall: |
+#|   a = 2..12
+Ein Würfel hat die Kantenlänge ${{a}}\,\text{cm}$. Berechne das Volumen.
+
+$V =$ _[{{a*a*a}}] cm³
+#| loesung
+$V = {{a}} \cdot {{a}} \cdot {{a}} = {{a*a}} \cdot {{a}} = {{a*a*a}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Beim Würfel sind alle drei Kanten gleich lang.
+:::
+
+**Aufgabe 3** ★★ Mit Komma
+
+```{math-exercise}
+#| label: k6-quader-volumen-3
+#| mode: numeric
+#| zufall: |
+#|   l = 1.5..6.5 schritt 0.5
+#|   b = 2..8
+#|   h = 2..6
+Ein Quader ist ${{l}}\,\text{dm}$ lang, ${{b}}\,\text{dm}$ breit und ${{h}}\,\text{dm}$ hoch.
+
+$V =$ _[{{l*b*h}}] dm³
+#| loesung
+${{l}} \cdot {{b}} = {{l*b}}$, dann ${{l*b}} \cdot {{h}} = {{l*b*h}}\,\text{dm}^3$.
+```
+
+::: {.hint}
+Rechne wie mit ganzen Zahlen und setze das Komma passend.
+:::
+
+**Aufgabe 4** ★★ 📦 Umzugskarton
+
+```{math-exercise}
+#| label: k6-quader-volumen-4
+#| zufall: |
+#|   n = {"Aylin", "Ben", "Mia", "Emil"}
+#|   l = {5, 6, 8}
+#|   b = {3, 4, 5}
+#|   h = {3, 4, 5}
+{{n}} packt Bücher in einen Umzugskarton mit den Innenmaßen ${{l}}\,\text{dm} \times {{b}}\,\text{dm} \times {{h}}\,\text{dm}$. Wie viele Liter passen hinein?
+
+_[{{l*b*h}}] Liter
+#| loesung
+$V = {{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}\,\text{dm}^3$. Weil $1\,\text{dm}^3 = 1$ Liter, passen {{l*b*h}} Liter hinein.
+```
+
+::: {.hint}
+$1\,\text{dm}^3$ ist genau ein Liter.
+:::
+
+**Aufgabe 5** ★★★ Gemischte Einheiten
+
+```{math-exercise}
+#| label: k6-quader-volumen-5
+#| zufall: |
+#|   l = {1, 2, 3}
+#|   b = {20, 40, 50, 60}
+#|   h = {20, 30, 50}
+Ein Holzblock ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Wie groß ist sein Volumen in $\text{dm}^3$?
+
+_[{{l*b*h//10}}] dm³
+#| loesung
+Alles in $\text{dm}$: ${{l}}\,\text{m} = {{l*10}}\,\text{dm}$, ${{b}}\,\text{cm} = {{b//10}}\,\text{dm}$, ${{h}}\,\text{cm} = {{h//10}}\,\text{dm}$. $V = {{l*10}} \cdot {{b//10}} \cdot {{h//10}} = {{l*b*h//10}}\,\text{dm}^3$.
+```
+
+::: {.hint}
+Rechne zuerst alle drei Maße in dieselbe Einheit um – am besten in $\text{dm}$.
+:::
+
+## 2 · Fehlende Kante bestimmen
+
+Kennst du das Volumen und zwei Kanten, rechnest du **rückwärts**: Die Multiplikation wird durch eine Division rückgängig gemacht.
+
+::: {.merke}
+$h = V : (l \cdot b)$ $\qquad$ $l = V : (b \cdot h)$ $\qquad$ $b = V : (l \cdot h)$
+
+Kennst du die Grundfläche $G$: $h = V : G$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Höhe gesucht"}
+Ein Quader hat das Volumen $120\,\text{cm}^3$, ist $6\,\text{cm}$ lang und $4\,\text{cm}$ breit. Wie hoch ist er?
+
+::: {.schritt frage="Wie groß ist die Grundfläche?"}
+$G = 6 \cdot 4 = 24\,\text{cm}^2$.
+:::
+
+::: {.schritt frage="Wie oft passt die Grundfläche ins Volumen?"}
+$h = 120 : 24 = 5$. Der Quader ist $5\,\text{cm}$ hoch.
+
+::: {.warum}
+Probe: $24 \cdot 5 = 120$. Das stimmt mit dem gegebenen Volumen überein.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Wie hoch ist der Quader?
+
+```{math-exercise}
+#| label: k6-quader-volumen-6
+#| zufall: |
+#|   l = 3..10
+#|   b = 2..8
+#|   h = 2..9
+#|   V = l*b*h
+Ein Quader hat das Volumen $V = {{V}}\,\text{cm}^3$, die Länge ${{l}}\,\text{cm}$ und die Breite ${{b}}\,\text{cm}$.
+
+$h =$ _[{{h}}] cm
+#| loesung
+Grundfläche: ${{l}} \cdot {{b}} = {{l*b}}\,\text{cm}^2$. Höhe: ${{V}} : {{l*b}} = {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne zuerst die Grundfläche aus.
+:::
+
+**Aufgabe 2** ★ Aus der Grundfläche
+
+```{math-exercise}
+#| label: k6-quader-volumen-7
+#| zufall: |
+#|   G = {12, 15, 20, 24, 30, 36, 40}
+#|   h = 3..9
+#|   V = G*h
+Ein Quader hat die Grundfläche ${{G}}\,\text{cm}^2$ und das Volumen ${{V}}\,\text{cm}^3$.
+
+$h =$ _[{{h}}] cm
+#| loesung
+${{V}} : {{G}} = {{h}}$, also $h = {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+$V = G \cdot h$ – was musst du tun, um $h$ zu erhalten?
+:::
+
+**Aufgabe 3** ★★ Wie lang ist der Quader?
+
+```{math-exercise}
+#| label: k6-quader-volumen-8
+#| zufall: |
+#|   l = 4..15
+#|   b = 2..8
+#|   h = 2..7
+#|   V = l*b*h
+Ein Quader ist ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Sein Volumen beträgt ${{V}}\,\text{cm}^3$.
+
+$l =$ _[{{l}}] cm
+#| loesung
+${{b}} \cdot {{h}} = {{b*h}}$. $l = {{V}} : {{b*h}} = {{l}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die beiden bekannten Kanten multiplizierst du, dann teilst du das Volumen durch das Ergebnis.
+:::
+
+**Aufgabe 4** ★★ 🐠 Wasserstand im Aquarium
+
+```{math-exercise}
+#| label: k6-quader-volumen-9
+#| mode: numeric
+#| zufall: |
+#|   l = {4, 5, 6, 8}
+#|   b = {2, 3, 4, 5}
+#|   h = {1, 2, 3}
+#|   V = l*b*h
+In ein Aquarium mit der Grundfläche ${{l}}\,\text{dm} \times {{b}}\,\text{dm}$ werden ${{V}}$ Liter Wasser gefüllt. Wie hoch steht das Wasser (in $\text{cm}$)?
+
+_[{{h*10}}] cm
+#| loesung
+${{V}}$ Liter $= {{V}}\,\text{dm}^3$. Höhe: ${{V}} : ({{l}} \cdot {{b}}) = {{h}}\,\text{dm} = {{h*10}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne in $\text{dm}$ und wandle das Ergebnis am Ende in $\text{cm}$ um.
+:::
+
+**Aufgabe 5** ★★★ Kante eines Würfels aus dem Volumen
+
+```{math-exercise}
+#| label: k6-quader-volumen-10
+#| zufall: |
+#|   a = 2..10
+#|   V = a*a*a
+Ein Würfel hat das Volumen ${{V}}\,\text{cm}^3$. Wie lang ist eine Kante?
+
+$a =$ _[{{a}}] cm
+#| loesung
+Gesucht ist die Zahl, die dreimal mit sich selbst multipliziert ${{V}}$ ergibt. Probe: ${{a}} \cdot {{a}} \cdot {{a}} = {{V}}$. Also $a = {{a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Probiere Zahlen aus: Welche Zahl ergibt, mal sich selbst und noch einmal mal sich selbst, das Volumen?
+:::
+
+## 3 · Sachaufgaben zum Rauminhalt
+
+### Vorgemacht
+
+::: {.schrittweise titel="Sandkasten"}
+Ein Sandkasten ist $2\,\text{m}$ lang, $2\,\text{m}$ breit und $0{,}3\,\text{m}$ hoch mit Sand gefüllt. Wie viele $\text{m}^3$ Sand braucht man?
+
+::: {.schritt frage="Was ist gesucht?"}
+Der Rauminhalt: $V = l \cdot b \cdot h$.
+:::
+
+::: {.schritt}
+$2 \cdot 2 \cdot 0{,}3 = 4 \cdot 0{,}3 = 1{,}2$. Man braucht $1{,}2\,\text{m}^3$ Sand.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🏖️ Sandkasten
+
+```{math-exercise}
+#| label: k6-quader-volumen-11
+#| mode: numeric
+#| zufall: |
+#|   l = {2, 3, 4}
+#|   b = {1, 2, 3}
+#|   h = {0.2, 0.3, 0.4, 0.5}
+#|   V = round(l*b*h, 2)
+Ein Sandkasten ist ${{l}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Der Sand steht ${{h}}\,\text{m}$ hoch. Wie viele $\text{m}^3$ Sand sind im Kasten?
+
+_[{{V}}] m³
+#| loesung
+${{l}} \cdot {{b}} \cdot {{h}} = {{V}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Länge mal Breite mal Höhe. Alle Maße sind schon in Metern.
+:::
+
+**Aufgabe 2** ★ 🥛 Milchtüte
+
+```{math-exercise}
+#| label: k6-quader-volumen-12
+#| zufall: |
+#|   a = {6, 7, 8}
+#|   h = {15, 18, 20}
+Eine Milchtüte hat eine quadratische Grundfläche mit der Seite ${{a}}\,\text{cm}$ und ist ${{h}}\,\text{cm}$ hoch. Wie viele $\text{ml}$ passen höchstens hinein?
+
+_[{{a*a*h}}] ml
+#| loesung
+$V = {{a}} \cdot {{a}} \cdot {{h}} = {{a*a*h}}\,\text{cm}^3$, und $1\,\text{cm}^3 = 1\,\text{ml}$.
+```
+
+::: {.hint}
+$1\,\text{cm}^3$ entspricht einem Milliliter.
+:::
+
+**Aufgabe 3** ★★ 🏊 Schwimmbecken
+
+```{math-exercise}
+#| label: k6-quader-volumen-13
+#| zufall: |
+#|   l = {10, 12, 15, 20}
+#|   b = {4, 5, 6}
+#|   h = {1, 2}
+Ein Schwimmbecken ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{m}$ breit und ${{h}}\,\text{m}$ tief gefüllt. Wie viele Liter Wasser sind im Becken?
+
+_[{{l*b*h*1000}}] Liter
+#| loesung
+$V = {{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}\,\text{m}^3$. $1\,\text{m}^3 = 1\,000$ Liter, also ${{l*b*h}} \cdot 1\,000 = {{l*b*h*1000}}$ Liter.
+```
+
+::: {.hint}
+Erst das Volumen in $\text{m}^3$, dann in Liter umrechnen.
+:::
+
+**Aufgabe 4** ★★ 🧊 Kühlbox
+
+```{math-exercise}
+#| label: k6-quader-volumen-14
+#| zufall: |
+#|   l = {40, 50, 60}
+#|   b = {30, 40}
+#|   h = {25, 30, 40}
+#|   V = l*b*h
+#|   bedingung: V % 500 == 0
+Eine Kühlbox hat innen die Maße ${{l}}\,\text{cm} \times {{b}}\,\text{cm} \times {{h}}\,\text{cm}$. Wie viele $0{,}5$-Liter-Flaschen würden nach Volumen höchstens hineinpassen (ohne Lücken gerechnet)?
+
+_[{{V//500}}] Flaschen
+#| loesung
+$V = {{l}} \cdot {{b}} \cdot {{h}} = {{V}}\,\text{cm}^3 = {{V}}\,\text{ml}$. Eine Flasche hat $500\,\text{ml}$: ${{V}} : 500 = {{V//500}}$.
+```
+
+::: {.hint}
+$0{,}5$ Liter sind $500\,\text{ml}$ und $1\,\text{ml} = 1\,\text{cm}^3$.
+:::
+
+**Aufgabe 5** ★★★ 🚚 Laderaum
+
+```{math-exercise}
+#| label: k6-quader-volumen-15
+#| zufall: |
+#|   L = {3, 4, 6}
+#|   B = {2}
+#|   H = {2, 3}
+#|   a = {4, 5}
+#|   b = {3, 4}
+#|   c = {2, 3, 5}
+#|   bedingung: (L*B*H*1000) % (a*b*c) == 0
+Ein Laderaum ist ${{L}}\,\text{m} \times {{B}}\,\text{m} \times {{H}}\,\text{m}$ groß. Die Kartons sind ${{a}}\,\text{dm} \times {{b}}\,\text{dm} \times {{c}}\,\text{dm}$ groß. Wie viele Kartons passen nach dem Volumen höchstens hinein?
+
+_[{{L*B*H*1000//(a*b*c)}}] Kartons
+#| loesung
+Laderaum: ${{L}} \cdot {{B}} \cdot {{H}} = {{L*B*H}}\,\text{m}^3 = {{L*B*H*1000}}\,\text{dm}^3$. Ein Karton: ${{a}} \cdot {{b}} \cdot {{c}} = {{a*b*c}}\,\text{dm}^3$. Anzahl: ${{L*B*H*1000}} : {{a*b*c}} = {{L*B*H*1000//(a*b*c)}}$.
+```
+
+::: {.hint}
+Beide Volumen müssen in dieselbe Einheit. Dann teilst du das große durch das kleine.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Bei einem Würfel werden alle Kanten verdoppelt. Wievielmal so groß ist dann das Volumen?
+
+```{math-exercise}
+#| label: k6-quader-volumen-16
+_[8]-mal so groß
+```
+
+::: {.hint}
+Probiere es mit einem Würfel der Kante $1\,\text{cm}$ aus. Was passiert mit Länge, Breite **und** Höhe?
+:::
+
+::: {.solution}
+$(2a)^3 = 2 \cdot 2 \cdot 2 \cdot a^3 = 8\,a^3$. Das Volumen wird $8$-mal so groß.
+:::
