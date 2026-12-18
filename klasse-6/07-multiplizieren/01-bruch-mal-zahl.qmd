@@ -1,19 +1,86 @@
 ---
-title: "Brüche multiplizieren"
-description: "Bruch mal Zahl und Bruch mal Bruch."
+title: "Bruch mal Zahl"
+description: "Brüche mit natürlichen Zahlen malnehmen und Bruchteile von Größen berechnen – mit Limo, Fahrrad und Kuchen."
 engine: markdown
 ---
 
+Mia bekommt 3 Stücke Pizza. Jedes Stück ist ein Achtel der Pizza. Zusammen hat sie also $3 \cdot \frac{1}{8}$ –
+also 3 Achtel, das sind $\frac{3}{8}$. Genau so rechnest du, wenn du einen Bruch mit einer Zahl malnimmst:
+Du zählst, wie viele Stücke es werden, die Größe der Stücke (der Nenner) ändert sich nicht.
+
 ::: {.merke}
-- **Bruch mal natürliche Zahl**: Zähler mal Zahl, Nenner bleibt: $\frac{2}{7} \cdot 3 = \frac{6}{7}$.
-- **Bruch mal Bruch**: Zähler mal Zähler, Nenner mal Nenner: $\frac{2}{3} \cdot \frac{4}{5} = \frac{8}{15}$.
-- Vor dem Ausrechnen **kürzen** spart Arbeit: $\frac{3}{4} \cdot \frac{8}{9} = \frac{3 \cdot 8}{4 \cdot 9}$ – kürze 3 gegen 9 und 8 gegen 4: $= \frac{1 \cdot 2}{1 \cdot 3} = \frac{2}{3}$.
-- „$\frac{2}{3}$ **von** …“ heißt „$\frac{2}{3}$ **mal** …“.
+**Bruch mal natürliche Zahl**
+
+- **Zähler mal Zahl, Nenner bleibt:** $\frac{2}{7} \cdot 3 = \frac{2 \cdot 3}{7} = \frac{6}{7}$.
+- Am Ende **kürzen**, wenn es geht.
+- „$\frac{3}{4}$ **von** 20“ heißt „$\frac{3}{4}$ **mal** 20“.
 :::
 
-## Deine Aufgaben
+Gib Brüche als `a/b` ein, z. B. `5/3`. Ist das Ergebnis größer als 1, lass es als unechten Bruch stehen.
 
-**Aufgabe 1:** Berechne.
+## 1 · Bruch mal natürliche Zahl
+
+### Vorgemacht
+
+::: {.schrittweise titel="Bruch mal Zahl, dann kürzen"}
+Berechne $\frac{5}{12} \cdot 4$.
+
+::: {.schritt frage="Wie rechnest du Bruch mal Zahl?"}
+**Zähler mal Zahl, Nenner bleibt:** $\frac{5}{12} \cdot 4 = \frac{5 \cdot 4}{12} = \frac{20}{12}$.
+
+::: {.warum}
+$\frac{5}{12} \cdot 4$ heißt „viermal $\frac{5}{12}$“, also $\frac{5}{12} + \frac{5}{12} + \frac{5}{12} + \frac{5}{12}$.
+Gleiche Nenner: Die Zähler werden addiert, und viermal die 5 ist $5 \cdot 4$.
+:::
+:::
+
+::: {.schritt frage="Kann man das Ergebnis kürzen?"}
+**Kürzen:** Zähler und Nenner sind durch 4 teilbar: $\frac{20}{12} = \frac{5}{3}$.
+Das Ergebnis ist größer als 1, deshalb bleibt es ein unechter Bruch: $\frac{5}{3}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-mult-zahl-1
+#| zufall: |
+#|   n = {5, 7, 8, 9, 10, 11, 12}
+#|   a = 1..4
+#|   k = 2..4
+#|   bedingung: a*k < n
+#|   bedingung: ggT(a*k, n) == 1
+Berechne: $\frac{ {{a}} }{ {{n}} } \cdot {{k}} =$ _[{{a*k}}/{{n}}]
+#| loesung
+Zähler mal Zahl, Nenner bleibt: $\frac{ {{a}} }{ {{n}} } \cdot {{k}} = \frac{ {{a}} \cdot {{k}} }{ {{n}} } = \frac{ {{a*k}} }{ {{n}} }$
+```
+
+::: {.hint}
+Nimm nur den Zähler mal die Zahl. Der Nenner bleibt, wie er ist.
+:::
+
+**Aufgabe 2** ★ Die Zahl steht vorn.
+
+```{math-exercise}
+#| label: k6-mult-zahl-2
+#| zufall: |
+#|   n = {5, 7, 9, 10, 11, 13}
+#|   a = 1..4
+#|   k = 2..5
+#|   bedingung: a*k < n
+#|   bedingung: ggT(a*k, n) == 1
+Berechne: ${{k}} \cdot \frac{ {{a}} }{ {{n}} } =$ _[{{a*k}}/{{n}}]
+#| loesung
+Bei der Multiplikation darf man die Faktoren tauschen: ${{k}} \cdot \frac{ {{a}} }{ {{n}} } = \frac{ {{a}} }{ {{n}} } \cdot {{k}} = \frac{ {{a*k}} }{ {{n}} }$
+```
+
+::: {.hint}
+Bei einer Mal-Aufgabe darfst du die beiden Faktoren vertauschen.
+:::
+
+**Aufgabe 3** ★★ Rechne und kürze, wenn es geht.
 
 ```{math-exercise}
 #| label: k6-mult-bruch-1
@@ -31,57 +98,151 @@ b) Ergebnis kürzen: $\frac{20}{12}$.
 a) $\frac{9}{10}$ b) $\frac{20}{12} = \frac53$
 :::
 
-**Aufgabe 2:** Berechne und kürze.
+**Aufgabe 4** ★★ Das Ergebnis muss vollständig gekürzt sein.
 
 ```{math-exercise}
-#| label: k6-mult-bruch-2
+#| label: k6-mult-zahl-3
 #| mode: exact
-#| field-labels: a, b
-a) $\frac{2}{3} \cdot \frac{3}{4} =$ _[1/2]
-b) $\frac{5}{6} \cdot \frac{9}{10} =$ _[3/4]
+#| zufall: |
+#|   n = {6, 8, 9, 10, 12, 15}
+#|   a = 1..5
+#|   k = 2..6
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) == 1
+#|   g = ggT(a*k, n)
+#|   bedingung: g > 1
+#|   bedingung: n//g > 1
+Berechne und kürze: $\frac{ {{a}} }{ {{n}} } \cdot {{k}} =$ _[{{a*k//g}}/{{n//g}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } \cdot {{k}} = \frac{ {{a*k}} }{ {{n}} }$
+
+Kürzen mit ${{g}}$: $\frac{ {{a*k}} }{ {{n}} } = \frac{ {{a*k//g}} }{ {{n//g}} }$
 ```
 
 ::: {.hint}
-Vorher kürzen: a) 3 gegen 3, 2 gegen 4.
+Erst malnehmen, dann Zähler und Nenner durch dieselbe Zahl teilen.
 :::
 
-::: {.solution}
-a) $\frac{6}{12} = \frac12$ b) $\frac{45}{60} = \frac34$
-:::
-
-**Aufgabe 3:** Wie viel ist $\frac{3}{4}$ von $\frac{2}{5}$ kg?
+**Aufgabe 5** ★★ 🥤 Limo für die Klassenfeier
 
 ```{math-exercise}
-#| label: k6-mult-bruch-3
+#| label: k6-mult-zahl-4
 #| mode: exact
-_[3/10] kg
+#| zufall: |
+#|   name = {"Lea", "Emil", "Aylin", "Ben"}
+#|   n = {2, 4, 8}
+#|   a = 1..7
+#|   k = 3..9
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) == 1
+#|   g = ggT(a*k, n)
+#|   bedingung: n//g > 1
+{{name}} kauft {{k}} Flaschen Limo. In jeder Flasche sind $\frac{ {{a}} }{ {{n}} }$ Liter.
+Wie viel Liter Limo sind das insgesamt? Kürze vollständig.
+
+Antwort: _[{{a*k//g}}/{{n//g}}] Liter
+#| loesung
+${{k}} \cdot \frac{ {{a}} }{ {{n}} } = \frac{ {{a*k}} }{ {{n}} } = \frac{ {{a*k//g}} }{ {{n//g}} }$ Liter
 ```
 
 ::: {.hint}
-$\frac34 \cdot \frac25$.
+„Mehrere gleiche Flaschen“ heißt malnehmen.
 :::
 
-::: {.solution}
-$\frac{6}{20} = \frac{3}{10}$ kg.
-:::
-
-**Aufgabe 4:** Ein Beet ist $\frac{3}{4}\,\text{m}$ lang und $\frac{2}{3}\,\text{m}$ breit. Wie groß ist der Flächeninhalt?
+**Aufgabe 6** ★★★ Welche Zahl fehlt?
 
 ```{math-exercise}
-#| label: k6-mult-bruch-4
-#| mode: exact
-_[1/2] m²
+#| label: k6-mult-zahl-5
+#| zufall: |
+#|   n = {5, 6, 7, 8, 9, 11, 12}
+#|   a = 2..5
+#|   k = 2..5
+#|   bedingung: a < n
+Setze die fehlende Zahl ein: $\frac{ {{a}} }{ {{n}} } \cdot$ _[{{k}}] $= \frac{ {{a*k}} }{ {{n}} }$
+#| loesung
+Der Zähler wurde von ${{a}}$ zu ${{a*k}}$. Es gilt ${{a}} \cdot {{k}} = {{a*k}}$, also fehlt die ${{k}}$.
 ```
 
 ::: {.hint}
-Länge mal Breite.
+Vergleiche die Zähler: Womit wurde die kleinere Zahl multipliziert, um die größere zu erhalten?
 :::
 
-::: {.solution}
-$\frac34 \cdot \frac23 = \frac12\,\text{m}^2$.
+## 2 · Einen Bruchteil von einer Größe berechnen
+
+Wie viel sind $\frac{3}{4}$ von 20 €? Das Wort „von“ steht für „mal“. Du rechnest also $\frac{3}{4} \cdot 20$.
+Am einfachsten geht das in zwei Schritten.
+
+::: {.merke}
+**Bruchteil von einer Größe**
+
+- Erst **durch den Nenner teilen** (ein Teil), dann **mit dem Zähler malnehmen**.
+- $\frac{3}{4}$ von 20 €: $20 : 4 = 5$, dann $5 \cdot 3 = 15$. Also $\frac{3}{4} \cdot 20 = 15$.
+- Zahl mal Bruch ist kleiner als die Zahl, wenn der Bruch kleiner als 1 ist.
 :::
 
-**Aufgabe 5:** ⭐ Wird das Ergebnis größer oder kleiner als 12, wenn man 12 mit $\frac{5}{6}$ multipliziert? Berechne.
+### Vorgemacht
+
+::: {.schrittweise titel="Drei Viertel von 20 Euro"}
+Mia hat 20 € Taschengeld. Sie gibt $\frac{3}{4}$ davon für ein Geschenk aus. Wie viel Euro sind das?
+
+::: {.schritt frage="Welche Rechnung steckt im Wort „von“?"}
+**Aufstellen:** „$\frac{3}{4}$ von 20 €“ ist $\frac{3}{4} \cdot 20$.
+:::
+
+::: {.schritt frage="Wie groß ist ein Viertel?"}
+**Durch den Nenner teilen:** $20 : 4 = 5$. Ein Viertel von 20 € sind 5 €.
+
+::: {.warum}
+Der Nenner 4 sagt: 20 € werden in 4 gleiche Teile geteilt. Ein Teil ist ein Viertel.
+:::
+:::
+
+::: {.schritt frage="Wie viele solche Teile braucht Mia?"}
+**Mit dem Zähler malnehmen:** Drei Viertel sind $3 \cdot 5 = 15$. Mia gibt 15 € aus.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-mult-teil-1
+#| zufall: |
+#|   n = {2, 3, 4, 5, 6, 8, 10}
+#|   a = 1..9
+#|   q = 2..12
+#|   bedingung: a < n
+#|   N = n*q
+Berechne: $\frac{ {{a}} }{ {{n}} }$ von ${{N}}$ $=$ _[{{a*q}}]
+#| loesung
+${{N}} : {{n}} = {{q}}$, dann ${{q}} \cdot {{a}} = {{a*q}}$.
+```
+
+::: {.hint}
+Erst durch den Nenner teilen, dann mit dem Zähler malnehmen.
+:::
+
+**Aufgabe 2** ★ ⏰ Minuten
+
+```{math-exercise}
+#| label: k6-mult-teil-2
+#| zufall: |
+#|   n = {2, 3, 4, 5, 6, 10, 12}
+#|   a = 1..11
+#|   bedingung: a < n
+Wie viele Minuten sind $\frac{ {{a}} }{ {{n}} }$ Stunde? Eine Stunde hat 60 Minuten.
+
+Antwort: _[{{a*(60//n)}}] Minuten
+#| loesung
+$\frac{ {{a}} }{ {{n}} }$ von 60 Minuten: $60 : {{n}} = {{60//n}}$, dann ${{60//n}} \cdot {{a}} = {{a*(60//n)}}$ Minuten.
+```
+
+::: {.hint}
+Ein Bruchteil von 60 Minuten: erst durch den Nenner teilen.
+:::
+
+**Aufgabe 3** ★★ Zahl mal Bruch
 
 ```{math-exercise}
 #| label: k6-mult-bruch-5
@@ -89,9 +250,105 @@ _[10]
 ```
 
 ::: {.hint}
-Mal einem Bruch kleiner als 1 macht kleiner!
+Berechne $12 \cdot \frac56$. Teile 12 durch den Nenner und nimm das Ergebnis mal den Zähler. Mal einem Bruch kleiner als 1 macht kleiner!
 :::
 
 ::: {.solution}
-$12 \cdot \frac56 = 10$ – kleiner als 12.
+$12 \cdot \frac56 = 12 : 6 \cdot 5 = 2 \cdot 5 = 10$ – das ist kleiner als 12.
+:::
+
+**Aufgabe 4** ★★ 🚲 Das neue Fahrrad
+
+```{math-exercise}
+#| label: k6-mult-teil-3
+#| zufall: |
+#|   name = {"Aylin", "Noah", "Mia", "Emil"}
+#|   n = {3, 4, 5, 6, 8, 10}
+#|   a = 1..9
+#|   q = 12..90
+#|   bedingung: a < n
+#|   bedingung: n*q >= 120
+#|   bedingung: n*q <= 480
+#|   N = n*q
+Ein Fahrrad kostet {{N}} €. {{name}} hat schon $\frac{ {{a}} }{ {{n}} }$ des Preises gespart.
+Wie viel Euro sind das?
+
+Antwort: _[{{a*q}}] €
+#| loesung
+${{N}} : {{n}} = {{q}}$ (ein Teil), ${{q}} \cdot {{a}} = {{a*q}}$ €
+```
+
+::: {.hint}
+„$\frac{a}{n}$ des Preises“ ist ein Bruchteil von der Größe „Preis“.
+:::
+
+**Aufgabe 5** ★★★ 📖 Wie viel ist noch übrig?
+
+```{math-exercise}
+#| label: k6-mult-teil-4
+#| zufall: |
+#|   name = {"Lea", "Ben", "Emil", "Noah"}
+#|   n = {3, 4, 5, 6, 8}
+#|   a = 1..7
+#|   q = 15..60
+#|   bedingung: a < n
+#|   bedingung: n*q >= 120
+#|   bedingung: n*q <= 360
+#|   N = n*q
+{{name}} liest ein Buch mit {{N}} Seiten. Bis jetzt hat {{name}} $\frac{ {{a}} }{ {{n}} }$ des Buches gelesen.
+Wie viele Seiten muss noch gelesen werden?
+
+Antwort: _[{{(n-a)*q}}] Seiten
+#| loesung
+${{N}} : {{n}} = {{q}}$, gelesen: ${{q}} \cdot {{a}} = {{a*q}}$ Seiten.
+
+Noch übrig: ${{N}} - {{a*q}} = {{(n-a)*q}}$ Seiten.
+```
+
+::: {.hint}
+Berechne zuerst, wie viele Seiten gelesen sind. Gefragt sind aber die Seiten, die noch fehlen.
+:::
+
+**Aufgabe 6** ★★★ 🥾 Rückwärts gedacht
+
+```{math-exercise}
+#| label: k6-mult-teil-5
+#| zufall: |
+#|   name = {"Mia", "Ben", "Aylin", "Emil"}
+#|   n = {3, 4, 5, 6, 8}
+#|   a = 1..7
+#|   q = 2..7
+#|   bedingung: a < n
+#|   S = a*q
+{{name}} ist auf einem Wanderweg schon $\frac{ {{a}} }{ {{n}} }$ des Weges gelaufen. Das sind {{S}} km.
+Wie lang ist der ganze Weg?
+
+Antwort: _[{{n*q}}] km
+#| loesung
+$\frac{ {{a}} }{ {{n}} }$ des Weges sind {{S}} km, also ist ein Teil ${{S}} : {{a}} = {{q}}$ km lang.
+
+Der ganze Weg hat ${{n}}$ Teile: ${{n}} \cdot {{q}} = {{n*q}}$ km.
+```
+
+::: {.hint}
+Wie viele Kilometer ist ein einzelner Teil (z. B. ein Fünftel)? Daraus findest du den ganzen Weg.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Der Kuchen
+
+Ein Kuchen wiegt 600 g. Ben isst $\frac{1}{4}$ des Kuchens, Lea $\frac{1}{3}$ und Emil $\frac{1}{6}$.
+Wie viel Gramm Kuchen bleiben übrig?
+
+```{math-exercise}
+#| label: k6-mult-teil-6
+_[150] g
+```
+
+::: {.hint}
+Berechne für jede Person, wie viel Gramm sie isst. Dann zieh alles vom ganzen Kuchen ab.
+:::
+
+::: {.solution}
+Ben: $600 : 4 = 150$ g. Lea: $600 : 3 = 200$ g. Emil: $600 : 6 = 100$ g.
+Zusammen $450$ g, also bleiben $600 - 450 = 150$ g übrig.
 :::

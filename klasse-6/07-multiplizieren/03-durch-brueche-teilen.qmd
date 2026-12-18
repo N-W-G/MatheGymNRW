@@ -1,0 +1,330 @@
+---
+title: "Durch Brüche teilen"
+description: "Brüche durch Zahlen teilen und durch Brüche teilen: der Kehrbruch – mit Pizza, Saft und Band."
+engine: markdown
+---
+
+Drei Kinder teilen sich $\frac{3}{4}$ einer Pizza gerecht. Jedes Kind bekommt $\frac{3}{4} : 3 = \frac{1}{4}$ der Pizza.
+Und wie viele Gläser mit $\frac{1}{4}$ Liter kann man aus 3 Litern Saft füllen? Das sind $3 : \frac{1}{4} = 12$ Gläser.
+Dividieren geht also auch mit Brüchen – du musst nur wissen, wie.
+
+::: {.merke}
+**Brüche dividieren**
+
+- **Bruch : natürliche Zahl:** Den Nenner mit der Zahl malnehmen: $\frac{3}{5} : 2 = \frac{3}{5 \cdot 2} = \frac{3}{10}$.
+  (Ist der Zähler durch die Zahl teilbar, teile ihn: $\frac{4}{5} : 2 = \frac{2}{5}$.)
+- **Durch einen Bruch teilen:** Mit dem **Kehrbruch** malnehmen. Der Kehrbruch entsteht, wenn man Zähler und Nenner vertauscht:
+  $\frac{3}{4} : \frac{2}{5} = \frac{3}{4} \cdot \frac{5}{2} = \frac{15}{8}$.
+- Teilen durch einen Bruch kleiner als 1 macht das Ergebnis **größer**.
+:::
+
+Gib Brüche als `a/b` ein, z. B. `15/8`.
+
+## 1 · Bruch durch natürliche Zahl teilen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Pizza gerecht teilen"}
+Drei Kinder teilen sich $\frac{3}{4}$ einer Pizza und $\frac{2}{3}$ einer anderen Pizza jeweils gerecht auf. Wie viel bekommt jedes Kind?
+Berechne $\frac{3}{4} : 3$ und danach $\frac{2}{3} : 3$.
+
+::: {.schritt frage="Ist der Zähler durch 3 teilbar?"}
+**Teilbarer Zähler:** Bei $\frac{3}{4} : 3$ ist $3 : 3 = 1$. Der Nenner bleibt:
+$\frac{3}{4} : 3 = \frac{1}{4}$.
+:::
+
+::: {.schritt frage="Und wenn der Zähler nicht teilbar ist?"}
+**Nenner mal Zahl:** Bei $\frac{2}{3} : 3$ ist 2 nicht durch 3 teilbar. Dann werden die Stücke kleiner:
+$\frac{2}{3} : 3 = \frac{2}{3 \cdot 3} = \frac{2}{9}$.
+
+::: {.warum}
+Teilt man jedes Drittel noch einmal in 3 gleiche Stücke, entstehen Neuntel. Die 2 Drittel sind dann 2 Neuntel pro Kind.
+:::
+:::
+
+::: {.schritt frage="Und wenn man das Ergebnis kürzen kann?"}
+**Am Ende kürzen:** Bei $\frac{4}{9} : 6$ ist 4 nicht durch 6 teilbar. Also $\frac{4}{9} : 6 = \frac{4}{9 \cdot 6} = \frac{4}{54}$. Zähler und Nenner sind beide durch 2 teilbar: $\frac{4}{54} = \frac{2}{27}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Der Zähler lässt sich teilen.
+
+```{math-exercise}
+#| label: k6-mult-dz-1
+#| zufall: |
+#|   n = {5, 7, 9, 10, 11, 12, 13}
+#|   k = 2..4
+#|   c = 1..3
+#|   a = k*c
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) == 1
+Berechne: $\frac{ {{a}} }{ {{n}} } : {{k}} =$ _[{{c}}/{{n}}]
+#| loesung
+${{a}} : {{k}} = {{c}}$, der Nenner bleibt: $\frac{ {{a}} }{ {{n}} } : {{k}} = \frac{ {{c}} }{ {{n}} }$
+```
+
+::: {.hint}
+Teile den Zähler durch die Zahl. Der Nenner bleibt.
+:::
+
+**Aufgabe 2** ★ Der Zähler lässt sich nicht teilen.
+
+```{math-exercise}
+#| label: k6-mult-dz-2
+#| zufall: |
+#|   n = {3, 5, 7, 8, 9}
+#|   a = 1..4
+#|   k = 2..5
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(a, k) == 1
+Berechne: $\frac{ {{a}} }{ {{n}} } : {{k}} =$ _[{{a}}/{{n*k}}]
+#| loesung
+${{a}}$ ist nicht durch ${{k}}$ teilbar, also Nenner mal Zahl: $\frac{ {{a}} }{ {{n}} } : {{k}} = \frac{ {{a}} }{ {{n}} \cdot {{k}} } = \frac{ {{a}} }{ {{n*k}} }$
+```
+
+::: {.hint}
+Mal der Nenner mit der Zahl. Der Zähler bleibt.
+:::
+
+**Aufgabe 3** ★★ 🍫 Schokolade gerecht teilen
+
+```{math-exercise}
+#| label: k6-mult-dz-3
+#| mode: exact
+#| zufall: |
+#|   name = {"Mia", "Ben", "Lea", "Emil"}
+#|   n = {3, 4, 5, 6, 8}
+#|   a = 1..7
+#|   k = 3..6
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) == 1
+#|   g = ggT(a, n*k)
+{{name}} und {{k - 1}} Freunde teilen sich $\frac{ {{a}} }{ {{n}} }$ einer Tafel Schokolade gerecht.
+Welcher Bruchteil der ganzen Tafel ist das pro Kind? Kürze vollständig.
+
+Antwort: _[{{a//g}}/{{n*k//g}}] der Tafel
+#| loesung
+Es sind {{k}} Kinder. $\frac{ {{a}} }{ {{n}} } : {{k}} = \frac{ {{a}} }{ {{n*k}} }$. Kürzen mit ${{g}}$: $\frac{ {{a//g}} }{ {{n*k//g}} }$ der Tafel.
+```
+
+::: {.hint}
+Wie viele Kinder teilen insgesamt? Durch diese Zahl wird geteilt.
+:::
+
+**Aufgabe 4** ★★ Zuerst kürzen oder zuletzt?
+
+```{math-exercise}
+#| label: k6-mult-dz-4
+#| mode: exact
+#| zufall: |
+#|   n = {8, 9, 10, 12, 15}
+#|   a = 2..9
+#|   k = 2..6
+#|   bedingung: a < n
+#|   g = ggT(a, n*k)
+#|   bedingung: g > 1
+#|   bedingung: a % k != 0
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } : {{k}} =$ _[{{a//g}}/{{n*k//g}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } : {{k}} = \frac{ {{a}} }{ {{n*k}} }$, kürzen mit ${{g}}$: $\frac{ {{a//g}} }{ {{n*k//g}} }$
+```
+
+::: {.hint}
+Der Zähler lässt sich nicht durch die Zahl teilen. Rechne mit dem Nenner und kürze am Ende.
+:::
+
+**Aufgabe 5** ★★★ Welche Zahl fehlt?
+
+```{math-exercise}
+#| label: k6-mult-dz-5
+#| zufall: |
+#|   n = {3, 4, 5, 7}
+#|   a = 1..3
+#|   k = 2..5
+#|   bedingung: a < n
+#|   bedingung: ggT(a, n) == 1
+#|   M = n*k
+$\frac{ {{a}} }{ {{n}} } :$ _[{{k}}] $= \frac{ {{a}} }{ {{M}} }$
+#| loesung
+Der Zähler bleibt gleich, der Nenner wurde von ${{n}}$ zu ${{M}}$. Es gilt ${{n}} \cdot {{k}} = {{M}}$, also wurde durch ${{k}}$ geteilt.
+```
+
+::: {.hint}
+Beim Teilen durch eine Zahl wird der Nenner mit dieser Zahl malgenommen. Womit wurde der Nenner multipliziert?
+:::
+
+## 2 · Durch einen Bruch teilen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit dem Kehrbruch malnehmen"}
+Berechne $\frac{3}{4} : \frac{2}{5}$.
+
+::: {.schritt frage="Wie lautet der Kehrbruch von $\frac{2}{5}$?"}
+**Kehrbruch bilden:** Zähler und Nenner vertauschen: Der Kehrbruch von $\frac{2}{5}$ ist $\frac{5}{2}$.
+:::
+
+::: {.schritt frage="Was wird mit dem Kehrbruch gemacht?"}
+**Malnehmen:** $\frac{3}{4} : \frac{2}{5} = \frac{3}{4} \cdot \frac{5}{2} = \frac{15}{8}$.
+
+::: {.warum}
+Wie oft passt $\frac{2}{5}$ in 1? Das ist $\frac{5}{2}$-mal. Teilen durch $\frac{2}{5}$ heißt also: soviel mal $\frac{5}{2}$ nehmen.
+Beispiel: In 3 Litern passen $3 : \frac{1}{4} = 3 \cdot 4 = 12$ Gläser mit $\frac{1}{4}$ Liter.
+:::
+:::
+
+::: {.schritt}
+**Ergebnis:** $\frac{15}{8}$ lässt sich nicht kürzen und darf als unechter Bruch stehen bleiben (oder $1\frac{7}{8}$).
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Kehrbrüche
+
+```{math-exercise}
+#| label: k6-mult-dk-1
+#| field-labels: a, b, c, d
+Wie heißt der Kehrbruch?
+
+a) $\frac{2}{3}$ _[3/2]
+b) $\frac{5}{7}$ _[7/5]
+c) $4$ _[1/4]
+d) $\frac{1}{6}$ _[6]
+```
+
+::: {.hint}
+Zähler und Nenner vertauschen. Eine ganze Zahl ist ein Bruch mit dem Nenner 1: $4 = \frac{4}{1}$.
+:::
+
+::: {.solution}
+a) $\frac{3}{2}$ b) $\frac{7}{5}$ c) $4 = \frac{4}{1}$, Kehrbruch $\frac{1}{4}$ d) $\frac{6}{1} = 6$
+:::
+
+**Aufgabe 2** ★ 🥛 Wie viele Gläser?
+
+```{math-exercise}
+#| label: k6-mult-dk-2
+#| zufall: |
+#|   name = {"Aylin", "Emil", "Lea", "Noah"}
+#|   V = 2..6
+#|   n = {2, 4, 5, 8}
+Aus {{V}} Litern Saft füllt {{name}} Gläser mit je $\frac{1}{ {{n}} }$ Liter.
+Wie viele Gläser werden voll?
+
+Antwort: _[{{V*n}}] Gläser
+#| loesung
+${{V}} : \frac{1}{ {{n}} } = {{V}} \cdot {{n}} = {{V*n}}$ Gläser
+```
+
+::: {.hint}
+Wie oft passt das kleine Glas in einen Liter? Und dann in mehrere Liter?
+:::
+
+**Aufgabe 3** ★★ Bruch durch Bruch
+
+```{math-exercise}
+#| label: k6-mult-dk-3
+#| zufall: |
+#|   n = {3, 4, 5, 7}
+#|   m = {3, 4, 5, 7}
+#|   a = 1..3
+#|   b = 1..3
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: ggT(a*m, n*b) == 1
+Berechne: $\frac{ {{a}} }{ {{n}} } : \frac{ {{b}} }{ {{m}} } =$ _[{{a*m}}/{{n*b}}]
+#| loesung
+Mit dem Kehrbruch malnehmen: $\frac{ {{a}} }{ {{n}} } \cdot \frac{ {{m}} }{ {{b}} } = \frac{ {{a*m}} }{ {{n*b}} }$
+```
+
+::: {.hint}
+Der zweite Bruch wird umgedreht, und aus „:“ wird „$\cdot$“.
+:::
+
+**Aufgabe 4** ★★ Mit Kürzen
+
+```{math-exercise}
+#| label: k6-mult-dk-4
+#| mode: exact
+#| zufall: |
+#|   n = {4, 6, 8, 9, 10, 12}
+#|   m = {3, 5, 6, 8, 9, 10}
+#|   a = 1..9
+#|   b = 1..9
+#|   bedingung: a < n
+#|   bedingung: b < m
+#|   bedingung: ggT(a, n) == 1
+#|   bedingung: ggT(b, m) == 1
+#|   g = ggT(a*m, n*b)
+#|   bedingung: g > 1
+#|   bedingung: n*b//g > 1
+Berechne und kürze vollständig: $\frac{ {{a}} }{ {{n}} } : \frac{ {{b}} }{ {{m}} } =$ _[{{a*m//g}}/{{n*b//g}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } : \frac{ {{b}} }{ {{m}} } = \frac{ {{a}} }{ {{n}} } \cdot \frac{ {{m}} }{ {{b}} } = \frac{ {{a*m}} }{ {{n*b}} } = \frac{ {{a*m//g}} }{ {{n*b//g}} }$
+```
+
+::: {.hint}
+Kehrbruch bilden, malnehmen und kürzen. Kürzen kannst du auch schon vor dem Malnehmen.
+:::
+
+**Aufgabe 5** ★★ 🎀 Geschenkband
+
+```{math-exercise}
+#| label: k6-mult-dk-5
+#| zufall: |
+#|   name = {"Mia", "Ben", "Aylin", "Emil"}
+#|   L = 3..8
+#|   n = {4, 5, 8}
+Für die Bastelgruppe liegt ein Band von {{L}} m bereit. {{name}} schneidet Stücke zu je $\frac{1}{ {{n}} }$ m ab. Wie viele Stücke gibt das?
+
+Antwort: _[{{L*n}}] Stücke
+#| loesung
+${{L}} : \frac{1}{ {{n}} } = {{L}} \cdot {{n}} = {{L*n}}$ Stücke
+```
+
+::: {.hint}
+Wie viele Stücke schneidest du aus 1 m?
+:::
+
+**Aufgabe 6** ★★★ Größer, kleiner oder gleich?
+
+Entscheide **ohne zu rechnen**, ob das Ergebnis größer, kleiner oder gleich dem Bruch vor dem Geteilt-Zeichen ist.
+
+```{math-exercise}
+#| label: k6-mult-dk-6
+#| mode: string
+#| field-labels: a, b, c, d
+a) $\frac{3}{4} : \frac{1}{2}$ _[>] $\frac{3}{4}$
+b) $\frac{3}{4} : \frac{5}{3}$ _[<] $\frac{3}{4}$
+c) $\frac{3}{4} : \frac{4}{4}$ _[=] $\frac{3}{4}$
+d) $\frac{5}{6} : \frac{1}{10}$ _[>] $\frac{5}{6}$
+```
+
+::: {.hint}
+Teilt man durch einen Bruch, der kleiner als 1 ist, wird das Ergebnis größer. Teilt man durch einen Bruch, der größer als 1 ist, wird es kleiner.
+:::
+
+::: {.solution}
+a) $\frac{1}{2} < 1$, also wird es größer. b) $\frac{5}{3} > 1$, also kleiner. c) $\frac{4}{4} = 1$, also gleich. d) $\frac{1}{10} < 1$, also größer.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Welche Zahl?
+
+Ich denke mir eine Zahl und teile sie durch $\frac{3}{4}$. Das Ergebnis ist 8. Welche Zahl habe ich mir gedacht?
+
+```{math-exercise}
+#| label: k6-mult-dk-7
+_[6]
+```
+
+::: {.hint}
+Wie kommt man von einem Ergebnis einer Division auf die Ausgangszahl zurück?
+:::
+
+::: {.solution}
+Umkehraufgabe: $8 \cdot \frac{3}{4} = 6$. Probe: $6 : \frac{3}{4} = 6 \cdot \frac{4}{3} = 8$.
+:::

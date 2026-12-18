@@ -1,0 +1,342 @@
+---
+title: "Dezimalzahlen dividieren"
+description: "Kommazahlen durch natürliche Zahlen und durch Kommazahlen teilen – mit Pizzaabend, Holzleisten und Kiosk."
+engine: markdown
+---
+
+Vier Freunde teilen die Rechnung vom Pizzaabend: $21{,}60$ € geteilt durch 4. Auch mit Kommazahlen kannst du dividieren,
+fast so wie mit natürlichen Zahlen. Nur das **Komma** braucht ein bisschen Aufmerksamkeit.
+
+::: {.merke}
+**Dezimalzahlen dividieren**
+
+- **Durch eine natürliche Zahl:** Rechne wie bei natürlichen Zahlen. Sobald du das Komma der geteilten Zahl **überschreitest**,
+  setzt du **im Ergebnis das Komma**.
+- **Durch 10, 100, 1000:** Das Komma wandert nach **links**.
+- **Durch eine Dezimalzahl:** Verschiebe das Komma **bei beiden Zahlen gleich weit** nach rechts, bis der Teiler eine
+  natürliche Zahl ist. Das Ergebnis bleibt gleich: $3{,}6 : 0{,}4 = 36 : 4 = 9$.
+:::
+
+Tippe Kommazahlen mit Komma ein, z. B. `1,26`.
+
+## 1 · Dezimalzahl durch natürliche Zahl
+
+### Vorgemacht
+
+::: {.schrittweise titel="Komma überschreiten"}
+Berechne $7{,}56 : 6$.
+
+::: {.schritt frage="Womit beginnst du?"}
+**Ganze teilen:** $7 : 6 = 1$ Rest $1$. Jetzt kommt die erste Stelle nach dem Komma. Setze **im Ergebnis das Komma**: $1{,}$
+:::
+
+::: {.schritt frage="Wie geht es nach dem Komma weiter?"}
+**Weiter teilen:** Zehntel: $15 : 6 = 2$ Rest $3$. Hundertstel: $36 : 6 = 6$ Rest $0$.
+Das Ergebnis ist $1{,}26$.
+
+::: {.warum}
+Beim Komma wechseln die Einheiten: Aus dem Rest von 1 Ganzen werden 10 Zehntel, die zur 5 dazukommen (15 Zehntel). Das Ergebnis behält dasselbe Komma wie die geteilte Zahl.
+:::
+:::
+
+::: {.schritt frage="Wie prüfst du?"}
+**Probe mit Malnehmen:** $1{,}26 \cdot 6 = 7{,}56$. Stimmt.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-mult-ddz-1
+#| zufall: |
+#|   k = 2..6
+#|   q = 12..39
+#|   bedingung: q % 10 != 0
+#|   a = k*q
+Berechne: ${{a/10}} : {{k}} =$ _[{{q/10}}]
+#| loesung
+${{a}} : {{k}} = {{q}}$, das Komma bleibt an derselben Stelle (eine Nachkommastelle): ${{a/10}} : {{k}} = {{q/10}}$. Probe: ${{q/10}} \cdot {{k}} = {{a/10}}$
+```
+
+::: {.hint}
+Teile ohne Komma und setze das Komma im Ergebnis an dieselbe Stelle. Probe mit Malnehmen.
+:::
+
+**Aufgabe 2** ★ Durch 10 und 100
+
+```{math-exercise}
+#| label: k6-mult-ddz-2
+#| zufall: |
+#|   a = 105..999
+#|   p = {10, 100}
+#|   bedingung: a % 10 != 0
+Berechne: ${{a/100}} : {{p}} =$ _[{{a/(100*p)}}]
+#| loesung
+Durch ${{p}}$: Das Komma wandert so viele Stellen nach links, wie ${{p}}$ Nullen hat. ${{a/100}} : {{p}} = {{a/(100*p)}}$
+```
+
+::: {.hint}
+Zähle die Nullen. So viele Stellen wandert das Komma nach links, fehlende Stellen füllst du mit Nullen.
+:::
+
+**Aufgabe 3** ★★ Zwei Nachkommastellen
+
+```{math-exercise}
+#| label: k6-mult-ddz-3
+#| zufall: |
+#|   k = 3..9
+#|   q = 111..399
+#|   bedingung: q % 10 != 0
+#|   a = k*q
+Berechne: ${{a/100}} : {{k}} =$ _[{{q/100}}]
+#| loesung
+${{a}} : {{k}} = {{q}}$, zwei Nachkommastellen: ${{a/100}} : {{k}} = {{q/100}}$. Probe: ${{q/100}} \cdot {{k}} = {{a/100}}$
+```
+
+::: {.hint}
+Beim Überschreiten des Kommas setzt du das Komma im Ergebnis. Danach teilst du ganz normal weiter.
+:::
+
+**Aufgabe 4** ★★ 🍕 Pizzaabend
+
+```{math-exercise}
+#| label: k6-mult-ddz-4
+#| zufall: |
+#|   name = {"Aylin", "Emil", "Mia", "Noah"}
+#|   k = 3..8
+#|   q = 150..450
+#|   bedingung: q % 5 == 0
+#|   a = k*q
+{{name}} und die anderen {{k - 1}} Kinder essen zusammen Pizza. Die Rechnung beträgt {{a/100|2}} €. Alle zahlen gleich viel.
+Wie viel Euro zahlt jedes Kind?
+
+Antwort: _[{{q/100}}] €
+#| loesung
+${{a/100|2}} : {{k}} = {{q/100|2}}$ €. Probe: ${{q/100|2}} \cdot {{k}} = {{a/100|2}}$ €
+```
+
+::: {.hint}
+Wie viele Personen teilen sich die Rechnung? Denk an die Person, die in der Aufgabe zuerst genannt wird.
+:::
+
+**Aufgabe 5** ★★★ Eine Null im Ergebnis
+
+```{math-exercise}
+#| label: k6-mult-ddz-5
+#| zufall: |
+#|   k = 2..9
+#|   d = 1..9
+#|   e = 1..9
+#|   q = 100*d + e
+#|   a = k*q
+Berechne: ${{a/100}} : {{k}} =$ _[{{q/100}}]
+#| loesung
+${{a/100}} : {{k}}$: Ganze $\to$ Zehntel $\to$ Hundertstel. Zehntel gehen nicht auf, also steht im Ergebnis eine **Null**: ${{q/100}}$.
+Probe: ${{q/100}} \cdot {{k}} = {{a/100}}$
+```
+
+::: {.hint}
+Wenn eine Stelle nicht aufgeht, schreibst du im Ergebnis eine Null und teilst bei der nächsten Stelle weiter.
+:::
+
+**Aufgabe 6** ★★★ 🍦 Auf Cent runden
+
+```{math-exercise}
+#| label: k6-mult-ddz-6
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   name = {"Ben", "Lea", "Noah", "Aylin"}
+#|   T = 5..20
+#|   k = {3, 6, 7}
+#|   bedingung: T % k != 0
+{{name}} und die anderen {{k - 1}} Kinder teilen sich {{T}} € aus der Ausflugskasse gerecht auf.
+Wie viel Euro bekommt jedes Kind? Runde auf Cent.
+
+Antwort: _[{{round(T/k, 2)}}] €
+#| loesung
+${{T}} : {{k}} = {{floor(T/k*10000)/10000}}\ldots$, auf Cent gerundet $\approx {{round(T/k, 2)}}$ €.
+```
+
+::: {.hint}
+Die Division geht nicht auf. Teile weiter, bis du mindestens drei Nachkommastellen hast, und runde dann auf zwei.
+:::
+
+## 2 · Durch eine Dezimalzahl teilen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Komma bei beiden verschieben"}
+Berechne $0{,}84 : 0{,}4$.
+
+::: {.schritt frage="Welche Zahl ist der Teiler, und wie viele Nachkommastellen hat sie?"}
+**Teiler untersuchen:** Der Teiler $0{,}4$ hat eine Nachkommastelle. Er soll eine natürliche Zahl werden.
+:::
+
+::: {.schritt frage="Was machst du mit beiden Zahlen?"}
+**Komma um eine Stelle nach rechts – bei beiden Zahlen:** $0{,}84 : 0{,}4 = 8{,}4 : 4$.
+
+::: {.warum}
+Man darf beide Zahlen mit derselben Zahl malnehmen, ohne dass sich das Ergebnis ändert (wie beim Erweitern eines Bruchs). Hier: beide mal 10.
+:::
+:::
+
+::: {.schritt}
+**Jetzt wie vorher:** $8{,}4 : 4 = 2{,}1$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-mult-ddd-1
+#| zufall: |
+#|   b = 2..9
+#|   q = 2..12
+#|   a = b*q
+Berechne: ${{a/10}} : {{b/10}} =$ _[{{q}}]
+#| loesung
+Beide Zahlen mal 10: ${{a/10}} : {{b/10}} = {{a}} : {{b}} = {{q}}$
+```
+
+::: {.hint}
+Verschiebe bei beiden Zahlen das Komma um eine Stelle nach rechts.
+:::
+
+**Aufgabe 2** ★ Ganze Zahl durch Dezimalzahl
+
+```{math-exercise}
+#| label: k6-mult-ddd-2
+#| zufall: |
+#|   N = 2..9
+#|   b = {1, 2, 5}
+Berechne: ${{N}} : {{b/10}} =$ _[{{N*10/b}}]
+#| loesung
+Beide Zahlen mal 10: ${{N}} : {{b/10}} = {{N*10}} : {{b}} = {{N*10/b}}$
+```
+
+::: {.hint}
+Eine ganze Zahl wird mal 10 genommen, indem du eine Null anhängst.
+:::
+
+**Aufgabe 3** ★★ Verschieden viele Nachkommastellen
+
+```{math-exercise}
+#| label: k6-mult-ddd-3
+#| zufall: |
+#|   b = 2..9
+#|   q = 11..39
+#|   bedingung: q % 10 != 0
+#|   a = q*b
+Berechne: ${{a/100}} : {{b/10}} =$ _[{{q/10}}]
+#| loesung
+Der Teiler hat eine Nachkommastelle: beide Zahlen mal 10. ${{a/100}} : {{b/10}} = {{a/10}} : {{b}} = {{q/10}}$
+```
+
+::: {.hint}
+Verschiebe das Komma bei beiden Zahlen um gleich viele Stellen, bis der Teiler eine natürliche Zahl ist.
+:::
+
+**Aufgabe 4** ★★ 🪚 Holzleisten im Werkunterricht
+
+```{math-exercise}
+#| label: k6-mult-ddd-4
+#| zufall: |
+#|   name = {"Emil", "Mia", "Ben", "Aylin"}
+#|   b = {2, 3, 4, 5, 6, 8}
+#|   q = 4..9
+#|   a = b*q
+#|   bedingung: a <= 40
+Im Werkunterricht sägt {{name}} aus einer Leiste von ${{a/10}}$ m Länge Stücke von je ${{b/10}}$ m ab.
+Wie viele Stücke werden es?
+
+Antwort: _[{{q}}] Stücke
+#| loesung
+${{a/10}} : {{b/10}} = {{a}} : {{b}} = {{q}}$ Stücke
+```
+
+::: {.hint}
+Wie oft passt die Länge eines Stücks in die ganze Leiste? Das ist eine Divisionsaufgabe.
+:::
+
+**Aufgabe 5** ★★ 🍬 Am Kiosk
+
+```{math-exercise}
+#| label: k6-mult-ddd-5
+#| zufall: |
+#|   name = {"Lea", "Noah", "Mia", "Ben"}
+#|   b = {20, 25, 30, 40, 45, 50, 60, 75, 80}
+#|   q = 3..12
+#|   a = q*b
+{{name}} hat {{a/100|2}} € und kauft Kaugummis für je {{b/100|2}} €. Wie viele Kaugummis bekommt {{name}} höchstens?
+
+Antwort: _[{{q}}] Stück
+#| loesung
+${{a/100|2}} : {{b/100|2}} = {{a}} : {{b}} = {{q}}$ Stück
+```
+
+::: {.hint}
+Wie oft passt der Preis eines Kaugummis in das Geld? Rechne beide Zahlen in Cent oder verschiebe das Komma.
+:::
+
+**Aufgabe 6** ★★ Das Ergebnis ist keine ganze Zahl.
+
+```{math-exercise}
+#| label: k6-mult-ddd-6
+#| zufall: |
+#|   b = {2, 4, 6, 8}
+#|   q = 2..9
+#|   a = b*q + b//2
+Berechne: ${{a/10}} : {{b/10}} =$ _[{{q + 0.5}}]
+#| loesung
+Beide Zahlen mal 10: ${{a}} : {{b}} = {{q}}$ Rest ${{b//2}}$. Der Rest ist die Hälfte des Teilers, also ist die erste Nachkommastelle eine 5: ${{q + 0.5}}$.
+
+Probe: ${{q + 0.5}} \cdot {{b/10}} = {{a/10}}$
+```
+
+::: {.hint}
+Der Rest ist genau halb so groß wie der Teiler. Was bedeutet das für die erste Nachkommastelle?
+:::
+
+**Aufgabe 7** ★★★ Größer, kleiner oder gleich?
+
+Entscheide **ohne zu rechnen**, ob das Ergebnis größer, kleiner oder gleich der ersten Zahl ist.
+
+```{math-exercise}
+#| label: k6-mult-ddd-7
+#| mode: string
+#| field-labels: a, b, c, d
+a) $8 : 0{,}5$ _[>] $8$
+b) $8 : 1{,}5$ _[<] $8$
+c) $0{,}6 : 0{,}3$ _[>] $0{,}6$
+d) $4{,}2 : 1$ _[=] $4{,}2$
+```
+
+::: {.hint}
+Teilen durch eine Zahl kleiner als 1 macht größer, durch eine Zahl größer als 1 macht kleiner, durch 1 bleibt gleich.
+:::
+
+::: {.solution}
+a) $0{,}5 < 1$, also größer. b) $1{,}5 > 1$, also kleiner. c) $0{,}3 < 1$, also größer. d) Durch 1 teilen ändert nichts.
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe: Was gehört in die Lücke?
+
+Welche Dezimalzahl musst du einsetzen? $3{,}6 : \square = 12$
+
+```{math-exercise}
+#| label: k6-mult-ddd-8
+_[0.3]
+```
+
+::: {.hint}
+Wenn $12$ das Ergebnis der Division ist, was ergibt dann $12$ mal die gesuchte Zahl?
+:::
+
+::: {.solution}
+Probe rückwärts: Teiler mal Ergebnis ergibt die geteilte Zahl: $\square \cdot 12 = 3{,}6$, also $\square = 3{,}6 : 12 = 0{,}3$.
+:::
