@@ -145,7 +145,9 @@ Nach einer Pause: diese Tabelle lesen, offene Schritte fortsetzen (Branches/work
 | 1 | K5 05 Geometrie-Grundbegriffe | `w1-k5-geo` | ✓ e685b6a | ✓ | ✓ 18e4a89 | gemergt + gepusht 18.12. |
 | 2 | K5 06 Umfang/Fläche, 07 Dreisatz, 08 Brüche, 09 Körper | `w2-k5-*` | ✓ | ✓ | ✓ | gemergt + gepusht 18.12. |
 | 3 | K5 00 Grundlagen + 04 Rechnen (nur Regel „nicht abwechselnd“) | `w3-k5-*` | ✓ | – | – | gemergt + gepusht 18.12. |
-| 4+ | Klasse 6 Rest (9 Themenfelder), dann 7, 8, … je 4 parallel | | | | | |
+| 4 | K6 01 Teiler, 02 Ganze Zahlen, 03 Quader, 06 Winkel/Symmetrie | `w4-k6-*` | ✓ | ✓ | ✓ | lokal gemergt, NICHT gepusht (18.12.) |
+| 5 | K6 Rest: 00 Grundlagen, 07 Multiplizieren, 08 Daten, 09 Zahlenfolgen, 10 Abbildungen | | | | | |
+| 6+ | Klasse 7, 8, … je 4 parallel | | | | | |
 
 **Pause 17.12. (Noah):** Uncommittet in main: Feedback ohne Anthropic-Vorauswahl (`ai-feedback.js`, `_quarto.yml`),
 kein coi-Neuladen + Python-Vorladen (`lernpfad.js`, `math-exercise.js` warmup) – Vorladen-Fix (requestIdleCallback-Argument)
@@ -176,3 +178,5 @@ Seitenleiste (Daten/Zahlen). Danach: messen, committen, pushen; Größen/Geometr
 
 
 **Stand 18.12.:** Klasse 5 komplett ausgebaut, alles gepusht. Nächster Schritt: Welle 4 = Klasse 6 Rest (9 Themenfelder, je 4 parallel; Prüfer + Nachbesserung wie gehabt).
+
+**Stand 18.12. (Welle 4):** 4 Themenfelder K6 gemergt (Seitenleiste neu, nativ 0 Fehler), NICHT gepusht. Offen: Browser-Sicht auf SVGs (Geodreieck K6 Winkel) nicht angesehen. Nächster Schritt: Welle 5 = K6 Rest (5 Themenfelder). Neue worktrees unter dem Scratchpad der aktuellen Sitzung anlegen.
