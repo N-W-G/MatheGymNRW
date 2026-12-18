@@ -1,56 +1,226 @@
 ---
-title: "Baumdiagramme und Pfadregeln"
-description: "Mehrstufige Zufallsexperimente mit Baumdiagrammen berechnen."
+title: "Baumdiagramme und die erste Pfadregel"
+description: "Mehrstufige Zufallsexperimente im Baumdiagramm darstellen, Pfade zählen und Pfadwahrscheinlichkeiten multiplizieren."
 engine: markdown
 ---
 
-Eine Urne enthält 3 rote und 2 blaue Kugeln. Es wird zweimal **mit Zurücklegen** gezogen.
-
-```{=html}
-<svg viewBox="0 0 420 200" width="420" role="img" aria-label="Baumdiagramm zweimal Ziehen mit Zurücklegen">
-  <g stroke="#3b5bdb" stroke-width="2" fill="none">
-    <path d="M20 100 L150 50 M20 100 L150 150 M170 50 L300 22 M170 50 L300 78 M170 150 L300 122 M170 150 L300 178"/>
-  </g>
-  <g font-size="14" fill="#2b3648">
-    <text x="152" y="55">r</text><text x="152" y="155">b</text>
-    <text x="304" y="26">r</text><text x="304" y="82">b</text><text x="304" y="126">r</text><text x="304" y="182">b</text>
-    <text x="70" y="65">3/5</text><text x="70" y="145">2/5</text>
-    <text x="225" y="28">3/5</text><text x="225" y="80">2/5</text><text x="225" y="128">3/5</text><text x="225" y="180">2/5</text>
-    <text x="330" y="26">9/25</text><text x="330" y="82">6/25</text><text x="330" y="126">6/25</text><text x="330" y="182">4/25</text>
-  </g>
-</svg>
-```
+Viele Zufallsexperimente bestehen aus **mehreren Schritten** hintereinander: zweimal würfeln, erst eine Münze und dann
+ein Glücksrad, mehrmals eine Kugel ziehen. Ein **Baumdiagramm** hilft dir, den Überblick zu behalten.
 
 ::: {.merke}
-- **1. Pfadregel (Produktregel)**: Die Wahrscheinlichkeit eines Pfades ist das **Produkt** der Wahrscheinlichkeiten entlang des Pfades: $P(rr) = \frac35 \cdot \frac35 = \frac{9}{25}$.
-- **2. Pfadregel (Summenregel)**: Gehören mehrere Pfade zu einem Ereignis, werden ihre Wahrscheinlichkeiten **addiert**: $P(\text{verschiedene Farben}) = \frac{6}{25} + \frac{6}{25} = \frac{12}{25}$.
+- Jeder Schritt ist eine **Stufe**, jede Möglichkeit ein **Ast**.
+- Ein **Pfad** führt von der Wurzel bis zum Ende. Er steht für ein Ergebnis, z. B. $KZ$ („erst Kopf, dann Zahl“).
+- Anzahl der Pfade = Anzahl der Äste der Stufen **multipliziert**.
+- An jedem Verzweigungspunkt ergeben die Wahrscheinlichkeiten der Äste zusammen $1$.
+- **1. Pfadregel (Produktregel):** Die Wahrscheinlichkeit eines Pfades ist das **Produkt** der Wahrscheinlichkeiten
+  entlang des Pfades.
 :::
 
-## Deine Aufgaben
+## 1 · Baumdiagramm lesen und Pfade zählen
 
-**Aufgabe 1:** Berechne mit dem Baumdiagramm oben.
+### Vorgemacht
+
+::: {.schrittweise titel="Münze zweimal werfen"}
+Eine Münze wird zweimal geworfen.
+
+{{< include _svg/muenze2.html >}}
+
+::: {.schritt frage="Wie viele Äste gehen von der Wurzel aus?"}
+Zwei: $K$ (Kopf) und $Z$ (Zahl). Das ist die **1. Stufe** (1. Wurf).
+:::
+
+::: {.schritt frage="Und wie geht es weiter?"}
+Von jedem Ast gehen wieder zwei Äste ab: die **2. Stufe** (2. Wurf).
+:::
+
+::: {.schritt frage="Wie viele Pfade gibt es?"}
+$2 \cdot 2 = 4$ Pfade, also vier Ergebnisse: $KK$, $KZ$, $ZK$, $ZZ$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🎡
+
+Ein Glücksrad mit drei gleich großen Farbfeldern (rot, blau, grün) wird gedreht, danach wird eine Münze geworfen.
+
+{{< include _svg/rad_muenze.html >}}
 
 ```{math-exercise}
-#| label: k8-mehr-baum-1
-#| mode: exact
+#| label: k8-mehr-bd-1
 #| field-labels: a, b
-a) $P(bb) =$ _[4/25]
-b) $P(\text{mindestens eine rote}) =$ _[21/25]
+a) Wie viele Äste gehen von der Wurzel aus? _[3]
+b) Wie viele Pfade hat der Baum? _[6]
 ```
 
 ::: {.hint}
-b) Gegenereignis: keine rote, also $bb$.
+Zähle die Enden der Pfade rechts im Baum.
 :::
 
 ::: {.solution}
-a) $\frac{4}{25}$ b) $1 - \frac{4}{25} = \frac{21}{25}$
+a) Drei Äste (rot, blau, grün). b) $3 \cdot 2 = 6$ Pfade.
 :::
 
-**Aufgabe 2:** Eine faire Münze wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit für dreimal Kopf?
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-mehr-bd-2
+#| zufall: |
+#|   n = 2..6
+#|   m = n == 2 and 4 or (n == 3 and 8 or (n == 4 and 16 or (n == 5 and 32 or 64)))
+Eine Münze wird {{n}}-mal geworfen. Wie viele Pfade hat das Baumdiagramm?
+
+Anzahl der Pfade: _[{{m}}]
+#| loesung
+Bei jedem Wurf verdoppelt sich die Zahl der Pfade: {{n}} Würfe ergeben ${{m}}$ Pfade.
+```
+
+::: {.hint}
+Mit jedem Wurf verdoppelt sich die Anzahl der Pfade.
+:::
+
+**Aufgabe 3** ★★ 🎲
+
+```{math-exercise}
+#| label: k8-mehr-bd-3
+#| field-labels: a, b
+#| zufall: |
+#|   a = 3..8
+Ein Glücksrad hat {{a}} gleich große Felder. Es wird einmal gedreht, danach wird ein Würfel geworfen.
+
+a) Wie viele Pfade hat der Baum? _[{{a*6}}]
+b) Wie viele davon beginnen mit dem ersten Feld des Glücksrads? _[6]
+#| loesung
+a) ${{a}} \cdot 6 = {{a*6}}$ Pfade. b) Nach dem ersten Feld gibt es für den Würfel 6 Möglichkeiten, also 6 Pfade.
+```
+
+::: {.hint}
+Anzahl der Äste der 1. Stufe mal Anzahl der Äste der 2. Stufe.
+:::
+
+**Aufgabe 4** ★★ 🧺
+
+In einem Korb liegen eine rote ($r$), eine blaue ($b$) und eine grüne ($g$) Kugel. Es wird **zweimal ohne Zurücklegen**
+gezogen. $rb$ bedeutet: erst rot, dann blau.
+
+{{< include _svg/urne3_oz.html >}}
+
+```{math-exercise}
+#| label: k8-mehr-bd-4
+#| field-labels: a, b, c
+a) Wie viele Pfade hat der Baum? _[6]
+b) Wie viele Pfade enthalten eine rote Kugel? _[4]
+c) Wie viele Pfade enthalten keine rote Kugel? _[2]
+```
+
+::: {.hint}
+Eine gezogene Kugel wird nicht zurückgelegt, deshalb kann derselbe Buchstabe nicht zweimal vorkommen.
+:::
+
+::: {.solution}
+a) $3 \cdot 2 = 6$. b) $rb, rg, br, gr$ sind vier Pfade. c) $bg$ und $gb$ sind zwei Pfade.
+:::
+
+**Aufgabe 5** ★★★
+
+Eine Münze wird **dreimal** geworfen.
+
+{{< include _svg/muenze3.html >}}
+
+```{math-exercise}
+#| label: k8-mehr-bd-5
+#| field-labels: a, b, c
+a) Bei wie vielen Pfaden fällt genau zweimal Kopf? _[3]
+b) Bei wie vielen Pfaden fällt mindestens einmal Zahl? _[7]
+c) Bei wie vielen Pfaden sind die ersten beiden Würfe gleich? _[4]
+```
+
+::: {.hint}
+b) Es hilft, die Pfade zu zählen, die **nicht** passen.
+:::
+
+::: {.solution}
+a) $KKZ, KZK, ZKK$: 3 Pfade. b) Alle 8 Pfade außer $KKK$: 7 Pfade. c) $KKK, KKZ, ZZK, ZZZ$: 4 Pfade.
+:::
+
+**Aufgabe 6** ★★ 🎁
+
+In einem Handyspiel gibt es nach jedem Level eine zufällige Belohnung: eine Münze, ein Schlüssel oder nichts
+(drei Möglichkeiten). Lena spielt mehrere Level nacheinander.
+
+```{math-exercise}
+#| label: k8-mehr-bd-6
+#| field-labels: a, b, c
+a) Wie viele Pfade hat der Baum nach 2 Leveln? _[9]
+b) Wie viele Pfade hat der Baum nach 3 Leveln? _[27]
+c) Wie viele Pfade enden in dreimal „nichts“? _[1]
+```
+
+::: {.hint}
+Bei jedem Level kommt der Faktor 3 dazu.
+:::
+
+::: {.solution}
+a) $3 \cdot 3 = 9$. b) $3 \cdot 3 \cdot 3 = 27$. c) Es gibt genau einen Pfad „nichts, nichts, nichts“.
+:::
+
+## 2 · Wahrscheinlichkeiten am Baum: die 1. Pfadregel
+
+Schreibst du die Wahrscheinlichkeiten an die Äste, kannst du jedes Pfadergebnis berechnen:
+Du **multiplizierst** entlang des Pfades. In diesem Abschnitt wird nach jedem Zug zurückgelegt (**mit Zurücklegen**),
+die Wahrscheinlichkeiten ändern sich also nicht. Du darfst Brüche, Dezimalzahlen oder Prozent eingeben (z. B. $\frac14$,
+$0{,}25$ oder $25\,\%$).
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zweimal ziehen mit Zurücklegen"}
+Eine Urne enthält 3 rote und 2 blaue Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist $P(rr)$?
+
+{{< include _svg/urne_mz.html >}}
+
+::: {.schritt frage="Wie groß ist die Wahrscheinlichkeit für Rot im 1. Zug?"}
+$P(r) = \frac{3}{5}$, denn 3 von 5 Kugeln sind rot.
+:::
+
+::: {.schritt frage="Und im 2. Zug?"}
+Die Kugel wurde zurückgelegt, also wieder $\frac35$.
+:::
+
+::: {.schritt}
+Pfad $rr$: $\frac35 \cdot \frac35 = \frac{9}{25}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k8-mehr-bd-7
+#| field-labels: a, b
+#| zufall: |
+#|   r = 1..5
+#|   b = 1..5
+#|   n = r + b
+#|   bedingung: n <= 8
+In einer Urne liegen {{r}} rote und {{b}} blaue Kugeln. Es wird zweimal **mit Zurücklegen** gezogen.
+
+a) $P(\text{rot im 1. Zug}) =$ _[{{r}}/{{n}}]
+b) $P(rr) =$ _[{{r*r}}/{{n*n}}]
+#| loesung
+a) $\frac{ {{r}} }{ {{n}} }$. b) $\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r}} }{ {{n}} } = \frac{ {{r*r}} }{ {{n*n}} }$.
+```
+
+::: {.hint}
+Beim Zurücklegen sind beide Züge gleich aufgebaut.
+:::
+
+**Aufgabe 8** ★ 🪙
+
+Eine faire Münze wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit für dreimal Kopf?
 
 ```{math-exercise}
 #| label: k8-mehr-baum-2
-#| mode: exact
 _[1/8]
 ```
 
@@ -59,53 +229,88 @@ $\frac12 \cdot \frac12 \cdot \frac12$.
 :::
 
 ::: {.solution}
-$\frac18$.
+$\frac12 \cdot \frac12 \cdot \frac12 = \frac18$.
 :::
 
-**Aufgabe 3:** Jetzt **ohne Zurücklegen** aus 3 roten und 2 blauen Kugeln: Wie groß ist $P(rr)$?
+**Aufgabe 9** ★★ 🎡
 
 ```{math-exercise}
-#| label: k8-mehr-baum-3
-#| mode: exact
-_[3/10]
+#| label: k8-mehr-bd-9
+#| field-labels: a, b
+#| zufall: |
+#|   n = {6, 8, 10}
+#|   g = 1..5
+#|   bedingung: g < n
+Ein Glücksrad hat {{n}} gleich große Felder, {{g}} davon sind Gewinnfelder. Es wird zweimal gedreht.
+
+a) $P(\text{zweimal Gewinn}) =$ _[{{g*g}}/{{n*n}}]
+b) $P(\text{zweimal Niete}) =$ _[{{(n-g)*(n-g)}}/{{n*n}}]
+#| loesung
+a) $\frac{ {{g}} }{ {{n}} } \cdot \frac{ {{g}} }{ {{n}} } = \frac{ {{g*g}} }{ {{n*n}} }$.
+b) Niete: $\frac{ {{n-g}} }{ {{n}} }$, also $\frac{ {{n-g}} }{ {{n}} } \cdot \frac{ {{n-g}} }{ {{n}} } = \frac{ {{(n-g)*(n-g)}} }{ {{n*n}} }$.
 ```
 
 ::: {.hint}
-Nach der ersten roten Kugel sind noch 2 rote von 4 Kugeln übrig.
+Bei b) brauchst du zuerst die Wahrscheinlichkeit für eine Niete.
 :::
 
-::: {.solution}
-$\frac35 \cdot \frac24 = \frac{6}{20} = \frac{3}{10}$.
-:::
+**Aufgabe 10** ★★ 🎡
 
-**Aufgabe 4:** Ein Würfel wird zweimal geworfen. Wie wahrscheinlich ist ein Pasch (zwei gleiche Zahlen)?
+Ein Glücksrad ist so eingeteilt: $P(\text{blau}) = 0{,}3$, $P(\text{gelb}) = 0{,}5$, der Rest ist rot. Es wird zweimal gedreht.
 
 ```{math-exercise}
-#| label: k8-mehr-baum-4
-#| mode: exact
-_[1/6]
-```
-
-::: {.hint}
-6 Pfade mit je $\frac{1}{36}$.
-:::
-
-::: {.solution}
-$6 \cdot \frac{1}{36} = \frac16$.
-:::
-
-**Aufgabe 5:** ⭐ Ein Basketballspieler trifft mit 70 % Wahrscheinlichkeit. Er wirft zweimal. Wie wahrscheinlich trifft er genau einmal? (Dezimalzahl)
-
-```{math-exercise}
-#| label: k8-mehr-baum-5
+#| label: k8-mehr-bd-10
 #| mode: numeric
-_[0.42]
+#| field-labels: a, b, c
+a) $P(\text{rot}) =$ _[0.2]
+b) $P(\text{blau, blau}) =$ _[0.09]
+c) $P(\text{gelb, rot}) =$ _[0.1]
 ```
 
 ::: {.hint}
-Treffer–Fehlwurf oder Fehlwurf–Treffer.
+Die Wahrscheinlichkeiten aller Farben ergeben zusammen 1.
 :::
 
 ::: {.solution}
-$0{,}7 \cdot 0{,}3 + 0{,}3 \cdot 0{,}7 = 0{,}42$.
+a) $1 - 0{,}3 - 0{,}5 = 0{,}2$. b) $0{,}3 \cdot 0{,}3 = 0{,}09$. c) $0{,}5 \cdot 0{,}2 = 0{,}1$.
+:::
+
+**Aufgabe 11** ★★★
+
+Aus einer Urne wird zweimal mit Zurücklegen gezogen. Es ist $P(rr) = \frac49$.
+
+```{math-exercise}
+#| label: k8-mehr-bd-11
+#| field-labels: a, b
+a) Wie groß ist die Wahrscheinlichkeit, in **einem** Zug rot zu ziehen? _[2/3]
+b) Die Urne enthält 6 Kugeln. Wie viele davon sind rot? _[4]
+```
+
+::: {.hint}
+Welche Zahl ergibt mit sich selbst multipliziert $\frac49$?
+:::
+
+::: {.solution}
+a) $\frac23 \cdot \frac23 = \frac49$. b) $\frac23$ von 6 Kugeln sind $4$ Kugeln.
+:::
+
+**Aufgabe 12** ★★ 🚌
+
+Der Schulbus kommt mit einer Wahrscheinlichkeit von 80 % pünktlich. Das Ergebnis eines Tages beeinflusst den nächsten
+Tag nicht. Lukas fährt zwei Tage hintereinander.
+
+```{math-exercise}
+#| label: k8-mehr-bd-12
+#| mode: numeric
+#| field-labels: a, b
+a) $P(\text{an beiden Tagen pünktlich}) =$ _[0.64]
+b) $P(\text{an beiden Tagen unpünktlich}) =$ _[0.04]
+```
+
+::: {.hint}
+Unpünktlich ist das Gegenteil von pünktlich: $1 - 0{,}8$.
+:::
+
+::: {.solution}
+a) $0{,}8 \cdot 0{,}8 = 0{,}64$. b) $0{,}2 \cdot 0{,}2 = 0{,}04$.
 :::

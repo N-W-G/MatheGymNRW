@@ -1,0 +1,132 @@
+---
+title: "Test: Mehrstufige Zufallsexperimente"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+Gib Wahrscheinlichkeiten als Bruch (z. B. 3/8), als Dezimalzahl (z. B. 0,375; Komma oder Punkt) oder in Prozent
+(z. B. 37,5 %) ein. Brüche musst du nicht kürzen.
+
+**Aufgabe 1 – Pfade zählen** (3 P.)
+
+```{math-exercise}
+#| label: k8-mehr-test-1
+#| thema: klasse-8/01-mehrstufig/01-baumdiagramme
+#| field-labels: a, b, c
+a) Eine Münze wird viermal geworfen. Wie viele Pfade hat das Baumdiagramm? _[16]
+b) Erst wird ein Würfel geworfen, dann eine Münze. Wie viele Pfade hat der Baum? _[12]
+c) Aus 4 verschiedenen Kugeln werden zwei **ohne Zurücklegen** nacheinander gezogen. Wie viele Pfade hat der Baum? _[12]
+```
+
+::: {.solution}
+a) $2^4 = 16$ b) $6 \cdot 2 = 12$ c) $4 \cdot 3 = 12$
+:::
+
+**Aufgabe 2 – Mit Zurücklegen** (3 P.): Eine Urne enthält 2 rote und 3 grüne Kugeln. Es wird zweimal **mit Zurücklegen** gezogen.
+
+```{math-exercise}
+#| label: k8-mehr-test-2
+#| thema: klasse-8/01-mehrstufig/01-baumdiagramme
+#| field-labels: a, b, c
+a) $P(rr) =$ _[4/25]
+b) $P(gg) =$ _[9/25]
+c) $P(\text{erst rot, dann grün}) =$ _[6/25]
+```
+
+::: {.solution}
+a) $\frac25 \cdot \frac25 = \frac{4}{25}$ b) $\frac35 \cdot \frac35 = \frac{9}{25}$ c) $\frac25 \cdot \frac35 = \frac{6}{25}$
+:::
+
+**Aufgabe 3 – Ohne Zurücklegen** (2 P.): Eine Urne enthält 4 rote und 3 blaue Kugeln. Es wird zweimal **ohne Zurücklegen** gezogen.
+
+```{math-exercise}
+#| label: k8-mehr-test-3
+#| thema: klasse-8/01-mehrstufig/02-ohne-zuruecklegen
+#| field-labels: a, b
+a) $P(rr) =$ _[2/7]
+b) $P(bb) =$ _[1/7]
+```
+
+::: {.solution}
+a) $\frac47 \cdot \frac36 = \frac{12}{42} = \frac27$ b) $\frac37 \cdot \frac26 = \frac{6}{42} = \frac17$
+:::
+
+**Aufgabe 4 – Summenregel und Gegenereignis** (2 P.): Gleiche Urne wie in Aufgabe 3 (4 rote, 3 blaue), zweimal ohne Zurücklegen gezogen.
+
+```{math-exercise}
+#| label: k8-mehr-test-4
+#| thema: klasse-8/01-mehrstufig/03-summenregel
+#| field-labels: a, b
+a) $P(\text{zwei verschiedene Farben}) =$ _[4/7]
+b) $P(\text{mindestens eine rote Kugel}) =$ _[6/7]
+```
+
+::: {.solution}
+a) $rb$: $\frac47 \cdot \frac36 = \frac27$, $br$: $\frac37 \cdot \frac46 = \frac27$. Zusammen $\frac47$.
+b) Gegenereignis $bb$ mit $\frac17$: $1 - \frac17 = \frac67$.
+:::
+
+**Aufgabe 5 – Sachaufgabe Bus** (2 P.): Der Bus kommt mit einer Wahrscheinlichkeit von 90 % pünktlich, Tag für Tag unabhängig. Mia fährt an zwei Tagen.
+
+```{math-exercise}
+#| label: k8-mehr-test-5
+#| thema: klasse-8/01-mehrstufig/01-baumdiagramme
+#| field-labels: a, b
+a) $P(\text{beide Tage pünktlich}) =$ _[0.81]
+b) $P(\text{genau an einem Tag pünktlich}) =$ _[0.18]
+```
+
+::: {.solution}
+a) $0{,}9 \cdot 0{,}9 = 0{,}81$ b) $0{,}9 \cdot 0{,}1 + 0{,}1 \cdot 0{,}9 = 0{,}18$
+:::
+
+**Aufgabe 6 – Mindestens einmal** (2 P.)
+
+```{math-exercise}
+#| label: k8-mehr-test-6
+#| thema: klasse-8/01-mehrstufig/03-summenregel
+#| field-labels: a, b
+a) Ein Würfel wird dreimal geworfen: $P(\text{mindestens eine Sechs}) =$ _[91/216]
+b) Eine Münze wird viermal geworfen: $P(\text{mindestens einmal Kopf}) =$ _[15/16]
+```
+
+::: {.solution}
+a) $1 - \left(\frac56\right)^3 = 1 - \frac{125}{216} = \frac{91}{216}$ b) $1 - \left(\frac12\right)^4 = \frac{15}{16}$
+:::
+
+**Aufgabe 7 – Simulation** (3 P.): Ein Spieler trifft mit 40 % Wahrscheinlichkeit. Du simulierst zwei Würfe mit Zufallsziffern: Die Ziffern $0, 1, 2, 3$ bedeuten Treffer, die Ziffern $4$ bis $9$ Fehlwurf. Jedes Ziffernpaar ist ein Durchgang:
+
+$12\;\;58\;\;07\;\;31\;\;46\;\;20\;\;93\;\;66\;\;03\;\;75$
+
+```{math-exercise}
+#| label: k8-mehr-test-7
+#| thema: klasse-8/01-mehrstufig/04-simulation
+#| field-labels: a, b, c
+a) Wie viele der 20 Ziffern stehen für „Treffer“? _[10]
+b) In wie vielen Durchgängen sind beide Würfe Treffer? _[4]
+c) Wie groß ist die relative Häufigkeit für „beide Treffer“? _[2/5]
+```
+
+::: {.solution}
+a) Treffer sind die Ziffern 0 bis 3; sie kommen in 12, 07, 31, 20, 93, 03 vor, zusammen 10 von 20 Ziffern. b) Beide Ziffern $\le 3$: $12, 31, 20, 03$ → 4 Durchgänge. c) $\frac{4}{10} = \frac25$.
+:::
+
+**Aufgabe 8 – Tombola** (2 P.): In einer Trommel liegen 5 Lose, 2 davon sind Gewinne. Es werden drei Lose ohne Zurücklegen gezogen.
+
+```{math-exercise}
+#| label: k8-mehr-test-8
+#| thema: klasse-8/01-mehrstufig/02-ohne-zuruecklegen
+#| field-labels: a, b
+a) $P(\text{kein Gewinn}) =$ _[1/10]
+b) $P(\text{mindestens ein Gewinn}) =$ _[9/10]
+```
+
+::: {.solution}
+a) Nur Nieten: $\frac35 \cdot \frac24 \cdot \frac13 = \frac{6}{60} = \frac{1}{10}$ b) $1 - \frac1{10} = \frac{9}{10}$
+:::
+
+:::
