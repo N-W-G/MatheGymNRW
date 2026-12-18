@@ -1,0 +1,391 @@
+---
+title: "Flächen und Einheiten"
+description: "Wiederholung aus Klasse 5: Fläche und Umfang von Rechteck und Quadrat, Flächeneinheiten umrechnen."
+engine: markdown
+---
+
+Für den Quader in Klasse 6 brauchst du Flächen und ihre Einheiten sicher. Los geht's mit einer kurzen Auffrischung! 📐
+
+::: {.merke}
+- **Fläche** (Rechteck): $A = a \cdot b$. **Quadrat:** $A = a \cdot a$.
+- **Umfang** (Rechteck): $u = 2 \cdot (a + b)$. **Quadrat:** $u = 4 \cdot a$.
+- Flächeneinheiten: **Schritt $100$**, zum Beispiel $1\,\text{m}^2 = 100\,\text{dm}^2$.
+:::
+
+## 1 · Flächeninhalt von Rechteck und Quadrat
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fläche eines Rechtecks"}
+Ein Rechteck ist $8$ cm lang und $5$ cm breit. Wie groß ist seine Fläche?
+
+::: {.schritt frage="Welche Rechnung?"}
+Länge mal Breite: $A = 8 \cdot 5$.
+:::
+
+::: {.schritt frage="Welche Einheit?"}
+Die Seiten sind in cm gemessen, also ist die Fläche in $\text{cm}^2$: $A = 40\,\text{cm}^2$.
+
+::: {.warum}
+$1\,\text{cm}^2$ ist ein Quadrat mit der Seitenlänge $1$ cm. Das Rechteck besteht aus $5$ Reihen mit je $8$ solchen Quadraten.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-grund-flaeche-1
+#| zufall: |
+#|   a = 4..14
+#|   b = 3..9
+Ein Rechteck ist ${{a}}$ cm lang und ${{b}}$ cm breit. Berechne seine Fläche.
+
+_[{{a*b}}] $\text{cm}^2$
+#| loesung
+$A = {{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Länge mal Breite.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-flaeche-2
+#| zufall: |
+#|   s = 3..15
+Ein Quadrat hat die Seitenlänge ${{s}}$ cm. Berechne seine Fläche.
+
+_[{{s*s}}] $\text{cm}^2$
+#| loesung
+$A = {{s}} \cdot {{s}} = {{s*s}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Beim Quadrat sind beide Seiten gleich lang.
+:::
+
+**Aufgabe 3** ★★ Fehlende Seite
+
+```{math-exercise}
+#| label: k6-grund-flaeche-3
+#| zufall: |
+#|   a = 4..12
+#|   b = 3..9
+#|   f = a * b
+Ein Rechteck hat die Fläche ${{f}}\,\text{cm}^2$ und ist ${{a}}$ cm lang. Wie breit ist es?
+
+_[{{b}}] cm
+#| loesung
+Länge mal Breite ist die Fläche: ${{a}} \cdot b = {{f}}$. Also $b = {{f}} : {{a}} = {{b}}$ cm.
+```
+
+::: {.hint}
+Welche Zahl mal die Länge ergibt die Fläche? Das ist eine Geteilt-Aufgabe.
+:::
+
+**Aufgabe 4** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-flaeche-4
+#| zufall: |
+#|   a = 12..30
+#|   b = 8..20
+Der Skatepark im Stadtteil ist ${{a}}$ m lang und ${{b}}$ m breit. Wie viele Quadratmeter Beton wurden für den Boden gebraucht?
+
+_[{{a*b}}] $\text{m}^2$
+#| loesung
+${{a}} \cdot {{b}} = {{a*b}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Die Maße sind in Metern. Welche Einheit hat dann die Fläche?
+:::
+
+**Aufgabe 5** ★★★ Seitenlänge gesucht
+
+```{math-exercise}
+#| label: k6-grund-flaeche-5
+#| zufall: |
+#|   s = 4..15
+#|   f = s * s
+Ein Quadrat hat die Fläche ${{f}}\,\text{cm}^2$. Welche Seitenlänge hat es?
+
+_[{{s}}] cm
+#| loesung
+Gesucht ist die Zahl, die mit sich selbst malgenommen ${{f}}$ ergibt: ${{s}} \cdot {{s}} = {{f}}$. Die Seite ist ${{s}}$ cm lang.
+```
+
+::: {.hint}
+Beim Quadrat sind beide Seiten gleich: Welche Zahl mal sich selbst ergibt die Fläche?
+:::
+
+## 2 · Umfang von Rechteck und Quadrat
+
+::: {.merke}
+Der **Umfang** ist der Weg einmal um die Figur herum. Er wird in $\text{cm}$, $\text{m}$ … gemessen, nicht in $\text{cm}^2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Umfang eines Rechtecks"}
+Ein Garten ist $12$ m lang und $7$ m breit. Wie lang ist der Zaun einmal um den Garten?
+
+::: {.schritt frage="Wie viele Seiten hat der Weg?"}
+Zwei lange und zwei kurze Seiten: $12 + 7 + 12 + 7$.
+:::
+
+::: {.schritt}
+Kürzer: $2 \cdot (12 + 7) = 2 \cdot 19 = 38$.
+:::
+
+::: {.schritt}
+Der Zaun ist $38$ m lang.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-grund-flaeche-6
+#| zufall: |
+#|   a = 5..20
+#|   b = 3..12
+Ein Rechteck ist ${{a}}$ cm lang und ${{b}}$ cm breit. Berechne seinen Umfang.
+
+_[{{2*(a + b)}}] cm
+#| loesung
+$u = 2 \cdot ({{a}} + {{b}}) = 2 \cdot {{a + b}} = {{2*(a + b)}}$ cm.
+```
+
+::: {.hint}
+Rechne zwei Längen plus zwei Breiten.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-flaeche-7
+#| zufall: |
+#|   s = 3..18
+Ein Quadrat hat die Seitenlänge ${{s}}$ cm. Berechne seinen Umfang.
+
+_[{{4*s}}] cm
+#| loesung
+$u = 4 \cdot {{s}} = {{4*s}}$ cm.
+```
+
+::: {.hint}
+Ein Quadrat hat vier gleich lange Seiten.
+:::
+
+**Aufgabe 3** ★★ Fehlende Seite
+
+```{math-exercise}
+#| label: k6-grund-flaeche-8
+#| zufall: |
+#|   a = 6..20
+#|   b = 3..12
+#|   u = 2 * (a + b)
+Ein Rechteck hat den Umfang ${{u}}$ cm und ist ${{a}}$ cm lang. Wie breit ist es?
+
+_[{{b}}] cm
+#| loesung
+Die Hälfte des Umfangs ist ${{u}} : 2 = {{u//2}}$ cm (eine Länge plus eine Breite). Dann ${{u//2}} - {{a}} = {{b}}$ cm.
+```
+
+::: {.hint}
+Die Hälfte des Umfangs besteht aus einer Länge und einer Breite.
+:::
+
+**Aufgabe 4** ★★ 🌳 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-flaeche-9
+#| zufall: |
+#|   a = 10..25
+#|   b = 6..15
+Der Schulgarten ist ${{a}}$ m lang und ${{b}}$ m breit. Er soll ganz eingezäunt werden, nur das Tor ist $2$ m breit und bekommt keinen Zaun. Wie viele Meter Zaun werden gebraucht?
+
+_[{{2*(a + b) - 2}}] m
+#| loesung
+Umfang: $2 \cdot ({{a}} + {{b}}) = {{2*(a + b)}}$ m. Ohne Tor: ${{2*(a + b)}} - 2 = {{2*(a + b) - 2}}$ m.
+```
+
+::: {.hint}
+Rechne zuerst den ganzen Umfang aus, dann das Tor abziehen.
+:::
+
+**Aufgabe 5** ★★ Umfang und Fläche
+
+```{math-exercise}
+#| label: k6-grund-flaeche-10
+#| zufall: |
+#|   s = 3..15
+#|   u = 4 * s
+Ein Quadrat hat den Umfang ${{u}}$ cm. Welche Fläche hat es?
+
+_[{{s*s}}] $\text{cm}^2$
+#| loesung
+Seite: ${{u}} : 4 = {{s}}$ cm. Fläche: ${{s}} \cdot {{s}} = {{s*s}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Erst die Seitenlänge aus dem Umfang bestimmen.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-grund-flaeche-11
+Ein Rechteck hat den Umfang $20$ cm. Die Seitenlängen sind ganze Zentimeter. Welche größte Fläche kann so ein Rechteck haben?
+
+_[25] $\text{cm}^2$
+```
+
+::: {.hint}
+Probiere alle Möglichkeiten für Länge und Breite aus (Länge plus Breite ergibt $10$).
+:::
+
+::: {.solution}
+Länge plus Breite sind $10$ cm: $1 \cdot 9 = 9$, $2 \cdot 8 = 16$, $3 \cdot 7 = 21$, $4 \cdot 6 = 24$, $5 \cdot 5 = 25$. Am größten ist die Fläche beim Quadrat: $25\,\text{cm}^2$.
+:::
+
+## 3 · Flächeneinheiten umrechnen
+
+::: {.merke}
+| Einheit | Umrechnung |
+|---|---|
+| $1\,\text{m}^2$ | $= 100\,\text{dm}^2$ |
+| $1\,\text{dm}^2$ | $= 100\,\text{cm}^2$ |
+| $1\,\text{cm}^2$ | $= 100\,\text{mm}^2$ |
+| $1\,\text{a}$ (Ar) | $= 100\,\text{m}^2$ |
+| $1\,\text{ha}$ (Hektar) | $= 100\,\text{a} = 10\,000\,\text{m}^2$ |
+
+Von **groß nach klein**: mal $100$. Von **klein nach groß**: durch $100$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="3 m² in dm²"}
+Wandle $3\,\text{m}^2$ in $\text{dm}^2$ um.
+
+::: {.schritt frage="Groß nach klein – was passiert?"}
+Von $\text{m}^2$ nach $\text{dm}^2$ geht es zur kleineren Einheit. Die Zahl wird größer: mal $100$.
+:::
+
+::: {.schritt}
+$3 \cdot 100 = 300$. Also $3\,\text{m}^2 = 300\,\text{dm}^2$.
+
+::: {.warum}
+$1\,\text{m}^2$ ist ein Quadrat mit $10\,\text{dm}$ Seitenlänge. Es passen $10 \cdot 10 = 100$ Quadrate zu $1\,\text{dm}^2$ hinein.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-grund-flaeche-12
+#| zufall: |
+#|   n = 2..40
+Wandle um: ${{n}}\,\text{m}^2 =$ _[{{n*100}}] $\text{dm}^2$
+#| loesung
+Zur kleineren Einheit: mal $100$. ${{n}} \cdot 100 = {{n*100}}$.
+```
+
+::: {.hint}
+Eine kleinere Einheit heißt: mehr Stücke, also mal $100$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-flaeche-13
+#| zufall: |
+#|   n = 2..40
+Wandle um: ${{n}}\,\text{cm}^2 =$ _[{{n*100}}] $\text{mm}^2$
+#| loesung
+Zur kleineren Einheit: mal $100$. ${{n}} \cdot 100 = {{n*100}}$.
+```
+
+::: {.hint}
+Eine kleinere Einheit heißt: mehr Stücke, also mal $100$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k6-grund-flaeche-14
+#| zufall: |
+#|   n = 2..60
+Wandle um: ${{n*100}}\,\text{dm}^2 =$ _[{{n}}] $\text{m}^2$
+#| loesung
+Zur größeren Einheit: durch $100$. ${{n*100}} : 100 = {{n}}$.
+```
+
+::: {.hint}
+Eine größere Einheit heißt: weniger Stücke, also geteilt durch $100$.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k6-grund-flaeche-15
+#| zufall: |
+#|   n = 2..40
+Wandle um: ${{n}}\,\text{ha} =$ _[{{n*10000}}] $\text{m}^2$
+#| loesung
+$1\,\text{ha} = 10\,000\,\text{m}^2$. ${{n}} \cdot 10\,000 = {{n*10000}}$.
+```
+
+::: {.hint}
+Ein Hektar sind zwei Schritte à $100$.
+:::
+
+**Aufgabe 5** ★★ Welches Zeichen passt?
+
+```{math-exercise}
+#| label: k6-grund-flaeche-16
+#| mode: string
+#| field-labels: a, b, c, d
+a) $450\,\text{dm}^2$ _[>] $4\,\text{m}^2$
+b) $3\,\text{m}^2$ _[=] $300\,\text{dm}^2$
+c) $60\,\text{cm}^2$ _[<] $1\,\text{dm}^2$
+d) $2\,\text{ha}$ _[>] $15\,000\,\text{m}^2$
+```
+
+::: {.hint}
+Rechne beide Seiten in dieselbe Einheit um.
+:::
+
+::: {.solution}
+a) $450\,\text{dm}^2 = 4{,}5\,\text{m}^2 \gt 4\,\text{m}^2$ b) $3\,\text{m}^2 = 300\,\text{dm}^2$ c) $1\,\text{dm}^2 = 100\,\text{cm}^2 \gt 60\,\text{cm}^2$ d) $2\,\text{ha} = 20\,000\,\text{m}^2 \gt 15\,000\,\text{m}^2$
+:::
+
+**Aufgabe 6** ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-flaeche-17
+#| zufall: |
+#|   a = {90, 100, 110}
+#|   b = {60, 70}
+#|   f = a * b
+Ein Fußballplatz ist ${{a}}$ m lang und ${{b}}$ m breit. Wie viel Ar ($1\,\text{a} = 100\,\text{m}^2$) ist das?
+
+_[{{f//100}}] a
+#| loesung
+$A = {{a}} \cdot {{b}} = {{f}}\,\text{m}^2$. Durch $100$ geteilt: ${{f//100}}$ a.
+```
+
+::: {.hint}
+Erst die Fläche in $\text{m}^2$, dann in Ar umrechnen.
+:::

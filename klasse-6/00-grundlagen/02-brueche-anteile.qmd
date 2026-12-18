@@ -1,0 +1,302 @@
+---
+title: "Brüche als Anteile"
+description: "Wiederholung aus Klasse 5: Anteile als Bruch schreiben und Bruchteile von Größen berechnen."
+engine: markdown
+---
+
+Brüche brauchst du in Klasse 6 ständig. Hier holst du dir zurück, was ein Bruch ist und wie du einen **Teil von etwas** ausrechnest. 🍕
+
+::: {.merke}
+**Bruch = Anteil vom Ganzen.** Beim Bruch $\frac{3}{8}$ ist das Ganze in $8$ gleich große Teile geteilt (**Nenner**) und $3$ davon werden genommen (**Zähler**).
+:::
+
+## 1 · Anteile als Bruch schreiben
+
+Brüche tippst du in die Antwortfelder mit Schrägstrich, zum Beispiel 3/8.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Pizza"}
+Eine Pizza ist in $8$ gleich große Stücke geschnitten. Mia isst $3$ Stücke. Welcher Anteil ist das?
+
+::: {.schritt frage="Wie viele Stücke hat das Ganze?"}
+Das Ganze besteht aus $8$ gleich großen Stücken. Das ist der **Nenner**: $8$.
+:::
+
+::: {.schritt frage="Wie viele Stücke betrifft die Frage?"}
+Mia isst $3$ Stücke. Das ist der **Zähler**: $3$.
+:::
+
+::: {.schritt}
+Mia isst $\frac{3}{8}$ der Pizza. Übrig bleiben $8 - 3 = 5$ Stücke, also $\frac{5}{8}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🍕
+
+```{math-exercise}
+#| label: k6-grund-bruch-1
+#| zufall: |
+#|   n = {4, 6, 8, 10, 12}
+#|   a = 1..11
+#|   bedingung: a < n
+Eine Pizza ist in ${{n}}$ gleich große Stücke geschnitten. Mia isst ${{a}}$ Stücke. Welchen Anteil der Pizza hat sie gegessen?
+
+_[{{a}}/{{n}}]
+#| loesung
+${{a}}$ von ${{n}}$ Stücken: $\frac{ {{a}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Tippe den Bruch mit Schrägstrich, zum Beispiel 3/8.
+:::
+
+**Aufgabe 2** ★ 🍫
+
+```{math-exercise}
+#| label: k6-grund-bruch-2
+#| zufall: |
+#|   n = {4, 6, 8, 10, 12}
+#|   a = 1..11
+#|   bedingung: a < n
+Eine Tafel Schokolade ist in ${{n}}$ gleich große Stücke geteilt. Ben isst ${{a}}$ Stücke. Welcher Anteil der Tafel ist übrig?
+
+_[{{n - a}}/{{n}}]
+#| loesung
+Übrig sind ${{n}} - {{a}} = {{n - a}}$ Stücke von ${{n}}$: $\frac{ {{n - a}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Zähle zuerst, wie viele Stücke übrig sind.
+:::
+
+**Aufgabe 3** ★ Welcher Anteil des Rechtecks ist gefärbt?
+
+```{=html}
+<svg viewBox="0 0 220 50" width="220" role="img" aria-label="Rechteck in 8 gleich große Felder geteilt, 5 davon gefärbt">
+  <g stroke="#2b3648" stroke-width="1.5">
+    <rect x="5" y="5" width="125" height="30" fill="#ffb84d"/>
+    <rect x="5" y="5" width="200" height="30" fill="none"/>
+    <path d="M30 5V35M55 5V35M80 5V35M105 5V35M130 5V35M155 5V35M180 5V35"/>
+  </g>
+</svg>
+```
+
+```{math-exercise}
+#| label: k6-grund-bruch-3
+_[5/8]
+```
+
+::: {.hint}
+Zähle alle Felder und dann die gefärbten.
+:::
+
+::: {.solution}
+$8$ gleich große Felder, $5$ davon gefärbt: $\frac{5}{8}$.
+:::
+
+**Aufgabe 4** ★★ 🎒
+
+```{math-exercise}
+#| label: k6-grund-bruch-4
+#| zufall: |
+#|   n = 20..30
+#|   m = 8..16
+#|   bedingung: m < n
+In Leas Klasse sind ${{n}}$ Kinder, davon ${{m}}$ Mädchen. Welcher Anteil der Klasse sind die Jungen?
+
+_[{{n - m}}/{{n}}]
+#| loesung
+Jungen: ${{n}} - {{m}} = {{n - m}}$. Anteil: $\frac{ {{n - m}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Frage nach den Jungen, nicht nach den Mädchen!
+:::
+
+**Aufgabe 5** ★★ 🎂 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-bruch-5
+#| zufall: |
+#|   n = {12, 16, 20}
+#|   a = 3..7
+#|   b = 2..5
+#|   bedingung: n - a - b >= 2
+Zu Aylins Geburtstag wird eine Torte in ${{n}}$ gleich große Stücke geschnitten. Die Gäste essen ${{a}}$ Stücke, ${{b}}$ Stücke bekommt Aylins Oma mit nach Hause. Welcher Anteil der Torte ist noch auf dem Teller?
+
+_[{{n - a - b}}/{{n}}]
+#| loesung
+${{a}} + {{b}} = {{a + b}}$ Stücke sind weg. Es bleiben ${{n - a - b}}$ von ${{n}}$ Stücken: $\frac{ {{n - a - b}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Zähle zuerst, wie viele Stücke insgesamt weg sind.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k6-grund-bruch-6
+Emil hat $5$ Kästchen. $2$ davon malt er an, $3$ bleiben weiß. Er schreibt: „Angemalt ist $\frac{2}{3}$ der Kästchen.“ Das ist falsch. Welcher Bruch ist richtig?
+
+_[2/5]
+```
+
+::: {.hint}
+Der Nenner zählt **alle** Teile des Ganzen, nicht nur die übrigen.
+:::
+
+::: {.solution}
+Das Ganze sind $5$ Kästchen, $2$ sind angemalt: $\frac{2}{5}$. Emil hat angemalte mit weißen verglichen statt mit allen.
+:::
+
+## 2 · Bruchteile von Größen
+
+::: {.merke}
+**Bruchteil berechnen:** Erst durch den **Nenner** teilen (ein Teil), dann mit dem **Zähler** malnehmen. Beispiel: $\frac{3}{4}$ von $24$ → $24 : 4 = 6$, dann $6 \cdot 3 = 18$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="3/4 von 24 €"}
+Berechne $\frac{3}{4}$ von $24$ €.
+
+::: {.schritt frage="Wie groß ist ein Viertel?"}
+Teile durch den Nenner: $24 : 4 = 6$. Ein Viertel sind $6$ €.
+:::
+
+::: {.schritt frage="Und drei Viertel?"}
+Nimm mit dem Zähler mal: $3 \cdot 6 = 18$.
+:::
+
+::: {.schritt}
+$\frac{3}{4}$ von $24$ € sind $18$ €.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 💶
+
+```{math-exercise}
+#| label: k6-grund-bruch-7
+#| zufall: |
+#|   n = {2, 3, 4, 5, 10}
+#|   q = 2..12
+#|   a = n * q
+Berechne $\frac{1}{ {{n}} }$ von ${{a}}$ €.
+
+_[{{q}}] €
+#| loesung
+${{a}} : {{n}} = {{q}}$ €.
+```
+
+::: {.hint}
+Bei $1$ im Zähler wird nur geteilt.
+:::
+
+**Aufgabe 2** ★ 💶
+
+```{math-exercise}
+#| label: k6-grund-bruch-8
+#| zufall: |
+#|   n = {3, 4, 5, 6, 8, 10}
+#|   z = 2..9
+#|   q = 2..12
+#|   a = n * q
+#|   bedingung: z < n
+Berechne $\frac{ {{z}} }{ {{n}} }$ von ${{a}}$ €.
+
+_[{{z*q}}] €
+#| loesung
+Ein Teil: ${{a}} : {{n}} = {{q}}$. Dann ${{z}} \cdot {{q}} = {{z*q}}$ €.
+```
+
+::: {.hint}
+Erst durch den Nenner teilen, dann mal Zähler.
+:::
+
+**Aufgabe 3** ★★ Größen umrechnen
+
+```{math-exercise}
+#| label: k6-grund-bruch-9
+#| zufall: |
+#|   n = {2, 4, 5, 10}
+#|   z = 1..9
+#|   m = 1..4
+#|   bedingung: z < n
+Wie viel Gramm sind $\frac{ {{z}} }{ {{n}} }$ von ${{m}}$ kg?
+
+_[{{m*1000//n*z}}] g
+#| loesung
+${{m}}$ kg $= {{m*1000}}$ g. Ein Teil: ${{m*1000}} : {{n}} = {{m*1000//n}}$ g. Mal ${{z}}$: ${{m*1000//n*z}}$ g.
+```
+
+::: {.hint}
+Wandle zuerst in die kleinere Einheit um: $1$ kg sind $1\,000$ g.
+:::
+
+**Aufgabe 4** ★★ 🎒 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-bruch-10
+#| zufall: |
+#|   n = {4, 5, 10}
+#|   q = 20..60
+#|   a = n * q
+#|   z = 1..9
+#|   bedingung: z < n
+Die Klassenfahrt kostet insgesamt ${{a}}$ €. Der Förderverein zahlt $\frac{ {{z}} }{ {{n}} }$ davon. Wie viel Euro übernimmt der Förderverein?
+
+_[{{z*q}}] €
+#| loesung
+Ein Teil: ${{a}} : {{n}} = {{q}}$ €. Mal ${{z}}$: ${{z*q}}$ €.
+```
+
+::: {.hint}
+Das Ganze sind die Gesamtkosten.
+:::
+
+**Aufgabe 5** ★★★ Ganzes gesucht
+
+```{math-exercise}
+#| label: k6-grund-bruch-11
+#| zufall: |
+#|   n = {4, 5, 8}
+#|   z = 2..7
+#|   q = 10..30
+#|   bedingung: z < n
+#|   bedingung: n * q >= 80
+#|   bedingung: n * q <= 120
+#|   w = z * q
+#|   g = n * q
+Von einer Tafel Schokolade sind $\frac{ {{z}} }{ {{n}} }$ gegessen. Das sind ${{w}}$ Gramm. Wie schwer war die ganze Tafel?
+
+_[{{g}}] g
+#| loesung
+${{z}}$ Teile wiegen ${{w}}$ g, also wiegt ein Teil ${{w}} : {{z}} = {{q}}$ g. Das Ganze hat ${{n}}$ Teile: ${{n}} \cdot {{q}} = {{g}}$ g.
+```
+
+::: {.hint}
+Rechne rückwärts: Erst ein Teil, dann das Ganze.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-grund-bruch-12
+Ein Blechkuchen vom Schulfest ist in $24$ Stücke geschnitten. Mia isst $\frac{1}{4}$ des Kuchens. Ben isst danach die Hälfte vom Rest. Wie viele Stücke bleiben übrig?
+
+_[9] Stücke
+```
+
+::: {.hint}
+Bens Hälfte bezieht sich nur auf das, was Mia übrig gelassen hat.
+:::
+
+::: {.solution}
+Mia: $24 : 4 = 6$ Stücke. Rest: $18$. Ben: $18 : 2 = 9$. Übrig: $18 - 9 = 9$ Stücke.
+:::

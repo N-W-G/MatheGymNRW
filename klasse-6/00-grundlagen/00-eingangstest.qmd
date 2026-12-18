@@ -1,0 +1,178 @@
+---
+title: "Eingangstest: Was kannst du aus Klasse 5?"
+description: "Wiederholungstest zu Klasse 5: Rechengesetze, Brüche, Flächen und Daten."
+test: eingang
+engine: markdown
+---
+
+Hier testest du, was du aus Klasse 5 mitbringst. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest – ganz ohne Note. Brüche gibst du mit Schrägstrich ein, zum Beispiel 3/8.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Runden**
+
+```{math-exercise}
+#| label: k6-grund-eingang-1
+#| thema: klasse-6/00-grundlagen/01-zahlen-rechengesetze
+#| field-labels: auf Zehner, auf Hunderter, auf Tausender
+Runde die Zahl $48\,762$:
+
+auf Zehner: _[48760] auf Hunderter: _[48800] auf Tausender: _[49000]
+```
+
+::: {.solution}
+$48\,760$, $48\,800$, $49\,000$.
+:::
+
+**Aufgabe 2 – Punkt vor Strich und Klammern**
+
+```{math-exercise}
+#| label: k6-grund-eingang-2
+#| thema: klasse-6/00-grundlagen/01-zahlen-rechengesetze
+#| field-labels: a, b, c, d
+a) $15 + 4 \cdot 6 =$ _[39]
+b) $(15 + 4) \cdot 6 =$ _[114]
+c) $80 - 36 : 4 =$ _[71]
+d) $(80 - 36) : 4 =$ _[11]
+```
+
+::: {.solution}
+a) $15 + 24 = 39$ b) $19 \cdot 6 = 114$ c) $80 - 9 = 71$ d) $44 : 4 = 11$
+:::
+
+**Aufgabe 3 – Geschickt rechnen**
+
+```{math-exercise}
+#| label: k6-grund-eingang-3
+#| thema: klasse-6/00-grundlagen/01-zahlen-rechengesetze
+#| field-labels: a, b
+a) $4 \cdot 37 \cdot 25 =$ _[3700]
+b) $26 \cdot 99 =$ _[2574]
+```
+
+::: {.solution}
+a) $(4 \cdot 25) \cdot 37 = 3\,700$ b) $26 \cdot 100 - 26 = 2\,574$
+:::
+
+**Aufgabe 4 – Sachaufgabe: Einkauf** 🥖
+
+```{math-exercise}
+#| label: k6-grund-eingang-4
+#| thema: klasse-6/00-grundlagen/01-zahlen-rechengesetze
+Mia kauft $4$ Brötchen für je $1$ € und $3$ Brezeln für je $2$ €. Wie viel Euro bezahlt sie insgesamt?
+
+_[10] €
+```
+
+::: {.solution}
+$4 \cdot 1 + 3 \cdot 2 = 4 + 6 = 10$ €.
+:::
+
+**Aufgabe 5 – Brüche als Anteile**
+
+```{math-exercise}
+#| label: k6-grund-eingang-5
+#| thema: klasse-6/00-grundlagen/02-brueche-anteile
+#| field-labels: gegessen, übrig
+Eine Pizza ist in $8$ gleich große Stücke geschnitten. Ben isst $3$ Stücke.
+
+Anteil gegessen: _[3/8] Anteil übrig: _[5/8]
+```
+
+::: {.solution}
+Gegessen: $\frac{3}{8}$. Übrig: $8 - 3 = 5$ Stücke, also $\frac{5}{8}$.
+:::
+
+**Aufgabe 6 – Bruchteile von Größen**
+
+```{math-exercise}
+#| label: k6-grund-eingang-6
+#| thema: klasse-6/00-grundlagen/02-brueche-anteile
+#| field-labels: a, b, c
+a) $\frac{1}{5}$ von $40$ € = _[8] €
+b) $\frac{3}{4}$ von $60$ kg = _[45] kg
+c) Von einer Tafel sind $\frac{2}{3}$ gegessen. Das sind $60$ g. Die ganze Tafel wiegt _[90] g.
+```
+
+::: {.solution}
+a) $40 : 5 = 8$ b) $60 : 4 = 15$, $15 \cdot 3 = 45$ c) $60 : 2 = 30$ ein Drittel, $3 \cdot 30 = 90$
+:::
+
+**Aufgabe 7 – Fläche und Umfang**
+
+```{math-exercise}
+#| label: k6-grund-eingang-7
+#| thema: klasse-6/00-grundlagen/03-flaechen-einheiten
+#| field-labels: Fläche, Umfang
+Ein Rechteck ist $9$ cm lang und $4$ cm breit.
+
+Fläche: _[36] $\text{cm}^2$ Umfang: _[26] cm
+```
+
+::: {.solution}
+$A = 9 \cdot 4 = 36\,\text{cm}^2$. $u = 2 \cdot (9 + 4) = 26$ cm.
+:::
+
+**Aufgabe 8 – Flächeneinheiten**
+
+```{math-exercise}
+#| label: k6-grund-eingang-8
+#| thema: klasse-6/00-grundlagen/03-flaechen-einheiten
+#| field-labels: a, b, c
+a) $5\,\text{m}^2 =$ _[500] $\text{dm}^2$
+b) $700\,\text{cm}^2 =$ _[7] $\text{dm}^2$
+c) $3\,\text{ha} =$ _[30000] $\text{m}^2$
+```
+
+::: {.solution}
+a) $500$ b) $7$ c) $30\,000$
+:::
+
+**Aufgabe 9 – Daten auswerten**
+
+```{math-exercise}
+#| label: k6-grund-eingang-9
+#| thema: klasse-6/00-grundlagen/04-daten
+#| field-labels: Spannweite, Mittelwert, Median
+Fünf Kinder haben diese Punktzahlen beim Dosenwerfen: $3$, $9$, $4$, $9$, $5$.
+
+Spannweite: _[6] Mittelwert: _[6] Median: _[5]
+```
+
+::: {.solution}
+Spannweite: $9 - 3 = 6$. Mittelwert: $30 : 5 = 6$. Geordnet: $3, 4, 5, 9, 9$ – der Median ist $5$.
+:::
+
+**Aufgabe 10 – Sachaufgabe: Diagramm lesen** 🍎
+
+In der großen Pause wurden Snacks verkauft. Das Säulendiagramm zeigt, wie viele es waren:
+
+```{=html}
+<svg viewBox="0 0 300 170" width="300" role="img" aria-label="Säulendiagramm: Apfelstücke 12, Brezeln 9, Müsliriegel 5">
+  <g stroke="#c9d1de" stroke-width="1" fill="none"><path d="M30 131H290M30 122H290M30 113H290M30 104H290M30 95H290M30 86H290M30 77H290M30 68H290M30 59H290M30 50H290M30 41H290M30 32H290M30 23H290"/></g>
+  <g stroke="#2b3648" stroke-width="1.5" fill="none"><path d="M30 10V140H290"/></g>
+  <g fill="#ffb84d" stroke="#2b3648" stroke-width="1.5">
+    <rect x="50" y="32" width="45" height="108"/>
+    <rect x="125" y="59" width="45" height="81"/>
+    <rect x="200" y="95" width="45" height="45"/>
+  </g>
+  <g font-size="12" fill="#2b3648" text-anchor="middle">
+    <text x="72" y="156">Apfel</text><text x="147" y="156">Brezel</text><text x="222" y="156">Riegel</text>
+  </g>
+  <g font-size="11" fill="#2b3648" text-anchor="end"><text x="25" y="144">0</text><text x="25" y="126">2</text><text x="25" y="108">4</text><text x="25" y="90">6</text><text x="25" y="72">8</text><text x="25" y="54">10</text><text x="25" y="36">12</text></g>
+  <g stroke="#2b3648" stroke-width="1"><path d="M27 140H33M27 131H33M27 122H33M27 113H33M27 104H33M27 95H33M27 86H33M27 77H33M27 68H33M27 59H33M27 50H33M27 41H33M27 32H33M27 23H33"/></g>
+</svg>
+```
+
+```{math-exercise}
+#| label: k6-grund-eingang-10
+#| thema: klasse-6/00-grundlagen/04-daten
+#| field-labels: insgesamt, mehr
+Insgesamt wurden _[26] Snacks verkauft. Von Apfelstücken wurden _[3] Stück mehr verkauft als von Brezeln.
+```
+
+::: {.solution}
+Apfel $12$, Brezel $9$, Riegel $5$. Insgesamt: $12 + 9 + 5 = 26$. Apfel mehr als Brezel: $12 - 9 = 3$.
+:::
+
+:::

@@ -1,20 +1,181 @@
 ---
 title: "Natürliche Zahlen und Rechengesetze"
-description: "Wiederholung aus Klasse 5: große Zahlen, Rechengesetze, Punkt vor Strich."
+description: "Wiederholung aus Klasse 5: große Zahlen runden, Punkt vor Strich, geschickt rechnen."
 engine: markdown
 ---
 
-Bevor es mit Teilern, negativen Zahlen und Brüchen weitergeht, frischst du hier das Wichtigste aus Klasse 5 auf.
+Bevor es mit Teilern, negativen Zahlen und Brüchen weitergeht, frischst du hier das Wichtigste aus Klasse 5 auf. Keine Sorge: Es ist nur eine kurze Auffrischung. 🚀
 
 ::: {.merke}
+- **Runden:** Schau auf die Ziffer *rechts* von der Rundungsstelle. Bei $0$ bis $4$ abrunden, bei $5$ bis $9$ aufrunden.
 - **Klammern zuerst**, dann **Punkt vor Strich**, sonst von links nach rechts.
-- **Vertauschungs- und Verbindungsgesetz** (bei $+$ und $\cdot$): geschickt zusammenfassen, z. B. $4 \cdot 37 \cdot 25 = (4 \cdot 25) \cdot 37$.
-- **Verteilungsgesetz**: $a \cdot (b + c) = a \cdot b + a \cdot c$.
+- **Geschickt rechnen:** Zahlen vertauschen und zusammenfassen, $a \cdot (b + c) = a \cdot b + a \cdot c$.
 :::
 
-## Deine Aufgaben
+## 1 · Große Zahlen runden
 
-**Aufgabe 1:** Berechne.
+Zeitungen und Vereine runden gern: „rund 23 000 Zuschauer“ klingt besser als „22 874“. Gerundet wird immer auf eine bestimmte Stelle.
+
+::: {.merke}
+Auf **Hunderter** runden: Schau auf die **Zehnerstelle**. Ist sie $0$ bis $4$, bleibt die Hunderterstelle. Ist sie $5$ bis $9$, wird sie um $1$ größer. Alle Stellen dahinter werden zu $0$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="4 762 auf Hunderter runden"}
+Runde $4\,762$ auf Hunderter.
+
+::: {.schritt frage="Welche Ziffer entscheidet?"}
+Die Rundungsstelle ist die Hunderterstelle ($7$). Entscheidend ist die Ziffer rechts davon: die Zehnerstelle $6$.
+:::
+
+::: {.schritt}
+Da $6 \geq 5$ ist, wird **aufgerundet**: Aus $7$ Hundertern werden $8$ Hunderter.
+:::
+
+::: {.schritt frage="Und was passiert mit den Stellen rechts?"}
+Sie werden zu Nullen: $4\,762 \approx 4\,800$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-grund-zahlen-5
+#| zufall: |
+#|   n = 101..999
+#|   z = (n + 5) // 10 * 10
+Runde ${{n}}$ auf Zehner. Ergebnis: _[{{z}}]
+#| loesung
+Die Einerstelle von ${{n}}$ entscheidet. Gerundet auf Zehner ergibt das ${{z}}$.
+```
+
+::: {.hint}
+Schau auf die Einerstelle.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-zahlen-6
+#| zufall: |
+#|   n = 1001..9999
+#|   z = (n + 50) // 100 * 100
+Runde ${{n}}$ auf Hunderter. Ergebnis: _[{{z}}]
+#| loesung
+Die Zehnerstelle von ${{n}}$ entscheidet. Gerundet auf Hunderter ergibt das ${{z}}$.
+```
+
+::: {.hint}
+Schau auf die Zehnerstelle.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k6-grund-zahlen-7
+#| zufall: |
+#|   n = 10001..99999
+#|   z = (n + 500) // 1000 * 1000
+Runde ${{n}}$ auf Tausender. Ergebnis: _[{{z}}]
+#| loesung
+Die Hunderterstelle von ${{n}}$ entscheidet. Gerundet auf Tausender ergibt das ${{z}}$.
+```
+
+::: {.hint}
+Schau auf die Hunderterstelle.
+:::
+
+**Aufgabe 4** ★★ Runde $2\,487\,519$ auf Hunderttausender.
+
+```{math-exercise}
+#| label: k6-grund-zahlen-3
+_[2500000]
+```
+
+::: {.hint}
+Schau auf die Zehntausenderstelle (8).
+:::
+
+::: {.solution}
+$2\,500\,000$.
+:::
+
+**Aufgabe 5** ★★★ Eine Zahl wurde auf Hunderter gerundet und ergibt das Ergebnis unten. Welche Zahlen können es gewesen sein? Gib die kleinste und die größte an.
+
+```{math-exercise}
+#| label: k6-grund-zahlen-8
+#| field-labels: kleinste Zahl, größte Zahl
+#| zufall: |
+#|   h = 12..95
+#|   z = h * 100
+#|   kl = z - 50
+#|   gr = z + 49
+Gerundet auf Hunderter: ${{z}}$
+
+Kleinste mögliche Zahl: _[{{kl}}]
+
+Größte mögliche Zahl: _[{{gr}}]
+#| loesung
+Aufgerundet wird ab einer Zehnerstelle von $5$: Die kleinste Zahl ist ${{kl}}$.
+Abgerundet wird bis $49$: Die größte Zahl ist ${{gr}}$.
+```
+
+::: {.hint}
+Überlege, welche Zahlen kurz vor und kurz nach dem Ergebnis noch zu ihm gerundet werden.
+:::
+
+**Aufgabe 6** ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-zahlen-9
+#| zufall: |
+#|   n = 10001..49999
+#|   z = (n + 500) // 1000 * 1000
+Beim Pokalspiel des Stadtvereins kamen genau ${{n}}$ Zuschauer. Die Zeitung schreibt die Zahl auf Tausender gerundet. Welche Zahl steht in der Zeitung?
+
+Zeitung: _[{{z}}] Zuschauer
+#| loesung
+Die Hunderterstelle von ${{n}}$ entscheidet. Gerundet auf Tausender: ${{z}}$ Zuschauer.
+```
+
+::: {.hint}
+Auf Tausender runden: Die Hunderterstelle entscheidet.
+:::
+
+## 2 · Punkt vor Strich und Klammern
+
+::: {.merke}
+**Reihenfolge:** erst die **Klammern**, dann **Mal und Geteilt**, zuletzt **Plus und Minus**. Bei gleichen Rechenarten rechnest du von links nach rechts.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="18 + 6 · 7 und (18 + 6) · 7"}
+Berechne $18 + 6 \cdot 7$ und vergleiche mit $(18 + 6) \cdot 7$.
+
+::: {.schritt frage="Was kommt zuerst?"}
+Ohne Klammern gilt **Punkt vor Strich**: Erst $6 \cdot 7 = 42$.
+:::
+
+::: {.schritt}
+Dann $18 + 42 = 60$.
+:::
+
+::: {.schritt frage="Und mit Klammern?"}
+Jetzt zuerst die Klammer: $18 + 6 = 24$, dann $24 \cdot 7 = 168$.
+
+::: {.warum}
+Klammern sind Befehle: „Das hier zuerst!“ Deshalb ändern sie das Ergebnis.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne.
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-1
@@ -32,7 +193,200 @@ Punkt vor Strich, Klammern zuerst.
 a) $60$ b) $168$ c) $12$
 :::
 
-**Aufgabe 2:** Rechne geschickt.
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-zahlen-10
+#| zufall: |
+#|   a = 10..50
+#|   b = 2..9
+#|   c = 2..9
+Berechne ${{a}} + {{b}} \cdot {{c}} =$ _[{{a + b*c}}]
+#| loesung
+Punkt vor Strich: ${{b}} \cdot {{c}} = {{b*c}}$, dann ${{a}} + {{b*c}} = {{a + b*c}}$.
+```
+
+::: {.hint}
+Rechne zuerst die Malaufgabe.
+:::
+
+**Aufgabe 3** ★
+
+```{math-exercise}
+#| label: k6-grund-zahlen-11
+#| zufall: |
+#|   a = 10..50
+#|   b = 2..9
+#|   c = 2..9
+Berechne $({{a}} + {{b}}) \cdot {{c}} =$ _[{{(a + b)*c}}]
+#| loesung
+Klammer zuerst: ${{a}} + {{b}} = {{a + b}}$, dann ${{a + b}} \cdot {{c}} = {{(a + b)*c}}$.
+```
+
+::: {.hint}
+Die Klammer wird zuerst gerechnet.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k6-grund-zahlen-12
+#| zufall: |
+#|   k = 50..99
+#|   x = 2..9
+#|   y = 2..9
+#|   d = 2..6
+#|   q = 2..9
+#|   c = d * q
+#|   bedingung: x * y < k
+Berechne ${{k}} - {{x}} \cdot {{y}} + {{c}} : {{d}} =$ _[{{k - x*y + q}}]
+#| loesung
+Punkt vor Strich: ${{x}} \cdot {{y}} = {{x*y}}$ und ${{c}} : {{d}} = {{q}}$.
+
+Dann von links nach rechts: ${{k}} - {{x*y}} + {{q}} = {{k - x*y + q}}$.
+```
+
+::: {.hint}
+Rechne erst die Mal- und die Geteilt-Aufgabe, dann von links nach rechts.
+:::
+
+**Aufgabe 5** ★★ Päckchen
+
+```{math-exercise}
+#| label: k6-grund-zahlen-13
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   a = 20..60
+#|   b = 2..9
+#|   c = 2..9
+#|   d = 20..60
+#|   e = 2..9
+#|   f = 2..9
+#|   g = 30..90
+#|   h = 2..9
+#|   bedingung: h * 5 < g
+#|   p = 3..9
+#|   q = 3..9
+#|   r = 2..9
+#|   kq = 3..12
+#|   wd = 2..6
+#|   uu = 2..9
+#|   tt = uu + wd
+#|   ss = kq * wd
+Erst Punkt vor Strich, dann mit Klammern:
+
+a) ${{a}} + {{b}} \cdot {{c}} =$ _[{{a + b*c}}]
+b) ${{d}} + {{e}} \cdot {{f}} =$ _[{{d + e*f}}]
+c) ${{g}} - {{h}} \cdot 5 =$ _[{{g - h*5}}]
+d) ${{p}} \cdot {{q}} - {{r}} =$ _[{{p*q - r}}]
+e) $({{a}} + {{b}}) \cdot {{c}} =$ _[{{(a + b)*c}}]
+f) $({{d}} + {{e}}) \cdot {{f}} =$ _[{{(d + e)*f}}]
+g) $({{g}} - {{h}}) \cdot 5 =$ _[{{(g - h)*5}}]
+h) ${{ss}} : ({{tt}} - {{uu}}) =$ _[{{kq}}]
+#| loesung
+a) ${{a + b*c}}$ b) ${{d + e*f}}$ c) ${{g - h*5}}$ d) ${{p*q - r}}$ e) ${{(a + b)*c}}$ f) ${{(d + e)*f}}$ g) ${{(g - h)*5}}$ h) ${{kq}}$
+```
+
+::: {.hint}
+In a) bis d) gilt Punkt vor Strich, in e) bis h) die Klammer zuerst.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k6-grund-zahlen-14
+Ben rechnet $7 + 3 \cdot 4 = 10 \cdot 4 = 40$. Das stimmt nicht. Wie lautet das richtige Ergebnis?
+
+_[19]
+```
+
+::: {.hint}
+Ben hat von links nach rechts gerechnet. Was geht vor?
+:::
+
+::: {.solution}
+Punkt vor Strich: $3 \cdot 4 = 12$, dann $7 + 12 = 19$.
+:::
+
+**Aufgabe 7** 🥖 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-zahlen-15
+#| zufall: |
+#|   n = 3..8
+#|   p = 2..6
+#|   q = 3..9
+Am Kiosk kauft Aylin ${{n}}$ Brezeln für je ${{p}}$ € und einen Saft für ${{q}}$ €. Wie viel Euro bezahlt sie insgesamt?
+
+_[{{n*p + q}}] €
+#| loesung
+${{n}} \cdot {{p}} + {{q}} = {{n*p}} + {{q}} = {{n*p + q}}$ €.
+```
+
+::: {.hint}
+Schreibe die Rechnung als einen Term auf. Was gehört zusammen?
+:::
+
+## 3 · Geschickt rechnen
+
+::: {.merke}
+Mit **Vertauschen** und **Zusammenfassen** wird Kopfrechnen leicht: Suche Zahlen, die zusammen etwas Rundes ergeben ($4 \cdot 25 = 100$, $37 + 63 = 100$). Mit dem **Verteilungsgesetz** zerlegst du schwierige Zahlen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="17 · 99 geschickt"}
+Berechne $17 \cdot 99$ im Kopf.
+
+::: {.schritt frage="Wie ist 99 nah an einer runden Zahl?"}
+$99 = 100 - 1$. Also ist $17 \cdot 99 = 17 \cdot (100 - 1)$.
+:::
+
+::: {.schritt}
+Verteilungsgesetz: $17 \cdot 100 - 17 \cdot 1 = 1\,700 - 17$.
+:::
+
+::: {.schritt}
+$1\,700 - 17 = 1\,683$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k6-grund-zahlen-16
+#| zufall: |
+#|   x = 11..89
+#|   y = 17..88
+Rechne geschickt: ${{x}} + {{y}} + {{100 - x}} =$ _[{{y + 100}}]
+#| loesung
+${{x}}$ und ${{100 - x}}$ ergeben zusammen $100$. Dann ${{y}} + 100 = {{y + 100}}$.
+```
+
+::: {.hint}
+Zwei der Zahlen ergeben zusammen $100$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k6-grund-zahlen-17
+#| zufall: |
+#|   p = {2, 4, 5}
+#|   q = 100 // p
+#|   n = 12..49
+Rechne geschickt: ${{p}} \cdot {{n}} \cdot {{q}} =$ _[{{100*n}}]
+#| loesung
+${{p}} \cdot {{q}} = 100$, also ${{n}} \cdot 100 = {{100*n}}$.
+```
+
+::: {.hint}
+Vertausche die Faktoren, sodass die beiden „passenden“ Zahlen nebeneinander stehen.
+:::
+
+**Aufgabe 3** ★★ Rechne geschickt.
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-2
@@ -49,22 +403,80 @@ b) $17 \cdot (100 - 1)$.
 a) $100 \cdot 19 = 1\,900$ b) $1\,700 - 17 = 1\,683$
 :::
 
-**Aufgabe 3:** Runde $2\,487\,519$ auf Hunderttausender.
+**Aufgabe 4** ★★
 
 ```{math-exercise}
-#| label: k6-grund-zahlen-3
-_[2500000]
+#| label: k6-grund-zahlen-18
+#| zufall: |
+#|   a = 12..89
+#|   x = 2..8
+#|   y = 10 - x
+Rechne geschickt: ${{a}} \cdot {{x}} + {{a}} \cdot {{y}} =$ _[{{a*10}}]
+#| loesung
+Verteilungsgesetz rückwärts: ${{a}} \cdot ({{x}} + {{y}}) = {{a}} \cdot 10 = {{a*10}}$.
 ```
 
 ::: {.hint}
-Schau auf die Zehntausenderstelle (8).
+Die Zahl vor dem Malpunkt ist gleich: Klammere sie aus.
 :::
 
-::: {.solution}
-$2\,500\,000$.
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k6-grund-zahlen-19
+#| zufall: |
+#|   a = 13..49
+Mia rechnet: ${{a}} \cdot 99 = {{a}} \cdot 100 + {{a}} = {{a*101}}$. Das stimmt nicht. Wie lautet das richtige Ergebnis von ${{a}} \cdot 99$?
+
+_[{{a*99}}]
+#| loesung
+$99$ ist eins **weniger** als $100$. Also muss man ${{a}}$ abziehen, nicht addieren: ${{a}} \cdot 100 - {{a}} = {{a*100}} - {{a}} = {{a*99}}$.
+```
+
+::: {.hint}
+Ist $99$ größer oder kleiner als $100$? Was folgt daraus für die zweite Zahl?
 :::
 
-**Aufgabe 4:** Ein Schwimmbad hatte im Juli $12\,480$ Besucher, im August $9\,875$. Wie viele mehr waren es im Juli?
+**Aufgabe 6** 📚 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-grund-zahlen-20
+#| zufall: |
+#|   k = 3..9
+#|   x = 11..39
+#|   y = 50 - x
+In der Schulbücherei stehen ${{k}}$ Regale mit je ${{x}}$ Büchern und ${{k}}$ weitere Regale mit je ${{y}}$ Büchern. Wie viele Bücher sind es zusammen? Rechne geschickt.
+
+_[{{k*50}}] Bücher
+#| loesung
+${{k}} \cdot {{x}} + {{k}} \cdot {{y}} = {{k}} \cdot ({{x}} + {{y}}) = {{k}} \cdot 50 = {{k*50}}$.
+```
+
+::: {.hint}
+Beide Rechnungen haben denselben ersten Faktor. Klammere ihn aus.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir niemand, welche Rechenart gebraucht wird. Lies genau und entscheide selbst!
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Rechenart?"}
+Lea hat $48$ Sticker. Sie verteilt sie gleichmäßig auf $6$ Freundinnen. Wie viele bekommt jede?
+
+::: {.schritt frage="Wird zusammengefasst oder verteilt?"}
+Es wird **gleichmäßig verteilt**. Das ist eine Geteilt-Aufgabe.
+:::
+
+::: {.schritt}
+$48 : 6 = 8$. Jede bekommt $8$ Sticker.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🏊 Ein Schwimmbad hatte im Juli $12\,480$ Besucher, im August $9\,875$. Wie viele mehr waren es im Juli?
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-4
@@ -72,9 +484,103 @@ _[2605] mehr
 ```
 
 ::: {.hint}
-$12\,480 - 9\,875$.
+Wird etwas zusammengezählt, verglichen oder verteilt?
 :::
 
 ::: {.solution}
 $2\,605$.
+:::
+
+**Aufgabe 2** ★ 🚌
+
+```{math-exercise}
+#| label: k6-grund-zahlen-21
+#| zufall: |
+#|   n = 18..29
+#|   p = 12..35
+Die Klasse 6b ({{n}} Kinder) fährt zum Ausflug. Die Fahrt kostet ${{p}}$ € pro Kind. Wie viel Euro kostet die Fahrt für die ganze Klasse?
+
+_[{{n*p}}] €
+#| loesung
+${{n}} \cdot {{p}} = {{n*p}}$ €.
+```
+
+::: {.hint}
+Jedes Kind zahlt gleich viel.
+:::
+
+**Aufgabe 3** ★★ 🃏 Zwei Schritte
+
+```{math-exercise}
+#| label: k6-grund-zahlen-22
+#| zufall: |
+#|   a = 120..250
+#|   b = 20..60
+#|   c = 10..80
+#|   bedingung: c < a + b
+Ben hat ${{a}}$ Sammelkarten. Zum Geburtstag bekommt er ${{b}}$ dazu und verschenkt ${{c}}$ Karten an Emil. Wie viele Karten hat Ben danach?
+
+_[{{a + b - c}}] Karten
+#| loesung
+${{a}} + {{b}} = {{a + b}}$, dann ${{a + b}} - {{c}} = {{a + b - c}}$ Karten.
+```
+
+::: {.hint}
+Überlege, bei welchem Vorgang die Zahl größer und bei welchem kleiner wird.
+:::
+
+**Aufgabe 4** ★★ 📖 Zwei Schritte
+
+```{math-exercise}
+#| label: k6-grund-zahlen-23
+#| zufall: |
+#|   d = 12..25
+#|   n = 4..9
+#|   s = 200..320
+#|   bedingung: d * n < s
+Aylins Buch hat ${{s}}$ Seiten. Sie liest jeden Tag ${{d}}$ Seiten, ${{n}}$ Tage lang. Wie viele Seiten muss sie noch lesen?
+
+_[{{s - d*n}}] Seiten
+#| loesung
+Gelesen: ${{d}} \cdot {{n}} = {{d*n}}$ Seiten. Rest: ${{s}} - {{d*n}} = {{s - d*n}}$ Seiten.
+```
+
+::: {.hint}
+Erst ausrechnen, wie viel sie schon gelesen hat.
+:::
+
+**Aufgabe 5** ★★ 🔮
+
+```{math-exercise}
+#| label: k6-grund-zahlen-24
+#| zufall: |
+#|   k = 4..9
+#|   q = 6..15
+#|   n = k * q
+Mia hat ${{n}}$ Murmeln. Sie legt sie in ${{k}}$ gleich große Beutel. Wie viele Murmeln sind in einem Beutel?
+
+_[{{q}}] Murmeln
+#| loesung
+${{n}} : {{k}} = {{q}}$ Murmeln.
+```
+
+::: {.hint}
+Überlege: Wird etwas zusammengefasst oder verteilt?
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k6-grund-zahlen-25
+Emil denkt sich eine Zahl, nimmt sie mal $6$ und zieht dann $8$ ab. Das Ergebnis ist $52$. Welche Zahl hat Emil gedacht?
+
+_[10]
+```
+
+::: {.hint}
+Gehe rückwärts vor: Mache jeden Schritt rückgängig, beginnend beim Ergebnis.
+:::
+
+::: {.solution}
+Rückwärts: $52 + 8 = 60$, dann $60 : 6 = 10$. Probe: $10 \cdot 6 - 8 = 52$ ✓
 :::
