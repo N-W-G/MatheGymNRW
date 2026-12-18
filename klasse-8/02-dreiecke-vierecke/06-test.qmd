@@ -54,7 +54,7 @@ Gesamt: _[80] cm²
 Rechteck: $10 \cdot 6 = 60$. Dreieck: $\frac12 \cdot 10 \cdot 4 = 20$. Gesamt: $80\,\text{cm}^2$.
 :::
 
-**Aufgabe 4 – Kongruenzsätze** (4 P.): Zwei Dreiecke stimmen jeweils in diesen Stücken überein. Welcher Satz gilt?
+**Aufgabe 4 – Kongruenzsätze** (4 P.): Zwei Dreiecke stimmen jeweils in diesen Stücken überein. Welcher Satz gilt? Reicht die Angabe nicht für Kongruenz, schreibe `nein`.
 
 ```{math-exercise}
 #| label: k8-geo-test-4
@@ -62,13 +62,13 @@ Rechteck: $10 \cdot 6 = 60$. Dreieck: $\frac12 \cdot 10 \cdot 4 = 20$. Gesamt: $
 #| mode: string_ci
 #| field-labels: a, b, c, d
 a) $b = 6\,\text{cm}$, $c = 9\,\text{cm}$, $\alpha = 35°$ (zwischen $b$ und $c$): _[SWS]
-b) $a = 5\,\text{cm}$, $b = 7\,\text{cm}$, $c = 8\,\text{cm}$: _[SSS]
+b) $a = 7\,\text{cm}$, $b = 5\,\text{cm}$, $\beta = 40°$ ($\beta$ liegt der kürzeren Seite $b$ gegenüber): _[nein]
 c) $c = 7\,\text{cm}$, $\alpha = 50°$, $\beta = 60°$: _[WSW]
 d) $a = 8\,\text{cm}$, $b = 5\,\text{cm}$, $\alpha = 40°$ ($a$ ist die längere Seite): _[SsW]
 ```
 
 ::: {.solution}
-a) SWS (Winkel zwischen den Seiten) b) SSS c) WSW d) SsW (Winkel liegt der längeren Seite gegenüber).
+a) SWS (Winkel zwischen den Seiten) b) nein (der Winkel liegt der kürzeren Seite gegenüber, es gibt zwei mögliche Dreiecke) c) WSW d) SsW (Winkel liegt der längeren Seite gegenüber).
 :::
 
 **Aufgabe 5 – Entsprechende Stücke** (3 P.): Es gilt $\triangle ABC \cong \triangle XYZ$ mit $|AB| = 7\,\text{cm}$, $|BC| = 9\,\text{cm}$ und $\gamma = 55°$ (Winkel bei $C$).

@@ -26,3 +26,8 @@ Keine gefunden.
 ## Gesamturteil
 
 Mathematik der Pools stimmt durchgehend (alle Tripel pythagoreisch, Bedingungen schließen degenerierte Dreiecke aus, ks-2/ks-5-Eindeutigkeit und Zwei-Lösungen-Fall korrekt, ik/uk-Winkelrechnungen und alle Testlösungen richtig). SVG-Maße passen zu den Aufgabenwerten (Maßstab und Beschriftung geprüft). Schwächen liegen allein in der Sternvergabe und Dopplungen am Lektionsende (ik-5/ik-6/ik-7, wh-3/wh-4, ms-6) und einem schwachen Knobel; der Test ist fair, deckt alle Teilbereiche ab und ist ohne Hilfen lösbar. Textfelder sind zumutbar.
+
+## Nachbesserung
+
+Erledigt: ik-5 (nur A und u, ★★), ik-7 neu (Vertiefung, Berührstrecken), wh-4 und ms-6 auf ★, dvt-5 echte Knobelei mit Herleitung, test-4 b) auf ja/nein-Typ.
+Offen (C, bewusst nicht bearbeitet): Preise (mix-3, Test 8), tra-5 Sterne, Kontext-Doppelung Garten, Dezimalpunkt-Hinweis im Test.

@@ -476,17 +476,19 @@ $h = 96 : 12 = 8\,\text{cm}$. Dreieck: $\frac12 \cdot 12 \cdot 8 = 48\,\text{cm}
 
 **Aufgabe 7** ⭐ Knobelaufgabe
 
-Ein Drachenviereck hat die Diagonalen $e = 12\,\text{cm}$ und $f = 7\,\text{cm}$. Zerlege es in zwei Dreiecke und berechne die Fläche.
+Ein Drachenviereck hat den Flächeninhalt $A = 54\,\text{cm}^2$ und die Diagonale $e = 12\,\text{cm}$. Die Diagonale $e$ teilt es in zwei Dreiecke. Wie lang ist die andere Diagonale $f$? Erkläre, wie du die Fläche aus $e$ und $f$ erhältst.
 
 ```{math-exercise}
 #| label: k8-flaeche-dvt-5
-_[42] cm²
+$f =$ _[9] cm
 ```
 
 ::: {.hint}
-Die Diagonale $e$ ist Grundseite beider Dreiecke, ihre Höhen ergeben zusammen $f$.
+Die Diagonale $e$ ist Grundseite beider Dreiecke. Ihre Höhen ergeben zusammen $f$. Stelle die Gesamtfläche mit $e$ und $f$ auf und löse nach $f$ auf.
 :::
 
 ::: {.solution}
-$\frac12 \cdot e \cdot f = 42\,\text{cm}^2$.
+Beide Dreiecke haben die Grundseite $e$ und die Höhen $h_1$, $h_2$ mit $h_1 + h_2 = f$: $A = \frac12 e h_1 + \frac12 e h_2 = \frac12 \cdot e \cdot f$.
+
+Also $54 = \frac12 \cdot 12 \cdot f = 6 f$ und $f = 54 : 6 = 9\,\text{cm}$.
 :::

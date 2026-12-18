@@ -189,7 +189,7 @@ Der Winkel zwischen $w$ und jedem Schenkel ist die Hälfte: ${{a}}° : 2 = {{a/2
 Zwei Eigenschaften der Winkelhalbierenden: gleiche Abstände, gleich große Teilwinkel.
 :::
 
-**Aufgabe 4** ★★ 🛝 Sachaufgabe
+**Aufgabe 4** ★ 🛝 Sachaufgabe
 
 ```{math-exercise}
 #| label: k8-geo-wh-4
@@ -376,24 +376,19 @@ $A = \frac12 \cdot \rho \cdot u = \frac12 \cdot {{r}} \cdot {{u}} = {{r*u/2}}\,\
 Verwende $A = \frac12 \cdot \rho \cdot u$ mit dem Umfang $u$.
 :::
 
-**Aufgabe 5** ★★★
+**Aufgabe 5** ★★
 
 ```{math-exercise}
 #| label: k8-geo-ik-5
 #| zufall: |
 #|   i = 1..6
-#|   a = ({3, 6, 5, 9, 8, 13})[i]
-#|   b = ({4, 8, 12, 12, 15, 14})[i]
-#|   c = ({5, 10, 13, 15, 17, 15})[i]
+#|   u = ({12, 24, 30, 36, 40, 42})[i]
 #|   r = ({1, 2, 2, 3, 3, 4})[i]
-#|   u = a + b + c
 #|   A = r*u/2
-Ein Dreieck hat die Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$ und den Flächeninhalt $A = {{A}}\,\text{cm}^2$. Wie groß ist der Radius $\rho$ seines Inkreises?
+Ein Dreieck hat den Umfang $u = {{u}}\,\text{cm}$ und den Flächeninhalt $A = {{A}}\,\text{cm}^2$. Wie groß ist der Radius $\rho$ seines Inkreises?
 
 $\rho =$ _[{{r}}] cm
 #| loesung
-Umfang: $u = {{a}} + {{b}} + {{c}} = {{u}}\,\text{cm}$.
-
 ${{A}} = \frac12 \cdot \rho \cdot {{u}}$, also $\rho = {{2*A}} : {{u}} = {{r}}\,\text{cm}$.
 ```
 
@@ -420,21 +415,23 @@ $A = \frac12 \cdot 15 \cdot 20 = 150\,\text{cm}^2$, $u = 15 + 20 + 25 = 60\,\tex
 $\rho = 2A : u = 300 : 60 = 5\,\text{cm}$. Durchmesser: $2 \cdot 5 = 10\,\text{cm}$.
 :::
 
-**Aufgabe 7** ⭐ Knobelaufgabe
+**Aufgabe 7** ⭐ Knobelaufgabe (Vertiefung)
 
-Ein rechtwinkliges Dreieck hat die Seiten $6\,\text{cm}$, $8\,\text{cm}$ und $10\,\text{cm}$. Bestimme den Radius $R$ seines Umkreises und den Radius $\rho$ seines Inkreises.
+Ein rechtwinkliges Dreieck hat die Hypotenuse $c = 15\,\text{cm}$ und einen Inkreis mit dem Radius $\rho = 3\,\text{cm}$. Wie groß sind sein Umfang und sein Flächeninhalt? Die Katheten sind nicht gegeben.
 
 ```{math-exercise}
 #| label: k8-geo-ik-7
-#| field-labels: R, ρ
-$R =$ _[5] cm
-$\rho =$ _[2] cm
+#| field-labels: Umfang, Fläche
+$u =$ _[36] cm
+$A =$ _[54] cm²
 ```
 
 ::: {.hint}
-Der Umkreis eines rechtwinkligen Dreiecks hat die Hypotenuse als Durchmesser. Für den Inkreis brauchst du die Fläche und den Umfang.
+Der Inkreis berührt jede Kathete. Vom rechten Winkel bis zu den Berührpunkten sind es jeweils $\rho$. Die Strecken der Hypotenuse zu beiden Seiten der Berührpunkte ergeben zusammen $c$. Wie lang sind dann beide Katheten zusammen?
 :::
 
 ::: {.solution}
-$R = 10 : 2 = 5\,\text{cm}$. $A = \frac12 \cdot 6 \cdot 8 = 24\,\text{cm}^2$, $u = 24\,\text{cm}$, also $\rho = 2 \cdot 24 : 24 = 2\,\text{cm}$.
+Die Katheten sind zusammen $a + b = c + 2\rho = 15 + 6 = 21\,\text{cm}$ lang (Berührstrecken: $a - \rho$ und $b - \rho$ ergeben zusammen $c$).
+
+Umfang: $u = 21 + 15 = 36\,\text{cm}$. Fläche: $A = \frac12 \cdot \rho \cdot u = \frac12 \cdot 3 \cdot 36 = 54\,\text{cm}^2$.
 :::
