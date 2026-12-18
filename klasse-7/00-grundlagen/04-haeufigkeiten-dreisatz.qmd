@@ -1,0 +1,275 @@
+---
+title: "Häufigkeiten und Dreisatz auffrischen"
+description: "Wiederholung aus Klasse 5 und 6: relative Häufigkeit und der Dreisatz."
+engine: markdown
+---
+
+Zwei Werkzeuge für Klasse 7: Anteile in Daten und der Dreisatz.
+
+## 1 · Relative Häufigkeit
+
+::: {.merke}
+Relative Häufigkeit $= \dfrac{\text{absolute Häufigkeit}}{\text{Gesamtzahl}}$. Alle relativen Häufigkeiten zusammen ergeben $1$ (also $100\,\%$).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Umfrage"}
+In einer Klasse mit $25$ Kindern haben $7$ ein Haustier. Wie groß ist die relative Häufigkeit?
+
+::: {.schritt frage="Was ist das Ganze?"}
+Die Gesamtzahl: $25$ Kinder.
+:::
+
+::: {.schritt}
+$\frac{7}{25} = \frac{28}{100} = 0{,}28$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Als Bruch
+
+```{math-exercise}
+#| label: k7-grund-haeuf-1
+#| thema: klasse-6/08-daten/01-relative-haeufigkeit
+#| zufall: |
+#|   n = {20, 25, 30, 40}
+#|   a = 3..17
+#|   bedingung: a < n
+In einer Befragung geben $n = {{n}}$ Kinder Auskunft, ${{a}}$ davon spielen ein Instrument. Wie groß ist die relative Häufigkeit? Gib sie als Bruch an (Kürzen ist nicht nötig).
+
+_[{{a}}/{{n}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} }$
+```
+
+::: {.hint}
+Absolute Häufigkeit durch Gesamtzahl teilen.
+:::
+
+**Aufgabe 2** ★ Als Dezimalzahl
+
+```{math-exercise}
+#| label: k7-grund-haeuf-2
+#| thema: klasse-6/08-daten/01-relative-haeufigkeit
+#| mode: numeric
+#| zufall: |
+#|   n = {20, 25, 40, 50}
+#|   a = 3..30
+#|   bedingung: 3*a < n
+#|   bedingung: (a*100) % n == 0
+Bei ${{n}}$ Würfen fällt ${{a}}$-mal eine Sechs. Gib die relative Häufigkeit als Dezimalzahl an.
+
+_[{{(a*100//n)/100}}]
+#| loesung
+$\frac{ {{a}} }{ {{n}} } = {{(a*100//n)/100}}$
+```
+
+::: {.hint}
+Erweitere auf Hundertstel oder teile $a : n$.
+:::
+
+**Aufgabe 3** ★★ Umkehren
+
+```{math-exercise}
+#| label: k7-grund-haeuf-3
+#| thema: klasse-6/08-daten/01-relative-haeufigkeit
+#| zufall: |
+#|   n = {20, 40, 50, 100}
+#|   p = {10, 15, 20, 25, 30, 35, 40}
+#|   bedingung: (n*p) % 100 == 0
+Eine Münze wird ${{n}}$-mal geworfen. Die relative Häufigkeit für Zahl beträgt ${{p}}\,\%$. Wie oft fiel Zahl?
+
+_[{{n*p//100}}]-mal
+#| loesung
+${{p}}\,\%$ von ${{n}}$ sind ${{n*p//100}}$.
+```
+
+::: {.hint}
+Rechne den Prozentsatz als Bruchteil von der Gesamtzahl.
+:::
+
+**Aufgabe 4** ★★ 🎬 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-grund-haeuf-4
+#| thema: klasse-6/08-daten/01-relative-haeufigkeit
+#| field-labels: Gaming, Musik, Sport, Comedy
+In einer Umfrage unter $40$ Jugendlichen nennen $14$ Gaming-Videos, $10$ Musik, $8$ Sport und $8$ Comedy als Lieblingsart. Gib die relativen Häufigkeiten als Brüche an (gekürzt oder ungekürzt).
+
+Gaming: _[7/20] Musik: _[1/4] Sport: _[1/5] Comedy: _[1/5]
+```
+
+::: {.hint}
+Jede Anzahl durch $40$ teilen.
+:::
+
+::: {.solution}
+$\frac{14}{40} = \frac{7}{20}$, $\frac{10}{40} = \frac14$, $\frac{8}{40} = \frac15$ (zweimal). Probe: $0{,}35 + 0{,}25 + 0{,}2 + 0{,}2 = 1$.
+:::
+
+**Aufgabe 5** ★★★ Lücken füllen
+
+```{math-exercise}
+#| label: k7-grund-haeuf-5
+#| thema: klasse-6/08-daten/01-relative-haeufigkeit
+#| field-labels: rel. Gelb, abs. Gelb
+Bei einer Umfrage unter $60$ Kindern zur Lieblingsfarbe haben Rot die relative Häufigkeit $0{,}35$, Blau $0{,}25$ und Grün $0{,}15$. Alle anderen wählen Gelb.
+
+relative Häufigkeit Gelb (als Dezimalzahl): _[0.25] Anzahl Kinder Gelb: _[15]
+```
+
+::: {.hint}
+Alle relativen Häufigkeiten zusammen ergeben $1$.
+:::
+
+::: {.solution}
+$1 - 0{,}35 - 0{,}25 - 0{,}15 = 0{,}25$. Das sind $0{,}25 \cdot 60 = 15$ Kinder.
+:::
+
+## 2 · Dreisatz
+
+::: {.merke}
+**Dreisatz:** erst auf **eine Einheit** zurückrechnen (teilen), dann auf die gesuchte Menge hochrechnen (malnehmen).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Preis berechnen"}
+$4$ Eis kosten $6$ €. Wie viel kosten $7$ Eis?
+
+::: {.schritt frage="Was kostet ein Eis?"}
+$6 \text{ €} : 4 = 1{,}50 \text{ €}$.
+:::
+
+::: {.schritt}
+$7 \cdot 1{,}50 \text{ €} = 10{,}50 \text{ €}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Preis
+
+```{math-exercise}
+#| label: k7-grund-dreis-1
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| mode: numeric
+#| zufall: |
+#|   a = 2..6
+#|   e = 0.5..2.5 schritt 0.5
+#|   b = 7..12
+#|   t = a*e
+Für ${{a}}$ Brötchen zahlt man ${{t|2}}$ €. Wie viel Euro kosten ${{b}}$ Brötchen?
+
+_[{{b*e}}] €
+#| loesung
+${{t|2}} : {{a}} = {{e|2}}$ € für ein Brötchen. ${{b}} \cdot {{e|2}} = {{(b*e)|2}}$ €.
+```
+
+::: {.hint}
+Erst den Preis für ein Brötchen.
+:::
+
+**Aufgabe 2** ★ Datenvolumen
+
+```{math-exercise}
+#| label: k7-grund-dreis-2
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| zufall: |
+#|   m = 2..6
+#|   p = {20, 30, 40, 50, 60}
+#|   k = 8..15
+#|   t = m*p
+Ein Video verbraucht in ${{m}}$ Minuten ${{t}}$ MB Datenvolumen. Wie viel MB sind es in ${{k}}$ Minuten?
+
+_[{{k*p}}] MB
+#| loesung
+${{t}} : {{m}} = {{p}}$ MB pro Minute. ${{k}} \cdot {{p}} = {{k*p}}$ MB.
+```
+
+::: {.hint}
+Erst auf eine Minute zurückrechnen.
+:::
+
+**Aufgabe 3** ★★ Rückwärts fragen
+
+```{math-exercise}
+#| label: k7-grund-dreis-3
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| zufall: |
+#|   m = 2..6
+#|   p = {20, 30, 40, 50, 60}
+#|   k = 8..15
+#|   t = m*p
+#|   u = k*p
+Ein Video verbraucht in ${{m}}$ Minuten ${{t}}$ MB. Wie viele Minuten Video kann man mit ${{u}}$ MB ansehen?
+
+_[{{k}}] Minuten
+#| loesung
+${{t}} : {{m}} = {{p}}$ MB pro Minute. ${{u}} : {{p}} = {{k}}$ Minuten.
+```
+
+::: {.hint}
+Wie viele Portionen "eine Minute" passen in das Volumen?
+:::
+
+**Aufgabe 4** ★★ 🍳 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-grund-dreis-4
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| field-labels: Nudeln, Soße
+#| zufall: |
+#|   a = {100, 125, 150}
+#|   s = {100, 150, 200}
+#|   q = 6..10
+Für $4$ Personen braucht man ${{a*4}}$ g Nudeln und ${{s*4}}$ ml Soße. Wie viel braucht man für ${{q}}$ Personen?
+
+Nudeln: _[{{a*q}}] g Soße: _[{{s*q}}] ml
+#| loesung
+Pro Person: ${{a}}$ g Nudeln und ${{s}}$ ml Soße. Für ${{q}}$ Personen: ${{a*q}}$ g und ${{s*q}}$ ml.
+```
+
+::: {.hint}
+Erst auf eine Person zurückrechnen.
+:::
+
+**Aufgabe 5** ★★★ Tabelle ergänzen
+
+```{math-exercise}
+#| label: k7-grund-dreis-5
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| field-labels: 1 Std, 3 Std, 10 Std
+Ein Roboter-Staubsauger saugt in $4$ Stunden Betrieb $60$ m² Fläche. Ergänze die Fläche:
+
+nach 1 Std: _[15] m² nach 3 Std: _[45] m² nach 10 Std: _[150] m²
+```
+
+::: {.hint}
+Rechne von $4$ Stunden auf $1$ Stunde zurück, dann weiter.
+:::
+
+::: {.solution}
+$60 : 4 = 15$ m² pro Stunde. $3 \cdot 15 = 45$. $10 \cdot 15 = 150$.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Pizzen
+
+```{math-exercise}
+#| label: k7-grund-dreis-6
+#| thema: klasse-5/07-dreisatz/02-dreisatz
+#| field-labels: Pizzen, Rest
+Für $6$ Pizzen braucht man $1{,}2$ kg Mehl. In der Küche liegen $4{,}5$ kg. Wie viele Pizzen kann man damit backen, und wie viel Mehl (in g) bleibt dann übrig?
+
+Pizzen: _[22] Rest: _[100] g
+```
+
+::: {.hint}
+Mehl pro Pizza in Gramm; wie oft passt das in $4500$ g?
+:::
+
+::: {.solution}
+Pro Pizza $200$ g. $4500 : 200 = 22$ Rest $100$.
+:::
