@@ -1,0 +1,420 @@
+---
+title: "Mittelsenkrechte und Umkreis"
+description: "Mittelsenkrechte einer Strecke, Schnittpunkt der Mittelsenkrechten im Dreieck und der Umkreis."
+engine: markdown
+---
+
+Wo soll der Treffpunkt für zwei Freunde liegen, damit beide gleich weit laufen? Und wo muss ein Funkmast stehen, der von drei Häusern gleich weit entfernt ist? Beides lösen **Mittelsenkrechte** und **Umkreis**. Die Skizzen sind nicht maßstabsgetreu.
+
+## Im Bild
+
+Mit **‹ ›** siehst du jeweils weitere Beispiele.
+
+:::::::: {.panel-tabset}
+
+### Mittelsenkrechte
+
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
+{{< include _svg/ms_1.html >}}
+
+::: {.bsp-cap}
+$|AB| = 8\,\text{cm}$. Der Punkt $P$ auf $m$ ist $5\,\text{cm}$ von $A$ **und** $5\,\text{cm}$ von $B$ entfernt.
+:::
+::::
+
+:::: {.ib-bsp}
+{{< include _svg/ms_2.html >}}
+
+::: {.bsp-cap}
+$|AB| = 6\,\text{cm}$. Auch hier: $|PA| = |PB| = 5\,\text{cm}$.
+:::
+::::
+
+:::: {.ib-bsp}
+{{< include _svg/ms_3.html >}}
+
+::: {.bsp-cap}
+Weiter oben auf $m$ sind die Abstände größer, aber immer noch gleich: $|PA| = |PB| = 13\,\text{cm}$.
+:::
+::::
+
+:::::
+
+::: {.be-text}
+Die **Mittelsenkrechte** $m_{AB}$ steht senkrecht auf der Strecke $AB$ und geht durch ihre Mitte $M$.
+
+Jeder Punkt $P$ auf $m_{AB}$ hat von $A$ und von $B$ **denselben Abstand**. Und jeder Punkt, der von beiden gleich weit entfernt ist, liegt auf $m_{AB}$.
+:::
+::::::
+
+### Umkreis
+
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
+{{< include _svg/uk_1.html >}}
+
+::: {.bsp-cap}
+Spitzwinkliges Dreieck: $M$ liegt **innerhalb** des Dreiecks.
+:::
+::::
+
+:::: {.ib-bsp}
+{{< include _svg/uk_2.html >}}
+
+::: {.bsp-cap}
+Rechtwinkliges Dreieck: $M$ liegt in der **Mitte der Hypotenuse** (Satz des Thales).
+:::
+::::
+
+:::: {.ib-bsp}
+{{< include _svg/uk_3.html >}}
+
+::: {.bsp-cap}
+Stumpfwinkliges Dreieck: $M$ liegt **außerhalb** des Dreiecks.
+:::
+::::
+
+:::::
+
+::: {.be-text}
+Die drei Mittelsenkrechten eines Dreiecks schneiden sich in **einem** Punkt $M$. Er ist von allen drei Ecken gleich weit entfernt: $|MA| = |MB| = |MC| = r$.
+
+Der Kreis um $M$ mit dem Radius $r$ geht durch alle drei Ecken: der **Umkreis**.
+:::
+::::::
+
+::::::::
+
+## 1 · Mittelsenkrechte
+
+::: {.merke}
+Die Mittelsenkrechte $m_{AB}$ einer Strecke $AB$
+
+- steht **senkrecht** auf $AB$ und geht durch die **Mitte** $M$ von $AB$,
+- besteht aus allen Punkten mit $|PA| = |PB|$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mittelsenkrechte zeichnen"}
+Zeichne die Mittelsenkrechte der Strecke $AB$ mit Zirkel und Lineal.
+
+::: {.schritt frage="Womit fängst du an?"}
+Stich den Zirkel in $A$ und zeichne einen Kreisbogen. Der Radius muss **größer als die Hälfte** von $|AB|$ sein.
+:::
+
+::: {.schritt}
+Mit **demselben Radius** zeichnest du um $B$ einen zweiten Bogen. Die beiden Bögen schneiden sich in zwei Punkten, einer oberhalb und einer unterhalb von $AB$.
+:::
+
+::: {.schritt}
+Verbinde die beiden Schnittpunkte mit dem Lineal: Das ist die Mittelsenkrechte $m_{AB}$.
+
+::: {.warum}
+Jeder Schnittpunkt ist von $A$ und von $B$ gleich weit entfernt, denn beide Bögen haben denselben Radius. Zwei solche Punkte legen die Gerade fest, auf der alle Punkte mit $|PA| = |PB|$ liegen.
+:::
+:::
+:::
+
+::: {.schrittweise titel="Abstände nutzen"}
+Der Punkt $P$ liegt auf der Mittelsenkrechten von $AB$. Es ist $|PA| = 6{,}5\,\text{cm}$. Wie weit ist $P$ von $B$ entfernt?
+
+::: {.schritt}
+Jeder Punkt auf $m_{AB}$ hat von $A$ und $B$ denselben Abstand. Also ist $|PB| = |PA| = 6{,}5\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-geo-ms-1
+#| zufall: |
+#|   x = 3.5..9.5 schritt 0.5
+Der Punkt $P$ liegt auf der Mittelsenkrechten der Strecke $AB$. Es ist $|PA| = {{x}}\,\text{cm}$. Wie groß ist $|PB|$?
+
+$|PB| =$ _[{{x}}] cm
+#| loesung
+Alle Punkte auf der Mittelsenkrechten haben von $A$ und $B$ denselben Abstand: $|PB| = |PA| = {{x}}\,\text{cm}$.
+```
+
+::: {.hint}
+Was haben alle Punkte der Mittelsenkrechten gemeinsam?
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-geo-ms-2
+#| field-labels: Strecke AM, Winkel
+#| zufall: |
+#|   x = {6, 8, 10, 12, 14, 16}
+Die Strecke $AB$ ist ${{x}}\,\text{cm}$ lang. Ihre Mittelsenkrechte $m$ schneidet $AB$ im Punkt $M$.
+
+$|AM| =$ _[{{x/2}}] cm
+Winkel zwischen $m$ und $AB$: _[90]°
+#| loesung
+$M$ ist die Mitte von $AB$: $|AM| = {{x}} : 2 = {{x/2}}\,\text{cm}$.
+
+Die Mittelsenkrechte steht senkrecht auf $AB$: $90°$.
+```
+
+::: {.hint}
+Der Name sagt alles: **Mittel**senkrechte.
+:::
+
+**Aufgabe 3** ★★
+
+Liegt der Punkt $P$ auf der Mittelsenkrechten von $AB$? Schreibe `ja` oder `nein`.
+
+```{math-exercise}
+#| label: k8-geo-ms-3
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) $|PA| = 5\,\text{cm}$ und $|PB| = 5\,\text{cm}$: _[ja]
+b) $|PA| = 7\,\text{cm}$ und $|PB| = 8\,\text{cm}$: _[nein]
+c) $|PA| = |PB| = 20\,\text{cm}$ (und $|AB| = 6\,\text{cm}$): _[ja]
+d) $|PA| = 3\,\text{cm}$ und $|PB| = 3{,}5\,\text{cm}$: _[nein]
+```
+
+::: {.hint}
+Nur der **Vergleich** der beiden Abstände zählt, nicht ihre Größe.
+:::
+
+::: {.solution}
+a) ja, b) nein, c) ja: Auch weit weg von $AB$ liegt $P$ auf der Mittelsenkrechten, solange beide Abstände gleich sind. d) nein.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k8-geo-ms-4
+#| zufall: |
+#|   x = {6, 8, 10, 12}
+#|   y = {5, 6, 7, 8, 9}
+#|   bedingung: 2*y > x
+Der Punkt $P$ liegt auf der Mittelsenkrechten von $AB$. Es ist $|AB| = {{x}}\,\text{cm}$ und $|PA| = {{y}}\,\text{cm}$. Wie groß ist der Umfang des Dreiecks $ABP$?
+
+_[{{x + 2*y}}] cm
+#| loesung
+$|PB| = |PA| = {{y}}\,\text{cm}$ (Mittelsenkrechte).
+
+Umfang: ${{x}} + {{y}} + {{y}} = {{x + 2*y}}\,\text{cm}$
+```
+
+::: {.hint}
+Du kennst nur zwei Seiten. Die dritte folgt aus der Mittelsenkrechten.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-geo-ms-5
+#| field-labels: Winkel APM, Winkel PAB
+#| zufall: |
+#|   p = {40, 50, 60, 70, 80, 100}
+Der Punkt $P$ liegt auf der Mittelsenkrechten $m$ von $AB$. Der Winkel $\angle APB$ ist ${{p}}°$. Die Mittelsenkrechte schneidet $AB$ in $M$.
+
+$\angle APM =$ _[{{p/2}}]°
+$\angle PAB =$ _[{{90 - p/2}}]°
+#| loesung
+Das Dreieck $ABP$ ist gleichschenklig ($|PA| = |PB|$), und $m$ ist seine Symmetrieachse. Sie halbiert den Winkel an der Spitze: $\angle APM = {{p}}° : 2 = {{p/2}}°$.
+
+Im Dreieck $AMP$ ist der Winkel bei $M$ ein rechter Winkel: $\angle PAB = 180° - 90° - {{p/2}}° = {{90 - p/2}}°$.
+```
+
+::: {.hint}
+Die Mittelsenkrechte ist die Symmetrieachse des gleichschenkligen Dreiecks $ABP$. Im Dreieck $AMP$ gibt es einen rechten Winkel.
+:::
+
+**Aufgabe 6** ★ 🍦 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-geo-ms-6
+#| field-labels: Weg zu B, Gesamtweg
+#| zufall: |
+#|   x = {250, 300, 350, 400, 450, 600}
+Zwei Schulen $A$ und $B$ liegen in der Stadt. Eine Eisdiele soll so liegen, dass sie von beiden gleich weit entfernt ist. Die Eisdiele liegt ${{x}}\,\text{m}$ von Schule $A$ entfernt. Wie weit ist sie von Schule $B$ entfernt, und wie lang ist der Weg $A \to \text{Eisdiele} \to B$?
+
+Weg zu $B$: _[{{x}}] m
+Gesamtweg: _[{{2*x}}] m
+#| loesung
+Die Eisdiele liegt auf der Mittelsenkrechten von $AB$. Also ist sie auch ${{x}}\,\text{m}$ von $B$ entfernt.
+
+Gesamtweg: ${{x}} + {{x}} = {{2*x}}\,\text{m}$
+```
+
+::: {.hint}
+Auf welcher Linie liegen alle Punkte, die von zwei Orten gleich weit entfernt sind?
+:::
+
+## 2 · Umkreis
+
+::: {.merke}
+- Die drei Mittelsenkrechten eines Dreiecks schneiden sich in **einem** Punkt $M$.
+- $M$ ist von allen Ecken gleich weit entfernt: $|MA| = |MB| = |MC| = r$.
+- Der Kreis um $M$ mit Radius $r$ ist der **Umkreis**. Er geht durch alle drei Ecken.
+- Lage von $M$: spitzwinklig → innen, rechtwinklig → Mitte der Hypotenuse, stumpfwinklig → außen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkel mit dem Umkreis"}
+Das Dreieck $ABC$ hat den Umkreismittelpunkt $M$. Es ist $\angle AMB = 80°$. Wie groß ist $\angle MAB$?
+
+{{< include _svg/umkreis_winkel.html >}}
+
+::: {.schritt frage="Was weißt du über das Dreieck ABM?"}
+$|MA| = |MB| = r$. Das Dreieck $ABM$ ist also **gleichschenklig** mit der Spitze $M$.
+:::
+
+::: {.schritt}
+Die beiden Basiswinkel sind gleich groß. Mit der Winkelsumme:
+
+$\angle MAB = (180° - 80°) : 2 = 50°$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-geo-uk-1
+#| field-labels: MB, MC, Durchmesser
+#| zufall: |
+#|   r = 3..12
+Der Umkreis eines Dreiecks $ABC$ hat den Mittelpunkt $M$ und den Radius $r = {{r}}\,\text{cm}$. Es ist $|MA| = {{r}}\,\text{cm}$.
+
+$|MB| =$ _[{{r}}] cm
+$|MC| =$ _[{{r}}] cm
+Durchmesser: _[{{2*r}}] cm
+#| loesung
+Der Umkreismittelpunkt ist von allen Ecken gleich weit entfernt: $|MB| = |MC| = {{r}}\,\text{cm}$.
+
+Durchmesser: $2 \cdot {{r}} = {{2*r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Alle Ecken liegen auf dem Kreis um $M$.
+:::
+
+**Aufgabe 2** ★
+
+Wo liegt der Umkreismittelpunkt? Trage **1** (innerhalb des Dreiecks), **2** (in der Mitte der längsten Seite) oder **3** (außerhalb) ein.
+
+```{math-exercise}
+#| label: k8-geo-uk-2
+#| field-labels: a, b, c, d
+a) Ein Dreieck mit den Winkeln $50°$, $60°$ und $70°$: _[1]
+b) Ein Dreieck mit den Winkeln $30°$, $60°$ und $90°$: _[2]
+c) Ein Dreieck mit den Winkeln $25°$, $35°$ und $120°$: _[3]
+d) Ein gleichseitiges Dreieck: _[1]
+```
+
+::: {.hint}
+Schau auf den größten Winkel: spitz, rechtwinklig oder stumpf?
+:::
+
+::: {.solution}
+a) 1, alle Winkel sind spitz. b) 2, es gibt einen rechten Winkel, $M$ liegt in der Mitte der Hypotenuse. c) 3, ein Winkel ist stumpf. d) 1, alle Winkel betragen $60°$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-geo-uk-3
+#| zufall: |
+#|   i = 1..5
+#|   a = ({6, 5, 9, 8, 7})[i]
+#|   b = ({8, 12, 12, 15, 24})[i]
+#|   c = ({10, 13, 15, 17, 25})[i]
+Ein Dreieck hat einen rechten Winkel. Die Seiten sind ${{a}}\,\text{cm}$, ${{b}}\,\text{cm}$ und ${{c}}\,\text{cm}$ lang. Wie groß ist der Radius des Umkreises?
+
+$r =$ _[{{c/2}}] cm
+#| loesung
+Beim rechten Winkel liegt $M$ in der Mitte der Hypotenuse (der längsten Seite ${{c}}\,\text{cm}$). Der Radius ist die halbe Hypotenuse: $r = {{c}} : 2 = {{c/2}}\,\text{cm}$.
+```
+
+::: {.hint}
+Wo liegt der Umkreismittelpunkt eines rechtwinkligen Dreiecks? Welche Seite ist dann ein Durchmesser?
+:::
+
+**Aufgabe 4** ★★
+
+{{< include _svg/umkreis_winkel.html >}}
+
+```{math-exercise}
+#| label: k8-geo-uk-4
+#| field-labels: Winkel MAB, Winkel MBA
+#| zufall: |
+#|   m = {60, 80, 100, 120, 140}
+Das Dreieck $ABC$ hat den Umkreismittelpunkt $M$. Es ist $\mu_1 = \angle AMB = {{m}}°$. Wie groß sind die Winkel $\angle MAB$ und $\angle MBA$?
+
+$\angle MAB =$ _[{{(180 - m)/2}}]°
+$\angle MBA =$ _[{{(180 - m)/2}}]°
+#| loesung
+$|MA| = |MB|$, also ist das Dreieck $ABM$ gleichschenklig. Die Basiswinkel sind gleich groß:
+
+$(180° - {{m}}°) : 2 = {{(180 - m)/2}}°$
+```
+
+::: {.hint}
+Welche beiden Strecken im Dreieck $ABM$ sind gleich lang?
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-geo-uk-5
+#| field-labels: μ₃, Winkel CAB
+#| zufall: |
+#|   m1 = {100, 110, 120, 130}
+#|   m2 = {100, 110, 120, 130}
+#|   m3 = 360 - m1 - m2
+Der Umkreismittelpunkt $M$ liegt innerhalb des Dreiecks $ABC$ (siehe Skizze der Aufgabe 4). Die drei Winkel bei $M$ ergeben zusammen $360°$. Es ist $\mu_1 = \angle AMB = {{m1}}°$ und $\mu_2 = \angle BMC = {{m2}}°$.
+
+$\mu_3 = \angle CMA =$ _[{{m3}}]°
+$\angle CAB =$ _[{{m2/2}}]°
+#| loesung
+$\mu_3 = 360° - {{m1}}° - {{m2}}° = {{m3}}°$.
+
+Die Dreiecke $ABM$ und $CAM$ sind gleichschenklig:
+
+$\angle MAB = (180° - {{m1}}°) : 2 = {{(180 - m1)/2}}°$ und $\angle CAM = (180° - {{m3}}°) : 2 = {{(180 - m3)/2}}°$.
+
+$\angle CAB = {{(180 - m1)/2}}° + {{(180 - m3)/2}}° = {{m2/2}}°$
+```
+
+::: {.hint}
+Der Winkel bei $A$ besteht aus zwei Teilen, die jeweils Basiswinkel eines gleichschenkligen Dreiecks mit Spitze $M$ sind.
+:::
+
+**Aufgabe 6** ★★ 🏕 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-geo-uk-6
+#| field-labels: Abstand je Ecke, Kabel insgesamt
+#| zufall: |
+#|   c = {20, 24, 26, 30, 34}
+Ein Zeltplatz hat die Form eines Dreiecks mit einem rechten Winkel. Die längste Seite ist ${{c}}\,\text{m}$ lang. Ein Strommast soll von allen drei Ecken gleich weit entfernt stehen, von dort gehen drei gleich lange Kabel zu den Ecken. Wie lang ist ein Kabel, und wie viel Kabel wird insgesamt gebraucht?
+
+Ein Kabel: _[{{c/2}}] m
+Insgesamt: _[{{3*c/2}}] m
+#| loesung
+Gesucht ist der Umkreismittelpunkt. Beim rechten Winkel liegt er in der Mitte der längsten Seite (Hypotenuse).
+
+Ein Kabel: ${{c}} : 2 = {{c/2}}\,\text{m}$. Drei Kabel: $3 \cdot {{c/2}} = {{3*c/2}}\,\text{m}$.
+```
+
+::: {.hint}
+Wo steht der Mast, wenn er von allen drei Ecken gleich weit entfernt ist? Wie liegt dieser Punkt bei einem rechten Winkel?
+:::

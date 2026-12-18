@@ -1,6 +1,6 @@
 ---
-title: "Flächen von Dreieck, Parallelogramm und Trapez"
-description: "Flächeninhalte mit Grundseite und Höhe berechnen."
+title: "Flächen von Parallelogramm und Dreieck"
+description: "Flächeninhalte mit Grundseite und Höhe berechnen; Herleitung für Parallelogramm, Dreieck und Trapez."
 engine: markdown
 ---
 
@@ -208,59 +208,116 @@ Dann verlängert man die Grundseite (gestrichelt grau) und fällt das Lot darauf
 Die **Höhe** steht immer **senkrecht** auf der Grundseite – sie ist nicht die schräge Seite!
 :::
 
-## Deine Aufgaben
+Jetzt übst du Figur für Figur. Zuerst das Parallelogramm, dann das Dreieck. Das Trapez und zusammengesetzte Figuren kommen auf der nächsten Seite.
 
-**Aufgabe 1:** Berechne die Flächeninhalte.
+## 1 · Parallelogramm
+
+Ein Parallelogramm hat zwei Paare paralleler Seiten. Für den Flächeninhalt brauchst du nur **eine** Seite als Grundseite $g$ und den **senkrechten** Abstand $h$ zur gegenüberliegenden Seite. Die schräge Seite ist dafür unwichtig.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Parallelogramm berechnen"}
+Ein Parallelogramm hat die Grundseite $g = 9\,\text{cm}$, die schräge Seite $7\,\text{cm}$ und die Höhe $h = 6\,\text{cm}$. Berechne den Flächeninhalt.
+
+::: {.schritt frage="Welche Angaben brauchst du?"}
+Die Formel ist $A = g \cdot h$. Du brauchst also nur $g$ und $h$. Die schräge Seite mit $7\,\text{cm}$ ist **nicht** die Höhe und wird nicht gebraucht.
+:::
+
+::: {.schritt}
+Einsetzen: $A = 9\,\text{cm} \cdot 6\,\text{cm} = 54\,\text{cm}^2$.
+
+::: {.warum}
+Das Parallelogramm lässt sich in ein Rechteck der Länge $9\,\text{cm}$ und der Breite $6\,\text{cm}$ umbauen. Die schräge Seite verändert dabei nichts am Flächeninhalt.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
-#| label: k8-flaeche-dvt-1
-#| field-labels: a, b, c
-a) Dreieck, $g = 8\,\text{cm}$, $h = 5\,\text{cm}$: _[20] cm²
-b) Parallelogramm, $g = 7\,\text{cm}$, $h = 4\,\text{cm}$: _[28] cm²
-c) Trapez, $a = 9$, $c = 5$, $h = 4$ (cm): _[28] cm²
+#| label: k8-geo-par-1
+#| zufall: |
+#|   g = 4..12
+#|   h = 3..9
+#|   bedingung: g != h
+Ein Parallelogramm hat die Grundseite $g = {{g}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Wie groß ist der Flächeninhalt?
+
+_[{{g*h}}] cm²
+#| loesung
+$A = g \cdot h = {{g}}\,\text{cm} \cdot {{h}}\,\text{cm} = {{g*h}}\,\text{cm}^2$
 ```
 
 ::: {.hint}
-Formeln aus dem Merkkasten.
+Grundseite mal Höhe.
 :::
 
-::: {.solution}
-a) 20 b) 28 c) $\frac12 \cdot 14 \cdot 4 = 28$
-:::
-
-**Aufgabe 2:** Ein Dreieck hat den Flächeninhalt $36\,\text{cm}^2$ und die Grundseite $9\,\text{cm}$. Wie lang ist die Höhe?
+**Aufgabe 2** ★
 
 ```{math-exercise}
-#| label: k8-flaeche-dvt-2
-_[8] cm
+#| label: k8-geo-par-2
+#| zufall: |
+#|   g = 2.5..9.5 schritt 0.5
+#|   h = 2..8
+Ein Parallelogramm hat die Grundseite $g = {{g}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Berechne den Flächeninhalt.
+
+_[{{g*h}}] cm²
+#| loesung
+$A = {{g}}\,\text{cm} \cdot {{h}}\,\text{cm} = {{g*h}}\,\text{cm}^2$
 ```
 
 ::: {.hint}
-$36 = \frac12 \cdot 9 \cdot h$.
+Rechne mit der Dezimalzahl wie bei einem Rechteck.
 :::
 
-::: {.solution}
-$h = 72 : 9 = 8\,\text{cm}$.
-:::
-
-**Aufgabe 3:** Ein Grundstück hat die Form eines Trapezes: parallele Seiten $40\,\text{m}$ und $30\,\text{m}$, Abstand $25\,\text{m}$. Wie groß ist es? Was kostet es bei $150\,€$ pro m²?
+**Aufgabe 3** ★★
 
 ```{math-exercise}
-#| label: k8-flaeche-dvt-3
-#| field-labels: Fläche, Preis
-Fläche: _[875] m²
-Preis: _[131250] €
+#| label: k8-geo-par-3
+#| zufall: |
+#|   g = 4..12
+#|   h = 3..9
+#|   bedingung: g != h
+#|   A = g*h
+Ein Parallelogramm hat den Flächeninhalt $A = {{A}}\,\text{cm}^2$ und die Grundseite $g = {{g}}\,\text{cm}$. Wie hoch ist es?
+
+$h =$ _[{{h}}] cm
+#| loesung
+Aus $A = g \cdot h$ folgt $h = A : g = {{A}} : {{g}} = {{h}}$, also $h = {{h}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-$\frac12 \cdot 70 \cdot 25$.
+Stelle die Formel um: Die Höhe ist der Flächeninhalt geteilt durch die Grundseite.
 :::
 
-::: {.solution}
-$875\,\text{m}^2$; $131\,250\,€$.
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k8-geo-par-4
+#| zufall: |
+#|   g = 5..14
+#|   s = 4..9
+#|   h = 3..8
+#|   bedingung: s > h
+Ein Parallelogramm hat die Seiten $a = {{g}}\,\text{cm}$ und $b = {{s}}\,\text{cm}$. Die Höhe auf die Seite $a$ beträgt $h_a = {{h}}\,\text{cm}$. Berechne den Flächeninhalt.
+
+_[{{g*h}}] cm²
+#| loesung
+Grundseite ist $a = {{g}}\,\text{cm}$, die dazu gehörende Höhe ist $h_a = {{h}}\,\text{cm}$:
+
+$A = a \cdot h_a = {{g}} \cdot {{h}} = {{g*h}}\,\text{cm}^2$. Die Seite $b$ wird nicht gebraucht.
+```
+
+::: {.hint}
+Nimm die Höhe zusammen mit der Seite, auf die sie senkrecht steht.
 :::
 
-**Aufgabe 4:** Ein Parallelogramm hat die Seiten $10\,\text{cm}$ und $6\,\text{cm}$, die Höhe auf die lange Seite ist $4{,}8\,\text{cm}$. Wie groß ist die Höhe auf die kurze Seite?
+**Aufgabe 5** ★★★
+
+{{< include _svg/para_a.html >}}
+
+Ein Parallelogramm hat die Seiten $10\,\text{cm}$ und $6\,\text{cm}$, die Höhe auf die lange Seite ist $4{,}8\,\text{cm}$. Wie groß ist die Höhe auf die kurze Seite?
 
 ```{math-exercise}
 #| label: k8-flaeche-dvt-4
@@ -275,17 +332,174 @@ Die Fläche ist gleich, egal welche Seite Grundseite ist: $A = 48\,\text{cm}^2$.
 $48 : 6 = 8\,\text{cm}$.
 :::
 
-**Aufgabe 5:** ⭐ Ein Drachenviereck hat die Diagonalen $e = 12\,\text{cm}$ und $f = 7\,\text{cm}$. Zerlege es in zwei Dreiecke und berechne die Fläche.
+**Aufgabe 6** ★★ 🌷 Sachaufgabe
 
 ```{math-exercise}
-#| label: k8-flaeche-dvt-5
-_[42] cm²
+#| label: k8-geo-par-6
+#| field-labels: Fläche, Kosten
+#| zufall: |
+#|   g = 3..9
+#|   h = 2..5
+#|   p = {3, 4, 5, 6}
+#|   bedingung: g != h
+Die Schule legt ein parallelogrammförmiges Blumenbeet an: Die Grundseite ist ${{g}}\,\text{m}$ lang, der Abstand zur gegenüberliegenden Seite beträgt ${{h}}\,\text{m}$. Blumenerde kostet ${{p}}$ € pro m². Wie groß ist das Beet, und was kostet die Erde dafür?
+
+Fläche: _[{{g*h}}] m²
+Kosten: _[{{g*h*p}}] €
+#| loesung
+$A = {{g}}\,\text{m} \cdot {{h}}\,\text{m} = {{g*h}}\,\text{m}^2$
+
+Kosten: ${{g*h}} \cdot {{p}} = {{g*h*p}}$ €
 ```
 
 ::: {.hint}
-Die Diagonale $e$ ist Grundseite beider Dreiecke, ihre Höhen ergeben zusammen $f$.
+Erst die Fläche, dann mal den Preis pro m².
+:::
+
+## 2 · Dreieck
+
+Jedes Dreieck ist die **Hälfte** eines Parallelogramms. Deshalb kommt in der Formel der Faktor $\frac12$ dazu: $A = \frac12 \cdot g \cdot h$. Auch hier steht die Höhe **senkrecht** auf der Grundseite.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Dreieck berechnen"}
+Ein Dreieck hat die Grundseite $g = 10\,\text{cm}$ und die Höhe $h = 6\,\text{cm}$. Wie groß ist der Flächeninhalt?
+
+::: {.schritt frage="Welche Figur steckt dahinter?"}
+Mit $g = 10\,\text{cm}$ und $h = 6\,\text{cm}$ hätte das Parallelogramm $10 \cdot 6 = 60\,\text{cm}^2$. Das Dreieck ist genau die Hälfte davon.
+:::
+
+::: {.schritt}
+$A = \frac12 \cdot 10\,\text{cm} \cdot 6\,\text{cm} = 30\,\text{cm}^2$.
+
+::: {.warum}
+Kopiert man das Dreieck und dreht die Kopie um $180°$, passen beide Dreiecke zu einem Parallelogramm zusammen. Ein Dreieck ist also die Hälfte.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-geo-dre-1
+#| zufall: |
+#|   g = {4, 6, 8, 10, 12, 14}
+#|   h = 3..9
+Ein Dreieck hat die Grundseite $g = {{g}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Berechne den Flächeninhalt.
+
+_[{{g*h/2}}] cm²
+#| loesung
+$A = \frac12 \cdot g \cdot h = \frac12 \cdot {{g}} \cdot {{h}} = {{g*h/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Erst Grundseite mal Höhe, dann halbieren.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-geo-dre-2
+#| zufall: |
+#|   g = {3, 5, 7, 9, 11}
+#|   h = {3, 5, 7, 9}
+Ein Dreieck hat die Grundseite $g = {{g}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Berechne den Flächeninhalt. Das Ergebnis hat hier eine Nachkommastelle.
+
+_[{{g*h/2}}] cm²
+#| loesung
+$A = \frac12 \cdot {{g}} \cdot {{h}} = {{g*h}} : 2 = {{g*h/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Wenn das Produkt ungerade ist, kommt bei der Hälfte ein $0{,}5$ heraus.
+:::
+
+**Aufgabe 3** ★★
+
+Ein Dreieck hat den Flächeninhalt $36\,\text{cm}^2$ und die Grundseite $9\,\text{cm}$. Wie lang ist die Höhe?
+
+```{math-exercise}
+#| label: k8-flaeche-dvt-2
+_[8] cm
+```
+
+::: {.hint}
+$36 = \frac12 \cdot 9 \cdot h$.
 :::
 
 ::: {.solution}
-$\frac12 \cdot e \cdot f = 42\,\text{cm}^2$.
+$h = 72 : 9 = 8\,\text{cm}$.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k8-geo-dre-4
+#| zufall: |
+#|   i = 1..5
+#|   a = ({3, 6, 5, 9, 8})[i]
+#|   b = ({4, 8, 12, 12, 15})[i]
+#|   c = ({5, 10, 13, 15, 17})[i]
+Ein Dreieck hat einen rechten Winkel. Die beiden kürzeren Seiten sind ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$ lang, die längste Seite ist ${{c}}\,\text{cm}$ lang. Wie groß ist der Flächeninhalt?
+
+_[{{a*b/2}}] cm²
+#| loesung
+Bei einem rechten Winkel stehen die beiden kürzeren Seiten senkrecht aufeinander: Eine ist Grundseite, die andere die Höhe.
+
+$A = \frac12 \cdot {{a}} \cdot {{b}} = {{a*b/2}}\,\text{cm}^2$. Die längste Seite ${{c}}\,\text{cm}$ wird nicht gebraucht.
+```
+
+::: {.hint}
+Welche beiden Seiten stehen beim rechten Winkel senkrecht aufeinander?
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-geo-dre-5
+#| zufall: |
+#|   c = {6, 8, 10, 12}
+#|   hc = 3..9
+#|   a = {4, 5, 6, 8, 9, 10}
+#|   bedingung: (c*hc) % a == 0
+#|   bedingung: a != c
+#|   bedingung: hc <= a
+#|   A = c*hc/2
+#|   ha = c*hc//a
+Im Dreieck $ABC$ ist die Seite $c = {{c}}\,\text{cm}$ lang, die Höhe auf $c$ ist $h_c = {{hc}}\,\text{cm}$. Die Seite $a$ ist ${{a}}\,\text{cm}$ lang. Wie lang ist die Höhe $h_a$ auf die Seite $a$?
+
+$h_a =$ _[{{ha}}] cm
+#| loesung
+Fläche: $A = \frac12 \cdot {{c}} \cdot {{hc}} = {{A}}\,\text{cm}^2$.
+
+Mit der Seite $a$ als Grundseite: ${{A}} = \frac12 \cdot {{a}} \cdot h_a$, also $h_a = {{2*A}} : {{a}} = {{ha}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Fläche bleibt gleich, egal welche Seite du als Grundseite nimmst. Berechne sie zuerst.
+:::
+
+**Aufgabe 6** ★★ 🎉 Sachaufgabe
+
+```{math-exercise}
+#| label: k8-geo-dre-6
+#| field-labels: ein Wimpel, alle Wimpel
+#| zufall: |
+#|   g = {20, 24, 30}
+#|   h = {30, 40, 50}
+#|   n = {10, 12, 15, 20}
+Für das Schulfest näht die AG eine Wimpelkette aus gleichen dreieckigen Wimpeln. Jeder Wimpel ist unten ${{g}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Es sind ${{n}}$ Wimpel. Wie viel Stoff braucht ein Wimpel, wie viel brauchen alle zusammen (ohne Nahtzugabe)?
+
+Ein Wimpel: _[{{g*h/2}}] cm²
+Alle: _[{{n*g*h/2}}] cm²
+#| loesung
+Ein Wimpel: $A = \frac12 \cdot {{g}} \cdot {{h}} = {{g*h/2}}\,\text{cm}^2$
+
+Alle: ${{n}} \cdot {{g*h/2}} = {{n*g*h/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Erst ein Wimpel (Dreieck), dann mal die Anzahl.
 :::

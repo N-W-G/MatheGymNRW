@@ -1,0 +1,344 @@
+---
+title: "Kongruente Dreiecke und Kongruenzsätze"
+description: "Wann sind zwei Dreiecke deckungsgleich? Entsprechende Stücke und die Kongruenzsätze SSS, SWS, WSW, SsW."
+engine: markdown
+---
+
+Zwei Figuren sind **kongruent** (deckungsgleich), wenn man die eine durch Verschieben, Drehen und Spiegeln genau auf die andere legen kann. Eine Fabrik, die tausende gleiche Bauteile herstellt, braucht genau diese Idee. Die Skizzen sind nicht maßstabsgetreu.
+
+## 1 · Kongruente Dreiecke
+
+::: {.merke}
+$\triangle ABC \cong \triangle DEF$ (sprich: „kongruent“) heißt: $A \leftrightarrow D$, $B \leftrightarrow E$, $C \leftrightarrow F$.
+
+- Entsprechende **Seiten** sind gleich lang: $|AB| = |DE|$, $|BC| = |EF|$, $|CA| = |FD|$.
+- Entsprechende **Winkel** sind gleich groß: $\alpha = \delta$, $\beta = \varepsilon$, $\gamma = \zeta$.
+- Auch **Umfang** und **Flächeninhalt** stimmen überein.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Entsprechende Stücke finden"}
+Es gilt $\triangle ABC \cong \triangle DEF$ mit $|AB| = 6\,\text{cm}$, $|BC| = 8\,\text{cm}$ und $\beta = 50°$ (Winkel bei $B$). Wie lang ist $|DE|$ und wie groß ist der Winkel $\varepsilon$ bei $E$?
+
+{{< include _svg/kong_paar.html >}}
+
+::: {.schritt frage="Welcher Punkt gehört zu welchem?"}
+Die Reihenfolge der Buchstaben sagt es: $A \leftrightarrow D$, $B \leftrightarrow E$, $C \leftrightarrow F$.
+:::
+
+::: {.schritt}
+$|DE|$ entspricht $|AB|$, also $|DE| = 6\,\text{cm}$.
+
+Der Winkel $\varepsilon$ bei $E$ entspricht dem Winkel $\beta$ bei $B$, also $\varepsilon = 50°$.
+
+::: {.warum}
+Kongruente Dreiecke lassen sich zur Deckung bringen. Dabei landet jeder Punkt genau auf seinem Partner, und alle Längen und Winkel bleiben erhalten.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-geo-kon-1
+#| field-labels: DE, EF, ε
+#| zufall: |
+#|   x = 4..12
+#|   y = 5..14
+#|   w = {40, 50, 60, 70, 80, 110}
+Es gilt $\triangle ABC \cong \triangle DEF$ mit $|AB| = {{x}}\,\text{cm}$, $|BC| = {{y}}\,\text{cm}$ und $\beta = {{w}}°$.
+
+$|DE| =$ _[{{x}}] cm
+$|EF| =$ _[{{y}}] cm
+$\varepsilon =$ _[{{w}}]°
+#| loesung
+$A \leftrightarrow D$, $B \leftrightarrow E$, $C \leftrightarrow F$. Also $|DE| = |AB| = {{x}}\,\text{cm}$, $|EF| = |BC| = {{y}}\,\text{cm}$ und $\varepsilon = \beta = {{w}}°$.
+```
+
+::: {.hint}
+Schau auf die Reihenfolge der Buchstaben: Welche Strecke aus $ABC$ gehört zu $DE$?
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-geo-kon-2
+#| field-labels: Umfang, Fläche
+#| zufall: |
+#|   i = 1..5
+#|   a = ({3, 6, 5, 9, 8})[i]
+#|   b = ({4, 8, 12, 12, 15})[i]
+#|   c = ({5, 10, 13, 15, 17})[i]
+Das Dreieck $ABC$ hat einen rechten Winkel. Die kürzeren Seiten sind ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$, die längste Seite ist ${{c}}\,\text{cm}$ lang. Das Dreieck $DEF$ ist kongruent zu $ABC$. Wie groß sind Umfang und Flächeninhalt von $DEF$?
+
+Umfang: _[{{a+b+c}}] cm
+Fläche: _[{{a*b/2}}] cm²
+#| loesung
+Kongruente Dreiecke haben denselben Umfang und denselben Flächeninhalt.
+
+Umfang: ${{a}} + {{b}} + {{c}} = {{a+b+c}}\,\text{cm}$
+
+Fläche: $\frac12 \cdot {{a}} \cdot {{b}} = {{a*b/2}}\,\text{cm}^2$
+```
+
+::: {.hint}
+Rechne mit dem Dreieck $ABC$. Beim rechten Winkel sind die beiden kürzeren Seiten Grundseite und Höhe.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-geo-kon-3
+#| field-labels: QR, RP, PQ
+#| zufall: |
+#|   x = 5..9
+#|   y = 6..11
+#|   z = 8..13
+Es gilt $\triangle ABC \cong \triangle QRP$ (Achtung: andere Buchstabenfolge!) mit $|AB| = {{x}}\,\text{cm}$, $|BC| = {{y}}\,\text{cm}$ und $|CA| = {{z}}\,\text{cm}$.
+
+$|QR| =$ _[{{x}}] cm
+$|RP| =$ _[{{y}}] cm
+$|PQ| =$ _[{{z}}] cm
+#| loesung
+Aus $\triangle ABC \cong \triangle QRP$ folgt $A \leftrightarrow Q$, $B \leftrightarrow R$, $C \leftrightarrow P$.
+
+$|QR|$ gehört zu $|AB|$: ${{x}}\,\text{cm}$. $|RP|$ gehört zu $|BC|$: ${{y}}\,\text{cm}$. $|PQ|$ gehört zu $|CA|$: ${{z}}\,\text{cm}$.
+```
+
+::: {.hint}
+Ordne die Buchstaben der Reihe nach zu: $A$ zu $Q$, $B$ zu $R$, $C$ zu $P$.
+:::
+
+**Aufgabe 4** ★★
+
+Gilt die Aussage **immer**? Schreibe `ja` oder `nein`.
+
+```{math-exercise}
+#| label: k8-geo-kon-4
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) Zwei Quadrate mit Seitenlänge $4\,\text{cm}$ sind kongruent. _[ja]
+b) Zwei Rechtecke mit dem Umfang $20\,\text{cm}$ sind kongruent. _[nein]
+c) Zwei gleichseitige Dreiecke mit der Seitenlänge $5\,\text{cm}$ sind kongruent. _[ja]
+d) Zwei Dreiecke mit dem Flächeninhalt $12\,\text{cm}^2$ sind kongruent. _[nein]
+```
+
+::: {.hint}
+Kongruent heißt: alle Längen und Winkel stimmen überein. Findest du ein Gegenbeispiel mit gleichem Umfang oder gleicher Fläche?
+:::
+
+::: {.solution}
+a) ja, b) nein: $8 \times 2$ und $6 \times 4$ haben beide den Umfang $20\,\text{cm}$, c) ja: alle Seiten $5\,\text{cm}$ und alle Winkel $60°$, d) nein: $g = 6$, $h = 4$ und $g = 12$, $h = 2$ haben beide $12\,\text{cm}^2$.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k8-geo-kon-5
+#| field-labels: Winkel ACD, Winkel CAD, Strecke AD
+#| zufall: |
+#|   g = {40, 50, 60, 70, 80, 100}
+#|   ab = {8, 10, 12, 14, 16}
+Im gleichschenkligen Dreieck $ABC$ mit $|CA| = |CB|$ ist die Höhe $CD$ auf die Basis $AB$ eingezeichnet ($D$ liegt auf $AB$). Sie zerlegt das Dreieck in zwei kongruente Dreiecke. Es ist $\gamma = {{g}}°$ und $|AB| = {{ab}}\,\text{cm}$.
+
+$\angle ACD =$ _[{{g/2}}]°
+$\angle CAD =$ _[{{90 - g/2}}]°
+$|AD| =$ _[{{ab/2}}] cm
+#| loesung
+Die beiden Teildreiecke $ADC$ und $BDC$ sind kongruent, also halbiert $CD$ den Winkel $\gamma$ und die Basis.
+
+$\angle ACD = {{g}}° : 2 = {{g/2}}°$, $|AD| = {{ab}} : 2 = {{ab/2}}\,\text{cm}$.
+
+Im Dreieck $ADC$ ist der Winkel bei $D$ ein rechter Winkel: $\angle CAD = 180° - 90° - {{g/2}}° = {{90 - g/2}}°$.
+```
+
+::: {.hint}
+Die Höhe teilt das gleichschenklige Dreieck in zwei gleiche (kongruente) Hälften. Das Dreieck $ADC$ hat bei $D$ einen rechten Winkel.
+:::
+
+## 2 · Die Kongruenzsätze
+
+Du musst nicht alle sechs Stücke (drei Seiten, drei Winkel) vergleichen, um zu wissen, dass zwei Dreiecke kongruent sind. Vier Kombinationen reichen schon:
+
+{{< include _svg/kong_saetze.html >}}
+
+::: {.merke}
+Zwei Dreiecke sind kongruent, wenn sie übereinstimmen in:
+
+- **SSS:** allen drei **S**eiten
+- **SWS:** zwei **S**eiten und dem **eingeschlossenen W**inkel
+- **WSW:** einer **S**eite und den beiden **anliegenden W**inkeln
+- **SsW:** zwei Seiten und dem Winkel, der der **größeren** Seite gegenüberliegt
+
+Nicht genug: **WWW** (gleiche Form, aber beliebige Größe) und zwei Seiten mit dem Winkel, der der **kleineren** Seite gegenüberliegt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Satz passt?"}
+Zwei Dreiecke stimmen überein in $b = 5\,\text{cm}$, $c = 7\,\text{cm}$ und $\alpha = 40°$. Der Winkel $\alpha$ liegt bei $A$, also zwischen den Seiten $b$ und $c$. Welcher Kongruenzsatz gilt?
+
+::: {.schritt frage="Was ist gegeben, und wie liegt der Winkel?"}
+Gegeben sind zwei Seiten und ein Winkel. Der Winkel liegt **zwischen** den beiden Seiten.
+:::
+
+::: {.schritt}
+Das ist der Satz **SWS**: zwei Seiten und der eingeschlossene Winkel.
+
+::: {.warum}
+Mit $b$, $c$ und dem Winkel dazwischen lässt sich das Dreieck nur auf eine Art zeichnen: Man trägt $\alpha$ ab und markiert auf den Schenkeln $5\,\text{cm}$ und $7\,\text{cm}$. Die dritte Seite ist dann festgelegt.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Päckchen
+
+Zwei Dreiecke stimmen jeweils in diesen Stücken überein. Welcher Kongruenzsatz gilt? Schreibe `SSS`, `SWS`, `WSW` oder `SsW`.
+
+```{math-exercise}
+#| label: k8-geo-ks-1
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) $b = 5\,\text{cm}$, $c = 7\,\text{cm}$, $\alpha = 40°$ (zwischen $b$ und $c$): _[SWS]
+b) $a = 9\,\text{cm}$, $b = 5\,\text{cm}$, $\alpha = 50°$ ($a$ ist die längere Seite): _[SsW]
+c) $a = 4\,\text{cm}$, $b = 5\,\text{cm}$, $c = 6\,\text{cm}$: _[SSS]
+d) $c = 6\,\text{cm}$, $\alpha = 45°$, $\beta = 65°$: _[WSW]
+```
+
+::: {.hint}
+Zähle ab: Wie viele Seiten und wie viele Winkel sind gegeben? Und wo liegt der Winkel?
+:::
+
+::: {.solution}
+a) SWS: der Winkel liegt zwischen den Seiten. b) SsW: der Winkel liegt der längeren Seite $a$ gegenüber. c) SSS: drei Seiten. d) WSW: eine Seite und zwei Winkel (die Seite $c$ liegt zwischen $A$ und $B$, also anliegend).
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-geo-ks-2
+#| mode: string_ci
+#| zufall: |
+#|   a = {4, 5, 6}
+#|   b = {6, 7, 8}
+#|   c = {7, 8, 9}
+#|   k = {0, 1}
+#|   antw = (k == 0) and "ja" or "nein"
+Dreieck 1 hat die Seiten ${{a}}\,\text{cm}$, ${{b}}\,\text{cm}$ und ${{c}}\,\text{cm}$. Dreieck 2 hat die Seiten ${{c}}\,\text{cm}$, ${{a}}\,\text{cm}$ und ${{b+k}}\,\text{cm}$. Sind die Dreiecke kongruent? Schreibe `ja` oder `nein`.
+
+Kongruent? _[{{antw}}]
+#| loesung
+Die Reihenfolge der Angaben spielt keine Rolle, es zählt, ob **alle drei** Seiten übereinstimmen.
+
+Dreieck 1: ${{a}}$, ${{b}}$, ${{c}}$. Dreieck 2: ${{a}}$, ${{b+k}}$, ${{c}}$. Antwort: **{{antw}}**.
+```
+
+::: {.hint}
+Sortiere beide Seitenlisten der Größe nach und vergleiche.
+:::
+
+**Aufgabe 3** ★★
+
+Reichen die Angaben, damit **alle** Dreiecke mit diesen Stücken kongruent zueinander sind? Schreibe `ja` oder `nein`.
+
+```{math-exercise}
+#| label: k8-geo-ks-3
+#| mode: string_ci
+#| field-labels: a, b, c, d, e, f
+a) $\alpha = 50°$, $\beta = 60°$, $\gamma = 70°$: _[nein]
+b) $a = 6\,\text{cm}$, $b = 9\,\text{cm}$, $\gamma = 35°$ ($\gamma$ liegt zwischen $a$ und $b$): _[ja]
+c) $a = 6\,\text{cm}$, $b = 4\,\text{cm}$, $\beta = 30°$ ($\beta$ liegt der kürzeren Seite $b$ gegenüber): _[nein]
+d) $c = 8\,\text{cm}$, $\alpha = 40°$, $\beta = 70°$: _[ja]
+e) $a = 5\,\text{cm}$, $b = 6\,\text{cm}$, $c = 7\,\text{cm}$: _[ja]
+f) $b = 7\,\text{cm}$, $c = 5\,\text{cm}$, $\beta = 50°$ ($\beta$ liegt der längeren Seite $b$ gegenüber): _[ja]
+```
+
+::: {.hint}
+Vergleiche jede Angabe mit den vier Kongruenzsätzen. Drei Winkel allein legen nur die Form fest.
+:::
+
+::: {.solution}
+a) nein (WWW), b) ja (SWS), c) nein (der Winkel liegt der kürzeren Seite gegenüber, es gibt zwei mögliche Dreiecke), d) ja (WSW, der dritte Winkel folgt aus der Winkelsumme), e) ja (SSS), f) ja (SsW).
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k8-geo-ks-4
+#| zufall: |
+#|   al = {40, 50, 60, 70, 80}
+#|   be = {40, 50, 60, 70}
+Das Dreieck $ABC$ hat $c = 8\,\text{cm}$, $\alpha = {{al}}°$ und $\beta = {{be}}°$. Das Dreieck $DEF$ stimmt in $|DE| = 8\,\text{cm}$, $\delta = {{al}}°$ und $\varepsilon = {{be}}°$ überein. Wie groß ist der Winkel $\zeta$ bei $F$?
+
+$\zeta =$ _[{{180 - al - be}}]°
+#| loesung
+Die Dreiecke sind nach WSW kongruent. Also gilt $\zeta = \gamma$.
+
+$\gamma = 180° - {{al}}° - {{be}}° = {{180 - al - be}}°$, also $\zeta = {{180 - al - be}}°$.
+```
+
+::: {.hint}
+Bei WSW sind zwei Winkel gegeben. Den dritten holst du dir mit der Winkelsumme.
+:::
+
+**Aufgabe 5** ★★★
+
+{{< include _svg/ssw_zwei.html >}}
+
+```{math-exercise}
+#| label: k8-geo-ks-5
+Von einem Dreieck $ABC$ kennt man $b = 8\,\text{cm}$, $a = 6\,\text{cm}$ und $\alpha = 35°$. Der Winkel $\alpha$ liegt also der **kürzeren** Seite $a$ gegenüber. Wie viele verschiedene Dreiecke gibt es mit diesen Angaben (siehe Skizze)?
+
+Anzahl: _[2]
+```
+
+::: {.hint}
+Zeichne zuerst den Winkel $\alpha$ und die Seite $b$. Dann schlägt ein Kreis um $C$ mit dem Radius $a$ die freie Linie. Wie oft schneidet er sie?
+:::
+
+::: {.solution}
+Der Kreis um $C$ mit Radius $a$ schneidet den freien Schenkel von $\alpha$ in **zwei** Punkten $B_1$ und $B_2$. Es gibt zwei verschiedene Dreiecke, die Angaben legen das Dreieck also nicht eindeutig fest. Deshalb gilt SsW nur, wenn der Winkel der **größeren** Seite gegenüberliegt.
+:::
+
+**Aufgabe 6** ★★★ 🌊 Sachaufgabe
+
+Wie breit ist ein Fluss? Lea steht am Ufer bei $A$ genau gegenüber einem Baum $T$. Sie geht am Ufer entlang bis $B$ ($|AB| = 20\,\text{m}$) und markiert die Mitte $M$. Bei $B$ geht sie im rechten Winkel vom Ufer weg bis zu dem Punkt $C$, an dem sie $M$ und $T$ genau in einer Linie sieht. Es ist $|BC| = 35\,\text{m}$.
+
+{{< include _svg/fluss.html >}}
+
+```{math-exercise}
+#| label: k8-geo-ks-6
+Wie breit ist der Fluss ($|AT|$)?
+
+_[35] m
+```
+
+::: {.hint}
+Die Dreiecke $AMT$ und $BMC$ sind kongruent. Welche Stücke stimmen überein?
+:::
+
+::: {.solution}
+Es ist $|AM| = |MB| = 10\,\text{m}$, bei $A$ und $B$ liegt je ein rechter Winkel, und die Winkel bei $M$ sind Scheitelwinkel. Das ist **WSW**, also $\triangle AMT \cong \triangle BMC$ und $|AT| = |BC| = 35\,\text{m}$.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+Ein Parallelogramm hat den Flächeninhalt $60\,\text{cm}^2$. Seine beiden Diagonalen schneiden sich im Punkt $M$ und zerlegen es in vier Dreiecke. Die Diagonalen halbieren sich gegenseitig. Wie groß ist jedes der vier Dreiecke?
+
+```{math-exercise}
+#| label: k8-geo-ks-7
+_[15] cm²
+```
+
+::: {.hint}
+Je zwei gegenüberliegende Dreiecke sind kongruent. Aber auch die benachbarten haben gleich lange Grundseiten und dieselbe Höhe.
+:::
+
+::: {.solution}
+Eine Diagonale teilt das Parallelogramm in zwei kongruente Dreiecke mit je $30\,\text{cm}^2$. Da sich die Diagonalen halbieren, haben die beiden Teildreiecke auf der Diagonale gleich lange Grundseiten und dieselbe Höhe: Jedes ist $15\,\text{cm}^2$ groß.
+:::
