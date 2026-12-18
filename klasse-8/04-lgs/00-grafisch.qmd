@@ -17,11 +17,11 @@ Ein **[lineares Gleichungssystem]{.begriff ziel="Lineares Gleichungssystem"} (LG
 #| bereich: -2, 6, -3, 8
 #| hoehe: 320
 #| bearbeiten: false
-f(x) = 2x - 4
-g(x) = -x + 5
+f(x) = x - 1
+g(x) = -x + 7
 ```
 
-Die beiden Geraden schneiden sich in $(3 \mid 2)$ – das ist die Lösung von $y = 2x - 4$ und $y = -x + 5$.
+Die beiden Geraden schneiden sich in $(4 \mid 3)$ – das ist die Lösung von $y = x - 1$ und $y = -x + 7$.
 
 ## 1 · Gleichung, Gerade und Punktprobe
 
@@ -163,7 +163,7 @@ Eingesetzt ergibt I links ${{L1}}$ (rechts steht ${{r1}}$) und II links ${{L2}}$
 Rechne mit den Koordinaten die linke Seite aus und wähle dann $<$, $=$ oder $>$.
 :::
 
-**Aufgabe 5** ★★★ Umkehraufgabe: Die Gerade soll durch $P$ gehen. Bestimme $c$ und schreibe die Gerade in der Form $y = mx + b$.
+**Aufgabe 5** ★★ Umkehraufgabe: Die Gerade soll durch $P$ gehen. Bestimme $c$ und schreibe die Gerade in der Form $y = mx + b$.
 
 ```{math-exercise}
 #| label: k8-lgs-gr-5
@@ -260,47 +260,47 @@ Im Punkt $(2 \mid 3)$.
 <svg viewBox="0 0 300 420" style="max-width:300px;width:100%;height:auto;color:inherit" role="img" aria-label="Zwei Geraden im Koordinatensystem" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
 <clipPath id="c4653"><rect x="30" y="12" width="256" height="384"/></clipPath>
 <line x1="30" y1="12" x2="30" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="30" y="410" text−anchor="middle">−2</text>
+<text x="30" y="410" text-anchor="middle">−2</text>
 <line x1="62" y1="12" x2="62" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="62" y="410" text−anchor="middle">−1</text>
+<text x="62" y="410" text-anchor="middle">−1</text>
 <line x1="94" y1="12" x2="94" y2="396" stroke="currentColor" stroke-opacity=".18"/>
 <line x1="126" y1="12" x2="126" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="126" y="410" text−anchor="middle">1</text>
+<text x="126" y="410" text-anchor="middle">1</text>
 <line x1="158" y1="12" x2="158" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="158" y="410" text−anchor="middle">2</text>
+<text x="158" y="410" text-anchor="middle">2</text>
 <line x1="190" y1="12" x2="190" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="190" y="410" text−anchor="middle">3</text>
+<text x="190" y="410" text-anchor="middle">3</text>
 <line x1="222" y1="12" x2="222" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="222" y="410" text−anchor="middle">4</text>
+<text x="222" y="410" text-anchor="middle">4</text>
 <line x1="254" y1="12" x2="254" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="254" y="410" text−anchor="middle">5</text>
+<text x="254" y="410" text-anchor="middle">5</text>
 <line x1="286" y1="12" x2="286" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="286" y="410" text−anchor="middle">6</text>
+<text x="286" y="410" text-anchor="middle">6</text>
 <line x1="30" y1="396" x2="286" y2="396" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="400" text−anchor="end">−5</text>
+<text x="25" y="400" text-anchor="end">−5</text>
 <line x1="30" y1="364" x2="286" y2="364" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="368" text−anchor="end">−4</text>
+<text x="25" y="368" text-anchor="end">−4</text>
 <line x1="30" y1="332" x2="286" y2="332" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="336" text−anchor="end">−3</text>
+<text x="25" y="336" text-anchor="end">−3</text>
 <line x1="30" y1="300" x2="286" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="304" text−anchor="end">−2</text>
+<text x="25" y="304" text-anchor="end">−2</text>
 <line x1="30" y1="268" x2="286" y2="268" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="272" text−anchor="end">−1</text>
+<text x="25" y="272" text-anchor="end">−1</text>
 <line x1="30" y1="236" x2="286" y2="236" stroke="currentColor" stroke-opacity=".18"/>
 <line x1="30" y1="204" x2="286" y2="204" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="208" text−anchor="end">1</text>
+<text x="25" y="208" text-anchor="end">1</text>
 <line x1="30" y1="172" x2="286" y2="172" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="176" text−anchor="end">2</text>
+<text x="25" y="176" text-anchor="end">2</text>
 <line x1="30" y1="140" x2="286" y2="140" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="144" text−anchor="end">3</text>
+<text x="25" y="144" text-anchor="end">3</text>
 <line x1="30" y1="108" x2="286" y2="108" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="112" text−anchor="end">4</text>
+<text x="25" y="112" text-anchor="end">4</text>
 <line x1="30" y1="76" x2="286" y2="76" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="80" text−anchor="end">5</text>
+<text x="25" y="80" text-anchor="end">5</text>
 <line x1="30" y1="44" x2="286" y2="44" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="48" text−anchor="end">6</text>
+<text x="25" y="48" text-anchor="end">6</text>
 <line x1="30" y1="12" x2="286" y2="12" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="16" text−anchor="end">7</text>
+<text x="25" y="16" text-anchor="end">7</text>
 <line x1="30" y1="236" x2="286" y2="236" stroke="currentColor" stroke-width="1.6"/>
 <line x1="94" y1="396" x2="94" y2="12" stroke="currentColor" stroke-width="1.6"/>
 <text x="282" y="230" text-anchor="end" font-style="italic">x</text>
@@ -333,45 +333,45 @@ Die Geraden kreuzen sich bei $x = 3$ und $y = 2$, also im Punkt $(3 \mid 2)$.
 <svg viewBox="0 0 364 324" style="max-width:364px;width:100%;height:auto;color:inherit" role="img" aria-label="Zwei Geraden im Koordinatensystem" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
 <clipPath id="c56109"><rect x="30" y="12" width="320" height="288"/></clipPath>
 <line x1="30" y1="12" x2="30" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="30" y="314" text−anchor="middle">−6</text>
+<text x="30" y="314" text-anchor="middle">−6</text>
 <line x1="62" y1="12" x2="62" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="62" y="314" text−anchor="middle">−5</text>
+<text x="62" y="314" text-anchor="middle">−5</text>
 <line x1="94" y1="12" x2="94" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="94" y="314" text−anchor="middle">−4</text>
+<text x="94" y="314" text-anchor="middle">−4</text>
 <line x1="126" y1="12" x2="126" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="126" y="314" text−anchor="middle">−3</text>
+<text x="126" y="314" text-anchor="middle">−3</text>
 <line x1="158" y1="12" x2="158" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="158" y="314" text−anchor="middle">−2</text>
+<text x="158" y="314" text-anchor="middle">−2</text>
 <line x1="190" y1="12" x2="190" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="190" y="314" text−anchor="middle">−1</text>
+<text x="190" y="314" text-anchor="middle">−1</text>
 <line x1="222" y1="12" x2="222" y2="300" stroke="currentColor" stroke-opacity=".18"/>
 <line x1="254" y1="12" x2="254" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="254" y="314" text−anchor="middle">1</text>
+<text x="254" y="314" text-anchor="middle">1</text>
 <line x1="286" y1="12" x2="286" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="286" y="314" text−anchor="middle">2</text>
+<text x="286" y="314" text-anchor="middle">2</text>
 <line x1="318" y1="12" x2="318" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="318" y="314" text−anchor="middle">3</text>
+<text x="318" y="314" text-anchor="middle">3</text>
 <line x1="350" y1="12" x2="350" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="350" y="314" text−anchor="middle">4</text>
+<text x="350" y="314" text-anchor="middle">4</text>
 <line x1="30" y1="300" x2="350" y2="300" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="304" text−anchor="end">−5</text>
+<text x="25" y="304" text-anchor="end">−5</text>
 <line x1="30" y1="268" x2="350" y2="268" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="272" text−anchor="end">−4</text>
+<text x="25" y="272" text-anchor="end">−4</text>
 <line x1="30" y1="236" x2="350" y2="236" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="240" text−anchor="end">−3</text>
+<text x="25" y="240" text-anchor="end">−3</text>
 <line x1="30" y1="204" x2="350" y2="204" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="208" text−anchor="end">−2</text>
+<text x="25" y="208" text-anchor="end">−2</text>
 <line x1="30" y1="172" x2="350" y2="172" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="176" text−anchor="end">−1</text>
+<text x="25" y="176" text-anchor="end">−1</text>
 <line x1="30" y1="140" x2="350" y2="140" stroke="currentColor" stroke-opacity=".18"/>
 <line x1="30" y1="108" x2="350" y2="108" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="112" text−anchor="end">1</text>
+<text x="25" y="112" text-anchor="end">1</text>
 <line x1="30" y1="76" x2="350" y2="76" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="80" text−anchor="end">2</text>
+<text x="25" y="80" text-anchor="end">2</text>
 <line x1="30" y1="44" x2="350" y2="44" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="48" text−anchor="end">3</text>
+<text x="25" y="48" text-anchor="end">3</text>
 <line x1="30" y1="12" x2="350" y2="12" stroke="currentColor" stroke-opacity=".18"/>
-<text x="25" y="16" text−anchor="end">4</text>
+<text x="25" y="16" text-anchor="end">4</text>
 <line x1="30" y1="140" x2="350" y2="140" stroke="currentColor" stroke-width="1.6"/>
 <line x1="222" y1="300" x2="222" y2="12" stroke="currentColor" stroke-width="1.6"/>
 <text x="346" y="134" text-anchor="end" font-style="italic">x</text>
@@ -398,7 +398,7 @@ Links von der y-Achse sind die $x$-Werte negativ.
 Der Schnittpunkt liegt bei $x = -2$ auf der x-Achse, also $y = 0$: $(-2 \mid 0)$.
 :::
 
-**Aufgabe 9** ★★ Zeichne beide Geraden im Plotter (Stift-Symbol: Gleichungen eintippen) und lies den Schnittpunkt ab.
+**Aufgabe 9** ★★ Zeichne beide Geraden im Plotter (Stift-Symbol: Gleichungen eintippen) und lies den Schnittpunkt ab. Die Geraden, die schon im Plotter stehen, sind nur Beispiele – ersetze sie durch deine.
 
 ```{plotter}
 #| bereich: -10, 10, -10, 10
@@ -435,6 +435,15 @@ Trage zuerst den y-Achsenabschnitt ein, dann gehe mit der Steigung weiter. Der P
 
 **Aufgabe 10** ★★ Eine Gleichung ist noch nicht nach $y$ aufgelöst. Forme sie um, zeichne beide Geraden und lies den Schnittpunkt ab.
 
+```{plotter}
+#| bereich: -10, 12, -10, 12
+#| hoehe: 380
+f(x) = x
+g(x) = -x + 4
+```
+
+*(Die Geraden im Plotter sind nur Beispiele – ersetze sie durch deine.)*
+
 ```{math-exercise}
 #| label: k8-lgs-gr-10
 #| field-labels: x, y
@@ -461,7 +470,7 @@ I umformen: ${{F1}}$. Zeichnen: Die Geraden schneiden sich in $({{x0}} \mid {{y0
 Zeichne jede Gerade mit Startpunkt und Steigung. Gleichung I muss vorher nach $y$ aufgelöst werden.
 :::
 
-**Aufgabe 11** ★★★ Wie viele Lösungen hat das System? Schreibe die Anzahl der Schnittpunkte der beiden Geraden (hier kommt nur $0$ oder $1$ vor). Tipp: Vergleiche die Steigungen.
+**Aufgabe 11** ★★★ Wie viele Lösungen hat das System? Schreibe die Anzahl der Schnittpunkte der beiden Geraden (Schreibe $99$, wenn es unendlich viele Lösungen gibt). Tipp: Vergleiche die Steigungen.
 
 ```{math-exercise}
 #| label: k8-lgs-gr-11
@@ -472,10 +481,10 @@ Zeichne jede Gerade mit Startpunkt und Steigung. Gleichung I muss vorher nach $y
 #|   d = {-2, -1, 1, 2}
 #|   e = {-3, -2, -1, 1, 2, 3}
 #|   k = {2, 3}
-#|   par = {0, 1}
+#|   par = {0, 1, 99}
 #|   m2 = par == 1 and m1 + d or m1
 #|   bedingung: m1 != 0 and b1 != 0 and m2 != 0
-#|   b2 = b1 + e
+#|   b2 = par == 99 and b1 or b1 + e
 #|   E1 = "y = " .. (((m1)==1) and "" or (((m1)==-1) and "-" or (m1))) .. "x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
 #|   E2 = (((-k*m2)==1) and "" or (((-k*m2)==-1) and "-" or (-k*m2))) .. "x" .. (((k)<0) and " - " or " + ") .. ((abs(k)==1) and "" or abs(k)) .. "y = " .. (k*b2)
 #|   F2 = "y = " .. (((m2)==1) and "" or (((m2)==-1) and "-" or (m2))) .. "x" .. (((b2)<0) and " - " or " + ") .. abs(b2)
@@ -483,14 +492,14 @@ I: ${{E1}}$ und II: ${{E2}}$
 
 Anzahl der Lösungen: _[{{par}}]
 #| loesung
-II durch ${{k}}$ teilen: ${{F2}}$. Steigungen: ${{m1}}$ und ${{m2}}$ – {{par == 1 and "verschieden, die Geraden schneiden sich in genau einem Punkt." or "gleich, aber die y-Achsenabschnitte sind verschieden: parallele Geraden ohne gemeinsamen Punkt."}} Anzahl der Lösungen: ${{par}}$.
+II durch ${{k}}$ teilen: ${{F2}}$. Steigungen: ${{m1}}$ und ${{m2}}$ – {{par == 1 and "verschieden, die Geraden schneiden sich in genau einem Punkt." or (par == 0 and "gleich, aber die y-Achsenabschnitte sind verschieden: parallele Geraden ohne gemeinsamen Punkt." or "gleich und die y-Achsenabschnitte auch: Es ist dieselbe Gerade, also unendlich viele Lösungen (Eingabe 99).")}} Anzahl der Lösungen: ${{par}}$.
 ```
 
 ::: {.hint}
 Forme die zweite Gleichung nach $y$ um und vergleiche Steigung und y-Achsenabschnitt mit der ersten.
 :::
 
-**Aufgabe 12** ★★ ☁️ Sachaufgabe: Zwei Cloud-Speicher-Tarife mit einmaliger Einrichtungsgebühr und festem Monatspreis. Die Gesamtkosten $y$ (in €) nach $x$ Monaten lauten wie unten. Zeichne beide Geraden und lies ab, wann beide gleich viel kosten.
+**Aufgabe 12** ★★ ☁️ Sachaufgabe: Zwei Cloud-Speicher-Tarife mit einmaliger Einrichtungsgebühr und festem Monatspreis. Die Gesamtkosten $y$ (in €) nach $x$ Monaten lauten wie unten. Zeichne beide Geraden und lies ab, wann beide gleich viel kosten. Die Geraden im Plotter sind nur Beispiele – ersetze sie durch deine.
 
 ```{plotter}
 #| bereich: -1, 12, -5, 50

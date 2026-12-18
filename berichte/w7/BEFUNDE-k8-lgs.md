@@ -57,3 +57,6 @@ Nullkoeffizienten und unlösbare Fälle zuverlässig aus, die Gitter von gr-7, g
 Der Test (19 P., 45 min) deckt alle vier Teilbereiche ab. Ernst ist nur, dass die Lösung von Aufgabe 7 im Einleitungs-
 text steht; dazu kommen die kaputten SVG-Attribute (Beschriftung sitzt schief) und ein paar Sterne, die nicht ganz
 passen. Nach diesen Korrekturen freigabefähig.
+
+## Nachbesserung
+Erledigt: A1, B1-B5. Offen: C-Punkte (nicht bearbeitet), ad-16 Sterne unveraendert.
