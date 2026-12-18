@@ -147,11 +147,11 @@ ${{m}}x + {{b}} = {{bud}}$ führt zu ${{m}}x = {{bud-b}}$, also $x = {{x0}}$.
 Setze die Kostenfunktion gleich dem Budget und löse nach $x$.
 :::
 
-**Aufgabe 5** ★★★ 🎮 Ab wann lohnt sich das Abo?
+**Aufgabe 5** ★★ 🎮 Ab wann lohnt sich das Abo?
 
 ```{math-exercise}
 #| label: k8-lin-an-5
-#| field-labels: erste volle Anzahl Monate
+#| field-labels: Monate
 #| zufall: |
 #|   m2 = {1, 2, 3}
 #|   d = {2, 3, 4}
@@ -188,7 +188,7 @@ Gesucht ist $t$ mit $V(t) = 190$: $15t + 40 = 190$, also $15t = 150$ und $t = 10
 :::
 :::
 
-**Aufgabe 6** ★★ 🏊 Planschbecken
+**Aufgabe 6** ★ 🏊 Planschbecken
 
 ```{math-exercise}
 #| label: k8-lin-an-6
@@ -266,7 +266,7 @@ Zwei Punkte $(1 \mid 17)$ und $(3 \mid 11)$. Die Steigung ist negativ. „Aufgeb
 $m = \frac{11 - 17}{3 - 1} = -3$, $b = 17 + 3 = 20$: $V(t) = -3t + 20$. Nullstelle: $t = \frac{20}{3} \approx 6{,}67$.
 :::
 
-**Aufgabe 10** ★★★ 🎋 Zwei Pflanzen
+**Aufgabe 10** ★★ 🎋 Zwei Pflanzen
 
 ```{math-exercise}
 #| label: k8-lin-an-10

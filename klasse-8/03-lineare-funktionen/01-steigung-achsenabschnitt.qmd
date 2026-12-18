@@ -123,11 +123,11 @@ $m = \dfrac{ \text{Höhenänderung} }{ \text{Schritt nach rechts} } = \dfrac{ {{
 Teile die Änderung nach oben (bzw. unten, dann negativ) durch den Schritt nach rechts.
 :::
 
-**Aufgabe 5** ★★★ Ein Parameter ist unbekannt.
+**Aufgabe 5** ★★ Ein Parameter ist unbekannt.
 
 ```{math-exercise}
 #| label: k8-lin-st-4
-#| field-labels: a (Steigung 3 gewünscht), a (waagerecht)
+#| field-labels: a (Steigung), a (waagerecht)
 #| zufall: |
 #|   c = 2..6
 #|   k = {-2, 2, 3, 4}
@@ -226,16 +226,16 @@ $m = \dfrac{ {{y1+dy}} - ({{y1}}) }{ {{x1+dx}} - ({{x1}}) } = \dfrac{ {{dy}} }{ 
 Das Ergebnis darf ein Bruch sein. Schreibe ihn als $\frac{\text{Zähler}}{\text{Nenner}}$ oder als Dezimalzahl.
 :::
 
-**Aufgabe 9** ★★ 🛹 Rampe im Skatepark
+**Aufgabe 9** ★★ 🛹 Anfahrtsrampe im Skatepark
 
 ```{math-exercise}
 #| label: k8-lin-st-8
 #| field-labels: m, Prozent
 #| zufall: |
-#|   dx = {2, 4, 5, 10}
+#|   dx = {2, 3, 4, 5}
 #|   p = {10, 20, 25, 50}
 #|   h = p*dx/100
-Eine Rampe überwindet auf ${{dx}}$ m waagerechter Strecke ${{h}}$ m Höhe.
+Eine Anfahrtsrampe überwindet auf ${{dx}}$ m waagerechter Strecke ${{h}}$ m Höhe.
 
 Steigung $m =$ _[{{p/100}}]
 Das entspricht _[{{p}}] % Steigung.
@@ -319,7 +319,7 @@ Setze $f(x) = 0$ und löse die Gleichung.
 #| label: k8-lin-mb-3
 #| mode: exact
 #| field-labels: f(5), Nullstelle
-Berechne für $f(x) = 3x - 4$: den Funktionswert $f(5)$ und die Nullstelle.
+Berechne für $f(x) = 3x - 4$: den Funktionswert $f(5)$ und die Nullstelle (als Bruch, z. B. 7/2).
 
 $f(5) =$ _[11]
 Nullstelle $x =$ _[4/3]
@@ -341,12 +341,16 @@ $f(5) = 11$; $x = \frac43$.
 #| zufall: |
 #|   m = {-4, -3, -2, 2, 3, 4}
 #|   b = {-6, -3, 3, 4, 6, 9}
-Gegeben ist $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Der Graph schneidet die y-Achse im Punkt $(0 \mid y_0)$ und die x-Achse im Punkt $(x_0 \mid 0)$. (Brüche sind erlaubt.)
+#|   g = ggT(abs(b), abs(m))
+#|   zx = -b/g*(m<0 and -1 or 1)
+#|   zn = abs(m)/g
+#|   bedingung: zn != 1
+Gegeben ist $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Der Graph schneidet die y-Achse im Punkt $(0 \mid y_0)$ und die x-Achse im Punkt $(x_0 \mid 0)$. Gib $x_0$ als gekürzten Bruch an.
 
 $y_0 =$ _[{{b}}]
-$x_0 =$ _[{{-b}}/{{m}}]
+$x_0 =$ _[{{zx}}/{{zn}}]
 #| loesung
-$y_0 = f(0) = {{b}}$. Für $x_0$: ${{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}} = 0$, also $x_0 = \dfrac{ {{-b}} }{ {{m}} }$.
+$y_0 = f(0) = {{b}}$. Für $x_0$: ${{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}} = 0$, also $x_0 = \dfrac{ {{-b}} }{ {{m}} }$ (gekürzt: $\dfrac{ {{zx}} }{ {{zn}} }$).
 ```
 
 ::: {.hint}

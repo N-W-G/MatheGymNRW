@@ -35,3 +35,8 @@ Alle fünf SVG-Graphen im 02-graph und der im Test stimmen mit den Musterlösung
 ## Gesamturteil
 
 Inhaltlich sehr sauber: alle SVG-Graphen, Testaufgaben und stichprobenartig geprüften Zufallsregeln rechnen korrekt, der Test deckt alle Teilbereiche ab (23 P. in 45 min plausibel). Echter Fehler nur das feste Feldlabel in st-4. Hauptschwäche sind die Sterne: mehrere ★★★ (st-4, an-5, an-10, gr-15) sind eigentlich ★★. Außerdem sollten Plotter-Fenster und Zufallsbereiche zusammenpassen (gr-4/gr-5) und die zwei SVG-Beschriftungen verschoben werden.
+
+## Nachbesserung (offen)
+
+Erledigt: A1, B2-B13 (st-4 neutral+★★, an-5/an-10 ★★, an-6 ★, gr-15 ★★, gr-3 gekürzt, Plotter-Bereiche/Zufallsbereiche gr-1/4/5, SVG-Labels, gr-8-Hinweis, st-8 realistisch, mb-3 Bruchhinweis, st-10 gekürzter Bruch).
+Offen: B14 (mb-5 Knobel), alle C-Punkte.

@@ -18,7 +18,7 @@ bekommst du sie mit dem **y-Achsenabschnitt** und dem **Steigungsdreieck**.
 Nutze den Plotter als Zeichenblock und zur Kontrolle: Gib die Funktion ein, probiere $m$ und $b$ und vergleiche mit deiner Rechnung.
 
 ```{plotter}
-#| bereich: -6, 6, -5, 7
+#| bereich: -4, 12, -4, 14
 #| hoehe: 360
 #| parameter: f
 #| werte: f
@@ -55,7 +55,7 @@ Verbinde die Punkte mit dem Lineal und verlängere die Gerade in beide Richtunge
 #| label: k8-lin-gr-1
 #| field-labels: f(1), f(2)
 #| zufall: |
-#|   m = {1, 2, 3, 4}
+#|   m = {1, 2, 3}
 #|   b = {-4, -3, -2, -1, 1, 2, 3}
 Zeichne den Graphen von $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Starte bei $(0 \mid {{b}})$ und gehe mit dem Steigungsdreieck weiter.
 
@@ -98,6 +98,7 @@ Du kannst auch einsetzen: $f(-1) = m \cdot (-1) + b$.
 #|   p = {-3, -2, -1, 1, 2, 3, 4}
 #|   q = {2, 3}
 #|   b = {-3, -1, 1, 2}
+#|   bedingung: ggT(abs(p), q) == 1
 Zeichne den Graphen von $f(x) = \frac{ {{p}} }{ {{q}} }x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Von $(0 \mid {{b}})$ gehst du ${{q}}$ nach rechts und dann ${{abs(p)}}$ nach {{p > 0 and "oben" or "unten"}}.
 
 Punkt bei $x = {{q}}$: $({{q}} \mid$ _[{{b+p}}]$)$
@@ -112,15 +113,21 @@ Der Nenner sagt, wie weit du nach rechts gehst, der Zähler, wie weit nach oben 
 
 **Aufgabe 4** ★★ 🛴 Roller-Verleih
 
+```{plotter}
+#| bereich: 0, 15, 0, 45
+#| hoehe: 320
+K(x) = m*x + b | m = 2, b = 4
+```
+
 ```{math-exercise}
 #| label: k8-lin-gr-4
 #| field-labels: Minuten
 #| zufall: |
-#|   m = {0.5, 1, 2}
+#|   m = {1, 2, 3}
 #|   b = {2, 4, 6}
-#|   x0 = 6..16
+#|   x0 = 6..12
 #|   y = m*x0 + b
-Ein Verleih berechnet für einen E-Roller $K(x) = {{m}}x + {{b}}$ (Euro, $x$ in Minuten). Zeichne den Graphen im Plotter oben (Funktion $f(x) = m \cdot x + b$ mit passenden Werten) und lies ab: Nach wie vielen Minuten sind ${{y}}\,€$ erreicht?
+Ein Verleih berechnet für einen E-Roller $K(x) = {{m}}x + {{b}}$ (Euro, $x$ in Minuten). Zeichne den Graphen im Plotter (stelle $m$ und $b$ passend ein) und lies ab: Nach wie vielen Minuten sind ${{y}}\,€$ erreicht?
 
 $x =$ _[{{x0}}] Minuten
 #| loesung
@@ -137,9 +144,9 @@ Der Graph zeigt den Preis zu jeder Dauer. Gehe von $y$ nach rechts zur Geraden u
 #| label: k8-lin-gr-5
 #| field-labels: Nullstelle, f(-q)
 #| zufall: |
-#|   p = {1, 2, 3, 4}
+#|   p = {1, 2, 3}
 #|   q = {2, 3}
-#|   k = 1..4
+#|   k = 1..3
 #|   b = p*k
 Zeichne $f(x) = -\frac{ {{p}} }{ {{q}} }x + {{b}}$ und bestimme, wo der Graph die x-Achse schneidet.
 
@@ -206,7 +213,7 @@ Lies aus dem Graphen die Funktionsgleichung ab.
 <text x="272" y="213.0" text-anchor="end" font-style="italic">x</text>
 <text x="142.0" y="22" font-style="italic">y</text>
 <line x1="85.0" y1="14.0" x2="238.0" y2="320.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
-<text x="232.0" y="334.0" text-anchor="end" fill="#1f6fd1" font-weight="bold" font-size="13">f</text>
+<text x="238.0" y="292.0" text-anchor="start" fill="#1f6fd1" font-weight="bold" font-size="13">f</text>
 <circle cx="136.0" cy="116.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
 <circle cx="170.0" cy="184.0" r="4.5" fill="#d94a1e" stroke="#fff" stroke-width="1"/>
 </svg>
@@ -420,7 +427,7 @@ Funktionswert $f(6) =$ _[1]
 ```
 
 ::: {.hint}
-Die beiden roten Punkte sind $(0 \mid -2)$ und $(4 \mid 0)$. Steigungsdreieck: $4$ nach rechts, $2$ nach oben.
+Lies zuerst $b$ auf der y-Achse ab. Gehe dann vom roten Punkt auf der y-Achse zum nächsten Gitterpunkt auf der Geraden.
 :::
 
 ::: {.solution}
@@ -534,9 +541,9 @@ Bei $t = 0$ ist $s = 10$. Nach einer Stunde kommen $15$ km dazu, also $m = 15$: 
 <text x="306" y="179.0" text-anchor="end" font-style="italic">x</text>
 <text x="108.0" y="22" font-style="italic">y</text>
 <line x1="34.0" y1="286.0" x2="306.0" y2="14.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
-<text x="300.0" y="10.0" text-anchor="end" fill="#1f6fd1" font-weight="bold" font-size="13">f</text>
+<text x="296.0" y="42.0" text-anchor="end" fill="#1f6fd1" font-weight="bold" font-size="13">f</text>
 <line x1="34.0" y1="14.0" x2="306.0" y2="286.0" stroke="#1e9e5a" stroke-width="2.4" stroke-linecap="round"/>
-<text x="300.0" y="300.0" text-anchor="end" fill="#1e9e5a" font-weight="bold" font-size="13">g</text>
+<text x="296.0" y="262.0" text-anchor="end" fill="#1e9e5a" font-weight="bold" font-size="13">g</text>
 </svg>
 ```
 
@@ -675,7 +682,7 @@ $K({{x0}}) = {{m}} \cdot {{x0}} + 1 = {{y}}$. Berechnet wurden ${{y+z}}\,€$, d
 Berechne den Preis selbst und vergleiche mit der Abrechnung.
 :::
 
-**Aufgabe 15** ★★★ Den y-Achsenabschnitt bestimmen
+**Aufgabe 15** ★★ Den y-Achsenabschnitt bestimmen
 
 ```{math-exercise}
 #| label: k8-lin-gr-15
