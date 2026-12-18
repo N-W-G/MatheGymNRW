@@ -1,0 +1,217 @@
+---
+title: "Test: Zuordnungen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Term aus der Tabelle** (3 P.)
+
+Gegeben sind die Wertepaare $(0 \mid 5)$, $(1 \mid 7)$, $(2 \mid 9)$, $(3 \mid 11)$ einer Zuordnung $y = m \cdot x + b$.
+
+```{math-exercise}
+#| label: k7-zuord-test-1
+#| thema: klasse-7/01-zuordnungen/00-darstellen
+#| mode: numeric
+#| field-labels: m, b, y bei x gleich 10
+$m =$ _[2]
+
+$b =$ _[5]
+
+$y(10) =$ _[25]
+```
+
+::: {.solution}
+$y$ wächst um $2$ je Schritt, bei $x = 0$ steht $5$: $y = 2x + 5$. Für $x = 10$: $25$.
+:::
+
+**Aufgabe 2 – Graph ablesen** (3 P.)
+
+Der Graph zeigt den Ladestand eines Handy-Akkus ($y$ in Prozent, $x$ in Minuten). Lies die Werte ab.
+
+```{=html}
+<svg viewBox="0 0 530 279" style="max-width:530px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer Zuordnung mit Gitter" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="38.0" y1="10" x2="38.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="38.0" y="268" text-anchor="middle">0</text>
+<line x1="78.0" y1="10" x2="78.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="78.0" y="268" text-anchor="middle">1</text>
+<line x1="118.0" y1="10" x2="118.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="118.0" y="268" text-anchor="middle">2</text>
+<line x1="158.0" y1="10" x2="158.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="158.0" y="268" text-anchor="middle">3</text>
+<line x1="198.0" y1="10" x2="198.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="198.0" y="268" text-anchor="middle">4</text>
+<line x1="238.0" y1="10" x2="238.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="238.0" y="268" text-anchor="middle">5</text>
+<line x1="278.0" y1="10" x2="278.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="278.0" y="268" text-anchor="middle">6</text>
+<line x1="318.0" y1="10" x2="318.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="318.0" y="268" text-anchor="middle">7</text>
+<line x1="358.0" y1="10" x2="358.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="358.0" y="268" text-anchor="middle">8</text>
+<line x1="398.0" y1="10" x2="398.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="398.0" y="268" text-anchor="middle">9</text>
+<line x1="438.0" y1="10" x2="438.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="438.0" y="268" text-anchor="middle">10</text>
+<line x1="478.0" y1="10" x2="478.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="478.0" y="268" text-anchor="middle">11</text>
+<line x1="518.0" y1="10" x2="518.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="518.0" y="268" text-anchor="middle">12</text>
+<line x1="38" y1="253.0" x2="518" y2="253.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="257.0" text-anchor="end">0</text>
+<line x1="38" y1="226.0" x2="518" y2="226.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="230.0" text-anchor="end">1</text>
+<line x1="38" y1="199.0" x2="518" y2="199.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="203.0" text-anchor="end">2</text>
+<line x1="38" y1="172.0" x2="518" y2="172.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="176.0" text-anchor="end">3</text>
+<line x1="38" y1="145.0" x2="518" y2="145.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="149.0" text-anchor="end">4</text>
+<line x1="38" y1="118.0" x2="518" y2="118.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="122.0" text-anchor="end">5</text>
+<line x1="38" y1="91.0" x2="518" y2="91.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="95.0" text-anchor="end">6</text>
+<line x1="38" y1="64.0" x2="518" y2="64.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="68.0" text-anchor="end">7</text>
+<line x1="38" y1="37.0" x2="518" y2="37.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="41.0" text-anchor="end">8</text>
+<line x1="38" y1="10.0" x2="518" y2="10.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="14.0" text-anchor="end">9</text>
+<line x1="38" y1="10" x2="38" y2="253" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="253" x2="518" y2="253" stroke="currentColor" stroke-width="1.5"/>
+<line x1="38" y1="199.0" x2="518.0" y2="37.0" stroke="#d6336c" stroke-width="2.5"/>
+<text x="518" y="277" text-anchor="end">x</text><text x="44" y="18">y</text></svg>
+```
+
+```{math-exercise}
+#| label: k7-zuord-test-2
+#| thema: klasse-7/01-zuordnungen/00-darstellen
+#| mode: numeric
+#| field-labels: x gleich 2, x gleich 4, x gleich 10
+$y(2) =$ _[3]
+
+$y(4) =$ _[4]
+
+$y(10) =$ _[7]
+```
+
+::: {.solution}
+Am Gitter: bei $x = 2$ ist $y = 3$, bei $x = 4$ ist $y = 4$, bei $x = 10$ ist $y = 7$.
+:::
+
+**Aufgabe 3 – Proportional?** (4 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-3
+#| thema: klasse-7/01-zuordnungen/01-proportional
+#| mode: string_ci
+#| field-labels: a, b, c, d
+Ist die Zuordnung proportional? Schreibe *ja* oder *nein*.
+
+a) Anzahl Tickets → Gesamtpreis: _[ja]
+b) Alter eines Kindes → Gewicht: _[nein]
+c) Fahrzeit → Strecke bei gleichbleibendem Tempo: _[ja]
+d) Seitenlänge eines Quadrats → Flächeninhalt: _[nein]
+```
+
+::: {.solution}
+a) ja b) nein c) ja d) nein (doppelte Seite: vierfache Fläche)
+:::
+
+**Aufgabe 4 – Proportionalitätsfaktor** (2 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-4
+#| thema: klasse-7/01-zuordnungen/01-proportional
+#| mode: numeric
+#| field-labels: k, 10 Stunden
+Beim Gaming werden in $6$ Stunden $4{,}5$ GB Daten verbraucht (proportional).
+
+$k =$ _[0.75] GB pro Stunde
+
+Verbrauch in $10$ Stunden: _[7.5] GB
+```
+
+::: {.solution}
+$k = 4{,}5 : 6 = 0{,}75$, dann $0{,}75 \cdot 10 = 7{,}5$ GB.
+:::
+
+**Aufgabe 5 – Antiproportional** (3 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-5
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+#| mode: numeric
+#| field-labels: Produkt c, y bei x gleich 4, y bei x gleich 12
+Eine antiproportionale Zuordnung hat das Wertepaar $(3 \mid 20)$.
+
+$c =$ _[60]
+
+$y(4) =$ _[15]
+
+$y(12) =$ _[5]
+```
+
+::: {.solution}
+$c = 3 \cdot 20 = 60$, $y(4) = 60 : 4 = 15$, $y(12) = 60 : 12 = 5$.
+:::
+
+**Aufgabe 6 – Helfer** (1 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-6
+#| thema: klasse-7/01-zuordnungen/02-antiproportional
+#| mode: numeric
+#| field-labels: Stunden
+$9$ Helfer bauen eine Skate-Rampe in $8$ Stunden auf. Wie lange brauchen $6$ Helfer?
+
+_[12] Stunden
+```
+
+::: {.solution}
+$9 \cdot 8 = 72$ Arbeitsstunden, $72 : 6 = 12$ Stunden.
+:::
+
+**Aufgabe 7 – Dreisatz** (2 P.)
+
+```{math-exercise}
+#| label: k7-zuord-test-7
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| mode: numeric
+#| field-labels: 36 Minuten, 15 km
+Lena radelt gleichmäßig und schafft in $24$ Minuten $6$ km.
+
+Strecke in $36$ Minuten: _[9] km
+
+Zeit für $15$ km: _[60] Minuten
+```
+
+::: {.solution}
+Pro Minute $0{,}25$ km. $36 \cdot 0{,}25 = 9$ km und $15 : 0{,}25 = 60$ Minuten.
+:::
+
+**Aufgabe 8 – Art bestimmen und rechnen** (4 P.)
+
+Gib an: 1 = proportional, 2 = antiproportional.
+
+```{math-exercise}
+#| label: k7-zuord-test-8
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| mode: numeric
+#| field-labels: Art a, Ergebnis a, Art b, Ergebnis b
+a) Eine Klasse mit $24$ Kindern teilt die Busmiete von $360\,€$. $4$ Kinder fallen aus. Wie viel zahlt jedes Kind jetzt?
+
+Art: _[2]  Betrag: _[18] €
+
+b) Für $6$ Karten im Spiel zahlt Aylin $15\,€$. Wie viel kosten $10$ Karten?
+
+Art: _[1]  Betrag: _[25] €
+```
+
+::: {.solution}
+a) Antiproportional: $360 : 20 = 18\,€$. b) Proportional: $15 : 6 = 2{,}50$, mal $10$ ergibt $25\,€$.
+:::
+
+:::
