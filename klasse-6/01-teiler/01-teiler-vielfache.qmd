@@ -186,19 +186,17 @@ Gib die ersten fünf Vielfachen von $7$ an. Ist $91$ ein Vielfaches von $7$?
 
 **Aufgabe 7** ★
 
-Gib das 5. und das 12. Vielfache von 8 an.
+Wie viele der Zahlen $24$, $36$, $40$, $52$, $64$ und $100$ sind Vielfache von 8?
 
 ```{math-exercise}
 #| label: k6-teiler-tv-2
-#| field-labels: 5., 12.
-5. Vielfaches: _[40]
-12. Vielfaches: _[96]
+Anzahl: _[3]
 #| loesung
-$5 \cdot 8 = 40$ und $12 \cdot 8 = 96$.
+$24 = 3 \cdot 8$, $40 = 5 \cdot 8$ und $64 = 8 \cdot 8$ sind Vielfache von $8$. Bei $36 : 8$, $52 : 8$ und $100 : 8$ bleibt ein Rest – also **3** Zahlen.
 ```
 
 ::: {.hint}
-Das $n$-te Vielfache von 8 ist $n \cdot 8$.
+Eine Zahl ist ein Vielfaches von 8, wenn die Division durch 8 ohne Rest aufgeht.
 :::
 
 **Aufgabe 8** ★ Die ersten Vielfachen
@@ -292,5 +290,5 @@ Anzahl Teiler: _[10]
 ```
 
 ::: {.hint}
-Probiere 36, 48 und 40.
+Je mehr kleine Primfaktoren eine Zahl hat, desto mehr Teiler hat sie.
 :::

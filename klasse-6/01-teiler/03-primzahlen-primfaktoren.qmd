@@ -10,7 +10,7 @@ Bonbon einzeln lassen. Solche Zahlen sind die **Primzahlen** – die Bausteine, 
 ::: {.merke}
 - Eine **Primzahl** hat genau **zwei** Teiler: die $1$ und sich selbst. Die $1$ ist **keine** Primzahl.
 - Die $2$ ist die einzige gerade Primzahl.
-- Primzahlen bis $50$: $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47$.
+- Die ersten Primzahlen: $2, 3, 5, 7, 11, 13, 17, 19, \ldots$ – sie hören nie auf.
 - Jede Zahl größer als $1$, die keine Primzahl ist, lässt sich als **Produkt von Primzahlen** schreiben: Primfaktorzerlegung.
 :::
 
@@ -34,7 +34,7 @@ Prüfe, ob $51$ und $53$ Primzahlen sind.
 
 ::: {.schritt frage="Und bei 53?"}
 **53 prüfen:** ungerade, nicht auf $0$/$5$ endend, Quersumme $8$ nicht durch 3 teilbar. Auch $7$ passt nicht: $7 \cdot 7 = 49$ und $7 \cdot 8 = 56$.
-Ein Teiler größer als $7$ müsste ein Gegenstück haben, das kleiner als $8$ ist – ein solches Paar haben wir aber nicht gefunden. $53$ ist eine **Primzahl**.
+Es genügt, bis $7$ zu prüfen, denn $8 \cdot 8 = 64$ ist schon größer als $53$. $53$ ist eine **Primzahl**.
 :::
 :::
 
@@ -42,13 +42,13 @@ Ein Teiler größer als $7$ müsste ein Gegenstück haben, das kleiner als $8$ i
 
 **Aufgabe 1** ★
 
-Wie viele Primzahlen gibt es zwischen 1 und 20?
+Wie viele Primzahlen gibt es zwischen 1 und 25?
 
 ```{math-exercise}
 #| label: k6-teiler-pz-1
-Anzahl: _[8]
+Anzahl: _[9]
 #| loesung
-$2, 3, 5, 7, 11, 13, 17, 19$ – das sind **8** Primzahlen.
+$2, 3, 5, 7, 11, 13, 17, 19, 23$ – das sind **9** Primzahlen.
 ```
 
 ::: {.hint}
@@ -77,22 +77,22 @@ ${{c}} = {{u}} \cdot {{v}}$ hat also außer $1$ und ${{c}}$ noch weitere Teiler.
 ```
 
 ::: {.hint}
-Suche bei einer Zahl nach einem Teiler. Die Teilbarkeitsregeln helfen dir dabei.
+Suche bei einer Zahl nach einem Teiler. Die Teilbarkeitsregeln helfen dir dabei – probiere auch $7$.
 :::
 
 **Aufgabe 3** ★★ Primzahlen im Bereich
 
-Wie viele Primzahlen liegen zwischen 20 und 50?
+Wie viele Primzahlen liegen zwischen 50 und 80?
 
 ```{math-exercise}
 #| label: k6-teiler-pz-3
 Anzahl: _[7]
 #| loesung
-$23, 29, 31, 37, 41, 43, 47$ – das sind **7** Primzahlen.
+$53, 59, 61, 67, 71, 73, 79$ – das sind **7** Primzahlen.
 ```
 
 ::: {.hint}
-Prüfe jede Zahl auf Teiler. Gerade Zahlen und Zahlen, die auf 5 enden, kannst du sofort ausschließen.
+Prüfe jede Zahl auf Teiler (auch $3$ und $7$). Gerade Zahlen und Zahlen, die auf 5 enden, kannst du sofort ausschließen.
 :::
 
 **Aufgabe 4** ★★ Primzahlzwillinge
@@ -102,16 +102,24 @@ Primzahlzwillinge sind zwei Primzahlen, die genau $2$ auseinander liegen (z. B. 
 ```{math-exercise}
 #| label: k6-teiler-pz-4
 #| zufall: |
-#|   n = {3, 11, 17, 29, 41, 59, 71}
-Zu ${{n}}$ gibt es einen größeren Primzahlzwilling. Wie heißt er?
+#|   p = {11, 17, 29, 41, 59, 71}
+#|   d1 = {21, 25, 33, 35, 49, 55}
+#|   d2 = {23, 27, 39, 51, 57, 63}
+#|   bedingung: d1 != d2
+#|   pos = {1, 2, 3}
+#|   x = pos == 1 and p or d1
+#|   y = pos == 1 and d1 or (pos == 2 and p or d2)
+#|   z = pos == 3 and p or d2
+Unter den drei Zahlenpaaren ist genau ein Primzahlzwillingspaar: ${{x}}$ und ${{x+2}}$, ${{y}}$ und ${{y+2}}$, ${{z}}$ und ${{z+2}}$.
+Wie heißt die **kleinere** Zahl des Zwillingspaars?
 
-Zwilling: _[{{n+2}}]
+Kleinere Zahl: _[{{p}}]
 #| loesung
-${{n}} + 2 = {{n+2}}$, und ${{n+2}}$ hat nur die Teiler $1$ und ${{n+2}}$ – also ist es eine Primzahl.
+${{p}}$ und ${{p+2}}$ sind beide Primzahlen. Bei den anderen Paaren ist jeweils eine der beiden Zahlen keine Primzahl (sie hat einen weiteren Teiler).
 ```
 
 ::: {.hint}
-Der Zwilling ist die Zahl, die $2$ größer ist. Prüfe, dass sie wirklich prim ist.
+Prüfe bei jedem Paar beide Zahlen auf Teiler. Ein Paar ist nur dann ein Zwillingspaar, wenn beide prim sind.
 :::
 
 **Aufgabe 5** ★★ 🧱 Baustein-Rechtecke
@@ -137,26 +145,30 @@ Die Zahl der Reihen muss ein Teiler sein, aber nicht $1$ und nicht die Zahl selb
 
 **Aufgabe 6** ★★★ Ben irrt sich
 
-Ben meint, $91$ sei eine Primzahl. Finde den kleinsten Teiler von $91$, der größer als $1$ ist, und gib dann die kleinste Primzahl an, die größer als $90$ ist.
+Ben meint: „Wenn eine Zahl größer als $1$ weder durch $2$ noch durch $3$ noch durch $5$ teilbar ist, dann ist sie eine Primzahl.“ Das stimmt nicht!
+Finde die **kleinste** Zahl, die Bens Regel widerlegt, und gib ihren kleinsten Teiler über $1$ an.
 
 ```{math-exercise}
 #| label: k6-teiler-pz-6
-#| field-labels: kleinster Teiler, Primzahl
-kleinster Teiler von 91: _[7]
-kleinste Primzahl über 90: _[97]
+#| field-labels: kleinste Gegenbeispiel-Zahl, kleinster Teiler
+Gegenbeispiel: _[49] Kleinster Teiler: _[7]
 #| loesung
-$91 = 7 \cdot 13$, also ist $91$ keine Primzahl und $7$ der kleinste Teiler über $1$.
-$92$, $93 = 3 \cdot 31$, $94$, $95$ und $96$ sind keine Primzahlen, aber $97$ hat nur die Teiler $1$ und $97$.
+Alle Zahlen bis $48$, die nicht durch $2$, $3$ oder $5$ teilbar sind, sind prim ($7, 11, 13, \ldots, 47$). Erst $49 = 7 \cdot 7$ ist keine Primzahl, hat aber keinen der Teiler $2$, $3$ und $5$. Der kleinste Teiler über $1$ ist $7$.
 ```
 
 ::: {.hint}
-Probiere nacheinander 2, 3, 5, 7 … als Teiler von 91. Für die Primzahl prüfst du die Zahlen über 90 der Reihe nach.
+Gehe die Zahlen der Reihe nach durch: Welche ist die erste, die zwar durch $2$, $3$ und $5$ nicht teilbar ist, aber trotzdem keine Primzahl ist?
 :::
 
 ## 2 · Primfaktorzerlegung
 
 Jede Zahl, die keine Primzahl ist, lässt sich als Produkt aus Primzahlen schreiben – und zwar nur auf **eine** Weise (wenn man die Reihenfolge nicht beachtet).
 Gleiche Faktoren schreibt man kürzer als **Potenz**: $2 \cdot 2 \cdot 2 = 2^3$.
+
+::: {.merke}
+**Potenz:** Bei $2^3$ ist $2$ die **Basis** (der Faktor, der wiederholt wird) und $3$ der **Exponent** (wie oft die Basis als Faktor vorkommt).
+So ist $2^3 = 2 \cdot 2 \cdot 2 = 8$ und $3^2 = 3 \cdot 3 = 9$. Ein Faktor, der nur einmal vorkommt, bekommt keinen Exponenten: $5 = 5^1$.
+:::
 
 ::: {.merke}
 **So zerlegst du:** Teile die Zahl immer wieder durch die **kleinste** Primzahl, durch die es geht, bis $1$ übrig bleibt.
@@ -266,8 +278,8 @@ Du darfst dieselbe Primzahl mehrmals brauchen. Teile so lange durch die kleinste
 #| field-labels: 1. Faktor, 2. Faktor, 3. Faktor
 #| zufall: |
 #|   p = {2, 3, 5, 7}
-#|   q = {5, 7, 11}
-#|   r = {7, 11, 13}
+#|   q = {5, 7}
+#|   r = {7, 11}
 #|   bedingung: p < q
 #|   bedingung: q < r
 #|   n = p*q*r
@@ -279,7 +291,7 @@ ${{n}} = {{p}} \cdot {{q}} \cdot {{r}}$, denn ${{n}} : {{p}} = {{n//p}}$ und ${{
 ```
 
 ::: {.hint}
-Auch Primzahlen wie 11 und 13 können vorkommen. Wenn die Zahl nicht mehr durch 2, 3, 5 oder 7 geht, bist du bei der letzten Primzahl.
+Auch eine Primzahl wie 11 kann vorkommen. Wenn die Zahl nicht mehr durch 2, 3, 5 oder 7 geht, bist du bei der letzten Primzahl.
 :::
 
 **Aufgabe 11** ★★ 🔐 Geheimzahl
@@ -293,16 +305,16 @@ Auch Primzahlen wie 11 und 13 können vorkommen. Wenn die Zahl nicht mehr durch 
 #|   bedingung: p < q
 #|   bedingung: q < r
 #|   n = p*q*r
-Aylin hat sich einen Tresorcode ausgedacht: Sie multipliziert drei verschiedene Primzahlen und merkt sich das Ergebnis ${{n}}$.
-Ben will den Code knacken und braucht die **größte** der drei Primzahlen. Wie heißt sie?
+Aylins Tresorcode ist ${{n}}$. Er entsteht als Produkt aus drei verschiedenen Primzahlen. Zwei davon hat Aylin Ben verraten: ${{p}}$ und ${{q}}$.
+Welche Primzahl fehlt?
 
-Größte Primzahl: _[{{r}}]
+Fehlende Primzahl: _[{{r}}]
 #| loesung
-Zerlegen: ${{n}} = {{p}} \cdot {{q}} \cdot {{r}}$. Die größte Primzahl ist ${{r}}$.
+${{n}} : {{p}} = {{n//p}}$ und ${{n//p}} : {{q}} = {{r}}$. Die fehlende Primzahl ist ${{r}}$, denn ${{n}} = {{p}} \cdot {{q}} \cdot {{r}}$.
 ```
 
 ::: {.hint}
-Zerlege die Zahl in Primfaktoren. Das Ergebnis sind genau die drei gesuchten Zahlen.
+Teile die große Zahl nacheinander durch die beiden bekannten Primzahlen. Was übrig bleibt, ist die gesuchte.
 :::
 
 **Aufgabe 12** ★★★ Potenzschreibweise
@@ -344,5 +356,5 @@ $12$ hat die Teiler $1, 2, 3, 4, 6, 12$ – genau sechs. Die Zahlen davor haben 
 ```
 
 ::: {.hint}
-Zahlen mit vielen kleinen Primfaktoren haben viele Teiler. Probiere Zahlen der Form $2 \cdot 2 \cdot 3$.
+Zahlen mit vielen kleinen Primfaktoren haben viele Teiler. Probiere kleine Zahlen der Reihe nach und zähle ihre Teiler.
 :::

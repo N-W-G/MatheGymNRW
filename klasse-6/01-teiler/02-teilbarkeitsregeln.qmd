@@ -78,24 +78,35 @@ Die Endziffer von ${{a}}$ ist ${{a%10}}$. Die nächste Zahl mit Endziffer $0$ od
 Zähle von der letzten Ziffer aus weiter, bis du auf eine 0 oder 5 triffst.
 :::
 
-**Aufgabe 3** ★★ Zehnerzahlen
+**Aufgabe 3** ★★ Durch 10 und durch 5
 
 ```{math-exercise}
 #| label: k6-teiler-tr-3
-#| field-labels: kleinere, größere
+#| field-labels: durch 10, durch 5
 #| zufall: |
-#|   a = 101..999
-#|   bedingung: a % 10 != 0
-#|   k = a//10*10
-Zwischen welchen zwei **vollen Zehnern** liegt ${{a}}$?
+#|   m1 = 10..99
+#|   m2 = 10..99
+#|   m3 = 10..99
+#|   m4 = 10..99
+#|   e1 = {0, 0, 2, 5}
+#|   e2 = {0, 3, 5, 5}
+#|   e3 = {0, 4, 5, 7}
+#|   e4 = {0, 0, 1, 5}
+#|   n1 = m1*10 + e1
+#|   n2 = m2*10 + e2
+#|   n3 = m3*10 + e3
+#|   n4 = m4*10 + e4
+#|   c10 = (e1 == 0 and 1 or 0) + (e2 == 0 and 1 or 0) + (e3 == 0 and 1 or 0) + (e4 == 0 and 1 or 0)
+#|   c5 = c10 + (e1 == 5 and 1 or 0) + (e2 == 5 and 1 or 0) + (e3 == 5 and 1 or 0) + (e4 == 5 and 1 or 0)
+Von den Zahlen ${{n1}}$, ${{n2}}$, ${{n3}}$ und ${{n4}}$: Wie viele sind durch $10$ teilbar? Wie viele sind durch $5$ teilbar?
 
-Kleinere Zehnerzahl: _[{{k}}] Größere Zehnerzahl: _[{{k+10}}]
+Durch 10: _[{{c10}}] Durch 5: _[{{c5}}]
 #| loesung
-Die Endziffer von ${{a}}$ ist nicht $0$. Die nächste kleinere durch 10 teilbare Zahl ist ${{k}}$, die nächste größere ${{k+10}}$.
+Durch $10$ teilbar sind die Zahlen, die auf $0$ enden: ${{c10}}$ Stück. Durch $5$ teilbar sind alle, die auf $0$ oder $5$ enden: ${{c5}}$ Stück.
 ```
 
 ::: {.hint}
-Zahlen, die durch 10 teilbar sind, enden auf 0.
+Schau dir nur die Endziffer an. Was muss am Ende stehen, damit die Zahl durch 10 bzw. durch 5 teilbar ist?
 :::
 
 **Aufgabe 4** ★★ 🔵 Murmelbeutel
@@ -393,11 +404,11 @@ Wie heißt die kleinste Zahl, die **größer als** ${{a}}$ ist und sowohl durch 
 
 Zahl: _[{{z}}]
 #| loesung
-Eine Zahl, die durch 4 und durch 6 teilbar ist, steht im 12er-Einmaleins. ${{a}} : 12$ ergibt ${{a//12}}$, also ist das nächste solche Vielfache ${{a//12+1}} \cdot 12 = {{z}}$. Probe: Die Endziffer ${{z%10}}$ ist gerade, die Quersumme ist durch 3 teilbar, die letzten zwei Ziffern ${{z%100}}$ sind durch 4 teilbar.
+Eine Zahl, die durch 4 und durch 6 teilbar ist, steht im 12er-Einmaleins. (Denn im 4er-Einmaleins stehen alle Zahlen, die durch 4 teilbar sind; davon geht nur jede dritte auch durch 3 auf – und gerade und durch 3 teilbar heißt: durch 6 teilbar. Das ist jede dritte Zahl der 4er-Reihe: $12, 24, 36, \ldots$) ${{a}} : 12$ ergibt ${{a//12}}$, also ist das nächste solche Vielfache ${{a//12+1}} \cdot 12 = {{z}}$. Probe: Die Endziffer ${{z%10}}$ ist gerade, die Quersumme ist durch 3 teilbar, die letzten zwei Ziffern ${{z%100}}$ sind durch 4 teilbar.
 ```
 
 ::: {.hint}
-Die Zahl muss alle Regeln erfüllen: gerade, Quersumme durch 3 und die letzten zwei Ziffern durch 4. Welche Vielfachen kommen infrage?
+Die Zahl muss alle Regeln erfüllen: gerade, Quersumme durch 3 und die letzten zwei Ziffern durch 4. Schreibe die ersten Zahlen auf, die beides erfüllen – welche Reihe entsteht?
 :::
 
 **Aufgabe 17** ⭐ Knobelaufgabe: Zwei oder fünf

@@ -13,6 +13,7 @@ und das kleinste gemeinsame Vielfache (kgV). Mit ihnen löst du Aufgaben wie „
 - Ist $\text{ggT}(a, b) = 1$, heißen $a$ und $b$ **teilerfremd**.
 - Mit der Primfaktorzerlegung: Für den ggT nimmst du die Primfaktoren, die in **beiden** Zahlen stecken (mit der kleineren Potenz).
   Für das kgV nimmst du **alle** Primfaktoren (mit der größeren Potenz).
+- Für zwei Zahlen $a$ und $b$ gilt: $\text{ggT}(a, b) \cdot \text{kgV}(a, b) = a \cdot b$. Beispiel: $\text{ggT}(6, 8) \cdot \text{kgV}(6, 8) = 2 \cdot 24 = 48 = 6 \cdot 8$.
 :::
 
 ## 1 · Der größte gemeinsame Teiler (ggT)
@@ -110,8 +111,8 @@ Zerlege beide Zahlen in Primfaktoren und nimm die, die in beiden vorkommen.
 #| field-labels: Armbänder, rote Perlen, blaue Perlen
 #| zufall: |
 #|   g = {3, 4, 5, 6, 8}
-#|   x = 2..7
-#|   y = 2..7
+#|   x = 3..6
+#|   y = 3..7
 #|   bedingung: x < y
 #|   bedingung: ggT(x, y) == 1
 #|   a = g*x
@@ -250,6 +251,7 @@ Die weiteren gemeinsamen Vielfachen sind Vielfache des kgV.
 #|   a = {6, 8, 9, 10, 12, 15}
 #|   b = {8, 9, 10, 12, 14, 15, 18, 20}
 #|   bedingung: a < b
+#|   bedingung: a != 6 or b != 8
 #|   L = kgV(a, b)
 Bestimme $\text{kgV}({{a}}, {{b}})$.
 
@@ -259,7 +261,7 @@ ${{a}}$ und ${{b}}$ in Primfaktoren zerlegen und alle Primfaktoren mit der grö�
 ```
 
 ::: {.hint}
-Beginne mit den Vielfachen der größeren Zahl – die sind schneller durch die kleinere Zahl teilbar zu prüfen.
+Gehe die Vielfachen der größeren Zahl durch und prüfe, ob die kleinere Zahl aufgeht.
 :::
 
 **Aufgabe 10** ★★ 🚌 Zwei Buslinien
@@ -385,9 +387,9 @@ Es wird gleichmäßig verteilt, also $\text{ggT}({{a}}, {{b}}) = {{g}}$. Auf jed
 ```{math-exercise}
 #| label: k6-teiler-gk-14
 #| zufall: |
-#|   g = {15, 20}
-#|   x = {2, 3, 4, 5}
-#|   y = {3, 4, 5}
+#|   g = {20, 30}
+#|   x = {3, 4}
+#|   y = {4, 5}
 #|   bedingung: x < y
 #|   bedingung: ggT(x, y) == 1
 #|   a = g*x
@@ -447,10 +449,34 @@ Gesucht ist ein Tag, der in beiden Reihen vorkommt – das erste Mal: $\text{kgV
 ```
 
 ::: {.hint}
-Wenn beide wieder am selben Tag etwas tun, brauchst du etwas, das beide Abstände „aufnimmt“.
+Gesucht ist eine Zahl, die in beiden Einmaleins-Reihen vorkommt.
 :::
 
-**Aufgabe 17** ★★★ 🟦 Kachelboden
+**Aufgabe 17** ★★ 🌭 Grillfest
+
+```{math-exercise}
+#| label: k6-teiler-gk-21
+#| field-labels: Würstchen, Packungen Würstchen, Tüten Brötchen
+#| zufall: |
+#|   a = {4, 6, 8, 10}
+#|   b = {6, 9, 10, 12, 14, 15}
+#|   bedingung: a < b
+#|   L = kgV(a, b)
+#|   bedingung: L != b
+#|   bedingung: L <= 90
+Würstchen gibt es nur in Packungen zu ${{a}}$ Stück, Brötchen nur in Tüten zu ${{b}}$ Stück. Für das Grillfest soll es **genau gleich viele** Würstchen und Brötchen geben, und es soll nichts übrig bleiben.
+Wie viele Würstchen sind es mindestens? Wie viele Packungen und Tüten muss man dafür kaufen?
+
+Würstchen: _[{{L}}] Packungen: _[{{L//a}}] Tüten: _[{{L//b}}]
+#| loesung
+Gesucht ist die kleinste Zahl, die in beiden Reihen vorkommt: $\text{kgV}({{a}}, {{b}}) = {{L}}$ Würstchen und ebenso viele Brötchen. Das sind ${{L}} : {{a}} = {{L//a}}$ Packungen Würstchen und ${{L}} : {{b}} = {{L//b}}$ Tüten Brötchen.
+```
+
+::: {.hint}
+Es wird aufgefüllt, bis beide Sorten gleich viele Stücke ergeben. Welche Zahl steht in beiden Einmaleins-Reihen?
+:::
+
+**Aufgabe 18** ★★★ 🟦 Kachelboden
 
 ```{math-exercise}
 #| label: k6-teiler-gk-17
@@ -475,7 +501,7 @@ Die Seitenlänge geht in beide Maße auf: $\text{ggT}({{a}}, {{b}}) = {{g}}$ dm.
 Zuerst die Fliesengröße bestimmen, dann zählen, wie viele in Länge und Breite nebeneinander liegen.
 :::
 
-**Aufgabe 18** ★★★ 💡 Zwei Leuchtbojen
+**Aufgabe 19** ★★★ 💡 Zwei Leuchtbojen
 
 ```{math-exercise}
 #| label: k6-teiler-gk-18
@@ -491,7 +517,7 @@ Zuerst die Fliesengröße bestimmen, dann zählen, wie viele in Länge und Breit
 #|   L = g*x*y
 #|   z = 600//L
 Eine Leuchtboje blinkt alle ${{a}}$ Sekunden, eine zweite alle ${{b}}$ Sekunden. Beim Einschalten blinken beide gleichzeitig.
-Nach wie vielen Sekunden blinken sie das nächste Mal gleichzeitig? Wie oft blinken sie in den ersten $10$ Minuten ($600$ Sekunden) nach dem Einschalten gleichzeitig? (Das erste gemeinsame Blinken beim Einschalten zählt nicht mit.)
+Nach wie vielen Sekunden blinken sie das nächste Mal gleichzeitig? Wie oft blinken sie von Sekunde $1$ bis **einschließlich Sekunde $600$** (die ersten $10$ Minuten) gleichzeitig? (Das gemeinsame Blinken beim Einschalten, Sekunde $0$, zählt nicht mit.)
 
 Nach _[{{L}}] Sekunden Gleichzeitig: _[{{z}}] Mal
 #| loesung
@@ -522,30 +548,30 @@ Berechne $\text{ggT}(8, 12)$ und $\text{kgV}(3, 5)$.
 
 ### Deine Aufgaben
 
-**Aufgabe 19** ★★ Päckchen
+**Aufgabe 20** ★★ Päckchen
 
 Die Aufgaben a) bis d) sind ggT, e) bis h) sind kgV.
 
 ```{math-exercise}
 #| label: k6-teiler-gk-19
 #| field-labels: a, b, c, d, e, f, g, h
-a) $\text{ggT}(8, 12) =$ _[4]
+a) $\text{ggT}(14, 21) =$ _[7]
 b) $\text{ggT}(15, 25) =$ _[5]
-c) $\text{ggT}(18, 24) =$ _[6]
+c) $\text{ggT}(32, 48) =$ _[16]
 d) $\text{ggT}(36, 60) =$ _[12]
-e) $\text{kgV}(3, 5) =$ _[15]
+e) $\text{kgV}(4, 7) =$ _[28]
 f) $\text{kgV}(6, 9) =$ _[18]
-g) $\text{kgV}(8, 12) =$ _[24]
+g) $\text{kgV}(12, 16) =$ _[48]
 h) $\text{kgV}(10, 15) =$ _[30]
 #| loesung
-a) $4$ b) $5$ c) $6$ d) $12$ – e) $15$ f) $18$ g) $24$ h) $30$
+a) $7$ b) $5$ c) $16$ d) $12$ – e) $28$ f) $18$ g) $48$ h) $30$
 ```
 
 ::: {.hint}
 Bei ggT die Teiler aufschreiben, bei kgV die Vielfachen.
 :::
 
-**Aufgabe 20** ⭐ Knobelaufgabe: Teilerfremd zu 30
+**Aufgabe 21** ⭐ Knobelaufgabe: Teilerfremd zu 30
 
 Wie viele Zahlen von $1$ bis $30$ sind **teilerfremd** zu $30$ (haben also mit $30$ den ggT $1$)?
 

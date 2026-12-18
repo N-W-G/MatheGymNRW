@@ -85,27 +85,28 @@ c) $\text{ggT}(45, 75) =$ _[15]
 d) $\text{ggT}(16, 27) =$ _[1]
 e) $\text{kgV}(4, 10) =$ _[20]
 f) $\text{kgV}(6, 15) =$ _[30]
-g) $\text{kgV}(8, 12) =$ _[24]
+g) $\text{kgV}(9, 12) =$ _[36]
 h) $\text{kgV}(7, 9) =$ _[63]
 ```
 
 ::: {.solution}
-a) $6$ b) $14$ c) $15$ d) $16 = 2^4$, $27 = 3^3$ – teilerfremd, $1$ – e) $20$ f) $30$ g) $24$ h) $63$
+a) $6$ b) $14$ c) $15$ d) $16 = 2^4$, $27 = 3^3$ – teilerfremd, $1$ – e) $20$ f) $30$ g) $36$ h) $63$
 :::
 
-**Aufgabe 6 – Sachaufgaben** (3 P.): Entscheide, ob du den ggT oder das kgV brauchst.
+**Aufgabe 6 – Sachaufgaben** (4 P.): Entscheide, ob du den ggT oder das kgV brauchst.
 
 ```{math-exercise}
 #| label: k6-teiler-test-6
 #| thema: klasse-6/01-teiler/04-ggt-kgv
-#| field-labels: a, b, c
+#| field-labels: a, b, c, d
 a) Mia hat $36$ rote und $48$ gelbe Luftballons. Sie möchte möglichst viele gleiche Dekopakete machen, ohne dass Luftballons übrig bleiben. Wie viele Pakete? _[12]
-b) Zwei Kirchenglocken läuten alle $12$ Minuten bzw. alle $18$ Minuten. Beide haben gerade geläutet. Nach wie vielen Minuten läuten sie wieder gleichzeitig? _[36]
-c) Ein Rechteck ($60$ cm × $84$ cm) wird mit möglichst großen quadratischen Fliesen ohne Schnitte ausgelegt. Wie viele Fliesen werden gebraucht? _[35]
+b) Radiergummis gibt es in Packungen zu $12$ Stück, Bleistifte in Packungen zu $18$ Stück. Die Klasse möchte von beiden Sorten gleich viele Stücke kaufen, ohne dass etwas übrig bleibt. Wie viele Stück von jeder Sorte sind es mindestens? _[36]
+c) Ein Rechteck ($60$ cm × $84$ cm) wird mit möglichst großen quadratischen Fliesen ohne Schnitte ausgelegt. Wie lang ist eine Fliesenseite in cm? _[12]
+d) Wie viele Fliesen werden dafür gebraucht? _[35]
 ```
 
 ::: {.solution}
-a) $\text{ggT}(36, 48) = 12$ Pakete b) $\text{kgV}(12, 18) = 36$ Minuten c) $\text{ggT}(60, 84) = 12$ cm; $60 : 12 = 5$, $84 : 12 = 7$, also $5 \cdot 7 = 35$ Fliesen
+a) $\text{ggT}(36, 48) = 12$ Pakete b) $\text{kgV}(12, 18) = 36$ Stück c) $\text{ggT}(60, 84) = 12$ cm d) $60 : 12 = 5$, $84 : 12 = 7$, also $5 \cdot 7 = 35$ Fliesen
 :::
 
 :::
