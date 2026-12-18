@@ -31,3 +31,7 @@ Keine.
 ## Gesamturteil
 
 Inhaltlich sauber: keine falschen oder unlösbaren Aufgaben, alle Pools rechnerisch korrekt, Lehrplan (Wiederholung Kl. 7) und Alter passen. Offen sind nur Sterne bei tg-11/tg-12, die Prozentzeichen-Hinweise bei pr-2/wk-7 und der Knobel „Zwei Würfel“, der mit vorgegebenen 36 Paaren vertretbar ist. Nach den B-Anpassungen freigabefähig.
+
+## Nachbesserung
+
+Erledigt: tg-11/tg-12 auf ★★, Prozentzeichen-Hinweise pr-2/wk-7 ersetzt, tg-9c akzeptiert -x+12 (geprüft). Offen: wk-10 bleibt, C-Befunde nicht bearbeitet.
