@@ -1,0 +1,314 @@
+---
+title: "Winkel berechnen"
+description: "Winkel ergänzen und Drehungen in Grad umrechnen – mit Uhr, Pizza und Co."
+engine: markdown
+---
+
+Manchmal musst du einen Winkel nicht messen, sondern **ausrechnen**. Dafür brauchst du nur die drei
+wichtigen Marken: $90°$, $180°$ und $360°$.
+
+## 1 · Winkel ergänzen
+
+Zwei Winkel, die sich zu einer festen Gradzahl **ergänzen**, ergeben zusammen genau diese Zahl: einen rechten
+Winkel ($90°$), einen gestreckten Winkel ($180°$) oder einen Vollwinkel ($360°$). Gesucht ist dann immer
+der **Rest**.
+
+::: {.merke}
+Fehlender Winkel = Gesamtwinkel minus bekannter Winkel
+
+- zum rechten Winkel: $90° - \alpha$
+- zum gestreckten Winkel: $180° - \alpha$
+- zum Vollwinkel: $360° - \alpha$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkel zum gestreckten Winkel ergänzen"}
+Zwei Winkel liegen nebeneinander auf einer geraden Linie. Der eine ist $65°$ groß. Wie groß ist der andere?
+
+::: {.schritt frage="Wie groß ist der ganze Winkel auf einer geraden Linie?"}
+Eine gerade Linie ist ein gestreckter Winkel: $180°$.
+:::
+
+::: {.schritt frage="Was musst du rechnen?"}
+Vom Ganzen nimmst du den bekannten Teil weg: $180° - 65°$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $180° - 65° = 115°$. **Probe:** $65° + 115° = 180°$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Ergänzen zum gestreckten Winkel
+
+```{math-exercise}
+#| label: k6-winkel-art-2
+#| zufall: |
+#|   w = 15..165 schritt 5
+Zwei Winkel ergänzen sich zu einem gestreckten Winkel. Einer ist ${{w}}°$ groß. Wie groß ist der andere?
+
+Winkel: _[{{180 - w}}]°
+#| loesung
+Gestreckter Winkel: $180°$. Also $180° - {{w}}° = {{180 - w}}°$.
+```
+
+::: {.hint}
+Gestreckter Winkel: $180°$.
+:::
+
+**Aufgabe 2** ★ Ergänzen zum rechten Winkel
+
+```{math-exercise}
+#| label: k6-winkel-erg-1
+#| zufall: |
+#|   w = 10..80 schritt 5
+Zwei Winkel ergänzen sich zu einem rechten Winkel. Einer ist ${{w}}°$ groß. Wie groß ist der andere?
+
+Winkel: _[{{90 - w}}]°
+#| loesung
+Rechter Winkel: $90°$. Also $90° - {{w}}° = {{90 - w}}°$.
+```
+
+::: {.hint}
+Rechter Winkel: $90°$.
+:::
+
+**Aufgabe 3** ★★ Ergänzen zum Vollwinkel
+
+```{math-exercise}
+#| label: k6-winkel-erg-2
+#| zufall: |
+#|   w = 190..350 schritt 10
+Ein Kreis wird in zwei Teile geteilt. Der erste Teil hat den Winkel ${{w}}°$. Wie groß ist der Winkel des zweiten Teils?
+
+Winkel: _[{{360 - w}}]°
+#| loesung
+Ein ganzer Kreis sind $360°$. Also $360° - {{w}}° = {{360 - w}}°$.
+```
+
+::: {.hint}
+Ein ganzer Kreis ist ein Vollwinkel.
+:::
+
+**Aufgabe 4** ★★ Drei Winkel auf einer Geraden
+
+```{math-exercise}
+#| label: k6-winkel-erg-3
+#| zufall: |
+#|   a = 20..80 schritt 10
+#|   b = 30..90 schritt 10
+#|   bedingung: a + b < 170
+Auf einer geraden Linie liegen drei Winkel nebeneinander: $\alpha = {{a}}°$, $\beta = {{b}}°$ und $\gamma$. Wie groß ist $\gamma$?
+
+$\gamma =$ _[{{180 - a - b}}]°
+#| loesung
+Alle drei Winkel zusammen ergeben $180°$. Erst $\alpha$ und $\beta$ addieren: ${{a}}° + {{b}}° = {{a + b}}°$. Dann $180° - {{a + b}}° = {{180 - a - b}}°$.
+```
+
+::: {.hint}
+Alle drei Winkel zusammen ergeben einen gestreckten Winkel.
+:::
+
+**Aufgabe 5** ★★ 🪟 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-winkel-erg-4
+#| field-labels: geöffnet, fehlt noch
+#| zufall: |
+#|   w = 20..70 schritt 10
+#|   x = 10..50 schritt 10
+Ein Fenster lässt sich bis $180°$ weit öffnen. Ben öffnet es zuerst um ${{w}}°$ und dann noch um ${{x}}°$ weiter.
+
+Jetzt geöffnet: _[{{w + x}}]°
+
+Bis zum Anschlag fehlen noch: _[{{180 - w - x}}]°
+#| loesung
+Erst addieren: ${{w}}° + {{x}}° = {{w + x}}°$. Dann ergänzen: $180° - {{w + x}}° = {{180 - w - x}}°$.
+```
+
+::: {.hint}
+Erst rechnest du aus, wie weit das Fenster nach beiden Öffnungen offen ist.
+:::
+
+**Aufgabe 6** ★★★ Wie groß ist der größere Winkel?
+
+```{math-exercise}
+#| label: k6-winkel-erg-5
+#| zufall: |
+#|   k = {2, 3, 4, 5, 8, 11}
+Zwei Winkel liegen nebeneinander auf einer Geraden. Der eine ist genau ${{k}}$-mal so groß wie der andere. Wie groß ist der **größere** Winkel?
+
+Größerer Winkel: _[{{180 * k // (k + 1)}}]°
+#| loesung
+Zusammen sind es $180°$, aufgeteilt in $1 + {{k}} = {{k + 1}}$ gleiche Teile. Ein Teil: $180° : {{k + 1}} = {{180 // (k + 1)}}°$. Der größere Winkel hat ${{k}}$ Teile: ${{k}} \cdot {{180 // (k + 1)}}° = {{180 * k // (k + 1)}}°$.
+```
+
+::: {.hint}
+Teile die $180°$ in gleiche Teile. Der kleine Winkel bekommt ein Teil.
+:::
+
+## 2 · Drehungen in Grad
+
+Eine **ganze Drehung** sind $360°$. Teile einer Drehung rechnest du über den Bruchteil aus. Bei der Uhr
+steckt das Muster schon drin: Der Minutenzeiger braucht für eine ganze Drehung $60$ Minuten, der Stundenzeiger
+$12$ Stunden.
+
+::: {.merke}
+- Minutenzeiger: $360° : 60 = 6°$ pro Minute
+- Stundenzeiger: $360° : 12 = 30°$ pro Stunde
+- Bruchteil einer Drehung: $\frac{1}{4}$ von $360°$ sind $90°$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Minutenzeiger in 25 Minuten"}
+Um wie viel Grad dreht sich der Minutenzeiger in $25$ Minuten?
+
+::: {.schritt frage="Wie viel Grad ist eine Minute?"}
+In $60$ Minuten dreht sich der Zeiger um $360°$. Eine Minute sind $360° : 60 = 6°$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $25 \cdot 6° = 150°$. **Kontrolle:** $25$ Minuten sind weniger als eine halbe Stunde, also weniger als $180°$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Uhr
+
+```{math-exercise}
+#| label: k6-winkel-art-3
+#| field-labels: Minuten, Stunden
+Um wie viel Grad dreht sich der Minutenzeiger in 20 Minuten? Und der Stundenzeiger in 2 Stunden?
+
+Minutenzeiger: _[120]°
+Stundenzeiger: _[60]°
+```
+
+::: {.hint}
+Eine volle Umdrehung sind $360°$: der Minutenzeiger in 60 min, der Stundenzeiger in 12 h.
+:::
+
+::: {.solution}
+$360° : 3 = 120°$; $360° : 6 = 60°$.
+:::
+
+**Aufgabe 2** ★ Minutenzeiger
+
+```{math-exercise}
+#| label: k6-winkel-dreh-1
+#| zufall: |
+#|   m = {5, 10, 15, 20, 25, 30, 40, 45, 50}
+Um wie viel Grad dreht sich der Minutenzeiger einer Uhr in ${{m}}$ Minuten?
+
+Drehung: _[{{6 * m}}]°
+#| loesung
+Eine Minute sind $6°$. Also ${{m}} \cdot 6° = {{6 * m}}°$.
+```
+
+::: {.hint}
+Eine Minute entspricht einer festen Gradzahl – rechne zuerst diese aus.
+:::
+
+**Aufgabe 3** ★★ Winkel zwischen den Zeigern
+
+```{math-exercise}
+#| label: k6-winkel-art-4
+#| field-labels: 3 Uhr, 4 Uhr
+Wie groß ist der kleinere Winkel zwischen den Zeigern um 3 Uhr und um 4 Uhr?
+
+3 Uhr: _[90]°
+4 Uhr: _[120]°
+```
+
+::: {.hint}
+Zwischen zwei Ziffern liegen $360° : 12 = 30°$.
+:::
+
+::: {.solution}
+$3 \cdot 30° = 90°$; $4 \cdot 30° = 120°$.
+:::
+
+**Aufgabe 4** ★★ Bruchteil einer Drehung
+
+```{math-exercise}
+#| label: k6-winkel-dreh-2
+#| zufall: |
+#|   n = {4, 5, 8, 10, 12}
+#|   z = 1..11
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+#|   w = 360 * z // n
+Ein Karussell dreht sich um $\frac{ {{z}} }{ {{n}} }$ einer ganzen Drehung. Um wie viel Grad dreht es sich?
+
+Drehung: _[{{w}}]°
+#| loesung
+$360° : {{n}} = {{360 // n}}°$ ist ein Teil. Das Karussell dreht sich um ${{z}}$ Teile: ${{z}} \cdot {{360 // n}}° = {{w}}°$.
+```
+
+::: {.hint}
+Teile $360°$ durch den Nenner, dann nimm das Ergebnis mal den Zähler.
+:::
+
+**Aufgabe 5** ★★ 🍕 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-winkel-dreh-4
+#| field-labels: ein Stück, mehrere Stücke
+#| zufall: |
+#|   n = {6, 8, 10, 12}
+#|   k = 2..4
+#|   name = {"Mia", "Ben", "Aylin", "Emil"}
+Eine runde Pizza wird in ${{n}}$ gleich große Stücke geschnitten. {{name}} isst ${{k}}$ Stücke.
+
+Winkel eines Stücks: _[{{360 // n}}]°
+
+Winkel der ${{k}}$ Stücke zusammen: _[{{k * 360 // n}}]°
+#| loesung
+Ein Stück: $360° : {{n}} = {{360 // n}}°$. ${{k}}$ Stücke: ${{k}} \cdot {{360 // n}}° = {{k * 360 // n}}°$.
+```
+
+::: {.hint}
+Die ganze Pizza ist ein Vollwinkel.
+:::
+
+**Aufgabe 6** ★★★ Welcher Bruchteil?
+
+```{math-exercise}
+#| label: k6-winkel-dreh-3
+#| zufall: |
+#|   n = {4, 5, 8, 10, 12}
+#|   z = 1..11
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+#|   w = 360 * z // n
+Ein Rad dreht sich um ${{w}}°$. Welcher Bruchteil einer ganzen Drehung ist das? Gib den Bruch gekürzt an.
+
+Bruchteil: _[{{z}}/{{n}}]
+#| loesung
+${{w}}° : 360° = \frac{ {{w}} }{ 360 }$. Gekürzt ist das $\frac{ {{z}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Teile die Gradzahl durch $360°$ und kürze.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+Ein Vollwinkel wird in drei Winkel geteilt: Der zweite ist doppelt so groß wie der erste, der dritte dreimal so groß wie der erste. Wie groß ist der erste?
+
+```{math-exercise}
+#| label: k6-winkel-art-5
+_[60]°
+```
+
+::: {.hint}
+Zusammen sind es 6 „Teile“ des ersten Winkels.
+:::
+
+::: {.solution}
+$360° : 6 = 60°$ (dann $120°$ und $180°$).
+:::

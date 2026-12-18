@@ -1,0 +1,501 @@
+---
+title: "Achsensymmetrie"
+description: "Symmetrieachsen finden, Punkte an einer Achse spiegeln und Spiegelachsen bestimmen."
+engine: markdown
+---
+
+Eine Figur ist **achsensymmetrisch**, wenn man sie entlang einer Linie so falten kann, dass beide Hälften
+genau aufeinanderliegen. Diese Linie heißt **Symmetrieachse**. Der Schmetterling, ein Herz oder der
+Buchstabe A sind so gebaut.
+
+## 1 · Symmetrieachsen erkennen und zählen
+
+::: {.merke}
+- **Symmetrieachse:** Faltlinie, bei der beide Hälften deckungsgleich aufeinanderliegen.
+- Eine Figur kann **keine**, **eine** oder **mehrere** Achsen haben.
+- Quadrat: $4$ Achsen. Rechteck: $2$. Gleichseitiges Dreieck: $3$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Symmetrieachsen eines Rechtecks"}
+```{=html}
+<svg viewBox="0 0 120 125" width="120" style="max-width:100%;height:auto;" role="img" aria-label="Rechteck mit zwei Symmetrieachsen"><g font-family="inherit" font-size="14" fill="#2b3648"><polygon points="8,32 112,32 112,88 8,88" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><line x1="60" y1="22" x2="60" y2="98" stroke="#e8590c" stroke-width="2" stroke-dasharray="6 4"/><line x1="2" y1="60" x2="118" y2="60" stroke="#e8590c" stroke-width="2" stroke-dasharray="6 4"/></g></svg>
+```
+
+Wie viele Symmetrieachsen hat ein Rechteck (nicht quadratisch)?
+
+::: {.schritt frage="Welche Faltlinien passen?"}
+Falte das Rechteck **senkrecht** durch die Mitte: Die linke Hälfte liegt genau auf der rechten. Falte es **waagerecht** durch die Mitte: Auch das passt.
+:::
+
+::: {.schritt frage="Passt auch die Diagonale?"}
+Nein. Faltest du entlang einer Diagonale, stehen die Ecken über. Die Diagonalen sind beim Rechteck **keine** Achsen.
+:::
+
+::: {.schritt}
+**Ergebnis:** Das Rechteck hat genau $2$ Symmetrieachsen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Achsensymmetrisch? (Druckbuchstaben ohne Verzierung)
+
+```{math-exercise}
+#| label: k6-sym-achs-1
+#| mode: string_ci
+#| zufall: |
+#|   L = {"A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
+#|   ja = (L == "A" or L == "B" or L == "C" or L == "D" or L == "E" or L == "H" or L == "K" or L == "M" or L == "O" or L == "T" or L == "U" or L == "V" or L == "W" or L == "X" or L == "Y") and "ja" or "nein"
+Ist der Buchstabe **{{L}}** achsensymmetrisch? Schreibe *ja* oder *nein*.
+
+Antwort: __[{{ja}}]
+#| loesung
+Beim Buchstaben {{L}}: {{ja}}. Prüfe, ob eine senkrechte oder waagerechte Faltlinie beide Hälften aufeinanderlegt.
+```
+
+::: {.hint}
+Achsen können senkrecht oder waagerecht liegen. Denk dir den Buchstaben gefaltet.
+:::
+
+**Aufgabe 2** ★ Wie viele Symmetrieachsen hat der Buchstabe?
+
+```{math-exercise}
+#| label: k6-sym-achs-2
+#| zufall: |
+#|   L = {"A", "B", "C", "D", "E", "H", "K", "M", "O", "T", "U", "V", "W", "X", "Y"}
+#|   n = (L == "H" or L == "O" or L == "X") and 2 or 1
+Wie viele Symmetrieachsen hat der Druckbuchstabe **{{L}}**?
+
+Anzahl: _[{{n}}]
+#| loesung
+Der Buchstabe {{L}} hat {{n}} Symmetrieachse(n).
+```
+
+::: {.hint}
+Zähle senkrechte **und** waagerechte Faltlinien.
+:::
+
+**Aufgabe 3** ★★ Figuren zählen
+
+```{=html}
+<svg viewBox="0 0 560 125" width="560" style="max-width:100%;height:auto;" role="img" aria-label="Quadrat, Rechteck, gleichschenkliges Dreieck, Parallelogramm"><g font-family="inherit" font-size="14" fill="#2b3648"><g transform="translate(0,0)"><polygon points="20,20 100,20 100,100 20,100" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><text x="4" y="14" font-weight="700">a)</text></g><g transform="translate(140,0)"><polygon points="8,32 112,32 112,88 8,88" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><text x="4" y="14" font-weight="700">b)</text></g><g transform="translate(280,0)"><polygon points="60,12 96,100 24,100" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><text x="4" y="14" font-weight="700">c)</text></g><g transform="translate(420,0)"><polygon points="34,30 112,30 86,90 8,90" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><text x="4" y="14" font-weight="700">d)</text></g></g></svg>
+```
+
+```{math-exercise}
+#| label: k6-sym-achs-3
+#| field-labels: a, b, c, d
+Wie viele Symmetrieachsen haben die Figuren?
+
+a) Quadrat: _[4]
+
+b) Rechteck: _[2]
+
+c) gleichschenkliges Dreieck: _[1]
+
+d) Parallelogramm: _[0]
+```
+
+::: {.hint}
+Beim Parallelogramm liegt keine Faltlinie so, dass die Hälften aufeinanderpassen.
+:::
+
+::: {.solution}
+a) $4$ (zwei Mittellinien, zwei Diagonalen) b) $2$ (zwei Mittellinien) c) $1$ (die Höhe auf der Grundseite) d) $0$
+:::
+
+**Aufgabe 4** ★★ Regelmäßige Vielecke
+
+```{math-exercise}
+#| label: k6-sym-achs-4
+#| zufall: |
+#|   n = 3..8
+Ein regelmäßiges Vieleck hat ${{n}}$ gleich lange Seiten und ${{n}}$ gleich große Winkel. Wie viele Symmetrieachsen hat es?
+
+Anzahl: _[{{n}}]
+#| loesung
+Das gleichseitige Dreieck hat $3$ Achsen, das Quadrat $4$. Ein regelmäßiges Vieleck hat genauso viele Achsen, wie es Ecken hat: ${{n}}$.
+```
+
+::: {.hint}
+Schau dir an, wie viele Achsen Dreieck und Quadrat haben.
+:::
+
+**Aufgabe 5** ★★ 📄 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-sym-achs-5
+Aylin faltet ein quadratisches Blatt Papier so, dass beide Hälften genau aufeinanderliegen. Auf wie viele verschiedene Arten kann sie das tun?
+
+Anzahl: _[4]
+```
+
+::: {.hint}
+Jede mögliche Faltlinie ist eine Symmetrieachse des Quadrats.
+:::
+
+::: {.solution}
+Zwei Mal durch die Mitten der Seiten und zwei Mal entlang der Diagonalen: $4$ Arten.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+Ben sagt: „Ein Parallelogramm hat zwei Symmetrieachsen – seine beiden Diagonalen.“
+
+```{math-exercise}
+#| label: k6-sym-achs-6
+Wie viele Symmetrieachsen hat ein Parallelogramm (ohne Sonderfälle wie Raute oder Rechteck) wirklich? _[0]
+```
+
+::: {.hint}
+Falte eine Diagonale: Liegen die beiden Dreiecke aufeinander oder nur gedreht?
+:::
+
+::: {.solution}
+Faltest du entlang einer Diagonale, passen die Hälften nicht: Man müsste sie *drehen*, nicht *falten*. Das Parallelogramm hat $0$ Achsen (aber es ist punktsymmetrisch – das lernst du auf der nächsten Seite).
+:::
+
+**Aufgabe 7** ★★★ Wie viele?
+
+```{math-exercise}
+#| label: k6-sym-achs-7
+Wie viele der Druckbuchstaben **A, B, C, D, N, S, T, Z** sind achsensymmetrisch?
+
+Anzahl: _[5]
+```
+
+::: {.hint}
+Prüfe jeden Buchstaben einzeln: senkrechte oder waagerechte Faltlinie?
+:::
+
+::: {.solution}
+Achsensymmetrisch sind A, B, C, D und T. N, S und Z nicht. Das sind $5$ Buchstaben.
+:::
+
+## 2 · Punkte an einer Achse spiegeln
+
+Spiegelst du einen Punkt $P$ an einer Achse, entsteht der **Bildpunkt** $P'$. Er liegt **auf der anderen Seite
+im gleichen Abstand**, und die Verbindungsstrecke $PP'$ steht senkrecht auf der Achse. Hier nutzen wir
+Achsen, die senkrecht ($x = c$) oder waagerecht ($y = c$) verlaufen.
+
+::: {.merke}
+- Achse $x = c$: Der Punkt $P(a \mid b)$ wird zu $P'(2c - a \mid b)$. Die $y$-Koordinate bleibt.
+- Achse $y = c$: Der Punkt $P(a \mid b)$ wird zu $P'(a \mid 2c - b)$. Die $x$-Koordinate bleibt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="P(2 | 3) an der Achse x = 5 spiegeln"}
+```{=html}
+<svg viewBox="0 0 330 208" width="330" style="max-width:100%;height:auto;" role="img" aria-label="P(2|3) und Bild P'(8|3) an der Achse x=5"><g font-family="inherit" font-size="14" fill="#2b3648"><line x1="30" y1="183" x2="30" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="30" y="199" font-size="11" text-anchor="middle" fill="#868e96">0</text><line x1="58" y1="183" x2="58" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="58" y="199" font-size="11" text-anchor="middle" fill="#868e96">1</text><line x1="86" y1="183" x2="86" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="86" y="199" font-size="11" text-anchor="middle" fill="#868e96">2</text><line x1="114" y1="183" x2="114" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="114" y="199" font-size="11" text-anchor="middle" fill="#868e96">3</text><line x1="142" y1="183" x2="142" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="142" y="199" font-size="11" text-anchor="middle" fill="#868e96">4</text><line x1="170" y1="183" x2="170" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="170" y="199" font-size="11" text-anchor="middle" fill="#868e96">5</text><line x1="198" y1="183" x2="198" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="198" y="199" font-size="11" text-anchor="middle" fill="#868e96">6</text><line x1="226" y1="183" x2="226" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="226" y="199" font-size="11" text-anchor="middle" fill="#868e96">7</text><line x1="254" y1="183" x2="254" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="254" y="199" font-size="11" text-anchor="middle" fill="#868e96">8</text><line x1="282" y1="183" x2="282" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="282" y="199" font-size="11" text-anchor="middle" fill="#868e96">9</text><line x1="310" y1="183" x2="310" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="310" y="199" font-size="11" text-anchor="middle" fill="#868e96">10</text><line x1="30" y1="183" x2="310" y2="183" stroke="#dee2e6" stroke-width="1"/><text x="22" y="187" font-size="11" text-anchor="end" fill="#868e96">0</text><line x1="30" y1="155" x2="310" y2="155" stroke="#dee2e6" stroke-width="1"/><text x="22" y="159" font-size="11" text-anchor="end" fill="#868e96">1</text><line x1="30" y1="127" x2="310" y2="127" stroke="#dee2e6" stroke-width="1"/><text x="22" y="131" font-size="11" text-anchor="end" fill="#868e96">2</text><line x1="30" y1="99" x2="310" y2="99" stroke="#dee2e6" stroke-width="1"/><text x="22" y="103" font-size="11" text-anchor="end" fill="#868e96">3</text><line x1="30" y1="71" x2="310" y2="71" stroke="#dee2e6" stroke-width="1"/><text x="22" y="75" font-size="11" text-anchor="end" fill="#868e96">4</text><line x1="30" y1="43" x2="310" y2="43" stroke="#dee2e6" stroke-width="1"/><text x="22" y="47" font-size="11" text-anchor="end" fill="#868e96">5</text><line x1="30" y1="15" x2="310" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="22" y="19" font-size="11" text-anchor="end" fill="#868e96">6</text><line x1="30" y1="183" x2="30" y2="15" stroke="#2b3648" stroke-width="1.5"/><line x1="30" y1="183" x2="310" y2="183" stroke="#2b3648" stroke-width="1.5"/><line x1="170" y1="183" x2="170" y2="15" stroke="#e8590c" stroke-width="2" stroke-dasharray="6 4"/><line x1="86" y1="99" x2="254" y2="99" stroke="#868e96" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="86" cy="99" r="4.5" fill="#3b5bdb"/><text x="93" y="91" font-weight="700" fill="#3b5bdb">P</text><circle cx="254" cy="99" r="4.5" fill="#2b8a3e"/><text x="261" y="91" font-weight="700" fill="#2b8a3e">P′</text></g></svg>
+```
+
+::: {.schritt frage="Wie weit liegt P von der Achse entfernt?"}
+Die Achse liegt bei $x = 5$, $P$ bei $x = 2$. Der Abstand ist $5 - 2 = 3$.
+:::
+
+::: {.schritt frage="Wo liegt der Bildpunkt?"}
+Der Bildpunkt liegt **auf der anderen Seite** im gleichen Abstand $3$: $x = 5 + 3 = 8$. Die Höhe bleibt, also $y = 3$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $P'(8 \mid 3)$. **Probe:** $2 \cdot 5 - 2 = 8$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Senkrechte Achse
+
+```{math-exercise}
+#| label: k6-sym-spieg-1
+#| field-labels: x, y
+#| zufall: |
+#|   c = 3..9
+#|   a = 1..8
+#|   b = 1..8
+#|   bedingung: a < c
+Spiegle $P({{a}} \mid {{b}})$ an der Achse $x = {{c}}$.
+
+$P'$: x = _[{{2 * c - a}}], y = _[{{b}}]
+#| loesung
+Abstand zur Achse: ${{c}} - {{a}} = {{c - a}}$. Auf der anderen Seite: $x = {{c}} + {{c - a}} = {{2 * c - a}}$. Die $y$-Koordinate bleibt ${{b}}$.
+```
+
+::: {.hint}
+Die Höhe ($y$) ändert sich bei einer senkrechten Achse nicht.
+:::
+
+**Aufgabe 2** ★ Waagerechte Achse
+
+```{math-exercise}
+#| label: k6-sym-spieg-2
+#| field-labels: x, y
+#| zufall: |
+#|   c = 3..9
+#|   a = 1..8
+#|   b = 1..8
+#|   bedingung: b < c
+Spiegle $P({{a}} \mid {{b}})$ an der Achse $y = {{c}}$.
+
+$P'$: x = _[{{a}}], y = _[{{2 * c - b}}]
+#| loesung
+Abstand zur Achse: ${{c}} - {{b}} = {{c - b}}$. Auf der anderen Seite: $y = {{c}} + {{c - b}} = {{2 * c - b}}$. Die $x$-Koordinate bleibt ${{a}}$.
+```
+
+::: {.hint}
+Bei einer waagerechten Achse ändert sich $x$ nicht.
+:::
+
+**Aufgabe 3** ★★ Punkt auf beiden Seiten, auch negative Ergebnisse
+
+```{math-exercise}
+#| label: k6-sym-spieg-3
+#| field-labels: x, y
+#| zufall: |
+#|   c = 2..8
+#|   a = 1..14
+#|   b = 1..9
+#|   bedingung: a != c
+Spiegle $P({{a}} \mid {{b}})$ an der Achse $x = {{c}}$.
+
+$P'$: x = _[{{2 * c - a}}], y = _[{{b}}]
+#| loesung
+Rechne $2 \cdot {{c}} - {{a}} = {{2 * c - a}}$. Die $y$-Koordinate bleibt ${{b}}$.
+```
+
+::: {.hint}
+Liegt der Punkt rechts von der Achse, liegt der Bildpunkt links – vielleicht sogar im negativen Bereich.
+:::
+
+**Aufgabe 4** ★★ Eine Strecke spiegeln
+
+```{math-exercise}
+#| label: k6-sym-spieg-4
+#| field-labels: A' x, A' y, B' x, B' y
+#| zufall: |
+#|   c = 6..10
+#|   a1 = 1..4
+#|   a2 = 1..5
+#|   b1 = 1..8
+#|   b2 = 1..8
+#|   bedingung: a1 != a2 and b1 != b2
+Die Strecke $AB$ mit $A({{a1}} \mid {{b1}})$ und $B({{a2}} \mid {{b2}})$ wird an der Achse $x = {{c}}$ gespiegelt.
+
+$A'$: x = _[{{2 * c - a1}}], y = _[{{b1}}]
+
+$B'$: x = _[{{2 * c - a2}}], y = _[{{b2}}]
+#| loesung
+$A'$: ${{2 * c}} - {{a1}} = {{2 * c - a1}}$. $B'$: ${{2 * c}} - {{a2}} = {{2 * c - a2}}$. Die $y$-Koordinaten bleiben ${{b1}}$ und ${{b2}}$.
+```
+
+::: {.hint}
+Spiegle beide Endpunkte einzeln.
+:::
+
+**Aufgabe 5** ★★ 🦋 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-sym-spieg-5
+#| zufall: |
+#|   c = 6..10
+#|   a = 1..5
+Ein Schmetterling ist achsensymmetrisch. Seine Symmetrieachse ist die Linie $x = {{c}}$ (ein Kästchen entspricht $1\,\text{cm}$). Ein Fleck im linken Flügel liegt bei $x = {{a}}$, der passende Fleck im rechten Flügel genau gegenüber. Wie weit sind die beiden Flecken voneinander entfernt?
+
+Abstand: _[{{2 * (c - a)}}] cm
+#| loesung
+Jeder Fleck ist ${{c}} - {{a}} = {{c - a}}\,\text{cm}$ von der Achse entfernt. Zusammen: $2 \cdot {{c - a}} = {{2 * (c - a)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Beide Flecken sind gleich weit von der Achse entfernt.
+:::
+
+**Aufgabe 6** ★★★ Zweimal spiegeln
+
+```{math-exercise}
+#| label: k6-sym-spieg-6
+#| field-labels: x, y
+#| zufall: |
+#|   c1 = 3..7
+#|   c2 = 3..7
+#|   a = 1..6
+#|   b = 1..6
+#|   bedingung: a < c1 and b < c2
+$P({{a}} \mid {{b}})$ wird zuerst an der Achse $x = {{c1}}$ gespiegelt und der Bildpunkt $P'$ danach an der Achse $y = {{c2}}$. Wo liegt $P''$?
+
+$P''$: x = _[{{2 * c1 - a}}], y = _[{{2 * c2 - b}}]
+#| loesung
+Erst $x = {{c1}}$: $P'({{2 * c1 - a}} \mid {{b}})$. Dann $y = {{c2}}$: $P''({{2 * c1 - a}} \mid {{2 * c2 - b}})$.
+```
+
+::: {.hint}
+Bei jeder Spiegelung ändert sich nur eine Koordinate.
+:::
+
+## 3 · Die Spiegelachse bestimmen
+
+Jetzt ist es umgekehrt: Du kennst einen Punkt und sein Bild und suchst die Achse. Sie verläuft genau
+**in der Mitte** zwischen beiden.
+
+::: {.merke}
+Liegen $P$ und $P'$ auf gleicher Höhe, verläuft die Achse senkrecht bei $x = \frac{a + a'}{2}$.
+Liegen sie übereinander, verläuft sie waagerecht bei $y = \frac{b + b'}{2}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Achse zu P(2 | 3) und P'(8 | 3)"}
+$P(2 \mid 3)$ hat das Bild $P'(8 \mid 3)$. Welche Achse wurde benutzt?
+
+::: {.schritt frage="Liegen die Punkte nebeneinander oder übereinander?"}
+Beide haben $y = 3$, sie liegen **nebeneinander**. Die Achse ist also **senkrecht**: $x = \ldots$
+:::
+
+::: {.schritt frage="Wo liegt die Mitte zwischen 2 und 8?"}
+Die Mitte ist $(2 + 8) : 2 = 5$.
+:::
+
+::: {.schritt}
+**Ergebnis:** Die Achse ist $x = 5$. **Probe:** $2 \cdot 5 - 2 = 8$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Senkrechte Achse
+
+```{math-exercise}
+#| label: k6-sym-achse-1
+#| zufall: |
+#|   a = 1..8
+#|   d = 1..6
+#|   b = 1..9
+#|   a2 = a + 2*d
+$P({{a}} \mid {{b}})$ wurde an einer senkrechten Achse gespiegelt, das Bild ist $P'({{a2}} \mid {{b}})$. Wie lautet die Achse?
+
+$x =$ _[{{a + d}}]
+#| loesung
+Mitte zwischen ${{a}}$ und ${{a2}}$: $({{a}} + {{a2}}) : 2 = {{a + d}}$. Die Achse ist $x = {{a + d}}$.
+```
+
+::: {.hint}
+Die Achse liegt genau in der Mitte zwischen den beiden $x$-Koordinaten.
+:::
+
+**Aufgabe 2** ★ Waagerechte Achse
+
+```{math-exercise}
+#| label: k6-sym-achse-2
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..8
+#|   d = 1..6
+#|   b2 = b + 2*d
+$P({{a}} \mid {{b}})$ wurde an einer waagerechten Achse gespiegelt, das Bild ist $P'({{a}} \mid {{b2}})$. Wie lautet die Achse?
+
+$y =$ _[{{b + d}}]
+#| loesung
+Mitte zwischen ${{b}}$ und ${{b2}}$: $({{b}} + {{b2}}) : 2 = {{b + d}}$. Die Achse ist $y = {{b + d}}$.
+```
+
+::: {.hint}
+Die Achse liegt in der Mitte zwischen den beiden $y$-Koordinaten.
+:::
+
+**Aufgabe 3** ★★ Symmetrieachsen eines Rechtecks
+
+```{math-exercise}
+#| label: k6-sym-achse-3
+#| field-labels: senkrecht, waagerecht
+#| zufall: |
+#|   x0 = 1..4
+#|   w = {2, 4, 6, 8}
+#|   y0 = 1..4
+#|   h = {2, 4, 6}
+Ein Rechteck hat die Ecken $A({{x0}} \mid {{y0}})$, $B({{x0 + w}} \mid {{y0}})$, $C({{x0 + w}} \mid {{y0 + h}})$ und $D({{x0}} \mid {{y0 + h}})$. Gib seine beiden Symmetrieachsen an.
+
+senkrechte Achse $x =$ _[{{x0 + w // 2}}]
+
+waagerechte Achse $y =$ _[{{y0 + h // 2}}]
+#| loesung
+Die senkrechte Achse liegt in der Mitte von $x = {{x0}}$ und $x = {{x0 + w}}$, also bei ${{x0 + w // 2}}$. Die waagerechte liegt in der Mitte von $y = {{y0}}$ und $y = {{y0 + h}}$, also bei ${{y0 + h // 2}}$.
+```
+
+::: {.hint}
+Beide Achsen gehen durch die Mitten der gegenüberliegenden Seiten.
+:::
+
+**Aufgabe 4** ★★ Gleichschenkliges Dreieck
+
+```{math-exercise}
+#| label: k6-sym-achse-4
+#| zufall: |
+#|   a = 1..5
+#|   d = 2..5
+#|   b = 1..3
+#|   h = 3..6
+Das Dreieck $ABC$ mit $A({{a}} \mid {{b}})$, $B({{a + 2*d}} \mid {{b}})$ und $C(x \mid {{b + h}})$ ist gleichschenklig mit der Basis $AB$. Wie groß ist $x$?
+
+$x =$ _[{{a + d}}]
+#| loesung
+Die Spitze $C$ liegt auf der Symmetrieachse, also genau über der Mitte von $AB$: $({{a}} + {{a + 2*d}}) : 2 = {{a + d}}$.
+```
+
+::: {.hint}
+Die Spitze liegt über der Mitte der Basis.
+:::
+
+**Aufgabe 5** ★★ 🏕 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-sym-achse-5
+#| zufall: |
+#|   a = 1..6
+#|   d = 2..5
+#|   b = 2..8
+Auf einem Gitterplan (ein Kästchen entspricht $10\,\text{m}$) steht ein Zelt bei $A({{a}} \mid {{b}})$ und ein zweites bei $B({{a + 2*d}} \mid {{b}})$. Beide stehen gleich weit von einem geraden Bach entfernt, der von Norden nach Süden (senkrecht) fließt. Bei welchem $x$ fließt der Bach?
+
+$x =$ _[{{a + d}}]
+#| loesung
+Der Bach liegt genau in der Mitte: $({{a}} + {{a + 2*d}}) : 2 = {{a + d}}$.
+```
+
+::: {.hint}
+Ein Bach, der von Norden nach Süden fließt, ist eine senkrechte Linie $x = \ldots$
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+Lea behauptet: „$P(1 \mid 4)$ und $P'(7 \mid 6)$ sind Spiegelpunkte zur Achse $x = 4$.“
+
+```{math-exercise}
+#| label: k6-sym-achse-6
+Welche $y$-Koordinate müsste $P'$ haben, damit Lea recht hat? $y =$ _[4]
+```
+
+::: {.hint}
+Bei einer senkrechten Achse bleibt die Höhe beim Spiegeln gleich.
+:::
+
+::: {.solution}
+Die $x$-Koordinaten passen ($1$ und $7$ liegen beide $3$ von $x = 4$ entfernt). Aber die Höhe muss gleich bleiben: $P'(7 \mid 4)$.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+Ein Quadratblatt wird entlang **beider Mittellinien und beider Diagonalen** durchgeschnitten. In wie viele Teile zerfällt es?
+
+```{math-exercise}
+#| label: k6-sym-achse-7
+Anzahl der Teile: _[8]
+```
+
+::: {.hint}
+Die vier Schnittlinien gehen durch denselben Punkt in der Mitte.
+:::
+
+::: {.solution}
+Vier Linien durch einen Punkt teilen die Fläche in $2 \cdot 4 = 8$ Teile (kleine Dreiecke).
+:::

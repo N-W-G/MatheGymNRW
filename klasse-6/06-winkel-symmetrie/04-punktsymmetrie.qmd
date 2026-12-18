@@ -1,0 +1,604 @@
+---
+title: "Punktsymmetrie"
+description: "Punktsymmetrische Figuren erkennen, Punkte an einem Zentrum spiegeln und das Symmetriezentrum bestimmen."
+engine: markdown
+---
+
+Eine Figur ist **punktsymmetrisch**, wenn sie nach einer **halben Drehung** ($180°$) um einen Punkt genau
+wieder so aussieht wie vorher. Dieser Punkt heißt **Symmetriezentrum**. Ein Windrad mit zwei Flügeln oder
+der Buchstabe S sind so gebaut.
+
+## 1 · Punktsymmetrische Figuren erkennen
+
+::: {.merke}
+- **Punktsymmetrisch:** Nach einer Drehung um $180°$ um das Zentrum $Z$ liegt die Figur auf sich selbst.
+- Zu jedem Punkt gibt es einen Gegenpunkt: auf der anderen Seite von $Z$, **gleich weit** entfernt, auf einer Geraden mit $Z$.
+- Ein regelmäßiges Vieleck ist punktsymmetrisch, wenn es eine **gerade** Zahl von Ecken hat.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ist ein Parallelogramm punktsymmetrisch?"}
+```{=html}
+<svg viewBox="0 0 130 125" width="130" style="max-width:100%;height:auto;" role="img" aria-label="Parallelogramm mit Zentrum Z"><g font-family="inherit" font-size="14" fill="#2b3648"><polygon points="34,30 112,30 86,90 8,90" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><line x1="34" y1="30" x2="86" y2="90" stroke="#868e96" stroke-dasharray="4 3"/><line x1="112" y1="30" x2="8" y2="90" stroke="#868e96" stroke-dasharray="4 3"/><circle cx="60" cy="60" r="4" fill="#e8590c"/><text x="68" y="54" fill="#e8590c" font-weight="700">Z</text></g></svg>
+```
+
+::: {.schritt frage="Wo könnte das Zentrum liegen?"}
+In der Mitte der Figur – dort, wo sich die beiden Diagonalen kreuzen.
+:::
+
+::: {.schritt frage="Was passiert bei einer halben Drehung?"}
+Dreh das Papier um $180°$ um diesen Punkt: Jede Ecke landet auf der gegenüberliegenden Ecke, die Figur deckt sich mit sich selbst.
+:::
+
+::: {.schritt}
+**Ergebnis:** Das Parallelogramm ist punktsymmetrisch (obwohl es keine Symmetrieachse hat).
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Punktsymmetrisch? (Druckbuchstaben ohne Verzierung)
+
+```{math-exercise}
+#| label: k6-sym-punkt-1
+#| mode: string_ci
+#| zufall: |
+#|   L = {"A", "B", "C", "D", "E", "H", "I", "K", "L", "M", "N", "O", "S", "T", "U", "V", "W", "X", "Y", "Z"}
+#|   ja = (L == "H" or L == "I" or L == "N" or L == "O" or L == "S" or L == "X" or L == "Z") and "ja" or "nein"
+Ist der Buchstabe **{{L}}** punktsymmetrisch? Schreibe *ja* oder *nein*.
+
+Antwort: __[{{ja}}]
+#| loesung
+Beim Buchstaben {{L}}: {{ja}}. Denk dir den Buchstaben um $180°$ gedreht – sieht er dann noch genauso aus?
+```
+
+::: {.hint}
+Dreh den Buchstaben im Kopf auf den Kopf. Sieht er gleich aus?
+:::
+
+**Aufgabe 2** ★ Figuren prüfen
+
+```{=html}
+<svg viewBox="0 0 560 125" width="560" style="max-width:100%;height:auto;" role="img" aria-label="Quadrat, gleichschenkliges Dreieck, Parallelogramm, gleichschenkliges Trapez"><g font-family="inherit" font-size="14" fill="#2b3648"><g transform="translate(0,0)"><polygon points="20,20 100,20 100,100 20,100" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><text x="4" y="14" font-weight="700">a)</text></g><g transform="translate(140,0)"><polygon points="60,12 96,100 24,100" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><text x="4" y="14" font-weight="700">b)</text></g><g transform="translate(280,0)"><polygon points="34,30 112,30 86,90 8,90" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><text x="4" y="14" font-weight="700">c)</text></g><g transform="translate(420,0)"><polygon points="34,34 86,34 112,92 8,92" fill="#d0ebff" stroke="#3b5bdb" stroke-width="2"/><text x="4" y="14" font-weight="700">d)</text></g></g></svg>
+```
+
+```{math-exercise}
+#| label: k6-sym-punkt-2
+#| mode: string_ci
+#| field-labels: a, b, c, d
+Sind die Figuren punktsymmetrisch? Schreibe *ja* oder *nein*.
+
+a) Quadrat: __[ja]
+
+b) gleichschenkliges Dreieck: __[nein]
+
+c) Parallelogramm: __[ja]
+
+d) gleichschenkliges Trapez: __[nein]
+```
+
+::: {.hint}
+Bei einer punktsymmetrischen Figur liegt zu jeder Ecke eine gegenüberliegende Ecke im gleichen Abstand vom Zentrum.
+:::
+
+::: {.solution}
+a) ja b) nein (eine Spitze, keine gegenüberliegende Ecke) c) ja d) nein (oben kürzer als unten)
+:::
+
+**Aufgabe 3** ★★ Regelmäßige Vielecke
+
+```{math-exercise}
+#| label: k6-sym-punkt-3
+#| mode: string_ci
+#| zufall: |
+#|   n = 3..8
+#|   ja = n % 2 == 0 and "ja" or "nein"
+#|   g = n % 2 == 0 and "gerade" or "ungerade"
+Ist ein regelmäßiges Vieleck mit ${{n}}$ Ecken punktsymmetrisch? Schreibe *ja* oder *nein*.
+
+Antwort: __[{{ja}}]
+#| loesung
+Bei einer geraden Eckenzahl liegt jeder Ecke eine andere genau gegenüber. ${{n}}$ ist {{g}}, also: {{ja}}.
+```
+
+::: {.hint}
+Es kommt darauf an, ob die Eckenzahl gerade oder ungerade ist.
+:::
+
+**Aufgabe 4** ★★ Wie viele?
+
+```{math-exercise}
+#| label: k6-sym-punkt-4
+Wie viele der Figuren **Quadrat, Rechteck, Raute, Parallelogramm, Drachen, gleichschenkliges Trapez** sind punktsymmetrisch?
+
+Anzahl: _[4]
+```
+
+::: {.hint}
+Achte auf Figuren, bei denen jede Ecke eine gegenüberliegende Ecke hat.
+:::
+
+::: {.solution}
+Punktsymmetrisch sind Quadrat, Rechteck, Raute und Parallelogramm – das sind $4$. Drachen und gleichschenkliges Trapez sind es nicht.
+:::
+
+**Aufgabe 5** ★★ 🎡 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-sym-punkt-5
+#| zufall: |
+#|   n = {8, 12, 16, 20, 24}
+#|   k = 1..4
+Ein Riesenrad hat ${{n}}$ gleich weit verteilte Gondeln, die der Reihe nach von $1$ bis ${{n}}$ nummeriert sind. Welche Gondel liegt der Gondel ${{k}}$ genau gegenüber?
+
+Gondel Nummer: _[{{k + n // 2}}]
+#| loesung
+Gegenüber heißt: eine halbe Drehung weiter. Das sind ${{n}} : 2 = {{n // 2}}$ Gondeln. ${{k}} + {{n // 2}} = {{k + n // 2}}$.
+```
+
+::: {.hint}
+Eine halbe Drehung ist die Hälfte aller Gondeln.
+:::
+
+**Aufgabe 6** ★★★ Nur punktsymmetrisch
+
+```{math-exercise}
+#| label: k6-sym-punkt-6
+Wie viele der Druckbuchstaben **H, N, S, X, Z, O** sind punktsymmetrisch, aber **nicht** achsensymmetrisch?
+
+Anzahl: _[3]
+```
+
+::: {.hint}
+Prüfe jeden Buchstaben auf beide Eigenschaften.
+:::
+
+::: {.solution}
+Punktsymmetrisch sind alle sechs. Achsensymmetrisch sind H, X und O. Nur punktsymmetrisch sind N, S und Z: $3$ Buchstaben.
+:::
+
+## 2 · Punkte am Zentrum spiegeln
+
+Spiegelst du $P$ an einem Zentrum $Z$, entsteht $P'$ auf der anderen Seite von $Z$, **gleich weit** entfernt –
+$Z$ liegt genau **in der Mitte** zwischen $P$ und $P'$.
+
+::: {.merke}
+- Zentrum im Ursprung: $P(a \mid b)$ wird zu $P'(-a \mid -b)$.
+- Zentrum $Z(m \mid n)$: $P(a \mid b)$ wird zu $P'(2m - a \mid 2n - b)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="P(3 | 2) an Z(1 | 1) spiegeln"}
+```{=html}
+<svg viewBox="0 0 246 180" width="246" style="max-width:100%;height:auto;" role="img" aria-label="P(3|2), Zentrum Z(1|1) und Bild P'(-1|0)"><g font-family="inherit" font-size="14" fill="#2b3648"><line x1="30" y1="155" x2="30" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="30" y="171" font-size="11" text-anchor="middle" fill="#868e96">-2</text><line x1="58" y1="155" x2="58" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="58" y="171" font-size="11" text-anchor="middle" fill="#868e96">-1</text><line x1="86" y1="155" x2="86" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="86" y="171" font-size="11" text-anchor="middle" fill="#868e96">0</text><line x1="114" y1="155" x2="114" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="114" y="171" font-size="11" text-anchor="middle" fill="#868e96">1</text><line x1="142" y1="155" x2="142" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="142" y="171" font-size="11" text-anchor="middle" fill="#868e96">2</text><line x1="170" y1="155" x2="170" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="170" y="171" font-size="11" text-anchor="middle" fill="#868e96">3</text><line x1="198" y1="155" x2="198" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="198" y="171" font-size="11" text-anchor="middle" fill="#868e96">4</text><line x1="226" y1="155" x2="226" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="226" y="171" font-size="11" text-anchor="middle" fill="#868e96">5</text><line x1="30" y1="155" x2="226" y2="155" stroke="#dee2e6" stroke-width="1"/><text x="22" y="159" font-size="11" text-anchor="end" fill="#868e96">-1</text><line x1="30" y1="127" x2="226" y2="127" stroke="#dee2e6" stroke-width="1"/><text x="22" y="131" font-size="11" text-anchor="end" fill="#868e96">0</text><line x1="30" y1="99" x2="226" y2="99" stroke="#dee2e6" stroke-width="1"/><text x="22" y="103" font-size="11" text-anchor="end" fill="#868e96">1</text><line x1="30" y1="71" x2="226" y2="71" stroke="#dee2e6" stroke-width="1"/><text x="22" y="75" font-size="11" text-anchor="end" fill="#868e96">2</text><line x1="30" y1="43" x2="226" y2="43" stroke="#dee2e6" stroke-width="1"/><text x="22" y="47" font-size="11" text-anchor="end" fill="#868e96">3</text><line x1="30" y1="15" x2="226" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="22" y="19" font-size="11" text-anchor="end" fill="#868e96">4</text><line x1="86" y1="155" x2="86" y2="15" stroke="#2b3648" stroke-width="1.5"/><line x1="30" y1="127" x2="226" y2="127" stroke="#2b3648" stroke-width="1.5"/><line x1="170" y1="71" x2="58" y2="127" stroke="#868e96" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="170" cy="71" r="4.5" fill="#3b5bdb"/><text x="177" y="63" font-weight="700" fill="#3b5bdb">P</text><circle cx="114" cy="99" r="4.5" fill="#e8590c"/><text x="121" y="91" font-weight="700" fill="#e8590c">Z</text><circle cx="58" cy="127" r="4.5" fill="#2b8a3e"/><text x="65" y="119" font-weight="700" fill="#2b8a3e">P′</text></g></svg>
+```
+
+::: {.schritt frage="Wie ändert sich x?"}
+Von $Z$ aus liegt $P$ um $3 - 1 = 2$ nach rechts. Der Bildpunkt liegt $2$ nach **links**: $x = 1 - 2 = -1$.
+:::
+
+::: {.schritt frage="Wie ändert sich y?"}
+Von $Z$ aus liegt $P$ um $2 - 1 = 1$ nach oben. Der Bildpunkt liegt $1$ nach **unten**: $y = 1 - 1 = 0$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $P'(-1 \mid 0)$. **Probe:** $2 \cdot 1 - 3 = -1$ und $2 \cdot 1 - 2 = 0$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zentrum im Ursprung
+
+```{math-exercise}
+#| label: k6-sym-pspieg-1
+#| field-labels: x, y
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+Spiegle $P({{a}} \mid {{b}})$ am Ursprung $Z(0 \mid 0)$.
+
+$P'$: x = _[{{-a}}], y = _[{{-b}}]
+#| loesung
+Am Ursprung wechseln beide Koordinaten das Vorzeichen: $P'({{-a}} \mid {{-b}})$.
+```
+
+::: {.hint}
+Der Gegenpunkt liegt auf der anderen Seite in beide Richtungen.
+:::
+
+**Aufgabe 2** ★ Zentrum $Z(m \mid n)$, Bildpunkt bleibt im positiven Bereich
+
+```{math-exercise}
+#| label: k6-sym-pspieg-2
+#| field-labels: x, y
+#| zufall: |
+#|   m = 4..9
+#|   n = 4..9
+#|   a = 1..8
+#|   b = 1..8
+#|   bedingung: a < m and b < n
+Spiegle $P({{a}} \mid {{b}})$ am Zentrum $Z({{m}} \mid {{n}})$.
+
+$P'$: x = _[{{2 * m - a}}], y = _[{{2 * n - b}}]
+#| loesung
+$x$: ${{m}} - {{a}} = {{m - a}}$ nach links, also ${{m}} + {{m - a}} = {{2 * m - a}}$. $y$: ${{n}} - {{b}} = {{n - b}}$ nach unten, also ${{n}} + {{n - b}} = {{2 * n - b}}$.
+```
+
+::: {.hint}
+$P$ liegt links unten von $Z$, also liegt $P'$ rechts oben von $Z$.
+:::
+
+**Aufgabe 3** ★★ Punkt liegt irgendwo
+
+```{math-exercise}
+#| label: k6-sym-pspieg-3
+#| field-labels: x, y
+#| zufall: |
+#|   m = 2..7
+#|   n = 2..7
+#|   a = 1..12
+#|   b = 1..12
+#|   bedingung: a != m and b != n
+Spiegle $P({{a}} \mid {{b}})$ am Zentrum $Z({{m}} \mid {{n}})$.
+
+$P'$: x = _[{{2 * m - a}}], y = _[{{2 * n - b}}]
+#| loesung
+$2 \cdot {{m}} - {{a}} = {{2 * m - a}}$ und $2 \cdot {{n}} - {{b}} = {{2 * n - b}}$.
+```
+
+::: {.hint}
+Rechne für beide Koordinaten: doppelte Zentrumskoordinate minus Punktkoordinate.
+:::
+
+**Aufgabe 4** ★★ Eine Strecke spiegeln
+
+```{math-exercise}
+#| label: k6-sym-pspieg-4
+#| field-labels: A' x, A' y, B' x, B' y
+#| zufall: |
+#|   a1 = 1..6
+#|   b1 = 1..6
+#|   a2 = 1..6
+#|   b2 = 1..6
+#|   bedingung: a1 != a2 and b1 != b2
+Die Strecke $AB$ mit $A({{a1}} \mid {{b1}})$ und $B({{a2}} \mid {{b2}})$ wird am Ursprung gespiegelt.
+
+$A'$: x = _[{{-a1}}], y = _[{{-b1}}]
+
+$B'$: x = _[{{-a2}}], y = _[{{-b2}}]
+#| loesung
+Am Ursprung wechseln die Vorzeichen: $A'({{-a1}} \mid {{-b1}})$ und $B'({{-a2}} \mid {{-b2}})$.
+```
+
+::: {.hint}
+Spiegle beide Endpunkte einzeln.
+:::
+
+**Aufgabe 5** ★★ ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k6-sym-pspieg-5
+#| field-labels: x, y
+#| zufall: |
+#|   m = 4..9
+#|   n = 3..7
+#|   a = 1..3
+#|   b = 1..2
+Beim Fußball-Training ist die Spielfeldmitte der Punkt $Z({{m}} \mid {{n}})$ (ein Kästchen entspricht $5\,\text{m}$). Ein Hütchen steht bei $H({{a}} \mid {{b}})$. Ein zweites Hütchen soll genau gegenüber stehen (punktsymmetrisch zur Mitte). Wo?
+
+Zweites Hütchen: x = _[{{2 * m - a}}], y = _[{{2 * n - b}}]
+#| loesung
+$2 \cdot {{m}} - {{a}} = {{2 * m - a}}$ und $2 \cdot {{n}} - {{b}} = {{2 * n - b}}$.
+```
+
+::: {.hint}
+Die Mitte liegt genau zwischen den beiden Hütchen.
+:::
+
+**Aufgabe 6** ★★★ Zweimal an verschiedenen Zentren
+
+```{math-exercise}
+#| label: k6-sym-pspieg-6
+#| field-labels: x, y
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..5
+#|   m1 = 2..6
+#|   n1 = 2..6
+#|   m2 = 2..6
+#|   n2 = 2..6
+#|   bedingung: m1 != m2 and n1 != n2
+$P({{a}} \mid {{b}})$ wird zuerst am Zentrum $Z_1({{m1}} \mid {{n1}})$ gespiegelt und das Bild $P'$ danach am Zentrum $Z_2({{m2}} \mid {{n2}})$. Wo liegt $P''$?
+
+$P''$: x = _[{{2 * m2 - (2 * m1 - a)}}], y = _[{{2 * n2 - (2 * n1 - b)}}]
+#| loesung
+$P'({{2 * m1 - a}} \mid {{2 * n1 - b}})$. Dann $P''({{2 * m2}} - {{2 * m1 - a}} \mid {{2 * n2}} - {{2 * n1 - b}}) = ({{2 * m2 - (2 * m1 - a)}} \mid {{2 * n2 - (2 * n1 - b)}})$.
+```
+
+::: {.hint}
+Spiegle zweimal hintereinander – den ersten Bildpunkt brauchst du für den zweiten Schritt.
+:::
+
+## 3 · Das Symmetriezentrum bestimmen
+
+Das Zentrum liegt immer **genau in der Mitte** zwischen einem Punkt und seinem Bildpunkt.
+
+::: {.merke}
+$P(a \mid b)$ und $P'(a' \mid b')$ gehören zu Zentrum $Z\left(\frac{a + a'}{2} \,\middle|\, \frac{b + b'}{2}\right)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zentrum zu P(2 | 1) und P'(8 | 7)"}
+```{=html}
+<svg viewBox="0 0 302 264" width="302" style="max-width:100%;height:auto;" role="img" aria-label="P(2|1), Z(5|4), P'(8|7)"><g font-family="inherit" font-size="14" fill="#2b3648"><line x1="30" y1="239" x2="30" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="30" y="255" font-size="11" text-anchor="middle" fill="#868e96">0</text><line x1="58" y1="239" x2="58" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="58" y="255" font-size="11" text-anchor="middle" fill="#868e96">1</text><line x1="86" y1="239" x2="86" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="86" y="255" font-size="11" text-anchor="middle" fill="#868e96">2</text><line x1="114" y1="239" x2="114" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="114" y="255" font-size="11" text-anchor="middle" fill="#868e96">3</text><line x1="142" y1="239" x2="142" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="142" y="255" font-size="11" text-anchor="middle" fill="#868e96">4</text><line x1="170" y1="239" x2="170" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="170" y="255" font-size="11" text-anchor="middle" fill="#868e96">5</text><line x1="198" y1="239" x2="198" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="198" y="255" font-size="11" text-anchor="middle" fill="#868e96">6</text><line x1="226" y1="239" x2="226" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="226" y="255" font-size="11" text-anchor="middle" fill="#868e96">7</text><line x1="254" y1="239" x2="254" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="254" y="255" font-size="11" text-anchor="middle" fill="#868e96">8</text><line x1="282" y1="239" x2="282" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="282" y="255" font-size="11" text-anchor="middle" fill="#868e96">9</text><line x1="30" y1="239" x2="282" y2="239" stroke="#dee2e6" stroke-width="1"/><text x="22" y="243" font-size="11" text-anchor="end" fill="#868e96">0</text><line x1="30" y1="211" x2="282" y2="211" stroke="#dee2e6" stroke-width="1"/><text x="22" y="215" font-size="11" text-anchor="end" fill="#868e96">1</text><line x1="30" y1="183" x2="282" y2="183" stroke="#dee2e6" stroke-width="1"/><text x="22" y="187" font-size="11" text-anchor="end" fill="#868e96">2</text><line x1="30" y1="155" x2="282" y2="155" stroke="#dee2e6" stroke-width="1"/><text x="22" y="159" font-size="11" text-anchor="end" fill="#868e96">3</text><line x1="30" y1="127" x2="282" y2="127" stroke="#dee2e6" stroke-width="1"/><text x="22" y="131" font-size="11" text-anchor="end" fill="#868e96">4</text><line x1="30" y1="99" x2="282" y2="99" stroke="#dee2e6" stroke-width="1"/><text x="22" y="103" font-size="11" text-anchor="end" fill="#868e96">5</text><line x1="30" y1="71" x2="282" y2="71" stroke="#dee2e6" stroke-width="1"/><text x="22" y="75" font-size="11" text-anchor="end" fill="#868e96">6</text><line x1="30" y1="43" x2="282" y2="43" stroke="#dee2e6" stroke-width="1"/><text x="22" y="47" font-size="11" text-anchor="end" fill="#868e96">7</text><line x1="30" y1="15" x2="282" y2="15" stroke="#dee2e6" stroke-width="1"/><text x="22" y="19" font-size="11" text-anchor="end" fill="#868e96">8</text><line x1="30" y1="239" x2="30" y2="15" stroke="#2b3648" stroke-width="1.5"/><line x1="30" y1="239" x2="282" y2="239" stroke="#2b3648" stroke-width="1.5"/><line x1="86" y1="211" x2="254" y2="43" stroke="#868e96" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="86" cy="211" r="4.5" fill="#3b5bdb"/><text x="93" y="203" font-weight="700" fill="#3b5bdb">P</text><circle cx="170" cy="127" r="4.5" fill="#e8590c"/><text x="177" y="119" font-weight="700" fill="#e8590c">Z</text><circle cx="254" cy="43" r="4.5" fill="#2b8a3e"/><text x="261" y="35" font-weight="700" fill="#2b8a3e">P′</text></g></svg>
+```
+
+::: {.schritt frage="Wo liegt die Mitte der x-Koordinaten?"}
+$(2 + 8) : 2 = 5$.
+:::
+
+::: {.schritt frage="Und die Mitte der y-Koordinaten?"}
+$(1 + 7) : 2 = 4$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $Z(5 \mid 4)$. **Probe:** $2 \cdot 5 - 2 = 8$ und $2 \cdot 4 - 1 = 7$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zentrum aus Punkt und Bild
+
+```{math-exercise}
+#| label: k6-sym-zentrum-1
+#| field-labels: x, y
+#| zufall: |
+#|   a = 1..6
+#|   b = 1..6
+#|   dx = 1..5
+#|   dy = 1..5
+#|   a2 = a + 2*dx
+#|   b2 = b + 2*dy
+$P({{a}} \mid {{b}})$ hat das Bild $P'({{a2}} \mid {{b2}})$. Wo liegt das Zentrum $Z$?
+
+$Z$: x = _[{{a + dx}}], y = _[{{b + dy}}]
+#| loesung
+$({{a}} + {{a2}}) : 2 = {{a + dx}}$ und $({{b}} + {{b2}}) : 2 = {{b + dy}}$.
+```
+
+::: {.hint}
+Das Zentrum liegt in der Mitte von $P$ und $P'$ – Koordinate für Koordinate.
+:::
+
+**Aufgabe 2** ★ Mitte eines Rechtecks
+
+```{math-exercise}
+#| label: k6-sym-zentrum-2
+#| field-labels: x, y
+#| zufall: |
+#|   x0 = 1..4
+#|   w = {2, 4, 6, 8}
+#|   y0 = 1..4
+#|   h = {2, 4, 6}
+Ein Rechteck hat die gegenüberliegenden Ecken $A({{x0}} \mid {{y0}})$ und $C({{x0 + w}} \mid {{y0 + h}})$. Wo liegt sein Symmetriezentrum?
+
+$Z$: x = _[{{x0 + w // 2}}], y = _[{{y0 + h // 2}}]
+#| loesung
+Zentrum = Mitte von $A$ und $C$: $({{x0}} + {{x0 + w}}) : 2 = {{x0 + w // 2}}$ und $({{y0}} + {{y0 + h}}) : 2 = {{y0 + h // 2}}$.
+```
+
+::: {.hint}
+Im Rechteck liegt das Zentrum auf der Mitte der Diagonale.
+:::
+
+**Aufgabe 3** ★★ Parallelogramm ergänzen
+
+```{math-exercise}
+#| label: k6-sym-zentrum-3
+#| field-labels: x, y
+#| zufall: |
+#|   ax = 1..3
+#|   ay = 1..3
+#|   bx = 6..9
+#|   cx = 4..8
+#|   cy = 5..8
+#|   bedingung: cx > ax + 1
+$ABCD$ ist ein Parallelogramm mit $A({{ax}} \mid {{ay}})$, $B({{bx}} \mid {{ay}})$ und $C({{bx + cx - ax}} \mid {{cy}})$. Das Symmetriezentrum liegt in der Mitte von $A$ und $C$. Wo liegt $D$?
+
+$D$: x = _[{{cx}}], y = _[{{cy}}]
+#| loesung
+Gegenüberliegende Ecken haben dieselbe Mitte, also ist $x_B + x_D = x_A + x_C$. Dann $x_D = {{ax}} + {{bx + cx - ax}} - {{bx}} = {{cx}}$ und $y_D = {{ay}} + {{cy}} - {{ay}} = {{cy}}$. Das Bild von $B$ am Zentrum ist $D({{cx}} \mid {{cy}})$.
+```
+
+::: {.hint}
+$D$ ist das Bild von $B$ am Zentrum. Das Zentrum ist die Mitte von $A$ und $C$.
+:::
+
+**Aufgabe 4** ★★ Abstand
+
+```{math-exercise}
+#| label: k6-sym-zentrum-4
+#| zufall: |
+#|   d = 2..9
+#|   name = {"Mia", "Ben", "Lea", "Emil"}
+Ein Punkt $P$ hat vom Symmetriezentrum $Z$ den Abstand ${{d}}\,\text{cm}$. {{name}} spiegelt $P$ an $Z$. Wie weit sind $P$ und $P'$ voneinander entfernt?
+
+Abstand: _[{{2 * d}}] cm
+#| loesung
+$P'$ liegt auf der anderen Seite von $Z$, ebenfalls ${{d}}\,\text{cm}$ entfernt. Zusammen: $2 \cdot {{d}} = {{2 * d}}\,\text{cm}$.
+```
+
+::: {.hint}
+$Z$ liegt genau in der Mitte zwischen $P$ und $P'$.
+:::
+
+**Aufgabe 5** ★★ ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k6-sym-zentrum-5
+#| field-labels: x, y
+#| zufall: |
+#|   w = {40, 60, 80, 100}
+#|   h = {30, 40, 50, 60}
+Ein rechteckiges Spielfeld ist ${{w}}\,\text{m}$ lang und ${{h}}\,\text{m}$ breit. Eine Ecke liegt im Ursprung $(0 \mid 0)$, die gegenüberliegende Ecke bei $({{w}} \mid {{h}})$. Der Anstoßpunkt liegt im Symmetriezentrum des Felds. Wo liegt er (in Metern)?
+
+Anstoßpunkt: x = _[{{w // 2}}], y = _[{{h // 2}}]
+#| loesung
+Mitte der beiden gegenüberliegenden Ecken: $({{w}} : 2 \mid {{h}} : 2) = ({{w // 2}} \mid {{h // 2}})$.
+```
+
+::: {.hint}
+Das Zentrum liegt in der Mitte zwischen zwei gegenüberliegenden Ecken.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+Ben behauptet: „$P(2 \mid 3)$ und $P'(6 \mid 9)$ sind punktsymmetrisch zum Zentrum $Z(4 \mid 5)$.“
+
+```{math-exercise}
+#| label: k6-sym-zentrum-6
+Welche $y$-Koordinate müsste $P'$ haben, damit Ben recht hat? $y =$ _[7]
+```
+
+::: {.hint}
+Prüfe, ob $Z$ in der Mitte von $P$ und $P'$ liegt – für beide Koordinaten.
+:::
+
+::: {.solution}
+$x$ stimmt: $(2 + 6) : 2 = 4$. Aber $y$: $(3 + 9) : 2 = 6 \neq 5$. Richtig wäre $y = 2 \cdot 5 - 3 = 7$, also $P'(6 \mid 7)$.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+Das Quadrat $ABCD$ hat die Ecken $A(1 \mid 1)$ und $C(5 \mid 5)$ (gegenüberliegend). Es wird an seinem Symmetriezentrum gespiegelt. Wo liegt das Bild von $A$?
+
+```{math-exercise}
+#| label: k6-sym-zentrum-7
+#| field-labels: x, y
+Bild von $A$: x = _[5], y = _[5]
+```
+
+::: {.hint}
+Das Zentrum liegt in der Mitte von $A$ und $C$. Welcher Punkt wird bei der Spiegelung auf $A$ abgebildet?
+:::
+
+::: {.solution}
+Zentrum $Z(3 \mid 3)$. Spiegelt man das Quadrat an $Z$, geht $A$ in den gegenüberliegenden Punkt $C(5 \mid 5)$ über.
+:::
+
+## 4 · Gemischte Aufgaben – entscheide selbst
+
+Hier sagt die Aufgabe nicht, ob du **an einer Achse** oder **an einem Punkt** spiegelst oder einen
+**Winkel** brauchst. Du entscheidest, womit du am besten rechnest.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Aufgabe lesen, Werkzeug wählen"}
+Emil steht bei $E(3 \mid 2)$. Seine Schwester steht „genau gegenüber, auf der anderen Seite des Brunnens bei $B(6 \mid 5)$“. Wo steht sie?
+
+::: {.schritt frage="Achse oder Punkt?"}
+„Genau gegenüber auf der anderen Seite des Brunnens“ meint einen **Punkt** als Mitte – also eine **Punktspiegelung** am Brunnen $B$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $2 \cdot 6 - 3 = 9$ und $2 \cdot 5 - 2 = 8$: Die Schwester steht bei $(9 \mid 8)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🌉 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-sym-misch-1
+Zwei Anlegestellen liegen bei $A(2 \mid 7)$ und $B(8 \mid 7)$ genau gegenüber an den Ufern eines geraden Kanals, der von Norden nach Süden fließt. Bei welchem $x$ verläuft die Mitte des Kanals?
+
+$x =$ _[5]
+```
+
+::: {.hint}
+Eine Linie zwischen zwei gespiegelten Punkten ist die Achse in der Mitte.
+:::
+
+::: {.solution}
+$(2 + 8) : 2 = 5$.
+:::
+
+**Aufgabe 2** ★★ 🎠 Sachaufgabe
+
+```{math-exercise}
+#| label: k6-sym-misch-2
+#| field-labels: x, y
+Das Karussell steht bei $Z(6 \mid 6)$. Lea sitzt bei $L(3 \mid 2)$, Ben sitzt ihr genau gegenüber.
+
+Ben: x = _[9], y = _[10]
+```
+
+::: {.hint}
+„Genau gegenüber“ bedeutet: Punkt spiegeln an $Z$.
+:::
+
+::: {.solution}
+$2 \cdot 6 - 3 = 9$ und $2 \cdot 6 - 2 = 10$.
+:::
+
+**Aufgabe 3** ★★ 🕒 Zifferblatt
+
+```{math-exercise}
+#| label: k6-sym-misch-3
+#| field-labels: Zahl, Winkel
+Auf dem Zifferblatt einer Uhr liegt die $2$ genau gegenüber einer anderen Zahl.
+
+Welche Zahl? _[8]
+
+Wie groß ist der Winkel zwischen $2$ und dieser Zahl? _[180]°
+```
+
+::: {.hint}
+Gegenüber heißt: eine halbe Drehung. Zwischen zwei Ziffern liegen $30°$.
+:::
+
+::: {.solution}
+$2 + 6 = 8$. Die halbe Drehung sind $180°$.
+:::
+
+**Aufgabe 4** ★★★ Zwei verschiedene Spiegelungen
+
+```{math-exercise}
+#| label: k6-sym-misch-4
+#| field-labels: x, y
+$A(1 \mid 2)$ wird zuerst an der Achse $x = 4$ gespiegelt. Das Bild $A'$ wird danach am Ursprung gespiegelt.
+
+$A''$: x = _[-7], y = _[-2]
+```
+
+::: {.hint}
+Zuerst Achse, dann Punkt: Jede Spiegelung einzeln rechnen.
+:::
+
+::: {.solution}
+$A'(2 \cdot 4 - 1 \mid 2) = (7 \mid 2)$. Am Ursprung: $A''(-7 \mid -2)$.
+:::
+
+**Aufgabe 5** ★★★ Rechteck: Achsen und Zentrum
+
+```{math-exercise}
+#| label: k6-sym-misch-5
+#| field-labels: Achsen, punktsymmetrisch
+Ein Rechteck ist kein Quadrat. Wie viele Symmetrieachsen hat es? _[2]
+
+Ist es punktsymmetrisch? Schreibe $1$ für *ja* und $0$ für *nein*: _[1]
+```
+
+::: {.hint}
+Falte es im Kopf und dreh es im Kopf um $180°$.
+:::
+
+::: {.solution}
+Zwei Achsen (die Mittellinien) und ja, punktsymmetrisch (das Zentrum liegt in der Mitte).
+:::
