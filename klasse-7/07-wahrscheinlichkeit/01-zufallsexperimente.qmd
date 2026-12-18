@@ -48,7 +48,7 @@ Zu jedem der 2 Ergebnisse des ersten Wurfs gibt es wieder 2 Ergebnisse des zweit
 #| label: k7-wahr-zuf-1
 #| zufall: |
 #|   n = 4..12
-Ein Glücksrad hat {{n}} gleich große Felder, die mit $1$ bis ${{n}}$ nummeriert sind. Wie viele mögliche Ergebnisse hat ein Dreh?
+Ein Glücksrad hat {{n}} gleich große Felder, die mit $0$ bis ${{n-1}}$ nummeriert sind. Wie viele mögliche Ergebnisse hat ein Dreh?
 
 Anzahl: _[{{n}}]
 #| loesung
@@ -213,7 +213,6 @@ Zähle die Kugeln aller passenden Farben zusammen.
 
 ```{math-exercise}
 #| label: k7-wahr-zuf-9
-#| field-labels: günstig, mögliche
 #| zufall: |
 #|   t = {10, 12, 15, 20}
 #|   s = 2..4
@@ -221,8 +220,6 @@ Zähle die Kugeln aller passenden Farben zusammen.
 Beim Spiel öffnet {{n}} eine Truhe. In der Truhe liegen {{t}} Gegenstände, davon sind {{s}} selten. Zufällig wird ein Gegenstand gezogen. Für das Ereignis „kein seltener Gegenstand“:
 
 günstige Ergebnisse: _[{{t-s}}]
-
-mögliche Ergebnisse: _[{{t}}]
 #| loesung
 Günstig sind alle Gegenstände außer den seltenen: ${{t}} - {{s}} = {{t-s}}$. Möglich sind alle {{t}}.
 ```

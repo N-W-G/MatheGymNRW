@@ -51,10 +51,11 @@ Ungerade: 1, 3, 5, 7, 9, 11 (6). Primzahlen: 2, 3, 5, 7, 11 (5). Durch 3 teilbar
 ```{math-exercise}
 #| label: k7-wahr-test-3
 #| thema: klasse-7/07-wahrscheinlichkeit/02-relative-haeufigkeit
-#| field-labels: Anteil als Bruch, in Prozent, Anzahl bei 400
+#| mode: exact
+#| field-labels: Anteil gekürzt, in Prozent, Anzahl bei 400
 Beim Torwandschießen trifft Ali 12-mal bei 40 Schüssen.
 
-relative Häufigkeit als Bruch (ungekürzt oder gekürzt): _[12/40]
+relative Häufigkeit als vollständig gekürzter Bruch: _[3/10]
 
 in Prozent: _[30] %
 
@@ -91,7 +92,7 @@ $\frac{6}{20} = 0{,}3$; $\frac{340}{2000} = 0{,}17$. Die zweite Schätzung ist b
 #| label: k7-wahr-test-5
 #| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
 #| mode: exact
-#| field-labels: gerade, Zahl über 4, 7
+#| field-labels: gerade, größer als 6, durch 3 teilbar, die Zahl 9
 Ein fairer Würfel mit 8 Seiten (Zahlen 1 bis 8) wird geworfen. Gib die Wahrscheinlichkeit gekürzt als Bruch an.
 
 „gerade Zahl“: _[1/2]
@@ -112,7 +113,6 @@ Gerade: 4 von 8. Größer als 6: 7, 8 (2 von 8). Durch 3: 3, 6 (2 von 8). Die 9 
 ```{math-exercise}
 #| label: k7-wahr-test-6
 #| thema: klasse-7/07-wahrscheinlichkeit/03-laplace
-#| mode: exact
 #| field-labels: rot, nicht rot, gelb oder grün
 In einer Urne liegen 6 rote, 5 gelbe und 4 grüne Kugeln. Eine Kugel wird gezogen.
 
@@ -153,7 +153,7 @@ $\frac{16}{80} = 20\,\%$; Niete $80\,\%$; $0{,}8 \cdot 10 = 8$.
 #| label: k7-wahr-test-8
 #| thema: klasse-7/07-wahrscheinlichkeit
 #| mode: numeric
-#| tolerance: 5%
+#| tolerance: 0.02
 #| field-labels: Reißzwecke, Würfel
 a) Eine Reißzwecke wurde 500-mal geworfen, 215-mal lag sie mit der Spitze nach oben. Schätze die Wahrscheinlichkeit für „Spitze oben“ (Dezimalzahl): _[0.43]
 

@@ -66,6 +66,7 @@ a) $\frac16$ b) $\frac26 = \frac13$ c) $\frac36 = \frac12$
 #|   k = 1..5
 #|   bedingung: k < n
 #|   g = ggT(k, n)
+#|   bedingung: g > 1
 Ein Glücksrad hat {{n}} gleich große Felder, {{k}} davon sind Gewinnfelder. Wie wahrscheinlich ist ein Gewinn? (vollständig gekürzt)
 
 $P =$ _[{{k//g}}/{{n//g}}]
@@ -83,7 +84,6 @@ In einer Lostrommel sind 5 rote, 3 blaue und 2 grüne Kugeln. Wie wahrscheinlich
 
 ```{math-exercise}
 #| label: k7-wkt-laplace-2
-#| mode: exact
 _[3/10]
 ```
 
@@ -101,7 +101,6 @@ Wie wahrscheinlich ist es, aus einem Skatblatt (32 Karten, davon 4 Asse) ein Ass
 
 ```{math-exercise}
 #| label: k7-wkt-laplace-3
-#| mode: exact
 _[1/8]
 ```
 
@@ -162,11 +161,12 @@ Anteil mal Gesamtzahl.
 #|   n = {50, 100, 200}
 #|   g = {10, 20, 25}
 #|   bedingung: g < n
-Auf dem Schulfest liegen {{n}} Lose in der Trommel, {{g}} davon gewinnen. Wie wahrscheinlich ist ein Gewinn mit dem ersten Los, in Prozent?
+#|   w = n - g
+Auf dem Schulfest liegen {{n}} Lose in der Trommel, {{g}} davon sind Nieten. Wie wahrscheinlich ist ein Gewinn mit dem ersten Los, in Prozent?
 
-$P =$ _[{{g*100//n}}] %
+$P =$ _[{{w*100//n}}] %
 #| loesung
-$\frac{ {{g}} }{ {{n}} } = {{g*100//n}}\,\%$
+Gewinne: ${{n}} - {{g}} = {{w}}$. $\frac{ {{w}} }{ {{n}} } = {{w*100//n}}\,\%$
 ```
 
 ::: {.hint}
@@ -201,7 +201,6 @@ Die Wahrscheinlichkeit, mit einem Glücksrad zu gewinnen, ist $\frac{2}{5}$. Wie
 
 ```{math-exercise}
 #| label: k7-wkt-laplace-4
-#| mode: exact
 _[3/5]
 ```
 
@@ -217,7 +216,6 @@ $1 - \frac25 = \frac35$.
 
 ```{math-exercise}
 #| label: k7-wahr-lap-5
-#| mode: exact
 #| zufall: |
 #|   n = {5, 7, 8, 9, 10, 11}
 #|   k = 1..4
@@ -278,7 +276,6 @@ Erst die Anzahl der Nieten bestimmen.
 
 ```{math-exercise}
 #| label: k7-wahr-lap-8
-#| mode: exact
 Zwei faire Würfel werden geworfen. Wie wahrscheinlich ist „Augensumme mindestens 3“? Tipp: Gegenereignis.
 
 $P =$ _[35/36]
@@ -298,7 +295,6 @@ Zwei Münzen werden geworfen. Wie wahrscheinlich ist „einmal Kopf, einmal Zahl
 
 ```{math-exercise}
 #| label: k7-wkt-laplace-5
-#| mode: exact
 _[1/2]
 ```
 
@@ -318,7 +314,6 @@ Hier sagt dir niemand, ob du zählen, rechnen oder aus Versuchen schätzen musst
 
 ```{math-exercise}
 #| label: k7-wahr-mix-1
-#| mode: exact
 Bei einem Brettspiel darfst du ziehen, wenn der Würfel eine Zahl kleiner als 3 zeigt. Wie wahrscheinlich ist das?
 
 $P =$ _[1/3]
@@ -355,13 +350,12 @@ $h = \frac{130}{400} = 0{,}325$, also $1000 \cdot 0{,}325 = 325$.
 
 ```{math-exercise}
 #| label: k7-wahr-mix-3
-#| mode: exact
 #| field-labels: P(blau), P(nicht blau)
-In einer Schublade liegen 6 blaue, 4 weiße und 2 schwarze Socken. Du greifst blind eine heraus.
+In einer Schublade liegen 5 blaue, 4 weiße und 3 schwarze Socken. Du greifst blind eine heraus.
 
-blau: _[1/2]
+blau: _[5/12]
 
-nicht blau: _[1/2]
+nicht blau: _[7/12]
 ```
 
 ::: {.hint}
@@ -369,7 +363,7 @@ Zähle alle Socken.
 :::
 
 ::: {.solution}
-$\frac{6}{12} = \frac12$; Gegenereignis $1 - \frac12 = \frac12$.
+$\frac{5}{12}$; Gegenereignis $1 - \frac{5}{12} = \frac{7}{12}$.
 :::
 
 **Aufgabe 17** ★★★ 🎮
@@ -378,7 +372,6 @@ $\frac{6}{12} = \frac12$; Gegenereignis $1 - \frac12 = \frac12$.
 #| label: k7-wahr-mix-4
 #| mode: numeric
 #| field-labels: Anzahl Zahlen, Wahrscheinlichkeit in %
-#| tolerance: 0.1
 Ein Zufallsgenerator in einem Spiel wählt eine ganze Zahl von 1 bis 50. Ein Bonus gibt es bei Vielfachen von 5.
 
 Wie viele günstige Zahlen? _[10]
@@ -394,12 +387,10 @@ Vielfache von 5 bis 50: 5, 10, 15, …
 $50 : 5 = 10$ Zahlen, $\frac{10}{50} = 20\,\%$.
 :::
 
-**Aufgabe 18** ★★★ ⚠️ Entscheide: Laplace oder nicht?
+**Aufgabe 18** ★★★ ⚠️ Laplace anwenden
 
 ```{math-exercise}
 #| label: k7-wahr-mix-5
-#| mode: numeric
-#| tolerance: 5%
 #| field-labels: Wahrscheinlichkeit, Anzahl bei 600
 Ein Würfel hat auf 3 Seiten eine Eins und auf 3 Seiten eine Zwei (fairer Würfel, 6 Seiten). Wie wahrscheinlich ist eine Zwei? Wie oft erwartest du sie bei 600 Würfen?
 
