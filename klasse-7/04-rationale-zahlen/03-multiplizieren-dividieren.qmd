@@ -1,6 +1,6 @@
 ---
 title: "Multiplizieren und Dividieren"
-description: "Vorzeichenregeln beim Multiplizieren und Dividieren rationaler Zahlen."
+description: "Vorzeichenregeln beim Multiplizieren und Dividieren rationaler Zahlen, auch mit Brüchen, Dezimalzahlen und Potenzen."
 engine: markdown
 ---
 
@@ -138,29 +138,7 @@ Zähle die negativen Faktoren: Gerade Anzahl → positiv, ungerade → negativ. 
 Zähle die Minuszeichen: bei gerader Anzahl Plus, bei ungerader Minus.
 :::
 
-**Aufgabe 5** ★★★ Potenzen
-
-```{math-exercise}
-#| label: k7-rat-mult-5
-#| field-labels: a, b, c, d
-#| zufall: |
-#|   a = 2..9
-#|   b = 2..9
-#|   c = 2..4
-#|   n = 11..40
-a) $(-{{a}})^2 =$ _[{{a*a}}]
-b) $-{{b}}^2 =$ _[{{-b*b}}]
-c) $(-{{c}})^3 =$ _[{{-c*c*c}}]
-d) $(-1)^{ {{n}} } =$ _[{{n % 2 == 0 and 1 or -1}}]
-#| loesung
-a) $(-{{a}}) \cdot (-{{a}}) = {{a*a}}$ b) Das Quadrat gilt nur für ${{b}}$: $-({{b}} \cdot {{b}}) = {{-b*b}}$ c) ${{-c*c*c}}$ d) ${{n}}$ ist {{n % 2 == 0 and "gerade, also" or "ungerade, also"}} ${{n % 2 == 0 and 1 or -1}}$.
-```
-
-::: {.hint}
-Bei a) steht die Klammer um das Minus mit im Quadrat, bei b) nicht. Bei d) zählt nur, ob der Exponent gerade ist.
-:::
-
-**Aufgabe 6** ★★ 🔋 Akku-Verbrauch
+**Aufgabe 5** ★★ 🔋 Akku-Verbrauch
 
 ```{math-exercise}
 #| label: k7-rat-mult-6
@@ -202,7 +180,7 @@ Bei $(-42) : (-6)$ sind sie gleich: $+7$. Probe: $7 \cdot (-6) = -42$.
 
 ### Deine Aufgaben
 
-**Aufgabe 7** ★ Mit negativem Dividenden
+**Aufgabe 6** ★ Mit negativem Dividenden
 
 ```{math-exercise}
 #| label: k7-rat-mult-7
@@ -228,7 +206,7 @@ Verschiedene Vorzeichen: Der Quotient ist negativ. a) ${{-q1}}$ b) ${{-q2}}$ c) 
 Rechne den Betrag, dann das Minus davor. Probe mit der Multiplikation.
 :::
 
-**Aufgabe 8** ★ Zwei negative Zahlen
+**Aufgabe 7** ★ Zwei negative Zahlen
 
 ```{math-exercise}
 #| label: k7-rat-mult-8
@@ -254,7 +232,7 @@ a) ${{q1}}$ b) ${{q2}}$ c) ${{-q3}}$ d) ${{-q4}}$. Gleiche Vorzeichen: positiv, 
 Gleiche Vorzeichen: Plus. Verschiedene Vorzeichen: Minus.
 :::
 
-**Aufgabe 9** ★★ Dezimalzahlen
+**Aufgabe 8** ★★ Dezimalzahlen
 
 ```{math-exercise}
 #| label: k7-rat-mult-9
@@ -277,7 +255,7 @@ Teile die Beträge, dann das Vorzeichen: a) ${{-q1}}$ b) ${{q2}}$ c) ${{-q3}}$.
 Teile zuerst die Beträge, z. B. $7{,}5 : 3 = 2{,}5$, und bestimme dann das Vorzeichen.
 :::
 
-**Aufgabe 10** ★★★ Fehlende Zahl
+**Aufgabe 9** ★★★ Fehlende Zahl
 
 ```{math-exercise}
 #| label: k7-rat-mult-10
@@ -300,7 +278,7 @@ Rechne rückwärts mit der Umkehrung: a) ${{q}} \cdot (-{{a}}) = {{-a*q}}$ b) $(
 Bei der fehlenden Zahl hilft die Probe: Setze deine Zahl ein und prüfe die Vorzeichen.
 :::
 
-**Aufgabe 11** ★★ 🛹 Gemeinsame Schulden
+**Aufgabe 10** ★★ 🛹 Gemeinsame Schulden
 
 ```{math-exercise}
 #| label: k7-rat-mult-11
@@ -318,7 +296,286 @@ $(-{{q*n}}) : {{n}} = {{-q}}$ Euro je Mitglied. Probe: ${{n}} \cdot (-{{q}}) = {
 Das Gesamtminus wird durch die Anzahl der Mitglieder geteilt.
 :::
 
-## 3 · Päckchen: Multiplizieren und Dividieren
+## 3 · Brüche und Dezimalzahlen
+
+Für Brüche und Dezimalzahlen mit Vorzeichen gelten dieselben Vorzeichenregeln. Den Betrag rechnest du wie in Klasse 6: Brüche multiplizierst du, indem du Zähler mit Zähler und Nenner mit Nenner multiplizierst. Durch einen Bruch teilst du, indem du mit dem **Kehrbruch** multiplizierst.
+
+::: {.merke}
+- $\left(-\frac{3}{4}\right) \cdot \frac{2}{9} = -\frac{6}{36} = -\frac{1}{6}$.
+- Dividieren: $\left(-\frac{3}{4}\right) : \left(-\frac{3}{8}\right) = \frac{3}{4} \cdot \frac{8}{3} = 2$.
+- Gemischte Zahlen zuerst in unechte Brüche verwandeln.
+- Ergebnisse gekürzt oder ungekürzt, beides ist richtig.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Bruch mal Bruch und Teilen durch einen Bruch"}
+Berechne $\left(-\frac{3}{4}\right) \cdot \frac{2}{9}$ und danach $\left(-\frac{3}{4}\right) : \left(-\frac{3}{8}\right)$.
+
+::: {.schritt frage="Welches Vorzeichen hat das Produkt?"}
+Verschiedene Vorzeichen: negativ. Betrag: $\frac{3 \cdot 2}{4 \cdot 9} = \frac{6}{36} = \frac{1}{6}$. Ergebnis $-\frac{1}{6}$.
+:::
+
+::: {.schritt frage="Und beim Teilen? Was ist der Kehrbruch von −3/8?"}
+Der Kehrbruch ist $-\frac{8}{3}$. Gleiche Vorzeichen: positiv. $\frac{3}{4} \cdot \frac{8}{3} = \frac{24}{12} = 2$.
+:::
+:::
+
+::: {.schrittweise titel="Gemischte Zahl: −1 1/2 · 2 2/3"}
+Berechne $\left(-1\frac{1}{2}\right) \cdot 2\frac{2}{3}$.
+
+::: {.schritt frage="Wie schreibst du die Zahlen als unechte Brüche?"}
+$-1\frac{1}{2} = -\frac{3}{2}$ und $2\frac{2}{3} = \frac{8}{3}$.
+:::
+
+::: {.schritt}
+Verschiedene Vorzeichen: $-\frac{3 \cdot 8}{2 \cdot 3} = -\frac{24}{6} = -4$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Bruch mal ganze Zahl
+
+```{math-exercise}
+#| label: k7-rat-mult-12
+#| field-labels: a, b, c
+#| zufall: |
+#|   n = {2, 3, 4, 5, 6, 8}
+#|   a = 1..5
+#|   b = 2..9
+#|   c = 2..9
+#|   d = 1..5
+a) $\left(-\frac{ {{a}} }{ {{n}} }\right) \cdot {{b}} =$ _[{{-a*b}}/{{n}}]
+b) ${{c}} \cdot \left(-\frac{ {{d}} }{ {{n}} }\right) =$ _[{{-c*d}}/{{n}}]
+c) $\left(-\frac{ {{a}} }{ {{n}} }\right) \cdot (-{{c}}) =$ _[{{a*c}}/{{n}}]
+#| loesung
+Vorzeichen bestimmen, dann den Zähler mal die ganze Zahl nehmen: a) $-\frac{ {{a*b}} }{ {{n}} }$ b) $-\frac{ {{c*d}} }{ {{n}} }$ c) $\frac{ {{a*c}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Multipliziere nur den Zähler mit der ganzen Zahl. Das Vorzeichen folgt der Regel „gleich = plus“.
+:::
+
+**Aufgabe 12** ★★ Bruch mal Bruch
+
+```{math-exercise}
+#| label: k7-rat-mult-13
+#| field-labels: a, b, c
+#| zufall: |
+#|   p = {2, 3, 4, 5, 6, 7}
+#|   q = {2, 3, 4, 5, 6, 7}
+#|   a = 1..6
+#|   b = 1..6
+#|   bedingung: a < p and b < q
+a) $\left(-\frac{ {{a}} }{ {{p}} }\right) \cdot \frac{ {{b}} }{ {{q}} } =$ _[{{-a*b}}/{{p*q}}]
+b) $\left(-\frac{ {{a}} }{ {{p}} }\right) \cdot \left(-\frac{ {{b}} }{ {{q}} }\right) =$ _[{{a*b}}/{{p*q}}]
+c) $\frac{ {{b}} }{ {{q}} } \cdot \left(-\frac{ {{a}} }{ {{p}} }\right) =$ _[{{-a*b}}/{{p*q}}]
+#| loesung
+Zähler mal Zähler, Nenner mal Nenner: a) $-\frac{ {{a*b}} }{ {{p*q}} }$ b) $\frac{ {{a*b}} }{ {{p*q}} }$ c) $-\frac{ {{a*b}} }{ {{p*q}} }$.
+```
+
+::: {.hint}
+Bestimme zuerst das Vorzeichen, dann multipliziere Zähler und Nenner.
+:::
+
+**Aufgabe 13** ★★ Dezimalzahlen multiplizieren
+
+```{math-exercise}
+#| label: k7-rat-mult-14
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 0.2..0.9 schritt 0.1
+#|   b = 0.2..0.9 schritt 0.1
+#|   c = 0.2..1.8 schritt 0.2
+#|   d = 0.2..0.9 schritt 0.1
+#|   e = 1.1..2.5 schritt 0.2
+#|   f = 0.2..0.9 schritt 0.1
+a) $(-{{a}}) \cdot {{b}} =$ _[{{round(-a*b,2)}}]
+b) $(-{{c}}) \cdot (-{{d}}) =$ _[{{round(c*d,2)}}]
+c) ${{e}} \cdot (-{{f}}) =$ _[{{round(-e*f,2)}}]
+#| loesung
+Ohne Komma rechnen und dann die Nachkommastellen zählen: a) ${{round(-a*b,2)}}$ b) ${{round(c*d,2)}}$ c) ${{round(-e*f,2)}}$.
+```
+
+::: {.hint}
+Rechne ohne Komma (z. B. $3 \cdot 4$) und setze das Komma so, dass es so viele Nachkommastellen gibt wie in beiden Faktoren zusammen.
+:::
+
+**Aufgabe 14** ★★ Durch einen Bruch teilen
+
+```{math-exercise}
+#| label: k7-rat-mult-15
+#| field-labels: a, b, c
+#| zufall: |
+#|   p = {2, 3, 4, 5, 7}
+#|   q = {2, 3, 5, 7}
+#|   a = 1..4
+#|   b = 1..4
+#|   c = 2..9
+#|   d = 1..5
+#|   e = {2, 3, 4, 5}
+#|   bedingung: a < p and b < q and d < e
+a) $\left(-\frac{ {{a}} }{ {{p}} }\right) : \frac{ {{b}} }{ {{q}} } =$ _[{{-a*q}}/{{p*b}}]
+b) $\left(-\frac{ {{a}} }{ {{p}} }\right) : \left(-\frac{ {{b}} }{ {{q}} }\right) =$ _[{{a*q}}/{{p*b}}]
+c) $(-{{c}}) : \frac{ {{d}} }{ {{e}} } =$ _[{{-c*e}}/{{d}}]
+#| loesung
+Mit dem Kehrbruch multiplizieren: a) $-\frac{ {{a}} }{ {{p}} } \cdot \frac{ {{q}} }{ {{b}} } = -\frac{ {{a*q}} }{ {{p*b}} }$ b) $\frac{ {{a*q}} }{ {{p*b}} }$ c) $-{{c}} \cdot \frac{ {{e}} }{ {{d}} } = -\frac{ {{c*e}} }{ {{d}} }$.
+```
+
+::: {.hint}
+Teilen durch einen Bruch heißt: mit dem Kehrbruch malnehmen. Das Vorzeichen folgt der gewohnten Regel.
+:::
+
+**Aufgabe 15** ★★★ Gemischte Zahlen
+
+Gib das Ergebnis als Bruch oder Dezimalzahl an (nicht als gemischte Zahl).
+
+```{math-exercise}
+#| label: k7-rat-mult-16
+#| field-labels: a, b
+#| zufall: |
+#|   w1 = 1..2
+#|   a1 = {1, 2}
+#|   n1 = {3}
+#|   v1 = 1..2
+#|   b1 = {1}
+#|   m1 = {2}
+#|   w2 = 1..3
+#|   a2 = {1, 3}
+#|   n2 = {4}
+#|   v2 = 1..2
+#|   b2 = {1, 2}
+#|   m2 = {3}
+a) $\left(-{{w1}}\frac{ {{a1}} }{ {{n1}} }\right) \cdot {{v1}}\frac{ {{b1}} }{ {{m1}} } =$ _[{{-(w1*n1+a1)*(v1*m1+b1)}}/{{n1*m1}}]
+b) $\left(-{{w2}}\frac{ {{a2}} }{ {{n2}} }\right) : {{v2}}\frac{ {{b2}} }{ {{m2}} } =$ _[{{-(w2*n2+a2)*m2}}/{{n2*(v2*m2+b2)}}]
+#| loesung
+In unechte Brüche verwandeln: a) $-\frac{ {{w1*n1+a1}} }{ {{n1}} } \cdot \frac{ {{v1*m1+b1}} }{ {{m1}} } = -\frac{ {{(w1*n1+a1)*(v1*m1+b1)}} }{ {{n1*m1}} }$ b) $-\frac{ {{w2*n2+a2}} }{ {{n2}} } \cdot \frac{ {{m2}} }{ {{v2*m2+b2}} } = -\frac{ {{(w2*n2+a2)*m2}} }{ {{n2*(v2*m2+b2)}} }$.
+```
+
+::: {.hint}
+Verwandle gemischte Zahlen in unechte Brüche. Beim Teilen: Kehrbruch des zweiten Bruchs.
+:::
+
+## 4 · Potenzen mit negativer Basis
+
+Eine Potenz $a^n$ ist ein Produkt aus $n$ gleichen Faktoren. Bei negativer Basis entscheidet die **Anzahl der Minuszeichen** über das Vorzeichen. Achte auf die Klammer: $(-3)^2$ und $-3^2$ sind verschieden.
+
+::: {.merke}
+- $(-3)^2 = (-3) \cdot (-3) = 9$, aber $-3^2 = -(3 \cdot 3) = -9$.
+- Gerader Exponent → positiv, ungerader Exponent → negativ: $(-2)^3 = -8$.
+- $(-1)^n$ ist $1$ bei geradem $n$ und $-1$ bei ungeradem $n$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="(−2)^3, −2^4 und (−2)^4"}
+Berechne $(-2)^3$, $-2^4$ und $(-2)^4$.
+
+::: {.schritt frage="Wie oft steht die −2 als Faktor, und ist das Ergebnis positiv?"}
+$(-2)^3 = (-2) \cdot (-2) \cdot (-2)$: drei Minuszeichen, also negativ. $4 \cdot (-2) = -8$.
+:::
+
+::: {.schritt frage="Und −2^4 ohne Klammer?"}
+Hier gehört das Minus nicht zur Basis: $-2^4 = -(2 \cdot 2 \cdot 2 \cdot 2) = -16$.
+:::
+
+::: {.schritt}
+Mit Klammer: $(-2)^4 = 16$, vier Minuszeichen, also positiv.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ Quadrate und Kuben
+
+```{math-exercise}
+#| label: k7-rat-mult-17
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..5
+#|   d = 2..5
+a) $(-{{a}})^2 =$ _[{{a*a}}]
+b) $(-{{c}})^3 =$ _[{{-c*c*c}}]
+c) $(-{{b}})^2 =$ _[{{b*b}}]
+d) $(-{{d}})^3 =$ _[{{-d*d*d}}]
+#| loesung
+a) ${{a*a}}$ b) ${{-c*c*c}}$ c) ${{b*b}}$ d) ${{-d*d*d}}$. Gerader Exponent: positiv, ungerader: negativ.
+```
+
+::: {.hint}
+Zähle die Minuszeichen: gerade Anzahl = positiv, ungerade = negativ.
+:::
+
+**Aufgabe 17** ★★ Brüche und Dezimalzahlen potenzieren
+
+```{math-exercise}
+#| label: k7-rat-mult-18
+#| field-labels: a, b, c
+#| zufall: |
+#|   n = {2, 3, 4, 5}
+#|   a = 1..4
+#|   e = {0.2, 0.3, 0.5, 1.5}
+#|   bedingung: a < n
+a) $\left(-\frac{1}{ {{n}} }\right)^2 =$ _[1/{{n*n}}]
+b) $\left(-\frac{ {{a}} }{ {{n}} }\right)^3 =$ _[{{-a*a*a}}/{{n*n*n}}]
+c) $(-{{e}})^2 =$ _[{{round(e*e,2)}}]
+#| loesung
+Zähler und Nenner potenzieren, Vorzeichen nach der Anzahl der Faktoren: a) $\frac{1}{ {{n*n}} }$ b) $-\frac{ {{a*a*a}} }{ {{n*n*n}} }$ c) ${{round(e*e,2)}}$.
+```
+
+::: {.hint}
+Bei Brüchen potenzierst du Zähler und Nenner getrennt. Zwei Faktoren bedeuten Plus, drei bedeuten Minus.
+:::
+
+**Aufgabe 18** ★★★ Klammer oder nicht?
+
+```{math-exercise}
+#| label: k7-rat-mult-5
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..4
+#|   n = 11..40
+a) $(-{{a}})^2 =$ _[{{a*a}}]
+b) $-{{b}}^2 =$ _[{{-b*b}}]
+c) $(-{{c}})^3 =$ _[{{-c*c*c}}]
+d) $(-1)^{ {{n}} } =$ _[{{n % 2 == 0 and 1 or -1}}]
+#| loesung
+a) $(-{{a}}) \cdot (-{{a}}) = {{a*a}}$ b) Das Quadrat gilt nur für ${{b}}$: $-({{b}} \cdot {{b}}) = {{-b*b}}$ c) ${{-c*c*c}}$ d) ${{n}}$ ist {{n % 2 == 0 and "gerade, also" or "ungerade, also"}} ${{n % 2 == 0 and 1 or -1}}$.
+```
+
+::: {.hint}
+Bei a) steht die Klammer um das Minus mit im Quadrat, bei b) nicht. Bei d) zählt nur, ob der Exponent gerade ist.
+:::
+
+**Aufgabe 19** ★★★ Potenzen in Rechnungen
+
+```{math-exercise}
+#| label: k7-rat-mult-19
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..4
+#|   c = 2..6
+#|   d = 2..4
+#|   e = 2..5
+#|   f = 2..9
+a) $(-{{a}})^2 + (-{{b}})^3 =$ _[{{a*a-b*b*b}}]
+b) $-{{c}}^2 \cdot (-1)^5 =$ _[{{c*c}}]
+c) $(-{{d}})^2 \cdot (-{{e}}) - {{f}} =$ _[{{-d*d*e-f}}]
+#| loesung
+a) ${{a*a}} + ({{-b*b*b}}) = {{a*a-b*b*b}}$ b) $-{{c*c}} \cdot (-1) = {{c*c}}$ c) ${{d*d}} \cdot (-{{e}}) - {{f}} = {{-d*d*e}} - {{f}} = {{-d*d*e-f}}$.
+```
+
+::: {.hint}
+Rechne zuerst die Potenzen, dann Punkt vor Strich. Bei $-c^2$ ohne Klammer gehört das Minus nicht zur Basis.
+:::
+
+## 5 · Päckchen: Multiplizieren und Dividieren
 
 ### Vorgemacht
 
@@ -336,7 +593,7 @@ Verschiedene Vorzeichen, $24 : 8 = 3$: Der Quotient ist $-3$.
 
 ### Deine Aufgaben
 
-**Aufgabe 12** ★★ Malnehmen (a–d), dann Teilen (e–h)
+**Aufgabe 20** ★★ Malnehmen (a–d), dann Teilen (e–h)
 
 ```{math-exercise}
 #| label: k7-rat-rechnen-2
@@ -366,7 +623,62 @@ a) ${{-a*b}}$ b) ${{c*d}}$ c) ${{-e*f}}$ d) ${{g*h}}$ e) ${{-a}}$ f) ${{c}}$ g) 
 Bei jeder Zeile: Betrag rechnen, Vorzeichen nach der Regel „gleich = plus, verschieden = minus“.
 :::
 
-**Aufgabe 13** ⭐ Knobelaufgabe
+**Aufgabe 21** ★★ Dezimalzahlen und Brüche (a–c mal, d–f geteilt)
+
+```{math-exercise}
+#| label: k7-rat-mult-20
+#| field-labels: a, b, c, d, e, f
+#| zufall: |
+#|   a = 0.5..4.5 schritt 0.5
+#|   b = 2..6
+#|   c = 0.5..4.5 schritt 0.5
+#|   d = 2..6
+#|   e = 2..5
+#|   f = 2..7
+#|   g = 2..7
+#|   h = 2..5
+#|   i = 2..5
+#|   j = 2..9
+#|   bedingung: e != g
+a) $(-{{a}}) \cdot {{b}} =$ _[{{round(-a*b,1)}}]
+b) $(-{{c}}) \cdot (-{{d}}) =$ _[{{round(c*d,1)}}]
+c) $\left(-\frac{1}{ {{e}} }\right) \cdot {{e*f}} =$ _[{{-f}}]
+d) $(-{{round(a*b,1)}}) : {{b}} =$ _[{{-a}}]
+e) $\left(-\frac{1}{ {{g}} }\right) : \frac{1}{ {{h}} } =$ _[{{-h}}/{{g}}]
+f) $(-{{i*j}}) : \frac{ {{i}} }{ {{h}} } =$ _[{{-j*h}}]
+#| loesung
+a) ${{round(-a*b,1)}}$ b) ${{round(c*d,1)}}$ c) ${{-f}}$ d) ${{-a}}$ e) $-\frac{1}{ {{g}} } \cdot {{h}} = -\frac{ {{h}} }{ {{g}} }$ f) $-{{i*j}} \cdot \frac{ {{h}} }{ {{i}} } = {{-j*h}}$.
+```
+
+::: {.hint}
+Bei jeder Zeile: Vorzeichen bestimmen, dann Betrag rechnen. Teilen durch einen Bruch = Kehrbruch malnehmen.
+:::
+
+**Aufgabe 22** ★★★ Lückenpäckchen
+
+```{math-exercise}
+#| label: k7-rat-mult-21
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = 2..9
+#|   q = 2..9
+#|   b = 2..9
+#|   r = 2..9
+#|   c = 2..9
+#|   s = 2..9
+a) $\square \cdot (-{{a}}) = {{a*q}}$: _[{{-q}}]
+b) $(-{{b*r}}) : \square = {{r}}$: _[{{-b}}]
+c) $\square : (-{{c}}) = {{-s}}$: _[{{c*s}}]
+d) $(-{{a}}) \cdot \square = {{-a*b}}$: _[{{b}}]
+#| loesung
+Umkehrung benutzen: a) ${{a*q}} : (-{{a}}) = {{-q}}$ b) $(-{{b*r}}) : {{r}} = {{-b}}$ c) $(-{{s}}) \cdot (-{{c}}) = {{c*s}}$ d) ${{-a*b}} : (-{{a}}) = {{b}}$.
+```
+
+::: {.hint}
+Überlege, welche Rechnung die Aufgabe rückgängig macht, und prüfe am Ende die Vorzeichen.
+:::
+
+**Aufgabe 23** ⭐ Knobelaufgabe
 
 Das Produkt von 5 Zahlen ist negativ. Wie viele der Zahlen können negativ sein? Gib die größtmögliche Anzahl an.
 
