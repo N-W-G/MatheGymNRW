@@ -84,19 +84,24 @@ Der Radius ist die Hälfte des Durchmessers. Die Strecke $AB$ ist der Durchmesse
 #| mode: string
 #| field-labels: a, b, c, d
 #| zufall: |
+#|   e = {1, 2, 3, 4}
 #|   a1 = 30..60
-#|   b1 = 30..60
+#|   w1 = 30..60
+#|   b1 = (e == 1) and (90 - a1) or w1
 #|   a2 = 30..60
-#|   b2 = 30..60
+#|   w2 = 30..60
+#|   b2 = (e == 2) and (90 - a2) or w2
 #|   a3 = 30..60
-#|   b3 = 30..60
+#|   w3 = 30..60
+#|   b3 = (e == 3) and (90 - a3) or w3
 #|   a4 = 30..60
-#|   b4 = 30..60
+#|   w4 = 30..60
+#|   b4 = (e == 4) and (90 - a4) or w4
 #|   z1 = a1 + b1 < 90 and "<" or (a1 + b1 > 90 and ">" or "=")
 #|   z2 = a2 + b2 < 90 and "<" or (a2 + b2 > 90 and ">" or "=")
 #|   z3 = a3 + b3 < 90 and "<" or (a3 + b3 > 90 and ">" or "=")
 #|   z4 = a4 + b4 < 90 and "<" or (a4 + b4 > 90 and ">" or "=")
-In Dreiecken $ABC$ sind $\alpha$ und $\beta$ gemessen. Vergleiche $\alpha + \beta$ mit $90°$. Nur wenn die Summe genau $90°$ ist, liegt $C$ auf dem Kreis mit Durchmesser $AB$.
+In Dreiecken $ABC$ sind $\alpha$ und $\beta$ gemessen. Vergleiche $\alpha + \beta$ mit $90°$. Nur wenn die Summe genau $90°$ ist, liegt $C$ auf dem Kreis mit Durchmesser $AB$. Mindestens eine Zeile hat genau $90°$.
 
 a) $\alpha = {{a1}}°$, $\beta = {{b1}}°$: $\alpha + \beta$ _[{{z1}}] $90°$
 b) $\alpha = {{a2}}°$, $\beta = {{b2}}°$: $\alpha + \beta$ _[{{z2}}] $90°$
@@ -178,6 +183,14 @@ Zeichne das Rechteck mit Diagonalen und den Kreis durch alle vier Ecken. Wo lieg
 
 Jetzt kommt alles zusammen: Neben- und Scheitelwinkel, Parallelen, Winkelsumme, gleichschenklige Dreiecke, Thales. Überlege bei jeder Aufgabe zuerst, **welche Regel** du brauchst – manchmal sind es zwei hintereinander.
 
+::: {.merke}
+**Außenwinkel:** Verlängerst du eine Dreiecksseite, ist der Winkel neben einem Innenwinkel dessen Nebenwinkel. Er ist so groß wie die Summe der beiden anderen Innenwinkel: $\delta = \alpha + \beta$.
+
+**Parallelogramm:** Gegenüberliegende Seiten sind parallel. Winkel, die an einer Seite nebeneinander liegen, ergeben zusammen $180°$ (Nachbarwinkel). Gegenüberliegende Winkel sind gleich groß.
+
+{{< include _svg/parallelogramm.html >}}
+:::
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Welche Regel passt?"}
@@ -224,7 +237,7 @@ Eine dreieckige Wiese $ABC$ hat bei $A$ den Winkel ${{a}}°$ und bei $B$ den Win
 $\gamma =$ _[{{180-a-b}}]°
 $\delta =$ _[{{a+b}}]°
 #| loesung
-$\gamma = 180° - {{a}}° - {{b}}° = {{180-a-b}}°$. $\delta$ ist der Nebenwinkel von $\gamma$: $\delta = 180° - {{180-a-b}}° = {{a+b}}°$.
+$\gamma = 180° - {{a}}° - {{b}}° = {{180-a-b}}°$. $\delta$ ist der Nebenwinkel von $\gamma$: $\delta = 180° - {{180-a-b}}° = {{a+b}}°$. Das ist der Außenwinkel: $\delta = \alpha + \beta$.
 ```
 
 ::: {.hint}
@@ -244,7 +257,7 @@ Ein Zelt hat vorne die Form eines gleichschenkligen Dreiecks mit dem Winkel ${{g
 Basiswinkel: _[{{90-h}}]°
 Winkel außen: _[{{90+h}}]°
 #| loesung
-Basiswinkel: $(180° - {{g}}°) : 2 = {{90-h}}°$. Der Winkel außen ist sein Nebenwinkel: $180° - {{90-h}}° = {{90+h}}°$.
+Basiswinkel: $(180° - {{g}}°) : 2 = {{90-h}}°$. Der Winkel außen ist sein Nebenwinkel: $180° - {{90-h}}° = {{90+h}}°$ (Außenwinkel = Summe der beiden anderen Innenwinkel).
 ```
 
 ::: {.hint}
@@ -253,12 +266,14 @@ Zuerst die Basiswinkel (Winkelsumme, gleichschenklig), dann der Nebenwinkel.
 
 **Aufgabe 4** ★★★
 
+{{< include _svg/thales_m.html >}}
+
 ```{math-exercise}
 #| label: k7-winkel-misch-4
 #| field-labels: ∠ACM
 #| zufall: |
 #|   b = 25..65
-Im Dreieck $ABC$ liegt $C$ auf dem Kreis mit dem Durchmesser $AB$. $M$ ist der Mittelpunkt von $AB$. Es ist $\beta = {{b}}°$. Wie groß ist der Winkel $\angle ACM$ (zwischen $CA$ und $CM$)?
+Im Dreieck $ABC$ liegt $C$ auf dem Kreis mit dem Durchmesser $AB$. $M$ ist der Mittelpunkt von $AB$. Der Winkel bei $B$ ist $\beta = {{b}}°$. Wie groß ist der Winkel $\angle ACM$ (zwischen $CA$ und $CM$)? In der Skizze ist das $\varepsilon$.
 
 $\angle ACM =$ _[{{90-b}}]°
 #| loesung
@@ -271,6 +286,8 @@ Zwei Schritte: Erst $\alpha$ mit Thales und Winkelsumme, dann das gleichschenkli
 
 **Aufgabe 5** ★★★
 
+{{< include _svg/parallelogramm.html >}}
+
 ```{math-exercise}
 #| label: k7-winkel-misch-5
 #| field-labels: β, γ, δ
@@ -282,9 +299,9 @@ $\beta =$ _[{{180-a}}]°
 $\gamma =$ _[{{a}}]°
 $\delta =$ _[{{180-a}}]°
 #| loesung
-$AD \parallel BC$ und $AB$ schneidet beide: $\alpha$ und $\beta$ liegen zwischen den Parallelen auf der gleichen Seite von $AB$, sie ergänzen sich zu $180°$: $\beta = {{180-a}}°$. Genauso $\delta = {{180-a}}°$. $\gamma = {{a}}°$, weil die Winkelsumme $360°$ ist: ${{a}}° + {{180-a}}° + {{a}}° + {{180-a}}° = 360°$.
+$\alpha$ und $\beta$ sind Nachbarwinkel zwischen den Parallelen $AD$ und $BC$, sie ergeben $180°$: $\beta = 180° - {{a}}° = {{180-a}}°$. Ebenso $\delta = 180° - {{a}}° = {{180-a}}°$ (Parallelen $AB$ und $DC$). Bei $C$ sind $\beta$ und $\gamma$ Nachbarwinkel: $\gamma = 180° - {{180-a}}° = {{a}}°$. Probe: Die Winkelsumme im Viereck ist $360°$.
 ```
 
 ::: {.hint}
-Verlängere $AB$ und denke an Stufen- und Nebenwinkel. Am Ende muss die Winkelsumme im Viereck $360°$ ergeben.
+Nachbarwinkel zwischen Parallelen ergeben $180°$ (siehe Merke). Am Ende muss die Winkelsumme im Viereck $360°$ ergeben.
 :::

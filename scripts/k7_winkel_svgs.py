@@ -155,4 +155,18 @@ def thales(mit_m=False):
 
 
 save('thales', thales()); save('thales_m', thales(True))
+
+# ---------- Parallelogramm ----------
+def parallelogramm():
+    A, B, C, D = (40, 190), (230, 190), (310, 55), (120, 55)
+    c = ((A[0] + C[0]) / 2, (A[1] + C[1]) / 2)
+    out = [poly([A, B, C, D], fill=LIGHT, op=.5),
+           chevrons(A, B, 1), chevrons(D, C, 1), chevrons(A, D, 2), chevrons(B, C, 2),
+           vw(A, B, D, 32, OR, 'α', 22, 14), vw(B, A, C, 30, GR, 'β', 21, 14),
+           vw(C, B, D, 32, PU, 'γ', 22, 14), vw(D, A, C, 30, RD, 'δ', 21, 14),
+           vlabel(A, c, 'A'), vlabel(B, c, 'B'), vlabel(C, c, 'C'), vlabel(D, c, 'D')]
+    return svg(350, 230, 'Parallelogramm ABCD mit den Winkeln alpha, beta, gamma und delta', out, 320)
+
+
+save('parallelogramm', parallelogramm())
 print('ok', len(os.listdir(OUT)), 'Skizzen in', OUT)
