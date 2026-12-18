@@ -1,0 +1,667 @@
+---
+title: "Additionsverfahren"
+description: "Gleichungen addieren oder subtrahieren, bis eine Unbekannte wegfällt – auch mit Vervielfachen."
+engine: markdown
+---
+
+Sind beide Gleichungen in der Form $ax + by = c$ gegeben, ist das **Additionsverfahren** meist am bequemsten. Man schreibt die Gleichungen untereinander und addiert (oder subtrahiert) sie, sodass eine Unbekannte **wegfällt**. Das ist erlaubt, weil man auf beiden Seiten einer wahren Gleichung dasselbe addieren darf.
+
+::: {.merke}
+1. Gleichungen untereinander schreiben (I, II).
+2. Falls nötig mit Zahlen **multiplizieren**, sodass bei $x$ oder $y$ gleiche oder entgegengesetzte Zahlen stehen.
+3. **Addieren** (Gegenzahlen) oder **subtrahieren** (gleiche Zahlen).
+4. Übrige Gleichung lösen, Wert **einsetzen**, **Probe**.
+:::
+
+## 1 · Addieren (Gegenzahlen)
+
+Steht bei $x$ (oder $y$) in I die Zahl $+3$ und in II die Zahl $-3$, ergibt die Summe $0$ – die Unbekannte fällt weg.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Additionsverfahren"}
+Löse das Gleichungssystem $\;\text{I: } 2x + 3y = 12\;$ und $\;\text{II: } 4x - 3y = 6$.
+
+::: {.schritt frage="Siehst du eine Variable, die beim Addieren verschwindet?"}
+**Hinschauen:** In I steht $+3y$, in II steht $-3y$. Addiert man beide Gleichungen, fällt $y$ weg.
+:::
+
+::: {.schritt}
+**I + II:** $\;(2x + 4x) + (3y - 3y) = 12 + 6 \;\Rightarrow\; 6x = 18 \;\Rightarrow\; x = 3$
+:::
+
+::: {.schritt frage="Wie bekommst du jetzt y?"}
+**Einsetzen** in I: $\;2 \cdot 3 + 3y = 12 \;\Rightarrow\; 3y = 6 \;\Rightarrow\; y = 2$
+:::
+
+::: {.schritt}
+**Probe** in II: $\;4 \cdot 3 - 3 \cdot 2 = 12 - 6 = 6$ ✓. Lösung: $x = 3$, $y = 2$ – die Geraden schneiden sich in $(3 \mid 2)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Löse mit dem Additionsverfahren: $x + y = 10$ und $x - y = 4$.
+
+```{math-exercise}
+#| label: k8-lgs-gl-2
+#| field-labels: x, y
+$x =$ _[7]
+$y =$ _[3]
+```
+
+::: {.hint}
+Addiere beide Gleichungen: $y$ fällt weg.
+:::
+
+::: {.solution}
+$2x = 14$, $x = 7$, $y = 3$.
+:::
+
+**Aufgabe 2** ★ Addiere die Gleichungen, so fällt $y$ weg.
+
+```{math-exercise}
+#| label: k8-lgs-ad-2
+#| field-labels: x, y
+#| zufall: |
+#|   p = 1..5
+#|   r = 1..5
+#|   q = 1..5
+#|   x0 = 1..8
+#|   y0 = 1..8
+#|   r1 = p*x0 + q*y0
+#|   r2 = r*x0 - q*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r1)
+#|   E2 = (((r)==1) and "" or (((r)==-1) and "-" or (r))) .. "x" .. (((-q)<0) and " - " or " + ") .. ((abs(-q)==1) and "" or abs(-q)) .. "y = " .. (r2)
+#|   L = (((p+r)==1) and "" or (((p+r)==-1) and "-" or (p+r))) .. "x"
+#|   A = ((abs(q)==1) and "" or abs(q)) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I + II: ${{L}} = {{r1 + r2}}$, also $x = {{x0}}$. Einsetzen in I: ${{p}} \cdot {{x0}} + {{A}} = {{r1}}$, also $y = {{y0}}$.
+```
+
+::: {.hint}
+Schau, bei welcher Variable die Zahlen Gegenzahlen sind, und addiere die Gleichungen Zeile für Zeile.
+:::
+
+**Aufgabe 3** ★ Hier fällt $x$ weg.
+
+```{math-exercise}
+#| label: k8-lgs-ad-3
+#| field-labels: x, y
+#| zufall: |
+#|   p = 1..5
+#|   q = 1..5
+#|   s = 1..5
+#|   x0 = 1..8
+#|   y0 = 1..8
+#|   r1 = p*x0 + q*y0
+#|   r2 = -p*x0 + s*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r1)
+#|   E2 = (((-p)==1) and "" or (((-p)==-1) and "-" or (-p))) .. "x" .. (((s)<0) and " - " or " + ") .. ((abs(s)==1) and "" or abs(s)) .. "y = " .. (r2)
+#|   L = (((q+s)==1) and "" or (((q+s)==-1) and "-" or (q+s))) .. "y"
+#|   X = ((abs(p)==1) and "" or abs(p)) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I + II: ${{L}} = {{r1 + r2}}$, also $y = {{y0}}$. Einsetzen in I: ${{X}} + {{q}} \cdot {{y0}} = {{r1}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Die $x$-Zahlen sind Gegenzahlen. Danach die Zahl für $y$ in eine der Gleichungen einsetzen.
+:::
+
+**Aufgabe 4** ★★ Größere Zahlen, negative Lösungen und ein Minus bei $y$ in I.
+
+```{math-exercise}
+#| label: k8-lgs-ad-4
+#| field-labels: x, y
+#| zufall: |
+#|   p = 2..9
+#|   r = 2..9
+#|   q = 2..9
+#|   x0 = -6..6
+#|   y0 = -6..6
+#|   bedingung: x0 != 0 and y0 != 0
+#|   r1 = p*x0 - q*y0
+#|   r2 = r*x0 + q*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((-q)<0) and " - " or " + ") .. ((abs(-q)==1) and "" or abs(-q)) .. "y = " .. (r1)
+#|   E2 = (((r)==1) and "" or (((r)==-1) and "-" or (r))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r2)
+#|   L = (((p+r)==1) and "" or (((p+r)==-1) and "-" or (p+r))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I + II: ${{L}} = {{r1 + r2}}$, also $x = {{x0}}$. Einsetzen in II: ${{r}} \cdot ({{x0}}) + {{q}}y = {{r2}}$, also $y = {{y0}}$.
+```
+
+::: {.hint}
+Bei negativen Zahlen Klammern setzen, wenn du einsetzt, und das Vorzeichen beim Teilen beachten.
+:::
+
+**Aufgabe 5** ★★★ Umkehraufgabe: Bestimme zuerst die Zahl $a$, bei der $y$ beim Addieren wegfällt. Löse dann das System.
+
+```{math-exercise}
+#| label: k8-lgs-ad-5
+#| field-labels: a, x, y
+#| zufall: |
+#|   p = 1..5
+#|   r = 1..5
+#|   q = 2..6
+#|   x0 = -5..6
+#|   y0 = -5..6
+#|   bedingung: x0 != 0 and y0 != 0
+#|   r1 = p*x0 + q*y0
+#|   r2 = r*x0 - q*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r1)
+#|   E2 = (((r)==1) and "" or (((r)==-1) and "-" or (r))) .. "x" .. " + ay = " .. r2
+#|   L = (((p+r)==1) and "" or (((p+r)==-1) and "-" or (p+r))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$. Für welche Zahl $a$ fällt $y$ beim Addieren von I und II weg?
+
+$a =$ _[{{-q}}]
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+$y$ fällt weg bei $a = {{-q}}$ (Gegenzahl zu ${{q}}$). Dann I + II: ${{L}} = {{r1 + r2}}$, also $x = {{x0}}$. Einsetzen in I: ${{p}} \cdot ({{x0}}) + {{q}}y = {{r1}}$, also $y = {{y0}}$.
+```
+
+::: {.hint}
+Gesucht ist die Gegenzahl zur Zahl vor $y$ in Gleichung I.
+:::
+
+**Aufgabe 6** ★★ 🐷 Sachaufgabe: Zwei Geschwister sparen für ein gemeinsames Geschenk. Wie viel hat jede(r) gespart?
+
+```{math-exercise}
+#| label: k8-lgs-ad-6
+#| field-labels: erste Person in €, zweite Person in €
+#| zufall: |
+#|   x0 = 25..60 schritt 5
+#|   y0 = 10..45 schritt 5
+#|   bedingung: y0 < x0
+#|   n1 = {"Lea", "Aylin", "Mia"}
+#|   n2 = {"Ben", "Emil", "Noah"}
+#|   s = x0 + y0
+#|   d = x0 - y0
+{{n1}} und {{n2}} haben zusammen ${{s}}$ € gespart. {{n1}} hat ${{d}}$ € mehr als {{n2}}.
+
+{{n1}}: _[{{x0}}] €
+
+{{n2}}: _[{{y0}}] €
+#| loesung
+$x + y = {{s}}$ und $x - y = {{d}}$. Addieren: $2x = {{s + d}}$, also $x = {{x0}}$. Dann $y = {{s}} - {{x0}} = {{y0}}$.
+```
+
+::: {.hint}
+Schreibe „zusammen“ und „mehr als“ als zwei Gleichungen auf. Beim Addieren fällt eine Person weg.
+:::
+
+## 2 · Subtrahieren (gleiche Zahlen)
+
+Stehen bei $x$ (oder $y$) in beiden Gleichungen **gleiche** Zahlen, **subtrahiert** man: Die Unbekannte fällt weg. Beim Subtrahieren ändern sich in der zweiten Gleichung **alle** Vorzeichen.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Subtrahieren"}
+Löse $\;\text{I: } 3x + 2y = 16\;$ und $\;\text{II: } 3x + 5y = 22$.
+
+::: {.schritt frage="Welche Zahlen sind gleich?"}
+Bei $x$ steht in beiden Gleichungen $3x$. Subtrahiert man, fällt $x$ weg.
+:::
+
+::: {.schritt}
+**II − I:** $\;(3x - 3x) + (5y - 2y) = 22 - 16 \;\Rightarrow\; 3y = 6 \;\Rightarrow\; y = 2$
+:::
+
+::: {.schritt}
+In I: $\;3x + 2 \cdot 2 = 16 \;\Rightarrow\; 3x = 12 \;\Rightarrow\; x = 4$.
+:::
+
+::: {.schritt}
+**Probe** in II: $\;3 \cdot 4 + 5 \cdot 2 = 22$ ✓.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Bei $x$ stehen gleiche Zahlen: subtrahieren.
+
+```{math-exercise}
+#| label: k8-lgs-ad-7
+#| field-labels: x, y
+#| zufall: |
+#|   p = 2..6
+#|   q1 = 2..6
+#|   q2 = 1..5
+#|   bedingung: q1 > q2
+#|   x0 = 1..8
+#|   y0 = 1..8
+#|   r1 = p*x0 + q1*y0
+#|   r2 = p*x0 + q2*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q1)<0) and " - " or " + ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y = " .. (r1)
+#|   E2 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q2)<0) and " - " or " + ") .. ((abs(q2)==1) and "" or abs(q2)) .. "y = " .. (r2)
+#|   L = (((q1-q2)==1) and "" or (((q1-q2)==-1) and "-" or (q1-q2))) .. "y"
+#|   X = ((abs(p)==1) and "" or abs(p)) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I − II: ${{L}} = {{r1 - r2}}$, also $y = {{y0}}$. Einsetzen in I: ${{X}} + {{q1}} \cdot {{y0}} = {{r1}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Subtrahiere die Gleichung mit der kleineren Zahl bei $y$ von der anderen, dann bleibt alles positiv.
+:::
+
+**Aufgabe 8** ★ Hier sind die Zahlen bei $y$ gleich.
+
+```{math-exercise}
+#| label: k8-lgs-ad-8
+#| field-labels: x, y
+#| zufall: |
+#|   q = 2..6
+#|   p1 = 2..7
+#|   p2 = 1..6
+#|   bedingung: p1 > p2
+#|   x0 = 1..8
+#|   y0 = 1..8
+#|   r1 = p1*x0 + q*y0
+#|   r2 = p2*x0 + q*y0
+#|   E1 = (((p1)==1) and "" or (((p1)==-1) and "-" or (p1))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r1)
+#|   E2 = (((p2)==1) and "" or (((p2)==-1) and "-" or (p2))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r2)
+#|   L = (((p1-p2)==1) and "" or (((p1-p2)==-1) and "-" or (p1-p2))) .. "x"
+#|   A = ((abs(q)==1) and "" or abs(q)) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I − II: ${{L}} = {{r1 - r2}}$, also $x = {{x0}}$. Einsetzen in I: ${{p1}} \cdot {{x0}} + {{A}} = {{r1}}$, also $y = {{y0}}$.
+```
+
+::: {.hint}
+Gleiche Zahl bei $y$: Subtrahieren lässt $y$ verschwinden.
+:::
+
+**Aufgabe 9** ★★ Größere Zahlen und negative Lösungen.
+
+```{math-exercise}
+#| label: k8-lgs-ad-9
+#| field-labels: x, y
+#| zufall: |
+#|   p = 3..9
+#|   q1 = 2..9
+#|   q2 = 2..9
+#|   x0 = -6..6
+#|   y0 = -6..6
+#|   bedingung: q1 != q2 and x0 != 0 and y0 != 0
+#|   r1 = p*x0 + q1*y0
+#|   r2 = p*x0 + q2*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q1)<0) and " - " or " + ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y = " .. (r1)
+#|   E2 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q2)<0) and " - " or " + ") .. ((abs(q2)==1) and "" or abs(q2)) .. "y = " .. (r2)
+#|   L = (((q1-q2)==1) and "" or (((q1-q2)==-1) and "-" or (q1-q2))) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I − II: ${{L}} = {{r1 - r2}}$, also $y = {{y0}}$. Einsetzen in I: ${{p}}x + {{q1}} \cdot ({{y0}}) = {{r1}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Du darfst I − II oder II − I rechnen – du musst nur alle Terme gleich behandeln.
+:::
+
+**Aufgabe 10** ★★★ Vorzeichenfalle: In II steht bei $y$ ein Minus. Dann ist **Subtrahieren** richtig, und aus $-(-q)$ wird $+q$.
+
+```{math-exercise}
+#| label: k8-lgs-ad-10
+#| field-labels: x, y
+#| zufall: |
+#|   p = 2..8
+#|   q1 = 2..6
+#|   q2 = 2..6
+#|   x0 = -5..6
+#|   y0 = -5..6
+#|   bedingung: x0 != 0 and y0 != 0
+#|   r1 = p*x0 + q1*y0
+#|   r2 = p*x0 - q2*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q1)<0) and " - " or " + ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y = " .. (r1)
+#|   E2 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((-q2)<0) and " - " or " + ") .. ((abs(-q2)==1) and "" or abs(-q2)) .. "y = " .. (r2)
+#|   L = (((q1+q2)==1) and "" or (((q1+q2)==-1) and "-" or (q1+q2))) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I − II: $({{q1}} - ({{-q2}}))y = {{r1}} - ({{r2}})$, also ${{L}} = {{r1 - r2}}$ und $y = {{y0}}$. Einsetzen in I: ${{p}}x + {{q1}} \cdot ({{y0}}) = {{r1}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Beim Subtrahieren von $-q\,y$ wird daraus Addieren von $q\,y$. Setze Klammern!
+:::
+
+**Aufgabe 11** ★★ 🧇 Sachaufgabe: Am Schulfest-Stand kaufen zwei Kinder gleich viele Waffeln, aber verschieden viele Becher Limo. Was kostet eine Waffel, was ein Becher?
+
+```{math-exercise}
+#| label: k8-lgs-ad-11
+#| field-labels: Waffel in €, Becher in €
+#| zufall: |
+#|   w = 2..4
+#|   l = 1..3
+#|   n = 2..4
+#|   k1 = 1..3
+#|   dk = 1..3
+#|   k2 = k1 + dk
+#|   A = n*w + k1*l
+#|   B = n*w + k2*l
+Aylin kauft ${{n}}$ Waffeln und ${{k1}}$ Becher Limo und zahlt ${{A}}$ €. Emil kauft ${{n}}$ Waffeln und ${{k2}}$ Becher Limo und zahlt ${{B}}$ €.
+
+Preis einer Waffel: _[{{w}}] €
+
+Preis eines Bechers Limo: _[{{l}}] €
+#| loesung
+Waffel $w$, Becher $l$: ${{n}}w + {{k1}}l = {{A}}$ und ${{n}}w + {{k2}}l = {{B}}$. Subtrahieren: ${{dk}}l = {{B - A}}$, also $l = {{l}}$. Dann ${{n}}w = {{A - k1*l}}$ und $w = {{w}}$.
+```
+
+::: {.hint}
+Beide Kinder kaufen gleich viele Waffeln – der Unterschied im Preis kommt nur von der Limo.
+:::
+
+## 3 · Eine Gleichung vervielfachen
+
+Oft passen die Zahlen nicht sofort. Dann multipliziert man **eine** Gleichung so, dass bei einer Unbekannten gleiche oder entgegengesetzte Zahlen entstehen. **Alle** Glieder – auch die rechte Seite – werden mit derselben Zahl multipliziert.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Eine Gleichung vervielfachen"}
+Löse $\;\text{I: } 2x + y = 11\;$ und $\;\text{II: } 3x + 2y = 18$.
+
+::: {.schritt frage="Wie bringst du bei y gleiche Zahlen hin?"}
+In II steht $2y$, in I steht $y$. Multipliziere I mit $2$: $\;\text{I': } 4x + 2y = 22$.
+:::
+
+::: {.schritt}
+**I' − II:** $\;(4x - 3x) + (2y - 2y) = 22 - 18 \;\Rightarrow\; x = 4$
+:::
+
+::: {.schritt}
+In I: $\;2 \cdot 4 + y = 11 \;\Rightarrow\; y = 3$. **Probe** in II: $\;3 \cdot 4 + 2 \cdot 3 = 18$ ✓.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Multipliziere I mit $2$, dann subtrahieren.
+
+```{math-exercise}
+#| label: k8-lgs-ad-12
+#| field-labels: x, y
+#| zufall: |
+#|   p = 1..4
+#|   q = 1..4
+#|   s = 1..6
+#|   bedingung: 2*p != s
+#|   x0 = 1..8
+#|   y0 = 1..8
+#|   r1 = p*x0 + q*y0
+#|   r2 = s*x0 + 2*q*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r1)
+#|   E2 = (((s)==1) and "" or (((s)==-1) and "-" or (s))) .. "x" .. (((2*q)<0) and " - " or " + ") .. ((abs(2*q)==1) and "" or abs(2*q)) .. "y = " .. (r2)
+#|   E3 = (((2*p)==1) and "" or (((2*p)==-1) and "-" or (2*p))) .. "x" .. (((2*q)<0) and " - " or " + ") .. ((abs(2*q)==1) and "" or abs(2*q)) .. "y = " .. (2*r1)
+#|   L = (((2*p-s)==1) and "" or (((2*p-s)==-1) and "-" or (2*p-s))) .. "x"
+#|   A = ((abs(q)==1) and "" or abs(q)) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I mal 2: ${{E3}}$. Davon II abziehen: ${{L}} = {{2*r1 - r2}}$, also $x = {{x0}}$. Einsetzen in I: ${{p}} \cdot {{x0}} + {{A}} = {{r1}}$, also $y = {{y0}}$.
+```
+
+::: {.hint}
+Vergleiche die Zahlen bei $y$ in beiden Gleichungen – mit welcher Zahl muss I multipliziert werden?
+:::
+
+**Aufgabe 13** ★★ Hier muss man I mit einer anderen Zahl multiplizieren, und es geht um $x$.
+
+```{math-exercise}
+#| label: k8-lgs-ad-13
+#| field-labels: x, y
+#| zufall: |
+#|   p = 1..4
+#|   q = 1..5
+#|   k = 2..4
+#|   t = -5..6
+#|   x0 = -5..6
+#|   y0 = -5..6
+#|   bedingung: t != 0 and t != k*q and x0 != 0 and y0 != 0
+#|   r1 = p*x0 + q*y0
+#|   r2 = k*p*x0 + t*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r1)
+#|   E2 = (((k*p)==1) and "" or (((k*p)==-1) and "-" or (k*p))) .. "x" .. (((t)<0) and " - " or " + ") .. ((abs(t)==1) and "" or abs(t)) .. "y = " .. (r2)
+#|   E3 = (((k*p)==1) and "" or (((k*p)==-1) and "-" or (k*p))) .. "x" .. (((k*q)<0) and " - " or " + ") .. ((abs(k*q)==1) and "" or abs(k*q)) .. "y = " .. (k*r1)
+#|   L = (((k*q-t)==1) and "" or (((k*q-t)==-1) and "-" or (k*q-t))) .. "y"
+#|   A = ((abs(p)==1) and "" or abs(p)) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I mal ${{k}}$: ${{E3}}$. Davon II abziehen: ${{L}} = {{k*r1 - r2}}$, also $y = {{y0}}$. Einsetzen in I: ${{A}} + {{q}} \cdot ({{y0}}) = {{r1}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Die Zahl bei $x$ in II ist ein Vielfaches der Zahl in I – diesen Faktor brauchst du.
+:::
+
+**Aufgabe 14** ★★★ Umkehraufgabe: Bestimme den Faktor, mit dem I multipliziert werden muss, damit beim **Addieren** $x$ wegfällt. Löse dann das System.
+
+```{math-exercise}
+#| label: k8-lgs-ad-14
+#| field-labels: Faktor, x, y
+#| zufall: |
+#|   p = 1..4
+#|   q = 1..5
+#|   k = 2..5
+#|   t = 1..6
+#|   x0 = -4..6
+#|   y0 = -4..6
+#|   bedingung: x0 != 0 and y0 != 0
+#|   r1 = p*x0 + q*y0
+#|   r2 = -k*p*x0 + t*y0
+#|   E1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r1)
+#|   E2 = (((-k*p)==1) and "" or (((-k*p)==-1) and "-" or (-k*p))) .. "x" .. (((t)<0) and " - " or " + ") .. ((abs(t)==1) and "" or abs(t)) .. "y = " .. (r2)
+#|   E3 = (((k*p)==1) and "" or (((k*p)==-1) and "-" or (k*p))) .. "x" .. (((k*q)<0) and " - " or " + ") .. ((abs(k*q)==1) and "" or abs(k*q)) .. "y = " .. (k*r1)
+#|   L = (((k*q+t)==1) and "" or (((k*q+t)==-1) and "-" or (k*q+t))) .. "y"
+#|   A = ((abs(p)==1) and "" or abs(p)) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+Faktor: _[{{k}}]
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+Mit ${{k}}$ multiplizieren: ${{E3}}$. Dann I' + II: ${{L}} = {{k*r1 + r2}}$, also $y = {{y0}}$. Einsetzen in I: ${{A}} + {{q}} \cdot ({{y0}}) = {{r1}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Die Zahl bei $x$ in II ist negativ und ein Vielfaches der Zahl bei $x$ in I.
+:::
+
+**Aufgabe 15** ★★ 🏊 Sachaufgabe: Im Freibad kaufen zwei Gruppen Eintrittskarten. Was kostet eine Karte für Erwachsene, was für Kinder?
+
+```{math-exercise}
+#| label: k8-lgs-ad-15
+#| field-labels: Erwachsene in €, Kinder in €
+#| zufall: |
+#|   e = 4..8
+#|   k = 2..4
+#|   n1 = {2, 3}
+#|   n2 = {3, 4}
+#|   bedingung: 2*n1 != n2
+#|   A = n1*e + k
+#|   B = n2*e + 2*k
+Gruppe A: ${{n1}}$ Erwachsene und $1$ Kind zahlen ${{A}}$ €. Gruppe B: ${{n2}}$ Erwachsene und $2$ Kinder zahlen ${{B}}$ €.
+
+Eintritt Erwachsene: _[{{e}}] €
+
+Eintritt Kind: _[{{k}}] €
+#| loesung
+Erwachsene $e$, Kind $k$: ${{n1}}e + k = {{A}}$ und ${{n2}}e + 2k = {{B}}$. Erste Gleichung mal 2: ${{2*n1}}e + 2k = {{2*A}}$. Subtrahieren: ${{2*n1 - n2}}e = {{2*A - B}}$, also $e = {{e}}$. Dann $k = {{A - n1*e}}$.
+```
+
+::: {.hint}
+Bei den Kindern steht in einer Gleichung 1 Kind, in der anderen 2 Kinder – das lässt sich durch Multiplizieren angleichen.
+:::
+
+## 4 · Beide Gleichungen vervielfachen
+
+Manchmal ist keine Zahl ein Vielfaches der anderen, z. B. $2x$ und $3x$. Dann bringt man beide Gleichungen auf das **gemeinsame Vielfache** (hier $6x$): I mit $3$, II mit $2$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Beide Gleichungen vervielfachen"}
+Löse $\;\text{I: } 2x + 3y = 13\;$ und $\;\text{II: } 3x + 5y = 21$.
+
+::: {.schritt frage="Welches gemeinsame Vielfache haben 2 und 3?"}
+$6$. Also I mit $3$ und II mit $2$ multiplizieren: $\;\text{I': } 6x + 9y = 39\;$ und $\;\text{II': } 6x + 10y = 42$.
+:::
+
+::: {.schritt}
+**II' − I':** $\;y = 3$.
+:::
+
+::: {.schritt}
+In I: $\;2x + 3 \cdot 3 = 13 \;\Rightarrow\; 2x = 4 \;\Rightarrow\; x = 2$. **Probe** in II: $\;3 \cdot 2 + 5 \cdot 3 = 21$ ✓.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ Bei $x$ stehen die Zahlen $2$ und $3$.
+
+```{math-exercise}
+#| label: k8-lgs-ad-16
+#| field-labels: x, y
+#| zufall: |
+#|   q1 = 1..5
+#|   q2 = 1..5
+#|   bedingung: 2*q2 != 3*q1
+#|   x0 = 1..7
+#|   y0 = 1..7
+#|   r1 = 2*x0 + q1*y0
+#|   r2 = 3*x0 + q2*y0
+#|   E1 = (((2)==1) and "" or (((2)==-1) and "-" or (2))) .. "x" .. (((q1)<0) and " - " or " + ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y = " .. (r1)
+#|   E2 = (((3)==1) and "" or (((3)==-1) and "-" or (3))) .. "x" .. (((q2)<0) and " - " or " + ") .. ((abs(q2)==1) and "" or abs(q2)) .. "y = " .. (r2)
+#|   E3 = (((6)==1) and "" or (((6)==-1) and "-" or (6))) .. "x" .. (((3*q1)<0) and " - " or " + ") .. ((abs(3*q1)==1) and "" or abs(3*q1)) .. "y = " .. (3*r1)
+#|   E4 = (((6)==1) and "" or (((6)==-1) and "-" or (6))) .. "x" .. (((2*q2)<0) and " - " or " + ") .. ((abs(2*q2)==1) and "" or abs(2*q2)) .. "y = " .. (2*r2)
+#|   L = (((3*q1-2*q2)==1) and "" or (((3*q1-2*q2)==-1) and "-" or (3*q1-2*q2))) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I mal 3: ${{E3}}$. II mal 2: ${{E4}}$. Subtrahieren: ${{L}} = {{3*r1 - 2*r2}}$, also $y = {{y0}}$. Einsetzen in I: $2x + {{q1}} \cdot {{y0}} = {{r1}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Das gemeinsame Vielfache von $2$ und $3$ ist $6$.
+:::
+
+**Aufgabe 17** ★★ Andere Zahlen bei $x$, auch negative Lösungen.
+
+```{math-exercise}
+#| label: k8-lgs-ad-17
+#| field-labels: x, y
+#| zufall: |
+#|   a1 = {2, 3, 4}
+#|   a2 = {3, 5, 7}
+#|   q1 = -5..6
+#|   q2 = -5..6
+#|   x0 = -6..6
+#|   y0 = -6..6
+#|   bedingung: a1 != a2 and ggT(a1, a2) == 1 and q1 != 0 and q2 != 0 and a2*q1 != a1*q2 and x0 != 0 and y0 != 0
+#|   r1 = a1*x0 + q1*y0
+#|   r2 = a2*x0 + q2*y0
+#|   E1 = (((a1)==1) and "" or (((a1)==-1) and "-" or (a1))) .. "x" .. (((q1)<0) and " - " or " + ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y = " .. (r1)
+#|   E2 = (((a2)==1) and "" or (((a2)==-1) and "-" or (a2))) .. "x" .. (((q2)<0) and " - " or " + ") .. ((abs(q2)==1) and "" or abs(q2)) .. "y = " .. (r2)
+#|   E3 = (((a1*a2)==1) and "" or (((a1*a2)==-1) and "-" or (a1*a2))) .. "x" .. (((a2*q1)<0) and " - " or " + ") .. ((abs(a2*q1)==1) and "" or abs(a2*q1)) .. "y = " .. (a2*r1)
+#|   E4 = (((a1*a2)==1) and "" or (((a1*a2)==-1) and "-" or (a1*a2))) .. "x" .. (((a1*q2)<0) and " - " or " + ") .. ((abs(a1*q2)==1) and "" or abs(a1*q2)) .. "y = " .. (a1*r2)
+#|   L = (((a2*q1-a1*q2)==1) and "" or (((a2*q1-a1*q2)==-1) and "-" or (a2*q1-a1*q2))) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I mal ${{a2}}$: ${{E3}}$. II mal ${{a1}}$: ${{E4}}$. Subtrahieren: ${{L}} = {{a2*r1 - a1*r2}}$, also $y = {{y0}}$. Einsetzen in I: ${{a1}}x + ({{q1}}) \cdot ({{y0}}) = {{r1}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Multipliziere I mit der Zahl bei $x$ in II und II mit der Zahl bei $x$ in I.
+:::
+
+**Aufgabe 18** ★★★ Hier haben die Zahlen bei $y$ einen gemeinsamen Teiler. Mit dem **kleinsten** gemeinsamen Vielfachen rechnet es sich am einfachsten.
+
+```{math-exercise}
+#| label: k8-lgs-ad-18
+#| field-labels: x, y
+#| zufall: |
+#|   g = {2, 3}
+#|   u = {2, 3, 4}
+#|   v = {3, 5}
+#|   p1 = 1..6
+#|   p2 = 1..6
+#|   x0 = -4..6
+#|   y0 = -4..6
+#|   bedingung: u != v and ggT(u, v) == 1 and x0 != 0 and y0 != 0
+#|   q1 = g*u
+#|   q2 = g*v
+#|   bedingung: p1*q2 != p2*q1
+#|   r1 = p1*x0 + q1*y0
+#|   r2 = p2*x0 + q2*y0
+#|   E1 = (((p1)==1) and "" or (((p1)==-1) and "-" or (p1))) .. "x" .. (((q1)<0) and " - " or " + ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y = " .. (r1)
+#|   E2 = (((p2)==1) and "" or (((p2)==-1) and "-" or (p2))) .. "x" .. (((q2)<0) and " - " or " + ") .. ((abs(q2)==1) and "" or abs(q2)) .. "y = " .. (r2)
+#|   E3 = (((p1*v)==1) and "" or (((p1*v)==-1) and "-" or (p1*v))) .. "x" .. (((q1*v)<0) and " - " or " + ") .. ((abs(q1*v)==1) and "" or abs(q1*v)) .. "y = " .. (r1*v)
+#|   E4 = (((p2*u)==1) and "" or (((p2*u)==-1) and "-" or (p2*u))) .. "x" .. (((q2*u)<0) and " - " or " + ") .. ((abs(q2*u)==1) and "" or abs(q2*u)) .. "y = " .. (r2*u)
+#|   L = (((p1*v-p2*u)==1) and "" or (((p1*v-p2*u)==-1) and "-" or (p1*v-p2*u))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+Das kleinste gemeinsame Vielfache von ${{q1}}$ und ${{q2}}$ ist ${{g*u*v}}$. I mal ${{v}}$: ${{E3}}$. II mal ${{u}}$: ${{E4}}$. Subtrahieren: ${{L}} = {{v*r1 - u*r2}}$, also $x = {{x0}}$. Einsetzen in I: ${{p1}} \cdot ({{x0}}) + {{q1}}y = {{r1}}$, also $y = {{y0}}$.
+```
+
+::: {.hint}
+Du musst nicht mit den Zahlen selbst multiplizieren: Teile die Zahlen bei $y$ erst durch ihren gemeinsamen Teiler.
+:::
+
+**Aufgabe 19** ★★★ 📿 Sachaufgabe: Auf dem Schulfest verkauft eine AG Perlenketten und Armbänder. Bestimme beide Preise.
+
+```{math-exercise}
+#| label: k8-lgs-ad-19
+#| field-labels: Perlenkette in €, Armband in €
+#| zufall: |
+#|   a1 = {3, 4}
+#|   k = 2..6
+#|   a = 1..5
+#|   A = a1*k + 2*a
+#|   B = 2*k + 5*a
+Für ${{a1}}$ Ketten und $2$ Armbänder zahlt Jule ${{A}}$ €. Für $2$ Ketten und $5$ Armbänder zahlt Samir ${{B}}$ €.
+
+Preis einer Perlenkette: _[{{k}}] €
+
+Preis eines Armbands: _[{{a}}] €
+#| loesung
+Kette $k$, Armband $a$: ${{a1}}k + 2a = {{A}}$ und $2k + 5a = {{B}}$. Erste mal $5$, zweite mal $2$: ${{5*a1}}k + 10a = {{5*A}}$ und $4k + 10a = {{2*B}}$. Subtrahieren: ${{5*a1 - 4}}k = {{5*A - 2*B}}$, also $k = {{k}}$. Dann $2a = {{A - a1*k}}$ und $a = {{a}}$.
+```
+
+::: {.hint}
+Keine der Zahlen ist ein Vielfaches der anderen – multipliziere deshalb beide Gleichungen.
+:::

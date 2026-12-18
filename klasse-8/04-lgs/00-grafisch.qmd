@@ -1,0 +1,553 @@
+---
+title: "Grafisch lösen"
+description: "Gleichungen als Geraden, Schnittpunkt ablesen, Probe und Sonderfälle."
+engine: markdown
+---
+
+Ein **[lineares Gleichungssystem]{.begriff ziel="Lineares Gleichungssystem"} (LGS)** besteht aus zwei Gleichungen mit zwei Unbekannten $x$ und $y$. Gesucht ist ein Zahlenpaar $(x \mid y)$, das **beide** Gleichungen gleichzeitig erfüllt. Jede Gleichung der Form $ax + by = c$ ist eine Gerade – die Lösung liegt auf beiden Geraden, also im **Schnittpunkt**.
+
+::: {.merke}
+- Jede lineare Gleichung mit $x$ und $y$ gehört zu einer **Geraden**.
+- Lösung des LGS = **Schnittpunkt** der beiden Geraden.
+- **Probe:** Zahlenpaar in beide Gleichungen einsetzen.
+- Parallele Geraden: **keine** Lösung. Gleiche Gerade: **unendlich viele** Lösungen.
+:::
+
+```{plotter}
+#| bereich: -2, 6, -3, 8
+#| hoehe: 320
+#| bearbeiten: false
+f(x) = 2x - 4
+g(x) = -x + 5
+```
+
+Die beiden Geraden schneiden sich in $(3 \mid 2)$ – das ist die Lösung von $y = 2x - 4$ und $y = -x + 5$.
+
+## 1 · Gleichung, Gerade und Punktprobe
+
+Damit man eine Gleichung wie $2x + y = 7$ zeichnen kann, formt man sie nach $y$ um: $y = -2x + 7$. Dann liest man **Steigung** $m$ und **y-Achsenabschnitt** $b$ ab. Ein Punkt liegt genau dann auf der Geraden, wenn seine Koordinaten die Gleichung wahr machen.
+
+::: {.merke}
+$y = mx + b$ ($m$: Steigung, $b$: Startwert bei $x = 0$)
+
+$ax + y = c$ umformen: $y = -ax + c$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleichung umformen und Punkt prüfen"}
+Forme $3x + y = 8$ nach $y$ um. Liegt $P(2 \mid 2)$ auf der Geraden?
+
+::: {.schritt frage="Was musst du tun, damit y allein steht?"}
+$3x$ auf die andere Seite bringen: $\;y = -3x + 8$. Also $m = -3$ und $b = 8$.
+:::
+
+::: {.schritt frage="Wie prüfst du den Punkt?"}
+$x = 2$ und $y = 2$ in die **ursprüngliche** Gleichung einsetzen: $\;3 \cdot 2 + 2 = 8$.
+:::
+
+::: {.schritt}
+Das stimmt, also liegt $P(2 \mid 2)$ auf der Geraden.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Forme nach $y$ um und gib $m$ und $b$ an.
+
+```{math-exercise}
+#| label: k8-lgs-gr-1
+#| field-labels: m, b
+#| zufall: |
+#|   a = 1..6
+#|   c = -8..12
+#|   bedingung: c != 0
+#|   E = (((a)==1) and "" or (((a)==-1) and "-" or (a))) .. "x" .. (((1)<0) and " - " or " + ") .. ((abs(1)==1) and "" or abs(1)) .. "y = " .. (c)
+#|   F = "y = " .. (((-a)==1) and "" or (((-a)==-1) and "-" or (-a))) .. "x" .. (((c)<0) and " - " or " + ") .. abs(c)
+Gleichung: ${{E}}$
+
+$m =$ _[{{-a}}]
+$b =$ _[{{c}}]
+#| loesung
+Aus ${{E}}$ folgt ${{F}}$, also $m = {{-a}}$ und $b = {{c}}$.
+```
+
+::: {.hint}
+Bringe alles außer $y$ auf die andere Seite. Achte auf das Vorzeichen.
+:::
+
+**Aufgabe 2** ★ Der Punkt liegt auf der Geraden. Berechne seine fehlende Koordinate.
+
+```{math-exercise}
+#| label: k8-lgs-gr-2
+#| zufall: |
+#|   m = -3..4
+#|   b = -6..8
+#|   px = -4..6
+#|   bedingung: m != 0 and b != 0
+#|   E = "y = " .. (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+#|   yv = m*px + b
+Gerade: ${{E}}$ und Punkt $P({{px}} \mid y)$
+
+$y =$ _[{{yv}}]
+#| loesung
+$y = {{m}} \cdot ({{px}}) + ({{b}}) = {{yv}}$
+```
+
+::: {.hint}
+Setze die bekannte Koordinate in die Gleichung der Geraden ein.
+:::
+
+**Aufgabe 3** ★★ Hier steht vor $y$ eine Zahl. Forme nach $y$ um.
+
+```{math-exercise}
+#| label: k8-lgs-gr-3
+#| field-labels: m, b
+#| zufall: |
+#|   m = -4..4
+#|   b = -6..6
+#|   q = {2, 3, 4, 5}
+#|   bedingung: m != 0 and b != 0
+#|   a = -m*q
+#|   c = b*q
+#|   E = (((a)==1) and "" or (((a)==-1) and "-" or (a))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (c)
+#|   F = "y = " .. (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+Gleichung: ${{E}}$
+
+$m =$ _[{{m}}]
+$b =$ _[{{b}}]
+#| loesung
+Durch ${{q}}$ teilen (alle Glieder!): ${{F}}$, also $m = {{m}}$ und $b = {{b}}$.
+```
+
+::: {.hint}
+Teile die **ganze** Gleichung durch die Zahl vor $y$, nicht nur eine Seite teilweise.
+:::
+
+**Aufgabe 4** ★★ Ist $P$ eine Lösung des Gleichungssystems? Setze $P$ in jede Gleichung ein und vergleiche die linke mit der rechten Seite.
+
+```{math-exercise}
+#| label: k8-lgs-gr-4
+#| mode: string
+#| field-labels: Gleichung I, Gleichung II
+#| zufall: |
+#|   x0 = -3..5
+#|   y0 = -3..5
+#|   p1 = 1..4
+#|   q1 = -3..3
+#|   p2 = 1..3
+#|   q2 = -3..3
+#|   ex = {-1, 0, 0, 1}
+#|   ey = {-1, 0, 0, 1}
+#|   bedingung: q1 != 0 and q2 != 0 and p1*q2 - p2*q1 != 0
+#|   r1 = p1*x0 + q1*y0
+#|   r2 = p2*x0 + q2*y0
+#|   px = x0 + ex
+#|   py = y0 + ey
+#|   L1 = p1*px + q1*py
+#|   L2 = p2*px + q2*py
+#|   z1 = L1 == r1 and "=" or (L1 < r1 and "<" or ">")
+#|   z2 = L2 == r2 and "=" or (L2 < r2 and "<" or ">")
+#|   E1 = (((p1)==1) and "" or (((p1)==-1) and "-" or (p1))) .. "x" .. (((q1)<0) and " - " or " + ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y = " .. (r1)
+#|   E2 = (((p2)==1) and "" or (((p2)==-1) and "-" or (p2))) .. "x" .. (((q2)<0) and " - " or " + ") .. ((abs(q2)==1) and "" or abs(q2)) .. "y = " .. (r2)
+I: ${{E1}}$ und II: ${{E2}}$ mit $P({{px}} \mid {{py}})$
+
+Linke Seite von I: _[{{z1}}] ${{r1}}$
+
+Linke Seite von II: _[{{z2}}] ${{r2}}$
+#| loesung
+Eingesetzt ergibt I links ${{L1}}$ (rechts steht ${{r1}}$) und II links ${{L2}}$ (rechts steht ${{r2}}$). $P$ ist {{(z1 == "=" and z2 == "=") and "eine Lösung" or "keine Lösung"}} des Systems, denn nur wenn **beide** Gleichungen stimmen, ist es eine Lösung.
+```
+
+::: {.hint}
+Rechne mit den Koordinaten die linke Seite aus und wähle dann $<$, $=$ oder $>$.
+:::
+
+**Aufgabe 5** ★★★ Umkehraufgabe: Die Gerade soll durch $P$ gehen. Bestimme $c$ und schreibe die Gerade in der Form $y = mx + b$.
+
+```{math-exercise}
+#| label: k8-lgs-gr-5
+#| field-labels: c, m, b
+#| zufall: |
+#|   a = 1..4
+#|   px = -3..4
+#|   py = -4..6
+#|   c = a*px + py
+#|   bedingung: c != 0
+#|   E = (((a)==1) and "" or (((a)==-1) and "-" or (a))) .. "x" .. (((1)<0) and " - " or " + ") .. ((abs(1)==1) and "" or abs(1)) .. "y = " .. ("c")
+#|   F = "y = " .. (((-a)==1) and "" or (((-a)==-1) and "-" or (-a))) .. "x" .. (((c)<0) and " - " or " + ") .. abs(c)
+Die Gerade ${{E}}$ geht durch $P({{px}} \mid {{py}})$.
+
+$c =$ _[{{c}}]
+$m =$ _[{{-a}}]
+$b =$ _[{{c}}]
+#| loesung
+$P$ einsetzen: $c = {{a}} \cdot ({{px}}) + ({{py}}) = {{c}}$. Damit lautet die Gerade ${{F}}$.
+```
+
+::: {.hint}
+Setze die Koordinaten von $P$ ein, dann steht nur noch $c$ als Unbekannte da.
+:::
+
+**Aufgabe 6** ★★ 🚲 Sachaufgabe: Ein Fahrradverleih berechnet eine Grundgebühr plus einen festen Preis je Stunde. Die Kosten $y$ (in €) nach $x$ Stunden folgen der Geraden unten (Grundgebühr = y-Achsenabschnitt). Beantworte beide Fragen.
+
+```{math-exercise}
+#| label: k8-lgs-gr-6
+#| field-labels: Kosten in €, Stunden
+#| zufall: |
+#|   g = {4, 5, 6, 8, 10}
+#|   r = 2..5
+#|   h = 2..6
+#|   h2 = 3..7
+#|   bedingung: h != h2
+#|   K1 = g + r*h
+#|   K2 = g + r*h2
+#|   E = "y = " .. (((r)==1) and "" or (((r)==-1) and "-" or (r))) .. "x" .. (((g)<0) and " - " or " + ") .. abs(g)
+Kosten: ${{E}}$
+
+Was kostet eine Ausleihe von ${{h}}$ Stunden? _[{{K1}}] €
+
+Wie viele Stunden kann man für ${{K2}}$ € ausleihen? _[{{h2}}] Stunden
+#| loesung
+${{h}}$ Stunden: $y = {{r}} \cdot {{h}} + {{g}} = {{K1}}$ €. Für ${{K2}}$ €: ${{r}}x + {{g}} = {{K2}}$, also ${{r}}x = {{K2 - g}}$ und $x = {{h2}}$.
+```
+
+::: {.hint}
+Die Grundgebühr ist der y-Achsenabschnitt, der Preis je Stunde die Steigung.
+:::
+
+## 2 · Schnittpunkt ablesen und zeichnen
+
+Zeichnet man beide Geraden in dasselbe Koordinatensystem, liest man den Schnittpunkt direkt ab. Danach folgt immer die **Probe** in beiden Gleichungen – beim Ablesen steckt oft eine kleine Ungenauigkeit.
+
+::: {.merke}
+Zeichnen: Startpunkt $(0 \mid b)$, dann $m$ nach oben (bei $m < 0$ nach unten) je 1 nach rechts.
+
+Parallel ($m$ gleich, $b$ verschieden): keine Lösung.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Grafisch lösen"}
+Löse $\;y = x + 1\;$ und $\;y = -2x + 7\;$ zeichnerisch.
+
+```{plotter}
+#| bereich: -2, 6, -2, 9
+#| hoehe: 300
+#| bearbeiten: false
+f(x) = x + 1
+g(x) = -2x + 7
+```
+
+::: {.schritt frage="Wo beginnt jede Gerade, wie steigt sie?"}
+Erste Gerade: Start bei $(0 \mid 1)$, Steigung $1$. Zweite Gerade: Start bei $(0 \mid 7)$, Steigung $-2$ (je 1 nach rechts, 2 nach unten).
+:::
+
+::: {.schritt frage="Wo schneiden sich die Geraden?"}
+Im Punkt $(2 \mid 3)$.
+:::
+
+::: {.schritt}
+**Probe:** $3 = 2 + 1$ ✓ und $3 = -2 \cdot 2 + 7$ ✓. Lösung: $x = 2$, $y = 3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Lies den Schnittpunkt der Geraden $g$ und $h$ ab.
+
+```{=html}
+<svg viewBox="0 0 300 420" style="max-width:300px;width:100%;height:auto;color:inherit" role="img" aria-label="Zwei Geraden im Koordinatensystem" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<clipPath id="c4653"><rect x="30" y="12" width="256" height="384"/></clipPath>
+<line x1="30" y1="12" x2="30" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="30" y="410" text−anchor="middle">−2</text>
+<line x1="62" y1="12" x2="62" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="62" y="410" text−anchor="middle">−1</text>
+<line x1="94" y1="12" x2="94" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<line x1="126" y1="12" x2="126" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="126" y="410" text−anchor="middle">1</text>
+<line x1="158" y1="12" x2="158" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="158" y="410" text−anchor="middle">2</text>
+<line x1="190" y1="12" x2="190" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="190" y="410" text−anchor="middle">3</text>
+<line x1="222" y1="12" x2="222" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="222" y="410" text−anchor="middle">4</text>
+<line x1="254" y1="12" x2="254" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="254" y="410" text−anchor="middle">5</text>
+<line x1="286" y1="12" x2="286" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="286" y="410" text−anchor="middle">6</text>
+<line x1="30" y1="396" x2="286" y2="396" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="400" text−anchor="end">−5</text>
+<line x1="30" y1="364" x2="286" y2="364" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="368" text−anchor="end">−4</text>
+<line x1="30" y1="332" x2="286" y2="332" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="336" text−anchor="end">−3</text>
+<line x1="30" y1="300" x2="286" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="304" text−anchor="end">−2</text>
+<line x1="30" y1="268" x2="286" y2="268" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="272" text−anchor="end">−1</text>
+<line x1="30" y1="236" x2="286" y2="236" stroke="currentColor" stroke-opacity=".18"/>
+<line x1="30" y1="204" x2="286" y2="204" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="208" text−anchor="end">1</text>
+<line x1="30" y1="172" x2="286" y2="172" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="176" text−anchor="end">2</text>
+<line x1="30" y1="140" x2="286" y2="140" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="144" text−anchor="end">3</text>
+<line x1="30" y1="108" x2="286" y2="108" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="112" text−anchor="end">4</text>
+<line x1="30" y1="76" x2="286" y2="76" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="80" text−anchor="end">5</text>
+<line x1="30" y1="44" x2="286" y2="44" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="48" text−anchor="end">6</text>
+<line x1="30" y1="12" x2="286" y2="12" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="16" text−anchor="end">7</text>
+<line x1="30" y1="236" x2="286" y2="236" stroke="currentColor" stroke-width="1.6"/>
+<line x1="94" y1="396" x2="94" y2="12" stroke="currentColor" stroke-width="1.6"/>
+<text x="282" y="230" text-anchor="end" font-style="italic">x</text>
+<text x="101" y="22" font-style="italic">y</text>
+<line x1="30" y1="492" x2="286" y2="-20" stroke="#2b6cb0" stroke-width="2.2" clip-path="url(#c4653)"/>
+<text x="263.0" y="38.0" fill="#2b6cb0" font-weight="bold" font-size="13" text-anchor="middle">g</text>
+<line x1="30" y1="12" x2="286" y2="268" stroke="#c05621" stroke-width="2.2" clip-path="url(#c4653)"/>
+<text x="279.0" y="246.0" fill="#c05621" font-weight="bold" font-size="13" text-anchor="middle">h</text>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lgs-gr-7
+#| field-labels: x, y
+$x =$ _[3]
+$y =$ _[2]
+```
+
+::: {.hint}
+Der Schnittpunkt ist der Punkt, an dem sich beide Linien kreuzen. Lies erst $x$, dann $y$ ab.
+:::
+
+::: {.solution}
+Die Geraden kreuzen sich bei $x = 3$ und $y = 2$, also im Punkt $(3 \mid 2)$.
+:::
+
+**Aufgabe 8** ★ Lies auch hier den Schnittpunkt ab. Achtung: Eine Koordinate ist negativ.
+
+```{=html}
+<svg viewBox="0 0 364 324" style="max-width:364px;width:100%;height:auto;color:inherit" role="img" aria-label="Zwei Geraden im Koordinatensystem" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<clipPath id="c56109"><rect x="30" y="12" width="320" height="288"/></clipPath>
+<line x1="30" y1="12" x2="30" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="30" y="314" text−anchor="middle">−6</text>
+<line x1="62" y1="12" x2="62" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="62" y="314" text−anchor="middle">−5</text>
+<line x1="94" y1="12" x2="94" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="94" y="314" text−anchor="middle">−4</text>
+<line x1="126" y1="12" x2="126" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="126" y="314" text−anchor="middle">−3</text>
+<line x1="158" y1="12" x2="158" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="158" y="314" text−anchor="middle">−2</text>
+<line x1="190" y1="12" x2="190" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="190" y="314" text−anchor="middle">−1</text>
+<line x1="222" y1="12" x2="222" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<line x1="254" y1="12" x2="254" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="254" y="314" text−anchor="middle">1</text>
+<line x1="286" y1="12" x2="286" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="286" y="314" text−anchor="middle">2</text>
+<line x1="318" y1="12" x2="318" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="318" y="314" text−anchor="middle">3</text>
+<line x1="350" y1="12" x2="350" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="350" y="314" text−anchor="middle">4</text>
+<line x1="30" y1="300" x2="350" y2="300" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="304" text−anchor="end">−5</text>
+<line x1="30" y1="268" x2="350" y2="268" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="272" text−anchor="end">−4</text>
+<line x1="30" y1="236" x2="350" y2="236" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="240" text−anchor="end">−3</text>
+<line x1="30" y1="204" x2="350" y2="204" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="208" text−anchor="end">−2</text>
+<line x1="30" y1="172" x2="350" y2="172" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="176" text−anchor="end">−1</text>
+<line x1="30" y1="140" x2="350" y2="140" stroke="currentColor" stroke-opacity=".18"/>
+<line x1="30" y1="108" x2="350" y2="108" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="112" text−anchor="end">1</text>
+<line x1="30" y1="76" x2="350" y2="76" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="80" text−anchor="end">2</text>
+<line x1="30" y1="44" x2="350" y2="44" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="48" text−anchor="end">3</text>
+<line x1="30" y1="12" x2="350" y2="12" stroke="currentColor" stroke-opacity=".18"/>
+<text x="25" y="16" text−anchor="end">4</text>
+<line x1="30" y1="140" x2="350" y2="140" stroke="currentColor" stroke-width="1.6"/>
+<line x1="222" y1="300" x2="222" y2="12" stroke="currentColor" stroke-width="1.6"/>
+<text x="346" y="134" text-anchor="end" font-style="italic">x</text>
+<text x="229" y="22" font-style="italic">y</text>
+<line x1="30" y1="204.0" x2="350" y2="44.0" stroke="#2b6cb0" stroke-width="2.2" clip-path="url(#c56109)"/>
+<text x="343.0" y="46.0" fill="#2b6cb0" font-weight="bold" font-size="13" text-anchor="middle">g</text>
+<line x1="30" y1="12" x2="350" y2="332" stroke="#c05621" stroke-width="2.2" clip-path="url(#c56109)"/>
+<text x="311.0" y="278.0" fill="#c05621" font-weight="bold" font-size="13" text-anchor="middle">h</text>
+</svg>
+```
+
+```{math-exercise}
+#| label: k8-lgs-gr-8
+#| field-labels: x, y
+$x =$ _[-2]
+$y =$ _[0]
+```
+
+::: {.hint}
+Links von der y-Achse sind die $x$-Werte negativ.
+:::
+
+::: {.solution}
+Der Schnittpunkt liegt bei $x = -2$ auf der x-Achse, also $y = 0$: $(-2 \mid 0)$.
+:::
+
+**Aufgabe 9** ★★ Zeichne beide Geraden im Plotter (Stift-Symbol: Gleichungen eintippen) und lies den Schnittpunkt ab.
+
+```{plotter}
+#| bereich: -10, 10, -10, 10
+#| hoehe: 380
+f(x) = x
+g(x) = -x + 4
+```
+
+```{math-exercise}
+#| label: k8-lgs-gr-9
+#| field-labels: x, y
+#| zufall: |
+#|   x0 = -4..4
+#|   m1 = -3..3
+#|   m2 = -3..3
+#|   b1 = -4..4
+#|   bedingung: m1 != 0 and m2 != 0 and m1 != m2 and b1 != 0
+#|   y0 = m1*x0 + b1
+#|   b2 = y0 - m2*x0
+#|   bedingung: b2 != 0 and abs(y0) <= 8 and abs(b2) <= 8
+#|   E1 = "y = " .. (((m1)==1) and "" or (((m1)==-1) and "-" or (m1))) .. "x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
+#|   E2 = "y = " .. (((m2)==1) and "" or (((m2)==-1) and "-" or (m2))) .. "x" .. (((b2)<0) and " - " or " + ") .. abs(b2)
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+Beide Geraden zeichnen: Sie schneiden sich in $({{x0}} \mid {{y0}})$. Probe in I: ${{m1}} \cdot ({{x0}}) + ({{b1}}) = {{y0}}$ ✓; in II: ${{m2}} \cdot ({{x0}}) + ({{b2}}) = {{y0}}$ ✓.
+```
+
+::: {.hint}
+Trage zuerst den y-Achsenabschnitt ein, dann gehe mit der Steigung weiter. Der Plotter hilft dir beim Prüfen.
+:::
+
+**Aufgabe 10** ★★ Eine Gleichung ist noch nicht nach $y$ aufgelöst. Forme sie um, zeichne beide Geraden und lies den Schnittpunkt ab.
+
+```{math-exercise}
+#| label: k8-lgs-gr-10
+#| field-labels: x, y
+#| zufall: |
+#|   x0 = -4..5
+#|   y0 = -4..6
+#|   m = -3..3
+#|   bedingung: m != 0 and m != -1
+#|   s = x0 + y0
+#|   b = y0 - m*x0
+#|   bedingung: b != 0 and s != 0 and abs(b) <= 8
+#|   E1 = (((1)==1) and "" or (((1)==-1) and "-" or (1))) .. "x" .. (((1)<0) and " - " or " + ") .. ((abs(1)==1) and "" or abs(1)) .. "y = " .. (s)
+#|   E2 = "y = " .. (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+#|   F1 = "y = " .. (((-1)==1) and "" or (((-1)==-1) and "-" or (-1))) .. "x" .. (((s)<0) and " - " or " + ") .. abs(s)
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I umformen: ${{F1}}$. Zeichnen: Die Geraden schneiden sich in $({{x0}} \mid {{y0}})$. Probe in I: ${{x0}} + ({{y0}}) = {{s}}$ ✓.
+```
+
+::: {.hint}
+Zeichne jede Gerade mit Startpunkt und Steigung. Gleichung I muss vorher nach $y$ aufgelöst werden.
+:::
+
+**Aufgabe 11** ★★★ Wie viele Lösungen hat das System? Schreibe die Anzahl der Schnittpunkte der beiden Geraden (hier kommt nur $0$ oder $1$ vor). Tipp: Vergleiche die Steigungen.
+
+```{math-exercise}
+#| label: k8-lgs-gr-11
+#| field-labels: Anzahl der Lösungen
+#| zufall: |
+#|   m1 = -3..3
+#|   b1 = -4..4
+#|   d = {-2, -1, 1, 2}
+#|   e = {-3, -2, -1, 1, 2, 3}
+#|   k = {2, 3}
+#|   par = {0, 1}
+#|   m2 = par == 1 and m1 + d or m1
+#|   bedingung: m1 != 0 and b1 != 0 and m2 != 0
+#|   b2 = b1 + e
+#|   E1 = "y = " .. (((m1)==1) and "" or (((m1)==-1) and "-" or (m1))) .. "x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
+#|   E2 = (((-k*m2)==1) and "" or (((-k*m2)==-1) and "-" or (-k*m2))) .. "x" .. (((k)<0) and " - " or " + ") .. ((abs(k)==1) and "" or abs(k)) .. "y = " .. (k*b2)
+#|   F2 = "y = " .. (((m2)==1) and "" or (((m2)==-1) and "-" or (m2))) .. "x" .. (((b2)<0) and " - " or " + ") .. abs(b2)
+I: ${{E1}}$ und II: ${{E2}}$
+
+Anzahl der Lösungen: _[{{par}}]
+#| loesung
+II durch ${{k}}$ teilen: ${{F2}}$. Steigungen: ${{m1}}$ und ${{m2}}$ – {{par == 1 and "verschieden, die Geraden schneiden sich in genau einem Punkt." or "gleich, aber die y-Achsenabschnitte sind verschieden: parallele Geraden ohne gemeinsamen Punkt."}} Anzahl der Lösungen: ${{par}}$.
+```
+
+::: {.hint}
+Forme die zweite Gleichung nach $y$ um und vergleiche Steigung und y-Achsenabschnitt mit der ersten.
+:::
+
+**Aufgabe 12** ★★ ☁️ Sachaufgabe: Zwei Cloud-Speicher-Tarife mit einmaliger Einrichtungsgebühr und festem Monatspreis. Die Gesamtkosten $y$ (in €) nach $x$ Monaten lauten wie unten. Zeichne beide Geraden und lies ab, wann beide gleich viel kosten.
+
+```{plotter}
+#| bereich: -1, 12, -5, 50
+#| hoehe: 340
+f(x) = x
+g(x) = 2x + 3
+```
+
+```{math-exercise}
+#| label: k8-lgs-gr-12
+#| field-labels: Monate, Kosten in €
+#| zufall: |
+#|   p1 = 1..3
+#|   dd = {1, 2}
+#|   x0 = 3..8
+#|   g2 = {2, 3, 4, 5}
+#|   p2 = p1 + dd
+#|   g1 = g2 + dd*x0
+#|   yv = g2 + p2*x0
+#|   EA = "y = " .. (((p1)==1) and "" or (((p1)==-1) and "-" or (p1))) .. "x" .. (((g1)<0) and " - " or " + ") .. abs(g1)
+#|   EB = "y = " .. (((p2)==1) and "" or (((p2)==-1) and "-" or (p2))) .. "x" .. (((g2)<0) and " - " or " + ") .. abs(g2)
+Tarif A: ${{EA}}$
+
+Tarif B: ${{EB}}$
+
+Nach wie vielen Monaten kosten beide gleich viel? _[{{x0}}] Monate
+
+Wie viel € sind das dann? _[{{yv}}] €
+#| loesung
+Die Geraden schneiden sich bei $x = {{x0}}$. Probe: A: ${{p1}} \cdot {{x0}} + {{g1}} = {{yv}}$ und B: ${{p2}} \cdot {{x0}} + {{g2}} = {{yv}}$ ✓.
+```
+
+::: {.hint}
+Der Schnittpunkt zeigt Monate (x-Achse) und Kosten (y-Achse) zugleich.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Das System soll **unendlich viele** Lösungen haben. Welchen Wert muss $c$ haben?
+
+```{math-exercise}
+#| label: k8-lgs-gr-13
+#| field-labels: c
+#| zufall: |
+#|   m = -3..3
+#|   b = -4..4
+#|   k = {2, 3}
+#|   bedingung: m != 0 and b != 0
+#|   E1 = "y = " .. (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+#|   E2 = (((-k*m)==1) and "" or (((-k*m)==-1) and "-" or (-k*m))) .. "x" .. (((k)<0) and " - " or " + ") .. ((abs(k)==1) and "" or abs(k)) .. "y = " .. ("c")
+#|   F2 = "y = " .. (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+#|   G = (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$c =$ _[{{k*b}}]
+#| loesung
+Unendlich viele Lösungen heißt: Beide Gleichungen beschreiben dieselbe Gerade. II durch ${{k}}$ geteilt ergibt $y = {{G}} + \frac{c}{ {{k}} }$. Das muss ${{F2}}$ sein, also $\frac{c}{ {{k}} } = {{b}}$ und $c = {{k*b}}$.
+```
+
+::: {.hint}
+Forme II nach $y$ um. Dieselbe Gerade bedeutet: gleiche Steigung und gleicher y-Achsenabschnitt.
+:::

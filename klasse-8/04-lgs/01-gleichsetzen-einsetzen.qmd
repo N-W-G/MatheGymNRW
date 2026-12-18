@@ -1,57 +1,48 @@
 ---
-title: "Lineare Gleichungssysteme lösen"
-description: "Zwei Gleichungen mit zwei Unbekannten: Gleichsetzungs-, Einsetzungs- und Additionsverfahren."
+title: "Gleichsetzungs- und Einsetzungsverfahren"
+description: "Ein LGS rechnerisch lösen, wenn eine Gleichung schon nach einer Variablen aufgelöst ist."
 engine: markdown
 ---
 
+Zeichnen ist anschaulich, aber ungenau: Bei krummen Schnittpunkten kommt man damit nicht weit. Rechnerisch geht es exakt. Der Trick bei beiden Verfahren: Aus **zwei** Gleichungen mit zwei Unbekannten macht man **eine** Gleichung mit einer Unbekannten.
+
 ::: {.merke}
-Ein **[lineares Gleichungssystem]{.begriff ziel="Lineares Gleichungssystem"} (LGS)** aus zwei Gleichungen mit $x$ und $y$ hat meistens genau eine Lösung – den **Schnittpunkt** der beiden Geraden.
+**Gleichsetzen:** Beide Gleichungen stehen als $y = \dots$ da → die rechten Seiten gleichsetzen.
 
-- **Gleichsetzungsverfahren**: beide nach $y$ auflösen, gleichsetzen.
-- **Einsetzungsverfahren**: eine Gleichung nach einer Variablen auflösen, in die andere einsetzen.
-- **Additionsverfahren**: Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt.
+**Einsetzen:** Eine Gleichung nach $x$ oder $y$ auflösen → den Term (mit Klammer) in die andere Gleichung einsetzen.
+
+Danach: zweite Variable berechnen, **Probe** in beiden Gleichungen.
 :::
 
-::: {.beispiel}
-$\;y = 2x + 1$ und $y = -x + 7$ $\Rightarrow$ $2x + 1 = -x + 7$ $\Rightarrow$ $x = 2$, $y = 5$.
+## 1 · Gleichsetzungsverfahren
+
+Wenn zwei Terme beide gleich $y$ sind, sind sie auch untereinander gleich. Das gibt eine Gleichung nur mit $x$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleichsetzen"}
+Löse $\;\text{I: } y = 2x + 1\;$ und $\;\text{II: } y = -x + 7$.
+
+::: {.schritt frage="Was steht in beiden Gleichungen links?"}
+Beide haben $y$ allein auf der linken Seite. Also sind die rechten Seiten gleich: $\;2x + 1 = -x + 7$.
 :::
 
-```{plotter}
-#| bereich: -2, 6, -2, 9
-#| hoehe: 320
-f(x) = 2x + 1
-g(x) = -x + 7
-```
-
-## Vorgemacht
-
-::: {.schrittweise titel="Additionsverfahren"}
-Löse das Gleichungssystem $\;\text{I: } 2x + 3y = 12\;$ und $\;\text{II: } 4x - 3y = 6$.
-
-::: {.schritt frage="Siehst du eine Variable, die beim Addieren verschwindet?"}
-**Hinschauen:** In I steht $+3y$, in II steht $-3y$. Addiert man beide Gleichungen, fällt $y$ weg.
-
-::: {.warum}
-Passen die Zahlen nicht so schön, multipliziert man vorher eine Gleichung (z. B. mit $2$ oder $-1$), bis sich eine Variable aufhebt.
+::: {.schritt frage="Wie bekommst du x?"}
+$x$-Terme nach links, Zahlen nach rechts: $\;3x = 6 \;\Rightarrow\; x = 2$.
 :::
+
+::: {.schritt frage="Und y?"}
+$x = 2$ in I einsetzen: $\;y = 2 \cdot 2 + 1 = 5$.
 :::
 
 ::: {.schritt}
-**I + II:** $\;(2x + 4x) + (3y - 3y) = 12 + 6 \;\Rightarrow\; 6x = 18 \;\Rightarrow\; x = 3$
-:::
-
-::: {.schritt frage="Wie bekommst du jetzt y?"}
-**Einsetzen** in I: $\;2 \cdot 3 + 3y = 12 \;\Rightarrow\; 3y = 6 \;\Rightarrow\; y = 2$
-:::
-
-::: {.schritt}
-**Probe** in II: $\;4 \cdot 3 - 3 \cdot 2 = 12 - 6 = 6$ ✓. Lösung: $x = 3$, $y = 2$ – die Geraden schneiden sich in $(3 \mid 2)$.
+**Probe** in II: $\;-2 + 7 = 5$ ✓. Lösung: $(2 \mid 5)$.
 :::
 :::
 
-## Deine Aufgaben
+### Deine Aufgaben
 
-**Aufgabe 1:** Löse: $y = 3x - 2$ und $y = x + 4$.
+**Aufgabe 1** ★ Löse: $y = 3x - 2$ und $y = x + 4$.
 
 ```{math-exercise}
 #| label: k8-lgs-gl-1
@@ -65,27 +56,223 @@ Gleichsetzen: $3x - 2 = x + 4$.
 :::
 
 ::: {.solution}
-$x = 3$, $y = 7$.
+$3x - 2 = x + 4$, also $2x = 6$ und $x = 3$. Dann $y = 3 \cdot 3 - 2 = 7$.
 :::
 
-**Aufgabe 2:** Löse mit dem Additionsverfahren: $x + y = 10$ und $x - y = 4$.
+**Aufgabe 2** ★ Löse durch Gleichsetzen.
 
 ```{math-exercise}
-#| label: k8-lgs-gl-2
+#| label: k8-lgs-gs-2
 #| field-labels: x, y
-$x =$ _[7]
-$y =$ _[3]
+#| zufall: |
+#|   x0 = -4..8
+#|   m1 = -3..4
+#|   m2 = -3..4
+#|   b1 = -6..8
+#|   bedingung: m1 != 0 and m2 != 0 and m1 != m2 and b1 != 0
+#|   y0 = m1*x0 + b1
+#|   b2 = y0 - m2*x0
+#|   bedingung: b2 != 0 and abs(b2) <= 15 and abs(y0) <= 20
+#|   E1 = "y = " .. (((m1)==1) and "" or (((m1)==-1) and "-" or (m1))) .. "x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
+#|   E2 = "y = " .. (((m2)==1) and "" or (((m2)==-1) and "-" or (m2))) .. "x" .. (((b2)<0) and " - " or " + ") .. abs(b2)
+#|   R1 = (((m1)==1) and "" or (((m1)==-1) and "-" or (m1))) .. "x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
+#|   R2 = (((m2)==1) and "" or (((m2)==-1) and "-" or (m2))) .. "x" .. (((b2)<0) and " - " or " + ") .. abs(b2)
+#|   L = (((m1-m2)==1) and "" or (((m1-m2)==-1) and "-" or (m1-m2))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+Gleichsetzen: ${{R1}} = {{R2}}$. Umgeformt: ${{L}} = {{b2 - b1}}$, also $x = {{x0}}$. Einsetzen in I: $y = {{m1}} \cdot ({{x0}}) + ({{b1}}) = {{y0}}$.
 ```
 
 ::: {.hint}
-Addiere beide Gleichungen: $y$ fällt weg.
+Setze die beiden rechten Seiten gleich und löse nach $x$ auf. Dann $x$ in eine Gleichung einsetzen.
 :::
 
-::: {.solution}
-$2x = 14$, $x = 7$, $y = 3$.
+**Aufgabe 3** ★★ Eine Gleichung ist noch nicht nach $y$ aufgelöst. Löse erst nach $y$ auf, dann gleichsetzen.
+
+```{math-exercise}
+#| label: k8-lgs-gs-3
+#| field-labels: x, y
+#| zufall: |
+#|   a = 1..4
+#|   m1 = -3..4
+#|   b1 = -6..8
+#|   x0 = -4..6
+#|   bedingung: m1 != 0 and b1 != 0 and m1 != -a
+#|   y0 = m1*x0 + b1
+#|   c = a*x0 + y0
+#|   bedingung: c != 0 and abs(c) <= 20
+#|   E1 = "y = " .. (((m1)==1) and "" or (((m1)==-1) and "-" or (m1))) .. "x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
+#|   E2 = (((a)==1) and "" or (((a)==-1) and "-" or (a))) .. "x" .. (((1)<0) and " - " or " + ") .. ((abs(1)==1) and "" or abs(1)) .. "y = " .. (c)
+#|   F2 = "y = " .. (((-a)==1) and "" or (((-a)==-1) and "-" or (-a))) .. "x" .. (((c)<0) and " - " or " + ") .. abs(c)
+#|   R1 = (((m1)==1) and "" or (((m1)==-1) and "-" or (m1))) .. "x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
+#|   R2 = (((-a)==1) and "" or (((-a)==-1) and "-" or (-a))) .. "x" .. (((c)<0) and " - " or " + ") .. abs(c)
+#|   L = (((m1+a)==1) and "" or (((m1+a)==-1) and "-" or (m1+a))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+II nach $y$ umgeformt: ${{F2}}$. Gleichsetzen: ${{R1}} = {{R2}}$. Umgeformt: ${{L}} = {{c - b1}}$, also $x = {{x0}}$ und $y = {{y0}}$.
+```
+
+::: {.hint}
+Bringe in der zweiten Gleichung das $x$-Glied auf die rechte Seite, damit links nur $y$ steht.
 :::
 
-**Aufgabe 3:** Löse: $2x + 3y = 12$ und $y = x - 1$.
+**Aufgabe 4** ★★ Diesmal stehen die Gleichungen nach $x$ aufgelöst da. Gleichsetzen geht genauso.
+
+```{math-exercise}
+#| label: k8-lgs-gs-4
+#| field-labels: x, y
+#| zufall: |
+#|   y0 = -4..6
+#|   c1 = -3..4
+#|   c2 = -3..4
+#|   d1 = -6..8
+#|   bedingung: c1 != 0 and c2 != 0 and c1 != c2 and d1 != 0
+#|   x0 = c1*y0 + d1
+#|   d2 = x0 - c2*y0
+#|   bedingung: d2 != 0 and abs(d2) <= 15 and abs(x0) <= 20
+#|   E1 = "x = " .. (((c1)==1) and "" or (((c1)==-1) and "-" or (c1))) .. "y" .. (((d1)<0) and " - " or " + ") .. abs(d1)
+#|   E2 = "x = " .. (((c2)==1) and "" or (((c2)==-1) and "-" or (c2))) .. "y" .. (((d2)<0) and " - " or " + ") .. abs(d2)
+#|   R1 = (((c1)==1) and "" or (((c1)==-1) and "-" or (c1))) .. "y" .. " " .. (d1 < 0 and "- " or "+ ") .. abs(d1)
+#|   R2 = (((c2)==1) and "" or (((c2)==-1) and "-" or (c2))) .. "y" .. " " .. (d2 < 0 and "- " or "+ ") .. abs(d2)
+#|   L = (((c1-c2)==1) and "" or (((c1-c2)==-1) and "-" or (c1-c2))) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+Beide Gleichungen haben $x$ allein, also gleichsetzen: ${{R1}} = {{R2}}$. Umgeformt: ${{L}} = {{d2 - d1}}$, also $y = {{y0}}$. Einsetzen: $x = {{c1}} \cdot ({{y0}}) + ({{d1}}) = {{x0}}$.
+```
+
+::: {.hint}
+Setze die rechten Seiten gleich und löse nach $y$ auf – danach berechnest du $x$.
+:::
+
+**Aufgabe 5** ★★★ Hier kommt ein Bruch vor. Multipliziere nach dem Gleichsetzen mit dem Nenner.
+
+```{math-exercise}
+#| label: k8-lgs-gs-5
+#| field-labels: x, y
+#| zufall: |
+#|   q = {2, 3, 4}
+#|   p = 1..5
+#|   t = -3..4
+#|   b1 = -5..6
+#|   m2 = -3..3
+#|   bedingung: ggT(p, q) == 1 and t != 0 and b1 != 0 and m2 != 0
+#|   x0 = q*t
+#|   y0 = p*t + b1
+#|   b2 = y0 - m2*x0
+#|   bedingung: b2 != 0 and abs(b2) <= 15
+#|   E1 = "y = \\frac{" .. (p) .. "}{" .. (q) .. "}x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
+#|   E2 = "y = " .. (((m2)==1) and "" or (((m2)==-1) and "-" or (m2))) .. "x" .. (((b2)<0) and " - " or " + ") .. abs(b2)
+#|   Z1 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q*b1)<0) and " - " or " + ") .. abs(q*b1)
+#|   Z2 = (((q*m2)==1) and "" or (((q*m2)==-1) and "-" or (q*m2))) .. "x" .. (((q*b2)<0) and " - " or " + ") .. abs(q*b2)
+#|   L = (((p-q*m2)==1) and "" or (((p-q*m2)==-1) and "-" or (p-q*m2))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+Gleichsetzen und mit ${{q}}$ multiplizieren: ${{Z1}} = {{Z2}}$. Umgeformt: ${{L}} = {{q*(b2 - b1)}}$, also $x = {{x0}}$. Einsetzen in II: $y = {{m2}} \cdot ({{x0}}) + ({{b2}}) = {{y0}}$.
+```
+
+::: {.hint}
+Mit dem Nenner multiplizieren – dabei **jedes** Glied beider Seiten, auch die Zahlen ohne $x$.
+:::
+
+**Aufgabe 6** ★★★ Umkehraufgabe: Die Lösung ist bekannt, eine Zahl der Gleichung fehlt. Bestimme $c$ und $y$.
+
+```{math-exercise}
+#| label: k8-lgs-gs-6
+#| field-labels: c, y
+#| zufall: |
+#|   m1 = -3..4
+#|   m2 = -3..4
+#|   b1 = -6..8
+#|   x0 = -4..6
+#|   bedingung: m1 != 0 and m2 != 0 and m1 != m2 and b1 != 0
+#|   c = (m1 - m2)*x0 + b1
+#|   y0 = m1*x0 + b1
+#|   bedingung: c != 0 and abs(c) <= 20
+#|   E1 = "y = " .. (((m1)==1) and "" or (((m1)==-1) and "-" or (m1))) .. "x" .. (((b1)<0) and " - " or " + ") .. abs(b1)
+#|   E2 = "y = " .. (((m2)==1) and "" or (((m2)==-1) and "-" or (m2))) .. "x + c"
+I: ${{E1}}$ und II: ${{E2}}$. Die Lösung hat die $x$-Koordinate ${{x0}}$.
+
+$c =$ _[{{c}}]
+$y =$ _[{{y0}}]
+#| loesung
+Aus I folgt $y = {{m1}} \cdot ({{x0}}) + ({{b1}}) = {{y0}}$. In II eingesetzt: ${{y0}} = {{m2}} \cdot ({{x0}}) + c$, also $c = {{c}}$.
+```
+
+::: {.hint}
+Setze $x$ in die Gleichung ein, in der keine Unbekannte außer $y$ fehlt, und nutze dann das Ergebnis in der anderen.
+:::
+
+**Aufgabe 7** ★★ 🎮 Sachaufgabe: Zwei Freunde sammeln in einem Spiel Erfahrungspunkte (XP). Wann haben beide gleich viele XP und wie viele sind es dann?
+
+```{math-exercise}
+#| label: k8-lgs-gs-7
+#| field-labels: Tage, XP
+#| zufall: |
+#|   b0 = {40, 60, 80, 100}
+#|   ra = {20, 30, 40}
+#|   d = {10, 20}
+#|   t = 3..8
+#|   n1 = {"Mia", "Lea", "Aylin"}
+#|   n2 = {"Ben", "Emil", "Noah"}
+#|   rb = ra + d
+#|   a0 = b0 + d*t
+#|   y0 = a0 + ra*t
+#|   EA = "y = " .. (((ra)==1) and "" or (((ra)==-1) and "-" or (ra))) .. "x" .. (((a0)<0) and " - " or " + ") .. abs(a0)
+#|   EB = "y = " .. (((rb)==1) and "" or (((rb)==-1) and "-" or (rb))) .. "x" .. (((b0)<0) and " - " or " + ") .. abs(b0)
+{{n1}} startet mit ${{a0}}$ XP und sammelt jeden Tag ${{ra}}$ XP. {{n2}} startet mit ${{b0}}$ XP und sammelt jeden Tag ${{rb}}$ XP.
+
+Nach wie vielen Tagen haben beide gleich viele XP? _[{{t}}] Tage
+
+Wie viele XP sind das dann? _[{{y0}}] XP
+#| loesung
+Nach $x$ Tagen: ${{EA}}$ und ${{EB}}$. Gleichsetzen: ${{ra}}x + {{a0}} = {{rb}}x + {{b0}}$, also ${{d}}x = {{a0 - b0}}$ und $x = {{t}}$. Dann ${{ra}} \cdot {{t}} + {{a0}} = {{y0}}$ XP.
+```
+
+::: {.hint}
+Stelle für beide Spieler eine Gleichung „XP = Startwert + Tage mal Tagesrate“ auf und setze sie gleich.
+:::
+
+## 2 · Einsetzungsverfahren
+
+Ist **eine** Gleichung schon nach $x$ oder $y$ aufgelöst (oder lässt sie sich leicht auflösen), ersetzt man diese Variable in der anderen Gleichung durch den Term. Wichtig: Der Term kommt **in Klammern**, besonders vor Minus und bei Faktoren.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Einsetzen"}
+Löse $\;\text{I: } y = 2x - 3\;$ und $\;\text{II: } 3x + 2y = 15$.
+
+::: {.schritt frage="Welche Gleichung ist schon nach einer Variablen aufgelöst?"}
+I: Hier steht $y = 2x - 3$. In II ersetzt man $y$ durch $(2x - 3)$: $\;3x + 2(2x - 3) = 15$.
+:::
+
+::: {.schritt frage="Wie löst du diese Gleichung?"}
+Klammer auflösen: $\;3x + 4x - 6 = 15 \;\Rightarrow\; 7x = 21 \;\Rightarrow\; x = 3$.
+:::
+
+::: {.schritt}
+In I: $\;y = 2 \cdot 3 - 3 = 3$.
+:::
+
+::: {.schritt}
+**Probe** in II: $\;3 \cdot 3 + 2 \cdot 3 = 15$ ✓. Lösung: $(3 \mid 3)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ Löse: $2x + 3y = 12$ und $y = x - 1$.
 
 ```{math-exercise}
 #| label: k8-lgs-gl-3
@@ -102,34 +289,145 @@ Einsetzen: $2x + 3(x - 1) = 12$.
 $5x - 3 = 12$, $x = 3$, $y = 2$.
 :::
 
-**Aufgabe 4:** Im Kino kosten 2 Erwachsenen- und 3 Kinderkarten $41\,€$, 1 Erwachsenen- und 2 Kinderkarten $24\,€$. Was kostet jede Karte?
+**Aufgabe 9** ★ Löse durch Einsetzen.
 
 ```{math-exercise}
-#| label: k8-lgs-gl-4
-#| field-labels: Erwachsene, Kinder
-Erwachsene: _[10] €
-Kinder: _[7] €
+#| label: k8-lgs-ei-2
+#| field-labels: x, y
+#| zufall: |
+#|   x0 = -4..8
+#|   m = -3..4
+#|   b = -6..8
+#|   bedingung: m != 0 and m != -1 and b != 0
+#|   y0 = m*x0 + b
+#|   s = x0 + y0
+#|   bedingung: abs(s) <= 25
+#|   E1 = "y = " .. (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+#|   E2 = (((1)==1) and "" or (((1)==-1) and "-" or (1))) .. "x" .. (((1)<0) and " - " or " + ") .. ((abs(1)==1) and "" or abs(1)) .. "y = " .. (s)
+#|   R = (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+#|   L = (((1+m)==1) and "" or (((1+m)==-1) and "-" or (1+m))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I in II einsetzen: $x + ({{R}}) = {{s}}$. Zusammengefasst: ${{L}} = {{s - b}}$, also $x = {{x0}}$. Dann $y = {{m}} \cdot ({{x0}}) + ({{b}}) = {{y0}}$.
 ```
 
 ::: {.hint}
-$2e + 3k = 41$, $e + 2k = 24$. Zweite Gleichung mal 2 und abziehen.
+Ersetze in der zweiten Gleichung $y$ durch den Term aus der ersten – in Klammern.
 :::
 
-::: {.solution}
-$k = 7\,€$, $e = 10\,€$.
-:::
-
-**Aufgabe 5:** ⭐ Ein Bauernhof hat Hühner und Kaninchen: zusammen 30 Köpfe und 84 Beine. Wie viele Kaninchen sind es?
+**Aufgabe 10** ★★ Setze ein und achte auf die Faktoren vor der Klammer.
 
 ```{math-exercise}
-#| label: k8-lgs-gl-5
-_[12] Kaninchen
+#| label: k8-lgs-ei-3
+#| field-labels: x, y
+#| zufall: |
+#|   a = 2..4
+#|   c = 2..5
+#|   m = -3..3
+#|   b = -6..8
+#|   x0 = -4..6
+#|   bedingung: m != 0 and b != 0 and a + c*m != 0
+#|   y0 = m*x0 + b
+#|   r = a*x0 + c*y0
+#|   bedingung: abs(r) <= 40
+#|   E1 = "y = " .. (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+#|   E2 = (((a)==1) and "" or (((a)==-1) and "-" or (a))) .. "x" .. (((c)<0) and " - " or " + ") .. ((abs(c)==1) and "" or abs(c)) .. "y = " .. (r)
+#|   R = (((m)==1) and "" or (((m)==-1) and "-" or (m))) .. "x" .. (((b)<0) and " - " or " + ") .. abs(b)
+#|   L = (((a+c*m)==1) and "" or (((a+c*m)==-1) and "-" or (a+c*m))) .. "x"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+Einsetzen: ${{a}}x + {{c}}({{R}}) = {{r}}$. Klammer auflösen und zusammenfassen: ${{L}} = {{r - c*b}}$, also $x = {{x0}}$. Dann $y = {{m}} \cdot ({{x0}}) + ({{b}}) = {{y0}}$.
 ```
 
 ::: {.hint}
-$h + k = 30$, $2h + 4k = 84$.
+Der Faktor vor $y$ gilt für den **ganzen** eingesetzten Term in der Klammer.
 :::
 
-::: {.solution}
-$2 \cdot 30 = 60$ Beine, wenn alle Hühner wären; jedes Kaninchen bringt 2 mehr: $24 : 2 = 12$.
+**Aufgabe 11** ★★ Zuerst eine Gleichung nach einer Variablen auflösen, dann einsetzen.
+
+```{math-exercise}
+#| label: k8-lgs-ei-4
+#| field-labels: x, y
+#| zufall: |
+#|   x0 = -3..7
+#|   y0 = -3..7
+#|   q1 = {1, 2, 3}
+#|   p = 2..4
+#|   q = -3..5
+#|   bedingung: q != 0 and q - p*q1 != 0
+#|   r1 = x0 + q1*y0
+#|   r2 = p*x0 + q*y0
+#|   E1 = (((1)==1) and "" or (((1)==-1) and "-" or (1))) .. "x" .. (((q1)<0) and " - " or " + ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y = " .. (r1)
+#|   E2 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((q)<0) and " - " or " + ") .. ((abs(q)==1) and "" or abs(q)) .. "y = " .. (r2)
+#|   F1 = "x = " .. (r1) .. (((q1)<0) and " + " or " - ") .. ((abs(q1)==1) and "" or abs(q1)) .. "y"
+#|   A = ((abs(q1)==1) and "" or abs(q1)) .. "y"
+#|   L = (((q-p*q1)==1) and "" or (((q-p*q1)==-1) and "-" or (q-p*q1))) .. "y"
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I nach $x$ auflösen: ${{F1}}$. In II einsetzen: ${{p}}({{r1}} - {{A}}) + ({{q}})y = {{r2}}$. Zusammengefasst: ${{L}} = {{r2 - p*r1}}$, also $y = {{y0}}$. Dann $x = {{r1}} - {{q1}} \cdot ({{y0}}) = {{x0}}$.
+```
+
+::: {.hint}
+In einer Gleichung steht $x$ ohne Faktor – nach dieser Variablen lässt es sich am einfachsten auflösen.
+:::
+
+**Aufgabe 12** ★★★ Vorsicht bei den Vorzeichen: Das Minus in II gilt für die ganze Klammer.
+
+```{math-exercise}
+#| label: k8-lgs-ei-5
+#| field-labels: x, y
+#| zufall: |
+#|   y0 = 1..5
+#|   c = 2..4
+#|   d = 6..16
+#|   p = 2..4
+#|   q = 2..5
+#|   x0 = d - c*y0
+#|   r = p*x0 - q*y0
+#|   E1 = "x = " .. (d) .. (((c)<0) and " + " or " - ") .. ((abs(c)==1) and "" or abs(c)) .. "y"
+#|   E2 = (((p)==1) and "" or (((p)==-1) and "-" or (p))) .. "x" .. (((-q)<0) and " - " or " + ") .. ((abs(-q)==1) and "" or abs(-q)) .. "y = " .. (r)
+I: ${{E1}}$ und II: ${{E2}}$
+
+$x =$ _[{{x0}}]
+$y =$ _[{{y0}}]
+#| loesung
+I in II: ${{p}}({{d}} - {{c}}y) - {{q}}y = {{r}}$. Klammer auflösen: ${{p*d}} - {{p*c}}y - {{q}}y = {{r}}$, also $-{{p*c + q}}y = {{r - p*d}}$ und $y = {{y0}}$. Dann $x = {{d}} - {{c}} \cdot {{y0}} = {{x0}}$.
+```
+
+::: {.hint}
+Fasse nach dem Auflösen der Klammer erst die $y$-Glieder zusammen und achte auf negative Vorzeichen beim Teilen.
+:::
+
+**Aufgabe 13** ★★ 🥪 Sachaufgabe: In der Schulkantine kostet ein Sandwich einen festen Betrag mehr als ein Getränk. Berechne beide Preise.
+
+```{math-exercise}
+#| label: k8-lgs-ei-6
+#| field-labels: Sandwich in €, Getränk in €
+#| zufall: |
+#|   s = 1..3
+#|   d = 2..3
+#|   nw = 2..4
+#|   ng = 2..4
+#|   w = s + d
+#|   T = nw*w + ng*s
+Ein Sandwich kostet ${{d}}$ € mehr als ein Getränk. {{nw}} Sandwiches und {{ng}} Getränke kosten zusammen ${{T}}$ €.
+
+Preis eines Sandwiches: _[{{w}}] €
+
+Preis eines Getränks: _[{{s}}] €
+#| loesung
+Sandwich $w$, Getränk $g$: $w = g + {{d}}$ und ${{nw}}w + {{ng}}g = {{T}}$. Einsetzen: ${{nw}}(g + {{d}}) + {{ng}}g = {{T}}$, also ${{nw + ng}}g = {{T - nw*d}}$ und $g = {{s}}$. Dann $w = {{w}}$.
+```
+
+::: {.hint}
+Die erste Information liefert die Gleichung „Sandwich = Getränk + Differenz“, die zweite die Gesamtkosten.
 :::
