@@ -1,0 +1,343 @@
+---
+title: "Klammern auflösen und ausklammern"
+description: "Klammern mit Plus, Minus und Faktor auflösen und gemeinsame Faktoren ausklammern."
+engine: markdown
+---
+
+Klammern fassen Teile eines Terms zusammen. Du löst sie auf, um zu vereinfachen, und klammerst aus, um einen
+Term als Produkt zu schreiben.
+
+::: {.merke}
+- **Plus vor der Klammer:** $a + (b + c) = a + b + c$. Die Vorzeichen bleiben.
+- **Minus vor der Klammer:** $a - (b + c) = a - b - c$. Alle Vorzeichen drehen sich um.
+- **Ausmultiplizieren:** $k(a + b) = ka + kb$.
+- **Ausklammern** ist die Umkehrung: $ka + kb = k(a + b)$.
+:::
+
+## 1 · Klammern auflösen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Minus vor der Klammer"}
+Löse die Klammer auf und vereinfache: $7x - (3x - 5)$.
+
+::: {.schritt frage="Was passiert mit den Vorzeichen in der Klammer?"}
+Vor der Klammer steht ein Minus, also drehen sich **beide** Vorzeichen um: $-(3x - 5) = -3x + 5$.
+:::
+
+::: {.schritt}
+Setze ein: $7x - 3x + 5$.
+:::
+
+::: {.schritt}
+Fasse zusammen: $4x + 5$.
+
+::: {.warum}
+Du ziehst die ganze Klammer ab. Wer $5$ abzieht, der zieht zuerst zu viel ab und muss es wieder dazugeben.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Plus vor der Klammer
+
+```{math-exercise}
+#| label: k7-terme-kla-1
+#| vars: x
+#| field-labels: a x, a Zahl, b x, b Zahl, c Zahl
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 1..9
+#|   d = 1..9
+#|   e = 1..9
+Trage die Zahlen ein.
+
+a) ${{a}}x + ({{b}}x + {{c}}) =$ _[{{a+b}}] $x +$ _[{{c}}]
+b) ${{a}}x + ({{b}}x - {{c}}) =$ _[{{a+b}}] $x -$ _[{{c}}]
+c) ${{d}} + (x + {{e}}) = x +$ _[{{d+e}}]
+#| loesung
+Bei Plus bleiben die Vorzeichen: a) ${{a}}x + {{b}}x + {{c}} = {{a+b}}x + {{c}}$ b) ${{a+b}}x - {{c}}$ c) $x + {{d+e}}$
+```
+
+::: {.hint}
+Eine Klammer mit Plus davor kannst du einfach weglassen.
+:::
+
+**Aufgabe 2** ★ Minus vor der Klammer
+
+```{math-exercise}
+#| label: k7-terme-kla-2
+#| vars: x
+#| field-labels: a x, a Zahl, b x, b Zahl, c Zahl
+#| zufall: |
+#|   a = 6..12
+#|   b = 2..5
+#|   c = 1..9
+#|   d = 4..12
+#|   e = 1..9
+Trage die Zahlen ein.
+
+a) ${{a}}x - ({{b}}x + {{c}}) =$ _[{{a-b}}] $x -$ _[{{c}}]
+b) ${{a}}x - ({{b}}x - {{c}}) =$ _[{{a-b}}] $x +$ _[{{c}}]
+c) ${{d}} - (x - {{e}}) =$ _[{{d+e}}] $- x$
+#| loesung
+Bei Minus drehen sich die Vorzeichen um: a) ${{a}}x - {{b}}x - {{c}} = {{a-b}}x - {{c}}$ b) ${{a}}x - {{b}}x + {{c}} = {{a-b}}x + {{c}}$ c) ${{d}} - x + {{e}} = {{d+e}} - x$
+```
+
+::: {.hint}
+Das Minus gilt für **alles** in der Klammer, nicht nur für den ersten Summanden.
+:::
+
+**Aufgabe 3** ★★ Ausmultiplizieren
+
+```{math-exercise}
+#| label: k7-terme-kla-3
+#| vars: x
+#| field-labels: a x, a Zahl, b x, b Zahl, c x², c x
+#| zufall: |
+#|   k = 2..9
+#|   a = 2..9
+#|   b = 2..9
+Trage die Zahlen ein.
+
+a) ${{k}}(x + {{a}}) =$ _[{{k}}] $x +$ _[{{k*a}}]
+b) ${{k}}({{a}}x - {{b}}) =$ _[{{k*a}}] $x -$ _[{{k*b}}]
+c) ${{k}}(x^2 + {{a}}x) =$ _[{{k}}] $x^2 +$ _[{{k*a}}] $x$
+#| loesung
+Jeder Summand in der Klammer wird mit ${{k}}$ multipliziert: a) ${{k}}x + {{k*a}}$ b) ${{k*a}}x - {{k*b}}$ c) ${{k}}x^2 + {{k*a}}x$
+```
+
+::: {.hint}
+Der Faktor vor der Klammer wird mit **jedem** Summanden in der Klammer multipliziert.
+:::
+
+**Aufgabe 4** ★★ 🎟️ Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-kla-4
+#| vars: x
+#| field-labels: Gesamt x, Gesamt Zahl, mit Gutschein x, mit Gutschein Zahl
+#| zufall: |
+#|   k = 4..9
+#|   a = 3..8
+#|   g = 2..10
+#|   bedingung: g < k*a
+Eine Gruppe von {{k}} Personen geht ins Kino. Jede Person zahlt den Eintrittspreis $x$ (in €) und ${{a}}$ € für Getränke. Schreibe die Gesamtkosten ohne Klammer. Danach bekommt die Gruppe einen Gutschein über {{g}} €.
+
+Gesamtkosten: _[{{k}}] $x +$ _[{{k*a}}]
+Kosten mit Gutschein: _[{{k}}] $x +$ _[{{k*a-g}}]
+#| loesung
+${{k}}(x + {{a}}) = {{k}}x + {{k*a}}$. Mit Gutschein: ${{k}}x + {{k*a}} - {{g}} = {{k}}x + {{k*a-g}}$.
+```
+
+::: {.hint}
+Stelle erst den Term mit Klammer auf, dann löse die Klammer auf. Der Gutschein senkt nur die Zahl ohne $x$.
+:::
+
+**Aufgabe 5** ★★★ Mehrere Klammern
+
+```{math-exercise}
+#| label: k7-term-verein-5
+#| vars: x
+#| field-labels: x, Zahl
+#| zufall: |
+#|   k = 2..4
+#|   a = 2..5
+#|   b = 1..3
+#|   c = 1..9
+#|   e = 1..5
+#|   d = k*b + e
+#|   bedingung: c < k*a
+Vereinfache ${{k}}({{a}}x - {{b}}) - ({{c}}x - {{d}})$. Trage die Zahlen ein.
+
+Ergebnis: _[{{k*a-c}}] $x +$ _[{{d-k*b}}]
+#| loesung
+${{k*a}}x - {{k*b}} - {{c}}x + {{d}} = {{k*a-c}}x + {{d-k*b}}$.
+```
+
+::: {.hint}
+Klammern auflösen: Minus vor der Klammer dreht alle Vorzeichen um.
+:::
+
+**Aufgabe 6** ★★★ Summe mal Summe
+
+```{math-exercise}
+#| label: k7-terme-kla-5
+#| vars: x
+#| form: expanded
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   p = 2..5
+#|   q = 2..9
+#|   bedingung: a > b
+a) $(x + {{a}})(x + {{b}}) =$ _[x^2+{{a+b}}*x+{{a*b}}]
+b) $(x + {{a}})(x - {{b}}) =$ _[x^2+{{a-b}}*x-{{a*b}}]
+c) $({{p}}x + 1)(x + {{q}}) =$ _[{{p}}*x^2+{{p*q+1}}*x+{{q}}]
+#| loesung
+Jeder Summand der ersten Klammer wird mit jedem der zweiten multipliziert: a) $x^2 + {{b}}x + {{a}}x + {{a*b}}$ b) $x^2 - {{b}}x + {{a}}x - {{a*b}}$ c) ${{p}}x^2 + {{p*q}}x + x + {{q}}$
+```
+
+::: {.hint}
+Jeder mit jedem: vier Produkte, danach gleichartige Terme zusammenfassen.
+:::
+
+## 2 · Ausklammern
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gemeinsamen Faktor finden"}
+Klammere aus: $12x + 18$.
+
+::: {.schritt frage="Welche Zahl steckt in 12 und 18?"}
+Beide sind durch 6 teilbar: $12 = 6 \cdot 2$, $18 = 6 \cdot 3$. Der größte gemeinsame Teiler ist 6.
+:::
+
+::: {.schritt}
+Schreibe $6 \cdot 2x + 6 \cdot 3$ und klammere die 6 aus: $6(2x + 3)$.
+:::
+
+::: {.schritt frage="Wie kontrollierst du?"}
+**Probe:** Ausmultiplizieren ergibt $6 \cdot 2x + 6 \cdot 3 = 12x + 18$. ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Zahl ausklammern
+
+Die ausgeklammerte Zahl steht schon da. Trage ein, was in der Klammer steht.
+
+```{math-exercise}
+#| label: k7-terme-kla-6
+#| vars: x
+#| field-labels: a, b, c
+#| zufall: |
+#|   g = 2..9
+#|   a = 2..5
+#|   b = 2..5
+#|   c = 2..9
+#|   bedingung: ggT(a, b) == 1
+a) ${{g}}x + {{g*c}} = {{g}} \cdot ($ _[x+{{c}}] $)$
+b) ${{g*a}}x - {{g*b}} = {{g}} \cdot ($ _[{{a}}*x-{{b}}] $)$
+c) ${{g*c}} + {{g}}x = {{g}} \cdot ($ _[{{c}}+x] $)$
+#| loesung
+${{g}}$ steckt in beiden Summanden: a) ${{g}}(x + {{c}})$ b) ${{g}}({{a}}x - {{b}})$ c) ${{g}}({{c}} + x)$
+```
+
+::: {.hint}
+Suche die größte Zahl, die in beiden Zahlen steckt. Dann teile jeden Summanden durch sie.
+:::
+
+**Aufgabe 8** ★ Variable ausklammern
+
+```{math-exercise}
+#| label: k7-terme-kla-7
+#| vars: x, y
+#| form: factored
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   p = 2..5
+#|   q = 2..5
+#|   bedingung: ggT(p, q) == 1
+a) $x^2 + {{a}}x =$ _[x*(x+{{a}})]
+b) ${{p}}x^2 + {{q}}x =$ _[x*({{p}}*x+{{q}})]
+c) $xy + {{a}}x =$ _[x*(y+{{a}})]
+#| loesung
+In jedem Summanden steckt ein $x$: a) $x(x + {{a}})$ b) $x({{p}}x + {{q}})$ c) $x(y + {{a}})$
+```
+
+::: {.hint}
+$x^2$ ist $x \cdot x$. Ein $x$ davon kannst du ausklammern.
+:::
+
+**Aufgabe 9** ★★ Zahl und Variable
+
+```{math-exercise}
+#| label: k7-terme-kla-8
+#| vars: x
+#| form: factored
+#| field-labels: a, b, c
+#| zufall: |
+#|   g = 2..6
+#|   a = 1..4
+#|   b = 1..4
+#|   bedingung: ggT(a, b) == 1
+a) ${{g*a}}x^2 + {{g*b}}x =$ _[{{g}}*x*({{a}}*x+{{b}})]
+b) ${{g*a}}x^2 - {{g*b}}x =$ _[{{g}}*x*({{a}}*x-{{b}})]
+c) ${{g*a}}x^3 + {{g*b}}x^2 =$ _[{{g}}*x^2*({{a}}*x+{{b}})]
+#| loesung
+Erst die Zahl, dann die Variable ausklammern: a) ${{g}}x({{a}}x + {{b}})$ b) ${{g}}x({{a}}x - {{b}})$ c) ${{g}}x^2({{a}}x + {{b}})$
+```
+
+::: {.hint}
+Von jeder Variable klammerst du so viele Faktoren aus, wie in **beiden** Summanden stecken.
+:::
+
+**Aufgabe 10** ★★ 🎟️ Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-kla-9
+#| vars: x, y
+#| field-labels: In der Klammer, Gesamtpreis
+#| zufall: |
+#|   p = 8..15
+#|   a = 2..6
+#|   b = 2..6
+Für ein Konzert zahlen $x$ Erwachsene und $y$ Kinder je ${{p}}$ € Eintritt. Die Gesamtkosten sind ${{p}}x + {{p}}y$. Schreibe sie als Produkt und berechne dann den Preis für $x = {{a}}$ und $y = {{b}}$.
+
+Produkt: ${{p}} \cdot ($ _[x+y] $)$
+Gesamtpreis in €: _[{{p*(a+b)}}]
+#| loesung
+${{p}}x + {{p}}y = {{p}}(x + y)$. Für $x = {{a}}$ und $y = {{b}}$: ${{p}} \cdot {{a+b}} = {{p*(a+b)}}$ €.
+```
+
+::: {.hint}
+Der Eintrittspreis steckt in beiden Summanden. Danach musst du nur noch die Personen zusammenzählen.
+:::
+
+**Aufgabe 11** ★★★ Zwei Variablen
+
+```{math-exercise}
+#| label: k7-terme-kla-10
+#| vars: x, y
+#| form: factored
+#| zufall: |
+#|   g = 2..6
+#|   a = 1..4
+#|   b = 1..4
+#|   bedingung: ggT(a, b) == 1
+Klammere so viel wie möglich aus: ${{g*a}}x^2y + {{g*b}}xy^2$
+
+Ergebnis: _[{{g}}*x*y*({{a}}*x+{{b}}*y)]
+#| loesung
+Gemeinsam sind ${{g}}$, $x$ und $y$: ${{g*a}}x^2y + {{g*b}}xy^2 = {{g}}xy({{a}}x + {{b}}y)$.
+```
+
+::: {.hint}
+Prüfe Zahl, $x$ und $y$ einzeln. Mit der Probe (Ausmultiplizieren) kontrollierst du.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-terme-kla-11
+#| zufall: |
+#|   a = 5..9
+#|   b = 1..3
+#|   c = 2..9
+#|   bedingung: 2*a - 3*b + 5*c > 0
+Vereinfache $2(x + {{a}}) + 3(x - {{b}}) - 5(x - {{c}})$. Das $x$ fällt weg. Welche Zahl bleibt übrig?
+
+Ergebnis: _[{{2*a-3*b+5*c}}]
+#| loesung
+$2x + {{2*a}} + 3x - {{3*b}} - 5x + {{5*c}} = {{2*a-3*b+5*c}}$.
+```
+
+::: {.hint}
+Löse die Klammern einzeln auf (Vorzeichen beachten!) und fasse dann die $x$-Terme zusammen.
+:::

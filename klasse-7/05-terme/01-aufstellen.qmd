@@ -1,0 +1,291 @@
+---
+title: "Terme aufstellen und einsetzen"
+description: "Aus Texten und Sachsituationen Terme bauen und ihren Wert berechnen."
+engine: markdown
+---
+
+Ein **Term** ist eine Rechenvorschrift mit Zahlen und Variablen, zum Beispiel $3x + 5$. Die Variable $x$ steht
+für eine Zahl, die noch offen ist. Mit Termen beschreibst du Situationen, ohne die genaue Zahl zu kennen.
+
+::: {.merke}
+- **Summe** $x + 5$, **Differenz** $x - 5$, **Produkt** $5 \cdot x = 5x$, **Quotient** $x : 5$.
+- Das **$k$-Fache von $x$**: $k \cdot x$. Das **Quadrat von $x$**: $x^2$.
+- Eingabe: Malpunkt als `*` (oder weglassen: `3x`), Potenz mit `^`, Klammern setzen.
+:::
+
+## 1 · Terme aufstellen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Text in einen Term übersetzen"}
+Stelle einen Term auf: „Das 3-Fache der Summe aus $x$ und 5.“
+
+::: {.schritt frage="Was wird zuerst gebildet?"}
+Zuerst die **Summe aus $x$ und 5**: $x + 5$.
+:::
+
+::: {.schritt}
+Davon das **3-Fache**: Die ganze Summe wird mit 3 multipliziert, also braucht sie eine **Klammer**.
+:::
+
+::: {.schritt}
+**Term:** $3 \cdot (x + 5)$.
+
+::: {.warum}
+Ohne Klammer, $3 \cdot x + 5$, würde nur $x$ verdreifacht. Das wäre „die Summe aus dem 3-Fachen von $x$ und 5“,
+also ein anderer Term.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k7-terme-auf-1
+#| vars: x
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..12
+#|   k = 2..9
+#|   m = 2..12
+a) Die Summe aus $x$ und ${{a}}$: _[x+{{a}}]
+b) Das ${{k}}$-Fache von $x$: _[{{k}}*x]
+c) Die Differenz aus $x$ und ${{m}}$: _[x-{{m}}]
+#| loesung
+a) $x + {{a}}$ b) ${{k}} \cdot x$ c) $x - {{m}}$
+```
+
+::: {.hint}
+Summe heißt plus, Differenz heißt minus, „Fache“ heißt mal.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k7-terme-auf-2
+#| vars: x
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..12
+#|   k = 2..9
+a) Die Differenz aus ${{a}}$ und $x$: _[{{a}}-x]
+b) $x$ geteilt durch ${{k}}$: _[x/{{k}}]
+c) Das Quadrat von $x$, vermehrt um ${{a}}$: _[x^2+{{a}}]
+#| loesung
+a) ${{a}} - x$ (die Reihenfolge ist wichtig) b) $x : {{k}}$ c) $x^2 + {{a}}$
+```
+
+::: {.hint}
+Bei „aus A und B“ steht A zuerst. Bei der Differenz ändert die Reihenfolge das Ergebnis.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k7-terme-auf-3
+#| vars: x, y
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..12
+#|   k = 2..9
+#|   m = 2..9
+#|   bedingung: k != m
+a) Das ${{k}}$-Fache der Summe aus $x$ und ${{a}}$: _[{{k}}*(x+{{a}})]
+b) Die Summe aus dem ${{k}}$-Fachen von $x$ und ${{a}}$: _[{{k}}*x+{{a}}]
+c) Das ${{k}}$-Fache von $x$, vermindert um das ${{m}}$-Fache von $y$: _[{{k}}*x-{{m}}*y]
+#| loesung
+a) ${{k}} \cdot (x + {{a}})$, denn die ganze Summe wird vervielfacht. b) ${{k}}x + {{a}}$. c) ${{k}}x - {{m}}y$.
+```
+
+::: {.hint}
+Frage dich bei a) und b): Was wird mit dem Faktor multipliziert, nur $x$ oder die ganze Summe?
+:::
+
+**Aufgabe 4** ★★ 🎮 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-auf-4
+#| vars: x
+#| field-labels: Term, Wert
+#| zufall: |
+#|   k = 2..5
+#|   p = 3..9
+#|   b = 5..20
+In einem Spiel hast du $x$ Münzen. Du kaufst {{k}} Tränke für je {{p}} Münzen und bekommst danach {{b}} Münzen Belohnung.
+
+Term für deine Münzen danach: _[x-{{k*p}}+{{b}}]
+Wert des Terms für $x = 100$: _[{{100-k*p+b}}]
+#| loesung
+Die Tränke kosten ${{k}} \cdot {{p}} = {{k*p}}$ Münzen. Term: $x - {{k*p}} + {{b}}$. Für $x = 100$: ${{100-k*p+b}}$ Münzen.
+```
+
+::: {.hint}
+Erst ausrechnen, was die Tränke zusammen kosten. Ausgaben ziehst du ab, die Belohnung zählst du dazu.
+:::
+
+**Aufgabe 5** ★★ 📐 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-auf-5
+#| vars: x
+#| field-labels: Umfang, Fläche
+#| zufall: |
+#|   a = 2..9
+Ein Rechteck hat die Seitenlängen $x$ und $x + {{a}}$ (in cm).
+
+Umfang: _[4*x+{{2*a}}]
+Fläche: _[x^2+{{a}}*x]
+#| loesung
+$u = 2x + 2(x + {{a}}) = 4x + {{2*a}}$. $A = x \cdot (x + {{a}}) = x^2 + {{a}}x$.
+```
+
+::: {.hint}
+Umfang: alle vier Seiten addieren. Fläche: Länge mal Breite. Gib den Term so einfach wie möglich an.
+:::
+
+## 2 · Terme auswerten (einsetzen)
+
+Setzt du für die Variable eine Zahl ein, erhältst du den **Wert des Terms**.
+
+::: {.merke}
+**Einsetzen:** Variable durch die Zahl ersetzen und nach den Rechenregeln ausrechnen
+(Potenz vor Punkt, Punkt vor Strich, Klammern zuerst).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term auswerten"}
+Berechne den Wert von $T = 4x^2 - 3x + 5$ für $x = 3$.
+
+::: {.schritt frage="Was ersetzt du?"}
+Setze überall $3$ für $x$ ein, **mit Klammern**: $4 \cdot (3)^2 - 3 \cdot (3) + 5$.
+:::
+
+::: {.schritt}
+Potenz zuerst: $4 \cdot 9 - 9 + 5$.
+:::
+
+::: {.schritt}
+Punkt vor Strich: $36 - 9 + 5 = 32$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+Term: $T = {{k}}x + {{a}}$
+
+```{math-exercise}
+#| label: k7-terme-auf-6
+#| field-labels: x=1, x=2, x=5
+#| zufall: |
+#|   k = 2..9
+#|   a = 1..12
+a) $x = 1$: _[{{k+a}}]
+b) $x = 2$: _[{{2*k+a}}]
+c) $x = 5$: _[{{5*k+a}}]
+#| loesung
+${{k}} \cdot 1 + {{a}} = {{k+a}}$; ${{k}} \cdot 2 + {{a}} = {{2*k+a}}$; ${{k}} \cdot 5 + {{a}} = {{5*k+a}}$.
+```
+
+::: {.hint}
+Setze die Zahl für $x$ ein: erst mal, dann plus.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k7-terme-auf-7
+#| field-labels: a, b
+#| zufall: |
+#|   k = 2..6
+#|   a = 1..9
+#|   w = 2..6
+#|   v = 2..6
+#|   bedingung: w != v
+a) Berechne $T = {{k}}x^2 + {{a}}$ für $x = {{w}}$: _[{{k*w*w+a}}]
+b) Berechne $T = {{k}}x^2 + {{a}}$ für $x = {{v}}$: _[{{k*v*v+a}}]
+#| loesung
+a) ${{k}} \cdot {{w}}^2 + {{a}} = {{k*w*w+a}}$ b) ${{k}} \cdot {{v}}^2 + {{a}} = {{k*v*v+a}}$
+```
+
+::: {.hint}
+Rechne erst die Potenz, dann mal, dann plus.
+:::
+
+**Aufgabe 8** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-auf-8
+#| field-labels: 2 Stunden, 4 Stunden
+#| zufall: |
+#|   a = 3..8
+#|   p = 2..6
+Im Skatepark kostet der Eintritt {{a}} € und jede angefangene Stunde Leihbrett {{p}} €. Der Term für die Kosten bei $x$ Stunden ist $K = {{a}} + {{p}}x$.
+
+a) Kosten bei $x = 2$ (in €): _[{{a+2*p}}]
+b) Kosten bei $x = 4$ (in €): _[{{a+4*p}}]
+#| loesung
+${{a}} + {{p}} \cdot 2 = {{a+2*p}}$ € und ${{a}} + {{p}} \cdot 4 = {{a+4*p}}$ €.
+```
+
+::: {.hint}
+Setze die Stundenzahl für $x$ ein.
+:::
+
+**Aufgabe 9** ★★★
+
+Setze $x = -2$ in $3x^2 - 4x + 1$ ein und achte auf die Vorzeichen.
+
+```{math-exercise}
+#| label: k7-term-verein-4
+_[21]
+```
+
+::: {.hint}
+$3 \cdot (-2)^2 = 3 \cdot 4 = 12$.
+:::
+
+::: {.solution}
+$12 + 8 + 1 = 21$.
+:::
+
+**Aufgabe 10** ★★★ Rückwärts probieren
+
+```{math-exercise}
+#| label: k7-terme-auf-10
+#| zufall: |
+#|   k = 2..9
+#|   a = 1..15
+#|   w = 2..12
+Der Term $T = {{k}}x + {{a}}$ soll den Wert ${{k*w+a}}$ haben. Probiere Zahlen für $x$ aus.
+
+$x =$ _[{{w}}]
+#| loesung
+Für $x = {{w}}$: ${{k}} \cdot {{w}} + {{a}} = {{k*w+a}}$.
+```
+
+::: {.hint}
+Rechne rückwärts: Was bleibt übrig, wenn du das Absolutglied abziehst? Dann teile durch den Faktor, oder probiere.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-terme-auf-11
+#| zufall: |
+#|   k = {2, 4, 5}
+#|   m = 2..9
+Denke dir eine Zahl $x$. Multipliziere sie mit ${{k}}$, addiere ${{k*m}}$, teile durch ${{k}}$ und ziehe die gedachte Zahl wieder ab. Welche Zahl kommt heraus, egal, was du dir gedacht hast?
+
+Ergebnis: _[{{m}}]
+#| loesung
+$({{k}}x + {{k*m}}) : {{k}} - x = x + {{m}} - x = {{m}}$. Das Ergebnis ist immer ${{m}}$.
+```
+
+::: {.hint}
+Stelle erst einen Term auf (Klammer um die Summe vor dem Teilen!) und vereinfache ihn dann.
+:::
