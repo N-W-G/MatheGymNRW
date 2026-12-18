@@ -148,7 +148,7 @@ Nach einer Pause: diese Tabelle lesen, offene Schritte fortsetzen (Branches/work
 | 4 | K6 01 Teiler, 02 Ganze Zahlen, 03 Quader, 06 Winkel/Symmetrie | `w4-k6-*` | ✓ | ✓ | ✓ | lokal gemergt, NICHT gepusht (18.12.) |
 | 5 | K6 Rest: 00 Grundlagen, 07 Multiplizieren, 08 Daten, 09 Zahlenfolgen, 10 Abbildungen | `w5-k6-*` | ✓ | ✓ (Stichprobe ab Multiplizieren) | ✓ (A + wichtige B) | gemergt 18.12., nativ 0 Fehler (61 Seiten, 896 Aufgaben), 5 Tests 100 % |
 | 6a | K7 01 Zuordnungen, 02 Prozente, 03 Winkel/Dreiecke | `w6-k7-*` | ✓ | ✓ (Stichprobe) | ✓ (A + wichtige B) | gemergt 18.12., nativ 0 Fehler (K7: 18 Seiten, 187 Aufgaben); Befunde `berichte/w6/` |
-| 6b | K7 00 Grundlagen, 04 Rationale Zahlen, 05 Terme, 06 Gleichungen, 07 Wahrscheinlichkeit | | | | | offen (je ≤ 3 parallel) |
+| 6b | K7 00 Grundlagen, 04 Rationale Zahlen, 05 Terme, 06 Gleichungen, 07 Wahrscheinlichkeit | `w6-k7-*` | ✓ | ✓ (Stichprobe) | ✓ (A + wichtige B) | gemergt 18.12., nativ 0 Fehler (K7 gesamt: 39 Seiten, 452 Aufgaben, 7328 Varianten); Befunde `berichte/w6/` |
 | 7+ | Klasse 8, … | | | | | |
 
 **Pause 17.12. (Noah):** Uncommittet in main: Feedback ohne Anthropic-Vorauswahl (`ai-feedback.js`, `_quarto.yml`),
@@ -222,3 +222,11 @@ Nach Abschluss aller Wellen (oder wenn Zeit ist) abarbeiten. Je Punkt: Ort – P
 - Befundlisten der Prüfer: `berichte/w4/BEFUNDE-*.md`.
 
 **Stand 18.12. (Welle 6a):** K7 Zuordnungen/Prozente/Winkel-Dreiecke fertig und gemergt, Seitenleiste neu. Nächster Schritt: Welle 6b = restliche 5 K7-Themenfelder (Reihenfolge: 04 Rationale Zahlen, 05 Terme, 06 Gleichungen; dann 00 Grundlagen, 07 Wahrscheinlichkeit). Offen: Browser-Stichprobe nach Nachbesserung (Plotter-/SVG-Darstellung K7 Zuordnungen, Winkel) nicht gefahren; C-Befunde in `berichte/w6/`.
+
+**Stand 18.12. (Welle 6 komplett):** Klasse 7 mit allen 8 Themenfeldern ausgebaut, gemergt, Seitenleiste neu, nativ 0 Fehler. Nächster Schritt: Welle 7 = Klasse 8 (Themenfelder laut PLANUNG §3, je ≤ 60 Aufgaben, ≤ 3 Agenten parallel). Berichte: `berichte/w6/`.
+**Offene Punkte aus Welle 6 (nicht erledigt):**
+- Checker kann das Abtippen der Angabe bei Termumformungen nicht verhindern (SymPy rechnet `4*(x+7)` beim Parsen zu `4*x+28` um); es fehlt eine Prüfung auf den Roh-Eingabetext (z. B. „keine Klammern“). Nicht behoben in K7 Terme `02-vereinfachen` ver-4/6/7/8; bei `field-labels` stimmen die Anzahlen dort teils nicht mehr.
+- Prozentzeichen im Antwortfeld ergibt „error“ (Checker, K7 Wahrscheinlichkeit).
+- Browser-Stichprobe nach den Nachbesserungen nicht gefahren (K7 Zuordnungen, Winkel, Rationale Zahlen, Terme, Gleichungen, Wahrscheinlichkeit, Grundlagen); SVGs/Plotter nicht im Browser/400 px angesehen; headless-check wartete einmal >10 min auf die Sperre.
+- K7 Rationale Zahlen: Limit 60 erreicht, dünne Päckchen-/Sachaufgaben-Teile in 02/03, ungleichnamige/gemischte Brüche fehlen; `rechnen-1/-2` inhaltlich neu (Fortschritt dort zählt nicht mehr). K7 Gleichungen: `umf-3` → `kla-3` umbenannt.
+- C-Befunde je Themenfeld in `berichte/w6/BEFUNDE-k7-*.md`.

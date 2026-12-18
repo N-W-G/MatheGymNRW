@@ -264,7 +264,11 @@ website:
         - section: "Grundlagen"
           href: klasse-7/00-grundlagen/index.qmd
           contents:
+            - klasse-7/00-grundlagen/00-eingangstest.qmd
             - klasse-7/00-grundlagen/01-bruchrechnung.qmd
+            - klasse-7/00-grundlagen/02-ganze-zahlen.qmd
+            - klasse-7/00-grundlagen/03-winkel.qmd
+            - klasse-7/00-grundlagen/04-haeufigkeiten-dreisatz.qmd
         - section: "1 · Zuordnungen"
           href: klasse-7/01-zuordnungen/index.qmd
           contents:
@@ -290,19 +294,33 @@ website:
         - section: "4 · Rationale Zahlen"
           href: klasse-7/04-rationale-zahlen/index.qmd
           contents:
-            - klasse-7/04-rationale-zahlen/01-rechnen.qmd
+            - klasse-7/04-rationale-zahlen/01-ordnen-betrag.qmd
+            - klasse-7/04-rationale-zahlen/02-addieren-subtrahieren.qmd
+            - klasse-7/04-rationale-zahlen/03-multiplizieren-dividieren.qmd
+            - klasse-7/04-rationale-zahlen/04-rechengesetze.qmd
+            - klasse-7/04-rationale-zahlen/05-test.qmd
         - section: "5 · Terme"
           href: klasse-7/05-terme/index.qmd
           contents:
-            - klasse-7/05-terme/01-vereinfachen.qmd
+            - klasse-7/05-terme/01-aufstellen.qmd
+            - klasse-7/05-terme/02-vereinfachen.qmd
+            - klasse-7/05-terme/03-klammern.qmd
+            - klasse-7/05-terme/04-binomisch.qmd
+            - klasse-7/05-terme/05-test.qmd
         - section: "6 · Gleichungen"
           href: klasse-7/06-gleichungen/index.qmd
           contents:
             - klasse-7/06-gleichungen/01-umformen.qmd
+            - klasse-7/06-gleichungen/02-klammern.qmd
+            - klasse-7/06-gleichungen/03-sachaufgaben.qmd
+            - klasse-7/06-gleichungen/04-test.qmd
         - section: "7 · Zufall und Wahrscheinlichkeit"
           href: klasse-7/07-wahrscheinlichkeit/index.qmd
           contents:
-            - klasse-7/07-wahrscheinlichkeit/01-laplace.qmd
+            - klasse-7/07-wahrscheinlichkeit/01-zufallsexperimente.qmd
+            - klasse-7/07-wahrscheinlichkeit/02-relative-haeufigkeit.qmd
+            - klasse-7/07-wahrscheinlichkeit/03-laplace.qmd
+            - klasse-7/07-wahrscheinlichkeit/04-test.qmd
     - id: klasse-8
       title: "Klasse 8"
       style: docked
