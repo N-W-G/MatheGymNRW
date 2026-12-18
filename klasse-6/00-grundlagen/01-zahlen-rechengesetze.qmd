@@ -18,6 +18,8 @@ Zeitungen und Vereine runden gern: „rund 23 000 Zuschauer“ klingt besser als
 
 ::: {.merke}
 Auf **Hunderter** runden: Schau auf die **Zehnerstelle**. Ist sie $0$ bis $4$, bleibt die Hunderterstelle. Ist sie $5$ bis $9$, wird sie um $1$ größer. Alle Stellen dahinter werden zu $0$.
+
+Achtung bei Neunen: $3\,996$ auf Hunderter gerundet ist $4\,000$ (aus $9$ Hundertern plus $1$ werden $10$ Hunderter, der Übertrag geht nach links).
 :::
 
 ### Vorgemacht
@@ -40,39 +42,27 @@ Sie werden zu Nullen: $4\,762 \approx 4\,800$.
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★
+**Aufgabe 1** ★ Zehner und Hunderter
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-5
-#| zufall: |
-#|   n = 101..999
-#|   z = (n + 5) // 10 * 10
-Runde ${{n}}$ auf Zehner. Ergebnis: _[{{z}}]
-#| loesung
-Die Einerstelle von ${{n}}$ entscheidet. Gerundet auf Zehner ergibt das ${{z}}$.
-```
-
-::: {.hint}
-Schau auf die Einerstelle.
-:::
-
-**Aufgabe 2** ★
-
-```{math-exercise}
-#| label: k6-grund-zahlen-6
+#| field-labels: auf Zehner, auf Hunderter
 #| zufall: |
 #|   n = 1001..9999
-#|   z = (n + 50) // 100 * 100
-Runde ${{n}}$ auf Hunderter. Ergebnis: _[{{z}}]
+#|   z = (n + 5) // 10 * 10
+#|   h = (n + 50) // 100 * 100
+Runde ${{n}}$ auf Zehner und auf Hunderter.
+
+auf Zehner: _[{{z}}] auf Hunderter: _[{{h}}]
 #| loesung
-Die Zehnerstelle von ${{n}}$ entscheidet. Gerundet auf Hunderter ergibt das ${{z}}$.
+Zehner: Die Einerstelle von ${{n}}$ entscheidet, das ergibt ${{z}}$. Hunderter: Die Zehnerstelle entscheidet, das ergibt ${{h}}$.
 ```
 
 ::: {.hint}
-Schau auf die Zehnerstelle.
+Für jede Stelle schaust du auf die Ziffer direkt rechts davon.
 :::
 
-**Aufgabe 3** ★★
+**Aufgabe 2** ★★ Auf Tausender runden
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-7
@@ -88,7 +78,7 @@ Die Hunderterstelle von ${{n}}$ entscheidet. Gerundet auf Tausender ergibt das $
 Schau auf die Hunderterstelle.
 :::
 
-**Aufgabe 4** ★★ Runde $2\,487\,519$ auf Hunderttausender.
+**Aufgabe 3** ★★ Runde $2\,487\,519$ auf Hunderttausender.
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-3
@@ -103,7 +93,7 @@ Schau auf die Zehntausenderstelle (8).
 $2\,500\,000$.
 :::
 
-**Aufgabe 5** ★★★ Eine Zahl wurde auf Hunderter gerundet und ergibt das Ergebnis unten. Welche Zahlen können es gewesen sein? Gib die kleinste und die größte an.
+**Aufgabe 4** ★★★ Eine Zahl wurde auf Hunderter gerundet und ergibt das Ergebnis unten. Welche Zahlen können es gewesen sein? Gib die kleinste und die größte an.
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-8
@@ -127,7 +117,7 @@ Abgerundet wird bis $49$: Die größte Zahl ist ${{gr}}$.
 Überlege, welche Zahlen kurz vor und kurz nach dem Ergebnis noch zu ihm gerundet werden.
 :::
 
-**Aufgabe 6** ⚽ Sachaufgabe
+**Aufgabe 5** ⚽ Sachaufgabe
 
 ```{math-exercise}
 #| label: k6-grund-zahlen-9

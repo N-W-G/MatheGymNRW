@@ -248,7 +248,29 @@ $A'({{-b1}} \mid {{a1}})$, $B'({{-b2}} \mid {{a2}})$, $C'({{-b3}} \mid {{a3}})$
 Dreh jede Ecke für sich – die Form des Dreiecks bleibt dabei erhalten.
 :::
 
-**Aufgabe 4** ★★ ♟️ Sachaufgabe: Die Figur dreht sich
+**Aufgabe 4** ★★ 🔎 Drehung im Gitter ablesen
+
+{{< include _svg/dreh_gitter.html >}}
+
+```{math-exercise}
+#| label: k6-abb-dr-17
+#| field-labels: x von C', y von C', Drehwinkel
+Das blaue Dreieck $ABC$ wurde um den Ursprung gedreht. Das orange Dreieck $A'B'C'$ ist sein Bild. Lies im Gitter die Koordinaten von $C'$ ab. Um wie viel Grad wurde gegen den Uhrzeigersinn gedreht?
+
+$C'($_[-4]$\mid$_[1]$)$
+
+Drehwinkel: _[90]$^\circ$
+```
+
+::: {.hint}
+Lies zuerst $C$ ab ($x$ und $y$), dann $C'$. Vergleiche mit der Regel für $90^\circ$: Aus $(x \mid y)$ wird $(-y \mid x)$.
+:::
+
+::: {.solution}
+$C(1 \mid 4)$ wird zu $C'(-4 \mid 1)$. Das passt zu $(x \mid y) \to (-y \mid x)$, also wurde um $90^\circ$ gegen den Uhrzeigersinn gedreht.
+:::
+
+**Aufgabe 5** ★★ ♟️ Sachaufgabe: Die Figur dreht sich
 
 ```{math-exercise}
 #| label: k6-abb-dr-9
@@ -272,7 +294,7 @@ Die Figur steht auf $({{-b}} \mid {{a}})$.
 Eine Viertelumdrehung ist eine Drehung um $90^\circ$ um den Ursprung.
 :::
 
-**Aufgabe 5** ★★★ Zurück zum Original
+**Aufgabe 6** ★★★ Zurück zum Original
 
 ```{math-exercise}
 #| label: k6-abb-dr-10
@@ -295,7 +317,7 @@ $P({{d}} \mid {{-c}})$. Probe: $({{d}} \mid {{-c}}) \to ({{c}} \mid {{d}})$.
 Überlege, welche Koordinaten bei der Drehung vertauscht wurden und wo das Minus entstand. Probiere mit der Regel nach.
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: Immer wieder weiterdrehen
+**Aufgabe 7** ⭐ Knobelaufgabe: Immer wieder weiterdrehen
 
 ```{math-exercise}
 #| label: k6-abb-dr-11

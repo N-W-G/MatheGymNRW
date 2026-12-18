@@ -358,28 +358,31 @@ Ben hat $18$ Äpfel und $24$ Birnen. Er will möglichst viele **gleiche** Obstte
 
 ### Deine Aufgaben
 
-**Aufgabe 13** ★ 🧁 Muffins und Kekse
+**Aufgabe 13** ★ 🧁 Muffins und Kekse – alle Möglichkeiten
 
 ```{math-exercise}
 #| label: k6-teiler-gk-13
+#| field-labels: größtmögliche Tellerzahl, Anzahl aller Möglichkeiten
 #| zufall: |
-#|   g = {3, 4, 5, 6}
+#|   g = {6, 8, 10, 12}
 #|   x = 2..7
 #|   y = 2..7
 #|   bedingung: x < y
 #|   bedingung: ggT(x, y) == 1
 #|   a = g*x
 #|   b = g*y
-Lea hat ${{a}}$ Muffins und ${{b}}$ Kekse. Sie möchte möglichst viele gleiche Teller für ein Büfett machen, auf denen von beidem jeweils gleich viel liegt. Es soll nichts übrig bleiben.
-Wie viele Teller sind das?
+#|   d = g == 12 and 6 or 4
+Lea hat ${{a}}$ Muffins und ${{b}}$ Kekse für ein Büfett. Sie legt auf jeden Teller von beidem gleich viel, es soll nichts übrig bleiben. Auch **ein** großer Teller ist erlaubt.
+Wie viele Teller sind höchstens möglich? Und wie viele verschiedene Tellerzahlen kommen insgesamt in Frage?
 
-Teller: _[{{g}}]
+größte Tellerzahl: _[{{g}}] Anzahl der Möglichkeiten: _[{{d}}]
 #| loesung
-Es wird gleichmäßig verteilt, also $\text{ggT}({{a}}, {{b}}) = {{g}}$. Auf jedem Teller liegen ${{x}}$ Muffins und ${{y}}$ Kekse.
+Die Tellerzahl muss ein gemeinsamer Teiler von ${{a}}$ und ${{b}}$ sein. $\text{ggT}({{a}}, {{b}}) = {{g}}$ ist die größte Zahl.
+Alle gemeinsamen Teiler sind genau die Teiler von ${{g}}$, davon gibt es ${{d}}$.
 ```
 
 ::: {.hint}
-Überlege: Wird etwas aufgeteilt oder wartet man darauf, dass etwas zusammentrifft?
+Wird etwas aufgeteilt (ggT) oder wartet man darauf, dass etwas zusammentrifft (kgV)? Die möglichen Tellerzahlen sind alle gemeinsamen Teiler.
 :::
 
 **Aufgabe 14** ★ 🏃 Zwei Läufer
