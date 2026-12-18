@@ -30,3 +30,9 @@ Schwere: **A** falsch/unlösbar/irreführend · **B** didaktisch/Lehrplan/Sterne
 **C** Ton, Formulierung, Abwechslung, Kleinigkeiten. Am Ende 3–5 Sätze Gesamturteil.
 
 Deine **Antwort an die Leitung ist nur kurz**: Anzahl A/B/C, die A-Befunde in je einer Zeile, Urteil in einem Satz.
+
+## Umfang (Vorgabe Noah, 18.12.2026 – Tokens sparen)
+
+Nur **Stichprobe**: höchstens 2–3 Lektionen (die riskantesten: SVG, Rundung, Bedingungen, Knobel) **plus den Test**,
+nicht jede Aufgabe. Alles, was der Autor als unsicher meldet, hat Vorrang. Befundliste kurz halten
+(A und wichtige B ausführlich, C höchstens 5 Zeilen).

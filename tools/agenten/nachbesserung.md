@@ -14,3 +14,9 @@ notiert. Du arbeitest sie in **demselben worktree/Branch** ab (Pfad im Auftrag) 
 4. `BEFUNDE-<präfix>.md` nach `berichte/<welle>/` verschieben (Ordner anlegen), alles committen (deutsche, kurze
    Nachricht, **keine** Attribution/Co-Authored-By), nicht pushen, Server beenden.
 5. Antwort an die Leitung **kurz**: erledigt/nicht erledigt (mit Grund) in Stichworten, Prüfergebnis, Commit-Hash.
+
+## Umfang (Vorgabe Noah, 18.12.2026 – Tokens sparen)
+
+**A und wichtige B** (Rechenart gemischt, K7-Vorgriff, unlösbar/ungenau, Sterne klar falsch) sind Pflicht.
+**C nicht bearbeiten**, unwichtige B nur, wenn es ein Einzeiler ist. Nicht übrig Gebliebenes in den Bericht
+(`berichte/<welle>/`) als „offen“ notieren, nicht abarbeiten. Aufgabenzahl insgesamt nicht erhöhen.
