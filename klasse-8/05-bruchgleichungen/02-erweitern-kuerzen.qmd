@@ -394,7 +394,7 @@ Im ursprünglichen Term ist der Nenner für $x = {{a}}$ gleich 0. Diese Zahl ble
 Die Definitionsmenge bestimmst du immer am ursprünglichen Term, bevor du kürzt.
 :::
 
-**Aufgabe 8** ★★★ Fehler finden
+**Aufgabe 8** ★★ Fehler finden
 
 ```{math-exercise}
 #| label: k8-bruch-kue-8
@@ -421,14 +421,14 @@ Setze die Zahl in den Originalterm ein und rechne ihn aus.
 #| label: k8-bruch-kue-9
 #| vars: x
 #| form: lowest_terms
-#| field-labels: Preis pro Person, Gesamtpreis bei 10 Personen
+#| field-labels: Preis pro Person, Gesamtpreis bei x = 10
 #| zufall: |
 #|   k = {6, 8, 9, 12, 15}
 #|   a = 2..6
 Eine Gruppe fährt zum Skatepark. Bei $x + {{a}}$ Personen kostet die Fahrt insgesamt $({{k}}x + {{k*a}})$ Euro. Jede Person zahlt gleich viel.
 
 a) Gib den Preis pro Person als gekürzten Term an: _[{{k}}] €
-b) Wie viel kostet die Fahrt insgesamt bei $x = 10$? _[{{k*10+k*a}}] €
+b) Wie viel kostet die Fahrt insgesamt für $x = 10$ (also {{10+a}} Personen)? _[{{k*10+k*a}}] €
 #| loesung
 a) $\frac{ {{k}}x + {{k*a}} }{x + {{a}}} = \frac{ {{k}}(x + {{a}}) }{x + {{a}}} = {{k}}$ Euro. Der Preis pro Person hängt gar nicht von $x$ ab.
 

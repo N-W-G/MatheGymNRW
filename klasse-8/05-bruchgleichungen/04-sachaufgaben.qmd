@@ -122,7 +122,7 @@ Probe: $\frac{1}{ {{a}} } + \frac{1}{ {{b}} } = \frac{1}{ {{t}} }$ ✓
 Pro Tag schaffen beide zusammen $\frac{1}{t}$ der Rampe. Davon schafft Mia $\frac{1}{a}$, der Rest bleibt für Ben.
 :::
 
-**Aufgabe 4** ★★★ 🛁 Zulauf und Abfluss
+**Aufgabe 4** ★★ 🛁 Zulauf und Abfluss
 
 ```{math-exercise}
 #| label: k8-bruch-sa-3
@@ -276,7 +276,7 @@ Daraus ${{s1-s2}}x = {{s1*c+s2*c}}$ und $x = {{x0}}$ km/h. Probe: ${{s1}} : {{x0
 Flussab addiert sich die Strömung zur Bootsgeschwindigkeit, flussauf wird sie abgezogen.
 :::
 
-**Aufgabe 4** ★★★ Zahlenrätsel
+**Aufgabe 4** ★★ Zahlenrätsel
 
 ```{math-exercise}
 #| label: k8-bruch-sa-8
@@ -301,7 +301,7 @@ Daraus $x = {{(p+1)*m}} - {{e}} = {{x0}}$. Der ursprüngliche Bruch ist $\frac{ 
 Der ursprüngliche Zähler ist $x$ minus die gegebene Zahl. Nach dem Addieren kommen beide um denselben Betrag hinzu.
 :::
 
-**Aufgabe 5** ★★★ 🚲 Gleiche Zeit, zwei Geschwindigkeiten
+**Aufgabe 5** ★★ 🚲 Gleiche Zeit, zwei Geschwindigkeiten
 
 ```{math-exercise}
 #| label: k8-bruch-sa-9
@@ -361,25 +361,25 @@ Mal $6$: $3 + y = 6$, also $y = 3$. Lea braucht noch **3 Tage**, insgesamt dauer
 #| mode: numeric
 #| field-labels: noch allein, insgesamt
 #| zufall: |
-#|   b = {3, 4, 5, 6}
-#|   m = {2, 3}
+#|   b = {2, 4, 5, 6}
+#|   m = {2}
 #|   a = m*b
 #|   y = a - 1 - m
-Mia und Noah legen ein Gemüsebeet an. Mia würde allein {{a}} Tage brauchen, Noah allein {{b}} Tage. Einen Tag arbeiten beide zusammen, dann hört Noah auf, und Mia arbeitet allein weiter.
+Mia und Noah verlegen Pflaster auf einer Terrasse. Mia würde allein {{a}} Stunden brauchen, Noah allein {{b}} Stunden. Eine Stunde arbeiten beide zusammen, dann hört Noah auf, und Mia arbeitet allein weiter.
 
-Wie viele Tage braucht Mia noch? _[{{y}}] Tage
+Wie viele Stunden braucht Mia noch? _[{{y}}] Stunden
 
-Wie viele Tage dauert die Arbeit insgesamt? _[{{y+1}}] Tage
+Wie viele Stunden dauert die Arbeit insgesamt? _[{{y+1}}] Stunden
 #| loesung
-Am ersten Tag schaffen beide $\frac{1}{ {{a}} } + \frac{1}{ {{b}} } = \frac{ {{1+m}} }{ {{a}} }$. Mia schafft in $y$ Tagen $\frac{y}{ {{a}} }$.
+In der ersten Stunde schaffen beide $\frac{1}{ {{a}} } + \frac{1}{ {{b}} } = \frac{ {{1+m}} }{ {{a}} }$. Mia schafft in $y$ Stunden $\frac{y}{ {{a}} }$.
 
-$\frac{ {{1+m}} }{ {{a}} } + \frac{y}{ {{a}} } = 1$. Mal ${{a}}$: ${{1+m}} + y = {{a}}$, also $y = {{y}}$ Tage.
+$\frac{ {{1+m}} }{ {{a}} } + \frac{y}{ {{a}} } = 1$. Mal ${{a}}$: ${{1+m}} + y = {{a}}$, also $y = {{y}}$ Stunden.
 
-Insgesamt: $1 + {{y}} = {{y+1}}$ Tage.
+Insgesamt: $1 + {{y}} = {{y+1}}$ Stunden.
 ```
 
 ::: {.hint}
-Rechne zuerst aus, welchen Anteil beide am ersten Tag schaffen. Der Rest bleibt für Mia.
+Rechne zuerst aus, welchen Anteil beide in der ersten Stunde schaffen. Der Rest bleibt für Mia.
 :::
 
 **Aufgabe 2** ★★ 🥜 Mischung zum Selbstkostenpreis
@@ -393,9 +393,9 @@ Rechne zuerst aus, welchen Anteil beide am ersten Tag schaffen. Der Rest bleibt 
 #|   p2 = p1 + 6
 #|   q = p1 + 2
 #|   x0 = m1//2
-Eine Schülerfirma mischt Studentenfutter: {{m1}} kg Nüsse zu je {{p1}} € pro kg werden mit Trockenfrüchten zu {{p2}} € pro kg gemischt. Die Mischung soll {{q}} € pro kg kosten.
+Eine Schülerfirma mischt Studentenfutter: {{m1}} kg Trockenfrüchte zu je {{p1}} € pro kg werden mit Nüssen zu {{p2}} € pro kg gemischt. Die Mischung soll {{q}} € pro kg kosten.
 
-Wie viele kg Trockenfrüchte werden gebraucht?
+Wie viele kg Nüsse werden gebraucht?
 
 _[{{x0}}] kg
 #| loesung

@@ -32,3 +32,7 @@ Alle Zufallsformeln in 02, 03, 04 und alle Test-Lösungen von Hand nachgerechnet
 ## Gesamturteil
 
 Mathematik, Definitionsmengen und Scheinlösungen sind durchgehend korrekt, die Zufallspools sind sauber konstruiert (alle Lösungen ganzzahlig, keine Division durch 0, Bedingungen greifen). Zwei echte Fehler in der Darstellung (fehlender Aufgabentext, irreführendes Label) müssen vor Freigabe behoben werden. Danach noch Sterne/Realismus in der Sachaufgaben-Lektion und die Scheinlösungs-Vielfalt nachschärfen; Lektion 01 wurde nicht geprüft.
+
+## Nachbesserung (erledigt)
+A beide, gl-18/gl-19b gemischt (Zufallsschalter), Sterne (kue-8, gl-11, sa-3/8/9, ein-5), sa-10/sa-11/gl-9 Realismus, Test-Punkte (20 P.). Lektion 01 gegengelesen: nur Stern ein-5.
+Offen: alle C-Punkte; Test Aufg. 8/9 jetzt beide ohne vorgegebene Gleichung.

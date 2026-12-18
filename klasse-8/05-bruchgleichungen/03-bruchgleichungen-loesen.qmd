@@ -100,15 +100,17 @@ Multipliziere mit dem Nenner, in dem das $x$ steht. Bei c) hilft es, über Kreuz
 
 ```{math-exercise}
 #| label: k8-bruchgl-4
+Löse: $\frac{3}{x} + \frac{1}{2} = 2$.
+
 $x =$ _[2]
 ```
 
 ::: {.hint}
-$\frac3x = \frac32$.
+Bestimme den Hauptnenner, hier $2x$, und multipliziere jeden Summanden damit.
 :::
 
 ::: {.solution}
-Löse: $\frac{3}{x} + \frac{1}{2} = 2$. Mit dem Hauptnenner $2x$: $6 + x = 4x$, also $x = 2$.
+Mit dem Hauptnenner $2x$: $6 + x = 4x$, also $x = 2$.
 :::
 
 **Aufgabe 4** ★★ Zwei Brüche mit gleichem Nenner
@@ -362,7 +364,7 @@ Multipliziere jeden Zähler mit dem Nenner der anderen Seite.
 #|   b = {2, 3}
 #|   q = {4, 5, 6, 8, 10}
 #|   p = K//q
-Für den Ausflug zu einem Festival mietet die Stufe einen Bus für {{K}} €. Weil {{b}} Personen kurzfristig absagen, zahlt jede der übrigen Personen {{p}} €. Die Gleichung ist $\frac{ {{K}} }{x - {{b}}} = {{p}}$.
+Für den Ausflug zu einem Festival mietet die Stufe einen Kleinbus für {{K}} €. Weil {{b}} Personen kurzfristig absagen, zahlt jede der übrigen Personen {{p}} €. Die Gleichung ist $\frac{ {{K}} }{x - {{b}}} = {{p}}$.
 
 Wie viele Personen hatten sich ursprünglich angemeldet?
 
@@ -423,7 +425,7 @@ $\frac{6}{3} = 2$ und $\frac{8}{4} = 2$ ✓
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ Rechte Seite mit Zahlenbrüchen
+**Aufgabe 1** ★★ Rechte Seite mit Zahlenbrüchen
 
 ```{math-exercise}
 #| label: k8-bruch-gl-11
@@ -652,15 +654,19 @@ Rechne beide Seiten getrennt aus. Nur wenn dieselbe Zahl herauskommt, ist $x$ ei
 #| zufall: |
 #|   a = 2..7
 #|   m = 1..4
-Löse $\frac{x + {{m}}}{x - {{a}}} = \frac{ {{a+m}} }{x - {{a}}}$.
+#|   s = {0, 1}
+#|   t = 1..3
+#|   x1 = a + t*s
+#|   n = x1 + m
+Löse $\frac{x + {{m}}}{x - {{a}}} = \frac{ {{n}} }{x - {{a}}}$.
 
-Nach dem Multiplizieren mit dem Nenner ergibt sich $x =$ _[{{a}}]
+Nach dem Multiplizieren mit dem Nenner ergibt sich $x =$ _[{{x1}}]
 
-Wie viele Lösungen hat die Gleichung? _[0]
+Wie viele Lösungen hat die Gleichung? _[{{s}}]
 #| loesung
-$D = \mathbb{Q} \setminus \{ {{a}} \}$. Mal $(x - {{a}})$: $x + {{m}} = {{a+m}}$, also $x = {{a}}$.
+$D = \mathbb{Q} \setminus \{ {{a}} \}$. Mal $(x - {{a}})$: $x + {{m}} = {{n}}$, also $x = {{x1}}$.
 
-${{a}}$ liegt nicht in $D$: Das ist eine Scheinlösung. Es gibt $0$ Lösungen.
+Liegt ${{x1}}$ in $D$? Ist das Ergebnis ${{a}}$, so ist es eine Scheinlösung und es gibt $0$ Lösungen; sonst gibt es $1$ Lösung. Hier: ${{s}}$ Lösung(en).
 ```
 
 ::: {.hint}
@@ -685,15 +691,19 @@ Vergleiche das Ergebnis mit der Zahl, die der Nenner verbietet.
 #|   w = 2..5
 #|   u = 1..3
 #|   v = w*s0 - u
+#|   s = {0, 1}
+#|   t = 1..3
+#|   e = a + t*s
+#|   n = c*e
 Löse. Hat die Gleichung keine Lösung, trage $0$ ein.
 
 a) $\frac{ {{p}} }{x - {{q}}} = {{r}}$, also $x =$ _[{{x0}}]
-b) $\frac{ {{c}}x }{x - {{a}}} = \frac{ {{c*a}} }{x - {{a}}}$, also $x =$ _[0]
+b) $\frac{ {{c}}x }{x - {{a}}} = \frac{ {{n}} }{x - {{a}}}$, also $x =$ _[{{e*s}}]
 c) $\frac{ {{u}} }{x} + \frac{ {{v}} }{x} = {{w}}$, also $x =$ _[{{s0}}]
 #| loesung
 a) Mal $(x - {{q}})$: ${{p}} = {{r}}(x - {{q}})$, also $x - {{q}} = {{d}}$ und $x = {{x0}}$.
 
-b) Mal $(x - {{a}})$: ${{c}}x = {{c*a}}$, also $x = {{a}}$. Das ist verboten ($D = \mathbb{Q} \setminus \{ {{a}} \}$): keine Lösung, also $0$.
+b) Mal $(x - {{a}})$: ${{c}}x = {{n}}$, also $x = {{e}}$. Ist das ${{a}}$, ist es verboten ($D = \mathbb{Q} \setminus \{ {{a}} \}$): keine Lösung, also $0$. Sonst ist ${{e}}$ die Lösung. Hier: ${{e*s}}$.
 
 c) Zusammenfassen: $\frac{ {{u+v}} }{x} = {{w}}$. Mal $x$: ${{u+v}} = {{w}}x$, also $x = {{s0}}$.
 ```
