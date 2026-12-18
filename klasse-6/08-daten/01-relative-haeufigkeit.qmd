@@ -20,6 +20,8 @@ Die relative Häufigkeit ist ein **Anteil**: Du teilst die Anzahl der Treffer du
 
 ::: {.merke}
 $\text{relative Häufigkeit} = \text{Anzahl} : \text{Gesamtzahl}$ (Bruch kürzen oder Dezimalzahl ausrechnen).
+
+Alle relativen Häufigkeiten zusammen ergeben **1** (das Ganze, $=100\,\%$). Trifft es auf alle zu, ist sie $1$; trifft es auf niemanden zu, ist sie $0$. Den Anteil „alle übrigen“ rechnest du deshalb als $1 - \text{(bekannte Anteile)}$.
 :::
 
 ### Vorgemacht
@@ -281,7 +283,37 @@ Zähle erst jede Frucht. Die Gesamtzahl ist $20$. Prüfe zum Schluss: Alle Proze
 Apfel 8, Banane 6, Erdbeere 4, Kiwi 2 (zusammen 20). Prozent: $\frac{8}{20} = 40\,\%$, $\frac{6}{20} = 30\,\%$, $\frac{4}{20} = 20\,\%$, $\frac{2}{20} = 10\,\%$.
 :::
 
-**Aufgabe 5** ⭐ Knobelaufgabe: 🏫 In einer Klasse sind weniger als 30 Kinder. Genau $12\,\%$ von ihnen kommen mit dem Roller. Wie viele Kinder sind in der Klasse?
+**Aufgabe 5** ★★★ 🏀 Zwei Klassen im Vergleich
+
+```{math-exercise}
+#| label: k6-daten-rel-17
+#| field-labels: Klasse A in %, Klasse B in %, Unterschied
+#| zufall: |
+#|   na = {20, 25, 50}
+#|   nb = {20, 25, 50}
+#|   ka = 3..17
+#|   kb = 3..17
+#|   bedingung: ka < na
+#|   bedingung: kb < nb
+#|   bedingung: na != nb
+#|   pa = ka*100//na
+#|   pb = kb*100//nb
+#|   bedingung: pa != pb
+#|   d = abs(pa - pb)
+Bei einer Umfrage zur Basketball-AG sagen in Klasse A ${{ka}}$ von ${{na}}$ Kindern „Ja“, in Klasse B ${{kb}}$ von ${{nb}}$ Kindern. Die Klassen sind verschieden groß, deshalb vergleichst du in Prozent.
+
+Klasse A: _[{{pa}}] %
+Klasse B: _[{{pb}}] %
+Unterschied der beiden Werte (Prozentpunkte): _[{{d}}]
+#| loesung
+A: $\frac{ {{ka}} }{ {{na}} } = {{pa}}\,\%$. B: $\frac{ {{kb}} }{ {{nb}} } = {{pb}}\,\%$. Unterschied: ${{d}}$ Prozentpunkte.
+```
+
+::: {.hint}
+Erweitere beide Brüche auf den Nenner 100. Die Klassengrößen sind verschieden, die Prozente sind vergleichbar.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: 🏫 In einer Klasse sind weniger als 30 Kinder. Genau $12\,\%$ von ihnen kommen mit dem Roller. Wie viele Kinder sind in der Klasse?
 
 ```{math-exercise}
 #| label: k6-daten-rel-16

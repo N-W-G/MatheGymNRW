@@ -156,7 +156,33 @@ Rest: $100\,\% - {{p1}}\,\% - {{p2}}\,\% - {{p3}}\,\% = {{r}}\,\%$. Winkel: ${{r
 Erst den fehlenden Anteil bestimmen, dann den Winkel.
 :::
 
-**Aufgabe 6** ⭐ Knobelaufgabe: Ein Kreisdiagramm hat drei Sektoren A, B und C. Sektor A ist doppelt so groß wie B, und B ist dreimal so groß wie C. Wie groß ist der Winkel von C?
+**Aufgabe 6** ★★★ 🔍 Fehler finden
+
+```{math-exercise}
+#| label: k6-daten-kreis-15
+#| field-labels: richtiger Winkel, Fehler in Grad
+#| zufall: |
+#|   n = {30, 40, 45, 60, 72}
+#|   k = 3..14
+#|   bedingung: k < n // 2
+#|   bedingung: (360*k) % n == 0
+#|   w = 360*k//n
+#|   bedingung: w != k
+#|   f = w - k
+Ben zeichnet ein Kreisdiagramm für ${{n}}$ Kinder. Für die ${{k}}$ Kinder, die „Fahrrad“ wählen, zeichnet er einen Sektor mit ${{k}}^\circ$, weil er einfach die Kinderzahl als Winkel genommen hat. Das ist falsch.
+
+Wie groß muss der Winkel richtig sein? _[{{w}}]$^\circ$
+
+Um wie viel Grad hat sich Ben vertan? _[{{f}}]$^\circ$
+#| loesung
+Richtig: $\frac{ {{k}} }{ {{n}} } \cdot 360^\circ = {{w}}^\circ$. Ben zeichnete ${{k}}^\circ$, der Unterschied ist ${{w}}^\circ - {{k}}^\circ = {{f}}^\circ$.
+```
+
+::: {.hint}
+Der ganze Kreis ($360^\circ$) steht für **alle** Kinder, nicht für ein Kind je Grad.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Ein Kreisdiagramm hat drei Sektoren A, B und C. Sektor A ist doppelt so groß wie B, und B ist dreimal so groß wie C. Wie groß ist der Winkel von C?
 
 ```{math-exercise}
 #| label: k6-daten-kreis-6

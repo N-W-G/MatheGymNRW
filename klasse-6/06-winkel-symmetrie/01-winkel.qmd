@@ -1,6 +1,6 @@
 ---
 title: "Winkel messen und benennen"
-description: "Winkelarten benennen, Winkel mit dem Geodreieck messen und schätzen."
+description: "Winkelarten benennen, Winkel mit dem Geodreieck messen, schätzen und zeichnen."
 engine: markdown
 ---
 
@@ -874,4 +874,129 @@ Schätze den Winkel zuerst selbst, dann vergleiche mit den beiden Schätzungen.
 
 ::: {.solution}
 Der Winkel ist etwa $65°$. Mia liegt mit $50°$ um $15°$ daneben, Ben mit $75°$ um $10°$ daneben. Ben liegt näher.
+:::
+
+## 4 · Winkel zeichnen (mit dem Geodreieck)
+
+Zum **Zeichnen** nutzt du dieselben zwei Skalen wie beim Messen, nur in umgekehrter Reihenfolge: Du zeichnest zuerst den ersten Schenkel, legst das Geodreieck mit der Null-Linie darauf (Mittelpunkt auf dem Scheitel), markierst die gewünschte Gradzahl und ziehst den zweiten Schenkel vom Scheitel durch die Marke. Hier übst du die Schritte am Bild – ein Stift ist nicht nötig.
+
+::: {.merke}
+- Zeigt der erste Schenkel nach **rechts**, markierst du die Zahl auf der **äußeren** Skala.
+- Zeigt er nach **links**, markierst du die Zahl auf der **inneren** (grauen) Skala.
+- An derselben Stelle stehen auf den beiden Skalen zwei Zahlen, die zusammen $180$ ergeben.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Einen Winkel von 70° zeichnen"}
+Du sollst einen Winkel von $70°$ zeichnen. Der erste Schenkel soll nach rechts zeigen.
+
+::: {.schritt frage="Welche Skala nimmst du?"}
+Der erste Schenkel zeigt nach **rechts**, also die **äußere** Skala.
+:::
+
+::: {.schritt frage="Wo setzt du die Marke?"}
+Bei der **70** der äußeren Skala (mit dem Bleistift ein kleiner Punkt).
+:::
+
+::: {.schritt}
+Vom Scheitel durch die Marke den zweiten Schenkel ziehen. **Kontrolle:** Der Winkel soll spitz aussehen, $70 < 90$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Erster Schenkel rechts
+
+```{math-exercise}
+#| label: k6-winkel-zeichnen-1
+#| zufall: |
+#|   w = {25, 35, 40, 55, 65, 75, 85}
+Du sollst einen Winkel von ${{w}}°$ zeichnen. Der erste Schenkel zeigt nach **rechts**. Bei welcher Zahl der äußeren Skala setzt du die Marke?
+
+Marke bei: _[{{w}}]
+#| loesung
+Der erste Schenkel zeigt nach rechts, also die äußere Skala: Marke bei der ${{w}}$.
+```
+
+::: {.hint}
+Zeigt der erste Schenkel nach rechts, beginnt die äußere Skala dort bei 0.
+:::
+
+**Aufgabe 2** ★ Erster Schenkel links
+
+```{math-exercise}
+#| label: k6-winkel-zeichnen-2
+#| field-labels: innere Skala, äußere Skala
+#| zufall: |
+#|   w = {105, 115, 125, 135, 145, 155}
+Du sollst einen Winkel von ${{w}}°$ zeichnen. Der erste Schenkel zeigt nach **links**. Bei welcher Zahl der **inneren** Skala setzt du die Marke? Welche Zahl steht an derselben Stelle auf der äußeren Skala?
+
+innere Skala: _[{{w}}] äußere Skala: _[{{180-w}}]
+#| loesung
+Der erste Schenkel zeigt nach links, also gilt die innere Skala: Marke bei ${{w}}$. An derselben Stelle steht auf der äußeren Skala $180 - {{w}} = {{180-w}}$.
+```
+
+::: {.hint}
+Die beiden Zahlen an einer Stelle ergeben zusammen $180$.
+:::
+
+**Aufgabe 3** ★★ Die Marke ist gesetzt
+
+{{< include _svg/zeichnen_marke.html >}}
+
+```{math-exercise}
+#| label: k6-winkel-zeichnen-3
+#| field-labels: erster Schenkel rechts, erster Schenkel links
+Im Bild ist die Marke gesetzt. Sie liegt bei $65$ auf der äußeren Skala. Du ziehst den zweiten Schenkel vom Scheitel durch die Marke. Wie groß ist der Winkel, wenn der erste Schenkel nach **rechts** zeigt? Und wie groß, wenn der erste Schenkel nach **links** zeigt?
+
+nach rechts: _[65]° nach links: _[115]°
+```
+
+::: {.hint}
+Rechts gilt die äußere Skala. Links die innere: Sie zeigt an dieser Stelle $180 - 65$.
+:::
+
+::: {.solution}
+Nach rechts: äußere Skala, $65°$. Nach links: innere Skala, $180° - 65° = 115°$.
+:::
+
+**Aufgabe 4** ★★ 📐 Winkel ergänzen
+
+{{< include _svg/zeichnen_ergaenzen.html >}}
+
+```{math-exercise}
+#| label: k6-winkel-zeichnen-4
+#| field-labels: Nebenwinkel, Summe
+Im Bild ist ein Winkel von $50°$ gezeichnet (blau und grün). Du verlängerst den blauen Schenkel über den Scheitel hinaus nach links zu einer geraden Linie. Wie groß ist der Winkel zwischen dem grünen Schenkel und der Verlängerung? Wie groß ist die Summe der beiden Winkel?
+
+Winkel auf der anderen Seite: _[130]° Summe: _[180]°
+```
+
+::: {.hint}
+Eine gerade Linie ist ein gestreckter Winkel.
+:::
+
+::: {.solution}
+Gestreckter Winkel $180°$: $180° - 50° = 130°$. Beide zusammen ergeben $180°$.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+{{< include _svg/zeichnen_fehler.html >}}
+
+```{math-exercise}
+#| label: k6-winkel-zeichnen-5
+#| field-labels: wirklich gezeichnet, Zahl an der Marke
+Lea wollte $70°$ zeichnen. Ihr erster Schenkel (blau) zeigt nach **links**, trotzdem hat sie die Marke bei $70$ auf der **äußeren** Skala gesetzt (Bild). Wie groß ist ihr Winkel wirklich? Bei welcher Zahl hätte sie die Marke setzen müssen (innere Skala)?
+
+wirklich gezeichnet: _[110]° richtige Marke bei: _[70]
+```
+
+::: {.hint}
+Beim ersten Schenkel links gilt die innere Skala.
+:::
+
+::: {.solution}
+Bei der äußeren $70$ zeigt die innere Skala $180 - 70 = 110$: Lea hat $110°$ gezeichnet. Richtig wäre die $70$ auf der **inneren** Skala.
 :::

@@ -143,3 +143,128 @@ Bilde Paare von außen nach innen: $1 + 20$, $2 + 19$, … Wie viele solcher Paa
 ::: {.solution}
 Jedes Paar ergibt 21, es gibt 10 Paare: $10 \cdot 21 = 210$. (So soll schon der junge Carl Friedrich Gauß gerechnet haben.)
 :::
+
+## Kurzschreibweise: Potenzen
+
+Wenn derselbe Faktor mehrmals vorkommt, schreibt man kürzer: $2 \cdot 2 \cdot 2 = 2^3$.
+
+::: {.merke}
+- $2^3$ heißt **Potenz**. Die **Basis** $2$ ist der Faktor, der **Exponent** $3$ sagt, wie oft er vorkommt.
+- $2^3 = 2 \cdot 2 \cdot 2 = 8$ (nicht $2 \cdot 3$!)
+- $a^1 = a$, und $a^2$ liest man „a hoch zwei“.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Potenz ausrechnen"}
+Berechne $3^4$.
+
+::: {.schritt frage="Welche Zahl ist die Basis, welche der Exponent?"}
+Basis $3$, Exponent $4$: Die $3$ kommt viermal als Faktor vor.
+:::
+
+::: {.schritt}
+$3^4 = 3 \cdot 3 \cdot 3 \cdot 3$
+:::
+
+::: {.schritt}
+Von links nach rechts: $3 \cdot 3 = 9$, $9 \cdot 3 = 27$, $27 \cdot 3 = 81$. Also $3^4 = 81$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ Potenz ausrechnen
+
+```{math-exercise}
+#| label: k5-rechnen-pot-1
+#| zufall: |
+#|   b = 2..9
+#|   e = 2..4
+#|   w = b^e
+Berechne ${{b}}^{ {{e}} }$.
+
+Ergebnis: _[{{w}}]
+#| loesung
+${{b}}^{ {{e}} }$ bedeutet: ${{b}}$ kommt {{e}}-mal als Faktor vor. Ergebnis: ${{w}}$.
+```
+
+::: {.hint}
+Schreibe die Potenz erst als Produkt, dann rechne Schritt für Schritt.
+:::
+
+**Aufgabe 9** ★ Kurz schreiben
+
+```{math-exercise}
+#| label: k5-rechnen-pot-2
+#| field-labels: Basis, Exponent
+Schreibe als Potenz: $5 \cdot 5 \cdot 5 \cdot 5$. Gib die Basis und den Exponenten an.
+
+Basis: _[5] Exponent: _[4]
+```
+
+::: {.hint}
+Zähle, wie oft die Zahl als Faktor vorkommt.
+:::
+
+::: {.solution}
+Der Faktor $5$ kommt viermal vor: $5^4$.
+:::
+
+**Aufgabe 10** ★★ Potenzen berechnen
+
+```{math-exercise}
+#| label: k5-rechnen-pot-3
+#| field-labels: a, b, c, d
+Berechne:
+
+a) $2^5 =$ _[32]
+b) $10^3 =$ _[1000]
+c) $4^3 =$ _[64]
+d) $5^1 \cdot 7^2 =$ _[245]
+```
+
+::: {.hint}
+Bei d) zuerst die Potenzen, dann malnehmen.
+:::
+
+::: {.solution}
+a) $32$ b) $10 \cdot 10 \cdot 10 = 1\,000$ c) $4 \cdot 4 \cdot 4 = 64$ d) $5 \cdot 49 = 245$
+:::
+
+**Aufgabe 11** ★★ 📱 Sachaufgabe: Kettenbrief
+
+```{math-exercise}
+#| label: k5-rechnen-pot-4
+#| field-labels: Personen in Runde 3, Personen in Runde 4
+Mia schickt eine Nachricht an 3 Freunde. Jeder von ihnen leitet sie an 3 weitere Personen weiter, und so geht es jede Runde weiter. In Runde 1 erfahren es 3 Personen, in Runde 2 sind es $3 \cdot 3$ neue Personen.
+
+Wie viele Personen erfahren es neu in Runde 3 und in Runde 4?
+
+Runde 3: _[27] Runde 4: _[81]
+```
+
+::: {.hint}
+Jede Runde wird mit $3$ malgenommen: Runde 3 sind $3^3$ Personen.
+:::
+
+::: {.solution}
+Runde 3: $3^3 = 27$ Personen. Runde 4: $3^4 = 81$ Personen.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k5-rechnen-pot-5
+Vergleiche $2^4$ und $4^2$ und bestimme $2^4 + 4^2$.
+
+Summe: _[32]
+```
+
+::: {.hint}
+Rechne beide Potenzen einzeln aus. Merke: Basis und Exponent vertauschen ist nicht dasselbe.
+:::
+
+::: {.solution}
+$2^4 = 16$ und $4^2 = 16$ (hier gleich!). Summe $32$.
+:::
