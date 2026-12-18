@@ -1,0 +1,296 @@
+---
+title: "Terme vereinfachen"
+description: "Gleichartige Terme zusammenfassen und Produkte vereinfachen."
+engine: markdown
+---
+
+Lange Terme werden übersichtlicher, wenn du sie vereinfachst. Das ändert ihren Wert nicht: Für jede eingesetzte
+Zahl kommt dasselbe heraus.
+
+::: {.merke}
+- **Gleichartige Terme** (gleiche Variablen mit gleichen Exponenten) kann man zusammenfassen: $3x + 5x = 8x$, aber $3x + 5y$ bleibt.
+- **Produkte**: Zahlen mal Zahlen, Variablen mal Variablen: $3a \cdot 4b = 12ab$, $\;2x \cdot 5x = 10x^2$.
+- Gib Terme z. B. als `8*x` oder `8x` ein.
+:::
+
+## 1 · Gleichartige Terme zusammenfassen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zusammenfassen"}
+Vereinfache $5x + 3y - 2x + 4 + y$.
+
+::: {.schritt frage="Welche Summanden gehören zusammen?"}
+Sortiere nach Art: $x$-Terme, $y$-Terme und reine Zahlen. Das Vorzeichen gehört zum Term davor:
+$(5x - 2x) + (3y + y) + 4$.
+:::
+
+::: {.schritt}
+Fasse jede Gruppe zusammen: $3x + 4y + 4$.
+
+::: {.warum}
+$3x$, $4y$ und $4$ sind nicht gleichartig: Du kannst sie nicht weiter zusammenfassen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k7-term-verein-1
+#| vars: x, a, b
+#| field-labels: a, b
+a) $4x + 7x - 2x =$ __[9*x]
+b) $5a + 3b - 2a + b =$ __[3*a + 4*b]
+```
+
+::: {.hint}
+Sortiere nach Variablen.
+:::
+
+::: {.solution}
+a) $9x$ b) $3a + 4b$
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k7-terme-ver-1
+#| vars: x, y, a
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 3..9
+#|   b = 2..8
+#|   k = 3..9
+#|   m = 2..6
+#|   n = 1..4
+#|   bedingung: a > b
+#|   bedingung: k + m > n
+a) ${{a}}x + {{b}}x =$ _[{{a+b}}*x]
+b) ${{a}}y - {{b}}y =$ _[{{a-b}}*y]
+c) ${{k}}a + {{m}}a - {{n}}a =$ _[{{k+m-n}}*a]
+#| loesung
+a) ${{a+b}}x$ b) ${{a-b}}y$ c) ${{k+m-n}}a$
+```
+
+::: {.hint}
+Nur die Zahlen vor der gleichen Variable werden verrechnet, die Variable bleibt stehen.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k7-terme-ver-2
+#| vars: x, y
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 3..9
+#|   b = 1..9
+#|   c = 1..2
+#|   d = 1..9
+#|   e = 4..9
+#|   bedingung: a > c
+#|   bedingung: e > c
+a) ${{a}}x + {{b}} + {{c}}x + {{d}} =$ _[{{a+c}}*x+{{b+d}}]
+b) ${{a}}x + {{b}}y - {{c}}x + {{d}}y =$ _[{{a-c}}*x+{{b+d}}*y]
+c) ${{e}}x^2 + {{b}}x - {{c}}x^2 + {{d}}x =$ _[{{e-c}}*x^2+{{b+d}}*x]
+#| loesung
+a) ${{a+c}}x + {{b+d}}$ b) ${{a-c}}x + {{b+d}}y$ c) ${{e-c}}x^2 + {{b+d}}x$ ($x^2$ und $x$ sind nicht gleichartig).
+```
+
+::: {.hint}
+$x$ und $x^2$ sind verschiedene Arten, sie dürfen nicht zusammengefasst werden.
+:::
+
+**Aufgabe 4** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-ver-3
+#| vars: x
+#| zufall: |
+#|   k = 2..4
+#|   m = 2..4
+#|   a = 6..15
+#|   b = 1..5
+Eine Skate-Bahn hat drei Abschnitte. Der erste ist $x$ m lang, der zweite ${{k}}x + {{a}}$ m, der dritte ${{m}}x - {{b}}$ m. Wie lang ist die Bahn insgesamt? Gib einen vereinfachten Term in Metern an.
+
+Gesamtlänge: _[{{1+k+m}}*x+{{a-b}}]
+#| loesung
+$x + ({{k}}x + {{a}}) + ({{m}}x - {{b}}) = {{1+k+m}}x + {{a-b}}$.
+```
+
+::: {.hint}
+Addiere die drei Längen und fasse zusammen. Vergiss nicht, dass $x$ allein $1x$ bedeutet.
+:::
+
+**Aufgabe 5** ★★★ Lücken füllen
+
+```{math-exercise}
+#| label: k7-terme-ver-4
+#| vars: x
+#| field-labels: Zahl, Term
+#| zufall: |
+#|   a = 2..6
+#|   b = 2..6
+#|   s = 14..20
+#|   c = 2..9
+#|   d = 1..9
+Setze ein, damit die Gleichung für jedes $x$ stimmt.
+
+${{a}}x + \square x + {{b}}x = {{s}}x$. Für $\square$ gehört hierhin die Zahl: _[{{s-a-b}}]
+
+${{a}}x + \square = {{a+c}}x + {{d}}$. Für $\square$ gehört hierhin der Term: _[{{c}}*x+{{d}}]
+#| loesung
+${{s}} - {{a}} - {{b}} = {{s-a-b}}$. Zweite Zeile: ${{a+c}}x + {{d}} - {{a}}x = {{c}}x + {{d}}$.
+```
+
+::: {.hint}
+Frage dich: Was fehlt noch, damit das Ergebnis herauskommt? Es hilft, rückwärts zu rechnen.
+:::
+
+## 2 · Produkte vereinfachen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Produkte vereinfachen"}
+Vereinfache $4x \cdot 3x^2$.
+
+::: {.schritt frage="Welche Faktoren sind Zahlen?"}
+Zahlen miteinander: $4 \cdot 3 = 12$.
+:::
+
+::: {.schritt frage="Und die Variablen?"}
+$x \cdot x^2 = x^3$ (Exponenten addieren, denn $x \cdot x \cdot x$ sind drei $x$).
+:::
+
+::: {.schritt}
+**Ergebnis:** $12x^3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k7-term-verein-2
+#| vars: x, a, b, y
+#| field-labels: a, b, c
+a) $3x \cdot 6 =$ __[18*x]
+b) $2a \cdot 7b =$ __[14*a*b]
+c) $4y \cdot 3y =$ __[12*y^2]
+```
+
+::: {.hint}
+Zahlen und Variablen getrennt multiplizieren.
+:::
+
+::: {.solution}
+a) $18x$ b) $14ab$ c) $12y^2$
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k7-terme-ver-5
+#| vars: a, b, m, n
+#| field-labels: a, b, c
+#| zufall: |
+#|   p = 2..9
+#|   q = 2..9
+a) ${{p}}m \cdot {{q}} =$ _[{{p*q}}*m]
+b) ${{p}}a \cdot {{q}}b =$ _[{{p*q}}*a*b]
+c) ${{p}}n \cdot {{q}}n =$ _[{{p*q}}*n^2]
+#| loesung
+a) ${{p*q}}m$ b) ${{p*q}}ab$ c) ${{p*q}}n^2$
+```
+
+::: {.hint}
+Erst die Zahlen multiplizieren, dann die Variablen: $n \cdot n = n^2$.
+:::
+
+**Aufgabe 8** ★★ 🧱 Sachaufgabe
+
+Ein Rechteck hat die Seiten $3x$ und $5$. Gib den Umfang und den Flächeninhalt als Term an.
+
+```{math-exercise}
+#| label: k7-term-verein-3
+#| vars: x
+#| field-labels: Umfang, Fläche
+Umfang: __[6*x + 10]
+Fläche: __[15*x]
+```
+
+::: {.hint}
+$u = 2 \cdot 3x + 2 \cdot 5$.
+:::
+
+::: {.solution}
+$u = 6x + 10$, $A = 15x$.
+:::
+
+**Aufgabe 9** ★★ Potenzen
+
+```{math-exercise}
+#| label: k7-terme-ver-6
+#| vars: x, y
+#| field-labels: a, b, c
+#| zufall: |
+#|   e = 2..4
+#|   f = 2..4
+#|   p = 2..6
+#|   q = 2..6
+a) $x^{{e}} \cdot x^{{f}} =$ _[x^{{e+f}}]
+b) ${{p}}x^{{e}} \cdot {{q}}x =$ _[{{p*q}}*x^{{e+1}}]
+c) ${{p}}x^2 \cdot {{q}}y^{{f}} =$ _[{{p*q}}*x^2*y^{{f}}]
+#| loesung
+a) $x^{{e+f}}$ (die Exponenten werden addiert) b) ${{p*q}}x^{{e+1}}$ c) ${{p*q}}x^2y^{{f}}$ (verschiedene Variablen bleiben getrennt).
+```
+
+::: {.hint}
+Gleiche Variablen: Exponenten addieren. $x$ allein hat den Exponenten 1.
+:::
+
+**Aufgabe 10** ★★★ 📦 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-ver-7
+#| vars: x
+#| field-labels: Volumen, Oberfläche
+#| zufall: |
+#|   a = 2..4
+#|   b = 2..4
+#|   c = 2..5
+Ein Quader hat die Kanten ${{a}}x$, ${{b}}x$ und ${{c}}$ (alles in cm). Gib das Volumen und die Oberfläche als vereinfachten Term an.
+
+Volumen: _[{{a*b*c}}*x^2]
+Oberfläche: _[{{2*a*b}}*x^2+{{2*a*c+2*b*c}}*x]
+#| loesung
+$V = {{a}}x \cdot {{b}}x \cdot {{c}} = {{a*b*c}}x^2$. Oberfläche: $2 \cdot {{a}}x \cdot {{b}}x + 2 \cdot {{a}}x \cdot {{c}} + 2 \cdot {{b}}x \cdot {{c}} = {{2*a*b}}x^2 + {{2*a*c+2*b*c}}x$.
+```
+
+::: {.hint}
+Der Quader hat drei verschiedene Seitenflächen, jede kommt zweimal vor. Fasse am Ende gleichartige Terme zusammen.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k7-terme-ver-8
+#| vars: x
+#| zufall: |
+#|   a = 2..6
+#|   m = 2..5
+#|   c = 2..6
+Welcher Term muss für $\square$ stehen, damit ${{a}}x \cdot \square + {{c}}x^2 = {{a*m+c}}x^2$ gilt?
+
+$\square =$ _[{{m}}*x]
+#| loesung
+${{a*m+c}}x^2 - {{c}}x^2 = {{a*m}}x^2$. Es gilt ${{a}}x \cdot {{m}}x = {{a*m}}x^2$, also $\square = {{m}}x$.
+```
+
+::: {.hint}
+Ziehe zuerst den Summanden ab, den du kennst. Womit musst du $ax$ multiplizieren, um den Rest zu bekommen? Prüfe zum Schluss durch Einsetzen.
+:::

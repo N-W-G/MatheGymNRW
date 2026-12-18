@@ -1,0 +1,145 @@
+---
+title: "Test: Terme"
+description: "Klassenarbeit zum Themenfeld, ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Terme aufstellen** (3 P.): Gib die Terme an. Schreibe Malpunkte als `*`.
+
+```{math-exercise}
+#| label: k7-terme-test-1
+#| thema: klasse-7/05-terme/01-aufstellen
+#| vars: x
+#| field-labels: a, b, c
+a) Die Summe aus dem 4-Fachen von $x$ und 7: _[4*x+7]
+b) Das 5-Fache der Differenz aus $x$ und 3: _[5*(x-3)]
+c) Das Quadrat von $x$, vermindert um 6: _[x^2-6]
+```
+
+::: {.solution}
+a) $4x + 7$ b) $5(x - 3)$ c) $x^2 - 6$
+:::
+
+**Aufgabe 2 – Terme auswerten** (3 P.): Berechne den Wert des Terms.
+
+```{math-exercise}
+#| label: k7-terme-test-2
+#| thema: klasse-7/05-terme/01-aufstellen
+#| field-labels: a, b, c
+a) $3x + 8$ für $x = 5$: _[23]
+b) $x^2 - 4x + 1$ für $x = 6$: _[13]
+c) $2a + 3b$ für $a = 4$ und $b = 7$: _[29]
+```
+
+::: {.solution}
+a) $15 + 8 = 23$ b) $36 - 24 + 1 = 13$ c) $8 + 21 = 29$
+:::
+
+**Aufgabe 3 – Terme vereinfachen** (5 P.): Fasse so weit wie möglich zusammen. Erst zwei Summen, dann drei Produkte.
+
+```{math-exercise}
+#| label: k7-terme-test-3
+#| thema: klasse-7/05-terme/02-vereinfachen
+#| vars: x, a, b
+#| field-labels: a, b, c, d, e
+a) $7x + 5 - 3x + 2 =$ _[4*x+7]
+b) $9a + 4b - 5a - b =$ _[4*a+3*b]
+c) $6x \cdot 4 =$ _[24*x]
+d) $3a \cdot 5b =$ _[15*a*b]
+e) $4x^2 \cdot 3x =$ _[12*x^3]
+```
+
+::: {.solution}
+a) $4x + 7$ b) $4a + 3b$ c) $24x$ d) $15ab$ e) $12x^3$
+:::
+
+**Aufgabe 4 – Klammern auflösen** (4 P.): Löse die Klammern auf und vereinfache.
+
+```{math-exercise}
+#| label: k7-terme-test-4
+#| thema: klasse-7/05-terme/03-klammern
+#| vars: x
+#| field-labels: a, b, c, d
+a) $5x + (3x - 2) =$ _[8*x-2]
+b) $9x - (4x + 6) =$ _[5*x-6]
+c) $4(x + 7) =$ _[4*x+28]
+d) $3(2x - 5) =$ _[6*x-15]
+```
+
+::: {.solution}
+a) $8x - 2$ b) $9x - 4x - 6 = 5x - 6$ c) $4x + 28$ d) $6x - 15$
+:::
+
+**Aufgabe 5 – Ausklammern** (3 P.): Klammere den gemeinsamen Faktor so weit wie möglich aus. In a) steht die 3 schon da, trage den Inhalt der Klammer ein.
+
+```{math-exercise}
+#| label: k7-terme-test-5
+#| thema: klasse-7/05-terme/03-klammern
+#| vars: x
+#| form: factored
+#| field-labels: a, b, c
+a) $6x + 15 = 3 \cdot ($ _[2*x+5] $)$
+b) $x^2 + 9x =$ _[x*(x+9)]
+c) $8x^2 - 12x =$ _[4*x*(2*x-3)]
+```
+
+::: {.solution}
+a) $3(2x + 5)$ b) $x(x + 9)$ c) $4x(2x - 3)$
+:::
+
+**Aufgabe 6 – Binomische Formeln anwenden** (4 P.): Multipliziere aus.
+
+```{math-exercise}
+#| label: k7-terme-test-6
+#| thema: klasse-7/05-terme/04-binomisch
+#| vars: x
+#| form: expanded
+#| field-labels: a, b, c, d
+a) $(x + 6)^2 =$ _[x^2+12*x+36]
+b) $(x - 5)^2 =$ _[x^2-10*x+25]
+c) $(x + 8)(x - 8) =$ _[x^2-64]
+d) $(2x + 3)^2 =$ _[4*x^2+12*x+9]
+```
+
+::: {.solution}
+a) $x^2 + 12x + 36$ b) $x^2 - 10x + 25$ c) $x^2 - 64$ d) $4x^2 + 12x + 9$
+:::
+
+**Aufgabe 7 – Binomische Formeln rückwärts** (3 P.): Schreibe als Produkt (Potenz oder Klammern).
+
+```{math-exercise}
+#| label: k7-terme-test-7
+#| thema: klasse-7/05-terme/04-binomisch
+#| vars: x
+#| form: factored
+#| field-labels: a, b, c
+a) $x^2 + 14x + 49 =$ _[(x+7)^2]
+b) $x^2 - 100 =$ _[(x+10)*(x-10)]
+c) $9x^2 - 12x + 4 =$ _[(3*x-2)^2]
+```
+
+::: {.solution}
+a) $(x + 7)^2$ b) $(x + 10)(x - 10)$ c) $(3x - 2)^2$
+:::
+
+**Aufgabe 8 – Sachaufgabe Beet** (3 P.): Ein rechteckiges Beet ist $x$ m breit und $(x + 5)$ m lang. Gib den Umfang und die Fläche als ausmultiplizierten Term an, dann die Fläche für $x = 3$.
+
+```{math-exercise}
+#| label: k7-terme-test-8
+#| thema: klasse-7/05-terme/01-aufstellen
+#| vars: x
+#| field-labels: Umfang (m), Fläche (m²), Fläche für x=3 (m²)
+Umfang: _[4*x+10]
+Fläche: _[x^2+5*x]
+Fläche für $x = 3$: _[24]
+```
+
+::: {.solution}
+$u = 2x + 2(x + 5) = 4x + 10$. $A = x(x + 5) = x^2 + 5x$. Für $x = 3$: $9 + 15 = 24$ m².
+:::
+
+:::
