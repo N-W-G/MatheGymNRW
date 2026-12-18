@@ -1,6 +1,6 @@
 ---
 title: "Teiler und Vielfache"
-description: "Teiler und Vielfache einer Zahl finden, Teilermengen und Vielfachenmengen."
+description: "Teiler und Vielfache einer Zahl finden, Teilerpaare, Sachaufgaben."
 engine: markdown
 ---
 
@@ -10,15 +10,51 @@ engine: markdown
 - $a$ ist ein **Teiler** von $b$, wenn $b : a$ ohne Rest aufgeht. Man schreibt $a \mid b$ (z. B. $6 \mid 24$).
 - Die **Vielfachen** von $a$ sind $a, 2a, 3a, \ldots$ – z. B. Vielfache von 7: $7, 14, 21, 28, \ldots$
 - Teiler findest du paarweise: $24 = 1 \cdot 24 = 2 \cdot 12 = 3 \cdot 8 = 4 \cdot 6$.
+- Jede Zahl hat mindestens die Teiler $1$ und sich selbst.
 :::
 
 ::: {.beispiel}
 $T_{36} = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$ – neun Teiler, weil $6 \cdot 6 = 36$ ein Paar aus zwei gleichen Zahlen ist.
 :::
 
-## Deine Aufgaben
+## 1 · Teiler finden
 
-**Aufgabe 1:** Wie viele Teiler haben die Zahlen?
+Mit $T_{n}$ bezeichnet man die Menge aller Teiler von $n$. Um keinen Teiler zu vergessen, gehst du der Reihe nach vor:
+$1, 2, 3, \ldots$ ausprobieren und jedes Mal das passende Gegenstück notieren.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Alle Teiler von 30"}
+Bestimme alle Teiler von $30$.
+
+::: {.schritt frage="Mit welcher Zahl fängst du an?"}
+**Mit 1 beginnen:** $1 \cdot 30 = 30$. Also sind $1$ und $30$ Teiler.
+:::
+
+::: {.schritt frage="Geht 30 durch 2? Durch 3? Durch 4?"}
+**Der Reihe nach probieren:** $30 : 2 = 15$ geht auf (Paar $2$ und $15$), $30 : 3 = 10$ geht auf (Paar $3$ und $10$),
+$30 : 4$ geht nicht auf, $30 : 5 = 6$ geht auf (Paar $5$ und $6$).
+:::
+
+::: {.schritt}
+**Aufhören:** Die nächste Zahl, $6$, kam schon als Gegenstück vor. Jetzt sind alle Paare gefunden.
+
+::: {.warum}
+Ab hier würden dieselben Paare nur rückwärts erscheinen. Man muss nur bis zu der Zahl probieren, deren Gegenstück
+kleiner oder gleich ihr selbst wäre.
+:::
+:::
+
+::: {.schritt}
+**Ergebnis:** $T_{30} = \{1, 2, 3, 5, 6, 10, 15, 30\}$ – das sind $8$ Teiler.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Wie viele Teiler haben die Zahlen?
 
 ```{math-exercise}
 #| label: k6-teiler-tv-1
@@ -26,76 +62,235 @@ $T_{36} = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$ – neun Teiler, weil $6 \cdot 6 = 3
 a) 12: _[6]
 b) 17: _[2]
 c) 36: _[9]
+#| loesung
+a) $12 = 1 \cdot 12 = 2 \cdot 6 = 3 \cdot 4$ → 1, 2, 3, 4, 6, 12 → **6** Teiler
+b) 17 lässt sich nur durch $1$ und $17$ teilen → **2** Teiler
+c) 1, 2, 3, 4, 6, 9, 12, 18, 36 → **9** Teiler (siehe Beispiel)
 ```
 
 ::: {.hint}
 Suche Teilerpaare: $12 = 1 \cdot 12 = 2 \cdot 6 = 3 \cdot 4$.
 :::
 
-::: {.solution}
-a) 1, 2, 3, 4, 6, 12 → 6 b) 1, 17 → 2 c) 9 (siehe Beispiel)
-:::
-
-**Aufgabe 2:** Gib das 5. und das 12. Vielfache von 8 an.
+**Aufgabe 2** ★ Teilerpaar ergänzen
 
 ```{math-exercise}
-#| label: k6-teiler-tv-2
-#| field-labels: 5., 12.
-5. Vielfaches: _[40]
-12. Vielfaches: _[96]
+#| label: k6-teiler-tv-6
+#| zufall: |
+#|   a = 3..9
+#|   b = 11..19
+#|   n = a*b
+Ergänze das Teilerpaar: ${{n}} = {{a}} \cdot$ _[{{b}}]
+#| loesung
+${{n}} : {{a}} = {{b}}$, also ${{n}} = {{a}} \cdot {{b}}$. Die Zahlen ${{a}}$ und ${{b}}$ sind beides Teiler von ${{n}}$.
 ```
 
 ::: {.hint}
-Das $n$-te Vielfache von 8 ist $n \cdot 8$.
+Das fehlende Gegenstück bekommst du durch eine Division.
 :::
 
-::: {.solution}
-$40$ und $96$.
-:::
+**Aufgabe 3** ★★ Größter und kleinster Teiler
 
-**Aufgabe 3:** Welches ist der größte Teiler von 60, der kleiner als 60 ist? Und der kleinste Teiler größer als 1?
+Welches ist der größte Teiler von 60, der kleiner als 60 ist? Und der kleinste Teiler größer als 1?
 
 ```{math-exercise}
 #| label: k6-teiler-tv-3
 #| field-labels: größter, kleinster
 größter echter Teiler: _[30]
 kleinster Teiler > 1: _[2]
+#| loesung
+$60 = 2 \cdot 30$, also ist $30$ der größte Teiler unter $60$ und $2$ der kleinste Teiler über $1$.
 ```
 
 ::: {.hint}
 60 ist gerade.
 :::
 
-::: {.solution}
-$30$ und $2$.
+**Aufgabe 4** ★★ Alle vier Teiler
+
+```{math-exercise}
+#| label: k6-teiler-tv-7
+#| field-labels: 1. Teiler, 2. Teiler, 3. Teiler, 4. Teiler
+#| zufall: |
+#|   p = {2, 3, 5, 7}
+#|   q = {5, 7, 11, 13}
+#|   bedingung: p < q
+#|   n = p*q
+Die Zahl ${{n}}$ hat genau vier Teiler. Schreibe sie **der Größe nach** auf.
+
+1. Teiler: _[1] 2. Teiler: _[{{p}}] 3. Teiler: _[{{q}}] 4. Teiler: _[{{n}}]
+#| loesung
+${{n}} = {{p}} \cdot {{q}}$. Die Teiler sind $1$, ${{p}}$, ${{q}}$ und ${{n}}$ selbst.
+```
+
+::: {.hint}
+Der erste und der letzte Teiler stehen schon fest. Die beiden in der Mitte bilden ein Teilerpaar.
 :::
 
-**Aufgabe 4:** Für ein Klassenfoto sollen 28 Kinder in Reihen mit gleich vielen Kindern stehen, mindestens 2 und höchstens 10 pro Reihe. Wie viele Möglichkeiten gibt es?
+**Aufgabe 5** ★★ 📸 Klassenfoto
+
+Für ein Klassenfoto sollen 28 Kinder in Reihen mit gleich vielen Kindern stehen, mindestens 2 und höchstens 10 pro Reihe. Wie viele Möglichkeiten gibt es?
 
 ```{math-exercise}
 #| label: k6-teiler-tv-4
 Möglichkeiten: _[3]
+#| loesung
+Die Teiler von 28 sind 1, 2, 4, 7, 14 und 28. Zwischen 2 und 10 liegen $2$, $4$ und $7$: **3** Möglichkeiten.
 ```
 
 ::: {.hint}
 Welche Teiler von 28 liegen zwischen 2 und 10?
 :::
 
-::: {.solution}
-2, 4 und 7 Kinder pro Reihe: **3** Möglichkeiten.
+**Aufgabe 6** ★★★ Genau drei Teiler
+
+```{math-exercise}
+#| label: k6-teiler-tv-8
+#| zufall: |
+#|   p = {2, 3, 5, 7, 11}
+#|   n = p*p
+Eine Zahl hat genau **drei** Teiler. Der mittlere Teiler ist ${{p}}$. Wie heißt die Zahl?
+
+Die Zahl ist: _[{{n}}]
+#| loesung
+Die drei Teiler sind $1$, ${{p}}$ und die Zahl selbst. Weil ${{p}}$ in der Mitte steht, bildet es mit sich selbst ein Paar: ${{p}} \cdot {{p}} = {{n}}$.
+```
+
+::: {.hint}
+Teiler kommen in Paaren. Bei drei Teilern besteht ein Paar aus zwei gleichen Zahlen.
 :::
 
-**Aufgabe 5:** ⭐ Welche Zahl zwischen 1 und 50 hat die meisten Teiler? Gib die Anzahl der Teiler an. (Tipp: Es gibt mehrere mit derselben Anzahl.)
+## 2 · Vielfache bestimmen
+
+Vielfache bekommst du durch das **Einmaleins**: $1 \cdot a$, $2 \cdot a$, $3 \cdot a$ und immer so weiter. Es gibt unendlich viele davon.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Vielfache von 7"}
+Gib die ersten fünf Vielfachen von $7$ an. Ist $91$ ein Vielfaches von $7$?
+
+::: {.schritt frage="Welche Rechnungen brauchst du?"}
+**Das Einmaleins der 7:** $1 \cdot 7 = 7$, $2 \cdot 7 = 14$, $3 \cdot 7 = 21$, $4 \cdot 7 = 28$, $5 \cdot 7 = 35$.
+:::
+
+::: {.schritt frage="Wie prüfst du, ob 91 dabei ist?"}
+**Teilen:** $91 : 7 = 13$ geht ohne Rest auf.
+:::
+
+::: {.schritt}
+**Antwort:** Die ersten fünf Vielfachen sind $7, 14, 21, 28, 35$. $91$ ist das $13.$ Vielfache von $7$, also ein Vielfaches.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+Gib das 5. und das 12. Vielfache von 8 an.
+
+```{math-exercise}
+#| label: k6-teiler-tv-2
+#| field-labels: 5., 12.
+5. Vielfaches: _[40]
+12. Vielfaches: _[96]
+#| loesung
+$5 \cdot 8 = 40$ und $12 \cdot 8 = 96$.
+```
+
+::: {.hint}
+Das $n$-te Vielfache von 8 ist $n \cdot 8$.
+:::
+
+**Aufgabe 8** ★ Die ersten Vielfachen
+
+```{math-exercise}
+#| label: k6-teiler-tv-9
+#| field-labels: 1., 2., 3., 4.
+#| zufall: |
+#|   a = 3..12
+Schreibe die ersten vier Vielfachen von ${{a}}$ auf.
+
+1.: _[{{a}}] 2.: _[{{2*a}}] 3.: _[{{3*a}}] 4.: _[{{4*a}}]
+#| loesung
+${{a}}$, ${{2*a}}$, ${{3*a}}$, ${{4*a}}$ – jedes Mal kommt ${{a}}$ dazu.
+```
+
+::: {.hint}
+Das erste Vielfache ist die Zahl selbst. Dann zählst du immer um dieselbe Zahl weiter.
+:::
+
+**Aufgabe 9** ★★ Das nächste Vielfache
+
+```{math-exercise}
+#| label: k6-teiler-tv-10
+#| zufall: |
+#|   a = {6, 7, 8, 9, 12}
+#|   N = 50..199
+#|   k = N//a + 1
+Wie heißt das kleinste Vielfache von ${{a}}$, das **größer als** ${{N}}$ ist?
+
+Antwort: _[{{k*a}}]
+#| loesung
+${{N}} : {{a}}$ ergibt ${{N//a}}$ (Rest ${{N%a}}$). Das ${{N//a}}.$ Vielfache ist also nicht größer als ${{N}}$ – das nächste, das ${{k}}.$, schon: ${{k}} \cdot {{a}} = {{k*a}}$.
+```
+
+::: {.hint}
+Teile die Zahl durch die Vielfachenzahl. Welches Vielfache liegt gerade darüber?
+:::
+
+**Aufgabe 10** ★★ 🎂 Eier für den Kuchenbasar
+
+```{math-exercise}
+#| label: k6-teiler-tv-11
+#| field-labels: Kartons, Eier insgesamt
+#| zufall: |
+#|   a = {6, 10, 12}
+#|   n = 25..70
+#|   bedingung: n % a != 0
+#|   k = n//a + 1
+Eier gibt es nur in Kartons mit je ${{a}}$ Stück. Aylin braucht fürs Backen mindestens ${{n}}$ Eier.
+Wie viele Kartons muss sie kaufen? Wie viele Eier hat sie dann insgesamt?
+
+Kartons: _[{{k}}] Eier insgesamt: _[{{k*a}}]
+#| loesung
+${{n}} : {{a}} = {{n//a}}$ Rest ${{n%a}}$ – ${{n//a}}$ Kartons reichen nicht. Sie braucht ${{k}}$ Kartons: ${{k}} \cdot {{a}} = {{k*a}}$ Eier.
+```
+
+::: {.hint}
+Es müssen mindestens so viele Eier sein wie gebraucht werden – ein Karton mehr als „fast passend“ kann nötig sein.
+:::
+
+**Aufgabe 11** ★★★ Zurück zur Zahl
+
+```{math-exercise}
+#| label: k6-teiler-tv-12
+#| field-labels: Zahl, gesuchtes Vielfaches
+#| zufall: |
+#|   a = 7..19
+#|   k = 4..9
+#|   m = k + 3
+Das ${{k}}.$ Vielfache einer Zahl ist ${{a*k}}$. Wie heißt die Zahl? Und wie heißt ihr ${{m}}.$ Vielfaches?
+
+Zahl: _[{{a}}] ${{m}}.$ Vielfaches: _[{{a*m}}]
+#| loesung
+${{a*k}} : {{k}} = {{a}}$ – das ist die Zahl. Ihr ${{m}}.$ Vielfaches ist ${{m}} \cdot {{a}} = {{a*m}}$.
+```
+
+::: {.hint}
+Das $k$-te Vielfache entsteht durch Malnehmen. Wie kommst du dann zurück zur Zahl?
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe: Die Zahl mit den meisten Teilern
+
+Welche Zahl zwischen 1 und 50 hat die meisten Teiler? Gib die Anzahl der Teiler an. (Tipp: Gute Kandidaten haben viele kleine Teiler.)
 
 ```{math-exercise}
 #| label: k6-teiler-tv-5
 Anzahl Teiler: _[10]
+#| loesung
+48 hat 10 Teiler (1, 2, 3, 4, 6, 8, 12, 16, 24, 48) – mehr als jede andere Zahl bis 50 (36 und 40 haben nur 9 bzw. 8).
 ```
 
 ::: {.hint}
 Probiere 36, 48 und 40.
-:::
-
-::: {.solution}
-48 hat 10 Teiler (1, 2, 3, 4, 6, 8, 12, 16, 24, 48) – genauso viele wie keine andere Zahl bis 50.
 :::

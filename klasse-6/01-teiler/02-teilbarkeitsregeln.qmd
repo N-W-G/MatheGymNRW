@@ -1,0 +1,416 @@
+---
+title: "Teilbarkeitsregeln"
+description: "Teilbarkeit durch 2, 3, 4, 5, 6, 9 und 10 erkennen, ohne zu dividieren."
+engine: markdown
+---
+
+Ist $3\,852$ durch $9$ teilbar? Du kannst rechnen – oder du schaust nur auf die Ziffern. Mit **Teilbarkeitsregeln**
+siehst du einer Zahl oft sofort an, durch welche Zahlen sie sich teilen lässt.
+
+::: {.merke}
+Eine Zahl ist teilbar durch …
+
+- **2**, wenn die letzte Ziffer $0, 2, 4, 6$ oder $8$ ist.
+- **5**, wenn die letzte Ziffer $0$ oder $5$ ist.
+- **10**, wenn die letzte Ziffer $0$ ist.
+- **4**, wenn die **letzten beiden Ziffern** eine durch 4 teilbare Zahl bilden.
+- **3** bzw. **9**, wenn die **Quersumme** (Summe aller Ziffern) durch 3 bzw. 9 teilbar ist.
+- **6**, wenn sie durch 2 **und** durch 3 teilbar ist.
+:::
+
+## 1 · Endziffernregeln: 2, 5 und 10
+
+Für 2, 5 und 10 zählt nur die **letzte Ziffer**. Das liegt daran, dass $10$ durch $2$, $5$ und $10$ teilbar ist:
+Alles, was vor der letzten Ziffer steht, besteht aus lauter Zehnern.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Letzte Ziffer prüfen"}
+Prüfe, ob $2\,340$ und $1\,275$ durch $2$, $5$ oder $10$ teilbar sind.
+
+::: {.schritt frage="Welche Ziffer steht ganz hinten?"}
+**Letzte Ziffer ansehen:** Bei $2\,340$ ist es die $0$, bei $1\,275$ die $5$.
+:::
+
+::: {.schritt frage="Welche Regeln passen?"}
+**Regeln anwenden:** Die $0$ ist gerade und eine $0$ bzw. $5$, also ist $2\,340$ durch $2$, $5$ und $10$ teilbar.
+Die $5$ ist ungerade und keine $0$: $1\,275$ ist durch $5$ teilbar, aber nicht durch $2$ und nicht durch $10$.
+:::
+
+::: {.schritt}
+**Ergebnis:** $2\,340$: durch 2, 5, 10. $1\,275$: nur durch 5.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Wie viele der Zahlen sind durch 2 teilbar? 134, 255, 2 308, 1 071, 590, 7 776
+
+```{math-exercise}
+#| label: k6-teiler-tr-1
+Anzahl: _[4]
+#| loesung
+Gerade Endziffer haben $134$, $2\,308$, $590$ und $7\,776$. Es sind **4** Zahlen.
+```
+
+::: {.hint}
+Schau nur auf die letzte Ziffer jeder Zahl.
+:::
+
+**Aufgabe 2** ★ Die nächste Fünferzahl
+
+```{math-exercise}
+#| label: k6-teiler-tr-2
+#| zufall: |
+#|   a = 1001..4999
+#|   bedingung: a % 5 != 0
+#|   b = (a//5 + 1)*5
+Wie heißt die nächste Zahl **nach** ${{a}}$, die durch 5 teilbar ist?
+
+Antwort: _[{{b}}]
+#| loesung
+Die Endziffer von ${{a}}$ ist ${{a%10}}$. Die nächste Zahl mit Endziffer $0$ oder $5$ ist ${{b}}$.
+```
+
+::: {.hint}
+Zähle von der letzten Ziffer aus weiter, bis du auf eine 0 oder 5 triffst.
+:::
+
+**Aufgabe 3** ★★ Zehnerzahlen
+
+```{math-exercise}
+#| label: k6-teiler-tr-3
+#| field-labels: kleinere, größere
+#| zufall: |
+#|   a = 101..999
+#|   bedingung: a % 10 != 0
+#|   k = a//10*10
+Zwischen welchen zwei **vollen Zehnern** liegt ${{a}}$?
+
+Kleinere Zehnerzahl: _[{{k}}] Größere Zehnerzahl: _[{{k+10}}]
+#| loesung
+Die Endziffer von ${{a}}$ ist nicht $0$. Die nächste kleinere durch 10 teilbare Zahl ist ${{k}}$, die nächste größere ${{k+10}}$.
+```
+
+::: {.hint}
+Zahlen, die durch 10 teilbar sind, enden auf 0.
+:::
+
+**Aufgabe 4** ★★ 🔵 Murmelbeutel
+
+```{math-exercise}
+#| label: k6-teiler-tr-4
+#| zufall: |
+#|   name = {"Emil", "Lea", "Ben", "Aylin"}
+#|   n = 100..999
+#|   bedingung: n % 5 != 0
+{{name}} hat ${{n}}$ Murmeln und packt sie in Beutel mit je $5$ Murmeln, so viele Beutel wie möglich.
+Wie viele Murmeln bleiben übrig?
+
+Übrig: _[{{n%5}}]
+#| loesung
+Die Endziffer von ${{n}}$ ist ${{n%10}}$. Eine volle Fünferzahl endet auf $0$ oder $5$, also bleibt ${{n%5}}$ übrig.
+```
+
+::: {.hint}
+Du musst nicht dividieren: Wie weit ist die Endziffer von der nächsten 0 oder 5 darunter entfernt?
+:::
+
+**Aufgabe 5** ★★★ Wie viele Fünferzahlen?
+
+```{math-exercise}
+#| label: k6-teiler-tr-5
+#| zufall: |
+#|   a = 101..199
+#|   d = 40..120
+#|   b = a + d
+#|   z = b//5 - (a-1)//5
+Wie viele Zahlen von ${{a}}$ bis ${{b}}$ (beide eingeschlossen) sind durch 5 teilbar?
+
+Anzahl: _[{{z}}]
+#| loesung
+Die erste durch 5 teilbare Zahl ab ${{a}}$ ist ${{((a-1)//5+1)*5}}$, die letzte bis ${{b}}$ ist ${{(b//5)*5}}$. Von der ersten bis zur letzten kommt alle $5$ Schritte eine neue dazu, das sind insgesamt **${{z}}$** Zahlen.
+```
+
+::: {.hint}
+Finde die erste und die letzte Fünferzahl im Bereich. Wie oft passt der Abstand 5 dazwischen?
+:::
+
+## 2 · Quersummenregeln: 3 und 9
+
+Für 3 und 9 reicht die letzte Ziffer nicht. Hier addierst du **alle** Ziffern: die **Quersumme**.
+
+::: {.beispiel}
+$4\,275$ hat die Quersumme $4 + 2 + 7 + 5 = 18$. Weil $18$ durch $3$ und durch $9$ teilbar ist, ist es auch $4\,275$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit der Quersumme prüfen"}
+Ist $3\,852$ durch $3$ oder durch $9$ teilbar?
+
+::: {.schritt frage="Wie lautet die Quersumme?"}
+**Quersumme bilden:** $3 + 8 + 5 + 2 = 18$.
+:::
+
+::: {.schritt frage="Ist 18 durch 3 teilbar? Durch 9?"}
+**Prüfen:** $18 : 3 = 6$ und $18 : 9 = 2$ gehen auf.
+:::
+
+::: {.schritt}
+**Ergebnis:** $3\,852$ ist durch $3$ **und** durch $9$ teilbar.
+
+::: {.warum}
+$10$, $100$, $1\,000$ … lassen alle den Rest $1$, wenn man sie durch 3 oder 9 teilt. Jede Ziffer zählt also so viel wie sie selbst – und
+deshalb entscheidet die Summe der Ziffern.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Quersumme berechnen
+
+```{math-exercise}
+#| label: k6-teiler-tr-6
+#| zufall: |
+#|   a = 1000..9999
+#|   q = a//1000 + (a//100)%10 + (a//10)%10 + a%10
+Berechne die Quersumme von ${{a}}$.
+
+Quersumme: _[{{q}}]
+#| loesung
+${{a//1000}} + {{(a//100)%10}} + {{(a//10)%10}} + {{a%10}} = {{q}}$
+```
+
+::: {.hint}
+Addiere alle Ziffern der Zahl.
+:::
+
+**Aufgabe 7** ★ Durch 3?
+
+Wie viele der Zahlen sind durch 3 teilbar? 126, 241, 552, 1 004, 7 311, 90
+
+```{math-exercise}
+#| label: k6-teiler-tr-7
+Anzahl: _[4]
+#| loesung
+Quersummen: $126 \to 9$, $241 \to 7$, $552 \to 12$, $1\,004 \to 5$, $7\,311 \to 12$, $90 \to 9$.
+Durch 3 teilbar sind die Zahlen mit Quersumme $9$, $12$, $12$ und $9$: **4** Zahlen.
+```
+
+::: {.hint}
+Bilde zu jeder Zahl die Quersumme und prüfe sie.
+:::
+
+**Aufgabe 8** ★★ Fehlende Ziffer (3)
+
+```{math-exercise}
+#| label: k6-teiler-tr-8
+#| zufall: |
+#|   a = 1..9
+#|   b = 0..9
+#|   x = (3 - (a+b)%3)%3
+Welche ist die **kleinste** Ziffer, die du für $\square$ einsetzen kannst, damit ${{a}}\square{{b}}$ durch 3 teilbar ist?
+
+Ziffer: _[{{x}}]
+#| loesung
+Die Quersumme ohne $\square$ ist ${{a}} + {{b}} = {{a+b}}$. Damit die ganze Quersumme durch 3 teilbar ist, muss $\square = {{x}}$ sein (Quersumme ${{a+b+x}}$).
+```
+
+::: {.hint}
+Die Quersumme muss durch 3 teilbar sein. Probiere die Ziffern von 0 an aufwärts.
+:::
+
+**Aufgabe 9** ★★ Fehlende Ziffer (9)
+
+```{math-exercise}
+#| label: k6-teiler-tr-9
+#| zufall: |
+#|   a = 1..9
+#|   b = 0..9
+#|   bedingung: (a+b) % 9 != 0
+#|   x = 9 - (a+b)%9
+Welche Ziffer muss für $\square$ stehen, damit ${{a}}\square{{b}}$ durch 9 teilbar ist?
+
+Ziffer: _[{{x}}]
+#| loesung
+Die Quersumme ohne $\square$ ist ${{a+b}}$. Bis zum nächsten Vielfachen von 9 fehlen ${{x}}$: ${{a+b}} + {{x}} = {{a+b+x}}$.
+```
+
+::: {.hint}
+Die Quersumme muss ein Vielfaches von 9 werden. Wie viel fehlt bis zum nächsten?
+:::
+
+**Aufgabe 10** ★★ 🪑 Stühle für die Aula
+
+```{math-exercise}
+#| label: k6-teiler-tr-10
+#| zufall: |
+#|   n = 100..400
+#|   bedingung: n % 9 != 0
+#|   f = 9 - n%9
+Für den Elternabend stehen ${{n}}$ Stühle in der Aula. Der Hausmeister will sie in Reihen zu je $9$ Stühlen aufstellen, jede Reihe
+voll. Wie viele Stühle muss er mindestens dazuholen?
+
+Fehlende Stühle: _[{{f}}]
+#| loesung
+${{n}} : 9 = {{n//9}}$ Rest ${{n%9}}$. Zur nächsten vollen Reihe fehlen $9 - {{n%9}} = {{f}}$ Stühle.
+```
+
+::: {.hint}
+Wie viele Stühle bleiben nach den vollen Reihen übrig? Und wie viele fehlen bis zur nächsten vollen Reihe?
+:::
+
+**Aufgabe 11** ★★★ Zwei gleiche Ziffern gesucht
+
+```{math-exercise}
+#| label: k6-teiler-tr-11
+#| zufall: |
+#|   a = 1..9
+#|   d = 0..9
+#|   bedingung: (a+d) % 2 == 0
+#|   bedingung: a + d >= 2
+#|   bedingung: a + d <= 16
+#|   x = (18 - a - d)//2
+Die vierstellige Zahl ${{a}}\square\square{{d}}$ soll durch 9 teilbar sein. In beide Kästchen kommt **dieselbe** Ziffer. Welche?
+
+Ziffer: _[{{x}}]
+#| loesung
+Die beiden Kästchen zählen doppelt. Die Quersumme ist ${{a+d}} + 2 \cdot x$ und muss $18$ sein, also $2 \cdot x = {{18-a-d}}$ und $x = {{x}}$. Probe: ${{a+d+2*x}}$ ist durch 9 teilbar.
+```
+
+::: {.hint}
+Setze für die gesuchte Ziffer einen Buchstaben ein. Die beiden Kästchen zählen in der Quersumme zweimal.
+:::
+
+## 3 · Teilbarkeit durch 4 und 6
+
+Für die **4** sind die letzten **zwei** Ziffern wichtig, weil $100$ durch $4$ teilbar ist: Alles davor besteht aus Hundertern.
+Die **6** setzt sich aus 2 und 3 zusammen: Beide Regeln müssen erfüllt sein.
+
+### Vorgemacht
+
+::: {.schrittweise titel="4 und 6 prüfen"}
+Ist $5\,148$ durch $4$ teilbar? Und durch $6$?
+
+::: {.schritt frage="Welche Ziffern zählen für die 4?"}
+**Durch 4:** Die letzten zwei Ziffern bilden $48$. $48 : 4 = 12$ geht auf, also ist $5\,148$ durch $4$ teilbar.
+:::
+
+::: {.schritt frage="Welche zwei Regeln braucht die 6?"}
+**Durch 6:** Die Zahl muss gerade sein (Endziffer $8$ – passt) und die Quersumme muss durch 3 teilbar sein: $5 + 1 + 4 + 8 = 18$ – passt.
+:::
+
+::: {.schritt}
+**Ergebnis:** $5\,148$ ist durch $4$ und durch $6$ teilbar.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Rest beim Teilen durch 4
+
+```{math-exercise}
+#| label: k6-teiler-tr-12
+#| zufall: |
+#|   a = 1000..9999
+Welchen Rest lässt ${{a}}$ beim Teilen durch 4?
+
+Rest: _[{{a%4}}]
+#| loesung
+Nur die letzten zwei Ziffern zählen: ${{a%100}} : 4 = {{(a%100)//4}}$ Rest ${{a%4}}$. Genauso ist es bei ${{a}}$.
+```
+
+::: {.hint}
+Für die 4 zählen nur die letzten zwei Ziffern der Zahl.
+:::
+
+**Aufgabe 13** ★ Durch 4?
+
+Wie viele der Zahlen sind durch 4 teilbar? 112, 3 026, 5 348, 7 410, 1 996, 2 004
+
+```{math-exercise}
+#| label: k6-teiler-tr-13
+Anzahl: _[4]
+#| loesung
+Letzte zwei Ziffern: $12$ ✓, $26$ ✗, $48$ ✓, $10$ ✗, $96$ ✓, $04$ ✓. Es sind **4** Zahlen.
+```
+
+::: {.hint}
+Prüfe jeweils die Zahl aus den letzten beiden Ziffern.
+:::
+
+**Aufgabe 14** ★★ 🗓️ Das nächste Schaltjahr
+
+Schaltjahre sind (vereinfacht für unsere Jahre bis 2099) die Jahre, die durch $4$ teilbar sind.
+
+```{math-exercise}
+#| label: k6-teiler-tr-14
+#| zufall: |
+#|   y = 2027..2095
+#|   s = (y//4 + 1)*4
+Welches ist das nächste Schaltjahr nach ${{y}}$?
+
+Jahr: _[{{s}}]
+#| loesung
+Die letzten Ziffern von ${{y}}$ sind ${{y%100}}$. ${{y%100}} : 4$ lässt den Rest ${{y%4}}$. Das nächste durch 4 teilbare Jahr ist ${{s}}$.
+```
+
+::: {.hint}
+Schaue nur auf die letzten zwei Ziffern der Jahreszahl und zähle bis zur nächsten durch 4 teilbaren Zahl weiter.
+:::
+
+**Aufgabe 15** ★★ Fehlende Ziffer (6)
+
+```{math-exercise}
+#| label: k6-teiler-tr-15
+#| zufall: |
+#|   a = 1..9
+#|   b = {0, 2, 4, 6, 8}
+#|   x = (3 - (a+b)%3)%3
+Welche ist die **kleinste** Ziffer für $\square$, damit ${{a}}\square{{b}}$ durch 6 teilbar ist?
+
+Ziffer: _[{{x}}]
+#| loesung
+Die Endziffer ${{b}}$ ist gerade – die Teilbarkeit durch 2 stimmt schon. Für die 3 muss die Quersumme passen: ${{a}} + {{b}} = {{a+b}}$, mit $\square = {{x}}$ ergibt sich ${{a+b+x}}$.
+```
+
+::: {.hint}
+Eine Regel ist schon erfüllt. Prüfe, welche Ziffer noch für die andere Regel fehlt.
+:::
+
+**Aufgabe 16** ★★★ Durch 4 und durch 6
+
+```{math-exercise}
+#| label: k6-teiler-tr-16
+#| zufall: |
+#|   a = 100..500
+#|   z = (a//12 + 1)*12
+Wie heißt die kleinste Zahl, die **größer als** ${{a}}$ ist und sowohl durch 4 als auch durch 6 teilbar?
+
+Zahl: _[{{z}}]
+#| loesung
+Eine Zahl, die durch 4 und durch 6 teilbar ist, steht im 12er-Einmaleins. ${{a}} : 12$ ergibt ${{a//12}}$, also ist das nächste solche Vielfache ${{a//12+1}} \cdot 12 = {{z}}$. Probe: Die Endziffer ${{z%10}}$ ist gerade, die Quersumme ist durch 3 teilbar, die letzten zwei Ziffern ${{z%100}}$ sind durch 4 teilbar.
+```
+
+::: {.hint}
+Die Zahl muss alle Regeln erfüllen: gerade, Quersumme durch 3 und die letzten zwei Ziffern durch 4. Welche Vielfachen kommen infrage?
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Zwei oder fünf
+
+Wie viele der Zahlen von 1 bis 100 sind durch 2 **oder** durch 5 teilbar (auch durch beides)?
+
+```{math-exercise}
+#| label: k6-teiler-tr-17
+Anzahl: _[60]
+#| loesung
+Durch 2 teilbar: $50$ Zahlen. Durch 5 teilbar: $20$ Zahlen. Durch beides, also durch 10: $10$ Zahlen – die wurden doppelt gezählt. $50 + 20 - 10 = 60$.
+```
+
+::: {.hint}
+Zähle zuerst getrennt. Welche Zahlen hast du dabei zweimal erwischt?
+:::

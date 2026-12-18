@@ -1,0 +1,348 @@
+---
+title: "Primzahlen und Primfaktorzerlegung"
+description: "Primzahlen erkennen und jede Zahl in Primfaktoren zerlegen."
+engine: markdown
+---
+
+Manche Zahlen lassen sich nur auf eine Weise in Gruppen aufteilen: 7 Bonbons kannst du nur in eine Reihe legen oder jedes
+Bonbon einzeln lassen. Solche Zahlen sind die **Primzahlen** – die Bausteine, aus denen alle anderen Zahlen durch Malnehmen entstehen.
+
+::: {.merke}
+- Eine **Primzahl** hat genau **zwei** Teiler: die $1$ und sich selbst. Die $1$ ist **keine** Primzahl.
+- Die $2$ ist die einzige gerade Primzahl.
+- Primzahlen bis $50$: $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47$.
+- Jede Zahl größer als $1$, die keine Primzahl ist, lässt sich als **Produkt von Primzahlen** schreiben: Primfaktorzerlegung.
+:::
+
+## 1 · Primzahlen erkennen
+
+Um zu prüfen, ob eine Zahl prim ist, suchst du einen Teiler zwischen $1$ und der Zahl. Findest du einen, ist sie keine Primzahl.
+Mit den Teilbarkeitsregeln geht das schnell.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ist 51 eine Primzahl?"}
+Prüfe, ob $51$ und $53$ Primzahlen sind.
+
+::: {.schritt frage="Welche Teilbarkeitsregeln probierst du zuerst?"}
+**Regeln anwenden:** $51$ ist ungerade und endet nicht auf $0$ oder $5$. Die Quersumme ist $5 + 1 = 6$ – durch 3 teilbar!
+:::
+
+::: {.schritt}
+**Teiler gefunden:** $51 = 3 \cdot 17$. Also ist $51$ **keine** Primzahl.
+:::
+
+::: {.schritt frage="Und bei 53?"}
+**53 prüfen:** ungerade, nicht auf $0$/$5$ endend, Quersumme $8$ nicht durch 3 teilbar. Auch $7$ passt nicht: $7 \cdot 7 = 49$ und $7 \cdot 8 = 56$.
+Ein Teiler größer als $7$ müsste ein Gegenstück haben, das kleiner als $8$ ist – ein solches Paar haben wir aber nicht gefunden. $53$ ist eine **Primzahl**.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Wie viele Primzahlen gibt es zwischen 1 und 20?
+
+```{math-exercise}
+#| label: k6-teiler-pz-1
+Anzahl: _[8]
+#| loesung
+$2, 3, 5, 7, 11, 13, 17, 19$ – das sind **8** Primzahlen.
+```
+
+::: {.hint}
+Streiche der Reihe nach alle Vielfachen von 2, 3, 5 … durch. Die 1 zählt nicht mit.
+:::
+
+**Aufgabe 2** ★ Eine von beiden ist prim
+
+```{math-exercise}
+#| label: k6-teiler-pz-2
+#| zufall: |
+#|   p = {31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97}
+#|   u = {3, 5, 7}
+#|   v = {5, 7, 11, 13}
+#|   c = u*v
+#|   bedingung: c >= 30
+#|   bedingung: c <= 99
+#|   f = {0, 1}
+#|   x = f == 0 and p or c
+#|   y = f == 0 and c or p
+Von den beiden Zahlen ${{x}}$ und ${{y}}$ ist genau eine eine Primzahl. Welche?
+
+Primzahl: _[{{p}}]
+#| loesung
+${{c}} = {{u}} \cdot {{v}}$ hat also außer $1$ und ${{c}}$ noch weitere Teiler. ${{p}}$ ist die Primzahl.
+```
+
+::: {.hint}
+Suche bei einer Zahl nach einem Teiler. Die Teilbarkeitsregeln helfen dir dabei.
+:::
+
+**Aufgabe 3** ★★ Primzahlen im Bereich
+
+Wie viele Primzahlen liegen zwischen 20 und 50?
+
+```{math-exercise}
+#| label: k6-teiler-pz-3
+Anzahl: _[7]
+#| loesung
+$23, 29, 31, 37, 41, 43, 47$ – das sind **7** Primzahlen.
+```
+
+::: {.hint}
+Prüfe jede Zahl auf Teiler. Gerade Zahlen und Zahlen, die auf 5 enden, kannst du sofort ausschließen.
+:::
+
+**Aufgabe 4** ★★ Primzahlzwillinge
+
+Primzahlzwillinge sind zwei Primzahlen, die genau $2$ auseinander liegen (z. B. $11$ und $13$).
+
+```{math-exercise}
+#| label: k6-teiler-pz-4
+#| zufall: |
+#|   n = {3, 11, 17, 29, 41, 59, 71}
+Zu ${{n}}$ gibt es einen größeren Primzahlzwilling. Wie heißt er?
+
+Zwilling: _[{{n+2}}]
+#| loesung
+${{n}} + 2 = {{n+2}}$, und ${{n+2}}$ hat nur die Teiler $1$ und ${{n+2}}$ – also ist es eine Primzahl.
+```
+
+::: {.hint}
+Der Zwilling ist die Zahl, die $2$ größer ist. Prüfe, dass sie wirklich prim ist.
+:::
+
+**Aufgabe 5** ★★ 🧱 Baustein-Rechtecke
+
+Mit Bausteinen soll ein Rechteck gelegt werden, das **mindestens 2 Reihen** und **mindestens 2 Bausteine pro Reihe** hat. Jede Reihe ist gleich lang.
+Wie viele Möglichkeiten für die **Anzahl der Reihen** gibt es?
+
+```{math-exercise}
+#| label: k6-teiler-pz-5
+#| field-labels: 18 Bausteine, 29 Bausteine, 24 Bausteine
+a) 18 Bausteine: _[4]
+b) 29 Bausteine: _[0]
+c) 24 Bausteine: _[6]
+#| loesung
+a) Reihenzahlen $2, 3, 6, 9$ → **4**
+b) $29$ ist eine Primzahl, es gibt nur $1 \cdot 29$ → **0**
+c) Reihenzahlen $2, 3, 4, 6, 8, 12$ → **6**
+```
+
+::: {.hint}
+Die Zahl der Reihen muss ein Teiler sein, aber nicht $1$ und nicht die Zahl selbst. Bei Primzahlen geht es gar nicht.
+:::
+
+**Aufgabe 6** ★★★ Ben irrt sich
+
+Ben meint, $91$ sei eine Primzahl. Finde den kleinsten Teiler von $91$, der größer als $1$ ist, und gib dann die kleinste Primzahl an, die größer als $90$ ist.
+
+```{math-exercise}
+#| label: k6-teiler-pz-6
+#| field-labels: kleinster Teiler, Primzahl
+kleinster Teiler von 91: _[7]
+kleinste Primzahl über 90: _[97]
+#| loesung
+$91 = 7 \cdot 13$, also ist $91$ keine Primzahl und $7$ der kleinste Teiler über $1$.
+$92$, $93 = 3 \cdot 31$, $94$, $95$ und $96$ sind keine Primzahlen, aber $97$ hat nur die Teiler $1$ und $97$.
+```
+
+::: {.hint}
+Probiere nacheinander 2, 3, 5, 7 … als Teiler von 91. Für die Primzahl prüfst du die Zahlen über 90 der Reihe nach.
+:::
+
+## 2 · Primfaktorzerlegung
+
+Jede Zahl, die keine Primzahl ist, lässt sich als Produkt aus Primzahlen schreiben – und zwar nur auf **eine** Weise (wenn man die Reihenfolge nicht beachtet).
+Gleiche Faktoren schreibt man kürzer als **Potenz**: $2 \cdot 2 \cdot 2 = 2^3$.
+
+::: {.merke}
+**So zerlegst du:** Teile die Zahl immer wieder durch die **kleinste** Primzahl, durch die es geht, bis $1$ übrig bleibt.
+Die Teiler, die du benutzt hast, sind die Primfaktoren.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Primfaktorzerlegung von 60"}
+Zerlege $60$ in Primfaktoren.
+
+::: {.schritt frage="Durch welche Primzahl geht 60?"}
+**Kleinste Primzahl:** $60 : 2 = 30$. Dann $30 : 2 = 15$.
+:::
+
+::: {.schritt frage="Und jetzt, bei 15?"}
+**Weiter:** $15$ ist nicht durch $2$ teilbar, aber durch $3$: $15 : 3 = 5$. Und $5 : 5 = 1$.
+:::
+
+::: {.schritt}
+**Zusammenschreiben:** $60 = 2 \cdot 2 \cdot 3 \cdot 5 = 2^2 \cdot 3 \cdot 5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Zerlegen
+
+Schreibe die Faktoren **der Größe nach**, der kleinste zuerst.
+
+```{math-exercise}
+#| label: k6-teiler-pf-1
+#| field-labels: 1. Faktor, 2. Faktor, 3. Faktor
+#| zufall: |
+#|   p = {2, 3, 5}
+#|   q = {2, 3, 5}
+#|   r = {2, 3, 5}
+#|   bedingung: p <= q
+#|   bedingung: q <= r
+#|   n = p*q*r
+Zerlege ${{n}}$ in drei Primfaktoren.
+
+1. Faktor: _[{{p}}] 2. Faktor: _[{{q}}] 3. Faktor: _[{{r}}]
+#| loesung
+${{n}} : {{p}} = {{n//p}}$, ${{n//p}} : {{q}} = {{n//p//q}}$, ${{n//p//q}} : {{r}} = 1$.
+
+${{n}} = {{p}} \cdot {{q}} \cdot {{r}}$
+```
+
+::: {.hint}
+Teile immer durch die kleinste Primzahl, die aufgeht.
+:::
+
+**Aufgabe 8** ★ Zusammenmultiplizieren
+
+```{math-exercise}
+#| label: k6-teiler-pf-2
+#| zufall: |
+#|   p = {2, 3, 5, 7}
+#|   q = {2, 3, 5, 7}
+#|   r = {2, 3, 5, 7}
+#|   bedingung: p <= q
+#|   bedingung: q <= r
+#|   n = p*q*r
+Eine Zahl hat die Primfaktorzerlegung ${{p}} \cdot {{q}} \cdot {{r}}$. Wie heißt die Zahl?
+
+Zahl: _[{{n}}]
+#| loesung
+${{p}} \cdot {{q}} = {{p*q}}$ und ${{p*q}} \cdot {{r}} = {{n}}$.
+```
+
+::: {.hint}
+Multipliziere die Faktoren der Reihe nach.
+:::
+
+**Aufgabe 9** ★★ Vier Faktoren
+
+```{math-exercise}
+#| label: k6-teiler-pf-3
+#| field-labels: 1. Faktor, 2. Faktor, 3. Faktor, 4. Faktor
+#| zufall: |
+#|   p = {2, 3, 5}
+#|   q = {2, 3, 5, 7}
+#|   r = {2, 3, 5, 7}
+#|   s = {3, 5, 7}
+#|   bedingung: p <= q
+#|   bedingung: q <= r
+#|   bedingung: r <= s
+#|   n = p*q*r*s
+Zerlege ${{n}}$ in vier Primfaktoren, der Größe nach.
+
+1.: _[{{p}}] 2.: _[{{q}}] 3.: _[{{r}}] 4.: _[{{s}}]
+#| loesung
+${{n}} = {{p}} \cdot {{q}} \cdot {{r}} \cdot {{s}}$
+
+Probe: ${{p}} \cdot {{q}} = {{p*q}}$, $\; {{p*q}} \cdot {{r}} = {{p*q*r}}$, $\; {{p*q*r}} \cdot {{s}} = {{n}}$.
+```
+
+::: {.hint}
+Du darfst dieselbe Primzahl mehrmals brauchen. Teile so lange durch die kleinste passende Primzahl, bis du bei $1$ bist.
+:::
+
+**Aufgabe 10** ★★ Auch größere Primzahlen
+
+```{math-exercise}
+#| label: k6-teiler-pf-4
+#| field-labels: 1. Faktor, 2. Faktor, 3. Faktor
+#| zufall: |
+#|   p = {2, 3, 5, 7}
+#|   q = {5, 7, 11}
+#|   r = {7, 11, 13}
+#|   bedingung: p < q
+#|   bedingung: q < r
+#|   n = p*q*r
+Zerlege ${{n}}$ in drei Primfaktoren, der Größe nach.
+
+1.: _[{{p}}] 2.: _[{{q}}] 3.: _[{{r}}]
+#| loesung
+${{n}} = {{p}} \cdot {{q}} \cdot {{r}}$, denn ${{n}} : {{p}} = {{n//p}}$ und ${{n//p}} : {{q}} = {{r}}$.
+```
+
+::: {.hint}
+Auch Primzahlen wie 11 und 13 können vorkommen. Wenn die Zahl nicht mehr durch 2, 3, 5 oder 7 geht, bist du bei der letzten Primzahl.
+:::
+
+**Aufgabe 11** ★★ 🔐 Geheimzahl
+
+```{math-exercise}
+#| label: k6-teiler-pf-5
+#| zufall: |
+#|   p = {2, 3, 5, 7}
+#|   q = {3, 5, 7, 11}
+#|   r = {7, 11, 13, 17}
+#|   bedingung: p < q
+#|   bedingung: q < r
+#|   n = p*q*r
+Aylin hat sich einen Tresorcode ausgedacht: Sie multipliziert drei verschiedene Primzahlen und merkt sich das Ergebnis ${{n}}$.
+Ben will den Code knacken und braucht die **größte** der drei Primzahlen. Wie heißt sie?
+
+Größte Primzahl: _[{{r}}]
+#| loesung
+Zerlegen: ${{n}} = {{p}} \cdot {{q}} \cdot {{r}}$. Die größte Primzahl ist ${{r}}$.
+```
+
+::: {.hint}
+Zerlege die Zahl in Primfaktoren. Das Ergebnis sind genau die drei gesuchten Zahlen.
+:::
+
+**Aufgabe 12** ★★★ Potenzschreibweise
+
+```{math-exercise}
+#| label: k6-teiler-pf-6
+#| field-labels: Exponent bei 2, Exponent bei 3, Exponent bei 5
+#| zufall: |
+#|   a = {1, 2, 3, 4}
+#|   b = {1, 2, 3}
+#|   c = {1, 2}
+#|   p2 = a == 1 and 2 or (a == 2 and 4 or (a == 3 and 8 or 16))
+#|   p3 = b == 1 and 3 or (b == 2 and 9 or 27)
+#|   p5 = c == 1 and 5 or 25
+#|   n = p2*p3*p5
+#|   bedingung: n <= 1500
+Schreibe ${{n}}$ als Potenzprodukt $2^{ \square } \cdot 3^{ \square } \cdot 5^{ \square }$. Ein Exponent $1$ musst du hier mit angeben.
+
+Exponent bei 2: _[{{a}}] Exponent bei 3: _[{{b}}] Exponent bei 5: _[{{c}}]
+#| loesung
+${{n}} = {{p2}} \cdot {{p3}} \cdot {{p5}}$ mit ${{p2}} = 2^{ {{a}} }$, ${{p3}} = 3^{ {{b}} }$ und ${{p5}} = 5^{ {{c}} }$.
+
+Also ${{n}} = 2^{ {{a}} } \cdot 3^{ {{b}} } \cdot 5^{ {{c}} }$.
+```
+
+::: {.hint}
+Zähle, wie oft jede Primzahl in der Zerlegung vorkommt. Diese Anzahl ist der Exponent.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Genau sechs Teiler
+
+Welche ist die kleinste Zahl mit genau 6 Teilern?
+
+```{math-exercise}
+#| label: k6-teiler-pf-7
+Zahl: _[12]
+#| loesung
+$12$ hat die Teiler $1, 2, 3, 4, 6, 12$ – genau sechs. Die Zahlen davor haben weniger: z. B. $8$ hat vier, $10$ hat vier, $6$ hat vier.
+```
+
+::: {.hint}
+Zahlen mit vielen kleinen Primfaktoren haben viele Teiler. Probiere Zahlen der Form $2 \cdot 2 \cdot 3$.
+:::
