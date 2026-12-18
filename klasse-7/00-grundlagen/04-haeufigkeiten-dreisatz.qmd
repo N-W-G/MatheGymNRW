@@ -37,7 +37,7 @@ $\frac{7}{25} = \frac{28}{100} = 0{,}28$.
 #|   n = {20, 25, 30, 40}
 #|   a = 3..17
 #|   bedingung: a < n
-In einer Befragung geben $n = {{n}}$ Kinder Auskunft, ${{a}}$ davon spielen ein Instrument. Wie groß ist die relative Häufigkeit? Gib sie als Bruch an.
+In einer Befragung geben $n = {{n}}$ Kinder Auskunft, ${{a}}$ davon spielen ein Instrument. Wie groß ist die relative Häufigkeit? Gib sie als Bruch an (Kürzen ist nicht nötig).
 
 _[{{a}}/{{n}}]
 #| loesung
@@ -57,7 +57,7 @@ Absolute Häufigkeit durch Gesamtzahl teilen.
 #| zufall: |
 #|   n = {20, 25, 40, 50}
 #|   a = 3..30
-#|   bedingung: a < n
+#|   bedingung: 3*a < n
 #|   bedingung: (a*100) % n == 0
 Bei ${{n}}$ Würfen fällt ${{a}}$-mal eine Sechs. Gib die relative Häufigkeit als Dezimalzahl an.
 
@@ -117,7 +117,7 @@ $\frac{14}{40} = \frac{7}{20}$, $\frac{10}{40} = \frac14$, $\frac{8}{40} = \frac
 #| field-labels: rel. Gelb, abs. Gelb
 Bei einer Umfrage unter $60$ Kindern zur Lieblingsfarbe haben Rot die relative Häufigkeit $0{,}35$, Blau $0{,}25$ und Grün $0{,}15$. Alle anderen wählen Gelb.
 
-relative Häufigkeit Gelb: _[0.25] Anzahl Kinder Gelb: _[15]
+relative Häufigkeit Gelb (als Dezimalzahl): _[0.25] Anzahl Kinder Gelb: _[15]
 ```
 
 ::: {.hint}

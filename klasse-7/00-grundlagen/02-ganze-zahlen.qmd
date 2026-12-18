@@ -118,10 +118,11 @@ Minus eine negative Zahl wird zu Plus.
 #| thema: klasse-6/02-ganze-zahlen
 #| field-labels: Temperatur
 #| zufall: |
-#|   t = {4, 5, 6, 7, 8, 9}
-#|   d = 3..12
-#|   e = 4..15
+#|   t = {2, 3, 4, 5, 6}
+#|   d = 4..10
+#|   e = 3..8
 #|   c = 0 - t
+#|   bedingung: d - t - e >= -8
 An einem Wintermorgen sind es ${{c}}$ °C. Bis mittags steigt die Temperatur um ${{d}}$ °C, bis abends fällt sie um ${{e}}$ °C. Wie warm ist es abends?
 
 _[{{d-t-e}}] °C

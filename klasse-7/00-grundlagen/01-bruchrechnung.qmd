@@ -39,6 +39,8 @@ Zähler addieren: $\frac{3}{12} + \frac{2}{12} = \frac{5}{12}$.
 #| mode: exact
 #| thema: klasse-6/05-addieren
 #| field-labels: a, b
+Kürze vollständig.
+
 a) $\frac{1}{3} + \frac{1}{4} =$ _[7/12]
 b) $\frac{5}{6} - \frac{1}{2} =$ _[1/3]
 ```
@@ -212,6 +214,8 @@ Kürzen: $\frac{24}{12} = 2$.
 #| mode: exact
 #| thema: klasse-6/07-multiplizieren
 #| field-labels: a, b
+Kürze vollständig.
+
 a) $\frac{3}{5} \cdot \frac{10}{9} =$ _[2/3]
 b) $\frac{3}{4} : \frac{3}{8} =$ _[2]
 ```
@@ -234,7 +238,8 @@ a) $\frac{30}{45} = \frac23$ b) $\frac34 \cdot \frac83 = 2$
 #|   a = 1..7
 #|   bedingung: a < n
 #|   bedingung: ggT(a, n) == 1
-Berechne ${{b}} \cdot \frac{ {{a}} }{ {{n}} }$. Gib das Ergebnis als Bruch an.
+#|   bedingung: ggT(b, n) == 1
+Berechne ${{b}} \cdot \frac{ {{a}} }{ {{n}} }$. Gib das Ergebnis als Bruch an (Kürzen ist hier nicht nötig).
 
 _[{{a*b}}/{{n}}]
 #| loesung
