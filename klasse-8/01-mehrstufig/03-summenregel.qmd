@@ -1,0 +1,467 @@
+---
+title: "Summenregel und Gegenereignis"
+description: "Mehrere Pfade zu einem Ereignis zusammenfassen, „mindestens einmal“ mit dem Gegenereignis lösen und gemischte Sachaufgaben."
+engine: markdown
+---
+
+Oft gehört zu einem Ereignis nicht nur **ein** Pfad, sondern mehrere, zum Beispiel „zwei verschiedene Farben“
+($rb$ **oder** $br$). Dann kommt die zweite Pfadregel ins Spiel.
+
+::: {.merke}
+- **2. Pfadregel (Summenregel):** Gehören mehrere Pfade zu einem Ereignis, **addierst** du ihre Wahrscheinlichkeiten.
+- Entlang eines Pfades: **mal**. Zwischen Pfaden: **plus**.
+- **Gegenereignis:** $P(\text{mindestens einmal}) = 1 - P(\text{keinmal})$.
+:::
+
+## 1 · Summenregel
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei verschiedene Farben"}
+Eine Urne enthält 3 rote und 2 blaue Kugeln. Zweimal mit Zurücklegen ziehen. Wie groß ist $P(\text{zwei verschiedene Farben})$?
+
+{{< include _svg/urne_mz.html >}}
+
+::: {.schritt frage="Welche Pfade gehören zum Ereignis?"}
+$rb$ und $br$ (zwei Pfade).
+:::
+
+::: {.schritt frage="Wie groß ist jeder dieser Pfade?"}
+Beide haben $\frac35 \cdot \frac25 = \frac{6}{25}$.
+:::
+
+::: {.schritt}
+Summenregel: $\frac{6}{25} + \frac{6}{25} = \frac{12}{25}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-mehr-sum-1
+#| zufall: |
+#|   r = 1..5
+#|   b = 1..5
+#|   n = r + b
+#|   bedingung: n <= 8
+#|   g = ggT(2*r*b, n*n)
+In einer Urne liegen {{r}} rote und {{b}} blaue Kugeln. Es wird zweimal **mit Zurücklegen** gezogen.
+
+$P(\text{zwei verschiedene Farben}) =$ _[{{2*r*b//g}}/{{n*n//g}}]
+#| loesung
+$P(rb) = P(br) = \frac{ {{r}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{n}} } = \frac{ {{r*b}} }{ {{n*n}} }$. Beide Pfade zusammen: $2 \cdot \frac{ {{r*b}} }{ {{n*n}} } = \frac{ {{2*r*b}} }{ {{n*n}} } = \frac{ {{2*r*b//g}} }{ {{n*n//g}} }$.
+```
+
+::: {.hint}
+Beide Pfade haben dieselbe Wahrscheinlichkeit, du kannst also mal 2 rechnen.
+:::
+
+**Aufgabe 2** ★★ 🎲
+
+Ein Würfel wird zweimal geworfen. Wie wahrscheinlich ist ein Pasch (zwei gleiche Zahlen)?
+
+```{math-exercise}
+#| label: k8-mehr-baum-4
+_[1/6]
+```
+
+::: {.hint}
+6 Pfade mit je $\frac{1}{36}$.
+:::
+
+::: {.solution}
+$6 \cdot \frac{1}{36} = \frac16$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-mehr-sum-3
+#| zufall: |
+#|   r = 2..5
+#|   b = 2..4
+#|   n = r + b
+#|   g = ggT(2*r*b, n*(n-1))
+In einer Urne liegen {{r}} rote und {{b}} blaue Kugeln. Es wird zweimal **ohne Zurücklegen** gezogen.
+
+$P(\text{zwei verschiedene Farben}) =$ _[{{2*r*b//g}}/{{n*(n-1)//g}}]
+#| loesung
+$P(rb) = \frac{ {{r}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{n-1}} } = \frac{ {{r*b}} }{ {{n*(n-1)}} }$, ebenso $P(br)$. Zusammen: $\frac{ {{2*r*b}} }{ {{n*(n-1)}} } = \frac{ {{2*r*b//g}} }{ {{n*(n-1)//g}} }$.
+```
+
+::: {.hint}
+Auch hier gibt es zwei Pfade. Im 2. Zug ist eine Kugel weniger in der Urne.
+:::
+
+**Aufgabe 4** ★★ 🎲
+
+```{math-exercise}
+#| label: k8-mehr-sum-4
+#| zufall: |
+#|   s = 3..11
+#|   z = 6 - abs(s - 7)
+Ein Würfel wird zweimal geworfen. Wie groß ist die Wahrscheinlichkeit, dass die Augensumme {{s}} ist?
+
+$P =$ _[{{z}}/36]
+#| loesung
+Es gibt 36 gleich wahrscheinliche Pfade, je $\frac1{36}$. Davon haben ${{z}}$ die Augensumme {{s}}. Summenregel: ${{z}} \cdot \frac1{36} = \frac{ {{z}} }{36}$.
+```
+
+::: {.hint}
+Schreibe die Würfelpaare mit der gesuchten Summe auf, z. B. $(1|3)$ und $(3|1)$ bei Summe 4.
+:::
+
+**Aufgabe 5** ★★★ 🏀
+
+Ein Basketballspieler trifft mit 70 % Wahrscheinlichkeit. Er wirft zweimal. Wie wahrscheinlich trifft er **genau einmal**?
+
+{{< include _svg/treffer2.html >}}
+
+```{math-exercise}
+#| label: k8-mehr-baum-5
+#| mode: numeric
+_[0.42]
+```
+
+::: {.hint}
+Treffer–Fehlwurf oder Fehlwurf–Treffer.
+:::
+
+::: {.solution}
+$0{,}7 \cdot 0{,}3 + 0{,}3 \cdot 0{,}7 = 0{,}42$.
+:::
+
+**Aufgabe 6** ★★★ 🪙
+
+Eine Münze wird dreimal geworfen.
+
+```{math-exercise}
+#| label: k8-mehr-sum-6
+#| field-labels: a, b
+a) $P(\text{genau zweimal Kopf}) =$ _[3/8]
+b) $P(\text{mindestens zweimal Kopf}) =$ _[1/2]
+```
+
+::: {.hint}
+Jeder der 8 Pfade hat dieselbe Wahrscheinlichkeit. Zähle die passenden Pfade (Aufgabe 5 der vorigen Seite hilft).
+:::
+
+::: {.solution}
+a) Pfade $KKZ, KZK, ZKK$: $3 \cdot \frac18 = \frac38$. b) Dazu kommt $KKK$: $\frac38 + \frac18 = \frac48 = \frac12$.
+:::
+
+**Aufgabe 7** ★★ 🍎
+
+Emil bekommt jeden Tag zufällig Obst in die Brotdose: Apfel mit $\frac12$, Banane mit $\frac13$, Trauben mit $\frac16$. Das Obst von zwei Tagen hintereinander beeinflusst sich nicht.
+
+```{math-exercise}
+#| label: k8-mehr-sum-7
+Wie groß ist die Wahrscheinlichkeit, dass er an beiden Tagen **dieselbe Obstsorte** bekommt?
+
+$P =$ _[7/18]
+```
+
+::: {.hint}
+Es gibt drei Pfade: zweimal Apfel, zweimal Banane, zweimal Trauben.
+:::
+
+::: {.solution}
+$\frac14 + \frac19 + \frac1{36} = \frac{9}{36} + \frac{4}{36} + \frac{1}{36} = \frac{14}{36} = \frac{7}{18}$.
+:::
+
+## 2 · Mindestens einmal: das Gegenereignis
+
+Bei „mindestens einmal“ gehören oft sehr viele Pfade zum Ereignis. Zähle stattdessen den **einen** Pfad, der nicht passt
+(„keinmal“), und rechne $1 - \ldots$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mindestens einmal Zahl"}
+Eine Münze wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit für **mindestens einmal Zahl**?
+
+::: {.schritt frage="Wie lautet das Gegenereignis?"}
+„Keinmal Zahl“, also dreimal Kopf: nur der Pfad $KKK$.
+:::
+
+::: {.schritt}
+$P(KKK) = \frac12 \cdot \frac12 \cdot \frac12 = \frac18$.
+:::
+
+::: {.schritt}
+$P(\text{mindestens einmal Zahl}) = 1 - \frac18 = \frac78$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ 🪙
+
+```{math-exercise}
+#| label: k8-mehr-sum-8
+#| zufall: |
+#|   k = 2..5
+#|   m = k == 2 and 4 or (k == 3 and 8 or (k == 4 and 16 or 32))
+Eine Münze wird {{k}}-mal geworfen. Wie groß ist die Wahrscheinlichkeit für **mindestens einmal Kopf**?
+
+$P =$ _[{{m-1}}/{{m}}]
+#| loesung
+Gegenereignis: immer Zahl, $\left(\frac12\right)^{ {{k}} } = \frac1{ {{m}} }$. Also $1 - \frac1{ {{m}} } = \frac{ {{m-1}} }{ {{m}} }$.
+```
+
+::: {.hint}
+Das Gegenereignis ist ein einziger Pfad.
+:::
+
+**Aufgabe 9** ★★ 🧺
+
+Eine Urne enthält 3 rote und 2 blaue Kugeln. Es wird zweimal mit Zurücklegen gezogen.
+
+```{math-exercise}
+#| label: k8-mehr-baum-1
+#| field-labels: a, b
+a) $P(bb) =$ _[4/25]
+b) $P(\text{mindestens eine rote}) =$ _[21/25]
+```
+
+::: {.hint}
+b) Gegenereignis: keine rote, also $bb$.
+:::
+
+::: {.solution}
+a) $\frac{4}{25}$ b) $1 - \frac{4}{25} = \frac{21}{25}$
+:::
+
+**Aufgabe 10** ★★ 🧺
+
+```{math-exercise}
+#| label: k8-mehr-sum-10
+#| zufall: |
+#|   r = 2..5
+#|   b = 2..4
+#|   n = r + b
+#|   g = ggT(r*(r-1), n*(n-1))
+#|   g2 = ggT(n*(n-1) - r*(r-1), n*(n-1))
+Eine Urne enthält {{r}} rote und {{b}} blaue Kugeln. Es wird zweimal **ohne Zurücklegen** gezogen. Wie groß ist die Wahrscheinlichkeit für **mindestens eine blaue** Kugel?
+
+$P =$ _[{{(n*(n-1) - r*(r-1))//g2}}/{{n*(n-1)//g2}}]
+#| loesung
+Gegenereignis „keine blaue“: $P(rr) = \frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r-1}} }{ {{n-1}} } = \frac{ {{r*(r-1)}} }{ {{n*(n-1)}} }$.
+Also $1 - \frac{ {{r*(r-1)}} }{ {{n*(n-1)}} } = \frac{ {{n*(n-1) - r*(r-1)}} }{ {{n*(n-1)}} } = \frac{ {{(n*(n-1) - r*(r-1))//g2}} }{ {{n*(n-1)//g2}} }$.
+```
+
+::: {.hint}
+Gegenereignis: Es wird zweimal rot gezogen.
+:::
+
+**Aufgabe 11** ★★★ 🎲
+
+```{math-exercise}
+#| label: k8-mehr-sum-11
+#| zufall: |
+#|   k = 2..4
+#|   w = k == 2 and 36 or (k == 3 and 216 or 1296)
+#|   v = k == 2 and 25 or (k == 3 and 125 or 625)
+Ein Würfel wird {{k}}-mal geworfen. Wie groß ist die Wahrscheinlichkeit für **mindestens eine Sechs**?
+
+$P =$ _[{{w-v}}/{{w}}]
+#| loesung
+Keine Sechs: $\left(\frac56\right)^{ {{k}} } = \frac{ {{v}} }{ {{w}} }$. Also $1 - \frac{ {{v}} }{ {{w}} } = \frac{ {{w-v}} }{ {{w}} }$.
+```
+
+::: {.hint}
+Die Wahrscheinlichkeit für „keine Sechs“ in einem Wurf ist $\frac56$.
+:::
+
+**Aufgabe 12** ★★★ 🎲
+
+Wie wahrscheinlich ist „mindestens eine Sechs“, wenn man öfter würfelt? Rechne mit dem Gegenereignis.
+
+```{math-exercise}
+#| label: k8-mehr-sum-12
+#| mode: numeric
+#| tolerance: 0.6
+#| field-labels: a, b
+a) Wie groß ist $P(\text{mindestens eine Sechs})$ bei 3 Würfen, in Prozent auf ganze Prozent gerundet? _[42] %
+b) Wie oft muss man mindestens würfeln, damit diese Wahrscheinlichkeit größer als 50 % ist? _[4]
+```
+
+::: {.hint}
+Rechne mit $\left(\frac56\right)^n$ und probiere $n = 3, 4, \ldots$.
+:::
+
+::: {.solution}
+a) $1 - \left(\frac56\right)^3 = 1 - 0{,}5787\ldots \approx 0{,}42$, also etwa $42\,\%$.
+b) Bei 3 Würfen sind es etwa $42\,\%$, bei 4 Würfen $1 - \left(\frac56\right)^4 \approx 0{,}52$, also mehr als $50\,\%$.
+:::
+
+**Aufgabe 13** ★★ 🔋
+
+Von 20 gelieferten Akkus sind 3 defekt. Zwei Akkus werden zufällig geprüft.
+
+```{math-exercise}
+#| label: k8-mehr-sum-13
+Wie groß ist die Wahrscheinlichkeit, dass **mindestens ein** geprüfter Akku defekt ist?
+
+$P =$ _[27/95]
+```
+
+::: {.hint}
+Gegenereignis: beide Akkus sind in Ordnung (17 von 20 sind es).
+:::
+
+::: {.solution}
+$P(\text{beide in Ordnung}) = \frac{17}{20} \cdot \frac{16}{19} = \frac{272}{380}$. Also $1 - \frac{272}{380} = \frac{108}{380} = \frac{27}{95}$.
+:::
+
+**Aufgabe 14** ⭐ Knobelaufgabe 🎂
+
+Drei Personen werden zufällig ausgewählt. Jede wurde mit gleicher Wahrscheinlichkeit an einem der 7 Wochentage geboren.
+
+```{math-exercise}
+#| label: k8-mehr-sum-14
+Wie groß ist die Wahrscheinlichkeit, dass **mindestens zwei** von ihnen am selben Wochentag geboren wurden?
+
+$P =$ _[19/49]
+```
+
+::: {.hint}
+Gegenereignis: alle drei an verschiedenen Wochentagen. Die zweite Person hat dann noch 6 „erlaubte“ Tage, die dritte 5.
+:::
+
+::: {.solution}
+Alle verschieden: $\frac77 \cdot \frac67 \cdot \frac57 = \frac{210}{343} = \frac{30}{49}$. Also $1 - \frac{30}{49} = \frac{19}{49}$.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier steht nicht dabei, welche Regel du brauchst. Überlege: Wie viele Stufen? Mit oder ohne Zurücklegen? Welche Pfade
+gehören zum Ereignis (Summenregel)? Ist ein Gegenereignis einfacher?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Entscheiden und rechnen"}
+Eine Tüte enthält 4 Gummibärchen, 2 sind rot. Maxi nimmt blind zwei Stück heraus. Wie wahrscheinlich ist **mindestens ein rotes**?
+
+::: {.schritt frage="Mit oder ohne Zurücklegen? Gegenereignis?"}
+Genommene Stücke bleiben draußen: ohne Zurücklegen. „Mindestens ein rotes“ → Gegenereignis „kein rotes“.
+:::
+
+::: {.schritt}
+Kein rotes: $\frac24 \cdot \frac13 = \frac{2}{12} = \frac16$.
+:::
+
+::: {.schritt}
+$P = 1 - \frac16 = \frac56$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 15** ★★ 🛹
+
+Ein Skater schafft einen Trick bei jedem Versuch mit 60 % Wahrscheinlichkeit. Die Versuche beeinflussen sich nicht. Er hat zwei Versuche.
+
+```{math-exercise}
+#| label: k8-mehr-mix-1
+#| mode: numeric
+$P(\text{mindestens einmal geschafft}) =$ _[0.84]
+```
+
+::: {.hint}
+Gegenereignis: zweimal nicht geschafft.
+:::
+
+::: {.solution}
+$1 - 0{,}4 \cdot 0{,}4 = 1 - 0{,}16 = 0{,}84$.
+:::
+
+**Aufgabe 16** ★★ 🃏
+
+In einem Kartenspiel mit 32 Karten sind 4 Asse. Zwei Karten werden gezogen, ohne dass die erste zurückgelegt wird.
+
+```{math-exercise}
+#| label: k8-mehr-mix-2
+$P(\text{beide Karten sind Asse}) =$ _[3/248]
+```
+
+::: {.hint}
+Im 2. Zug sind nur noch 31 Karten da.
+:::
+
+::: {.solution}
+$\frac{4}{32} \cdot \frac{3}{31} = \frac{12}{992} = \frac{3}{248}$.
+:::
+
+**Aufgabe 17** ★★ ❓
+
+Ein Quiz hat Fragen mit je 4 Antworten, genau eine ist richtig. Aylin rät bei den ersten drei Fragen.
+
+```{math-exercise}
+#| label: k8-mehr-mix-3
+#| field-labels: a, b
+a) $P(\text{alle drei richtig}) =$ _[1/64]
+b) $P(\text{genau eine richtig}) =$ _[27/64]
+```
+
+::: {.hint}
+b) Die eine richtige Antwort kann bei der 1., 2. oder 3. Frage liegen: drei Pfade.
+:::
+
+::: {.solution}
+a) $\left(\frac14\right)^3 = \frac1{64}$. b) Jeder Pfad (z. B. richtig, falsch, falsch) hat $\frac14 \cdot \frac34 \cdot \frac34 = \frac{9}{64}$; drei Pfade: $\frac{27}{64}$.
+:::
+
+**Aufgabe 18** ★★ 🎵
+
+Eine Playlist hat 10 Songs, 4 davon sind Lieblingssongs. Der Zufallsmodus spielt zwei verschiedene Songs hintereinander ab.
+
+```{math-exercise}
+#| label: k8-mehr-mix-4
+$P(\text{mindestens ein Lieblingssong}) =$ _[2/3]
+```
+
+::: {.hint}
+Gegenereignis: beide Songs sind keine Lieblingssongs (6 von 10 sind es).
+:::
+
+::: {.solution}
+$1 - \frac{6}{10} \cdot \frac59 = 1 - \frac{30}{90} = \frac23$.
+:::
+
+**Aufgabe 19** ★★★ 🧪
+
+Eine Münze entscheidet, aus welcher Urne gezogen wird: Kopf → Urne A (2 rote, 3 blaue Kugeln), Zahl → Urne B (4 rote, 1 blaue Kugel). Aus der gewählten Urne wird eine Kugel gezogen.
+
+```{math-exercise}
+#| label: k8-mehr-mix-5
+$P(\text{rote Kugel}) =$ _[3/5]
+```
+
+::: {.hint}
+Zeichne den Baum: 1. Stufe Münze, 2. Stufe Kugel. Zwei Pfade enden mit „rot“.
+:::
+
+::: {.solution}
+$\frac12 \cdot \frac25 + \frac12 \cdot \frac45 = \frac15 + \frac25 = \frac35$.
+:::
+
+**Aufgabe 20** ★★★ 🎁
+
+In einem Spiel enthält jede Truhe mit 5 % Wahrscheinlichkeit einen seltenen Gegenstand. Die Truhen sind unabhängig. Du öffnest drei Truhen.
+
+```{math-exercise}
+#| label: k8-mehr-mix-6
+#| mode: numeric
+#| tolerance: 0.001
+$P(\text{mindestens ein seltener Gegenstand}) =$ _[0.1426]
+```
+
+::: {.hint}
+Rechne mit dem Gegenereignis und $0{,}95$. Bei $5\,\%$ als Dezimalzahl ist $0{,}05$.
+:::
+
+::: {.solution}
+$1 - 0{,}95^3 = 1 - 0{,}857375 = 0{,}142625 \approx 0{,}1426$.
+:::

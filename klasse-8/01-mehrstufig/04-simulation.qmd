@@ -1,0 +1,285 @@
+---
+title: "Simulationen"
+description: "Zufallsexperimente mit Zufallsziffern nachbilden, Simulationsreihen auswerten und mit dem Baumdiagramm vergleichen."
+engine: markdown
+---
+
+Manchmal ist ein Baumdiagramm zu groß, oder du kennst die Wahrscheinlichkeiten gar nicht genau. Dann kannst du das
+Experiment **nachspielen** (simulieren): mit Würfeln, Münzen oder **Zufallsziffern** (Ziffern 0 bis 9, jede gleich
+wahrscheinlich). Viele Durchgänge liefern eine Schätzung für die Wahrscheinlichkeit.
+
+::: {.merke}
+**So simulierst du:**
+
+1. Lege fest, welche Ziffern (oder Würfelzahlen) für welches Ergebnis stehen. Der Anteil der Ziffern muss zur
+   Wahrscheinlichkeit passen (z. B. 30 % → 3 von 10 Ziffern).
+2. Ein **Durchgang** bildet das ganze mehrstufige Experiment nach (z. B. 2 Ziffern für 2 Würfe).
+3. Zähle, wie oft das Ereignis auftritt. Relative Häufigkeit $=\frac{\text{Anzahl Treffer}}{\text{Anzahl Durchgänge}}$.
+4. Je **mehr Durchgänge**, desto besser nähert sich die relative Häufigkeit der Wahrscheinlichkeit.
+:::
+
+## 1 · Experimente mit Zufallsziffern nachbilden
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Freiwürfe simulieren"}
+Ein Basketballspieler trifft mit 70 % Wahrscheinlichkeit. Er wirft zweimal. Wir simulieren das mit Zufallsziffern.
+
+::: {.schritt frage="Welche Ziffern stehen für „Treffer“?"}
+70 % von 10 Ziffern sind 7 Ziffern: $0, 1, 2, 3, 4, 5, 6$ = Treffer, $7, 8, 9$ = Fehlwurf.
+:::
+
+::: {.schritt frage="Wie liest du ein Ziffernpaar?"}
+Jedes Paar ist ein Durchgang (zwei Würfe). Das Paar $85$: Ziffer $8$ = Fehlwurf, $5$ = Treffer.
+:::
+
+::: {.schritt}
+Das Paar $34$ ist zweimal Treffer, das Paar $97$ zweimal Fehlwurf. Zählst du viele Paare aus, schätzt du damit
+$P(\text{zweimal Treffer})$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k8-mehr-sim-1
+#| zufall: |
+#|   k = 1..9
+Eine Schützin trifft mit {{k*10}} % Wahrscheinlichkeit. Du simulierst mit den Ziffern 0 bis 9.
+
+Wie viele der 10 Ziffern stehen für „Treffer“? _[{{k}}]
+#| loesung
+{{k*10}} % von 10 Ziffern sind ${{k}}$ Ziffern.
+```
+
+::: {.hint}
+10 Ziffern entsprechen 100 %. Eine Ziffer ist also wie viel Prozent?
+:::
+
+**Aufgabe 2** ★ ☔
+
+Für Regen am Wochenende gilt: 30 % Wahrscheinlichkeit pro Tag. Die Ziffern $0, 1, 2$ stehen für „Regen“. Zehn Tage werden simuliert, die Zufallsziffern lauten:
+
+$3\;\;8\;\;0\;\;5\;\;7\;\;1\;\;9\;\;4\;\;6\;\;2$
+
+```{math-exercise}
+#| label: k8-mehr-sim-2
+#| field-labels: a, b
+a) An wie vielen der zehn Tage regnet es? _[3]
+b) Wie groß ist die relative Häufigkeit für Regen? _[3/10]
+```
+
+::: {.hint}
+Zähle die Ziffern 0, 1 und 2.
+:::
+
+::: {.solution}
+a) Die Ziffern $0$, $1$ und $2$ kommen je einmal vor: 3 Tage. b) $\frac{3}{10} = 30\,\%$.
+:::
+
+**Aufgabe 3** ★★ 🎡
+
+Ein Glücksrad zeigt Rot mit $\frac12$, Blau mit $\frac13$ und Gelb mit $\frac16$. Du simulierst es mit einem normalen Würfel (Zahlen 1 bis 6).
+
+```{math-exercise}
+#| label: k8-mehr-sim-3
+#| field-labels: Rot, Blau, Gelb
+Wie viele Würfelzahlen ordnest du jeder Farbe zu?
+
+Rot: _[3] Blau: _[2] Gelb: _[1]
+```
+
+::: {.hint}
+Rechne die Brüche auf Sechstel um.
+:::
+
+::: {.solution}
+$\frac12 = \frac36$, $\frac13 = \frac26$, $\frac16$: also 3, 2 und 1 Zahl(en).
+:::
+
+**Aufgabe 4** ★★ 🏀
+
+Der Basketballspieler trifft mit 70 %. Zufallsziffern $0$ bis $6$ bedeuten Treffer, $7$ bis $9$ Fehlwurf. Jedes Paar ist ein Durchgang mit zwei Würfen. Die Reihe mit 20 Durchgängen:
+
+$35\;\;81\;\;02\;\;99\;\;46\;\;73\;\;50\;\;28\;\;61\;\;44\;\;90\;\;15\;\;37\;\;26\;\;88\;\;03\;\;52\;\;69\;\;14\;\;75$
+
+```{math-exercise}
+#| label: k8-mehr-sim-4
+#| field-labels: a, b, c, d
+a) In wie vielen Durchgängen trifft er **beide** Würfe? _[11]
+b) In wie vielen Durchgängen trifft er **keinen** Wurf? _[2]
+c) In wie vielen Durchgängen trifft er genau einmal? _[7]
+d) Relative Häufigkeit für „beide Würfe Treffer“: _[11/20]
+```
+
+::: {.hint}
+Beide Ziffern eines Paares müssen kleiner als 7 sein. Kontrolliere am Ende: a) + b) + c) = 20.
+:::
+
+::: {.solution}
+a) Beide Ziffern $\le 6$: $35, 02, 46, 50, 61, 44, 15, 26, 03, 52, 14$ → 11 Durchgänge.
+b) $99$ und $88$ → 2 Durchgänge. c) $20 - 11 - 2 = 7$ Durchgänge. d) $\frac{11}{20} = 0{,}55$.
+:::
+
+**Aufgabe 5** ★★★ 🎲
+
+Emil will einen Würfel mit Zufallsziffern nachbilden: Er teilt jede Ziffer 0 bis 9 durch 6 und nimmt den **Rest** als Würfelzahl (Rest 0 bedeutet „6“).
+
+```{math-exercise}
+#| label: k8-mehr-sim-5
+#| field-labels: a, b
+a) Mit welcher Wahrscheinlichkeit erhält er die Würfelzahl 6 (Rest 0)? _[1/5]
+b) Mit welcher Wahrscheinlichkeit erhält er die Würfelzahl 5 (Rest 5)? _[1/10]
+```
+
+::: {.hint}
+Schreibe alle 10 Ziffern mit ihrem Rest bei Division durch 6 auf.
+:::
+
+::: {.solution}
+Die Ziffern $0$ bis $9$ haben die Reste $0, 1, 2, 3, 4, 5, 0, 1, 2, 3$. Rest $0$ kommt bei $0$ und $6$ vor: $\frac{2}{10} = \frac15$.
+Rest $5$ nur bei der Ziffer $5$: $\frac1{10}$. Der Würfel wäre also nicht fair; man müsste die Ziffern $6$ bis $9$ weglassen.
+:::
+
+**Aufgabe 6** ★★ 🥣
+
+In jeder Müslipackung steckt zufällig eine von 4 Sammelfiguren. Maxi simuliert, wie viele Packungen er kaufen muss, bis er alle vier hat (Würfel: Zahlen 1 bis 4 zählen, 5 und 6 werden nochmal geworfen). Er hat 10 Durchgänge gemacht und notiert die benötigten Packungen:
+
+$6\;\;9\;\;5\;\;7\;\;12\;\;4\;\;8\;\;6\;\;10\;\;5$
+
+```{math-exercise}
+#| label: k8-mehr-sim-6
+#| mode: numeric
+#| field-labels: a, b
+a) In wie vielen Durchgängen waren es 8 Packungen oder mehr? _[4]
+b) Wie viele Packungen braucht er im Durchschnitt? _[7.2]
+```
+
+::: {.hint}
+b) Summe aller Werte geteilt durch die Anzahl der Durchgänge.
+:::
+
+::: {.solution}
+a) $9, 12, 8, 10$ → 4 Durchgänge. b) Summe $= 72$, also $72 : 10 = 7{,}2$ Packungen.
+:::
+
+## 2 · Simulation und Baumdiagramm vergleichen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schätzung und Rechnung"}
+Der Basketballspieler (70 %, zwei Würfe): Die Simulation in Aufgabe 4 ergab $\frac{11}{20} = 0{,}55$ für „zweimal Treffer“. Was sagt der Baum?
+
+::: {.schritt frage="Wie groß ist P(TT) nach der 1. Pfadregel?"}
+$0{,}7 \cdot 0{,}7 = 0{,}49$.
+:::
+
+::: {.schritt frage="Warum weichen beide Werte ab?"}
+Bei nur 20 Durchgängen schwankt die relative Häufigkeit stark. Mit z. B. 2000 Durchgängen läge sie sehr wahrscheinlich viel näher
+an $0{,}49$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k8-mehr-sim-7
+#| zufall: |
+#|   n = {50, 100, 200, 250}
+#|   h = 10..45
+In {{n}} simulierten Durchgängen trat ein Ereignis {{h}}-mal ein. Wie groß ist die relative Häufigkeit?
+
+_[{{h}}/{{n}}]
+#| loesung
+$\frac{ {{h}} }{ {{n}} } = {{h/n}}$
+```
+
+::: {.hint}
+Relative Häufigkeit = Anzahl der Treffer geteilt durch die Anzahl der Durchgänge.
+:::
+
+**Aufgabe 8** ★★ 🔮
+
+```{math-exercise}
+#| label: k8-mehr-sim-8
+#| mode: numeric
+#| zufall: |
+#|   k = 5..60
+#|   n = {200, 500, 1000}
+Das Baumdiagramm ergibt für ein Ereignis die Wahrscheinlichkeit {{k}} %. Du simulierst {{n}} Durchgänge. Wie oft tritt das Ereignis ungefähr ein?
+
+ungefähr _[{{k*n//100}}] Mal
+#| loesung
+{{k}} % von {{n}} sind ${{k*n//100}}$. Bei einer Simulation weicht der echte Wert meist etwas ab.
+```
+
+::: {.hint}
+Anteil mal Anzahl der Durchgänge.
+:::
+
+**Aufgabe 9** ★★ 🪙
+
+Eine Münze wird dreimal geworfen. Eine Simulation mit 40 Durchgängen ergibt 17-mal „genau zweimal Kopf“.
+
+```{math-exercise}
+#| label: k8-mehr-sim-9
+#| field-labels: a, b, c
+a) Relative Häufigkeit aus der Simulation: _[17/40]
+b) Wahrscheinlichkeit nach dem Baumdiagramm: _[3/8]
+c) Wie oft würde man nach dem Baumdiagramm bei 40 Durchgängen ungefähr erwarten? _[15]
+```
+
+::: {.hint}
+b) Dreimal werfen, drei Pfade mit genau zweimal Kopf (siehe Seite zur Summenregel).
+:::
+
+::: {.solution}
+a) $\frac{17}{40} = 0{,}425$. b) $3 \cdot \frac18 = \frac38 = 0{,}375$. c) $\frac38 \cdot 40 = 15$.
+:::
+
+**Aufgabe 10** ★★ 🍀
+
+Bei einem Gewinnspiel gewinnt jede 5. Packung (20 %). Du simulierst: Die Ziffern $0$ und $1$ stehen für „Gewinn“. Die Ziffernreihe (30 Packungen):
+
+$4\;0\;7\;3\;9\;1\;5\;8\;2\;6\quad 1\;7\;4\;9\;3\;0\;6\;2\;8\;5\quad 3\;5\;0\;8\;7\;2\;9\;4\;1\;6$
+
+```{math-exercise}
+#| label: k8-mehr-sim-10
+#| field-labels: a, b, c
+a) Wie oft steht die Reihe für einen Gewinn? _[6]
+b) Relative Häufigkeit für „Gewinn“: _[1/5]
+c) Bei der wievielten Packung kommt der erste Gewinn? _[2]
+```
+
+::: {.hint}
+Zähle alle Nullen und Einsen der ganzen Reihe.
+:::
+
+::: {.solution}
+a) Nullen und Einsen: $0, 1, 1, 0, 0, 1$ → 6. b) $\frac{6}{30} = \frac15$. c) Die Reihe beginnt $4, 0$: der erste Gewinn ist die 2. Packung.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe 🎲
+
+Ein Würfel wird so lange geworfen, bis die erste Sechs kommt. Eine Simulation mit 10 Durchgängen ergab für die Anzahl der Würfe: $3, 1, 7, 2, 4, 1, 9, 5, 2, 6$.
+
+```{math-exercise}
+#| label: k8-mehr-sim-11
+#| field-labels: a, b, c
+a) In wie vielen Durchgängen kam die erste Sechs **spätestens** im 2. Wurf? _[4]
+b) Wie groß ist die Wahrscheinlichkeit, dass die erste Sechs genau im 2. Wurf kommt? _[5/36]
+c) Wie groß ist die Wahrscheinlichkeit, dass die erste Sechs spätestens im 2. Wurf kommt? _[11/36]
+```
+
+::: {.hint}
+b) Im 1. Wurf keine Sechs, im 2. Wurf eine Sechs. c) Summenregel: 1. Wurf Sechs **oder** erst im 2. Wurf.
+:::
+
+::: {.solution}
+a) Werte $\le 2$: $1, 2, 1, 2$ → 4 Durchgänge. b) $\frac56 \cdot \frac16 = \frac{5}{36}$. c) $\frac16 + \frac{5}{36} = \frac{6}{36} + \frac{5}{36} = \frac{11}{36}$.
+In der Simulation waren es $\frac{4}{10} = 0{,}4$, die Rechnung ergibt etwa $0{,}31$.
+:::

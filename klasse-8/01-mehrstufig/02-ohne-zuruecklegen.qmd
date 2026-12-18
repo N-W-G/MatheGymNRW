@@ -1,0 +1,285 @@
+---
+title: "Ziehen ohne Zurücklegen"
+description: "Pfadwahrscheinlichkeiten, wenn sich die Wahrscheinlichkeiten von Stufe zu Stufe ändern, und Bäume mit mehr als zwei Stufen."
+engine: markdown
+---
+
+Wird eine gezogene Kugel **nicht zurückgelegt**, ändert sich die Urne: Es sind weniger Kugeln darin, und die
+Wahrscheinlichkeiten der **2. Stufe sind andere** als in der 1. Stufe. Die 1. Pfadregel gilt trotzdem: Du multiplizierst
+entlang des Pfades, nur mit den **neuen** Werten.
+
+::: {.merke}
+**Ohne Zurücklegen:** Nach jedem Zug zählst du neu, wie viele Kugeln noch in der Urne sind (Zähler **und** Nenner
+ändern sich).
+
+$P(rr) = \frac{3}{5} \cdot \frac{2}{4}$
+:::
+
+## 1 · Zwei Züge ohne Zurücklegen
+
+### Vorgemacht
+
+::: {.schrittweise titel="4 gelbe und 2 grüne Kugeln, ohne Zurücklegen"}
+Aus einer Urne mit 4 gelben ($y$) und 2 grünen ($g$) Kugeln wird zweimal gezogen, ohne Zurücklegen. Wie groß ist $P(gg)$?
+
+{{< include _svg/urne_oz_vor.html >}}
+
+::: {.schritt frage="Wie groß ist die Wahrscheinlichkeit für Grün im 1. Zug?"}
+$P(g) = \frac26$, denn 2 von 6 Kugeln sind grün.
+:::
+
+::: {.schritt frage="Was ist in der Urne, nachdem eine grüne Kugel gezogen wurde?"}
+Es bleiben $5$ Kugeln: 4 gelbe und **1** grüne. Also ist $P(g) = \frac15$.
+:::
+
+::: {.schritt}
+Pfad $gg$: $\frac26 \cdot \frac15 = \frac{2}{30} = \frac{1}{15}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🧺
+
+Jetzt **ohne Zurücklegen** aus 3 roten und 2 blauen Kugeln: Wie groß ist $P(rr)$?
+
+{{< include _svg/urne_oz.html >}}
+
+```{math-exercise}
+#| label: k8-mehr-baum-3
+_[3/10]
+```
+
+::: {.hint}
+Nach der ersten roten Kugel sind noch 2 rote von 4 Kugeln übrig.
+:::
+
+::: {.solution}
+$\frac35 \cdot \frac24 = \frac{6}{20} = \frac{3}{10}$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k8-mehr-ohne-2
+#| zufall: |
+#|   r = 2..5
+#|   b = 1..4
+#|   n = r + b
+#|   g = ggT(r*(r-1), n*(n-1))
+In einer Urne liegen {{r}} rote und {{b}} blaue Kugeln. Es wird zweimal **ohne Zurücklegen** gezogen.
+
+$P(rr) =$ _[{{r*(r-1)//g}}/{{n*(n-1)//g}}]
+#| loesung
+$P(rr) = \frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r-1}} }{ {{n-1}} } = \frac{ {{r*(r-1)}} }{ {{n*(n-1)}} } = \frac{ {{r*(r-1)//g}} }{ {{n*(n-1)//g}} }$
+```
+
+::: {.hint}
+Im 2. Zug ist eine rote Kugel weniger und eine Kugel weniger insgesamt in der Urne.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k8-mehr-ohne-3
+#| field-labels: a, b
+#| zufall: |
+#|   r = 2..5
+#|   b = 2..4
+#|   n = r + b
+#|   g1 = ggT(r*b, n*(n-1))
+#|   g2 = ggT(b*(b-1), n*(n-1))
+Eine Urne enthält {{r}} rote und {{b}} blaue Kugeln. Es wird zweimal **ohne Zurücklegen** gezogen.
+
+a) $P(rb) =$ _[{{r*b//g1}}/{{n*(n-1)//g1}}]
+b) $P(bb) =$ _[{{b*(b-1)//g2}}/{{n*(n-1)//g2}}]
+#| loesung
+a) $\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{n-1}} } = \frac{ {{r*b}} }{ {{n*(n-1)}} } = \frac{ {{r*b//g1}} }{ {{n*(n-1)//g1}} }$.
+b) $\frac{ {{b}} }{ {{n}} } \cdot \frac{ {{b-1}} }{ {{n-1}} } = \frac{ {{b*(b-1)}} }{ {{n*(n-1)}} } = \frac{ {{b*(b-1)//g2}} }{ {{n*(n-1)//g2}} }$.
+```
+
+::: {.hint}
+Bei a) ist im 2. Zug die Zahl der blauen Kugeln noch unverändert, bei b) nicht.
+:::
+
+**Aufgabe 4** ★★ 🗳️
+
+```{math-exercise}
+#| label: k8-mehr-ohne-4
+#| zufall: |
+#|   n = {20, 24, 25}
+#|   m = 8..14
+#|   bedingung: m < n
+#|   g = ggT(m*(m-1), n*(n-1))
+In einer Klasse sind {{n}} Kinder, davon {{m}} Mädchen. Zwei Kinder werden **zufällig als Klassensprecher gelost** (kein Kind wird zweimal gelost).
+
+Wie groß ist die Wahrscheinlichkeit, dass beide Mädchen sind? _[{{m*(m-1)//g}}/{{n*(n-1)//g}}]
+#| loesung
+$\frac{ {{m}} }{ {{n}} } \cdot \frac{ {{m-1}} }{ {{n-1}} } = \frac{ {{m*(m-1)}} }{ {{n*(n-1)}} } = \frac{ {{m*(m-1)//g}} }{ {{n*(n-1)//g}} }$
+```
+
+::: {.hint}
+Wer gelost wurde, kann nicht noch einmal gelost werden.
+:::
+
+**Aufgabe 5** ★★★
+
+Eine Urne enthält $r$ rote und sonst blaue Kugeln. Zweimal ohne Zurücklegen gezogen.
+
+```{math-exercise}
+#| label: k8-mehr-ohne-5
+#| field-labels: a, b
+a) Die Urne hat 5 Kugeln und es gilt $P(rr) = \frac{1}{10}$. Wie viele rote Kugeln sind es? _[2]
+b) Die Urne hat 6 Kugeln und es gilt $P(rr) = \frac{2}{5}$. Wie viele rote Kugeln sind es? _[4]
+```
+
+::: {.hint}
+Probiere die möglichen Anzahlen roter Kugeln durch und rechne jeweils $P(rr)$ aus.
+:::
+
+::: {.solution}
+a) Bei 2 roten: $\frac25 \cdot \frac14 = \frac{2}{20} = \frac1{10}$ ✓.
+b) Bei 4 roten: $\frac46 \cdot \frac35 = \frac{12}{30} = \frac25$ ✓.
+:::
+
+**Aufgabe 6** ★★ 🧦
+
+In einer Schublade liegen einzeln 6 schwarze und 4 weiße Socken. Im Dunkeln werden zwei Socken gezogen.
+
+```{math-exercise}
+#| label: k8-mehr-ohne-6
+#| field-labels: a, b
+a) $P(\text{beide weiß}) =$ _[2/15]
+b) $P(\text{beide schwarz}) =$ _[1/3]
+```
+
+::: {.hint}
+Einmal gezogene Socken liegen nicht mehr in der Schublade.
+:::
+
+::: {.solution}
+a) $\frac{4}{10} \cdot \frac{3}{9} = \frac{12}{90} = \frac{2}{15}$. b) $\frac{6}{10} \cdot \frac{5}{9} = \frac{30}{90} = \frac13$.
+:::
+
+## 2 · Bäume mit drei Stufen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Dreimal ohne Zurücklegen"}
+Eine Urne enthält 3 rote und 2 blaue Kugeln. Es wird dreimal ohne Zurücklegen gezogen. Wie groß ist $P(rrr)$?
+
+::: {.schritt frage="Wie groß ist die Wahrscheinlichkeit für Rot im 1. Zug?"}
+$\frac35$.
+:::
+
+::: {.schritt frage="Und im 2. Zug, wenn die erste Kugel rot war?"}
+Es sind noch 2 rote von 4 Kugeln: $\frac24$.
+:::
+
+::: {.schritt frage="Und im 3. Zug?"}
+Noch 1 rote von 3 Kugeln: $\frac13$.
+:::
+
+::: {.schritt}
+$P(rrr) = \frac35 \cdot \frac24 \cdot \frac13 = \frac{6}{60} = \frac{1}{10}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ 🎲
+
+```{math-exercise}
+#| label: k8-mehr-ohne-7
+#| zufall: |
+#|   k = 1..4
+#|   z = (6-k)*(6-k)*(6-k)
+Ein Würfel wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit, dass **jedes Mal** eine Zahl größer als {{k}} fällt?
+
+$P =$ _[{{z}}/216]
+#| loesung
+Je Wurf: ${{6-k}}$ von 6 Zahlen passen, also $\frac{ {{6-k}} }{6}$. Dreimal: $\left(\frac{ {{6-k}} }{6}\right)^3 = \frac{ {{z}} }{216}$.
+```
+
+::: {.hint}
+Die Würfe beeinflussen sich nicht. Zähle, wie viele Zahlen größer sind.
+:::
+
+**Aufgabe 8** ★★ 👜
+
+```{math-exercise}
+#| label: k8-mehr-ohne-8
+#| zufall: |
+#|   r = 1..4
+#|   b = 2..5
+#|   n = r + b
+In einem Beutel sind {{r}} rote und {{b}} blaue Kugeln. Es wird dreimal **mit Zurücklegen** gezogen. Wie groß ist die Wahrscheinlichkeit für dreimal rot?
+
+$P(rrr) =$ _[{{r*r*r}}/{{n*n*n}}]
+#| loesung
+$\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r}} }{ {{n}} } = \frac{ {{r*r*r}} }{ {{n*n*n}} }$
+```
+
+::: {.hint}
+Mit Zurücklegen ändert sich die Urne nicht.
+:::
+
+**Aufgabe 9** ★★ 👜
+
+```{math-exercise}
+#| label: k8-mehr-ohne-9
+#| zufall: |
+#|   r = 3..6
+#|   b = 1..3
+#|   n = r + b
+#|   g = ggT(r*(r-1)*(r-2), n*(n-1)*(n-2))
+In einem Beutel sind {{r}} rote und {{b}} blaue Kugeln. Es wird dreimal **ohne Zurücklegen** gezogen. Wie groß ist die Wahrscheinlichkeit für dreimal rot?
+
+$P(rrr) =$ _[{{r*(r-1)*(r-2)//g}}/{{n*(n-1)*(n-2)//g}}]
+#| loesung
+$\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r-1}} }{ {{n-1}} } \cdot \frac{ {{r-2}} }{ {{n-2}} } = \frac{ {{r*(r-1)*(r-2)}} }{ {{n*(n-1)*(n-2)}} } = \frac{ {{r*(r-1)*(r-2)//g}} }{ {{n*(n-1)*(n-2)//g}} }$
+```
+
+::: {.hint}
+Zähler und Nenner werden mit jedem Zug um 1 kleiner.
+:::
+
+**Aufgabe 10** ★★★ 🏀
+
+Lea trifft beim Freiwurf mit der Wahrscheinlichkeit $0{,}6$. Sie wirft **höchstens dreimal** und hört beim ersten Treffer auf.
+
+```{math-exercise}
+#| label: k8-mehr-ohne-10
+#| mode: numeric
+#| field-labels: a, b
+a) $P(\text{erster Treffer erst im 3. Wurf}) =$ _[0.096]
+b) $P(\text{kein Treffer in drei Würfen}) =$ _[0.064]
+```
+
+::: {.hint}
+Zeichne den Baum: Nach einem Treffer endet der Pfad, nach einem Fehlwurf geht es weiter.
+:::
+
+::: {.solution}
+a) Fehlwurf, Fehlwurf, Treffer: $0{,}4 \cdot 0{,}4 \cdot 0{,}6 = 0{,}096$.
+b) Dreimal Fehlwurf: $0{,}4 \cdot 0{,}4 \cdot 0{,}4 = 0{,}064$.
+:::
+
+**Aufgabe 11** ★★ 🎟️
+
+Bei einer Tombola liegen 20 Lose in der Trommel, 5 davon sind Gewinne. Familie Kaya zieht drei Lose (ohne Zurücklegen).
+
+```{math-exercise}
+#| label: k8-mehr-ohne-11
+Wie groß ist die Wahrscheinlichkeit, dass **alle drei** Lose Nieten sind? (Als Bruch oder Dezimalzahl)
+
+$P =$ _[91/228]
+```
+
+::: {.hint}
+15 der 20 Lose sind Nieten. Nach jedem Zug sinkt die Zahl der Nieten **und** die Gesamtzahl.
+:::
+
+::: {.solution}
+$\frac{15}{20} \cdot \frac{14}{19} \cdot \frac{13}{18} = \frac{2730}{6840} = \frac{91}{228} \approx 0{,}40$.
+:::
