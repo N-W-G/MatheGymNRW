@@ -1,0 +1,425 @@
+---
+title: "Zusammengesetzte Körper"
+description: "Volumen und Oberfläche von Körpern, die aus mehreren Quadern bestehen oder Ausschnitte haben."
+engine: markdown
+---
+
+Viele Körper sind keine reinen Quader: eine Treppe, ein Bauklotz mit Nut, ein Turm aus Würfeln. Dann **zerlegst du sie in Quader**, die du schon berechnen kannst, oder du ergänzt und schneidest weg.
+
+## 1 · Volumen durch Zerlegen
+
+::: {.merke}
+Zerlege den Körper in Quader, berechne jedes Volumen einzeln und **addiere** sie: $V = V_1 + V_2 + \dots$
+:::
+
+### Vorgemacht
+
+```{=html}
+<figure style="margin:0;text-align:center"><svg viewBox="0 0 217 137" width="217" role="img" aria-label="L-förmiger Körper im Schrägbild"><polygon points="130.0,109.5 130.0,73.5 155.5,48.0 155.5,84.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="130.0,73.5 76.0,73.5 101.5,48.0 155.5,48.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="76.0,73.5 76.0,37.5 101.5,12.0 101.5,48.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="76.0,37.5 22.0,37.5 47.5,12.0 101.5,12.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="22.0,109.5 130.0,109.5 130.0,73.5 76.0,73.5 76.0,37.5 22.0,37.5" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/></svg></figure>
+```
+
+::: {.schrittweise titel="L-förmiger Körper"}
+Der Körper ist $4\,\text{cm}$ tief. Von vorn gesehen ist er unten $6\,\text{cm}$ breit und $2\,\text{cm}$ hoch, oben $3\,\text{cm}$ breit und insgesamt $4\,\text{cm}$ hoch. Wie groß ist sein Volumen?
+
+::: {.schritt frage="Wie zerlegst du ihn?"}
+In einen liegenden Quader ($6 \times 4 \times 2$) und einen Quader darauf ($3 \times 4 \times 2$).
+:::
+
+::: {.schritt}
+$V_1 = 6 \cdot 4 \cdot 2 = 48$ und $V_2 = 3 \cdot 4 \cdot 2 = 24$ (in $\text{cm}^3$).
+:::
+
+::: {.schritt}
+$V = 48 + 24 = 72\,\text{cm}^3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🪜 Treppe
+
+```{=html}
+<figure style="margin:0;text-align:center"><svg viewBox="0 0 217 119" width="217" role="img" aria-label="Treppenkörper im Schrägbild"><polygon points="130.0,91.5 130.0,73.5 155.5,48.0 155.5,66.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="130.0,73.5 94.0,73.5 119.5,48.0 155.5,48.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="94.0,73.5 94.0,55.5 119.5,30.0 119.5,48.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="94.0,55.5 58.0,55.5 83.5,30.0 119.5,30.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="58.0,55.5 58.0,37.5 83.5,12.0 83.5,30.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="58.0,37.5 22.0,37.5 47.5,12.0 83.5,12.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="22.0,91.5 130.0,91.5 130.0,73.5 94.0,73.5 94.0,55.5 58.0,55.5 58.0,37.5 22.0,37.5" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/></svg></figure>
+```
+
+```{math-exercise}
+#| label: k6-quader-zus-1
+#| field-labels: unten, Mitte, oben, gesamt
+Die Treppe ist $4\,\text{cm}$ tief. Die drei Stufen sind $1\,\text{cm}$ hoch und von unten nach oben $6\,\text{cm}$, $4\,\text{cm}$ und $2\,\text{cm}$ breit. Berechne die Volumen der drei Teile und das Gesamtvolumen.
+
+unterste Stufe: _[24] cm³
+mittlere Stufe: _[16] cm³
+oberste Stufe: _[8] cm³
+
+Gesamt: _[48] cm³
+```
+
+::: {.hint}
+Jede Stufe ist ein Quader: Breite mal Tiefe mal Höhe.
+:::
+
+::: {.solution}
+$6 \cdot 4 \cdot 1 = 24$, $4 \cdot 4 \cdot 1 = 16$, $2 \cdot 4 \cdot 1 = 8$. Zusammen $48\,\text{cm}^3$.
+:::
+
+**Aufgabe 2** ★ Zwei Quader nebeneinander
+
+```{math-exercise}
+#| label: k6-quader-zus-2
+#| zufall: |
+#|   l1 = 4..8
+#|   l2 = 2..6
+#|   b = 3..6
+#|   h = 2..5
+Zwei Quader stehen nebeneinander. Beide sind ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Der eine ist ${{l1}}\,\text{cm}$ lang, der andere ${{l2}}\,\text{cm}$. Wie groß ist das gesamte Volumen?
+
+$V =$ _[{{(l1+l2)*b*h}}] cm³
+#| loesung
+$V_1 = {{l1}} \cdot {{b}} \cdot {{h}} = {{l1*b*h}}$, $V_2 = {{l2}} \cdot {{b}} \cdot {{h}} = {{l2*b*h}}$. $V = {{l1*b*h}} + {{l2*b*h}} = {{(l1+l2)*b*h}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Berechne beide Volumen und zähle sie zusammen.
+:::
+
+**Aufgabe 3** ★★ Würfel auf Quader
+
+```{math-exercise}
+#| label: k6-quader-zus-3
+#| field-labels: Quader, Würfel, gesamt
+#| zufall: |
+#|   l = 6..12
+#|   b = 4..8
+#|   h = 2..5
+#|   a = 2..4
+Auf einem Quader ($l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$) steht ein Würfel mit der Kantenlänge ${{a}}\,\text{cm}$.
+
+Quader: _[{{l*b*h}}] cm³
+Würfel: _[{{a*a*a}}] cm³
+
+Gesamt: _[{{l*b*h+a*a*a}}] cm³
+#| loesung
+$V_1 = {{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}$, $V_2 = {{a}}^3 = {{a*a*a}}$. Zusammen ${{l*b*h+a*a*a}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Die Körper berühren sich nur – ihre Volumen werden einfach addiert.
+:::
+
+**Aufgabe 4** ★★ 🧱 Bauklötze
+
+```{math-exercise}
+#| label: k6-quader-zus-4
+#| zufall: |
+#|   n = {"Emil", "Aylin", "Noah", "Mia"}
+#|   a = 2..4
+#|   b = 2..4
+#|   c = 2..4
+{{n}} baut einen Turm aus drei Holzquadern, die übereinander stehen. Alle sind ${{a}}\,\text{cm}$ breit und ${{b}}\,\text{cm}$ tief. Sie sind ${{c}}\,\text{cm}$, ${{c+1}}\,\text{cm}$ und ${{c+2}}\,\text{cm}$ hoch. Wie groß ist das Volumen des ganzen Turms?
+
+_[{{a*b*(3*c+3)}}] cm³
+#| loesung
+Die Grundfläche ist ${{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$. Gesamthöhe: ${{c}} + {{c+1}} + {{c+2}} = {{3*c+3}}\,\text{cm}$. $V = {{a*b}} \cdot {{3*c+3}} = {{a*b*(3*c+3)}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Bei gleicher Grundfläche kannst du die Höhen zusammenzählen.
+:::
+
+**Aufgabe 5** ★★★ Fehlende Höhe
+
+```{math-exercise}
+#| label: k6-quader-zus-5
+#| zufall: |
+#|   l = 6..10
+#|   b = 4..6
+#|   h = 2..4
+#|   G = {6, 8, 9, 10, 12}
+#|   k = 2..5
+#|   V = l*b*h + G*k
+Ein Körper besteht aus einem Quader ($l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$) und einem zweiten Quader mit der Grundfläche ${{G}}\,\text{cm}^2$. Der ganze Körper hat das Volumen ${{V}}\,\text{cm}^3$. Wie hoch ist der zweite Quader?
+
+_[{{k}}] cm
+#| loesung
+Erster Quader: ${{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}\,\text{cm}^3$. Rest: ${{V}} - {{l*b*h}} = {{G*k}}\,\text{cm}^3$. Höhe: ${{G*k}} : {{G}} = {{k}}\,\text{cm}$.
+```
+
+::: {.hint}
+Ziehe das bekannte Teilvolumen vom Gesamtvolumen ab, dann teilst du durch die Grundfläche.
+:::
+
+## 2 · Volumen mit Ausschnitt
+
+::: {.merke}
+Fehlt ein Stück (Nut, Loch, abgeschnittene Ecke), berechnest du das Volumen des **ganzen** Quaders und ziehst das des **fehlenden Stücks ab**: $V = V_{\text{ganz}} - V_{\text{Stück}}$.
+
+Taucht ein Körper ganz ins Wasser, verdrängt er so viel Wasser, wie er selbst Volumen hat. Der Wasserspiegel steigt um eine flache Schicht: Grundfläche des Gefäßes mal Anstieg.
+:::
+
+### Vorgemacht
+
+```{=html}
+<figure style="margin:0;text-align:center"><svg viewBox="0 0 217 119" width="217" role="img" aria-label="Quader mit Nut im Schrägbild"><polygon points="130.0,91.5 130.0,37.5 155.5,12.0 155.5,66.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="130.0,37.5 94.0,37.5 119.5,12.0 155.5,12.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="94.0,73.5 58.0,73.5 83.5,48.0 119.5,48.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="58.0,73.5 58.0,37.5 83.5,12.0 83.5,48.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="58.0,37.5 22.0,37.5 47.5,12.0 83.5,12.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="22.0,91.5 130.0,91.5 130.0,37.5 94.0,37.5 94.0,73.5 58.0,73.5 58.0,37.5 22.0,37.5" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/></svg></figure>
+```
+
+::: {.schrittweise titel="Quader mit Nut"}
+Der Quader ist $6\,\text{cm}$ lang, $4\,\text{cm}$ tief und $3\,\text{cm}$ hoch. Oben ist eine Nut ($2\,\text{cm}$ breit, $2\,\text{cm}$ tief, über die ganze Tiefe) eingeschnitten. Wie groß ist das Volumen?
+
+::: {.schritt frage="Wie groß wäre der Quader ohne Nut?"}
+$6 \cdot 4 \cdot 3 = 72\,\text{cm}^3$.
+:::
+
+::: {.schritt frage="Wie groß ist das fehlende Stück?"}
+Die Nut ist ein Quader: $2 \cdot 4 \cdot 2 = 16\,\text{cm}^3$.
+:::
+
+::: {.schritt}
+$V = 72 - 16 = 56\,\text{cm}^3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Stück herausgeschnitten
+
+```{math-exercise}
+#| label: k6-quader-zus-6
+#| zufall: |
+#|   l = 6..12
+#|   b = 4..8
+#|   h = 4..8
+#|   a = 2..3
+#|   c = 2..3
+#|   d = 2..4
+Ein Quader ($l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$) verliert ein Quaderstück der Größe ${{a}} \times {{c}} \times {{d}}\,\text{cm}$. Wie groß ist das Volumen des Rests?
+
+_[{{l*b*h-a*c*d}}] cm³
+#| loesung
+Ganz: ${{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}$. Stück: ${{a}} \cdot {{c}} \cdot {{d}} = {{a*c*d}}$. Rest: ${{l*b*h}} - {{a*c*d}} = {{l*b*h-a*c*d}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Ganzes Volumen minus das Volumen des fehlenden Stücks.
+:::
+
+**Aufgabe 2** ★ 🧀 Ecke abgeschnitten
+
+```{math-exercise}
+#| label: k6-quader-zus-7
+#| zufall: |
+#|   l = 8..14
+#|   b = 6..10
+#|   h = 4..8
+#|   k = 2..4
+Ein Käseblock ist ${{l}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Von einer Ecke wird ein Würfel mit der Kantenlänge ${{k}}\,\text{cm}$ abgeschnitten. Wie viel Käse bleibt übrig?
+
+_[{{l*b*h-k*k*k}}] cm³
+#| loesung
+${{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}$ und ${{k}}^3 = {{k*k*k}}$. Übrig: ${{l*b*h-k*k*k}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Der abgeschnittene Würfel fehlt im Volumen.
+:::
+
+**Aufgabe 3** ★★ 🧱 Ziegel mit Loch
+
+```{math-exercise}
+#| label: k6-quader-zus-8
+#| zufall: |
+#|   l = 20..28
+#|   b = 10..14
+#|   h = 6..10
+#|   a = 2..4
+Ein Hohlziegel ist ${{l}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Von oben nach unten geht ein quadratisches Loch mit der Seite ${{a}}\,\text{cm}$ hindurch. Wie viel Material hat der Ziegel?
+
+_[{{(l*b-a*a)*h}}] cm³
+#| loesung
+Grundfläche ohne Loch: ${{l}} \cdot {{b}} - {{a}} \cdot {{a}} = {{l*b-a*a}}\,\text{cm}^2$. Mal die Höhe: ${{l*b-a*a}} \cdot {{h}} = {{(l*b-a*a)*h}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Das Loch geht durch die ganze Höhe. Berechne die Grundfläche ohne Loch und multipliziere mit der Höhe.
+:::
+
+**Aufgabe 4** ★★ 🪨 Stein in der Wanne
+
+```{math-exercise}
+#| label: k6-quader-zus-9
+#| zufall: |
+#|   l = {40, 50, 60}
+#|   b = {30, 40}
+#|   d = 1..3
+Ein Stein wird in eine wassergefüllte Wanne (Grundfläche ${{l}}\,\text{cm} \times {{b}}\,\text{cm}$) gelegt und ist ganz unter Wasser. Der Wasserspiegel steigt dadurch um ${{d}}\,\text{cm}$. Wie groß ist das Volumen des Steins?
+
+_[{{l*b*d}}] cm³
+#| loesung
+Der Stein verdrängt so viel Wasser wie eine Wasserschicht ${{d}}\,\text{cm}$ hoch über der ganzen Grundfläche: ${{l}} \cdot {{b}} \cdot {{d}} = {{l*b*d}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Das verdrängte Wasser bildet einen flachen Quader mit der Grundfläche der Wanne.
+:::
+
+**Aufgabe 5** ★★★ 🥡 Offener Kasten
+
+```{math-exercise}
+#| label: k6-quader-zus-10
+#| zufall: |
+#|   l = 12..20
+#|   b = 8..12
+#|   h = 6..10
+#|   d = {1, 2}
+Ein Kasten aus Holz ist außen ${{l}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Die Wände und der Boden sind ${{d}}\,\text{cm}$ dick, oben ist er offen. Wie viel $\text{cm}^3$ Holz stecken im Kasten?
+
+_[{{l*b*h-(l-2*d)*(b-2*d)*(h-d)}}] cm³
+#| loesung
+Außen: ${{l}} \cdot {{b}} \cdot {{h}} = {{l*b*h}}$. Innen: ${{l-2*d}} \cdot {{b-2*d}} \cdot {{h-d}} = {{(l-2*d)*(b-2*d)*(h-d)}}$ (an jeder Seite fehlt die Wanddicke, oben nichts, aber unten der Boden). Holz: ${{l*b*h}} - {{(l-2*d)*(b-2*d)*(h-d)}} = {{l*b*h-(l-2*d)*(b-2*d)*(h-d)}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Das Holz ist der Unterschied zwischen dem Außenquader und dem Hohlraum. Der Hohlraum ist in Länge und Breite je zwei Wanddicken, in der Höhe eine Wanddicke kleiner.
+:::
+
+## 3 · Oberfläche zusammengesetzter Körper
+
+::: {.merke}
+- Berechne die Oberfläche der Teile und ziehe die **Berührflächen** ab (jede zählt doppelt, weil sie bei beiden Teilen fehlt).
+- Bei geraden Körpern wie der Treppe oben: $O = 2 \cdot G + U \cdot t$ (Vorder- und Rückseite plus Umfang mal Tiefe).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Würfel nebeneinander"}
+Zwei Würfel mit der Kantenlänge $4\,\text{cm}$ werden mit je einer Fläche aneinandergeklebt. Wie groß ist die Oberfläche des Körpers?
+
+::: {.schritt frage="Was wäre ohne Kleben?"}
+Ein Würfel: $6 \cdot 16 = 96\,\text{cm}^2$. Zwei Würfel: $192\,\text{cm}^2$.
+:::
+
+::: {.schritt frage="Was geht durch das Kleben verloren?"}
+Zwei Quadrate à $16\,\text{cm}^2$ liegen innen: $192 - 2 \cdot 16 = 160\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Würfel zusammenkleben
+
+```{math-exercise}
+#| label: k6-quader-zus-11
+#| zufall: |
+#|   a = 2..9
+Zwei gleiche Würfel mit der Kantenlänge ${{a}}\,\text{cm}$ werden mit je einer Fläche aneinandergeklebt. Berechne die Oberfläche des Körpers.
+
+$O =$ _[{{10*a*a}}] cm²
+#| loesung
+Zwei einzelne Würfel: $2 \cdot 6 \cdot {{a*a}} = {{12*a*a}}$. Zwei Flächen liegen innen: $2 \cdot {{a*a}} = {{2*a*a}}$. $O = {{12*a*a}} - {{2*a*a}} = {{10*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Zwei Quadrate liegen nach dem Kleben innen und zählen nicht zur Oberfläche.
+:::
+
+**Aufgabe 2** ★★ Treppe
+
+```{=html}
+<figure style="margin:0;text-align:center"><svg viewBox="0 0 217 119" width="217" role="img" aria-label="Treppenkörper im Schrägbild"><polygon points="130.0,91.5 130.0,73.5 155.5,48.0 155.5,66.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="130.0,73.5 94.0,73.5 119.5,48.0 155.5,48.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="94.0,73.5 94.0,55.5 119.5,30.0 119.5,48.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="94.0,55.5 58.0,55.5 83.5,30.0 119.5,30.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="58.0,55.5 58.0,37.5 83.5,12.0 83.5,30.0" fill="#bac8ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="58.0,37.5 22.0,37.5 47.5,12.0 83.5,12.0" fill="#edf2ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="22.0,91.5 130.0,91.5 130.0,73.5 94.0,73.5 94.0,55.5 58.0,55.5 58.0,37.5 22.0,37.5" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/></svg></figure>
+```
+
+```{math-exercise}
+#| label: k6-quader-zus-12
+#| field-labels: Fläche vorn, Umfang, O
+Betrachte die Treppe ($4\,\text{cm}$ tief, siehe Bild). Ihre Vorderfläche hat den Flächeninhalt $12\,\text{cm}^2$ und den Umfang $18\,\text{cm}$.
+
+Vorderseite und Rückseite zusammen: _[24] cm²
+Mantel (Umfang mal Tiefe): _[72] cm²
+
+Oberfläche gesamt: _[96] cm²
+```
+
+::: {.hint}
+Zwei gleiche Flächen vorn und hinten. Die restlichen Flächen bilden zusammen ein Rechteck: Umfang mal Tiefe.
+:::
+
+::: {.solution}
+$2 \cdot 12 = 24$; $18 \cdot 4 = 72$; $O = 24 + 72 = 96\,\text{cm}^2$.
+:::
+
+**Aufgabe 3** ★★ Würfel auf Quader
+
+```{math-exercise}
+#| label: k6-quader-zus-13
+#| zufall: |
+#|   l = 6..12
+#|   b = 4..8
+#|   h = 2..5
+#|   a = 2..4
+Auf einen Quader ($l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$) wird ein Würfel mit der Kantenlänge ${{a}}\,\text{cm}$ geklebt. Wie groß ist die Oberfläche des Körpers?
+
+_[{{2*(l*b+l*h+b*h)+4*a*a}}] cm²
+#| loesung
+Quader: $2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{2*(l*b+l*h+b*h)}}$. Der Würfel verdeckt oben ${{a*a}}\,\text{cm}^2$ des Quaders, bringt aber $5 \cdot {{a*a}}$ neue Fläche dazu: $+ 4 \cdot {{a*a}} = {{4*a*a}}$. $O = {{2*(l*b+l*h+b*h)+4*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Der Würfel hat fünf freie Flächen, aber eine Fläche des Quaders ist unter ihm verdeckt.
+:::
+
+**Aufgabe 4** ★★ 🧱 Zwei Bausteine
+
+```{math-exercise}
+#| label: k6-quader-zus-14
+#| zufall: |
+#|   n = {"Ben", "Lea", "Aylin", "Noah"}
+#|   l1 = 4..8
+#|   l2 = 2..6
+#|   b = 3..5
+#|   h = 2..4
+#|   O1 = 2*(l1*b+l1*h+b*h)
+#|   O2 = 2*(l2*b+l2*h+b*h)
+{{n}} klebt zwei Bausteine an der Fläche $b \times h$ zusammen. Beide sind ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch, der eine ${{l1}}\,\text{cm}$ lang, der andere ${{l2}}\,\text{cm}$. Wie groß ist die Oberfläche des Körpers?
+
+_[{{O1+O2-2*b*h}}] cm²
+#| loesung
+$O_1 = {{O1}}$, $O_2 = {{O2}}$. Die geklebte Fläche ($b \cdot h = {{b*h}}$) fehlt zweimal: ${{O1}} + {{O2}} - 2 \cdot {{b*h}} = {{O1+O2-2*b*h}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Rechne beide Oberflächen aus und ziehe die verklebte Fläche zweimal ab. Du kannst auch gleich überlegen, dass der Körper selbst wieder ein Quader ist.
+:::
+
+**Aufgabe 5** ★★★ Ecke abgeschnitten
+
+```{math-exercise}
+#| label: k6-quader-zus-15
+#| zufall: |
+#|   l = 6..12
+#|   b = 4..8
+#|   h = 4..8
+#|   k = 2..3
+Von einem Quader ($l = {{l}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $h = {{h}}\,\text{cm}$) wird an einer Ecke ein Würfel mit der Kantenlänge ${{k}}\,\text{cm}$ herausgeschnitten. Wie groß ist die Oberfläche jetzt?
+
+_[{{2*(l*b+l*h+b*h)}}] cm²
+#| loesung
+Es fallen drei Quadrate mit je ${{k*k}}\,\text{cm}^2$ weg, aber an der Schnittstelle kommen drei neue Quadrate dazu. Die Oberfläche bleibt gleich: $2 \cdot ({{l*b}} + {{l*h}} + {{b*h}}) = {{2*(l*b+l*h+b*h)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Zähle, welche Flächen an der Ecke verschwinden und welche neu entstehen.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Acht Würfel mit $1\,\text{cm}$ Kantenlänge werden entweder zu einem großen Würfel ($2 \times 2 \times 2$) oder zu einer Reihe ($8 \times 1 \times 1$) zusammengesetzt. Um wie viele $\text{cm}^2$ ist die Oberfläche der Reihe größer?
+
+```{math-exercise}
+#| label: k6-quader-zus-16
+_[10] cm²
+```
+
+::: {.hint}
+Berechne beide Oberflächen als Quader.
+:::
+
+::: {.solution}
+Großer Würfel: $6 \cdot 4 = 24\,\text{cm}^2$. Reihe: $2 \cdot (8 + 8 + 1) = 34\,\text{cm}^2$. Unterschied: $10\,\text{cm}^2$.
+:::
