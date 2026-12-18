@@ -4,7 +4,7 @@ description: "Aus einem Text eine Gleichung machen und lösen."
 engine: markdown
 ---
 
-## 1 · Vom Text zur Gleichung
+## 1 · Zahlenrätsel und Spiel
 
 Bei Sachaufgaben musst du erst die Gleichung **aufstellen**. Dann löst du sie wie bisher und prüfst am Text.
 
@@ -79,7 +79,108 @@ Nach ${{n}}$ Levels hast du ${{t}}$ Münzen.
 Die Zahl der Levels ist unbekannt. Pro Level kommt immer dasselbe dazu.
 :::
 
-**Aufgabe 3** ★★ 📐 Rechteck mit Umfang
+**Aufgabe 3** ★★ Zwei Zahlen mit festem Unterschied
+
+```{math-exercise}
+#| label: k7-gl-sach-9
+#| zufall: |
+#|   x = 5..40
+#|   k = 2..9
+#|   s = 2*x + k
+Zwei Zahlen unterscheiden sich um ${{k}}$, ihre Summe ist ${{s}}$. Wie heißt die kleinere Zahl? _[{{x}}]
+#| loesung
+Kleinere Zahl $x$, größere $x + {{k}}$. Gleichung: $x + (x + {{k}}) = {{s}}$, also $2x + {{k}} = {{s}}$.
+
+$\mid -{{k}}$ ergibt $2x = {{s - k}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Wenn die kleinere Zahl $x$ heißt: Wie heißt dann die größere?
+:::
+
+**Aufgabe 4** ★★ Zwei Rechnungen mit demselben Ergebnis
+
+```{math-exercise}
+#| label: k7-gl-sach-8
+#| zufall: |
+#|   a = 2..4
+#|   dd = 1..3
+#|   b = a + dd
+#|   x = 4..15
+#|   p = 2..12
+#|   bedingung: dd*x > p
+#|   q = dd*x - p
+Multipliziert man eine Zahl mit ${{a}}$ und addiert ${{p}}$, erhält man dasselbe, wie wenn man sie mit ${{b}}$ multipliziert und ${{q}}$ subtrahiert. Wie heißt die Zahl? _[{{x}}]
+#| loesung
+Gleichung: ${{a}}x + {{p}} = {{b}}x - {{q}} \mid -{{a}}x$ ergibt ${{p}} = {{dd}}x - {{q}}$.
+
+$\mid +{{q}}$ ergibt ${{p + q}} = {{dd}}x$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Übersetze beide Teile des Satzes in einen Term und setze sie gleich.
+:::
+
+**Aufgabe 5** ⭐ Knobelaufgabe: Drei aufeinanderfolgende ganze Zahlen haben die Summe 78. Wie heißt die kleinste?
+
+```{math-exercise}
+#| label: k7-gl-sach-7
+_[25]
+```
+
+::: {.hint}
+Nenne die kleinste Zahl $x$. Wie heißen die beiden anderen?
+:::
+
+::: {.solution}
+$x + (x + 1) + (x + 2) = 78$ ergibt $3x + 3 = 78$, also $x = 25$. Die Zahlen sind $25, 26, 27$.
+:::
+
+## 2 · Geometrie
+
+Bei Figuren hilft die Formel für Umfang oder Winkelsumme. Du drückst alle Größen mit $x$ aus.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Dreieck mit Umfang"}
+Ein Dreieck hat die Seiten $x$, $x + 3$ und $x + 5$ (in cm). Der Umfang beträgt $26$ cm. Wie lang ist die kürzeste Seite?
+
+::: {.schritt frage="Welche Gleichung gehört zum Umfang?"}
+Umfang = Summe der Seiten: $$x + (x + 3) + (x + 5) = 26$$
+:::
+
+::: {.schritt}
+Zusammenfassen: $3x + 8 = 26 \mid -8$, also $3x = 18$ und $x = 6$.
+:::
+
+::: {.schritt}
+**Probe:** $6 + 9 + 11 = 26$ ✓. Die kürzeste Seite ist $6$ cm lang.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechteck mit Umfang
+
+```{math-exercise}
+#| label: k7-gl-sach-10
+#| zufall: |
+#|   x = 2..12
+#|   a = 5..15
+#|   u = 2*(a + x)
+Ein Rechteck ist ${{a}}$ cm lang und hat den Umfang ${{u}}$ cm. Wie breit ist es (in cm)? _[{{x}}]
+#| loesung
+Gleichung: $2({{a}} + x) = {{u}}$, also ${{2*a}} + 2x = {{u}}$.
+
+$\mid -{{2*a}}$ ergibt $2x = {{u - 2*a}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Der Umfang ist zweimal Länge plus zweimal Breite.
+:::
+
+**Aufgabe 2** ★★ 📐 Rechteck mit Umfang
 
 ```{math-exercise}
 #| label: k7-gl-sach-3
@@ -99,7 +200,108 @@ $\mid -{{2*k}}$ ergibt $4x = {{u - 2*k}}$, also $x = {{x}}$. Das Beet ist ${{x}}
 Der Umfang ist zweimal Länge plus zweimal Breite. Drücke die Länge mit $x$ aus.
 :::
 
-**Aufgabe 4** ★★ 💰 Zwei Sparer, gleicher Stand
+**Aufgabe 3** ★★ Dreieck mit Umfang
+
+```{math-exercise}
+#| label: k7-gl-sach-11
+#| zufall: |
+#|   x = 3..15
+#|   k = 1..6
+#|   u = 3*x + 2*k
+Ein gleichschenkliges Dreieck hat eine Basis der Länge $x$ cm. Jeder Schenkel ist ${{k}}$ cm länger als die Basis. Der Umfang ist ${{u}}$ cm. Wie lang ist die Basis (in cm)? _[{{x}}]
+#| loesung
+Basis $x$, Schenkel $x + {{k}}$. Gleichung: $x + 2(x + {{k}}) = {{u}}$, also $3x + {{2*k}} = {{u}}$.
+
+$\mid -{{2*k}}$ ergibt $3x = {{u - 2*k}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Es gibt zwei gleich lange Schenkel. Wie lang ist einer davon, wenn die Basis $x$ ist?
+:::
+
+**Aufgabe 4** ★★ Rechteck mit doppelter Breite
+
+```{math-exercise}
+#| label: k7-gl-sach-13
+#| zufall: |
+#|   x = 3..12
+#|   k = 1..9
+#|   u = 6*x + 2*k
+Die Länge eines Rechtecks ist ${{k}}$ m größer als das Doppelte der Breite. Der Umfang beträgt ${{u}}$ m. Wie breit ist das Rechteck (in m)? _[{{x}}]
+#| loesung
+Breite $x$, Länge $2x + {{k}}$. Gleichung: $2(x + (2x + {{k}})) = {{u}}$, also $6x + {{2*k}} = {{u}}$.
+
+$\mid -{{2*k}}$ ergibt $6x = {{u - 2*k}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Länge $= 2 \cdot$ Breite $+$ Zusatz. Dann Umfang aufstellen.
+:::
+
+**Aufgabe 5** ★★★ Winkel im Dreieck
+
+```{math-exercise}
+#| label: k7-gl-sach-12
+#| zufall: |
+#|   x = 20..40
+#|   k = 180 - 4*x
+In einem Dreieck ist der Winkel $\beta$ um ${{k}}^\circ$ größer als $\alpha$ und $\gamma$ doppelt so groß wie $\alpha$. Wie groß ist $\alpha$ (in Grad)? _[{{x}}]
+#| loesung
+$\alpha = x$, $\beta = x + {{k}}$, $\gamma = 2x$. Winkelsumme: $x + (x + {{k}}) + 2x = 180$, also $4x + {{k}} = 180$.
+
+$\mid -{{k}}$ ergibt $4x = {{180 - k}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Die Winkelsumme im Dreieck beträgt $180^\circ$.
+:::
+
+## 3 · Preise und Angebote vergleichen
+
+Bei zwei Angeboten schreibst du für jedes den Preis nach $x$ auf. Dann **setzt du beide gleich**.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Tarife"}
+Tarif A kostet $5$ € Grundgebühr und $2$ € pro Stunde. Tarif B kostet $3$ € pro Stunde, ohne Grundgebühr. Wann kosten beide gleich viel?
+
+::: {.schritt frage="Wie lautet der Preis nach $x$ Stunden?"}
+Tarif A: $5 + 2x$. Tarif B: $3x$. Gleichung: $$5 + 2x = 3x$$
+:::
+
+::: {.schritt}
+$5 + 2x = 3x \mid -2x$ ergibt $5 = x$.
+:::
+
+::: {.schritt}
+**Probe:** A: $5 + 2 \cdot 5 = 15$, B: $3 \cdot 5 = 15$ ✓. Nach $5$ Stunden.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Fahrradverleih
+
+```{math-exercise}
+#| label: k7-gl-sach-14
+#| zufall: |
+#|   q = 8..12
+#|   p = 3..6
+#|   x = 3..10
+#|   g = (q - p)*x
+Verleih A verlangt ${{g}}$ € Grundgebühr plus ${{p}}$ € pro Stunde. Verleih B verlangt ${{q}}$ € pro Stunde, ohne Grundgebühr. Nach wie vielen Stunden kosten beide gleich viel? _[{{x}}]
+#| loesung
+Gleichung: ${{g}} + {{p}}x = {{q}}x \mid -{{p}}x$ ergibt ${{g}} = {{q-p}}x$, also $x = {{x}}$.
+
+Probe: ${{g}} + {{p}} \cdot {{x}} = {{g + p*x}}$ und ${{q}} \cdot {{x}} = {{q*x}}$ ✓
+```
+
+::: {.hint}
+Stelle für jeden Verleih den Preis nach $x$ Stunden auf und setze beide gleich.
+:::
+
+**Aufgabe 2** ★★ 💰 Zwei Sparer, gleicher Stand
 
 ```{math-exercise}
 #| label: k7-gl-sach-4
@@ -125,7 +327,7 @@ Probe: ${{s1}} + {{a1}} \cdot {{x}} = {{s1 + a1*x}}$ und ${{s2}} + {{a2}} \cdot 
 Beide Beträge nach $x$ Wochen müssen gleich sein: Setze sie gleich.
 :::
 
-**Aufgabe 5** ★★ 🛹 Skatepark: Einzelkarte oder Jahreskarte?
+**Aufgabe 3** ★★ 🛹 Skatepark: Einzelkarte oder Mitgliedskarte?
 
 ```{math-exercise}
 #| label: k7-gl-sach-5
@@ -134,24 +336,151 @@ Beide Beträge nach $x$ Wochen müssen gleich sein: Setze sie gleich.
 #|   p = 2..4
 #|   x = 4..12
 #|   g = (q - p)*x
-Ein Besuch im Skatepark kostet einzeln ${{q}}$ €. Eine Jahreskarte kostet ${{g}}$ € und dazu ${{p}}$ € pro Besuch. Bei wie vielen Besuchen kosten beide Möglichkeiten gleich viel? _[{{x}}]
+Ein Besuch im Skatepark kostet einzeln ${{q}}$ €. Eine Mitgliedskarte kostet ${{g}}$ € Grundgebühr und dazu ${{p}}$ € pro Besuch. Bei wie vielen Besuchen kosten beide Möglichkeiten gleich viel? _[{{x}}]
 #| loesung
 Gleichung: ${{q}}x = {{g}} + {{p}}x \mid -{{p}}x$ ergibt ${{q-p}}x = {{g}}$, also $x = {{x}}$.
 
-Probe: ${{q}} \cdot {{x}} = {{q*x}}$ und ${{g}} + {{p}} \cdot {{x}} = {{g + p*x}}$ ✓. Ab mehr Besuchen lohnt sich die Jahreskarte.
+Probe: ${{q}} \cdot {{x}} = {{q*x}}$ und ${{g}} + {{p}} \cdot {{x}} = {{g + p*x}}$ ✓. Ab mehr Besuchen lohnt sich die Mitgliedskarte.
 ```
 
 ::: {.hint}
 Stelle für jede Möglichkeit den Preis nach $x$ Besuchen auf und setze beide gleich.
 :::
 
-**Aufgabe 6** ★★★ 👨‍👦 Alter in der Zukunft
+**Aufgabe 4** ★★ Zwei Becken
+
+```{math-exercise}
+#| label: k7-gl-sach-15
+#| zufall: |
+#|   s1 = 10..50
+#|   a = 3..9
+#|   b = 2..6
+#|   x = 3..12
+#|   s2 = s1 + (a + b)*x
+Becken A enthält ${{s1}}$ Liter und wird pro Minute mit ${{a}}$ Litern gefüllt. Becken B enthält ${{s2}}$ Liter und wird pro Minute um ${{b}}$ Liter geleert. Nach wie vielen Minuten ist in beiden gleich viel Wasser? _[{{x}}]
+#| loesung
+Gleichung: ${{s1}} + {{a}}x = {{s2}} - {{b}}x \mid +{{b}}x$ ergibt ${{s1}} + {{a + b}}x = {{s2}}$.
+
+$\mid -{{s1}}$ ergibt ${{a + b}}x = {{s2 - s1}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Eines der Becken wird voller, das andere leerer. Beides steht als Term mit $x$.
+:::
+
+**Aufgabe 5** ★★★ Hefte und Blöcke
+
+```{math-exercise}
+#| label: k7-gl-sach-16
+#| zufall: |
+#|   x = 2..6
+#|   k = 1..4
+#|   t = 5*x + 2*k
+Ein Block kostet ${{k}}$ € mehr als ein Heft. Drei Hefte und zwei Blöcke kosten zusammen ${{t}}$ €. Wie viel kostet ein Heft (in €)? _[{{x}}]
+#| loesung
+Heft $x$, Block $x + {{k}}$. Gleichung: $3x + 2(x + {{k}}) = {{t}}$, also $5x + {{2*k}} = {{t}}$.
+
+$\mid -{{2*k}}$ ergibt $5x = {{t - 2*k}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Wie viel kostet ein Block, wenn ein Heft $x$ kostet? Zwei Blöcke geben eine Klammer.
+:::
+
+## 4 · Alter
+
+Bei Altersaufgaben wächst jeder Mensch pro Jahr um **ein** Jahr. In $n$ Jahren addierst du also bei jedem $n$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Alter in der Zukunft"}
+Mia ist $x$ Jahre alt, ihr Bruder Jonas ist $4$ Jahre älter. In $6$ Jahren sind beide zusammen $32$ Jahre alt. Wie alt ist Mia heute?
+
+::: {.schritt frage="Wie alt sind beide in 6 Jahren?"}
+Mia: $x + 6$. Jonas: $(x + 4) + 6 = x + 10$.
+:::
+
+::: {.schritt frage="Wie lautet die Gleichung?"}
+$$(x + 6) + (x + 10) = 32$$
+:::
+
+::: {.schritt}
+$2x + 16 = 32 \mid -16$ ergibt $2x = 16$, also $x = 8$.
+:::
+
+::: {.schritt}
+**Probe:** in $6$ Jahren $14 + 18 = 32$ ✓. Mia ist heute $8$ Jahre alt.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Mutter und Tochter
+
+```{math-exercise}
+#| label: k7-gl-sach-17
+#| zufall: |
+#|   x = 8..16
+#|   k = 22..30
+#|   s = 2*x + k
+Eine Mutter ist ${{k}}$ Jahre älter als ihre Tochter. Zusammen sind die beiden ${{s}}$ Jahre alt. Wie alt ist die Tochter? _[{{x}}]
+#| loesung
+Tochter $x$, Mutter $x + {{k}}$. Gleichung: $x + (x + {{k}}) = {{s}}$, also $2x + {{k}} = {{s}}$.
+
+$\mid -{{k}}$ ergibt $2x = {{s - k}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Wenn die Tochter $x$ Jahre alt ist: Wie alt ist die Mutter?
+:::
+
+**Aufgabe 2** ★★ Drei Geschwister
+
+```{math-exercise}
+#| label: k7-gl-sach-20
+#| zufall: |
+#|   x = 5..12
+#|   a = 1..4
+#|   s = 4*x + a
+Drei Geschwister: Das jüngste ist $x$ Jahre alt, das mittlere ${{a}}$ Jahre älter, das älteste doppelt so alt wie das jüngste. Zusammen sind sie ${{s}}$ Jahre alt. Wie alt ist das jüngste? _[{{x}}]
+#| loesung
+Alter: $x$, $x + {{a}}$, $2x$. Gleichung: $x + (x + {{a}}) + 2x = {{s}}$, also $4x + {{a}} = {{s}}$.
+
+$\mid -{{a}}$ ergibt $4x = {{s - a}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+Schreibe die drei Alter als Terme mit $x$ und addiere sie.
+:::
+
+**Aufgabe 3** ★★ Alter nach einigen Jahren
+
+```{math-exercise}
+#| label: k7-gl-sach-18
+#| zufall: |
+#|   x = 8..14
+#|   k = 2..5
+#|   n = 3..8
+#|   s = 2*x + k + 2*n
+Lea hat einen Bruder, der ${{k}}$ Jahre älter ist. In ${{n}}$ Jahren sind beide zusammen ${{s}}$ Jahre alt. Wie alt ist Lea heute? _[{{x}}]
+#| loesung
+Lea heute $x$, Bruder $x + {{k}}$. In ${{n}}$ Jahren: $(x + {{n}}) + (x + {{k}} + {{n}}) = {{s}}$, also $2x + {{k + 2*n}} = {{s}}$.
+
+$\mid -{{k + 2*n}}$ ergibt $2x = {{s - k - 2*n}}$, also $x = {{x}}$.
+```
+
+::: {.hint}
+In einigen Jahren kommt bei beiden dieselbe Zahl dazu.
+:::
+
+**Aufgabe 4** ★★★ 👨‍👦 Alter in der Zukunft
 
 ```{math-exercise}
 #| label: k7-gl-sach-6
 #| field-labels: Alter des Vaters
 #| zufall: |
-#|   n = 6..14
+#|   n = 10..16
 Der Vater ist dreimal so alt wie sein Sohn. In ${{n}}$ Jahren ist er nur noch doppelt so alt. Wie alt ist der Vater heute? _[{{3*n}}]
 #| loesung
 Sohn heute $x$, Vater $3x$. In ${{n}}$ Jahren: $3x + {{n}} = 2(x + {{n}})$.
@@ -165,17 +494,20 @@ Probe: in ${{n}}$ Jahren ${{4*n}}$ und ${{2*n}}$ ✓
 Das Alter des Sohnes ist $x$. Wie alt sind beide in einigen Jahren? Das ergibt eine Klammer.
 :::
 
-**Aufgabe 7** ⭐ Knobelaufgabe: Drei aufeinanderfolgende ganze Zahlen haben die Summe 78. Wie heißt die kleinste?
+**Aufgabe 5** ★★★ Alter: Verhältnis ändert sich
 
 ```{math-exercise}
-#| label: k7-gl-sach-7
-_[25]
+#| label: k7-gl-sach-19
+#| zufall: |
+#|   n = 3..7
+Der Vater ist viermal so alt wie sein Sohn. In ${{n}}$ Jahren ist er nur noch dreimal so alt. Wie alt ist der Sohn heute? _[{{2*n}}]
+#| loesung
+Sohn heute $x$, Vater $4x$. In ${{n}}$ Jahren: $4x + {{n}} = 3(x + {{n}})$.
+
+$4x + {{n}} = 3x + {{3*n}}$ ergibt $x = {{2*n}}$. Der Sohn ist heute ${{2*n}}$ Jahre alt.
 ```
 
 ::: {.hint}
-Nenne die kleinste Zahl $x$. Wie heißen die beiden anderen?
+Das Alter des Sohnes ist $x$. Wie alt sind beide in einigen Jahren? Das ergibt eine Klammer.
 :::
 
-::: {.solution}
-$x + (x + 1) + (x + 2) = 78$ ergibt $3x + 3 = 78$, also $x = 25$. Die Zahlen sind $25, 26, 27$.
-:::
