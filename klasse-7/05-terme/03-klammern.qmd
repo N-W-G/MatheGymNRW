@@ -45,18 +45,19 @@ Du ziehst die ganze Klammer ab. Wer $5$ abzieht, der zieht zuerst zu viel ab und
 ```{math-exercise}
 #| label: k7-terme-kla-1
 #| vars: x
-#| field-labels: a x, a Zahl, b x, b Zahl, c Zahl
+#| form: simplified
+#| field-labels: a, b, c
 #| zufall: |
 #|   a = 2..9
 #|   b = 2..9
 #|   c = 1..9
 #|   d = 1..9
 #|   e = 1..9
-Trage die Zahlen ein.
+Löse die Klammern auf und vereinfache.
 
-a) ${{a}}x + ({{b}}x + {{c}}) =$ _[{{a+b}}] $x +$ _[{{c}}]
-b) ${{a}}x + ({{b}}x - {{c}}) =$ _[{{a+b}}] $x -$ _[{{c}}]
-c) ${{d}} + (x + {{e}}) = x +$ _[{{d+e}}]
+a) ${{a}}x + ({{b}}x + {{c}}) =$ _[{{a+b}}*x+{{c}}]
+b) ${{a}}x + ({{b}}x - {{c}}) =$ _[{{a+b}}*x-{{c}}]
+c) ${{d}} + (x + {{e}}) =$ _[x+{{d+e}}]
 #| loesung
 Bei Plus bleiben die Vorzeichen: a) ${{a}}x + {{b}}x + {{c}} = {{a+b}}x + {{c}}$ b) ${{a+b}}x - {{c}}$ c) $x + {{d+e}}$
 ```
@@ -70,18 +71,19 @@ Eine Klammer mit Plus davor kannst du einfach weglassen.
 ```{math-exercise}
 #| label: k7-terme-kla-2
 #| vars: x
-#| field-labels: a x, a Zahl, b x, b Zahl, c Zahl
+#| form: simplified
+#| field-labels: a, b, c
 #| zufall: |
 #|   a = 6..12
 #|   b = 2..5
 #|   c = 1..9
 #|   d = 4..12
 #|   e = 1..9
-Trage die Zahlen ein.
+Löse die Klammern auf und vereinfache.
 
-a) ${{a}}x - ({{b}}x + {{c}}) =$ _[{{a-b}}] $x -$ _[{{c}}]
-b) ${{a}}x - ({{b}}x - {{c}}) =$ _[{{a-b}}] $x +$ _[{{c}}]
-c) ${{d}} - (x - {{e}}) =$ _[{{d+e}}] $- x$
+a) ${{a}}x - ({{b}}x + {{c}}) =$ _[{{a-b}}*x-{{c}}]
+b) ${{a}}x - ({{b}}x - {{c}}) =$ _[{{a-b}}*x+{{c}}]
+c) ${{d}} - (x - {{e}}) =$ _[{{d+e}}-x]
 #| loesung
 Bei Minus drehen sich die Vorzeichen um: a) ${{a}}x - {{b}}x - {{c}} = {{a-b}}x - {{c}}$ b) ${{a}}x - {{b}}x + {{c}} = {{a-b}}x + {{c}}$ c) ${{d}} - x + {{e}} = {{d+e}} - x$
 ```
@@ -95,16 +97,17 @@ Das Minus gilt für **alles** in der Klammer, nicht nur für den ersten Summande
 ```{math-exercise}
 #| label: k7-terme-kla-3
 #| vars: x
-#| field-labels: a x, a Zahl, b x, b Zahl, c x², c x
+#| form: expanded
+#| field-labels: a, b, c
 #| zufall: |
 #|   k = 2..9
 #|   a = 2..9
 #|   b = 2..9
-Trage die Zahlen ein.
+Multipliziere aus.
 
-a) ${{k}}(x + {{a}}) =$ _[{{k}}] $x +$ _[{{k*a}}]
-b) ${{k}}({{a}}x - {{b}}) =$ _[{{k*a}}] $x -$ _[{{k*b}}]
-c) ${{k}}(x^2 + {{a}}x) =$ _[{{k}}] $x^2 +$ _[{{k*a}}] $x$
+a) ${{k}}(x + {{a}}) =$ _[{{k}}*x+{{k*a}}]
+b) ${{k}}({{a}}x - {{b}}) =$ _[{{k*a}}*x-{{k*b}}]
+c) ${{k}}(x^2 + {{a}}x) =$ _[{{k}}*x^2+{{k*a}}*x]
 #| loesung
 Jeder Summand in der Klammer wird mit ${{k}}$ multipliziert: a) ${{k}}x + {{k*a}}$ b) ${{k*a}}x - {{k*b}}$ c) ${{k}}x^2 + {{k*a}}x$
 ```
@@ -118,7 +121,8 @@ Der Faktor vor der Klammer wird mit **jedem** Summanden in der Klammer multipliz
 ```{math-exercise}
 #| label: k7-terme-kla-4
 #| vars: x
-#| field-labels: Gesamt x, Gesamt Zahl, mit Gutschein x, mit Gutschein Zahl
+#| form: expanded
+#| field-labels: Gesamt, mit Gutschein
 #| zufall: |
 #|   k = 4..9
 #|   a = 3..8
@@ -126,8 +130,8 @@ Der Faktor vor der Klammer wird mit **jedem** Summanden in der Klammer multipliz
 #|   bedingung: g < k*a
 Eine Gruppe von {{k}} Personen geht ins Kino. Jede Person zahlt den Eintrittspreis $x$ (in €) und ${{a}}$ € für Getränke. Schreibe die Gesamtkosten ohne Klammer. Danach bekommt die Gruppe einen Gutschein über {{g}} €.
 
-Gesamtkosten: _[{{k}}] $x +$ _[{{k*a}}]
-Kosten mit Gutschein: _[{{k}}] $x +$ _[{{k*a-g}}]
+Gesamtkosten (€): _[{{k}}*x+{{k*a}}]
+Kosten mit Gutschein (€): _[{{k}}*x+{{k*a-g}}]
 #| loesung
 ${{k}}(x + {{a}}) = {{k}}x + {{k*a}}$. Mit Gutschein: ${{k}}x + {{k*a}} - {{g}} = {{k}}x + {{k*a-g}}$.
 ```
@@ -141,7 +145,7 @@ Stelle erst den Term mit Klammer auf, dann löse die Klammer auf. Der Gutschein 
 ```{math-exercise}
 #| label: k7-term-verein-5
 #| vars: x
-#| field-labels: x, Zahl
+#| form: simplified
 #| zufall: |
 #|   k = 2..4
 #|   a = 2..5
@@ -150,9 +154,9 @@ Stelle erst den Term mit Klammer auf, dann löse die Klammer auf. Der Gutschein 
 #|   e = 1..5
 #|   d = k*b + e
 #|   bedingung: c < k*a
-Vereinfache ${{k}}({{a}}x - {{b}}) - ({{c}}x - {{d}})$. Trage die Zahlen ein.
+Vereinfache ${{k}}({{a}}x - {{b}}) - ({{c}}x - {{d}})$.
 
-Ergebnis: _[{{k*a-c}}] $x +$ _[{{d-k*b}}]
+Ergebnis: _[{{k*a-c}}*x+{{d-k*b}}]
 #| loesung
 ${{k*a}}x - {{k*b}} - {{c}}x + {{d}} = {{k*a-c}}x + {{d-k*b}}$.
 ```
@@ -340,4 +344,154 @@ $2x + {{2*a}} + 3x - {{3*b}} - 5x + {{5*c}} = {{2*a-3*b+5*c}}$.
 
 ::: {.hint}
 Löse die Klammern einzeln auf (Vorzeichen beachten!) und fasse dann die $x$-Terme zusammen.
+:::
+
+## 3 · Negativer Faktor und Vorzeichen
+
+::: {.merke}
+- $-(a + b) = -a - b$ und $-(a - b) = -a + b$: Das Minus wirkt wie der Faktor $-1$.
+- Ein **negativer Faktor** dreht alle Vorzeichen in der Klammer um: $-3(x - 4) = -3x + 12$.
+- Minus mal Minus ergibt Plus, Minus mal Plus ergibt Minus.
+- Beim Ausklammern darfst du auch eine negative Zahl wählen: $-2x - 6 = -2(x + 3)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Negativer Faktor"}
+Löse die Klammer auf und vereinfache: $5x - 3(2x - 4)$.
+
+::: {.schritt frage="Welches Vorzeichen hat der Faktor vor der Klammer?"}
+Es ist $-3$ (das Minus gehört zur 3). Du multiplizierst jeden Summanden mit $-3$.
+:::
+
+::: {.schritt}
+$-3 \cdot 2x = -6x$ und $-3 \cdot (-4) = +12$.
+:::
+
+::: {.schritt}
+Setze ein und fasse zusammen: $5x - 6x + 12 = -x + 12$.
+
+::: {.warum}
+Würdest du nur $-3 \cdot 2x$ rechnen und die $4$ vergessen, fehlt das $+12$. Jeder Summand muss mit dem Faktor multipliziert werden.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★ Minus und Klammer
+
+```{math-exercise}
+#| label: k7-terme-kla-12
+#| vars: x
+#| form: expanded
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+a) $-(x + {{a}}) =$ _[-x-{{a}}]
+b) $-({{b}}x - {{c}}) =$ _[-{{b}}*x+{{c}}]
+c) $-(-x + {{a}}) =$ _[x-{{a}}]
+#| loesung
+a) $-x - {{a}}$ b) $-{{b}}x + {{c}}$ c) Beide Vorzeichen drehen sich um: $x - {{a}}$.
+```
+
+::: {.hint}
+Das Minus vor der Klammer dreht jedes Vorzeichen in der Klammer um, auch das bei $-x$.
+:::
+
+**Aufgabe 14** ★★ Negativer Faktor
+
+```{math-exercise}
+#| label: k7-terme-kla-13
+#| vars: x, y
+#| form: expanded
+#| field-labels: a, b, c
+#| zufall: |
+#|   k = 2..9
+#|   a = 2..9
+#|   m = 2..5
+#|   b = 2..9
+#|   n = 2..9
+a) $-{{k}}(x + {{a}}) =$ _[-{{k}}*x-{{k*a}}]
+b) $-{{k}}({{m}}x - {{b}}) =$ _[-{{k*m}}*x+{{k*b}}]
+c) $-{{n}}(x - y) =$ _[-{{n}}*x+{{n}}*y]
+#| loesung
+a) $-{{k}}x - {{k*a}}$ b) $-{{k*m}}x + {{k*b}}$ (minus mal minus ist plus) c) $-{{n}}x + {{n}}y$
+```
+
+::: {.hint}
+Multipliziere jeden Summanden mit dem negativen Faktor. Minus mal Minus wird Plus.
+:::
+
+**Aufgabe 15** ★★ Zwei Klammern
+
+```{math-exercise}
+#| label: k7-terme-kla-14
+#| vars: x
+#| form: simplified
+#| field-labels: a, b
+#| zufall: |
+#|   k = 2..5
+#|   a = 1..5
+#|   m = 2..5
+#|   b = 1..5
+#|   c = 2..6
+#|   d = 1..6
+#|   e = 2..4
+#|   bedingung: k > m
+#|   bedingung: e*c > d
+a) ${{k}}(x + {{a}}) - {{m}}(x - {{b}}) =$ _[{{k-m}}*x+{{k*a+m*b}}]
+b) $x - {{e}}({{c}} - x) + {{d}} =$ _[{{e+1}}*x-{{e*c-d}}]
+#| loesung
+a) ${{k}}x + {{k*a}} - {{m}}x + {{m*b}} = {{k-m}}x + {{k*a+m*b}}$ b) $x - {{e*c}} + {{e}}x + {{d}} = {{e+1}}x - {{e*c-d}}$
+```
+
+::: {.hint}
+Löse jede Klammer einzeln auf, achte auf das Minus vor ihr, und fasse dann zusammen.
+:::
+
+**Aufgabe 16** ★★ Ausklammern mit Minus
+
+```{math-exercise}
+#| label: k7-terme-kla-15
+#| vars: x
+#| field-labels: a, b
+#| zufall: |
+#|   g = 2..9
+#|   c = 2..9
+#|   a = 2..5
+#|   b = 2..5
+#|   bedingung: ggT(a, b) == 1
+Klammere das Minus mit der Zahl aus. Trage ein, was in der Klammer steht.
+
+a) $-{{g}}x - {{g*c}} = -{{g}} \cdot ($ _[x+{{c}}] $)$
+b) $-{{g*a}}x^2 + {{g*b}}x = -{{g}}x \cdot ($ _[{{a}}*x-{{b}}] $)$
+#| loesung
+a) $-{{g}}(x + {{c}})$ b) $-{{g}}x({{a}}x - {{b}})$. Probe: $-{{g}}x \cdot {{a}}x = -{{g*a}}x^2$ und $-{{g}}x \cdot (-{{b}}) = +{{g*b}}x$.
+```
+
+::: {.hint}
+Teile jeden Summanden durch $-g$. Dadurch ändern sich die Vorzeichen in der Klammer.
+:::
+
+**Aufgabe 17** ★★★ 📚 Sachaufgabe
+
+```{math-exercise}
+#| label: k7-terme-kla-16
+#| vars: x, y
+#| form: simplified
+#| zufall: |
+#|   k = 3..6
+#|   b = 1..3
+Tom hat $x$ € und kauft {{k}} Hefte zum Preis von je $y$ €. Auf jedes Heft bekommt er {{b}} € Rabatt. Wie viel Geld hat er danach noch? Schreibe den Term ohne Klammern.
+
+Restgeld (€): _[x-{{k}}*y+{{k*b}}]
+#| loesung
+Ein Heft kostet $y - {{b}}$ €. Restgeld: $x - {{k}}(y - {{b}}) = x - {{k}}y + {{k*b}}$.
+```
+
+::: {.hint}
+Stelle zuerst den Preis eines Heftes auf (mit Rabatt), dann $k$ Hefte, die vom Guthaben abgehen. Das Minus vor der Klammer wirkt auf alles darin.
 :::

@@ -2,7 +2,7 @@
 title: "Test: Terme"
 description: "Klassenarbeit zum Themenfeld, ohne Hilfen, mit Note."
 test: klassenarbeit
-zeit: 45
+zeit: 50
 engine: markdown
 ---
 
@@ -45,14 +45,15 @@ a) $15 + 8 = 23$ b) $36 - 24 + 1 = 13$ c) $8 + 21 = 29$
 #| label: k7-terme-test-3
 #| thema: klasse-7/05-terme/02-vereinfachen
 #| vars: x, a, b
-#| field-labels: a x, a Zahl, b a, b b, c Zahl, d Zahl, e Zahl, e Exponent
-Trage die Zahlen ein.
+#| form: simplified
+#| field-labels: a, b, c, d, e
+Schreibe die vereinfachten Terme auf.
 
-a) $7x + 5 - 3x + 2 =$ _[4] $x +$ _[7]
-b) $9a + 4b - 5a - b =$ _[4] $a +$ _[3] $b$
-c) $6x \cdot 4 =$ _[24] $x$
-d) $3a \cdot 5b =$ _[15] $ab$
-e) $4x^2 \cdot 3x =$ _[12] $\cdot x^{$ _[3] $}$
+a) $7x + 5 - 3x + 2 =$ _[4*x+7]
+b) $9a + 4b - 5a - b =$ _[4*a+3*b]
+c) $6x \cdot 4 =$ _[24*x]
+d) $3a \cdot 5b =$ _[15*a*b]
+e) $4x^2 \cdot 3x =$ _[12*x^3]
 ```
 
 ::: {.solution}
@@ -65,13 +66,14 @@ a) $4x + 7$ b) $4a + 3b$ c) $24x$ d) $15ab$ e) $12x^3$
 #| label: k7-terme-test-4
 #| thema: klasse-7/05-terme/03-klammern
 #| vars: x
-#| field-labels: a x, a Zahl, b x, b Zahl, c x, c Zahl, d x, d Zahl
-Trage die Zahlen ein.
+#| form: expanded
+#| field-labels: a, b, c, d
+Schreibe die Ergebnisse ohne Klammern auf.
 
-a) $5x + (3x - 2) =$ _[8] $x -$ _[2]
-b) $9x - (4x + 6) =$ _[5] $x -$ _[6]
-c) $4(x + 7) =$ _[4] $x +$ _[28]
-d) $3(2x - 5) =$ _[6] $x -$ _[15]
+a) $5x + (3x - 2) =$ _[8*x-2]
+b) $9x - (4x + 6) =$ _[5*x-6]
+c) $4(x + 7) =$ _[4*x+28]
+d) $3(2x - 5) =$ _[6*x-15]
 ```
 
 ::: {.solution}
@@ -145,6 +147,23 @@ Fläche für $x = 3$: _[24]
 
 ::: {.solution}
 $u = 2x + 2(x + 5) = 4x + 10$. $A = x(x + 5) = x^2 + 5x$. Für $x = 3$: $9 + 15 = 24$ m².
+:::
+
+**Aufgabe 9 – Vorzeichen** (3 P.): Vereinfache bzw. berechne.
+
+```{math-exercise}
+#| label: k7-terme-test-9
+#| thema: klasse-7/05-terme/03-klammern
+#| vars: x
+#| form: expanded
+#| field-labels: a, b, c
+a) $3x - 2(x - 4) =$ _[x+8]
+b) $-3(2x - 5) =$ _[-6*x+15]
+c) Wert von $x^2 - 3x$ für $x = -2$: _[10]
+```
+
+::: {.solution}
+a) $3x - 2x + 8 = x + 8$ b) $-6x + 15$ c) $(-2)^2 - 3 \cdot (-2) = 4 + 6 = 10$
 :::
 
 :::
