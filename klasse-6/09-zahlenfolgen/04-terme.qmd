@@ -124,19 +124,22 @@ Setze $n = 10$ und $n = 50$ ein.
 #| mode: string
 #| field-labels: n = 1, n = 10
 #| zufall: |
-#|   a = 1..4
-#|   c = 5..7
-#|   b = 15..30
-#|   d = 1..5
-#|   bedingung: b + a > c + d
-#|   bedingung: b + 10*a < d + 10*c
+#|   a = 2..5
+#|   c = 2..6
+#|   b = 5..30
+#|   d = 1..30
+#|   bedingung: a != c
+#|   bedingung: a + b != c + d
+#|   bedingung: 10*a + b != 10*c + d
+#|   s1 = (a + b > c + d) and ">" or "<"
+#|   s2 = (10*a + b > 10*c + d) and ">" or "<"
 Folge A hat den Term ${{a}} \cdot n + {{b}}$, Folge B hat den Term ${{c}} \cdot n + {{d}}$.
 
-Für $n = 1$ ist A _[>] B. Für $n = 10$ ist A _[<] B.
+Setze $>$ oder $<$ ein. Für $n = 1$ ist A _[{{s1}}] B. Für $n = 10$ ist A _[{{s2}}] B.
 #| loesung
-$n = 1$: A: ${{a}} + {{b}} = {{a+b}}$, B: ${{c}} + {{d}} = {{c+d}}$. A ist größer.
+$n = 1$: A: ${{a}} + {{b}} = {{a+b}}$, B: ${{c}} + {{d}} = {{c+d}}$. Also A ${{s1}}$ B.
 
-$n = 10$: A: ${{10*a+b}}$, B: ${{10*c+d}}$. B ist größer. Folge B wächst schneller und überholt A.
+$n = 10$: A: ${{10*a+b}}$, B: ${{10*c+d}}$. Also A ${{s2}}$ B.
 ```
 
 ::: {.hint}
@@ -326,9 +329,9 @@ Hier wird nicht mehr dazugezählt, sondern abgezogen. Von welcher Zahl aus start
 #| zufall: |
 #|   s = 10..20
 #|   d = 3..6
-Lea hat schon ${{s}}$ Sammelkarten und kauft jede Woche ${{d}}$ neue dazu. Nach $n$ Wochen hat sie ${{s}} + {{d}} \cdot n$ Karten.
+Lea hat schon ${{s}}$ Sammelkarten und kauft jede Woche ${{d}}$ neue dazu. Nach $n$ Wochen hat sie $T(n)$ Karten.
 
-Gib den Term ein: __[{{s}} + {{d}}*n] Wie viele Karten hat sie nach 10 Wochen? _[{{s+10*d}}]
+Gib einen Term für $T(n)$ an: __[{{s}} + {{d}}*n] Wie viele Karten hat sie nach 10 Wochen? _[{{s+10*d}}]
 #| loesung
 ${{s}} + {{d}} \cdot n$. Für $n = 10$: ${{s}} + {{d}} \cdot 10 = {{s}} + {{10*d}} = {{s+10*d}}$ Karten.
 ```

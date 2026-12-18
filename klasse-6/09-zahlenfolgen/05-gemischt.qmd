@@ -66,14 +66,14 @@ Prüfe, ob der Abstand gleich bleibt, und wie viele Schritte du gehen musst.
 ```{math-exercise}
 #| label: k6-folgen-ges-2
 #| zufall: |
-#|   k = {2, 3}
-Aylin erzählt ein Geheimnis ${{k}}$ Freunden (Runde 1). In jeder weiteren Runde erzählt **jedes** Kind, das es neu erfahren hat, es wieder ${{k}}$ Kindern weiter, die es noch nicht kennen.
+#|   r = 3..5
+Aylin erzählt ein Geheimnis $2$ Freunden (Runde 1). In jeder weiteren Runde erzählt **jedes** Kind, das es neu erfahren hat, es wieder $2$ Kindern weiter, die es noch nicht kennen.
 
-In Runde 1 erfahren es ${{k}}$ Kinder, in Runde 2 sind es ${{k*k}}$. Wie viele Kinder erfahren es in Runde 4 neu? _[{{k*k*k*k}}]
+In Runde 1 erfahren es $2$ Kinder, in Runde 2 sind es $4$. Wie viele Kinder erfahren es in Runde {{r}} neu? _[{{2^r}}]
 #| loesung
-Immer mal ${{k}}$: ${{k}}, {{k*k}}, {{k*k*k}}, {{k*k*k*k}}$.
+Immer mal $2$: $2, 4, 8, 16, 32, \ldots$
 
-In Runde 4 erfahren es ${{k*k*k*k}}$ Kinder neu.
+In Runde {{r}} erfahren es ${{2^r}}$ Kinder neu.
 ```
 
 ::: {.hint}
@@ -100,28 +100,28 @@ ${{b}} + {{11*a}} = {{b+11*a}}$ cm.
 Wie viele Abstände liegen zwischen der 1. und der 12. Lampe?
 :::
 
-**Aufgabe 4** ★★ 🤝 Handschlag
+**Aufgabe 4** ★★ 🧱 Treppenturm
 
 ```{math-exercise}
 #| label: k6-folgen-ges-4
 #| zufall: |
-#|   g = 7..9
-Auf einer Geburtstagsfeier begrüßen sich alle Gäste gegenseitig mit Handschlag, jedes Paar genau einmal. Bei 2 Gästen gibt es $1$ Handschlag, bei 3 Gästen $3$, bei 4 Gästen $6$, bei 5 Gästen $10$.
+#|   g = 6..8
+Beim Bau eines Turms aus Ziegeln braucht die 1. Stufe $2$ Ziegel, die 1. und 2. Stufe zusammen $5$ Ziegel, die ersten 3 Stufen zusammen $9$ Ziegel, die ersten 4 Stufen zusammen $14$ Ziegel.
 
-Wie viele Handschläge gibt es bei {{g}} Gästen? _[{{g*(g-1)//2}}]
+Wie viele Ziegel braucht man für die ersten {{g}} Stufen zusammen? _[{{g*(g+3)//2}}]
 #| loesung
-Die Abstände sind $2, 3, 4, \ldots$ Sie wachsen jedes Mal um $1$.
+Die Abstände sind $3, 4, 5, \ldots$ Sie wachsen jedes Mal um $1$.
 
-Handschläge: $1, 3, 6, 10, 15, 21, 28, 36$ (für $2, 3, 4, \ldots$ Gäste).
+Ziegel: $2, 5, 9, 14, 20, 27, 35, 44$ (für $1, 2, 3, \ldots$ Stufen).
 
-Bei {{g}} Gästen: ${{g*(g-1)//2}}$ Handschläge.
+Für {{g}} Stufen: ${{g*(g+3)//2}}$ Ziegel.
 ```
 
 ::: {.hint}
 Schreibe die Zahlen und ihre Abstände auf. Bleibt der Abstand gleich?
 :::
 
-**Aufgabe 5** ★★★ 💰 Sparplan im Vergleich
+**Aufgabe 5** ★★ 💰 Sparplan im Vergleich
 
 ```{math-exercise}
 #| label: k6-folgen-ges-5
@@ -147,22 +147,22 @@ Unterschied: ${{10*c+d}} - {{10*a+b}} = {{10*c+d-10*a-b}}$ Euro.
 Zwei Schritte: erst beide Beträge mit dem Term ausrechnen, dann den Unterschied bilden.
 :::
 
-**Aufgabe 6** ★★★ 🚴 Trainingsplan
+**Aufgabe 6** ★★ 🚴 Trainingsplan
 
 ```{math-exercise}
 #| label: k6-folgen-ges-6
 #| vars: n
-#| field-labels: Term, Tag 10
+#| field-labels: Term, Woche 10
 #| zufall: |
-#|   a = 3..5
-#|   b = 6..12
-Ben steigert sein Lauftraining: Am 1. Tag läuft er ${{a+b}}$ Minuten, am 2. Tag ${{2*a+b}}$, am 3. Tag ${{3*a+b}}$ Minuten, und so weiter.
+#|   a = 2..4
+#|   b = 8..15
+Ben steigert sein Radtraining: In der 1. Woche fährt er ${{a+b}}$ Minuten am Stück, in der 2. Woche ${{2*a+b}}$, in der 3. Woche ${{3*a+b}}$ Minuten, und so weiter.
 
-Gib einen Term für die Minuten am $n$-ten Tag ein: __[{{a}}*n + {{b}}] Wie viele Minuten läuft er am 10. Tag? _[{{10*a+b}}]
+Gib einen Term für die Minuten in der $n$-ten Woche ein: __[{{a}}*n + {{b}}] Wie viele Minuten fährt er in der 10. Woche? _[{{10*a+b}}]
 #| loesung
 Abstand: ${{a}}$, also ${{a}} \cdot n$. Für $n = 1$ fehlen noch ${{b}}$: Term ${{a}} \cdot n + {{b}}$.
 
-10. Tag: ${{a}} \cdot 10 + {{b}} = {{10*a+b}}$ Minuten.
+10. Woche: ${{a}} \cdot 10 + {{b}} = {{10*a+b}}$ Minuten.
 ```
 
 ::: {.hint}
@@ -180,7 +180,7 @@ Mia schreibt die Folge $2, 5, 11, 23, \ldots$ Jede Zahl entsteht aus der davor, 
 ```
 
 ::: {.hint}
-Der Abstand ist nicht gleich. Prüfe malnehmen. Passt es nicht genau? Wie viel bleibt übrig?
+Der Abstand ist nicht gleich. Gibt es dennoch ein Muster, zum Beispiel in den Abständen oder beim Malnehmen?
 :::
 
 ::: {.solution}

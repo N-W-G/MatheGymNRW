@@ -249,7 +249,7 @@ ${{s+6}} + 4 = {{s+10}}$ und ${{s+10}} + 5 = {{s+15}}$.
 Wie groß war der letzte Abstand? Der nächste ist um eins größer.
 :::
 
-**Aufgabe 2** ★
+**Aufgabe 2** ★★
 
 ```{math-exercise}
 #| label: k6-folgen-abst-2
@@ -273,26 +273,26 @@ ${{s+3*d+3*e}} + {{d+3*e}} = {{s+4*d+6*e}}$ und ${{s+4*d+6*e}} + {{d+4*e}} = {{s
 Schreibe die Abstände zwischen den Zahlen auf. Um wie viel wächst der Abstand?
 :::
 
-**Aufgabe 3** ★★
+**Aufgabe 3** ★★ Lücke füllen
 
 ```{math-exercise}
 #| label: k6-folgen-abst-3
-#| field-labels: Nächster Abstand, Nächste Zahl
+#| field-labels: Fehlende Zahl, Nächste Zahl
 #| zufall: |
 #|   s = 2..15
 #|   d = 2..5
 #|   e = {1, 2, 3}
-Setze fort: ${{s}}, {{s+d}}, {{s+2*d+e}}, {{s+3*d+3*e}}, {{s+4*d+6*e}}, \ldots$
+Die Abstände wachsen regelmäßig. Welche Zahl fehlt in ${{s}}, {{s+d}}, {{s+2*d+e}}, \square, {{s+4*d+6*e}}, \ldots$ und wie heißt die nächste Zahl?
 
-Nächster Abstand: _[{{d+4*e}}], nächste Zahl: _[{{s+5*d+10*e}}]
+Fehlende Zahl: _[{{s+3*d+3*e}}], nächste Zahl: _[{{s+5*d+10*e}}]
 #| loesung
 Die Abstände sind ${{d}}, {{d+e}}, {{d+2*e}}, {{d+3*e}}$. Sie wachsen um ${{e}}$.
 
-Nächster Abstand: ${{d+4*e}}$. ${{s+4*d+6*e}} + {{d+4*e}} = {{s+5*d+10*e}}$.
+Fehlende Zahl: ${{s+2*d+e}} + {{d+2*e}} = {{s+3*d+3*e}}$. Nächster Abstand: ${{d+4*e}}$, also ${{s+4*d+6*e}} + {{d+4*e}} = {{s+5*d+10*e}}$.
 ```
 
 ::: {.hint}
-Zuerst den letzten Abstand bestimmen, dann den nächsten daraus ableiten.
+Bestimme die Abstände vor und nach der Lücke. Um wie viel wächst der Abstand?
 :::
 
 **Aufgabe 4** ★★ Punktfiguren
@@ -372,7 +372,7 @@ _[55]
 ```
 
 ::: {.hint}
-Weiter: 13, 21, 34, …
+Zähle die Zahl nach der 8. Zahl: $5 + 8 = ?$ Dann immer die letzten beiden addieren.
 :::
 
 ::: {.solution}

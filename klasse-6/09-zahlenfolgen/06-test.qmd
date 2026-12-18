@@ -14,12 +14,12 @@ engine: markdown
 #| label: k6-folgen-test-1
 #| thema: klasse-6/09-zahlenfolgen/01-folgen
 #| field-labels: a1, a2, b1, b2
-a) $4, 9, 14, 19,$ _[24], _[29]
+a) $6, 11, 16, 21,$ _[26], _[31]
 b) $85, 78, 71, 64,$ _[57], _[50]
 ```
 
 ::: {.solution}
-a) Abstand $+5$: $24, 29$. b) Abstand $-7$: $57, 50$.
+a) Abstand $+5$: $26, 31$. b) Abstand $-7$: $57, 50$.
 :::
 
 **Aufgabe 2 – Malnehmen und Teilen** (4 P.): Setze fort: die nächsten beiden Zahlen. Erst eine Mal-Folge, dann eine Teil-Folge.
@@ -85,13 +85,13 @@ $6 \cdot 1 + 4 = 10$, $6 \cdot 10 + 4 = 64$, $6 \cdot 50 + 4 = 304$.
 #| thema: klasse-6/09-zahlenfolgen/04-terme
 #| vars: n
 #| field-labels: a, b, c
-a) $5, 8, 11, 14, \ldots$ Term: __[3*n + 2]
+a) $4, 7, 10, 13, \ldots$ Term: __[3*n + 1]
 b) $7, 12, 17, 22, \ldots$ Term: __[5*n + 2]
 c) $3, 7, 11, 15, \ldots$ Term: __[4*n - 1]
 ```
 
 ::: {.solution}
-a) $3 \cdot n + 2$ b) $5 \cdot n + 2$ c) $4 \cdot n - 1$
+a) $3 \cdot n + 1$ b) $5 \cdot n + 2$ c) $4 \cdot n - 1$
 :::
 
 **Aufgabe 7 – Plättchenmuster** (3 P.): Drei Reihen aus Plättchen.
@@ -116,17 +116,18 @@ Plättchen in Figur 10: _[33]
 $6, 9, 12, 15$: Es kommen immer $3$ Plättchen dazu. Term $3 \cdot n + 3$. Figur 10: $3 \cdot 10 + 3 = 33$.
 :::
 
-**Aufgabe 8 – Sachaufgabe Eisbahn** (2 P.): Auf der Eisbahn kostet der Eintritt $3$ €. Dazu kommen $2$ € für **jede** Stunde Schlittschuh-Leihe. Die Kosten für $n$ Stunden sind also $2 \cdot n + 3$ (in Euro).
+**Aufgabe 8 – Sachaufgabe Eisbahn** (2 P.): Auf der Eisbahn kostet der Eintritt $6$ €. Dazu kommen $3$ € für **jede** Stunde Schlittschuh-Leihe. Gib einen Term für die Kosten nach $n$ Stunden an und berechne die Kosten für 3 und 6 Stunden.
 
 ```{math-exercise}
 #| label: k6-folgen-test-8
 #| thema: klasse-6/09-zahlenfolgen/04-terme
-#| field-labels: 3 Stunden, 6 Stunden
-Kosten für 3 Stunden: _[9] € Kosten für 6 Stunden: _[15] €
+#| vars: n
+#| field-labels: Term, 3 Stunden, 6 Stunden
+Term: __[3*n + 6] Kosten für 3 Stunden: _[15] € Kosten für 6 Stunden: _[24] €
 ```
 
 ::: {.solution}
-$2 \cdot 3 + 3 = 9$ und $2 \cdot 6 + 3 = 15$.
+Term $3 \cdot n + 6$. $3 \cdot 3 + 6 = 15$ und $3 \cdot 6 + 6 = 24$.
 :::
 
 **Aufgabe 9 – Sachaufgabe Papierstapel** (2 P.): Ein Stapel mit $480$ Blättern wird immer wieder in der Mitte geteilt und nur eine Hälfte behalten: erst $240$ Blätter, dann $120$, …
