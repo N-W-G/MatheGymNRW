@@ -8,21 +8,22 @@ engine: markdown
 
 ::: {.lp-test}
 
-**Aufgabe 1 – Körper erkennen (3 P.)**
+**Aufgabe 1 – Körper erkennen (4 P.)**
 
 ```{math-exercise}
 #| label: k5-koerper-test-1
 #| thema: klasse-5/09-koerper/01-koerperformen
-#| field-labels: Ecken, Kanten, Flächen
-Quadratische Pyramide
+#| field-labels: Ecken, Kanten, Flächen, Dreiecke
+Eine quadratische Pyramide hat eine quadratische Grundfläche. Gib an:
 
 Ecken: _[5]
 Kanten: _[8]
-Flächen: _[5]
+Flächen insgesamt: _[5]
+Davon dreieckige Flächen: _[4]
 ```
 
 ::: {.solution}
-5 Ecken, 8 Kanten, 5 Flächen.
+5 Ecken, 8 Kanten, 5 Flächen: 1 Quadrat als Grundfläche und 4 Dreiecke.
 :::
 
 **Aufgabe 2 – Würfelnetz (2 P.)**
@@ -122,13 +123,13 @@ Oberfläche: _[294] cm²
 $V = 7 \cdot 7 \cdot 7 = 343\,\text{cm}^3$; $O = 6 \cdot 49 = 294\,\text{cm}^2$.
 :::
 
-**Aufgabe 8 – Aquarium (2 P.)**
+**Aufgabe 8 – Regentonne (2 P.)**
 
 ```{math-exercise}
 #| label: k5-koerper-test-4
 #| thema: klasse-5/09-koerper/04-raumeinheiten
 #| field-labels: Höhe, Liter
-Ein Aquarium ist $60\,\text{cm}$ lang, $30\,\text{cm}$ breit und $40\,\text{cm}$ hoch. Es wird bis $5\,\text{cm}$ unter den Rand gefüllt.
+Eine quaderförmige Regentonne ist $60\,\text{cm}$ lang, $30\,\text{cm}$ breit und $40\,\text{cm}$ hoch. Sie ist bis $5\,\text{cm}$ unter den Rand mit Regenwasser gefüllt.
 
 Wasserhöhe: _[35] cm
 Wassermenge: _[63] Liter

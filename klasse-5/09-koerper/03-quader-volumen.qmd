@@ -18,6 +18,16 @@ Würfel mit Kantenlänge $a$: $V = a \cdot a \cdot a$.
 
 ### Vorgemacht
 
+Ein Quader aus Einheitswürfeln besteht aus Schichten, die alle gleich aussehen:
+
+```{=html}
+<svg viewBox="0 0 280 100" width="320" role="img" aria-label="Zwei Schichten aus je 5 mal 3 Einheitswürfeln, von oben gesehen">
+  <g stroke="#3b5bdb" stroke-width="1.5" fill="#dbe4ff"><rect x="10" y="10" width="20" height="20"/><rect x="10" y="30" width="20" height="20"/><rect x="10" y="50" width="20" height="20"/><rect x="30" y="10" width="20" height="20"/><rect x="30" y="30" width="20" height="20"/><rect x="30" y="50" width="20" height="20"/><rect x="50" y="10" width="20" height="20"/><rect x="50" y="30" width="20" height="20"/><rect x="50" y="50" width="20" height="20"/><rect x="70" y="10" width="20" height="20"/><rect x="70" y="30" width="20" height="20"/><rect x="70" y="50" width="20" height="20"/><rect x="90" y="10" width="20" height="20"/><rect x="90" y="30" width="20" height="20"/><rect x="90" y="50" width="20" height="20"/></g>
+  <g stroke="#3b5bdb" stroke-width="1.5" fill="#bac8ff"><rect x="150" y="10" width="20" height="20"/><rect x="150" y="30" width="20" height="20"/><rect x="150" y="50" width="20" height="20"/><rect x="170" y="10" width="20" height="20"/><rect x="170" y="30" width="20" height="20"/><rect x="170" y="50" width="20" height="20"/><rect x="190" y="10" width="20" height="20"/><rect x="190" y="30" width="20" height="20"/><rect x="190" y="50" width="20" height="20"/><rect x="210" y="10" width="20" height="20"/><rect x="210" y="30" width="20" height="20"/><rect x="210" y="50" width="20" height="20"/><rect x="230" y="10" width="20" height="20"/><rect x="230" y="30" width="20" height="20"/><rect x="230" y="50" width="20" height="20"/></g>
+  <g font-size="13" fill="#2b3648" text-anchor="middle"><text x="60" y="88">Schicht 1: 15 Würfel</text><text x="200" y="88">Schicht 2: 15 Würfel</text></g>
+</svg>
+```
+
 ::: {.schrittweise titel="Quader 5 cm × 3 cm × 2 cm"}
 Wie viele Einheitswürfel ($1\,\text{cm}^3$) passen in den Quader?
 
@@ -98,14 +108,14 @@ Rechne erst zwei Maße mal, dann das dritte.
 #| label: k5-koerper-vol-9
 #| zufall: |
 #|   name = {"Aylin", "Ben", "Mia", "Emil"}
-#|   p = 3..6
-#|   q = 2..4
-#|   r = 2..3
-Die Spielkiste von {{name}} ist innen ${{2*p}}\,\text{cm}$ lang, ${{2*q}}\,\text{cm}$ breit und ${{2*r}}\,\text{cm}$ hoch. Wie viele Bauklötze (Würfel mit $2\,\text{cm}$ Kantenlänge) passen genau hinein?
+#|   p = 6..10
+#|   q = 4..6
+#|   r = 4..6
+Die Spielkiste von {{name}} ist innen ${{5*p}}\,\text{cm}$ lang, ${{5*q}}\,\text{cm}$ breit und ${{5*r}}\,\text{cm}$ hoch. Wie viele Bauklötze (Würfel mit $5\,\text{cm}$ Kantenlänge) passen genau hinein?
 
 Anzahl: _[{{p*q*r}}]
 #| loesung
-In die Länge passen ${{2*p}} : 2 = {{p}}$ Klötze, in die Breite ${{q}}$, in die Höhe ${{r}}$.
+In die Länge passen ${{5*p}} : 5 = {{p}}$ Klötze, in die Breite ${{q}}$, in die Höhe ${{r}}$.
 
 ${{p}} \cdot {{q}} \cdot {{r}} = {{p*q*r}}$ Klötze.
 ```
@@ -114,7 +124,7 @@ ${{p}} \cdot {{q}} \cdot {{r}} = {{p*q*r}}$ Klötze.
 Wie viele Klötze passen nebeneinander in Länge, Breite und Höhe? Multipliziere diese drei Zahlen.
 :::
 
-**Aufgabe 5** ★★★ Fehler finden
+**Aufgabe 5** ★★ Fehler finden
 
 ```{math-exercise}
 #| label: k5-koerper-vol-10

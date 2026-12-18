@@ -30,7 +30,7 @@ Würfel füllen den Innenraum: **Volumen**. $V = 30 \cdot 20 \cdot 10 = 6000$ W�
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ 🎁 Geschenkkarton
+**Aufgabe 1** ★ 🪵 Holzklotz
 
 ```{math-exercise}
 #| label: k5-koerper-gem-1
@@ -38,38 +38,38 @@ Würfel füllen den Innenraum: **Volumen**. $V = 30 \cdot 20 \cdot 10 = 6000$ W�
 #|   a = {20, 24, 30, 40}
 #|   b = {10, 12, 15, 20}
 #|   c = {5, 6, 8, 10}
-Ein Geschenkkarton ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Er wird ganz mit Papier beklebt. Wie viele $\text{cm}^2$ Papier braucht man (ohne Überlappung)?
+Ein Holzklotz ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Er wird ringsum mit Farbe angestrichen. Wie viele $\text{cm}^2$ Fläche werden angestrichen?
 
-Papier: _[{{2*(a*b+a*c+b*c)}}] cm²
+Fläche: _[{{2*(a*b+a*c+b*c)}}] cm²
 #| loesung
-Papier klebt außen, also die Oberfläche: $2 \cdot ({{a*b}} + {{a*c}} + {{b*c}}) = {{2*(a*b+a*c+b*c)}}\,\text{cm}^2$.
+Farbe kommt außen drauf, also die Oberfläche: $2 \cdot ({{a*b}} + {{a*c}} + {{b*c}}) = {{2*(a*b+a*c+b*c)}}\,\text{cm}^2$.
 ```
 
 ::: {.hint}
 Fragt die Aufgabe nach dem Platz innen oder nach der Fläche außen?
 :::
 
-**Aufgabe 2** ★★ 🐠 Aquarium: Glas und Wasser
+**Aufgabe 2** ★★ 🌧️ Regentonne: Blech und Wasser
 
 ```{math-exercise}
 #| label: k5-koerper-gem-2
-#| field-labels: Glas, Wasser
+#| field-labels: Blech, Wasser
 #| zufall: |
-#|   a = 5..8
-#|   b = 3..4
-#|   c = 3..5
-Ein Aquarium ($a = {{a}}\,\text{dm}$, $b = {{b}}\,\text{dm}$, $c = {{c}}\,\text{dm}$) hat keinen Deckel. Wie viele $\text{dm}^2$ Glas braucht man? Und wie viele Liter Wasser passen bis zum Rand hinein? ($1\,\text{dm}^3 = 1\ \ell$)
+#|   a = 4..6
+#|   b = 4..6
+#|   c = 8..12
+Eine offene Regentonne aus Blech ist quaderförmig ($a = {{a}}\,\text{dm}$, $b = {{b}}\,\text{dm}$, $c = {{c}}\,\text{dm}$) und hat keinen Deckel. Wie viele $\text{dm}^2$ Blech braucht man? Und wie viele Liter Wasser passen bis zum Rand hinein? ($1\,\text{dm}^3 = 1\ \ell$)
 
-Glas: _[{{a*b+2*a*c+2*b*c}}] dm²
+Blech: _[{{a*b+2*a*c+2*b*c}}] dm²
 Wasser: _[{{a*b*c}}] Liter
 #| loesung
-Glas (ohne Deckel): ${{a}} \cdot {{b}} + 2 \cdot {{a}} \cdot {{c}} + 2 \cdot {{b}} \cdot {{c}} = {{a*b+2*a*c+2*b*c}}\,\text{dm}^2$.
+Blech (ohne Deckel): ${{a}} \cdot {{b}} + 2 \cdot {{a}} \cdot {{c}} + 2 \cdot {{b}} \cdot {{c}} = {{a*b+2*a*c+2*b*c}}\,\text{dm}^2$.
 
 Wasser: $V = {{a}} \cdot {{b}} \cdot {{c}} = {{a*b*c}}\,\text{dm}^3 = {{a*b*c}}$ Liter.
 ```
 
 ::: {.hint}
-Glas ist eine Fläche, Wasser ist ein Volumen.
+Blech ist eine Fläche, Wasser ist ein Volumen.
 :::
 
 **Aufgabe 3** ★★ 🏊 Schwimmbecken
@@ -96,20 +96,24 @@ Wasser: ${{a}} \cdot {{b}} \cdot {{c}} = {{a*b*c}}\,\text{m}^3 = {{a*b*c*1000}}$
 Das Becken ist oben offen: Es hat nur 5 Flächen.
 :::
 
-**Aufgabe 4** ★★ 🪴 Blumenkasten
+**Aufgabe 4** ★★ 🪴 Hochbeet
 
 ```{math-exercise}
 #| label: k5-koerper-gem-4
+#| field-labels: Erde, Säcke
 #| zufall: |
-#|   a = {50, 60, 80, 100}
-#|   c = {15, 20, 25}
-Ein Blumenkasten ist innen ${{a}}\,\text{cm}$ lang, $20\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Er wird bis zum Rand mit Erde gefüllt. Wie viele Liter Erde braucht man?
+#|   a = {50, 100, 150}
+#|   c = {20, 30}
+Ein Hochbeet ist innen ${{a}}\,\text{cm}$ lang, $20\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Es wird bis zum Rand mit Erde gefüllt. Wie viele Liter Erde braucht man? Wie viele Säcke mit je $10$ Liter sind das?
 
 Erde: _[{{a*20*c//1000}}] Liter
+Säcke: _[{{a*20*c//10000}}]
 #| loesung
 $V = {{a}} \cdot 20 \cdot {{c}} = {{a*20*c}}\,\text{cm}^3$.
 
 ${{a*20*c}} : 1\,000 = {{a*20*c//1000}}$ Liter.
+
+Säcke: ${{a*20*c//1000}} : 10 = {{a*20*c//10000}}$.
 ```
 
 ::: {.hint}

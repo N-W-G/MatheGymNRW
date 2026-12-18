@@ -1,6 +1,6 @@
 ---
 title: "Raumeinheiten umrechnen"
-description: "Kubikmillimeter bis Kubikmeter und Liter: Volumeneinheiten umrechnen und anwenden."
+description: "Kubikzentimeter bis Kubikmeter und Liter: Volumeneinheiten umrechnen und anwenden."
 engine: markdown
 ---
 
@@ -64,7 +64,7 @@ $1\,000\,\text{cm}^3$ sind genau ein Liter.
 **Aufgabe 3** ★★ 🐠 Sachaufgabe
 
 ```{math-exercise}
-#| label: k5-koerper-vol-3
+#| label: k5-koerper-einh-8
 #| zufall: |
 #|   a = {40, 50, 60, 80}
 #|   b = {20, 30, 40}
@@ -82,30 +82,37 @@ ${{a*b*c}} : 1\,000 = {{a*b*c//1000}}$ Liter.
 Berechne zuerst das Volumen in $\text{cm}^3$. Teile dann durch $1\,000$.
 :::
 
-**Aufgabe 4** ★★ Päckchen (erst dm³ → cm³, dann cm³ → Liter)
+**Aufgabe 4** ★★ Päckchen mit cm³, dm³ und Liter
 
 ```{math-exercise}
 #| label: k5-koerper-vol-5
-#| field-labels: a, b, c, d
+#| field-labels: a, b, c, d, e, f, g, h
 #| zufall: |
 #|   x = 2..9
 #|   y = 11..30
+#|   w = 2..9
+#|   z = 12..40
 #|   u = 3..9
-#|   v = 2..20
-#|   bedingung: x != u
+#|   v = 12..20
+#|   s = 2..9
+#|   t = 11..30
 a) ${{x}}\,\text{dm}^3 =$ _[{{x*1000}}] cm³
 b) ${{y}}\,\text{dm}^3 =$ _[{{y*1000}}] cm³
-c) ${{u*1000}}\,\text{cm}^3 =$ _[{{u}}] Liter
-d) ${{v*1000}}\,\text{cm}^3 =$ _[{{v}}] Liter
+c) ${{w}}$ Liter $=$ _[{{w*1000}}] cm³
+d) ${{z}}$ Liter $=$ _[{{z}}] dm³
+e) ${{u*1000}}\,\text{cm}^3 =$ _[{{u}}] Liter
+f) ${{v*1000}}\,\text{cm}^3 =$ _[{{v}}] dm³
+g) ${{s*1000}}\,\text{dm}^3 =$ _[{{s}}] m³
+h) ${{t}}\,\text{m}^3 =$ _[{{t*1000}}] dm³
 #| loesung
-a) ${{x*1000}}$ b) ${{y*1000}}$ c) ${{u}}$ d) ${{v}}$
+a) ${{x*1000}}$ b) ${{y*1000}}$ c) ${{w*1000}}$ d) ${{z}}$ e) ${{u}}$ f) ${{v}}$ g) ${{s}}$ h) ${{t*1000}}$
 ```
 
 ::: {.hint}
-Beim ersten Block malnehmen, beim zweiten teilen.
+Größere Einheit zur kleineren: mal $1\,000$. Kleinere zur größeren: durch $1\,000$. Ein dm³ ist ein Liter.
 :::
 
-**Aufgabe 5** ★★★ Welches Volumen ist größer? Wähle $\gt$, $\lt$ oder $=$.
+**Aufgabe 5** ★★ Welches Volumen ist größer? Wähle $\gt$, $\lt$ oder $=$.
 
 ```{math-exercise}
 #| label: k5-koerper-einh-3
@@ -123,7 +130,7 @@ Beim ersten Block malnehmen, beim zweiten teilen.
 a) ${{x}}\,\text{dm}^3$ _[{{s1}}] ${{p}}\,\text{cm}^3$
 b) ${{y}}\,\text{dm}^3$ _[{{s2}}] ${{q}}\,\text{cm}^3$
 #| loesung
-Wandle beide Seiten in $\text{cm}^3$ um: ${{x}}\,\text{dm}^3 = {{x*1000}}\,\text{cm}^3$ und ${{y}}\,\text{dm}^3 = {{y*1000}}\,\text{cm}^3$. Dann vergleichst du.
+Wandle beide Seiten in $\text{cm}^3$ um: ${{x}}\,\text{dm}^3 = {{x*1000}}\,\text{cm}^3$ und ${{y}}\,\text{dm}^3 = {{y*1000}}\,\text{cm}^3$. Dann vergleichst du: a) ${{x*1000}}$ und ${{p}}$, b) ${{y*1000}}$ und ${{q}}$. Zeichen: a) {{s1}}, b) {{s2}}.
 ```
 
 ::: {.hint}
@@ -183,9 +190,7 @@ Von $\text{dm}^3$ zu $\text{m}^3$: durch $1\,000$.
 ```{math-exercise}
 #| label: k5-koerper-einh-6
 #| zufall: |
-#|   x = 2..9
-#|   y = 12..30
-#|   bedingung: x != y
+#|   x = 1.5..9.5 schritt 1
 ${{x}}\,\text{m}^3 =$ _[{{x*1000}}] Liter
 #| loesung
 $1\,\text{m}^3 = 1\,000$ Liter, also ${{x}} \cdot 1\,000 = {{x*1000}}$ Liter.
@@ -201,20 +206,20 @@ Ein Kubikmeter sind $1\,000\,\text{dm}^3$, und ein $\text{dm}^3$ ist ein Liter.
 #| label: k5-koerper-vol-6
 #| mode: numeric
 #| zufall: |
-#|   a = {2, 2.5, 3}
-#|   b = {1, 1.5, 2}
-#|   h = {20, 30, 40, 50}
-Ein Sandkasten ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Der Sand soll ${{h}}\,\text{cm}$ hoch eingefüllt werden. Wie viele $\text{m}^3$ Sand braucht man?
+#|   a = 2..4
+#|   b = 2..3
+#|   h = {0.5, 1}
+Ein Sandkasten ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Der Sand soll ${{h}}\,\text{m}$ hoch eingefüllt werden. Wie viele $\text{m}^3$ Sand braucht man?
 
-Sand: _[{{a*b*h/100}}] m³
+Sand: _[{{a*b*h}}] m³
 #| loesung
-${{h}}\,\text{cm} = {{h/100}}\,\text{m}$.
+Grundfläche: ${{a}} \cdot {{b}} = {{a*b}}\,\text{m}^2$.
 
-$V = {{a}} \cdot {{b}} \cdot {{h/100}} = {{a*b*h/100}}\,\text{m}^3$.
+$V = {{a*b}} \cdot {{h}} = {{a*b*h}}\,\text{m}^3$.
 ```
 
 ::: {.hint}
-Schreibe die Höhe zuerst in Metern, dann multiplizierst du alle drei Maße.
+Berechne zuerst die Grundfläche, dann multiplizierst du mit der Höhe.
 :::
 
 **Aufgabe 5** ★★★ 🏠 Sachaufgabe mit zwei Schritten

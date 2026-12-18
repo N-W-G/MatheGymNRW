@@ -36,7 +36,7 @@ Fläche $2$ liegt in der waagerechten Reihe $2, 3, 4, 5$.
 Zwischen $2$ und $4$ liegt genau eine Fläche (die $3$). Also liegen $2$ und $4$ gegenüber.
 
 ::: {.warum}
-Beim Falten wird die Reihe zu einem Ring um den Würfel. Die Fläche in der Mitte ist die Seite; die beiden außen sind Vorder- und Rückseite.
+Beim Falten wird die Reihe zu einem Ring um den Würfel. Die Flächen $2$ und $4$ liegen dann gegenüber, dazwischen liegt die $3$.
 :::
 :::
 :::
@@ -148,8 +148,9 @@ Beim Quader gibt es drei Paare gleich großer Rechtecke: Boden und Deckel, vorn 
   </g>
   <g font-size="14" fill="#2b3648" text-anchor="middle">
     <text x="40" y="69">a</text><text x="90" y="69">b</text><text x="140" y="69">a</text><text x="190" y="69">b</text>
-    <text x="40" y="34">a · b</text><text x="40" y="104">a · b</text><text x="222" y="69">c</text>
+    <text x="40" y="34">a · b</text><text x="40" y="104">a · b</text><text x="223" y="69">c</text>
   </g>
+  <path d="M216 50 L216 80 M213 50 L219 50 M213 80 L219 80" stroke="#2b3648" stroke-width="1.5" fill="none"/>
 </svg>
 ```
 
@@ -180,8 +181,9 @@ Zusammen sind das $2 + 2 + 2 = 6$ Rechtecke.
 #| zufall: |
 #|   a = 4..9
 #|   b = 2..3
-#|   c = 2..3
+#|   c = 4..6
 #|   bedingung: b < a
+#|   bedingung: c != a
 Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Wie viele Rechtecke der Größe ${{a}}\,\text{cm} \times {{b}}\,\text{cm}$ enthält sein Netz?
 
 Anzahl: _[2]
@@ -265,7 +267,7 @@ ${{50}} - {{w}} = {{50-w}}\,\text{cm}$.
 Wie breit ist das Netz? Ziehe diese Breite von $50\,\text{cm}$ ab.
 :::
 
-**Aufgabe 5** ★★★ Umkehraufgabe
+**Aufgabe 5** ★★ Umkehraufgabe
 
 ```{math-exercise}
 #| label: k5-koerper-netz-14
@@ -296,10 +298,10 @@ Ein **Schrägbild** zeigt einen Körper räumlich. Die **Vorderseite** zeichnest
 <svg viewBox="0 0 200 130" width="230" role="img" aria-label="Schrägbild eines Quaders mit gestrichelten verdeckten Kanten">
   <g stroke="#3b5bdb" stroke-width="2" fill="none">
     <rect x="15" y="50" width="100" height="60" fill="#dbe4ff"/>
-    <path d="M15 50 L55 30 L155 30 L115 50 M155 30 L155 90 L115 110" />
-    <path d="M55 30 L55 90 L155 90 M55 90 L15 110" stroke-dasharray="5 4"/>
+    <path d="M15 50 L45 20 L145 20 L115 50 M145 20 L145 80 L115 110" />
+    <path d="M45 20 L45 80 L145 80 M45 80 L15 110" stroke-dasharray="5 4"/>
   </g>
-  <g font-size="13" fill="#2b3648" text-anchor="middle"><text x="65" y="124">Länge (echt)</text><text x="6" y="82" transform="rotate(-90 8 82)">Höhe (echt)</text><text x="106" y="22">Tiefe (halbiert, 45°)</text></g>
+  <g font-size="13" fill="#2b3648" text-anchor="middle"><text x="65" y="124">Länge (echt)</text><text x="6" y="82" transform="rotate(-90 8 82)">Höhe (echt)</text><text x="106" y="13">Tiefe (halbiert, 45°)</text></g>
 </svg>
 ```
 
@@ -377,10 +379,9 @@ Vorne bleibt alles in echter Größe, nur die Tiefe wird halbiert.
 #| mode: numeric
 #| field-labels: Länge, Tiefe, Höhe
 #| zufall: |
-#|   l = 4..8
-#|   t = 2..6
+#|   l = 3..6
+#|   t = {2, 4}
 #|   h = {2.5, 3}
-#|   bedingung: t % 2 == 0
 Emil zeichnet ein Schrägbild seines Zimmers. Es ist ${{l}}\,\text{m}$ lang, ${{t}}\,\text{m}$ tief und ${{h}}\,\text{m}$ hoch. In der Zeichnung steht $1\,\text{cm}$ für $1\,\text{m}$ (die Tiefe wird zusätzlich halbiert). Wie lang zeichnet er die Kanten?
 
 Länge: _[{{l}}] cm
@@ -406,14 +407,14 @@ durchgezogen: _[9]
 ```
 
 ::: {.hint}
-Ein Quader hat 12 Kanten. Verdeckt sind die 3 Kanten, die in der hinteren unteren Ecke zusammenlaufen.
+Ein Quader hat 12 Kanten. Überlege: Welche Kanten kannst du von vorne nicht sehen?
 :::
 
 ::: {.solution}
 3 verdeckte Kanten, $12 - 3 = 9$ sichtbare.
 :::
 
-**Aufgabe 5** ★★★ Umkehraufgabe
+**Aufgabe 5** ★★ Umkehraufgabe
 
 ```{math-exercise}
 #| label: k5-koerper-netz-16

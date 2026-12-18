@@ -47,9 +47,9 @@ Zwei gleiche Kreise und eine gekrümmte Fläche dazwischen: Das ist ein **Zylind
 #| label: k5-koerper-form-1
 #| mode: string_ci
 #| field-labels: a, b, c
-a) Eine Getränkedose hat die Form eines __[Zylinder]
-b) Eine Eistüte hat die Form eines __[Kegel]
-c) Ein Spielwürfel hat die Form eines __[Würfel]
+a) Eine Getränkedose ist ein __[Zylinder]
+b) Eine Eistüte ist ein __[Kegel]
+c) Ein Spielwürfel ist ein __[Würfel]
 ```
 
 ::: {.hint}
@@ -66,9 +66,9 @@ a) Zylinder b) Kegel c) Würfel
 #| label: k5-koerper-form-7
 #| mode: string_ci
 #| field-labels: a, b, c
-a) Ein Fußball hat die Form einer __[Kugel]
-b) Ein Schuhkarton hat die Form eines __[Quader]
-c) Die Cheops-Pyramide in Ägypten hat die Form einer __[Pyramide]
+a) Ein Fußball ist eine __[Kugel]
+b) Ein Schuhkarton ist ein __[Quader]
+c) Die Cheops-Pyramide in Ägypten ist eine __[Pyramide]
 ```
 
 ::: {.hint}
@@ -122,7 +122,7 @@ Kugeln und Zylinder haben gekrümmte Flächen.
 Welche der vier Körperarten haben eine gekrümmte Fläche? Die zählen nicht mit.
 :::
 
-**Aufgabe 5** ★★★ Zahlenrätsel: Welcher Körper hat diese Eigenschaften?
+**Aufgabe 5** ★★★ Welcher Körper bin ich?
 
 ```{math-exercise}
 #| label: k5-koerper-form-10
@@ -253,7 +253,7 @@ Ein Quader hat je 4 gleich lange Kanten in Länge, Breite und Höhe.
 #| label: k5-koerper-form-5
 #| field-labels: Ecken, Kanten, Flächen
 #| zufall: |
-#|   n = 3..8
+#|   n = 4..8
 Ein Prisma hat als Grund- und Deckfläche je ein **{{n}}-Eck**. Wie viele Ecken, Kanten und Flächen hat es?
 
 Ecken: _[{{2*n}}]

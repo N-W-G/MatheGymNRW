@@ -64,13 +64,13 @@ $O = 6 \cdot {{a}} \cdot {{a}} = {{6*a*a}}\,\text{cm}^2$.
 $O = 6 \cdot a \cdot a$.
 :::
 
-**Aufgabe 3** ★★ Mit Dezimalzahl
+**Aufgabe 3** ★★ Größere Zahlen
 
 ```{math-exercise}
 #| label: k5-koerper-ober-2
 #| mode: numeric
 #| zufall: |
-#|   a = 1.5..4.5 schritt 0.5
+#|   a = 11..15
 Ein Würfel hat die Kantenlänge ${{a}}\,\text{dm}$.
 
 $O =$ _[{{6*a*a}}] dm²
@@ -226,7 +226,7 @@ Rechne die drei Rechteckflächen einzeln aus.
 #|   o = 2*(a*b+a*c+b*c)
 #|   n = ceil(o/600)
 #|   bedingung: o % 600 != 0
-{{name}} will eine Schachtel (${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit, ${{c}}\,\text{cm}$ hoch) ganz mit Papier bekleben, ohne dass sich das Papier überlappt. Ein Bogen hat $600\,\text{cm}^2$. Wie viele Bögen braucht man mindestens?
+{{name}} will eine Schachtel (${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit, ${{c}}\,\text{cm}$ hoch) ganz mit Papier bekleben, ohne dass sich das Papier überlappt. Ein Bogen hat $600\,\text{cm}^2$. Wie viele Bögen braucht man mindestens? (Verschnitt und Überlappung ignorierst du.)
 
 Bögen: _[{{n}}]
 #| loesung
