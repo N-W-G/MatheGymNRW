@@ -165,6 +165,19 @@ h(x) = m*x + b | m = 0.5, b = -1
 
 JSXGraph überall nutzen, wo es verdeutlicht (Funktionen, Geometrie, Zahlenstrahl …).
 
+## Antwortformen und Prozentzeichen (Checker, geändert 18.12.2026)
+
+Der Checker (`_extensions/ctm-checkers/`, Wheel + eingebettete Kopie in `ctm-checkers.js`) wurde für diese Seite angepasst:
+- `#| form: expanded` und `#| form: simplified` prüfen **auch den eingetippten Text** (SymPy rechnet `4*(x+7)` oder `3x+2x` sonst
+  beim Parsen sofort aus): Klammer mit Variable, mehr Summanden als im ausmultiplizierten Term, zwei Zahlenfaktoren oder
+  dieselbe Variable zweimal als Faktor in einem Summanden → „nicht in … Form“. Damit reicht Abtippen der Angabe nicht.
+  Für „vereinfache“/„löse die Klammern auf“ immer eine dieser Formen setzen (freies Termfeld statt Zahlenfeldern).
+- Ein **Prozentzeichen** in der Antwort geht: „25 %“ gilt als 25 **oder** als 1/4 (die erste richtige Deutung zählt), „12,5 %“ = 1/8.
+  Wo die Aufgabe „in Prozent“ fragt, weiter die Zahl als Musterantwort nehmen; bei Wahrscheinlichkeiten Bruch/Dezimalzahl.
+- Wheel ändern: `ctm_checkers-*.whl` neu packen, dann **`checkers.json` (sha256, dependency) und die Base64-Kopie `data:` in
+  `ctm-checkers.js`** neu schreiben (sonst lädt der Browser den Checker nicht: „Eingabe konnte nicht verarbeitet werden“).
+  Original-Wheel, geänderte `checks.py` und Test: `tools/checker-patch/`.
+
 ## Prüfen
 
 - **Zuerst nativ (alle Varianten, Sekunden):** `python tools/native-pruefen.py [_site/klasse-6/…]` – derselbe
