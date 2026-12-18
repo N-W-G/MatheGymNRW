@@ -10,27 +10,80 @@ engine: markdown
 
 **Aufgabe 1 – Term aus der Tabelle** (3 P.)
 
-Gegeben sind die Wertepaare $(0 \mid 4)$, $(1 \mid 7)$, $(2 \mid 10)$, $(3 \mid 13)$ einer Zuordnung $y = m \cdot x + b$.
+Gegeben sind die Wertepaare $(0 \mid 5)$, $(1 \mid 7)$, $(2 \mid 9)$, $(3 \mid 11)$ einer Zuordnung $y = m \cdot x + b$.
 
 ```{math-exercise}
 #| label: k7-zuord-test-1
 #| thema: klasse-7/01-zuordnungen/00-darstellen
 #| mode: numeric
 #| field-labels: m, b, y bei x gleich 10
-$m =$ _[3]
+$m =$ _[2]
 
-$b =$ _[4]
+$b =$ _[5]
 
-$y(10) =$ _[34]
+$y(10) =$ _[25]
 ```
 
 ::: {.solution}
-$y$ wächst um $3$ je Schritt, bei $x = 0$ steht $4$: $y = 3x + 4$. Für $x = 10$: $34$.
+$y$ wächst um $2$ je Schritt, bei $x = 0$ steht $5$: $y = 2x + 5$. Für $x = 10$: $25$.
 :::
 
-**Aufgabe 2 – Wertetabelle** (3 P.)
+**Aufgabe 2 – Graph ablesen** (3 P.)
 
-Ein Handy-Akku lädt nach $y = 0{,}5x + 2$ (Ladestand in Prozent, $x$ in Minuten).
+Der Graph zeigt den Ladestand eines Handy-Akkus ($y$ in Prozent, $x$ in Minuten). Lies die Werte ab.
+
+```{=html}
+<svg viewBox="0 0 530 279" style="max-width:530px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer Zuordnung mit Gitter" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="38.0" y1="10" x2="38.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="38.0" y="268" text-anchor="middle">0</text>
+<line x1="78.0" y1="10" x2="78.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="78.0" y="268" text-anchor="middle">1</text>
+<line x1="118.0" y1="10" x2="118.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="118.0" y="268" text-anchor="middle">2</text>
+<line x1="158.0" y1="10" x2="158.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="158.0" y="268" text-anchor="middle">3</text>
+<line x1="198.0" y1="10" x2="198.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="198.0" y="268" text-anchor="middle">4</text>
+<line x1="238.0" y1="10" x2="238.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="238.0" y="268" text-anchor="middle">5</text>
+<line x1="278.0" y1="10" x2="278.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="278.0" y="268" text-anchor="middle">6</text>
+<line x1="318.0" y1="10" x2="318.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="318.0" y="268" text-anchor="middle">7</text>
+<line x1="358.0" y1="10" x2="358.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="358.0" y="268" text-anchor="middle">8</text>
+<line x1="398.0" y1="10" x2="398.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="398.0" y="268" text-anchor="middle">9</text>
+<line x1="438.0" y1="10" x2="438.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="438.0" y="268" text-anchor="middle">10</text>
+<line x1="478.0" y1="10" x2="478.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="478.0" y="268" text-anchor="middle">11</text>
+<line x1="518.0" y1="10" x2="518.0" y2="253" stroke="currentColor" stroke-opacity=".18"/>
+<text x="518.0" y="268" text-anchor="middle">12</text>
+<line x1="38" y1="253.0" x2="518" y2="253.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="257.0" text-anchor="end">0</text>
+<line x1="38" y1="226.0" x2="518" y2="226.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="230.0" text-anchor="end">1</text>
+<line x1="38" y1="199.0" x2="518" y2="199.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="203.0" text-anchor="end">2</text>
+<line x1="38" y1="172.0" x2="518" y2="172.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="176.0" text-anchor="end">3</text>
+<line x1="38" y1="145.0" x2="518" y2="145.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="149.0" text-anchor="end">4</text>
+<line x1="38" y1="118.0" x2="518" y2="118.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="122.0" text-anchor="end">5</text>
+<line x1="38" y1="91.0" x2="518" y2="91.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="95.0" text-anchor="end">6</text>
+<line x1="38" y1="64.0" x2="518" y2="64.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="68.0" text-anchor="end">7</text>
+<line x1="38" y1="37.0" x2="518" y2="37.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="41.0" text-anchor="end">8</text>
+<line x1="38" y1="10.0" x2="518" y2="10.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="14.0" text-anchor="end">9</text>
+<line x1="38" y1="10" x2="38" y2="253" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="253" x2="518" y2="253" stroke="currentColor" stroke-width="1.5"/>
+<line x1="38" y1="199.0" x2="518.0" y2="37.0" stroke="#d6336c" stroke-width="2.5"/>
+<text x="518" y="277" text-anchor="end">x</text><text x="44" y="18">y</text></svg>
+```
 
 ```{math-exercise}
 #| label: k7-zuord-test-2
@@ -45,7 +98,7 @@ $y(10) =$ _[7]
 ```
 
 ::: {.solution}
-$0{,}5 \cdot 2 + 2 = 3$, $0{,}5 \cdot 4 + 2 = 4$, $0{,}5 \cdot 10 + 2 = 7$.
+Am Gitter: bei $x = 2$ ist $y = 3$, bei $x = 4$ ist $y = 4$, bei $x = 10$ ist $y = 7$.
 :::
 
 **Aufgabe 3 – Proportional?** (4 P.)

@@ -108,7 +108,7 @@ Hier ist die Zeit gesucht, die zu $100\,\%$ gehört. Gehe wieder über $1\,\%$.
 #| tolerance: 0.01
 #| zufall: |
 #|   s = {50, 150, 200, 250}
-#|   r = {0.06, 0.07, 0.08}
+#|   r = {0.02, 0.03, 0.04}
 #|   v = s*r
 #|   p = {1.6, 1.7, 1.8, 1.9}
 #|   b = {80, 120, 300}
@@ -297,6 +297,8 @@ Eine Spielerin in 5 Stunden: $3 \cdot 5 = 15$ Runden.
 :::
 
 ### Deine Aufgaben
+
+Es gibt auch Zuordnungen, die **keins von beiden** sind, zum Beispiel wenn ein fester Grundpreis dabei ist. Dann rechnest du den Dreisatz nur mit dem Teil, der sich ändert.
 
 Gib zuerst die **Art** an (1 = proportional, 2 = antiproportional, 3 = keins von beiden) und dann das Ergebnis.
 

@@ -166,12 +166,57 @@ Bestimme zuerst, um wie viel $y$ von Spalte zu Spalte wächst. Dann geh in der T
 
 Der Graph zeigt, wie sich ein Handy-Akku lädt: $y$ ist der Ladestand in Prozent, $x$ die Zeit in Minuten.
 
-```{plotter}
-#| bereich: -2, 50, -10, 110
-#| hoehe: 320
-#| skizze: false
-#| bearbeiten: false
-f(x) = 2x + 10
+```{=html}
+<svg viewBox="0 0 550 366" style="max-width:550px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer Zuordnung mit Gitter" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="38.0" y1="10" x2="38.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="38.0" y="355" text-anchor="middle">0</text>
+<line x1="88.0" y1="10" x2="88.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="88.0" y="355" text-anchor="middle">5</text>
+<line x1="138.0" y1="10" x2="138.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="138.0" y="355" text-anchor="middle">10</text>
+<line x1="188.0" y1="10" x2="188.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="188.0" y="355" text-anchor="middle">15</text>
+<line x1="238.0" y1="10" x2="238.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="238.0" y="355" text-anchor="middle">20</text>
+<line x1="288.0" y1="10" x2="288.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="288.0" y="355" text-anchor="middle">25</text>
+<line x1="338.0" y1="10" x2="338.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="338.0" y="355" text-anchor="middle">30</text>
+<line x1="388.0" y1="10" x2="388.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="388.0" y="355" text-anchor="middle">35</text>
+<line x1="438.0" y1="10" x2="438.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="438.0" y="355" text-anchor="middle">40</text>
+<line x1="488.0" y1="10" x2="488.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="488.0" y="355" text-anchor="middle">45</text>
+<line x1="538.0" y1="10" x2="538.0" y2="340" stroke="currentColor" stroke-opacity=".18"/>
+<text x="538.0" y="355" text-anchor="middle">50</text>
+<line x1="38" y1="340.0" x2="538" y2="340.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="344.0" text-anchor="end">0</text>
+<line x1="38" y1="310.0" x2="538" y2="310.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="314.0" text-anchor="end">10</text>
+<line x1="38" y1="280.0" x2="538" y2="280.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="284.0" text-anchor="end">20</text>
+<line x1="38" y1="250.0" x2="538" y2="250.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="254.0" text-anchor="end">30</text>
+<line x1="38" y1="220.0" x2="538" y2="220.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="224.0" text-anchor="end">40</text>
+<line x1="38" y1="190.0" x2="538" y2="190.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="194.0" text-anchor="end">50</text>
+<line x1="38" y1="160.0" x2="538" y2="160.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="164.0" text-anchor="end">60</text>
+<line x1="38" y1="130.0" x2="538" y2="130.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="134.0" text-anchor="end">70</text>
+<line x1="38" y1="100.0" x2="538" y2="100.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="104.0" text-anchor="end">80</text>
+<line x1="38" y1="70.0" x2="538" y2="70.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="74.0" text-anchor="end">90</text>
+<line x1="38" y1="40.0" x2="538" y2="40.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="44.0" text-anchor="end">100</text>
+<line x1="38" y1="10.0" x2="538" y2="10.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="14.0" text-anchor="end">110</text>
+<line x1="38" y1="10" x2="38" y2="340" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="340" x2="538" y2="340" stroke="currentColor" stroke-width="1.5"/>
+<line x1="38" y1="310.0" x2="538.0" y2="10.0" stroke="#d6336c" stroke-width="2.5"/>
+<text x="538" y="364" text-anchor="end">x</text><text x="44" y="18">y</text></svg>
 ```
 
 ::: {.schrittweise titel="Werte aus dem Graphen ablesen"}
@@ -194,7 +239,7 @@ Zur Kontrolle mit dem Term $y = 2x + 10$: $2 \cdot 20 + 10 = 50$ und $2 \cdot 30
 
 **Aufgabe 6** ★ 🔋 Akku-Graph ablesen
 
-Benutze den Graphen von oben.
+Benutze den Graphen von oben und lies an den Gitterlinien ab.
 
 ```{math-exercise}
 #| label: k7-zuord-dar-6
@@ -208,7 +253,7 @@ Der Akku ist nach _[45] Minuten voll.
 ```
 
 ::: {.hint}
-Beim Start ist $x = 0$. Bei „voll“ ist $y = 100$.
+Beim Start ist $x = 0$. Bei „voll“ ist $y = 100$. Gehe von $x = 15$ an der Gitterlinie senkrecht nach oben bis zum Graphen.
 :::
 
 ::: {.solution}
@@ -271,19 +316,70 @@ Die Graphen treffen sich bei $(2 \mid 8)$. Probe: $2 \cdot 2 + 4 = 8$ und $4 \cd
 
 **Aufgabe 9** ★★★ Term aus dem Graphen
 
-```{plotter}
-#| bereich: -1, 12, -2, 24
-#| hoehe: 340
-#| skizze: false
-#| bearbeiten: false
-f(x) = 1,5x + 3
+```{=html}
+<svg viewBox="0 0 530 324" style="max-width:530px;width:100%;height:auto;color:inherit" role="img" aria-label="Graph einer Zuordnung mit Gitter" xmlns="http://www.w3.org/2000/svg" font-size="11" fill="currentColor">
+<line x1="38.0" y1="10" x2="38.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="38.0" y="313" text-anchor="middle">0</text>
+<line x1="78.0" y1="10" x2="78.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="78.0" y="313" text-anchor="middle">1</text>
+<line x1="118.0" y1="10" x2="118.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="118.0" y="313" text-anchor="middle">2</text>
+<line x1="158.0" y1="10" x2="158.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="158.0" y="313" text-anchor="middle">3</text>
+<line x1="198.0" y1="10" x2="198.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="198.0" y="313" text-anchor="middle">4</text>
+<line x1="238.0" y1="10" x2="238.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="238.0" y="313" text-anchor="middle">5</text>
+<line x1="278.0" y1="10" x2="278.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="278.0" y="313" text-anchor="middle">6</text>
+<line x1="318.0" y1="10" x2="318.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="318.0" y="313" text-anchor="middle">7</text>
+<line x1="358.0" y1="10" x2="358.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="358.0" y="313" text-anchor="middle">8</text>
+<line x1="398.0" y1="10" x2="398.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="398.0" y="313" text-anchor="middle">9</text>
+<line x1="438.0" y1="10" x2="438.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="438.0" y="313" text-anchor="middle">10</text>
+<line x1="478.0" y1="10" x2="478.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="478.0" y="313" text-anchor="middle">11</text>
+<line x1="518.0" y1="10" x2="518.0" y2="298" stroke="currentColor" stroke-opacity=".18"/>
+<text x="518.0" y="313" text-anchor="middle">12</text>
+<line x1="38" y1="298.0" x2="518" y2="298.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="302.0" text-anchor="end">0</text>
+<line x1="38" y1="274.0" x2="518" y2="274.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="278.0" text-anchor="end">2</text>
+<line x1="38" y1="250.0" x2="518" y2="250.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="254.0" text-anchor="end">4</text>
+<line x1="38" y1="226.0" x2="518" y2="226.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="230.0" text-anchor="end">6</text>
+<line x1="38" y1="202.0" x2="518" y2="202.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="206.0" text-anchor="end">8</text>
+<line x1="38" y1="178.0" x2="518" y2="178.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="182.0" text-anchor="end">10</text>
+<line x1="38" y1="154.0" x2="518" y2="154.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="158.0" text-anchor="end">12</text>
+<line x1="38" y1="130.0" x2="518" y2="130.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="134.0" text-anchor="end">14</text>
+<line x1="38" y1="106.0" x2="518" y2="106.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="110.0" text-anchor="end">16</text>
+<line x1="38" y1="82.0" x2="518" y2="82.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="86.0" text-anchor="end">18</text>
+<line x1="38" y1="58.0" x2="518" y2="58.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="62.0" text-anchor="end">20</text>
+<line x1="38" y1="34.0" x2="518" y2="34.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="38.0" text-anchor="end">22</text>
+<line x1="38" y1="10.0" x2="518" y2="10.0" stroke="currentColor" stroke-opacity=".18"/>
+<text x="33" y="14.0" text-anchor="end">24</text>
+<line x1="38" y1="10" x2="38" y2="298" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="298" x2="518" y2="298" stroke="currentColor" stroke-width="1.5"/>
+<line x1="38" y1="262.0" x2="518.0" y2="46.0" stroke="#d6336c" stroke-width="2.5"/>
+<text x="518" y="322" text-anchor="end">x</text><text x="44" y="18">y</text></svg>
 ```
 
 ```{math-exercise}
 #| label: k7-zuord-dar-9
 #| mode: numeric
 #| field-labels: Startwert, Zuwachs je Einheit, y bei x gleich 10
-Der Graph gehört zu $y = m \cdot x + b$. Lies ab und rechne:
+Der Graph gehört zu $y = m \cdot x + b$. Lies am Gitter ab und rechne:
 
 $b =$ _[3]
 
