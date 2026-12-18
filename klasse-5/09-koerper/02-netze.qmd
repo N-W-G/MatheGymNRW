@@ -1,6 +1,6 @@
 ---
 title: "Netze und Schrägbilder"
-description: "Würfel- und Quadernetze erkennen und Schrägbilder verstehen."
+description: "Würfel- und Quadernetze erkennen und berechnen, Schrägbilder verstehen."
 engine: markdown
 ---
 
@@ -17,30 +17,50 @@ Schneidest du einen Würfel entlang einiger Kanten auf und klappst ihn flach aus
 
 ::: {.merke}
 - Es gibt genau **11** verschiedene Würfelnetze.
-- Im Netz liegen sich zwei Flächen gegenüber, wenn zwischen ihnen in einer Reihe **genau eine** Fläche liegt.
-- Ein **Schrägbild** zeigt einen Körper räumlich: Kanten nach hinten werden schräg (meist $45°$) und **verkürzt** (auf die Hälfte) gezeichnet. Verdeckte Kanten sind gestrichelt.
+- Zwei Flächen liegen sich gegenüber, wenn zwischen ihnen in einer Reihe **genau eine** Fläche liegt.
+- Kein Würfelnetz hat **vier Quadrate in einem Block** ($2 \times 2$) oder **mehr als 4 in einer Reihe**.
 :::
 
-## Deine Aufgaben
+## 1 · Würfelnetze
 
-**Aufgabe 1:** Falte das Netz oben in Gedanken zu einem Würfel. Welche Fläche liegt gegenüber von Fläche $3$? Und welche gegenüber von Fläche $2$?
+### Vorgemacht
+
+::: {.schrittweise titel="Gegenüberliegende Flächen im Netz"}
+Im Netz oben: Welche Fläche liegt gegenüber von Fläche $2$?
+
+::: {.schritt frage="In welcher Reihe liegt die 2?"}
+Fläche $2$ liegt in der waagerechten Reihe $2, 3, 4, 5$.
+:::
+
+::: {.schritt frage="Welche Fläche liegt zwei Plätze weiter?"}
+Zwischen $2$ und $4$ liegt genau eine Fläche (die $3$). Also liegen $2$ und $4$ gegenüber.
+
+::: {.warum}
+Beim Falten wird die Reihe zu einem Ring um den Würfel. Die Flächen $2$ und $4$ liegen dann gegenüber, dazwischen liegt die $3$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Falte das Netz oben in Gedanken zu einem Würfel. Welche Fläche liegt gegenüber von Fläche $3$? Und welche gegenüber von Fläche $1$?
 
 ```{math-exercise}
 #| label: k5-koerper-netz-1
-#| field-labels: gegenüber 3, gegenüber 2
+#| field-labels: gegenüber 3, gegenüber 1
 gegenüber von 3: _[5]
-gegenüber von 2: _[4]
+gegenüber von 1: _[6]
 ```
 
 ::: {.hint}
-In der Reihe $2, 3, 4, 5$: Zwischen $3$ und $5$ liegt genau eine Fläche.
+In der Reihe $2, 3, 4, 5$: Zwischen $3$ und $5$ liegt genau eine Fläche. Die $1$ und die $6$ liegen über und unter der $3$.
 :::
 
 ::: {.solution}
-$3$ liegt gegenüber von $5$, $2$ liegt gegenüber von $4$ (und $1$ gegenüber von $6$).
+$3$ liegt gegenüber von $5$, $1$ gegenüber von $6$ (und $2$ gegenüber von $4$).
 :::
 
-**Aufgabe 2:** Bei einem Spielwürfel ergeben gegenüberliegende Augenzahlen immer zusammen $7$. Fläche $1$ im Netz hat die Augenzahl $2$. Welche Augenzahl hat Fläche $6$?
+**Aufgabe 2** ★ 🎲 Bei einem Spielwürfel ergeben gegenüberliegende Augenzahlen immer zusammen $7$. Fläche $1$ im Netz hat die Augenzahl $2$. Welche Augenzahl hat Fläche $6$?
 
 ```{math-exercise}
 #| label: k5-koerper-netz-2
@@ -55,53 +75,364 @@ Fläche $1$ und Fläche $6$ liegen sich gegenüber.
 $7 - 2 = 5$.
 :::
 
-**Aufgabe 3:** Ein Quader ist $4\,\text{cm}$ lang, $3\,\text{cm}$ breit und $2\,\text{cm}$ hoch. Im Schrägbild wird die Breite (nach hinten) auf die Hälfte verkürzt. Wie lang wird diese Kante gezeichnet?
+**Aufgabe 3** ★★ Im Netz oben tragen die Flächen $3$, $2$ und $1$ die Augenzahlen $6$, $2$ und $3$. Welche Augenzahlen haben die Flächen $5$, $4$ und $6$? (Gegenüber ergibt immer $7$.)
 
 ```{math-exercise}
-#| label: k5-koerper-netz-3
-#| mode: numeric
-gezeichnete Länge: _[1.5] cm
+#| label: k5-koerper-netz-8
+#| field-labels: Fläche 5, Fläche 4, Fläche 6
+Fläche 5: _[1]
+Fläche 4: _[5]
+Fläche 6: _[4]
 ```
 
 ::: {.hint}
-Die Hälfte von $3\,\text{cm}$.
+Finde zuerst heraus, welche Fläche gegenüber liegt, dann rechne „$7 -$ Augenzahl“.
 :::
 
 ::: {.solution}
-$3\,\text{cm} : 2 = 1{,}5\,\text{cm}$.
+$5$ liegt gegenüber $3$: $7-6 = 1$. $4$ liegt gegenüber $2$: $7-2=5$. $6$ liegt gegenüber $1$: $7-3=4$.
 :::
 
-**Aufgabe 4:** Ein Quadernetz besteht aus 6 Rechtecken. Der Quader ist $5\,\text{cm}$ lang, $3\,\text{cm}$ breit und $2\,\text{cm}$ hoch. Wie viele Rechtecke der Größe $5\,\text{cm} \times 3\,\text{cm}$ enthält das Netz?
+**Aufgabe 4** ★★ 🎁 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-netz-5
+#| zufall: |
+#|   name = {"Mia", "Ben", "Aylin", "Noah"}
+#|   a = 3..12
+{{name}} bastelt aus Karton einen Würfel mit der Kantenlänge ${{a}}\,\text{cm}$. Wie viele cm² Karton braucht das Netz (ohne Klebelaschen)?
+
+Fläche: _[{{6*a*a}}] cm²
+#| loesung
+Das Netz besteht aus 6 Quadraten mit je ${{a}} \cdot {{a}} = {{a*a}}\,\text{cm}^2$.
+
+${{6}} \cdot {{a*a}} = {{6*a*a}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Berechne erst die Fläche eines Quadrats, dann nimm sie mal 6.
+:::
+
+**Aufgabe 5** ★★★ Welche der Figuren sind Würfelnetze? Antworte mit ja oder nein.
+
+```{=html}
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end"><figure style="margin:0;text-align:center"><svg viewBox="0 0 112 86" width="112" role="img" aria-label="Figur A aus 6 Quadraten"><rect x="4" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="56" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="82" y="56" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/></svg><figcaption><b>A</b></figcaption></figure><figure style="margin:0;text-align:center"><svg viewBox="0 0 86 86" width="86" role="img" aria-label="Figur B aus 6 Quadraten"><rect x="4" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="4" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="56" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/></svg><figcaption><b>B</b></figcaption></figure><figure style="margin:0;text-align:center"><svg viewBox="0 0 138 60" width="138" role="img" aria-label="Figur C aus 6 Quadraten"><rect x="4" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="82" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="108" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/></svg><figcaption><b>C</b></figcaption></figure><figure style="margin:0;text-align:center"><svg viewBox="0 0 112 86" width="112" role="img" aria-label="Figur D aus 6 Quadraten"><rect x="4" y="4" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="4" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="30" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="56" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="82" y="30" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/><rect x="82" y="56" width="26" height="26" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="1.5"/></svg><figcaption><b>D</b></figcaption></figure></div>
+```
+
+```{math-exercise}
+#| label: k5-koerper-netz-7
+#| mode: string_ci
+#| field-labels: A, B, C, D
+A: __[ja]
+B: __[nein]
+C: __[nein]
+D: __[ja]
+```
+
+::: {.hint}
+Suche einen $2 \times 2$-Block und Reihen mit mehr als 4 Quadraten – dann ist es kein Netz. Sonst falte in Gedanken.
+:::
+
+::: {.solution}
+A ist die „Treppe“ (Netz). B hat einen $2 \times 2$-Block, C hat 5 Quadrate in einer Reihe: beides keine Netze. D (4 in einer Reihe, je eins oben und unten) ist ein Netz.
+:::
+
+## 2 · Quadernetze
+
+Beim Quader gibt es drei Paare gleich großer Rechtecke: Boden und Deckel, vorn und hinten, links und rechts.
+
+```{=html}
+<svg viewBox="0 0 230 135" width="260" role="img" aria-label="Quadernetz: vier Rechtecke in einer Reihe, darüber und darunter je ein Rechteck; Maße a, b, c">
+  <g stroke="#3b5bdb" stroke-width="2" fill="#dbe4ff">
+    <rect x="10" y="10" width="60" height="40"/><rect x="10" y="50" width="60" height="30"/><rect x="70" y="50" width="40" height="30"/><rect x="110" y="50" width="60" height="30"/><rect x="170" y="50" width="40" height="30"/><rect x="10" y="80" width="60" height="40"/>
+  </g>
+  <g font-size="14" fill="#2b3648" text-anchor="middle">
+    <text x="40" y="69">a</text><text x="90" y="69">b</text><text x="140" y="69">a</text><text x="190" y="69">b</text>
+    <text x="40" y="34">a · b</text><text x="40" y="104">a · b</text><text x="223" y="69">c</text>
+  </g>
+  <path d="M216 50 L216 80 M213 50 L219 50 M213 80 L219 80" stroke="#2b3648" stroke-width="1.5" fill="none"/>
+</svg>
+```
+
+### Vorgemacht
+
+::: {.schrittweise titel="Netz eines Quaders 5 cm × 3 cm × 2 cm"}
+Aus welchen Rechtecken besteht das Netz?
+
+::: {.schritt frage="Welche Rechtecke gehören zu Boden und Deckel?"}
+Boden und Deckel: $5\,\text{cm} \times 3\,\text{cm}$, also **2** Stück.
+:::
+
+::: {.schritt}
+Vorderseite und Rückseite: $5\,\text{cm} \times 2\,\text{cm}$, wieder 2 Stück. Linke und rechte Seite: $3\,\text{cm} \times 2\,\text{cm}$, 2 Stück.
+:::
+
+::: {.schritt}
+Zusammen sind das $2 + 2 + 2 = 6$ Rechtecke.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 
 
 ```{math-exercise}
 #| label: k5-koerper-netz-4
+#| zufall: |
+#|   a = 4..9
+#|   b = 2..3
+#|   c = 4..6
+#|   bedingung: b < a
+#|   bedingung: c != a
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Wie viele Rechtecke der Größe ${{a}}\,\text{cm} \times {{b}}\,\text{cm}$ enthält sein Netz?
+
 Anzahl: _[2]
+#| loesung
+Länge mal Breite ist die Größe von Boden und Deckel: **2** Rechtecke.
 ```
 
 ::: {.hint}
 Grund- und Deckfläche sind gleich groß.
 :::
 
-::: {.solution}
-**2** (Boden und Deckel).
-:::
-
-**Aufgabe 5:** Ein Würfel hat die Kantenlänge $4\,\text{cm}$. Wie groß ist die Fläche seines Netzes?
+**Aufgabe 2** ★ Flächen eines Quaders
 
 ```{math-exercise}
-#| label: k5-koerper-netz-5
-Fläche: _[96] cm²
+#| label: k5-koerper-netz-10
+#| field-labels: Boden, Vorderseite, Seitenwand
+#| zufall: |
+#|   a = 5..12
+#|   b = 3..8
+#|   c = 2..6
+#|   bedingung: b < a
+#|   bedingung: c < b
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Wie groß sind die einzelnen Rechtecke?
+
+Boden (Länge mal Breite): _[{{a*b}}] cm²
+Vorderseite (Länge mal Höhe): _[{{a*c}}] cm²
+Seitenwand (Breite mal Höhe): _[{{b*c}}] cm²
+#| loesung
+Boden: ${{a}} \cdot {{b}} = {{a*b}}$. Vorderseite: ${{a}} \cdot {{c}} = {{a*c}}$. Seitenwand: ${{b}} \cdot {{c}} = {{b*c}}$ (jeweils in cm²).
 ```
 
 ::: {.hint}
-Das Netz besteht aus 6 Quadraten mit je $4 \cdot 4\,\text{cm}^2$.
+Fläche eines Rechtecks: Seite mal Seite.
+:::
+
+**Aufgabe 3** ★★ Wie groß ist das Netz im Bild, wenn es flach auf dem Tisch liegt?
+
+```{math-exercise}
+#| label: k5-koerper-netz-12
+#| field-labels: Breite, Höhe
+#| zufall: |
+#|   a = 4..9
+#|   b = 2..5
+#|   c = 2..6
+#|   bedingung: b < a
+Ein Quader hat die Maße $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Sein Netz wird wie im Bild oben gelegt.
+
+Breite des Netzes: _[{{2*a+2*b}}] cm
+Höhe des Netzes: _[{{2*b+c}}] cm
+#| loesung
+Breite: $a + b + a + b = {{a}} + {{b}} + {{a}} + {{b}} = {{2*a+2*b}}\,\text{cm}$.
+
+Höhe: $b + c + b = {{b}} + {{c}} + {{b}} = {{2*b+c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Zähle im Bild, welche Seiten nebeneinander und welche übereinander liegen.
+:::
+
+**Aufgabe 4** ★★ 🖨️ Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-netz-13
+#| zufall: |
+#|   name = {"Lea", "Emil", "Aylin", "Ben"}
+#|   a = 6..14
+#|   b = 3..7
+#|   c = 2..5
+#|   bedingung: b < a
+#|   w = 2*a + 2*b
+{{name}} zeichnet das Netz einer Schachtel ($a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $c = {{c}}\,\text{cm}$) auf einen Bogen Papier, der $50\,\text{cm}$ breit ist. Wie viele Zentimeter Rand bleiben in der Breite übrig, wenn das Netz wie im Bild liegt?
+
+Rand: _[{{50-w}}] cm
+#| loesung
+Das Netz ist ${{a}} + {{b}} + {{a}} + {{b}} = {{w}}\,\text{cm}$ breit.
+
+${{50}} - {{w}} = {{50-w}}\,\text{cm}$.
+```
+
+::: {.hint}
+Wie breit ist das Netz? Ziehe diese Breite von $50\,\text{cm}$ ab.
+:::
+
+**Aufgabe 5** ★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k5-koerper-netz-14
+#| zufall: |
+#|   a = 5..12
+#|   b = 3..8
+#|   c = 2..5
+#|   bedingung: b < a
+#|   w = 2*a + 2*b
+Das Netz eines Quaders ist ${{w}}\,\text{cm}$ breit (wie im Bild oben). Die Länge des Quaders ist $a = {{a}}\,\text{cm}$. Wie breit ist der Quader?
+
+$b =$ _[{{b}}] cm
+#| loesung
+Die Breite des Netzes ist $2a + 2b = {{w}}$. Davon gehen $2a = {{2*a}}$ ab, es bleiben $2b = {{2*b}}$.
+
+Also $b = {{2*b}} : 2 = {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Von der Netzbreite gehen die beiden Längen $a$ ab; der Rest sind zwei Breiten.
+:::
+
+## 3 · Schrägbilder
+
+Ein **Schrägbild** zeigt einen Körper räumlich. Die **Vorderseite** zeichnest du in echter Größe. Kanten nach hinten gehen schräg (meist $45°$) und werden auf die **Hälfte** verkürzt. Nicht sichtbare Kanten zeichnest du gestrichelt.
+
+```{=html}
+<svg viewBox="0 0 200 130" width="230" role="img" aria-label="Schrägbild eines Quaders mit gestrichelten verdeckten Kanten">
+  <g stroke="#3b5bdb" stroke-width="2" fill="none">
+    <rect x="15" y="50" width="100" height="60" fill="#dbe4ff"/>
+    <path d="M15 50 L45 20 L145 20 L115 50 M145 20 L145 80 L115 110" />
+    <path d="M45 20 L45 80 L145 80 M45 80 L15 110" stroke-dasharray="5 4"/>
+  </g>
+  <g font-size="13" fill="#2b3648" text-anchor="middle"><text x="65" y="124">Länge (echt)</text><text x="6" y="82" transform="rotate(-90 8 82)">Höhe (echt)</text><text x="106" y="13">Tiefe (halbiert, 45°)</text></g>
+</svg>
+```
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schrägbild eines Quaders 4 cm × 3 cm × 2 cm"}
+Der Quader ist $4\,\text{cm}$ lang, $3\,\text{cm}$ tief und $2\,\text{cm}$ hoch.
+
+::: {.schritt frage="Was zeichnest du zuerst?"}
+Die Vorderseite als Rechteck in echter Größe: $4\,\text{cm}$ breit, $2\,\text{cm}$ hoch.
+:::
+
+::: {.schritt frage="Wie lang werden die Kanten nach hinten?"}
+Die Tiefe ($3\,\text{cm}$) wird halbiert: $1{,}5\,\text{cm}$, unter $45°$ nach rechts oben.
+:::
+
+::: {.schritt}
+Zeichne dann die Rückseite (gleiches Rechteck) und verbinde die Ecken. Die 3 verdeckten Kanten zeichnest du gestrichelt.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 
+
+```{math-exercise}
+#| label: k5-koerper-netz-3
+#| mode: numeric
+#| zufall: |
+#|   a = 4..9
+#|   b = 2..12
+#|   c = 2..9
+#|   bedingung: b % 2 == 0
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ tief und ${{c}}\,\text{cm}$ hoch. Im Schrägbild wird die Tiefe auf die Hälfte verkürzt. Wie lang wird diese Kante gezeichnet?
+
+gezeichnete Länge: _[{{b//2}}] cm
+#| loesung
+${{b}}\,\text{cm} : 2 = {{b//2}}\,\text{cm}$.
+```
+
+::: {.hint}
+Nur die Kanten, die nach hinten gehen, werden halbiert.
+:::
+
+**Aufgabe 2** ★ Alle drei Kanten
+
+```{math-exercise}
+#| label: k5-koerper-netz-15
+#| mode: numeric
+#| field-labels: Länge, Höhe, Tiefe
+#| zufall: |
+#|   a = 3..9
+#|   b = 2..12
+#|   c = 2..9
+#|   bedingung: b % 2 == 0
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{c}}\,\text{cm}$ hoch und ${{b}}\,\text{cm}$ tief. Wie lang zeichnest du die Kanten im Schrägbild?
+
+Länge: _[{{a}}] cm
+Höhe: _[{{c}}] cm
+Tiefe: _[{{b//2}}] cm
+#| loesung
+Länge und Höhe liegen vorne und bleiben gleich: ${{a}}\,\text{cm}$ und ${{c}}\,\text{cm}$.
+
+Die Tiefe wird halbiert: ${{b}} : 2 = {{b//2}}\,\text{cm}$.
+```
+
+::: {.hint}
+Vorne bleibt alles in echter Größe, nur die Tiefe wird halbiert.
+:::
+
+**Aufgabe 3** ★★ ✏️ Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-netz-17
+#| mode: numeric
+#| field-labels: Länge, Tiefe, Höhe
+#| zufall: |
+#|   l = 3..6
+#|   t = {2, 4}
+#|   h = {2.5, 3}
+Emil zeichnet ein Schrägbild seines Zimmers. Es ist ${{l}}\,\text{m}$ lang, ${{t}}\,\text{m}$ tief und ${{h}}\,\text{m}$ hoch. In der Zeichnung steht $1\,\text{cm}$ für $1\,\text{m}$ (die Tiefe wird zusätzlich halbiert). Wie lang zeichnet er die Kanten?
+
+Länge: _[{{l}}] cm
+Tiefe: _[{{t//2}}] cm
+Höhe: _[{{h}}] cm
+#| loesung
+Länge: ${{l}}\,\text{m}$ wird ${{l}}\,\text{cm}$. Höhe: ${{h}}\,\text{m}$ wird ${{h}}\,\text{cm}$.
+
+Tiefe: ${{t}}\,\text{m}$ wird erst ${{t}}\,\text{cm}$, dann halbiert: ${{t//2}}\,\text{cm}$.
+```
+
+::: {.hint}
+Zuerst Meter in Zentimeter der Zeichnung übertragen, dann nur die Tiefe halbieren.
+:::
+
+**Aufgabe 4** ★★ Wie viele Kanten sind im Schrägbild eines Quaders gestrichelt, wie viele durchgezogen?
+
+```{math-exercise}
+#| label: k5-koerper-netz-18
+#| field-labels: gestrichelt, durchgezogen
+gestrichelt: _[3]
+durchgezogen: _[9]
+```
+
+::: {.hint}
+Ein Quader hat 12 Kanten. Überlege: Welche Kanten kannst du von vorne nicht sehen?
 :::
 
 ::: {.solution}
-$6 \cdot 16 = 96\,\text{cm}^2$.
+3 verdeckte Kanten, $12 - 3 = 9$ sichtbare.
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: Ein großer Würfel aus $3 \times 3 \times 3$ kleinen Würfeln wird außen rot angemalt. Wie viele kleine Würfel haben **genau zwei** rote Seiten?
+**Aufgabe 5** ★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k5-koerper-netz-16
+#| mode: numeric
+#| zufall: |
+#|   t = 2..8
+Im Schrägbild eines Quaders ist die Kante nach hinten ${{t}}\,\text{cm}$ lang gezeichnet. Wie tief ist der Quader in Wirklichkeit (in cm)?
+
+Tiefe: _[{{2*t}}] cm
+#| loesung
+Die Tiefe wurde halbiert, also verdoppeln wir: $2 \cdot {{t}} = {{2*t}}\,\text{cm}$.
+```
+
+::: {.hint}
+Kehre das Halbieren um.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Ein großer Würfel aus $3 \times 3 \times 3$ kleinen Würfeln wird außen rot angemalt. Wie viele kleine Würfel haben **genau zwei** rote Seiten?
 
 ```{math-exercise}
 #| label: k5-koerper-netz-6

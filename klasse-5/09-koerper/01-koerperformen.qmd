@@ -1,8 +1,10 @@
 ---
 title: "Körperformen erkennen"
-description: "Würfel, Quader, Pyramide, Zylinder, Kegel und Kugel: Ecken, Kanten und Flächen."
+description: "Würfel, Quader, Pyramide, Prisma, Zylinder, Kegel und Kugel erkennen; Ecken, Kanten und Flächen zählen."
 engine: markdown
 ---
+
+Körper sind überall: Ball, Schuhkarton, Konservendose. Mathematiker sortieren sie nach ihren **Flächen**, **Kanten** und **Ecken**.
 
 ::: {.merke}
 | Körper | Flächen | Kanten | Ecken | Beispiel |
@@ -15,17 +17,39 @@ engine: markdown
 | Kugel | 1 gekrümmte Fläche | 0 | 0 | Ball |
 :::
 
-## Deine Aufgaben
+## 1 · Körper erkennen und benennen
 
-**Aufgabe 1:** Wie heißt der Körper?
+Schau genau hin: Welche Flächen hat der Körper? Sind sie **eben** (flach) oder **gekrümmt**? Hat er eine Spitze?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welcher Körper ist eine Konservendose?"}
+Eine Konservendose soll einem Körper zugeordnet werden.
+
+::: {.schritt frage="Wie sieht der Deckel aus?"}
+Deckel und Boden sind **Kreise**.
+:::
+
+::: {.schritt frage="Und die Seite?"}
+Die Seitenfläche ist **gekrümmt** (man kann sie zu einem Rohr rollen).
+:::
+
+::: {.schritt}
+Zwei gleiche Kreise und eine gekrümmte Fläche dazwischen: Das ist ein **Zylinder**.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Wie heißt der Körper?
 
 ```{math-exercise}
 #| label: k5-koerper-form-1
 #| mode: string_ci
 #| field-labels: a, b, c
-a) Eine Getränkedose hat die Form eines __[Zylinder]
-b) Eine Eistüte hat die Form eines __[Kegel]
-c) Ein Spielwürfel hat die Form eines __[Würfel]
+a) Eine Getränkedose ist ein __[Zylinder]
+b) Eine Eistüte ist ein __[Kegel]
+c) Ein Spielwürfel ist ein __[Würfel]
 ```
 
 ::: {.hint}
@@ -36,7 +60,116 @@ Schau in die Tabelle bei „Beispiel“.
 a) Zylinder b) Kegel c) Würfel
 :::
 
-**Aufgabe 2:** Wie viele Ecken, Kanten und Flächen hat ein Quader?
+**Aufgabe 2** ★ ⚽ Wie heißt der Körper?
+
+```{math-exercise}
+#| label: k5-koerper-form-7
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Ein Fußball ist eine __[Kugel]
+b) Ein Schuhkarton ist ein __[Quader]
+c) Die Cheops-Pyramide in Ägypten ist eine __[Pyramide]
+```
+
+::: {.hint}
+Überlege: Ist der Körper rundherum rund, oder hat er ebene Flächen mit Kanten?
+:::
+
+::: {.solution}
+a) Kugel b) Quader c) Pyramide
+:::
+
+**Aufgabe 3** ★★ Welcher Körper ist gemeint?
+
+```{math-exercise}
+#| label: k5-koerper-form-8
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) Zwei gleiche Kreise und eine gekrümmte Fläche: __[Zylinder]
+b) Sechs gleich große Quadrate: __[Würfel]
+c) Ein Kreis als Boden und eine Spitze oben: __[Kegel]
+d) Keine Kante und keine Ecke, nur eine runde Fläche: __[Kugel]
+```
+
+::: {.hint}
+Vergleiche mit der Tabelle oben.
+:::
+
+::: {.solution}
+a) Zylinder b) Würfel c) Kegel d) Kugel
+:::
+
+**Aufgabe 4** ★★ 🧸 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-form-9
+#| zufall: |
+#|   name = {"Aylin", "Emil", "Lea", "Ben"}
+#|   w = 2..6
+#|   q = 3..8
+#|   k = 2..5
+#|   z = 2..6
+In der Spielzeugkiste von {{name}} liegen {{w}} Würfel, {{q}} Quader, {{k}} Kugeln und {{z}} Zylinder. Wie viele dieser Körper haben **nur ebene Flächen**?
+
+Anzahl: _[{{w+q}}]
+#| loesung
+Nur ebene Flächen haben Würfel und Quader: ${{w}} + {{q}} = {{w+q}}$.
+
+Kugeln und Zylinder haben gekrümmte Flächen.
+```
+
+::: {.hint}
+Welche der vier Körperarten haben eine gekrümmte Fläche? Die zählen nicht mit.
+:::
+
+**Aufgabe 5** ★★★ Welcher Körper bin ich?
+
+```{math-exercise}
+#| label: k5-koerper-form-10
+#| mode: string_ci
+#| field-labels: a, b, c
+a) 8 Ecken, 12 Kanten, alle Kanten gleich lang: __[Würfel]
+b) 8 Ecken, 12 Kanten, die Kanten sind nicht alle gleich lang: __[Quader]
+c) 5 Ecken, 8 Kanten, 4 Dreiecke als Flächen: __[Pyramide]
+```
+
+::: {.hint}
+Würfel und Quader haben gleich viele Ecken und Kanten – der Unterschied steckt in den Kantenlängen.
+:::
+
+::: {.solution}
+a) Würfel b) Quader c) Pyramide
+:::
+
+## 2 · Ecken, Kanten und Flächen zählen
+
+::: {.merke}
+- **Ecke:** Hier treffen sich Kanten. **Kante:** Hier stoßen zwei Flächen zusammen.
+- **Pyramide:** Eine Spitze plus die Ecken der Grundfläche. Kanten: Grundkanten plus Kanten zur Spitze.
+- **Prisma:** Grund- und Deckfläche sind gleich. Ecken: oben plus unten. Dazu kommen senkrechte Kanten.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Pyramide mit Fünfeck als Grundfläche"}
+Wie viele Ecken, Kanten und Flächen hat eine Pyramide, deren Grundfläche ein Fünfeck ist?
+
+::: {.schritt frage="Wie viele Ecken?"}
+Das Fünfeck hat 5 Ecken, dazu kommt die **Spitze**: $5 + 1 = 6$ Ecken.
+:::
+
+::: {.schritt frage="Wie viele Kanten?"}
+5 Kanten rund um das Fünfeck und von jeder Ecke eine Kante zur Spitze: $5 + 5 = 10$ Kanten.
+:::
+
+::: {.schritt}
+Flächen: das Fünfeck plus 5 Dreiecke an den Seiten: $1 + 5 = 6$ Flächen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Wie viele Ecken, Kanten und Flächen hat ein Quader?
 
 ```{math-exercise}
 #| label: k5-koerper-form-2
@@ -54,57 +187,113 @@ Denk an einen Schuhkarton: oben 4 Ecken, unten 4 Ecken.
 8 Ecken, 12 Kanten, 6 Flächen.
 :::
 
-**Aufgabe 3:** Ein Kantenmodell eines Würfels mit $5\,\text{cm}$ Kantenlänge wird aus Draht gebaut. Wie viel Draht braucht man?
+**Aufgabe 2** ★ Ein Kantenmodell eines Würfels wird aus Draht gebaut.
 
 ```{math-exercise}
 #| label: k5-koerper-form-3
-Draht: _[60] cm
+#| zufall: |
+#|   a = 2..12
+Der Würfel hat die Kantenlänge ${{a}}\,\text{cm}$. Wie viel Draht braucht man für alle Kanten?
+
+Draht: _[{{12*a}}] cm
+#| loesung
+Ein Würfel hat 12 gleich lange Kanten: $12 \cdot {{a}} = {{12*a}}\,\text{cm}$.
 ```
 
 ::: {.hint}
 Ein Würfel hat 12 gleich lange Kanten.
 :::
 
-::: {.solution}
-$12 \cdot 5 = 60\,\text{cm}$.
-:::
-
-**Aufgabe 4:** Eine Pyramide hat als Grundfläche ein **Sechseck**. Wie viele Ecken und wie viele Kanten hat sie?
+**Aufgabe 3** ★★ Pyramide
 
 ```{math-exercise}
 #| label: k5-koerper-form-4
 #| field-labels: Ecken, Kanten
-Ecken: _[7]
-Kanten: _[12]
+#| zufall: |
+#|   n = 5..10
+Eine Pyramide hat als Grundfläche ein **{{n}}-Eck**. Wie viele Ecken und wie viele Kanten hat sie?
+
+Ecken: _[{{n+1}}]
+Kanten: _[{{2*n}}]
+#| loesung
+Ecken: ${{n}} + 1 = {{n+1}}$ (die Ecken der Grundfläche und die Spitze).
+
+Kanten: ${{n}} + {{n}} = {{2*n}}$ (rund um die Grundfläche und zur Spitze).
 ```
 
 ::: {.hint}
-Die Grundfläche hat 6 Ecken und 6 Kanten. Dazu kommt die Spitze, und von jeder Ecke der Grundfläche geht eine Kante zur Spitze.
+Die Grundfläche hat genauso viele Kanten wie Ecken. Von jeder Ecke geht eine Kante zur Spitze.
 :::
 
-::: {.solution}
-Ecken: $6 + 1 = 7$. Kanten: $6 + 6 = 12$.
+**Aufgabe 4** ★★ 🥤 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-form-13
+#| zufall: |
+#|   name = {"Lea", "Noah", "Mia", "Emil"}
+#|   a = 6..15
+#|   b = 4..9
+#|   c = 3..8
+#|   bedingung: c < b
+#|   bedingung: b < a
+{{name}} baut aus Strohhalmen und Knete das Kantenmodell eines Quaders. Der Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Wie viele Zentimeter Strohhalm braucht man insgesamt?
+
+Strohhalm: _[{{4*(a+b+c)}}] cm
+#| loesung
+Je 4 Kanten sind gleich lang: $4 \cdot {{a}} + 4 \cdot {{b}} + 4 \cdot {{c}} = {{4*(a+b+c)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Ein Quader hat je 4 gleich lange Kanten in Länge, Breite und Höhe.
 :::
 
-**Aufgabe 5:** Ein Prisma hat als Grund- und Deckfläche je ein Dreieck. Wie viele Ecken, Kanten und Flächen hat es?
+**Aufgabe 5** ★★ Prisma
 
 ```{math-exercise}
 #| label: k5-koerper-form-5
 #| field-labels: Ecken, Kanten, Flächen
-Ecken: _[6]
-Kanten: _[9]
-Flächen: _[5]
+#| zufall: |
+#|   n = 4..8
+Ein Prisma hat als Grund- und Deckfläche je ein **{{n}}-Eck**. Wie viele Ecken, Kanten und Flächen hat es?
+
+Ecken: _[{{2*n}}]
+Kanten: _[{{3*n}}]
+Flächen: _[{{n+2}}]
+#| loesung
+Ecken: ${{n}} + {{n}} = {{2*n}}$.
+
+Kanten: ${{n}}$ oben, ${{n}}$ unten und ${{n}}$ senkrechte: ${{3*n}}$.
+
+Flächen: 2 Vielecke und ${{n}}$ Rechtecke: ${{n+2}}$.
 ```
 
 ::: {.hint}
-Oben 3 Ecken, unten 3 Ecken; dazu kommen die senkrechten Kanten.
+Zähle oben, unten und die senkrechten Kanten getrennt.
 :::
 
-::: {.solution}
-6 Ecken, 9 Kanten ($3 + 3 + 3$), 5 Flächen (2 Dreiecke, 3 Rechtecke).
+**Aufgabe 6** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k5-koerper-form-12
+#| field-labels: Ecken, Flächen
+#| zufall: |
+#|   n = 4..9
+#|   k = 3*n
+Ein Prisma hat insgesamt **{{k}} Kanten**. Wie viele Ecken und wie viele Flächen hat es?
+
+Ecken: _[{{2*n}}]
+Flächen: _[{{n+2}}]
+#| loesung
+Ein Prisma mit $n$-Eck hat $3n$ Kanten. Aus ${{k}} : 3 = {{n}}$ folgt: Die Grundfläche ist ein {{n}}-Eck.
+
+Ecken: $2 \cdot {{n}} = {{2*n}}$. Flächen: ${{n}} + 2 = {{n+2}}$.
+```
+
+::: {.hint}
+Wie viele Kanten gehören zu einem Prisma mit einem $n$-Eck als Grundfläche? Rechne rückwärts.
 :::
 
-**Aufgabe 6:** ⭐ Knobelaufgabe: Bei vielen Körpern gilt: Ecken + Flächen − Kanten = immer dieselbe Zahl. Rechne es beim Würfel aus.
+**Aufgabe 7** ⭐ Knobelaufgabe: Bei vielen Körpern gilt: Ecken + Flächen − Kanten = immer dieselbe Zahl. Rechne es beim Würfel aus.
 
 ```{math-exercise}
 #| label: k5-koerper-form-6

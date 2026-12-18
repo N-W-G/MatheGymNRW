@@ -1,0 +1,243 @@
+---
+title: "Raumeinheiten umrechnen"
+description: "Kubikzentimeter bis Kubikmeter und Liter: Volumeneinheiten umrechnen und anwenden."
+engine: markdown
+---
+
+Wasser misst man in Litern, Sand in Kubikmetern, kleine Würfel in Kubikzentimetern. Alle gehören zu **Raumeinheiten** und lassen sich ineinander umrechnen. Die Umrechnungszahl ist $1\,000$.
+
+::: {.merke}
+- $1\,\text{dm}^3 = 1\,000\,\text{cm}^3 = 1\ \ell$ (Liter)
+- $1\,\text{m}^3 = 1\,000\,\text{dm}^3 = 1\,000\ \ell$
+- $1\,\text{cm}^3 = 1\,\text{ml}$ und $1\,\ell = 1\,000\,\text{ml}$
+- Größere Einheit → kleinere: **mal** $1\,000$. Kleinere → größere: **durch** $1\,000$.
+:::
+
+## 1 · Liter, dm³ und cm³
+
+### Vorgemacht
+
+::: {.schrittweise titel="4 dm³ in cm³"}
+Rechne $4\,\text{dm}^3$ in $\text{cm}^3$ um.
+
+::: {.schritt frage="Wird die Zahl größer oder kleiner?"}
+$\text{dm}^3$ ist die **größere** Einheit, also wird die Zahl größer: mal $1\,000$.
+:::
+
+::: {.schritt}
+$4 \cdot 1\,000 = 4\,000$, also $4\,\text{dm}^3 = 4\,000\,\text{cm}^3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechne um.
+
+```{math-exercise}
+#| label: k5-koerper-einh-1
+#| zufall: |
+#|   x = 2..9
+${{x}}\,\text{dm}^3 =$ _[{{x*1000}}] cm³
+#| loesung
+${{x}} \cdot 1\,000 = {{x*1000}}$, also ${{x}}\,\text{dm}^3 = {{x*1000}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Von der größeren zur kleineren Einheit: mal $1\,000$.
+:::
+
+**Aufgabe 2** ★ Rechne um.
+
+```{math-exercise}
+#| label: k5-koerper-einh-2
+#| zufall: |
+#|   x = 2..12
+${{x*1000}}\,\text{cm}^3 =$ _[{{x}}] Liter
+#| loesung
+${{x*1000}} : 1\,000 = {{x}}$, denn $1\ \ell = 1\,000\,\text{cm}^3$.
+```
+
+::: {.hint}
+$1\,000\,\text{cm}^3$ sind genau ein Liter.
+:::
+
+**Aufgabe 3** ★★ 🐠 Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-einh-8
+#| zufall: |
+#|   a = {40, 50, 60, 80}
+#|   b = {20, 30, 40}
+#|   c = {30, 40}
+Ein Aquarium ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Wie viele Liter Wasser passen hinein? ($1\ \ell = 1\,000\,\text{cm}^3$)
+
+Wasser: _[{{a*b*c//1000}}] Liter
+#| loesung
+$V = {{a}} \cdot {{b}} \cdot {{c}} = {{a*b*c}}\,\text{cm}^3$.
+
+${{a*b*c}} : 1\,000 = {{a*b*c//1000}}$ Liter.
+```
+
+::: {.hint}
+Berechne zuerst das Volumen in $\text{cm}^3$. Teile dann durch $1\,000$.
+:::
+
+**Aufgabe 4** ★★ Päckchen mit cm³, dm³ und Liter
+
+```{math-exercise}
+#| label: k5-koerper-vol-5
+#| field-labels: a, b, c, d, e, f, g, h
+#| zufall: |
+#|   x = 2..9
+#|   y = 11..30
+#|   w = 2..9
+#|   z = 12..40
+#|   u = 3..9
+#|   v = 12..20
+#|   s = 2..9
+#|   t = 11..30
+a) ${{x}}\,\text{dm}^3 =$ _[{{x*1000}}] cm³
+b) ${{y}}\,\text{dm}^3 =$ _[{{y*1000}}] cm³
+c) ${{w}}$ Liter $=$ _[{{w*1000}}] cm³
+d) ${{z}}$ Liter $=$ _[{{z}}] dm³
+e) ${{u*1000}}\,\text{cm}^3 =$ _[{{u}}] Liter
+f) ${{v*1000}}\,\text{cm}^3 =$ _[{{v}}] dm³
+g) ${{s*1000}}\,\text{dm}^3 =$ _[{{s}}] m³
+h) ${{t}}\,\text{m}^3 =$ _[{{t*1000}}] dm³
+#| loesung
+a) ${{x*1000}}$ b) ${{y*1000}}$ c) ${{w*1000}}$ d) ${{z}}$ e) ${{u}}$ f) ${{v}}$ g) ${{s}}$ h) ${{t*1000}}$
+```
+
+::: {.hint}
+Größere Einheit zur kleineren: mal $1\,000$. Kleinere zur größeren: durch $1\,000$. Ein dm³ ist ein Liter.
+:::
+
+**Aufgabe 5** ★★ Welches Volumen ist größer? Wähle $\gt$, $\lt$ oder $=$.
+
+```{math-exercise}
+#| label: k5-koerper-einh-3
+#| mode: string
+#| field-labels: a, b
+#| zufall: |
+#|   x = 2..9
+#|   d1 = {-500, 200, 0, 100}
+#|   y = 2..9
+#|   d2 = {-300, 0, 400, -100}
+#|   p = x*1000 + d1
+#|   q = y*1000 + d2
+#|   s1 = x*1000 < p and "<" or (x*1000 > p and ">" or "=")
+#|   s2 = y*1000 < q and "<" or (y*1000 > q and ">" or "=")
+a) ${{x}}\,\text{dm}^3$ _[{{s1}}] ${{p}}\,\text{cm}^3$
+b) ${{y}}\,\text{dm}^3$ _[{{s2}}] ${{q}}\,\text{cm}^3$
+#| loesung
+Wandle beide Seiten in $\text{cm}^3$ um: ${{x}}\,\text{dm}^3 = {{x*1000}}\,\text{cm}^3$ und ${{y}}\,\text{dm}^3 = {{y*1000}}\,\text{cm}^3$. Dann vergleichst du: a) ${{x*1000}}$ und ${{p}}$, b) ${{y*1000}}$ und ${{q}}$. Zeichen: a) {{s1}}, b) {{s2}}.
+```
+
+::: {.hint}
+Rechne zuerst beide Zahlen in dieselbe Einheit um.
+:::
+
+## 2 · Kubikmeter
+
+### Vorgemacht
+
+::: {.schrittweise titel="3 m³ in Liter"}
+Rechne $3\,\text{m}^3$ in Liter um.
+
+::: {.schritt frage="Wie viele dm³ sind das?"}
+$1\,\text{m}^3 = 1\,000\,\text{dm}^3$, also $3\,\text{m}^3 = 3\,000\,\text{dm}^3$.
+:::
+
+::: {.schritt}
+$1\,\text{dm}^3$ ist ein Liter. Also $3\,\text{m}^3 = 3\,000$ Liter.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechne um.
+
+```{math-exercise}
+#| label: k5-koerper-einh-4
+#| zufall: |
+#|   x = 2..9
+${{x}}\,\text{m}^3 =$ _[{{x*1000}}] dm³
+#| loesung
+${{x}} \cdot 1\,000 = {{x*1000}}\,\text{dm}^3$.
+```
+
+::: {.hint}
+Von $\text{m}^3$ zu $\text{dm}^3$: mal $1\,000$.
+:::
+
+**Aufgabe 2** ★ Rechne um.
+
+```{math-exercise}
+#| label: k5-koerper-einh-5
+#| zufall: |
+#|   x = 2..15
+${{x*1000}}\,\text{dm}^3 =$ _[{{x}}] m³
+#| loesung
+${{x*1000}} : 1\,000 = {{x}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Von $\text{dm}^3$ zu $\text{m}^3$: durch $1\,000$.
+:::
+
+**Aufgabe 3** ★★ Rechne in Liter um.
+
+```{math-exercise}
+#| label: k5-koerper-einh-6
+#| zufall: |
+#|   x = 1.5..9.5 schritt 1
+${{x}}\,\text{m}^3 =$ _[{{x*1000}}] Liter
+#| loesung
+$1\,\text{m}^3 = 1\,000$ Liter, also ${{x}} \cdot 1\,000 = {{x*1000}}$ Liter.
+```
+
+::: {.hint}
+Ein Kubikmeter sind $1\,000\,\text{dm}^3$, und ein $\text{dm}^3$ ist ein Liter.
+:::
+
+**Aufgabe 4** ★★ 🏖️ Sachaufgabe
+
+```{math-exercise}
+#| label: k5-koerper-vol-6
+#| mode: numeric
+#| zufall: |
+#|   a = 2..4
+#|   b = 2..3
+#|   h = {0.5, 1}
+Ein Sandkasten ist ${{a}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Der Sand soll ${{h}}\,\text{m}$ hoch eingefüllt werden. Wie viele $\text{m}^3$ Sand braucht man?
+
+Sand: _[{{a*b*h}}] m³
+#| loesung
+Grundfläche: ${{a}} \cdot {{b}} = {{a*b}}\,\text{m}^2$.
+
+$V = {{a*b}} \cdot {{h}} = {{a*b*h}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Berechne zuerst die Grundfläche, dann multiplizierst du mit der Höhe.
+:::
+
+**Aufgabe 5** ★★★ 🏠 Sachaufgabe mit zwei Schritten
+
+```{math-exercise}
+#| label: k5-koerper-einh-7
+#| zufall: |
+#|   l = 3..6
+#|   b = 3..5
+Ein Zimmer ist ${{l}}\,\text{m}$ lang, ${{b}}\,\text{m}$ breit und $2{,}5\,\text{m}$ hoch. Wie viele Liter Luft enthält es?
+
+Luft: _[{{l*b*2500}}] Liter
+#| loesung
+$V = {{l}} \cdot {{b}} \cdot 2{,}5 = {{l*b*5/2}}\,\text{m}^3$.
+
+${{l*b*5/2}} \cdot 1\,000 = {{l*b*2500}}$ Liter.
+```
+
+::: {.hint}
+Berechne zuerst das Volumen in $\text{m}^3$, dann wandelst du in Liter um.
+:::

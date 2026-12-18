@@ -1,0 +1,156 @@
+---
+title: "Test: Körper"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Körper erkennen (4 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-1
+#| thema: klasse-5/09-koerper/01-koerperformen
+#| field-labels: Ecken, Kanten, Flächen, Dreiecke
+Eine quadratische Pyramide hat eine quadratische Grundfläche. Gib an:
+
+Ecken: _[5]
+Kanten: _[8]
+Flächen insgesamt: _[5]
+Davon dreieckige Flächen: _[4]
+```
+
+::: {.solution}
+5 Ecken, 8 Kanten, 5 Flächen: 1 Quadrat als Grundfläche und 4 Dreiecke.
+:::
+
+**Aufgabe 2 – Würfelnetz (2 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-2
+#| thema: klasse-5/09-koerper/02-netze
+#| field-labels: Quadrate, Fläche
+Ein Würfel hat die Kantenlänge $5\,\text{cm}$.
+
+Wie viele Quadrate hat sein Netz? _[6]
+Fläche des Netzes: _[150] cm²
+```
+
+::: {.solution}
+6 Quadrate; $6 \cdot 25 = 150\,\text{cm}^2$.
+:::
+
+**Aufgabe 3 – Schrägbild (2 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-6
+#| thema: klasse-5/09-koerper/02-netze
+#| mode: numeric
+#| field-labels: Länge, Tiefe
+Ein Quader ist $10\,\text{cm}$ lang, $6\,\text{cm}$ tief und $4\,\text{cm}$ hoch. Du zeichnest ein Schrägbild.
+
+Länge der vorderen Kante: _[10] cm
+Länge der Kante nach hinten: _[3] cm
+```
+
+::: {.solution}
+Vorne bleibt es $10\,\text{cm}$; die Tiefe wird halbiert: $6 : 2 = 3\,\text{cm}$.
+:::
+
+**Aufgabe 4 – Volumen (2 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-3
+#| thema: klasse-5/09-koerper/03-quader-volumen
+#| field-labels: V, O
+Ein Quader ist $8\,\text{cm}$ lang, $5\,\text{cm}$ breit und $3\,\text{cm}$ hoch.
+
+Volumen: _[120] cm³
+Oberfläche: _[158] cm²
+```
+
+::: {.solution}
+$V = 120\,\text{cm}^3$; $O = 2 \cdot 40 + 2 \cdot 24 + 2 \cdot 15 = 158\,\text{cm}^2$.
+:::
+
+**Aufgabe 5 – Fehlende Höhe (1 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-7
+#| thema: klasse-5/09-koerper/03-quader-volumen
+Eine Kiste hat die Grundfläche $9\,\text{dm} \times 4\,\text{dm}$ und ein Volumen von $144\,\text{dm}^3$.
+
+Höhe: _[4] dm
+```
+
+::: {.solution}
+$144 : 36 = 4\,\text{dm}$.
+:::
+
+**Aufgabe 6 – Einheiten umrechnen (3 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-5
+#| thema: klasse-5/09-koerper/04-raumeinheiten
+#| mode: numeric
+#| field-labels: a, b, c
+Rechne um.
+
+a) $7\,\text{dm}^3 =$ _[7000] cm³
+b) $4\,500\,\text{cm}^3 =$ _[4.5] Liter
+c) $3\,\text{m}^3 =$ _[3000] dm³
+```
+
+::: {.solution}
+a) $7\,000$ b) $4{,}5$ c) $3\,000$
+:::
+
+**Aufgabe 7 – Würfel (2 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-8
+#| thema: klasse-5/09-koerper/05-oberflaeche
+#| field-labels: V, O
+Ein Würfel hat die Kantenlänge $7\,\text{cm}$.
+
+Volumen: _[343] cm³
+Oberfläche: _[294] cm²
+```
+
+::: {.solution}
+$V = 7 \cdot 7 \cdot 7 = 343\,\text{cm}^3$; $O = 6 \cdot 49 = 294\,\text{cm}^2$.
+:::
+
+**Aufgabe 8 – Regentonne (2 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-4
+#| thema: klasse-5/09-koerper/04-raumeinheiten
+#| field-labels: Höhe, Liter
+Eine quaderförmige Regentonne ist $60\,\text{cm}$ lang, $30\,\text{cm}$ breit und $40\,\text{cm}$ hoch. Sie ist bis $5\,\text{cm}$ unter den Rand mit Regenwasser gefüllt.
+
+Wasserhöhe: _[35] cm
+Wassermenge: _[63] Liter
+```
+
+::: {.solution}
+$40 - 5 = 35\,\text{cm}$; $60 \cdot 30 \cdot 35 = 63\,000\,\text{cm}^3 = 63$ Liter.
+:::
+
+**Aufgabe 9 – Geschenkpapier (1 P.)**
+
+```{math-exercise}
+#| label: k5-koerper-test-9
+#| thema: klasse-5/09-koerper/05-oberflaeche
+Ein Karton ist $25\,\text{cm}$ lang, $10\,\text{cm}$ breit und $8\,\text{cm}$ hoch. Er wird ganz mit Papier beklebt (ohne Überlappung).
+
+Papier: _[1060] cm²
+```
+
+::: {.solution}
+$O = 2 \cdot (250 + 200 + 80) = 1\,060\,\text{cm}^2$.
+:::
+
+:::
