@@ -1,0 +1,430 @@
+---
+title: "Zustände und Änderungen"
+description: "Von einem Zustand (Temperatur, Kontostand, Höhe) aus nach oben oder unten gehen und Änderungen bestimmen."
+engine: markdown
+---
+
+Eine Temperatur, ein Kontostand, eine Höhe: Das sind **Zustände**. Sie verändern sich: Es wird wärmer, Geld wird abgebucht, ein Taucher steigt auf. Eine solche **Änderung** schiebt dich auf der Zahlengeraden nach rechts (Zunahme) oder nach links (Abnahme).
+
+::: {.merke}
+- **Neuer Zustand = alter Zustand + Änderung.**
+- Steigt der Wert, gehst du auf der Zahlengeraden **nach rechts**, sinkt er, **nach links**.
+- Wenn du an der $0$ vorbeikommst, teile den Weg: erst bis zur $0$, dann den Rest.
+:::
+
+## 1 · Der Wert steigt
+
+Wärmer, Einzahlung, Aufstieg: Du gehst auf der Zahlengeraden nach **rechts**. Das Ergebnis kann negativ bleiben oder die $0$ überschreiten.
+
+### Vorgemacht
+
+```{=html}
+<svg viewBox="0 0 480 110" width="480" style="max-width:100%;height:auto;" role="img" aria-label="Zahlengerade mit einem Sprung von -4 nach 3"><g font-family="inherit" font-size="12" fill="#2b3648"><line x1="8" y1="70" x2="472" y2="70" stroke="#2b3648" stroke-width="1.5"/><polygon points="478,70 468,65 468,75"/><line x1="20" y1="65" x2="20" y2="75" stroke="#2b3648" stroke-width="1"/><text x="20" y="92" text-anchor="middle" font-weight="400">−10</text><line x1="42" y1="65" x2="42" y2="75" stroke="#2b3648" stroke-width="1"/><text x="42" y="92" text-anchor="middle" font-weight="400">−9</text><line x1="64" y1="65" x2="64" y2="75" stroke="#2b3648" stroke-width="1"/><text x="64" y="92" text-anchor="middle" font-weight="400">−8</text><line x1="86" y1="65" x2="86" y2="75" stroke="#2b3648" stroke-width="1"/><text x="86" y="92" text-anchor="middle" font-weight="400">−7</text><line x1="108" y1="65" x2="108" y2="75" stroke="#2b3648" stroke-width="1"/><text x="108" y="92" text-anchor="middle" font-weight="400">−6</text><line x1="130" y1="65" x2="130" y2="75" stroke="#2b3648" stroke-width="1"/><text x="130" y="92" text-anchor="middle" font-weight="400">−5</text><line x1="152" y1="65" x2="152" y2="75" stroke="#2b3648" stroke-width="1"/><text x="152" y="92" text-anchor="middle" font-weight="400">−4</text><line x1="174" y1="65" x2="174" y2="75" stroke="#2b3648" stroke-width="1"/><text x="174" y="92" text-anchor="middle" font-weight="400">−3</text><line x1="196" y1="65" x2="196" y2="75" stroke="#2b3648" stroke-width="1"/><text x="196" y="92" text-anchor="middle" font-weight="400">−2</text><line x1="218" y1="65" x2="218" y2="75" stroke="#2b3648" stroke-width="1"/><text x="218" y="92" text-anchor="middle" font-weight="400">−1</text><line x1="240" y1="63" x2="240" y2="77" stroke="#2b3648" stroke-width="2"/><text x="240" y="92" text-anchor="middle" font-weight="700">0</text><line x1="262" y1="65" x2="262" y2="75" stroke="#2b3648" stroke-width="1"/><text x="262" y="92" text-anchor="middle" font-weight="400">1</text><line x1="284" y1="65" x2="284" y2="75" stroke="#2b3648" stroke-width="1"/><text x="284" y="92" text-anchor="middle" font-weight="400">2</text><line x1="306" y1="65" x2="306" y2="75" stroke="#2b3648" stroke-width="1"/><text x="306" y="92" text-anchor="middle" font-weight="400">3</text><line x1="328" y1="65" x2="328" y2="75" stroke="#2b3648" stroke-width="1"/><text x="328" y="92" text-anchor="middle" font-weight="400">4</text><line x1="350" y1="65" x2="350" y2="75" stroke="#2b3648" stroke-width="1"/><text x="350" y="92" text-anchor="middle" font-weight="400">5</text><line x1="372" y1="65" x2="372" y2="75" stroke="#2b3648" stroke-width="1"/><text x="372" y="92" text-anchor="middle" font-weight="400">6</text><line x1="394" y1="65" x2="394" y2="75" stroke="#2b3648" stroke-width="1"/><text x="394" y="92" text-anchor="middle" font-weight="400">7</text><line x1="416" y1="65" x2="416" y2="75" stroke="#2b3648" stroke-width="1"/><text x="416" y="92" text-anchor="middle" font-weight="400">8</text><line x1="438" y1="65" x2="438" y2="75" stroke="#2b3648" stroke-width="1"/><text x="438" y="92" text-anchor="middle" font-weight="400">9</text><line x1="460" y1="65" x2="460" y2="75" stroke="#2b3648" stroke-width="1"/><text x="460" y="92" text-anchor="middle" font-weight="400">10</text><path d="M152,66 Q229.0,10 303,64" fill="none" stroke="#1971c2" stroke-width="2"/><polygon points="306,66 297,61 303,55" fill="#1971c2" transform="rotate(0)"/><text x="229.0" y="22" text-anchor="middle" fill="#1971c2" font-weight="700" font-size="14">+7</text><circle cx="152" cy="70" r="5" fill="#c2255c"/><circle cx="306" cy="70" r="5" fill="#2f9e44"/></g></svg>
+```
+
+::: {.schrittweise titel="🌡️ Von −4 °C um 7 Grad wärmer"}
+Am Morgen sind es $-4\,°\text{C}$. Bis mittags steigt die Temperatur um $7$ Grad. Wie warm ist es dann?
+
+::: {.schritt frage="Wie weit ist es bis zur 0?"}
+Von $-4$ bis $0$ sind es $4$ Schritte.
+:::
+
+::: {.schritt frage="Wie viele Schritte bleiben übrig?"}
+Von den $7$ Schritten sind $4$ verbraucht, es bleiben $7 - 4 = 3$ Schritte.
+:::
+
+::: {.schritt}
+Diese $3$ Schritte gehen nach rechts über die $0$ hinaus: Mittags sind es $3\,°\text{C}$.
+
+::: {.warum}
+Die $0$ ist keine Mauer: Du gehst einfach weiter. Nur musst du den Weg in zwei Stücke teilen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🌡️ Es wird wärmer
+
+```{math-exercise}
+#| label: k6-ganz-zust-1
+#| zufall: |
+#|   z = -15..-3
+#|   d = 1..14
+#|   bedingung: d < -z
+#|   n = {"Mia", "Ben", "Lea", "Emil"}
+{{n}} liest morgens ein Thermometer ab: ${{z}}\,°\text{C}$. Bis zum Nachmittag wird es um ${{d}}$ Grad wärmer. Wie viel Grad zeigt das Thermometer dann?
+
+_[{{z+d}}] °C
+#| loesung
+Du gehst ${{d}}$ Schritte nach rechts, bleibst aber noch links von der $0$: ${{z}} + {{d}} = {{z+d}}$.
+
+Probe: ${{-z}} - {{d}} = {{-z-d}}$ Grad bis zur $0$ bleiben noch.
+```
+
+::: {.hint}
+Wärmer heißt: nach rechts auf der Zahlengeraden. Die $0$ erreichst du hier noch nicht.
+:::
+
+**Aufgabe 2** ★ ⬆️ Über die Null
+
+```{math-exercise}
+#| label: k6-ganz-zust-2
+#| zufall: |
+#|   z = -9..-2
+#|   d = 3..14
+#|   bedingung: d > -z
+Rechne: ${{z}} + {{d}} =$ _[{{z+d}}]
+#| loesung
+Bis zur $0$ sind es ${{-z}}$ Schritte. Dann bleiben noch ${{d}} - {{-z}} = {{d+z}}$ Schritte nach rechts.
+
+${{z}} + {{d}} = {{z+d}}$
+```
+
+::: {.hint}
+Teile die Änderung: erst bis zur $0$, dann den Rest.
+:::
+
+**Aufgabe 3** ★★ 🏦 Eine Einzahlung
+
+```{math-exercise}
+#| label: k6-ganz-zust-3
+#| zufall: |
+#|   z = -90..-25
+#|   d = 40..150
+#|   bedingung: d > -z
+#|   n = {"Aylin", "Noah", "Lea", "Ben"}
+Auf {{n}}s Konto steht ein Kontostand von ${{z}}\,€$ (Schulden). Dann werden ${{d}}\,€$ eingezahlt. Wie hoch ist der Kontostand jetzt?
+
+_[{{z+d}}] €
+#| loesung
+Zuerst gleichen ${{-z}}\,€$ die Schulden aus. Es bleiben ${{d}} - {{-z}} = {{d+z}}$ Euro übrig.
+
+${{z}} + {{d}} = {{z+d}}$, der Kontostand ist jetzt ${{z+d}}\,€$.
+```
+
+::: {.hint}
+Eine Einzahlung schiebt den Kontostand nach rechts. Erst die Schulden ausgleichen, dann bleibt Guthaben.
+:::
+
+**Aufgabe 4** ★★ 🤿 Sachaufgabe: Die Taucherin steigt auf
+
+```{math-exercise}
+#| label: k6-ganz-zust-4
+#| zufall: |
+#|   t = 14..45
+#|   a = 6..40
+#|   bedingung: a < t
+#|   n = {"Aylin", "Lea", "Mia"}
+{{n}} taucht im See bei $-{{t}}\,\text{m}$ (Wasseroberfläche $= 0$). Sie steigt ${{a}}\,\text{m}$ nach oben. Bei welcher Höhe ist sie dann?
+
+_[{{-t+a}}] m
+#| loesung
+Aufsteigen heißt nach rechts: ${{-t}} + {{a}} = {{-t+a}}$.
+
+Sie ist also bei ${{-t+a}}\,\text{m}$, immer noch unter Wasser.
+```
+
+::: {.hint}
+Die Wasseroberfläche ist die $0$. Aufsteigen bringt die Zahl nach rechts.
+:::
+
+**Aufgabe 5** ★★★ 🔙 Und vorher?
+
+```{math-exercise}
+#| label: k6-ganz-zust-5
+#| zufall: |
+#|   e = -12..8
+#|   d = 4..15
+#|   bedingung: e - d < -1
+#|   n = {"Emil", "Mia", "Ben"}
+Bei {{n}} steigt die Temperatur über Nacht um ${{d}}$ Grad. Morgens zeigt das Thermometer ${{e}}\,°\text{C}$. Wie warm war es abends davor?
+
+_[{{e-d}}] °C
+#| loesung
+Die Änderung wird rückgängig gemacht: Du gehst ${{d}}$ Schritte nach **links**.
+
+${{e}} - {{d}} = {{e-d}}$, abends waren es ${{e-d}}\,°\text{C}$.
+
+Probe: ${{e-d}} + {{d}} = {{e}}$.
+```
+
+::: {.hint}
+Rückwärts rechnen: Was nach rechts ging, musst du wieder nach links gehen.
+:::
+
+## 2 · Der Wert sinkt
+
+Kälter, Abbuchung, Abstieg: Du gehst auf der Zahlengeraden nach **links**. Auch hier musst du manchmal an der $0$ vorbei, und dann wird das Ergebnis negativ.
+
+### Vorgemacht
+
+::: {.schrittweise titel="❄️ Von 3 °C um 8 Grad kälter"}
+Am Abend sind es $3\,°\text{C}$. Bis zum Morgen sinkt die Temperatur um $8$ Grad. Wie kalt ist es dann?
+
+::: {.schritt frage="Wie weit ist es bis zur 0?"}
+Von $3$ bis $0$ sind es $3$ Schritte nach links.
+:::
+
+::: {.schritt frage="Wie viele Schritte bleiben?"}
+$8 - 3 = 5$ Schritte, die noch nach links über die $0$ hinaus gehen.
+:::
+
+::: {.schritt}
+$5$ Schritte links von der $0$ ist $-5$. Also sind es morgens $-5\,°\text{C}$.
+
+::: {.warum}
+Aus $3 - 8$ wird so $-5$: Du ziehst mehr ab, als da ist, und landest im Negativen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ ❄️ Unter null gerutscht
+
+```{math-exercise}
+#| label: k6-ganz-zust-6
+#| zufall: |
+#|   z = 2..9
+#|   d = 3..14
+#|   bedingung: d > z
+Rechne: ${{z}} - {{d}} =$ _[{{z-d}}]
+#| loesung
+Bis zur $0$ sind es ${{z}}$ Schritte nach links. Dann bleiben noch ${{d}} - {{z}} = {{d-z}}$ Schritte.
+
+${{z}} - {{d}} = {{z-d}}$
+```
+
+::: {.hint}
+Erst bis zur $0$ gehen, dann den Rest nach links.
+:::
+
+**Aufgabe 2** ★ ⬅️ Noch weiter nach links
+
+```{math-exercise}
+#| label: k6-ganz-zust-7
+#| zufall: |
+#|   z = -12..-2
+#|   d = 2..9
+Rechne: ${{z}} - {{d}} =$ _[{{z-d}}]
+#| loesung
+Du bist schon links von der $0$ und gehst ${{d}}$ Schritte weiter nach links.
+
+${{z}} - {{d}} = {{z-d}}$
+```
+
+::: {.hint}
+Von einer negativen Zahl aus nach links wird die Zahl noch kleiner.
+:::
+
+**Aufgabe 3** ★★ 🏦 Eine Abbuchung
+
+```{math-exercise}
+#| label: k6-ganz-zust-8
+#| zufall: |
+#|   z = 20..90
+#|   d = 25..160
+#|   bedingung: d > z
+#|   n = {"Ben", "Aylin", "Emil", "Lea"}
+{{n}} hat ${{z}}\,€$ auf dem Konto. Dann werden ${{d}}\,€$ abgebucht. Wie hoch ist der Kontostand danach?
+
+_[{{z-d}}] €
+#| loesung
+Erst werden die ${{z}}\,€$ aufgebraucht, danach fehlen noch ${{d}} - {{z}} = {{d-z}}$ Euro.
+
+${{z}} - {{d}} = {{z-d}}$, der Kontostand ist ${{z-d}}\,€$ (Schulden).
+```
+
+::: {.hint}
+Wenn mehr abgebucht wird, als da ist, rutscht der Kontostand unter null.
+:::
+
+**Aufgabe 4** ★★ 🛗 Sachaufgabe: Der Aufzug im Parkhaus
+
+```{math-exercise}
+#| label: k6-ganz-zust-9
+#| zufall: |
+#|   e = 1..4
+#|   f = 3..7
+#|   bedingung: f > e
+#|   n = {"Emil", "Mia", "Noah"}
+Das Parkhaus hat Ebenen über und unter der Erde. {{n}} steht auf Ebene ${{e}}$ und fährt mit dem Aufzug ${{f}}$ Ebenen nach unten. Auf welcher Ebene kommt {{n}} an?
+
+Ebene _[{{e-f}}]
+#| loesung
+Der Aufzug fährt nach unten, also nach links: ${{e}} - {{f}} = {{e-f}}$.
+
+Das ist die Ebene ${{e-f}}$, eine Tiefgarage unter dem Erdgeschoss.
+```
+
+::: {.hint}
+Das Erdgeschoss ist Ebene $0$. Nach unten fahren heißt abziehen.
+:::
+
+**Aufgabe 5** ★★★ 🔙 Wie viel ist abgezogen worden?
+
+```{math-exercise}
+#| label: k6-ganz-zust-10
+#| zufall: |
+#|   z = 3..14
+#|   e = -14..-2
+#|   n = {"Lea", "Ben", "Aylin"}
+Bei {{n}} stand der Kontostand bei ${{z}}\,€$. Nach einer Abbuchung ist er ${{e}}\,€$. Wie viel Euro wurden abgebucht?
+
+_[{{z-e}}] €
+#| loesung
+Der Weg von ${{z}}$ nach ${{e}}$ führt nach links: ${{z}}$ Schritte bis zur $0$ und ${{-e}}$ weiter.
+
+${{z}} + {{-e}} = {{z-e}}$, es wurden ${{z-e}}\,€$ abgebucht.
+
+Probe: ${{z}} - {{z-e}} = {{e}}$.
+```
+
+::: {.hint}
+Wie viele Schritte gehst du vom alten zum neuen Zustand? Du überquerst die $0$.
+:::
+
+## 3 · Die Änderung bestimmen
+
+Manchmal kennst du Anfang und Ende und fragst: **Um wie viel hat sich der Wert geändert?** Du zählst die Schritte vom Anfang zum Ende, und wenn die $0$ dazwischen liegt, zählst du in zwei Stücken.
+
+::: {.merke}
+- Liegt die $0$ **dazwischen**: Beträge der beiden Zahlen **addieren**. Von $-4$ bis $7$: $4 + 7 = 11$.
+- Liegen beide auf **derselben Seite**: Beträge **abziehen**. Von $-9$ bis $-3$: $9 - 3 = 6$.
+:::
+
+### Vorgemacht
+
+```{=html}
+<svg viewBox="0 0 480 110" width="480" style="max-width:100%;height:auto;" role="img" aria-label="Zahlengerade mit einem Sprung von -9 nach -3"><g font-family="inherit" font-size="12" fill="#2b3648"><line x1="8" y1="70" x2="472" y2="70" stroke="#2b3648" stroke-width="1.5"/><polygon points="478,70 468,65 468,75"/><line x1="20" y1="65" x2="20" y2="75" stroke="#2b3648" stroke-width="1"/><text x="20" y="92" text-anchor="middle" font-weight="400">−10</text><line x1="42" y1="65" x2="42" y2="75" stroke="#2b3648" stroke-width="1"/><text x="42" y="92" text-anchor="middle" font-weight="400">−9</text><line x1="64" y1="65" x2="64" y2="75" stroke="#2b3648" stroke-width="1"/><text x="64" y="92" text-anchor="middle" font-weight="400">−8</text><line x1="86" y1="65" x2="86" y2="75" stroke="#2b3648" stroke-width="1"/><text x="86" y="92" text-anchor="middle" font-weight="400">−7</text><line x1="108" y1="65" x2="108" y2="75" stroke="#2b3648" stroke-width="1"/><text x="108" y="92" text-anchor="middle" font-weight="400">−6</text><line x1="130" y1="65" x2="130" y2="75" stroke="#2b3648" stroke-width="1"/><text x="130" y="92" text-anchor="middle" font-weight="400">−5</text><line x1="152" y1="65" x2="152" y2="75" stroke="#2b3648" stroke-width="1"/><text x="152" y="92" text-anchor="middle" font-weight="400">−4</text><line x1="174" y1="65" x2="174" y2="75" stroke="#2b3648" stroke-width="1"/><text x="174" y="92" text-anchor="middle" font-weight="400">−3</text><line x1="196" y1="65" x2="196" y2="75" stroke="#2b3648" stroke-width="1"/><text x="196" y="92" text-anchor="middle" font-weight="400">−2</text><line x1="218" y1="65" x2="218" y2="75" stroke="#2b3648" stroke-width="1"/><text x="218" y="92" text-anchor="middle" font-weight="400">−1</text><line x1="240" y1="63" x2="240" y2="77" stroke="#2b3648" stroke-width="2"/><text x="240" y="92" text-anchor="middle" font-weight="700">0</text><line x1="262" y1="65" x2="262" y2="75" stroke="#2b3648" stroke-width="1"/><text x="262" y="92" text-anchor="middle" font-weight="400">1</text><line x1="284" y1="65" x2="284" y2="75" stroke="#2b3648" stroke-width="1"/><text x="284" y="92" text-anchor="middle" font-weight="400">2</text><line x1="306" y1="65" x2="306" y2="75" stroke="#2b3648" stroke-width="1"/><text x="306" y="92" text-anchor="middle" font-weight="400">3</text><line x1="328" y1="65" x2="328" y2="75" stroke="#2b3648" stroke-width="1"/><text x="328" y="92" text-anchor="middle" font-weight="400">4</text><line x1="350" y1="65" x2="350" y2="75" stroke="#2b3648" stroke-width="1"/><text x="350" y="92" text-anchor="middle" font-weight="400">5</text><line x1="372" y1="65" x2="372" y2="75" stroke="#2b3648" stroke-width="1"/><text x="372" y="92" text-anchor="middle" font-weight="400">6</text><line x1="394" y1="65" x2="394" y2="75" stroke="#2b3648" stroke-width="1"/><text x="394" y="92" text-anchor="middle" font-weight="400">7</text><line x1="416" y1="65" x2="416" y2="75" stroke="#2b3648" stroke-width="1"/><text x="416" y="92" text-anchor="middle" font-weight="400">8</text><line x1="438" y1="65" x2="438" y2="75" stroke="#2b3648" stroke-width="1"/><text x="438" y="92" text-anchor="middle" font-weight="400">9</text><line x1="460" y1="65" x2="460" y2="75" stroke="#2b3648" stroke-width="1"/><text x="460" y="92" text-anchor="middle" font-weight="400">10</text><path d="M42,66 Q108.0,10 171,64" fill="none" stroke="#1971c2" stroke-width="2"/><polygon points="174,66 165,61 171,55" fill="#1971c2" transform="rotate(0)"/><text x="108.0" y="22" text-anchor="middle" fill="#1971c2" font-weight="700" font-size="14">+6</text><circle cx="42" cy="70" r="5" fill="#c2255c"/><circle cx="174" cy="70" r="5" fill="#2f9e44"/></g></svg>
+```
+
+::: {.schrittweise titel="📏 Wie groß ist der Unterschied von −9 °C zu −3 °C?"}
+Gestern früh waren es $-9\,°\text{C}$, heute früh $-3\,°\text{C}$. Um wie viel Grad ist es wärmer geworden?
+
+::: {.schritt frage="Liegt die 0 dazwischen?"}
+Nein: Beide Temperaturen liegen links von der $0$. Du musst also nur die Schritte von $-9$ nach $-3$ zählen.
+:::
+
+::: {.schritt frage="Wie zählst du die Schritte?"}
+$-9$ ist $9$ Schritte von der $0$ entfernt, $-3$ nur $3$. Der Unterschied ist $9 - 3 = 6$.
+:::
+
+::: {.schritt}
+Es ist um $6$ Grad wärmer geworden.
+
+::: {.warum}
+Die Schrittzahl ist immer ein Abstand und deshalb nie negativ. Ob es wärmer oder kälter wurde, sagt dir die Richtung.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Am Morgen sind es $-4\,°\text{C}$, mittags $7\,°\text{C}$. Um wie viel Grad ist es wärmer geworden?
+
+```{math-exercise}
+#| label: k6-ganz-neg-2
+_[11] Grad
+```
+
+::: {.hint}
+Von $-4$ bis $0$ sind es 4 Grad, dann noch bis 7.
+:::
+
+::: {.solution}
+$4 + 7 = 11$ Grad.
+:::
+
+**Aufgabe 2** ★ 🧊 Über die Null hinweg
+
+```{math-exercise}
+#| label: k6-ganz-zust-11
+#| zufall: |
+#|   a = 2..14
+#|   b = 2..14
+#|   n = {"Emil", "Mia", "Ben", "Lea"}
+In {{n}}s Stadt waren es nachts ${{-a}}\,°\text{C}$ und mittags ${{b}}\,°\text{C}$. Um wie viel Grad ist es wärmer geworden?
+
+_[{{a+b}}] Grad
+#| loesung
+Von ${{-a}}$ bis zur $0$ sind es ${{a}}$ Grad, von der $0$ bis ${{b}}$ weitere ${{b}}$ Grad.
+
+${{a}} + {{b}} = {{a+b}}$ Grad.
+```
+
+::: {.hint}
+Die $0$ liegt zwischen den Temperaturen: Beide Wege zusammenzählen.
+:::
+
+**Aufgabe 3** ★★ Beide unter null
+
+```{math-exercise}
+#| label: k6-ganz-zust-12
+#| zufall: |
+#|   a = 6..30
+#|   b = 2..25
+#|   bedingung: b < a
+#|   n = {"Noah", "Aylin", "Ben"}
+In {{n}}s Gefrierschrank waren es ${{-a}}\,°\text{C}$. Nach einer Stunde sind es ${{-b}}\,°\text{C}$. Um wie viel Grad ist es wärmer geworden?
+
+_[{{a-b}}] Grad
+#| loesung
+Beide Temperaturen liegen links der $0$. Der Unterschied ist ${{a}} - {{b}} = {{a-b}}$ Grad.
+
+Probe: ${{-a}} + {{a-b}} = {{-b}}$.
+```
+
+::: {.hint}
+Beide Zahlen haben dasselbe Vorzeichen: Die Beträge werden abgezogen, nicht addiert.
+:::
+
+**Aufgabe 4** ★★ ⛏️ Sachaufgabe: Das Bergwerk
+
+```{math-exercise}
+#| label: k6-ganz-zust-13
+#| zufall: |
+#|   h = 20..250
+#|   t = 80..800
+Ein Besucherbergwerk hat seinen Eingang auf einer Höhe von ${{h}}\,\text{m}$ über dem Meeresspiegel. Die tiefste Sohle liegt bei ${{-t}}\,\text{m}$. Wie viele Meter liegen zwischen Eingang und tiefster Sohle?
+
+_[{{h+t}}] m
+#| loesung
+Der Meeresspiegel ($0$) liegt dazwischen. Also werden die Wege addiert:
+
+${{h}} + {{t}} = {{h+t}}$ Meter.
+```
+
+::: {.hint}
+Liegt die $0$ zwischen den beiden Höhen, zählst du die Meter zusammen.
+:::
+
+**Aufgabe 5** ★★★ ➕➖ Steigt oder sinkt? Mit Vorzeichen
+
+```{math-exercise}
+#| label: k6-ganz-zust-14
+#| field-labels: a, b, c
+#| zufall: |
+#|   a1 = -9..-2
+#|   e1 = 2..9
+#|   a2 = 3..12
+#|   e2 = -9..-2
+#|   a3 = -12..-4
+#|   e3 = -20..-13
+Gib die Änderung vom alten zum neuen Wert an. **Steigt** der Wert, ist die Änderung positiv, **sinkt** er, negativ. Schreibe bei negativen Änderungen das Minus.
+
+a) von ${{a1}}$ nach ${{e1}}$: _[{{e1-a1}}]
+b) von ${{a2}}$ nach ${{e2}}$: _[{{e2-a2}}]
+c) von ${{a3}}$ nach ${{e3}}$: _[{{e3-a3}}]
+#| loesung
+a) Es geht nach rechts über die $0$, die Änderung ist ${{e1-a1}}$.
+
+b) Es geht nach links über die $0$, die Änderung ist ${{e2-a2}}$.
+
+c) Es geht nach links, ohne die $0$ zu berühren: ${{e3-a3}}$.
+```
+
+::: {.hint}
+Erst entscheiden: nach rechts (positiv) oder nach links (negativ)? Dann die Schritte zählen.
+:::

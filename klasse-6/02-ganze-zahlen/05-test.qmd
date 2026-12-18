@@ -1,0 +1,144 @@
+---
+title: "Test: Ganze Zahlen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Vergleichen** (4 P.): Setze das richtige Zeichen ein. Wähle im Menü.
+
+```{math-exercise}
+#| label: k6-ganz-test-1
+#| thema: klasse-6/02-ganze-zahlen/01-negative-zahlen
+#| mode: string
+#| field-labels: a, b, c, d
+a) $-6$ _[<] $-2$
+b) $4$ _[>] $-9$
+c) $-15$ _[<] $-8$
+d) $0$ _[>] $-1$
+```
+
+::: {.solution}
+a) $-6 < -2$ b) $4 > -9$ c) $-15 < -8$ d) $0 > -1$
+:::
+
+**Aufgabe 2 – Ordnen** (5 P.): Ordne die Zahlen $3$, $-7$, $0$, $-12$ und $5$ von der **kleinsten** zur **größten** Zahl.
+
+```{math-exercise}
+#| label: k6-ganz-test-2
+#| thema: klasse-6/02-ganze-zahlen/01-negative-zahlen
+#| field-labels: 1., 2., 3., 4., 5.
+_[-12] $<$ _[-7] $<$ _[0] $<$ _[3] $<$ _[5]
+```
+
+::: {.solution}
+$-12 < -7 < 0 < 3 < 5$
+:::
+
+**Aufgabe 3 – Gegenzahl und Betrag** (6 P.): Zuerst die Gegenzahlen, dann die Beträge.
+
+```{math-exercise}
+#| label: k6-ganz-test-3
+#| thema: klasse-6/02-ganze-zahlen/01-negative-zahlen
+#| field-labels: a, b, c, d, e, f
+a) Gegenzahl von $-14$: _[14]
+b) Gegenzahl von $9$: _[-9]
+c) Gegenzahl von $-31$: _[31]
+d) $|-17| =$ _[17]
+e) $|6| =$ _[6]
+f) $|-4| + |-11| =$ _[15]
+```
+
+::: {.solution}
+a) $14$ b) $-9$ c) $31$ d) $17$ e) $6$ f) $4 + 11 = 15$
+:::
+
+**Aufgabe 4 – Zustand und Änderung** (6 P.): Berechne. Erst drei Aufgaben mit Plus, dann drei mit Minus.
+
+```{math-exercise}
+#| label: k6-ganz-test-4
+#| thema: klasse-6/02-ganze-zahlen/03-paeckchen-sachaufgaben
+#| field-labels: a, b, c, d, e, f
+a) $-8 + 5 =$ _[-3]
+b) $-6 + 11 =$ _[5]
+c) $-27 + 40 =$ _[13]
+d) $4 - 9 =$ _[-5]
+e) $-3 - 7 =$ _[-10]
+f) $18 - 35 =$ _[-17]
+```
+
+::: {.solution}
+a) $-3$ b) $5$ c) $13$ d) $-5$ e) $-10$ f) $-17$
+:::
+
+**Aufgabe 5 – Änderung bestimmen** (2 P.): Um wie viel Grad hat sich die Temperatur geändert? Gib jeweils die Anzahl der Grad an (ohne Vorzeichen).
+
+```{math-exercise}
+#| label: k6-ganz-test-5
+#| thema: klasse-6/02-ganze-zahlen/02-zustaende-aenderungen
+#| field-labels: a, b
+a) Von $-5\,°\text{C}$ auf $8\,°\text{C}$: _[13] Grad
+b) Von $-16\,°\text{C}$ auf $-4\,°\text{C}$: _[12] Grad
+```
+
+::: {.solution}
+a) Die $0$ liegt dazwischen: $5 + 8 = 13$. b) Beide links der $0$: $16 - 4 = 12$.
+:::
+
+**Aufgabe 6 – 🏊 Sachaufgabe: Im Schwimmbad** (3 P.): Aylin springt vom Turm und taucht bis zur Tiefe $-3\,\text{m}$ (Wasseroberfläche $=0$). Dann taucht sie $2\,\text{m}$ auf und schwimmt im Becken noch einmal $5\,\text{m}$ tiefer. Auf welcher Tiefe ist sie am Schluss? Wie viele Meter ist sie dann vom Beckenboden bei $-9\,\text{m}$ entfernt?
+
+```{math-exercise}
+#| label: k6-ganz-test-6
+#| thema: klasse-6/02-ganze-zahlen/03-paeckchen-sachaufgaben
+#| field-labels: Tiefe nach dem Aufstieg, Endtiefe, Abstand zum Boden
+Nach dem Auftauchen: _[-1] m
+
+Endtiefe: _[-6] m
+
+Abstand zum Boden: _[3] m
+```
+
+::: {.solution}
+$-3 + 2 = -1$, dann $-1 - 5 = -6$. Der Boden liegt bei $-9$: Der Abstand ist $9 - 6 = 3\,\text{m}$.
+:::
+
+**Aufgabe 7 – Koordinatensystem** (6 P.): Lies die Koordinaten ab.
+
+```{=html}
+<svg viewBox="0 0 356 356" width="356" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit Punkten in allen vier Quadranten"><g font-family="inherit" font-size="11" fill="#2b3648"><g stroke="#d5deec"><line x1="22" y1="334" x2="22" y2="22"/><line x1="22" y1="334" x2="334" y2="334"/><line x1="48" y1="334" x2="48" y2="22"/><line x1="22" y1="308" x2="334" y2="308"/><line x1="74" y1="334" x2="74" y2="22"/><line x1="22" y1="282" x2="334" y2="282"/><line x1="100" y1="334" x2="100" y2="22"/><line x1="22" y1="256" x2="334" y2="256"/><line x1="126" y1="334" x2="126" y2="22"/><line x1="22" y1="230" x2="334" y2="230"/><line x1="152" y1="334" x2="152" y2="22"/><line x1="22" y1="204" x2="334" y2="204"/><line x1="178" y1="334" x2="178" y2="22"/><line x1="22" y1="178" x2="334" y2="178"/><line x1="204" y1="334" x2="204" y2="22"/><line x1="22" y1="152" x2="334" y2="152"/><line x1="230" y1="334" x2="230" y2="22"/><line x1="22" y1="126" x2="334" y2="126"/><line x1="256" y1="334" x2="256" y2="22"/><line x1="22" y1="100" x2="334" y2="100"/><line x1="282" y1="334" x2="282" y2="22"/><line x1="22" y1="74" x2="334" y2="74"/><line x1="308" y1="334" x2="308" y2="22"/><line x1="22" y1="48" x2="334" y2="48"/><line x1="334" y1="334" x2="334" y2="22"/><line x1="22" y1="22" x2="334" y2="22"/></g><g stroke="#2b3648" stroke-width="1.5"><line x1="18" y1="178" x2="342" y2="178"/><line x1="178" y1="338" x2="178" y2="14"/></g><polygon points="348,178 339,174 339,182"/><polygon points="178,8 174,17 182,17"/><text x="342" y="194">x</text><text x="186" y="14">y</text><text x="22" y="192" text-anchor="middle">−6</text><text x="173" y="338" text-anchor="end">−6</text><text x="48" y="192" text-anchor="middle">−5</text><text x="173" y="312" text-anchor="end">−5</text><text x="74" y="192" text-anchor="middle">−4</text><text x="173" y="286" text-anchor="end">−4</text><text x="100" y="192" text-anchor="middle">−3</text><text x="173" y="260" text-anchor="end">−3</text><text x="126" y="192" text-anchor="middle">−2</text><text x="173" y="234" text-anchor="end">−2</text><text x="152" y="192" text-anchor="middle">−1</text><text x="173" y="208" text-anchor="end">−1</text><text x="204" y="192" text-anchor="middle">1</text><text x="173" y="156" text-anchor="end">1</text><text x="230" y="192" text-anchor="middle">2</text><text x="173" y="130" text-anchor="end">2</text><text x="256" y="192" text-anchor="middle">3</text><text x="173" y="104" text-anchor="end">3</text><text x="282" y="192" text-anchor="middle">4</text><text x="173" y="78" text-anchor="end">4</text><text x="308" y="192" text-anchor="middle">5</text><text x="173" y="52" text-anchor="end">5</text><text x="334" y="192" text-anchor="middle">6</text><text x="173" y="26" text-anchor="end">6</text><circle cx="100" cy="74" r="4" fill="#c2255c"/><text x="106" y="68" font-weight="700" fill="#c2255c" font-size="13">P</text><circle cx="230" cy="308" r="4" fill="#c2255c"/><text x="236" y="302" font-weight="700" fill="#c2255c" font-size="13">Q</text><circle cx="22" cy="204" r="4" fill="#c2255c"/><text x="28" y="198" font-weight="700" fill="#c2255c" font-size="13">R</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k6-ganz-test-7
+#| thema: klasse-6/02-ganze-zahlen/04-koordinatensystem
+#| field-labels: P x, P y, Q x, Q y, R x, R y
+$P($_[-3]$\mid$_[4]$)$
+
+$Q($_[2]$\mid$_[-5]$)$
+
+$R($_[-6]$\mid$_[-1]$)$
+```
+
+::: {.solution}
+$P(-3 \mid 4)$, $Q(2 \mid -5)$, $R(-6 \mid -1)$
+:::
+
+**Aufgabe 8 – Quadranten und Spiegeln** (4 P.): Gib die Nummer des Quadranten an, in dem $A(-4 \mid 7)$ liegt. Spiegle dann $B(6 \mid -2)$ an der $x$-Achse und $C(-5 \mid 3)$ an der $y$-Achse.
+
+```{math-exercise}
+#| label: k6-ganz-test-8
+#| thema: klasse-6/02-ganze-zahlen/04-koordinatensystem
+#| field-labels: Quadrant, B' x, B' y, C' x, C' y
+Quadrant von $A$: _[2]
+
+$B'($_[6]$\mid$_[2]$)$ und $C'($_[5]$\mid$_[3]$)$
+```
+
+::: {.solution}
+$A$ liegt links und oben: Quadrant II. $B'(6 \mid 2)$, $C'(5 \mid 3)$.
+:::
+
+:::

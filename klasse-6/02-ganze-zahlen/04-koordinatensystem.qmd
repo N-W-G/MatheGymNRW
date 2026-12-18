@@ -1,0 +1,568 @@
+---
+title: "Koordinatensystem mit allen vier Quadranten"
+description: "Punkte mit negativen Koordinaten ablesen, Quadranten bestimmen und an den Achsen spiegeln."
+engine: markdown
+---
+
+In Klasse 5 hast du Punkte nur rechts oberhalb vom Ursprung gesucht. Mit negativen Zahlen wird das Koordinatensystem **doppelt so groß**: Die $x$-Achse reicht nach links, die $y$-Achse nach unten. So entstehen vier Bereiche, die **Quadranten**.
+
+```{=html}
+<svg viewBox="0 0 356 356" width="356" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit Punkten in allen vier Quadranten"><g font-family="inherit" font-size="11" fill="#2b3648"><g stroke="#d5deec"><line x1="22" y1="334" x2="22" y2="22"/><line x1="22" y1="334" x2="334" y2="334"/><line x1="48" y1="334" x2="48" y2="22"/><line x1="22" y1="308" x2="334" y2="308"/><line x1="74" y1="334" x2="74" y2="22"/><line x1="22" y1="282" x2="334" y2="282"/><line x1="100" y1="334" x2="100" y2="22"/><line x1="22" y1="256" x2="334" y2="256"/><line x1="126" y1="334" x2="126" y2="22"/><line x1="22" y1="230" x2="334" y2="230"/><line x1="152" y1="334" x2="152" y2="22"/><line x1="22" y1="204" x2="334" y2="204"/><line x1="178" y1="334" x2="178" y2="22"/><line x1="22" y1="178" x2="334" y2="178"/><line x1="204" y1="334" x2="204" y2="22"/><line x1="22" y1="152" x2="334" y2="152"/><line x1="230" y1="334" x2="230" y2="22"/><line x1="22" y1="126" x2="334" y2="126"/><line x1="256" y1="334" x2="256" y2="22"/><line x1="22" y1="100" x2="334" y2="100"/><line x1="282" y1="334" x2="282" y2="22"/><line x1="22" y1="74" x2="334" y2="74"/><line x1="308" y1="334" x2="308" y2="22"/><line x1="22" y1="48" x2="334" y2="48"/><line x1="334" y1="334" x2="334" y2="22"/><line x1="22" y1="22" x2="334" y2="22"/></g><g stroke="#2b3648" stroke-width="1.5"><line x1="18" y1="178" x2="342" y2="178"/><line x1="178" y1="338" x2="178" y2="14"/></g><polygon points="348,178 339,174 339,182"/><polygon points="178,8 174,17 182,17"/><text x="342" y="194">x</text><text x="186" y="14">y</text><text x="22" y="192" text-anchor="middle">−6</text><text x="173" y="338" text-anchor="end">−6</text><text x="48" y="192" text-anchor="middle">−5</text><text x="173" y="312" text-anchor="end">−5</text><text x="74" y="192" text-anchor="middle">−4</text><text x="173" y="286" text-anchor="end">−4</text><text x="100" y="192" text-anchor="middle">−3</text><text x="173" y="260" text-anchor="end">−3</text><text x="126" y="192" text-anchor="middle">−2</text><text x="173" y="234" text-anchor="end">−2</text><text x="152" y="192" text-anchor="middle">−1</text><text x="173" y="208" text-anchor="end">−1</text><text x="204" y="192" text-anchor="middle">1</text><text x="173" y="156" text-anchor="end">1</text><text x="230" y="192" text-anchor="middle">2</text><text x="173" y="130" text-anchor="end">2</text><text x="256" y="192" text-anchor="middle">3</text><text x="173" y="104" text-anchor="end">3</text><text x="282" y="192" text-anchor="middle">4</text><text x="173" y="78" text-anchor="end">4</text><text x="308" y="192" text-anchor="middle">5</text><text x="173" y="52" text-anchor="end">5</text><text x="334" y="192" text-anchor="middle">6</text><text x="173" y="26" text-anchor="end">6</text><g font-size="26" fill="#adb5bd" font-weight="700" text-anchor="middle"><text x="256" y="100">I</text><text x="100" y="100">II</text><text x="100" y="256">III</text><text x="256" y="256">IV</text></g></g></svg>
+```
+
+::: {.merke}
+- Die Achsen teilen die Ebene in vier **Quadranten** (I bis IV, gegen den Uhrzeigersinn, oben rechts beginnend).
+- Eine Koordinate mit Minus heißt: **nach links** ($x$) bzw. **nach unten** ($y$).
+- Punkte auf der $x$-Achse haben $y = 0$, Punkte auf der $y$-Achse haben $x = 0$.
+:::
+
+## 1 · Punkte ablesen und finden
+
+Zuerst kommt wieder die $x$-Koordinate (rechts/links), dann die $y$-Koordinate (oben/unten). Bei negativen Koordinaten gehst du vom Ursprung aus in die andere Richtung.
+
+### Vorgemacht
+
+```{=html}
+<svg viewBox="0 0 356 356" width="356" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit Punkten in allen vier Quadranten"><g font-family="inherit" font-size="11" fill="#2b3648"><g stroke="#d5deec"><line x1="22" y1="334" x2="22" y2="22"/><line x1="22" y1="334" x2="334" y2="334"/><line x1="48" y1="334" x2="48" y2="22"/><line x1="22" y1="308" x2="334" y2="308"/><line x1="74" y1="334" x2="74" y2="22"/><line x1="22" y1="282" x2="334" y2="282"/><line x1="100" y1="334" x2="100" y2="22"/><line x1="22" y1="256" x2="334" y2="256"/><line x1="126" y1="334" x2="126" y2="22"/><line x1="22" y1="230" x2="334" y2="230"/><line x1="152" y1="334" x2="152" y2="22"/><line x1="22" y1="204" x2="334" y2="204"/><line x1="178" y1="334" x2="178" y2="22"/><line x1="22" y1="178" x2="334" y2="178"/><line x1="204" y1="334" x2="204" y2="22"/><line x1="22" y1="152" x2="334" y2="152"/><line x1="230" y1="334" x2="230" y2="22"/><line x1="22" y1="126" x2="334" y2="126"/><line x1="256" y1="334" x2="256" y2="22"/><line x1="22" y1="100" x2="334" y2="100"/><line x1="282" y1="334" x2="282" y2="22"/><line x1="22" y1="74" x2="334" y2="74"/><line x1="308" y1="334" x2="308" y2="22"/><line x1="22" y1="48" x2="334" y2="48"/><line x1="334" y1="334" x2="334" y2="22"/><line x1="22" y1="22" x2="334" y2="22"/></g><g stroke="#2b3648" stroke-width="1.5"><line x1="18" y1="178" x2="342" y2="178"/><line x1="178" y1="338" x2="178" y2="14"/></g><polygon points="348,178 339,174 339,182"/><polygon points="178,8 174,17 182,17"/><text x="342" y="194">x</text><text x="186" y="14">y</text><text x="22" y="192" text-anchor="middle">−6</text><text x="173" y="338" text-anchor="end">−6</text><text x="48" y="192" text-anchor="middle">−5</text><text x="173" y="312" text-anchor="end">−5</text><text x="74" y="192" text-anchor="middle">−4</text><text x="173" y="286" text-anchor="end">−4</text><text x="100" y="192" text-anchor="middle">−3</text><text x="173" y="260" text-anchor="end">−3</text><text x="126" y="192" text-anchor="middle">−2</text><text x="173" y="234" text-anchor="end">−2</text><text x="152" y="192" text-anchor="middle">−1</text><text x="173" y="208" text-anchor="end">−1</text><text x="204" y="192" text-anchor="middle">1</text><text x="173" y="156" text-anchor="end">1</text><text x="230" y="192" text-anchor="middle">2</text><text x="173" y="130" text-anchor="end">2</text><text x="256" y="192" text-anchor="middle">3</text><text x="173" y="104" text-anchor="end">3</text><text x="282" y="192" text-anchor="middle">4</text><text x="173" y="78" text-anchor="end">4</text><text x="308" y="192" text-anchor="middle">5</text><text x="173" y="52" text-anchor="end">5</text><text x="334" y="192" text-anchor="middle">6</text><text x="173" y="26" text-anchor="end">6</text><circle cx="74" cy="48" r="4" fill="#c2255c"/><text x="80" y="42" font-weight="700" fill="#c2255c" font-size="13">A</text><circle cx="256" cy="74" r="4" fill="#c2255c"/><text x="262" y="68" font-weight="700" fill="#c2255c" font-size="13">B</text><circle cx="48" cy="230" r="4" fill="#c2255c"/><text x="54" y="224" font-weight="700" fill="#c2255c" font-size="13">C</text><circle cx="230" cy="256" r="4" fill="#c2255c"/><text x="236" y="250" font-weight="700" fill="#c2255c" font-size="13">D</text><circle cx="126" cy="178" r="4" fill="#c2255c"/><text x="132" y="172" font-weight="700" fill="#c2255c" font-size="13">E</text><circle cx="178" cy="100" r="4" fill="#c2255c"/><text x="184" y="94" font-weight="700" fill="#c2255c" font-size="13">F</text><circle cx="308" cy="308" r="4" fill="#c2255c"/><text x="314" y="302" font-weight="700" fill="#c2255c" font-size="13">G</text><circle cx="100" cy="282" r="4" fill="#c2255c"/><text x="106" y="276" font-weight="700" fill="#c2255c" font-size="13">H</text><circle cx="282" cy="126" r="4" fill="#c2255c"/><text x="288" y="120" font-weight="700" fill="#c2255c" font-size="13">I</text><circle cx="178" cy="282" r="4" fill="#c2255c"/><text x="184" y="276" font-weight="700" fill="#c2255c" font-size="13">J</text><circle cx="22" cy="100" r="4" fill="#c2255c"/><text x="28" y="94" font-weight="700" fill="#c2255c" font-size="13">K</text><circle cx="204" cy="204" r="4" fill="#c2255c"/><text x="210" y="198" font-weight="700" fill="#c2255c" font-size="13">L</text></g></svg>
+```
+
+::: {.schrittweise titel="🗺️ Wo liegt Punkt C auf der Inselkarte?"}
+Welche Koordinaten hat der Punkt $C$?
+
+::: {.schritt frage="Wohin gehst du zuerst?"}
+Vom Ursprung aus entlang der $x$-Achse: $C$ liegt **links**, $5$ Kästchen weit. Die $x$-Koordinate ist $-5$.
+:::
+
+::: {.schritt frage="Und dann?"}
+Von dort $2$ Kästchen **nach unten**: Die $y$-Koordinate ist $-2$.
+:::
+
+::: {.schritt}
+Also $C(-5 \mid -2)$.
+
+::: {.warum}
+Links und unten sind die „Minus-Richtungen“. Die Reihenfolge bleibt: zuerst $x$, dann $y$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🏝️ Lies die Koordinaten ab
+
+```{=html}
+<svg viewBox="0 0 356 356" width="356" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit Punkten in allen vier Quadranten"><g font-family="inherit" font-size="11" fill="#2b3648"><g stroke="#d5deec"><line x1="22" y1="334" x2="22" y2="22"/><line x1="22" y1="334" x2="334" y2="334"/><line x1="48" y1="334" x2="48" y2="22"/><line x1="22" y1="308" x2="334" y2="308"/><line x1="74" y1="334" x2="74" y2="22"/><line x1="22" y1="282" x2="334" y2="282"/><line x1="100" y1="334" x2="100" y2="22"/><line x1="22" y1="256" x2="334" y2="256"/><line x1="126" y1="334" x2="126" y2="22"/><line x1="22" y1="230" x2="334" y2="230"/><line x1="152" y1="334" x2="152" y2="22"/><line x1="22" y1="204" x2="334" y2="204"/><line x1="178" y1="334" x2="178" y2="22"/><line x1="22" y1="178" x2="334" y2="178"/><line x1="204" y1="334" x2="204" y2="22"/><line x1="22" y1="152" x2="334" y2="152"/><line x1="230" y1="334" x2="230" y2="22"/><line x1="22" y1="126" x2="334" y2="126"/><line x1="256" y1="334" x2="256" y2="22"/><line x1="22" y1="100" x2="334" y2="100"/><line x1="282" y1="334" x2="282" y2="22"/><line x1="22" y1="74" x2="334" y2="74"/><line x1="308" y1="334" x2="308" y2="22"/><line x1="22" y1="48" x2="334" y2="48"/><line x1="334" y1="334" x2="334" y2="22"/><line x1="22" y1="22" x2="334" y2="22"/></g><g stroke="#2b3648" stroke-width="1.5"><line x1="18" y1="178" x2="342" y2="178"/><line x1="178" y1="338" x2="178" y2="14"/></g><polygon points="348,178 339,174 339,182"/><polygon points="178,8 174,17 182,17"/><text x="342" y="194">x</text><text x="186" y="14">y</text><text x="22" y="192" text-anchor="middle">−6</text><text x="173" y="338" text-anchor="end">−6</text><text x="48" y="192" text-anchor="middle">−5</text><text x="173" y="312" text-anchor="end">−5</text><text x="74" y="192" text-anchor="middle">−4</text><text x="173" y="286" text-anchor="end">−4</text><text x="100" y="192" text-anchor="middle">−3</text><text x="173" y="260" text-anchor="end">−3</text><text x="126" y="192" text-anchor="middle">−2</text><text x="173" y="234" text-anchor="end">−2</text><text x="152" y="192" text-anchor="middle">−1</text><text x="173" y="208" text-anchor="end">−1</text><text x="204" y="192" text-anchor="middle">1</text><text x="173" y="156" text-anchor="end">1</text><text x="230" y="192" text-anchor="middle">2</text><text x="173" y="130" text-anchor="end">2</text><text x="256" y="192" text-anchor="middle">3</text><text x="173" y="104" text-anchor="end">3</text><text x="282" y="192" text-anchor="middle">4</text><text x="173" y="78" text-anchor="end">4</text><text x="308" y="192" text-anchor="middle">5</text><text x="173" y="52" text-anchor="end">5</text><text x="334" y="192" text-anchor="middle">6</text><text x="173" y="26" text-anchor="end">6</text><circle cx="74" cy="48" r="4" fill="#c2255c"/><text x="80" y="42" font-weight="700" fill="#c2255c" font-size="13">A</text><circle cx="256" cy="74" r="4" fill="#c2255c"/><text x="262" y="68" font-weight="700" fill="#c2255c" font-size="13">B</text><circle cx="48" cy="230" r="4" fill="#c2255c"/><text x="54" y="224" font-weight="700" fill="#c2255c" font-size="13">C</text><circle cx="230" cy="256" r="4" fill="#c2255c"/><text x="236" y="250" font-weight="700" fill="#c2255c" font-size="13">D</text><circle cx="126" cy="178" r="4" fill="#c2255c"/><text x="132" y="172" font-weight="700" fill="#c2255c" font-size="13">E</text><circle cx="178" cy="100" r="4" fill="#c2255c"/><text x="184" y="94" font-weight="700" fill="#c2255c" font-size="13">F</text><circle cx="308" cy="308" r="4" fill="#c2255c"/><text x="314" y="302" font-weight="700" fill="#c2255c" font-size="13">G</text><circle cx="100" cy="282" r="4" fill="#c2255c"/><text x="106" y="276" font-weight="700" fill="#c2255c" font-size="13">H</text><circle cx="282" cy="126" r="4" fill="#c2255c"/><text x="288" y="120" font-weight="700" fill="#c2255c" font-size="13">I</text><circle cx="178" cy="282" r="4" fill="#c2255c"/><text x="184" y="276" font-weight="700" fill="#c2255c" font-size="13">J</text><circle cx="22" cy="100" r="4" fill="#c2255c"/><text x="28" y="94" font-weight="700" fill="#c2255c" font-size="13">K</text><circle cx="204" cy="204" r="4" fill="#c2255c"/><text x="210" y="198" font-weight="700" fill="#c2255c" font-size="13">L</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k6-ganz-ko-1
+#| field-labels: x, y
+#| zufall: |
+#|   i = 1..12
+#|   name = ({"A","B","C","D","E","F","G","H","I","J","K","L"})[i]
+#|   x = ({-4,3,-5,2,-2,0,5,-3,4,0,-6,1})[i]
+#|   y = ({5,4,-2,-3,0,3,-5,-4,2,-4,3,-1})[i]
+Welche Koordinaten hat der Punkt ${{name}}$ der Inselkarte?
+
+${{name}}($_[{{x}}]$\mid$_[{{y}}]$)$
+#| loesung
+Vom Ursprung aus {{x < 0 and "geht es " .. -x .. " Kästchen nach links" or (x > 0 and "geht es " .. x .. " Kästchen nach rechts" or "bleibst du auf der y-Achse")}}, dann {{y < 0 and (-y .. " Kästchen nach unten") or (y > 0 and (y .. " Kästchen nach oben") or "bleibst du auf der x-Achse")}}.
+
+${{name}}({{x}} \mid {{y}})$
+```
+
+::: {.hint}
+Erst links oder rechts? Dann oben oder unten? Links und unten sind negativ.
+:::
+
+**Aufgabe 2** ★ 📍 Welcher Punkt liegt dort?
+
+```{=html}
+<svg viewBox="0 0 356 356" width="356" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit Punkten in allen vier Quadranten"><g font-family="inherit" font-size="11" fill="#2b3648"><g stroke="#d5deec"><line x1="22" y1="334" x2="22" y2="22"/><line x1="22" y1="334" x2="334" y2="334"/><line x1="48" y1="334" x2="48" y2="22"/><line x1="22" y1="308" x2="334" y2="308"/><line x1="74" y1="334" x2="74" y2="22"/><line x1="22" y1="282" x2="334" y2="282"/><line x1="100" y1="334" x2="100" y2="22"/><line x1="22" y1="256" x2="334" y2="256"/><line x1="126" y1="334" x2="126" y2="22"/><line x1="22" y1="230" x2="334" y2="230"/><line x1="152" y1="334" x2="152" y2="22"/><line x1="22" y1="204" x2="334" y2="204"/><line x1="178" y1="334" x2="178" y2="22"/><line x1="22" y1="178" x2="334" y2="178"/><line x1="204" y1="334" x2="204" y2="22"/><line x1="22" y1="152" x2="334" y2="152"/><line x1="230" y1="334" x2="230" y2="22"/><line x1="22" y1="126" x2="334" y2="126"/><line x1="256" y1="334" x2="256" y2="22"/><line x1="22" y1="100" x2="334" y2="100"/><line x1="282" y1="334" x2="282" y2="22"/><line x1="22" y1="74" x2="334" y2="74"/><line x1="308" y1="334" x2="308" y2="22"/><line x1="22" y1="48" x2="334" y2="48"/><line x1="334" y1="334" x2="334" y2="22"/><line x1="22" y1="22" x2="334" y2="22"/></g><g stroke="#2b3648" stroke-width="1.5"><line x1="18" y1="178" x2="342" y2="178"/><line x1="178" y1="338" x2="178" y2="14"/></g><polygon points="348,178 339,174 339,182"/><polygon points="178,8 174,17 182,17"/><text x="342" y="194">x</text><text x="186" y="14">y</text><text x="22" y="192" text-anchor="middle">−6</text><text x="173" y="338" text-anchor="end">−6</text><text x="48" y="192" text-anchor="middle">−5</text><text x="173" y="312" text-anchor="end">−5</text><text x="74" y="192" text-anchor="middle">−4</text><text x="173" y="286" text-anchor="end">−4</text><text x="100" y="192" text-anchor="middle">−3</text><text x="173" y="260" text-anchor="end">−3</text><text x="126" y="192" text-anchor="middle">−2</text><text x="173" y="234" text-anchor="end">−2</text><text x="152" y="192" text-anchor="middle">−1</text><text x="173" y="208" text-anchor="end">−1</text><text x="204" y="192" text-anchor="middle">1</text><text x="173" y="156" text-anchor="end">1</text><text x="230" y="192" text-anchor="middle">2</text><text x="173" y="130" text-anchor="end">2</text><text x="256" y="192" text-anchor="middle">3</text><text x="173" y="104" text-anchor="end">3</text><text x="282" y="192" text-anchor="middle">4</text><text x="173" y="78" text-anchor="end">4</text><text x="308" y="192" text-anchor="middle">5</text><text x="173" y="52" text-anchor="end">5</text><text x="334" y="192" text-anchor="middle">6</text><text x="173" y="26" text-anchor="end">6</text><circle cx="74" cy="48" r="4" fill="#c2255c"/><text x="80" y="42" font-weight="700" fill="#c2255c" font-size="13">A</text><circle cx="256" cy="74" r="4" fill="#c2255c"/><text x="262" y="68" font-weight="700" fill="#c2255c" font-size="13">B</text><circle cx="48" cy="230" r="4" fill="#c2255c"/><text x="54" y="224" font-weight="700" fill="#c2255c" font-size="13">C</text><circle cx="230" cy="256" r="4" fill="#c2255c"/><text x="236" y="250" font-weight="700" fill="#c2255c" font-size="13">D</text><circle cx="126" cy="178" r="4" fill="#c2255c"/><text x="132" y="172" font-weight="700" fill="#c2255c" font-size="13">E</text><circle cx="178" cy="100" r="4" fill="#c2255c"/><text x="184" y="94" font-weight="700" fill="#c2255c" font-size="13">F</text><circle cx="308" cy="308" r="4" fill="#c2255c"/><text x="314" y="302" font-weight="700" fill="#c2255c" font-size="13">G</text><circle cx="100" cy="282" r="4" fill="#c2255c"/><text x="106" y="276" font-weight="700" fill="#c2255c" font-size="13">H</text><circle cx="282" cy="126" r="4" fill="#c2255c"/><text x="288" y="120" font-weight="700" fill="#c2255c" font-size="13">I</text><circle cx="178" cy="282" r="4" fill="#c2255c"/><text x="184" y="276" font-weight="700" fill="#c2255c" font-size="13">J</text><circle cx="22" cy="100" r="4" fill="#c2255c"/><text x="28" y="94" font-weight="700" fill="#c2255c" font-size="13">K</text><circle cx="204" cy="204" r="4" fill="#c2255c"/><text x="210" y="198" font-weight="700" fill="#c2255c" font-size="13">L</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k6-ganz-ko-2
+#| mode: string_ci
+#| zufall: |
+#|   i = 1..12
+#|   name = ({"A","B","C","D","E","F","G","H","I","J","K","L"})[i]
+#|   x = ({-4,3,-5,2,-2,0,5,-3,4,0,-6,1})[i]
+#|   y = ({5,4,-2,-3,0,3,-5,-4,2,-4,3,-1})[i]
+Welcher Punkt der Inselkarte liegt bei $({{x}} \mid {{y}})$? Schreibe den Buchstaben.
+
+Punkt: __[{{name}}]
+#| loesung
+Gehe vom Ursprung ${{abs(x)}}$ Kästchen in $x$-Richtung (Vorzeichen beachten) und ${{abs(y)}}$ Kästchen in $y$-Richtung. Dort liegt Punkt ${{name}}$.
+```
+
+::: {.hint}
+Starte im Ursprung und gehe zuerst waagerecht, dann senkrecht. Minus heißt links bzw. unten.
+:::
+
+**Aufgabe 3** ★★ 🔎 Drei Punkte auf einmal
+
+```{=html}
+<svg viewBox="0 0 356 356" width="356" style="max-width:100%;height:auto;" role="img" aria-label="Koordinatensystem mit Punkten in allen vier Quadranten"><g font-family="inherit" font-size="11" fill="#2b3648"><g stroke="#d5deec"><line x1="22" y1="334" x2="22" y2="22"/><line x1="22" y1="334" x2="334" y2="334"/><line x1="48" y1="334" x2="48" y2="22"/><line x1="22" y1="308" x2="334" y2="308"/><line x1="74" y1="334" x2="74" y2="22"/><line x1="22" y1="282" x2="334" y2="282"/><line x1="100" y1="334" x2="100" y2="22"/><line x1="22" y1="256" x2="334" y2="256"/><line x1="126" y1="334" x2="126" y2="22"/><line x1="22" y1="230" x2="334" y2="230"/><line x1="152" y1="334" x2="152" y2="22"/><line x1="22" y1="204" x2="334" y2="204"/><line x1="178" y1="334" x2="178" y2="22"/><line x1="22" y1="178" x2="334" y2="178"/><line x1="204" y1="334" x2="204" y2="22"/><line x1="22" y1="152" x2="334" y2="152"/><line x1="230" y1="334" x2="230" y2="22"/><line x1="22" y1="126" x2="334" y2="126"/><line x1="256" y1="334" x2="256" y2="22"/><line x1="22" y1="100" x2="334" y2="100"/><line x1="282" y1="334" x2="282" y2="22"/><line x1="22" y1="74" x2="334" y2="74"/><line x1="308" y1="334" x2="308" y2="22"/><line x1="22" y1="48" x2="334" y2="48"/><line x1="334" y1="334" x2="334" y2="22"/><line x1="22" y1="22" x2="334" y2="22"/></g><g stroke="#2b3648" stroke-width="1.5"><line x1="18" y1="178" x2="342" y2="178"/><line x1="178" y1="338" x2="178" y2="14"/></g><polygon points="348,178 339,174 339,182"/><polygon points="178,8 174,17 182,17"/><text x="342" y="194">x</text><text x="186" y="14">y</text><text x="22" y="192" text-anchor="middle">−6</text><text x="173" y="338" text-anchor="end">−6</text><text x="48" y="192" text-anchor="middle">−5</text><text x="173" y="312" text-anchor="end">−5</text><text x="74" y="192" text-anchor="middle">−4</text><text x="173" y="286" text-anchor="end">−4</text><text x="100" y="192" text-anchor="middle">−3</text><text x="173" y="260" text-anchor="end">−3</text><text x="126" y="192" text-anchor="middle">−2</text><text x="173" y="234" text-anchor="end">−2</text><text x="152" y="192" text-anchor="middle">−1</text><text x="173" y="208" text-anchor="end">−1</text><text x="204" y="192" text-anchor="middle">1</text><text x="173" y="156" text-anchor="end">1</text><text x="230" y="192" text-anchor="middle">2</text><text x="173" y="130" text-anchor="end">2</text><text x="256" y="192" text-anchor="middle">3</text><text x="173" y="104" text-anchor="end">3</text><text x="282" y="192" text-anchor="middle">4</text><text x="173" y="78" text-anchor="end">4</text><text x="308" y="192" text-anchor="middle">5</text><text x="173" y="52" text-anchor="end">5</text><text x="334" y="192" text-anchor="middle">6</text><text x="173" y="26" text-anchor="end">6</text><circle cx="74" cy="48" r="4" fill="#c2255c"/><text x="80" y="42" font-weight="700" fill="#c2255c" font-size="13">A</text><circle cx="256" cy="74" r="4" fill="#c2255c"/><text x="262" y="68" font-weight="700" fill="#c2255c" font-size="13">B</text><circle cx="48" cy="230" r="4" fill="#c2255c"/><text x="54" y="224" font-weight="700" fill="#c2255c" font-size="13">C</text><circle cx="230" cy="256" r="4" fill="#c2255c"/><text x="236" y="250" font-weight="700" fill="#c2255c" font-size="13">D</text><circle cx="126" cy="178" r="4" fill="#c2255c"/><text x="132" y="172" font-weight="700" fill="#c2255c" font-size="13">E</text><circle cx="178" cy="100" r="4" fill="#c2255c"/><text x="184" y="94" font-weight="700" fill="#c2255c" font-size="13">F</text><circle cx="308" cy="308" r="4" fill="#c2255c"/><text x="314" y="302" font-weight="700" fill="#c2255c" font-size="13">G</text><circle cx="100" cy="282" r="4" fill="#c2255c"/><text x="106" y="276" font-weight="700" fill="#c2255c" font-size="13">H</text><circle cx="282" cy="126" r="4" fill="#c2255c"/><text x="288" y="120" font-weight="700" fill="#c2255c" font-size="13">I</text><circle cx="178" cy="282" r="4" fill="#c2255c"/><text x="184" y="276" font-weight="700" fill="#c2255c" font-size="13">J</text><circle cx="22" cy="100" r="4" fill="#c2255c"/><text x="28" y="94" font-weight="700" fill="#c2255c" font-size="13">K</text><circle cx="204" cy="204" r="4" fill="#c2255c"/><text x="210" y="198" font-weight="700" fill="#c2255c" font-size="13">L</text></g></svg>
+```
+
+```{math-exercise}
+#| label: k6-ganz-ko-3
+#| field-labels: x1, y1, x2, y2, x3, y3
+#| zufall: |
+#|   i = 1..4
+#|   n1 = ({"A","B","C","D"})[i]
+#|   n2 = ({"E","F","G","H"})[i]
+#|   n3 = ({"I","J","K","L"})[i]
+#|   x1 = ({-4,3,-5,2})[i]
+#|   y1 = ({5,4,-2,-3})[i]
+#|   x2 = ({-2,0,5,-3})[i]
+#|   y2 = ({0,3,-5,-4})[i]
+#|   x3 = ({4,0,-6,1})[i]
+#|   y3 = ({2,-4,3,-1})[i]
+Lies die Koordinaten der Punkte ${{n1}}$, ${{n2}}$ und ${{n3}}$ ab.
+
+${{n1}}($_[{{x1}}]$\mid$_[{{y1}}]$)$
+
+${{n2}}($_[{{x2}}]$\mid$_[{{y2}}]$)$
+
+${{n3}}($_[{{x3}}]$\mid$_[{{y3}}]$)$
+#| loesung
+${{n1}}({{x1}} \mid {{y1}})$, ${{n2}}({{x2}} \mid {{y2}})$, ${{n3}}({{x3}} \mid {{y3}})$
+
+Liegt ein Punkt auf einer Achse, ist eine Koordinate $0$.
+```
+
+::: {.hint}
+Achte auf Punkte, die genau auf einer Achse liegen: Eine Koordinate ist dann $0$.
+:::
+
+**Aufgabe 4** ★★ 🗺️ Sachaufgabe: Ein Weg auf dem Stadtplan
+
+```{math-exercise}
+#| label: k6-ganz-ko-4
+#| field-labels: x, y
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   p = {1, 2}
+#|   q = {1, 2}
+#|   rx = p == 1 and "links" or "rechts"
+#|   ry = q == 1 and "unten" or "oben"
+#|   sx = p == 1 and -1 or 1
+#|   sy = q == 1 and -1 or 1
+#|   n = {"Mia", "Ben", "Aylin", "Emil"}
+Auf dem Stadtplan ist der Marktplatz der Ursprung $O(0 \mid 0)$, ein Kästchen steht für $100\,\text{m}$. {{n}} geht vom Marktplatz ${{a}}$ Kästchen nach {{rx}} und dann ${{b}}$ Kästchen nach {{ry}}. Wo liegt {{n}}s Ziel?
+
+Ziel: $($_[{{sx*a}}]$\mid$_[{{sy*b}}]$)$
+#| loesung
+Nach {{rx}} ist die $x$-Koordinate {{sx == -1 and "negativ" or "positiv"}}: ${{sx*a}}$. Nach {{ry}} ist die $y$-Koordinate {{sy == -1 and "negativ" or "positiv"}}: ${{sy*b}}$.
+
+Das Ziel liegt bei $({{sx*a}} \mid {{sy*b}})$.
+```
+
+::: {.hint}
+Links und unten sind negative Richtungen, rechts und oben positive.
+:::
+
+**Aufgabe 5** ★★★ 📏 Wie lang ist die Strecke?
+
+```{math-exercise}
+#| label: k6-ganz-ko-5
+#| field-labels: Länge
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   y = -7..7
+#|   n = {"P", "S", "M"}
+Die Punkte ${{n}}(-{{a}} \mid {{y}})$ und $Q({{b}} \mid {{y}})$ liegen auf einer waagerechten Linie. Wie lang ist die Strecke ${{n}}Q$ (ein Kästchen ist $1$ Längeneinheit)?
+
+_[{{a+b}}] Längeneinheiten
+#| loesung
+Beide Punkte haben dieselbe $y$-Koordinate. Die $y$-Achse liegt dazwischen: ${{a}}$ Kästchen bis zur $y$-Achse und ${{b}}$ von dort bis $Q$.
+
+${{a}} + {{b}} = {{a+b}}$ Längeneinheiten.
+```
+
+::: {.hint}
+Liegt die $y$-Achse zwischen den Punkten? Dann zählst du beide Wege zusammen.
+:::
+
+## 2 · Quadranten und Achsen
+
+Die vier Quadranten erkennst du an den **Vorzeichen** der Koordinaten:
+
+| Quadrant | $x$ | $y$ |
+|:--|:-:|:-:|
+| I (oben rechts) | $+$ | $+$ |
+| II (oben links) | $-$ | $+$ |
+| III (unten links) | $-$ | $-$ |
+| IV (unten rechts) | $+$ | $-$ |
+
+### Vorgemacht
+
+::: {.schrittweise titel="🧭 In welchem Quadranten liegt P(−3 | −2)?"}
+Bestimme den Quadranten des Punktes $P(-3 \mid -2)$.
+
+::: {.schritt frage="Wohin zeigt die x-Koordinate?"}
+$x = -3$ ist negativ: Der Punkt liegt **links** von der $y$-Achse.
+:::
+
+::: {.schritt frage="Wohin zeigt die y-Koordinate?"}
+$y = -2$ ist negativ: Der Punkt liegt **unterhalb** der $x$-Achse.
+:::
+
+::: {.schritt}
+Links und unten: **Quadrant III**.
+
+::: {.warum}
+Die Nummerierung geht gegen den Uhrzeigersinn: oben rechts I, oben links II, unten links III, unten rechts IV.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ In welchem Quadranten?
+
+```{math-exercise}
+#| label: k6-ganz-quad-1
+#| field-labels: Quadrant
+#| zufall: |
+#|   x = {-9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+#|   y = {-9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+#|   q = (x > 0 and y > 0) and 1 or ((x < 0 and y > 0) and 2 or ((x < 0 and y < 0) and 3 or 4))
+#|   r = ({"I", "II", "III", "IV"})[q]
+In welchem Quadranten liegt der Punkt $P({{x}} \mid {{y}})$? Gib die Nummer an: I = $1$, II = $2$, III = $3$, IV = $4$.
+
+Quadrant: _[{{q}}]
+#| loesung
+$x = {{x}}$ liegt {{x < 0 and "links" or "rechts"}}, $y = {{y}}$ liegt {{y < 0 and "unten" or "oben"}}: Quadrant {{r}}, also die Nummer ${{q}}$.
+```
+
+::: {.hint}
+Schau dir nur die Vorzeichen an. Plus/Plus ist oben rechts.
+:::
+
+**Aufgabe 2** ★ Vier Punkte – vier Quadranten
+
+```{math-exercise}
+#| label: k6-ganz-quad-2
+#| field-labels: A, B, C, D
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+#|   c = 1..9
+#|   d = 1..9
+#|   e = 1..9
+#|   f = 1..9
+#|   g = 1..9
+#|   h = 1..9
+#|   o = 1..4
+#|   q1 = ({1,2,3,4})[o]
+#|   q2 = ({2,3,4,1})[o]
+#|   q3 = ({3,4,1,2})[o]
+#|   q4 = ({4,1,2,3})[o]
+#|   x1 = (q1 == 1 or q1 == 4) and a or -a
+#|   y1 = (q1 == 1 or q1 == 2) and b or -b
+#|   x2 = (q2 == 1 or q2 == 4) and c or -c
+#|   y2 = (q2 == 1 or q2 == 2) and d or -d
+#|   x3 = (q3 == 1 or q3 == 4) and e or -e
+#|   y3 = (q3 == 1 or q3 == 2) and f or -f
+#|   x4 = (q4 == 1 or q4 == 4) and g or -g
+#|   y4 = (q4 == 1 or q4 == 2) and h or -h
+Gib für jeden Punkt die Nummer des Quadranten an.
+
+a) $A({{x1}} \mid {{y1}})$: _[{{q1}}]
+b) $B({{x2}} \mid {{y2}})$: _[{{q2}}]
+c) $C({{x3}} \mid {{y3}})$: _[{{q3}}]
+d) $D({{x4}} \mid {{y4}})$: _[{{q4}}]
+#| loesung
+a) Quadrant {{q1}} b) Quadrant {{q2}} c) Quadrant {{q3}} d) Quadrant {{q4}}
+
+Plus/Plus: I, Minus/Plus: II, Minus/Minus: III, Plus/Minus: IV.
+```
+
+::: {.hint}
+Plus/Plus oben rechts (I), dann gegen den Uhrzeigersinn weiterzählen.
+:::
+
+**Aufgabe 3** ★★ Auf welcher Achse?
+
+```{math-exercise}
+#| label: k6-ganz-quad-3
+#| mode: string_ci
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = {-9, -7, -5, -3, 2, 4, 6, 8}
+#|   b = {-8, -6, -4, -2, 3, 5, 7, 9}
+#|   c = {-9, -6, -3, 3, 6, 9}
+#|   d = {-8, -5, -2, 2, 5, 8}
+#|   u1 = {0, 1}
+#|   u2 = {0, 1}
+#|   u3 = {0, 1}
+#|   u4 = {0, 1}
+#|   x1 = u1 == 1 and a or 0
+#|   y1 = u1 == 1 and 0 or a
+#|   x2 = u2 == 1 and b or 0
+#|   y2 = u2 == 1 and 0 or b
+#|   x3 = u3 == 1 and c or 0
+#|   y3 = u3 == 1 and 0 or c
+#|   x4 = u4 == 1 and d or 0
+#|   y4 = u4 == 1 and 0 or d
+#|   w1 = u1 == 1 and "x" or "y"
+#|   w2 = u2 == 1 and "x" or "y"
+#|   w3 = u3 == 1 and "x" or "y"
+#|   w4 = u4 == 1 and "x" or "y"
+Auf welcher Achse liegt der Punkt? Schreibe `x` für die $x$-Achse oder `y` für die $y$-Achse.
+
+a) $P({{x1}} \mid {{y1}})$: __[{{w1}}]
+b) $Q({{x2}} \mid {{y2}})$: __[{{w2}}]
+c) $R({{x3}} \mid {{y3}})$: __[{{w3}}]
+d) $S({{x4}} \mid {{y4}})$: __[{{w4}}]
+#| loesung
+Ist $y = 0$, liegt der Punkt auf der $x$-Achse. Ist $x = 0$, liegt er auf der $y$-Achse.
+
+a) {{w1}}-Achse b) {{w2}}-Achse c) {{w3}}-Achse d) {{w4}}-Achse
+```
+
+::: {.hint}
+Welche Koordinate ist $0$? Wer nichts nach oben oder unten geht, bleibt auf der $x$-Achse.
+:::
+
+**Aufgabe 4** ★★ 🌳 Sachaufgabe: Der Garten
+
+```{math-exercise}
+#| label: k6-ganz-quad-4
+#| field-labels: links vom Tor, unterhalb vom Tor
+#| zufall: |
+#|   x1 = {-6, -5, -4, -3, -2, 2, 3, 4, 5, 6}
+#|   y1 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   x2 = {-6, -5, -4, -3, -2, 2, 3, 4, 5, 6}
+#|   y2 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   x3 = {-6, -5, -4, -3, -2, 2, 3, 4, 5, 6}
+#|   y3 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   x4 = {-6, -5, -4, -3, -2, 2, 3, 4, 5, 6}
+#|   y4 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   l = (x1 < 0 and 1 or 0) + (x2 < 0 and 1 or 0) + (x3 < 0 and 1 or 0) + (x4 < 0 and 1 or 0)
+#|   u = (y1 < 0 and 1 or 0) + (y2 < 0 and 1 or 0) + (y3 < 0 and 1 or 0) + (y4 < 0 and 1 or 0)
+Auf der Gartenskizze ist das Gartentor der Ursprung $(0 \mid 0)$. Die Skizze zeigt: Apfelbaum $({{x1}} \mid {{y1}})$, Gemüsebeet $({{x2}} \mid {{y2}})$, Teich $({{x3}} \mid {{y3}})$ und Sitzbank $({{x4}} \mid {{y4}})$.
+
+Wie viele der vier Orte liegen links vom Tor? _[{{l}}]
+
+Wie viele liegen unterhalb vom Tor? _[{{u}}]
+#| loesung
+Links vom Tor liegen die Orte mit negativer $x$-Koordinate: ${{l}}$ Stück.
+
+Unterhalb vom Tor liegen die Orte mit negativer $y$-Koordinate: ${{u}}$ Stück.
+```
+
+::: {.hint}
+Links heißt $x \lt 0$, unterhalb heißt $y \lt 0$. Prüfe jeden Ort einzeln.
+:::
+
+**Aufgabe 5** ★★★ 🔍 Den Punkt aus der Beschreibung finden
+
+```{math-exercise}
+#| label: k6-ganz-quad-5
+#| field-labels: x, y
+#| zufall: |
+#|   q = 1..4
+#|   a = 2..9
+#|   b = 2..9
+#|   r = ({"I", "II", "III", "IV"})[q]
+#|   sx = ({1, -1, -1, 1})[q]
+#|   sy = ({1, 1, -1, -1})[q]
+Ein Punkt $P$ liegt im Quadranten {{r}}. Er ist ${{a}}$ Kästchen von der $x$-Achse und ${{b}}$ Kästchen von der $y$-Achse entfernt. Wie lauten seine Koordinaten?
+
+$P($_[{{sx*b}}]$\mid$_[{{sy*a}}]$)$
+#| loesung
+Der Abstand zur $y$-Achse steht in der $x$-Koordinate: ${{b}}$. Der Abstand zur $x$-Achse steht in der $y$-Koordinate: ${{a}}$.
+
+Im Quadranten {{r}} sind $x$ {{sx == 1 and "positiv" or "negativ"}} und $y$ {{sy == 1 and "positiv" or "negativ"}}: $P({{sx*b}} \mid {{sy*a}})$.
+```
+
+::: {.hint}
+Vorsicht: Der Abstand zur $x$-Achse ist die $y$-Koordinate (und umgekehrt). Die Vorzeichen kommen vom Quadranten.
+:::
+
+## 3 · Spiegeln an den Achsen
+
+Eine Achse wirkt wie ein Spiegel. Beim Spiegeln an der **$x$-Achse** wechselt die $y$-Koordinate ihr Vorzeichen, beim Spiegeln an der **$y$-Achse** die $x$-Koordinate.
+
+::: {.merke}
+- Spiegeln an der $x$-Achse: $P(x \mid y) \to P'(x \mid -y)$.
+- Spiegeln an der $y$-Achse: $P(x \mid y) \to P'(-x \mid y)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="🪞 Spiegle P(3 | 2) an der x-Achse"}
+Welche Koordinaten hat der Bildpunkt $P'$?
+
+::: {.schritt frage="Wie weit ist P von der x-Achse entfernt?"}
+$P$ ist $2$ Kästchen **über** der $x$-Achse.
+:::
+
+::: {.schritt frage="Wo liegt dann P'?"}
+Der Bildpunkt liegt genauso weit auf der anderen Seite: $2$ Kästchen **unter** der $x$-Achse. Die $x$-Koordinate bleibt $3$.
+:::
+
+::: {.schritt}
+$P'(3 \mid -2)$.
+
+::: {.warum}
+Spiegelpunkte haben denselben Abstand zur Achse, liegen aber auf verschiedenen Seiten. Bei der Spiegelung an der $y$-Achse wäre es $P'(-3 \mid 2)$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Spiegle an der $x$-Achse.
+
+```{math-exercise}
+#| label: k6-ganz-sp-1
+#| field-labels: x1, y1, x2, y2, x3, y3
+#| zufall: |
+#|   a1 = -8..8
+#|   b1 = 1..8
+#|   a2 = -8..8
+#|   b2 = -8..-1
+#|   a3 = -8..8
+#|   b3 = 1..8
+Gib die Koordinaten der Bildpunkte an.
+
+a) $A({{a1}} \mid {{b1}}) \to A'($_[{{a1}}]$\mid$_[{{-b1}}]$)$
+
+b) $B({{a2}} \mid {{b2}}) \to B'($_[{{a2}}]$\mid$_[{{-b2}}]$)$
+
+c) $C({{a3}} \mid {{b3}}) \to C'($_[{{a3}}]$\mid$_[{{-b3}}]$)$
+#| loesung
+Die $x$-Koordinate bleibt, die $y$-Koordinate wechselt ihr Vorzeichen:
+
+$A'({{a1}} \mid {{-b1}})$, $B'({{a2}} \mid {{-b2}})$, $C'({{a3}} \mid {{-b3}})$
+```
+
+::: {.hint}
+Bei der Spiegelung an der $x$-Achse ändert sich nur die $y$-Koordinate.
+:::
+
+**Aufgabe 2** ★ Spiegle an der $y$-Achse.
+
+```{math-exercise}
+#| label: k6-ganz-sp-2
+#| field-labels: x1, y1, x2, y2, x3, y3
+#| zufall: |
+#|   a1 = 1..8
+#|   b1 = -8..8
+#|   a2 = -8..-1
+#|   b2 = -8..8
+#|   a3 = 1..8
+#|   b3 = -8..8
+Gib die Koordinaten der Bildpunkte an.
+
+a) $A({{a1}} \mid {{b1}}) \to A'($_[{{-a1}}]$\mid$_[{{b1}}]$)$
+
+b) $B({{a2}} \mid {{b2}}) \to B'($_[{{-a2}}]$\mid$_[{{b2}}]$)$
+
+c) $C({{a3}} \mid {{b3}}) \to C'($_[{{-a3}}]$\mid$_[{{b3}}]$)$
+#| loesung
+Die $y$-Koordinate bleibt, die $x$-Koordinate wechselt ihr Vorzeichen:
+
+$A'({{-a1}} \mid {{b1}})$, $B'({{-a2}} \mid {{b2}})$, $C'({{-a3}} \mid {{b3}})$
+```
+
+::: {.hint}
+Bei der Spiegelung an der $y$-Achse ändert sich nur die $x$-Koordinate.
+:::
+
+**Aufgabe 3** ★★ 🔲 Der vierte Eckpunkt
+
+```{math-exercise}
+#| label: k6-ganz-sp-3
+#| field-labels: x, y
+#| zufall: |
+#|   a = 1..8
+#|   b = 1..8
+#|   c = 1..8
+#|   d = 1..8
+Ein Rechteck $ABCD$ hat seine Seiten parallel zu den Achsen. Drei Ecken sind $A(-{{a}} \mid -{{b}})$, $B({{c}} \mid -{{b}})$ und $C({{c}} \mid {{d}})$. Welche Koordinaten hat $D$?
+
+$D($_[-{{a}}]$\mid$_[{{d}}]$)$
+#| loesung
+$D$ liegt über $A$ (gleiche $x$-Koordinate $-{{a}}$) und links von $C$ (gleiche $y$-Koordinate ${{d}}$).
+
+$D(-{{a}} \mid {{d}})$
+```
+
+::: {.hint}
+Bei einem Rechteck mit achsenparallelen Seiten teilt jede Ecke eine Koordinate mit ihren Nachbarn.
+:::
+
+**Aufgabe 4** ★★ ⚽ Sachaufgabe: Das Hallenfeld
+
+```{math-exercise}
+#| label: k6-ganz-sp-4
+#| field-labels: Länge, Breite
+#| zufall: |
+#|   a = 10..20
+#|   b = 6..12
+Ein Hallenfußballfeld ist im Koordinatensystem eingezeichnet (ein Kästchen ist $1\,\text{m}$). Seine Ecken sind $(-{{a}} \mid -{{b}})$, $({{a}} \mid -{{b}})$, $({{a}} \mid {{b}})$ und $(-{{a}} \mid {{b}})$. Wie lang und wie breit ist das Feld?
+
+Länge (in $x$-Richtung): _[{{2*a}}] m Breite (in $y$-Richtung): _[{{2*b}}] m
+#| loesung
+Von $-{{a}}$ bis ${{a}}$ sind es ${{a}} + {{a}} = {{2*a}}$ Meter, von $-{{b}}$ bis ${{b}}$ sind es ${{b}} + {{b}} = {{2*b}}$ Meter.
+```
+
+::: {.hint}
+Die Achse liegt in der Mitte des Feldes, die Ecken sind gleich weit von ihr entfernt.
+:::
+
+**Aufgabe 5** ★★★ 🔄 Zweimal spiegeln
+
+```{math-exercise}
+#| label: k6-ganz-sp-5
+#| field-labels: x, y
+#| zufall: |
+#|   a = {-8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8}
+#|   b = {-8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8}
+#|   p = {1, 2}
+#|   w1 = p == 1 and "$x$-Achse" or "$y$-Achse"
+#|   w2 = p == 1 and "$y$-Achse" or "$x$-Achse"
+#|   rx = -a
+#|   ry = -b
+Der Punkt $P({{a}} \mid {{b}})$ wird zuerst an der {{w1}} und dann das Bild an der {{w2}} gespiegelt. Wie lauten die Koordinaten des Endpunkts?
+
+$P''($_[{{rx}}]$\mid$_[{{ry}}]$)$
+#| loesung
+Erst wechselt eine Koordinate das Vorzeichen, dann die andere: Am Ende haben **beide** Koordinaten das Vorzeichen gewechselt.
+
+$P''({{rx}} \mid {{ry}})$
+```
+
+::: {.hint}
+Spiegle zweimal nacheinander und schreibe den Zwischenpunkt auf.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Gitterpunkte im Rechteck
+
+```{math-exercise}
+#| label: k6-ganz-sp-6
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..4
+#|   c = 2..5
+#|   d = 2..4
+Ein Rechteck hat die Ecken $(-{{a}} \mid -{{b}})$ und $({{c}} \mid {{d}})$ (Seiten parallel zu den Achsen). Wie viele Punkte mit **ganzzahligen** Koordinaten liegen **im Inneren** (nicht auf dem Rand)?
+
+_[{{(a+c-1)*(b+d-1)}}] Punkte
+#| loesung
+$x$ geht von ${{-a+1}}$ bis ${{c-1}}$: das sind ${{a+c-1}}$ Werte. $y$ geht von ${{-b+1}}$ bis ${{d-1}}$: das sind ${{b+d-1}}$ Werte.
+
+${{a+c-1}} \cdot {{b+d-1}} = {{(a+c-1)*(b+d-1)}}$ Punkte.
+```
+
+::: {.hint}
+Zähle erst, wie viele ganze $x$-Werte und wie viele $y$-Werte im Inneren liegen. Die $0$ gehört dazu.
+:::
