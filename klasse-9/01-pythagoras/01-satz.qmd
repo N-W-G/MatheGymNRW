@@ -113,9 +113,176 @@ $$a^2 + b^2 = c^2$$
 Kathete gesucht: $a = \sqrt{c^2 - b^2}$.
 :::
 
-## Deine Aufgaben
+Der Satz gilt nur, wenn du die Seiten richtig zuordnest. Deshalb beginnen wir mit dem Erkennen, dann geht es ums Rechnen: erst die Hypotenuse, dann eine Kathete.
 
-**Aufgabe 1:** Berechne die [Hypotenuse]{.begriff} $c$.
+## 1 · Katheten und Hypotenuse erkennen
+
+Bevor du rechnest, musst du wissen, welche Seite welche ist. Die Hypotenuse liegt dem rechten Winkel **gegenüber**, die beiden Katheten **bilden** ihn. Die Buchstaben ändern sich von Aufgabe zu Aufgabe, die Rolle der Seite nicht.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Seite ist die Hypotenuse?"}
+In einem Dreieck $UVW$ liegt der rechte Winkel bei $V$. Welche Seite ist die Hypotenuse, und wie lautet der Satz?
+
+::: {.schritt frage="Welche Seite liegt dem rechten Winkel gegenüber?"}
+Der rechte Winkel ist bei $V$. Gegenüber liegt die Seite $UW$, sie ist die **Hypotenuse**. Die Seiten $UV$ und $VW$ sind die Katheten.
+:::
+
+::: {.schritt frage="Wie lautet der Satz für dieses Dreieck?"}
+Die beiden Kathetenquadrate ergeben das Hypotenusenquadrat: $UV^2 + VW^2 = UW^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Wo liegt in den drei Dreiecken die Hypotenuse? Schreibe den Buchstaben der Seite, die dem rechten Winkel gegenüberliegt.
+
+{{< include _svg/erkennen.html >}}
+
+```{math-exercise}
+#| label: k9-pyth-satz-6
+#| mode: string_ci
+#| field-labels: Dreieck 1, Dreieck 2, Dreieck 3
+Dreieck 1: _[r]
+
+Dreieck 2: _[v]
+
+Dreieck 3: _[l]
+```
+
+::: {.hint}
+Suche zuerst das Zeichen für den rechten Winkel. Die Seite, die diesen Winkel nicht berührt, ist die Hypotenuse.
+:::
+
+::: {.solution}
+Dreieck 1: $r$ (gegenüber dem rechten Winkel). Dreieck 2: $v$. Dreieck 3: $l$.
+:::
+
+**Aufgabe 2** ★ 🟦
+
+```{math-exercise}
+#| label: k9-pyth-satz-7
+#| field-labels: Fläche, Länge
+#| zufall: |
+#|   m = 2..3
+#|   n = 1..2
+#|   bedingung: n < m
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+In einem rechtwinkligen Dreieck haben die Quadrate über den Katheten die Flächeninhalte ${{a*a}}\,\text{cm}^2$ und ${{b*b}}\,\text{cm}^2$.
+
+a) Wie groß ist der Flächeninhalt des Quadrats über der Hypotenuse? _[{{c*c}}] cm²
+
+b) Wie lang ist die Hypotenuse? _[{{c}}] cm
+#| loesung
+a) ${{a*a}} + {{b*b}} = {{c*c}}$, also ${{c*c}}\,\text{cm}^2$. b) Die Seite des Quadrats mit dem Flächeninhalt ${{c*c}}\,\text{cm}^2$ ist $\sqrt{ {{c*c}} } = {{c}}\,\text{cm}$ lang.
+```
+
+::: {.hint}
+Die beiden Kathetenquadrate zusammen sind so groß wie das Hypotenusenquadrat. Die Seitenlänge eines Quadrats ist die Wurzel aus seinem Flächeninhalt.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k9-pyth-satz-8
+#| mode: string_ci
+#| zufall: |
+#|   r = {"A", "B", "C"}
+#|   h = (r == "A") and "BC" or ((r == "B") and "AC" or "AB")
+Das Dreieck $ABC$ hat bei ${{r}}$ einen rechten Winkel. Welche Seite ist die Hypotenuse? Schreibe die beiden Buchstaben in alphabetischer Reihenfolge, zum Beispiel `AB`.
+
+Hypotenuse: _[{{h}}]
+#| loesung
+Der rechte Winkel liegt bei ${{r}}$. Gegenüber liegt die Seite ${{h}}$, sie ist die Hypotenuse.
+```
+
+::: {.hint}
+Die Hypotenuse verbindet die beiden Ecken, an denen **kein** rechter Winkel ist.
+:::
+
+**Aufgabe 4** ★★ 🟦
+
+```{math-exercise}
+#| label: k9-pyth-satz-9
+#| field-labels: Quadrat, Länge
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   s = {0, 1}
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Das Quadrat über der Hypotenuse hat den Flächeninhalt ${{c*c}}\,\text{cm}^2$, das Quadrat über einer Kathete ${{p*p}}\,\text{cm}^2$.
+
+a) Wie groß ist das Quadrat über der anderen Kathete? _[{{q*q}}] cm²
+
+b) Wie lang ist die andere Kathete? _[{{q}}] cm
+#| loesung
+a) Die beiden Kathetenquadrate ergeben das Hypotenusenquadrat: ${{c*c}} - {{p*p}} = {{q*q}}$, also ${{q*q}}\,\text{cm}^2$. b) $\sqrt{ {{q*q}} } = {{q}}\,\text{cm}$.
+```
+
+::: {.hint}
+Hier ist ein Kathetenquadrat gesucht. Du ziehst also das bekannte Kathetenquadrat vom Hypotenusenquadrat **ab**.
+:::
+
+**Aufgabe 5** ★★★ 🔍 Fehler finden
+
+Zwei Rechenwege enthalten je einen Fehler. Rechne richtig.
+
+```{math-exercise}
+#| label: k9-pyth-satz-10
+#| field-labels: Mia, Lea
+a) Mia hat im Dreieck mit den Katheten $6\,\text{cm}$ und $8\,\text{cm}$ gerechnet: $c = 6 + 8 = 14\,\text{cm}$. Richtig ist $c =$ _[10] cm
+
+b) Lea hat bei den Katheten $5\,\text{cm}$ und $12\,\text{cm}$ gerechnet: $c = 5^2 + 12^2 = 169\,\text{cm}$. Richtig ist $c =$ _[13] cm
+```
+
+::: {.hint}
+Es wird erst quadriert und addiert. Danach fehlt noch ein Schritt, um von der Quadratfläche zur Seitenlänge zu kommen.
+:::
+
+::: {.solution}
+a) Mia hat die Seiten addiert, statt zu quadrieren: $\sqrt{36 + 64} = \sqrt{100} = 10\,\text{cm}$. b) Lea hat die Wurzel vergessen: $169$ ist das Quadrat von $c$, also $c = \sqrt{169} = 13\,\text{cm}$.
+:::
+
+## 2 · Die Hypotenuse berechnen
+
+Sind beide Katheten bekannt, quadrierst du sie, **addierst** und ziehst die Wurzel.
+
+::: {.merke}
+Hypotenuse gesucht: $c = \sqrt{a^2 + b^2}$
+
+Das Ergebnis ist immer **länger** als jede Kathete. Ist es kürzer, hast du etwas falsch gemacht.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Hypotenuse berechnen"}
+Die Katheten eines rechtwinkligen Dreiecks sind $a = 4\,\text{cm}$ und $b = 7\,\text{cm}$. Wie lang ist die Hypotenuse?
+
+::: {.schritt frage="Welche Gleichung stellst du auf?"}
+$c^2 = a^2 + b^2 = 4^2 + 7^2 = 16 + 49 = 65$.
+:::
+
+::: {.schritt frage="Wie kommst du von $c^2$ zu $c$?"}
+Wurzel ziehen: $c = \sqrt{65} \approx 8{,}06\,\text{cm}$.
+
+::: {.warum}
+Ist $c^2 = 65$, dann ist $c$ die positive Zahl, die mit sich selbst multipliziert $65$ ergibt. Das ist die Wurzel aus $65$. Mit dem Taschenrechner erhältst du $8{,}0622\ldots$ und rundest auf zwei Nachkommastellen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Berechne die [Hypotenuse]{.begriff} $c$.
 
 ```{math-exercise}
 #| label: k9-pyth-satz-1
@@ -132,7 +299,140 @@ $c = \sqrt{a^2 + b^2}$.
 a) $\sqrt{25} = 5$ b) $\sqrt{169} = 13$
 :::
 
-**Aufgabe 2:** Hypotenuse $c = 10\,\text{cm}$, Kathete $a = 6\,\text{cm}$. Wie lang ist $b$?
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k9-pyth-satz-11
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Die Katheten eines rechtwinkligen Dreiecks sind ${{p}}\,\text{cm}$ und ${{q}}\,\text{cm}$ lang. Wie lang ist die Hypotenuse?
+
+$c =$ _[{{c}}] cm
+#| loesung
+$c^2 = {{p}}^2 + {{q}}^2 = {{p*p}} + {{q*q}} = {{c*c}}$, also $c = \sqrt{ {{c*c}} } = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Quadriere beide Katheten, addiere und ziehe die Wurzel.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k9-pyth-satz-12
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 2..12
+#|   b = 3..12
+#|   bedingung: a != b
+#|   c = round(sqrt(a*a+b*b), 2)
+Berechne die Hypotenuse. Runde auf zwei Nachkommastellen.
+
+Katheten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$: $c =$ _[{{c}}] cm
+#| loesung
+$c = \sqrt{ {{a}}^2 + {{b}}^2 } = \sqrt{ {{a*a+b*b}} } \approx {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Das Ergebnis ist keine ganze Zahl. Rechne mit dem Taschenrechner und runde am Ende.
+:::
+
+**Aufgabe 9** ★★ 📐
+
+```{math-exercise}
+#| label: k9-pyth-satz-3
+Wie lang ist die Diagonale eines Rechtecks mit den Seiten $8\,\text{cm}$ und $15\,\text{cm}$?
+
+_[17] cm
+```
+
+::: {.hint}
+Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke. Sie ist die Hypotenuse.
+:::
+
+::: {.solution}
+$\sqrt{64 + 225} = \sqrt{289} = 17\,\text{cm}$.
+:::
+
+**Aufgabe 10** ★★ 🛹 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-satz-13
+#| mode: numeric
+#| tolerance: 0.01
+Eine Skateboard-Rampe ist waagerecht $3{,}6\,\text{m}$ lang und oben $1{,}5\,\text{m}$ hoch. Wie lang ist die schräge Fahrfläche?
+
+_[3.9] m
+```
+
+::: {.hint}
+Die Fahrfläche liegt dem rechten Winkel gegenüber.
+:::
+
+::: {.solution}
+$\sqrt{3{,}6^2 + 1{,}5^2} = \sqrt{12{,}96 + 2{,}25} = \sqrt{15{,}21} = 3{,}9\,\text{m}$.
+:::
+
+**Aufgabe 11** ★★★ Zwei Dreiecke hintereinander
+
+```{math-exercise}
+#| label: k9-pyth-satz-14
+#| field-labels: AC, AD
+Im Dreieck $ABC$ ist der rechte Winkel bei $B$, es gilt $AB = 9\,\text{cm}$ und $BC = 12\,\text{cm}$. Im Dreieck $ACD$ ist der rechte Winkel bei $C$, und es gilt $CD = 8\,\text{cm}$.
+
+a) $AC =$ _[15] cm
+
+b) $AD =$ _[17] cm
+```
+
+::: {.hint}
+Erst das eine Dreieck, dann das andere. Die Hypotenuse des ersten Dreiecks ist im zweiten eine Kathete.
+:::
+
+::: {.solution}
+a) $AC = \sqrt{81 + 144} = \sqrt{225} = 15\,\text{cm}$. b) $AD = \sqrt{15^2 + 8^2} = \sqrt{289} = 17\,\text{cm}$.
+:::
+
+## 3 · Eine Kathete berechnen
+
+Ist die Hypotenuse bekannt und eine Kathete gesucht, wird der Satz umgestellt. Jetzt **subtrahierst** du.
+
+::: {.merke}
+Kathete gesucht: $a = \sqrt{c^2 - b^2}$ und $b = \sqrt{c^2 - a^2}$
+
+Die Hypotenuse steht in der Wurzel immer **vorn**, die andere Kathete wird abgezogen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kathete berechnen"}
+Die Hypotenuse ist $c = 13\,\text{cm}$ lang, eine Kathete $a = 5\,\text{cm}$. Wie lang ist die Kathete $b$?
+
+::: {.schritt frage="Wie lautet die Gleichung, und wie stellst du um?"}
+$a^2 + b^2 = c^2$, also $b^2 = c^2 - a^2 = 13^2 - 5^2 = 169 - 25 = 144$.
+:::
+
+::: {.schritt frage="Und die Länge?"}
+$b = \sqrt{144} = 12\,\text{cm}$.
+
+::: {.warum}
+Das Hypotenusenquadrat ist das größte der drei Quadrate. Zieht man davon das bekannte Kathetenquadrat ab, bleibt das gesuchte Kathetenquadrat übrig.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Hypotenuse $c = 10\,\text{cm}$, Kathete $a = 6\,\text{cm}$. Wie lang ist $b$?
 
 ```{math-exercise}
 #| label: k9-pyth-satz-2
@@ -147,26 +447,60 @@ $b^2 = 100 - 36$.
 $\sqrt{64} = 8\,\text{cm}$.
 :::
 
-**Aufgabe 3:** Wie lang ist die Diagonale eines Rechtecks mit den Seiten $8\,\text{cm}$ und $15\,\text{cm}$?
+**Aufgabe 13** ★
 
 ```{math-exercise}
-#| label: k9-pyth-satz-3
-_[17] cm
+#| label: k9-pyth-satz-15
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Ein rechtwinkliges Dreieck hat die Hypotenuse $c = {{c}}\,\text{cm}$ und eine Kathete mit ${{p}}\,\text{cm}$. Wie lang ist die andere Kathete?
+
+_[{{q}}] cm
+#| loesung
+$x^2 = {{c}}^2 - {{p}}^2 = {{c*c}} - {{p*p}} = {{q*q}}$, also $x = \sqrt{ {{q*q}} } = {{q}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke.
+Die Hypotenuse ist gegeben. Du ziehst das Quadrat der bekannten Kathete vom Hypotenusenquadrat ab.
 :::
 
-::: {.solution}
-$\sqrt{64 + 225} = \sqrt{289} = 17\,\text{cm}$.
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k9-pyth-satz-16
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   c = 9..20
+#|   a = 3..8
+#|   b = round(sqrt(c*c-a*a), 2)
+Eine Kathete ist ${{a}}\,\text{cm}$ lang, die Hypotenuse ${{c}}\,\text{cm}$. Berechne die andere Kathete auf zwei Nachkommastellen genau.
+
+_[{{b}}] cm
+#| loesung
+$b = \sqrt{ {{c}}^2 - {{a}}^2 } = \sqrt{ {{c*c-a*a}} } \approx {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Subtrahiere die Quadrate, bevor du die Wurzel ziehst.
 :::
 
-**Aufgabe 4:** Eine $5\,\text{m}$ lange Leiter steht $1{,}4\,\text{m}$ von einer Wand entfernt. Wie hoch reicht sie? (auf 2 Nachkommastellen)
+**Aufgabe 15** ★★ 🪜 Sachaufgabe
 
 ```{math-exercise}
 #| label: k9-pyth-satz-4
 #| mode: numeric
+#| tolerance: 0.01
+Eine $5\,\text{m}$ lange Leiter steht $1{,}4\,\text{m}$ von einer Wand entfernt. Wie hoch reicht sie? (auf 2 Nachkommastellen)
+
 _[4.80] m
 ```
 
@@ -178,10 +512,12 @@ Die Leiter ist die Hypotenuse.
 $\sqrt{25 - 1{,}96} = \sqrt{23{,}04} = 4{,}8\,\text{m}$.
 :::
 
-**Aufgabe 5:** ⭐ Ein Fernseher wird mit „55 Zoll“ beworben – das ist die Diagonale. Der Bildschirm ist 48 Zoll breit. Wie hoch ist er ungefähr? (auf ganze Zoll gerundet)
+**Aufgabe 16** ★★ 📺 Sachaufgabe
 
 ```{math-exercise}
 #| label: k9-pyth-satz-5
+Ein Fernseher wird mit „55 Zoll“ beworben – das ist die Diagonale. Der Bildschirm ist 48 Zoll breit. Wie hoch ist er ungefähr? (auf ganze Zoll gerundet)
+
 _[27] Zoll
 ```
 
@@ -191,4 +527,50 @@ $h = \sqrt{55^2 - 48^2}$.
 
 ::: {.solution}
 $\sqrt{3025 - 2304} = \sqrt{721} \approx 26{,}9 \approx 27$ Zoll.
+:::
+
+**Aufgabe 17** ★★★ Flächeninhalt
+
+```{math-exercise}
+#| label: k9-pyth-satz-17
+#| field-labels: Kathete, Fläche
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Ein rechtwinkliges Dreieck hat die Hypotenuse ${{c}}\,\text{cm}$ und eine Kathete mit ${{p}}\,\text{cm}$.
+
+a) Wie lang ist die andere Kathete? _[{{q}}] cm
+
+b) Wie groß ist der Flächeninhalt des Dreiecks? _[{{p*q/2}}] cm²
+#| loesung
+a) $\sqrt{ {{c*c}} - {{p*p}} } = \sqrt{ {{q*q}} } = {{q}}\,\text{cm}$. b) Die Katheten sind Grundseite und Höhe: $A = \frac{1}{2} \cdot {{p}} \cdot {{q}} = {{p*q/2}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+In einem rechtwinkligen Dreieck ist eine Kathete die Höhe zur anderen. Die Hypotenuse brauchst du für die Fläche nicht mehr.
+:::
+
+**Aufgabe 18** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-satz-18
+#| field-labels: kleinste Seite, Hypotenuse
+Ein rechtwinkliges Dreieck hat ganzzahlige Seitenlängen (in cm) und den Umfang $30\,\text{cm}$. Eine Seite ist $12\,\text{cm}$ lang.
+
+Die kürzeste Seite ist _[5] cm lang, die Hypotenuse _[13] cm.
+```
+
+::: {.hint}
+Probiere bekannte Zahlentripel durch, zum Beispiel $(3, 4, 5)$ und ihre Vielfachen oder $(5, 12, 13)$.
+:::
+
+::: {.solution}
+Es muss $a + b + c = 30$ und $a^2 + b^2 = c^2$ gelten. Das Tripel $(5, 12, 13)$ hat die Summe $5 + 12 + 13 = 30$ und passt. Die Vielfachen von $(3,4,5)$ haben die Summen $12, 24, 36, \ldots$, also nie $30$.
 :::

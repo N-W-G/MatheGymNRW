@@ -1,0 +1,479 @@
+---
+title: "Umkehrung und Anwendungen im Raum"
+description: "Mit der Umkehrung des Satzes prüfen, ob ein Dreieck rechtwinklig ist, und den Satz in Quader und Pyramide anwenden."
+engine: markdown
+---
+
+Der Satz des Pythagoras funktioniert auch **rückwärts**: Stimmt die Gleichung $a^2 + b^2 = c^2$ für die drei Seiten eines Dreiecks, dann hat es einen rechten Winkel. Damit prüfst du Winkel, ohne zu messen. Danach geht es in den Raum: Körper enthalten rechtwinklige Dreiecke, die man erst sehen muss.
+
+## 1 · Umkehrung: Ist das Dreieck rechtwinklig?
+
+::: {.merke}
+- Gilt für die drei Seiten $a^2 + b^2 = c^2$, wobei $c$ die **längste** Seite ist, dann ist das Dreieck rechtwinklig. Der rechte Winkel liegt gegenüber von $c$.
+- Gilt die Gleichung nicht, ist das Dreieck **nicht** rechtwinklig.
+- Drei ganze Zahlen, die die Gleichung erfüllen, heißen **pythagoreisches Tripel**, zum Beispiel $(3, 4, 5)$, $(5, 12, 13)$, $(8, 15, 17)$ und $(7, 24, 25)$. Auch alle Vielfachen davon sind Tripel.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ist das Dreieck rechtwinklig?"}
+Ein Dreieck hat die Seiten $5\,\text{cm}$, $6\,\text{cm}$ und $8\,\text{cm}$. Ist es rechtwinklig?
+
+::: {.schritt frage="Welche Seite ist die längste?"}
+Die längste Seite ist $8\,\text{cm}$. Wenn es einen rechten Winkel gibt, liegt er gegenüber dieser Seite, und $8$ ist die Hypotenuse.
+:::
+
+::: {.schritt frage="Stimmt die Gleichung?"}
+Linke Seite: $5^2 + 6^2 = 25 + 36 = 61$. Rechte Seite: $8^2 = 64$.
+
+$61 \neq 64$: Das Dreieck ist **nicht** rechtwinklig.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-pyth-raum-1
+#| mode: string_ci
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   k = {0, 1}
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+#|   h = c + k
+#|   antw = (k == 0) and "ja" or "nein"
+Ein Dreieck hat die Seiten ${{p}}\,\text{cm}$, ${{q}}\,\text{cm}$ und ${{h}}\,\text{cm}$. Ist es rechtwinklig? Schreibe `ja` oder `nein`.
+
+Antwort: _[{{antw}}]
+#| loesung
+${{p}}^2 + {{q}}^2 = {{p*p+q*q}}$ und ${{h}}^2 = {{h*h}}$. Die Werte sind {{k == 0 and "gleich" or "verschieden"}}, also ist das Dreieck {{k == 0 and "rechtwinklig" or "nicht rechtwinklig"}}.
+```
+
+::: {.hint}
+Setze die beiden kürzeren Seiten als Katheten ein und vergleiche mit dem Quadrat der längsten Seite.
+:::
+
+**Aufgabe 2** ★★ Päckchen
+
+```{math-exercise}
+#| label: k9-pyth-raum-2
+#| mode: string_ci
+#| field-labels: a, b, c, d, e, f
+Sind Dreiecke mit diesen Seitenlängen (in cm) rechtwinklig? Schreibe `ja` oder `nein`.
+
+a) $3$, $4$, $5$: _[ja]
+b) $5$, $7$, $9$: _[nein]
+c) $9$, $12$, $15$: _[ja]
+d) $8$, $9$, $12$: _[nein]
+e) $20$, $21$, $29$: _[ja]
+f) $10$, $24$, $25$: _[nein]
+```
+
+::: {.hint}
+Bei c) bis f) lohnt es sich, die Quadrate einzeln auszurechnen.
+:::
+
+::: {.solution}
+a) $9 + 16 = 25$ ja. b) $25 + 49 = 74 \neq 81$ nein. c) $81 + 144 = 225$ ja. d) $64 + 81 = 145 \neq 144$ nein. e) $400 + 441 = 841 = 29^2$ ja. f) $100 + 576 = 676 \neq 625$ nein.
+:::
+
+**Aufgabe 3** ★★ 🧱 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-raum-3
+#| mode: string_ci
+#| field-labels: a, b
+Beim Abstecken einer Gartenterrasse misst Ben in der Ecke die beiden Seiten und die Strecke dazwischen. Ist die Ecke ein rechter Winkel? Schreibe `ja` oder `nein`.
+
+a) Seiten $1{,}80\,\text{m}$ und $2{,}40\,\text{m}$, Strecke dazwischen $3{,}00\,\text{m}$: _[ja]
+
+b) Seiten $1{,}50\,\text{m}$ und $2{,}00\,\text{m}$, Strecke dazwischen $2{,}60\,\text{m}$: _[nein]
+```
+
+::: {.hint}
+Die Strecke zwischen den Messpunkten wäre bei einem rechten Winkel die Hypotenuse.
+:::
+
+::: {.solution}
+a) $1{,}8^2 + 2{,}4^2 = 3{,}24 + 5{,}76 = 9 = 3^2$: ja. b) $1{,}5^2 + 2^2 = 6{,}25$, aber $2{,}6^2 = 6{,}76$: nein.
+:::
+
+**Aufgabe 4** ★★ Zahlentripel erzeugen
+
+```{math-exercise}
+#| label: k9-pyth-raum-4
+#| field-labels: a, b, c
+#| zufall: |
+#|   m = 3..6
+#|   n = 1..2
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+Aus zwei natürlichen Zahlen $m > n$ entsteht ein pythagoreisches Tripel mit
+
+$a = m^2 - n^2$, $b = 2mn$, $c = m^2 + n^2$.
+
+Berechne das Tripel für $m = {{m}}$ und $n = {{n}}$.
+
+$a =$ _[{{a}}], $b =$ _[{{b}}], $c =$ _[{{c}}]
+#| loesung
+$a = {{m}}^2 - {{n}}^2 = {{a}}$, $b = 2 \cdot {{m}} \cdot {{n}} = {{b}}$, $c = {{m}}^2 + {{n}}^2 = {{c}}$. Probe: ${{a*a}} + {{b*b}} = {{c*c}}$.
+```
+
+::: {.hint}
+Setze $m$ und $n$ in alle drei Formeln ein und rechne einzeln.
+:::
+
+**Aufgabe 5** ★★★ Zwei Möglichkeiten
+
+```{math-exercise}
+#| label: k9-pyth-raum-5
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: x größer, x kleiner
+Ein Dreieck hat die Seiten $8\,\text{cm}$, $15\,\text{cm}$ und $x$ und einen rechten Winkel. Es gibt zwei Möglichkeiten für $x$. Runde auf zwei Nachkommastellen.
+
+Wenn $x$ die längste Seite ist: $x =$ _[17] cm
+
+Wenn $15\,\text{cm}$ die längste Seite ist: $x =$ _[12.69] cm
+```
+
+::: {.hint}
+Frage dich jeweils: Welche Seite ist die Hypotenuse?
+:::
+
+::: {.solution}
+$x$ als Hypotenuse: $\sqrt{8^2 + 15^2} = \sqrt{289} = 17\,\text{cm}$. $15$ als Hypotenuse: $x = \sqrt{15^2 - 8^2} = \sqrt{161} \approx 12{,}69\,\text{cm}$.
+:::
+
+## 2 · Quader: Flächendiagonale und Raumdiagonale
+
+In einem Quader steckt der Satz **zweimal**: Erst die Diagonale der Grundfläche, dann die Raumdiagonale.
+
+{{< include _svg/quader.html >}}
+
+::: {.merke}
+Quader mit den Kanten $a$, $b$, $c$:
+
+- Flächendiagonale der Grundfläche: $e = \sqrt{a^2 + b^2}$
+- Raumdiagonale: $d = \sqrt{e^2 + c^2} = \sqrt{a^2 + b^2 + c^2}$
+
+Beim Würfel mit der Kante $a$ ist $e = a \cdot \sqrt{2}$ und $d = a \cdot \sqrt{3}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Raumdiagonale berechnen"}
+Ein Quader hat die Kanten $a = 3\,\text{cm}$, $b = 4\,\text{cm}$ und $c = 12\,\text{cm}$. Berechne die Raumdiagonale.
+
+::: {.schritt frage="Erster Schritt: Welches Dreieck liegt in der Grundfläche?"}
+Die Grundfläche ist ein Rechteck mit den Seiten $3\,\text{cm}$ und $4\,\text{cm}$. Die Flächendiagonale ist $e = \sqrt{3^2 + 4^2} = 5\,\text{cm}$.
+:::
+
+::: {.schritt frage="Zweiter Schritt: Welches Dreieck hat die Raumdiagonale als Hypotenuse?"}
+Die Katheten sind die Flächendiagonale $e = 5\,\text{cm}$ und die Höhe $c = 12\,\text{cm}$. Dann ist $d = \sqrt{5^2 + 12^2} = \sqrt{169} = 13\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k9-pyth-raum-6
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Die Grundfläche eines Quaders ist ${{p}}\,\text{cm}$ lang und ${{q}}\,\text{cm}$ breit. Wie lang ist die Diagonale der Grundfläche?
+
+$e =$ _[{{c}}] cm
+#| loesung
+$e = \sqrt{ {{p}}^2 + {{q}}^2 } = \sqrt{ {{c*c}} } = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Grundfläche ist ein Rechteck.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k9-pyth-raum-7
+#| field-labels: e, d
+#| zufall: |
+#|   a = 1..8
+#|   b = 1..8
+#|   c = 2..12
+#|   bedingung: a <= b
+#|   s = a*a + b*b + c*c
+#|   d = floor(sqrt(s) + 0.5)
+#|   bedingung: d*d == s
+#|   e2 = a*a + b*b
+Ein Quader hat die Kanten ${{a}}\,\text{cm}$, ${{b}}\,\text{cm}$ und ${{c}}\,\text{cm}$. Berechne die Raumdiagonale $d$ in zwei Schritten.
+
+Zuerst $e^2 =$ _[{{e2}}], dann $d =$ _[{{d}}] cm
+#| loesung
+$e^2 = {{a}}^2 + {{b}}^2 = {{e2}}$. $d^2 = e^2 + {{c}}^2 = {{e2}} + {{c*c}} = {{s}}$, also $d = \sqrt{ {{s}} } = {{d}}\,\text{cm}$.
+```
+
+::: {.hint}
+Du musst $e$ nicht ausrechnen, $e^2$ genügt: $d^2 = e^2 + c^2$.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k9-pyth-raum-8
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 3..10
+#|   b = 3..10
+#|   c = 3..10
+#|   d = round(sqrt(a*a+b*b+c*c), 2)
+Ein Quader ist ${{a}}\,\text{cm}$ lang, ${{b}}\,\text{cm}$ breit und ${{c}}\,\text{cm}$ hoch. Wie lang ist die Raumdiagonale? Runde auf zwei Nachkommastellen.
+
+$d =$ _[{{d}}] cm
+#| loesung
+$d = \sqrt{ {{a}}^2 + {{b}}^2 + {{c}}^2 } = \sqrt{ {{a*a+b*b+c*c}} } \approx {{d}}\,\text{cm}$.
+```
+
+::: {.hint}
+Du darfst alle drei Quadrate in einem Zug addieren.
+:::
+
+**Aufgabe 9** ★★ 🎲 Würfel
+
+```{math-exercise}
+#| label: k9-pyth-raum-9
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Flächendiagonale, Raumdiagonale
+#| zufall: |
+#|   a = {4, 5, 6, 8, 10}
+#|   e = round(a*sqrt(2), 2)
+#|   d = round(a*sqrt(3), 2)
+Ein Würfel hat die Kantenlänge ${{a}}\,\text{cm}$. Runde auf zwei Nachkommastellen.
+
+a) Flächendiagonale: _[{{e}}] cm
+
+b) Raumdiagonale: _[{{d}}] cm
+#| loesung
+a) $e = \sqrt{ {{a}}^2 + {{a}}^2 } = \sqrt{ {{2*a*a}} } \approx {{e}}\,\text{cm}$. b) $d = \sqrt{ {{a}}^2 + {{a}}^2 + {{a}}^2 } = \sqrt{ {{3*a*a}} } \approx {{d}}\,\text{cm}$.
+```
+
+::: {.hint}
+Alle Kanten sind gleich lang.
+:::
+
+**Aufgabe 10** ★★ 🎣 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-raum-10
+Für den Versand wird ein quaderförmiger Karton ($40\,\text{cm} \times 30\,\text{cm} \times 120\,\text{cm}$) benutzt. Wie lang darf ein gerader Stab höchstens sein, damit er noch in den Karton passt?
+
+_[130] cm
+```
+
+::: {.hint}
+Der längste Stab liegt auf der Raumdiagonale.
+:::
+
+::: {.solution}
+$\sqrt{40^2 + 30^2 + 120^2} = \sqrt{1600 + 900 + 14\,400} = \sqrt{16\,900} = 130\,\text{cm}$.
+:::
+
+**Aufgabe 11** ★★★ Kante gesucht
+
+```{math-exercise}
+#| label: k9-pyth-raum-11
+#| field-labels: Flächendiagonale, Höhe
+Ein Quader hat eine Grundfläche von $6\,\text{cm} \times 8\,\text{cm}$ und eine Raumdiagonale von $26\,\text{cm}$.
+
+a) Wie lang ist die Flächendiagonale der Grundfläche? _[10] cm
+
+b) Wie hoch ist der Quader? _[24] cm
+```
+
+::: {.hint}
+Die Raumdiagonale ist die Hypotenuse, die Katheten sind die Flächendiagonale und die Höhe.
+:::
+
+::: {.solution}
+a) $e = \sqrt{6^2 + 8^2} = 10\,\text{cm}$. b) $c = \sqrt{26^2 - 10^2} = \sqrt{576} = 24\,\text{cm}$.
+:::
+
+## 3 · Quadratische Pyramide
+
+Bei einer Pyramide mit quadratischer Grundfläche (Grundkante $a$) steckt der Satz in mehreren Dreiecken. Wichtig sind die **Höhe** $h$ (von der Spitze senkrecht zur Mitte der Grundfläche), die **Seitenhöhe** $h_s$ (von der Spitze zur Mitte einer Grundkante) und die **Seitenkante** $s$ (von der Spitze zu einer Ecke).
+
+{{< include _svg/pyramide.html >}}
+
+::: {.merke}
+- $h_s^2 = h^2 + \left(\frac{a}{2}\right)^2$
+- $s^2 = h_s^2 + \left(\frac{a}{2}\right)^2$ (die Seitenhöhe steht senkrecht auf der Grundkante)
+- $s^2 = h^2 + \frac{a^2}{2}$ (die halbe Diagonale der Grundfläche ist $\frac{a}{2} \cdot \sqrt{2}$)
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Seitenhöhe und Seitenkante"}
+Eine quadratische Pyramide hat die Grundkante $a = 6\,\text{cm}$ und die Höhe $h = 4\,\text{cm}$. Berechne die Seitenhöhe $h_s$ und die Seitenkante $s$.
+
+::: {.schritt frage="Welches Dreieck liefert die Seitenhöhe?"}
+Das Dreieck aus der Höhe $h = 4\,\text{cm}$, dem halben Grundkantenstück $\frac{a}{2} = 3\,\text{cm}$ und der Seitenhöhe als Hypotenuse. Dann ist $h_s = \sqrt{4^2 + 3^2} = 5\,\text{cm}$.
+:::
+
+::: {.schritt frage="Und die Seitenkante?"}
+Die Seitenhöhe $5\,\text{cm}$ und das halbe Grundkantenstück $3\,\text{cm}$ sind die Katheten eines weiteren Dreiecks mit der Seitenkante als Hypotenuse: $s = \sqrt{5^2 + 3^2} = \sqrt{34} \approx 5{,}83\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k9-pyth-raum-12
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Eine quadratische Pyramide hat die Grundkante $a = {{2*p}}\,\text{cm}$ und die Höhe $h = {{q}}\,\text{cm}$. Wie lang ist die Seitenhöhe?
+
+$h_s =$ _[{{c}}] cm
+#| loesung
+$h_s = \sqrt{ {{q}}^2 + {{p}}^2 } = \sqrt{ {{c*c}} } = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Katheten sind die Höhe und die halbe Grundkante.
+:::
+
+**Aufgabe 13** ★
+
+```{math-exercise}
+#| label: k9-pyth-raum-13
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Eine quadratische Pyramide hat die Grundkante $a = {{2*p}}\,\text{cm}$ und die Seitenhöhe $h_s = {{c}}\,\text{cm}$. Wie hoch ist die Pyramide?
+
+$h =$ _[{{q}}] cm
+#| loesung
+$h = \sqrt{ {{c}}^2 - {{p}}^2 } = \sqrt{ {{q*q}} } = {{q}}\,\text{cm}$.
+```
+
+::: {.hint}
+Jetzt ist die Seitenhöhe die Hypotenuse.
+:::
+
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k9-pyth-raum-14
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {4, 6, 8, 10, 12}
+#|   h = 3..10
+#|   s = round(sqrt(h*h + a*a/2), 2)
+Eine quadratische Pyramide hat die Grundkante $a = {{a}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Wie lang ist die Seitenkante $s$? Runde auf zwei Nachkommastellen.
+
+$s =$ _[{{s}}] cm
+#| loesung
+Die halbe Diagonale der Grundfläche hat die Länge $\sqrt{ {{a/2}}^2 + {{a/2}}^2 }$, also ist $s^2 = {{h}}^2 + {{a/2}}^2 + {{a/2}}^2 = {{h*h + a*a/2}}$ und $s \approx {{s}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Seitenkante ist die Hypotenuse im Dreieck aus der Höhe und der **halben Diagonale** der Grundfläche.
+:::
+
+**Aufgabe 15** ★★ 🏕️ Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-raum-15
+#| field-labels: Seitenhöhe, Dreieck
+Ein Zeltdach hat die Form einer quadratischen Pyramide mit der Grundkante $6\,\text{m}$ und der Höhe $4\,\text{m}$. Jede Dachfläche ist ein gleichschenkliges Dreieck.
+
+a) Wie lang ist die Seitenhöhe? _[5] m
+
+b) Wie groß ist eine Dachfläche? _[15] m²
+```
+
+::: {.hint}
+Die Seitenhöhe ist die Höhe des Dachdreiecks, die Grundseite ist die Grundkante.
+:::
+
+::: {.solution}
+a) $h_s = \sqrt{4^2 + 3^2} = 5\,\text{m}$. b) $A = \frac{1}{2} \cdot 6 \cdot 5 = 15\,\text{m}^2$.
+:::
+
+**Aufgabe 16** ★★★ Grundkante gesucht
+
+```{math-exercise}
+#| label: k9-pyth-raum-16
+Eine quadratische Pyramide hat die Höhe $h = 7\,\text{cm}$ und die Seitenkante $s = 9\,\text{cm}$. Wie lang ist die Grundkante $a$?
+
+$a =$ _[8] cm
+```
+
+::: {.hint}
+Die halbe Diagonale der Grundfläche ist eine Kathete: $\left(\frac{d}{2}\right)^2 = s^2 - h^2$. Mit $d = a \cdot \sqrt{2}$ kommst du zu $a$.
+:::
+
+::: {.solution}
+$\left(\frac{d}{2}\right)^2 = 81 - 49 = 32$, also $d^2 = 128$. Für das Quadrat gilt $d^2 = 2a^2$, also $a^2 = 64$ und $a = 8\,\text{cm}$.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Die rutschende Leiter
+
+```{math-exercise}
+#| label: k9-pyth-raum-17
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: vorher, nachher, Abstand
+Eine $6{,}5\,\text{m}$ lange Leiter steht $2{,}5\,\text{m}$ von einer senkrechten Wand entfernt. Dann wird ihr Fuß um $1{,}5\,\text{m}$ weiter von der Wand weggezogen. Runde auf zwei Nachkommastellen.
+
+a) Wie hoch reicht die Leiter vorher? _[6] m
+
+b) Wie hoch reicht sie nachher? _[5.12] m
+
+c) Um wie viele Meter ist die Spitze abgerutscht? _[0.88] m
+```
+
+::: {.hint}
+Du brauchst zwei rechtwinklige Dreiecke mit derselben Hypotenuse.
+:::
+
+::: {.solution}
+a) $\sqrt{6{,}5^2 - 2{,}5^2} = \sqrt{36} = 6\,\text{m}$. b) Neuer Fußabstand $4\,\text{m}$: $\sqrt{42{,}25 - 16} = \sqrt{26{,}25} \approx 5{,}12\,\text{m}$. c) $6 - 5{,}12 = 0{,}88\,\text{m}$.
+:::

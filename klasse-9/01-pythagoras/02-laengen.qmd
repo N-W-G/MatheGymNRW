@@ -1,0 +1,739 @@
+---
+title: "Längen in Figuren berechnen"
+description: "Den Satz des Pythagoras in Rechteck, Quadrat, gleichschenkligen und gleichseitigen Dreiecken, Raute, Trapez und im Koordinatensystem anwenden."
+engine: markdown
+---
+
+Viele Figuren enthalten **rechtwinklige Dreiecke**, auch wenn man sie nicht sofort sieht. Eine Diagonale, eine Höhe oder die Strecke zwischen zwei Gitterpunkten schneidet ein solches Dreieck heraus. Dein Weg dahin: Dreieck suchen, Hypotenuse erkennen, rechnen.
+
+## 1 · Rechteck und Quadrat
+
+Die Diagonale teilt ein Rechteck in zwei rechtwinklige Dreiecke. Die Seiten des Rechtecks sind die Katheten, die Diagonale ist die Hypotenuse.
+
+::: {.merke}
+- Rechteck mit den Seiten $a$ und $b$: Diagonale $d = \sqrt{a^2 + b^2}$
+- Quadrat mit der Seite $a$: $d = \sqrt{a^2 + a^2} = \sqrt{2a^2} = a \cdot \sqrt{2}$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Diagonale im Quadrat"}
+Ein Quadrat hat die Seitenlänge $a = 5\,\text{cm}$. Wie lang ist die Diagonale?
+
+::: {.schritt frage="Wo steckt das rechtwinklige Dreieck?"}
+Die Diagonale teilt das Quadrat in zwei rechtwinklige Dreiecke. Die Katheten sind zwei Quadratseiten ($5\,\text{cm}$ und $5\,\text{cm}$), die Diagonale ist die Hypotenuse.
+:::
+
+::: {.schritt frage="Wie rechnest du?"}
+$d^2 = 5^2 + 5^2 = 50$, also $d = \sqrt{50} \approx 7{,}07\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-pyth-len-1
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Ein Rechteck ist ${{p}}\,\text{cm}$ lang und ${{q}}\,\text{cm}$ breit. Wie lang ist die Diagonale?
+
+$d =$ _[{{c}}] cm
+#| loesung
+$d = \sqrt{ {{p}}^2 + {{q}}^2 } = \sqrt{ {{c*c}} } = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Beide Seiten des Rechtecks sind Katheten.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k9-pyth-len-2
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 3..12
+#|   d = round(a*sqrt(2), 2)
+Ein Quadrat hat die Seitenlänge ${{a}}\,\text{cm}$. Berechne die Diagonale auf zwei Nachkommastellen.
+
+$d =$ _[{{d}}] cm
+#| loesung
+$d = \sqrt{ {{a}}^2 + {{a}}^2 } = \sqrt{ {{2*a*a}} } \approx {{d}}\,\text{cm}$.
+```
+
+::: {.hint}
+Im Quadrat sind beide Katheten gleich lang.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k9-pyth-len-3
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   k = {1, 2}
+#|   s = {0, 1}
+#|   a = k*(m*m-n*n)
+#|   b = k*2*m*n
+#|   c = k*(m*m+n*n)
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Die Diagonale eines Rechtecks ist ${{c}}\,\text{cm}$ lang, eine Seite ${{p}}\,\text{cm}$. Wie lang ist die andere Seite?
+
+_[{{q}}] cm
+#| loesung
+Die Diagonale ist die Hypotenuse: $x = \sqrt{ {{c}}^2 - {{p}}^2 } = \sqrt{ {{q*q}} } = {{q}}\,\text{cm}$.
+```
+
+::: {.hint}
+Jetzt ist die Hypotenuse (die Diagonale) bekannt. Du brauchst also die Subtraktion.
+:::
+
+**Aufgabe 4** ★★ ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-len-4
+#| mode: numeric
+#| tolerance: 0.1
+Ein Spielfeld ist $105\,\text{m}$ lang und $68\,\text{m}$ breit. Ein Spieler läuft von einer Eckfahne zur gegenüberliegenden. Wie weit ist das auf einer Geraden? Runde auf eine Nachkommastelle.
+
+_[125.1] m
+```
+
+::: {.hint}
+Zeichne das Spielfeld als Rechteck und die Strecke als Diagonale.
+:::
+
+::: {.solution}
+$\sqrt{105^2 + 68^2} = \sqrt{11\,025 + 4\,624} = \sqrt{15\,649} \approx 125{,}1\,\text{m}$.
+:::
+
+**Aufgabe 5** ★★★ Umkehrung beim Quadrat
+
+```{math-exercise}
+#| label: k9-pyth-len-5
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Seite, Fläche
+#| zufall: |
+#|   d = {6, 8, 10, 12, 14}
+#|   a = round(d/sqrt(2), 2)
+#|   f = d*d/2
+Ein Quadrat hat die Diagonale $d = {{d}}\,\text{cm}$.
+
+a) Wie lang ist die Seite? Runde auf zwei Nachkommastellen. _[{{a}}] cm
+
+b) Wie groß ist der Flächeninhalt? _[{{f}}] cm²
+#| loesung
+a) $2a^2 = {{d}}^2 = {{d*d}}$, also $a^2 = {{f}}$ und $a = \sqrt{ {{f}} } \approx {{a}}\,\text{cm}$. b) $A = a^2 = {{f}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Für die Seite gilt $a^2 + a^2 = d^2$. Der Flächeninhalt ist $a^2$, du brauchst also die Wurzel dafür gar nicht.
+:::
+
+**Aufgabe 6** ★★★ 📦 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-len-6
+#| mode: numeric
+#| tolerance: 0.1
+Ein Schrank ist $2{,}40\,\text{m}$ hoch und $60\,\text{cm}$ tief. Er wird liegend aufgebaut und dann aufgerichtet. Dabei schwenkt er durch die Diagonale seiner Seitenfläche. Die Zimmerdecke ist $2{,}50\,\text{m}$ hoch. Berechne die Diagonale in cm auf eine Nachkommastelle und vergleiche sie mit der Deckenhöhe.
+
+Diagonale: _[247.4] cm
+```
+
+::: {.hint}
+Rechne alles in derselben Einheit, am besten in cm.
+:::
+
+::: {.solution}
+$\sqrt{240^2 + 60^2} = \sqrt{61\,200} \approx 247{,}4\,\text{cm}$. Das ist weniger als $250\,\text{cm}$, der Schrank lässt sich also knapp aufrichten.
+:::
+
+## 2 · Gleichschenkliges und gleichseitiges Dreieck
+
+In einem gleichschenkligen Dreieck teilt die **Höhe** die Basis in zwei gleiche Hälften. So entstehen zwei rechtwinklige Dreiecke.
+
+{{< include _svg/gleichschenklig.html >}}
+
+::: {.merke}
+- Gleichschenklig (Basis $g$, Schenkel $s$, Höhe $h$): $h^2 + \left(\frac{g}{2}\right)^2 = s^2$
+- Gleichseitig (Seite $a$): $h^2 + \left(\frac{a}{2}\right)^2 = a^2$, also $h = \frac{a}{2} \cdot \sqrt{3}$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Höhe im gleichschenkligen Dreieck"}
+Ein gleichschenkliges Dreieck hat die Basis $g = 10\,\text{cm}$ und die Schenkel $s = 13\,\text{cm}$. Berechne die Höhe und den Flächeninhalt.
+
+::: {.schritt frage="Welche Seiten gehören zum rechtwinkligen Dreieck?"}
+Die Höhe teilt die Basis in zweimal $5\,\text{cm}$. Das rechtwinklige Dreieck hat die Katheten $h$ und $5\,\text{cm}$, die Hypotenuse ist der Schenkel $13\,\text{cm}$.
+:::
+
+::: {.schritt frage="Wie lang ist die Höhe?"}
+$h = \sqrt{13^2 - 5^2} = \sqrt{144} = 12\,\text{cm}$.
+:::
+
+::: {.schritt frage="Und der Flächeninhalt?"}
+$A = \frac{1}{2} \cdot g \cdot h = \frac{1}{2} \cdot 10 \cdot 12 = 60\,\text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k9-pyth-len-7
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+Ein gleichschenkliges Dreieck hat die Basis $g = {{2*a}}\,\text{cm}$ und die Schenkel $s = {{c}}\,\text{cm}$. Wie hoch ist es?
+
+$h =$ _[{{b}}] cm
+#| loesung
+Die halbe Basis ist ${{a}}\,\text{cm}$. $h = \sqrt{ {{c}}^2 - {{a}}^2 } = \sqrt{ {{b*b}} } = {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Höhe halbiert die Basis. Die Hypotenuse ist der Schenkel.
+:::
+
+**Aufgabe 8** ★
+
+```{math-exercise}
+#| label: k9-pyth-len-8
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+Ein gleichschenkliges Dreieck hat die Basis $g = {{2*a}}\,\text{cm}$ und die Höhe $h = {{b}}\,\text{cm}$. Wie lang sind die beiden Schenkel?
+
+$s =$ _[{{c}}] cm
+#| loesung
+Die halbe Basis ist ${{a}}\,\text{cm}$. $s = \sqrt{ {{a}}^2 + {{b}}^2 } = \sqrt{ {{c*c}} } = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Jetzt ist der Schenkel die Hypotenuse, du addierst also.
+:::
+
+**Aufgabe 9** ★★ 🏠 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-len-9
+#| field-labels: Höhe, Fläche
+Das Giebeldreieck eines Hauses ist gleichschenklig. Das Haus ist $8\,\text{m}$ breit (das ist die Basis), die beiden Dachsparren sind je $5\,\text{m}$ lang.
+
+a) Wie hoch ist der Giebel? _[3] m
+
+b) Wie groß ist die Giebelfläche? _[12] m²
+```
+
+::: {.hint}
+Die Giebelhöhe teilt die Hausbreite in zweimal $4\,\text{m}$.
+:::
+
+::: {.solution}
+a) $h = \sqrt{5^2 - 4^2} = \sqrt{9} = 3\,\text{m}$. b) $A = \frac{1}{2} \cdot 8 \cdot 3 = 12\,\text{m}^2$.
+:::
+
+**Aufgabe 10** ★★
+
+```{math-exercise}
+#| label: k9-pyth-len-10
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {4, 6, 8, 10, 12, 14}
+#|   h = round(a/2*sqrt(3), 2)
+Ein gleichseitiges Dreieck hat die Seitenlänge $a = {{a}}\,\text{cm}$. Berechne seine Höhe auf zwei Nachkommastellen.
+
+$h =$ _[{{h}}] cm
+#| loesung
+Die Höhe teilt eine Seite in zweimal ${{a/2}}\,\text{cm}$: $h = \sqrt{ {{a}}^2 - {{a/2}}^2 } = \sqrt{ {{a*a - a*a/4}} } \approx {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Hypotenuse ist die Seite $a$, die eine Kathete ist $\frac{a}{2}$.
+:::
+
+**Aufgabe 11** ★★★ Flächeninhalt
+
+```{math-exercise}
+#| label: k9-pyth-len-11
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   a = {4, 6, 8, 10}
+#|   f = round(a*a*sqrt(3)/4, 2)
+Ein gleichseitiges Dreieck hat die Seitenlänge ${{a}}\,\text{cm}$. Wie groß ist sein Flächeninhalt? Runde auf zwei Nachkommastellen (rechne mit der ungerundeten Höhe weiter).
+
+$A =$ _[{{f}}] cm²
+#| loesung
+Erst die Höhe: $h = \sqrt{ {{a}}^2 - {{a/2}}^2 } = \sqrt{ {{a*a - a*a/4}} }$. Dann $A = \frac{1}{2} \cdot {{a}} \cdot h \approx {{f}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Zuerst die Höhe mit dem Satz des Pythagoras, dann $A = \frac{1}{2} \cdot g \cdot h$.
+:::
+
+**Aufgabe 12** ★★★ Umfang gesucht
+
+```{math-exercise}
+#| label: k9-pyth-len-12
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+Ein gleichschenkliges Dreieck ist $h = {{b}}\,\text{cm}$ hoch, die Schenkel sind je ${{c}}\,\text{cm}$ lang. Wie groß ist der Umfang?
+
+$u =$ _[{{2*c+2*a}}] cm
+#| loesung
+Halbe Basis: $\sqrt{ {{c}}^2 - {{b}}^2 } = {{a}}\,\text{cm}$, also $g = {{2*a}}\,\text{cm}$. Umfang: $u = 2 \cdot {{c}} + {{2*a}} = {{2*c+2*a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Dir fehlt noch die Basis. Die halbe Basis ist eine Kathete.
+:::
+
+## 3 · Raute und Trapez
+
+Die Diagonalen einer **Raute** stehen senkrecht aufeinander und halbieren sich. Daraus entstehen vier gleiche rechtwinklige Dreiecke.
+
+{{< include _svg/raute.html >}}
+
+::: {.merke}
+- Raute mit den Diagonalen $e$, $f$ und der Seite $a$: $\left(\frac{e}{2}\right)^2 + \left(\frac{f}{2}\right)^2 = a^2$
+- Rechtwinkliges Trapez mit dem Schenkel $s$ und der Höhe $h$: $s^2 = h^2 + (a - c)^2$ ($a$ und $c$ sind die parallelen Seiten).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Seite einer Raute"}
+Eine Raute hat die Diagonalen $e = 24\,\text{cm}$ und $f = 10\,\text{cm}$. Wie lang ist die Seite?
+
+::: {.schritt frage="Welche Katheten hat das Dreieck?"}
+Die Diagonalen halbieren sich: Die Katheten sind $12\,\text{cm}$ und $5\,\text{cm}$.
+:::
+
+::: {.schritt frage="Und die Seite?"}
+$a = \sqrt{12^2 + 5^2} = \sqrt{169} = 13\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★
+
+```{math-exercise}
+#| label: k9-pyth-len-13
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Eine Raute hat die Diagonalen $e = {{2*p}}\,\text{cm}$ und $f = {{2*q}}\,\text{cm}$. Wie lang ist die Seite?
+
+$a =$ _[{{c}}] cm
+#| loesung
+Halbe Diagonalen: ${{p}}\,\text{cm}$ und ${{q}}\,\text{cm}$. $a = \sqrt{ {{p}}^2 + {{q}}^2 } = \sqrt{ {{c*c}} } = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Halbiere zuerst beide Diagonalen.
+:::
+
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k9-pyth-len-14
+#| field-labels: f, Fläche
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   s = {0, 1}
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+#|   p = (s == 0) and a or b
+#|   q = (s == 0) and b or a
+Eine Raute hat die Seitenlänge $a = {{c}}\,\text{cm}$ und eine Diagonale $e = {{2*p}}\,\text{cm}$.
+
+a) Wie lang ist die andere Diagonale $f$? _[{{2*q}}] cm
+
+b) Wie groß ist der Flächeninhalt $A = \frac{1}{2} \cdot e \cdot f$? _[{{2*p*q}}] cm²
+#| loesung
+a) Die halbe Diagonale ist $\sqrt{ {{c}}^2 - {{p}}^2 } = {{q}}\,\text{cm}$, also $f = {{2*q}}\,\text{cm}$. b) $A = \frac{1}{2} \cdot {{2*p}} \cdot {{2*q}} = {{2*p*q}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Die Seite der Raute ist die Hypotenuse, die halbe Diagonale eine Kathete.
+:::
+
+**Aufgabe 15** ★★
+
+{{< include _svg/trapez.html >}}
+
+```{math-exercise}
+#| label: k9-pyth-len-15
+Das Trapez in der Skizze hat zwei rechte Winkel. Die parallelen Seiten sind $14\,\text{cm}$ und $8\,\text{cm}$ lang, die Höhe ist $h = 8\,\text{cm}$. Wie lang ist der schräge Schenkel $s$?
+
+$s =$ _[10] cm
+```
+
+::: {.hint}
+Zeichne die Höhe von der oberen rechten Ecke nach unten. Die untere Seite wird dadurch in zwei Teile geteilt, einen davon kennst du.
+:::
+
+::: {.solution}
+Das Stück unten ist $14 - 8 = 6\,\text{cm}$ lang. $s = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\,\text{cm}$.
+:::
+
+**Aufgabe 16** ★★ 🌱 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-len-16
+#| field-labels: Schenkel, Zaun
+Ein Beet hat die Form eines rechtwinkligen Trapezes. Die beiden parallelen Seiten sind $15\,\text{m}$ und $7\,\text{m}$ lang, das Beet ist $6\,\text{m}$ breit (senkrecht zu den parallelen Seiten). Rund um das Beet kommt ein Zaun.
+
+a) Wie lang ist die schräge Seite? _[10] m
+
+b) Wie lang ist der Zaun insgesamt? _[38] m
+```
+
+::: {.hint}
+Der Unterschied der beiden parallelen Seiten ist eine Kathete.
+:::
+
+::: {.solution}
+a) $\sqrt{(15 - 7)^2 + 6^2} = \sqrt{64 + 36} = 10\,\text{m}$. b) $15 + 7 + 6 + 10 = 38\,\text{m}$.
+:::
+
+**Aufgabe 17** ★★★
+
+```{math-exercise}
+#| label: k9-pyth-len-17
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   p = {4, 6, 8, 10}
+#|   x = m*m-n*n
+#|   y = 2*m*n
+#|   z = m*m+n*n
+Ein rechtwinkliges Trapez hat die längere parallele Seite $a = {{p+x}}\,\text{cm}$, die Höhe $h = {{y}}\,\text{cm}$ und den schrägen Schenkel $s = {{z}}\,\text{cm}$. Wie lang ist die kürzere parallele Seite $c$?
+
+$c =$ _[{{p}}] cm
+#| loesung
+Der Unterschied der parallelen Seiten ist $\sqrt{ {{z}}^2 - {{y}}^2 } = {{x}}\,\text{cm}$. Also $c = {{p+x}} - {{x}} = {{p}}\,\text{cm}$.
+```
+
+::: {.hint}
+Berechne zuerst den Unterschied $a - c$ mit dem Satz des Pythagoras.
+:::
+
+## 4 · Abstand zweier Punkte im Koordinatensystem
+
+Zwischen zwei Punkten lässt sich immer ein rechtwinkliges Dreieck mit waagerechter und senkrechter Kathete zeichnen.
+
+::: {.merke}
+Für $A(x_1 | y_1)$ und $B(x_2 | y_2)$ gilt
+
+$$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$
+
+Die Unterschiede $x_2 - x_1$ und $y_2 - y_1$ sind die Katheten.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Abstand zweier Punkte"}
+Berechne den Abstand von $A(1 | 2)$ und $B(5 | 5)$.
+
+::: {.schritt frage="Wie lang sind die Katheten?"}
+Waagerecht: $5 - 1 = 4$. Senkrecht: $5 - 2 = 3$.
+:::
+
+::: {.schritt frage="Und der Abstand?"}
+$d = \sqrt{4^2 + 3^2} = \sqrt{25} = 5$ Längeneinheiten.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 18** ★
+
+```{math-exercise}
+#| label: k9-pyth-len-18
+#| zufall: |
+#|   m = 2..3
+#|   n = 1..2
+#|   bedingung: n < m
+#|   x = 0..4
+#|   y = 0..4
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+Berechne den Abstand der Punkte $A({{x}} | {{y}})$ und $B({{x+a}} | {{y+b}})$.
+
+$|AB| =$ _[{{c}}]
+#| loesung
+Katheten: ${{x+a}} - {{x}} = {{a}}$ und ${{y+b}} - {{y}} = {{b}}$. $|AB| = \sqrt{ {{a}}^2 + {{b}}^2 } = \sqrt{ {{c*c}} } = {{c}}$.
+```
+
+::: {.hint}
+Bilde die Unterschiede der $x$-Werte und der $y$-Werte.
+:::
+
+**Aufgabe 19** ★
+
+```{math-exercise}
+#| label: k9-pyth-len-19
+#| zufall: |
+#|   m = 2..3
+#|   n = 1..2
+#|   bedingung: n < m
+#|   x = 1..5
+#|   y = 1..5
+#|   a = m*m-n*n
+#|   b = 2*m*n
+#|   c = m*m+n*n
+Berechne den Abstand der Punkte $A({{x}} | {{y}})$ und $B({{x-a}} | {{y-b}})$. Achte auf die Vorzeichen.
+
+$|AB| =$ _[{{c}}]
+#| loesung
+Katheten: ${{x}} - ({{x-a}}) = {{a}}$ und ${{y}} - ({{y-b}}) = {{b}}$. $|AB| = \sqrt{ {{a}}^2 + {{b}}^2 } = {{c}}$.
+```
+
+::: {.hint}
+Ein Unterschied wird als positive Länge genommen. Quadriert spielt das Vorzeichen ohnehin keine Rolle.
+:::
+
+**Aufgabe 20** ★★
+
+```{math-exercise}
+#| label: k9-pyth-len-20
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   xa = 1..4
+#|   ya = 1..4
+#|   xb = 6..9
+#|   yb = 7..10
+#|   d = round(sqrt((xb-xa)*(xb-xa) + (yb-ya)*(yb-ya)), 2)
+Berechne den Abstand der Punkte $A({{xa}} | {{ya}})$ und $B({{xb}} | {{yb}})$. Runde auf zwei Nachkommastellen.
+
+$|AB| =$ _[{{d}}]
+#| loesung
+$|AB| = \sqrt{ ({{xb}} - {{xa}})^2 + ({{yb}} - {{ya}})^2 } = \sqrt{ {{(xb-xa)*(xb-xa) + (yb-ya)*(yb-ya)}} } \approx {{d}}$.
+```
+
+::: {.hint}
+Das Ergebnis ist keine ganze Zahl, runde am Schluss.
+:::
+
+**Aufgabe 21** ★★ 🗺️ Sachaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-len-21
+Auf einem Stadtplan mit Raster ($1$ Einheit entspricht $1\,\text{km}$) liegt der Bahnhof bei $B(1 | 1)$ und das Schwimmbad bei $S(7 | 9)$. Wie weit ist das Schwimmbad in Luftlinie vom Bahnhof entfernt?
+
+_[10] km
+```
+
+::: {.hint}
+Der Unterschied der $x$-Werte und der Unterschied der $y$-Werte sind die Katheten.
+:::
+
+::: {.solution}
+$\sqrt{(7 - 1)^2 + (9 - 1)^2} = \sqrt{36 + 64} = \sqrt{100} = 10\,\text{km}$.
+:::
+
+**Aufgabe 22** ★★★ Dreieck im Koordinatensystem
+
+```{math-exercise}
+#| label: k9-pyth-len-22
+#| field-labels: AC, BC, Umfang
+Das Dreieck $ABC$ hat die Ecken $A(0 | 0)$, $B(6 | 0)$ und $C(3 | 4)$.
+
+a) $|AC| =$ _[5]
+
+b) $|BC| =$ _[5]
+
+c) Umfang: _[16]
+```
+
+::: {.hint}
+Die Seite $AB$ liegt auf der $x$-Achse und kann direkt abgelesen werden.
+:::
+
+::: {.solution}
+$|AC| = \sqrt{3^2 + 4^2} = 5$, $|BC| = \sqrt{(6-3)^2 + 4^2} = 5$, $|AB| = 6$. Umfang: $5 + 5 + 6 = 16$.
+:::
+
+## 5 · Gemischte Sachaufgaben: entscheide selbst
+
+Hier sagt dir keiner, welche Seite gesucht ist. Frag dich bei jeder Aufgabe: **Liegt die gesuchte Strecke dem rechten Winkel gegenüber** (Hypotenuse, addieren) oder **an ihm** (Kathete, subtrahieren)?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Hypotenuse oder Kathete?"}
+Ein Sendemast ist $15\,\text{m}$ hoch. Ein Stahlseil geht von der Spitze zu einem Punkt am Boden, der $8\,\text{m}$ vom Fußpunkt entfernt ist. Wie lang ist das Seil?
+
+::: {.schritt frage="Welche Strecke ist gesucht, und wo liegt sie im Dreieck?"}
+Das Seil geht von oben schräg nach unten, es liegt dem rechten Winkel (am Fußpunkt) gegenüber. Also ist es die **Hypotenuse**.
+:::
+
+::: {.schritt frage="Rechnung?"}
+$\sqrt{15^2 + 8^2} = \sqrt{289} = 17\,\text{m}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 23** ★★ ⛺
+
+```{math-exercise}
+#| label: k9-pyth-len-23
+#| mode: numeric
+#| tolerance: 0.01
+Ein Zeltmast ist $2{,}40\,\text{m}$ hoch. Das Abspannseil ist $3{,}00\,\text{m}$ lang und reicht von der Mastspitze zum Boden. Wie weit vom Mastfuß steht der Hering?
+
+_[1.8] m
+```
+
+::: {.hint}
+Zeichne den Mast, das Seil und den Boden. Das Seil ist die längste Seite.
+:::
+
+::: {.solution}
+$\sqrt{3{,}00^2 - 2{,}40^2} = \sqrt{9 - 5{,}76} = \sqrt{3{,}24} = 1{,}8\,\text{m}$.
+:::
+
+**Aufgabe 24** ★★ 🚁
+
+```{math-exercise}
+#| label: k9-pyth-len-24
+#| mode: numeric
+#| tolerance: 0.01
+Eine Drohne fliegt $40\,\text{m}$ vom Piloten entfernt (waagerecht gemessen) in $30\,\text{m}$ Höhe. Wie weit ist sie in gerader Linie vom Piloten entfernt?
+
+_[50] m
+```
+
+::: {.hint}
+Stell dir ein Dreieck aus Boden, Höhe und Sichtlinie vor.
+:::
+
+::: {.solution}
+$\sqrt{40^2 + 30^2} = \sqrt{2500} = 50\,\text{m}$.
+:::
+
+**Aufgabe 25** ★★ 🚲 Zwei Schritte
+
+```{math-exercise}
+#| label: k9-pyth-len-25
+#| field-labels: Trampelpfad, gespart
+Ein Radweg führt erst $60\,\text{m}$ nach Norden, dann $80\,\text{m}$ nach Osten (rechter Winkel). Ein Trampelpfad führt direkt vom Start zum Ziel.
+
+a) Wie lang ist der Trampelpfad? _[100] m
+
+b) Wie viele Meter spart man gegenüber dem Radweg? _[40] m
+```
+
+::: {.hint}
+Der Radweg besteht aus zwei Katheten, der Trampelpfad ist die Hypotenuse.
+:::
+
+::: {.solution}
+a) $\sqrt{60^2 + 80^2} = 100\,\text{m}$. b) Der Radweg ist $60 + 80 = 140\,\text{m}$ lang, man spart $140 - 100 = 40\,\text{m}$.
+:::
+
+**Aufgabe 26** ★★★ 🚚
+
+```{math-exercise}
+#| label: k9-pyth-len-26
+#| mode: numeric
+#| tolerance: 0.01
+Eine Laderampe ist $6{,}5\,\text{m}$ lang und überwindet einen Höhenunterschied von $2{,}5\,\text{m}$. Wie weit reicht die Rampe waagerecht?
+
+_[6] m
+```
+
+::: {.hint}
+Die schräge Rampe ist die längste Seite des Dreiecks.
+:::
+
+::: {.solution}
+$\sqrt{6{,}5^2 - 2{,}5^2} = \sqrt{42{,}25 - 6{,}25} = \sqrt{36} = 6\,\text{m}$.
+:::
+
+**Aufgabe 27** ★★★ 🪟 Zwei Schritte
+
+```{math-exercise}
+#| label: k9-pyth-len-27
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Länge, Kosten
+Ein Fensterrahmen ist $1{,}20\,\text{m}$ breit und $1{,}60\,\text{m}$ hoch. Er bekommt zwei diagonale Verstärkungsleisten, die jeweils von Ecke zu Ecke gehen. Die Leisten kosten $8{,}50\,€$ je Meter.
+
+a) Wie lang ist eine Leiste? _[2] m
+
+b) Wie viel kosten beide Leisten zusammen? _[34] €
+```
+
+::: {.hint}
+Für die Kosten brauchst du die Gesamtlänge beider Leisten.
+:::
+
+::: {.solution}
+a) $\sqrt{1{,}2^2 + 1{,}6^2} = \sqrt{4} = 2\,\text{m}$. b) $2 \cdot 2\,\text{m} \cdot 8{,}50\,€ = 34\,€$.
+:::
+
+**Aufgabe 28** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-pyth-len-28
+#| field-labels: kürzere Seite, längere Seite
+Ein Rechteck hat den Umfang $34\,\text{cm}$ und die Diagonale $13\,\text{cm}$. Wie lang sind seine Seiten?
+
+Kürzere Seite: _[5] cm, längere Seite: _[12] cm
+```
+
+::: {.hint}
+Die Seiten ergeben zusammen $17\,\text{cm}$. Probiere Paare aus, deren Diagonale $13\,\text{cm}$ ist.
+:::
+
+::: {.solution}
+Der Umfang gibt $a + b = 17$. Wegen $a^2 + b^2 = 13^2 = 169$ passt nur das bekannte Tripel: $5^2 + 12^2 = 169$ und $5 + 12 = 17$.
+:::
