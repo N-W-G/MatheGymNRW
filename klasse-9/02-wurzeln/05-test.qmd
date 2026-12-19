@@ -1,0 +1,152 @@
+---
+title: "Test: Wurzeln und reelle Zahlen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Wurzeln ziehen (3 P.)** Berechne ohne Taschenrechner. Brüche gibst du als Bruch an.
+
+```{math-exercise}
+#| label: k9-wurzel-test-1
+#| thema: klasse-9/02-wurzeln/01-quadratwurzeln
+#| mode: numeric
+#| field-labels: a, b, c
+a) $\sqrt{196} =$ _[14]
+b) $\sqrt{0{,}81} =$ _[0.9]
+c) $\sqrt{\frac{25}{49}} =$ _[5/7]
+```
+
+::: {.solution}
+a) $14 \cdot 14 = 196$ b) $0{,}9^2 = 0{,}81$ c) $\frac{\sqrt{25}}{\sqrt{49}} = \frac57$
+:::
+
+**Aufgabe 2 – Gleichungen (3 P.)** Löse.
+
+```{math-exercise}
+#| label: k9-wurzel-test-2
+#| thema: klasse-9/02-wurzeln/01-quadratwurzeln
+#| mode: numeric
+#| field-labels: positive Lösung, negative Lösung, x (nur positiv)
+a) $x^2 = 121$: $x_1 =$ _[11] und $x_2 =$ _[-11]
+b) $2x^2 = 50$, nur $x > 0$: $x =$ _[5]
+```
+
+::: {.solution}
+a) $x = \pm 11$ b) $x^2 = 25$, also $x = 5$
+:::
+
+**Aufgabe 3 – Einschließen (2 P.)** Zwischen welchen aufeinanderfolgenden ganzen Zahlen liegt $\sqrt{60}$?
+
+```{math-exercise}
+#| label: k9-wurzel-test-3
+#| thema: klasse-9/02-wurzeln/01-quadratwurzeln
+#| mode: numeric
+#| field-labels: untere Zahl, obere Zahl
+$\sqrt{60}$ liegt zwischen _[7] und _[8].
+```
+
+::: {.solution}
+$7^2 = 49 < 60 < 64 = 8^2$
+:::
+
+**Aufgabe 4 – Zahlenmengen (3 P.)** In welche **kleinste** Menge gehört die Zahl? Trage ein: 1 = $\mathbb{N}$, 2 = $\mathbb{Z}$, 3 = $\mathbb{Q}$, 4 = $\mathbb{R}$ (irrational).
+
+```{math-exercise}
+#| label: k9-wurzel-test-4
+#| thema: klasse-9/02-wurzeln/02-irrationale-zahlen
+#| mode: numeric
+#| field-labels: a, b, c
+a) $-3$: _[2]
+b) $\sqrt{12}$: _[4]
+c) $0{,}\overline{3}$: _[3]
+```
+
+::: {.solution}
+a) $\mathbb{Z}$ b) $\sqrt{12}$ ist keine Quadratzahl-Wurzel, also irrational c) $0{,}\overline{3} = \frac13 \in \mathbb{Q}$
+:::
+
+**Aufgabe 5 – Dezimalzahl und Bruch (2 P.)** Schreibe als Bruch (Eingabe z. B. `1/8`).
+
+```{math-exercise}
+#| label: k9-wurzel-test-5
+#| thema: klasse-9/02-wurzeln/02-irrationale-zahlen
+#| mode: numeric
+#| field-labels: a, b
+a) $0{,}125 =$ _[1/8]
+b) $0{,}\overline{4} =$ _[4/9]
+```
+
+::: {.solution}
+a) $\frac{125}{1000} = \frac18$ b) $0{,}\overline{a} = \frac{a}{9}$, also $\frac49$
+:::
+
+**Aufgabe 6 – Wurzelgesetze (4 P.)** Berechne bzw. vereinfache.
+
+```{math-exercise}
+#| label: k9-wurzel-test-6
+#| thema: klasse-9/02-wurzeln/03-wurzelgesetze
+#| mode: numeric
+#| field-labels: a, b, c (Faktor), c (Wurzel)
+a) $\sqrt{5} \cdot \sqrt{20} =$ _[10]
+b) $\sqrt{98} : \sqrt{2} =$ _[7]
+c) $\sqrt{48} =$ _[4]$\cdot\sqrt{\ }$ _[3]
+```
+
+::: {.solution}
+a) $\sqrt{100} = 10$ b) $\sqrt{49} = 7$ c) $48 = 16 \cdot 3$, also $4\sqrt{3}$
+:::
+
+**Aufgabe 7 – Wurzeln addieren (2 P.)** Trage den Faktor vor der Wurzel ein.
+
+```{math-exercise}
+#| label: k9-wurzel-test-7
+#| thema: klasse-9/02-wurzeln/03-wurzelgesetze
+#| mode: numeric
+#| field-labels: a, b
+a) $3\sqrt{5} + 4\sqrt{5} =$ _[7]$\cdot\sqrt{5}$
+b) $\sqrt{12} + \sqrt{27} =$ _[5]$\cdot\sqrt{3}$
+```
+
+::: {.solution}
+a) $7\sqrt{5}$ b) $2\sqrt{3} + 3\sqrt{3} = 5\sqrt{3}$
+:::
+
+**Aufgabe 8 – Heron-Verfahren (4 P.)** Berechne $\sqrt{7}$ näherungsweise mit Startwert $x_0 = 2$ (Taschenrechner erlaubt, aber nicht die Wurzeltaste). Genauigkeit: 3 Nachkommastellen.
+
+```{math-exercise}
+#| label: k9-wurzel-test-8
+#| thema: klasse-9/02-wurzeln/04-heron-verfahren
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: x₁, x₂
+$x_1 =$ _[2.75]
+
+$x_2 =$ _[2.6477]
+```
+
+::: {.solution}
+$x_1 = \frac12\left(2 + \frac72\right) = 2{,}75$ und $x_2 = \frac12\left(2{,}75 + \frac{7}{2{,}75}\right) \approx 2{,}6477$
+:::
+
+**Aufgabe 9 – Sachaufgabe (3 P.)** Ein quadratischer Spielplatz hat eine Fläche von $450\,\text{m}^2$. Gib die Seite exakt an und berechne die Zaunlänge rundherum (Taschenrechner erlaubt, auf Zentimeter gerundet).
+
+```{math-exercise}
+#| label: k9-wurzel-test-9
+#| thema: klasse-9/02-wurzeln/03-wurzelgesetze
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: Faktor, Zahl unter der Wurzel, Zaunlänge
+Seite $= a \cdot \sqrt{b}\,\text{m}$ mit $a =$ _[15] und $b =$ _[2]
+
+Zaunlänge: _[84.85] m
+```
+
+::: {.solution}
+$\sqrt{450} = \sqrt{225 \cdot 2} = 15\sqrt{2} \approx 21{,}21\,\text{m}$. Zaun: $4 \cdot 21{,}21 \approx 84{,}85\,\text{m}$.
+:::
+
+:::

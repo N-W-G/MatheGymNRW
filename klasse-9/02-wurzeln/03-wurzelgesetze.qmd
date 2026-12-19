@@ -1,0 +1,569 @@
+---
+title: "Wurzelgesetze"
+description: "Produkt- und Quotientenregel, teilweise Wurzeln ziehen, Wurzeln addieren und subtrahieren."
+engine: markdown
+---
+
+Mit Wurzeln lässt sich geschickt rechnen. Statt jede Wurzel einzeln zu bestimmen, darfst du Wurzeln **zusammenfassen** oder
+**zerlegen** – so werden aus unhandlichen Wurzeln oft ganze Zahlen. Alle Regeln gelten für Zahlen unter der Wurzel, die nicht negativ sind.
+
+## 1 · Wurzeln multiplizieren
+
+::: {.merke}
+$\sqrt{a} \cdot \sqrt{b} = \sqrt{a \cdot b}$ (für $a, b \ge 0$)
+
+Das gilt auch rückwärts: $\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Produktregel"}
+Berechne $\sqrt{2} \cdot \sqrt{8}$ und $\sqrt{36 \cdot 25}$.
+
+::: {.schritt frage="Wie fasst du √2 · √8 zusammen?"}
+Unter eine Wurzel schreiben: $\sqrt{2} \cdot \sqrt{8} = \sqrt{2 \cdot 8} = \sqrt{16} = 4$.
+:::
+
+::: {.schritt}
+Rückwärts zerlegen: $\sqrt{36 \cdot 25} = \sqrt{36} \cdot \sqrt{25} = 6 \cdot 5 = 30$.
+:::
+
+::: {.warum}
+Beide Wege liefern dasselbe, weil $\left(\sqrt{a}\cdot\sqrt{b}\right)^2 = a \cdot b$ ist.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Fasse zusammen und berechne.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-1
+#| zufall: |
+#|   k = {2, 3, 5, 6, 7}
+#|   w = 2..6
+$\sqrt{ {{k}} } \cdot \sqrt{ {{k*w*w}} } =$ _[{{k*w}}]
+#| loesung
+$\sqrt{ {{k}} } \cdot \sqrt{ {{k*w*w}} } = \sqrt{ {{k}} \cdot {{k*w*w}} } = \sqrt{ {{k*k*w*w}} } = {{k*w}}$.
+```
+
+::: {.hint}
+Schreibe beide Faktoren unter **eine** Wurzel und multipliziere dort.
+:::
+
+**Aufgabe 2** ★ Zerlege das Produkt unter der Wurzel.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-2
+#| zufall: |
+#|   u = 2..9
+#|   v = 2..9
+$\sqrt{ {{u*u}} \cdot {{v*v}} } =$ _[{{u*v}}]
+#| loesung
+$\sqrt{ {{u*u}} \cdot {{v*v}} } = \sqrt{ {{u*u}} } \cdot \sqrt{ {{v*v}} } = {{u}} \cdot {{v}} = {{u*v}}$.
+```
+
+::: {.hint}
+Ziehe die Wurzel aus jedem Faktor einzeln – beides sind Quadratzahlen.
+:::
+
+**Aufgabe 3** ★★ Dezimalzahlen unter der Wurzel.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-3
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) $\sqrt{0{,}1} \cdot \sqrt{0{,}9} =$ _[0.3]
+b) $\sqrt{0{,}2} \cdot \sqrt{0{,}8} =$ _[0.4]
+c) $\sqrt{0{,}4} \cdot \sqrt{0{,}9} =$ _[0.6]
+d) $\sqrt{0{,}5} \cdot \sqrt{0{,}5} =$ _[0.5]
+e) $\sqrt{0{,}1} \cdot \sqrt{0{,}4} =$ _[0.2]
+f) $\sqrt{0{,}3} \cdot \sqrt{0{,}3} =$ _[0.3]
+```
+
+::: {.hint}
+Multipliziere die Zahlen unter der Wurzel. Das Ergebnis ist eine Quadratzahl wie $0{,}09$ oder $0{,}16$.
+:::
+
+::: {.solution}
+a) $\sqrt{0{,}09} = 0{,}3$ b) $\sqrt{0{,}16} = 0{,}4$ c) $\sqrt{0{,}36} = 0{,}6$ d) $\sqrt{0{,}25} = 0{,}5$ e) $\sqrt{0{,}04} = 0{,}2$ f) $\sqrt{0{,}09} = 0{,}3$
+:::
+
+**Aufgabe 4** ★★ 🌷 Ein Beet ist rechteckig. Die Seitenlängen sind genaue Wurzelwerte. Wie groß ist die Fläche?
+
+```{math-exercise}
+#| label: k9-wurzel-ges-4
+#| zufall: |
+#|   k = {2, 3, 5, 6, 7}
+#|   w = 2..5
+#|   v = 1..4
+#|   bedingung: w != v
+Das Beet ist $\sqrt{ {{k*w*w}} }\,\text{m}$ lang und $\sqrt{ {{k*v*v}} }\,\text{m}$ breit.
+
+Fläche: _[{{k*w*v}}] m²
+#| loesung
+$A = \sqrt{ {{k*w*w}} } \cdot \sqrt{ {{k*v*v}} } = \sqrt{ {{k*w*w*k*v*v}} } = {{k*w*v}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Fläche = Länge mal Breite. Fasse die beiden Wurzeln zu einer zusammen.
+:::
+
+**Aufgabe 5** ★★★ Umkehrung: Welche Zahl muss unter die zweite Wurzel?
+
+```{math-exercise}
+#| label: k9-wurzel-ges-5
+#| zufall: |
+#|   k = {2, 3, 5, 6, 8}
+#|   w = 2..6
+#|   x = k*w*w
+#|   r = k*w
+$\sqrt{ {{k}} } \cdot \sqrt{x} = {{r}}$. Gesucht: $x =$ _[{{x}}]
+#| loesung
+Quadriere: ${{k}} \cdot x = {{r}}^2 = {{r*r}}$, also $x = {{r*r}} : {{k}} = {{x}}$.
+```
+
+::: {.hint}
+Rechne rückwärts: Das Produkt der Zahlen unter den Wurzeln muss $r^2$ ergeben.
+:::
+
+## 2 · Wurzeln dividieren
+
+::: {.merke}
+$\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}$ (für $a \ge 0$ und $b > 0$)
+
+Vorsicht: Durch $\sqrt{0}$ darfst du nicht teilen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Quotientenregel"}
+Berechne $\dfrac{\sqrt{98}}{\sqrt{2}}$.
+
+::: {.schritt frage="Wie vereinfachst du den Bruch?"}
+Beide Wurzeln unter einen Bruch: $\dfrac{\sqrt{98}}{\sqrt{2}} = \sqrt{\dfrac{98}{2}}$.
+:::
+
+::: {.schritt}
+$98 : 2 = 49$, also $\sqrt{49} = 7$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Berechne den Quotienten.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-6
+#| zufall: |
+#|   k = {2, 3, 5, 6, 7, 10}
+#|   w = 2..9
+$\dfrac{\sqrt{ {{k*w*w}} } }{\sqrt{ {{k}} } } =$ _[{{w}}]
+#| loesung
+$\dfrac{\sqrt{ {{k*w*w}} } }{\sqrt{ {{k}} } } = \sqrt{ {{k*w*w}} : {{k}} } = \sqrt{ {{w*w}} } = {{w}}$.
+```
+
+::: {.hint}
+Teile die Zahlen unter der Wurzel. Das Ergebnis ist eine Quadratzahl.
+:::
+
+**Aufgabe 7** ★★ Berechne.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-7
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) $\sqrt{75} : \sqrt{3} =$ _[5]
+b) $\sqrt{200} : \sqrt{2} =$ _[10]
+c) $\sqrt{180} : \sqrt{5} =$ _[6]
+d) $\sqrt{0{,}45} : \sqrt{0{,}05} =$ _[3]
+e) $\sqrt{0{,}48} : \sqrt{0{,}03} =$ _[4]
+f) $\sqrt{12{,}5} : \sqrt{0{,}5} =$ _[5]
+```
+
+::: {.hint}
+Teile erst unter der Wurzel: Bei Dezimalzahlen rechnest du z. B. $0{,}45 : 0{,}05 = 45 : 5$.
+:::
+
+::: {.solution}
+a) $\sqrt{25}$ b) $\sqrt{100}$ c) $\sqrt{36}$ d) $\sqrt{9}$ e) $\sqrt{16}$ f) $\sqrt{25}$
+:::
+
+**Aufgabe 8** ★★ Als Bruch angeben.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-8
+#| zufall: |
+#|   k = {2, 3, 5, 7}
+#|   w = 1..9
+#|   v = 2..9
+#|   bedingung: w != v
+#|   bedingung: ggT(w, v) == 1
+$\dfrac{\sqrt{ {{k*w*w}} } }{\sqrt{ {{k*v*v}} } } =$ _[{{w}}/{{v}}]
+#| loesung
+$\dfrac{\sqrt{ {{k*w*w}} } }{\sqrt{ {{k*v*v}} } } = \sqrt{\dfrac{ {{k*w*w}} }{ {{k*v*v}} } } = \sqrt{\dfrac{ {{w*w}} }{ {{v*v}} } } = \dfrac{ {{w}} }{ {{v}} }$.
+```
+
+::: {.hint}
+Kürze den Bruch unter der Wurzel zuerst. Dann bleibt ein Bruch aus zwei Quadratzahlen.
+:::
+
+**Aufgabe 9** ★★ 🖨️ Ein Logo wird auf einem Plakat vergrößert. Die **Fläche** wächst, die Seitenlängen wachsen mit der Wurzel des Flächenfaktors.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-9
+#| zufall: |
+#|   k = {2, 3, 5, 8, 12, 18}
+#|   w = 2..9
+Fläche vorher: ${{k}}\,\text{cm}^2$, nachher: ${{k*w*w}}\,\text{cm}^2$.
+
+Die Seitenlängen werden _[{{w}}]-mal so lang.
+#| loesung
+Der Flächenfaktor ist ${{k*w*w}} : {{k}} = {{w*w}}$. Die Seitenlängen wachsen um $\sqrt{ {{w*w}} } = {{w}}$.
+```
+
+::: {.hint}
+Bilde zuerst den Faktor „Fläche nachher durch Fläche vorher“, ziehe dann daraus die Wurzel.
+:::
+
+**Aufgabe 10** ★★★ Umkehrung: Welche Zahl steht im Nenner?
+
+```{math-exercise}
+#| label: k9-wurzel-ges-10
+#| zufall: |
+#|   x = {2, 3, 5, 6}
+#|   r = 2..8
+#|   a = x*r*r
+$\dfrac{\sqrt{ {{a}} } }{\sqrt{x} } = {{r}}$. Gesucht: $x =$ _[{{x}}]
+#| loesung
+Quadrieren: $\dfrac{ {{a}} }{x} = {{r*r}}$, also $x = {{a}} : {{r*r}} = {{x}}$.
+```
+
+::: {.hint}
+Quadriere beide Seiten der Gleichung und löse nach $x$ auf.
+:::
+
+## 3 · Teilweise Wurzeln ziehen
+
+Oft steckt in der Zahl unter der Wurzel eine **Quadratzahl als Faktor**. Mit der Produktregel kannst du diese herausziehen.
+
+::: {.merke}
+$\sqrt{a^2 \cdot b} = a \cdot \sqrt{b}$ – zerlege die Zahl so, dass ein Faktor eine **möglichst große** Quadratzahl ist.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="√72 vereinfachen"}
+Schreibe $\sqrt{72}$ in der Form $a \cdot \sqrt{b}$ mit möglichst kleinem $b$.
+
+::: {.schritt frage="Welche Quadratzahl steckt in 72?"}
+$72 = 36 \cdot 2$ – und 36 ist eine Quadratzahl (größte mögliche).
+:::
+
+::: {.schritt}
+$\sqrt{72} = \sqrt{36} \cdot \sqrt{2} = 6 \cdot \sqrt{2}$.
+:::
+
+::: {.schritt}
+Probe: $6\sqrt{2} \approx 8{,}485$ und $\sqrt{72} \approx 8{,}485$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Zerlege in Faktor und Wurzel ($b$ so klein wie möglich).
+
+```{math-exercise}
+#| label: k9-wurzel-ges-11
+#| mode: numeric
+#| zufall: |
+#|   a = 2..6
+#|   b = {2, 3, 5, 6, 7}
+#| field-labels: Faktor, Zahl unter der Wurzel
+$\sqrt{ {{a*a*b}} } = a \cdot \sqrt{b}$ mit $a =$ _[{{a}}] und $b =$ _[{{b}}]
+#| loesung
+${{a*a*b}} = {{a*a}} \cdot {{b}}$, also $\sqrt{ {{a*a*b}} } = \sqrt{ {{a*a}} } \cdot \sqrt{ {{b}} } = {{a}} \cdot \sqrt{ {{b}} }$.
+```
+
+::: {.hint}
+Suche eine Quadratzahl, die die Zahl unter der Wurzel teilt (4, 9, 16, 25, 36 …).
+:::
+
+**Aufgabe 12** ★★ Vereinfache.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-12
+#| mode: numeric
+#| field-labels: a (Faktor), a (Wurzel), b (Faktor), b (Wurzel), c (Faktor), c (Wurzel), d (Faktor), d (Wurzel)
+a) $\sqrt{48} =$ _[4]$\cdot\sqrt{\ }$ _[3]
+b) $\sqrt{75} =$ _[5]$\cdot\sqrt{\ }$ _[3]
+c) $\sqrt{98} =$ _[7]$\cdot\sqrt{\ }$ _[2]
+d) $\sqrt{160} =$ _[4]$\cdot\sqrt{\ }$ _[10]
+```
+
+::: {.hint}
+Nimm jeweils die größte Quadratzahl, die in der Zahl steckt: $48 = 16 \cdot 3$.
+:::
+
+::: {.solution}
+a) $48 = 16 \cdot 3$ b) $75 = 25 \cdot 3$ c) $98 = 49 \cdot 2$ d) $160 = 16 \cdot 10$
+:::
+
+**Aufgabe 13** ★★ 🛹 Eine quadratische Fläche hat einen bekannten Flächeninhalt. Gib die Seite exakt und als Näherung an (Taschenrechner erlaubt).
+
+```{math-exercise}
+#| label: k9-wurzel-ges-13
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 2..8
+#|   b = {2, 3, 5, 6}
+#|   f = a*a*b
+#|   s = round(a*sqrt(b), 2)
+#| field-labels: Faktor, Zahl unter der Wurzel, Seite als Näherung
+Die Skatefläche hat ${{f}}\,\text{m}^2$.
+
+Seite $= a \cdot \sqrt{b}\,\text{m}$ mit $a =$ _[{{a}}] und $b =$ _[{{b}}]
+
+Näherung: _[{{s}}] m (auf Zentimeter gerundet)
+#| loesung
+$\sqrt{ {{f}} } = \sqrt{ {{a*a}} \cdot {{b}} } = {{a}}\sqrt{ {{b}} } \approx {{s}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Seite ist die Wurzel aus der Fläche. Zerlege die Fläche in Quadratzahl mal Rest.
+:::
+
+**Aufgabe 14** ★★★ Schreibe als **eine** Wurzel (Rückrichtung).
+
+```{math-exercise}
+#| label: k9-wurzel-ges-14
+#| zufall: |
+#|   a = 2..9
+#|   b = {2, 3, 5, 6, 7}
+${{a}} \cdot \sqrt{ {{b}} } = \sqrt{x}$. Gesucht: $x =$ _[{{a*a*b}}]
+#| loesung
+${{a}} \cdot \sqrt{ {{b}} } = \sqrt{ {{a*a}} } \cdot \sqrt{ {{b}} } = \sqrt{ {{a*a*b}} }$.
+```
+
+::: {.hint}
+Schreibe den Faktor als Wurzel einer Quadratzahl und fasse dann zusammen.
+:::
+
+**Aufgabe 15** ★★★ Welche Zahl ist größer? Schreibe beide als Wurzel und vergleiche.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-15
+#| mode: string
+#| field-labels: a, b, c, d, e, f
+a) $3\sqrt{5}$ _[>] $2\sqrt{11}$
+b) $3\sqrt{2}$ _[<] $2\sqrt{5}$
+c) $5\sqrt{3}$ _[<] $7\sqrt{2}$
+d) $4\sqrt{3}$ _[<] $5\sqrt{2}$
+e) $6\sqrt{2}$ _[>] $8$
+f) $2\sqrt{13}$ _[>] $7$
+```
+
+::: {.hint}
+Bringe den Faktor unter die Wurzel: $3\sqrt{5} = \sqrt{45}$. Dann vergleichst du zwei Zahlen unter Wurzeln.
+:::
+
+::: {.solution}
+a) $\sqrt{45} > \sqrt{44}$ b) $\sqrt{18} < \sqrt{20}$ c) $\sqrt{75} < \sqrt{98}$ d) $\sqrt{48} < \sqrt{50}$ e) $\sqrt{72} > \sqrt{64}$ f) $\sqrt{52} > \sqrt{49}$
+:::
+
+## 4 · Wurzeln addieren und subtrahieren
+
+Wurzeln mit **derselben Zahl unter dem Wurzelzeichen** fasst du wie gleichartige Terme zusammen: $3\sqrt{2} + 5\sqrt{2} = 8\sqrt{2}$.
+
+::: {.merke}
+- $a\sqrt{c} + b\sqrt{c} = (a+b)\sqrt{c}$ und $a\sqrt{c} - b\sqrt{c} = (a-b)\sqrt{c}$.
+- Verschiedene Wurzeln lassen sich nicht zusammenfassen. Und: $\sqrt{a} + \sqrt{b} \neq \sqrt{a+b}$.
+- Manchmal wird eine Wurzel erst gleichartig, wenn man sie **teilweise zieht**: $\sqrt{8} + \sqrt{18} = 2\sqrt{2} + 3\sqrt{2}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wurzeln zusammenfassen"}
+Vereinfache $\sqrt{8} + \sqrt{18} - \sqrt{2}$.
+
+::: {.schritt frage="Sind die Wurzeln gleichartig?"}
+Noch nicht. Ziehe teilweise: $\sqrt{8} = 2\sqrt{2}$ und $\sqrt{18} = 3\sqrt{2}$.
+:::
+
+::: {.schritt}
+Nun ist alles $\sqrt{2}$: $2\sqrt{2} + 3\sqrt{2} - \sqrt{2} = (2 + 3 - 1)\sqrt{2} = 4\sqrt{2}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ Addiere. Trage den Faktor vor der Wurzel ein.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-16
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = {2, 3, 5, 6, 7}
+${{a}}\sqrt{ {{c}} } + {{b}}\sqrt{ {{c}} } =$ _[{{a+b}}]$\cdot\sqrt{ {{c}} }$
+#| loesung
+$({{a}} + {{b}})\sqrt{ {{c}} } = {{a+b}}\sqrt{ {{c}} }$.
+```
+
+::: {.hint}
+Addiere nur die Zahlen vor der Wurzel. Die Wurzel selbst bleibt unverändert.
+:::
+
+**Aufgabe 17** ★ Subtrahiere. Trage den Faktor vor der Wurzel ein.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-17
+#| zufall: |
+#|   a = 4..12
+#|   b = 2..9
+#|   c = {2, 3, 5, 6, 7}
+#|   bedingung: b < a
+${{a}}\sqrt{ {{c}} } - {{b}}\sqrt{ {{c}} } =$ _[{{a-b}}]$\cdot\sqrt{ {{c}} }$
+#| loesung
+$({{a}} - {{b}})\sqrt{ {{c}} } = {{a-b}}\sqrt{ {{c}} }$.
+```
+
+::: {.hint}
+Subtrahiere nur die Zahlen vor der Wurzel.
+:::
+
+**Aufgabe 18** ★★ Ziehe erst teilweise die Wurzel und fasse dann zusammen.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-18
+#| zufall: |
+#|   p = 2..6
+#|   q = 2..6
+#|   c = {2, 3, 5}
+#|   bedingung: p != q
+$\sqrt{ {{p*p*c}} } + \sqrt{ {{q*q*c}} } =$ _[{{p+q}}]$\cdot\sqrt{ {{c}} }$
+#| loesung
+$\sqrt{ {{p*p*c}} } = {{p}}\sqrt{ {{c}} }$ und $\sqrt{ {{q*q*c}} } = {{q}}\sqrt{ {{c}} }$, zusammen ${{p+q}}\sqrt{ {{c}} }$.
+```
+
+::: {.hint}
+Zerlege jede Zahl unter der Wurzel in Quadratzahl mal $c$. Dann sind beide Wurzeln gleichartig.
+:::
+
+**Aufgabe 19** ★★ 🚧 Eine Baustelle ist rechteckig und wird mit Absperrband umgeben. Die Seiten sind exakte Wurzelwerte.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-19
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 2..6
+#|   b = 2..6
+#|   c = {2, 3, 5, 7}
+#|   bedingung: a != b
+#|   u = 2*(a+b)
+#|   n = round(u*sqrt(c), 2)
+#| field-labels: Faktor, Näherung
+Die Seiten sind ${{a}}\sqrt{ {{c}} }\,\text{m}$ und ${{b}}\sqrt{ {{c}} }\,\text{m}$ lang.
+
+Umfang $= u \cdot \sqrt{ {{c}} }\,\text{m}$ mit $u =$ _[{{u}}]
+
+Als Näherung (Taschenrechner, auf Zentimeter gerundet): _[{{n}}] m
+#| loesung
+$U = 2 \cdot ({{a}}\sqrt{ {{c}} } + {{b}}\sqrt{ {{c}} }) = {{u}}\sqrt{ {{c}} } \approx {{n}}\,\text{m}$.
+```
+
+::: {.hint}
+Umfang eines Rechtecks: $2 \cdot (\text{Länge} + \text{Breite})$. Die Seiten haben dieselbe Wurzel.
+:::
+
+**Aufgabe 20** ★★★ Drei Terme mit Plus und Minus.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-20
+#| zufall: |
+#|   p = 3..7
+#|   q = 2..6
+#|   r = 2..6
+#|   c = {2, 3, 5}
+#|   bedingung: p + q > r
+$\sqrt{ {{p*p*c}} } + \sqrt{ {{q*q*c}} } - \sqrt{ {{r*r*c}} } =$ _[{{p+q-r}}]$\cdot\sqrt{ {{c}} }$
+#| loesung
+${{p}}\sqrt{ {{c}} } + {{q}}\sqrt{ {{c}} } - {{r}}\sqrt{ {{c}} } = ({{p}} + {{q}} - {{r}})\sqrt{ {{c}} } = {{p+q-r}}\sqrt{ {{c}} }$.
+```
+
+::: {.hint}
+Zuerst jede Wurzel auf die Form $a\sqrt{c}$ bringen, danach Faktoren verrechnen.
+:::
+
+## 5 · Päckchen: Wurzelgesetze im Überblick
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Regel passt?"}
+Drei Beispiele: $\sqrt{3} \cdot \sqrt{27}$, $\sqrt{45} : \sqrt{5}$ und $\sqrt{50} + \sqrt{2}$.
+
+::: {.schritt frage="Produkt?"}
+$\sqrt{3} \cdot \sqrt{27} = \sqrt{81} = 9$.
+:::
+
+::: {.schritt frage="Quotient?"}
+$\sqrt{45} : \sqrt{5} = \sqrt{9} = 3$.
+:::
+
+::: {.schritt frage="Summe?"}
+$\sqrt{50} + \sqrt{2} = 5\sqrt{2} + \sqrt{2} = 6\sqrt{2}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 21** ★★ Berechne. Die Teilaufgaben sind nach Regel geordnet: erst Produkte, dann Quotienten, dann teilweise Wurzel ziehen, zuletzt Summen und Differenzen. Bei $\sqrt{\ }$-Aufgaben trägst du den Faktor vor der Wurzel ein.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-21
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p
+a) $\sqrt{2} \cdot \sqrt{50} =$ _[10]
+b) $\sqrt{3} \cdot \sqrt{27} =$ _[9]
+c) $\sqrt{5} \cdot \sqrt{20} =$ _[10]
+d) $\sqrt{7} \cdot \sqrt{28} =$ _[14]
+e) $\sqrt{72} : \sqrt{2} =$ _[6]
+f) $\sqrt{147} : \sqrt{3} =$ _[7]
+g) $\sqrt{500} : \sqrt{5} =$ _[10]
+h) $\sqrt{0{,}18} : \sqrt{0{,}02} =$ _[3]
+i) $\sqrt{75} =$ _[5]$\cdot\sqrt{3}$
+j) $\sqrt{18} =$ _[3]$\cdot\sqrt{2}$
+k) $\sqrt{80} =$ _[4]$\cdot\sqrt{5}$
+l) $\sqrt{200} =$ _[10]$\cdot\sqrt{2}$
+m) $4\sqrt{3} + 2\sqrt{3} =$ _[6]$\cdot\sqrt{3}$
+n) $9\sqrt{5} - 4\sqrt{5} =$ _[5]$\cdot\sqrt{5}$
+o) $\sqrt{8} + \sqrt{2} =$ _[3]$\cdot\sqrt{2}$
+p) $\sqrt{48} - \sqrt{3} =$ _[3]$\cdot\sqrt{3}$
+```
+
+::: {.hint}
+Bei i) bis l) suche die größte Quadratzahl als Faktor. Bei o) und p) erst teilweise Wurzel ziehen.
+:::
+
+::: {.solution}
+a) $\sqrt{100}$ b) $\sqrt{81}$ c) $\sqrt{100}$ d) $\sqrt{196}$ e) $\sqrt{36}$ f) $\sqrt{49}$ g) $\sqrt{100}$ h) $\sqrt{9}$ i) $\sqrt{25\cdot3}$ j) $\sqrt{9\cdot2}$ k) $\sqrt{16\cdot5}$ l) $\sqrt{100\cdot2}$ m) $6\sqrt3$ n) $5\sqrt5$ o) $2\sqrt2+\sqrt2$ p) $4\sqrt3-\sqrt3$
+:::
+
+**Aufgabe 22** ⭐ Knobelaufgabe: Wurzel im Nenner. Erweitere den Bruch mit $\sqrt{n}$, damit der Nenner rational wird.
+
+```{math-exercise}
+#| label: k9-wurzel-ges-22
+#| zufall: |
+#|   n = {2, 3, 5, 7}
+#|   w = 2..9
+#|   a = n*w
+$\dfrac{ {{a}} }{\sqrt{ {{n}} } } =$ _[{{w}}]$\cdot\sqrt{ {{n}} }$
+#| loesung
+Erweitern mit $\sqrt{ {{n}} }$: $\dfrac{ {{a}} \cdot \sqrt{ {{n}} } }{\sqrt{ {{n}} } \cdot \sqrt{ {{n}} } } = \dfrac{ {{a}}\sqrt{ {{n}} } }{ {{n}} } = {{w}}\sqrt{ {{n}} }$.
+```
+
+::: {.hint}
+Es gilt $\sqrt{n} \cdot \sqrt{n} = n$. Erweitere Zähler und Nenner mit $\sqrt{n}$ und kürze.
+:::

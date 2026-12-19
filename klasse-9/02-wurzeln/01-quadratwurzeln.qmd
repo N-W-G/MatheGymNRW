@@ -1,19 +1,50 @@
 ---
-title: "Quadratwurzeln und irrationale Zahlen"
-description: "Wurzeln berechnen, abschätzen und vereinfachen."
+title: "Quadratwurzeln"
+description: "Wurzeln ziehen, Gleichungen x² = a lösen, Wurzeln abschätzen und mit dem Taschenrechner bestimmen."
 engine: markdown
 ---
+
+Eine Quadratwurzel ist die **Umkehrung des Quadrierens**. Wer die Seitenlänge eines Quadrats aus seiner Fläche
+bestimmen will, braucht sie – im Alltag zum Beispiel beim Fliesenlegen, beim Gartenzaun oder bei der Bildschirmgröße.
 
 ::: {.merke}
 - $\sqrt{a}$ ist die **nicht-negative** Zahl, die mit sich selbst multipliziert $a$ ergibt: $\sqrt{81} = 9$.
 - Aus negativen Zahlen gibt es keine (reelle) Quadratwurzel.
-- $\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$, z. B. $\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2}$.
-- Zahlen wie $\sqrt2 = 1{,}41421\ldots$ sind **irrational**: unendlich viele Nachkommastellen ohne Periode.
+- $\sqrt{a}\cdot\sqrt{a} = a$ und $\left(\sqrt{a}\right)^2 = a$.
 :::
 
-## Deine Aufgaben
+## 1 · Quadratwurzeln ziehen
 
-**Aufgabe 1:** Berechne ohne Taschenrechner.
+Du kennst die Quadratzahlen ($1, 4, 9, 16, 25, \dots$) schon. Das Wurzelziehen läuft rückwärts: Welche Zahl
+ergibt **quadriert** die Zahl unter dem Wurzelzeichen? Bei Dezimalzahlen und Brüchen ziehst du die Wurzel
+ebenfalls Stück für Stück.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wurzeln aus Quadratzahlen, Dezimalzahlen und Brüchen"}
+Berechne $\sqrt{169}$, $\sqrt{0{,}49}$ und $\sqrt{\frac{4}{25}}$.
+
+::: {.schritt frage="Welche Zahl mal sich selbst ergibt 169?"}
+$13 \cdot 13 = 169$, also $\sqrt{169} = 13$.
+:::
+
+::: {.schritt}
+$0{,}49 = \frac{49}{100}$. Wegen $0{,}7 \cdot 0{,}7 = 0{,}49$ gilt $\sqrt{0{,}49} = 0{,}7$.
+
+::: {.warum}
+Zwei Nachkommastellen unter der Wurzel werden zu **einer** Nachkommastelle im Ergebnis:
+$0{,}7 \cdot 0{,}7$ hat $1 + 1 = 2$ Nachkommastellen.
+:::
+:::
+
+::: {.schritt}
+Bei Brüchen ziehst du die Wurzel aus Zähler und Nenner einzeln: $\sqrt{\frac{4}{25}} = \frac{\sqrt{4}}{\sqrt{25}} = \frac{2}{5}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne ohne Taschenrechner.
 
 ```{math-exercise}
 #| label: k9-wurzel-q-1
@@ -32,67 +63,490 @@ c) Wurzel aus Zähler und Nenner.
 a) 12 b) 0,5 c) $\frac34$
 :::
 
-**Aufgabe 2:** Zwischen welchen ganzen Zahlen liegt $\sqrt{50}$?
+**Aufgabe 2** ★ Eine Quadratzahl unter der Wurzel.
 
 ```{math-exercise}
-#| label: k9-wurzel-q-2
-#| field-labels: untere, obere
-zwischen _[7] und _[8]
+#| label: k9-wurz-q-6
+#| zufall: |
+#|   w = 11..25
+#|   a = w*w
+Berechne ${{"\\sqrt{" .. a .. "}"}} =$ _[{{w}}]
+#| loesung
+${{w}} \cdot {{w}} = {{a}}$, also $\sqrt{ {{a}} } = {{w}}$.
 ```
 
 ::: {.hint}
-$7^2 = 49$.
+Suche die Zahl, die mit sich selbst multipliziert die Zahl unter der Wurzel ergibt. Probiere in der Nähe von $\sqrt{a} \approx$ Zehnerzahl.
 :::
 
-::: {.solution}
-$7 < \sqrt{50} < 8$.
-:::
-
-**Aufgabe 3:** Vereinfache: $\sqrt{18}$ – schreibe als $k\sqrt{2}$. Wie groß ist $k$?
+**Aufgabe 3** ★★ Dezimalzahlen unter der Wurzel.
 
 ```{math-exercise}
-#| label: k9-wurzel-q-3
-$k =$ _[3]
+#| label: k9-wurz-q-7
+#| zufall: |
+#|   v = 2..9
+#|   w = 2..9
+#|   a = v*v/100
+#|   b = w*w/10000
+#|   ergA = v/10
+#|   ergB = w/100
+#| field-labels: a, b
+a) $\sqrt{ {{a|2}} } =$ _[{{ergA}}]
+b) $\sqrt{ {{b|4}} } =$ _[{{ergB}}]
+#| loesung
+a) ${{ergA}} \cdot {{ergA}} = {{a|2}}$, also $\sqrt{ {{a|2}} } = {{ergA}}$.
+
+b) ${{ergB}} \cdot {{ergB}} = {{b|4}}$, also $\sqrt{ {{b|4}} } = {{ergB}}$.
 ```
 
 ::: {.hint}
-$18 = 9 \cdot 2$.
+Zähle die Nachkommastellen: Das Ergebnis hat nur halb so viele wie die Zahl unter der Wurzel.
 :::
 
-::: {.solution}
-$3\sqrt2$.
+**Aufgabe 4** ★★ Ein Bruch unter der Wurzel. Gib das Ergebnis als Bruch an.
+
+```{math-exercise}
+#| label: k9-wurz-q-8
+#| zufall: |
+#|   n = 3..13
+#|   z = 1..12
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+$\sqrt{\dfrac{ {{z*z}} }{ {{n*n}} } } =$ _[{{z}}/{{n}}]
+#| loesung
+$\sqrt{ {{z*z}} } = {{z}}$ und $\sqrt{ {{n*n}} } = {{n}}$, also $\sqrt{\frac{ {{z*z}} }{ {{n*n}} } } = \frac{ {{z}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Ziehe die Wurzel aus dem Zähler und aus dem Nenner einzeln.
 :::
 
-**Aufgabe 4:** Ein quadratisches Grundstück hat $625\,\text{m}^2$. Wie lang ist eine Seite, wie lang der Zaun drumherum?
+**Aufgabe 5** ★★★ Wurzel aus einer Summe – Vorsicht!
+
+```{math-exercise}
+#| label: k9-wurz-q-9
+#| zufall: |
+#|   p = {3, 5, 6, 8}
+#|   q = p == 3 and 4 or (p == 5 and 12 or (p == 6 and 8 or 15))
+#|   r = p == 3 and 5 or (p == 5 and 13 or (p == 6 and 10 or 17))
+#|   s = p + q
+#| field-labels: Wurzel der Summe, Summe der Wurzeln
+a) $\sqrt{ {{p*p}} + {{q*q}} } =$ _[{{r}}]
+b) $\sqrt{ {{p*p}} } + \sqrt{ {{q*q}} } =$ _[{{s}}]
+#| loesung
+a) Erst unter der Wurzel addieren: ${{p*p}} + {{q*q}} = {{r*r}}$ und $\sqrt{ {{r*r}} } = {{r}}$.
+
+b) Hier ziehst du zuerst jede Wurzel einzeln: ${{p}} + {{q}} = {{s}}$.
+
+Die Ergebnisse sind verschieden: $\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}$.
+```
+
+::: {.hint}
+Bei a) steht die Wurzel über der ganzen Summe: erst addieren, dann die Wurzel ziehen.
+:::
+
+## 2 · Die Gleichung $x^2 = a$
+
+Willst du wissen, welche Zahl **quadriert** $a$ ergibt, löst du $x^2 = a$. Es gibt zwei Zahlen,
+die das schaffen: eine positive und eine negative.
+
+::: {.merke}
+- Für $a > 0$ hat $x^2 = a$ **zwei** Lösungen: $x = \sqrt{a}$ und $x = -\sqrt{a}$.
+- Für $a = 0$ gibt es genau eine Lösung $x = 0$.
+- Für $a < 0$ gibt es **keine** Lösung.
+- Bei Längen und Flächen zählt nur die positive Lösung.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleichungen mit x² lösen"}
+Löse $3x^2 = 108$.
+
+::: {.schritt frage="Wie bekommst du x² allein?"}
+Durch 3 teilen: $x^2 = 36$.
+:::
+
+::: {.schritt}
+Wurzel ziehen, beide Vorzeichen beachten: $x = 6$ oder $x = -6$.
+:::
+
+::: {.schritt}
+Probe: $3 \cdot 6^2 = 3 \cdot 36 = 108$ ✓ und $3 \cdot (-6)^2 = 108$ ✓.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Löse die Gleichung. Beide Lösungen angeben.
+
+```{math-exercise}
+#| label: k9-wurz-q-10
+#| zufall: |
+#|   w = 2..15
+#|   a = w*w
+#| field-labels: positive Lösung, negative Lösung
+Löse $x^2 = {{a}}$.
+
+$x_1 =$ _[{{w}}] und $x_2 =$ _[-{{w}}]
+#| loesung
+$x = \sqrt{ {{a}} } = {{w}}$ oder $x = -\sqrt{ {{a}} } = -{{w}}$.
+```
+
+::: {.hint}
+Es gibt zwei Lösungen: Wenn $5 \cdot 5 = 25$ gilt, gilt auch $(-5) \cdot (-5) = 25$.
+:::
+
+**Aufgabe 7** ★★ 🏡 Ein quadratisches Grundstück hat eine bekannte Fläche. Wie lang ist eine Seite, wie lang der Zaun drumherum?
 
 ```{math-exercise}
 #| label: k9-wurzel-q-4
+#| zufall: |
+#|   w = 12..40
+#|   a = w*w
 #| field-labels: Seite, Zaun
-Seite: _[25] m
-Zaun: _[100] m
+Das Grundstück hat ${{a}}\,\text{m}^2$.
+
+Seite: _[{{w}}] m
+
+Zaun: _[{{4*w}}] m
+#| loesung
+Seite: $\sqrt{ {{a}} } = {{w}}\,\text{m}$.
+
+Zaun (Umfang): $4 \cdot {{w}} = {{4*w}}\,\text{m}$.
 ```
 
 ::: {.hint}
-$\sqrt{625}$.
+Die Seite ist die Wurzel aus der Fläche. Ein Quadrat hat vier gleich lange Seiten.
 :::
 
-::: {.solution}
-$25\,\text{m}$; $100\,\text{m}$.
-:::
-
-**Aufgabe 5:** ⭐ Berechne $\sqrt{2} \cdot \sqrt{8}$ und $\sqrt{3} \cdot \sqrt{27}$.
+**Aufgabe 8** ★★ Löse. Gib nur die **positive** Lösung an.
 
 ```{math-exercise}
-#| label: k9-wurzel-q-5
-#| field-labels: a, b
-a) _[4]
-b) _[9]
+#| label: k9-wurz-q-11
+#| zufall: |
+#|   k = {2, 3, 5, 6}
+#|   w = 2..12
+#|   a = k*w*w
+Löse ${{k}}x^2 = {{a}}$ für $x > 0$.
+
+$x =$ _[{{w}}]
+#| loesung
+Durch ${{k}}$ teilen: $x^2 = {{w*w}}$, also $x = \sqrt{ {{w*w}} } = {{w}}$.
 ```
 
 ::: {.hint}
-Unter eine Wurzel schreiben: $\sqrt{16}$.
+Bringe zuerst $x^2$ allein auf eine Seite.
+:::
+
+**Aufgabe 9** ★★★ Wie viele Lösungen hat die Gleichung? (0, 1 oder 2)
+
+```{math-exercise}
+#| label: k9-wurz-q-12
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) $x^2 = 49$: _[2]
+b) $x^2 = 0$: _[1]
+c) $x^2 = -25$: _[0]
+d) $x^2 + 4 = 0$: _[0]
+e) $x^2 - 9 = 0$: _[2]
+f) $2x^2 + 1 = 1$: _[1]
+```
+
+::: {.hint}
+Forme erst um zu $x^2 = \dots$ und schau auf das Vorzeichen der rechten Seite.
 :::
 
 ::: {.solution}
-a) $\sqrt{16} = 4$ b) $\sqrt{81} = 9$
+a) $x = \pm 7$ – zwei Lösungen. b) nur $x = 0$. c) und d) ein Quadrat ist nie negativ – keine Lösung.
+e) $x^2 = 9$ – zwei Lösungen. f) $2x^2 = 0$, also $x = 0$ – eine Lösung.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe: Wird die Fläche eines Quadrats verändert, ändert sich die Seite mit der **Wurzel** des Faktors.
+Um welchen Faktor ändert sich die Seitenlänge?
+
+```{math-exercise}
+#| label: k9-wurz-q-13
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Fläche 9-mal so groß, Fläche ein Viertel, Fläche doppelt so groß (auf 2 Nachkommastellen)
+a) Fläche 9-mal so groß: Seite _[3]-mal so lang
+b) Fläche ein Viertel: Seite _[0.5]-mal so lang
+c) Fläche doppelt so groß: Seite ca. _[1.41]-mal so lang
+```
+
+::: {.hint}
+Wenn die Seite $s$ ist, hat die Fläche $s^2$. Probiere mit einem Quadrat der Seite 1.
+:::
+
+::: {.solution}
+a) $\sqrt{9} = 3$ b) $\sqrt{\tfrac14} = \tfrac12$ c) $\sqrt{2} \approx 1{,}41$
+:::
+
+## 3 · Wurzeln abschätzen und mit dem Taschenrechner
+
+Die meisten Wurzeln sind keine ganzen Zahlen. Du kannst sie aber **einschließen**: Eine Wurzel liegt immer
+zwischen den Wurzeln der beiden benachbarten Quadratzahlen. Der Taschenrechner liefert danach den genauen Wert.
+
+::: {.merke}
+- Liegt $a$ zwischen $n^2$ und $(n+1)^2$, so liegt $\sqrt{a}$ zwischen $n$ und $n+1$.
+- Je größer $a$, desto größer $\sqrt{a}$.
+- Der Taschenrechner zeigt nur eine **Näherung** (z. B. $\sqrt{2} \approx 1{,}414$).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="√30 einschließen"}
+Zwischen welchen ganzen Zahlen liegt $\sqrt{30}$? Wie groß ist sie auf Zehntel genau?
+
+::: {.schritt frage="Welche Quadratzahlen liegen links und rechts von 30?"}
+$5^2 = 25$ und $6^2 = 36$. Also $5 < \sqrt{30} < 6$.
+:::
+
+::: {.schritt}
+Zehntel testen: $5{,}4^2 = 29{,}16$ (zu klein), $5{,}5^2 = 30{,}25$ (zu groß). Also $5{,}4 < \sqrt{30} < 5{,}5$.
+:::
+
+::: {.schritt}
+Der Taschenrechner zeigt $\sqrt{30} \approx 5{,}477$, auf Zehntel gerundet $5{,}5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Zwischen welchen aufeinanderfolgenden ganzen Zahlen liegt die Wurzel?
+
+```{math-exercise}
+#| label: k9-wurzel-q-2
+#| zufall: |
+#|   a = 3..199
+#|   bedingung: sqrt(a) != floor(sqrt(a))
+#|   u = floor(sqrt(a))
+#| field-labels: untere, obere
+$\sqrt{ {{a}} }$ liegt zwischen _[{{u}}] und _[{{u+1}}].
+#| loesung
+${{u}}^2 = {{u*u}}$ und ${{u+1}}^2 = {{(u+1)*(u+1)}}$. Weil ${{u*u}} < {{a}} < {{(u+1)*(u+1)}}$ gilt, ist ${{u}} < \sqrt{ {{a}} } < {{u+1}}$.
+```
+
+::: {.hint}
+Suche die Quadratzahlen direkt unter und direkt über der Zahl unter der Wurzel.
+:::
+
+**Aufgabe 12** ★ Bestimme mit dem Taschenrechner, auf zwei Nachkommastellen gerundet.
+
+```{math-exercise}
+#| label: k9-wurz-q-14
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 2..99
+#|   b = 101..299
+#|   bedingung: sqrt(a) != floor(sqrt(a))
+#|   bedingung: sqrt(b) != floor(sqrt(b))
+#| field-labels: a, b
+a) $\sqrt{ {{a}} } \approx$ _[{{round(sqrt(a), 2)}}]
+b) $\sqrt{ {{b}} } \approx$ _[{{round(sqrt(b), 2)}}]
+#| loesung
+a) $\sqrt{ {{a}} } \approx {{round(sqrt(a), 2)}}$
+
+b) $\sqrt{ {{b}} } \approx {{round(sqrt(b), 2)}}$
+```
+
+::: {.hint}
+Auf der Taschenrechner-Taste steht $\sqrt{\ }$. Runde auf zwei Stellen nach dem Komma.
+:::
+
+**Aufgabe 13** ★★ Setze $<$, $>$ oder $=$ ein.
+
+```{math-exercise}
+#| label: k9-wurz-q-15
+#| mode: string
+#| field-labels: a, b, c, d, e, f
+a) $\sqrt{20}$ _[<] $4{,}5$
+b) $\sqrt{40}$ _[>] $6{,}3$
+c) $\sqrt{50}$ _[>] $7$
+d) $\sqrt{90}$ _[<] $9{,}5$
+e) $\sqrt{16}$ _[=] $4$
+f) $\sqrt{150}$ _[>] $12{,}2$
+```
+
+::: {.hint}
+Quadriere die Zahl auf der rechten Seite und vergleiche mit der Zahl unter der Wurzel.
+:::
+
+::: {.solution}
+a) $4{,}5^2 = 20{,}25 > 20$ b) $6{,}3^2 = 39{,}69 < 40$ c) $7^2 = 49 < 50$ d) $9{,}5^2 = 90{,}25 > 90$ e) $4^2 = 16$ f) $12{,}2^2 = 148{,}84 < 150$
+:::
+
+**Aufgabe 14** ★★ Schließe die Wurzel zwischen zwei **Zehntel** ein.
+
+```{math-exercise}
+#| label: k9-wurz-q-16
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 3..99
+#|   bedingung: sqrt(a) != floor(sqrt(a))
+#|   t = floor(sqrt(a)*10)
+#|   u = t/10
+#|   o = (t+1)/10
+#| field-labels: untere Grenze, obere Grenze
+$\sqrt{ {{a}} }$ liegt zwischen _[{{u}}] und _[{{o}}].
+#| loesung
+${{u}}^2 = {{round(u*u, 2)}}$ ist kleiner als ${{a}}$, ${{o}}^2 = {{round(o*o, 2)}}$ ist größer. Also ${{u}} < \sqrt{ {{a}} } < {{o}}$.
+```
+
+::: {.hint}
+Quadriere Zehntelzahlen, bis du von „zu klein“ auf „zu groß“ wechselst. Der Taschenrechner darf kontrollieren.
+:::
+
+**Aufgabe 15** ★★★ Wie viele natürliche Zahlen $n$ erfüllen die Ungleichung?
+
+```{math-exercise}
+#| label: k9-wurz-q-17
+#| zufall: |
+#|   p = 3..8
+#|   d = 2..4
+#|   q = p + d
+#|   erg = q*q - p*p - 1
+${{p}} < \sqrt{n} < {{q}}$
+
+Anzahl der Zahlen $n$: _[{{erg}}]
+#| loesung
+$\sqrt{n} > {{p}}$ heißt $n > {{p*p}}$, und $\sqrt{n} < {{q}}$ heißt $n < {{q*q}}$.
+
+Die Zahlen von ${{p*p+1}}$ bis ${{q*q-1}}$ erfüllen das: ${{q*q-1}} - {{p*p}} = {{erg}}$ Zahlen.
+```
+
+::: {.hint}
+Quadriere die ganze Ungleichung. Achte darauf, dass die Grenzen selbst nicht dazugehören.
+:::
+
+**Aufgabe 16** ★★ 🪟 Ein quadratisches Fenster hat eine bestimmte Glasfläche. Wie lang ist eine Seite, auf ganze Zentimeter gerundet?
+
+```{math-exercise}
+#| label: k9-wurz-q-18
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {1.5, 2, 2.5, 3.5, 5}
+#|   s = round(sqrt(a)*100, 0)
+Glasfläche: ${{a}}\,\text{m}^2$.
+
+Seitenlänge: _[{{s}}] cm
+#| loesung
+$\sqrt{ {{a}} } \approx {{round(sqrt(a), 3)}}\,\text{m}$, also ca. ${{s}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Seite ist die Wurzel aus der Fläche, zuerst in Metern. Dann rechnest du in Zentimeter um.
+:::
+
+## 4 · Sachaufgaben – entscheide selbst
+
+Hier sagt dir niemand, ob du **quadrieren** oder die **Wurzel ziehen** musst. Frage dich: Ist die Seite gegeben und die
+Fläche gesucht (quadrieren) – oder umgekehrt (Wurzel)?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein quadratischer Teppich"}
+Ein quadratischer Teppich hat eine Fläche von $6{,}25\,\text{m}^2$. Wie lang ist eine Seite, und wie lang ist die Zierleiste, die rundherum geklebt wird?
+
+::: {.schritt frage="Ist die Seite oder die Fläche gegeben?"}
+Die **Fläche** ist gegeben, die Seite gesucht, also ziehst du die Wurzel: $\sqrt{6{,}25} = 2{,}5$, denn $2{,}5 \cdot 2{,}5 = 6{,}25$.
+:::
+
+::: {.schritt}
+Die Leiste geht rund um den Teppich, also ist der Umfang gefragt: $4 \cdot 2{,}5\,\text{m} = 10\,\text{m}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 17** ★ 🧱 Eine quadratische Terrasse wird mit quadratischen Fliesen ausgelegt.
+
+```{math-exercise}
+#| label: k9-wurzel-s-1
+#| zufall: |
+#|   n = 8..20
+#|   f = {30, 40, 50, 60}
+#| field-labels: Fliesen pro Reihe, Seitenlänge der Terrasse
+Es werden ${{n*n}}$ Fliesen mit je ${{f}}\,\text{cm}$ Kantenlänge verlegt.
+
+Fliesen in einer Reihe: _[{{n}}]
+
+Seitenlänge der Terrasse: _[{{n*f/100}}] m
+#| loesung
+Die Fliesen bilden ein Quadrat: $\sqrt{ {{n*n}} } = {{n}}$ Fliesen pro Reihe.
+
+Seite: ${{n}} \cdot {{f}}\,\text{cm} = {{n*f}}\,\text{cm} = {{n*f/100}}\,\text{m}$.
+```
+
+::: {.hint}
+Bei einem Quadrat liegen in jeder Reihe genauso viele Fliesen wie es Reihen gibt.
+:::
+
+**Aufgabe 18** ★★ 📦 Ein würfelförmiger Karton hat sechs gleich große quadratische Flächen.
+
+```{math-exercise}
+#| label: k9-wurzel-s-2
+#| zufall: |
+#|   a = 4..15
+#|   o = 6*a*a
+#| field-labels: Kantenlänge, Volumen
+Die Oberfläche beträgt ${{o}}\,\text{cm}^2$.
+
+Kantenlänge: _[{{a}}] cm
+
+Volumen: _[{{a*a*a}}] cm³
+#| loesung
+Eine Fläche hat ${{o}} : 6 = {{a*a}}\,\text{cm}^2$, die Kante ist $\sqrt{ {{a*a}} } = {{a}}\,\text{cm}$.
+
+Volumen: ${{a}}^3 = {{a*a*a}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Teile die Oberfläche durch die Anzahl der Flächen. Danach liegt ein Quadrat mit bekannter Fläche vor.
+:::
+
+**Aufgabe 19** ★★ Quadrieren oder Wurzel? Entscheide selbst. Alle Flächen und Seiten sind quadratisch.
+
+```{math-exercise}
+#| label: k9-wurzel-s-3
+#| mode: numeric
+#| field-labels: Fläche des Teppichs, Seite der Wiese, Umfang des Platzes
+a) Ein Teppich ist $3{,}5\,\text{m}$ lang und breit. Fläche: _[12.25] m²
+b) Eine Wiese hat $20{,}25\,\text{m}^2$. Seite: _[4.5] m
+c) Ein Platz hat $625\,\text{m}^2$. Umfang: _[100] m
+```
+
+::: {.hint}
+Frage dich bei jeder Teilaufgabe: Ist die Seite gegeben (quadrieren) oder die Fläche (Wurzel)? Der Umfang braucht erst die Seite.
+:::
+
+::: {.solution}
+a) $3{,}5^2 = 12{,}25$ b) $\sqrt{20{,}25} = 4{,}5$ c) $\sqrt{625} = 25$, Umfang $4 \cdot 25 = 100$
+:::
+
+**Aufgabe 20** ★★★ 🌷 Zwei quadratische Beete werden zu **einem** quadratischen Beet zusammengelegt. Die Flächen addieren sich.
+
+```{math-exercise}
+#| label: k9-wurzel-s-4
+#| zufall: |
+#|   p = {3, 5, 6, 8}
+#|   q = p == 3 and 4 or (p == 5 and 12 or (p == 6 and 8 or 15))
+#|   r = p == 3 and 5 or (p == 5 and 13 or (p == 6 and 10 or 17))
+#| field-labels: neue Seite, Summe der alten Seiten
+Die Beete haben die Seiten ${{p}}\,\text{m}$ und ${{q}}\,\text{m}$.
+
+Seite des neuen Beets: _[{{r}}] m
+
+Summe der beiden alten Seiten: _[{{p+q}}] m
+#| loesung
+Flächen: ${{p*p}} + {{q*q}} = {{r*r}}\,\text{m}^2$, also Seite $\sqrt{ {{r*r}} } = {{r}}\,\text{m}$.
+
+Die Seiten addieren sich **nicht**: ${{p}} + {{q}} = {{p+q}}\,\text{m}$ ist mehr als ${{r}}\,\text{m}$.
+```
+
+::: {.hint}
+Addiere die **Flächen**, nicht die Seiten, und ziehe dann die Wurzel.
 :::

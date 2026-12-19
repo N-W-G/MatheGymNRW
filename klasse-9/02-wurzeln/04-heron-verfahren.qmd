@@ -1,0 +1,448 @@
+---
+title: "Heron-Verfahren"
+description: "Quadratwurzeln Schritt für Schritt näherungsweise berechnen – nur mit Plus, Mal und Geteilt."
+engine: markdown
+---
+
+Wie rechnet ein Taschenrechner eigentlich $\sqrt{2}$ aus? Ein sehr altes Verfahren, das nach **Heron von Alexandria** benannt ist,
+kommt mit den Grundrechenarten aus. Die Idee: Ein Rechteck mit Fläche $a$ wird Schritt für Schritt einem **Quadrat** ähnlicher.
+Die Seitenlänge des Quadrats ist dann $\sqrt{a}$.
+
+Wo es ausdrücklich dasteht, darfst du den Taschenrechner benutzen – aber nur für Plus, Mal, Geteilt, nicht für die Wurzeltaste.
+
+## 1 · Die Idee: vom Rechteck zum Quadrat
+
+::: {.merke}
+Gesucht ist $\sqrt{a}$. Starte mit einer Schätzung $x_0$. Dann hat das Rechteck mit den Seiten $x_0$ und $\dfrac{a}{x_0}$ die Fläche $a$.
+
+**Neue Schätzung:** Mittelwert der beiden Seiten
+$$x_1 = \frac{1}{2}\left(x_0 + \frac{a}{x_0}\right)$$
+Diesen Schritt wiederholst du mit $x_1$, $x_2$, …
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Heron-Schritt für √2"}
+Berechne $\sqrt{2}$ näherungsweise. Startwert $x_0 = 1$.
+
+::: {.schritt frage="Welches Rechteck gehört zu x₀ = 1?"}
+Die Seiten sind $1$ und $\frac{2}{1} = 2$, die Fläche ist $2$.
+:::
+
+::: {.schritt}
+Mittelwert der Seiten: $x_1 = \frac{1 + 2}{2} = 1{,}5$.
+:::
+
+::: {.schritt}
+Neues Rechteck: Seiten $1{,}5$ und $\frac{2}{1{,}5} = \frac{4}{3} \approx 1{,}333$. Mittelwert: $x_2 = \frac{1{,}5 + 1{,}333}{2} \approx 1{,}4167$. Das ist schon sehr nah an $\sqrt{2} = 1{,}41421\dots$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Ein Rechteck hat die angegebenen Seiten. Bestimme die Fläche und den Mittelwert der Seiten.
+
+```{math-exercise}
+#| label: k9-wurzel-her-1
+#| mode: numeric
+#| zufall: |
+#|   x0 = 1..6
+#|   m = 2..12
+#|   bedingung: x0 != m
+#| field-labels: Fläche, Mittelwert
+Die Seiten sind ${{x0}}\,\text{cm}$ und ${{m}}\,\text{cm}$ lang.
+
+Fläche: _[{{x0*m}}] cm²
+
+Mittelwert der Seiten: _[{{(x0+m)/2}}] cm
+#| loesung
+Fläche: ${{x0}} \cdot {{m}} = {{x0*m}}\,\text{cm}^2$. Mittelwert: $\frac{ {{x0}} + {{m}} }{2} = {{(x0+m)/2}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Fläche ist Länge mal Breite. Der Mittelwert ist die Summe geteilt durch 2.
+:::
+
+**Aufgabe 2** ★★ Heron-Schritt mit Brüchen (ohne Taschenrechner). Gib die Ergebnisse als Bruch an.
+
+```{math-exercise}
+#| label: k9-wurzel-her-2
+#| mode: numeric
+#| field-labels: a (andere Seite), a (x₁), b (andere Seite), b (x₁), c (andere Seite), c (x₁)
+a) $a = 2$, $x_0 = \frac{3}{2}$: andere Seite $\frac{2}{x_0} =$ _[4/3], $x_1 =$ _[17/12]
+b) $a = 3$, $x_0 = 2$: andere Seite $\frac{3}{x_0} =$ _[3/2], $x_1 =$ _[7/4]
+c) $a = 5$, $x_0 = 2$: andere Seite $\frac{5}{x_0} =$ _[5/2], $x_1 =$ _[9/4]
+```
+
+::: {.hint}
+Teilen durch einen Bruch heißt mit dem Kehrbruch malnehmen. Danach addierst du und halbierst.
+:::
+
+::: {.solution}
+a) $\frac{2}{3/2} = \frac43$ und $x_1 = \frac12\left(\frac32 + \frac43\right) = \frac{17}{12}$ b) $x_1 = \frac12\left(2 + \frac32\right) = \frac74$ c) $x_1 = \frac12\left(2 + \frac52\right) = \frac94$
+:::
+
+**Aufgabe 3** ★★ Ein Heron-Schritt mit Taschenrechner (nur Plus, Mal, Geteilt). Auf 4 Nachkommastellen genau.
+
+```{math-exercise}
+#| label: k9-wurzel-her-3
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {2, 3, 5, 6, 7, 10, 11, 12, 13}
+#|   x0 = floor(sqrt(a))
+#|   v = a/x0
+#|   x1 = (x0 + v)/2
+#| field-labels: andere Seite, x₁
+Berechne $\sqrt{ {{a}} }$ mit Startwert $x_0 = {{x0}}$.
+
+Andere Seite $\frac{ {{a}} }{ {{x0}} } =$ _[{{round(v, 4)}}]
+
+$x_1 =$ _[{{round(x1, 4)}}]
+#| loesung
+$\frac{ {{a}} }{ {{x0}} } \approx {{v|4}}$, also $x_1 = \frac{ {{x0}} + {{v|4}} }{2} \approx {{x1|4}}$.
+```
+
+::: {.hint}
+Als Startwert nimmst du die ganze Zahl, deren Quadrat knapp unter $a$ liegt – sie ist gegeben.
+:::
+
+**Aufgabe 4** ★★ 🌱 Der Schulgarten ist rechteckig. Er soll durch ein quadratisches Beet mit **derselben Fläche** ersetzt werden.
+
+```{math-exercise}
+#| label: k9-wurzel-her-4
+#| mode: numeric
+#| zufall: |
+#|   p = {4, 5, 6, 8, 9, 10}
+#|   q = 4*p
+#| field-labels: Fläche, Heron-Schritt, Seite des Quadrats
+Der Garten ist ${{p}}\,\text{m}$ breit und ${{q}}\,\text{m}$ lang.
+
+Fläche: _[{{p*q}}] m²
+
+Mittelwert der Seiten (erster Heron-Schritt): _[{{(p+q)/2}}] m
+
+Genaue Seite des Quadrats: _[{{2*p}}] m
+#| loesung
+Fläche ${{p}} \cdot {{q}} = {{p*q}}\,\text{m}^2$. Mittelwert $\frac{ {{p}} + {{q}} }{2} = {{(p+q)/2}}\,\text{m}$.
+
+Genau: $\sqrt{ {{p*q}} } = {{2*p}}\,\text{m}$, denn ${{2*p}} \cdot {{2*p}} = {{p*q}}$. Der Mittelwert ist noch deutlich größer.
+```
+
+::: {.hint}
+Das Quadrat hat dieselbe Fläche wie das Rechteck. Seine Seite ist deshalb die Wurzel aus der Fläche.
+:::
+
+**Aufgabe 5** ★★★ Umkehrung: Aus dem Startwert und dem Ergebnis des Heron-Schritts die Zahl $a$ bestimmen.
+
+```{math-exercise}
+#| label: k9-wurzel-her-5
+#| zufall: |
+#|   x0 = 2..6
+#|   t = {0.5, 1, 1.5}
+#|   x1 = x0 + t
+#|   a = x0*(x0 + 2*t)
+Beim Heron-Verfahren für $\sqrt{a}$ mit Startwert $x_0 = {{x0}}$ ergibt sich $x_1 = {{x1}}$.
+
+$a =$ _[{{a}}]
+#| loesung
+Es gilt $x_1 = \frac12\left({{x0}} + \frac{a}{ {{x0}} }\right)$, also ${{x0}} + \frac{a}{ {{x0}} } = {{2*x1}}$ und $\frac{a}{ {{x0}} } = {{2*x1 - x0}}$.
+
+Damit ist $a = {{x0}} \cdot {{2*x1 - x0}} = {{a}}$.
+```
+
+::: {.hint}
+Verdopple $x_1$. Ziehe $x_0$ ab, dann hast du $\frac{a}{x_0}$.
+:::
+
+## 2 · Mehrere Schritte
+
+Die neue Schätzung wird zur nächsten Startzahl. Eine **Tabelle** hilft: In jeder Zeile stehen $x_n$, die andere Seite $\frac{a}{x_n}$ und der Mittelwert $x_{n+1}$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Tabelle für √10"}
+Startwert $x_0 = 3$. Berechne $x_1$ und $x_2$.
+
+::: {.schritt frage="Erste Zeile?"}
+$\frac{10}{3} \approx 3{,}3333$, also $x_1 = \frac{3 + 3{,}3333}{2} \approx 3{,}1667$.
+:::
+
+::: {.schritt}
+Zweite Zeile: $\frac{10}{3{,}1667} \approx 3{,}1579$, also $x_2 = \frac{3{,}1667 + 3{,}1579}{2} \approx 3{,}1623$.
+:::
+
+::: {.schritt}
+Die Schätzungen wechseln sich ab: erst zu groß, dann kommt die andere Seite zu klein – beide nähern sich $\sqrt{10} = 3{,}16227\dots$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Fülle **eine Zeile** der Tabelle aus (Taschenrechner erlaubt).
+
+```{math-exercise}
+#| label: k9-wurzel-her-6
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {5, 7, 10, 11, 13}
+#|   xn = round(sqrt(a)*10, 0)/10
+#|   v = a/xn
+#|   xm = (xn + v)/2
+#| field-labels: a geteilt durch xₙ, nächster Wert
+Zahl $a = {{a}}$, aktueller Wert $x_n = {{xn}}$.
+
+$\frac{a}{x_n} =$ _[{{round(v, 4)}}]
+
+$x_{n+1} =$ _[{{round(xm, 4)}}]
+#| loesung
+$\frac{ {{a}} }{ {{xn}} } \approx {{v|4}}$ und $x_{n+1} = \frac{ {{xn}} + {{v|4}} }{2} \approx {{xm|4}}$.
+```
+
+::: {.hint}
+Zuerst die andere Seite $\frac{a}{x_n}$, danach der Mittelwert aus beiden Zahlen.
+:::
+
+**Aufgabe 7** ★★ Zwei Heron-Schritte (Taschenrechner erlaubt, rechne mit mindestens 5 Stellen).
+
+```{math-exercise}
+#| label: k9-wurzel-her-7
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {2, 3, 5, 6, 7, 10, 11, 12, 13}
+#|   x0 = floor(sqrt(a))
+#|   x1 = (x0 + a/x0)/2
+#|   x2 = (x1 + a/x1)/2
+#| field-labels: x₁, x₂
+Näherung für $\sqrt{ {{a}} }$ mit Startwert $x_0 = {{x0}}$.
+
+$x_1 =$ _[{{round(x1, 4)}}]
+
+$x_2 =$ _[{{round(x2, 4)}}]
+#| loesung
+$x_1 = \frac12\left({{x0}} + \frac{ {{a}} }{ {{x0}} }\right) \approx {{x1|4}}$ und $x_2 = \frac12\left({{x1|4}} + \frac{ {{a}} }{ {{x1|4}} }\right) \approx {{x2|4}}$.
+```
+
+::: {.hint}
+Nimm für den zweiten Schritt den Wert $x_1$ als neuen Startwert.
+:::
+
+**Aufgabe 8** ★★ 📐 Ein Handwerker hat keine Wurzeltaste. Sein Raum ist quadratisch und hat die angegebene Fläche. Er schätzt die Seite auf die nächste ganze Zahl und verbessert zweimal.
+
+```{math-exercise}
+#| label: k9-wurzel-her-8
+#| mode: numeric
+#| tolerance: 0.002
+#| zufall: |
+#|   a = {12, 15, 20, 22, 30, 35}
+#|   x0 = round(sqrt(a), 0)
+#|   x1 = (x0 + a/x0)/2
+#|   x2 = (x1 + a/x1)/2
+#| field-labels: erste Verbesserung, zweite Verbesserung
+Fläche: ${{a}}\,\text{m}^2$, Schätzung: ${{x0}}\,\text{m}$.
+
+Nach dem 1. Schritt: _[{{round(x1, 4)}}] m
+
+Nach dem 2. Schritt: _[{{round(x2, 4)}}] m
+#| loesung
+$x_1 = \frac12\left({{x0}} + \frac{ {{a}} }{ {{x0}} }\right) \approx {{x1|4}}\,\text{m}$ und $x_2 = \frac12\left({{x1|4}} + \frac{ {{a}} }{ {{x1|4}} }\right) \approx {{x2|4}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Schätzung ist der Startwert $x_0$. Dann zweimal: andere Seite ausrechnen, Mittelwert bilden.
+:::
+
+**Aufgabe 9** ★★★ Wer weit daneben startet, braucht mehr Schritte. Starte hier mit $x_0 = a$ und rechne **drei** Schritte.
+
+```{math-exercise}
+#| label: k9-wurzel-her-9
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {2, 3, 5, 7}
+#|   x1 = (a + 1)/2
+#|   x2 = (x1 + a/x1)/2
+#|   x3 = (x2 + a/x2)/2
+#| field-labels: x₁, x₂, x₃
+Näherung für $\sqrt{ {{a}} }$ mit dem (schlechten) Startwert $x_0 = {{a}}$.
+
+$x_1 =$ _[{{round(x1, 4)}}] $\quad x_2 =$ _[{{round(x2, 4)}}] $\quad x_3 =$ _[{{round(x3, 4)}}]
+#| loesung
+$x_1 = \frac12\left({{a}} + \frac{ {{a}} }{ {{a}} }\right) = {{x1}}$, $x_2 \approx {{x2|4}}$ und $x_3 \approx {{x3|4}}$.
+
+Der Wert nähert sich $\sqrt{ {{a}} }$ trotz schlechtem Start – nur langsamer.
+```
+
+::: {.hint}
+Beim Start mit $x_0 = a$ ist die andere Seite $\frac{a}{a} = 1$. Von da an läuft alles wie sonst.
+:::
+
+**Aufgabe 10** ★★★ Fehler finden: Mia hat die Klammer vergessen.
+
+```{math-exercise}
+#| label: k9-wurzel-her-10
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {5, 7, 10, 11}
+#|   x0 = floor(sqrt(a))
+#|   falsch = x0 + a/x0/2
+#|   x1 = (x0 + a/x0)/2
+#| field-labels: richtiger Wert
+Mia rechnet für $a = {{a}}$ mit $x_0 = {{x0}}$ und tippt $x_0 + \frac{a}{x_0} : 2$. Sie bekommt ${{falsch|4}}$ – das passt nicht zu $\sqrt{ {{a}} }$.
+
+Richtiger Wert für $x_1$: _[{{round(x1, 4)}}]
+#| loesung
+Mia teilt nur den zweiten Summanden durch 2. Richtig ist $x_1 = \left({{x0}} + \frac{ {{a}} }{ {{x0}} }\right) : 2 \approx {{x1|4}}$.
+```
+
+::: {.hint}
+Die Summe muss in Klammern stehen, bevor du durch 2 teilst. Prüfe das Ergebnis: Es muss in der Nähe von $\sqrt{a}$ liegen.
+:::
+
+## 3 · Wann ist es genau genug?
+
+Eine wichtige Eigenschaft: $\sqrt{a}$ liegt immer **zwischen** den beiden Seiten des Rechtecks, also zwischen $x_n$ und $\frac{a}{x_n}$.
+Wenn beide fast gleich sind, ist die Näherung gut. Dann darfst du aufhören.
+
+::: {.merke}
+- $\sqrt{a}$ liegt zwischen $x_n$ und $\dfrac{a}{x_n}$.
+- Probe: $x_n^2$ sollte nahe bei $a$ liegen.
+- Abbruch, wenn sich der Wert in der gewünschten Nachkommastelle nicht mehr ändert.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Einschließen mit Heron"}
+Für $a = 5$ und $x_0 = 2$ ist $x_1 = 2{,}25$. Zwischen welchen Zahlen liegt $\sqrt{5}$?
+
+::: {.schritt frage="Wie groß ist die andere Seite?"}
+$\frac{5}{2{,}25} \approx 2{,}2222$.
+:::
+
+::: {.schritt}
+Also gilt $2{,}2222 < \sqrt{5} < 2{,}25$.
+:::
+
+::: {.schritt}
+Probe: $2{,}25^2 = 5{,}0625$ – nur $0{,}0625$ über $5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Probe durch Quadrieren (Taschenrechner erlaubt).
+
+```{math-exercise}
+#| label: k9-wurzel-her-11
+#| mode: numeric
+#| tolerance: 0.005
+#| zufall: |
+#|   a = {5, 7, 10, 11, 13}
+#|   x0 = floor(sqrt(a))
+#|   x1 = (x0 + a/x0)/2
+#|   q = x1*x1
+#|   d = q - a
+#| field-labels: x₁ zum Quadrat, Abweichung von a
+Mit Startwert $x_0 = {{x0}}$ ergibt sich für $\sqrt{ {{a}} }$ der Wert $x_1 = {{x1|4}}$.
+
+$x_1^2 =$ _[{{round(q, 4)}}]
+
+Abweichung $x_1^2 - a =$ _[{{round(d, 4)}}]
+#| loesung
+$x_1^2 = {{x1|4}}^2 \approx {{q|4}}$. Die Abweichung vom Ziel ${{a}}$ ist ${{q|4}} - {{a}} = {{d|4}}$ – schon recht klein.
+```
+
+::: {.hint}
+Quadriere die Näherung. Je kleiner der Unterschied zu $a$, desto besser.
+:::
+
+**Aufgabe 12** ★★ Schließe $\sqrt{a}$ ein: zwischen $\frac{a}{x_1}$ und $x_1$ (Taschenrechner erlaubt).
+
+```{math-exercise}
+#| label: k9-wurzel-her-12
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {5, 7, 10, 11, 13}
+#|   x0 = floor(sqrt(a))
+#|   x1 = (x0 + a/x0)/2
+#|   v = a/x1
+#| field-labels: untere Grenze, obere Grenze
+Startwert $x_0 = {{x0}}$ für $\sqrt{ {{a}} }$, dann $x_1 = {{x1|4}}$.
+
+$\sqrt{ {{a}} }$ liegt zwischen _[{{round(v, 4)}}] und _[{{round(x1, 4)}}].
+#| loesung
+Andere Seite: $\frac{ {{a}} }{ {{x1|4}} } \approx {{v|4}}$. Also ${{v|4}} < \sqrt{ {{a}} } < {{x1|4}}$.
+```
+
+::: {.hint}
+Eine der beiden Seiten ist zu klein, die andere zu groß. Die kleinere ist die untere Grenze.
+:::
+
+**Aufgabe 13** ★★ Hat sich der Wert auf zwei Nachkommastellen stabilisiert? Trage 1 (ja) oder 0 (nein) ein, wenn $x_1$ und $x_2$ gerundet auf Hundertstel gleich sind.
+
+```{math-exercise}
+#| label: k9-wurzel-her-13
+#| mode: numeric
+#| zufall: |
+#|   a = {2, 3, 5, 6, 7, 10, 11, 12, 13}
+#|   x0 = floor(sqrt(a))
+#|   x1 = (x0 + a/x0)/2
+#|   x2 = (x1 + a/x1)/2
+#|   s = round(x1, 2) == round(x2, 2) and 1 or 0
+Für $\sqrt{ {{a}} }$ mit $x_0 = {{x0}}$ ergibt sich $x_1 \approx {{x1|4}}$ und $x_2 \approx {{x2|4}}$.
+
+Stimmen $x_1$ und $x_2$ auf Hundertstel gerundet überein? _[{{s}}]
+#| loesung
+$x_1 \approx {{round(x1, 2)|2}}$ und $x_2 \approx {{round(x2, 2)|2}}$ (auf Hundertstel gerundet). Antwort: {{s == 1 and "ja (1)" or "nein (0)"}}.
+```
+
+::: {.hint}
+Runde beide Werte auf zwei Nachkommastellen und vergleiche sie.
+:::
+
+**Aufgabe 14** ★★★ 📏 Ein Tischler soll die Seite einer quadratischen Platte **auf Zentimeter genau** (Abweichung unter $0{,}005\,\text{m}$) bestimmen. Wie viele Heron-Schritte sind nötig? Zur Kontrolle darfst du die Wurzeltaste benutzen.
+
+```{math-exercise}
+#| label: k9-wurzel-her-14
+#| mode: numeric
+#| zufall: |
+#|   a = {12, 15, 20, 22, 30, 35}
+#|   x0 = round(sqrt(a), 0)
+#|   x1 = (x0 + a/x0)/2
+#|   x2 = (x1 + a/x1)/2
+#|   x3 = (x2 + a/x2)/2
+#|   r = sqrt(a)
+#|   n = abs(x1 - r) < 0.005 and 1 or (abs(x2 - r) < 0.005 and 2 or (abs(x3 - r) < 0.005 and 3 or 4))
+Die Platte hat ${{a}}\,\text{m}^2$, Startwert $x_0 = {{x0}}\,\text{m}$.
+
+Mindestens nötige Schritte: _[{{n}}]
+#| loesung
+$\sqrt{ {{a}} } \approx {{r|4}}$. Nach 1 Schritt: ${{x1|4}}$, nach 2 Schritten: ${{x2|4}}$, nach 3 Schritten: ${{x3|4}}$. Gesucht ist der erste Wert mit Abweichung unter $0{,}005$: **{{n}}** Schritt(e).
+```
+
+::: {.hint}
+Rechne Schritt für Schritt und vergleiche jeden neuen Wert mit dem Taschenrechnerwert von $\sqrt{a}$.
+:::
+
+**Aufgabe 15** ⭐ Knobelaufgabe: Heron **ohne Rundung** mit Brüchen. Für $a = 2$ und $x_0 = 1$ ist $x_1 = \frac{3}{2}$ und $x_2 = \frac{17}{12}$.
+
+```{math-exercise}
+#| label: k9-wurzel-her-15
+#| mode: numeric
+#| field-labels: x₃, Quadratdifferenz
+$x_3 = \frac{1}{2}\left(\frac{17}{12} + \frac{2}{17/12}\right) =$ _[577/408]
+
+Rechne nach: $17^2 - 2 \cdot 12^2 =$ _[1]
+```
+
+::: {.hint}
+$\frac{2}{17/12} = \frac{24}{17}$. Bringe $\frac{17}{12} + \frac{24}{17}$ auf einen gemeinsamen Nenner und halbiere.
+:::
+
+::: {.solution}
+$x_3 = \frac12 \cdot \frac{17 \cdot 17 + 24 \cdot 12}{12 \cdot 17} = \frac{577}{408}$. Es gilt $17^2 - 2 \cdot 12^2 = 289 - 288 = 1$ – und auch $577^2 - 2 \cdot 408^2 = 1$. Der Bruch $\frac{577}{408}$ liegt extrem nah an $\sqrt{2}$.
+:::
