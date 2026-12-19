@@ -1,0 +1,543 @@
+---
+title: "Zentrische Streckung"
+description: "Figuren von einem Zentrum aus vergrößern und verkleinern – auch mit Koordinaten."
+engine: markdown
+---
+
+Ein Beamer macht aus einem winzigen Bild im Gerät ein Bild an der Wand, ein Kopierer verkleinert ein Plakat zum Flyer. In beiden Fällen bleibt die **Form** gleich, nur die **Größe** ändert sich. Mathematisch beschreibt man das mit der **zentrischen Streckung**: Man wählt einen Punkt, das **Zentrum** $Z$, und einen **Streckfaktor** $k$. Jeder Punkt wird auf dem Strahl von $Z$ aus um den Faktor $k$ weiter weggeschoben (oder näher herangeholt).
+
+Dezimalzahlen kannst du mit Komma oder Punkt eingeben. Brüche wie $\frac12$ kannst du als `1/2` schreiben.
+
+## 1 · Vergrößern vom Zentrum aus
+
+{{< include _svg/streckung_k2.html >}}
+
+Das blaue Dreieck $ABC$ wird vom Zentrum $Z$ aus gestreckt. Jeder Bildpunkt (mit Strich) liegt auf der Geraden durch $Z$ und seinen Originalpunkt, aber doppelt so weit von $Z$ entfernt.
+
+::: {.merke}
+- $Z$ = Zentrum, $k$ = Streckfaktor
+- $P'$ liegt auf dem Strahl $ZP$ mit $\overline{ZP'} = k \cdot \overline{ZP}$
+- Für $k > 1$ wird **vergrößert**.
+- Alle Strecken wachsen mit $k$: $\overline{A'B'} = k \cdot \overline{AB}$
+- Mit $Z$ im Ursprung: $P(x\;|\;y) \to P'(k\cdot x\;|\;k\cdot y)$
+:::
+
+### Vorgemacht
+
+{{< include _svg/streckung_gitter.html >}}
+
+::: {.schrittweise titel="Streckung im Koordinatensystem"}
+Strecke das Dreieck $A(1\;|\;1)$, $B(3\;|\;1)$, $C(2\;|\;3)$ vom Ursprung $Z$ aus mit $k = 2$.
+
+::: {.schritt frage="Was passiert mit den Koordinaten, wenn Z der Ursprung ist?"}
+Beide Koordinaten werden mit $k$ multipliziert: $P(x\;|\;y) \to P'(2x\;|\;2y)$.
+:::
+
+::: {.schritt}
+$A'(2\cdot 1\;|\;2\cdot 1) = A'(2\;|\;2)$
+$B'(2\cdot 3\;|\;2\cdot 1) = B'(6\;|\;2)$
+$C'(2\cdot 2\;|\;2\cdot 3) = C'(4\;|\;6)$
+:::
+
+::: {.schritt}
+Probe: $\overline{AB} = 2$, $\overline{A'B'} = 4$. Die Bildstrecke ist doppelt so lang, wie es $k = 2$ verlangt.
+:::
+:::
+
+Liegt das Zentrum **nicht** im Ursprung, rechnest du vom Zentrum aus:
+
+::: {.schrittweise titel="Zentrum nicht im Ursprung"}
+Strecke $P(5\;|\;3)$ vom Zentrum $Z(2\;|\;1)$ aus mit $k = 3$.
+
+::: {.schritt frage="Wie kommt man von Z zu P?"}
+Der Weg von $Z$ nach $P$ ist $3$ nach rechts und $2$ nach oben: $(3\;|\;2)$.
+:::
+
+::: {.schritt}
+Mit $k$ vervielfachen: $(3\cdot 3\;|\;3\cdot 2) = (9\;|\;6)$.
+:::
+
+::: {.schritt}
+Diesen Weg wieder ab $Z$ gehen: $P'(2+9\;|\;1+6) = P'(11\;|\;7)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-aehnl-str-1
+#| zufall: |
+#|   a = 2..9
+#|   k = {2, 3, 4, 5}
+Ein Punkt $P$ ist ${{a}}\,\text{cm}$ vom Zentrum $Z$ entfernt. Er wird mit $k = {{k}}$ gestreckt. Wie weit ist $P'$ von $Z$ entfernt?
+
+$\overline{ZP'} =$ _[{{a*k}}] cm
+#| loesung
+$\overline{ZP'} = k \cdot \overline{ZP} = {{k}} \cdot {{a}}\,\text{cm} = {{a*k}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Entfernung vom Zentrum wird mit $k$ multipliziert.
+:::
+
+**Aufgabe 2** ★ Koordinaten
+
+```{math-exercise}
+#| label: k9-aehnl-str-2
+#| field-labels: x-Koordinate, y-Koordinate
+#| zufall: |
+#|   x = 1..6
+#|   y = 1..6
+#|   k = {2, 3, 4}
+Der Punkt $P({{x}}\;|\;{{y}})$ wird vom Ursprung $Z$ aus mit $k = {{k}}$ gestreckt. Gib den Bildpunkt $P'$ an.
+
+$P'($ _[{{k*x}}] $|$ _[{{k*y}}] $)$
+#| loesung
+$P'({{k}}\cdot {{x}}\;|\;{{k}}\cdot {{y}}) = P'({{k*x}}\;|\;{{k*y}})$
+```
+
+::: {.hint}
+Beide Koordinaten mit $k$ malnehmen.
+:::
+
+**Aufgabe 3** ★★ Zentrum nicht im Ursprung
+
+```{math-exercise}
+#| label: k9-aehnl-str-3
+#| field-labels: x-Koordinate, y-Koordinate
+#| zufall: |
+#|   zx = 1..4
+#|   zy = 1..4
+#|   dx = 1..4
+#|   dy = 1..4
+#|   k = {2, 3, 4}
+Der Punkt $P({{zx+dx}}\;|\;{{zy+dy}})$ wird vom Zentrum $Z({{zx}}\;|\;{{zy}})$ aus mit $k = {{k}}$ gestreckt. Gib $P'$ an.
+
+$P'($ _[{{zx+k*dx}}] $|$ _[{{zy+k*dy}}] $)$
+#| loesung
+Weg von $Z$ nach $P$: $({{dx}}\;|\;{{dy}})$. Mit $k$ vervielfacht: $({{k*dx}}\;|\;{{k*dy}})$.
+Ab $Z$ angetragen: $P'({{zx}}+{{k*dx}}\;|\;{{zy}}+{{k*dy}}) = P'({{zx+k*dx}}\;|\;{{zy+k*dy}})$.
+```
+
+::: {.hint}
+Rechne nicht vom Ursprung aus, sondern vom Zentrum: erst den Weg von $Z$ nach $P$ bestimmen.
+:::
+
+**Aufgabe 4** ★★★ Faktor aus Bild und Original
+
+```{math-exercise}
+#| label: k9-aehnl-str-4
+#| field-labels: Streckfaktor k, x-Koordinate von Q', y-Koordinate von Q'
+#| zufall: |
+#|   k = {2, 3, 4}
+#|   px = 1..4
+#|   py = 1..4
+#|   qx = 1..5
+#|   qy = 1..5
+Eine Streckung mit dem Ursprung als Zentrum bildet $P({{px}}\;|\;{{py}})$ auf $P'({{k*px}}\;|\;{{k*py}})$ ab. Bestimme den Streckfaktor $k$ und dann das Bild von $Q({{qx}}\;|\;{{qy}})$ unter derselben Streckung.
+
+$k =$ _[{{k}}]
+
+$Q'($ _[{{k*qx}}] $|$ _[{{k*qy}}] $)$
+#| loesung
+$k = \frac{ {{k*px}} }{ {{px}} } = {{k}}$ (die $y$-Koordinaten bestätigen das: $\frac{ {{k*py}} }{ {{py}} } = {{k}}$).
+$Q'({{k}}\cdot {{qx}}\;|\;{{k}}\cdot {{qy}}) = Q'({{k*qx}}\;|\;{{k*qy}})$
+```
+
+::: {.hint}
+Vergleiche eine Koordinate von $P'$ mit der von $P$: Um welchen Faktor ist sie gewachsen?
+:::
+
+**Aufgabe 5** ★★ 🎬 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-aehnl-str-5
+#| field-labels: Streckfaktor k, Höhe an der Wand
+#| zufall: |
+#|   w = {32, 48, 64}
+#|   k = {30, 40, 50}
+#|   h = w*9//16
+#|   W = w*k
+Ein Beamer erzeugt aus einem Bild im Gerät, das ${{w}}\,\text{mm}$ breit und ${{h}}\,\text{mm}$ hoch ist, ein Bild an der Wand. Das Wandbild ist ${{W/1000}}\,\text{m}$ breit. Die Strahlen laufen vom Objektiv (Zentrum) aus. Bestimme den Streckfaktor und die Höhe des Wandbilds in Zentimetern.
+
+$k =$ _[{{k}}]
+
+Höhe: _[{{h*k/10}}] cm
+#| loesung
+Breite im Gerät in mm: ${{w}}\,\text{mm}$, an der Wand: ${{W}}\,\text{mm}$. Also $k = {{W}} : {{w}} = {{k}}$.
+Höhe: ${{h}}\,\text{mm} \cdot {{k}} = {{h*k}}\,\text{mm} = {{h*k/10}}\,\text{cm}$.
+```
+
+::: {.hint}
+Achte auf die Einheiten: Rechne beide Breiten in dieselbe Einheit um.
+:::
+
+## 2 · Verkleinern und den Faktor bestimmen
+
+{{< include _svg/streckung_klein.html >}}
+
+Für Streckfaktoren **zwischen 0 und 1** rücken die Punkte näher ans Zentrum: Das Bild ist **kleiner** als das Original. Aus Bild und Original kannst du den Faktor zurückrechnen.
+
+::: {.merke}
+- $0 < k < 1$: **Verkleinerung** – $P'$ liegt zwischen $Z$ und $P$.
+- $k = 1$: Das Bild ist das Original.
+- $k = \dfrac{\overline{ZP'} }{\overline{ZP} } = \dfrac{\overline{A'B'}}{\overline{AB}}$
+- Mit $Z$ im Ursprung: $P'(k\cdot x\;|\;k\cdot y)$, auch für Brüche wie $k = \frac14$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Verkleinern und k bestimmen"}
+Strecke $P(8\;|\;12)$ vom Ursprung aus mit $k = \frac14$. Eine Strecke $\overline{AB} = 20\,\text{cm}$ wird mit demselben Faktor zu $\overline{A'B'}$.
+
+::: {.schritt frage="Wie rechnest du mit einem Bruch als Faktor?"}
+Mal $\frac14$ heißt: durch $4$ teilen. $P'(8 : 4\;|\;12 : 4) = P'(2\;|\;3)$.
+:::
+
+::: {.schritt}
+$\overline{A'B'} = \frac14 \cdot 20\,\text{cm} = 5\,\text{cm}$
+:::
+
+::: {.schritt frage="Und wenn k unbekannt ist: Original 20 cm, Bild 5 cm?"}
+$k = \dfrac{\text{Bild}}{\text{Original}} = \dfrac{5}{20} = \dfrac14 = 0{,}25$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k9-aehnl-str-6
+#| zufall: |
+#|   c = {20, 40, 60, 80, 100}
+#|   kp = {25, 50, 75}
+Eine Strecke $\overline{AB}$ ist ${{c}}\,\text{cm}$ lang. Sie wird mit dem Faktor $k = {{kp/100}}$ gestreckt. Wie lang ist $\overline{A'B'}$?
+
+$\overline{A'B'} =$ _[{{c*kp/100}}] cm
+#| loesung
+$\overline{A'B'} = k \cdot \overline{AB} = {{kp/100}} \cdot {{c}}\,\text{cm} = {{c*kp/100}}\,\text{cm}$.
+```
+
+::: {.hint}
+Das Bild wird kürzer, weil $k$ kleiner als $1$ ist.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k9-aehnl-str-7
+#| zufall: |
+#|   a = {8, 12, 16, 20, 24, 28}
+#|   kp = {25, 50, 75}
+#|   b = a*kp/100
+Ein Punkt $P$ ist ${{a}}\,\text{cm}$ vom Zentrum entfernt, sein Bildpunkt $P'$ nur ${{b}}\,\text{cm}$. Wie groß ist der Streckfaktor $k$?
+
+$k =$ _[{{kp/100}}]
+#| loesung
+$k = \dfrac{\overline{ZP'} }{\overline{ZP} } = \dfrac{ {{b}} }{ {{a}} } = {{kp/100}}$
+```
+
+::: {.hint}
+Teile die Bildlänge durch die Originallänge, nicht umgekehrt.
+:::
+
+**Aufgabe 8** ★ Päckchen: Vergrößerung oder Verkleinerung?
+
+Bei einer Streckung ist $\overline{ZP}$ die Entfernung des Originalpunkts vom Zentrum, $\overline{ZP'}$ die des Bildpunkts. Wähle $\lt$ (Verkleinerung), $=$ (gleiche Größe) oder $\gt$ (Vergrößerung) für den Vergleich von $k$ mit $1$.
+
+```{math-exercise}
+#| label: k9-aehnl-str-8
+#| mode: string
+#| field-labels: a, b, c, d, e, f
+#| zufall: |
+#|   p1 = 3..12
+#|   q1 = 3..12
+#|   p2 = 3..12
+#|   q2 = 3..12
+#|   p3 = 3..12
+#|   q3 = 3..12
+#|   p4 = 3..12
+#|   q4 = 3..12
+#|   p5 = 3..12
+#|   q5 = 3..12
+#|   p6 = 3..12
+#|   q6 = 3..12
+#|   bedingung: p1 != q1
+#|   bedingung: p2 != q2
+#|   bedingung: p3 != q3
+#|   bedingung: p4 != q4
+#|   z1 = q1 > p1 and ">" or "<"
+#|   z2 = q2 > p2 and ">" or "<"
+#|   z3 = q3 > p3 and ">" or "<"
+#|   z4 = q4 > p4 and ">" or "<"
+#|   z5 = q5 > p5 and ">" or (q5 < p5 and "<" or "=")
+#|   z6 = q6 > p6 and ">" or (q6 < p6 and "<" or "=")
+a) $\overline{ZP} = {{p1}}\,\text{cm}$, $\overline{ZP'} = {{q1}}\,\text{cm}$: $k$ _[{{z1}}] $1$
+
+b) $\overline{ZP} = {{p2}}\,\text{cm}$, $\overline{ZP'} = {{q2}}\,\text{cm}$: $k$ _[{{z2}}] $1$
+
+c) $\overline{ZP} = {{p3}}\,\text{cm}$, $\overline{ZP'} = {{q3}}\,\text{cm}$: $k$ _[{{z3}}] $1$
+
+d) $\overline{ZP} = {{p4}}\,\text{cm}$, $\overline{ZP'} = {{q4}}\,\text{cm}$: $k$ _[{{z4}}] $1$
+
+e) $\overline{ZP} = {{p5}}\,\text{cm}$, $\overline{ZP'} = {{q5}}\,\text{cm}$: $k$ _[{{z5}}] $1$
+
+f) $\overline{ZP} = {{p6}}\,\text{cm}$, $\overline{ZP'} = {{q6}}\,\text{cm}$: $k$ _[{{z6}}] $1$
+#| loesung
+$k > 1$, wenn der Bildpunkt weiter vom Zentrum entfernt ist als der Originalpunkt (Vergrößerung); $k < 1$, wenn er näher dran ist (Verkleinerung); $k = 1$, wenn beide gleich weit entfernt sind.
+```
+
+::: {.hint}
+Ist der Bildpunkt weiter vom Zentrum weg als der Originalpunkt?
+:::
+
+**Aufgabe 9** ★★ Koordinaten verkleinern
+
+```{math-exercise}
+#| label: k9-aehnl-str-9
+#| field-labels: x-Koordinate, y-Koordinate
+#| zufall: |
+#|   d = {2, 3, 4}
+#|   m = 1..5
+#|   n = 1..5
+#|   px = d*m
+#|   py = d*n
+Der Punkt $P({{px}}\;|\;{{py}})$ wird vom Ursprung aus mit $k = \frac{1}{ {{d}} }$ gestreckt. Gib $P'$ an.
+
+$P'($ _[{{m}}] $|$ _[{{n}}] $)$
+#| loesung
+$P'({{px}} : {{d}}\;|\;{{py}} : {{d}}) = P'({{m}}\;|\;{{n}})$
+```
+
+::: {.hint}
+Mal einen Stammbruch heißt: durch die Zahl im Nenner teilen.
+:::
+
+**Aufgabe 10** ★★★ Zwei Streckungen hintereinander
+
+```{math-exercise}
+#| label: k9-aehnl-str-10
+#| field-labels: Gesamtfaktor, Länge nach beiden Streckungen
+#| zufall: |
+#|   k1 = {2, 3, 4, 6}
+#|   d = {2, 3, 4, 6}
+#|   m = 2..6
+#|   l = d*m
+#|   bedingung: k1 != d
+Eine Strecke ist ${{l}}\,\text{cm}$ lang. Sie wird mit dem Zentrum $Z$ zuerst mit $k_1 = {{k1}}$ gestreckt. Das Bild wird danach mit demselben Zentrum und $k_2 = \frac{1}{ {{d}} }$ gestreckt. Gib den Gesamtfaktor (als Bruch oder Dezimalzahl) und die Länge der Endstrecke an.
+
+Gesamtfaktor: _[{{k1}}/{{d}}]
+
+Länge: _[{{l*k1//d}}] cm
+#| loesung
+Gesamtfaktor: $k = k_1 \cdot k_2 = {{k1}} \cdot \frac{1}{ {{d}} } = \frac{ {{k1}} }{ {{d}} }$.
+Länge: ${{l}}\,\text{cm} \cdot \frac{ {{k1}} }{ {{d}} } = {{l*k1//d}}\,\text{cm}$.
+```
+
+::: {.hint}
+Nacheinander gestreckt heißt: Die Faktoren werden multipliziert.
+:::
+
+**Aufgabe 11** ★★ 🖨️ Sachaufgabe
+
+```{math-exercise}
+#| label: k9-aehnl-str-11
+#| field-labels: Breite, Höhe
+#| zufall: |
+#|   kp = {25, 50, 75}
+#|   b = {40, 60, 80, 100}
+#|   h = {60, 80, 100}
+#|   bedingung: b < h
+Mias Plakat für die Schulaufführung ist ${{b}}\,\text{cm}$ breit und ${{h}}\,\text{cm}$ hoch. Am Kopierer stellt sie den Zoom auf ${{kp}}\,\%$, um einen Flyer zu drucken (Streckung mit $k = {{kp/100}}$). Wie groß wird der Flyer?
+
+Breite: _[{{b*kp/100}}] cm
+
+Höhe: _[{{h*kp/100}}] cm
+#| loesung
+$k = {{kp}}\,\% = {{kp/100}}$. Breite: ${{b}}\,\text{cm} \cdot {{kp/100}} = {{b*kp/100}}\,\text{cm}$, Höhe: ${{h}}\,\text{cm} \cdot {{kp/100}} = {{h*kp/100}}\,\text{cm}$.
+```
+
+::: {.hint}
+Prozent in einen Faktor umwandeln, dann Breite und Höhe jeweils mit diesem Faktor multiplizieren.
+:::
+
+## 3 · Was gleich bleibt – und negative Faktoren
+
+{{< include _svg/streckung_negativ.html >}}
+
+Bei jeder zentrischen Streckung bleibt die **Form** erhalten: Winkel bleiben gleich, parallele Geraden bleiben parallel, nur die Längen ändern sich. Auch ein **negativer** Faktor ist erlaubt. Dann liegt das Bild auf der **anderen Seite** des Zentrums, und die Figur steht „auf dem Kopf“. (In der Schule steht meist $k > 0$; negative Faktoren sind eine Erweiterung.)
+
+::: {.merke}
+- Winkel, Verhältnisse und Parallelität bleiben erhalten.
+- Längen ändern sich um den Faktor $|k|$.
+- $k < 0$: $P'$ liegt auf der **anderen** Seite von $Z$, $\overline{ZP'} = |k| \cdot \overline{ZP}$.
+- Mit $Z$ im Ursprung: $P'(k\cdot x\;|\;k\cdot y)$. Für $k = -1$ ist das die Spiegelung am Punkt $Z$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Negativer Streckfaktor"}
+Strecke $P(3\;|\;2)$ vom Ursprung aus mit $k = -2$.
+
+::: {.schritt frage="Was ändert sich im Vergleich zu einem positiven Faktor?"}
+Der Bildpunkt liegt auf der **Gegenseite** des Zentrums. Rechnerisch: die Vorzeichen drehen sich um.
+:::
+
+::: {.schritt}
+$P'(-2\cdot 3\;|\;-2\cdot 2) = P'(-6\;|\;-4)$
+:::
+
+::: {.schritt}
+Der Abstand zum Zentrum ist $|k| = 2$-mal so groß – nur eben auf der anderen Seite.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Winkel bleiben gleich
+
+```{math-exercise}
+#| label: k9-aehnl-str-12
+#| field-labels: α', β', γ'
+#| zufall: |
+#|   a = 35..80
+#|   b = 40..75
+#|   k = {2, 3, 4}
+#|   bedingung: a + b < 160
+Ein Dreieck $ABC$ hat die Winkel $\alpha = {{a}}°$ und $\beta = {{b}}°$. Es wird mit dem Faktor $k = {{k}}$ gestreckt. Gib die Winkel des Bilddreiecks $A'B'C'$ an.
+
+$\alpha' =$ _[{{a}}] °
+
+$\beta' =$ _[{{b}}] °
+
+$\gamma' =$ _[{{180-a-b}}] °
+#| loesung
+Winkel ändern sich bei einer Streckung nicht: $\alpha' = {{a}}°$, $\beta' = {{b}}°$. Der dritte Winkel folgt aus der Winkelsumme: $\gamma' = 180° - {{a}}° - {{b}}° = {{180-a-b}}°$.
+```
+
+::: {.hint}
+Der Faktor $k$ spielt für Winkel keine Rolle. Den dritten Winkel liefert die Winkelsumme im Dreieck.
+:::
+
+**Aufgabe 13** ★★ Negativer Faktor
+
+```{math-exercise}
+#| label: k9-aehnl-str-13
+#| field-labels: x-Koordinate, y-Koordinate
+#| zufall: |
+#|   x = -5..5
+#|   y = -5..5
+#|   k = {-1, -2, -3}
+#|   bedingung: x != 0
+#|   bedingung: y != 0
+Der Punkt $P({{x}}\;|\;{{y}})$ wird vom Ursprung aus mit $k = {{k}}$ gestreckt. Gib den Bildpunkt $P'$ an.
+
+$P'($ _[{{k*x}}] $|$ _[{{k*y}}] $)$
+#| loesung
+$P'({{k}}\cdot({{x}})\;|\;{{k}}\cdot({{y}})) = P'({{k*x}}\;|\;{{k*y}})$
+```
+
+::: {.hint}
+Beide Koordinaten mit dem negativen Faktor malnehmen: Das Vorzeichen dreht sich.
+:::
+
+**Aufgabe 14** ★★ Rückwärts
+
+```{math-exercise}
+#| label: k9-aehnl-str-14
+#| field-labels: x-Koordinate, y-Koordinate
+#| zufall: |
+#|   k = {-2, -3, -4}
+#|   x = -5..5
+#|   y = -5..5
+#|   bedingung: x != 0
+#|   bedingung: y != 0
+Eine Streckung vom Ursprung aus mit $k = {{k}}$ hat den Punkt $P$ auf $P'({{k*x}}\;|\;{{k*y}})$ abgebildet. Wie lauten die Koordinaten von $P$?
+
+$P($ _[{{x}}] $|$ _[{{y}}] $)$
+#| loesung
+Umkehrung: durch $k$ teilen. $P({{k*x}} : ({{k}})\;|\;{{k*y}} : ({{k}})) = P({{x}}\;|\;{{y}})$
+```
+
+::: {.hint}
+Rechne rückwärts: Dividiere die Koordinaten des Bildpunkts durch den Streckfaktor.
+:::
+
+**Aufgabe 15** ★★★ Faktor aus Gegenseite
+
+```{math-exercise}
+#| label: k9-aehnl-str-15
+#| zufall: |
+#|   kn = {2, 3, 1, 1}
+#|   kd = {1, 1, 2, 3}
+#|   m = 1..4
+#|   n = 1..4
+#|   px = kd*m
+#|   py = kd*n
+#|   qx = kn*m
+#|   qy = kn*n
+Eine Streckung vom Ursprung aus bildet $P({{px}}\;|\;{{py}})$ auf $P'({{-qx}}\;|\;{{-qy}})$ ab. Bestimme den Streckfaktor $k$ (als Bruch oder Dezimalzahl, mit Vorzeichen).
+
+$k =$ _[-{{kn}}/{{kd}}]
+#| loesung
+$P'$ liegt auf der anderen Seite des Zentrums, also ist $k$ negativ. Betrag: $\frac{ {{qx}} }{ {{px}} } = \frac{ {{kn}} }{ {{kd}} }$. Also $k = -\frac{ {{kn}} }{ {{kd}} }$.
+```
+
+::: {.hint}
+Ein Vorzeichenwechsel bei beiden Koordinaten bedeutet: negativer Faktor. Den Betrag bekommst du aus dem Vergleich der Koordinaten.
+:::
+
+**Aufgabe 16** ★★ 🕯️ Sachaufgabe
+
+{{< include _svg/lochkamera.html >}}
+
+```{math-exercise}
+#| label: k9-aehnl-str-16
+#| field-labels: Streckfaktor k, Höhe des Bildes
+#| zufall: |
+#|   h = {8, 12, 16, 20}
+#|   d = {40, 60, 80}
+#|   t = {10, 15, 20}
+#|   bedingung: (h*t) % d == 0
+Bei einer Lochkamera wirkt das Loch $L$ wie ein Streckzentrum: Das Bild auf dem Schirm steht auf dem Kopf. Eine Kerze ist ${{h}}\,\text{cm}$ hoch und steht ${{d}}\,\text{cm}$ vor dem Loch. Der Schirm ist ${{t}}\,\text{cm}$ hinter dem Loch. Bestimme den Streckfaktor (mit Vorzeichen) und die Höhe des Bildes.
+
+$k =$ _[-{{t}}/{{d}}]
+
+Höhe: _[{{h*t/d}}] cm
+#| loesung
+Das Bild liegt auf der anderen Seite des Lochs, also ist $k$ negativ: $k = -\frac{ {{t}} }{ {{d}} }$.
+Höhe: ${{h}}\,\text{cm} \cdot \frac{ {{t}} }{ {{d}} } = {{h*t/d}}\,\text{cm}$ (kopfstehend).
+```
+
+::: {.hint}
+Das Verhältnis Bildweite zu Gegenstandsweite ist der Betrag des Streckfaktors.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Wo liegt das Zentrum?
+
+```{math-exercise}
+#| label: k9-aehnl-str-17
+#| field-labels: x-Koordinate, y-Koordinate
+#| zufall: |
+#|   zx = -3..3
+#|   zy = -3..3
+#|   px = -4..4
+#|   py = -4..4
+#|   qx = -2*px + 3*zx
+#|   qy = -2*py + 3*zy
+#|   bedingung: px != zx
+#|   bedingung: py != zy
+Eine Streckung mit $k = -2$ bildet $P({{px}}\;|\;{{py}})$ auf $P'({{qx}}\;|\;{{qy}})$ ab. Wo liegt das Zentrum $Z$?
+
+$Z($ _[{{zx}}] $|$ _[{{zy}}] $)$
+#| loesung
+Für jede Koordinate gilt $q = z + k\,(p - z) = z - 2(p - z) = 3z - 2p$, also $z = \frac{q + 2p}{3}$.
+$x$: $\frac{ {{qx}} + 2\cdot({{px}}) }{3} = {{zx}}$, $y$: $\frac{ {{qy}} + 2\cdot({{py}}) }{3} = {{zy}}$.
+```
+
+::: {.hint}
+Schreibe für eine Koordinate die Streckungsvorschrift $q = z + k\,(p - z)$ hin und stelle sie nach $z$ um.
+:::

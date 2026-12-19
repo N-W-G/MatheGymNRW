@@ -1,0 +1,561 @@
+---
+title: "Ähnliche Figuren"
+description: "Ähnlichkeit erkennen, fehlende Seiten berechnen, Flächen- und Volumenverhältnisse, Maßstab."
+engine: markdown
+---
+
+Ein Foto und sein Poster, eine Karte und die Landschaft, ein Modellhaus und das echte Haus: Alle diese Paare haben **dieselbe Form**, aber verschiedene Größen. Solche Figuren heißen **ähnlich**. Die zentrische Streckung aus der letzten Lektion liefert genau solche Paare. In dieser Lektion prüfst du, ob Figuren ähnlich sind, berechnest fehlende Längen, Flächen und Volumina und rechnest mit Maßstäben.
+
+Dezimalzahlen kannst du mit Komma oder Punkt eingeben.
+
+## 1 · Ähnlich oder nicht?
+
+{{< include _svg/dreiecke_aehnlich.html >}}
+
+Das orange Dreieck entsteht aus dem blauen durch Strecken (und eventuell Verschieben oder Drehen). Deshalb sind **alle Winkel gleich**, und **alle Seiten sind im selben Verhältnis** länger.
+
+::: {.merke}
+- Figuren sind **ähnlich**, wenn sie sich durch eine Streckung (plus Verschieben, Drehen, Spiegeln) ineinander überführen lassen.
+- Dann gilt: **gleiche Winkel** und **gleiches Seitenverhältnis** $k = \frac{a'}{a} = \frac{b'}{b} = \frac{c'}{c}$.
+- Dreiecke sind schon ähnlich, wenn sie in **zwei Winkeln** übereinstimmen.
+- Rechtecke sind nur ähnlich, wenn $\frac{\text{lang}}{\text{kurz}}$ bei beiden gleich ist.
+- Kongruent (deckungsgleich) heißt ähnlich mit $k = 1$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fehlende Seiten eines ähnlichen Dreiecks"}
+Dreieck $ABC$ hat die Seiten $a = 3\,\text{cm}$, $b = 4\,\text{cm}$, $c = 5\,\text{cm}$. Das ähnliche Dreieck $A'B'C'$ hat die Seite $a' = 4{,}5\,\text{cm}$. Wie lang sind $b'$ und $c'$?
+
+::: {.schritt frage="Welche Seiten gehören zusammen?"}
+Gleich bezeichnete Seiten liegen dem gleichen Winkel gegenüber: $a$ und $a'$, $b$ und $b'$, $c$ und $c'$.
+:::
+
+::: {.schritt}
+Faktor: $k = \dfrac{a'}{a} = \dfrac{4{,}5}{3} = 1{,}5$
+:::
+
+::: {.schritt}
+$b' = 1{,}5 \cdot 4\,\text{cm} = 6\,\text{cm}$ und $c' = 1{,}5 \cdot 5\,\text{cm} = 7{,}5\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Päckchen: Sind die Rechtecke ähnlich?
+
+Vergleiche jeweils das Verhältnis „lange Seite : kurze Seite“. Wähle $=$, wenn die Rechtecke ähnlich sind, sonst $\lt$ oder $\gt$.
+
+```{math-exercise}
+#| label: k9-aehnl-fig-1
+#| mode: string
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a1 = 2..8
+#|   b1 = 3..12
+#|   m1 = {2, 3}
+#|   e1 = {0, 0, 1, -1}
+#|   a2 = 2..8
+#|   b2 = 3..12
+#|   m2 = {2, 3}
+#|   e2 = {0, 0, 1, -1}
+#|   a3 = 2..8
+#|   b3 = 3..12
+#|   m3 = {2, 3}
+#|   e3 = {0, 0, 1, -1}
+#|   a4 = 2..8
+#|   b4 = 3..12
+#|   m4 = {2, 3}
+#|   e4 = {0, 0, 1, -1}
+#|   bedingung: a1 < b1
+#|   bedingung: a2 < b2
+#|   bedingung: a3 < b3
+#|   bedingung: a4 < b4
+#|   c1 = a1*m1
+#|   d1 = b1*m1 + e1
+#|   c2 = a2*m2
+#|   d2 = b2*m2 + e2
+#|   c3 = a3*m3
+#|   d3 = b3*m3 + e3
+#|   c4 = a4*m4
+#|   d4 = b4*m4 + e4
+#|   z1 = b1*c1 < d1*a1 and "<" or (b1*c1 > d1*a1 and ">" or "=")
+#|   z2 = b2*c2 < d2*a2 and "<" or (b2*c2 > d2*a2 and ">" or "=")
+#|   z3 = b3*c3 < d3*a3 and "<" or (b3*c3 > d3*a3 and ">" or "=")
+#|   z4 = b4*c4 < d4*a4 and "<" or (b4*c4 > d4*a4 and ">" or "=")
+a) Rechteck 1: ${{a1}}\,\text{cm} \times {{b1}}\,\text{cm}$, Rechteck 2: ${{c1}}\,\text{cm} \times {{d1}}\,\text{cm}$: $\frac{ {{b1}} }{ {{a1}} }$ _[{{z1}}] $\frac{ {{d1}} }{ {{c1}} }$
+
+b) Rechteck 1: ${{a2}}\,\text{cm} \times {{b2}}\,\text{cm}$, Rechteck 2: ${{c2}}\,\text{cm} \times {{d2}}\,\text{cm}$: $\frac{ {{b2}} }{ {{a2}} }$ _[{{z2}}] $\frac{ {{d2}} }{ {{c2}} }$
+
+c) Rechteck 1: ${{a3}}\,\text{cm} \times {{b3}}\,\text{cm}$, Rechteck 2: ${{c3}}\,\text{cm} \times {{d3}}\,\text{cm}$: $\frac{ {{b3}} }{ {{a3}} }$ _[{{z3}}] $\frac{ {{d3}} }{ {{c3}} }$
+
+d) Rechteck 1: ${{a4}}\,\text{cm} \times {{b4}}\,\text{cm}$, Rechteck 2: ${{c4}}\,\text{cm} \times {{d4}}\,\text{cm}$: $\frac{ {{b4}} }{ {{a4}} }$ _[{{z4}}] $\frac{ {{d4}} }{ {{c4}} }$
+#| loesung
+Ähnlich sind zwei Rechtecke genau dann, wenn beide Verhältnisse gleich sind ($=$). Bei $\lt$ oder $\gt$ sind sie nicht ähnlich. Vergleiche die Brüche, indem du sie auf den gleichen Nenner bringst oder als Dezimalzahl schreibst.
+```
+
+::: {.hint}
+Schreibe beide Brüche als Dezimalzahl, dann kannst du sie vergleichen.
+:::
+
+**Aufgabe 2** ★ Fehlende Seiten
+
+```{math-exercise}
+#| label: k9-aehnl-fig-2
+#| field-labels: Faktor k, b', c'
+#| zufall: |
+#|   a = 3..8
+#|   db = {1, 2}
+#|   dc = {1, 2}
+#|   b = a + db
+#|   c = b + dc
+#|   k = {2, 3, 4}
+Zwei Dreiecke sind ähnlich. Dreieck $ABC$ hat die Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $c = {{c}}\,\text{cm}$. Im Dreieck $A'B'C'$ ist $a' = {{a*k}}\,\text{cm}$. Bestimme den Faktor und die Seiten $b'$ und $c'$.
+
+$k =$ _[{{k}}]
+
+$b' =$ _[{{b*k}}] cm
+
+$c' =$ _[{{c*k}}] cm
+#| loesung
+$k = \dfrac{a'}{a} = \dfrac{ {{a*k}} }{ {{a}} } = {{k}}$, also $b' = {{k}} \cdot {{b}}\,\text{cm} = {{b*k}}\,\text{cm}$ und $c' = {{k}} \cdot {{c}}\,\text{cm} = {{c*k}}\,\text{cm}$.
+```
+
+::: {.hint}
+Der Faktor ist „neu durch alt“ für ein Seitenpaar, das du kennst.
+:::
+
+**Aufgabe 3** ★★ Das zweite Dreieck ist kleiner
+
+```{math-exercise}
+#| label: k9-aehnl-fig-3
+#| field-labels: Faktor k, a', b'
+#| zufall: |
+#|   ma = 2..6
+#|   mb = 2..6
+#|   mc = 3..7
+#|   a = 4*ma
+#|   b = 4*mb
+#|   c = 4*mc
+#|   kp = {25, 50, 75}
+#|   bedingung: a + b > c
+#|   bedingung: a + c > b
+#|   bedingung: b + c > a
+Dreieck $ABC$ hat die Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, $c = {{c}}\,\text{cm}$. Das ähnliche Dreieck $A'B'C'$ ist kleiner, seine Seite $c'$ ist ${{c*kp/100}}\,\text{cm}$ lang. Bestimme den Faktor $k$ (von $ABC$ zu $A'B'C'$) und die Seiten $a'$ und $b'$.
+
+$k =$ _[{{kp/100}}]
+
+$a' =$ _[{{a*kp/100}}] cm
+
+$b' =$ _[{{b*kp/100}}] cm
+#| loesung
+$k = \dfrac{c'}{c} = \dfrac{ {{c*kp/100}} }{ {{c}} } = {{kp/100}}$. Damit $a' = {{kp/100}} \cdot {{a}}\,\text{cm} = {{a*kp/100}}\,\text{cm}$ und $b' = {{kp/100}} \cdot {{b}}\,\text{cm} = {{b*kp/100}}\,\text{cm}$.
+```
+
+::: {.hint}
+Auch hier ist der Faktor „neu durch alt“. Er ist kleiner als $1$.
+:::
+
+**Aufgabe 4** ★★ Ähnlich durch Winkel
+
+```{math-exercise}
+#| label: k9-aehnl-fig-4
+#| field-labels: γ im ersten Dreieck, α im zweiten Dreieck
+#| zufall: |
+#|   a = 40..80
+#|   b = 40..80
+#|   bedingung: a + b < 150
+#|   bedingung: a != b
+Ein Dreieck hat die Winkel ${{a}}°$ und ${{b}}°$. Ein zweites Dreieck hat die Winkel ${{b}}°$ und ${{180-a-b}}°$. Berechne den dritten Winkel des ersten Dreiecks und den dritten Winkel des zweiten Dreiecks. Sind die Dreiecke ähnlich?
+
+Dritter Winkel im ersten Dreieck: _[{{180-a-b}}] °
+
+Dritter Winkel im zweiten Dreieck: _[{{a}}] °
+#| loesung
+Erstes Dreieck: $180° - {{a}}° - {{b}}° = {{180-a-b}}°$. Zweites Dreieck: $180° - {{b}}° - {{180-a-b}}° = {{a}}°$. Beide Dreiecke haben die Winkel ${{a}}°$, ${{b}}°$ und ${{180-a-b}}°$, sie sind also **ähnlich**.
+```
+
+::: {.hint}
+Die Winkelsumme im Dreieck ist $180°$.
+:::
+
+**Aufgabe 5** ★★★ Ein Rahmen ist nicht ähnlich
+
+```{math-exercise}
+#| label: k9-aehnl-fig-5
+#| field-labels: Außenlänge, Differenz
+#| zufall: |
+#|   a = {20, 30, 40}
+#|   b = a*3//2
+#|   r = {2, 3, 4, 5}
+Ein Foto ist ${{a}}\,\text{cm}$ breit und ${{b}}\,\text{cm}$ hoch. Ein Bilderrahmen legt ringsum einen Rand von ${{r}}\,\text{cm}$ darum. Das Außenrechteck ist dann ${{a+2*r}}\,\text{cm}$ breit und ${{b+2*r}}\,\text{cm}$ hoch, aber **nicht** ähnlich zum Foto. Wie hoch müsste das Außenrechteck bei der Breite ${{a+2*r}}\,\text{cm}$ sein, damit es ähnlich zum Foto ist? Und um wie viele Zentimeter ist der echte Rahmen dafür zu niedrig?
+
+Nötige Höhe: _[{{(a+2*r)*b/a}}] cm
+
+Zu niedrig um: _[{{(a+2*r)*b/a - (b+2*r)}}] cm
+#| loesung
+Verhältnis Höhe : Breite beim Foto: $\frac{ {{b}} }{ {{a}} } = {{b/a}}$. Für ähnliche Form muss gelten: Höhe $= {{b/a}} \cdot {{a+2*r}}\,\text{cm} = {{(a+2*r)*b/a}}\,\text{cm}$. Der Rahmen ist aber nur ${{b+2*r}}\,\text{cm}$ hoch, also ${{(a+2*r)*b/a - (b+2*r)}}\,\text{cm}$ zu niedrig. Ein gleich breiter Rand macht ein Rechteck also nie ähnlich zum Original.
+```
+
+::: {.hint}
+Wende das Verhältnis „Höhe : Breite“ des Fotos auf das größere Rechteck an.
+:::
+
+**Aufgabe 6** ★★ 📸 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-aehnl-fig-6
+#| zufall: |
+#|   pw = {4000, 6000}
+#|   ph = pw == 4000 and 3000 or 4000
+#|   W = {60, 90, 120}
+#|   bedingung: (ph*W) % pw == 0
+Dein Foto hat ${{pw}} \times {{ph}}$ Pixel. Du bestellst ein Poster in der gleichen Form, damit nichts abgeschnitten wird. Das Poster soll ${{W}}\,\text{cm}$ breit werden. Wie hoch wird es?
+
+Höhe: _[{{ph*W/pw}}] cm
+#| loesung
+Verhältnis Höhe : Breite $= {{ph}} : {{pw}}$, also Höhe $= \frac{ {{ph}} }{ {{pw}} } \cdot {{W}}\,\text{cm} = {{ph*W/pw}}\,\text{cm}$.
+```
+
+::: {.hint}
+Poster und Foto sind ähnlich, also haben sie dasselbe Verhältnis Höhe : Breite.
+:::
+
+## 2 · Längen, Flächen und Volumen
+
+Wenn man ein Bild mit $k = 2$ vergrößert, wächst nicht nur die Länge auf das Doppelte. Die **Fläche** wächst auf das Vierfache, denn es wächst in beide Richtungen. Beim **Volumen** kommt noch die Höhe dazu: Es wird sogar achtmal so groß.
+
+::: {.merke}
+- Längen: $\cdot\,k$
+- Flächen (auch Oberfläche): $\cdot\,k^2$
+- Volumen: $\cdot\,k^3$
+- Beispiel $k = 3$: Länge $\cdot 3$, Fläche $\cdot 9$, Volumen $\cdot 27$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fläche und Volumen bei Streckung"}
+Ein Rechteck ($3\,\text{cm} \times 5\,\text{cm}$) und ein Würfel (Kante $2\,\text{cm}$) werden mit $k = 4$ bzw. $k = 3$ vergrößert. Wie ändern sich Fläche und Volumen?
+
+::: {.schritt frage="Wie groß ist das Rechteck nachher?"}
+$12\,\text{cm} \times 20\,\text{cm}$, also $A' = 240\,\text{cm}^2$. Vorher war $A = 15\,\text{cm}^2$.
+:::
+
+::: {.schritt}
+$240 : 15 = 16 = 4^2$. Die Fläche ist $k^2 = 16$-mal so groß.
+:::
+
+::: {.schritt}
+Würfel: Kante $6\,\text{cm}$, $V' = 6^3 = 216\,\text{cm}^3$. Vorher $V = 2^3 = 8\,\text{cm}^3$.
+:::
+
+::: {.schritt}
+$216 : 8 = 27 = 3^3$. Das Volumen ist $k^3 = 27$-mal so groß.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ 📷 Foto vergrößern
+
+Ein Foto ($10\,\text{cm} \times 15\,\text{cm}$) wird mit $k = 3$ vergrößert. Neue Maße und wie viel-mal so groß ist die Fläche?
+
+```{math-exercise}
+#| label: k9-aehnl-1
+#| field-labels: Breite, Höhe, Fläche
+Breite: _[30] cm
+Höhe: _[45] cm
+Fläche: _[9]-mal
+```
+
+::: {.hint}
+Fläche mit $k^2$.
+:::
+
+::: {.solution}
+$30 \times 45$, Fläche $9$-mal so groß.
+:::
+
+**Aufgabe 8** ★
+
+```{math-exercise}
+#| label: k9-aehnl-fig-7
+#| field-labels: Volumenfaktor, neues Volumen
+#| zufall: |
+#|   a = 2..5
+#|   k = {2, 3}
+Ein Würfel mit der Kantenlänge ${{a}}\,\text{cm}$ wird mit dem Faktor $k = {{k}}$ vergrößert. Um welchen Faktor wächst das Volumen? Wie groß ist das neue Volumen?
+
+Faktor: _[{{k*k*k}}]
+
+Neues Volumen: _[{{a*a*a*k*k*k}}] cm³
+#| loesung
+Volumenfaktor: $k^3 = {{k}}^3 = {{k*k*k}}$. Neue Kante: ${{a*k}}\,\text{cm}$, neues Volumen $({{a*k}}\,\text{cm})^3 = {{a*a*a*k*k*k}}\,\text{cm}^3$. Probe: ${{a*a*a}}\,\text{cm}^3 \cdot {{k*k*k}} = {{a*a*a*k*k*k}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Das Volumen wächst mit $k^3$.
+:::
+
+**Aufgabe 9** ★★
+
+```{math-exercise}
+#| label: k9-aehnl-fig-8
+#| field-labels: Flächenfaktor, neue Fläche
+#| zufall: |
+#|   kp = {50, 150, 200, 300}
+#|   m = 2..15
+#|   A = 4*m
+Eine Figur hat den Flächeninhalt ${{A}}\,\text{cm}^2$. Sie wird mit dem Faktor $k = {{kp/100}}$ gestreckt. Um welchen Faktor ändert sich der Flächeninhalt, und wie groß ist die neue Fläche?
+
+Flächenfaktor: _[{{kp*kp/10000}}]
+
+Neue Fläche: _[{{A*kp*kp/10000}}] cm²
+#| loesung
+$k^2 = {{kp/100}}^2 = {{kp*kp/10000}}$. Neue Fläche: ${{A}}\,\text{cm}^2 \cdot {{kp*kp/10000}} = {{A*kp*kp/10000}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Beim Flächeninhalt rechnest du mit dem **Quadrat** des Streckfaktors.
+:::
+
+**Aufgabe 10** ★★ Rückwärts
+
+```{math-exercise}
+#| label: k9-aehnl-fig-9
+#| zufall: |
+#|   k = {2, 3, 4, 5, 6}
+#|   A = 3..12
+Eine Figur hat den Flächeninhalt ${{A}}\,\text{cm}^2$, ihr vergrößertes Bild hat ${{A*k*k}}\,\text{cm}^2$. Bestimme den Streckfaktor $k$.
+
+$k =$ _[{{k}}]
+#| loesung
+Flächenfaktor: ${{A*k*k}} : {{A}} = {{k*k}}$. Weil der Flächenfaktor $k^2$ ist, gilt $k = \sqrt{ {{k*k}} } = {{k}}$.
+```
+
+::: {.hint}
+Zuerst den Flächenfaktor ausrechnen, dann daraus die Wurzel ziehen.
+:::
+
+**Aufgabe 11** ★★★ Vom Volumen zur Kante
+
+```{math-exercise}
+#| label: k9-aehnl-fig-10
+#| field-labels: Kantenfaktor, Oberflächenfaktor
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+Ein Körper wird so vergrößert, dass sein Volumen ${{k*k*k}}$-mal so groß wird. Um welchen Faktor wachsen alle Kanten, und um welchen Faktor wächst die Oberfläche?
+
+Kanten: _[{{k}}]
+
+Oberfläche: _[{{k*k}}]
+#| loesung
+$k^3 = {{k*k*k}}$ gilt für $k = {{k}}$ (denn ${{k}} \cdot {{k}} \cdot {{k}} = {{k*k*k}}$). Die Oberfläche wächst mit $k^2 = {{k*k}}$.
+```
+
+::: {.hint}
+Welche Zahl mit sich selbst dreimal malgenommen ergibt den Volumenfaktor?
+:::
+
+**Aufgabe 12** ★★ 🍕 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-aehnl-fig-11
+#| field-labels: Flächenfaktor, Preis
+#| zufall: |
+#|   d1 = {20, 24, 28}
+#|   d2 = d1*3//2
+#|   p = {6, 8}
+Eine kleine Pizza (Durchmesser ${{d1}}\,\text{cm}$) kostet {{p}} €, eine große (Durchmesser ${{d2}}\,\text{cm}$) hat dieselbe Form. Der Pizzabäcker berechnet den Preis nach der Fläche. Um welchen Faktor ist die große Pizza größer (Fläche)? Was kostet sie?
+
+Flächenfaktor: _[2.25]
+
+Preis: _[{{p*9/4}}] €
+#| loesung
+$k = {{d2}} : {{d1}} = 1{,}5$, Flächenfaktor $k^2 = 2{,}25$. Preis: ${{p}} \cdot 2{,}25 = {{p*9/4}}$ €.
+```
+
+::: {.hint}
+Beide Pizzen sind ähnlich: Der Faktor für die Durchmesser ist auch der Streckfaktor.
+:::
+
+**Aufgabe 13** ★★ 🍫 Sachaufgabe
+
+Ein Würfel aus Schokolade ($2\,\text{cm}$ Kante) wiegt $8\,\text{g}$. Wie schwer ist ein ähnlicher Würfel mit $6\,\text{cm}$ Kante?
+
+```{math-exercise}
+#| label: k9-aehnl-5
+_[216] g
+```
+
+::: {.hint}
+$k = 3$, Volumen mit $k^3$.
+:::
+
+::: {.solution}
+$8 \cdot 27 = 216\,\text{g}$.
+:::
+
+## 3 · Maßstab: Karten und Modelle
+
+Ein **Maßstab** $1 : 25\,000$ ist nichts anderes als eine Streckung mit $k = \frac{1}{25\,000}$. Eine Länge in der Wirklichkeit ist $25\,000$-mal so lang wie auf der Karte. Beim Umrechnen helfen die Einheiten: $100\,000\,\text{cm} = 1\,000\,\text{m} = 1\,\text{km}$.
+
+::: {.merke}
+- Maßstab $1 : n$: Wirklichkeit $= n \cdot$ Bild, Bild $=$ Wirklichkeit $: n$.
+- Flächen im Maßstab $1 : n^2$, Volumen im Maßstab $1 : n^3$.
+- $1\,\text{km} = 100\,000\,\text{cm}$, $1\,\text{m} = 100\,\text{cm}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Strecke auf der Karte"}
+Auf einer Karte im Maßstab $1 : 25\,000$ sind es $4{,}2\,\text{cm}$ von der Hütte bis zum Gipfel. Wie weit ist das in Wirklichkeit?
+
+::: {.schritt frage="Mal oder geteilt?"}
+Die Wirklichkeit ist größer als die Karte, also **mal** $25\,000$.
+:::
+
+::: {.schritt}
+$4{,}2\,\text{cm} \cdot 25\,000 = 105\,000\,\text{cm}$
+:::
+
+::: {.schritt}
+$105\,000\,\text{cm} = 1\,050\,\text{m} = 1{,}05\,\text{km}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 14** ★
+
+```{math-exercise}
+#| label: k9-aehnl-fig-12
+#| zufall: |
+#|   c = 2..12
+#|   n = {25000, 50000, 100000}
+Auf einer Karte im Maßstab $1 : {{n}}$ misst eine Strecke ${{c}}\,\text{cm}$. Wie lang ist sie in Wirklichkeit (in km)?
+
+_[{{c*n/100000}}] km
+#| loesung
+${{c}}\,\text{cm} \cdot {{n}} = {{c*n}}\,\text{cm} = {{c*n/100000}}\,\text{km}$.
+```
+
+::: {.hint}
+Rechne erst in Zentimeter, dann in Kilometer um: $100\,000\,\text{cm}$ sind $1\,\text{km}$.
+:::
+
+**Aufgabe 15** ★ Andersherum
+
+```{math-exercise}
+#| label: k9-aehnl-fig-13
+#| zufall: |
+#|   s = {1, 2, 3, 4, 5}
+#|   n = {25000, 50000, 100000}
+#|   bedingung: (s*100000) % n == 0
+Eine Wanderstrecke ist in Wirklichkeit ${{s}}\,\text{km}$ lang. Wie lang ist sie auf einer Karte im Maßstab $1 : {{n}}$?
+
+_[{{s*100000/n}}] cm
+#| loesung
+${{s}}\,\text{km} = {{s*100000}}\,\text{cm}$. Auf der Karte: ${{s*100000}}\,\text{cm} : {{n}} = {{s*100000/n}}\,\text{cm}$.
+```
+
+::: {.hint}
+Von der Wirklichkeit zur Karte wird **geteilt**.
+:::
+
+**Aufgabe 16** ★★ 🏠 Architekturmodell
+
+```{math-exercise}
+#| label: k9-aehnl-fig-14
+#| field-labels: Länge des Modells, Breite des Modells
+#| zufall: |
+#|   L = {9, 12, 15, 18, 24}
+#|   B = {6, 8, 10}
+#|   n = {50, 100, 200}
+Ein Architekturbüro baut ein Modell eines Wohnhauses im Maßstab $1 : {{n}}$. Das Haus ist ${{L}}\,\text{m}$ lang und ${{B}}\,\text{m}$ breit. Wie groß ist das Modell (in cm)?
+
+Länge: _[{{L*100/n}}] cm
+
+Breite: _[{{B*100/n}}] cm
+#| loesung
+Länge: ${{L}}\,\text{m} = {{L*100}}\,\text{cm}$, geteilt durch ${{n}}$: ${{L*100/n}}\,\text{cm}$. Breite: ${{B*100}}\,\text{cm} : {{n}} = {{B*100/n}}\,\text{cm}$.
+```
+
+::: {.hint}
+Meter in Zentimeter umrechnen, dann durch den Maßstabszahl teilen.
+:::
+
+**Aufgabe 17** ★★ Maßstab bestimmen
+
+```{math-exercise}
+#| label: k9-aehnl-fig-15
+#| zufall: |
+#|   c = {2, 4, 5, 8, 10}
+#|   n = {25000, 50000, 100000}
+Auf einer Karte sind ${{c}}\,\text{cm}$ in Wirklichkeit ${{c*n/100000}}\,\text{km}$. In welchem Maßstab ist die Karte gezeichnet?
+
+$1 :$ _[{{n}}]
+#| loesung
+${{c*n/100000}}\,\text{km} = {{c*n}}\,\text{cm}$. Maßstab $= {{c*n}} : {{c}} = {{n}}$, also $1 : {{n}}$.
+```
+
+::: {.hint}
+Rechne die Wirklichkeit in Zentimeter um und teile durch die Länge auf der Karte.
+:::
+
+**Aufgabe 18** ★★★ Fläche auf der Karte
+
+Eine Landkarte hat den Maßstab $1 : 25\,000$. Ein See ist auf der Karte $4\,\text{cm}^2$ groß. Wie groß in Wirklichkeit (in Hektar)?
+
+```{math-exercise}
+#| label: k9-aehnl-4
+_[25] ha
+```
+
+::: {.hint}
+$1\,\text{cm}$ auf der Karte sind $250\,\text{m}$, also $1\,\text{cm}^2$ sind $62\,500\,\text{m}^2$.
+:::
+
+::: {.solution}
+$4 \cdot 62\,500 = 250\,000\,\text{m}^2 = 25\,\text{ha}$.
+:::
+
+**Aufgabe 19** ★★ 🥾 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-aehnl-fig-16
+#| field-labels: Länge, Dauer
+#| zufall: |
+#|   c = {12, 16, 20, 24, 28, 32}
+#|   v = {4, 5}
+Auf der Wanderkarte (Maßstab $1 : 25\,000$) ist der Weg zur Hütte ${{c}}\,\text{cm}$ lang. Die Gruppe geht ${{v}}\,\text{km}$ in der Stunde. Wie lang ist der Weg in Wirklichkeit, und wie viele Minuten braucht die Gruppe (ohne Pausen)?
+
+Länge: _[{{c/4}}] km
+
+Dauer: _[{{c/4*60/v}}] min
+#| loesung
+${{c}}\,\text{cm} \cdot 25\,000 = {{c*25000}}\,\text{cm} = {{c/4}}\,\text{km}$. Zeit: ${{c/4}}\,\text{km} : {{v}}\,\text{km/h} = {{c/4/v}}\,\text{h} = {{c/4*60/v}}\,\text{min}$.
+```
+
+::: {.hint}
+Erst die Länge in Kilometern bestimmen, dann mit der Geschwindigkeit die Zeit berechnen.
+:::
+
+**Aufgabe 20** ⭐ Knobelaufgabe: Doppelt so viel Inhalt
+
+Ein Würfel soll genau das **doppelte Volumen** bekommen. Die Kantenlänge wird dafür mit einem Faktor $k$ vergrößert. Um wie viel Prozent musst du die Kante verlängern? Runde auf ganze Prozent.
+
+```{math-exercise}
+#| label: k9-aehnl-fig-17
+#| mode: numeric
+#| tolerance: 0.5
+Die Kante muss um _[26] % länger werden.
+```
+
+::: {.hint}
+Gesucht ist $k$ mit $k \cdot k \cdot k = 2$. Probiere mit dem Taschenrechner, z. B. $1{,}2$, $1{,}25$, $1{,}3$.
+:::
+
+::: {.solution}
+$k^3 = 2$ ergibt $k \approx 1{,}26$ (denn $1{,}26^3 \approx 2{,}0$). Die Kante muss also um etwa $26\,\%$ länger werden.
+:::

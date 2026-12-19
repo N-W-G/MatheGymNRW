@@ -1,0 +1,163 @@
+---
+title: "Test: Ähnlichkeit"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Dezimalzahlen kannst du mit Komma oder Punkt eingeben, Brüche (z. B. $\frac14$) als `1/4` oder als Dezimalzahl. In den Skizzen stehen nur Buchstaben, die Längen stehen im Text.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Streckung im Koordinatensystem** (3 P.): a) Der Punkt $A(2\;|\;5)$ wird vom Ursprung aus mit $k = 3$ gestreckt. Gib $A'$ an. b) Eine Streckung vom Ursprung aus bildet $P(12\;|\;8)$ auf $P'(3\;|\;2)$ ab. Bestimme den Streckfaktor $k$.
+
+```{math-exercise}
+#| label: k9-aehnl-t1
+#| thema: klasse-9/08-aehnlichkeit/01-streckung
+#| field-labels: x von A', y von A', Faktor k
+a) $A'($ _[6] $|$ _[15] $)$
+
+b) $k =$ _[1/4]
+```
+
+::: {.solution}
+a) $A'(3\cdot 2\;|\;3\cdot 5) = A'(6\;|\;15)$. b) $k = \frac{3}{12} = \frac{2}{8} = \frac14$.
+:::
+
+**Aufgabe 2 – Zentrum und negativer Faktor** (4 P.): a) Der Punkt $P(4\;|\;3)$ wird vom Zentrum $Z(1\;|\;2)$ aus mit $k = 3$ gestreckt. Gib $P'$ an. b) Der Punkt $Q(2\;|\;-3)$ wird vom Ursprung aus mit $k = -2$ gestreckt. Gib $Q'$ an.
+
+```{math-exercise}
+#| label: k9-aehnl-t2
+#| thema: klasse-9/08-aehnlichkeit/01-streckung
+#| field-labels: x von P', y von P', x von Q', y von Q'
+a) $P'($ _[10] $|$ _[5] $)$
+
+b) $Q'($ _[-4] $|$ _[6] $)$
+```
+
+::: {.solution}
+a) Weg von $Z$ nach $P$: $(3\;|\;1)$, mal $3$: $(9\;|\;3)$, ab $Z$: $P'(1+9\;|\;2+3) = P'(10\;|\;5)$. b) $Q'(-2\cdot 2\;|\;-2\cdot(-3)) = Q'(-4\;|\;6)$.
+:::
+
+**Aufgabe 3 – Ähnliche Dreiecke** (3 P.): Das Dreieck $ABC$ hat die Seiten $a = 6\,\text{cm}$, $b = 8\,\text{cm}$, $c = 10\,\text{cm}$. Das ähnliche Dreieck $A'B'C'$ hat die Seite $a' = 9\,\text{cm}$. Bestimme den Faktor $k$ und die Seiten $b'$ und $c'$.
+
+```{math-exercise}
+#| label: k9-aehnl-t3
+#| thema: klasse-9/08-aehnlichkeit/02-aehnliche-figuren
+#| mode: numeric
+#| field-labels: Faktor k, b', c'
+$k =$ _[1.5]
+
+$b' =$ _[12] cm
+
+$c' =$ _[15] cm
+```
+
+::: {.solution}
+$k = \frac{9}{6} = 1{,}5$, $b' = 1{,}5 \cdot 8 = 12\,\text{cm}$, $c' = 1{,}5 \cdot 10 = 15\,\text{cm}$.
+:::
+
+**Aufgabe 4 – Flächen und Volumen** (3 P.): Eine Figur hat den Flächeninhalt $12\,\text{cm}^2$ und wird mit $k = 2{,}5$ gestreckt. Um welchen Faktor wächst die Fläche, und wie groß ist die neue Fläche? Ein Würfel mit dem Volumen $40\,\text{cm}^3$ wird mit $k = 3$ vergrößert. Wie groß ist sein neues Volumen?
+
+```{math-exercise}
+#| label: k9-aehnl-t4
+#| thema: klasse-9/08-aehnlichkeit/02-aehnliche-figuren
+#| mode: numeric
+#| field-labels: Flächenfaktor, neue Fläche, neues Volumen
+Flächenfaktor: _[6.25]
+
+Neue Fläche: _[75] cm²
+
+Neues Volumen: _[1080] cm³
+```
+
+::: {.solution}
+$k^2 = 2{,}5^2 = 6{,}25$; $12 \cdot 6{,}25 = 75\,\text{cm}^2$. Volumen: $k^3 = 27$, $40 \cdot 27 = 1\,080\,\text{cm}^3$.
+:::
+
+**Aufgabe 5 – Karte** 🗺️ (2 P.): Auf einer Karte im Maßstab $1 : 50\,000$ ist ein Radweg $7{,}5\,\text{cm}$ lang. Wie lang ist er in Wirklichkeit (in km)? Eine Strecke von $6\,\text{km}$ soll auf der Karte eingezeichnet werden. Wie lang ist sie dort (in cm)?
+
+```{math-exercise}
+#| label: k9-aehnl-t5
+#| thema: klasse-9/08-aehnlichkeit/02-aehnliche-figuren
+#| mode: numeric
+#| field-labels: Radweg, Strecke auf der Karte
+Radweg: _[3.75] km
+
+Auf der Karte: _[12] cm
+```
+
+::: {.solution}
+$7{,}5\,\text{cm} \cdot 50\,000 = 375\,000\,\text{cm} = 3{,}75\,\text{km}$. $6\,\text{km} = 600\,000\,\text{cm}$, geteilt durch $50\,000$: $12\,\text{cm}$.
+:::
+
+**Aufgabe 6 – 1. Strahlensatz** (2 P.): In der V-Figur gilt $AB \parallel A'B'$. Es ist $SA = 3\,\text{cm}$, $SA' = 9\,\text{cm}$ und $SB = 4\,\text{cm}$. Berechne $SB'$ und das Teilstück $BB'$.
+
+{{< include _svg/v_figur.html >}}
+
+```{math-exercise}
+#| label: k9-aehnl-t6
+#| thema: klasse-9/08-aehnlichkeit/03-strahlensatz
+#| mode: numeric
+#| field-labels: SB', BB'
+$SB' =$ _[12] cm
+
+$BB' =$ _[8] cm
+```
+
+::: {.solution}
+$k = \frac{9}{3} = 3$, $SB' = 3 \cdot 4 = 12\,\text{cm}$, $BB' = SB' - SB = 12 - 4 = 8\,\text{cm}$.
+:::
+
+**Aufgabe 7 – 2. Strahlensatz** (2 P.): a) V-Figur, $AB \parallel A'B'$: $SA = 4\,\text{cm}$, $SA' = 10\,\text{cm}$, $AB = 6\,\text{cm}$. Wie lang ist $A'B'$? b) X-Figur, $AB \parallel A'B'$: $SA = 3\,\text{cm}$, $SA' = 4{,}5\,\text{cm}$, $A'B' = 9\,\text{cm}$. Wie lang ist $AB$?
+
+```{math-exercise}
+#| label: k9-aehnl-t7
+#| thema: klasse-9/08-aehnlichkeit/03-strahlensatz
+#| mode: numeric
+#| field-labels: A'B' in a), AB in b)
+a) $A'B' =$ _[15] cm
+
+b) $AB =$ _[6] cm
+```
+
+::: {.solution}
+a) $k = 2{,}5$, $A'B' = 2{,}5 \cdot 6 = 15\,\text{cm}$. b) $k = 1{,}5$, $AB = 9 : 1{,}5 = 6\,\text{cm}$.
+:::
+
+**Aufgabe 8 – Flussbreite** 🌊 (2 P.): Du willst die Breite $TP$ eines Flusses bestimmen. Du gehst am Ufer $PZ = 24\,\text{m}$ bis $Z$ und noch $ZQ = 8\,\text{m}$ bis $Q$. Von $Q$ aus gehst du senkrecht vom Ufer weg bis $R$, wo $Z$ genau zwischen $R$ und dem Baum $T$ liegt: $QR = 9\,\text{m}$. Berechne den Faktor $\frac{PZ}{ZQ}$ und die Flussbreite.
+
+{{< include _svg/fluss.html >}}
+
+```{math-exercise}
+#| label: k9-aehnl-t8
+#| thema: klasse-9/08-aehnlichkeit/03-strahlensatz
+#| mode: numeric
+#| field-labels: Faktor, Breite
+Faktor: _[3]
+
+Breite: _[27] m
+```
+
+::: {.solution}
+$\frac{24}{8} = 3$. $TP \parallel QR$, Zentrum $Z$: $TP = 3 \cdot 9\,\text{m} = 27\,\text{m}$.
+:::
+
+**Aufgabe 9 – Turmhöhe** 🗼 (2 P.): Eine $1{,}5\,\text{m}$ große Person wirft einen $2\,\text{m}$ langen Schatten. Im selben Moment ist der Schatten eines Turms $28\,\text{m}$ lang. Um welchen Faktor ist der Turmschatten länger, und wie hoch ist der Turm?
+
+```{math-exercise}
+#| label: k9-aehnl-t9
+#| thema: klasse-9/08-aehnlichkeit/03-strahlensatz
+#| mode: numeric
+#| field-labels: Faktor, Höhe
+Faktor: _[14]
+
+Höhe: _[21] m
+```
+
+::: {.solution}
+$28 : 2 = 14$, also $14 \cdot 1{,}5\,\text{m} = 21\,\text{m}$.
+:::
+
+:::
