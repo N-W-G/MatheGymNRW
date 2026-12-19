@@ -1,29 +1,192 @@
 ---
-title: "Normalparabel und Scheitelpunktform"
-description: "Wie a, d und e die Parabel f(x) = a(x − d)² + e verändern."
+title: "Normalparabel und Verschiebung"
+description: "Die Normalparabel y = x², Wertetabelle und Symmetrie; Verschieben nach oben, unten, links und rechts; Scheitelpunkt ablesen und aufstellen."
 engine: markdown
 ---
 
+Wirfst du einen Ball, fliegt er auf einer Kurve, die du aus dem Sport kennst: der **Parabel**. Die einfachste
+Parabel ist der Graph der **quadratischen Funktion** $f(x) = x^2$ – die **Normalparabel**. Alle anderen
+Parabeln in diesem Themenfeld entstehen aus ihr durch Verschieben, Strecken und Spiegeln.
+
 ::: {.merke}
-- Die **Normalparabel** ist der Graph von $f(x) = x^2$, Scheitelpunkt $S(0 \mid 0)$.
-- **Scheitelpunktform**: $f(x) = a(x - d)^2 + e$ mit Scheitelpunkt $S(d \mid e)$.
-  - $d$ verschiebt nach rechts/links (Achtung: $(x - 3)^2$ → 3 nach **rechts**),
-  - $e$ verschiebt nach oben/unten,
-  - $a$ streckt ($|a| > 1$), staucht ($|a| < 1$) oder spiegelt ($a < 0$, nach unten geöffnet).
+- **Normalparabel:** $f(x) = x^2$, nach oben geöffnet.
+- **Scheitelpunkt** (tiefster Punkt): $S(0 \mid 0)$.
+- Symmetrisch zur $y$-Achse: $f(-x) = f(x)$.
+- Alle $y$-Werte sind $\geq 0$.
 :::
 
-Öffne **Parameter** und verändere $a$, $d$ und $e$. Unter **Werte durchgehen** kannst du den Punkt über die Parabel wandern lassen.
+Probiere im Plotter aus, wie sich die Parabel verändert: Öffne **Parameter** und verschiebe $d$ und $e$.
 
 ```{plotter}
 #| bereich: -6, 6, -5, 9
 #| hoehe: 380
 #| parameter: f
-f(x) = 0,5(x - 1)^2 - 2
+g(x) = x^2
+f(x) = (x - d)^2 + e | d = 1, e = -2
 ```
 
-## Deine Aufgaben
+## 1 · Die Normalparabel: Werte und Symmetrie
 
-**Aufgabe 1:** Gib den Scheitelpunkt an: $f(x) = (x - 4)^2 + 1$.
+Zu jedem $x$ gehört genau ein $y = x^2$. Weil $(-x)^2 = x^2$ gilt, haben $x$ und $-x$ denselben
+Funktionswert: Die linke Hälfte der Parabel ist das Spiegelbild der rechten.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Punkte der Normalparabel"}
+Gegeben ist $f(x) = x^2$. Berechne $f(-3)$ und prüfe, ob $P(-4 \mid -16)$ auf dem Graphen liegt.
+
+::: {.schritt frage="Was ist f(−3)?"}
+$f(-3) = (-3)^2 = 9$. Beim Quadrieren fällt das Minus weg.
+:::
+
+::: {.schritt frage="Wie machst du die Punktprobe?"}
+Setze $x = -4$ ein: $f(-4) = (-4)^2 = 16$. Der Punkt hätte also $y = 16$ haben müssen, nicht $-16$.
+
+::: {.warum}
+Der Punkt liegt auf dem Graphen, wenn seine $y$-Koordinate gleich $f(x)$ ist. Hier ist $-16 \neq 16$.
+:::
+:::
+
+::: {.schritt}
+$P(-4 \mid -16)$ liegt **nicht** auf der Normalparabel. $Q(-4 \mid 16)$ schon.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-quad-np-6
+#| field-labels: f(a), f(-a)
+#| zufall: |
+#|   a = 2..9
+Berechne für $f(x) = x^2$:
+
+$f({{a}}) =$ _[{{a*a}}]
+
+$f(-{{a}}) =$ _[{{a*a}}]
+#| loesung
+$f({{a}}) = {{a}}^2 = {{a*a}}$ und $f(-{{a}}) = (-{{a}})^2 = {{a*a}}$. Beide Werte sind gleich (Symmetrie).
+```
+
+::: {.hint}
+Quadrieren heißt mit sich selbst malnehmen. Minus mal Minus ergibt Plus.
+:::
+
+**Aufgabe 2** ★ Punktprobe: Gib **1** ein, wenn der Punkt auf der Normalparabel liegt, sonst **0**.
+
+```{math-exercise}
+#| label: k9-quad-np-7
+#| field-labels: Punkt auf Graph (1 oder 0)
+#| zufall: |
+#|   p = {-8, -7, -6, -5, -4, -3, 3, 4, 5, 6, 7, 8}
+#|   t = 1..3
+#|   b = t == 1 and p*p or (t == 2 and -p*p or 2*p)
+#|   ja = t == 1 and 1 or 0
+Liegt der Punkt $P({{p}} \mid {{b}})$ auf dem Graphen von $f(x) = x^2$?
+
+_[{{ja}}]
+#| loesung
+$f({{p}}) = ({{p}})^2 = {{p*p}}$. Der Punkt hat aber $y = {{b}}$. Er liegt {{ja == 1 and "auf" or "nicht auf"}} dem Graphen, also Antwort ${{ja}}$.
+```
+
+::: {.hint}
+Setze die $x$-Koordinate in $f(x) = x^2$ ein und vergleiche mit der $y$-Koordinate des Punktes.
+:::
+
+**Aufgabe 3** ★★ Fehlende Koordinaten
+
+```{math-exercise}
+#| label: k9-quad-np-8
+#| field-labels: y, x
+#| zufall: |
+#|   a = 2..9
+Die Punkte $A({{a}} \mid y)$ und $B(x \mid {{a*a}})$ liegen auf der Normalparabel. $B$ liegt **links** von der $y$-Achse.
+
+$y =$ _[{{a*a}}]
+
+$x =$ _[-{{a}}]
+#| loesung
+$y = {{a}}^2 = {{a*a}}$. Für $B$ gilt $x^2 = {{a*a}}$, also $x = {{a}}$ oder $x = -{{a}}$. Links der $y$-Achse ist $x = -{{a}}$.
+```
+
+::: {.hint}
+Zu $y = x^2$ gibt es zwei $x$-Werte (symmetrisch). Welcher liegt links der $y$-Achse?
+:::
+
+**Aufgabe 4** ★★ 🖼️ Poster vergrößern
+
+```{math-exercise}
+#| label: k9-quad-np-9
+#| field-labels: Fläche, Fläche vergrößert
+#| zufall: |
+#|   s = {10, 15, 20, 25, 30}
+Ein quadratisches Poster hat die Seitenlänge ${{s}}$ cm. Die Fläche in Abhängigkeit von der Seitenlänge ist $A(s) = s^2$ (ein Stück Normalparabel). Der Kopierer vergrößert das Poster auf die **dreifache** Seitenlänge.
+
+Fläche des Posters: _[{{s*s}}] cm²
+
+Fläche des vergrößerten Posters: _[{{9*s*s}}] cm²
+#| loesung
+$A({{s}}) = {{s}}^2 = {{s*s}}$ cm². Neue Seitenlänge ${{3*s}}$ cm: $A = {{3*s}}^2 = {{9*s*s}}$ cm². Die Fläche wird nicht 3-mal, sondern $3^2 = 9$-mal so groß.
+```
+
+::: {.hint}
+Rechne mit der neuen Seitenlänge, nicht mit der alten Fläche mal 3.
+:::
+
+**Aufgabe 5** ★★★ Dreieck unter der Parabel
+
+```{math-exercise}
+#| label: k9-quad-np-10
+#| field-labels: Flächeninhalt
+#| zufall: |
+#|   a = 2..5
+Die Punkte $A(-{{a}} \mid {{a*a}})$ und $B({{a}} \mid {{a*a}})$ liegen auf der Normalparabel, ebenso der Scheitelpunkt $S(0 \mid 0)$. Berechne den Flächeninhalt des Dreiecks $ABS$ (eine Einheit im Koordinatensystem = 1 FE).
+
+Flächeninhalt: _[{{a*a*a}}] FE²
+#| loesung
+Die Grundseite $AB$ ist ${{2*a}}$ lang, die Höhe von $S$ aus ist ${{a*a}}$. Also $A = \frac{1}{2} \cdot {{2*a}} \cdot {{a*a}} = {{a*a*a}}$.
+```
+
+::: {.hint}
+Wie lang ist die Strecke $AB$ (beide Punkte haben dieselbe Höhe)? Die Höhe des Dreiecks ist der $y$-Wert dieser Strecke.
+:::
+
+## 2 · Verschieben: Scheitelpunkt ablesen und aufstellen
+
+Verschiebst du die Normalparabel, wandert der Scheitelpunkt mit. Die Parabel selbst bleibt unverändert.
+
+::: {.merke}
+**Verschobene Normalparabel:** $f(x) = (x - d)^2 + e$ mit Scheitelpunkt $S(d \mid e)$.
+
+- $+e$ außerhalb der Klammer: $e$ nach **oben** ($e < 0$: unten).
+- $(x - d)$ in der Klammer: $d$ nach **rechts** ($(x + 3)^2$ heißt $d = -3$, also 3 nach **links**).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Scheitelpunkt ablesen und aufstellen"}
+Lies den Scheitelpunkt von $f(x) = (x + 3)^2 - 2$ ab. Gib dann die Gleichung der Normalparabel an, die um 4 nach rechts und 1 nach oben verschoben wurde.
+
+::: {.schritt frage="Wie bekommst du d aus (x + 3)?"}
+$(x + 3) = (x - (-3))$, also $d = -3$. Außerdem $e = -2$. Der Scheitelpunkt ist $S(-3 \mid -2)$.
+:::
+
+::: {.schritt frage="Und rückwärts: 4 nach rechts, 1 nach oben?"}
+$d = 4$ und $e = 1$. Die Gleichung ist $f(x) = (x - 4)^2 + 1$.
+
+::: {.warum}
+Der Scheitelpunkt der Normalparabel $(0 \mid 0)$ wird zu $(4 \mid 1)$. Die Klammer enthält $x - d$, also $x - 4$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+Gib den Scheitelpunkt an: $f(x) = (x - 4)^2 + 1$.
 
 ```{math-exercise}
 #| label: k9-quad-np-1
@@ -39,25 +202,52 @@ $S(d \mid e)$.
 $S(4 \mid 1)$.
 :::
 
-**Aufgabe 2:** Scheitelpunkt von $g(x) = -2(x + 3)^2 + 5$? Ist die Parabel nach oben oder unten geöffnet?
+**Aufgabe 7** ★ Nur nach oben oder unten
 
 ```{math-exercise}
-#| label: k9-quad-np-2
-#| mode: string_ci
-#| field-labels: x, y, Öffnung
-$S($_[-3]$\mid$_[5]$)$
-Öffnung: __[unten]
+#| label: k9-quad-np-11
+#| vars: x
+#| zufall: |
+#|   k = 1..6
+#|   r = {"oben", "unten"}
+#|   e = r == "oben" and k or -k
+Die Normalparabel wird um ${{k}}$ Einheiten nach {{r}} verschoben. Gib die Funktionsgleichung an.
+
+$f(x) =$ __[x^2 + ({{e}})]
+#| loesung
+Nur der Scheitelpunkt wandert: $S(0 \mid {{e}})$. Die Gleichung ist $f(x) = x^2 {{e < 0 and "-" or "+"}} {{k}}$.
 ```
 
 ::: {.hint}
-$(x + 3) = (x - (-3))$.
+Bei einer Verschiebung nach oben oder unten wird nur etwas zu $x^2$ addiert oder subtrahiert.
 :::
 
-::: {.solution}
-$S(-3 \mid 5)$, nach unten geöffnet ($a < 0$).
+**Aufgabe 8** ★★ Scheitelpunkt ablesen
+
+```{math-exercise}
+#| label: k9-quad-np-12
+#| field-labels: x, y
+#| zufall: |
+#|   d = -6..6
+#|   e = -6..6
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+#|   bedingung: d != 0
+#|   bedingung: e != 0
+Lies den Scheitelpunkt von $f(x) = (x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$ ab.
+
+$S($_[{{d}}]$\mid$_[{{e}}]$)$
+#| loesung
+$(x {{sd}} {{abs(d)}}) = (x - ({{d}}))$, also $d = {{d}}$ und $e = {{e}}$: $S({{d}} \mid {{e}})$.
+```
+
+::: {.hint}
+In der Klammer steht $x - d$. Steht dort $x + 5$, ist $d = -5$. Das Vorzeichen von $e$ gilt, wie es dasteht.
 :::
 
-**Aufgabe 3:** Die Normalparabel wird um 2 nach links und 3 nach unten verschoben. Gib die Funktionsgleichung an.
+**Aufgabe 9** ★★
+
+Die Normalparabel wird um 2 nach links und 3 nach unten verschoben. Gib die Funktionsgleichung an.
 
 ```{math-exercise}
 #| label: k9-quad-np-3
@@ -73,37 +263,80 @@ Links heißt $+2$ in der Klammer.
 $f(x) = (x + 2)^2 - 3$.
 :::
 
-**Aufgabe 4:** Berechne für $f(x) = (x - 1)^2 - 4$: $f(3)$ und die beiden Nullstellen.
+**Aufgabe 10** ★★ 🛹 Skate-Mulde
 
 ```{math-exercise}
-#| label: k9-quad-np-4
-#| field-labels: f(3), x1, x2
-$f(3) =$ _[0]
-$x_1 =$ _[-1]
-$x_2 =$ _[3]
+#| label: k9-quad-np-13
+#| field-labels: x, y, Höhe bei d+2
+#| zufall: |
+#|   d = 3..6
+#|   e = -3..-1
+In einer Skizze beschreibt $f(x) = (x - {{d}})^2 {{e < 0 and "-" or "+"}} {{abs(e)}}$ den Querschnitt einer Skate-Mulde (1 Einheit = 1 m, der Boden liegt bei $y = 0$).
+
+Tiefster Punkt $T($_[{{d}}]$\mid$_[{{e}}]$)$
+
+Höhe bei $x = {{d+2}}$: _[{{4+e}}] m
+#| loesung
+Der tiefste Punkt ist der Scheitelpunkt $S({{d}} \mid {{e}})$. Bei $x = {{d+2}}$ ist $f = ({{d+2}} - {{d}})^2 {{e < 0 and "-" or "+"}} {{abs(e)}} = {{4+e}}$.
 ```
 
 ::: {.hint}
-$(x - 1)^2 = 4 \Rightarrow x - 1 = \pm 2$.
+Der tiefste Punkt einer nach oben geöffneten Parabel ist der Scheitelpunkt. Für die Höhe setzt du $x$ in die Gleichung ein.
 :::
 
-::: {.solution}
-$f(3) = 0$; $x = -1$ oder $x = 3$.
-:::
-
-**Aufgabe 5:** ⭐ Ein Ball fliegt auf der Bahn $h(x) = -0{,}2(x - 5)^2 + 6$ ($x$, $h$ in m). Wie hoch fliegt er maximal, und in welcher Entfernung?
+**Aufgabe 11** ★★★ Umkehraufgabe
 
 ```{math-exercise}
-#| label: k9-quad-np-5
-#| field-labels: Höhe, x
-max. Höhe: _[6] m
-bei $x =$ _[5] m
+#| label: k9-quad-np-14
+#| vars: x
+#| field-labels: e, f(x)
+#| zufall: |
+#|   d = {-3, -2, 2, 3, 4}
+#|   k = {-3, -2, -1, 1, 2, 3}
+#|   e = {-5, -3, -2, 1, 2, 4}
+#|   p = d + k
+#|   q = k*k + e
+Eine verschobene Normalparabel hat den Scheitelpunkt $S({{d}} \mid e)$ und geht durch $P({{p}} \mid {{q}})$.
+
+$e =$ _[{{e}}]
+
+$f(x) =$ __[(x - ({{d}}))^2 + ({{e}})]
+#| loesung
+Ansatz $f(x) = (x - ({{d}}))^2 + e$. Punkt einsetzen: ${{q}} = ({{p}} - ({{d}}))^2 + e = {{k*k}} + e$, also $e = {{e}}$.
 ```
 
 ::: {.hint}
-Der Scheitelpunkt ist der höchste Punkt.
+Setze die Koordinaten von $P$ in $f(x) = (x - d)^2 + e$ ein und löse nach $e$ auf.
 :::
 
-::: {.solution}
-$S(5 \mid 6)$: $6\,\text{m}$ hoch bei $5\,\text{m}$.
+**Aufgabe 12** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-quad-np-15
+#| field-labels: nach rechts, nach oben
+#| zufall: |
+#|   d1 = -3..3
+#|   e1 = -4..4
+#|   d2 = -3..3
+#|   e2 = -4..4
+#|   bedingung: d1 != 0
+#|   bedingung: d2 != 0
+#|   bedingung: e1 != 0
+#|   bedingung: e2 != 0
+#|   bedingung: d1 != d2
+#|   sd1 = d1 < 0 and "+" or "-"
+#|   sd2 = d2 < 0 and "+" or "-"
+#|   se1 = e1 < 0 and "-" or "+"
+#|   se2 = e2 < 0 and "-" or "+"
+Die Parabel $f(x) = (x {{sd1}} {{abs(d1)}})^2 {{se1}} {{abs(e1)}}$ soll auf die Parabel $g(x) = (x {{sd2}} {{abs(d2)}})^2 {{se2}} {{abs(e2)}}$ verschoben werden. Um wie viele Einheiten musst du sie nach rechts und nach oben verschieben? (Nach links oder unten: negative Zahl.)
+
+nach rechts: _[{{d2-d1}}]
+
+nach oben: _[{{e2-e1}}]
+#| loesung
+Der Scheitelpunkt wandert von $({{d1}} \mid {{e1}})$ nach $({{d2}} \mid {{e2}})$: nach rechts ${{d2}} - ({{d1}}) = {{d2-d1}}$, nach oben ${{e2}} - ({{e1}}) = {{e2-e1}}$.
+```
+
+::: {.hint}
+Vergleiche die beiden Scheitelpunkte.
 :::

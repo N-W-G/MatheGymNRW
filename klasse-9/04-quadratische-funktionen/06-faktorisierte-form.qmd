@@ -1,0 +1,483 @@
+---
+title: "Faktorisierte Form, Scheitelpunkt und Sachaufgaben"
+description: "Parabeln aus Nullstellen aufstellen, Scheitelpunkt aus den Nullstellen bestimmen und gemischte Sachaufgaben mit allen drei Formen lösen."
+engine: markdown
+---
+
+Du kennst jetzt drei Schreibweisen derselben Parabel. In dieser Lektion nutzt du die **faktorisierte Form**
+$f(x) = a(x - x_1)(x - x_2)$ zum **Aufstellen** und ziehst aus den Nullstellen den Scheitelpunkt. Am Ende suchst
+du in Sachaufgaben selbst die passende Form aus.
+
+::: {.merke}
+| Form | zeigt sofort |
+|---|---|
+| $a(x - d)^2 + e$ | Scheitelpunkt $S(d \mid e)$ |
+| $a(x - x_1)(x - x_2)$ | Nullstellen $x_1$, $x_2$ |
+| $ax^2 + bx + c$ | $y$-Achsenabschnitt $c$ |
+
+Der Scheitelpunkt liegt immer **in der Mitte** der Nullstellen: $d = \frac{x_1 + x_2}{2}$.
+:::
+
+## 1 · Gleichung aus den Nullstellen aufstellen
+
+Aus zwei Nullstellen entstehen zwei Faktoren. Der Streckfaktor $a$ bleibt offen, bis ein weiterer Punkt oder
+eine Angabe zur Höhe kommt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nullstellen −1 und 3, Punkt P(1 | −8)"}
+Eine Parabel hat die Nullstellen $-1$ und $3$ und geht durch $P(1 \mid -8)$. Stelle $f(x)$ auf.
+
+::: {.schritt frage="Welche Form setzt du an?"}
+$f(x) = a(x - (-1))(x - 3) = a(x + 1)(x - 3)$.
+:::
+
+::: {.schritt frage="Wie bestimmst du a?"}
+$P$ einsetzen: $-8 = a(1 + 1)(1 - 3) = a \cdot 2 \cdot (-2) = -4a$. Also $a = 2$.
+:::
+
+::: {.schritt}
+$f(x) = 2(x + 1)(x - 3)$. Probe: $f(1) = 2 \cdot 2 \cdot (-2) = -8$ ✓
+
+::: {.warum}
+Aus $x_1 = -1$ wird der Faktor $x - (-1) = x + 1$. Das Vorzeichen in der Klammer ist das **Gegenteil** der Nullstelle.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Normalparabel mit Nullstellen
+
+```{math-exercise}
+#| label: k9-quad-fakt-1
+#| vars: x
+#| zufall: |
+#|   r1 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   r2 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   bedingung: r1 != r2
+Eine nach oben geöffnete Normalparabel ($a = 1$) hat die Nullstellen ${{r1}}$ und ${{r2}}$. Gib die Gleichung in faktorisierter Form an.
+
+$f(x) =$ __[(x - ({{r1}}))*(x - ({{r2}}))]
+#| loesung
+$f(x) = (x - ({{r1}}))(x - ({{r2}}))$. Das Vorzeichen in der Klammer ist das Gegenteil der Nullstelle.
+```
+
+::: {.hint}
+Zu jeder Nullstelle $x_0$ gehört der Faktor $(x - x_0)$.
+:::
+
+**Aufgabe 2** ★ Mit Streckfaktor
+
+```{math-exercise}
+#| label: k9-quad-fakt-2
+#| vars: x
+#| zufall: |
+#|   a = {2, 3, -1, -2, 0.5}
+#|   r1 = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   r2 = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   bedingung: r1 != r2
+Eine Parabel mit dem Streckfaktor $a = {{a}}$ hat die Nullstellen ${{r1}}$ und ${{r2}}$. Gib die Gleichung in faktorisierter Form an.
+
+$f(x) =$ __[{{a}}*(x - ({{r1}}))*(x - ({{r2}}))]
+#| loesung
+$f(x) = a(x - x_1)(x - x_2) = {{a}}\,(x - ({{r1}}))(x - ({{r2}}))$.
+```
+
+::: {.hint}
+Der Streckfaktor $a$ steht einmal vor den beiden Klammern.
+:::
+
+**Aufgabe 3** ★★ Streckfaktor aus einem Punkt
+
+```{math-exercise}
+#| label: k9-quad-fakt-3
+#| vars: x
+#| field-labels: a, f(x)
+#| zufall: |
+#|   a = {2, 3, -1, -2}
+#|   r1 = -4..-1
+#|   r2 = 1..4
+#|   p = {-3, -2, -1, 1, 2, 3, 4, 5}
+#|   bedingung: p != r1
+#|   bedingung: p != r2
+#|   q = a*(p - r1)*(p - r2)
+Eine Parabel hat die Nullstellen ${{r1}}$ und ${{r2}}$ und geht durch $P({{p}} \mid {{q}})$.
+
+$a =$ _[{{a}}]
+
+$f(x) =$ __[{{a}}*(x - ({{r1}}))*(x - ({{r2}}))] (beliebige Form)
+#| loesung
+Ansatz $f(x) = a(x - ({{r1}}))(x - {{r2}})$. $P$ einsetzen: ${{q}} = a \cdot ({{p}} - ({{r1}})) \cdot ({{p}} - {{r2}}) = a \cdot {{(p - r1)*(p - r2)}}$, also $a = {{a}}$.
+```
+
+::: {.hint}
+Setze erst die Nullstellen in die Faktoren ein, dann die Koordinaten von $P$. Es bleibt eine Gleichung für $a$.
+:::
+
+**Aufgabe 4** ★★ 🚲 Radwegtunnel
+
+```{math-exercise}
+#| label: k9-quad-fakt-4
+#| vars: x
+#| field-labels: a, h(x)
+#| zufall: |
+#|   w = {4, 6, 8}
+#|   hh = {2, 2.5, 3}
+#|   a = -4*hh/(w*w)
+Ein Radwegtunnel hat einen parabelförmigen Querschnitt. Der linke Fußpunkt liegt im Ursprung $(0 \mid 0)$, der rechte bei $({{w}} \mid 0)$, und in der Mitte ist der Tunnel ${{hh}}$ m hoch (alles in m). Die Querschnittskurve ist $h(x) = a\,x\,(x - {{w}})$. Gib $h(x)$ in einer beliebigen Form an.
+
+$a =$ _[{{a}}]
+
+$h(x) =$ __[{{a}}*x*(x - {{w}})]
+#| loesung
+Die Nullstellen sind $0$ und ${{w}}$, die Mitte bei $x = {{w/2}}$. Dort ist $h = {{hh}}$: ${{hh}} = a \cdot {{w/2}} \cdot ({{w/2}} - {{w}}) = a \cdot ({{-(w/2)*(w/2)}})$, also $a = {{a}}$.
+```
+
+::: {.hint}
+Die Mitte liegt bei der halben Breite. Setze dort $x$ und $h = $ Höhe ein.
+:::
+
+**Aufgabe 5** ★★★ Scheitelpunkt und eine Nullstelle gegeben
+
+```{math-exercise}
+#| label: k9-quad-fakt-5
+#| field-labels: x2, a
+#| zufall: |
+#|   a = {1, 2, -1, -2}
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   k = {1, 2, 3}
+#|   s = {-1, 1}
+#|   e = -a*k*k
+#|   x1 = d + s*k
+#|   x2 = d - s*k
+Eine Parabel hat den Scheitelpunkt $S({{d}} \mid {{e}})$ und die Nullstelle $x_1 = {{x1}}$. Bestimme die zweite Nullstelle $x_2$ und den Streckfaktor $a$.
+
+$x_2 =$ _[{{x2}}]
+
+$a =$ _[{{a}}]
+#| loesung
+Der Scheitelpunkt liegt in der Mitte der Nullstellen: $x_2 = 2 \cdot ({{d}}) - ({{x1}}) = {{x2}}$. Für $a$: $f(x) = a(x - ({{d}}))^2 + ({{e}})$, und $f({{x1}}) = 0$ liefert $0 = a \cdot {{k*k}} + ({{e}})$, also $a = {{a}}$.
+```
+
+::: {.hint}
+Die Nullstellen liegen symmetrisch zum Scheitelpunkt. Für $a$ setzt du die bekannte Nullstelle in die Scheitelpunktform ein.
+:::
+
+## 2 · Scheitelpunkt und Normalform aus den Nullstellen
+
+Kennst du die faktorisierte Form, bekommst du den Scheitelpunkt ohne quadratische Ergänzung: $x$ in der Mitte der
+Nullstellen, $y$ durch Einsetzen.
+
+### Vorgemacht
+
+::: {.schrittweise titel="f(x) = −2(x + 1)(x − 5)"}
+Bestimme den Scheitelpunkt und die Normalform von $f(x) = -2(x + 1)(x - 5)$.
+
+::: {.schritt frage="Wo liegt die Mitte der Nullstellen?"}
+Nullstellen $-1$ und $5$: $d = \frac{-1 + 5}{2} = 2$.
+:::
+
+::: {.schritt frage="Wie bekommst du y?"}
+$f(2) = -2(2 + 1)(2 - 5) = -2 \cdot 3 \cdot (-3) = 18$. Scheitelpunkt $S(2 \mid 18)$.
+:::
+
+::: {.schritt frage="Und die Normalform?"}
+Erst $(x + 1)(x - 5) = x^2 - 5x + x - 5 = x^2 - 4x - 5$, dann mal $-2$: $f(x) = -2x^2 + 8x + 10$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k9-quad-fakt-6
+#| field-labels: x, y
+#| zufall: |
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   k = {2, 3, 4}
+#|   r1 = d - k
+#|   r2 = d + k
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   s1 = r1 < 0 and "+" or "-"
+#|   s2 = r2 < 0 and "+" or "-"
+Bestimme den Scheitelpunkt von $f(x) = (x {{s1}} {{abs(r1)}})(x {{s2}} {{abs(r2)}})$.
+
+$S($_[{{d}}]$\mid$_[{{-k*k}}]$)$
+#| loesung
+Nullstellen ${{r1}}$ und ${{r2}}$, Mitte $d = \frac{ {{r1}} + {{r2}} }{2} = {{d}}$. $f({{d}}) = ({{d}} - ({{r1}}))({{d}} - ({{r2}})) = {{k}} \cdot ({{-k}}) = {{-k*k}}$.
+```
+
+::: {.hint}
+$x$ liegt in der Mitte der Nullstellen. Setze dann diese Mitte in die Gleichung ein.
+:::
+
+**Aufgabe 7** ★ Mit Streckfaktor
+
+```{math-exercise}
+#| label: k9-quad-fakt-7
+#| field-labels: x, y
+#| zufall: |
+#|   a = {2, 3, -1, -2}
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   k = {2, 3, 4}
+#|   r1 = d - k
+#|   r2 = d + k
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   ac = a == -1 and "-" or a
+#|   s1 = r1 < 0 and "+" or "-"
+#|   s2 = r2 < 0 and "+" or "-"
+Bestimme den Scheitelpunkt von $f(x) = {{ac}}(x {{s1}} {{abs(r1)}})(x {{s2}} {{abs(r2)}})$.
+
+$S($_[{{d}}]$\mid$_[{{-a*k*k}}]$)$
+#| loesung
+Mitte der Nullstellen ${{r1}}$ und ${{r2}}$: $d = {{d}}$. $f({{d}}) = {{a}} \cdot ({{d}} - ({{r1}}))({{d}} - ({{r2}})) = {{a}} \cdot {{k}} \cdot ({{-k}}) = {{-a*k*k}}$.
+```
+
+::: {.hint}
+Vergiss beim Einsetzen den Faktor $a$ nicht.
+:::
+
+**Aufgabe 8** ★★ Ausmultiplizieren
+
+Gib die Normalform als ausmultiplizierten Term an, zum Beispiel `2x^2 - 8x + 6`.
+
+```{math-exercise}
+#| label: k9-quad-fakt-8
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = {1, 2, 3, -1, -2}
+#|   r1 = {-4, -3, -2, -1, 1, 2, 3}
+#|   r2 = {-3, -2, -1, 1, 2, 3, 4}
+#|   bedingung: r1 < r2
+#|   ac = a == 1 and "" or (a == -1 and "-" or a)
+#|   s1 = r1 < 0 and "+" or "-"
+#|   s2 = r2 < 0 and "+" or "-"
+#|   b = -a*(r1 + r2)
+#|   c = a*r1*r2
+#|   bedingung: b != 0
+Bringe $f(x) = {{ac}}(x {{s1}} {{abs(r1)}})(x {{s2}} {{abs(r2)}})$ in die Normalform.
+
+$f(x) =$ __[{{a}}*x^2 + ({{b}})*x + ({{c}})]
+#| loesung
+$(x {{s1}} {{abs(r1)}})(x {{s2}} {{abs(r2)}}) = x^2 + ({{-(r1 + r2)}})x + ({{r1*r2}})$. Mal ${{a}}$: $f(x) = {{a}}x^2 + ({{b}})x + ({{c}})$.
+```
+
+::: {.hint}
+Multipliziere jeden Summanden der ersten Klammer mit jedem der zweiten, fasse zusammen und multipliziere dann mit $a$.
+:::
+
+**Aufgabe 9** ★★ ⛳ Golfschlag
+
+```{math-exercise}
+#| label: k9-quad-fakt-9
+#| field-labels: x, Höhe
+#| zufall: |
+#|   w = {40, 60, 80}
+#|   hh = w*w/400
+Ein Golfball fliegt auf der Bahn $h(x) = -0{,}01\,x\,(x - {{w}})$ ($x$ waagrecht, $h$ Höhe, in m).
+
+Der höchste Punkt liegt bei $x =$ _[{{w/2}}] m
+
+in der Höhe _[{{hh}}] m
+#| loesung
+Nullstellen $0$ und ${{w}}$, also liegt der Scheitelpunkt bei $x = {{w/2}}$. $h({{w/2}}) = -0{,}01 \cdot {{w/2}} \cdot ({{w/2}} - {{w}}) = {{hh}}$.
+```
+
+::: {.hint}
+Der höchste Punkt ist der Scheitelpunkt, in der Mitte der beiden Nullstellen.
+:::
+
+**Aufgabe 10** ★★★ Nullstellen aus der Normalform
+
+Dafür brauchst du keine Formel: Bringe die Funktion erst in Scheitelpunktform, dann löst du wie in der letzten Lektion.
+
+```{math-exercise}
+#| label: k9-quad-fakt-10
+#| field-labels: x1, x2
+#| zufall: |
+#|   b = {-10, -8, -6, -4, -2, 2, 4, 6, 8, 10}
+#|   k = 1..5
+#|   c = (b//2)*(b//2) - k*k
+#|   bedingung: c != 0
+#|   sb = b < 0 and "-" or "+"
+#|   sc = c < 0 and "-" or "+"
+#|   d = -b//2
+Bestimme die Nullstellen von $f(x) = x^2 {{sb}} {{abs(b)}}x {{sc}} {{abs(c)}}$. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{d-k}}]
+
+$x_2 =$ _[{{d+k}}]
+#| loesung
+Quadratische Ergänzung: $f(x) = (x - ({{d}}))^2 - {{k*k}}$. Aus $(x - ({{d}}))^2 = {{k*k}}$ folgt $x = {{d}} \pm {{k}}$, also $x_1 = {{d-k}}$ und $x_2 = {{d+k}}$.
+```
+
+::: {.hint}
+Halbiere $b$ und ergänze zum Quadrat. Dann steht $e$ als Zahl da, und du löst $(x - d)^2 = -e$.
+:::
+
+## 3 · Gemischte Sachaufgaben: Entscheide selbst
+
+Hier sagt dir keiner, welche Form du nehmen sollst. Überlege zuerst, **was gesucht ist**:
+
+::: {.merke}
+- **Höchster/tiefster Punkt:** Scheitelpunkt (Scheitelpunktform, oder Mitte der Nullstellen).
+- **Wo trifft die Bahn den Boden / Nullstellen:** faktorisierte Form, Ausklammern oder Scheitelpunktform.
+- **Startwert (bei $x = 0$):** einsetzen, in der Normalform das Glied ohne $x$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Rakete: h(t) = −5t² + 20t"}
+Eine Rakete steigt mit $h(t) = -5t^2 + 20t$ ($t$ in s, $h$ in m). Wann landet sie, und wie hoch kommt sie?
+
+::: {.schritt frage="Was ist gesucht, und welche Form passt?"}
+Landung heißt $h(t) = 0$: **Nullstellen**. Ausklammern geht sofort: $h(t) = -5t(t - 4)$.
+:::
+
+::: {.schritt frage="Wann landet sie?"}
+$t = 0$ (Start) oder $t = 4$. Die Rakete landet nach $4$ s.
+:::
+
+::: {.schritt frage="Wie hoch kommt sie?"}
+Der höchste Punkt liegt in der Mitte der Nullstellen: $t = 2$. $h(2) = -5 \cdot 4 + 40 = 20$. Sie erreicht $20$ m.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ 🌁 Hängebrücke
+
+```{math-exercise}
+#| label: k9-quad-fakt-11
+#| field-labels: Tiefster Punkt, Höhe Pylon
+#| zufall: |
+#|   a = {0.01, 0.02}
+#|   e = {3, 4, 5}
+#|   p = 2500*a + e
+Das Tragseil einer Hängebrücke hängt zwischen zwei Pylonen im Abstand von $100$ m. Seine Höhe über der Fahrbahn ist $h(x) = {{a}}(x - 50)^2 + {{e}}$ ($x$ gemessen vom linken Pylon, alles in m).
+
+Höhe des tiefsten Punkts des Seils: _[{{e}}] m
+
+Höhe des Pylons bei $x = 0$ (so hoch wie das Seil dort): _[{{p}}] m
+#| loesung
+Tiefster Punkt: Scheitelpunkt $S(50 \mid {{e}})$, also ${{e}}$ m. Pylon bei $x = 0$: $h(0) = {{a}} \cdot (-50)^2 + {{e}} = {{a}} \cdot 2500 + {{e}} = {{p}}$ m.
+```
+
+::: {.hint}
+Das Seil hängt am tiefsten im Scheitelpunkt. Für den Pylon setzt du $x = 0$ ein.
+:::
+
+**Aufgabe 12** ★★ 🚀 Wasserrakete
+
+```{math-exercise}
+#| label: k9-quad-fakt-12
+#| field-labels: Flugdauer, größte Höhe
+#| zufall: |
+#|   v = {10, 25, 30, 40}
+#|   hh = v*v/20
+Eine Wasserrakete startet vom Boden. Ihre Höhe ist $h(t) = -5t^2 + {{v}}t$ ($t$ in s, $h$ in m).
+
+Flugdauer: _[{{v/5}}] s
+
+größte Höhe: _[{{hh}}] m
+#| loesung
+$h(t) = -5t(t - {{v/5}})$, Nullstellen $0$ und ${{v/5}}$: Flugdauer ${{v/5}}$ s. Höchster Punkt in der Mitte, bei $t = {{v/10}}$: $h({{v/10}}) = {{hh}}$ m.
+```
+
+::: {.hint}
+Klammere $t$ aus. Der höchste Punkt liegt in der Mitte der beiden Nullstellen.
+:::
+
+**Aufgabe 13** ★★ 🐇 Gehege an der Hauswand
+
+```{math-exercise}
+#| label: k9-quad-fakt-13
+#| field-labels: Breite x, größte Fläche
+#| zufall: |
+#|   L = {16, 20, 24, 32}
+Für Kaninchen wird an einer Hauswand ein rechteckiges Gehege mit ${{L}}$ m Zaun abgesteckt. Die Wand ist die vierte Seite, dort ist kein Zaun nötig. Ist die Seite senkrecht zur Wand $x$ lang, dann ist die Fläche $A(x) = x\,({{L}} - 2x)$.
+
+Für welche Breite $x$ wird die Fläche am größten? _[{{L/4}}] m
+
+Wie groß ist die Fläche dann? _[{{L*L/8}}] m²
+#| loesung
+$A(x) = x({{L}} - 2x)$ hat die Nullstellen $0$ und ${{L/2}}$. Der Scheitelpunkt liegt in der Mitte: $x = {{L/4}}$. $A({{L/4}}) = {{L/4}} \cdot ({{L}} - {{L/2}}) = {{L*L/8}}$ m².
+```
+
+::: {.hint}
+Die Fläche als Funktion von $x$ ist bereits faktorisiert. Wo liegen die Nullstellen, wo der höchste Punkt?
+:::
+
+**Aufgabe 14** ★★★ 🏀 Basketballwurf
+
+```{math-exercise}
+#| label: k9-quad-fakt-14
+#| field-labels: a, Höhe bei x=2d
+#| zufall: |
+#|   d = {2, 4}
+#|   k = {1, 2, 4}
+#|   bedingung: k <= d
+#|   e = 2 + k
+#|   a = -k/(d*d)
+Ein Basketball verlässt die Hand im Punkt $(0 \mid 2)$ (Höhe $2$ m). Sein höchster Punkt liegt bei $x = {{d}}$ m in ${{e}}$ m Höhe. Die Bahn ist $h(x) = a(x - {{d}})^2 + {{e}}$.
+
+$a =$ _[{{a}}]
+
+Wie hoch ist der Ball bei $x = {{2*d}}$ m? _[2] m
+#| loesung
+$(0 \mid 2)$ einsetzen: $2 = a \cdot {{d*d}} + {{e}}$, also $a = {{a}}$. Bei $x = {{2*d}}$ liegt der Ball symmetrisch zum Abwurfpunkt, also wieder in $2$ m Höhe. Probe: ${{a}} \cdot {{d*d}} + {{e}} = 2$.
+```
+
+::: {.hint}
+Der Abwurfpunkt ist ein Punkt der Parabel. Wo liegt der zweite Punkt gleicher Höhe, wenn der Scheitelpunkt bei $x = d$ liegt?
+:::
+
+**Aufgabe 15** ★★★ 🥎 Kugelstoßen
+
+```{math-exercise}
+#| label: k9-quad-fakt-15
+#| field-labels: Weite, größte Höhe
+#| zufall: |
+#|   d = {3, 4, 5}
+#|   k = d + 4
+#|   b = d/10
+#|   c = (k*k - d*d)/20
+#|   w = d + k
+#|   hh = k*k/20
+Beim Kugelstoßen im Sportunterricht fliegt die Kugel auf der Bahn $h(x) = -0{,}05x^2 + {{b}}x + {{c}}$ ($x$ Entfernung vom Stoßpunkt, $h$ Höhe, in m). Wie weit fliegt sie, und wie hoch kommt sie maximal?
+
+Weite: _[{{w}}] m
+
+größte Höhe: _[{{hh}}] m
+#| loesung
+Klammere $-0{,}05$ aus und ergänze: $h(x) = -0{,}05\,(x - {{d}})^2 + {{hh}}$. Der Scheitelpunkt ist $S({{d}} \mid {{hh}})$. Landen heißt $h = 0$: $(x - {{d}})^2 = {{k*k}}$, also $x = {{d}} \pm {{k}}$. Sinnvoll ist $x = {{w}}$.
+```
+
+::: {.hint}
+Die Normalform liefert den Scheitelpunkt über die quadratische Ergänzung. Klammere zuerst den Faktor vor $x^2$ aus.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-quad-fakt-16
+#| field-labels: x1, x2
+In einem Computerspiel läuft ein Hindernis auf der Kurve $f(x) = -x^2 + 6x$. Eine waagrechte Laserlinie bei $y = 5$ schneidet die Kurve in zwei Punkten. Bestimme deren $x$-Koordinaten (kleinere zuerst).
+
+$x_1 =$ _[1]
+
+$x_2 =$ _[5]
+```
+
+::: {.hint}
+Bringe $f$ in Scheitelpunktform und löse $f(x) = 5$.
+:::
+
+::: {.solution}
+$f(x) = -(x - 3)^2 + 9$. $f(x) = 5$ führt zu $-(x - 3)^2 = -4$, also $(x - 3)^2 = 4$ und $x - 3 = \pm 2$: $x_1 = 1$, $x_2 = 5$.
+:::

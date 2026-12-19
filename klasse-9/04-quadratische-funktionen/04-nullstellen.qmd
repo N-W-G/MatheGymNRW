@@ -1,0 +1,651 @@
+---
+title: "Nullstellen und faktorisierte Form"
+description: "Nullstellen aus der Scheitelpunktform und aus der faktorisierten Form bestimmen, ohne die p-q-Formel."
+engine: markdown
+---
+
+**Nullstellen** sind die $x$-Werte, an denen der Graph die $x$-Achse schneidet, also $f(x) = 0$. Eine Parabel hat
+**zwei**, **eine** oder **keine** Nullstelle. In dieser Lektion findest du sie auf drei Wegen, die ohne eine
+Lösungsformel auskommen: mit der Scheitelpunktform, mit der faktorisierten Form und durch Ausklammern. Weitere Wege
+(Zahlenpaare, Graph, keine Nullstelle) folgen in der nächsten Lektion. Für den **allgemeinen Fall** lernst du in
+Thema 5 (Quadratische Gleichungen) die p-q-Formel.
+
+::: {.merke}
+- Nullstelle $x_0$: $f(x_0) = 0$. Der Graph schneidet die $x$-Achse im Punkt $(x_0 \mid 0)$.
+- **Scheitelpunktform:** $a(x - d)^2 + e = 0$ umstellen zu $(x - d)^2 = -\frac{e}{a}$, dann die Wurzel ziehen (zwei Vorzeichen!).
+  - Rechte Seite **positiv**, aber kein glattes Quadrat: $x = d \pm \sqrt{\ldots}$, mit dem Taschenrechner runden.
+  - Rechte Seite **negativ**: **keine Lösung**, denn ein Quadrat ist nie negativ. Die Parabel hat keine Nullstelle.
+- **Faktorisierte Form:** $f(x) = a(x - x_1)(x - x_2)$. Ein Produkt ist null, wenn ein Faktor null ist. Die Nullstellen sind $x_1$ und $x_2$.
+:::
+
+## 1 · Nullstellen aus der Scheitelpunktform
+
+Wenn die Zahl unter der Wurzel ein schönes Quadrat ist, kannst du die Gleichung direkt lösen. Ob es Nullstellen
+gibt, siehst du schon an $a$ und $e$: Eine nach oben geöffnete Parabel ($a > 0$) mit Scheitelpunkt über der
+$x$-Achse ($e > 0$) berührt die Achse nie.
+
+### Vorgemacht
+
+::: {.schrittweise titel="(x − 2)² − 9 = 0"}
+Bestimme die Nullstellen von $f(x) = (x - 2)^2 - 9$.
+
+::: {.schritt frage="Wie stellst du um?"}
+$f(x) = 0$ heißt $(x - 2)^2 - 9 = 0$, also $(x - 2)^2 = 9$.
+:::
+
+::: {.schritt frage="Was folgt für x − 2?"}
+Wurzel ziehen: $x - 2 = 3$ **oder** $x - 2 = -3$. Beide Vorzeichen gehören dazu, denn $3^2 = (-3)^2 = 9$.
+:::
+
+::: {.schritt}
+$x_1 = 2 - 3 = -1$ und $x_2 = 2 + 3 = 5$. Die Nullstellen liegen symmetrisch um $d = 2$.
+
+::: {.warum}
+Eine Parabel ist symmetrisch zur Geraden $x = d$. Liegt eine Nullstelle $3$ links von $d$, liegt die andere $3$ rechts davon.
+:::
+:::
+:::
+
+::: {.schrittweise titel="Mit Faktor a: −2(x + 1)² + 8"}
+Bestimme die Nullstellen von $f(x) = -2(x + 1)^2 + 8$.
+
+::: {.schritt frage="Wie bekommst du die Klammer allein?"}
+$-2(x + 1)^2 + 8 = 0$ führt zu $-2(x + 1)^2 = -8$ und durch $-2$ geteilt zu $(x + 1)^2 = 4$.
+:::
+
+::: {.schritt}
+$x + 1 = 2$ oder $x + 1 = -2$, also $x_1 = -3$ und $x_2 = 1$.
+:::
+:::
+
+::: {.schrittweise titel="Wurzel nicht glatt: (x − 1)² − 5"}
+Bestimme die Nullstellen von $f(x) = (x - 1)^2 - 5$ auf zwei Nachkommastellen genau.
+
+::: {.schritt frage="Was steht nach dem Umstellen rechts?"}
+$(x - 1)^2 = 5$. Die Zahl $5$ ist kein Quadrat einer ganzen Zahl, aber die Wurzel gibt es trotzdem: $\sqrt{5} \approx 2{,}236$.
+:::
+
+::: {.schritt frage="Wie geht es weiter?"}
+$x - 1 = \sqrt{5}$ oder $x - 1 = -\sqrt{5}$, also $x = 1 \pm \sqrt{5}$.
+:::
+
+::: {.schritt}
+$x_1 = 1 - 2{,}236 \approx -1{,}24$ und $x_2 = 1 + 2{,}236 \approx 3{,}24$. Die Nullstellen liegen wieder symmetrisch um $d = 1$.
+:::
+:::
+
+::: {.schrittweise titel="Rechte Seite negativ: (x + 2)² = −3"}
+Löse $(x + 2)^2 = -3$.
+
+::: {.schritt frage="Kann das Quadrat einer Zahl negativ sein?"}
+Nein. Jede Zahl zum Quadrat ist $0$ oder positiv. Eine Wurzel aus $-3$ gibt es nicht.
+:::
+
+::: {.schritt}
+Die Gleichung hat **keine Lösung**. Gehört sie zu $f(x) = (x + 2)^2 + 3$, hat die Parabel **keine Nullstelle**: Der Scheitelpunkt $S(-2 \mid 3)$ liegt über der $x$-Achse, und die Parabel ist nach oben geöffnet.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-quad-nst-1
+#| field-labels: x1, x2
+#| zufall: |
+#|   d = -4..6
+#|   k = 1..6
+#|   bedingung: d != 0
+#|   sd = d < 0 and "+" or "-"
+Bestimme die Nullstellen von $f(x) = (x {{sd}} {{abs(d)}})^2 - {{k*k}}$. Gib zuerst die kleinere Nullstelle an.
+
+$x_1 =$ _[{{d-k}}]
+
+$x_2 =$ _[{{d+k}}]
+#| loesung
+$(x {{sd}} {{abs(d)}})^2 = {{k*k}}$, also $x {{sd}} {{abs(d)}} = {{k}}$ oder $x {{sd}} {{abs(d)}} = -{{k}}$. Mit $d = {{d}}$: $x_1 = {{d}} - {{k}} = {{d-k}}$ und $x_2 = {{d}} + {{k}} = {{d+k}}$.
+```
+
+::: {.hint}
+Löse nach der Klammer auf, ziehe die Wurzel (beide Vorzeichen) und rechne $d$ zurück.
+:::
+
+**Aufgabe 2** ★
+
+Berechne für $f(x) = (x - 1)^2 - 4$: $f(3)$ und die beiden Nullstellen.
+
+```{math-exercise}
+#| label: k9-quad-np-4
+#| field-labels: f(3), x1, x2
+$f(3) =$ _[0]
+$x_1 =$ _[-1]
+$x_2 =$ _[3]
+```
+
+::: {.hint}
+$(x - 1)^2 = 4 \Rightarrow x - 1 = \pm 2$.
+:::
+
+::: {.solution}
+$f(3) = 0$; $x = -1$ oder $x = 3$.
+:::
+
+**Aufgabe 3** ★★ Mit Faktor a
+
+```{math-exercise}
+#| label: k9-quad-nst-2
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {2, 3, 4, -1, -2}
+#|   d = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   k = 1..4
+#|   e = -a*k*k
+#|   ac = a == -1 and "-" or a
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+Bestimme die Nullstellen von $f(x) = {{ac}}(x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$. Gib zuerst die kleinere Nullstelle an.
+
+$x_1 =$ _[{{d-k}}]
+
+$x_2 =$ _[{{d+k}}]
+#| loesung
+${{ac}}(x {{sd}} {{abs(d)}})^2 = {{-e}}$ führt zu $(x {{sd}} {{abs(d)}})^2 = {{k*k}}$. Also $x - ({{d}}) = \pm {{k}}$ und $x_1 = {{d-k}}$, $x_2 = {{d+k}}$.
+```
+
+::: {.hint}
+Bringe $e$ auf die andere Seite und teile durch $a$ (Vorzeichen beachten), bevor du die Wurzel ziehst.
+:::
+
+**Aufgabe 4** ★★ Wurzel nicht glatt
+
+```{math-exercise}
+#| label: k9-quad-nst-30
+#| field-labels: x1, x2
+#| mode: numeric
+#| tolerance: 0.011
+#| zufall: |
+#|   d = {-3, -2, -1, 1, 2, 3, 4}
+#|   k = {2, 3, 5, 6, 7, 8, 10, 11}
+#|   sd = d < 0 and "+" or "-"
+Bestimme die Nullstellen von $f(x) = (x {{sd}} {{abs(d)}})^2 - {{k}}$ auf zwei Nachkommastellen genau. Gib zuerst die kleinere Nullstelle an.
+
+$x_1 =$ _[{{round(d-sqrt(k),2)}}]
+
+$x_2 =$ _[{{round(d+sqrt(k),2)}}]
+#| loesung
+$(x {{sd}} {{abs(d)}})^2 = {{k}}$, also $x {{sd}} {{abs(d)}} = \pm\sqrt{ {{k}} }$ und $x = {{d}} \pm \sqrt{ {{k}} }$. Mit $\sqrt{ {{k}} } \approx {{round(sqrt(k),3)}}$ ist $x_1 \approx {{round(d-sqrt(k),2)}}$ und $x_2 \approx {{round(d+sqrt(k),2)}}$.
+```
+
+::: {.hint}
+Ziehe die Wurzel auch dann, wenn das Ergebnis keine ganze Zahl ist, und rechne mit dem Taschenrechner. Vergiss das zweite Vorzeichen nicht.
+:::
+
+**Aufgabe 5** ★★ Wie viele Lösungen?
+
+```{math-exercise}
+#| label: k9-quad-nst-31
+#| field-labels: a, b, c, d
+#| mode: numeric
+#| zufall: |
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   k = 2..6
+#|   m = {2, 3, 5, 7}
+#|   sd = d < 0 and "+" or "-"
+Wie viele Lösungen hat die Gleichung? Rechne nicht aus, sondern überlege, was rechts vom Gleichheitszeichen steht.
+
+a) $(x {{sd}} {{abs(d)}})^2 = {{k*k}}$: _[2]
+
+b) $(x {{sd}} {{abs(d)}})^2 = -{{k}}$: _[0]
+
+c) $(x {{sd}} {{abs(d)}})^2 = 0$: _[1]
+
+d) $(x {{sd}} {{abs(d)}})^2 = {{m}}$: _[2]
+#| loesung
+a) Rechts steht $+{{k*k}}$: 2 Lösungen, $x = {{d}} \pm {{k}}$. b) Rechts steht eine negative Zahl: 0 Lösungen, denn ein Quadrat ist nie negativ. c) Nur $x {{sd}} {{abs(d)}} = 0$: 1 Lösung, $x = {{d}}$. d) Rechts steht $+{{m}}$, auch ohne glatte Wurzel: 2 Lösungen, $x = {{d}} \pm \sqrt{ {{m}} }$.
+```
+
+::: {.hint}
+Rechte Seite positiv: zwei Lösungen. Rechte Seite $0$: eine. Rechte Seite negativ: keine.
+:::
+
+**Aufgabe 6** ★★ 🌉 Stein von der Brücke
+
+```{math-exercise}
+#| label: k9-quad-nst-4
+#| field-labels: Höhe, Zeit
+#| zufall: |
+#|   d = {0.5, 1}
+#|   k = {1.5, 2, 2.5, 3}
+#|   e = 5*k*k
+Von einer Brücke wird ein Stein nach oben geworfen. Seine Höhe über dem Wasser ist $h(t) = -5(t - {{d}})^2 + {{e}}$ ($t$ in s, $h$ in m).
+
+Größte Höhe über dem Wasser: _[{{e}}] m
+
+Der Stein trifft nach _[{{d+k}}] s auf dem Wasser auf.
+#| loesung
+Die größte Höhe ist die $y$-Koordinate des Scheitelpunkts $S({{d}} \mid {{e}})$. Auftreffen heißt $h(t) = 0$: $-5(t - {{d}})^2 = -{{e}}$ führt zu $(t - {{d}})^2 = {{k*k}}$, also $t = {{d}} \pm {{k}}$. Nur $t = {{d+k}}$ ist sinnvoll, denn ${{d-k}}$ s liegt vor dem Wurf.
+```
+
+::: {.hint}
+Zwei Lösungen entstehen, aber nur eine ergibt eine Zeit nach dem Wurf ($t > 0$).
+:::
+
+**Aufgabe 7** ★★ Mitte und Abstand der Nullstellen
+
+```{math-exercise}
+#| label: k9-quad-nst-5
+#| field-labels: Mitte, Abstand
+#| zufall: |
+#|   a = {1, 2, -1, -3}
+#|   d = {-4, -3, -2, 2, 3, 4, 5}
+#|   k = 2..5
+#|   e = -a*k*k
+#|   ac = a == 1 and "" or (a == -1 and "-" or a)
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+Die Parabel $f(x) = {{ac}}(x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$ hat zwei Nullstellen. Bestimme, bei welchem $x$ genau die Mitte zwischen den beiden Nullstellen liegt, und wie weit die Nullstellen voneinander entfernt sind. Du musst die Nullstellen nicht einzeln angeben.
+
+Mitte: $x =$ _[{{d}}]
+
+Abstand: _[{{2*k}}]
+#| loesung
+Aus $(x {{sd}} {{abs(d)}})^2 = {{k*k}}$ folgt $x = {{d}} \pm {{k}}$, also $x_1 = {{d-k}}$ und $x_2 = {{d+k}}$. Die Mitte ist $d = {{d}}$, der Abstand ist ${{d+k}} - ({{d-k}}) = {{2*k}}$.
+```
+
+::: {.hint}
+Die Nullstellen liegen symmetrisch zur Achse durch den Scheitelpunkt. Wo liegt also ihre Mitte?
+:::
+
+## 2 · Faktorisierte Form und der Satz vom Nullprodukt
+
+Steht die Funktion als **Produkt** da, musst du nichts mehr umformen: Ein Produkt ist genau dann null, wenn ein
+Faktor null ist.
+
+::: {.merke}
+$f(x) = a(x - x_1)(x - x_2)$ hat die Nullstellen $x_1$ und $x_2$.
+
+**Satz vom Nullprodukt:** Ein Produkt ist genau dann $0$, wenn mindestens ein Faktor $0$ ist. Der Graph schneidet
+die $x$-Achse in $(x_1 \mid 0)$ und $(x_2 \mid 0)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nullstellen ablesen"}
+Bestimme die Nullstellen von $f(x) = 2(x + 1)(x - 5)$.
+
+::: {.schritt frage="Wann ist ein Produkt null?"}
+Wenn ein Faktor null ist: $2$ kann nie null sein, also $x + 1 = 0$ oder $x - 5 = 0$.
+:::
+
+::: {.schritt}
+$x_1 = -1$ und $x_2 = 5$. Der Faktor $2$ ändert die Nullstellen nicht.
+
+::: {.warum}
+Setzt du $x = 5$ ein, wird die zweite Klammer $0$, und $0$ mal etwas ist immer $0$.
+:::
+:::
+:::
+
+::: {.schrittweise titel="Faktor mit Zahl vor x: (2x − 6)(x + 4)"}
+Bestimme die Nullstellen von $f(x) = (2x - 6)(x + 4)$.
+
+::: {.schritt frage="Was setzt du gleich null?"}
+Jeden Faktor einzeln: $2x - 6 = 0$ oder $x + 4 = 0$.
+:::
+
+::: {.schritt frage="Wie löst du 2x − 6 = 0?"}
+Erst $+6$: $2x = 6$. Dann durch die Zahl vor $x$ teilen: $x = 3$. Der Faktor $x + 4 = 0$ liefert $x = -4$.
+:::
+
+::: {.schritt}
+$x_1 = -4$ und $x_2 = 3$.
+
+::: {.warum}
+Die Nullstelle ist **nicht** die Zahl in der Klammer: Bei $2x - 6$ ist sie nicht $6$ und nicht $-6$, sondern $3$. Probe: $2 \cdot 3 - 6 = 0$ ✓.
+:::
+:::
+:::
+
+::: {.schrittweise titel="Noch ein Beispiel: (3x + 12)(x − 1)"}
+Bestimme die Nullstellen von $f(x) = (3x + 12)(x - 1)$.
+
+::: {.schritt}
+$3x + 12 = 0$ führt zu $3x = -12$ und $x = -4$. Außerdem $x - 1 = 0$ mit $x = 1$.
+:::
+
+::: {.schritt}
+$x_1 = -4$ und $x_2 = 1$. Probe für $-4$: $3 \cdot (-4) + 12 = 0$ ✓.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★
+
+```{math-exercise}
+#| label: k9-quad-nst-6
+#| field-labels: x1, x2
+#| zufall: |
+#|   r1 = -6..5
+#|   r2 = -5..6
+#|   bedingung: r1 < r2
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   s1 = r1 < 0 and "+" or "-"
+#|   s2 = r2 < 0 and "+" or "-"
+Lies die Nullstellen von $f(x) = (x {{s1}} {{abs(r1)}})(x {{s2}} {{abs(r2)}})$ ab. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+$x {{s1}} {{abs(r1)}} = 0$ liefert $x = {{r1}}$, und $x {{s2}} {{abs(r2)}} = 0$ liefert $x = {{r2}}$.
+```
+
+::: {.hint}
+Setze jeden Faktor gleich null. Aus $x + 4$ wird $x = -4$.
+:::
+
+**Aufgabe 9** ★ Mit Faktor a
+
+```{math-exercise}
+#| label: k9-quad-nst-7
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {2, 3, -1, -2, 0.5}
+#|   r1 = -6..5
+#|   r2 = -5..6
+#|   bedingung: r1 < r2
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   ac = a == -1 and "-" or a
+#|   s1 = r1 < 0 and "+" or "-"
+#|   s2 = r2 < 0 and "+" or "-"
+Lies die Nullstellen von $f(x) = {{ac}}(x {{s1}} {{abs(r1)}})(x {{s2}} {{abs(r2)}})$ ab. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Der Faktor ${{ac}}$ ist nie null. Es bleiben $x {{s1}} {{abs(r1)}} = 0$, also $x = {{r1}}$, und $x {{s2}} {{abs(r2)}} = 0$, also $x = {{r2}}$.
+```
+
+::: {.hint}
+Der Vorfaktor $a$ spielt für die Nullstellen keine Rolle.
+:::
+
+**Aufgabe 10** ★★ Schnittpunkte mit der x-Achse
+
+```{math-exercise}
+#| label: k9-quad-nst-12
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {2, 3, -1, -2, 0.5}
+#|   r1 = -6..5
+#|   r2 = -5..6
+#|   bedingung: r1 < r2
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   ac = a == -1 and "-" or a
+#|   s1 = r1 < 0 and "+" or "-"
+#|   s2 = r2 < 0 and "+" or "-"
+Der Graph von $f(x) = {{ac}}(x {{s1}} {{abs(r1)}})(x {{s2}} {{abs(r2)}})$ schneidet die $x$-Achse in zwei Punkten. Gib sie an (der linke zuerst).
+
+$N_1($_[{{r1}}]$\mid 0)$
+
+$N_2($_[{{r2}}]$\mid 0)$
+#| loesung
+Nullstellen: $x = {{r1}}$ und $x = {{r2}}$. Auf der $x$-Achse ist $y = 0$, also sind die Schnittpunkte $N_1({{r1}} \mid 0)$ und $N_2({{r2}} \mid 0)$.
+```
+
+::: {.hint}
+Ein Schnittpunkt mit der $x$-Achse hat die $y$-Koordinate $0$. Die $x$-Koordinate ist die Nullstelle.
+:::
+
+**Aufgabe 11** ★★ 🐬 Delfinsprung
+
+```{math-exercise}
+#| label: k9-quad-nst-13
+#| field-labels: Austritt, Eintauchen, Sprunglänge
+#| zufall: |
+#|   a = {-0.5, -0.25}
+#|   r1 = {1, 2, 3}
+#|   r2 = {5, 6, 7, 8}
+#|   bedingung: r2 - r1 >= 4
+#|   bedingung: -a*(r2-r1)*(r2-r1)/4 <= 3
+Ein Delfin springt aus dem Wasser. Seine Höhe über der Wasseroberfläche ist $h(x) = {{a}}(x - {{r1}})(x - {{r2}})$ ($x$ waagrecht, $h$ Höhe, in m). Das Wasser liegt bei $h = 0$.
+
+Austritt bei $x =$ _[{{r1}}] m
+
+Eintauchen bei $x =$ _[{{r2}}] m
+
+Länge des Sprungs: _[{{r2-r1}}] m
+#| loesung
+$h(x) = 0$ heißt: Ein Faktor ist $0$. $x - {{r1}} = 0$ liefert $x = {{r1}}$ (Austritt), $x - {{r2}} = 0$ liefert $x = {{r2}}$ (Eintauchen). Länge: ${{r2}} - {{r1}} = {{r2-r1}}$ m.
+```
+
+::: {.hint}
+Der Delfin ist im Wasser, wenn die Höhe $0$ ist. Die Sprunglänge ist der Abstand der beiden Stellen.
+:::
+
+**Aufgabe 12** ★★ Faktoren mit Zahlen vor x
+
+```{math-exercise}
+#| label: k9-quad-nst-11
+#| field-labels: x1, x2
+#| zufall: |
+#|   m = {2, 3, 4}
+#|   r1 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   r2 = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   bedingung: r1 != r2
+#|   n = m*r1
+#|   sn = n < 0 and "+" or "-"
+#|   s2 = r2 < 0 and "+" or "-"
+Bestimme die Nullstellen von $f(x) = ({{m}}x {{sn}} {{abs(n)}})(x {{s2}} {{abs(r2)}})$. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{min(r1, r2)}}]
+
+$x_2 =$ _[{{max(r1, r2)}}]
+#| loesung
+Erster Faktor: ${{m}}x {{sn}} {{abs(n)}} = 0$ führt zu ${{m}}x = {{n}}$, also $x = {{r1}}$. Zweiter Faktor: $x {{s2}} {{abs(r2)}} = 0$ liefert $x = {{r2}}$. Die kleinere Nullstelle ist ${{min(r1, r2)}}$.
+```
+
+::: {.hint}
+Setze **jeden** Faktor gleich null und löse die entstehenden einfachen Gleichungen. Beim ersten Faktor musst du noch durch die Zahl vor $x$ teilen.
+:::
+## 3 · Ausklammern und dritte binomische Formel
+
+Nicht jede Funktion steht schon als Produkt da. Zwei Sonderfälle bringst du selbst in die faktorisierte Form:
+
+::: {.merke}
+- **Ausklammern** (kein Absolutglied): $x^2 - 5x = x\,(x - 5)$. Nullstellen $0$ und $5$.
+  1. Was steckt in **beiden** Gliedern? Größte gemeinsame Zahl und so oft $x$, wie in beiden vorkommt.
+  2. Das Gemeinsame vor die Klammer, den Rest hineinschreiben (jedes Glied durch das Gemeinsame teilen).
+  3. Probe durch Ausmultiplizieren, dann jeden Faktor gleich null setzen.
+- **Dritte binomische Formel** ($x^2 - k^2$): $x^2 - 9 = (x + 3)(x - 3)$. Nullstellen $-3$ und $3$.
+- Beim Ausklammern **nie durch $x$ teilen**: Du würdest die Nullstelle $x = 0$ verlieren.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ausklammern Schritt für Schritt: x² − 5x"}
+Bestimme die Nullstellen von $f(x) = x^2 - 5x$.
+
+::: {.schritt frage="Was steckt in beiden Gliedern?"}
+$x^2 = x \cdot x$ und $5x = 5 \cdot x$. In beiden steckt ein $x$.
+:::
+
+::: {.schritt frage="Wie sieht es ausgeklammert aus?"}
+Das $x$ kommt vor die Klammer. In die Klammer kommt, was übrig bleibt: aus $x \cdot x$ wird $x$, aus $5 \cdot x$ wird $5$. Also $x^2 - 5x = x\,(x - 5)$.
+:::
+
+::: {.schritt frage="Stimmt das? Probe durch Ausmultiplizieren"}
+$x\,(x - 5) = x \cdot x - x \cdot 5 = x^2 - 5x$ ✓.
+:::
+
+::: {.schritt}
+Satz vom Nullprodukt: $x = 0$ oder $x - 5 = 0$. Also $x_1 = 0$ und $x_2 = 5$.
+
+::: {.warum}
+Würdest du $x^2 - 5x = 0$ durch $x$ teilen, bliebe $x - 5 = 0$, also nur $x = 5$. Die Lösung $x = 0$ ginge verloren, dabei ist sie eine: Setzt du $0$ ein, kommt $0 - 0 = 0$ heraus. Durch $x$ teilen darf man nur, wenn $x$ nicht null sein kann. Deshalb klammerst du aus.
+:::
+:::
+:::
+
+::: {.schrittweise titel="Mit Zahl: 3x² − 12x"}
+Bestimme die Nullstellen von $g(x) = 3x^2 - 12x$.
+
+::: {.schritt frage="Was steckt in beiden Gliedern, bei den Zahlen und bei x?"}
+Zahlen: $3$ und $12$ haben den gemeinsamen Teiler $3$ (größter: $3$). Variable: $x^2$ und $x$ enthalten beide mindestens ein $x$. Gemeinsam: $3x$.
+:::
+
+::: {.schritt frage="Was bleibt in der Klammer?"}
+$3x^2 : 3x = x$ und $12x : 3x = 4$. Also $3x^2 - 12x = 3x\,(x - 4)$. Probe: $3x \cdot x - 3x \cdot 4 = 3x^2 - 12x$ ✓.
+:::
+
+::: {.schritt}
+Faktoren $3x$ und $x - 4$: $3x = 0$ gibt $x = 0$, $x - 4 = 0$ gibt $x = 4$. Also $x_1 = 0$ und $x_2 = 4$.
+:::
+:::
+
+::: {.schrittweise titel="Mit Minus: −2x² + 8x"}
+Bestimme die Nullstellen von $h(x) = -2x^2 + 8x$.
+
+::: {.schritt frage="Was klammerst du aus, wenn das erste Glied negativ ist?"}
+Gemeinsam sind $2$ und $x$. Du kannst $-2x$ ausklammern, dann ändern sich in der Klammer die Vorzeichen: $-2x^2 + 8x = -2x\,(x - 4)$.
+:::
+
+::: {.schritt}
+Probe: $-2x \cdot x + (-2x)\cdot(-4) = -2x^2 + 8x$ ✓. Nullstellen: $x = 0$ und $x = 4$.
+:::
+:::
+
+::: {.schrittweise titel="Dritte binomische Formel: 2x² − 50"}
+Bestimme die Nullstellen von $k(x) = 2x^2 - 50$.
+
+::: {.schritt frage="Gibt es ein gemeinsames x?"}
+Nein, $50$ enthält kein $x$. Hier hilft das Ausklammern der Zahl: $2x^2 - 50 = 2(x^2 - 25)$.
+:::
+
+::: {.schritt}
+In der Klammer steht $x^2 - 5^2 = (x + 5)(x - 5)$ (dritte binomische Formel). Also $2x^2 - 50 = 2(x + 5)(x - 5)$ mit $x_1 = -5$ und $x_2 = 5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★ Normalparabel ausklammern
+
+```{math-exercise}
+#| label: k9-quad-nst-14
+#| field-labels: x1, x2
+#| zufall: |
+#|   t = {-9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+#|   sb = t < 0 and "-" or "+"
+#|   x1 = min(0, -t)
+#|   x2 = max(0, -t)
+Bestimme die Nullstellen von $f(x) = x^2 {{sb}} {{abs(t)}}x$. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{x1}}]
+
+$x_2 =$ _[{{x2}}]
+#| loesung
+$f(x) = x\,(x {{sb}} {{abs(t)}})$. Ein Faktor ist $x$, also $x = 0$. Der andere, $x {{sb}} {{abs(t)}} = 0$, liefert $x = {{-t}}$. Der Graph schneidet die $x$-Achse in $(0 \mid 0)$ und $({{-t}} \mid 0)$.
+```
+
+::: {.hint}
+Beide Summanden enthalten $x$. Klammere $x$ aus und setze jeden Faktor gleich null.
+:::
+
+**Aufgabe 14** ★★ Ausklammern
+
+```{math-exercise}
+#| label: k9-quad-nst-8
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {1, 2, 3, -1}
+#|   t = {-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6}
+#|   b = a*t
+#|   ac = a == 1 and "" or (a == -1 and "-" or a)
+#|   sb = b < 0 and "-" or "+"
+#|   x1 = min(0, -t)
+#|   x2 = max(0, -t)
+Bestimme die Nullstellen von $f(x) = {{ac}}x^2 {{sb}} {{abs(b)}}x$. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{x1}}]
+
+$x_2 =$ _[{{x2}}]
+#| loesung
+Ausklammern: $f(x) = {{ac}}x\,(x {{t < 0 and "-" or "+"}} {{abs(t)}})$. Ein Faktor ist $x$, also $x = 0$. Der andere Faktor $x {{t < 0 and "-" or "+"}} {{abs(t)}} = 0$ liefert $x = {{-t}}$.
+```
+
+::: {.hint}
+Beide Summanden enthalten $x$. Klammere $x$ (und den Zahlenfaktor) aus.
+:::
+
+**Aufgabe 15** ★★ Dritte binomische Formel
+
+```{math-exercise}
+#| label: k9-quad-nst-9
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {1, 2, 3, 5}
+#|   k = 2..8
+#|   c = a*k*k
+#|   ac = a == 1 and "" or a
+Bestimme die Nullstellen von $f(x) = {{ac}}x^2 - {{c}}$. Gib zuerst die kleinere an.
+
+$x_1 =$ _[-{{k}}]
+
+$x_2 =$ _[{{k}}]
+#| loesung
+${{ac}}x^2 - {{c}} = {{a}}(x^2 - {{k*k}}) = {{a}}(x + {{k}})(x - {{k}})$ (dritte binomische Formel). Also $x_1 = -{{k}}$ und $x_2 = {{k}}$.
+```
+
+::: {.hint}
+Klammere zuerst $a$ aus, dann ist $x^2 - k^2 = (x + k)(x - k)$.
+:::
+
+**Aufgabe 16** ★★ ⚽ Abstoß
+
+```{math-exercise}
+#| label: k9-quad-nst-10
+#| field-labels: Flugweite
+#| zufall: |
+#|   a = {-0.01, -0.02, -0.05}
+#|   w = {20, 40}
+#|   b = -a*w
+#|   bedingung: -a*w*w/4 <= 10
+Ein Torwart schlägt den Ball vom Boden ab. Seine Flugbahn ist $h(x) = {{a}}x^2 + {{b}}x$ ($x$ waagrecht, $h$ Höhe, beides in m).
+
+Wie weit fliegt der Ball, bis er wieder auf dem Boden aufkommt? _[{{w}}] m
+#| loesung
+Am Boden ist $h(x) = 0$. Ausklammern: $x\,({{a}}x + {{b}}) = 0$. Also $x = 0$ (Abstoß) oder ${{a}}x + {{b}} = 0$, das heißt $x = {{w}}$. Der Ball fliegt ${{w}}$ m weit.
+```
+
+::: {.hint}
+Beide Glieder enthalten $x$. Welche Nullstelle ist der Abstoß, welche das Aufkommen?
+:::
+
+**Aufgabe 17** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k9-quad-nst-15
+#| field-labels: fehlende Nullstelle, andere Nullstelle
+#| zufall: |
+#|   s = {-4, -3, -2, -1, 1, 2, 3, 4, 5}
+#|   t = {2, 3, 4, 5, 6}
+#|   ss = s < 0 and "+" or "-"
+Mia löst $(x {{ss}} {{abs(s)}})^2 = {{t}}(x {{ss}} {{abs(s)}})$ so: „Ich teile durch $x {{ss}} {{abs(s)}}$ und erhalte $x {{ss}} {{abs(s)}} = {{t}}$, also $x = {{s+t}}$.“ Eine Nullstelle hat sie dabei übersehen.
+
+fehlende Nullstelle: _[{{s}}]
+
+die Nullstelle, die Mia gefunden hat: _[{{s+t}}]
+#| loesung
+Mia darf nicht durch $x {{ss}} {{abs(s)}}$ teilen, denn dieser Faktor kann selbst null sein, nämlich bei $x = {{s}}$. Richtig: alles auf eine Seite und ausklammern. $(x {{ss}} {{abs(s)}})\,\big((x {{ss}} {{abs(s)}}) - {{t}}\big) = 0$, also $x = {{s}}$ oder $x = {{s+t}}$.
+```
+
+::: {.hint}
+Welcher Wert für $x$ macht den Faktor, durch den Mia geteilt hat, gleich null? Setze ihn in die Gleichung ein.
+:::

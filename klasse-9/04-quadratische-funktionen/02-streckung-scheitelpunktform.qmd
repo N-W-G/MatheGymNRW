@@ -1,0 +1,366 @@
+---
+title: "Streckung und Scheitelpunktform"
+description: "Der Faktor a streckt, staucht und spiegelt die Parabel; Scheitelpunktform f(x) = a(x − d)² + e aufstellen."
+engine: markdown
+---
+
+Eine Parabel kann **schmal** oder **breit** sein, nach **oben** oder nach **unten** geöffnet. Das steuert der
+Faktor $a$ vor der Klammer. Zusammen mit dem Scheitelpunkt $S(d \mid e)$ ist die Parabel dann festgelegt.
+
+::: {.merke}
+**Scheitelpunktform:** $f(x) = a\,(x - d)^2 + e$, Scheitelpunkt $S(d \mid e)$.
+
+- $|a| > 1$: schmaler als die Normalparabel (gestreckt).
+- $0 < |a| < 1$: breiter (gestaucht).
+- $a > 0$: nach oben geöffnet, $a < 0$: nach unten geöffnet (gespiegelt).
+- $a$ ändert den Scheitelpunkt **nicht**.
+:::
+
+Verändere im Plotter $a$, $d$ und $e$ und vergleiche mit der Normalparabel $g$.
+
+```{plotter}
+#| bereich: -6, 6, -6, 9
+#| hoehe: 380
+#| parameter: f
+g(x) = x^2
+f(x) = a*(x - d)^2 + e | a = 2, d = 1, e = -1
+```
+
+## 1 · Der Faktor a: strecken, stauchen, spiegeln
+
+### Vorgemacht
+
+::: {.schrittweise titel="f(x) = −0,5(x + 2)² + 3 untersuchen"}
+Beschreibe die Parabel $f(x) = -0{,}5\,(x + 2)^2 + 3$ und berechne $f(0)$.
+
+::: {.schritt frage="Wie ist die Parabel geöffnet und wie breit ist sie?"}
+$a = -0{,}5$. Weil $a < 0$ ist, ist sie nach **unten** geöffnet. Weil $|a| = 0{,}5 < 1$ ist, ist sie **breiter** als die Normalparabel.
+:::
+
+::: {.schritt frage="Wo liegt der Scheitelpunkt?"}
+$d = -2$ und $e = 3$, also $S(-2 \mid 3)$. Das ist hier der **höchste** Punkt.
+:::
+
+::: {.schritt}
+$f(0) = -0{,}5 \cdot (0 + 2)^2 + 3 = -0{,}5 \cdot 4 + 3 = 1$.
+
+::: {.warum}
+Erst die Klammer, dann quadrieren, dann mit $a$ malnehmen, zuletzt $e$ addieren.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Scheitelpunkt von $g(x) = -2(x + 3)^2 + 5$? Ist die Parabel nach oben oder unten geöffnet?
+
+```{math-exercise}
+#| label: k9-quad-np-2
+#| mode: string_ci
+#| field-labels: x, y, Öffnung
+$S($_[-3]$\mid$_[5]$)$
+Öffnung: __[unten]
+```
+
+::: {.hint}
+$(x + 3) = (x - (-3))$.
+:::
+
+::: {.solution}
+$S(-3 \mid 5)$, nach unten geöffnet ($a < 0$).
+:::
+
+**Aufgabe 2** ★ Wertetabelle
+
+```{math-exercise}
+#| label: k9-quad-sf-1
+#| field-labels: g(1), g(3)
+#| zufall: |
+#|   a = {2, 3, 4, -1, -2, -3, 0.5}
+Berechne für $g(x) = {{a}}x^2$:
+
+$g(1) =$ _[{{a}}]
+
+$g(3) =$ _[{{9*a}}]
+#| loesung
+$g(1) = {{a}} \cdot 1^2 = {{a}}$ und $g(3) = {{a}} \cdot 3^2 = {{a}} \cdot 9 = {{9*a}}$.
+```
+
+::: {.hint}
+Erst $x$ quadrieren, dann mit dem Faktor vor $x^2$ malnehmen.
+:::
+
+**Aufgabe 3** ★★ Eigenschaften beschreiben
+
+Antworte mit **oben** oder **unten** und mit **schmaler** oder **breiter** (verglichen mit der Normalparabel).
+
+```{math-exercise}
+#| label: k9-quad-sf-2
+#| mode: string_ci
+#| field-labels: Öffnung, Form
+#| zufall: |
+#|   a = {3, 2, 1.5, 0.5, 0.25, -0.5, -2, -4}
+#|   d = {-4, -3, -2, 2, 3, 4}
+#|   e = {-4, -3, -2, 2, 3, 4}
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+#|   ow = a > 0 and "oben" or "unten"
+#|   fo = abs(a) > 1 and "schmaler" or "breiter"
+Beschreibe die Parabel $f(x) = {{a}}(x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$.
+
+Geöffnet nach: __[{{ow}}]
+
+Die Parabel ist __[{{fo}}]
+#| loesung
+$a = {{a}}$: Das Vorzeichen {{a > 0 and "ist positiv, also nach oben" or "ist negativ, also nach unten"}} geöffnet. Der Betrag $|a| = {{abs(a)}}$ ist {{abs(a) > 1 and "größer" or "kleiner"}} als 1, also {{fo}}. $d$ und $e$ ändern daran nichts.
+```
+
+::: {.hint}
+Nur $a$ entscheidet: Vorzeichen für die Öffnung, Betrag (größer oder kleiner als 1) für die Breite.
+:::
+
+**Aufgabe 4** ★★ Funktionswert in Scheitelpunktform
+
+```{math-exercise}
+#| label: k9-quad-sf-3
+#| field-labels: Funktionswert
+#| zufall: |
+#|   a = {2, 3, -1, -2, -3}
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   e = {-5, -3, -2, 2, 4, 6}
+#|   k = {-3, -2, -1, 1, 2, 3}
+#|   p = d + k
+#|   ac = a == -1 and "-" or a
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+Gegeben ist $f(x) = {{ac}}(x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$. Berechne $f({{p}})$.
+
+$f({{p}}) =$ _[{{a*k*k+e}}]
+#| loesung
+$f({{p}}) = {{ac}}\cdot({{p}} {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}} = {{ac}}\cdot {{k}}^2 {{se}} {{abs(e)}} = {{a*k*k}} {{se}} {{abs(e)}} = {{a*k*k+e}}$.
+```
+
+::: {.hint}
+Setze $x$ ein, rechne die Klammer aus, quadriere, multipliziere mit $a$ und addiere zuletzt $e$.
+:::
+
+**Aufgabe 5** ★★ Streckfaktor bestimmen
+
+```{math-exercise}
+#| label: k9-quad-sf-4
+#| field-labels: a
+#| zufall: |
+#|   a = {2, 3, -1, -2, 0.5, -0.5}
+#|   p = {2, 3, 4, -2, -3, -4}
+#|   q = a*p*p
+Die Parabel $y = a\,x^2$ geht durch den Punkt $P({{p}} \mid {{q}})$. Bestimme $a$.
+
+$a =$ _[{{a}}]
+#| loesung
+Einsetzen: ${{q}} = a \cdot ({{p}})^2 = a \cdot {{p*p}}$, also $a = {{q}} : {{p*p}} = {{a}}$.
+```
+
+::: {.hint}
+Setze $x$ und $y$ des Punktes in $y = a\,x^2$ ein und löse nach $a$ auf.
+:::
+
+**Aufgabe 6** ★★★ Zweiter Punkt in gleicher Höhe
+
+```{math-exercise}
+#| label: k9-quad-sf-5
+#| field-labels: x
+#| zufall: |
+#|   a = {2, 3, -1, -2}
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   e = {-4, -2, 2, 3, 5}
+#|   k = {1, 2, 3, 4}
+#|   p = d + k
+#|   q = a*k*k + e
+#|   r = 2*d - p
+#|   ac = a == -1 and "-" or a
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+Der Punkt $P({{p}} \mid {{q}})$ liegt auf der Parabel $f(x) = {{ac}}(x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$. Ein zweiter Punkt $Q(x \mid {{q}})$ der Parabel hat dieselbe Höhe, liegt aber auf der anderen Seite des Scheitelpunkts. Bestimme $x$, ohne zu quadrieren.
+
+$x =$ _[{{r}}]
+#| loesung
+Die Parabel ist symmetrisch zur Geraden $x = {{d}}$. $P$ ist ${{k}}$ Einheiten rechts von $x = {{d}}$, also liegt $Q$ ${{k}}$ Einheiten links davon: $x = {{d}} - {{k}} = {{d-k}}$. (Rechnung: $x = 2 \cdot ({{d}}) - {{p}} = {{r}}$.)
+```
+
+::: {.hint}
+Die Parabel ist symmetrisch zur senkrechten Geraden durch den Scheitelpunkt. Wie weit ist $P$ von dieser Geraden entfernt?
+:::
+
+## 2 · Scheitelpunktform aufstellen
+
+Aus dem Scheitelpunkt $S(d \mid e)$ und einem weiteren Punkt $P(p \mid q)$ kannst du $a$ berechnen: Setze
+$P$ in $f(x) = a(x - d)^2 + e$ ein.
+
+::: {.merke}
+**Scheitelpunktform aufstellen:**
+
+1. $S(d \mid e)$ einsetzen: $f(x) = a(x - d)^2 + e$.
+2. $P(p \mid q)$ einsetzen: $q = a(p - d)^2 + e$.
+3. Nach $a$ auflösen, Gleichung hinschreiben.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="S(2 | −1) und P(4 | 7)"}
+Eine Parabel hat den Scheitelpunkt $S(2 \mid -1)$ und geht durch $P(4 \mid 7)$. Bestimme $f(x)$.
+
+::: {.schritt frage="Welche Form setzt du an?"}
+$f(x) = a(x - 2)^2 - 1$. Nur $a$ fehlt noch.
+:::
+
+::: {.schritt frage="Wie bekommst du a?"}
+$P$ einsetzen: $7 = a(4 - 2)^2 - 1 = 4a - 1$. Also $8 = 4a$ und $a = 2$.
+:::
+
+::: {.schritt}
+$f(x) = 2(x - 2)^2 - 1$. Probe: $f(4) = 2 \cdot 4 - 1 = 7$ ✓
+
+::: {.warum}
+$a > 0$ passt: Der Punkt $P$ liegt höher als der Scheitelpunkt, also ist die Parabel nach oben geöffnet.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k9-quad-sf-6
+#| vars: x
+#| zufall: |
+#|   a = {2, 3, -1, -2, 0.5, -0.5}
+#|   d = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   e = {-4, -3, -2, -1, 1, 2, 3, 4}
+Eine Parabel hat den Scheitelpunkt $S({{d}} \mid {{e}})$ und den Streckfaktor $a = {{a}}$. Gib die Gleichung in Scheitelpunktform an.
+
+$f(x) =$ __[{{a}}*(x - ({{d}}))^2 + ({{e}})]
+#| loesung
+$f(x) = a(x - d)^2 + e = {{a}}\,(x - ({{d}}))^2 + ({{e}})$.
+```
+
+::: {.hint}
+Setze $a$, $d$ und $e$ in $f(x) = a(x - d)^2 + e$ ein. Achte auf das Vorzeichen von $d$.
+:::
+
+**Aufgabe 8** ★ ⚾ Ballflug
+
+Ein Ball fliegt auf der Bahn $h(x) = -0{,}2(x - 5)^2 + 6$ ($x$, $h$ in m). Wie hoch fliegt er maximal, und in welcher Entfernung?
+
+```{math-exercise}
+#| label: k9-quad-np-5
+#| field-labels: Höhe, x
+max. Höhe: _[6] m
+bei $x =$ _[5] m
+```
+
+::: {.hint}
+Der Scheitelpunkt ist der höchste Punkt.
+:::
+
+::: {.solution}
+$S(5 \mid 6)$: $6\,\text{m}$ hoch bei $5\,\text{m}$.
+:::
+
+**Aufgabe 9** ★★ Streckfaktor aus Scheitelpunkt und Punkt
+
+```{math-exercise}
+#| label: k9-quad-sf-7
+#| field-labels: a, d, e
+#| zufall: |
+#|   a = {2, 3, -1, -2, 4, -3}
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   e = {-4, -2, 1, 3, 5}
+#|   k = {-2, -1, 1, 2}
+#|   p = d + k
+#|   q = a*k*k + e
+Eine Parabel hat den Scheitelpunkt $S({{d}} \mid {{e}})$ und geht durch $P({{p}} \mid {{q}})$. Gib die Werte der Scheitelpunktform $f(x) = a(x - d)^2 + e$ an.
+
+$a =$ _[{{a}}]
+
+$d =$ _[{{d}}]
+
+$e =$ _[{{e}}]
+#| loesung
+Ansatz $f(x) = a(x - ({{d}}))^2 + ({{e}})$. $P$ einsetzen: ${{q}} = a \cdot ({{p}} - ({{d}}))^2 + ({{e}}) = {{k*k}}a + ({{e}})$, also ${{k*k}}a = {{q-e}}$ und $a = {{a}}$.
+```
+
+::: {.hint}
+Setze $S$ in die Scheitelpunktform ein und danach die Koordinaten von $P$. Es bleibt eine Gleichung mit $a$.
+:::
+
+**Aufgabe 10** ★★ ⛲ Springbrunnen
+
+```{math-exercise}
+#| label: k9-quad-sf-8
+#| field-labels: a, d, e
+#| zufall: |
+#|   d = {2, 4}
+#|   e = {1, 2, 3, 4}
+#|   a = -e/(d*d)
+Der Wasserstrahl eines Springbrunnens verlässt die Düse im Ursprung $(0 \mid 0)$. Sein höchster Punkt liegt bei $x = {{d}}$ m (waagrecht gemessen) in ${{e}}$ m Höhe. Die Bahn ist eine nach unten geöffnete Parabel $h(x) = a(x - d)^2 + e$. Gib $a$, $d$ und $e$ an.
+
+$a =$ _[{{a}}]
+
+$d =$ _[{{d}}]
+
+$e =$ _[{{e}}]
+#| loesung
+Der Scheitelpunkt ist $S({{d}} \mid {{e}})$. Die Düse $(0 \mid 0)$ einsetzen: $0 = a(0 - {{d}})^2 + {{e}} = {{d*d}}a + {{e}}$, also $a = -\frac{ {{e}} }{ {{d*d}} } = {{a}}$.
+```
+
+::: {.hint}
+Der höchste Punkt ist der Scheitelpunkt. Die Düse ist ein weiterer Punkt der Parabel.
+:::
+
+**Aufgabe 11** ★★★ Gleiche Höhe, zwei Punkte
+
+```{math-exercise}
+#| label: k9-quad-sf-9
+#| vars: x
+#| field-labels: d, f(x)
+#| zufall: |
+#|   a = {2, 3, -1, -2}
+#|   d = {-2, -1, 1, 2, 3, 4}
+#|   e = {-4, -2, 1, 3, 5}
+#|   k = {1, 2, 3}
+#|   q = a*k*k + e
+Eine Parabel mit dem Streckfaktor $a = {{a}}$ und dem Scheitelpunkt $S(d \mid {{e}})$ geht durch $A({{d-k}} \mid {{q}})$ und durch $B({{d+k}} \mid {{q}})$. Der Wert $d$ ist nicht gegeben, nur die Punkte. Gib $f(x)$ in einer beliebigen Form an.
+
+$d =$ _[{{d}}]
+
+$f(x) =$ __[{{a}}*(x - ({{d}}))^2 + ({{e}})]
+#| loesung
+$A$ und $B$ liegen gleich hoch, also verläuft die Symmetrieachse genau in der Mitte zwischen ihnen: $d = \frac{ {{d-k}} + {{d+k}} }{2} = {{d}}$. Damit $f(x) = {{a}}(x - ({{d}}))^2 + ({{e}})$. Probe mit $B$: ${{a}} \cdot {{k*k}} + ({{e}}) = {{q}}$ ✓.
+```
+
+::: {.hint}
+Der Scheitelpunkt liegt in der Mitte zwischen zwei Punkten gleicher Höhe.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-quad-sf-10
+#| field-labels: a, e
+Die Parabel $y = a x^2 + e$ geht durch $P(2 \mid 7)$ und $Q(3 \mid 17)$. Bestimme $a$ und $e$.
+
+$a =$ _[2]
+
+$e =$ _[-1]
+```
+
+::: {.hint}
+Setze beide Punkte ein. Du erhältst zwei Gleichungen mit $a$ und $e$ (ein Gleichungssystem aus Klasse 8).
+:::
+
+::: {.solution}
+$7 = 4a + e$ und $17 = 9a + e$. Subtrahieren: $10 = 5a$, also $a = 2$, dann $e = 7 - 8 = -1$.
+:::
