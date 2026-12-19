@@ -1,0 +1,203 @@
+---
+title: "Test: Satz des Pythagoras"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Die Skizzen sind nicht maßstabsgetreu. Zahlenantworten ohne Einheit, die Einheit steht hinter dem Feld. Dezimalzahlen darfst du mit Komma oder Punkt eingeben. Gerundet wird auf zwei Nachkommastellen, wenn nichts anderes dasteht. Bei Ja/Nein-Fragen schreibst du `ja` oder `nein`, bei Seiten die Buchstaben, zum Beispiel `PR`.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Seiten und Quadrate** (3 P.)
+
+```{math-exercise}
+#| label: k9-pyth-test-1
+#| thema: klasse-9/01-pythagoras/01-satz
+#| mode: string_ci
+#| field-labels: a, b, c
+Das Dreieck $PQR$ hat bei $Q$ einen rechten Winkel.
+
+a) Die Hypotenuse ist die Seite _[PR] (zwei Buchstaben, alphabetisch).
+
+Die Quadrate über den Katheten haben die Flächeninhalte $36\,\text{cm}^2$ und $64\,\text{cm}^2$.
+
+b) Flächeninhalt des Quadrats über der Hypotenuse (in cm²): _[100]
+
+c) Länge der Hypotenuse (in cm): _[10]
+```
+
+::: {.solution}
+a) Gegenüber von $Q$ liegt $PR$. b) $36 + 64 = 100\,\text{cm}^2$. c) $\sqrt{100} = 10\,\text{cm}$.
+:::
+
+**Aufgabe 2 – Hypotenuse berechnen** (3 P.)
+
+```{math-exercise}
+#| label: k9-pyth-test-2
+#| thema: klasse-9/01-pythagoras/01-satz
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a, b, c
+Berechne die Hypotenuse $c$.
+
+a) $a = 9\,\text{cm}$, $b = 40\,\text{cm}$: $c =$ _[41] cm
+
+b) $a = 6\,\text{cm}$, $b = 11\,\text{cm}$: $c =$ _[12.53] cm
+
+c) Die Diagonale eines Quadrats mit der Seite $8\,\text{cm}$: _[11.31] cm
+```
+
+::: {.solution}
+a) $\sqrt{81 + 1600} = \sqrt{1681} = 41$ b) $\sqrt{36 + 121} = \sqrt{157} \approx 12{,}53$ c) $\sqrt{64 + 64} = \sqrt{128} \approx 11{,}31$
+:::
+
+**Aufgabe 3 – Kathete berechnen** (3 P.)
+
+```{math-exercise}
+#| label: k9-pyth-test-3
+#| thema: klasse-9/01-pythagoras/01-satz
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a, b, c
+Berechne die gesuchte Kathete.
+
+a) $c = 29\,\text{cm}$, $a = 20\,\text{cm}$: $b =$ _[21] cm
+
+b) $c = 9{,}5\,\text{cm}$, $a = 4{,}5\,\text{cm}$: $b =$ _[8.37] cm
+
+c) $c = 65\,\text{cm}$, $b = 33\,\text{cm}$: $a =$ _[56] cm
+```
+
+::: {.solution}
+a) $\sqrt{841 - 400} = \sqrt{441} = 21$ b) $\sqrt{90{,}25 - 20{,}25} = \sqrt{70} \approx 8{,}37$ c) $\sqrt{4225 - 1089} = \sqrt{3136} = 56$
+:::
+
+**Aufgabe 4 – Sendemast** (2 P.) 📡
+
+```{math-exercise}
+#| label: k9-pyth-test-4
+#| thema: klasse-9/01-pythagoras/02-laengen
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Seil, Höhe
+Ein Sendemast steht senkrecht auf ebenem Boden.
+
+a) Ein Seil ist an der Spitze befestigt und am Boden $12\,\text{m}$ vom Fußpunkt entfernt. Der Mast ist $9\,\text{m}$ hoch. Wie lang ist das Seil? _[15] m
+
+b) Ein anderes Seil ist $17\,\text{m}$ lang und am Boden $8\,\text{m}$ vom Fußpunkt entfernt befestigt. In welcher Höhe ist es am Mast befestigt? _[15] m
+```
+
+::: {.solution}
+a) $\sqrt{12^2 + 9^2} = 15\,\text{m}$ b) $\sqrt{17^2 - 8^2} = \sqrt{225} = 15\,\text{m}$
+:::
+
+**Aufgabe 5 – Gleichschenkliges Dreieck** (2 P.)
+
+```{math-exercise}
+#| label: k9-pyth-test-5
+#| thema: klasse-9/01-pythagoras/02-laengen
+#| field-labels: Höhe, Fläche
+Ein gleichschenkliges Dreieck hat die Basis $16\,\text{cm}$ und die Schenkel $10\,\text{cm}$.
+
+a) Höhe: _[6] cm
+
+b) Flächeninhalt: _[48] cm²
+```
+
+::: {.solution}
+a) Halbe Basis $8\,\text{cm}$: $h = \sqrt{100 - 64} = 6\,\text{cm}$. b) $A = \frac{1}{2} \cdot 16 \cdot 6 = 48\,\text{cm}^2$.
+:::
+
+**Aufgabe 6 – Raute** (2 P.)
+
+```{math-exercise}
+#| label: k9-pyth-test-6
+#| thema: klasse-9/01-pythagoras/02-laengen
+#| field-labels: Seite, Umfang
+Eine Raute hat die Diagonalen $48\,\text{cm}$ und $20\,\text{cm}$.
+
+a) Seitenlänge: _[26] cm
+
+b) Umfang: _[104] cm
+```
+
+::: {.solution}
+a) $\sqrt{24^2 + 10^2} = \sqrt{676} = 26\,\text{cm}$. b) $4 \cdot 26 = 104\,\text{cm}$.
+:::
+
+**Aufgabe 7 – Koordinatensystem** (2 P.)
+
+```{math-exercise}
+#| label: k9-pyth-test-7
+#| thema: klasse-9/01-pythagoras/02-laengen
+#| field-labels: AB, Umfang
+Gegeben sind $A(-2 | 1)$, $B(4 | 9)$ und $C(-2 | 9)$.
+
+a) $|AB| =$ _[10]
+
+b) Umfang des Dreiecks $ABC$: _[24]
+```
+
+::: {.solution}
+a) $\sqrt{6^2 + 8^2} = 10$. b) $|AC| = 8$, $|BC| = 6$, also $8 + 6 + 10 = 24$.
+:::
+
+**Aufgabe 8 – Rechtwinklig oder nicht?** (3 P.)
+
+```{math-exercise}
+#| label: k9-pyth-test-8
+#| thema: klasse-9/01-pythagoras/03-umkehrung-raum
+#| mode: string_ci
+#| field-labels: a, b, c
+Sind Dreiecke mit diesen Seitenlängen (in cm) rechtwinklig?
+
+a) $7$, $24$, $25$: _[ja]
+
+b) $6$, $9$, $11$: _[nein]
+
+c) $10$, $24$, $26$: _[ja]
+```
+
+::: {.solution}
+a) $49 + 576 = 625$ ja. b) $36 + 81 = 117 \neq 121$ nein. c) $100 + 576 = 676$ ja.
+:::
+
+**Aufgabe 9 – Quader** (2 P.) 📦
+
+```{math-exercise}
+#| label: k9-pyth-test-9
+#| thema: klasse-9/01-pythagoras/03-umkehrung-raum
+#| field-labels: Flächendiagonale, Raumdiagonale
+Ein Quader ist $12\,\text{cm}$ lang, $16\,\text{cm}$ breit und $15\,\text{cm}$ hoch.
+
+a) Diagonale der Grundfläche: _[20] cm
+
+b) Raumdiagonale: _[25] cm
+```
+
+::: {.solution}
+a) $\sqrt{144 + 256} = 20\,\text{cm}$. b) $\sqrt{400 + 225} = \sqrt{625} = 25\,\text{cm}$.
+:::
+
+**Aufgabe 10 – Pyramide** (2 P.)
+
+```{math-exercise}
+#| label: k9-pyth-test-10
+#| thema: klasse-9/01-pythagoras/03-umkehrung-raum
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Seitenhöhe, Seitenkante
+Eine quadratische Pyramide hat die Grundkante $10\,\text{cm}$ und die Höhe $12\,\text{cm}$.
+
+a) Seitenhöhe: _[13] cm
+
+b) Seitenkante (auf zwei Nachkommastellen): _[13.93] cm
+```
+
+::: {.solution}
+a) $\sqrt{12^2 + 5^2} = 13\,\text{cm}$. b) $\sqrt{13^2 + 5^2} = \sqrt{194} \approx 13{,}93\,\text{cm}$.
+:::
+
+:::
