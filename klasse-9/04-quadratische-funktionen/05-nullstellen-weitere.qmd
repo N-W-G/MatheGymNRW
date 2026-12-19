@@ -1,0 +1,486 @@
+---
+title: "Nullstellen: Zahlenpaare, Graph und keine Nullstelle"
+description: "Normalform faktorisieren mit Zahlenpaaren, Nullstellen am Graphen ablesen und erkennen, wann eine Parabel die x-Achse nicht schneidet."
+engine: markdown
+---
+
+Du kennst die Wege über die Scheitelpunktform, über Faktoren und über das Ausklammern. Drei Fragen fehlen noch:
+Wie faktorisierst du eine Normalform wie $x^2 - x - 6$? Wie liest du Nullstellen am Graphen ab? Und woran
+erkennst du, dass es **gar keine** Nullstelle gibt? Der allgemeine Fall, für den keiner dieser Wege reicht, kommt
+in Thema 5 (Quadratische Gleichungen) mit der p-q-Formel.
+
+## 1 · Normalform faktorisieren mit Zahlenpaaren
+
+::: {.merke}
+**Faktorisieren von $x^2 + px + q$:** Suche zwei ganze Zahlen $u$ und $v$ mit
+
+$u \cdot v = q$ und $u + v = p$.
+
+Dann ist $x^2 + px + q = (x + u)(x + v)$, die Nullstellen sind $-u$ und $-v$.
+
+- $q > 0$: $u$ und $v$ haben **dasselbe** Vorzeichen (das von $p$).
+- $q < 0$: $u$ und $v$ haben **verschiedene** Vorzeichen.
+- Findest du kein ganzzahliges Paar, hilft dieser Weg nicht (siehe Thema 5).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="x² − x − 6 faktorisieren"}
+Bestimme die Nullstellen von $f(x) = x^2 - x - 6$.
+
+::: {.schritt frage="Was sind p und q, und was suchst du?"}
+$p = -1$ und $q = -6$. Gesucht: $u \cdot v = -6$ und $u + v = -1$.
+:::
+
+::: {.schritt frage="Welche Paare mit Produkt −6 gibt es?"}
+$1 \cdot (-6)$, $(-1) \cdot 6$, $2 \cdot (-3)$, $(-2) \cdot 3$. Die Summen: $-5$, $5$, $-1$, $1$. Das Paar $u = 2$ und $v = -3$ hat die Summe $-1$.
+:::
+
+::: {.schritt}
+$f(x) = (x + 2)(x - 3)$. Nullstellen: $x_1 = -2$ und $x_2 = 3$. Der Graph schneidet die $x$-Achse in $(-2 \mid 0)$ und $(3 \mid 0)$.
+
+::: {.warum}
+Ausmultipliziert: $(x + 2)(x - 3) = x^2 - 3x + 2x - 6 = x^2 - x - 6$ ✓. Genau deshalb müssen $u + v = p$ und $u \cdot v = q$ gelten.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Beide Nullstellen positiv
+
+```{math-exercise}
+#| label: k9-quad-nst-16
+#| field-labels: x1, x2
+#| zufall: |
+#|   r1 = 1..6
+#|   r2 = 2..9
+#|   bedingung: r1 < r2
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+Bestimme die Nullstellen von $f(x) = x^2 - {{r1+r2}}x + {{q}}$ mit Zahlenpaaren. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Gesucht: $u \cdot v = {{q}}$ und $u + v = -{{r1+r2}}$. Das Paar $u = -{{r1}}$, $v = -{{r2}}$ passt. Also $f(x) = (x - {{r1}})(x - {{r2}})$ mit den Nullstellen ${{r1}}$ und ${{r2}}$.
+```
+
+::: {.hint}
+Das Produkt $q$ ist positiv, die Summe $p$ negativ: Beide Zahlen $u$ und $v$ sind negativ. Probiere die Teiler von $q$.
+:::
+
+**Aufgabe 2** ★ Beide Nullstellen negativ
+
+```{math-exercise}
+#| label: k9-quad-nst-17
+#| field-labels: x1, x2
+#| zufall: |
+#|   r1 = -9..-2
+#|   r2 = -6..-1
+#|   bedingung: r1 < r2
+#|   q = r1*r2
+Bestimme die Nullstellen von $f(x) = x^2 + {{-(r1+r2)}}x + {{q}}$ mit Zahlenpaaren. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Gesucht: $u \cdot v = {{q}}$ und $u + v = {{-(r1+r2)}}$. Das Paar $u = {{-r1}}$, $v = {{-r2}}$ passt. Also $f(x) = (x + {{-r1}})(x + {{-r2}})$ mit den Nullstellen ${{r1}}$ und ${{r2}}$.
+```
+
+::: {.hint}
+Das Produkt und die Summe sind positiv: Beide Zahlen $u$ und $v$ sind positiv. Die Nullstellen haben das **umgekehrte** Vorzeichen.
+:::
+
+**Aufgabe 3** ★★ Verschiedene Vorzeichen
+
+```{math-exercise}
+#| label: k9-quad-nst-18
+#| field-labels: x1, x2
+#| zufall: |
+#|   r1 = -8..-1
+#|   r2 = 1..8
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+#|   sp = p < 0 and "-" or "+"
+#|   bedingung: p != 0
+Bestimme die Nullstellen von $f(x) = x^2 {{sp}} {{abs(p)}}x - {{abs(q)}}$ mit Zahlenpaaren. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Gesucht: $u \cdot v = {{q}}$ und $u + v = {{p}}$. Das Paar $u = {{-r1}}$, $v = {{-r2}}$ passt. Also $f(x) = (x {{r1 < 0 and "-" or "+"}} {{abs(r1)}})(x {{r2 < 0 and "-" or "+"}} {{abs(r2)}})$ mit den Nullstellen ${{r1}}$ und ${{r2}}$.
+```
+
+::: {.hint}
+Ist $q$ negativ, haben $u$ und $v$ verschiedene Vorzeichen. Die Zahl mit dem größeren Betrag hat das Vorzeichen von $p$.
+:::
+
+**Aufgabe 4** ★★ Faktorisierte Form angeben
+
+```{math-exercise}
+#| label: k9-quad-nst-19
+#| field-labels: u, v
+#| zufall: |
+#|   r1 = -7..6
+#|   r2 = -6..7
+#|   bedingung: r1 < r2
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   bedingung: r1 + r2 != 0
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+Schreibe $f(x) = x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}}$ in der Form $f(x) = (x + u)(x + v)$ mit $u < v$.
+
+$u =$ _[{{-r2}}]
+
+$v =$ _[{{-r1}}]
+#| loesung
+Es gilt $u \cdot v = {{q}}$ und $u + v = {{p}}$. Das passt für $u = {{-r2}}$ und $v = {{-r1}}$. Probe: $({{-r2}}) + ({{-r1}}) = {{p}}$ ✓ und $({{-r2}}) \cdot ({{-r1}}) = {{q}}$ ✓.
+```
+
+::: {.hint}
+$u$ und $v$ stehen mit **Plus** in der Klammer. Eine Nullstelle $x_0$ gehört zur Klammer $(x - x_0)$, also zu $u = -x_0$.
+:::
+
+**Aufgabe 5** ★★★ 🎈 Schul-Café: Gewinnzone
+
+```{math-exercise}
+#| label: k9-quad-nst-20
+#| field-labels: untere Grenze, obere Grenze
+#| zufall: |
+#|   r1 = {2, 3, 4}
+#|   r2 = {8, 9, 10, 12}
+Beim Abendcafé der Schule hängt der Gewinn vom Eintrittspreis $p$ (in €) ab: $G(p) = -p^2 + {{r1+r2}}p - {{r1*r2}}$ (in €). Der Gewinn ist $0$ bei zwei Preisen. Bestimme sie, ohne eine Formel zu benutzen. Gib zuerst den niedrigeren Preis an.
+
+niedrigerer Preis: _[{{r1}}] €
+
+höherer Preis: _[{{r2}}] €
+#| loesung
+Klammere $-1$ aus: $G(p) = -(p^2 - {{r1+r2}}p + {{r1*r2}})$. Gesucht: $u \cdot v = {{r1*r2}}$, $u + v = -{{r1+r2}}$, das passt für $u = -{{r1}}$, $v = -{{r2}}$. Also $G(p) = -(p - {{r1}})(p - {{r2}})$, Nullstellen ${{r1}}$ und ${{r2}}$. Zwischen diesen Preisen ist der Gewinn positiv.
+```
+
+::: {.hint}
+Das Minus vor $p^2$ klammerst du zuerst aus. Danach suchst du das Zahlenpaar für die Klammer.
+:::
+
+## 2 · Nullstellen am Graphen ablesen
+
+Im Plotter siehst du den Graphen. Dort, wo er die $x$-Achse schneidet, liegen die Nullstellen. Lies sie ab und
+prüfe sie, indem du sie in die Funktion einsetzt. Die Funktion kannst du im Plotter eingeben oder über die Regler
+ändern.
+
+```{plotter}
+#| bereich: -9, 9, -10, 10
+#| hoehe: 380
+#| parameter: f
+f(x) = a*x^2 + b*x + c | a = 1, b = -2, c = -3
+```
+
+::: {.merke}
+- Die Nullstellen sind die $x$-Koordinaten der Schnittpunkte mit der $x$-Achse.
+- Zwei Schnittpunkte: zwei Nullstellen. Nur eine **Berührung** der Achse: eine Nullstelle (am Scheitelpunkt). Kein Kontakt: keine.
+- Abgelesene Werte sind nur sicher, wenn die **Probe** $f(x_0) = 0$ stimmt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="f(x) = x² − 2x − 3 im Plotter"}
+Lies die Nullstellen von $f(x) = x^2 - 2x - 3$ am Graphen ab und prüfe sie.
+
+::: {.schritt frage="Was siehst du?"}
+Der Graph (Regler $a = 1$, $b = -2$, $c = -3$) schneidet die $x$-Achse bei etwa $x = -1$ und bei $x = 3$.
+:::
+
+::: {.schritt frage="Wie prüfst du?"}
+$f(-1) = 1 + 2 - 3 = 0$ ✓ und $f(3) = 9 - 6 - 3 = 0$ ✓. Der Graph schneidet die $x$-Achse in $(-1 \mid 0)$ und $(3 \mid 0)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Ablesen: $x^2 - k^2$
+
+Gib die Funktion im Plotter ein (zum Beispiel `x^2 - 9`) oder stelle $a$, $b$, $c$ passend ein, und lies die Nullstellen ab.
+
+```{math-exercise}
+#| label: k9-quad-nst-21
+#| field-labels: x1, x2
+#| zufall: |
+#|   k = 2..7
+Lies die Nullstellen von $f(x) = x^2 - {{k*k}}$ am Graphen ab (kleinere zuerst).
+
+$x_1 =$ _[-{{k}}]
+
+$x_2 =$ _[{{k}}]
+#| loesung
+Der Graph schneidet die $x$-Achse bei $-{{k}}$ und ${{k}}$. Probe: $(\pm {{k}})^2 - {{k*k}} = 0$ ✓.
+```
+
+::: {.hint}
+Zoome im Plotter an die $x$-Achse und prüfe deine Werte durch Einsetzen.
+:::
+
+**Aufgabe 7** ★ Normalform mit Streckfaktor
+
+```{math-exercise}
+#| label: k9-quad-nst-22
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {2, -1}
+#|   r1 = -5..3
+#|   r2 = -3..5
+#|   bedingung: r1 < r2
+#|   bedingung: r1 + r2 != 0
+#|   b = -a*(r1 + r2)
+#|   c = a*r1*r2
+#|   ac = a == -1 and "-" or a
+#|   sb = b < 0 and "-" or "+"
+#|   sc = c < 0 and "-" or "+"
+#|   bedingung: c != 0
+Lies die Nullstellen von $f(x) = {{ac}}x^2 {{sb}} {{abs(b)}}x {{sc}} {{abs(c)}}$ am Graphen ab (kleinere zuerst). Du kannst $a$, $b$, $c$ im Plotter einstellen.
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Im Plotter schneidet der Graph die $x$-Achse bei ${{r1}}$ und ${{r2}}$. Probe: $f({{r1}}) = {{a*r1*r1}} {{b*r1 < 0 and "-" or "+"}} {{abs(b*r1)}} {{sc}} {{abs(c)}} = 0$ ✓.
+```
+
+::: {.hint}
+Stelle die Zahlen im Plotter ein. Bei $a < 0$ ist die Parabel nach unten geöffnet.
+:::
+
+**Aufgabe 8** ★★ Berührpunkt
+
+```{math-exercise}
+#| label: k9-quad-nst-23
+#| field-labels: Nullstelle
+#| zufall: |
+#|   d = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   b = -2*d
+#|   c = d*d
+#|   sb = b < 0 and "-" or "+"
+Der Graph von $f(x) = x^2 {{sb}} {{abs(b)}}x + {{c}}$ berührt die $x$-Achse nur in **einem** Punkt. Lies den Berührpunkt $(x \mid 0)$ am Graphen ab.
+
+$x =$ _[{{d}}]
+#| loesung
+Im Plotter liegt der Scheitelpunkt auf der $x$-Achse bei $x = {{d}}$. Algebraisch: $f(x) = (x {{d < 0 and "+" or "-"}} {{abs(d)}})^2$, und $(x - ({{d}}))^2 = 0$ gilt nur für $x = {{d}}$. Die einzige Nullstelle heißt auch **doppelte Nullstelle**.
+```
+
+::: {.hint}
+Eine Berührung heißt: Der Scheitelpunkt liegt auf der $x$-Achse. Dort ist sein $y$-Wert $0$.
+:::
+
+**Aufgabe 9** ★★ 🏀 Wurf vom Balkon
+
+```{math-exercise}
+#| label: k9-quad-nst-24
+#| field-labels: Weite, Starthöhe
+#| zufall: |
+#|   r1 = {-1, -2, -3}
+#|   r2 = {4, 5, 6, 7}
+#|   b = (r1 + r2)/2
+#|   c = -r1*r2/2
+Ein Ball wird von einem Balkon geworfen. Seine Höhe über dem Boden ist $h(x) = -0{,}5x^2 + {{b}}x + {{c}}$ ($x$ waagrecht, $h$ Höhe, in m). Der Graph zeigt zwei Nullstellen, aber nur eine passt zur Situation. Lies am Graphen ab, wie weit der Ball fliegt (Aufprall bei $h = 0$), und gib die Starthöhe an.
+
+Weite: _[{{r2}}] m
+
+Starthöhe: _[{{c}}] m
+#| loesung
+Der Graph schneidet die $x$-Achse bei $x = {{r1}}$ und $x = {{r2}}$. Negative Weiten gibt es nicht, also fliegt der Ball ${{r2}}$ m weit. Die Starthöhe ist $h(0) = {{c}}$ m.
+```
+
+::: {.hint}
+Stelle $a = -0{,}5$ sowie $b$ und $c$ im Plotter ein. Welche Nullstelle liegt nach dem Wurf?
+:::
+
+**Aufgabe 10** ★★★ Regler: Anzahl der Nullstellen
+
+Im Plotter oben stellst du $a = 1$ und $b = -6$ ein und veränderst $c$. Beobachte, wie sich die Parabel nach oben schiebt.
+
+```{math-exercise}
+#| label: k9-quad-nst-25
+#| field-labels: c = 5, c = 9, c = 11
+Wie viele Nullstellen hat $f(x) = x^2 - 6x + c$ jeweils?
+
+$c = 5$: _[2]
+
+$c = 9$: _[1]
+
+$c = 11$: _[0]
+```
+
+::: {.hint}
+Bringe $f$ in Scheitelpunktform. Wo liegt der Scheitelpunkt für das jeweilige $c$ im Vergleich zur $x$-Achse?
+:::
+
+::: {.solution}
+$f(x) = (x - 3)^2 + c - 9$. Der Scheitelpunkt $S(3 \mid c - 9)$ liegt für $c = 5$ unter der Achse (zwei Nullstellen: $1$ und $5$), für $c = 9$ auf der Achse (eine Nullstelle: $3$) und für $c = 11$ darüber (keine Nullstelle).
+:::
+
+## 3 · Keine Nullstelle erkennen
+
+Eine Parabel muss die $x$-Achse nicht schneiden. Das siehst du schon am **Scheitelpunkt** und an der
+**Öffnung**, ohne etwas zu rechnen.
+
+::: {.merke}
+Bei $f(x) = a(x - d)^2 + e$ gilt:
+
+| Öffnung | Scheitelpunkt | Nullstellen |
+|---|---|---|
+| nach oben ($a > 0$) | über der $x$-Achse ($e > 0$) | **keine** |
+| nach unten ($a < 0$) | unter der $x$-Achse ($e < 0$) | **keine** |
+| beliebig | auf der $x$-Achse ($e = 0$) | **eine** (bei $x = d$) |
+| nach oben | unter der Achse | **zwei** |
+| nach unten | über der Achse | **zwei** |
+
+Rechnerisch: $(x - d)^2 = -\frac{e}{a}$ hat keine Lösung, wenn rechts etwas Negatives steht, denn ein Quadrat ist nie negativ.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="(x + 1)² + 4 = 0?"}
+Hat $f(x) = (x + 1)^2 + 4$ Nullstellen? Wenn ja, wo schneidet der Graph die $x$-Achse?
+
+::: {.schritt frage="Was sagt der Scheitelpunkt?"}
+$S(-1 \mid 4)$ liegt über der $x$-Achse, und die Parabel ist nach oben geöffnet ($a = 1 > 0$). Der Graph steigt vom Scheitelpunkt aus nur weiter nach oben.
+:::
+
+::: {.schritt frage="Und rechnerisch?"}
+$(x + 1)^2 + 4 = 0$ führt zu $(x + 1)^2 = -4$. Ein Quadrat ist nie negativ, also gibt es **keine** Lösung.
+:::
+
+::: {.schritt}
+$f$ hat keine Nullstelle, der Graph schneidet die $x$-Achse nicht.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Anzahl bestimmen
+
+```{math-exercise}
+#| label: k9-quad-nst-26
+#| field-labels: Anzahl
+#| zufall: |
+#|   a = {1, 2, 3, -1, -2, 0.5}
+#|   d = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   e = {-6, -4, -2, -1, 0, 0, 1, 2, 4, 6}
+#|   ac = a == 1 and "" or (a == -1 and "-" or a)
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+#|   n = e == 0 and 1 or (a*e < 0 and 2 or 0)
+Wie viele Nullstellen hat $f(x) = {{ac}}(x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$? (0, 1 oder 2)
+
+Anzahl: _[{{n}}]
+#| loesung
+Scheitelpunkt $S({{d}} \mid {{e}})$ liegt {{e > 0 and "über" or (e < 0 and "unter" or "auf")}} der $x$-Achse, die Parabel ist nach {{a > 0 and "oben" or "unten"}} geöffnet: {{n}} Nullstellen.
+```
+
+::: {.hint}
+Vergleiche die Lage des Scheitelpunkts mit der $x$-Achse und die Öffnungsrichtung.
+:::
+
+**Aufgabe 12** ★★ Päckchen: Wie viele Nullstellen?
+
+Entscheide nur mit $a$ und dem Scheitelpunkt, ohne zu rechnen. Gib die Anzahl der Nullstellen an (0, 1 oder 2).
+
+```{math-exercise}
+#| label: k9-quad-nst-3
+#| field-labels: a, b, c, d, e, f
+a) $f(x) = (x - 3)^2 - 4$ _[2]
+
+b) $f(x) = 2(x + 1)^2 + 5$ _[0]
+
+c) $f(x) = -(x - 2)^2 + 9$ _[2]
+
+d) $f(x) = -3(x + 4)^2$ _[1]
+
+e) $f(x) = -(x - 1)^2 - 2$ _[0]
+
+f) $f(x) = 0{,}5(x + 2)^2 - 3$ _[2]
+```
+
+::: {.hint}
+Skizziere: Wohin ist die Parabel geöffnet, und liegt der Scheitelpunkt über, auf oder unter der $x$-Achse?
+:::
+
+::: {.solution}
+a) nach oben, $S$ unter der Achse: 2. b) nach oben, $S$ über der Achse: 0. c) nach unten, $S$ über der Achse: 2. d) $S(-4 \mid 0)$ liegt auf der Achse: 1. e) nach unten, $S$ unter der Achse: 0. f) nach oben, $S$ unter der Achse: 2.
+:::
+
+
+**Aufgabe 13** ★★ Parameter e verändern
+
+```{math-exercise}
+#| label: k9-quad-nst-27
+#| field-labels: a, b, c
+#| zufall: |
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   k = 2..5
+#|   sd = d < 0 and "+" or "-"
+Gegeben ist $f(x) = (x {{sd}} {{abs(d)}})^2 + e$. Wie viele Nullstellen hat $f$ für die folgenden Werte von $e$?
+
+a) $e = -{{k*k}}$: _[2]
+
+b) $e = 0$: _[1]
+
+c) $e = {{k}}$: _[0]
+#| loesung
+a) Der Scheitelpunkt liegt unter der $x$-Achse, die Parabel ist nach oben geöffnet: 2 Nullstellen, nämlich ${{d-k}}$ und ${{d+k}}$. b) Der Scheitelpunkt liegt auf der Achse: 1 Nullstelle bei $x = {{d}}$. c) Der Scheitelpunkt liegt über der Achse: keine Nullstelle, also $0$.
+```
+
+::: {.hint}
+Der Wert $e$ ist die $y$-Koordinate des Scheitelpunkts. Wo liegt der Scheitelpunkt für $e < 0$, $e = 0$, $e > 0$?
+:::
+
+**Aufgabe 14** ★★ 🎪 Slackline
+
+```{math-exercise}
+#| label: k9-quad-nst-28
+#| field-labels: Berührpunkte
+#| zufall: |
+#|   e = {0, 0.2, 0.4, 0.6, 1}
+#|   n = e == 0 and 1 or 0
+Eine Slackline hängt zwischen zwei Bäumen durch. Ihre Höhe über dem Boden ist $h(x) = 0{,}2\,(x - 5)^2 + {{e}}$ ($x$ und $h$ in m). Wo $h = 0$ ist, liegt das Band auf dem Boden. An wie vielen Stellen berührt das Band den Boden?
+
+Anzahl: _[{{n}}]
+#| loesung
+Das Band hängt am tiefsten im Scheitelpunkt $S(5 \mid {{e}})$ ({{e == 0 and "das ist genau auf dem Boden" or "darüber"}}). Die Parabel ist nach oben geöffnet, also {{n == 1 and "berührt sie den Boden genau einmal" or "erreicht sie den Boden nie"}}. Antwort: ${{n}}$.
+```
+
+::: {.hint}
+Der tiefste Punkt des Bandes ist der Scheitelpunkt. Wie hoch liegt er über dem Boden?
+:::
+
+**Aufgabe 15** ★★★ Grenzwert für e
+
+```{math-exercise}
+#| label: k9-quad-nst-29
+#| field-labels: e für eine Nullstelle, ganzzahliger Grenzwert
+#| zufall: |
+#|   a = {1, 2, 3, -1, -2, -3}
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   g = a > 0 and -1 or 1
+#|   ac = a == 1 and "" or (a == -1 and "-" or a)
+#|   sd = d < 0 and "+" or "-"
+#|   wort = a > 0 and "größte" or "kleinste"
+Die Parabel $f(x) = {{ac}}(x {{sd}} {{abs(d)}})^2 + e$ soll Nullstellen haben. Für welchen Wert von $e$ berührt sie die $x$-Achse genau einmal? Und welches ist die {{wort}} ganze Zahl $e$, für die es noch **zwei** Nullstellen gibt?
+
+genau eine Nullstelle: $e =$ _[0]
+
+{{wort}} ganze Zahl mit zwei Nullstellen: _[{{g}}]
+#| loesung
+Eine Nullstelle gibt es, wenn der Scheitelpunkt $S({{d}} \mid e)$ auf der $x$-Achse liegt: $e = 0$. Die Parabel ist nach {{a > 0 and "oben" or "unten"}} geöffnet, also braucht sie zwei Nullstellen den Scheitelpunkt {{a > 0 and "unter" or "über"}} der Achse: $e {{a > 0 and "<" or ">"}} 0$. Die {{wort}} ganze Zahl dafür ist ${{g}}$.
+```
+
+::: {.hint}
+Für $e = 0$ liegt der Scheitelpunkt auf der Achse. In welche Richtung muss er sich bei dieser Öffnung verschieben, damit es zwei Schnittpunkte gibt?
+:::
+

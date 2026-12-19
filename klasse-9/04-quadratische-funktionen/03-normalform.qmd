@@ -1,0 +1,413 @@
+---
+title: "Normalform und Scheitelpunktform"
+description: "Von der Scheitelpunktform zur Normalform (ausmultiplizieren) und zurück (quadratische Ergänzung)."
+engine: markdown
+---
+
+Dieselbe Parabel kann in zwei Formen aufgeschrieben werden. Jede zeigt etwas anderes auf einen Blick:
+
+| Form | Gleichung | Du siehst sofort |
+|---|---|---|
+| Scheitelpunktform | $f(x) = a(x - d)^2 + e$ | den Scheitelpunkt $S(d \mid e)$ |
+| Normalform | $f(x) = ax^2 + bx + c$ | den $y$-Achsenabschnitt $c$ |
+
+::: {.merke}
+**Normalform:** $f(x) = ax^2 + bx + c$. Es gilt $f(0) = c$: Die Parabel schneidet die $y$-Achse bei $(0 \mid c)$.
+
+Zwischen den Formen wechselst du mit der **zweiten binomischen Formel** (Klammer auflösen) und der **quadratischen Ergänzung** (Quadrat bilden).
+:::
+
+## 1 · Von der Scheitelpunktform zur Normalform
+
+Die Klammer $(x - d)^2$ löst du mit der binomischen Formel auf: $(x - d)^2 = x^2 - 2dx + d^2$.
+Ein Faktor $a$ vor der Klammer multiplizierst du **mit jedem Summanden**.
+
+Gib Normalformen als ausmultiplizierten Term ein, zum Beispiel `x^2 - 6x + 5`.
+
+### Vorgemacht
+
+::: {.schrittweise titel="f(x) = 2(x − 3)² + 1 ausmultiplizieren"}
+Bringe $f(x) = 2(x - 3)^2 + 1$ in die Normalform.
+
+::: {.schritt frage="Wie löst du die Klammer auf?"}
+$(x - 3)^2 = x^2 - 2 \cdot 3 \cdot x + 3^2 = x^2 - 6x + 9$.
+:::
+
+::: {.schritt frage="Was passiert mit dem Faktor 2?"}
+Er multipliziert **alles** in der Klammer: $2(x^2 - 6x + 9) = 2x^2 - 12x + 18$.
+:::
+
+::: {.schritt}
+Noch $+1$ addieren: $f(x) = 2x^2 - 12x + 19$. Probe: $f(0) = 19$ und $2(0 - 3)^2 + 1 = 19$ ✓
+
+::: {.warum}
+Der $y$-Achsenabschnitt muss in beiden Formen gleich sein, denn es ist derselbe Funktionswert bei $x = 0$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-quad-nf-1
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   d = 1..6
+#|   e = -9..9
+#|   b = -2*d
+#|   c = d*d + e
+#|   bedingung: e != 0
+#|   bedingung: c != 0
+#|   se = e < 0 and "-" or "+"
+Bringe $f(x) = (x - {{d}})^2 {{se}} {{abs(e)}}$ in die Normalform.
+
+$f(x) =$ __[x^2 + ({{b}})*x + ({{c}})]
+#| loesung
+$(x - {{d}})^2 = x^2 - {{2*d}}x + {{d*d}}$. Dazu ${{se}} {{abs(e)}}$: $f(x) = x^2 - {{2*d}}x {{c < 0 and "-" or "+"}} {{abs(c)}}$.
+```
+
+::: {.hint}
+Zweite binomische Formel: $(x - d)^2 = x^2 - 2dx + d^2$.
+:::
+
+**Aufgabe 2** ★ Klammer mit Plus
+
+```{math-exercise}
+#| label: k9-quad-nf-2
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   d = 1..6
+#|   e = -9..9
+#|   b = 2*d
+#|   c = d*d + e
+#|   bedingung: e != 0
+#|   bedingung: c != 0
+#|   se = e < 0 and "-" or "+"
+Bringe $f(x) = (x + {{d}})^2 {{se}} {{abs(e)}}$ in die Normalform.
+
+$f(x) =$ __[x^2 + ({{b}})*x + ({{c}})]
+#| loesung
+$(x + {{d}})^2 = x^2 + {{2*d}}x + {{d*d}}$ (erste binomische Formel). Dazu ${{se}} {{abs(e)}}$: $f(x) = x^2 + {{2*d}}x {{c < 0 and "-" or "+"}} {{abs(c)}}$.
+```
+
+::: {.hint}
+Erste binomische Formel: $(x + d)^2 = x^2 + 2dx + d^2$.
+:::
+
+**Aufgabe 3** ★★ Mit Faktor a
+
+```{math-exercise}
+#| label: k9-quad-nf-3
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = {2, 3, 4, -1, -2}
+#|   d = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   e = {-7, -5, -3, -1, 1, 2, 4, 6}
+#|   b = -2*a*d
+#|   c = a*d*d + e
+#|   ac = a == -1 and "-" or a
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+#|   bedingung: c != 0
+Bringe $f(x) = {{ac}}(x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$ in die Normalform.
+
+$f(x) =$ __[{{a}}*x^2 + ({{b}})*x + ({{c}})]
+#| loesung
+$(x {{sd}} {{abs(d)}})^2 = x^2 {{sd}} {{2*abs(d)}}x + {{d*d}}$. Mal ${{a}}$: ${{a}}x^2 + ({{b}})x + ({{a*d*d}})$. Dazu $({{e}})$: $f(x) = {{a}}x^2 + ({{b}})x + ({{c}})$.
+```
+
+::: {.hint}
+Erst die Klammer mit der binomischen Formel auflösen, dann **jeden** Summanden mit $a$ multiplizieren, zuletzt $e$ addieren.
+:::
+
+**Aufgabe 4** ★★ y-Achsenabschnitt ohne Ausmultiplizieren
+
+```{math-exercise}
+#| label: k9-quad-nf-4
+#| field-labels: y-Achsenabschnitt
+#| zufall: |
+#|   a = {2, 3, -1, -2, -3}
+#|   d = {-4, -3, -2, 2, 3, 4}
+#|   e = {-7, -5, -3, 1, 2, 4}
+#|   ac = a == -1 and "-" or a
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+Wo schneidet der Graph von $f(x) = {{ac}}(x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$ die $y$-Achse? Setze $x = 0$ ein, ohne auszumultiplizieren.
+
+$y =$ _[{{a*d*d+e}}]
+#| loesung
+$f(0) = {{ac}}(0 {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}} = {{ac}} \cdot {{d*d}} {{se}} {{abs(e)}} = {{a*d*d+e}}$. Der Schnittpunkt ist $(0 \mid {{a*d*d+e}})$.
+```
+
+::: {.hint}
+Auf der $y$-Achse ist $x = 0$. Der Funktionswert $f(0)$ ist der $y$-Achsenabschnitt.
+:::
+
+**Aufgabe 5** ★★ 🎉 Konfetti-Kanone
+
+```{math-exercise}
+#| label: k9-quad-nf-5
+#| vars: x
+#| form: expanded
+#| field-labels: h(x), Starthöhe
+#| zufall: |
+#|   d = {2, 4}
+#|   c = {1, 1.5, 2}
+#|   e = c + 0.5*d*d
+Das Konfetti einer Kanone fliegt auf der Bahn $h(x) = -0{,}5\,(x - {{d}})^2 + {{e}}$ ($x$ waagrecht, $h$ Höhe, beides in m).
+
+Normalform: $h(x) =$ __[-0.5*x^2 + ({{d}})*x + ({{c}})]
+
+Starthöhe (bei $x = 0$): _[{{c}}] m
+#| loesung
+$-0{,}5\,(x - {{d}})^2 = -0{,}5x^2 + {{d}}x - {{0.5*d*d}}$. Dazu ${{e}}$ ergibt $h(x) = -0{,}5x^2 + {{d}}x + {{c}}$. Die Starthöhe ist das Absolutglied: ${{c}}$ m.
+```
+
+::: {.hint}
+Die Starthöhe ist der Funktionswert bei $x = 0$, in der Normalform das Glied ohne $x$.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k9-quad-nf-6
+#| field-labels: b, c
+#| zufall: |
+#|   d = 2..7
+#|   e = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   b = -2*d
+#|   c = d*d + e
+#|   se = e < 0 and "-" or "+"
+Lena rechnet: $(x - {{d}})^2 {{se}} {{abs(e)}} = x^2 - {{d*d}} {{se}} {{abs(e)}} = x^2 {{e-d*d < 0 and "-" or "+"}} {{abs(e - d*d)}}$. Das ist falsch, die Normalform hat die Form $x^2 + bx + c$. Bestimme die richtigen Werte.
+
+$b =$ _[{{b}}]
+
+$c =$ _[{{c}}]
+#| loesung
+Lena hat den mittleren Summanden vergessen: $(x - {{d}})^2 = x^2 - {{2*d}}x + {{d*d}}$, nicht $x^2 - {{d*d}}$. Richtig: $x^2 - {{2*d}}x + {{d*d}} + ({{e}})$, also $b = {{b}}$ und $c = {{c}}$.
+```
+
+::: {.hint}
+Lena hat die binomische Formel nicht vollständig angewendet. Wie viele Summanden hat $(x - d)^2$ ausmultipliziert?
+:::
+
+## 2 · Von der Normalform zur Scheitelpunktform
+
+Jetzt umgekehrt: Aus $x^2 + bx + c$ soll ein **Quadrat** entstehen. Das gelingt mit der
+**quadratischen Ergänzung**: Du fügst $\left(\frac{b}{2}\right)^2$ hinzu und ziehst es sofort wieder ab.
+
+::: {.merke}
+**Quadratische Ergänzung** (für $a = 1$):
+
+1. $b$ halbieren: $\frac{b}{2}$.
+2. $x^2 + bx + c = \left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2 + c$.
+3. Zusammenfassen: $S\left(-\frac{b}{2} \;\middle|\; c - \frac{b^2}{4}\right)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="x² − 6x + 4"}
+Bringe $f(x) = x^2 - 6x + 4$ in die Scheitelpunktform und lies $S$ ab.
+
+::: {.schritt frage="Was ist die Hälfte von b?"}
+$b = -6$, die Hälfte ist $-3$. Das Quadrat davon: $(-3)^2 = 9$.
+:::
+
+::: {.schritt frage="Wie ergänzt du?"}
+$x^2 - 6x + 4 = x^2 - 6x + 9 - 9 + 4$. Die ersten drei Summanden sind $(x - 3)^2$.
+:::
+
+::: {.schritt}
+$f(x) = (x - 3)^2 - 5$. Scheitelpunkt $S(3 \mid -5)$.
+
+::: {.warum}
+Mit $+9 - 9$ änderst du den Wert nicht, aber $x^2 - 6x + 9$ ist eine binomische Formel und passt in eine Klammer.
+:::
+:::
+:::
+
+::: {.schrittweise titel="2x² + 8x + 3 (a ≠ 1)"}
+Bringe $f(x) = 2x^2 + 8x + 3$ in die Scheitelpunktform.
+
+::: {.schritt frage="Was machst du mit dem Faktor 2?"}
+Klammere $a$ bei den $x$-Gliedern aus: $f(x) = 2(x^2 + 4x) + 3$.
+:::
+
+::: {.schritt frage="Und jetzt ergänzen?"}
+In der Klammer: $\left(\frac{4}{2}\right)^2 = 4$. $f(x) = 2(x^2 + 4x + 4 - 4) + 3 = 2\left[(x + 2)^2 - 4\right] + 3$.
+:::
+
+::: {.schritt}
+Das $-4$ steht in der Klammer, also muss es noch mit $2$ multipliziert werden: $f(x) = 2(x + 2)^2 - 8 + 3 = 2(x + 2)^2 - 5$. $S(-2 \mid -5)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Quadratische Ergänzung
+
+Die Scheitelpunktform soll die Gestalt $(x + r)^2 + s$ haben.
+
+```{math-exercise}
+#| label: k9-quad-nf-7
+#| field-labels: r, s
+#| zufall: |
+#|   b = {2, 4, 6, 8, 10}
+#|   c = 1..20
+#|   r = b//2
+#|   s = c - r*r
+Schreibe $f(x) = x^2 + {{b}}x + {{c}}$ in der Form $f(x) = (x + r)^2 + s$.
+
+$r =$ _[{{r}}]
+
+$s =$ _[{{s}}]
+#| loesung
+$\frac{ {{b}} }{2} = {{r}}$ und ${{r}}^2 = {{r*r}}$. $x^2 + {{b}}x + {{c}} = (x + {{r}})^2 - {{r*r}} + {{c}} = (x + {{r}})^2 + ({{s}})$.
+```
+
+::: {.hint}
+$r$ ist die Hälfte von $b$. Von $c$ ziehst du $r^2$ ab.
+:::
+
+**Aufgabe 8** ★ Scheitelpunkt aus der Normalform
+
+```{math-exercise}
+#| label: k9-quad-nf-8
+#| field-labels: x, y
+#| zufall: |
+#|   b = {-2, -4, -6, -8, -10}
+#|   c = {1, 3, 5, 8, 12, 15, 20}
+#|   d = -b//2
+#|   e = c - d*d
+Bestimme den Scheitelpunkt von $f(x) = x^2 - {{abs(b)}}x + {{c}}$.
+
+$S($_[{{d}}]$\mid$_[{{e}}]$)$
+#| loesung
+Die Hälfte von ${{b}}$ ist ${{b//2}}$, also $(x - {{d}})^2$. $x^2 - {{abs(b)}}x + {{c}} = (x - {{d}})^2 - {{d*d}} + {{c}} = (x - {{d}})^2 + ({{e}})$. $S({{d}} \mid {{e}})$.
+```
+
+::: {.hint}
+Quadratische Ergänzung: Halbiere $b$, bilde die Klammer und gleiche das Quadrat bei $c$ aus.
+:::
+
+**Aufgabe 9** ★★ Ungerades b
+
+```{math-exercise}
+#| label: k9-quad-nf-9
+#| field-labels: x, y
+#| zufall: |
+#|   b = {-7, -5, -3, -1, 1, 3, 5, 7}
+#|   c = 1..12
+#|   sb = b < 0 and "-" or "+"
+#|   d = -b/2
+#|   e = c - b*b/4
+Bestimme den Scheitelpunkt von $f(x) = x^2 {{sb}} {{abs(b)}}x + {{c}}$. Gib Dezimalzahlen an (zum Beispiel 2,5).
+
+$S($_[{{d}}]$\mid$_[{{e}}]$)$
+#| loesung
+$\frac{b}{2} = {{b/2}}$, also $d = {{d}}$. $e = c - \left(\frac{b}{2}\right)^2 = {{c}} - {{b*b/4}} = {{e}}$. $S({{d}} \mid {{e}})$.
+```
+
+::: {.hint}
+Die Hälfte einer ungeraden Zahl ist eine Dezimalzahl mit ,5. Quadriere sie genau.
+:::
+
+**Aufgabe 10** ★★ Mit Faktor a
+
+```{math-exercise}
+#| label: k9-quad-nf-10
+#| field-labels: x, y
+#| zufall: |
+#|   a = {2, 3, -1, -2, 4}
+#|   r = {-3, -2, -1, 1, 2, 3}
+#|   c = {-5, -3, -1, 2, 4, 7}
+#|   b = 2*a*r
+#|   d = -r
+#|   e = c - a*r*r
+#|   ac = a == -1 and "-" or a
+#|   sb = b < 0 and "-" or "+"
+#|   sc = c < 0 and "-" or "+"
+Bestimme den Scheitelpunkt von $f(x) = {{ac}}x^2 {{sb}} {{abs(b)}}x {{sc}} {{abs(c)}}$.
+
+$S($_[{{d}}]$\mid$_[{{e}}]$)$
+#| loesung
+Klammere $a$ aus: $f(x) = {{ac}}\left(x^2 + {{2*r}}x\right) + ({{c}})$. Ergänze: $x^2 + {{2*r}}x = (x + {{r}})^2 - {{r*r}}$. Also $f(x) = {{a}}(x + {{r}})^2 - ({{a*r*r}}) + ({{c}}) = {{a}}(x + {{r}})^2 + ({{e}})$. $S({{d}} \mid {{e}})$.
+```
+
+::: {.hint}
+Klammere $a$ bei den beiden $x$-Gliedern aus und ergänze in der Klammer. Das Ergebnis der Ergänzung wird danach noch mit $a$ multipliziert.
+:::
+
+**Aufgabe 11** ★★ 🧶 Armbänder verkaufen
+
+```{math-exercise}
+#| label: k9-quad-nf-11
+#| field-labels: Preis, größter Gewinn
+#| zufall: |
+#|   a = {-1, -2}
+#|   d = {3, 4, 5, 6}
+#|   e = {10, 15, 20, 25, 30}
+#|   b = -2*a*d
+#|   c = a*d*d + e
+#|   ac = a == -1 and "-" or a
+#|   bedingung: c < 0
+Die Schmuck-AG verkauft selbst geknüpfte Armbänder. Je nach Preis $p$ (in € pro Armband) erzielt sie pro Woche den Gewinn $G(p) = {{ac}}p^2 + {{b}}p - {{abs(c)}}$ (in €). Bei welchem Preis ist der Gewinn am größten, und wie groß ist er dann?
+
+Preis: _[{{d}}] €
+
+größter Gewinn: _[{{e}}] €
+#| loesung
+Klammere ${{ac}}$ aus und ergänze: $G(p) = {{ac}}(p - {{d}})^2 + {{e}}$. Der Scheitelpunkt ist $S({{d}} \mid {{e}})$, und weil $a < 0$ ist, ist er der **höchste** Punkt. Bei ${{d}}$ € ist der Gewinn mit ${{e}}$ € am größten.
+```
+
+::: {.hint}
+Der größte Gewinn liegt im Scheitelpunkt. Klammere zuerst den Faktor vor $p^2$ aus.
+:::
+
+**Aufgabe 12** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k9-quad-nf-12
+#| field-labels: b, c
+#| zufall: |
+#|   d = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   e = {-8, -6, -4, -2, 2, 3, 5, 7}
+#|   b = -2*d
+#|   c = d*d + e
+Eine Parabel mit dem Streckfaktor $a = 1$ hat den Scheitelpunkt $S({{d}} \mid {{e}})$. Ihre Normalform ist $f(x) = x^2 + bx + c$. Bestimme $b$ und $c$.
+
+$b =$ _[{{b}}]
+
+$c =$ _[{{c}}]
+#| loesung
+$f(x) = (x - ({{d}}))^2 + ({{e}}) = x^2 - 2 \cdot ({{d}}) x + {{d*d}} + ({{e}}) = x^2 + ({{b}})x + ({{c}})$.
+```
+
+::: {.hint}
+Schreibe erst die Scheitelpunktform $(x - d)^2 + e$ hin und multipliziere dann aus.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-quad-nf-13
+#| field-labels: c
+#| zufall: |
+#|   h = {3, 4, 5, 6, 7}
+#|   b = 2*h
+#|   c = h*h
+Für welchen Wert von $c$ berührt die Parabel $f(x) = x^2 - {{b}}x + c$ die $x$-Achse genau in **einem** Punkt (der Scheitelpunkt liegt auf der $x$-Achse)?
+
+$c =$ _[{{c}}]
+#| loesung
+Bringe $f$ in Scheitelpunktform: $f(x) = (x - {{h}})^2 + c - {{h*h}}$. Der Scheitelpunkt $S({{h}} \mid c - {{h*h}})$ liegt auf der $x$-Achse, wenn $c - {{h*h}} = 0$ ist, also $c = {{c}}$.
+```
+
+::: {.hint}
+Auf der $x$-Achse ist $y = 0$. Welche Koordinate des Scheitelpunkts muss null sein?
+:::
