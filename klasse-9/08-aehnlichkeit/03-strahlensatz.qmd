@@ -1,6 +1,6 @@
 ---
-title: "Ähnlichkeit und Strahlensätze"
-description: "Vergrößern, verkleinern und Längen mit Strahlensätzen berechnen."
+title: "Strahlensätze"
+description: "V- und X-Figur, 1. und 2. Strahlensatz, Höhen und Breiten im Alltag."
 engine: markdown
 ---
 
@@ -199,47 +199,213 @@ Die drei häufigsten Stolperfallen:
 ::::::::
 
 ::: {.merke}
-- Zwei Figuren sind **ähnlich**, wenn alle Längen mit demselben **Faktor $k$** vergrößert/verkleinert sind und die Winkel gleich bleiben.
-- Flächen ändern sich mit $k^2$, Volumen mit $k^3$.
-- **Strahlensatz**: Werden zwei Strahlen von Parallelen geschnitten, gilt $\frac{SA}{SA'} = \frac{SB}{SB'} = \frac{AB}{A'B'}$.
+- **1. Strahlensatz:** $\dfrac{SA}{SA'} = \dfrac{SB}{SB'}$ – auch mit Teilstrecken: $\dfrac{SA}{AA'} = \dfrac{SB}{BB'}$ (V-Figur).
+- **2. Strahlensatz:** $\dfrac{AB}{A'B'} = \dfrac{SA}{SA'} = \dfrac{SB}{SB'}$ – hier nur Strecken, die **bei $S$ beginnen**.
+- **Voraussetzung:** $AB \parallel A'B'$. Umkehrung: Sind $\frac{SA}{SA'}$ und $\frac{SB}{SB'}$ gleich, dann sind $AB$ und $A'B'$ parallel.
 :::
 
-## Deine Aufgaben
+Dezimalzahlen kannst du mit Komma oder Punkt eingeben. In den Skizzen stehen nur Buchstaben; die Zahlen findest du im Aufgabentext.
 
-**Aufgabe 1:** Ein Foto ($10\,\text{cm} \times 15\,\text{cm}$) wird mit $k = 3$ vergrößert. Neue Maße und wie viel-mal so groß ist die Fläche?
+## 1 · Der 1. Strahlensatz: Abschnitte auf den Strahlen
+
+{{< include _svg/v_figur.html >}}
+
+{{< include _svg/x_figur.html >}}
+
+In beiden Figuren sind $AB$ und $A'B'$ parallel. Der 1. Strahlensatz vergleicht nur Strecken **auf den Strahlen**: Auf beiden Strahlen steht „klein zu groß“ im gleichen Verhältnis.
+
+### Vorgemacht
+
+::: {.schrittweise titel="1. Strahlensatz anwenden"}
+V-Figur mit $AB \parallel A'B'$: $SA = 3\,\text{cm}$, $SA' = 7{,}5\,\text{cm}$, $SB = 4\,\text{cm}$. Wie lang ist $SB'$?
+
+::: {.schritt frage="Welche Strecken liegen auf demselben Strahl?"}
+$SA$ und $SA'$ liegen auf dem einen Strahl, $SB$ und $SB'$ auf dem anderen.
+:::
+
+::: {.schritt}
+$\dfrac{SA}{SA'} = \dfrac{SB}{SB'}$, also $\dfrac{3}{7{,}5} = \dfrac{4}{SB'}$
+:::
+
+::: {.schritt}
+Der Faktor von $SA$ zu $SA'$ ist $k = 7{,}5 : 3 = 2{,}5$. Genauso: $SB' = 2{,}5 \cdot 4\,\text{cm} = 10\,\text{cm}$.
+:::
+:::
+
+::: {.schrittweise titel="Mit Teilstrecken"}
+V-Figur mit $AB \parallel A'B'$: $SA = 3\,\text{cm}$, $AA' = 6\,\text{cm}$, $SB = 4\,\text{cm}$. Wie lang ist $BB'$?
+
+::: {.schritt frage="Welche Verhältnisse darfst du beim 1. Strahlensatz bilden?"}
+Auch Teilstrecken: $\dfrac{SA}{AA'} = \dfrac{SB}{BB'}$. Immer „Stück bei $S$“ zu „Stück dahinter“, auf beiden Strahlen gleich.
+:::
+
+::: {.schritt}
+$\dfrac{3}{6} = \dfrac{4}{BB'}$, also $BB' = 8\,\text{cm}$.
+:::
+:::
+
+::: {.schrittweise titel="Sind die Strecken parallel? (Umkehrung)"}
+Gemessen: $SA = 3\,\text{cm}$, $SA' = 7{,}5\,\text{cm}$, $SB = 4\,\text{cm}$, $SB' = 10\,\text{cm}$. Gilt $AB \parallel A'B'$?
+
+::: {.schritt frage="Was vergleichst du?"}
+Die beiden Verhältnisse $\dfrac{SA}{SA'}$ und $\dfrac{SB}{SB'}$.
+:::
+
+::: {.schritt}
+$\dfrac{3}{7{,}5} = 0{,}4$ und $\dfrac{4}{10} = 0{,}4$. Gleich, also $AB \parallel A'B'$. Wären die Werte verschieden, wären die Strecken nicht parallel.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ V-Figur
 
 ```{math-exercise}
-#| label: k9-aehnl-1
-#| field-labels: Breite, Höhe, Fläche
-Breite: _[30] cm
-Höhe: _[45] cm
-Fläche: _[9]-mal
+#| label: k9-aehnl-ss-1
+#| zufall: |
+#|   a = 2..6
+#|   k = {2, 3, 4}
+#|   b = 2..8
+In der V-Figur (Skizze oben) gilt $AB \parallel A'B'$. Es ist $SA = {{a}}\,\text{cm}$, $SA' = {{a*k}}\,\text{cm}$ und $SB = {{b}}\,\text{cm}$. Wie lang ist $SB'$?
+
+$SB' =$ _[{{b*k}}] cm
+#| loesung
+$\dfrac{SA'}{SA} = \dfrac{ {{a*k}} }{ {{a}} } = {{k}}$, also $SB' = {{k}} \cdot {{b}}\,\text{cm} = {{b*k}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-Fläche mit $k^2$.
+Erst den Faktor von $SA$ zu $SA'$ bestimmen, dann auf dem anderen Strahl genauso rechnen.
 :::
 
-::: {.solution}
-$30 \times 45$, Fläche $9$-mal so groß.
-:::
-
-**Aufgabe 2:** Ein $1{,}8\,\text{m}$ großer Mensch wirft einen $2{,}4\,\text{m}$ langen Schatten, ein Baum gleichzeitig einen $16\,\text{m}$ langen. Wie hoch ist der Baum?
+**Aufgabe 2** ★ X-Figur
 
 ```{math-exercise}
-#| label: k9-aehnl-2
-_[12] m
+#| label: k9-aehnl-ss-2
+#| zufall: |
+#|   a = 2..6
+#|   k = {2, 3, 4}
+#|   b = 2..8
+In der X-Figur (Skizze oben) gilt $AB \parallel A'B'$. Es ist $SA = {{a}}\,\text{cm}$, $SA' = {{a*k}}\,\text{cm}$ und $SB = {{b}}\,\text{cm}$. Wie lang ist $SB'$?
+
+$SB' =$ _[{{b*k}}] cm
+#| loesung
+Die Strahlensätze gelten in der X-Figur genauso: $SB' = \dfrac{SA'}{SA} \cdot SB = {{k}} \cdot {{b}}\,\text{cm} = {{b*k}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-$\frac{h}{16} = \frac{1{,}8}{2{,}4}$.
+Der Strahlensatz funktioniert in der X-Figur genauso wie in der V-Figur.
 :::
 
-::: {.solution}
-$h = 16 \cdot 0{,}75 = 12\,\text{m}$.
+**Aufgabe 3** ★★ Mit Teilstrecken
+
+```{math-exercise}
+#| label: k9-aehnl-ss-3
+#| zufall: |
+#|   a = 2..6
+#|   j = {1, 2, 3}
+#|   b = 2..8
+In der V-Figur gilt $AB \parallel A'B'$. Es ist $SA = {{a}}\,\text{cm}$, das Stück $AA'$ ist ${{a*j}}\,\text{cm}$ lang und $SB = {{b}}\,\text{cm}$. Wie lang ist das Stück $BB'$?
+
+$BB' =$ _[{{b*j}}] cm
+#| loesung
+Mit Teilstrecken: $\dfrac{SA}{AA'} = \dfrac{SB}{BB'}$, also $\dfrac{ {{a}} }{ {{a*j}} } = \dfrac{ {{b}} }{BB'}$. Damit $BB' = {{j}} \cdot {{b}}\,\text{cm} = {{b*j}}\,\text{cm}$.
+```
+
+::: {.hint}
+Beim 1. Strahlensatz darfst du auch Teilstrecken wie $AA'$ vergleichen – aber immer nur auf **einem** Strahl mit dem passenden Stück des anderen.
 :::
 
-**Aufgabe 3:** Strahlensatz: $SA = 4$, $SA' = 10$, $AB = 3$ (cm), $AB \parallel A'B'$. Wie lang ist $A'B'$?
+**Aufgabe 4** ★★ Gesucht ist ein Strahlenabschnitt vorn
+
+```{math-exercise}
+#| label: k9-aehnl-ss-4
+#| zufall: |
+#|   a = 2..6
+#|   k = {2, 3, 4}
+#|   b = 2..8
+In der X-Figur gilt $AB \parallel A'B'$. Es ist $SB = {{b}}\,\text{cm}$, $SB' = {{b*k}}\,\text{cm}$ und $SA' = {{a*k}}\,\text{cm}$. Wie lang ist $SA$?
+
+$SA =$ _[{{a}}] cm
+#| loesung
+$\dfrac{SA}{SA'} = \dfrac{SB}{SB'} = \dfrac{ {{b}} }{ {{b*k}} } = \dfrac{1}{ {{k}} }$, also $SA = {{a*k}}\,\text{cm} : {{k}} = {{a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Bilde das Verhältnis der beiden Abschnitte auf dem Strahl, den du ganz kennst.
+:::
+
+**Aufgabe 5** ★★ Sind die Strecken parallel?
+
+Mit der Umkehrung des 1. Strahlensatzes kannst du prüfen, ob $AB \parallel A'B'$ gilt. Vergleiche die Verhältnisse und wähle $=$ (dann sind die Strecken parallel), $\lt$ oder $\gt$ (dann nicht).
+
+```{math-exercise}
+#| label: k9-aehnl-ss-5
+#| mode: string
+#| field-labels: a, b, c
+#| zufall: |
+#|   a1 = 2..6
+#|   k1 = {2, 3, 4}
+#|   b1 = 2..6
+#|   e1 = {0, 1, -1}
+#|   a2 = 2..6
+#|   k2 = {2, 3, 4}
+#|   b2 = 2..6
+#|   e2 = {0, 1, -1}
+#|   a3 = 2..6
+#|   k3 = {2, 3, 4}
+#|   b3 = 2..6
+#|   e3 = {0, 1, -1}
+#|   c1 = a1*k1
+#|   d1 = b1*k1 + e1
+#|   c2 = a2*k2
+#|   d2 = b2*k2 + e2
+#|   c3 = a3*k3
+#|   d3 = b3*k3 + e3
+#|   z1 = a1*d1 < b1*c1 and "<" or (a1*d1 > b1*c1 and ">" or "=")
+#|   z2 = a2*d2 < b2*c2 and "<" or (a2*d2 > b2*c2 and ">" or "=")
+#|   z3 = a3*d3 < b3*c3 and "<" or (a3*d3 > b3*c3 and ">" or "=")
+Bei drei Figuren sind $SA$, $SA'$, $SB$ und $SB'$ (in cm) gemessen. Vergleiche $\frac{SA}{SA'}$ und $\frac{SB}{SB'}$.
+
+a) $SA = {{a1}}$, $SA' = {{c1}}$, $SB = {{b1}}$, $SB' = {{d1}}$: $\dfrac{ {{a1}} }{ {{c1}} }$ _[{{z1}}] $\dfrac{ {{b1}} }{ {{d1}} }$
+
+b) $SA = {{a2}}$, $SA' = {{c2}}$, $SB = {{b2}}$, $SB' = {{d2}}$: $\dfrac{ {{a2}} }{ {{c2}} }$ _[{{z2}}] $\dfrac{ {{b2}} }{ {{d2}} }$
+
+c) $SA = {{a3}}$, $SA' = {{c3}}$, $SB = {{b3}}$, $SB' = {{d3}}$: $\dfrac{ {{a3}} }{ {{c3}} }$ _[{{z3}}] $\dfrac{ {{b3}} }{ {{d3}} }$
+#| loesung
+Gleiche Verhältnisse ($=$) bedeuten: $AB \parallel A'B'$. Bei $\lt$ oder $\gt$ sind die Strecken nicht parallel. Vergleiche die Brüche am besten über Kreuzmultiplikation oder als Dezimalzahl.
+```
+
+::: {.hint}
+Schreibe beide Brüche als Dezimalzahl oder multipliziere über Kreuz.
+:::
+
+## 2 · Der 2. Strahlensatz: Die parallelen Strecken
+
+Jetzt kommen die **parallelen Strecken** ins Spiel. Auch sie stehen im selben Verhältnis wie die Strahlenabschnitte, gemessen **ab $S$**: Die Strecke $A'B'$ ist so viel-mal länger als $AB$, wie $SA'$ länger ist als $SA$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="2. Strahlensatz anwenden"}
+V-Figur mit $AB \parallel A'B'$: $SA = 6\,\text{cm}$, $SA' = 9\,\text{cm}$, $AB = 4\,\text{cm}$. Wie lang ist $A'B'$?
+
+::: {.schritt frage="Welche Verhältnisse gehören zusammen?"}
+$\dfrac{AB}{A'B'} = \dfrac{SA}{SA'}$ – die parallelen Strecken und die Abschnitte **ab $S$**.
+:::
+
+::: {.schritt}
+$\dfrac{4}{A'B'} = \dfrac{6}{9}$. Der Faktor von $SA$ zu $SA'$ ist $k = 9 : 6 = 1{,}5$.
+:::
+
+::: {.schritt}
+$A'B' = 1{,}5 \cdot 4\,\text{cm} = 6\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ V-Figur
+
+Strahlensatz: $SA = 4$, $SA' = 10$, $AB = 3$ (cm), $AB \parallel A'B'$. Wie lang ist $A'B'$?
 
 ```{math-exercise}
 #| label: k9-aehnl-3
@@ -255,32 +421,408 @@ $k = \frac{10}{4} = 2{,}5$.
 $3 \cdot 2{,}5 = 7{,}5\,\text{cm}$.
 :::
 
-**Aufgabe 4:** Eine Landkarte hat den Maßstab $1 : 25\,000$. Ein See ist auf der Karte $4\,\text{cm}^2$ groß. Wie groß in Wirklichkeit (in Hektar)?
+**Aufgabe 7** ★ X-Figur
 
 ```{math-exercise}
-#| label: k9-aehnl-4
-_[25] ha
+#| label: k9-aehnl-ss-6
+#| zufall: |
+#|   a = 2..6
+#|   k = {2, 3, 4}
+#|   m = 2..7
+In der X-Figur gilt $AB \parallel A'B'$. Es ist $SA = {{a}}\,\text{cm}$, $SA' = {{a*k}}\,\text{cm}$ und $AB = {{m}}\,\text{cm}$. Wie lang ist $A'B'$?
+
+$A'B' =$ _[{{m*k}}] cm
+#| loesung
+$k = \dfrac{SA'}{SA} = {{k}}$, also $A'B' = {{k}} \cdot {{m}}\,\text{cm} = {{m*k}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-$1\,\text{cm}$ auf der Karte sind $250\,\text{m}$, also $1\,\text{cm}^2$ sind $62\,500\,\text{m}^2$.
+Der Faktor aus den Strahlenabschnitten gilt auch für die parallelen Strecken.
 :::
 
-::: {.solution}
-$4 \cdot 62\,500 = 250\,000\,\text{m}^2 = 25\,\text{ha}$.
-:::
-
-**Aufgabe 5:** ⭐ Ein Würfel aus Schokolade ($2\,\text{cm}$ Kante) wiegt $8\,\text{g}$. Wie schwer ist ein ähnlicher Würfel mit $6\,\text{cm}$ Kante?
+**Aufgabe 8** ★★ Die kleinere Strecke gesucht
 
 ```{math-exercise}
-#| label: k9-aehnl-5
-_[216] g
+#| label: k9-aehnl-ss-7
+#| zufall: |
+#|   a = 2..6
+#|   k = {2, 3, 4, 5}
+#|   m = 2..7
+In der V-Figur gilt $AB \parallel A'B'$. Es ist $SA = {{a}}\,\text{cm}$, $SA' = {{a*k}}\,\text{cm}$ und $A'B' = {{m*k}}\,\text{cm}$. Wie lang ist $AB$?
+
+$AB =$ _[{{m}}] cm
+#| loesung
+$\dfrac{AB}{A'B'} = \dfrac{SA}{SA'} = \dfrac{1}{ {{k}} }$, also $AB = {{m*k}}\,\text{cm} : {{k}} = {{m}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-$k = 3$, Volumen mit $k^3$.
+Bei der kleineren Strecke wird durch den Faktor geteilt, nicht multipliziert.
+:::
+
+**Aufgabe 9** ★★ Mit Teilstrecke
+
+```{math-exercise}
+#| label: k9-aehnl-ss-8
+#| zufall: |
+#|   a = 2..6
+#|   j = {1, 2, 3}
+#|   m = 2..7
+In der V-Figur gilt $AB \parallel A'B'$. Es ist $SA = {{a}}\,\text{cm}$, das Stück $AA'$ ist ${{a*j}}\,\text{cm}$ lang und $AB = {{m}}\,\text{cm}$. Wie lang ist $A'B'$?
+
+$A'B' =$ _[{{m*(1+j)}}] cm
+#| loesung
+Beim 2. Strahlensatz brauchst du die ganze Strecke ab $S$: $SA' = SA + AA' = {{a}} + {{a*j}} = {{a+a*j}}\,\text{cm}$. Dann $k = \dfrac{ {{a+a*j}} }{ {{a}} } = {{1+j}}$ und $A'B' = {{1+j}} \cdot {{m}}\,\text{cm} = {{m*(1+j)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Den 2. Strahlensatz darfst du nur mit Strecken ab $S$ benutzen. Berechne erst $SA'$.
+:::
+
+**Aufgabe 10** ★★ Beide Strahlensätze
+
+```{math-exercise}
+#| label: k9-aehnl-ss-9
+#| field-labels: SB', A'B'
+#| zufall: |
+#|   a = 2..6
+#|   k = {2, 3, 4}
+#|   b = 2..8
+#|   m = 2..7
+In der X-Figur gilt $AB \parallel A'B'$. Gegeben: $SA = {{a}}\,\text{cm}$, $SA' = {{a*k}}\,\text{cm}$, $SB = {{b}}\,\text{cm}$ und $AB = {{m}}\,\text{cm}$. Berechne $SB'$ und $A'B'$.
+
+$SB' =$ _[{{b*k}}] cm
+
+$A'B' =$ _[{{m*k}}] cm
+#| loesung
+Faktor: $k = \dfrac{SA'}{SA} = {{k}}$. 1. Strahlensatz: $SB' = {{k}} \cdot {{b}}\,\text{cm} = {{b*k}}\,\text{cm}$. 2. Strahlensatz: $A'B' = {{k}} \cdot {{m}}\,\text{cm} = {{m*k}}\,\text{cm}$.
+```
+
+::: {.hint}
+Der Faktor aus $SA$ und $SA'$ gilt für alle Strecken der Figur.
+:::
+
+**Aufgabe 11** ★★★ Richtig oder falsch?
+
+Für die V-Figur mit $AB \parallel A'B'$ stehen vier Gleichungen da. Trage für jede $1$ ein, wenn sie **stimmt**, und $0$, wenn sie **nicht stimmt**.
+
+```{math-exercise}
+#| label: k9-aehnl-ss-10
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) $\dfrac{SA}{AA'} = \dfrac{SB}{BB'}$ _[1]
+
+b) $\dfrac{AB}{A'B'} = \dfrac{SA}{AA'}$ _[0]
+
+c) $\dfrac{AB}{A'B'} = \dfrac{SB}{SB'}$ _[1]
+
+d) $\dfrac{SA}{SA'} = \dfrac{AA'}{BB'}$ _[0]
+```
+
+::: {.hint}
+Beim 2. Strahlensatz dürfen nur Abschnitte stehen, die bei $S$ beginnen. Prüfe außerdem, ob auf beiden Seiten die gleichen Arten von Strecken stehen.
 :::
 
 ::: {.solution}
-$8 \cdot 27 = 216\,\text{g}$.
+a) stimmt (1. Strahlensatz mit Teilstrecken). b) falsch: $AA'$ beginnt nicht bei $S$. c) stimmt (2. Strahlensatz). d) falsch: $\frac{SA}{SA'} = \frac{SB}{SB'}$, aber $\frac{AA'}{BB'}$ gehört nicht dazu.
+:::
+
+## 3 · Strahlensätze im Alltag
+
+Mit den Strahlensätzen findest du Längen, die man nicht abmessen kann. Wichtig ist, dass du in jeder Situation die **parallelen Strecken** und das **Zentrum** $S$ findest.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Höhe über den Schatten"}
+Ein Stab ($1{,}2\,\text{m}$ hoch) wirft einen $0{,}9\,\text{m}$ langen Schatten, ein Mast im selben Moment einen $6\,\text{m}$ langen. Wie hoch ist der Mast?
+
+::: {.schritt frage="Warum sind die Dreiecke ähnlich?"}
+Die Sonnenstrahlen sind parallel, Stab und Mast stehen beide senkrecht. Wir haben also zwei ähnliche Dreiecke.
+:::
+
+::: {.schritt}
+Schatten-Faktor: $k = 6 : 0{,}9 = \frac{20}{3}$
+:::
+
+::: {.schritt}
+$H = \frac{20}{3} \cdot 1{,}2\,\text{m} = 8\,\text{m}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★★ 🌳 Baumhöhe
+
+{{< include _svg/schatten.html >}}
+
+Ein $1{,}8\,\text{m}$ großer Mensch wirft einen $2{,}4\,\text{m}$ langen Schatten, ein Baum gleichzeitig einen $16\,\text{m}$ langen. Wie hoch ist der Baum?
+
+```{math-exercise}
+#| label: k9-aehnl-2
+_[12] m
+```
+
+::: {.hint}
+$\frac{h}{16} = \frac{1{,}8}{2{,}4}$.
+:::
+
+::: {.solution}
+$h = 16 \cdot 0{,}75 = 12\,\text{m}$.
+:::
+
+**Aufgabe 13** ★★ 🗼 Turmhöhe
+
+```{math-exercise}
+#| label: k9-aehnl-ss-11
+#| zufall: |
+#|   s = {1.5, 2}
+#|   t = {2, 3, 4}
+#|   m = {10, 12, 15, 20}
+Ein senkrecht stehender Stab ist ${{s}}\,\text{m}$ hoch und wirft einen Schatten von ${{t}}\,\text{m}$. Zur gleichen Zeit ist der Schatten eines Turms ${{t*m}}\,\text{m}$ lang. Wie hoch ist der Turm?
+
+Höhe: _[{{s*m}}] m
+#| loesung
+Der Schatten des Turms ist ${{t*m}} : {{t}} = {{m}}$-mal so lang wie der des Stabs, also ist der Turm ${{m}}$-mal so hoch: ${{m}} \cdot {{s}}\,\text{m} = {{s*m}}\,\text{m}$.
+```
+
+::: {.hint}
+Wie viel-mal länger ist der Turmschatten als der Stabschatten?
+:::
+
+**Aufgabe 14** ★★ 🏠 Dachstuhl
+
+{{< include _svg/dach.html >}}
+
+```{math-exercise}
+#| label: k9-aehnl-ss-12
+#| zufall: |
+#|   sa2 = {6, 8, 10}
+#|   sa = {1, 2, 3, 4, 5}
+#|   w = {6, 8, 10}
+#|   bedingung: (w*sa) % sa2 == 0
+Die Sparren eines Dachstuhls laufen in der Spitze $S$ zusammen. Das Dach ist am Boden ${{w}}\,\text{m}$ breit ($A'B'$), die Sparren sind ${{sa2}}\,\text{m}$ lang ($SA'$ und $SB'$). Ein waagerechter Querbalken $AB$ wird in ${{sa}}\,\text{m}$ Abstand von der Spitze ($SA$, gemessen entlang des Sparrens) eingebaut. Wie lang ist er?
+
+$AB =$ _[{{w*sa/sa2}}] m
+#| loesung
+$\dfrac{AB}{A'B'} = \dfrac{SA}{SA'}$, also $AB = {{w}}\,\text{m} \cdot \dfrac{ {{sa}} }{ {{sa2}} } = {{w*sa/sa2}}\,\text{m}$.
+```
+
+::: {.hint}
+Der Querbalken ist parallel zum Boden. Welche Strecken beginnen bei der Spitze?
+:::
+
+**Aufgabe 15** ★★★ 🌊 Flussbreite
+
+{{< include _svg/fluss.html >}}
+
+```{math-exercise}
+#| label: k9-aehnl-ss-13
+#| zufall: |
+#|   pz = {15, 20, 24, 30}
+#|   zq = {5, 6, 8, 10}
+#|   qr = {6, 8, 9, 12}
+#|   bedingung: (qr*pz) % zq == 0
+Du willst die Breite $TP$ eines Flusses bestimmen. Der Baum $T$ steht am anderen Ufer, $P$ liegt direkt gegenüber auf deiner Seite. Du gehst $PZ = {{pz}}\,\text{m}$ am Ufer entlang bis $Z$ und dann noch $ZQ = {{zq}}\,\text{m}$ bis $Q$. Von $Q$ gehst du senkrecht vom Ufer weg bis zu dem Punkt $R$, von dem aus $Z$ genau in Richtung $T$ liegt. Das sind $QR = {{qr}}\,\text{m}$. Wie breit ist der Fluss?
+
+Breite: _[{{qr*pz/zq}}] m
+#| loesung
+$TP \parallel QR$, Zentrum ist $Z$ (X-Figur). $\dfrac{TP}{QR} = \dfrac{ZP}{ZQ}$, also $TP = {{qr}}\,\text{m} \cdot \dfrac{ {{pz}} }{ {{zq}} } = {{qr*pz/zq}}\,\text{m}$.
+```
+
+::: {.hint}
+Finde das Zentrum der X-Figur und die beiden parallelen Strecken.
+:::
+
+**Aufgabe 16** ★★★ 💡 Laterne
+
+{{< include _svg/laterne.html >}}
+
+```{math-exercise}
+#| label: k9-aehnl-ss-14
+#| zufall: |
+#|   h = {1.5, 1.8}
+#|   s = {1.5, 2, 2.5}
+#|   r = {3, 4, 5}
+#|   d = s*(r-1)
+Eine Person ($PK = {{h}}\,\text{m}$ groß) steht ${{d}}\,\text{m}$ vom Fußpunkt $F$ einer Straßenlaterne entfernt. Ihr Schatten $PS$ ist ${{s}}\,\text{m}$ lang, seine Spitze $S$ liegt auf der Verlängerung der Linie $FP$. Wie hoch hängt die Lampe $L$ (Höhe $FL$)?
+
+$FL =$ _[{{h*r}}] m
+#| loesung
+Zentrum ist $S$, $FL \parallel PK$. $FS = FP + PS = {{d}} + {{s}} = {{d+s}}\,\text{m}$. $\dfrac{FL}{PK} = \dfrac{FS}{PS}$, also $FL = {{h}}\,\text{m} \cdot \dfrac{ {{d+s}} }{ {{s}} } = {{h*r}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Schattenspitze $S$ ist das Zentrum. Achte darauf, dass du beim 2. Strahlensatz die ganze Strecke ab $S$ nimmst.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Das Quadrat im Dreieck
+
+{{< include _svg/quadrat_dreieck.html >}}
+
+```{math-exercise}
+#| label: k9-aehnl-ss-15
+#| zufall: |
+#|   g = {6, 10, 12, 15}
+#|   h = {3, 4, 6, 10}
+#|   bedingung: (g*h) % (g+h) == 0
+In ein Dreieck $ABC$ mit der Grundseite $AB = {{g}}\,\text{cm}$ und der Höhe ${{h}}\,\text{cm}$ (von $C$ auf $AB$) wird ein Quadrat $DEFG$ so gezeichnet, dass $D$ und $E$ auf $AB$ liegen und $F$ auf $BC$, $G$ auf $AC$. Wie lang ist die Quadratseite?
+
+Seitenlänge: _[{{g*h/(g+h)}}] cm
+#| loesung
+Sei $x$ die Quadratseite. $GF \parallel AB$ und das Dreieck $GFC$ hat die Höhe $({{h}} - x)$. 2. Strahlensatz mit Zentrum $C$: $\dfrac{x}{ {{g}} } = \dfrac{ {{h}} - x}{ {{h}} }$. Daraus $x \cdot {{h}} = {{g}}\,({{h}} - x)$, also $x = \dfrac{ {{g*h}} }{ {{g+h}} } = {{g*h/(g+h)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Das kleine Dreieck oben ist eine Verkleinerung von $ABC$. Seine Höhe ist $h - x$, seine Grundseite ist $x$.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier steht nicht dabei, welches Werkzeug du brauchst. Überlege selbst: Geht es um einen **Maßstab** oder Streckfaktor, um **Flächen und Volumen** ($k^2$, $k^3$) oder um **parallele Strecken** (Strahlensatz)?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welches Werkzeug?"}
+Ein Foto zeigt einen Menschen ($1{,}8\,\text{m}$ groß) $3\,\text{cm}$ groß und daneben ein Haus $10\,\text{cm}$ hoch. Wie hoch ist das Haus?
+
+::: {.schritt frage="Was ist hier gegeben – ein Faktor?"}
+Foto und Wirklichkeit sind ähnlich. Aus Mensch auf dem Foto und in Wirklichkeit bekommst du den Streckfaktor.
+:::
+
+::: {.schritt}
+$k = 180\,\text{cm} : 3\,\text{cm} = 60$
+:::
+
+::: {.schritt}
+Haus: $10\,\text{cm} \cdot 60 = 600\,\text{cm} = 6\,\text{m}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 18** ★★ ✈️ Modellflugzeug
+
+```{math-exercise}
+#| label: k9-aehnl-ss-16
+#| field-labels: Spannweite, Flügelfläche
+#| zufall: |
+#|   n = {20, 30, 40}
+#|   sm = {60, 80, 120}
+#|   Am = {500, 1000, 1500}
+#|   bedingung: (sm*n) % 100 == 0
+#|   bedingung: (Am*n*n) % 10000 == 0
+Ein Modellflugzeug im Maßstab $1 : {{n}}$ hat eine Spannweite von ${{sm}}\,\text{cm}$ und eine Flügelfläche von ${{Am}}\,\text{cm}^2$. Wie groß sind Spannweite und Flügelfläche beim Original?
+
+Spannweite: _[{{sm*n/100}}] m
+
+Flügelfläche: _[{{Am*n*n/10000}}] m²
+#| loesung
+Spannweite: ${{sm}}\,\text{cm} \cdot {{n}} = {{sm*n}}\,\text{cm} = {{sm*n/100}}\,\text{m}$. Fläche mit $k^2$: ${{Am}}\,\text{cm}^2 \cdot {{n*n}} = {{Am*n*n}}\,\text{cm}^2 = {{Am*n*n/10000}}\,\text{m}^2$ (denn $1\,\text{m}^2 = 10\,000\,\text{cm}^2$).
+```
+
+::: {.hint}
+Längen werden mit dem Maßstab multipliziert, Flächen mit seinem Quadrat.
+:::
+
+**Aufgabe 19** ★★ 🏺 Zwei Vasen
+
+```{math-exercise}
+#| label: k9-aehnl-ss-17
+#| field-labels: Volumenfaktor, Inhalt der großen Vase
+#| zufall: |
+#|   h1 = {10, 15, 20}
+#|   k = {2, 3}
+#|   V = {0.25, 0.5, 1}
+Zwei Vasen haben dieselbe Form. Die kleine ist ${{h1}}\,\text{cm}$ hoch und fasst ${{V}}\,\text{l}$, die große ist ${{h1*k}}\,\text{cm}$ hoch. Wie viel fasst die große?
+
+Volumenfaktor: _[{{k*k*k}}]
+
+Inhalt: _[{{V*k*k*k}}] l
+#| loesung
+$k = {{h1*k}} : {{h1}} = {{k}}$. Volumenfaktor $k^3 = {{k*k*k}}$. Inhalt: ${{V}}\,\text{l} \cdot {{k*k*k}} = {{V*k*k*k}}\,\text{l}$.
+```
+
+::: {.hint}
+Die Höhen verraten den Streckfaktor.
+:::
+
+**Aufgabe 20** ★★ 🛹 Skateboard-Rampe
+
+{{< include _svg/rampe.html >}}
+
+```{math-exercise}
+#| label: k9-aehnl-ss-18
+#| zufall: |
+#|   L = {600, 800}
+#|   H = {120, 160}
+#|   x = {150, 200, 300, 400}
+#|   bedingung: (H*x) % L == 0
+Die Rampe $ST$ im Skatepark ist ${{L}}\,\text{cm}$ lang und steigt am oberen Ende $T$ auf ${{H}}\,\text{cm}$ Höhe über dem Boden. Eine senkrechte Stütze $PQ$ steht unter dem Punkt $P$ der Rampe, der ${{x}}\,\text{cm}$ vom unteren Ende $S$ entfernt ist (gemessen entlang der Rampe). Wie hoch ist die Stütze?
+
+Höhe: _[{{H*x/L}}] cm
+#| loesung
+Die Stütze $PQ$ und die Höhe $TF$ sind beide senkrecht, also parallel (Zentrum $S$). 2. Strahlensatz: $\dfrac{\text{Stütze} }{ {{H}} } = \dfrac{ {{x}} }{ {{L}} }$, also Stütze $= {{H}}\,\text{cm} \cdot \dfrac{ {{x}} }{ {{L}} } = {{H*x/L}}\,\text{cm}$.
+```
+
+::: {.hint}
+Welche Strecken sind parallel? Und welche beginnen unten an der Rampe?
+:::
+
+**Aufgabe 21** ★★ 🔭 Daumenpeilung
+
+```{math-exercise}
+#| label: k9-aehnl-ss-19
+#| zufall: |
+#|   a = {50, 60, 70}
+#|   B = {8, 10, 12, 14}
+Du hältst den Arm gestreckt, dein Daumen ($2\,\text{cm}$ breit) ist ${{a}}\,\text{cm}$ von deinem Auge entfernt. Er verdeckt genau ein Haus, das ${{B}}\,\text{m}$ breit ist. Wie weit ist das Haus ungefähr entfernt?
+
+Entfernung: _[{{a*B/2}}] m
+#| loesung
+Das Auge ist das Zentrum $S$. Der Daumen ($2\,\text{cm}$) und das Haus (${{B*100}}\,\text{cm}$) sind parallel. Faktor: ${{B*100}} : 2 = {{B*50}}$. Entfernung: ${{a}}\,\text{cm} \cdot {{B*50}} = {{a*B*50}}\,\text{cm} = {{a*B/2}}\,\text{m}$.
+```
+
+::: {.hint}
+Das Haus ist so viel-mal breiter als der Daumen, wie es weiter entfernt ist als der Daumen.
+:::
+
+**Aufgabe 22** ★★★ 📷 Zwei Schritte: Foto und Höhe
+
+```{math-exercise}
+#| label: k9-aehnl-ss-20
+#| field-labels: Streckfaktor, Turmhöhe
+#| zufall: |
+#|   hm = {1, 1.5, 2}
+#|   ht = {15, 20, 25, 30}
+Auf einem Foto ist ein $1{,}8\,\text{m}$ großer Mensch ${{hm}}\,\text{cm}$ groß. Der Kirchturm daneben (gleiche Entfernung) ist auf dem Foto ${{ht}}\,\text{cm}$ hoch. Bestimme zuerst den Streckfaktor zwischen Foto und Wirklichkeit und dann die Höhe des Turms in Metern.
+
+Streckfaktor: _[{{180/hm}}]
+
+Turmhöhe: _[{{ht*180/hm/100}}] m
+#| loesung
+$k = 180\,\text{cm} : {{hm}}\,\text{cm} = {{180/hm}}$. Turm: ${{ht}}\,\text{cm} \cdot {{180/hm}} = {{ht*180/hm}}\,\text{cm} = {{ht*180/hm/100}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Wirklichkeit ist um den Streckfaktor größer als das Foto.
+:::
+
+**Aufgabe 23** ★★★ 🌾 Silo-Anstrich
+
+```{math-exercise}
+#| label: k9-aehnl-ss-21
+#| field-labels: Flächenfaktor, Farbbedarf
+#| zufall: |
+#|   n = {20, 50}
+#|   A = {5, 10, 15}
+Ein Landwirt lässt ein Modell seines neuen Getreidesilos im Maßstab $1 : {{n}}$ bauen. Die Oberfläche des Modells beträgt ${{A}}\,\text{dm}^2$. Das echte Silo soll außen gestrichen werden, $1\,\text{l}$ Farbe reicht für $5\,\text{m}^2$. Wie groß ist der Flächenfaktor, und wie viel Liter Farbe braucht man?
+
+Flächenfaktor: _[{{n*n}}]
+
+Farbe: _[{{A*n*n/500}}] l
+#| loesung
+Flächenfaktor: ${{n}}^2 = {{n*n}}$. Oberfläche des Silos: ${{A}}\,\text{dm}^2 \cdot {{n*n}} = {{A*n*n}}\,\text{dm}^2 = {{A*n*n/100}}\,\text{m}^2$ (denn $1\,\text{m}^2 = 100\,\text{dm}^2$). Farbe: ${{A*n*n/100}} : 5 = {{A*n*n/500}}\,\text{l}$.
+```
+
+::: {.hint}
+Bei Flächen wird mit dem Quadrat des Maßstabs gerechnet. $1\,\text{m}^2$ sind $100\,\text{dm}^2$.
 :::
