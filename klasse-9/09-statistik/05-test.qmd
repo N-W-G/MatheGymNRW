@@ -47,22 +47,20 @@ Obere Ausreißergrenze Gruppe A: _[37] min
 Median A: $15$. Quartilsabstand A: $22 - 12 = 10$, B: $18 - 13 = 5$. Spannweite A: $41 - 5 = 36$. Obere Grenze: $22 + 1{,}5 \cdot 10 = 37$.
 :::
 
-**Aufgabe 3 – Aussagen zum Boxplot** (5 P.): Aussagen zum Boxplot aus Aufgabe 2. Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+**Aufgabe 3 – Aussagen zum Boxplot** (3 P.): Aussagen zum Boxplot aus Aufgabe 2. Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
 
 ```{math-exercise}
 #| label: k9-stat-test-3
 #| thema: klasse-9/09-statistik/01-boxplot
 #| mode: numeric
-#| field-labels: a, b, c, d, e
+#| field-labels: a, b, c
 a) Der Median von Gruppe B ist größer als der von Gruppe A. _[1]
 b) Die mittleren $50\,\%$ von Gruppe A streuen stärker als die von Gruppe B. _[1]
 c) Der Wert $41$ in Gruppe A gilt nach der Faustregel als Ausreißer. _[1]
-d) Gruppe A trainiert insgesamt länger, weil sie das größte Maximum hat. _[0]
-e) Alle Personen in Gruppe A trainieren mehr als $5$ Minuten. _[0]
 ```
 
 ::: {.solution}
-a) $16 > 15$. b) $10 > 5$. c) $41 > 37$. d) Ein Maximum sagt nichts über „insgesamt“. e) Das Minimum ist $5$, mindestens eine Person trainiert genau $5$ Minuten.
+a) $16 > 15$. b) $10 > 5$. c) $41 > 37$.
 :::
 
 **Aufgabe 4 – Mittelwert oder Median?** 📺 (3 P.): Sieben Kinder haben am Wochenende so viele Stunden Videos geschaut: 2, 3, 3, 4, 4, 5, 25. Berechne Mittelwert (auf zwei Nachkommastellen) und Median. Welcher Wert beschreibt das typische Kind besser ($1$ = Mittelwert, $2$ = Median)?
@@ -163,6 +161,22 @@ d) Eine zufällig gezogene Stichprobe ist eher repräsentativ als eine freiwilli
 
 ::: {.solution}
 a) falsch: Korrelation beweist keine Ursache. b) stimmt, z. B. das Wetter bei Eis und Sonnenbrand. c) falsch: nur Wintersportfans. d) stimmt.
+:::
+
+**Aufgabe 10 – Hochrechnung** 🚲 (3 P.): An einer Schule mit $1\,500$ Schülern wurden $200$ zufällig ausgewählte Kinder befragt, $56$ von ihnen kommen mit dem Fahrrad. Berechne den Anteil in der Stichprobe und rechne auf die ganze Schule hoch. Trage bei c) $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k9-stat-test-10
+#| thema: klasse-9/09-statistik/04-schluesse
+#| mode: numeric
+#| field-labels: Anteil, Hochrechnung, c
+Anteil in der Stichprobe: _[28] %
+Hochgerechnet auf die Schule: etwa _[420] Kinder
+c) Eine zweite Stichprobe würde genau wieder $56$ Radfahrer ergeben. _[0]
+```
+
+::: {.solution}
+$\frac{56}{200} = 0{,}28 = 28\,\%$. $0{,}28 \cdot 1\,500 = 420$. c) falsch: Jede Stichprobe schwankt, die Hochrechnung ist nur eine Schätzung.
 :::
 
 :::

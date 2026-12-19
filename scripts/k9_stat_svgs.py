@@ -100,7 +100,7 @@ def bar_panel(y0, h, title, cats, vals, vmin, vmax, step, colors=None, valfmt=No
     return el
 
 
-def line_panel(y0, h, title, cats, vals, vmin, vmax, step, labels=True, x0=50, xr=W - 14, color=BAR):
+def line_panel(y0, h, title, cats, vals, vmin, vmax, step, labels=True, x0=50, xr=W - 14, color=BAR, label_idx=()):
     ytop, ybot = y0 + 30, y0 + h - 24
     el = [T(8, y0 + 12, title, 13, TX, 'start', True)]
     ax, sy = axes(x0, xr, ytop, ybot, vmin, vmax, step)
@@ -108,10 +108,10 @@ def line_panel(y0, h, title, cats, vals, vmin, vmax, step, labels=True, x0=50, x
     slot = (xr - x0) / len(cats)
     pts = [(x0 + slot * (i + .5), sy(v)) for i, v in enumerate(vals)]
     el.append(f'<polyline points="{" ".join(f(x) + "," + f(y) for x, y in pts)}" fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round"/>')
-    for (x, y), c, v in zip(pts, cats, vals):
+    for i, ((x, y), c, v) in enumerate(zip(pts, cats, vals)):
         el.append(dot((x, y), 4, color))
         el.append(T(x, ybot + 13, c, 11 if len(cats) > 6 else 12))
-        if labels:
+        if labels or i in label_idx:
             el.append(T(x, y - 11, de(v), 12, TX, 'middle', True))
     return el
 
@@ -159,7 +159,7 @@ def build_diagramme():
     m = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
     nv = [80, 86, 92, 98, 96, 90, 84, 78, 72, 68, 64, 60]
     a = line_panel(0, 200, 'Diagramm 1: Nutzer des Dienstes (Tausend)', m[:4], nv[:4], 70, 100, 10)
-    b = line_panel(200, 200, 'Diagramm 2: Nutzer des Dienstes (Tausend)', m, nv, 50, 110, 10, labels=False, color=BAR2)
+    b = line_panel(200, 200, 'Diagramm 2: Nutzer des Dienstes (Tausend)', m, nv, 50, 110, 10, labels=False, color=BAR2, label_idx=(0, 11))
     save('zeitraum', S(W, 400, 'Zwei Liniendiagramme der Nutzerzahl: Diagramm 1 nur Januar bis April, Diagramm 2 das ganze Jahr', a + b))
     a = bar_panel(0, 190, 'Diagramm 1: Fahrraddiebstähle (Anzahl)', ['Stadt A', 'Stadt B'], [180, 90], 0, 200, 50)
     b = bar_panel(190, 190, 'Diagramm 2: Diebstähle je 100 000 Einwohner', ['Stadt A', 'Stadt B'], [30, 45], 0, 50, 10, colors=[BAR2, BAR2])
@@ -203,15 +203,14 @@ def build_flaechen():
                 f'A{rx} {ry} 0 0 1 {f(p1[0])} {f(p1[1] + dy + d)} Z" fill="{col}" stroke="#ffffff" stroke-width="1"/>')
     el = [T(8, 14, 'Beliebteste Freizeitaktivität', 13, TX, 'start', True)]
     el.append(wall(180, 234, '#868e96'))
-    el.append(wall(306, 360, '#868e96'))
+    el.append(wall(306, 360, '#1e6b2e'))
     el.append(wall(234, 306, '#a0451a', 14))
-    el.append(f'<path d="{slice_path(306, 414)}" fill="#adb5bd" stroke="#fff" stroke-width="1.5"/>')
-    el.append(f'<path d="{slice_path(162, 234)}" fill="#adb5bd" stroke="#fff" stroke-width="1.5"/>')
-    el.append(f'<path d="{slice_path(54, 162)}" fill="#2b8a3e" stroke="#fff" stroke-width="1.5"/>')
+    el.append(f'<path d="{slice_path(54, 234)}" fill="#adb5bd" stroke="#fff" stroke-width="1.5"/>')
+    el.append(f'<path d="{slice_path(306, 414)}" fill="#2b8a3e" stroke="#fff" stroke-width="1.5"/>')
     el.append(f'<path d="{slice_path(234, 306, 14)}" fill="{OR}" stroke="#fff" stroke-width="1.5"/>')
-    el.append(T(cx - 30, cy - 22, 'B: 30 %', 13, '#ffffff', 'middle', True))
+    el.append(T(cx - 40, cy - 10, 'C: 50 %', 13, TX, 'middle', True))
+    el.append(T(cx + 60, cy + 6, 'B: 30 %', 13, '#ffffff', 'middle', True))
     el.append(T(cx, cy + 44, 'A: 20 %', 13, '#ffffff', 'middle', True))
-    el.append(T(cx + 62, cy + 8, 'C: 50 %', 13, TX, 'middle', True))
     save('torte3d', S(W, 200, 'Dreidimensionales Tortendiagramm: Stück A vorne mit 20 Prozent, Stück B hinten mit 30 Prozent, Stück C mit 50 Prozent', el))
 
 

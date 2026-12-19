@@ -75,7 +75,7 @@ Frage dich bei jeder Aussage: Wird nur beschrieben, was man sieht, oder wird ein
 a) stimmt, die Punkte steigen. b) falsch, das ist eine Ursache-Behauptung ohne Grundlage. c) stimmt: Wetter als dritte Größe.
 :::
 
-**Aufgabe 3** ★★ 👟 In einer Grundschule (Klasse 1 bis 6) fällt auf: Kinder mit größeren Schuhen können im Durchschnitt besser lesen. Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+**Aufgabe 3** ★★ 👟 In einer Grundschule (Klasse 1 bis 4) fällt auf: Kinder mit größeren Schuhen können im Durchschnitt besser lesen. Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
 
 ```{math-exercise}
 #| label: k9-stat-schl-3
@@ -366,24 +366,23 @@ Anteil = Nutzerzahl geteilt durch Einwohnerzahl. Eine Million sind $1\,000\,000$
 $\frac{5\,000}{2\,000\,000} = 0{,}25\,\%$ und $\frac{10\,000}{2\,000\,000} = 0{,}5\,\%$. Der Anstieg beträgt $0{,}25$ Prozentpunkte. „Verdoppelt“ stimmt, sagt aber wenig: Fast niemand nutzt den Dienst.
 :::
 
-**Aufgabe 15** ★★★ 📱 Ein Handyvertrag kostet $40$ € im Monat. Erst steigt der Preis um $20\,\%$, ein halbes Jahr später sinkt er um $20\,\%$. Berechne beide Preise. Ist der Preis danach wieder $40$ € ($1$ = ja, $0$ = nein)?
+**Aufgabe 15** ★★★ 📱 An einer Schule mit $1\,200$ Kindern werden $80$ zufällig ausgewählte Kinder gefragt, ob sie eine Handyregel im Unterricht gut finden. $36$ sagen ja. Berechne den Anteil der Ja-Antworten in der Stichprobe in Prozent und rechne auf die ganze Schule hoch. Eine Zeitung behauptet, die Hälfte der Schule sei dafür. Wie viele Kinder fehlen der Hochrechnung bis zur Hälfte?
 
 ```{math-exercise}
 #| label: k9-stat-schl-15
 #| mode: numeric
-#| tolerance: 0.01
-#| field-labels: nach Erhöhung, Endpreis, wieder 40 €
-Preis nach der Erhöhung: _[48] €
-Endpreis: _[38.4] €
-Wieder $40$ €? _[0]
+#| field-labels: Anteil, Hochrechnung, fehlende Kinder
+Anteil der Ja-Antworten: _[45] %
+Hochgerechnet auf die Schule: _[540] Kinder
+Bis zur Hälfte fehlen: _[60] Kinder
 ```
 
 ::: {.hint}
-Die zweiten $20\,\%$ beziehen sich auf den **neuen** Preis, nicht auf den alten.
+Anteil = Ja-Antworten durch Befragte. Den Anteil mit der Zahl aller Kinder der Schule malnehmen.
 :::
 
 ::: {.solution}
-$40 \cdot 1{,}2 = 48$. $48 \cdot 0{,}8 = 38{,}40$. Der Endpreis ist niedriger als $40$ €, weil sich die Prozente auf verschiedene Grundwerte beziehen.
+$\frac{36}{80} = 0{,}45 = 45\,\%$. $0{,}45 \cdot 1\,200 = 540$. Die Hälfte wären $600$ Kinder, es fehlen $60$. Die Hochrechnung ist nur eine Schätzung: Eine andere Stichprobe könnte etwas anderes ergeben.
 :::
 
 **Aufgabe 16** ⭐ Knobelaufgabe (Simpson-Paradox): Eine Universität hat zwei Studiengänge. In Studiengang X bewarben sich $90$ Männer ($63$ angenommen) und $10$ Frauen ($8$ angenommen). In Studiengang Y bewarben sich $10$ Männer ($2$ angenommen) und $90$ Frauen ($27$ angenommen). Berechne die Annahmequoten in jedem Studiengang und insgesamt.
