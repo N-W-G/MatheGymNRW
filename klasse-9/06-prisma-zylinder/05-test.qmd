@@ -1,0 +1,140 @@
+---
+title: "Test: Prismen, Zylinder, Pyramiden"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Rechne mit der π-Taste deines Taschenrechners (mit $3{,}14$ ist es auch in Ordnung). Runde so, wie es in der Aufgabe steht. Dezimalzahlen kannst du mit Komma oder Punkt eingeben.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Prisma** (2 P.): Die Grundfläche eines Prismas ist ein Trapez mit den parallelen Seiten $a = 12\,\text{cm}$ und $c = 8\,\text{cm}$ und der Trapezhöhe $h_T = 5\,\text{cm}$. Das Prisma ist $9\,\text{cm}$ hoch. Berechne die Grundfläche und das Volumen.
+
+```{math-exercise}
+#| label: k9-prisma-t1
+#| thema: klasse-9/06-prisma-zylinder/01-volumen
+#| mode: numeric
+#| field-labels: Grundfläche, Volumen
+Grundfläche: _[50] cm²
+Volumen: _[450] cm³
+```
+
+::: {.solution}
+$G = \dfrac{1}{2} \cdot (12 + 8) \cdot 5 = 50\,\text{cm}^2$; $V = G \cdot h = 50 \cdot 9 = 450\,\text{cm}^3$.
+:::
+
+**Aufgabe 2 – Zylinder** (2 P.): Ein Zylinder hat den Radius $r = 6\,\text{cm}$ und die Höhe $h = 10\,\text{cm}$. Berechne Volumen und Oberfläche (jeweils auf eine Nachkommastelle).
+
+```{math-exercise}
+#| label: k9-prisma-t2
+#| thema: klasse-9/06-prisma-zylinder/02-oberflaeche
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Volumen, Oberfläche
+Volumen: _[1131.0] cm³
+Oberfläche: _[603.2] cm²
+```
+
+::: {.solution}
+$V = \pi \cdot 6^2 \cdot 10 \approx 1131{,}0\,\text{cm}^3$; $O = 2\pi \cdot 6^2 + 2\pi \cdot 6 \cdot 10 \approx 226{,}2 + 377{,}0 \approx 603{,}2\,\text{cm}^2$.
+:::
+
+**Aufgabe 3 – Regentonne** 🌧️ (2 P.): Eine zylinderförmige Regentonne hat innen den Durchmesser $60\,\text{cm}$ und ist $80\,\text{cm}$ hoch gefüllt. Wie viele Liter Wasser sind drin (ganze Liter)? Wie viele **volle** Gießkannen mit je $10$ Litern kann man damit füllen?
+
+```{math-exercise}
+#| label: k9-prisma-t3
+#| thema: klasse-9/06-prisma-zylinder/01-volumen
+#| mode: numeric
+#| tolerance: 0.5
+#| field-labels: Wasser, Gießkannen
+Wasser: _[226] l
+Volle Gießkannen: _[22]
+```
+
+::: {.solution}
+In dm: $r = 3\,\text{dm}$, $h = 8\,\text{dm}$. $V = \pi \cdot 3^2 \cdot 8 \approx 226{,}2\,\text{dm}^3 \approx 226\,\text{l}$. $226 : 10 = 22{,}6$, also $22$ volle Gießkannen.
+:::
+
+**Aufgabe 4 – Pyramide** (2 P.): a) Eine Pyramide hat ein Quadrat mit der Seitenlänge $9\,\text{cm}$ als Grundfläche und ist $8\,\text{cm}$ hoch. Berechne das Volumen. b) Eine andere Pyramide mit quadratischer Grundfläche (Seitenlänge $5\,\text{cm}$) hat das Volumen $150\,\text{cm}^3$. Wie hoch ist sie?
+
+```{math-exercise}
+#| label: k9-prisma-t4
+#| thema: klasse-9/06-prisma-zylinder/03-pyramide
+#| mode: numeric
+#| field-labels: a, b
+a) $V =$ _[216] cm³
+b) $h =$ _[18] cm
+```
+
+::: {.solution}
+a) $V = \dfrac{1}{3} \cdot 9^2 \cdot 8 = 216\,\text{cm}^3$. b) $h = \dfrac{3 \cdot 150}{25} = 18\,\text{cm}$.
+:::
+
+**Aufgabe 5 – Oberfläche einer Pyramide** (3 P.): Eine gerade Pyramide hat ein Quadrat mit der Seitenlänge $a = 16\,\text{cm}$ als Grundfläche und die Körperhöhe $h = 15\,\text{cm}$. Berechne die Seitenhöhe, den Mantel und die Oberfläche.
+
+```{math-exercise}
+#| label: k9-prisma-t5
+#| thema: klasse-9/06-prisma-zylinder/03-pyramide
+#| mode: numeric
+#| field-labels: Seitenhöhe, Mantel, Oberfläche
+Seitenhöhe: _[17] cm
+Mantel: _[544] cm²
+Oberfläche: _[800] cm²
+```
+
+::: {.solution}
+$h_s = \sqrt{15^2 + 8^2} = \sqrt{289} = 17\,\text{cm}$. $M = 2 \cdot 16 \cdot 17 = 544\,\text{cm}^2$. $O = 16^2 + 544 = 256 + 544 = 800\,\text{cm}^2$.
+:::
+
+**Aufgabe 6 – Oberfläche eines Prismas** (3 P.): Die Grundfläche eines Prismas ist ein rechtwinkliges Dreieck mit den Katheten $5\,\text{cm}$ und $12\,\text{cm}$. Das Prisma ist $10\,\text{cm}$ hoch. Berechne die Länge der Hypotenuse, den Mantel und die Oberfläche.
+
+```{math-exercise}
+#| label: k9-prisma-t6
+#| thema: klasse-9/06-prisma-zylinder/02-oberflaeche
+#| mode: numeric
+#| field-labels: Hypotenuse, Mantel, Oberfläche
+Hypotenuse: _[13] cm
+Mantel: _[300] cm²
+Oberfläche: _[360] cm²
+```
+
+::: {.solution}
+$c = \sqrt{5^2 + 12^2} = 13\,\text{cm}$. $u = 5 + 12 + 13 = 30\,\text{cm}$, $M = 30 \cdot 10 = 300\,\text{cm}^2$. $G = \dfrac{1}{2} \cdot 5 \cdot 12 = 30\,\text{cm}^2$, $O = 2 \cdot 30 + 300 = 360\,\text{cm}^2$.
+:::
+
+**Aufgabe 7 – Zusammengesetzte Körper** (2 P.): a) Ein Gartenhaus ist $4\,\text{m}$ breit und $5\,\text{m}$ lang. Die Wände sind $2\,\text{m}$ hoch, das Dach (Prisma mit Dreieck als Grundfläche) steigt noch $1{,}5\,\text{m}$ darüber. Wie groß ist das Volumen? b) Ein Rohr hat außen den Radius $10\,\text{cm}$, innen den Radius $8\,\text{cm}$ und ist $50\,\text{cm}$ lang. Wie groß ist das Volumen der Rohrwand (ganze $\text{cm}^3$)?
+
+```{math-exercise}
+#| label: k9-prisma-t7
+#| thema: klasse-9/06-prisma-zylinder/04-zusammengesetzt
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: a, b
+a) $V =$ _[55] m³
+b) $V \approx$ _[5655] cm³
+```
+
+::: {.solution}
+a) Quader: $4 \cdot 5 \cdot 2 = 40\,\text{m}^3$. Dach: $\dfrac{1}{2} \cdot 4 \cdot 1{,}5 \cdot 5 = 15\,\text{m}^3$. Zusammen $55\,\text{m}^3$. b) $V = \pi \cdot (10^2 - 8^2) \cdot 50 = \pi \cdot 36 \cdot 50 \approx 5655\,\text{cm}^3$.
+:::
+
+**Aufgabe 8 – Pyramidenzelt** ⛺ (3 P.): Ein Zelt hat die Form einer Pyramide mit quadratischem Boden (Seitenlänge $4\,\text{m}$) und ist in der Mitte $1{,}5\,\text{m}$ hoch. Wie viel Luft ($\text{m}^3$) steckt im Zelt? Wie groß ist die Plane, die alle vier Seiten bedeckt (ohne Boden, $\text{m}^2$)? Der Stoff kostet $12\,€$ pro $\text{m}^2$. Was kostet die Plane (in €)?
+
+```{math-exercise}
+#| label: k9-prisma-t8
+#| thema: klasse-9/06-prisma-zylinder/03-pyramide
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Luftraum, Planenfläche, Preis
+Luftraum: _[8] m³
+Planenfläche: _[20] m²
+Preis: _[240] €
+```
+
+::: {.solution}
+$V = \dfrac{1}{3} \cdot 4^2 \cdot 1{,}5 = 8\,\text{m}^3$. Seitenhöhe: $h_s = \sqrt{1{,}5^2 + 2^2} = 2{,}5\,\text{m}$, Plane: $M = 2 \cdot 4 \cdot 2{,}5 = 20\,\text{m}^2$. Preis: $20 \cdot 12 = 240\,€$.
+:::
+
+:::
