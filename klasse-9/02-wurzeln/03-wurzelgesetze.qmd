@@ -551,6 +551,13 @@ Bei i) bis l) suche die größte Quadratzahl als Faktor. Bei o) und p) erst teil
 a) $\sqrt{100}$ b) $\sqrt{81}$ c) $\sqrt{100}$ d) $\sqrt{196}$ e) $\sqrt{36}$ f) $\sqrt{49}$ g) $\sqrt{100}$ h) $\sqrt{9}$ i) $\sqrt{25\cdot3}$ j) $\sqrt{9\cdot2}$ k) $\sqrt{16\cdot5}$ l) $\sqrt{100\cdot2}$ m) $6\sqrt3$ n) $5\sqrt5$ o) $2\sqrt2+\sqrt2$ p) $4\sqrt3-\sqrt3$
 :::
 
+::: {.merke}
+**Nenner rational machen (Knobel, über den Kern hinaus):** Steht im Nenner eine Wurzel, erweitert man den Bruch mit dieser Wurzel. Wegen $\sqrt{n}\cdot\sqrt{n}=n$ ist der Nenner dann rational:
+$\dfrac{a}{\sqrt{n}} = \dfrac{a\cdot\sqrt{n}}{\sqrt{n}\cdot\sqrt{n}} = \dfrac{a\sqrt{n}}{n}$.
+
+Beispiel: $\dfrac{6}{\sqrt{3}} = \dfrac{6\sqrt{3}}{3} = 2\sqrt{3}$.
+:::
+
 **Aufgabe 22** ⭐ Knobelaufgabe: Wurzel im Nenner. Erweitere den Bruch mit $\sqrt{n}$, damit der Nenner rational wird.
 
 ```{math-exercise}

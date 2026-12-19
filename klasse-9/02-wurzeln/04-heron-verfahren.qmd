@@ -82,7 +82,7 @@ Teilen durch einen Bruch heißt mit dem Kehrbruch malnehmen. Danach addierst du 
 a) $\frac{2}{3/2} = \frac43$ und $x_1 = \frac12\left(\frac32 + \frac43\right) = \frac{17}{12}$ b) $x_1 = \frac12\left(2 + \frac32\right) = \frac74$ c) $x_1 = \frac12\left(2 + \frac52\right) = \frac94$
 :::
 
-**Aufgabe 3** ★★ Ein Heron-Schritt mit Taschenrechner (nur Plus, Mal, Geteilt). Auf 4 Nachkommastellen genau.
+**Aufgabe 3** ★★ Ein Heron-Schritt mit Taschenrechner (nur Plus, Mal, Geteilt). Auf 3 Nachkommastellen genau.
 
 ```{math-exercise}
 #| label: k9-wurzel-her-3
@@ -382,7 +382,7 @@ Andere Seite: $\frac{ {{a}} }{ {{x1|4}} } \approx {{v|4}}$. Also ${{v|4}} < \sqr
 Eine der beiden Seiten ist zu klein, die andere zu groß. Die kleinere ist die untere Grenze.
 :::
 
-**Aufgabe 13** ★★ Hat sich der Wert auf zwei Nachkommastellen stabilisiert? Trage 1 (ja) oder 0 (nein) ein, wenn $x_1$ und $x_2$ gerundet auf Hundertstel gleich sind.
+**Aufgabe 13** ★★ Hat sich der Wert auf zwei Nachkommastellen stabilisiert? Berechne $x_3$ und trage dann ein: 1 = ja, 0 = nein, wenn $x_2$ und $x_3$ gerundet auf Hundertstel gleich sind.
 
 ```{math-exercise}
 #| label: k9-wurzel-her-13
@@ -392,19 +392,24 @@ Eine der beiden Seiten ist zu klein, die andere zu groß. Die kleinere ist die u
 #|   x0 = floor(sqrt(a))
 #|   x1 = (x0 + a/x0)/2
 #|   x2 = (x1 + a/x1)/2
-#|   s = round(x1, 2) == round(x2, 2) and 1 or 0
+#|   x3 = (x2 + a/x2)/2
+#|   s = round(x2, 2) == round(x3, 2) and 1 or 0
+#| tolerance: 0.001
+#| field-labels: x₃, 1 = ja / 0 = nein
 Für $\sqrt{ {{a}} }$ mit $x_0 = {{x0}}$ ergibt sich $x_1 \approx {{x1|4}}$ und $x_2 \approx {{x2|4}}$.
 
-Stimmen $x_1$ und $x_2$ auf Hundertstel gerundet überein? _[{{s}}]
+$x_3 \approx$ _[{{round(x3, 4)}}]
+
+Stimmen $x_2$ und $x_3$ auf Hundertstel gerundet überein (1 = ja, 0 = nein)? _[{{s}}]
 #| loesung
-$x_1 \approx {{round(x1, 2)|2}}$ und $x_2 \approx {{round(x2, 2)|2}}$ (auf Hundertstel gerundet). Antwort: {{s == 1 and "ja (1)" or "nein (0)"}}.
+$x_2 \approx {{round(x2, 2)|2}}$ und $x_3 \approx {{x3|4}}$, gerundet {{round(x3, 2)|2}}. Antwort: {{s == 1 and "ja (1)" or "nein (0)"}}.
 ```
 
 ::: {.hint}
 Runde beide Werte auf zwei Nachkommastellen und vergleiche sie.
 :::
 
-**Aufgabe 14** ★★★ 📏 Ein Tischler soll die Seite einer quadratischen Platte **auf Zentimeter genau** (Abweichung unter $0{,}005\,\text{m}$) bestimmen. Wie viele Heron-Schritte sind nötig? Zur Kontrolle darfst du die Wurzeltaste benutzen.
+**Aufgabe 14** ★★★ 📏 Für eine quadratische Terrasse soll die Seitenlänge **auf Millimeter genau** (Abweichung unter $0{,}001\,\text{m}$) bestimmt werden. Wie viele Heron-Schritte sind nötig? Zur Kontrolle darfst du die Wurzeltaste benutzen.
 
 ```{math-exercise}
 #| label: k9-wurzel-her-14
@@ -416,12 +421,12 @@ Runde beide Werte auf zwei Nachkommastellen und vergleiche sie.
 #|   x2 = (x1 + a/x1)/2
 #|   x3 = (x2 + a/x2)/2
 #|   r = sqrt(a)
-#|   n = abs(x1 - r) < 0.005 and 1 or (abs(x2 - r) < 0.005 and 2 or (abs(x3 - r) < 0.005 and 3 or 4))
-Die Platte hat ${{a}}\,\text{m}^2$, Startwert $x_0 = {{x0}}\,\text{m}$.
+#|   n = abs(x1 - r) < 0.001 and 1 or (abs(x2 - r) < 0.001 and 2 or (abs(x3 - r) < 0.001 and 3 or 4))
+Die Terrasse hat ${{a}}\,\text{m}^2$, Startwert $x_0 = {{x0}}\,\text{m}$.
 
 Mindestens nötige Schritte: _[{{n}}]
 #| loesung
-$\sqrt{ {{a}} } \approx {{r|4}}$. Nach 1 Schritt: ${{x1|4}}$, nach 2 Schritten: ${{x2|4}}$, nach 3 Schritten: ${{x3|4}}$. Gesucht ist der erste Wert mit Abweichung unter $0{,}005$: **{{n}}** Schritt(e).
+$\sqrt{ {{a}} } \approx {{r|4}}$. Nach 1 Schritt: ${{x1|4}}$, nach 2 Schritten: ${{x2|4}}$, nach 3 Schritten: ${{x3|4}}$. Gesucht ist der erste Wert mit Abweichung unter $0{,}001$: **{{n}}** Schritt(e).
 ```
 
 ::: {.hint}

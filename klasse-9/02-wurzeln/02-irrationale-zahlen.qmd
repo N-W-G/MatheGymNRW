@@ -14,6 +14,7 @@ Mit $\sqrt{2}$ stößt du an eine Grenze: Diese Zahl lässt sich **nicht** als B
 - $\mathbb{Q}$: **rationale** Zahlen = alle Zahlen, die sich als Bruch $\frac{p}{q}$ schreiben lassen.
 - $\mathbb{R}$: **reelle** Zahlen = alle Punkte des Zahlenstrahls. Dazu gehören auch die **irrationalen** Zahlen (z. B. $\sqrt{2}$, $\pi$).
 - Es gilt $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$.
+- Kriterium: $\sqrt{n}$ ist **irrational**, wenn $n$ keine Quadratzahl ist (z. B. $\sqrt{30}$); ist $n$ eine Quadratzahl, geht die Wurzel auf.
 :::
 
 ### Vorgemacht
@@ -40,9 +41,9 @@ $\sqrt{5}$ liegt zwischen 2 und 3, ist aber keine Quadratzahl-Wurzel: $\sqrt{5}$
 
 ### Deine Aufgaben
 
-Trage für die **kleinste** passende Menge eine Zahl ein: **1** = $\mathbb{N}$, **2** = $\mathbb{Z}$, **3** = $\mathbb{Q}$, **4** = $\mathbb{R}$ (irrational).
+In den Aufgaben 1 bis 3 trägst du für die **kleinste** passende Menge einen Code ein (steht bei jeder Aufgabe): **1** = $\mathbb{N}$, **2** = $\mathbb{Z}$, **3** = $\mathbb{Q}$, **4** = $\mathbb{R}$, aber nicht $\mathbb{Q}$ (also irrational).
 
-**Aufgabe 1** ★ Ordne die Zahl ein.
+**Aufgabe 1** ★ Ordne die Zahl ein. Code: 1 = $\mathbb{N}$, 2 = $\mathbb{Z}$, 3 = $\mathbb{Q}$, 4 = $\mathbb{R}$, aber nicht $\mathbb{Q}$ (irrational).
 
 ```{math-exercise}
 #| label: k9-wurzel-ir-1
@@ -62,7 +63,7 @@ Die kleinste Menge ist die erste in der Reihe $\mathbb{N}, \mathbb{Z}, \mathbb{Q
 a) $12 \in \mathbb{N}$ b) $-5 \in \mathbb{Z}$ c) $0{,}75 = \frac34 \in \mathbb{Q}$ d) $\frac23 \in \mathbb{Q}$
 :::
 
-**Aufgabe 2** ★★ Auch Wurzeln und $\pi$ gehören in eine dieser Mengen.
+**Aufgabe 2** ★★ Auch Wurzeln und $\pi$ gehören in eine dieser Mengen. Code: 1 = $\mathbb{N}$, 2 = $\mathbb{Z}$, 3 = $\mathbb{Q}$, 4 = $\mathbb{R}$, aber nicht $\mathbb{Q}$ (irrational).
 
 ```{math-exercise}
 #| label: k9-wurzel-ir-2
@@ -84,7 +85,7 @@ Rechne zuerst nach, ob die Wurzel aufgeht. Wenn ja, kennst du die Zahl.
 a) $4 \in \mathbb{N}$ b) irrational c) $-5 \in \mathbb{Z}$ d) $0{,}7 \in \mathbb{Q}$ e) irrational f) $\frac13 \in \mathbb{Q}$
 :::
 
-**Aufgabe 3** ★★ 🌡️ Welche Zahlenmenge braucht man für diese Alltagsgrößen? (kleinste Menge)
+**Aufgabe 3** ★★ 🌡️ Welche Zahlenmenge braucht man für diese Alltagsgrößen? (kleinste Menge) Code: 1 = $\mathbb{N}$, 2 = $\mathbb{Z}$, 3 = $\mathbb{Q}$, 4 = $\mathbb{R}$, aber nicht $\mathbb{Q}$ (irrational).
 
 ```{math-exercise}
 #| label: k9-wurzel-ir-3
@@ -104,7 +105,7 @@ Zählt man Dinge, reichen die natürlichen Zahlen. Kommen negative Werte oder Ko
 a) $\mathbb{N}$ b) $\mathbb{Z}$ c) $\mathbb{Q}$ (Dezimalzahl, ein Bruch) d) $\mathbb{Q}$
 :::
 
-**Aufgabe 4** ★★★ Wie viele der vier Zahlen sind irrational?
+**Aufgabe 4** ★★ Wie viele der vier Zahlen sind irrational? (Trage die Anzahl ein.)
 
 ```{math-exercise}
 #| label: k9-wurzel-ir-4
@@ -118,20 +119,29 @@ a) $\mathbb{N}$ b) $\mathbb{Z}$ c) $\mathbb{Q}$ (Dezimalzahl, ein Bruch) d) $\ma
 #|   i3 = sqrt(n3) != floor(sqrt(n3)) and 1 or 0
 #|   i4 = sqrt(n4) != floor(sqrt(n4)) and 1 or 0
 #|   anz = i1 + i2 + i3 + i4
+#|   t1 = i1 == 1 and "keine Quadratzahl, irrational" or "Quadratzahl, rational"
+#|   t2 = i2 == 1 and "keine Quadratzahl, irrational" or "Quadratzahl, rational"
+#|   t3 = i3 == 1 and "keine Quadratzahl, irrational" or "Quadratzahl, rational"
+#|   t4 = i4 == 1 and "keine Quadratzahl, irrational" or "Quadratzahl, rational"
 $\sqrt{ {{n1}} }$, $\sqrt{ {{n2}} }$, $\sqrt{ {{n3}} }$, $\sqrt{ {{n4}} }$
 
 Anzahl der irrationalen Zahlen: _[{{anz}}]
 #| loesung
 Eine Wurzel ist genau dann rational, wenn die Zahl unter der Wurzel eine Quadratzahl ist.
 
-Die Reihe der Prüfungen (1 = irrational, 0 = rational) lautet ${{i1}}$, ${{i2}}$, ${{i3}}$, ${{i4}}$ – insgesamt {{anz}} irrationale Zahlen.
+- $\sqrt{ {{n1}} }$: {{n1}} ist {{t1}}.
+- $\sqrt{ {{n2}} }$: {{n2}} ist {{t2}}.
+- $\sqrt{ {{n3}} }$: {{n3}} ist {{t3}}.
+- $\sqrt{ {{n4}} }$: {{n4}} ist {{t4}}.
+
+Insgesamt {{anz}} irrationale Zahlen.
 ```
 
 ::: {.hint}
 Prüfe bei jeder Zahl, ob sie eine Quadratzahl ist. Quadratzahlen bis 15²: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.
 :::
 
-**Aufgabe 5** ★★★ Wahr (1) oder falsch (0)?
+**Aufgabe 5** ★★★ Trage ein: 1 = wahr, 0 = falsch.
 
 ```{math-exercise}
 #| label: k9-wurzel-ir-5
@@ -251,7 +261,7 @@ Eine Ziffer in der Periode gibt den Nenner 9, zwei Ziffern den Nenner 99.
 #| zufall: |
 #|   n = {3, 6, 9}
 #|   l = 2..10
-#|   bedingung: l % n != 0
+#|   bedingung: l % 3 != 0
 #| field-labels: Bruch, Dezimalzahl
 ${{l}}$ Liter Saft für ${{n}}$ Kinder.
 
@@ -320,7 +330,7 @@ Jeder Schritt macht das Intervall zehnmal schmaler. Es hört nie auf, weil $\sqr
 
 ### Deine Aufgaben
 
-**Aufgabe 11** ★ Trage 1 ein, wenn die Zahl irrational ist, sonst 0.
+**Aufgabe 11** ★ Trage 1 ein, wenn die Zahl irrational ist (1 = ja), sonst 0 (0 = nein).
 
 ```{math-exercise}
 #| label: k9-wurzel-ir-11
@@ -388,7 +398,7 @@ $d^2 = {{s}}^2 + {{s}}^2 = {{2*s*s}}$, also $d = \sqrt{ {{2*s*s}} } \approx {{d}
 Die Diagonale ist die Hypotenuse eines rechtwinkligen Dreiecks mit zwei gleich langen Katheten.
 :::
 
-**Aufgabe 14** ★★★ Auch die **Summe** zweier irrationaler Zahlen kann rational sein. Rechne.
+**Aufgabe 14** ★★★ Auch die **Summe** oder das **Produkt** irrationaler Zahlen kann rational sein. Rechne.
 
 ```{math-exercise}
 #| label: k9-wurzel-ir-14
@@ -419,7 +429,7 @@ Sortiere die Terme. Bei Plus und Minus derselben Wurzel bleibt nichts Irrational
 ```{math-exercise}
 #| label: k9-wurzel-ir-15
 #| mode: numeric
-#| field-labels: p zum Quadrat, (2m) zum Quadrat, q zum Quadrat
+#| field-labels: Faktor bei q², Faktor bei m², Faktor bei m²
 Quadrieren gibt $2 = \frac{p^2}{q^2}$, also $p^2 =$ _[2]$\cdot q^2$. Damit ist $p^2$ gerade, also auch $p = 2m$.
 
 Dann ist $(2m)^2 =$ _[4]$\cdot m^2$, und $4m^2 = 2q^2$ liefert $q^2 =$ _[2]$\cdot m^2$.
