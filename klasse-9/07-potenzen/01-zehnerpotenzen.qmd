@@ -120,7 +120,7 @@ Rechne beide Seiten aus. Bei c) lohnt es, $3^{10}$ in Schritten zu rechnen: $3^5
 a) $32 \gt 25$ b) $81 \gt 64$ c) $1\,000 \lt 59\,049$ d) $1\,024 \gt 100$
 :::
 
-**Aufgabe 6** ★★ 💾 Sachaufgabe: Eine Festplatte fasst {{d}}$\cdot 10^{12}$ Byte. Ein Foto braucht {{f}}$\cdot 10^6$ Byte.
+**Aufgabe 6** ★★ 💾 Sachaufgabe
 
 ```{math-exercise}
 #| label: k9-pot-zehn-6
@@ -136,7 +136,7 @@ Festplatte: ${{d}} \cdot 10^{12}$ Byte, Foto: ${{f}} \cdot 10^{6}$ Byte. $10^{12
 ```
 
 ::: {.hint}
-$10^{12}$ ist eine Million Mal so groß wie $10^{6}$ (zwölf Nullen gegen sechs Nullen).
+$10^{12}$ ist eine Million Mal so groß wie $10^{6}$ (zwölf Nullen gegen sechs Nullen). Zehnerpotenzen teilt man, indem man gleich viele Nullen kürzt: Von zwölf Nullen bleiben nach dem Kürzen von sechs noch sechs übrig.
 :::
 
 ## 2 · Wissenschaftliche Schreibweise (große Zahlen)
@@ -215,7 +215,7 @@ $1{,}5 \cdot 10^8\,\text{km}$.
 #|   k = 2..6
 #|   z = m*10^k
 #|   bedingung: m % 10 != 0
-${{z}} = {{m/10}}$ (Faktor) $\cdot 10^{n}$
+${{z}} = \text{Faktor} \cdot 10^{n}$
 
 Faktor: _[{{m/10}}] Exponent: _[{{k+1}}]
 #| loesung
@@ -419,7 +419,7 @@ _[10000000]
 ```
 
 ::: {.hint}
-Wie oft passt $0{,}0000000001$ in $0{,}001$? Vergleiche, an welcher Stelle hinter dem Komma die 1 jeweils steht.
+Wie oft passt $0{,}0000000001$ in $0{,}001$? Vergleiche, an welcher Stelle hinter dem Komma die 1 jeweils steht. Teilen heißt hier: gleiche Nullen kürzen.
 :::
 
 ::: {.solution}

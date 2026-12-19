@@ -408,15 +408,15 @@ Das Produkt der beiden Exponenten ist der Exponent rechts. Welche Zahl mal dem b
 a) $(2^3)^2$ _[>] $2^3 \cdot 2^2$
 b) $(3^2)^2$ _[=] $3^2 \cdot 3^2$
 c) $(2^2)^3$ _[=] $2^{2 \cdot 3}$
-d) $2^{3^2}$ _[>] $(2^3)^2$
+d) $(2^3)^2$ _[=] $2^3 \cdot 2^3$
 ```
 
 ::: {.hint}
-Rechne beide Seiten mit den Gesetzen aus. Bei d) steht der Exponent $3^2$ – also erst $3^2 = 9$.
+Rechne beide Seiten mit den Gesetzen aus.
 :::
 
 ::: {.solution}
-a) $2^6 = 64$ und $2^5 = 32$, also $\gt$. b) $3^4 = 81$ und $3^{2+2} = 3^4 = 81$, also $=$. c) beide $2^6 = 64$, also $=$. d) $2^9 = 512$ und $2^6 = 64$, also $\gt$.
+a) $2^6 = 64$ und $2^5 = 32$, also $\gt$. b) $3^4 = 81$ und $3^{2+2} = 3^4 = 81$, also $=$. c) beide $2^6 = 64$, also $=$. d) $2^6 = 64$ und $2^{3+3} = 2^6 = 64$, also $=$.
 :::
 
 **Aufgabe 6** ★★ 📦 Sachaufgabe: Ein würfelförmiger Behälter hat die Kantenlänge $10^p$ mm. Das Volumen ist $V = a^3$.
@@ -456,7 +456,7 @@ $(2 \cdot 3)^2 = (2 \cdot 3) \cdot (2 \cdot 3) = 2 \cdot 2 \cdot 3 \cdot 3 = 2^2
 $2^4 \cdot 5^4 = (2 \cdot 5)^4 = 10^4 = 10\,000$ – viel einfacher, als $16 \cdot 625$ zu rechnen.
 
 ::: {.warum}
-Beim Ausschreiben darf man die Faktoren umsortieren, so dass gleiche Basen zusammenstehen.
+Beim Ausschreiben darf man die Faktoren umsortieren, so dass gleiche Basen zusammenstehen. Beim Bruch gilt dasselbe: Zähler und Nenner sind Faktoren, $\left(\frac{2}{3}\right)^2 = \frac{2}{3} \cdot \frac{2}{3} = \frac{2^2}{3^2}$.
 :::
 :::
 :::
@@ -516,17 +516,20 @@ $({{c}}x)^{ {{n}} } = {{c}}^{ {{n}} } \cdot x^{ {{n}} } = {{c^n}}x^{ {{n}} }$.
 Der Exponent gilt für die Zahl **und** für das $x$. Gib das Ergebnis ohne Klammern ein, z. B. `4*x^2`.
 :::
 
-**Aufgabe 4** ★★ Berechne den Bruch als gekürzten Bruch.
+**Aufgabe 4** ★★ Berechne die Potenz und gib Zähler und Nenner ein.
 
 ```{math-exercise}
 #| label: k9-pot-gl-4
+#| field-labels: Zähler, Nenner
 #| zufall: |
 #|   a = {1, 2, 3, 4}
 #|   b = {3, 5, 7}
 #|   n = 2..3
 #|   bedingung: a < b
 #|   bedingung: ggT(a, b) == 1
-$\left(\dfrac{ {{a}} }{ {{b}} }\right)^{ {{n}} } =$ _[{{a^n}}/{{b^n}}]
+$\left(\dfrac{ {{a}} }{ {{b}} }\right)^{ {{n}} } = \dfrac{\square}{\square}$
+
+Zähler: _[{{a^n}}] Nenner: _[{{b^n}}]
 #| loesung
 $\left(\dfrac{ {{a}} }{ {{b}} }\right)^{ {{n}} } = \dfrac{ {{a}}^{ {{n}} } }{ {{b}}^{ {{n}} } } = \dfrac{ {{a^n}} }{ {{b^n}} }$.
 ```
@@ -541,10 +544,10 @@ Zähler und Nenner werden beide mit dem Exponenten potenziert.
 #| label: k9-pot-gl-5
 #| zufall: |
 #|   p = {1, 2, 3, 4}
-#|   n = 2..4
-#|   a = ({2, 4, 0.5, 0.2})[p]
-#|   b = ({5, 0.25, 2, 5})[p]
-#|   z = (a*b)^n
+#|   n = 2..3
+#|   a = ({25, 0.5, 2, 4})[p]
+#|   b = ({4, 20, 0.05, 2.5})[p]
+#|   z = round((a*b)^n, 4)
 ${{a}}^{ {{n}} } \cdot {{b}}^{ {{n}} } =$ _[{{z}}]
 #| loesung
 ${{a}}^{ {{n}} } \cdot {{b}}^{ {{n}} } = ({{a}} \cdot {{b}})^{ {{n}} } = {{a*b}}^{ {{n}} } = {{z}}$.

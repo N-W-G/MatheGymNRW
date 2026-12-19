@@ -56,37 +56,39 @@ Exponent n: _[3] Anzahl der Videos: _[2000]
 $\frac{6 \cdot 10^{12}}{3 \cdot 10^{9}} = 2 \cdot 10^{12-9} = 2 \cdot 10^{3} = 2000$ Videos.
 :::
 
-**Aufgabe 4 – Potenzgesetze** (4 P.): Trage jeweils die fehlende Zahl ein.
+**Aufgabe 4 – Potenzgesetze** (5 P.): Trage jeweils die fehlende Zahl ein.
 
 ```{math-exercise}
 #| label: k9-pot-test-4
 #| thema: klasse-9/07-potenzen/02-potenzgesetze
-#| field-labels: a, b, c, d
+#| field-labels: a, b, c, d, e
 a) $3^{5} \cdot 3^{4} = 3^{\square}$: _[9]
 b) $7^{9} : 7^{6} = 7^{\square}$: _[3]
 c) $(5^{3})^{4} = 5^{\square}$: _[12]
 d) $2^{3} \cdot 5^{3} =$ _[1000]
+e) $\left(\dfrac{2}{3}\right)^{3} = \dfrac{\square}{27}$: _[8]
 ```
 
 ::: {.solution}
-a) $5 + 4 = 9$ b) $9 - 6 = 3$ c) $3 \cdot 4 = 12$ d) $(2 \cdot 5)^3 = 10^3 = 1000$
+a) $5 + 4 = 9$ b) $9 - 6 = 3$ c) $3 \cdot 4 = 12$ d) $(2 \cdot 5)^3 = 10^3 = 1000$ e) $\dfrac{2^3}{3^3} = \dfrac{8}{27}$
 :::
 
-**Aufgabe 5 – Terme mit Potenzen** (3 P.)
+**Aufgabe 5 – Terme mit Potenzen** (4 P.)
 
 ```{math-exercise}
 #| label: k9-pot-test-5
 #| thema: klasse-9/07-potenzen/02-potenzgesetze
 #| vars: x
 #| form: simplified
-#| field-labels: a, b, c
+#| field-labels: a, b, c, d
 a) $x^{4} \cdot x^{6} =$ _[x^10]
 b) $(x^{3})^{4} =$ _[x^12]
 c) $(2x)^{3} =$ _[8*x^3]
+d) $x^{9} : x^{6} =$ _[x^3]
 ```
 
 ::: {.solution}
-a) $x^{4+6} = x^{10}$ b) $x^{3 \cdot 4} = x^{12}$ c) $2^3 \cdot x^3 = 8x^3$
+a) $x^{4+6} = x^{10}$ b) $x^{3 \cdot 4} = x^{12}$ c) $2^3 \cdot x^3 = 8x^3$ d) $x^{9-6} = x^3$
 :::
 
 **Aufgabe 6 – Negative Exponenten** (4 P.)
