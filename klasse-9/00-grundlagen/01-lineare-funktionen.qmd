@@ -140,7 +140,7 @@ Setze den $y$-Wert für $f(x)$ ein und löse die Gleichung nach $x$.
 #| label: k9-grund-lin-9
 #| field-labels: Kosten, Zusatz-GB
 #| zufall: |
-#|   m = {1, 2, 3}
+#|   m = {2, 3, 4}
 #|   b = {6, 8, 10, 12}
 #|   x1 = 3..8
 #|   x2 = 4..9
@@ -209,7 +209,7 @@ $m = \dfrac{1 - (-3)}{2 - 0} = 2$ und $b = -3$, also $f(x) = 2x - 3$.
 #| label: k9-grund-lin-10
 #| field-labels: m
 #| zufall: |
-#|   m = {-3, -2, -1, 2, 3, 4}
+#|   m = {-3, -2, 2, 3, 4}
 #|   x1 = -3..2
 #|   dx = {1, 2, 3}
 #|   y1 = -4..4
@@ -256,7 +256,7 @@ Setze $m$ und die Koordinaten von $P$ in $y = mx + b$ ein und löse nach $b$ auf
 #| vars: x
 #| field-labels: m, b, f(x)
 #| zufall: |
-#|   m = {-3, -2, -1, 2, 3}
+#|   m = {-3, -2, 2, 3}
 #|   b = {-4, -2, 1, 3, 5}
 #|   x1 = -2..1
 #|   dx = {1, 2, 3}
@@ -276,7 +276,7 @@ $m = \dfrac{ {{y2}} - ({{y1}}) }{ {{x2}} - ({{x1}}) } = {{m}}$. Mit $P$: ${{y1}}
 Erst $m$ aus den beiden Punkten, dann einen Punkt einsetzen, um $b$ zu bestimmen.
 :::
 
-**Aufgabe 10** ★★★ Parallele Gerade
+**Aufgabe 10** ★★ Parallele Gerade
 
 ```{math-exercise}
 #| label: k9-grund-lin-13
@@ -378,11 +378,14 @@ $-4x + 10 = 0$ führt zu $4x = 10$, also $x = 2{,}5$.
 #| field-labels: x, y
 #| zufall: |
 #|   m1 = {2, 3, 4}
-#|   m2 = {-3, -2, -1, 1}
+#|   m2 = {-4, -3, -2, 5}
 #|   xs = -3..4
 #|   ys = -5..6
 #|   b1 = ys - m1*xs
 #|   b2 = ys - m2*xs
+#|   bedingung: b1 != 0
+#|   bedingung: b2 != 0
+#|   bedingung: m1 != m2
 Berechne den Schnittpunkt von $f(x) = {{m1}}x {{b1 < 0 and "-" or "+"}} {{abs(b1)}}$ und $g(x) = {{m2}}x {{b2 < 0 and "-" or "+"}} {{abs(b2)}}$.
 
 $S($ _[{{xs}}] $\mid$ _[{{ys}}] $)$
@@ -449,7 +452,7 @@ Zuerst die Geradengleichung bestimmen, danach die Nullstelle berechnen.
 #| field-labels: Flächeninhalt
 #| mode: numeric
 #| zufall: |
-#|   m = {1, 2, 3, 4}
+#|   m = {2, 3, 4, 5}
 #|   x0 = {2, 3, 4, 5, 6}
 #|   b = m*x0
 Die Gerade $f(x) = -{{m}}x + {{b}}$ schneidet die beiden Koordinatenachsen. Zusammen mit den Achsen entsteht ein rechtwinkliges Dreieck. Wie groß ist sein Flächeninhalt in Flächeneinheiten?

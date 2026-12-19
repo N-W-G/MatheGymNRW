@@ -2,11 +2,11 @@
 title: "Eingangstest: Was kannst du aus Klasse 7 und 8?"
 description: "Wiederholungstest zu Klasse 7 und 8: lineare Funktionen, Gleichungen und Gleichungssysteme, Flächen, binomische Formeln."
 test: eingang
-zeit: 40
+zeit: 48
 engine: markdown
 ---
 
-Hier testest du, was du aus den Klassen 7 und 8 für Klasse 9 mitbringst. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest, ganz ohne Note. Terme tippst du so ein, wie du sie aufschreiben würdest, Potenzen mit `^`, zum Beispiel `x^2+6x+9` oder `3x-4`. Du hast 40 Minuten, wenn du die Uhr startest.
+Hier testest du, was du aus den Klassen 7 und 8 für Klasse 9 mitbringst. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest, ganz ohne Note. Terme tippst du so ein, wie du sie aufschreiben würdest, Potenzen mit `^`, zum Beispiel `x^2+6x+9` oder `3x-4`. Du hast 48 Minuten, wenn du die Uhr startest.
 
 ::: {.lp-test}
 
@@ -145,18 +145,57 @@ a) $13 \cdot 13 = 169$ b) $12 \cdot 12 = 144$, Umfang $4 \cdot 12 = 48$ c) $(3a)
 #| thema: klasse-9/00-grundlagen/04-binomische-formeln
 #| vars: x
 #| form: expanded
-#| field-labels: a, b, c, d, e
+#| field-labels: a, b, c, d
 Multipliziere aus.
 
 a) $(x + 6)^2 =$ _[x^2+12*x+36]
 b) $(x - 5)^2 =$ _[x^2-10*x+25]
 c) $(x + 7)(x - 7) =$ _[x^2-49]
 d) $(3x + 2)^2 =$ _[9*x^2+12*x+4]
-e) Rechne mit einer Formel: $31^2 = (30 + 1)^2 =$ _[961]
+```
+
+```{math-exercise}
+#| label: k9-grund-eingang-9e
+#| thema: klasse-9/00-grundlagen/04-binomische-formeln
+#| mode: numeric
+#| field-labels: e
+e) Rechne mit einer Formel und gib das Ergebnis als eine Zahl an: $31^2 = (30 + 1)^2 =$ _[961]
 ```
 
 ::: {.solution}
 a) $x^2 + 12x + 36$ b) $x^2 - 10x + 25$ c) $x^2 - 49$ d) $9x^2 + 12x + 4$ e) $900 + 60 + 1 = 961$
+:::
+
+**Aufgabe 10 – Negative Zahlen und Brüche**
+
+```{math-exercise}
+#| label: k9-grund-eingang-10
+#| thema: klasse-7/04-rationale-zahlen/03-multiplizieren-dividieren
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) $(-3)^2 =$ _[9]
+b) $-2 \cdot (-4) =$ _[8]
+c) $\dfrac{1}{2} + \dfrac{3}{4} =$ _[1.25] (als Dezimalzahl)
+d) $-5 - (-2) =$ _[-3]
+```
+
+::: {.solution}
+a) $(-3) \cdot (-3) = 9$ b) Minus mal Minus ergibt Plus: $8$ c) $\frac{2}{4} + \frac{3}{4} = \frac{5}{4} = 1{,}25$ d) $-5 + 2 = -3$
+:::
+
+**Aufgabe 11 – Verhältnisse und Dreisatz** 🛒
+
+```{math-exercise}
+#| label: k9-grund-eingang-11
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| mode: numeric
+#| field-labels: Preis, Länge
+a) $5$ Hefte kosten $6{,}50$ €. Preis für $8$ Hefte: _[10.4] €
+b) Eine Karte hat den Maßstab $1 : 50\,000$. $3$ cm auf der Karte sind in Wirklichkeit _[1.5] km.
+```
+
+::: {.solution}
+a) $1$ Heft kostet $1{,}30$ €, also kosten $8$ Hefte $10{,}40$ €. b) $3 \cdot 50\,000 = 150\,000$ cm $= 1{,}5$ km.
 :::
 
 :::
