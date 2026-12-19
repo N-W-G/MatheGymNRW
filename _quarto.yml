@@ -447,15 +447,25 @@ website:
         - section: "7 · Potenzen"
           href: klasse-9/07-potenzen/index.qmd
           contents:
-            - klasse-9/07-potenzen/01-potenzgesetze.qmd
+            - klasse-9/07-potenzen/01-zehnerpotenzen.qmd
+            - klasse-9/07-potenzen/02-potenzgesetze.qmd
+            - klasse-9/07-potenzen/03-negative-rationale-exponenten.qmd
+            - klasse-9/07-potenzen/04-test.qmd
         - section: "8 · Ähnlichkeit"
           href: klasse-9/08-aehnlichkeit/index.qmd
           contents:
-            - klasse-9/08-aehnlichkeit/01-strahlensatz.qmd
+            - klasse-9/08-aehnlichkeit/01-streckung.qmd
+            - klasse-9/08-aehnlichkeit/02-aehnliche-figuren.qmd
+            - klasse-9/08-aehnlichkeit/03-strahlensatz.qmd
+            - klasse-9/08-aehnlichkeit/04-test.qmd
         - section: "9 · Statistik kritisch lesen"
           href: klasse-9/09-statistik/index.qmd
           contents:
             - klasse-9/09-statistik/01-boxplot.qmd
+            - klasse-9/09-statistik/02-kenngroessen.qmd
+            - klasse-9/09-statistik/03-diagramme.qmd
+            - klasse-9/09-statistik/04-schluesse.qmd
+            - klasse-9/09-statistik/05-test.qmd
     - id: klasse-10
       title: "Klasse 10"
       style: docked
