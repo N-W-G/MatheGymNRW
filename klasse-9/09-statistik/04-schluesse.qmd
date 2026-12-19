@@ -1,0 +1,409 @@
+---
+title: "Aussagen prüfen"
+description: "Korrelation und Ursache unterscheiden, Stichproben beurteilen und Schlagzeilen mit Zahlen überprüfen."
+engine: markdown
+---
+
+Wenn zwei Dinge gemeinsam auftreten, heißt das noch nicht, dass das eine das andere verursacht. Und wenn eine Umfrage etwas „zeigt“, kommt es darauf an, **wen** man gefragt hat.
+Hier lernst du, Aussagen aus Statistiken kritisch zu prüfen.
+
+## 1 · Korrelation ist nicht Ursache
+
+Im **Streudiagramm** ist jeder Punkt ein Paar von Messwerten. Liegen die Punkte ungefähr auf einer steigenden oder fallenden Linie, gibt es einen **Zusammenhang** (Korrelation).
+
+::: {.merke}
+- Steigende Punktwolke: **je mehr $x$, desto mehr $y$**. Fallend: je mehr $x$, desto weniger $y$. Regellos: kein Zusammenhang.
+- Ein Zusammenhang beweist **keine Ursache**. Oft steckt eine **dritte Größe** dahinter, manchmal ist es Zufall.
+- Eine Ursache ist nur plausibel, wenn man eine **sinnvolle Erklärung** hat, wie das eine das andere bewirkt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Eis und Sonnenbrand"}
+Im Sommer werden je Woche viele Eiskugeln verkauft und viele Sonnenbrand-Fälle gemeldet.
+
+{{< include _svg/scatter_eis.html >}}
+
+::: {.schritt frage="Gibt es einen Zusammenhang?"}
+Ja: Je mehr Eis verkauft wird, desto mehr Sonnenbrand-Fälle gibt es. Die Punkte steigen.
+:::
+
+::: {.schritt frage="Verursacht Eis Sonnenbrand?"}
+Nein. Beides hängt vom **Wetter** ab: Scheint die Sonne, essen mehr Menschen Eis und mehr Menschen holen sich einen Sonnenbrand. Das Wetter ist die **dritte Größe**.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Welchen Zusammenhang zeigen die Streudiagramme? Trage ein: $1$ = steigend, $2$ = fallend, $3$ = kein erkennbarer Zusammenhang.
+
+{{< include _svg/scatter_drei.html >}}
+
+```{math-exercise}
+#| label: k9-stat-schl-1
+#| mode: numeric
+#| field-labels: Bild A, Bild B, Bild C
+Bild A: _[1]
+Bild B: _[2]
+Bild C: _[3]
+```
+
+::: {.hint}
+Gehe von links nach rechts: Steigen die Punkte, fallen sie, oder liegen sie überall verstreut?
+:::
+
+::: {.solution}
+A steigend, B fallend, C regellos verteilt, also kein Zusammenhang.
+:::
+
+**Aufgabe 2** ★ Zum Eis-Beispiel oben. Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k9-stat-schl-2
+#| mode: numeric
+#| field-labels: a, b, c
+a) Eisverkauf und Sonnenbrand-Fälle steigen gemeinsam. _[1]
+b) Das Essen von Eis verursacht Sonnenbrand. _[0]
+c) Sonniges, warmes Wetter kann beide Beobachtungen erklären. _[1]
+```
+
+::: {.hint}
+Frage dich bei jeder Aussage: Wird nur beschrieben, was man sieht, oder wird eine Ursache behauptet?
+:::
+
+::: {.solution}
+a) stimmt, die Punkte steigen. b) falsch, das ist eine Ursache-Behauptung ohne Grundlage. c) stimmt: Wetter als dritte Größe.
+:::
+
+**Aufgabe 3** ★★ 👟 In einer Grundschule (Klasse 1 bis 6) fällt auf: Kinder mit größeren Schuhen können im Durchschnitt besser lesen. Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k9-stat-schl-3
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) Es gibt einen Zusammenhang zwischen Schuhgröße und Lesefähigkeit. _[1]
+b) Große Füße verursachen besseres Lesen. _[0]
+c) Das Alter der Kinder kann beide Beobachtungen erklären. _[1]
+d) Vergleicht man nur gleich alte Kinder, muss der Zusammenhang unbedingt bleiben. _[0]
+```
+
+::: {.hint}
+Ältere Kinder haben größere Füße. Was können ältere Kinder noch?
+:::
+
+::: {.solution}
+Die dritte Größe ist das Alter: Ältere Kinder haben größere Füße und lesen besser. Bei gleichem Alter ist der Zusammenhang meist verschwunden, aber nicht „unbedingt“ erhalten.
+:::
+
+**Aufgabe 4** ★★ Bei jedem Beispiel wurde ein Zusammenhang beobachtet. Ist eine **direkte Ursache** plausibel? Trage $1$ (plausibel) oder $0$ (eher nicht, dritte Größe oder Zufall) ein.
+
+```{math-exercise}
+#| label: k9-stat-schl-4
+#| mode: numeric
+#| field-labels: a, b, c, d, e
+a) Mehr Regentage – mehr verkaufte Regenschirme. _[1]
+b) Mehr verkauftes Eis – mehr Badeunfälle am See. _[0]
+c) Mehr Übungsaufgaben gerechnet – bessere Mathenote. _[1]
+d) Mehr Feuerwehrleute am Einsatzort – größerer Brandschaden. _[0]
+e) Größere Schuhgröße – bessere Lesefähigkeit. _[0]
+```
+
+::: {.hint}
+Überlege, ob man erklären kann, **wie** das eine das andere bewirkt – oder ob ein dritter Faktor beides beeinflusst.
+:::
+
+::: {.solution}
+b) Gutes Wetter lässt mehr Eis verkaufen und mehr baden. d) Ein großer Brand ruft viele Einsatzkräfte und verursacht großen Schaden. e) Das Alter. a) und c) haben eine einleuchtende Wirkung.
+:::
+
+**Aufgabe 5** ★★★ ☕ Eine Studie meldet: „Menschen, die täglich Kaffee trinken, werden im Durchschnitt älter.“ Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k9-stat-schl-5
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) In den Daten gibt es einen Zusammenhang zwischen Kaffeekonsum und Alter. _[1]
+b) Die Studie beweist, dass Kaffee das Leben verlängert. _[0]
+c) Andere Faktoren (z. B. Lebensstil, Einkommen) könnten beides beeinflussen. _[1]
+d) Die Studie zeigt, dass Kaffee gefährlich ist. _[0]
+```
+
+::: {.hint}
+Eine Beobachtung („gemeinsam“) ist noch keine Erklärung („verursacht“) – in keiner Richtung.
+:::
+
+::: {.solution}
+Beobachtet wird nur der Zusammenhang. Ob Kaffee die Ursache ist, folgt nicht aus den Daten: weder „verlängert das Leben“ noch „ist gefährlich“.
+:::
+
+## 2 · Stichproben und Durchschnitte hinterfragen
+
+Meist kann man nicht alle befragen, sondern nur eine **Stichprobe**. Sie ist nur dann aussagekräftig, wenn sie die Gesamtheit gut abbildet.
+
+::: {.merke}
+- Eine Stichprobe ist **repräsentativ**, wenn sie zufällig gezogen ist und nicht systematisch bestimmte Gruppen bevorzugt.
+- Je **größer** die Stichprobe, desto verlässlicher der Anteil.
+- **Hochrechnen**: Anteil in der Stichprobe mal Größe der Gesamtheit.
+- Ein **Durchschnitt** kann ein Bild vorgaukeln, das kaum jemand erlebt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Umfrage zum Schulroller"}
+Von $1\,200$ Schülerinnen und Schülern werden $150$ zufällig befragt: $42$ fahren mit dem Roller zur Schule. Wie viele sind es an der ganzen Schule?
+
+::: {.schritt frage="Wie groß ist der Anteil in der Stichprobe?"}
+$\frac{42}{150} = 0{,}28$, also $28\,\%$.
+:::
+
+::: {.schritt frage="Und hochgerechnet?"}
+$0{,}28 \cdot 1\,200 = 336$. Man schätzt: etwa $336$ Rollerfahrende. Wegen der Stichprobe ist das nur eine **Schätzung**.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Ist die Stichprobe für die Frage geeignet? Trage $1$ (repräsentativ) oder $0$ (nicht repräsentativ) ein.
+
+```{math-exercise}
+#| label: k9-stat-schl-6
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) Frage nach dem Lieblingsfach: $100$ Kinder der Schule werden per Los ausgewählt. _[1]
+b) Frage nach dem Lieblingssport der Stadt: Befragt werden nur Mitglieder eines Fußballvereins. _[0]
+c) Frage nach dem Schulessen: Eine Online-Umfrage, die jeder freiwillig anklicken kann. _[0]
+d) Frage nach der Nutzung des Busses: Jede $20$. Person aus dem Einwohnerverzeichnis. _[1]
+```
+
+::: {.hint}
+Hat jede Person der Gesamtheit eine ähnliche Chance, befragt zu werden?
+:::
+
+::: {.solution}
+a) und d) sind zufällig gezogen. b) bevorzugt Sportler. c) Freiwillige antworten oft nur, wenn sie ein starkes Interesse oder eine Meinung haben.
+:::
+
+**Aufgabe 7** ★ Zwei Umfragen zur Frage „Bist du für eine Ferienverkürzung?“ Umfrage 1: $4$ Personen, $3$ sind dafür. Umfrage 2: $400$ Personen, $280$ sind dafür. Berechne die Anteile. Welche Umfrage ist aussagekräftiger ($1$ oder $2$)?
+
+```{math-exercise}
+#| label: k9-stat-schl-7
+#| mode: numeric
+#| field-labels: Umfrage 1, Umfrage 2, aussagekräftiger
+Anteil Umfrage 1: _[75] %
+Anteil Umfrage 2: _[70] %
+Aussagekräftiger: Umfrage _[2]
+```
+
+::: {.hint}
+Anteil = Anzahl der Zustimmenden geteilt durch Zahl der Befragten. Wie sicher kann man bei sehr wenigen Befragten sein?
+:::
+
+::: {.solution}
+$\frac{3}{4} = 75\,\%$ und $\frac{280}{400} = 70\,\%$. Umfrage 2 ist wegen der größeren Stichprobe verlässlicher.
+:::
+
+**Aufgabe 8** ★★ 🎒 An einer Schule mit $N$ Kindern werden $n$ zufällig befragt. Davon besitzen $k$ ein Tablet. Berechne den Anteil in der Stichprobe und rechne auf die ganze Schule hoch.
+
+```{math-exercise}
+#| label: k9-stat-schl-8
+#| mode: numeric
+#| field-labels: Anteil, hochgerechnet
+#| zufall: |
+#|   N = {800, 1000, 1200, 1500}
+#|   n = {100, 200}
+#|   p = 10..60
+#|   k = p*n // 100
+#|   h = p*N // 100
+Die Schule hat {{N}} Kinder. Befragt wurden {{n}} Kinder, davon haben {{k}} ein Tablet.
+
+Anteil in der Stichprobe: _[{{p}}] %
+Hochgerechnet auf die Schule: _[{{h}}] Kinder
+#| loesung
+${{k}} : {{n}} = {{p/100}}$, also ${{p}}\,\%$. Hochgerechnet: ${{p/100}} \cdot {{N}} = {{h}}$ Kinder.
+```
+
+::: {.hint}
+Erst den Anteil in der Stichprobe bestimmen, dann mit der Zahl **aller** Kinder malnehmen.
+:::
+
+**Aufgabe 9** ★★ 🏢 Eine Firma wirbt: „Unser Durchschnittsgehalt beträgt $3\,800$ €.“ Sie hat zehn Beschäftigte. Neun davon verdienen je $2\,900$ €, eine Person verdient mehr. Berechne die Gehaltssumme aller zehn, das Gehalt der zehnten Person und den Median.
+
+```{math-exercise}
+#| label: k9-stat-schl-9
+#| mode: numeric
+#| field-labels: Summe, zehnte Person, Median
+Gehaltssumme: _[38000] €
+Gehalt der zehnten Person: _[11900] €
+Median: _[2900] €
+```
+
+::: {.hint}
+Mittelwert mal Anzahl ergibt die Summe. Ziehe davon die neun gleichen Gehälter ab.
+:::
+
+::: {.solution}
+Summe $10 \cdot 3\,800 = 38\,000$. Neun mal $2\,900$ sind $26\,100$, bleiben $11\,900$ für die zehnte Person. Der Median ist $2\,900$: Der Durchschnitt klingt viel besser als die Wirklichkeit der meisten.
+:::
+
+**Aufgabe 10** ★★★ ✉️ Ein Verein verschickt einen Fragebogen an $2\,000$ Mitglieder. $400$ antworten, davon sind $300$ für ein neues Vereinsheim. Berechne die Antwortquote, den Anteil der Befürworter unter den Antwortenden und den Mindestanteil der Befürworter unter **allen** Mitgliedern (angenommen, alle Nichtantwortenden wären dagegen).
+
+```{math-exercise}
+#| label: k9-stat-schl-10
+#| mode: numeric
+#| field-labels: Antwortquote, unter den Antwortenden, mindestens unter allen
+Antwortquote: _[20] %
+Befürworter unter den Antwortenden: _[75] %
+Mindestens unter allen Mitgliedern: _[15] %
+```
+
+::: {.hint}
+Beim letzten Wert zählen nur die $300$ sicheren Befürworter, bezogen auf **alle** angeschriebenen Mitglieder.
+:::
+
+::: {.solution}
+$\frac{400}{2000} = 20\,\%$. $\frac{300}{400} = 75\,\%$. $\frac{300}{2000} = 15\,\%$. Wer nicht antwortet, fehlt in der Statistik; das Ergebnis „$75\,\%$ dafür“ gilt nur für die Antwortenden.
+:::
+
+## 3 · Gemischte Aufgaben – entscheide selbst
+
+Jetzt musst du selbst erkennen, **welcher Trick oder Fehler** hinter einer Aussage steckt, und passend rechnen. Die Checkliste: Beginnt die Achse bei $0$? Gibt es einen Bezug (Anteil)? Welcher Zeitraum? Wer wurde befragt? Mittelwert oder Median? Korrelation oder Ursache?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schlagzeile prüfen"}
+„Pizza-Lieferdienst: Beschwerden steigen um $300\,\%$!“ Im Vorjahr gab es eine Beschwerde, dieses Jahr vier. Wie aussagekräftig ist das?
+
+::: {.schritt frage="Stimmt die Rechnung?"}
+Von $1$ auf $4$: Zuwachs $3$, also $3 : 1 = 3 = 300\,\%$. Die Rechnung stimmt.
+:::
+
+::: {.schritt frage="Und die Aussage?"}
+Es sind nur drei Beschwerden mehr, bei vielleicht tausenden Lieferungen. Ohne die **Bezugsgröße** (Zahl der Lieferungen) sagt die Prozentzahl fast nichts.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★★ Welcher Trick steckt hinter der Aussage? Trage ein: $1$ = abgeschnittene Achse, $2$ = Fläche statt Länge, $3$ = fehlende Bezugsgröße, $4$ = Ausschnitt aus dem Verlauf, $5$ = Mittelwert bei Ausreißern, $6$ = Korrelation als Ursache.
+
+```{math-exercise}
+#| label: k9-stat-schl-11
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) Zwei Balken zeigen $98\,\%$ und $99\,\%$ Zufriedenheit. Die Achse beginnt bei $97\,\%$. _[1]
+b) Der Absatz verdoppelt sich. Das Bild zeigt ein doppelt so hohes **und** doppelt so breites Auto. _[2]
+c) Stadt X meldet $300$ Einbrüche, Stadt Y nur $50$. Die Einwohnerzahlen fehlen. _[3]
+d) Ein Aktienkurs wird nur für drei steigende Wochen eines schwachen Jahres gezeigt. _[4]
+e) „Das Durchschnittsgehalt beträgt $5\,200$ €.“ Die meisten verdienen aber um $3\,000$ €. _[5]
+f) Wer mehr Eis isst, hat öfter Sonnenbrand, also macht Eis Sonnenbrand. _[6]
+```
+
+::: {.hint}
+Lies jede Aussage und frage: Was wird **weggelassen** oder **anders dargestellt** als es für einen fairen Vergleich nötig wäre?
+:::
+
+::: {.solution}
+a) Achse ab $97$. b) Fläche wächst mit dem Quadrat. c) Ohne Einwohnerzahl kein fairer Vergleich. d) Ausschnitt. e) Ausreißer ziehen den Mittelwert hoch. f) Drittgröße Wetter.
+:::
+
+**Aufgabe 12** ★★ 🏘️ In einem Dorf gab es letztes Jahr $2$ Einbrüche, dieses Jahr $3$. Die Zeitung schreibt: „Einbrüche um $50\,\%$ gestiegen!“ Berechne die zusätzlichen Einbrüche und den prozentualen Anstieg. Ist die Aussage aussagekräftig? Trage $1$ (sehr aussagekräftig) oder $2$ (wenig aussagekräftig, weil die Zahlen klein sind) ein.
+
+```{math-exercise}
+#| label: k9-stat-schl-12
+#| mode: numeric
+#| field-labels: zusätzlich, Prozent, Bewertung
+Zusätzliche Einbrüche: _[1]
+Anstieg: _[50] %
+Bewertung ($1$ oder $2$): _[2]
+```
+
+::: {.hint}
+Prozent: Zuwachs durch den alten Wert. Bei sehr kleinen Zahlen führt schon ein Fall zu riesigen Prozentwerten.
+:::
+
+::: {.solution}
+$3 - 2 = 1$ und $\frac{1}{2} = 50\,\%$. Ein einzelner Einbruch mehr ändert die Prozentzahl stark; die Aussage hat kaum Gewicht.
+:::
+
+**Aufgabe 13** ★★ 💶 Taschengeld (in € pro Monat) von acht Kindern einer Klasse: 20, 25, 25, 30, 30, 30, 35, 200 (der letzte Wert stammt von einem Kind mit Nebenjob). Berechne Mittelwert (auf Cent) und Median. Welcher Wert beschreibt das typische Taschengeld besser ($1$ = Mittelwert, $2$ = Median)?
+
+```{math-exercise}
+#| label: k9-stat-schl-13
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Mittelwert, Median, besser
+Mittelwert: _[49.38] €
+Median: _[30] €
+Besser ($1$ = Mittelwert, $2$ = Median): _[2]
+```
+
+::: {.hint}
+Bei acht Werten liegt der Median zwischen dem 4. und 5. Wert.
+:::
+
+::: {.solution}
+Summe $395$, geteilt durch $8$ ergibt $\approx 49{,}38$ €. Median $\frac{30 + 30}{2} = 30$ €. Der Ausreißer $200$ verfälscht den Mittelwert.
+:::
+
+**Aufgabe 14** ★★ 📺 Ein Streamingdienst wirbt: „Unsere Nutzerzahl hat sich verdoppelt!“ Sie stieg von $5\,000$ auf $10\,000$. Im Land leben $2$ Millionen Menschen. Berechne den Anteil der Nutzer vorher und nachher (in Prozent, mit zwei Nachkommastellen), den Anstieg in Prozentpunkten und beurteile die Werbung ($1$ = Rechnung falsch, $2$ = Rechnung richtig, aber ohne Bezug wenig aussagekräftig).
+
+```{math-exercise}
+#| label: k9-stat-schl-14
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: vorher, nachher, Prozentpunkte, Bewertung
+Anteil vorher: _[0.25] %
+Anteil nachher: _[0.5] %
+Anstieg: _[0.25] Prozentpunkte
+Bewertung ($1$ oder $2$): _[2]
+```
+
+::: {.hint}
+Anteil = Nutzerzahl geteilt durch Einwohnerzahl. Eine Million sind $1\,000\,000$.
+:::
+
+::: {.solution}
+$\frac{5\,000}{2\,000\,000} = 0{,}25\,\%$ und $\frac{10\,000}{2\,000\,000} = 0{,}5\,\%$. Der Anstieg beträgt $0{,}25$ Prozentpunkte. „Verdoppelt“ stimmt, sagt aber wenig: Fast niemand nutzt den Dienst.
+:::
+
+**Aufgabe 15** ★★★ 📱 Ein Handyvertrag kostet $40$ € im Monat. Erst steigt der Preis um $20\,\%$, ein halbes Jahr später sinkt er um $20\,\%$. Berechne beide Preise. Ist der Preis danach wieder $40$ € ($1$ = ja, $0$ = nein)?
+
+```{math-exercise}
+#| label: k9-stat-schl-15
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: nach Erhöhung, Endpreis, wieder 40 €
+Preis nach der Erhöhung: _[48] €
+Endpreis: _[38.4] €
+Wieder $40$ €? _[0]
+```
+
+::: {.hint}
+Die zweiten $20\,\%$ beziehen sich auf den **neuen** Preis, nicht auf den alten.
+:::
+
+::: {.solution}
+$40 \cdot 1{,}2 = 48$. $48 \cdot 0{,}8 = 38{,}40$. Der Endpreis ist niedriger als $40$ €, weil sich die Prozente auf verschiedene Grundwerte beziehen.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe (Simpson-Paradox): Eine Universität hat zwei Studiengänge. In Studiengang X bewarben sich $90$ Männer ($63$ angenommen) und $10$ Frauen ($8$ angenommen). In Studiengang Y bewarben sich $10$ Männer ($2$ angenommen) und $90$ Frauen ($27$ angenommen). Berechne die Annahmequoten in jedem Studiengang und insgesamt.
+
+```{math-exercise}
+#| label: k9-stat-schl-16
+#| mode: numeric
+#| field-labels: Männer X, Frauen X, Männer Y, Frauen Y, Männer gesamt, Frauen gesamt
+Männer in X: _[70] %
+Frauen in X: _[80] %
+Männer in Y: _[20] %
+Frauen in Y: _[30] %
+Männer insgesamt: _[65] %
+Frauen insgesamt: _[35] %
+```
+
+::: {.hint}
+Für die Gesamtquote zuerst Bewerbungen und Zusagen beider Studiengänge addieren, dann teilen. Nicht die beiden Quoten mitteln.
+:::
+
+::: {.solution}
+X: $\frac{63}{90} = 70\,\%$ und $\frac{8}{10} = 80\,\%$. Y: $\frac{2}{10} = 20\,\%$ und $\frac{27}{90} = 30\,\%$. Gesamt: Männer $\frac{65}{100} = 65\,\%$, Frauen $\frac{35}{100} = 35\,\%$. In jedem Fach liegen die Frauen vorn, insgesamt aber die Männer, weil sich die meisten Frauen im schwierigeren Studiengang bewarben.
+:::

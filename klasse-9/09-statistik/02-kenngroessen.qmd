@@ -1,0 +1,470 @@
+---
+title: "Kenngrößen vergleichen"
+description: "Streuung messen, Mittelwert oder Median wählen und Datensätze mit Boxplots vergleichen."
+engine: markdown
+---
+
+Zwei Datensätze können denselben Mittelwert haben und trotzdem völlig verschieden aussehen. Wer Statistik kritisch liest, fragt deshalb immer:
+**Welche Kenngröße wurde gewählt – und passt sie zu den Daten?** In dieser Lektion vergleichst du Streuungsmaße, entscheidest zwischen Mittelwert und Median und vergleichst ganze Verteilungen.
+
+## 1 · Streuung messen
+
+Mittelwert und Median sagen, **wo die Mitte** liegt. Die **Streuung** sagt, wie weit die Daten auseinanderliegen.
+
+::: {.merke}
+- **Spannweite** $=$ Maximum $-$ Minimum. Ein einziger Ausreißer verändert sie stark.
+- **Quartilsabstand** $= q_3 - q_1$. Er beschreibt die mittleren $50\,\%$ der Daten und ist **unempfindlich** gegen Ausreißer.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Spannweite und Quartilsabstand mit Ausreißer"}
+Lieferzeiten eines Paketdienstes in Stunden: 12, 14, 15, 15, 16, 18, 19, 45. Vergleiche Spannweite und Quartilsabstand mit und ohne den Wert 45.
+
+::: {.schritt frage="Wie groß ist die Spannweite mit 45?"}
+$45 - 12 = 33$. Ohne 45: $19 - 12 = 7$. Ein einziger Wert verändert sie um $26$.
+:::
+
+::: {.schritt}
+Mit 45 (acht Werte): $q_1 = \frac{14 + 15}{2} = 14{,}5$, $q_3 = \frac{18 + 19}{2} = 18{,}5$, also Quartilsabstand $4$.
+:::
+
+::: {.schritt frage="Und ohne 45?"}
+Sieben Werte 12, 14, 15, 15, 16, 18, 19: $q_1 = 14$, $q_3 = 18$, Quartilsabstand ebenfalls $4$.
+:::
+
+::: {.schritt}
+Der Quartilsabstand bleibt gleich, die Spannweite schwankt stark. Für die **typische** Streuung ist der Quartilsabstand aussagekräftiger.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Aus einem Boxplot sind diese fünf Werte bekannt. Berechne Spannweite und Quartilsabstand.
+
+```{math-exercise}
+#| label: k9-stat-kenn-1
+#| mode: numeric
+#| field-labels: Spannweite, Quartilsabstand
+#| zufall: |
+#|   mn = 2..10
+#|   a = 2..6
+#|   b = 1..5
+#|   c = 1..5
+#|   d = 2..9
+#|   q1 = mn + a
+#|   md = q1 + b
+#|   q3 = md + c
+#|   mx = q3 + d
+Minimum {{mn}}, $q_1 = {{q1}}$, Median {{md}}, $q_3 = {{q3}}$, Maximum {{mx}}.
+
+Spannweite: _[{{mx - mn}}]
+Quartilsabstand: _[{{q3 - q1}}]
+#| loesung
+Spannweite ${{mx}} - {{mn}} = {{mx - mn}}$. Quartilsabstand ${{q3}} - {{q1}} = {{q3 - q1}}$.
+```
+
+::: {.hint}
+Spannweite: größter minus kleinster Wert. Quartilsabstand: oberes minus unteres Quartil.
+:::
+
+Die nächsten Aufgaben gehören zu diesem Boxplot: die Punkte zweier Klassen im Mathetest.
+
+{{< include _svg/bp_vergleich.html >}}
+
+**Aufgabe 2** ★ Lies aus dem Boxplot Spannweite und Quartilsabstand beider Klassen ab. Welche Klasse streut stärker? Trage $1$ (9a) oder $2$ (9b) ein.
+
+```{math-exercise}
+#| label: k9-stat-kenn-2
+#| mode: numeric
+#| field-labels: Spannweite 9a, Spannweite 9b, Quartilsabstand 9a, Quartilsabstand 9b, stärker
+Spannweite 9a: _[38]
+Spannweite 9b: _[52]
+Quartilsabstand 9a: _[16]
+Quartilsabstand 9b: _[22]
+Streut stärker ($1$ = 9a, $2$ = 9b): _[2]
+```
+
+::: {.hint}
+Minimum und Maximum sind die Enden der Linien, $q_1$ und $q_3$ die Ränder der Box.
+:::
+
+::: {.solution}
+9a: Spannweite $56 - 18 = 38$, Quartilsabstand $46 - 30 = 16$. 9b: Spannweite $60 - 8 = 52$, Quartilsabstand $50 - 28 = 22$. Beide Maße sind in 9b größer, 9b streut stärker.
+:::
+
+**Aufgabe 3** ★★ 🚲 Schulweg: Im Boxplot siehst du die Dauer des Schulwegs nach Verkehrsmittel. Lies Spannweite und Quartilsabstand ab. Bei welchem Verkehrsmittel ist der Quartilsabstand am kleinsten? Trage $1$ (zu Fuß), $2$ (Bus) oder $3$ (Fahrrad) ein.
+
+{{< include _svg/bp_schulweg.html >}}
+
+```{math-exercise}
+#| label: k9-stat-kenn-3
+#| mode: numeric
+#| field-labels: Spannweite zu Fuß, Spannweite Bus, Quartilsabstand zu Fuß, Quartilsabstand Bus, Quartilsabstand Fahrrad, kleinster
+Spannweite zu Fuß: _[22]
+Spannweite Bus: _[22]
+Quartilsabstand zu Fuß: _[7]
+Quartilsabstand Bus: _[10]
+Quartilsabstand Fahrrad: _[5]
+Kleinster Quartilsabstand ($1$ = zu Fuß, $2$ = Bus, $3$ = Fahrrad): _[3]
+```
+
+::: {.hint}
+Zu Fuß und Bus haben dieselbe Spannweite, aber nicht denselben Quartilsabstand. Lies die Boxränder genau ab.
+:::
+
+::: {.solution}
+Zu Fuß: $25 - 3 = 22$ und $15 - 8 = 7$. Bus: $32 - 10 = 22$ und $25 - 15 = 10$. Fahrrad: Quartilsabstand $14 - 9 = 5$, der kleinste.
+:::
+
+**Aufgabe 4** ★★ 🏀 Punkte in sieben Basketballspielen. Spielerin A: 12, 14, 15, 16, 17, 18, 20. Spielerin B: 6, 11, 15, 16, 17, 21, 26. Beide haben den Median $16$. Berechne Spannweite und Quartilsabstand. Wer spielt gleichmäßiger? Trage $1$ (A) oder $2$ (B) ein.
+
+```{math-exercise}
+#| label: k9-stat-kenn-4
+#| mode: numeric
+#| field-labels: Spannweite A, Spannweite B, Quartilsabstand A, Quartilsabstand B, gleichmäßiger
+Spannweite A: _[8]
+Spannweite B: _[20]
+Quartilsabstand A: _[4]
+Quartilsabstand B: _[10]
+Gleichmäßiger ($1$ = A, $2$ = B): _[1]
+```
+
+::: {.hint}
+Bei sieben Werten ist der 4. Wert der Median. Die Quartile sind die mittleren Werte der Hälften (ohne den Median).
+:::
+
+::: {.solution}
+A: $20 - 12 = 8$; $q_1 = 14$, $q_3 = 18$, Quartilsabstand $4$. B: $26 - 6 = 20$; $q_1 = 11$, $q_3 = 21$, Quartilsabstand $10$. A streut weniger, spielt also gleichmäßiger.
+:::
+
+**Aufgabe 5** ★★★ Daten: 4, 5, 6, 6, 7, 8, 9, 60. Berechne Spannweite und Quartilsabstand einmal mit und einmal ohne den Wert 60 (ohne 60 bleiben sieben Werte).
+
+```{math-exercise}
+#| label: k9-stat-kenn-5
+#| mode: numeric
+#| field-labels: Spannweite mit 60, Spannweite ohne 60, Quartilsabstand mit 60, Quartilsabstand ohne 60
+Spannweite mit 60: _[56]
+Spannweite ohne 60: _[5]
+Quartilsabstand mit 60: _[3]
+Quartilsabstand ohne 60: _[3]
+```
+
+::: {.hint}
+Mit 60 sind es acht Werte, ohne 60 sieben. Achte darauf, wie Quartile bei gerader und ungerader Anzahl bestimmt werden.
+:::
+
+::: {.solution}
+Mit 60: Spannweite $56$; $q_1 = \frac{5+6}{2} = 5{,}5$, $q_3 = \frac{8+9}{2} = 8{,}5$, Quartilsabstand $3$. Ohne 60: Spannweite $5$; $q_1 = 5$, $q_3 = 8$, Quartilsabstand $3$. Der Quartilsabstand bleibt gleich, die Spannweite nicht.
+:::
+
+## 2 · Mittelwert oder Median?
+
+Beide Kenngrößen beschreiben „die Mitte“ – aber nicht immer gleich gut.
+
+::: {.merke}
+- **Mittelwert** (Summe geteilt durch Anzahl): nutzt jeden Wert, passt für **Gesamtmengen** und Daten ohne Ausreißer.
+- **Median**: unempfindlich gegen Ausreißer, passt für das **typische** Element.
+- Ist der Mittelwert **größer** als der Median, gibt es einige sehr große Werte; ist er **kleiner**, einige sehr kleine.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mieten vergleichen"}
+Fünf Wohnungen im Haus kosten im Monat (in €) 520, 540, 560, 580 und 1 900 (Dachterrasse). Wie hoch ist die typische Miete?
+
+::: {.schritt frage="Wie groß ist der Mittelwert?"}
+Summe $4\,100$, geteilt durch $5$ ergibt $820$ €.
+:::
+
+::: {.schritt frage="Und der Median?"}
+Geordnet steht $560$ in der Mitte. Median $= 560$ €.
+:::
+
+::: {.schritt}
+Vier von fünf Wohnungen kosten weniger als $600$ €. Der Mittelwert $820$ € beschreibt **keine** typische Wohnung, der Median schon. Die Dachterrasse zieht den Mittelwert nach oben.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 💶 Taschengeld
+
+```{math-exercise}
+#| label: k9-stat-kenn-6
+#| mode: numeric
+#| field-labels: Mittelwert, Median
+#| zufall: |
+#|   x1 = 10..20
+#|   d2 = 1..4
+#|   d3 = 1..4
+#|   d4 = 1..4
+#|   g = 15..40
+#|   x2 = x1 + d2
+#|   x3 = x2 + d3
+#|   x4 = x3 + d4
+#|   x5 = x4 + g
+#|   s = x1 + x2 + x3 + x4 + x5
+#|   bedingung: s % 5 == 0
+Taschengeld in € pro Monat von fünf Jugendlichen: {{x1}}, {{x2}}, {{x3}}, {{x4}}, {{x5}}. Bestimme Mittelwert und Median.
+
+Mittelwert: _[{{s // 5}}] €
+Median: _[{{x3}}] €
+#| loesung
+Mittelwert: ${{s}} : 5 = {{s // 5}}$. Median: der mittlere Wert ${{x3}}$. Der große Wert {{x5}} zieht den Mittelwert nach oben.
+```
+
+::: {.hint}
+Mittelwert: alle Werte addieren und durch $5$ teilen. Median: der Wert in der Mitte der geordneten Liste.
+:::
+
+**Aufgabe 7** ★ Welche Kenngröße passt besser? Trage $1$ (Mittelwert) oder $2$ (Median) ein.
+
+```{math-exercise}
+#| label: k9-stat-kenn-7
+#| mode: numeric
+#| field-labels: a, b, c, d, e
+a) Die typische Monatsmiete in einer Stadt, in der es einige sehr teure Luxuswohnungen gibt. _[2]
+b) Eine Klasse hat insgesamt $240$ € gesammelt und will wissen, wie viel das pro Kind ergibt. _[1]
+c) Das typische Gehalt in einem Start-up, in dem die Gründerin ein Vielfaches der anderen verdient. _[2]
+d) Aus dem durchschnittlichen Stromverbrauch pro Monat soll der Jahresverbrauch berechnet werden. _[1]
+e) Die typische Fahrtdauer einer Buslinie, bei der es vereinzelt Verspätungen von mehreren Stunden gibt. _[2]
+```
+
+::: {.hint}
+Frage dich: Geht es um die **Gesamtmenge** (alle Werte zählen) oder um den **typischen** Wert (Ausreißer sollen nicht stören)?
+:::
+
+::: {.solution}
+a) Median (Luxuswohnungen sind Ausreißer). b) Mittelwert (Gesamtmenge verteilt). c) Median. d) Mittelwert (Summe aller Monate). e) Median.
+:::
+
+**Aufgabe 8** ★★ 👨‍👩‍👧 Eine Klasse mit $20$ Kindern wurde nach der Zahl der Geschwister gefragt:
+
+| Geschwister | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Kinder | 4 | 8 | 5 | 2 | 1 |
+
+Berechne den Mittelwert und den Median der Geschwisterzahl.
+
+```{math-exercise}
+#| label: k9-stat-kenn-8
+#| mode: numeric
+#| field-labels: Mittelwert, Median
+Mittelwert: _[1.4]
+Median: _[1]
+```
+
+::: {.hint}
+Mittelwert: Zahl der Geschwister insgesamt durch Zahl der Kinder. Für den Median zählst du, wo das 10. und das 11. Kind in der geordneten Liste stehen.
+:::
+
+::: {.solution}
+Geschwister insgesamt: $0 \cdot 4 + 1 \cdot 8 + 2 \cdot 5 + 3 \cdot 2 + 4 \cdot 1 = 28$, also Mittelwert $28 : 20 = 1{,}4$. Die ersten $4$ Kinder haben $0$, die nächsten $8$ (Plätze 5 bis 12) haben $1$. Das 10. und 11. Kind haben $1$, der Median ist $1$.
+:::
+
+**Aufgabe 9** ★★ 📱 Die Handyrechnung einer Familie betrug in sieben Monaten (in €): 25, 28, 24, 26, 25, 27 und 85 (Auslandsreise). Berechne Mittelwert (auf Cent runden) und Median. Welcher Wert beschreibt eine normale Monatsrechnung besser? Trage $1$ (Mittelwert) oder $2$ (Median) ein.
+
+```{math-exercise}
+#| label: k9-stat-kenn-9
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Mittelwert, Median, besser
+Mittelwert: _[34.29] €
+Median: _[26] €
+Besser geeignet ($1$ = Mittelwert, $2$ = Median): _[2]
+```
+
+::: {.hint}
+Sieben Werte: Der 4. Wert der geordneten Liste ist der Median.
+:::
+
+::: {.solution}
+Summe $240$, geteilt durch $7$ ergibt $\approx 34{,}29$ €. Median: geordnet 24, 25, 25, 26, 27, 28, 85 → $26$ €. Die Auslandsrechnung hebt den Mittelwert über jede normale Rechnung, der Median ist typischer.
+:::
+
+**Aufgabe 10** ★★★ Was sagt der Vergleich von Mittelwert und Median über die Daten? Trage ein: $1$ = es gibt einige **sehr große** Werte, $2$ = es gibt einige **sehr kleine** Werte, $3$ = die Daten sind etwa symmetrisch.
+
+```{math-exercise}
+#| label: k9-stat-kenn-10
+#| mode: numeric
+#| field-labels: a, b, c
+a) Gehälter einer Firma: Mittelwert $3\,200$ €, Median $2\,700$ €. _[1]
+b) Punkte in einer Klassenarbeit: Mittelwert $18$, Median $23$. _[2]
+c) Körpergrößen einer Klasse: Mittelwert $166$ cm, Median $166$ cm. _[3]
+```
+
+::: {.hint}
+Der Mittelwert wird von Ausreißern in ihre Richtung „gezogen“, der Median nicht.
+:::
+
+::: {.solution}
+a) Mittelwert größer als Median: einige sehr hohe Gehälter. b) Mittelwert kleiner: einige sehr schlechte Arbeiten ziehen den Schnitt nach unten. c) Gleich: etwa symmetrisch.
+:::
+
+**Aufgabe 11** ★★★ 📝 Nach fünf Tests hat Aylin im Durchschnitt (Mittelwert) die Punktzahl $m_1$ erreicht. Nach dem sechsten Test liegt ihr Durchschnitt bei $m_2$. Wie viele Punkte hatte sie im sechsten Test?
+
+```{math-exercise}
+#| label: k9-stat-kenn-11
+#| mode: numeric
+#| field-labels: Punkte im sechsten Test
+#| zufall: |
+#|   m1 = 10..15
+#|   dm = 1..3
+#|   m2 = m1 + dm
+#|   x = 6*m2 - 5*m1
+Nach fünf Tests liegt der Durchschnitt bei {{m1}} Punkten, nach dem sechsten Test bei {{m2}} Punkten.
+
+Punkte im sechsten Test: _[{{x}}]
+#| loesung
+Summe nach fünf Tests: $5 \cdot {{m1}} = {{5*m1}}$. Summe nach sechs Tests: $6 \cdot {{m2}} = {{6*m2}}$. Der sechste Test brachte ${{6*m2}} - {{5*m1}} = {{x}}$ Punkte.
+```
+
+::: {.hint}
+Rechne aus dem Mittelwert zurück auf die **Summe** der Punkte: Mittelwert mal Anzahl.
+:::
+
+## 3 · Datensätze mit Boxplots vergleichen
+
+Beim Vergleich zweier Verteilungen gehst du immer in drei Schritten vor: **Lage** (Median), **Streuung** (Quartilsabstand, Spannweite), **Besonderheiten** (Ausreißer, Symmetrie).
+
+::: {.merke}
+- Höherer Median heißt: die **Mitte** liegt höher. Es heißt **nicht**, dass jeder Wert höher ist.
+- Größeres Maximum heißt nicht „insgesamt besser“.
+- Die Box zeigt immer die mittleren $50\,\%$, egal wie viele Daten es sind.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="9a und 9b im Vergleich"}
+Betrachte den Boxplot der beiden Klassen aus Abschnitt 1. Wie vergleichst du sie?
+
+::: {.schritt frage="Wie unterscheiden sich die Mitten?"}
+Beide haben den Median $38$. Die typische Leistung ist gleich.
+:::
+
+::: {.schritt frage="Und die Streuung?"}
+9b hat Quartilsabstand $22$, 9a nur $16$. In 9b sind die Leistungen **verschiedener**.
+:::
+
+::: {.schritt}
+Aussage: „Gleiche Mitte, aber 9b streut stärker, und 9b hat den besten und den schwächsten Wert.“ Wer nur das Maximum ($60$) nennt, erzählt die halbe Wahrheit.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ ⭐ Klasse A: Median 2,5 und Quartilsabstand 1,0 in der Mathenote. Klasse B: Median 2,5 und Quartilsabstand 2,5. In welcher Klasse sind die Noten **einheitlicher**? (A oder B)
+
+```{math-exercise}
+#| label: k9-stat-box-5
+#| mode: string_ci
+__[A]
+```
+
+::: {.hint}
+Kleiner Quartilsabstand = Daten liegen eng beieinander.
+:::
+
+::: {.solution}
+In **A**.
+:::
+
+**Aufgabe 13** ★ Zum Schulweg-Boxplot (Aufgabe 3): Trage $1$ (zu Fuß), $2$ (Bus) oder $3$ (Fahrrad) ein.
+
+```{math-exercise}
+#| label: k9-stat-kenn-12
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) Welches Verkehrsmittel hat den längsten Median? _[2]
+b) Welches hat den größten Quartilsabstand? _[2]
+c) Bei welchem gibt es die kürzeste Wegzeit überhaupt (Minimum)? _[1]
+d) Bei welchem ist die längste Wegzeit überhaupt am größten (Maximum)? _[2]
+```
+
+::: {.hint}
+Median = Strich in der Box, Quartilsabstand = Breite der Box, Minimum und Maximum = Enden der Linien.
+:::
+
+::: {.solution}
+a) Bus (Median $20$). b) Bus (Box $15$ bis $25$). c) Zu Fuß (Minimum $3$). d) Bus (Maximum $32$).
+:::
+
+**Aufgabe 14** ★★ Aussagen zum Mathetest-Boxplot von 9a und 9b (Abschnitt 1). Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k9-stat-kenn-13
+#| mode: numeric
+#| field-labels: a, b, c, d, e
+a) Beide Klassen haben denselben Median. _[1]
+b) 9b hat die höhere Maximalpunktzahl, also ist 9b insgesamt besser. _[0]
+c) In 9b streuen die Punkte stärker als in 9a. _[1]
+d) Mindestens drei Viertel der Klasse 9a erreichten mindestens $30$ Punkte. _[1]
+e) In 9a erreichte jede Schülerin und jeder Schüler mehr als $18$ Punkte. _[0]
+```
+
+::: {.hint}
+Ein Viertel der Daten liegt links von $q_1$, drei Viertel liegen rechts davon. Prüfe bei „mehr als“ und „mindestens“ den Randwert.
+:::
+
+::: {.solution}
+a) Beide $38$. b) Ein einzelnes Maximum sagt nichts über „insgesamt besser“. c) Quartilsabstand $22$ gegen $16$. d) $q_1 = 30$: drei Viertel haben mindestens $30$. e) Das Minimum ist $18$, also hat mindestens eine Person genau $18$.
+:::
+
+**Aufgabe 15** ★★ 🍕 Zwei Pizzadienste wurden je 50-mal getestet (Lieferzeit in Minuten). Dienst A: Minimum 18, $q_1 = 22$, Median 26, $q_3 = 30$, Maximum 45. Dienst B: Minimum 15, $q_1 = 24$, Median 26, $q_3 = 28$, Maximum 38. Berechne Spannweite und Quartilsabstand. Bei welchem Dienst ist die Lieferzeit verlässlicher? Trage $1$ (A) oder $2$ (B) ein.
+
+```{math-exercise}
+#| label: k9-stat-kenn-14
+#| mode: numeric
+#| field-labels: Spannweite A, Spannweite B, Quartilsabstand A, Quartilsabstand B, verlässlicher
+Spannweite A: _[27]
+Spannweite B: _[23]
+Quartilsabstand A: _[8]
+Quartilsabstand B: _[4]
+Verlässlicher ($1$ = A, $2$ = B): _[2]
+```
+
+::: {.hint}
+Gleicher Median heißt: gleiche typische Lieferzeit. Verlässlich ist, wer wenig streut.
+:::
+
+::: {.solution}
+A: $45 - 18 = 27$ und $30 - 22 = 8$. B: $38 - 15 = 23$ und $28 - 24 = 4$. B hat bei gleichem Median die kleinere Streuung und ist verlässlicher.
+:::
+
+**Aufgabe 16** ★★★ Im Boxplot der Mathetests (Abschnitt 1) schrieben $24$ Kinder aus 9a und $28$ Kinder aus 9b mit. Wie viele Kinder liegen ungefähr in diesen Bereichen?
+
+```{math-exercise}
+#| label: k9-stat-kenn-15
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) In der Box von 9a: _[12] Kinder
+b) In der Box von 9b: _[14] Kinder
+c) In 9a unter $30$ Punkten: _[6] Kinder
+d) In 9b über $50$ Punkten: _[7] Kinder
+```
+
+::: {.hint}
+Zwischen je zwei Markierungen (Minimum, $q_1$, Median, $q_3$, Maximum) liegt ein Viertel der Kinder.
+:::
+
+::: {.solution}
+a) Die Box enthält die Hälfte: $12$. b) Hälfte von $28$ ist $14$. c) Unter $q_1 = 30$ liegt ein Viertel: $6$. d) Über $q_3 = 50$ liegt ein Viertel von $28$, also $7$.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Klasse 9a (20 Kinder) hatte im Test den Notendurchschnitt $3{,}0$, Klasse 9b (30 Kinder) den Notendurchschnitt $2{,}0$. Wie lautet der Notendurchschnitt aller $50$ Kinder zusammen? (Nicht einfach $2{,}5$ nehmen!)
+
+```{math-exercise}
+#| label: k9-stat-kenn-16
+#| mode: numeric
+#| field-labels: Gesamtdurchschnitt
+Gesamtdurchschnitt: _[2.4]
+```
+
+::: {.hint}
+Rechne beide Durchschnitte in die **Notensumme** der Klasse um, addiere und teile durch die Gesamtzahl der Kinder.
+:::
+
+::: {.solution}
+Notensumme 9a: $20 \cdot 3 = 60$. 9b: $30 \cdot 2 = 60$. Zusammen $120$ geteilt durch $50$ ergibt $2{,}4$. Der Durchschnitt liegt näher an 9b, weil dort mehr Kinder mitgeschrieben haben.
+:::
