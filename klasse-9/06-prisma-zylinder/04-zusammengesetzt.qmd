@@ -1,0 +1,502 @@
+---
+title: "Zusammengesetzte Körper"
+description: "Volumen und Oberfläche von Körpern, die aus mehreren Teilen bestehen."
+engine: markdown
+---
+
+Ein Haus ist ein Quader mit einem Prisma als Dach, ein Turm trägt eine Pyramide, ein Betonrohr hat ein Loch. Im Alltag sind Körper selten „rein“. Der Trick: Zerlege den Körper in Teile, die du schon kennst (Quader, Prisma, Zylinder, Pyramide), rechne jedes Teil einzeln und setze das Ergebnis dann zusammen.
+
+Rechne mit der **π-Taste**; wer mit $3{,}14$ rechnet, wird ebenfalls als richtig gewertet. Runde so, wie es in der Aufgabe steht.
+
+## 1 · Volumen zusammengesetzter Körper
+
+{{< include _svg/haus.html >}}
+
+Das Haus besteht aus einem **Quader** (Grundfläche $b \cdot l$, Höhe $w$) und einem **Dachprisma** (Dreieck mit Grundseite $b$ und Höhe $d$, Länge $l$).
+
+::: {.merke}
+- **Anbauen:** Teilvolumen **addieren**
+- **Aushöhlen:** Volumen des Lochs **abziehen**
+- Zuerst jedes Teil benennen, dann rechnen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Haus mit Satteldach"}
+Ein Haus ist $b = 8\,\text{m}$ breit, $l = 10\,\text{m}$ lang und hat $w = 3\,\text{m}$ hohe Wände. Das Dach (Prisma mit Dreieck als Grundfläche) ist $d = 2\,\text{m}$ hoch. Wie groß ist das Volumen des Hauses?
+
+::: {.schritt frage="Aus welchen zwei Körpern besteht das Haus?"}
+Aus einem Quader (Wände) und einem Dreiecksprisma (Dach).
+:::
+
+::: {.schritt}
+Quader: $V_1 = 8 \cdot 10 \cdot 3 = 240\,\text{m}^3$
+:::
+
+::: {.schritt}
+Dach: $G = \dfrac{1}{2} \cdot 8 \cdot 2 = 8\,\text{m}^2$, $V_2 = G \cdot l = 8 \cdot 10 = 80\,\text{m}^3$
+:::
+
+::: {.schritt}
+Zusammen: $V = V_1 + V_2 = 240 + 80 = 320\,\text{m}^3$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Haus
+
+```{math-exercise}
+#| label: k9-prisma-z1
+#| field-labels: Quader, Dach, Gesamt
+#| zufall: |
+#|   b = {6, 8, 10}
+#|   w = {3, 4}
+#|   d = {2, 3}
+#|   l = {8, 10, 12}
+Ein Haus ist ${{b}}\,\text{m}$ breit und ${{l}}\,\text{m}$ lang. Die Wände sind ${{w}}\,\text{m}$ hoch, das Dach (Prisma mit einem Dreieck als Grundfläche) steigt noch ${{d}}\,\text{m}$ darüber. Berechne die Volumen von Quader und Dach und das Gesamtvolumen.
+
+Quader: _[{{b*w*l}}] m³
+Dach: _[{{b*d*l//2}}] m³
+Gesamt: _[{{b*w*l+b*d*l//2}}] m³
+#| loesung
+Quader: ${{b}} \cdot {{l}} \cdot {{w}} = {{b*w*l}}\,\text{m}^3$. Dach: $\dfrac{1}{2} \cdot {{b}} \cdot {{d}} \cdot {{l}} = {{b*d*l//2}}\,\text{m}^3$. Gesamt: ${{b*w*l}} + {{b*d*l//2}} = {{b*w*l+b*d*l//2}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Das Dach ist ein Prisma: Dreiecksfläche mal Hauslänge.
+:::
+
+**Aufgabe 2** ★ Turm mit Pyramidendach
+
+{{< include _svg/turm.html >}}
+
+```{math-exercise}
+#| label: k9-prisma-z2
+#| zufall: |
+#|   a = {3, 6, 9}
+#|   H = {9, 12, 15}
+#|   h = {3, 4, 5, 6}
+Ein Turm hat ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{m}$ als Grundfläche und ist bis zum Dachansatz $H = {{H}}\,\text{m}$ hoch. Darauf sitzt eine Pyramide als Dach mit der Höhe $h = {{h}}\,\text{m}$. Wie groß ist das Gesamtvolumen?
+
+$V =$ _[{{a*a*H+a*a*h//3}}] m³
+#| loesung
+Quader: ${{a}}^2 \cdot {{H}} = {{a*a*H}}\,\text{m}^3$. Pyramide: $\dfrac{1}{3} \cdot {{a}}^2 \cdot {{h}} = {{a*a*h//3}}\,\text{m}^3$. Zusammen: ${{a*a*H+a*a*h//3}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Quader plus Pyramide. Die Höhe $h$ gehört nur zur Pyramide.
+:::
+
+**Aufgabe 3** ★★ Betonrohr
+
+{{< include _svg/rohr.html >}}
+
+```{math-exercise}
+#| label: k9-prisma-z3
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   R = {10, 12, 15}
+#|   r = {5, 6, 7}
+#|   bedingung: R - r >= 3
+#|   h = {100, 120, 150}
+#|   PI = 3.14159265
+#|   V = PI*(R*R - r*r)*h/1000
+Ein Betonrohr hat außen den Radius $R = {{R}}\,\text{cm}$, innen den Radius $r = {{r}}\,\text{cm}$ und ist ${{h}}\,\text{cm}$ lang. Wie viel Beton steckt im Rohr (in $\text{dm}^3$, auf eine Nachkommastelle)?
+
+Beton: _[{{round(V,1)}}] dm³
+#| loesung
+Das Rohr ist ein großer Zylinder, aus dem ein kleiner Zylinder herausgeschnitten wurde: $V = \pi R^2 h - \pi r^2 h = \pi \cdot ({{R}}^2 - {{r}}^2) \cdot {{h}} \approx {{round(PI*(R*R-r*r)*h,0)}}\,\text{cm}^3 \approx {{round(V,1)}}\,\text{dm}^3$ (denn $1000\,\text{cm}^3 = 1\,\text{dm}^3$).
+```
+
+::: {.hint}
+Außen-Zylinder minus Innen-Zylinder. Die Länge des Rohrs ist bei beiden gleich.
+:::
+
+**Aufgabe 4** ★★ Betonsockel mit Loch
+
+```{math-exercise}
+#| label: k9-prisma-z4
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   a = {30, 40, 50}
+#|   h = {20, 25, 30}
+#|   r = {4, 5, 6}
+#|   PI = 3.14159265
+#|   V = a*a*h - PI*r*r*h
+Ein Betonsockel ist ein Quader mit quadratischer Grundfläche (${{a}}\,\text{cm}$ Seitenlänge) und ${{h}}\,\text{cm}$ Höhe. Mitten hindurch wurde ein zylinderförmiges Loch mit dem Radius ${{r}}\,\text{cm}$ gebohrt (von oben bis unten). Wie groß ist das Volumen des Sockels (ganze $\text{cm}^3$)?
+
+$V \approx$ _[{{round(V,0)}}] cm³
+#| loesung
+Quader: ${{a}}^2 \cdot {{h}} = {{a*a*h}}\,\text{cm}^3$. Loch: $\pi \cdot {{r}}^2 \cdot {{h}} \approx {{round(PI*r*r*h,1)}}\,\text{cm}^3$. Sockel: ${{a*a*h}} - {{round(PI*r*r*h,1)}} \approx {{round(V,0)}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Das Loch ist ein Zylinder, der genau so hoch ist wie der Quader. Sein Volumen muss abgezogen werden.
+:::
+
+**Aufgabe 5** ★★★ 🪜 Betontreppe
+
+```{math-exercise}
+#| label: k9-prisma-z5
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   st = {16, 17, 18}
+#|   t = {25, 30, 35}
+#|   B = {100, 120, 150}
+#|   V = B*t*6*st/1000
+Eine massive Betontreppe hat drei Stufen und ist ${{B}}\,\text{cm}$ breit. Jede Stufe ist ${{t}}\,\text{cm}$ tief. Die erste Stufe ist ${{st}}\,\text{cm}$ hoch, die zweite insgesamt $2 \cdot {{st}}\,\text{cm}$, die dritte insgesamt $3 \cdot {{st}}\,\text{cm}$ (jeweils vom Boden aus gemessen). Wie viele Liter Beton braucht man?
+
+Beton: _[{{V}}] l
+#| loesung
+Man kann die Treppe in drei Quader zerlegen, jeder ist ${{B}}\,\text{cm}$ breit und ${{t}}\,\text{cm}$ tief, mit den Höhen ${{st}}$, ${{2*st}}$ und ${{3*st}}\,\text{cm}$. Zusammen: ${{B}} \cdot {{t}} \cdot ({{st}} + {{2*st}} + {{3*st}}) = {{B*t*6*st}}\,\text{cm}^3 = {{V}}\,\text{l}$ (denn $1000\,\text{cm}^3 = 1\,\text{l}$).
+```
+
+::: {.hint}
+Zerlege die Treppe in drei Quader mit gleicher Breite und Tiefe, aber verschiedener Höhe.
+:::
+
+**Aufgabe 6** ★★★ 🌱 Folientunnel
+
+```{math-exercise}
+#| label: k9-prisma-z6
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   b = {2, 3, 4}
+#|   w = {1.5, 1.8, 2}
+#|   l = {6, 8, 10}
+#|   PI = 3.14159265
+#|   V = (b*w + PI*b*b/8)*l
+Ein Folientunnel für Gemüse hat einen Querschnitt aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{w}}\,\text{m}$ hoch) mit einem aufgesetzten Halbkreis (Durchmesser ${{b}}\,\text{m}$). Der Tunnel ist ${{l}}\,\text{m}$ lang. Wie groß ist sein Volumen (auf eine Nachkommastelle)?
+
+$V \approx$ _[{{round(V,1)}}] m³
+#| loesung
+Der Tunnel ist ein Prisma. Querschnitt: Rechteck ${{b}} \cdot {{w}} = {{round(b*w,2)}}\,\text{m}^2$ plus Halbkreis $\dfrac{1}{2} \cdot \pi \cdot {{b/2}}^2 \approx {{round(PI*b*b/8,3)}}\,\text{m}^2$. Volumen: $G \cdot l \approx {{round(b*w+PI*b*b/8,3)}} \cdot {{l}} \approx {{round(V,1)}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Der Querschnitt ist die Grundfläche des Prismas: Rechteck plus halber Kreis. Der Radius ist die Hälfte der Breite.
+:::
+
+## 2 · Oberfläche zusammengesetzter Körper
+
+Bei der Oberfläche darfst du **nicht einfach alle Teilflächen addieren**. Wo zwei Teile aneinanderstoßen, liegt eine Fläche innen und gehört nicht zur Außenhaut.
+
+::: {.merke}
+- Nur Flächen zählen, die man von **außen** sehen kann.
+- Wo Teile zusammenstoßen, **entfallen** die Berührflächen.
+- Bei Hohlkörpern (Rohr) zählt die **Innenfläche** mit.
+- Den Boden nur mitrechnen, wenn er auch zur Außenhaut gehört.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Turm mit Pyramidendach"}
+Ein Turm hat ein Quadrat mit $a = 6\,\text{m}$ als Grundfläche und ist $H = 10\,\text{m}$ hoch. Darauf sitzt ein Pyramidendach mit der Höhe $h = 4\,\text{m}$. Wie groß ist die Außenfläche (Boden eingeschlossen)?
+
+::: {.schritt frage="Welche Flächen gehören zur Außenhaut?"}
+Boden, vier Wände (Quader-Mantel) und das Dach (Pyramiden-Mantel). Der Quader-Deckel und die Pyramiden-Grundfläche liegen innen und entfallen.
+:::
+
+::: {.schritt}
+Boden: $6^2 = 36\,\text{m}^2$. Wände: $4 \cdot 6 \cdot 10 = 240\,\text{m}^2$.
+:::
+
+::: {.schritt}
+Seitenhöhe: $h_s = \sqrt{4^2 + 3^2} = 5\,\text{m}$. Dach: $2 \cdot 6 \cdot 5 = 60\,\text{m}^2$.
+:::
+
+::: {.schritt}
+$O = 36 + 240 + 60 = 336\,\text{m}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Turm
+
+```{math-exercise}
+#| label: k9-prisma-z7
+#| field-labels: Seitenhöhe, Oberfläche
+#| zufall: |
+#|   t = {1, 2, 3}
+#|   p = t == 1 and 3 or (t == 2 and 6 or 5)
+#|   q = t == 1 and 4 or (t == 2 and 8 or 12)
+#|   c = t == 1 and 5 or (t == 2 and 10 or 13)
+#|   a = 2*p
+#|   H = 8..15
+#|   bedingung: H >= a
+Ein Turm hat ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{m}$ als Grundfläche und ist bis zum Dachansatz $H = {{H}}\,\text{m}$ hoch. Das Pyramidendach ist $h = {{q}}\,\text{m}$ hoch. Berechne die Seitenhöhe des Dachs und die Außenfläche des Turms (Boden eingeschlossen).
+
+Seitenhöhe: _[{{c}}] m
+Oberfläche: _[{{a*a+4*a*H+2*a*c}}] m²
+#| loesung
+$h_s = \sqrt{ {{q}}^2 + {{p}}^2 } = {{c}}\,\text{m}$. Boden: ${{a*a}}\,\text{m}^2$, Wände: $4 \cdot {{a}} \cdot {{H}} = {{4*a*H}}\,\text{m}^2$, Dach: $2 \cdot {{a}} \cdot {{c}} = {{2*a*c}}\,\text{m}^2$. $O = {{a*a+4*a*H+2*a*c}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Wände und Dach sind Mäntel. Quader-Deckel und Pyramidengrundfläche liegen innen und zählen nicht.
+:::
+
+**Aufgabe 2** ★★ Rohr
+
+```{math-exercise}
+#| label: k9-prisma-z8
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   R = {5, 6, 8}
+#|   r = {3, 4, 5}
+#|   bedingung: r < R
+#|   h = {20, 30, 40}
+#|   PI = 3.14159265
+#|   O = 2*PI*R*h + 2*PI*r*h + 2*PI*(R*R-r*r)
+Ein Metallrohr hat außen den Radius $R = {{R}}\,\text{cm}$, innen den Radius $r = {{r}}\,\text{cm}$ und ist ${{h}}\,\text{cm}$ lang. Wie groß ist seine gesamte Oberfläche – außen, innen und die beiden ringförmigen Enden (ganze $\text{cm}^2$)?
+
+$O \approx$ _[{{round(O,0)}}] cm²
+#| loesung
+Außenmantel: $2\pi \cdot {{R}} \cdot {{h}} \approx {{round(2*PI*R*h,1)}}$, Innenmantel: $2\pi \cdot {{r}} \cdot {{h}} \approx {{round(2*PI*r*h,1)}}$, zwei Ringe: $2 \cdot \pi \cdot ({{R}}^2 - {{r}}^2) \approx {{round(2*PI*(R*R-r*r),1)}}$. Zusammen $\approx {{round(O,0)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Es sind vier Teile: Außenmantel, Innenmantel und zwei Kreisringe (Rohrenden).
+:::
+
+**Aufgabe 3** ★★ 🏠 Haus
+
+```{math-exercise}
+#| label: k9-prisma-z9
+#| field-labels: Dachfläche, Wände und Giebel
+#| zufall: |
+#|   k = {1, 1.5, 2}
+#|   b = 8*k
+#|   d = 3*k
+#|   s = 5*k
+#|   w = {3, 4}
+#|   l = {8, 10, 12}
+Ein Haus ist ${{b}}\,\text{m}$ breit und ${{l}}\,\text{m}$ lang. Die Wände sind ${{w}}\,\text{m}$ hoch, das Satteldach ist in der Mitte ${{d}}\,\text{m}$ höher; die Dachschrägen sind je ${{s}}\,\text{m}$ lang (Traufe bis First). Wie groß ist die Dachfläche (zwei Schrägen)? Wie groß sind die vier Wände einschließlich der zwei dreieckigen Giebelflächen?
+
+Dachfläche: _[{{2*s*l}}] m²
+Wände und Giebel: _[{{2*w*(b+l)+b*d}}] m²
+#| loesung
+Dach: zwei Rechtecke ${{s}}\,\text{m} \times {{l}}\,\text{m}$, also $2 \cdot {{s}} \cdot {{l}} = {{2*s*l}}\,\text{m}^2$. Wände: $2 \cdot {{w}} \cdot ({{b}} + {{l}}) = {{2*w*(b+l)}}\,\text{m}^2$. Zwei Giebeldreiecke: $2 \cdot \dfrac{1}{2} \cdot {{b}} \cdot {{d}} = {{b*d}}\,\text{m}^2$. Wände und Giebel: ${{2*w*(b+l)+b*d}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Dach und Wände getrennt rechnen. Die beiden Giebel sind zwei gleiche Dreiecke mit Grundseite $b$.
+:::
+
+**Aufgabe 4** ★★★ 🏭 Lagerhalle mit Tonnendach
+
+```{math-exercise}
+#| label: k9-prisma-z10
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   b = {8, 10, 12}
+#|   w = {3, 4}
+#|   l = {15, 20, 25}
+#|   PI = 3.14159265
+#|   A = 2*w*l + PI*b*l/2 + 2*b*w + PI*b*b/4
+Eine Lagerhalle hat einen Querschnitt aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{w}}\,\text{m}$ hoch) mit aufgesetztem Halbkreis (Durchmesser ${{b}}\,\text{m}$) und ist ${{l}}\,\text{m}$ lang. Sie wird außen komplett gestrichen: die beiden langen Wände, das gewölbte Dach und die beiden Stirnseiten (jeweils Rechteck mit aufgesetztem Halbkreis). Der Boden bleibt unbehandelt. Wie viele Quadratmeter sind das (ganze Zahl)?
+
+Fläche: _[{{round(A,0)}}] m²
+#| loesung
+$r = {{b/2}}\,\text{m}$. Lange Wände: $2 \cdot {{w}} \cdot {{l}} = {{2*w*l}}$. Gewölbtes Dach: halber Mantel $\dfrac{1}{2} \cdot 2\pi r \cdot {{l}} = \pi \cdot {{b/2}} \cdot {{l}} \approx {{round(PI*b*l/2,1)}}$. Zwei Stirnseiten: $2 \cdot ({{b}} \cdot {{w}} + \tfrac{1}{2}\pi {{b/2}}^2) = {{2*b*w}} + {{round(PI*b*b/4,1)}}$. Zusammen $\approx {{round(A,0)}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Es sind vier Teile: zwei lange Wände, das halbe Rohr als Dach und zwei Stirnseiten. Der Boden zählt nicht.
+:::
+
+**Aufgabe 5** ★★★ Betonsockel mit Loch
+
+```{math-exercise}
+#| label: k9-prisma-z11
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   a = {30, 40, 50}
+#|   h = {20, 25, 30}
+#|   r = {4, 5, 6}
+#|   PI = 3.14159265
+#|   O = 2*a*a + 4*a*h - 2*PI*r*r + 2*PI*r*h
+Ein Betonsockel ist ein Quader mit quadratischer Grundfläche (${{a}}\,\text{cm}$ Seitenlänge) und ${{h}}\,\text{cm}$ Höhe. Von oben nach unten geht ein zylinderförmiges Loch mit dem Radius ${{r}}\,\text{cm}$ hindurch. Wie groß ist die gesamte Oberfläche, die man streichen müsste (auch im Loch, ganze $\text{cm}^2$)?
+
+$O \approx$ _[{{round(O,0)}}] cm²
+#| loesung
+Quader: $2 \cdot {{a}}^2 + 4 \cdot {{a}} \cdot {{h}} = {{2*a*a+4*a*h}}\,\text{cm}^2$. Oben und unten fehlen zwei Kreise: $-2\pi \cdot {{r}}^2 \approx -{{round(2*PI*r*r,1)}}$. Dafür kommt der Mantel des Lochs dazu: $+2\pi \cdot {{r}} \cdot {{h}} \approx +{{round(2*PI*r*h,1)}}$. Zusammen $\approx {{round(O,0)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Das Loch nimmt oben und unten je eine Kreisfläche weg, schafft aber im Inneren eine neue Fläche: den Lochmantel.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt entscheidest du: Volumen oder Oberfläche? Welcher Körper steckt dahinter, und aus welchen Teilen besteht er? Manchmal sind beide Größen gesucht.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Spielhaus mit Pyramidendach"}
+Ein Spielhaus ist ein Quader (Grundfläche $4\,\text{m} \times 4\,\text{m}$, Wandhöhe $2\,\text{m}$) mit einem Pyramidendach der Höhe $1{,}5\,\text{m}$. Wie viel Luft ist im Haus? Wie viel Dachfläche muss gedeckt werden?
+
+::: {.schritt frage="Welche Größe gehört zur Luft, welche zum Dach?"}
+Luft: **Volumen** (Quader + Pyramide). Dachfläche: **Mantel** der Pyramide.
+:::
+
+::: {.schritt}
+$V = 4 \cdot 4 \cdot 2 + \dfrac{1}{3} \cdot 4^2 \cdot 1{,}5 = 32 + 8 = 40\,\text{m}^3$
+:::
+
+::: {.schritt}
+Seitenhöhe: $h_s = \sqrt{1{,}5^2 + 2^2} = 2{,}5\,\text{m}$. Dachfläche: $M = 2 \cdot 4 \cdot 2{,}5 = 20\,\text{m}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ ⛺ Pyramidenzelt
+
+```{math-exercise}
+#| label: k9-prisma-z12
+#| field-labels: Luftraum, Planenfläche
+#| zufall: |
+#|   t = {1, 2, 3}
+#|   a = t == 1 and 3 or (t == 2 and 6 or 4)
+#|   h = t == 1 and 2 or (t == 2 and 4 or 1.5)
+#|   hs = t == 1 and 2.5 or (t == 2 and 5 or 2.5)
+Ein Zelt hat die Form einer Pyramide mit quadratischem Boden (Seitenlänge ${{a}}\,\text{m}$). In der Mitte ist es ${{h}}\,\text{m}$ hoch. Wie viel Luft ($\text{m}^3$) steckt im Zelt? Wie groß ist die Plane, die alle vier Seiten bedeckt (Boden nicht mitgerechnet, $\text{m}^2$)?
+
+Luftraum: _[{{round(a*a*h/3,2)}}] m³
+Planenfläche: _[{{2*a*hs}}] m²
+#| loesung
+Luft: $V = \dfrac{1}{3} \cdot {{a}}^2 \cdot {{h}} = {{round(a*a*h/3,2)}}\,\text{m}^3$. Seitenhöhe: $h_s = \sqrt{ {{h}}^2 + {{a/2}}^2 } = {{hs}}\,\text{m}$, Plane: $2 \cdot {{a}} \cdot {{hs}} = {{2*a*hs}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Luft = Volumen. Für die Plane brauchst du den Mantel und damit die Seitenhöhe.
+:::
+
+**Aufgabe 2** ★★ 🎂 Torte
+
+```{math-exercise}
+#| label: k9-prisma-z13
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Teig, Glasur
+#| zufall: |
+#|   d = {20, 24, 26, 28}
+#|   h = {6, 8, 10}
+#|   PI = 3.14159265
+Eine runde Torte (Zylinder) hat den Durchmesser ${{d}}\,\text{cm}$ und ist ${{h}}\,\text{cm}$ hoch. Wie viel Teig steckt in der Torte (in Milliliter, ganze Zahl)? Wie groß ist die Fläche, die mit Glasur bedeckt wird, wenn Deckel und Mantel überzogen werden (ganze $\text{cm}^2$)?
+
+Teig: _[{{round(PI*(d/2)*(d/2)*h,0)}}] ml
+Glasur: _[{{round(PI*(d/2)*(d/2)+PI*d*h,0)}}] cm²
+#| loesung
+$r = {{d/2}}\,\text{cm}$. Teig = Volumen: $\pi \cdot {{d/2}}^2 \cdot {{h}} \approx {{round(PI*(d/2)*(d/2)*h,0)}}\,\text{cm}^3 = {{round(PI*(d/2)*(d/2)*h,0)}}\,\text{ml}$. Glasur: Deckel $\pi \cdot {{d/2}}^2 \approx {{round(PI*(d/2)*(d/2),1)}}$ plus Mantel $\pi \cdot {{d}} \cdot {{h}} \approx {{round(PI*d*h,1)}}$, zusammen $\approx {{round(PI*(d/2)*(d/2)+PI*d*h,0)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Teig steckt im Inneren (Volumen). Die Glasur liegt oben und rundherum, aber nicht unten – wie viele Kreise?
+:::
+
+**Aufgabe 3** ★★ 🕯️ Kerze
+
+```{math-exercise}
+#| label: k9-prisma-z14
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Volumen, Masse
+#| zufall: |
+#|   d = {5, 6, 7, 8}
+#|   h = {10, 12, 15, 20}
+#|   PI = 3.14159265
+#|   V = PI*(d/2)*(d/2)*h
+Eine zylinderförmige Kerze hat den Durchmesser ${{d}}\,\text{cm}$ und ist ${{h}}\,\text{cm}$ hoch. Wachs hat die Dichte $0{,}9\,\text{g}$ pro $\text{cm}^3$. Wie groß ist das Volumen der Kerze (ganze $\text{cm}^3$)? Wie schwer ist sie (ganze Gramm)?
+
+Volumen: _[{{round(V,0)}}] cm³
+Masse: _[{{round(0.9*V,0)}}] g
+#| loesung
+$V = \pi \cdot {{d/2}}^2 \cdot {{h}} \approx {{round(V,0)}}\,\text{cm}^3$. Masse: $0{,}9\,\text{g/cm}^3 \cdot {{round(V,1)}}\,\text{cm}^3 \approx {{round(0.9*V,0)}}\,\text{g}$.
+```
+
+::: {.hint}
+Die Masse bekommst du, indem du das Volumen mit der Dichte malnimmst.
+:::
+
+**Aufgabe 4** ★★★ 🏰 Wachturm
+
+```{math-exercise}
+#| label: k9-prisma-z15
+#| field-labels: Rauminhalt, Dachfläche
+#| zufall: |
+#|   t = {1, 2, 3}
+#|   a = t == 1 and 6 or (t == 2 and 8 or 12)
+#|   h = t == 1 and 4 or (t == 2 and 3 or 5)
+#|   hs = t == 1 and 5 or (t == 2 and 5 or 13)
+#|   H = {6, 8, 9}
+Ein Wachturm hat einen quadratischen Grundriss mit der Seitenlänge ${{a}}\,\text{m}$. Die Wände sind ${{H}}\,\text{m}$ hoch, darauf sitzt ein pyramidenförmiges Dach mit der Höhe ${{h}}\,\text{m}$. Wie groß ist der gesamte Rauminhalt (Turm und Dachraum)? Wie groß ist die Dachfläche?
+
+Rauminhalt: _[{{a*a*H+a*a*h//3}}] m³
+Dachfläche: _[{{2*a*hs}}] m²
+#| loesung
+Rauminhalt: ${{a}}^2 \cdot {{H}} + \dfrac{1}{3} \cdot {{a}}^2 \cdot {{h}} = {{a*a*H}} + {{a*a*h//3}} = {{a*a*H+a*a*h//3}}\,\text{m}^3$. Seitenhöhe: $h_s = \sqrt{ {{h}}^2 + {{a/2}}^2 } = {{hs}}\,\text{m}$, Dachfläche: $2 \cdot {{a}} \cdot {{hs}} = {{2*a*hs}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Der Rauminhalt braucht Volumen (Quader plus Pyramide), die Dachfläche den Mantel der Pyramide mit Seitenhöhe.
+:::
+
+**Aufgabe 5** ★★★ Kunststoffrohr
+
+```{math-exercise}
+#| label: k9-prisma-z16
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Wasser, Kunststoff
+#| zufall: |
+#|   R = {5, 6, 8}
+#|   wd = {0.5, 1}
+#|   L = {1, 2, 3}
+#|   PI = 3.14159265
+#|   r = R - wd
+#|   Vi = PI*r*r*L*100/1000
+#|   Vk = PI*(R*R-r*r)*L*100/1000
+Ein Kunststoffrohr hat außen den Radius ${{R}}\,\text{cm}$, die Wand ist ${{wd}}\,\text{cm}$ dick, und das Rohr ist ${{L}}\,\text{m}$ lang. Wie viele Liter Wasser passen hinein (auf eine Nachkommastelle)? Wie viel Kunststoff steckt in der Rohrwand (in $\text{dm}^3$, auf eine Nachkommastelle)?
+
+Wasser: _[{{round(Vi,1)}}] l
+Kunststoff: _[{{round(Vk,1)}}] dm³
+#| loesung
+Innenradius: $r = {{R}} - {{wd}} = {{r}}\,\text{cm}$, Länge ${{L*100}}\,\text{cm}$. Wasser: $\pi \cdot {{r}}^2 \cdot {{L*100}} \approx {{round(PI*r*r*L*100,0)}}\,\text{cm}^3 \approx {{round(Vi,1)}}\,\text{l}$. Kunststoff: $\pi \cdot ({{R}}^2 - {{r}}^2) \cdot {{L*100}} \approx {{round(PI*(R*R-r*r)*L*100,0)}}\,\text{cm}^3 \approx {{round(Vk,1)}}\,\text{dm}^3$.
+```
+
+::: {.hint}
+Das Wasser füllt nur den Innenzylinder (Innenradius = Außenradius minus Wanddicke). Der Kunststoff ist der Unterschied zwischen Außen- und Innenzylinder.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Abfall beim Drehen
+
+```{math-exercise}
+#| label: k9-prisma-z17
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Zylinder, Abfall
+#| zufall: |
+#|   a = {8, 10, 12}
+#|   PI = 3.14159265
+Aus einem Holzwürfel mit der Kantenlänge ${{a}}\,\text{cm}$ wird der **größtmögliche Zylinder** gedreht (gleiche Höhe wie der Würfel). Wie groß ist das Volumen des Zylinders (auf eine Nachkommastelle)? Wie viel Prozent des Holzes sind Abfall (auf eine Nachkommastelle)?
+
+Zylinder: _[{{round(PI*a*a*a/4,1)}}] cm³
+Abfall: _[21.5] %
+#| loesung
+Der Zylinder hat den Durchmesser ${{a}}\,\text{cm}$, also $r = {{a/2}}\,\text{cm}$ und die Höhe ${{a}}\,\text{cm}$: $V = \pi \cdot {{a/2}}^2 \cdot {{a}} \approx {{round(PI*a*a*a/4,1)}}\,\text{cm}^3$. Der Würfel hat ${{a*a*a}}\,\text{cm}^3$. Abfall: $\dfrac{ {{a*a*a}} - {{round(PI*a*a*a/4,1)}} }{ {{a*a*a}} } \approx 21{,}5\,\%$ – bei jedem Würfel gleich, denn der Anteil ist $1 - \frac{\pi}{4}$.
+```
+
+::: {.hint}
+Der größte Zylinder berührt alle vier Seitenflächen: Sein Durchmesser ist so groß wie die Würfelkante.
+:::

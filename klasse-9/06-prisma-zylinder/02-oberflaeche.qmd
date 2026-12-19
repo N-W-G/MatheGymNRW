@@ -1,0 +1,513 @@
+---
+title: "Oberfläche von Prisma und Zylinder"
+description: "Netze, Mantel und Oberfläche von Prismen und Zylindern."
+engine: markdown
+---
+
+Wenn du ein Geschenk einpackst, eine Dose beklebst oder einen Tank streichst, brauchst du nicht das Volumen, sondern die **Oberfläche**: die Größe der gesamten „Haut“ des Körpers. In dieser Lektion rechnest du sie für Prismen und Zylinder aus. Dabei hilft dir das **Netz**: der Körper, aufgeschnitten und flach hingelegt.
+
+Rechne mit der **π-Taste**; wer mit $3{,}14$ rechnet, wird ebenfalls als richtig gewertet. Runde so, wie es in der Aufgabe steht.
+
+## 1 · Oberfläche eines Prismas
+
+{{< include _svg/prisma_netz.html >}}
+
+Im Netz siehst du zwei gleiche Grundflächen und einen **Mantel**. Der Mantel ist ein einziges großes Rechteck: Seine Höhe ist die Körperhöhe $h$, seine Breite ist der **Umfang** $u$ der Grundfläche (alle Seiten zusammen).
+
+::: {.merke}
+- Mantel: $M = u \cdot h$
+- Oberfläche: $O = 2 \cdot G + M$
+- $u$ = alle Seiten der Grundfläche zusammen
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Oberfläche eines Dreiecksprismas"}
+Die Grundfläche eines Prismas ist ein rechtwinkliges Dreieck mit den Seiten $3\,\text{cm}$, $4\,\text{cm}$ und $5\,\text{cm}$. Das Prisma ist $10\,\text{cm}$ hoch. Wie groß ist seine Oberfläche?
+
+::: {.schritt frage="Welche Fläche und welcher Umfang gehören zur Grundfläche?"}
+$G = \dfrac{1}{2} \cdot 3 \cdot 4 = 6\,\text{cm}^2$ und $u = 3 + 4 + 5 = 12\,\text{cm}$
+:::
+
+::: {.schritt}
+Mantel: $M = u \cdot h = 12\,\text{cm} \cdot 10\,\text{cm} = 120\,\text{cm}^2$
+:::
+
+::: {.schritt}
+$O = 2 \cdot G + M = 2 \cdot 6\,\text{cm}^2 + 120\,\text{cm}^2 = 132\,\text{cm}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-prisma-o1
+#| field-labels: Mantel, Oberfläche
+#| zufall: |
+#|   G = 6..40
+#|   u = 10..30
+#|   h = 4..15
+Ein Prisma hat die Grundfläche $G = {{G}}\,\text{cm}^2$, der Umfang der Grundfläche beträgt $u = {{u}}\,\text{cm}$, die Höhe $h = {{h}}\,\text{cm}$.
+
+Mantel: _[{{u*h}}] cm²
+Oberfläche: _[{{2*G+u*h}}] cm²
+#| loesung
+$M = u \cdot h = {{u}} \cdot {{h}} = {{u*h}}\,\text{cm}^2$, $O = 2 \cdot {{G}} + {{u*h}} = {{2*G+u*h}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Der Mantel ist Umfang mal Höhe. Zur Oberfläche gehören noch beide Grundflächen.
+:::
+
+**Aufgabe 2** ★ Quader als Prisma
+
+```{math-exercise}
+#| label: k9-prisma-o2
+#| field-labels: Grundfläche, Umfang, Mantel, Oberfläche
+#| zufall: |
+#|   a = 3..9
+#|   b = 2..8
+#|   h = 4..12
+#|   bedingung: a != b
+Ein Quader ist ein Prisma mit einem Rechteck als Grundfläche: $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$, Höhe $h = {{h}}\,\text{cm}$. Berechne mit der Prismen-Methode.
+
+Grundfläche: _[{{a*b}}] cm²
+Umfang: _[{{2*(a+b)}}] cm
+Mantel: _[{{2*(a+b)*h}}] cm²
+Oberfläche: _[{{2*a*b+2*(a+b)*h}}] cm²
+#| loesung
+$G = {{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$, $u = 2 \cdot ({{a}} + {{b}}) = {{2*(a+b)}}\,\text{cm}$, $M = {{2*(a+b)}} \cdot {{h}} = {{2*(a+b)*h}}\,\text{cm}^2$, $O = 2 \cdot {{a*b}} + {{2*(a+b)*h}} = {{2*a*b+2*(a+b)*h}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Der Umfang eines Rechtecks ist $2 \cdot (a + b)$.
+:::
+
+**Aufgabe 3** ★★ Rechtwinkliges Dreieck – die dritte Seite fehlt
+
+```{math-exercise}
+#| label: k9-prisma-o3
+#| field-labels: Hypotenuse, Mantel, Oberfläche
+#| zufall: |
+#|   t = {1, 2, 3, 4}
+#|   p = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or 9))
+#|   q = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or 12))
+#|   c = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or 15))
+#|   h = 5..15
+Die Grundfläche eines Prismas ist ein rechtwinkliges Dreieck mit den Katheten ${{p}}\,\text{cm}$ und ${{q}}\,\text{cm}$. Das Prisma ist ${{h}}\,\text{cm}$ hoch.
+
+Hypotenuse: _[{{c}}] cm
+Mantel: _[{{(p+q+c)*h}}] cm²
+Oberfläche: _[{{p*q+(p+q+c)*h}}] cm²
+#| loesung
+Satz des Pythagoras: $\sqrt{ {{p}}^2 + {{q}}^2 } = {{c}}\,\text{cm}$. $u = {{p}} + {{q}} + {{c}} = {{p+q+c}}\,\text{cm}$, $M = {{p+q+c}} \cdot {{h}} = {{(p+q+c)*h}}\,\text{cm}^2$. $G = \dfrac{1}{2} \cdot {{p}} \cdot {{q}} = {{p*q//2}}\,\text{cm}^2$, also $O = 2 \cdot {{p*q//2}} + {{(p+q+c)*h}} = {{p*q+(p+q+c)*h}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Für den Umfang brauchst du alle drei Seiten – die längste bekommst du mit dem Satz des Pythagoras.
+:::
+
+**Aufgabe 4** ★★ 🍫 Verpackung
+
+```{math-exercise}
+#| label: k9-prisma-o4
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   s = {4, 6, 8}
+#|   hD = {3.5, 5.2, 6.9}
+#|   bedingung: (s == 4 and hD == 3.5) or (s == 6 and hD == 5.2) or (s == 8 and hD == 6.9)
+#|   l = 15..25
+#|   O = s*hD + 3*s*l
+Eine Schokoladenverpackung aus Pappe ist ein Prisma. Die Grundfläche ist ein gleichseitiges Dreieck mit der Seitenlänge ${{s}}\,\text{cm}$ und der Höhe ${{hD}}\,\text{cm}$. Die Verpackung ist ${{l}}\,\text{cm}$ lang. Wie viel Pappe braucht man mindestens (Klebelaschen nicht mitgerechnet, auf eine Nachkommastelle)?
+
+Pappe: _[{{round(O,1)}}] cm²
+#| loesung
+$G = \dfrac{1}{2} \cdot {{s}} \cdot {{hD}} = {{round(s*hD/2,2)}}\,\text{cm}^2$, $u = 3 \cdot {{s}} = {{3*s}}\,\text{cm}$, $M = {{3*s}} \cdot {{l}} = {{3*s*l}}\,\text{cm}^2$. $O = 2 \cdot {{round(s*hD/2,2)}} + {{3*s*l}} = {{round(O,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Das gleichseitige Dreieck hat drei gleich lange Seiten. Die „Höhe“ in der Aufgabe gehört zum Dreieck, die Länge ist die Körperhöhe.
+:::
+
+**Aufgabe 5** ★★★ Trapezprisma
+
+```{math-exercise}
+#| label: k9-prisma-o5
+#| field-labels: Schenkel, Oberfläche
+#| zufall: |
+#|   t = {1, 2, 3}
+#|   p = t == 1 and 3 or (t == 2 and 6 or 5)
+#|   hT = t == 1 and 4 or (t == 2 and 8 or 12)
+#|   s = t == 1 and 5 or (t == 2 and 10 or 13)
+#|   c = 4..10
+#|   a = c + 2*p
+#|   l = 10..20
+Ein Prisma hat als Grundfläche ein **gleichschenkliges** Trapez mit den parallelen Seiten $a = {{a}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$ und der Trapezhöhe $h_T = {{hT}}\,\text{cm}$. Das Prisma ist ${{l}}\,\text{cm}$ hoch. Berechne die Länge eines Schenkels und die Oberfläche.
+
+Schenkel: _[{{s}}] cm
+Oberfläche: _[{{(a+c)*hT+(a+c+2*s)*l}}] cm²
+#| loesung
+Der Unterschied der parallelen Seiten ist ${{a}} - {{c}} = {{a-c}}\,\text{cm}$, auf jede Seite fallen ${{p}}\,\text{cm}$. Schenkel: $\sqrt{ {{p}}^2 + {{hT}}^2 } = {{s}}\,\text{cm}$. $G = \dfrac{1}{2} \cdot ({{a}} + {{c}}) \cdot {{hT}} = {{(a+c)*hT//2}}\,\text{cm}^2$, $u = {{a}} + {{c}} + 2 \cdot {{s}} = {{a+c+2*s}}\,\text{cm}$. $O = 2 \cdot {{(a+c)*hT//2}} + {{a+c+2*s}} \cdot {{l}} = {{(a+c)*hT+(a+c+2*s)*l}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Zeichne die Trapezhöhe ein: Es entsteht ein rechtwinkliges Dreieck, mit dem du den Schenkel berechnest. Der Umfang besteht aus vier Seiten.
+:::
+
+**Aufgabe 6** ★★★ Höhe gesucht
+
+```{math-exercise}
+#| label: k9-prisma-o6
+#| zufall: |
+#|   a = 4..8
+#|   h = 3..10
+#|   O = 2*a*a + 4*a*h
+Ein Prisma hat ein Quadrat mit der Seitenlänge ${{a}}\,\text{cm}$ als Grundfläche und die Oberfläche ${{O}}\,\text{cm}^2$. Wie hoch ist es?
+
+$h =$ _[{{h}}] cm
+#| loesung
+$2G = 2 \cdot {{a}}^2 = {{2*a*a}}\,\text{cm}^2$. Für den Mantel bleibt ${{O}} - {{2*a*a}} = {{4*a*h}}\,\text{cm}^2$. Mit $u = 4 \cdot {{a}} = {{4*a}}\,\text{cm}$ folgt $h = {{4*a*h}} : {{4*a}} = {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Ziehe von der Oberfläche zuerst die beiden Grundflächen ab, dann bleibt der Mantel. Mantel geteilt durch Umfang ergibt die Höhe.
+:::
+
+## 2 · Oberfläche eines Zylinders
+
+{{< include _svg/zylinder_netz.html >}}
+
+Das Netz des Zylinders: zwei Kreise und ein Rechteck. Das Rechteck ist so lang wie der **Kreisumfang** $2\pi r$ und so hoch wie der Zylinder.
+
+::: {.merke}
+- Mantel: $M = 2\pi r \cdot h$
+- Grundfläche: $G = \pi r^2$
+- Oberfläche: $O = 2\pi r^2 + 2\pi r h$
+- Ohne Deckel (offen): nur **eine** Grundfläche
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Oberfläche einer Dose"}
+Eine Dose hat den Radius $r = 3\,\text{cm}$ und die Höhe $h = 8\,\text{cm}$. Wie groß ist die Oberfläche (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Aus welchen Teilen besteht die Oberfläche?"}
+Aus Deckel und Boden (zwei Kreise) und dem Mantel (Rechteck).
+:::
+
+::: {.schritt}
+Deckel und Boden: $2 \cdot \pi \cdot (3\,\text{cm})^2 \approx 56{,}549\,\text{cm}^2$
+:::
+
+::: {.schritt}
+Mantel: $2 \cdot \pi \cdot 3\,\text{cm} \cdot 8\,\text{cm} \approx 150{,}796\,\text{cm}^2$
+:::
+
+::: {.schritt}
+$O \approx 56{,}549 + 150{,}796 \approx 207{,}3\,\text{cm}^2$ (erst am Ende runden)
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-prisma-o7
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..9
+#|   h = 3..15
+#|   PI = 3.14159265
+#|   M = 2*PI*r*h
+Ein Zylinder hat den Radius ${{r}}\,\text{cm}$ und die Höhe ${{h}}\,\text{cm}$. Berechne seinen Mantel (auf eine Nachkommastelle).
+
+$M \approx$ _[{{round(M,1)}}] cm²
+#| loesung
+$M = 2\pi r h = 2 \cdot \pi \cdot {{r}} \cdot {{h}} \approx {{round(M,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Der Mantel ist ein Rechteck: Seine Länge ist der Kreisumfang, seine Breite die Höhe des Zylinders.
+:::
+
+**Aufgabe 2** ★ Dose
+
+```{math-exercise}
+#| label: k9-prisma-3
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 3..7
+#|   h = 8..15
+#|   PI = 3.14159265
+#|   O = 2*PI*r*r + 2*PI*r*h
+Wie viel Blech braucht man für eine geschlossene Dose mit ${{r}}\,\text{cm}$ Radius und ${{h}}\,\text{cm}$ Höhe (Oberfläche, ganze $\text{cm}^2$)?
+
+$O \approx$ _[{{round(O,0)}}] cm²
+#| loesung
+$O = 2\pi r^2 + 2\pi r h = 2\pi \cdot {{r}}^2 + 2\pi \cdot {{r}} \cdot {{h}} \approx {{round(2*PI*r*r,1)}} + {{round(2*PI*r*h,1)}} \approx {{round(O,0)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Deckel, Boden und Mantel: $2\pi r^2 + 2\pi r h$.
+:::
+
+**Aufgabe 3** ★★ Durchmesser gegeben
+
+```{math-exercise}
+#| label: k9-prisma-o8
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   d = 6..20 schritt 2
+#|   h = 5..25
+#|   PI = 3.14159265
+#|   O = 2*PI*(d/2)*(d/2) + PI*d*h
+Eine geschlossene Röhre hat den Durchmesser ${{d}}\,\text{cm}$ und ist ${{h}}\,\text{cm}$ lang. Berechne ihre Oberfläche (auf eine Nachkommastelle).
+
+$O \approx$ _[{{round(O,1)}}] cm²
+#| loesung
+$r = {{d/2}}\,\text{cm}$. Zwei Kreise: $2 \cdot \pi \cdot {{d/2}}^2 \approx {{round(2*PI*(d/2)*(d/2),1)}}\,\text{cm}^2$, Mantel: $\pi \cdot {{d}} \cdot {{h}} \approx {{round(PI*d*h,1)}}\,\text{cm}^2$. Zusammen $O \approx {{round(O,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Der Mantel ist „Umfang mal Höhe“ – mit dem Durchmesser: $\pi \cdot d \cdot h$.
+:::
+
+**Aufgabe 4** ★★ 🥫 Etikett
+
+```{math-exercise}
+#| label: k9-prisma-o9
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Länge, Fläche
+#| zufall: |
+#|   d = {7, 8, 10}
+#|   h = {10, 11, 12}
+#|   PI = 3.14159265
+Das Etikett einer Konservendose (Durchmesser ${{d}}\,\text{cm}$, Höhe ${{h}}\,\text{cm}$) läuft einmal rund um die Dose, ohne Überlappung, und deckt den ganzen Mantel ab. Wie lang ist das Etikett (auf eine Nachkommastelle) und wie groß ist seine Fläche (ganze $\text{cm}^2$)?
+
+Länge: _[{{round(PI*d,1)}}] cm
+Fläche: _[{{round(PI*d*h,0)}}] cm²
+#| loesung
+Das Etikett ist der abgerollte Mantel: Länge $= \pi d \approx {{round(PI*d,1)}}\,\text{cm}$, Höhe ${{h}}\,\text{cm}$. Fläche $\approx {{round(PI*d,2)}} \cdot {{h}} \approx {{round(PI*d*h,0)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Rollst du den Mantel ab, entsteht ein Rechteck. Seine Länge ist so groß wie der Umfang der Dose.
+:::
+
+**Aufgabe 5** ★★ 🪣 Eimer ohne Deckel
+
+```{math-exercise}
+#| label: k9-prisma-o10
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   d = {30, 40, 50}
+#|   h = {30, 35, 40, 45}
+#|   PI = 3.14159265
+#|   A = PI*(d/2)*(d/2) + PI*d*h
+Ein zylinderförmiger Zinkeimer ist oben offen, ${{d}}\,\text{cm}$ breit (Durchmesser) und ${{h}}\,\text{cm}$ hoch. Wie viel Blech steckt im Eimer (ganze $\text{cm}^2$)?
+
+Blech: _[{{round(A,0)}}] cm²
+#| loesung
+Es gibt nur **einen** Kreis (den Boden): $\pi \cdot {{d/2}}^2 \approx {{round(PI*(d/2)*(d/2),1)}}\,\text{cm}^2$. Dazu der Mantel: $\pi \cdot {{d}} \cdot {{h}} \approx {{round(PI*d*h,1)}}\,\text{cm}^2$. Zusammen $\approx {{round(A,0)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Offen heißt: kein Deckel. Wie viele Kreisflächen gehören dann noch zum Körper?
+:::
+
+**Aufgabe 6** ★★★ Radius gesucht
+
+```{math-exercise}
+#| label: k9-prisma-o11
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   r = 2..8
+#|   h = 5..20
+#|   PI = 3.14159265
+#|   M = round(2*PI*r*h, 1)
+Der Mantel eines Zylinders ist ${{M}}\,\text{cm}^2$ groß (gerundet), der Zylinder ist ${{h}}\,\text{cm}$ hoch. Wie groß ist der Radius (auf eine Nachkommastelle)?
+
+$r \approx$ _[{{r}}] cm
+#| loesung
+Aus $M = 2\pi r h$ folgt $r = \dfrac{M}{2\pi h} = \dfrac{ {{M}} }{ 2 \pi \cdot {{h}} } \approx {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Stelle die Mantelformel nach $r$ um: durch $2\pi h$ teilen.
+:::
+
+## 3 · Volumen oder Oberfläche? – entscheide selbst
+
+Jetzt wird gemischt: Bei jeder Aufgabe musst du **selbst** herausfinden, ob das Innere (Volumen) oder die Außenhaut (Oberfläche) gefragt ist – und manchmal beides. Frag dich: *Was kommt in den Körper hinein, und was muss ich außen bedecken?*
+
+### Vorgemacht
+
+::: {.schrittweise titel="Innen oder außen?"}
+Eine Dose ($r = 5\,\text{cm}$, $h = 10\,\text{cm}$) soll vollständig mit Geschenkpapier beklebt werden und danach mit Bonbons gefüllt werden. Wie groß sind die Papierfläche und der Inhalt (jeweils auf eine Nachkommastelle)?
+
+::: {.schritt frage="Welche Größe gehört zum Papier, welche zu den Bonbons?"}
+Papier bedeckt die Außenhaut: **Oberfläche**. Bonbons füllen das Innere: **Volumen**.
+:::
+
+::: {.schritt}
+Papier: $O = 2\pi \cdot 5^2 + 2\pi \cdot 5 \cdot 10 \approx 157{,}08 + 314{,}16 \approx 471{,}2\,\text{cm}^2$
+:::
+
+::: {.schritt}
+Inhalt: $V = \pi \cdot 5^2 \cdot 10 \approx 785{,}4\,\text{cm}^3$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🏖️ Sandkasten
+
+```{math-exercise}
+#| label: k9-prisma-o12
+#| mode: numeric
+#| field-labels: Sand, Säcke
+#| zufall: |
+#|   l = {2, 2.5, 3}
+#|   b = {1.5, 2}
+#|   hh = {0.25, 0.3, 0.4}
+#|   V = round(l*b*hh*1000, 0)
+#|   n = ceil(V/40)
+Ein Sandkasten ist ${{l}}\,\text{m}$ lang und ${{b}}\,\text{m}$ breit. Er soll ${{hh}}\,\text{m}$ hoch mit Sand gefüllt werden. Wie viele Liter Sand sind nötig, und wie viele Säcke mit je $40$ Litern muss man kaufen?
+
+Sand: _[{{V}}] Liter
+Säcke: _[{{n}}] Stück
+#| loesung
+$V = {{l}} \cdot {{b}} \cdot {{hh}} = {{round(l*b*hh,3)}}\,\text{m}^3 = {{V}}$ Liter. $\dfrac{ {{V}} }{ 40 } = {{V/40}}$, man muss auf ${{n}}$ Säcke aufrunden.
+```
+
+::: {.hint}
+Sand füllt das Innere. Aufrunden: Ein angebrochener Sack muss trotzdem gekauft werden.
+:::
+
+**Aufgabe 2** ★★ 🥫 Dose
+
+```{math-exercise}
+#| label: k9-prisma-o13
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Etikett, Inhalt
+#| zufall: |
+#|   r = {3, 3.5, 4}
+#|   h = {9, 10, 11, 12}
+#|   PI = 3.14159265
+Eine Dose ist ${{h}}\,\text{cm}$ hoch und hat den Radius ${{r}}\,\text{cm}$. Ein Etikett bedeckt genau den Mantel. Wie groß ist das Etikett (ganze $\text{cm}^2$)? Wie viel Milliliter passen in die Dose (ganze Zahl)?
+
+Etikett: _[{{round(2*PI*r*h,0)}}] cm²
+Inhalt: _[{{round(PI*r*r*h,0)}}] ml
+#| loesung
+Etikett = Mantel: $2\pi \cdot {{r}} \cdot {{h}} \approx {{round(2*PI*r*h,0)}}\,\text{cm}^2$. Inhalt = Volumen: $\pi \cdot {{r}}^2 \cdot {{h}} \approx {{round(PI*r*r*h,0)}}\,\text{cm}^3 = {{round(PI*r*r*h,0)}}\,\text{ml}$.
+```
+
+::: {.hint}
+Das Etikett liegt außen, der Inhalt innen.
+:::
+
+**Aufgabe 3** ★★ 🏊 Schwimmbecken
+
+```{math-exercise}
+#| label: k9-prisma-o14
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Wasser, Füllzeit
+#| zufall: |
+#|   t1 = {0.8, 1, 1.2}
+#|   t2 = {1.8, 2, 2.2}
+#|   L = {8, 10, 12}
+#|   B = {4, 5, 6}
+#|   V = round((t1+t2)/2*L*B*1000, 0)
+Ein Schwimmbecken ist ${{L}}\,\text{m}$ lang und ${{B}}\,\text{m}$ breit. Der Boden fällt gleichmäßig ab: Das Wasser ist am flachen Ende ${{t1}}\,\text{m}$ und am tiefen Ende ${{t2}}\,\text{m}$ tief. Wie viele Liter fasst das Becken? Die Pumpe schafft $4\,000$ Liter pro Stunde. Wie viele Stunden dauert das Füllen (auf eine Nachkommastelle)?
+
+Wasser: _[{{V}}] Liter
+Füllzeit: _[{{round(V/4000,1)}}] h
+#| loesung
+Von der Seite gesehen ist die Grundfläche ein Trapez mit den parallelen Seiten ${{t1}}\,\text{m}$ und ${{t2}}\,\text{m}$ und der Trapezhöhe ${{L}}\,\text{m}$: $G = \dfrac{ {{t1}} + {{t2}} }{2} \cdot {{L}} = {{(t1+t2)/2*L}}\,\text{m}^2$. $V = G \cdot {{B}}\,\text{m} = {{round((t1+t2)/2*L*B,3)}}\,\text{m}^3 = {{V}}$ Liter. Füllzeit: ${{V}} : 4000 \approx {{round(V/4000,1)}}\,\text{h}$.
+```
+
+::: {.hint}
+Schau das Becken von der Seite an: Die Grundfläche ist ein Trapez, die Beckenbreite ist die Körperhöhe des Prismas.
+:::
+
+**Aufgabe 4** ★★★ 🏠 Dachboden
+
+```{math-exercise}
+#| label: k9-prisma-o15
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Luftraum, Dämmfläche
+#| zufall: |
+#|   k = {1, 1.5, 2}
+#|   b = 8*k
+#|   d = 3*k
+#|   s = 5*k
+#|   l = {8, 10, 12}
+Ein Dachboden hat einen dreieckigen Querschnitt (gleichschenklig): ${{b}}\,\text{m}$ breit und in der Mitte ${{d}}\,\text{m}$ hoch. Er ist ${{l}}\,\text{m}$ lang. Die beiden Dachschrägen sind je ${{s}}\,\text{m}$ lang (von der Traufe bis zum First). Wie viel Luft ($\text{m}^3$) steckt im Dachboden? Wie groß ist die Fläche der beiden Dachschrägen, die gedämmt werden sollen ($\text{m}^2$)?
+
+Luftraum: _[{{b*d/2*l}}] m³
+Dämmfläche: _[{{2*s*l}}] m²
+#| loesung
+Luft = Volumen: $V = \dfrac{1}{2} \cdot {{b}} \cdot {{d}} \cdot {{l}} = {{b*d/2*l}}\,\text{m}^3$. Die Dachschrägen sind zwei Rechtecke ${{s}}\,\text{m} \times {{l}}\,\text{m}$: $2 \cdot {{s}} \cdot {{l}} = {{2*s*l}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Beim Luftraum zählt das Prisma mit dem Dreieck als Grundfläche. Gedämmt werden nur die schrägen Dachflächen, nicht Giebel oder Boden.
+:::
+
+**Aufgabe 5** ★★★ 🛢️ Tank
+
+```{math-exercise}
+#| label: k9-prisma-o16
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Fassungsvermögen, Anstrichfläche
+#| zufall: |
+#|   d = {2, 2.5, 3}
+#|   h = {3, 4, 5}
+#|   PI = 3.14159265
+#|   A = PI*(d/2)*(d/2) + PI*d*h
+Ein stehender, zylinderförmiger Tank hat den Durchmesser ${{d}}\,\text{m}$ und die Höhe ${{h}}\,\text{m}$. Er wird außen gestrichen: Deckel und Mantel, der Boden steht auf dem Untergrund. Wie viele $\text{m}^3$ fasst er? Wie groß ist die Anstrichfläche (jeweils auf eine Nachkommastelle)?
+
+Fassungsvermögen: _[{{round(PI*(d/2)*(d/2)*h,1)}}] m³
+Anstrichfläche: _[{{round(A,1)}}] m²
+#| loesung
+$V = \pi \cdot {{d/2}}^2 \cdot {{h}} \approx {{round(PI*(d/2)*(d/2)*h,1)}}\,\text{m}^3$. Gestrichen werden Deckel (ein Kreis) und Mantel: $\pi \cdot {{d/2}}^2 + \pi \cdot {{d}} \cdot {{h}} \approx {{round(A,1)}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Das Fassungsvermögen ist das Volumen. Beim Anstrich zählt nur, was man von außen sieht – wie viele Kreise sind das?
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Papierröhre
+
+Ein DIN-A4-Blatt ist $21{,}0\,\text{cm}$ breit und $29{,}7\,\text{cm}$ lang. Du rollst es ohne Überlappung zu einer Röhre. Variante A: Die lange Seite ($29{,}7\,\text{cm}$) wird der Umfang, die Röhre ist $21{,}0\,\text{cm}$ hoch. Variante B: Die kurze Seite wird der Umfang, die Röhre ist $29{,}7\,\text{cm}$ hoch. Welche Röhre fasst mehr?
+
+```{math-exercise}
+#| label: k9-prisma-o17
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Variante A, Variante B
+Rechne mit dem Umfang $u = 2\pi r$ den Radius aus. Gib das Volumen jeder Röhre in ganzen $\text{cm}^3$ an.
+
+Variante A: _[1474] cm³
+Variante B: _[1042] cm³
+#| loesung
+A: $r = \dfrac{29{,}7}{2\pi} \approx 4{,}73\,\text{cm}$, $V = \pi r^2 \cdot 21 \approx 1474\,\text{cm}^3$. B: $r = \dfrac{21}{2\pi} \approx 3{,}34\,\text{cm}$, $V = \pi r^2 \cdot 29{,}7 \approx 1042\,\text{cm}^3$. Die „liegende“ Röhre A (dick und niedrig) fasst mehr.
+```
+
+::: {.hint}
+Der Umfang ist die Seite, die man herumrollt. Aus $u = 2\pi r$ bekommst du den Radius, danach $V = \pi r^2 h$.
+:::

@@ -1,0 +1,512 @@
+---
+title: "Pyramide"
+description: "Volumen, Höhe und Seitenhöhe, Oberfläche von Pyramiden."
+engine: markdown
+---
+
+Pyramiden kennst du aus Ägypten, vom Museumseingang aus Glas oder vom spitzen Turmdach. Wie bei Prisma und Zylinder brauchst du für das Volumen die **Grundfläche** und die **Höhe** – aber die Pyramide ist nur ein **Teil** des passenden Prismas. In dieser Lektion rechnest du mit **geraden Pyramiden**: Die Spitze liegt genau über der Mitte der Grundfläche. Meist ist die Grundfläche ein Quadrat oder Rechteck.
+
+Rundungen: Rechne mit allen Stellen deines Taschenrechners und runde erst am Ende.
+
+## 1 · Volumen einer Pyramide
+
+{{< include _svg/pyramide_roh.html >}}
+
+Eine Pyramide und ein Prisma mit **gleicher Grundfläche und gleicher Höhe**: Füllst du die Pyramide mit Wasser und kippst sie dreimal in das Prisma, ist das Prisma voll. Die Pyramide hat also genau ein Drittel des Volumens.
+
+::: {.merke}
+- $V = \dfrac{1}{3} \cdot G \cdot h$
+- $h$: Körperhöhe, senkrecht von der Spitze auf die Grundfläche
+- Quadrat: $G = a^2$, Rechteck: $G = a \cdot b$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Volumen einer quadratischen Pyramide"}
+Eine Pyramide hat ein Quadrat mit der Seitenlänge $a = 6\,\text{cm}$ als Grundfläche und ist $h = 7\,\text{cm}$ hoch. Wie groß ist ihr Volumen?
+
+::: {.schritt frage="Wie groß ist die Grundfläche?"}
+$G = a^2 = (6\,\text{cm})^2 = 36\,\text{cm}^2$
+:::
+
+::: {.schritt}
+Das Prisma mit gleicher Grundfläche und Höhe hätte $G \cdot h = 36 \cdot 7 = 252\,\text{cm}^3$.
+:::
+
+::: {.schritt}
+Die Pyramide ist ein Drittel davon: $V = \dfrac{1}{3} \cdot 252\,\text{cm}^3 = 84\,\text{cm}^3$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-prisma-p1
+#| zufall: |
+#|   a = 3..12
+#|   h = 3..12
+#|   bedingung: a*a*h % 3 == 0
+Eine Pyramide hat ein Quadrat mit der Seitenlänge ${{a}}\,\text{cm}$ als Grundfläche und ist ${{h}}\,\text{cm}$ hoch. Berechne das Volumen.
+
+$V =$ _[{{a*a*h//3}}] cm³
+#| loesung
+$G = {{a}}^2 = {{a*a}}\,\text{cm}^2$, $V = \dfrac{1}{3} \cdot {{a*a}} \cdot {{h}} = {{a*a*h//3}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Grundfläche mal Höhe, dann durch drei.
+:::
+
+**Aufgabe 2** ★ Rechteck als Grundfläche
+
+```{math-exercise}
+#| label: k9-prisma-p2
+#| zufall: |
+#|   a = 3..12
+#|   b = 2..10
+#|   h = 3..12
+#|   bedingung: a != b
+#|   bedingung: a*b*h % 3 == 0
+Die Grundfläche einer Pyramide ist ein Rechteck mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$. Die Pyramide ist ${{h}}\,\text{cm}$ hoch. Wie groß ist ihr Volumen?
+
+$V =$ _[{{a*b*h//3}}] cm³
+#| loesung
+$G = {{a}} \cdot {{b}} = {{a*b}}\,\text{cm}^2$, $V = \dfrac{1}{3} \cdot {{a*b}} \cdot {{h}} = {{a*b*h//3}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Die Grundfläche eines Rechtecks ist Länge mal Breite.
+:::
+
+**Aufgabe 3** ★★ Dreieck als Grundfläche
+
+```{math-exercise}
+#| label: k9-prisma-p3
+#| zufall: |
+#|   g = {4, 6, 8, 10, 12}
+#|   hD = 3..9
+#|   h = 3..12
+#|   bedingung: g*hD*h % 6 == 0
+Die Grundfläche einer Pyramide ist ein Dreieck mit der Grundseite ${{g}}\,\text{cm}$ und der Dreieckshöhe ${{hD}}\,\text{cm}$. Die Pyramide ist ${{h}}\,\text{cm}$ hoch. Wie groß ist ihr Volumen?
+
+$V =$ _[{{g*hD*h//6}}] cm³
+#| loesung
+$G = \dfrac{1}{2} \cdot {{g}} \cdot {{hD}} = {{g*hD//2}}\,\text{cm}^2$, $V = \dfrac{1}{3} \cdot {{g*hD/2}} \cdot {{h}} = {{g*hD*h//6}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Die Dreieckshöhe gehört zur Grundfläche, die Körperhöhe $h$ geht von der Spitze bis zur Grundfläche.
+:::
+
+**Aufgabe 4** ★★ 🏛️ Glaspyramide
+
+```{math-exercise}
+#| label: k9-prisma-p4
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   a = {20, 24, 30, 36}
+#|   h = {12, 15, 18, 21}
+#|   V = a*a*h/3
+Der Eingang eines Museums ist eine Glaspyramide. Sie steht auf einem Quadrat mit der Seitenlänge ${{a}}\,\text{m}$ und ist ${{h}}\,\text{m}$ hoch. Wie viele Kubikmeter Luft sind darin (ganze Zahl)?
+
+Luft: _[{{round(V,0)}}] m³
+#| loesung
+$V = \dfrac{1}{3} \cdot {{a}}^2 \cdot {{h}} = \dfrac{1}{3} \cdot {{a*a}} \cdot {{h}} = {{round(V,0)}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Das Volumen der Pyramide ist das Luftvolumen im Inneren.
+:::
+
+**Aufgabe 5** ★★★ Höhe gesucht
+
+```{math-exercise}
+#| label: k9-prisma-p5
+#| zufall: |
+#|   a = 3..10
+#|   h = 3..12
+#|   bedingung: a*a*h % 3 == 0
+#|   V = a*a*h//3
+Eine Pyramide mit quadratischer Grundfläche (Seitenlänge ${{a}}\,\text{cm}$) hat das Volumen ${{V}}\,\text{cm}^3$. Wie hoch ist sie?
+
+$h =$ _[{{h}}] cm
+#| loesung
+Aus $V = \dfrac{1}{3} \cdot G \cdot h$ folgt $h = \dfrac{3 \cdot V}{G} = \dfrac{3 \cdot {{V}}}{ {{a*a}} } = {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Stelle die Formel nach $h$ um: Mal drei nehmen, dann durch die Grundfläche teilen.
+:::
+
+**Aufgabe 6** ★★★ Seitenlänge gesucht
+
+```{math-exercise}
+#| label: k9-prisma-p6
+#| zufall: |
+#|   a = 3..12
+#|   h = {3, 6, 9, 12}
+#|   V = a*a*h//3
+Eine Pyramide mit quadratischer Grundfläche ist ${{h}}\,\text{cm}$ hoch und hat das Volumen ${{V}}\,\text{cm}^3$. Wie lang ist eine Seite des Grundquadrats?
+
+$a =$ _[{{a}}] cm
+#| loesung
+$G = \dfrac{3 \cdot V}{h} = \dfrac{3 \cdot {{V}}}{ {{h}} } = {{a*a}}\,\text{cm}^2$. Aus $a^2 = {{a*a}}$ folgt $a = \sqrt{ {{a*a}} } = {{a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Zuerst die Grundfläche ausrechnen. Dann die Wurzel aus der Grundfläche ziehen.
+:::
+
+## 2 · Höhe und Seitenhöhe
+
+{{< include _svg/pyramide.html >}}
+
+Bei Pyramiden gibt es **zwei verschiedene Höhen**, die man leicht verwechselt:
+
+- Die **Körperhöhe** $h$ geht senkrecht von der Spitze auf die **Mitte** der Grundfläche. Sie gehört zum Volumen.
+- Die **Seitenhöhe** $h_s$ ist die Höhe einer Dreiecksfläche, von der Spitze zur **Mitte einer Grundkante**. Sie gehört zur Oberfläche.
+
+In der Skizze entsteht ein **rechtwinkliges Dreieck** aus $h$, $\frac{a}{2}$ und $h_s$ – hier hilft der Satz des Pythagoras aus 9.1.
+
+::: {.merke}
+- $h_s^2 = h^2 + \left(\frac{a}{2}\right)^2$
+- Seitenkante $s$ (in der Dreiecksfläche): $s^2 = h_s^2 + \left(\frac{a}{2}\right)^2$
+- Seitenkante $s$ (aus $h$): $s^2 = h^2 + \left(\frac{e}{2}\right)^2$ mit der halben Diagonale, $\left(\frac{e}{2}\right)^2 = \frac{a^2}{2}$
+- Kurz: Die Hypotenuse ist immer die längste Strecke, hier $h_s$ bzw. $s$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Seitenhöhe berechnen"}
+Eine quadratische Pyramide hat die Grundkante $a = 6\,\text{cm}$ und die Körperhöhe $h = 4\,\text{cm}$. Wie lang ist die Seitenhöhe $h_s$?
+
+::: {.schritt frage="Welche Strecken bilden das rechtwinklige Dreieck?"}
+$h = 4\,\text{cm}$ (senkrecht), $\dfrac{a}{2} = 3\,\text{cm}$ (von der Mitte zur Mitte der Kante) und $h_s$ als längste Seite (Hypotenuse).
+:::
+
+::: {.schritt}
+$h_s^2 = h^2 + \left(\dfrac{a}{2}\right)^2 = 4^2 + 3^2 = 16 + 9 = 25$
+:::
+
+::: {.schritt}
+$h_s = \sqrt{25} = 5\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Seitenhöhe gesucht
+
+```{math-exercise}
+#| label: k9-prisma-p7
+#| zufall: |
+#|   t = {1, 2, 3, 4}
+#|   w = {0, 1}
+#|   p = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or 8))
+#|   q = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or 15))
+#|   c = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or 17))
+#|   half = w == 0 and p or q
+#|   h = w == 0 and q or p
+Eine gerade Pyramide hat eine quadratische Grundfläche mit der Seitenlänge $a = {{2*half}}\,\text{cm}$ und die Körperhöhe $h = {{h}}\,\text{cm}$. Wie lang ist die Seitenhöhe $h_s$?
+
+$h_s =$ _[{{c}}] cm
+#| loesung
+$\dfrac{a}{2} = {{half}}\,\text{cm}$. $h_s = \sqrt{h^2 + \left(\frac{a}{2}\right)^2} = \sqrt{ {{h}}^2 + {{half}}^2 } = \sqrt{ {{h*h+half*half}} } = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne mit der **halben** Grundkante, nicht mit der ganzen.
+:::
+
+**Aufgabe 2** ★ Körperhöhe gesucht
+
+```{math-exercise}
+#| label: k9-prisma-p8
+#| zufall: |
+#|   t = {1, 2, 3, 4}
+#|   w = {0, 1}
+#|   p = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or 8))
+#|   q = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or 15))
+#|   c = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or 17))
+#|   half = w == 0 and p or q
+#|   h = w == 0 and q or p
+Bei einer geraden Pyramide mit quadratischer Grundfläche ist die Grundkante $a = {{2*half}}\,\text{cm}$ und die Seitenhöhe $h_s = {{c}}\,\text{cm}$. Wie hoch ist die Pyramide (Körperhöhe $h$)?
+
+$h =$ _[{{h}}] cm
+#| loesung
+$\dfrac{a}{2} = {{half}}\,\text{cm}$. $h^2 = h_s^2 - \left(\frac{a}{2}\right)^2 = {{c}}^2 - {{half}}^2 = {{c*c-half*half}}$, also $h = \sqrt{ {{c*c-half*half}} } = {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Hier ist $h_s$ die Hypotenuse. Stelle um: $h^2 = h_s^2 - \left(\frac{a}{2}\right)^2$.
+:::
+
+**Aufgabe 3** ★★ Seitenkante
+
+```{math-exercise}
+#| label: k9-prisma-p9
+#| zufall: |
+#|   t = {1, 2, 3, 4}
+#|   w = {0, 1}
+#|   p = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or 8))
+#|   q = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or 15))
+#|   c = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or 17))
+#|   half = w == 0 and p or q
+#|   hs = w == 0 and q or p
+Eine gerade Pyramide hat eine quadratische Grundfläche mit der Seitenlänge $a = {{2*half}}\,\text{cm}$ und die Seitenhöhe $h_s = {{hs}}\,\text{cm}$. Wie lang ist eine **Seitenkante** $s$ (von der Spitze zu einer Ecke der Grundfläche)?
+
+$s =$ _[{{c}}] cm
+#| loesung
+Die Seitenkante ist die Hypotenuse im Dreieck aus $h_s$ und $\frac{a}{2}$ (in der Dreiecksfläche). $s = \sqrt{ {{hs}}^2 + {{half}}^2 } = \sqrt{ {{hs*hs+half*half}} } = {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Zeichne eine Dreiecksfläche der Pyramide: Die Seitenhöhe teilt sie in zwei rechtwinklige Dreiecke. Eine Kathete ist die halbe Grundkante.
+:::
+
+**Aufgabe 4** ★★ 🏰 Turmdach
+
+```{math-exercise}
+#| label: k9-prisma-p10
+#| zufall: |
+#|   t = {1, 2}
+#|   w = {0, 1}
+#|   p = t == 1 and 3 or 6
+#|   q = t == 1 and 4 or 8
+#|   c = t == 1 and 5 or 10
+#|   half = w == 0 and p or q
+#|   h = w == 0 and q or p
+Ein Turm hat ein pyramidenförmiges Dach. Das Dach steht auf einem Quadrat mit der Seitenlänge ${{2*half}}\,\text{m}$ und ist in der Mitte ${{h}}\,\text{m}$ hoch. Ein Dachdecker legt eine Leiter von der Mitte einer Dachkante (Traufe) bis zur Spitze. Wie lang muss die Leiter mindestens sein?
+
+Leiter: _[{{c}}] m
+#| loesung
+Die Leiter liegt auf der Seitenhöhe: $h_s = \sqrt{ {{h}}^2 + {{half}}^2 } = \sqrt{ {{h*h+half*half}} } = {{c}}\,\text{m}$.
+```
+
+::: {.hint}
+Von der Mitte einer Kante zur Spitze – das ist die Seitenhöhe, nicht die Körperhöhe.
+:::
+
+**Aufgabe 5** ★★★ Seitenkante aus Höhe und Grundkante
+
+{{< include _svg/pyramide_kante.html >}}
+
+```{math-exercise}
+#| label: k9-prisma-p11
+#| mode: numeric
+#| tolerance: 0.06
+#| zufall: |
+#|   a = {6, 8, 10, 12}
+#|   h = {4, 5, 6, 8, 9, 10, 12}
+#|   PI = 3.14159265
+#|   s = sqrt(h*h + a*a/2)
+Eine gerade Pyramide hat ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{cm}$ als Grundfläche und die Körperhöhe $h = {{h}}\,\text{cm}$. Wie lang ist eine Seitenkante $s$ (auf eine Nachkommastelle)? Tipp: Die Hälfte der Diagonale des Quadrats spielt eine Rolle.
+
+$s \approx$ _[{{round(s,1)}}] cm
+#| loesung
+Die Diagonale des Quadrats ist $e = a \cdot \sqrt{2}$, ihre Hälfte ist $\dfrac{e}{2} = \sqrt{ \dfrac{ {{a}}^2 }{2} } = \sqrt{ {{a*a/2}} }$. Dann $s = \sqrt{h^2 + \left(\frac{e}{2}\right)^2} = \sqrt{ {{h*h}} + {{a*a/2}} } \approx {{round(s,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Körperhöhe steht senkrecht auf der Mitte der Grundfläche. Die Strecke von der Mitte zu einer Ecke ist die halbe Diagonale: $\left(\frac{e}{2}\right)^2 = \frac{a^2}{2}$.
+:::
+
+## 3 · Oberfläche einer Pyramide
+
+{{< include _svg/pyramide_netz.html >}}
+
+Das Netz der Pyramide besteht aus der **Grundfläche** (hier ein Quadrat) und dem **Mantel**: vier gleichen Dreiecken. Jedes Dreieck hat die Grundseite $a$ und die Höhe $h_s$ – deshalb brauchst du hier die **Seitenhöhe**.
+
+::: {.merke}
+- Mantel (4 Dreiecke): $M = 4 \cdot \frac12 a \cdot h_s = 2 a \cdot h_s$
+- $O = G + M = a^2 + 2 a h_s$
+- Ist $h_s$ nicht gegeben: erst mit Pythagoras berechnen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Oberfläche einer quadratischen Pyramide"}
+Eine Pyramide hat die Grundkante $a = 6\,\text{cm}$ und die Körperhöhe $h = 4\,\text{cm}$. Wie groß ist die Oberfläche?
+
+::: {.schritt frage="Welche Höhe brauchst du für die Dreiecke?"}
+Die Seitenhöhe. Sie fehlt noch: $h_s = \sqrt{4^2 + 3^2} = \sqrt{25} = 5\,\text{cm}$.
+:::
+
+::: {.schritt}
+Mantel: $M = 2 \cdot a \cdot h_s = 2 \cdot 6 \cdot 5 = 60\,\text{cm}^2$
+:::
+
+::: {.schritt}
+Grundfläche: $G = 6^2 = 36\,\text{cm}^2$. Oberfläche: $O = 36 + 60 = 96\,\text{cm}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Seitenhöhe gegeben
+
+```{math-exercise}
+#| label: k9-prisma-p12
+#| field-labels: Mantel, Oberfläche
+#| zufall: |
+#|   a = 4..12
+#|   hs = 5..15
+#|   bedingung: hs > a/2 + 1
+Eine gerade Pyramide hat ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{cm}$ als Grundfläche. Die Seitenhöhe beträgt $h_s = {{hs}}\,\text{cm}$.
+
+Mantel: _[{{2*a*hs}}] cm²
+Oberfläche: _[{{a*a+2*a*hs}}] cm²
+#| loesung
+$M = 2 \cdot a \cdot h_s = 2 \cdot {{a}} \cdot {{hs}} = {{2*a*hs}}\,\text{cm}^2$, $G = {{a}}^2 = {{a*a}}\,\text{cm}^2$, $O = {{a*a}} + {{2*a*hs}} = {{a*a+2*a*hs}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Vier Dreiecke mit Grundseite $a$ und Höhe $h_s$ – das ist der Mantel. Die Grundfläche kommt dazu.
+:::
+
+**Aufgabe 2** ★★ Seitenhöhe erst berechnen
+
+```{math-exercise}
+#| label: k9-prisma-p13
+#| field-labels: Seitenhöhe, Mantel, Oberfläche
+#| zufall: |
+#|   t = {1, 2, 3, 4}
+#|   w = {0, 1}
+#|   p = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or 8))
+#|   q = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or 15))
+#|   c = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or 17))
+#|   half = w == 0 and p or q
+#|   h = w == 0 and q or p
+#|   a = 2*half
+Eine gerade Pyramide hat ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{cm}$ als Grundfläche und ist $h = {{h}}\,\text{cm}$ hoch.
+
+Seitenhöhe: _[{{c}}] cm
+Mantel: _[{{2*a*c}}] cm²
+Oberfläche: _[{{a*a+2*a*c}}] cm²
+#| loesung
+$h_s = \sqrt{ {{h}}^2 + {{half}}^2 } = {{c}}\,\text{cm}$. $M = 2 \cdot {{a}} \cdot {{c}} = {{2*a*c}}\,\text{cm}^2$, $O = {{a}}^2 + {{2*a*c}} = {{a*a+2*a*c}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Die Körperhöhe reicht für die Oberfläche nicht: Berechne zuerst die Seitenhöhe mit dem Satz des Pythagoras.
+:::
+
+**Aufgabe 3** ★★ 🏠 Dachziegel
+
+```{math-exercise}
+#| label: k9-prisma-p14
+#| field-labels: Dachfläche, Ziegel
+#| zufall: |
+#|   t = {1, 2}
+#|   w = {0, 1}
+#|   p = t == 1 and 3 or 6
+#|   q = t == 1 and 4 or 8
+#|   c = t == 1 and 5 or 10
+#|   half = w == 0 and p or q
+#|   h = w == 0 and q or p
+#|   a = 2*half
+Ein Pavillon hat ein pyramidenförmiges Dach über einem quadratischen Grundriss mit der Seitenlänge ${{a}}\,\text{m}$. Das Dach ist ${{h}}\,\text{m}$ hoch. Wie groß ist die Dachfläche? Für einen Quadratmeter Dach braucht man $15$ Ziegel. Wie viele Ziegel braucht man?
+
+Dachfläche: _[{{2*a*c}}] m²
+Ziegel: _[{{15*2*a*c}}] Stück
+#| loesung
+$h_s = \sqrt{ {{h}}^2 + {{half}}^2 } = {{c}}\,\text{m}$. Die Dachfläche ist der Mantel (ohne Boden): $M = 2 \cdot {{a}} \cdot {{c}} = {{2*a*c}}\,\text{m}^2$. Ziegel: $15 \cdot {{2*a*c}} = {{15*2*a*c}}$.
+```
+
+::: {.hint}
+Das Dach hat keinen Boden: Gesucht ist nur der Mantel. Die Seitenhöhe musst du vorher ausrechnen.
+:::
+
+### Vorgemacht: Rechteck als Grundfläche
+
+::: {.schrittweise titel="Pyramide mit Rechteck-Grundfläche"}
+Die Grundfläche ist ein Rechteck mit $a = 10\,\text{cm}$ und $b = 18\,\text{cm}$, die Körperhöhe ist $h = 12\,\text{cm}$. Wie groß ist die Oberfläche?
+
+::: {.schritt frage="Warum gibt es zwei verschiedene Seitenhöhen?"}
+Die Mitte der Grundfläche ist von den Kanten $a$ und $b$ verschieden weit entfernt. Über $a$ gehört der Abstand $\frac{b}{2} = 9\,\text{cm}$, über $b$ der Abstand $\frac{a}{2} = 5\,\text{cm}$.
+:::
+
+::: {.schritt}
+Über $a$: $h_a = \sqrt{12^2 + 9^2} = \sqrt{225} = 15\,\text{cm}$. Über $b$: $h_b = \sqrt{12^2 + 5^2} = \sqrt{169} = 13\,\text{cm}$.
+:::
+
+::: {.schritt}
+Mantel: zwei Dreiecke über $a$ und zwei über $b$: $M = a \cdot h_a + b \cdot h_b = 10 \cdot 15 + 18 \cdot 13 = 150 + 234 = 384\,\text{cm}^2$
+:::
+
+::: {.schritt}
+$O = a \cdot b + M = 180 + 384 = 564\,\text{cm}^2$
+:::
+:::
+
+**Aufgabe 4** ★★★ Rechteckige Grundfläche
+
+```{math-exercise}
+#| label: k9-prisma-p15
+#| varianten: 12
+#| field-labels: Dreieckshöhe über a, Dreieckshöhe über b, Oberfläche
+#| zufall: |
+#|   h = {12, 15, 20}
+#|   i = {1, 2, 3}
+#|   j = {1, 2, 3}
+#|   x = h == 12 and (i == 1 and 5 or (i == 2 and 9 or 16)) or (h == 15 and (i == 1 and 8 or 20) or (i == 1 and 15 or 21))
+#|   y = h == 12 and (j == 1 and 5 or (j == 2 and 9 or 16)) or (h == 15 and (j == 1 and 8 or 20) or (j == 1 and 15 or 21))
+#|   bedingung: x != y
+#|   a = 2*x
+#|   b = 2*y
+#|   fx = round(sqrt(h*h + x*x), 0)
+#|   fy = round(sqrt(h*h + y*y), 0)
+Die Grundfläche einer geraden Pyramide ist ein Rechteck mit $a = {{a}}\,\text{cm}$ und $b = {{b}}\,\text{cm}$. Die Pyramide ist $h = {{h}}\,\text{cm}$ hoch. Die Dreiecke über den Seiten $a$ haben eine andere Höhe als die über den Seiten $b$. Berechne beide Höhen und die Oberfläche.
+
+Höhe der Dreiecke über $a$: _[{{fy}}] cm
+Höhe der Dreiecke über $b$: _[{{fx}}] cm
+Oberfläche: _[{{a*b+a*fy+b*fx}}] cm²
+#| loesung
+Über $a$: Abstand der Mitte zur Kante $a$ ist $\dfrac{b}{2} = {{y}}\,\text{cm}$, also $\sqrt{ {{h}}^2 + {{y}}^2 } = {{fy}}\,\text{cm}$. Über $b$: Abstand $\dfrac{a}{2} = {{x}}\,\text{cm}$, also $\sqrt{ {{h}}^2 + {{x}}^2 } = {{fx}}\,\text{cm}$. Mantel: $2 \cdot \frac12 \cdot {{a}} \cdot {{fy}} + 2 \cdot \frac12 \cdot {{b}} \cdot {{fx}} = {{a*fy+b*fx}}\,\text{cm}^2$. $O = {{a*b}} + {{a*fy+b*fx}} = {{a*b+a*fy+b*fx}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Zu einer Grundkante gehört der Abstand der Mitte von **dieser** Kante: bei $a$ ist das die halbe Seite $b$ und umgekehrt. Es gibt zwei Paare gleicher Dreiecke.
+:::
+
+**Aufgabe 5** ★★★ Seitenhöhe gesucht
+
+```{math-exercise}
+#| label: k9-prisma-p16
+#| zufall: |
+#|   a = 4..10
+#|   hs = 5..12
+#|   bedingung: hs > a/2 + 1
+#|   O = a*a + 2*a*hs
+Eine gerade Pyramide hat ein Quadrat mit der Seitenlänge ${{a}}\,\text{cm}$ als Grundfläche und die Oberfläche ${{O}}\,\text{cm}^2$. Wie lang ist die Seitenhöhe?
+
+$h_s =$ _[{{hs}}] cm
+#| loesung
+$G = {{a}}^2 = {{a*a}}\,\text{cm}^2$, also $M = {{O}} - {{a*a}} = {{2*a*hs}}\,\text{cm}^2$. Aus $M = 2 a h_s$ folgt $h_s = \dfrac{ {{2*a*hs}} }{ 2 \cdot {{a}} } = {{hs}}\,\text{cm}$.
+```
+
+::: {.hint}
+Ziehe die Grundfläche von der Oberfläche ab, dann bleibt der Mantel. Teile ihn durch $2a$.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Würfel in Pyramiden
+
+```{math-exercise}
+#| label: k9-prisma-p17
+#| field-labels: Höhe einer Pyramide, Volumen einer Pyramide
+#| zufall: |
+#|   a = {6, 12, 18}
+Ein Würfel mit der Kantenlänge $a = {{a}}\,\text{cm}$ wird in **sechs gleiche Pyramiden** zerlegt. Jede hat eine Seitenfläche des Würfels als Grundfläche, die Spitzen treffen sich im Mittelpunkt des Würfels. Wie hoch ist jede Pyramide? Welches Volumen hat sie?
+
+Höhe: _[{{a/2}}] cm
+Volumen: _[{{a*a*a/6}}] cm³
+#| loesung
+Die Spitze liegt in der Würfelmitte, also ist die Höhe die halbe Kantenlänge: $h = {{a/2}}\,\text{cm}$. $V = \dfrac{1}{3} \cdot {{a}}^2 \cdot {{a/2}} = {{round(a*a*a/6,2)}}\,\text{cm}^3$. Kontrolle: $6 \cdot {{round(a*a*a/6,2)}} = {{a*a*a}}\,\text{cm}^3 = {{a}}^3$.
+```
+
+::: {.hint}
+Die Grundfläche jeder Pyramide ist ein Quadrat des Würfels. Wie weit ist die Würfelmitte von einer Würfelfläche entfernt?
+:::
