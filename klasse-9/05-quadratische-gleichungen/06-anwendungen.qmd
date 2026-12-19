@@ -1,0 +1,456 @@
+---
+title: "Anwendungen quadratischer Gleichungen"
+description: "Zahlenrätsel, Flächen, Wurf- und Fallbewegungen, Preise: Gleichungen aufstellen, lösen und die Lösung prüfen."
+engine: markdown
+---
+
+Im Alltag steht eine quadratische Gleichung nie fertig da. Du musst sie erst **aufstellen**, dann **lösen** und am Ende
+**prüfen, ob die Lösung zur Frage passt** – denn oft ist eine der beiden Lösungen unbrauchbar (negative Länge, Zeit vor dem Wurf).
+
+::: {.merke}
+**Vorgehen bei Sachaufgaben**
+
+1. Unbekannte festlegen („$x$ sei die Breite in m“)
+2. Gleichung aufstellen, auf Normalform bringen
+3. Lösen (Wurzel, Ausklammern, p-q-Formel oder Vieta)
+4. **Lösung prüfen:** Passt sie zur Aufgabe? Antwort mit Einheit.
+:::
+
+Bei zwei Lösungen: kleinere zuerst eingeben.
+
+## 1 · Zahlenrätsel und Flächen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zahlenrätsel"}
+Das Produkt zweier Zahlen, die sich um $3$ unterscheiden, ist $28$. Wie heißt die kleinere positive Zahl?
+
+::: {.schritt frage="Wie nennst du die gesuchte Zahl, wie die andere?"}
+**Ansatz:** kleinere Zahl $x$, größere $x + 3$. Das Produkt ist $28$:
+$x(x + 3) = 28$
+:::
+
+::: {.schritt}
+**Normalform:** $x^2 + 3x - 28 = 0$, also $p = 3$ und $q = -28$.
+:::
+
+::: {.schritt}
+**pq-Formel:** $x_{1,2} = -1{,}5 \pm \sqrt{2{,}25 + 28} = -1{,}5 \pm 5{,}5$, also $x_1 = -7$ und $x_2 = 4$.
+:::
+
+::: {.schritt frage="Passen beide Lösungen?"}
+**Prüfen:** Gesucht ist eine **positive** Zahl, also gilt $x = 4$ (und $4 \cdot 7 = 28$ ✓).
+
+::: {.warum}
+$-7$ löst die Gleichung auch ($-7 \cdot (-4) = 28$), gehört aber nicht zur Frage.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zahlenrätsel
+
+```{math-exercise}
+#| label: k9-qgl-an-1
+#| field-labels: kleinere Lösung, größere Lösung
+#| zufall: |
+#|   r1 = -7..-1
+#|   r2 = 2..9
+#|   bedingung: r1 + r2 > 1
+#|   k = r1 + r2
+#|   c = -r1*r2
+Das Quadrat einer Zahl ist um {{c}} größer als das {{k}}-Fache der Zahl. Welche Zahlen kommen infrage? (kleinere zuerst)
+
+Kleinere Lösung $x_1 =$ _[{{r1}}]
+
+Größere Lösung $x_2 =$ _[{{r2}}]
+#| loesung
+Ansatz: $x^2 = {{k}}x + {{c}}$, also $x^2 - {{k}}x - {{c}} = 0$. pq-Formel: $x_{1,2} = {{k/2}} \pm \sqrt{ {{k*k/4 + c}} } = {{k/2}} \pm {{r2 - k/2}}$. Beide Zahlen passen: $x_1 = {{r1}}$, $x_2 = {{r2}}$.
+```
+
+::: {.hint}
+Übersetze Satz für Satz: „Quadrat“ ist $x^2$, „um … größer als“ ist ein Plus auf der anderen Seite.
+:::
+
+**Aufgabe 2** ★ Aufeinanderfolgende Zahlen
+
+```{math-exercise}
+#| label: k9-qgl-an-2
+#| field-labels: kleinere Zahl, größere Zahl
+#| zufall: |
+#|   n = 4..14
+#|   P = n*(n + 1)
+Das Produkt zweier aufeinanderfolgender positiver ganzer Zahlen ist {{P}}. Wie heißen die Zahlen?
+
+Kleinere Zahl: _[{{n}}]
+
+Größere Zahl: _[{{n + 1}}]
+#| loesung
+Die Zahlen sind $x$ und $x + 1$: $x(x + 1) = {{P}}$, also $x^2 + x - {{P}} = 0$. pq-Formel: $x = -0{,}5 \pm \sqrt{0{,}25 + {{P}}} = -0{,}5 \pm {{n + 0.5}}$. Positiv: $x = {{n}}$. Die Zahlen sind ${{n}}$ und ${{n + 1}}$.
+```
+
+::: {.hint}
+Wenn die kleinere Zahl $x$ heißt, wie heißt die nächste ganze Zahl?
+:::
+
+**Aufgabe 3** ★★ 🌿 Der Garten wird umgebaut
+
+```{math-exercise}
+#| label: k9-qgl-an-3
+#| field-labels: Seitenlänge
+#| zufall: |
+#|   x0 = 5..14
+#|   a = 3..8
+#|   b = 1..3
+#|   A = (x0 + a)*(x0 - b)
+#|   p = a - b
+#|   bedingung: p > 1
+Ein quadratischer Garten soll auf einer Seite um {{a}} m verlängert und auf der anderen um {{b}} m verkürzt werden. Der neue, rechteckige Garten hat {{A}} m². Wie lang ist die Seite des quadratischen Gartens?
+
+Seitenlänge in m: _[{{x0}}]
+#| loesung
+Seite $x$: $(x + {{a}})(x - {{b}}) = {{A}}$, ausmultipliziert $x^2 + {{p}}x - {{a*b + A}} = 0$. pq-Formel: $x = -{{p/2}} \pm \sqrt{ {{p*p/4 + a*b + A}} } = -{{p/2}} \pm {{x0 + p/2}}$. Nur $x = {{x0}}$ ist positiv.
+```
+
+::: {.hint}
+Die neue Länge ist $x + a$, die neue Breite $x - b$. Multipliziere die Klammern aus, bevor du die Formel benutzt.
+:::
+
+**Aufgabe 4** ★★★ 🪴 Der Weg ums Beet
+
+```{math-exercise}
+#| label: k9-qgl-an-4
+#| field-labels: Wegbreite
+#| zufall: |
+#|   a = {4, 6, 8, 10}
+#|   b = {4, 6, 8, 10, 12}
+#|   x0 = {1, 2, 3}
+#|   A = (a + 2*x0)*(b + 2*x0)
+#|   p = (a + b)/2
+#|   q = (a*b - A)/4
+Ein rechteckiges Beet ist {{a}} m lang und {{b}} m breit. Rundherum soll ein gleich breiter Weg angelegt werden. Beet und Weg zusammen sollen {{A}} m² groß sein. Wie breit ist der Weg?
+
+Wegbreite in m: _[{{x0}}]
+#| loesung
+Wegbreite $x$: Gesamtmaße $({{a}} + 2x)$ mal $({{b}} + 2x)$. Aus $({{a}} + 2x)({{b}} + 2x) = {{A}}$ wird $4x^2 + {{2*(a + b)}}x - {{A - a*b}} = 0$. Durch $4$ teilen: $x^2 + {{p}}x - {{-q}} = 0$. pq-Formel: $x = -{{p/2}} \pm {{x0 + p/2}}$. Nur $x = {{x0}}$ ist als Breite möglich.
+```
+
+::: {.hint}
+Der Weg liegt auf **beiden** Seiten: Länge und Breite wachsen jeweils um $2x$. Danach durch den Vorfaktor von $x^2$ teilen.
+:::
+
+**Aufgabe 5** ★★★ 🚶 Die Abkürzung
+
+```{math-exercise}
+#| label: k9-qgl-an-5
+#| field-labels: kürzere Straße, längere Straße
+#| zufall: |
+#|   m = {2, 3, 4, 5}
+#|   n = {1, 2, 3}
+#|   bedingung: n < m
+#|   a = (m*m - n*n)*10
+#|   b = 2*m*n*10
+#|   c = (m*m + n*n)*10
+#|   s = min(a, b)
+#|   l = max(a, b)
+#|   d = l - s
+Zwei Straßen treffen sich im rechten Winkel. Ein Fußweg verbindet ihre Enden auf direktem Weg und ist {{c}} m lang. Die eine Straße ist {{d}} m länger als die andere. Wie lang sind die beiden Straßen?
+
+Kürzere Straße in m: _[{{s}}]
+
+Längere Straße in m: _[{{l}}]
+#| loesung
+Satz des Pythagoras mit kürzerer Seite $x$: $x^2 + (x + {{d}})^2 = {{c}}^2$, also $2x^2 + {{2*d}}x - {{c*c - d*d}} = 0$. Durch $2$ teilen: $x^2 + {{d}}x - {{s*l}} = 0$. pq-Formel: $x = -{{d/2}} \pm \sqrt{ {{d*d/4 + s*l}} } = -{{d/2}} \pm {{s + d/2}}$. Positiv: $x = {{s}}$, dann ist die andere Straße ${{s}} + {{d}} = {{l}}$ m lang.
+```
+
+::: {.hint}
+Rechtwinklig heißt: Pythagoras. Die Straßen sind die Katheten, der Fußweg die Hypotenuse.
+:::
+
+## 2 · Wurf, Fall und Preise
+
+Bei Wurf und Fall liefert die Physik die Gleichung (Höhe $h$ in m, Zeit $t$ in s, Erdbeschleunigung gerundet auf $10\,\text{m/s}^2$).
+Die Zeit läuft erst ab $t = 0$ – negative Lösungen sind **keine** Zeitpunkte der Bewegung.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ball im Flug"}
+Ein Ball wird mit $20\,\text{m/s}$ senkrecht nach oben geworfen: $h(t) = 20t - 5t^2$. Wann ist er $15$ m hoch?
+
+::: {.schritt frage="Welche Gleichung entsteht?"}
+**Ansatz:** $20t - 5t^2 = 15$. Alles auf eine Seite, durch $-5$ teilen: $t^2 - 4t + 3 = 0$.
+:::
+
+::: {.schritt}
+**pq-Formel:** $t_{1,2} = 2 \pm \sqrt{4 - 3} = 2 \pm 1$, also $t_1 = 1$ und $t_2 = 3$.
+:::
+
+::: {.schritt}
+**Deuten:** Nach $1$ s ist der Ball auf dem Weg nach oben $15$ m hoch, nach $3$ s auf dem Weg nach unten noch einmal. Beide Lösungen sind sinnvoll.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 🌉 Fallzeit
+
+```{math-exercise}
+#| label: k9-qgl-an-6
+#| field-labels: t
+#| zufall: |
+#|   k = 2..5
+#|   H = 5*k*k
+Ein Stein fällt von einer Brücke, die {{H}} m über dem Wasser liegt. Die Fallstrecke nach $t$ Sekunden ist $s(t) = 5t^2$. Wie lange fällt er?
+
+$t =$ _[{{k}}] s
+#| loesung
+$5t^2 = {{H}}$, also $t^2 = {{k*k}}$ und $t = \pm {{k}}$. Eine negative Zeit gibt es nicht: $t = {{k}}$ s.
+```
+
+::: {.hint}
+Setze $s(t)$ gleich der Brückenhöhe und ziehe die Wurzel. Eine Lösung entfällt.
+:::
+
+**Aufgabe 7** ★★ 🎾 Zweimal dieselbe Höhe
+
+```{math-exercise}
+#| label: k9-qgl-an-7
+#| field-labels: t1, t2
+#| zufall: |
+#|   t1 = 1..3
+#|   t2 = 2..5
+#|   bedingung: t1 < t2
+#|   bedingung: t1 + t2 <= 6
+#|   v = 5*(t1 + t2)
+#|   H = 5*t1*t2
+Ein Ball wird mit {{v}} m/s senkrecht nach oben geworfen: $h(t) = {{v}}t - 5t^2$. Zu welchen Zeitpunkten ist er {{H}} m hoch? (kleinere Zeit zuerst)
+
+$t_1 =$ _[{{t1}}] s
+
+$t_2 =$ _[{{t2}}] s
+#| loesung
+${{v}}t - 5t^2 = {{H}}$, durch $-5$ geteilt: $t^2 - {{t1 + t2}}t + {{t1*t2}} = 0$. pq-Formel: $t = {{(t1 + t2)/2}} \pm \sqrt{ {{(t1 + t2)*(t1 + t2)/4 - t1*t2}} } = {{(t1 + t2)/2}} \pm {{(t2 - t1)/2}}$, also $t_1 = {{t1}}$ und $t_2 = {{t2}}$.
+```
+
+::: {.hint}
+Setze $h(t)$ gleich der Höhe, bringe alles auf eine Seite und teile durch den Faktor vor $t^2$.
+:::
+
+**Aufgabe 8** ★★ 🏊 Absprung vom Turm
+
+```{math-exercise}
+#| label: k9-qgl-an-8
+#| field-labels: t
+#| zufall: |
+#|   u = {0.5, 1}
+#|   T = {2, 3, 4}
+#|   v = 5*(T - u)
+#|   h0 = 5*u*T
+#|   p = -(T - u)
+#|   q = -u*T
+Eine Springerin springt von einer {{h0}} m hohen Plattform senkrecht nach oben ab (Abstoßgeschwindigkeit {{v}} m/s). Ihre Höhe über dem Wasser ist $h(t) = {{h0}} + {{v}}t - 5t^2$. Wann taucht sie ins Wasser ein ($h = 0$)?
+
+$t =$ _[{{T}}] s
+#| loesung
+$-5t^2 + {{v}}t + {{h0}} = 0$, durch $-5$: $t^2 - {{T - u}}t - {{u*T}} = 0$. pq-Formel: $t = {{(T - u)/2}} \pm \sqrt{ {{(T - u)*(T - u)/4 + u*T}} } = {{(T - u)/2}} \pm {{(T + u)/2}}$. Das sind $t = {{T}}$ und $t = {{-u}}$. Eine negative Zeit gibt es nicht, also $t = {{T}}$ s.
+```
+
+::: {.hint}
+Eintauchen heißt: Höhe $0$. Eine der beiden Lösungen liegt vor dem Absprung.
+:::
+
+**Aufgabe 9** ★★★ 🛵 Anhalteweg
+
+```{math-exercise}
+#| label: k9-qgl-an-9
+#| field-labels: v
+#| zufall: |
+#|   v = {30, 40, 50, 60, 70, 80}
+#|   z = v/10
+#|   s = 3*z + z*z
+In der Fahrschule lernst du: Der Anhalteweg in Metern ist $s = 3 \cdot \frac{v}{10} + \left(\frac{v}{10}\right)^2$ (Geschwindigkeit $v$ in km/h). Ein Roller kommt nach genau {{s}} m zum Stehen. Wie schnell war er? (Tipp: Setze $z = \frac{v}{10}$.)
+
+$v =$ _[{{v}}] km/h
+#| loesung
+Mit $z = \frac{v}{10}$: $z^2 + 3z = {{s}}$, also $z^2 + 3z - {{s}} = 0$. pq-Formel: $z = -1{,}5 \pm \sqrt{ {{2.25 + s}} } = -1{,}5 \pm {{z + 1.5}}$. Positiv: $z = {{z}}$, also $v = 10 \cdot {{z}} = {{v}}$ km/h.
+```
+
+::: {.hint}
+Mit $z$ als Platzhalter ist es eine ganz normale quadratische Gleichung. Am Ende $z$ in $v$ zurückrechnen.
+:::
+
+**Aufgabe 10** ★★★ 🎵 Der richtige Eintrittspreis
+
+```{math-exercise}
+#| label: k9-qgl-an-10
+#| field-labels: niedrigerer Preis, höherer Preis
+#| zufall: |
+#|   b = {10, 20}
+#|   p1 = 3..7
+#|   p2 = 5..12
+#|   bedingung: p2 - p1 >= 2
+#|   S = p1 + p2
+#|   E = b*p1*p2
+Beim Schulkonzert werden bei einem Preis von $p$ Euro genau $n = {{b*S}} - {{b}}p$ Karten verkauft. Die Einnahmen sind $p \cdot n$. Zu welchen Preisen nimmt der Förderverein genau {{E}} € ein? (niedrigerer Preis zuerst, in Euro)
+
+Niedrigerer Preis: _[{{p1}}] €
+
+Höherer Preis: _[{{p2}}] €
+#| loesung
+$p({{b*S}} - {{b}}p) = {{E}}$ führt auf ${{b}}p^2 - {{b*S}}p + {{E}} = 0$. Durch ${{b}}$ teilen: $p^2 - {{S}}p + {{p1*p2}} = 0$. pq-Formel: $p = {{S/2}} \pm \sqrt{ {{S*S/4 - p1*p2}} } = {{S/2}} \pm {{(p2 - p1)/2}}$, also ${{p1}}$ € oder ${{p2}}$ €. Bei beiden Preisen kommt derselbe Betrag zusammen – bei ${{p1}}$ € verkauft man {{b*S - b*p1}} Karten, bei ${{p2}}$ € nur {{b*S - b*p2}}.
+```
+
+::: {.hint}
+Setze $p \cdot n$ gleich dem gewünschten Betrag, multipliziere aus und bringe alles auf eine Seite. Teile durch den Faktor vor $p^2$.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier steht nicht dabei, **wie** du lösen sollst. Überlege selbst: Reicht Wurzelziehen? Kannst du ausklammern?
+Brauchst du die p-q-Formel oder hilft Vieta? Manche Aufgaben haben zwei Schritte.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Verfahren auswählen"}
+Wie löst du am besten diese drei Gleichungen?
+
+::: {.schritt frage="x² = 64"}
+**Wurzel ziehen:** $x = \pm 8$. Nichts anderes steht da, also kein Formelaufwand.
+:::
+
+::: {.schritt frage="x² − 5x = 0"}
+**Ausklammern:** $x(x - 5) = 0$, also $x = 0$ oder $x = 5$. Es fehlt die Zahl ohne $x$.
+:::
+
+::: {.schritt frage="x² + 2x − 35 = 0"}
+**Vieta oder pq-Formel:** Zahlen mit Produkt $-35$ und Summe $-2$: $5$ und $-7$ – also $x_1 = -7$ und $x_2 = 5$. Gelingt das Raten nicht, nimm die pq-Formel.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★★ ⚽ Zaun um den Bolzplatz
+
+```{math-exercise}
+#| label: k9-qgl-an-11
+#| field-labels: Seitenlänge, Zaunkosten
+#| zufall: |
+#|   k = 12..25
+#|   A = k*k
+#|   c = {18, 24, 30, 36}
+Ein quadratischer Bolzplatz hat {{A}} m². Er soll ringsherum einen Ballfangzaun bekommen, 1 m Zaun kostet {{c}} €. Wie lang ist eine Seite, und was kostet der Zaun insgesamt?
+
+Seitenlänge in m: _[{{k}}]
+
+Kosten in €: _[{{4*k*c}}]
+#| loesung
+$x^2 = {{A}}$, also $x = {{k}}$ m. Zaunlänge: $4 \cdot {{k}} = {{4*k}}$ m, Kosten: ${{4*k}} \cdot {{c}} = {{4*k*c}}$ €.
+```
+
+::: {.hint}
+Erst die Seitenlänge aus der Fläche, dann den Umfang, dann den Preis.
+:::
+
+**Aufgabe 12** ★★ Fläche gleich Umfang
+
+```{math-exercise}
+#| label: k9-qgl-an-12
+#| field-labels: Seitenlänge
+#| zufall: |
+#|   m = 2..6
+Bei einem Quadrat ist der Zahlenwert der Fläche (in cm²) genau das {{m}}-Fache des Zahlenwerts des Umfangs (in cm). Wie lang ist die Seite?
+
+Seitenlänge in cm: _[{{4*m}}]
+#| loesung
+Seite $x$: Fläche $x^2$, Umfang $4x$. $x^2 = {{m}} \cdot 4x$, also $x^2 - {{4*m}}x = 0$ und $x(x - {{4*m}}) = 0$. $x = 0$ ist keine Seitenlänge, also $x = {{4*m}}$ cm.
+```
+
+::: {.hint}
+Stelle Fläche und Umfang mit $x$ dar und setze gleich. Nicht durch $x$ teilen, sondern ausklammern – und dann prüfen, welche Lösung zur Aufgabe passt.
+:::
+
+**Aufgabe 13** ★★ ⛲ Der Springbrunnen
+
+```{math-exercise}
+#| label: k9-qgl-an-13
+#| field-labels: Weite, größte Höhe
+#| zufall: |
+#|   b = {2, 3, 4}
+Ein Wasserstrahl im Springbrunnen folgt der Kurve $h(x) = -x^2 + {{b}}x$ ($x$ = waagerechter Abstand von der Düse in m, $h$ = Höhe in m). Der höchste Punkt liegt genau in der Mitte zwischen Düse und Auftreffpunkt.
+
+Wie weit spritzt der Strahl (Auftreffpunkt)? _[{{b}}] m
+
+Wie hoch ist der höchste Punkt? _[{{b*b/4}}] m
+#| loesung
+Auftreffen: $h = 0$, $x({{b}} - x) = 0$, also $x = 0$ (Düse) oder $x = {{b}}$. Mitte: $x = {{b/2}}$, Höhe $h({{b/2}}) = -{{b*b/4}} + {{b*b/2}} = {{b*b/4}}$ m.
+```
+
+::: {.hint}
+Zuerst die Nullstellen, dann die Mitte zwischen ihnen, dann dort die Höhe berechnen.
+:::
+
+**Aufgabe 14** ★★★ Zwei Zahlen, zwei Bedingungen
+
+```{math-exercise}
+#| label: k9-qgl-an-14
+#| field-labels: kleinere Zahl, größere Zahl
+#| zufall: |
+#|   a = 2..9
+#|   b = 4..15
+#|   bedingung: a < b
+#|   S = a + b
+#|   N = a*a + b*b
+Zwei positive Zahlen haben die Summe {{S}}, die Summe ihrer Quadrate ist {{N}}. Wie heißen die Zahlen?
+
+Kleinere Zahl: _[{{a}}]
+
+Größere Zahl: _[{{b}}]
+#| loesung
+Eine Zahl $x$, die andere ${{S}} - x$: $x^2 + ({{S}} - x)^2 = {{N}}$, ausmultipliziert $2x^2 - {{2*S}}x + {{S*S - N}} = 0$. Durch $2$: $x^2 - {{S}}x + {{a*b}} = 0$. pq-Formel (oder Vieta: Summe ${{S}}$, Produkt ${{a*b}}$): $x = {{S/2}} \pm {{(b - a)/2}}$, also ${{a}}$ und ${{b}}$.
+```
+
+::: {.hint}
+Wenn eine Zahl $x$ heißt und die Summe $S$ ist, wie heißt dann die andere?
+:::
+
+**Aufgabe 15** ★★★ 🚌 Der Mietbus
+
+```{math-exercise}
+#| label: k9-qgl-an-15
+#| field-labels: Teilnehmer
+#| zufall: |
+#|   n = {4, 6, 8, 10}
+#|   e = {2, 3, 4}
+#|   K = e*n*(n + 2)/2
+Für einen Ausflug wird ein Mietbus für {{K}} € gebucht, die Kosten teilen sich alle Teilnehmenden gleich. Weil **zwei weitere** Personen mitkommen, zahlt jede Person {{e}} € weniger als zuerst geplant. Wie viele Personen waren ursprünglich eingeplant?
+
+Ursprüngliche Teilnehmerzahl: _[{{n}}]
+#| loesung
+Ursprünglich $x$ Personen: $\frac{ {{K}} }{x} - \frac{ {{K}} }{x + 2} = {{e}}$. Mit dem Hauptnenner $x(x + 2)$ wird daraus ${{2*K}} = {{e}}x(x + 2)$, also $x^2 + 2x - {{2*K/e}} = 0$. pq-Formel: $x = -1 \pm \sqrt{ {{1 + 2*K/e}} } = -1 \pm {{n + 1}}$. Positiv: $x = {{n}}$. Probe: ${{K}} : {{n}} = {{K/n}}$ €, ${{K}} : {{n + 2}} = {{K/(n + 2)}}$ €, Unterschied ${{e}}$ € ✓
+```
+
+::: {.hint}
+Stelle den Preis pro Person vorher und nachher als Bruch dar. Die Differenz ist die Ersparnis. Mit dem Hauptnenner bekommst du eine quadratische Gleichung.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-an-16
+#| field-labels: größte Fläche, Seitenlänge
+#| zufall: |
+#|   u = 5..12
+#|   U = 4*u
+Aus einem {{U}} m langen Zaun soll ein rechteckiges Gehege mit der Fläche $A$ entstehen. Wie groß darf $A$ höchstens sein, damit es noch eine Lösung gibt? Und wie lang sind dann die Seiten?
+
+Größte Fläche in m²: _[{{u*u}}]
+
+Seitenlänge des Gehege-Rechtecks in m: _[{{u}}]
+#| loesung
+Seiten $x$ und ${{2*u}} - x$ (halber Umfang ${{2*u}}$): $x({{2*u}} - x) = A$, also $x^2 - {{2*u}}x + A = 0$. Lösbar, wenn $D = {{u}}^2 - A \ge 0$, also $A \le {{u*u}}$. Dann ist $D = 0$ und $x = {{u}}$: ein Quadrat.
+```
+
+::: {.hint}
+Eine Lösung gibt es nur, wenn die Diskriminante nicht negativ ist.
+:::

@@ -1,0 +1,542 @@
+---
+title: "Faktorisieren, Vieta und binomische Formeln"
+description: "Quadratische Gleichungen ohne Formel lösen: Zahlenpaare mit Satz von Vieta suchen, Linearfaktoren, binomische Formeln rückwärts."
+engine: markdown
+---
+
+Die Lösungen einer quadratischen Gleichung hängen eng mit $p$ und $q$ zusammen. Der Mathematiker François Viète hat das
+zuerst bemerkt. Damit lassen sich ganzzahlige Lösungen oft **im Kopf** finden – und Gleichungen **rückwärts** aufstellen.
+
+::: {.merke}
+Hat $x^2 + px + q = 0$ die Lösungen $x_1$ und $x_2$, dann gilt:
+
+$$x_1 + x_2 = -p \qquad x_1 \cdot x_2 = q$$
+
+Außerdem: $x^2 + px + q = (x - x_1)(x - x_2)$. Diese **Zerlegung in Linearfaktoren** nennt man Faktorisieren.
+
+**So findest du die Lösungen ohne Formel:** Suche zwei Zahlen mit Produkt $q$ und Summe $-p$. Mach danach die **Probe** durch Einsetzen.
+
+**Grenze:** Das Raten klappt nur bei **ganzzahligen** Lösungen. Findest du kein passendes Paar, nimm einen anderen Weg (quadratische Ergänzung, p-q-Formel).
+
+**Vorzeichen:** $q > 0$: beide Lösungen haben dasselbe Vorzeichen (bei $p > 0$ beide negativ, bei $p < 0$ beide positiv). $q < 0$: die Lösungen haben **verschiedene** Vorzeichen, die mit dem größeren Betrag hat das Vorzeichen von $-p$.
+:::
+
+Bei zwei Lösungen: kleinere zuerst eingeben.
+
+## 1 · Faktorisieren und Lösungen raten (Satz von Vieta)
+
+### Vorgemacht
+
+::: {.schrittweise titel="Lösungen raten: x² − 5x + 6 = 0"}
+Finde die Lösungen von $x^2 - 5x + 6 = 0$ **ohne** pq-Formel.
+
+::: {.schritt frage="Welche beiden Zahlen haben das Produkt q?"}
+**Produkt:** $x_1 \cdot x_2 = q = 6$. Mögliche Paare: $1 \cdot 6$, $2 \cdot 3$, $(-1)(-6)$, $(-2)(-3)$.
+:::
+
+::: {.schritt frage="Welches Paar hat die richtige Summe?"}
+**Summe:** $x_1 + x_2 = -p = 5$. Nur $2 + 3 = 5$ passt.
+:::
+
+::: {.schritt}
+**Lösungen:** $x_1 = 2$ und $x_2 = 3$. Probe: $4 - 10 + 6 = 0$ ✓ und $9 - 15 + 6 = 0$ ✓
+
+::: {.warum}
+Das $p$ hat in der Summe ein **Minus**: $x_1 + x_2 = -p$. Daher ist die Summe hier $+5$, obwohl in der Gleichung $-5x$ steht.
+:::
+:::
+
+::: {.schritt frage="Wie sieht die Zerlegung in Linearfaktoren aus?"}
+**Zerlegen:** $x^2 - 5x + 6 = (x - 2)(x - 3)$. In der Klammer steht jeweils $x$ **minus** die Lösung. Probe: $(x-2)(x-3) = x^2 - 3x - 2x + 6$ ✓
+:::
+:::
+
+### Noch einmal vorgemacht: Lösungen mit verschiedenen Vorzeichen
+
+::: {.schrittweise titel="x² + 2x − 15 = 0"}
+Finde die Lösungen von $x^2 + 2x - 15 = 0$ ohne Formel.
+
+::: {.schritt frage="Was sagt das Vorzeichen von q = −15?"}
+**Produkt:** $x_1 \cdot x_2 = -15$ ist negativ. Also haben die Lösungen **verschiedene Vorzeichen**. Paare: $1 \cdot (-15)$, $(-1) \cdot 15$, $3 \cdot (-5)$, $(-3) \cdot 5$.
+:::
+
+::: {.schritt frage="Welche Summe brauchst du? Mit p = 2: wie groß ist −p?"}
+**Summe:** $x_1 + x_2 = -p = -2$. Von den Paaren passt nur $3 + (-5) = -2$. (Die Zahl mit dem größeren Betrag, $-5$, ist negativ, weil die Summe negativ ist.)
+:::
+
+::: {.schritt}
+**Lösungen:** $x_1 = -5$ und $x_2 = 3$. Probe: $25 - 10 - 15 = 0$ ✓ und $9 + 6 - 15 = 0$ ✓. Zerlegt: $x^2 + 2x - 15 = (x + 5)(x - 3)$.
+:::
+:::
+
+### Noch einmal vorgemacht: Beide Lösungen negativ
+
+::: {.schrittweise titel="x² + 7x + 10 = 0"}
+Finde die Lösungen von $x^2 + 7x + 10 = 0$.
+
+::: {.schritt frage="Produkt 10 ist positiv und die Summe −p = −7 negativ. Was heißt das?"}
+**Vorzeichen:** Gleiches Vorzeichen (Produkt positiv), und weil die Summe negativ ist, sind **beide negativ**. Paare: $(-1)(-10)$ und $(-2)(-5)$.
+:::
+
+::: {.schritt}
+**Summe prüfen:** $-2 + (-5) = -7$ ✓. Lösungen: $x_1 = -5$ und $x_2 = -2$. Probe: $25 - 35 + 10 = 0$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Summe und Produkt
+
+```{math-exercise}
+#| label: k9-qgl-vi-1
+#| field-labels: Summe, Produkt
+#| zufall: |
+#|   p = -9..9
+#|   q = -15..15
+#|   bedingung: abs(p) > 1
+#|   bedingung: q != 0
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+Die Gleichung $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$ hat die Lösungen $x_1$ und $x_2$. Wie groß sind Summe und Produkt der Lösungen? (Ausrechnen musst du die Lösungen nicht.)
+
+$x_1 + x_2 =$ _[{{-p}}]
+
+$x_1 \cdot x_2 =$ _[{{q}}]
+#| loesung
+Nach Vieta: $x_1 + x_2 = -p = {{-p}}$ und $x_1 \cdot x_2 = q = {{q}}$.
+```
+
+::: {.hint}
+Die Summe ist $-p$, das Produkt ist $q$. Vorzeichen beachten.
+:::
+
+**Aufgabe 2** ★ Gleichung aufstellen
+
+```{math-exercise}
+#| label: k9-qgl-vi-2
+#| field-labels: p, q
+#| zufall: |
+#|   r1 = -8..8
+#|   r2 = -8..8
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   bedingung: r1 < r2
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+Eine Gleichung $x^2 + px + q = 0$ hat die Lösungen ${{r1}}$ und ${{r2}}$. Bestimme $p$ und $q$.
+
+$p =$ _[{{p}}]
+
+$q =$ _[{{q}}]
+#| loesung
+$p = -(x_1 + x_2) = -(({{r1}}) + ({{r2}})) = {{p}}$ und $q = x_1 \cdot x_2 = ({{r1}}) \cdot ({{r2}}) = {{q}}$.
+```
+
+::: {.hint}
+Die Summe der Lösungen ist $-p$, das Produkt ist $q$.
+:::
+
+**Aufgabe 3** ★★ Lösungen raten
+
+```{math-exercise}
+#| label: k9-qgl-vi-3
+#| field-labels: kleinere Lösung, größere Lösung
+#| zufall: |
+#|   r1 = -9..3
+#|   r2 = 1..9
+#|   bedingung: r1 < r2
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+#|   bedingung: abs(p) > 1
+#|   bedingung: q != 0
+#|   bedingung: abs(q) <= 40
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+Finde die Lösungen von $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$ mit dem Satz von Vieta.
+
+Kleinere Lösung $x_1 =$ _[{{r1}}]
+
+Größere Lösung $x_2 =$ _[{{r2}}]
+#| loesung
+Gesucht: Zahlen mit Summe ${{-p}}$ und Produkt ${{q}}$. Das sind ${{r1}}$ und ${{r2}}$, denn ${{r1}} + {{r2 < 0 and "(" .. r2 .. ")" or r2}} = {{-p}}$ und ${{r1}} \cdot {{r2 < 0 and "(" .. r2 .. ")" or r2}} = {{q}}$.
+```
+
+::: {.hint}
+Suche zuerst Zahlenpaare mit dem richtigen Produkt. Prüfe dann deren Summe. Ist $q$ negativ, haben die Lösungen verschiedene Vorzeichen.
+:::
+
+**Aufgabe 4** ★★ In Linearfaktoren zerlegen
+
+```{math-exercise}
+#| label: k9-qgl-vi-8
+#| field-labels: a, b
+#| zufall: |
+#|   r1 = -9..3
+#|   r2 = 1..9
+#|   bedingung: r1 < r2
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+#|   bedingung: abs(p) > 1
+#|   bedingung: q != 0
+#|   bedingung: abs(q) <= 40
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+Zerlege $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}}$ in zwei Linearfaktoren $(x + a)(x + b)$. Trage $a$ und $b$ mit Vorzeichen ein, die kleinere Zahl zuerst.
+
+$a =$ _[{{-r2}}]
+
+$b =$ _[{{-r1}}]
+#| loesung
+Gesucht: Zahlen mit Produkt ${{q}}$ und Summe ${{p}}$. Das sind ${{-r2}}$ und ${{-r1}}$. Also $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = (x + ({{-r2}}))(x + ({{-r1}}))$, und die Lösungen der Gleichung sind $x_1 = {{r1}}$, $x_2 = {{r2}}$.
+```
+
+::: {.hint}
+In $(x + a)(x + b)$ ist die Summe $a + b$ gleich $p$ und das Produkt $a \cdot b$ gleich $q$. (Die Lösungen haben das umgekehrte Vorzeichen.)
+:::
+
+**Aufgabe 5** ★★ Zweite Lösung
+
+```{math-exercise}
+#| label: k9-qgl-vi-4
+#| field-labels: zweite Lösung, q
+#| zufall: |
+#|   r1 = -8..8
+#|   r2 = -8..8
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   bedingung: r1 != r2
+#|   p = -(r1 + r2)
+#|   bedingung: abs(p) > 1
+#|   sp = p < 0 and "-" or "+"
+Die Gleichung $x^2 {{sp}} {{abs(p)}}x + q = 0$ hat die Lösung $x_1 = {{r1}}$. Bestimme die zweite Lösung $x_2$ und die Zahl $q$.
+
+Größere Lösung $x_2 =$ _[{{r2}}]
+
+$q =$ _[{{r1*r2}}]
+#| loesung
+$x_1 + x_2 = -p = {{-p}}$, also $x_2 = {{-p}} - ({{r1}}) = {{r2}}$. Dann $q = x_1 \cdot x_2 = ({{r1}}) \cdot ({{r2}}) = {{r1*r2}}$.
+```
+
+::: {.hint}
+Die Summe der beiden Lösungen kennst du schon aus $p$. Daraus folgt $x_2$.
+:::
+
+**Aufgabe 6** ★★ 🌳 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-vi-5
+#| field-labels: kürzere Seite, längere Seite
+#| zufall: |
+#|   w = 3..9
+#|   d = 1..8
+#|   l = w + d
+#|   s = w + l
+#|   U = 2*s
+#|   A = w*l
+Ein rechteckiger Baumgarten hat den Umfang {{U}} m und die Fläche {{A}} m². Wie lang sind die Seiten? Stelle dazu selbst eine Gleichung der Form $x^2 + px + q = 0$ auf, deren Lösungen die beiden Seiten sind.
+
+Kürzere Seite in m: _[{{w}}]
+
+Längere Seite in m: _[{{l}}]
+#| loesung
+Halber Umfang: $a + b = {{s}}$, Fläche: $a \cdot b = {{A}}$. Nach Vieta gehört dazu $x^2 - {{s}}x + {{A}} = 0$. Zahlen mit Summe ${{s}}$ und Produkt ${{A}}$ sind ${{w}}$ und ${{l}}$.
+```
+
+::: {.hint}
+Der halbe Umfang ist die Summe der beiden Seiten, die Fläche ihr Produkt. Suche zwei Zahlen mit dieser Summe und diesem Produkt (Vieta).
+:::
+
+**Aufgabe 7** ★★★ Parameter bestimmen
+
+```{math-exercise}
+#| label: k9-qgl-vi-6
+#| field-labels: p, zweite Lösung
+#| zufall: |
+#|   r1 = -8..8
+#|   r2 = -8..8
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   bedingung: r1 != r2
+#|   bedingung: abs(r1 + r2) > 0
+#|   q = r1*r2
+#|   p = -(r1 + r2)
+#|   sq = q < 0 and "-" or "+"
+In der Gleichung $x^2 + px {{sq}} {{abs(q)}} = 0$ ist $x_1 = {{r1}}$ eine Lösung, aber $p$ ist unbekannt. Bestimme $p$ und die zweite Lösung.
+
+$p =$ _[{{p}}]
+
+Größere Lösung $x_2 =$ _[{{r2}}]
+#| loesung
+Produkt: $x_1 \cdot x_2 = {{q}}$, also $x_2 = {{q}} : ({{r1}}) = {{r2}}$. Summe: $p = -(x_1 + x_2) = -({{r1}} + ({{r2}})) = {{p}}$.
+```
+
+::: {.hint}
+Das Produkt der Lösungen kennst du, weil $q$ gegeben ist. Daraus folgt die zweite Lösung, dann $p$ über die Summe.
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-vi-7
+#| field-labels: kleinere Lösung, größere Lösung, q
+#| zufall: |
+#|   k = 1..6
+#|   s = 3*k
+Die Gleichung $x^2 - {{s}}x + q = 0$ hat zwei Lösungen, von denen die eine **doppelt so groß** ist wie die andere. Wie lauten die Lösungen und wie groß ist $q$?
+
+Kleinere Lösung kleinere Lösung $x_1 =$ _[{{k}}]
+
+Größere Lösung größere Lösung $x_2 =$ _[{{2*k}}]
+
+$q =$ _[{{2*k*k}}]
+#| loesung
+Mit $x_2 = 2x_1$ ist $x_1 + x_2 = 3x_1 = {{s}}$, also $x_1 = {{k}}$ und $x_2 = {{2*k}}$. Dann $q = {{k}} \cdot {{2*k}} = {{2*k*k}}$.
+```
+
+::: {.hint}
+Schreibe die Summe der Lösungen mit nur einer Unbekannten hin.
+:::
+
+## 2 · Binomische Formeln rückwärts
+
+Manche quadratische Gleichungen sind in Wahrheit eine **binomische Formel**: Dann steht links ein Quadrat und du kannst direkt
+die Wurzel ziehen. Das spart dir jede Formel.
+
+::: {.merke}
+- $x^2 + 2ax + a^2 = (x + a)^2$
+- $x^2 - 2ax + a^2 = (x - a)^2$
+- $x^2 - a^2 = (x - a)(x + a)$
+
+**Erkennen:** Die letzte Zahl ist das Quadrat der **halben** Zahl vor $x$: $x^2 + 6x + 9$ mit $(6 : 2)^2 = 9$.
+Dann ist $(x + a)^2 = 0$ und es gibt **genau eine** Lösung $x = -a$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="x² + 6x + 9 = 0"}
+Löse $x^2 + 6x + 9 = 0$ ohne Formel.
+
+::: {.schritt frage="Ist das eine binomische Formel?"}
+**Prüfen:** Die Hälfte von $6$ ist $3$, und $3^2 = 9$ ✓. Es passt die erste binomische Formel.
+:::
+
+::: {.schritt}
+**Zusammenfassen:** $x^2 + 6x + 9 = (x + 3)^2$, also $(x + 3)^2 = 0$.
+:::
+
+::: {.schritt}
+**Lösung:** Ein Quadrat ist nur $0$, wenn die Basis $0$ ist: $x + 3 = 0$, also $x = -3$. Probe: $9 - 18 + 9 = 0$ ✓
+
+::: {.warum}
+Hier gibt es nur **eine** Lösung. Die Diskriminante der pq-Formel wäre $D = 0$.
+:::
+:::
+:::
+
+### Noch einmal vorgemacht: Negatives Vorzeichen und Vorfaktor
+
+::: {.schrittweise titel="3x² − 12x + 12 = 0"}
+Löse $3x^2 - 12x + 12 = 0$.
+
+::: {.schritt frage="Wie bekommst du eine 1 vor x²?"}
+**Durch 3 teilen:** $x^2 - 4x + 4 = 0$. Jetzt steht eine $1$ vor $x^2$.
+:::
+
+::: {.schritt frage="Ist die letzte Zahl das Quadrat der Hälfte von 4?"}
+**Prüfen:** Hälfte von $4$ ist $2$, $2^2 = 4$ ✓. Wegen des **Minus** vor $4x$ nimmst du die zweite binomische Formel: $x^2 - 4x + 4 = (x - 2)^2$.
+:::
+
+::: {.schritt}
+**Lösung:** $(x - 2)^2 = 0$, also $x = 2$ (nur eine Lösung). Probe: $3 \cdot 4 - 24 + 12 = 0$ ✓
+:::
+:::
+
+### Noch einmal vorgemacht: Dritte binomische Formel
+
+::: {.schrittweise titel="4x² − 9 = 0"}
+Löse $4x^2 - 9 = 0$.
+
+::: {.schritt frage="Sind beide Teile Quadrate?"}
+**Erkennen:** $4x^2 = (2x)^2$ und $9 = 3^2$. Es steht ein Minus dazwischen, das ist die dritte binomische Formel $a^2 - b^2 = (a - b)(a + b)$.
+:::
+
+::: {.schritt}
+**Zerlegen:** $4x^2 - 9 = (2x - 3)(2x + 3) = 0$.
+:::
+
+::: {.schritt}
+**Nullprodukt:** $2x - 3 = 0$ oder $2x + 3 = 0$, also $x_1 = -1{,}5$ und $x_2 = 1{,}5$. Probe: $4 \cdot 2{,}25 - 9 = 0$ ✓
+
+::: {.warum}
+Zum Vergleich: Wurzel ziehen geht hier auch ($x^2 = 2{,}25$). Das Beispiel soll nur das **Erkennen** der dritten Formel üben.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 9** ★ Löse ohne Formel
+
+```{math-exercise}
+#| label: k9-qgl-bi-1
+#| field-labels: x
+#| zufall: |
+#|   a = -9..9
+#|   bedingung: abs(a) > 1
+#|   sp = a < 0 and "-" or "+"
+#|   b = 2*abs(a)
+Löse: $x^2 {{sp}} {{b}}x + {{a*a}} = 0$
+
+$x =$ _[{{-a}}]
+#| loesung
+${{a*a}}$ ist das Quadrat von ${{abs(a)}}$ und ${{b}}$ ist das Doppelte davon. Binomische Formel: $(x {{sp}} {{abs(a)}})^2 = 0$, also $x {{sp}} {{abs(a)}} = 0$ und $x = {{-a}}$.
+```
+
+::: {.hint}
+Prüfe: Ist die letzte Zahl das Quadrat der halben Zahl vor $x$?
+:::
+
+**Aufgabe 10** ★ Quadrat schreiben
+
+```{math-exercise}
+#| label: k9-qgl-bi-2
+#| field-labels: d
+#| zufall: |
+#|   d = -10..10
+#|   bedingung: abs(d) > 1
+#|   sp = d < 0 and "-" or "+"
+#|   b = 2*abs(d)
+Schreibe $x^2 {{sp}} {{b}}x + {{d*d}}$ als $(x + d)^2$. Wie lautet $d$ (mit Vorzeichen)?
+
+$d =$ _[{{d}}]
+#| loesung
+$(x {{sp}} {{abs(d)}})^2 = x^2 {{sp}} {{b}}x + {{d*d}}$, also $d = {{d}}$.
+```
+
+::: {.hint}
+Das Vorzeichen vor dem $x$-Term bestimmt das Vorzeichen in der Klammer.
+:::
+
+**Aufgabe 11** ★★ Mit Vorfaktor
+
+```{math-exercise}
+#| label: k9-qgl-bi-3
+#| field-labels: x
+#| zufall: |
+#|   a = {2, 3, 4, 5}
+#|   d = -7..7
+#|   bedingung: abs(d) > 1
+#|   B = 2*a*d
+#|   C = a*d*d
+#|   sB = B < 0 and "-" or "+"
+Löse: ${{a}}x^2 {{sB}} {{abs(B)}}x + {{C}} = 0$
+
+$x =$ _[{{-d}}]
+#| loesung
+Durch ${{a}}$ teilen: $x^2 {{sB}} {{abs(2*d)}}x + {{d*d}} = 0$. Das ist $(x {{d < 0 and "-" or "+"}} {{abs(d)}})^2 = 0$, also $x = {{-d}}$.
+```
+
+::: {.hint}
+Teile zuerst durch den Faktor vor $x^2$, dann erkennst du die binomische Formel.
+:::
+
+**Aufgabe 12** ★★ Dritte binomische Formel
+
+```{math-exercise}
+#| label: k9-qgl-bi-4
+#| field-labels: kleinere Lösung, größere Lösung
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   m = {1, 3, 5, 7}
+#|   bedingung: a != 3 or m == 3
+#|   C = m*m
+#|   x2 = m/a
+Löse mit der dritten binomischen Formel: ${{a*a}}x^2 - {{C}} = 0$
+
+Kleinere Lösung $x_1 =$ _[{{-x2}}]
+
+Größere Lösung $x_2 =$ _[{{x2}}]
+#| loesung
+${{a*a}}x^2 - {{C}} = ({{a}}x - {{m}})({{a}}x + {{m}}) = 0$. Also ${{a}}x = {{m}}$ oder ${{a}}x = -{{m}}$, d. h. $x = \pm {{x2}}$.
+```
+
+::: {.hint}
+Beide Terme sind Quadrate: $(ax)^2 - m^2 = (ax - m)(ax + m)$. Dann Satz vom Nullprodukt.
+:::
+
+**Aufgabe 13** ★★ 🏡 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-bi-5
+#| field-labels: Seitenlänge
+#| zufall: |
+#|   x0 = 2..8
+#|   k = 1..3
+#|   A = (x0 + k)*(x0 + k)
+#|   name = {"Ein quadratisches Blumenbeet", "Eine quadratische Rasenfläche", "Eine quadratische Terrasse"}
+{{name}} soll nach rechts und nach hinten um je {{k}} m vergrößert werden und ist danach wieder ein Quadrat mit {{A}} m². Mit der ursprünglichen Seite $x$ gilt: $x^2 + {{2*k}}x + {{k*k}} = {{A}}$. Wie lang war die ursprüngliche Seite?
+
+Ursprüngliche Seite in m: _[{{x0}}]
+#| loesung
+Links steht eine binomische Formel: $x^2 + {{2*k}}x + {{k*k}} = (x + {{k}})^2$, denn ${{k}}^2 = {{k*k}}$ und $2 \cdot {{k}} = {{2*k}}$. Also $(x + {{k}})^2 = {{A}}$ und $x + {{k}} = {{x0 + k}}$ (die negative Lösung entfällt bei einer Länge). Damit $x = {{x0}}$ m.
+```
+
+::: {.hint}
+Erkenne die binomische Formel auf der linken Seite und schreibe sie als Quadrat.
+:::
+
+**Aufgabe 14** ★ Erkennen
+
+```{math-exercise}
+#| label: k9-qgl-bi-6
+#| field-labels: a), b), c), d)
+#| zufall: |
+#|   h = 2..6
+#|   b = 2*h
+#|   f1 = {0, 1}
+#|   f2 = {0, 1}
+#|   f3 = {0, 1}
+#|   f4 = {0, 1}
+#|   c1 = f1 == 1 and h*h or h*h + 1
+#|   c2 = f2 == 1 and h*h or h*h - 1
+#|   c3 = f3 == 1 and h*h or h*h + 2
+#|   c4 = f4 == 1 and h*h or h*h - 2
+Gib für jede Gleichung an, ob links eine binomische Formel steht (**1** = ja, **0** = nein).
+
+a) $x^2 + {{b}}x + {{c1}} = 0$: _[{{f1}}]
+
+b) $x^2 + {{b}}x + {{c2}} = 0$: _[{{f2}}]
+
+c) $x^2 + {{b}}x + {{c3}} = 0$: _[{{f3}}]
+
+d) $x^2 + {{b}}x + {{c4}} = 0$: _[{{f4}}]
+#| loesung
+Eine binomische Formel liegt vor, wenn die letzte Zahl ${{h*h}}$ ist (Quadrat der Hälfte von ${{b}}$). Antworten: a) {{f1}} b) {{f2}} c) {{f3}} d) {{f4}}.
+```
+
+::: {.hint}
+Berechne die Hälfte der Zahl vor $x$ und quadriere sie. Vergleiche mit der letzten Zahl.
+:::
+
+**Aufgabe 15** ★★★ Welche Zahl macht es zur binomischen Formel?
+
+```{math-exercise}
+#| label: k9-qgl-bi-7
+#| field-labels: q, Lösung
+#| zufall: |
+#|   h = 2..9
+#|   sg = {-1, 1}
+#|   b = 2*sg*h
+#|   sb = b < 0 and "-" or "+"
+Für welche Zahl $q$ hat $x^2 {{sb}} {{abs(b)}}x + q = 0$ **genau eine** Lösung? Wie lautet sie?
+
+$q =$ _[{{h*h}}]
+
+Lösung $x =$ _[{{-sg*h}}]
+#| loesung
+Genau eine Lösung gibt es, wenn links eine binomische Formel steht: $q = \left(\frac{ {{abs(b)}} }{2}\right)^2 = {{h*h}}$. Dann $x^2 {{sb}} {{abs(b)}}x + {{h*h}} = (x {{sb}} {{h}})^2 = 0$, also $x = {{-sg*h}}$.
+```
+
+::: {.hint}
+Die letzte Zahl muss das Quadrat der Hälfte der Zahl vor $x$ sein. Dann kannst du die Klammer ablesen.
+:::

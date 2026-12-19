@@ -1,0 +1,225 @@
+---
+title: "Test: Quadratische Gleichungen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 70
+engine: markdown
+---
+
+::: {.lp-test}
+
+Bei zwei Lösungen trägst du **die kleinere zuerst** ein. Dezimalzahlen darfst du mit Komma oder Punkt schreiben.
+
+**Aufgabe 1 – Einfache Fälle** (8 P.)
+
+Löse. a) $3x^2 = 75$  b) $2x^2 - 8x = 0$  c) $(x - 1)^2 = 16$  d) $x^2 = 10$ (auf zwei Nachkommastellen runden)
+
+```{math-exercise}
+#| label: k9-qgl-test-1
+#| thema: klasse-9/05-quadratische-gleichungen/01-einfache-faelle
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a) kleinere Lösung, a) größere Lösung, b) kleinere Lösung, b) größere Lösung, c) kleinere Lösung, c) größere Lösung, d) kleinere Lösung, d) größere Lösung
+a) kleinere Lösung $x_1 =$ _[-5]  größere Lösung $x_2 =$ _[5]
+
+b) kleinere Lösung $x_1 =$ _[0]  größere Lösung $x_2 =$ _[4]
+
+c) kleinere Lösung $x_1 =$ _[-3]  größere Lösung $x_2 =$ _[5]
+
+d) kleinere Lösung $x_1 =$ _[-3.16]  größere Lösung $x_2 =$ _[3.16]
+```
+
+::: {.solution}
+a) $x^2 = 25$, also $x = \pm 5$. b) $2x(x - 4) = 0$, also $x = 0$ oder $x = 4$. c) $x - 1 = \pm 4$, also $x = 1 \pm 4$: $-3$ und $5$. d) $x = \pm\sqrt{10} \approx \pm 3{,}16$.
+:::
+
+**Aufgabe 2 – Wie viele Lösungen?** (3 P.)
+
+Gib die Anzahl der Lösungen an. a) $(x - 2)^2 = -4$  b) $x^2 + 7 = 7$  c) $2x^2 = 50$
+
+```{math-exercise}
+#| label: k9-qgl-test-2
+#| thema: klasse-9/05-quadratische-gleichungen/01-einfache-faelle
+#| field-labels: a), b), c)
+a) _[0]
+
+b) _[1]
+
+c) _[2]
+```
+
+::: {.solution}
+a) Ein Quadrat ist nie negativ: $0$ Lösungen. b) $x^2 = 0$: genau eine Lösung $x = 0$. c) $x^2 = 25$: zwei Lösungen $\pm 5$.
+:::
+
+**Aufgabe 3 – Quadratische Ergänzung** (3 P.)
+
+Löse $x^2 + 10x - 11 = 0$ durch quadratische Ergänzung. Welche Zahl ergänzt du auf beiden Seiten?
+
+```{math-exercise}
+#| label: k9-qgl-test-3
+#| thema: klasse-9/05-quadratische-gleichungen/03-quadratische-ergaenzung
+#| field-labels: ergänzte Zahl, kleinere Lösung, größere Lösung
+Ergänzte Zahl: _[25]
+
+Kleinere Lösung $x_1 =$ _[-11]
+
+Größere Lösung $x_2 =$ _[1]
+```
+
+::: {.solution}
+$x^2 + 10x = 11$, dazu $5^2 = 25$: $(x + 5)^2 = 36$, also $x + 5 = \pm 6$ und $x_1 = -11$, $x_2 = 1$.
+:::
+
+**Aufgabe 4 – Diskriminante** (4 P.)
+
+Betrachte $x^2 - 6x + 10 = 0$.
+
+```{math-exercise}
+#| label: k9-qgl-test-4
+#| thema: klasse-9/05-quadratische-gleichungen/04-pq-formel
+#| field-labels: p, q, D, Anzahl der Lösungen
+$p =$ _[-6]
+
+$q =$ _[10]
+
+Diskriminante $D =$ _[-1]
+
+Anzahl der Lösungen: _[0]
+```
+
+::: {.solution}
+$p = -6$, $q = 10$, $D = (-3)^2 - 10 = -1 < 0$: keine Lösung.
+:::
+
+**Aufgabe 5 – p-q-Formel** (4 P.)
+
+Löse. a) $x^2 + 3x - 10 = 0$  b) $2x^2 - 4x - 30 = 0$
+
+```{math-exercise}
+#| label: k9-qgl-test-5
+#| thema: klasse-9/05-quadratische-gleichungen/04-pq-formel
+#| field-labels: a) kleinere Lösung, a) größere Lösung, b) kleinere Lösung, b) größere Lösung
+a) kleinere Lösung $x_1 =$ _[-5]  größere Lösung $x_2 =$ _[2]
+
+b) kleinere Lösung $x_1 =$ _[-3]  größere Lösung $x_2 =$ _[5]
+```
+
+::: {.solution}
+a) $x = -1{,}5 \pm \sqrt{2{,}25 + 10} = -1{,}5 \pm 3{,}5$. b) Durch $2$: $x^2 - 2x - 15 = 0$, $x = 1 \pm \sqrt{1 + 15} = 1 \pm 4$.
+:::
+
+**Aufgabe 6 – Nicht glatte Lösungen** (2 P.)
+
+Löse $x^2 - 4x + 1 = 0$ und runde auf **zwei Nachkommastellen**.
+
+```{math-exercise}
+#| label: k9-qgl-test-6
+#| thema: klasse-9/05-quadratische-gleichungen/04-pq-formel
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: kleinere Lösung, größere Lösung
+Kleinere Lösung $x_1 =$ _[0.27]
+
+Größere Lösung $x_2 =$ _[3.73]
+```
+
+::: {.solution}
+$x = 2 \pm \sqrt{4 - 1} = 2 \pm \sqrt{3} \approx 2 \pm 1{,}73$, also $x_1 \approx 0{,}27$ und $x_2 \approx 3{,}73$.
+:::
+
+**Aufgabe 7 – Ohne Formel: binomische Formel und Vieta** (5 P.)
+
+a) Löse $x^2 + 12x + 36 = 0$ mit einer binomischen Formel. b) Löse $x^2 - 7x + 12 = 0$ mit Vieta. c) Eine Gleichung $x^2 + px + q = 0$ hat die Lösungen $-2$ und $6$. Bestimme $p$ und $q$.
+
+```{math-exercise}
+#| label: k9-qgl-test-7
+#| thema: klasse-9/05-quadratische-gleichungen/02-faktorisieren-vieta
+#| field-labels: a) x, b) kleinere Lösung, b) größere Lösung, c) p, c) q
+a) $x =$ _[-6]
+
+b) kleinere Lösung $x_1 =$ _[3]  größere Lösung $x_2 =$ _[4]
+
+c) $p =$ _[-4]  $q =$ _[-12]
+```
+
+::: {.solution}
+a) $36 = 6^2$ und $12 = 2 \cdot 6$: $(x + 6)^2 = 0$, also $x = -6$. b) Summe $7$, Produkt $12$: $3$ und $4$ (Probe: $9 - 21 + 12 = 0$ ✓). c) $p = -(-2 + 6) = -4$, $q = (-2) \cdot 6 = -12$.
+:::
+
+**Aufgabe 8 – Rechteck** (2 P.)
+
+Ein rechteckiger Schulgarten ist 5 m länger als breit und hat 84 m² Fläche. Wie lang und wie breit ist er?
+
+```{math-exercise}
+#| label: k9-qgl-test-8
+#| thema: klasse-9/05-quadratische-gleichungen/06-anwendungen
+#| field-labels: Breite, Länge
+Breite in m: _[7]
+
+Länge in m: _[12]
+```
+
+::: {.solution}
+$x(x + 5) = 84$, also $x^2 + 5x - 84 = 0$ und $x = -2{,}5 \pm \sqrt{6{,}25 + 84} = -2{,}5 \pm 9{,}5$. Nur $x = 7$ ist als Breite möglich, die Länge ist $12$ m.
+:::
+
+**Aufgabe 9 – Ballwurf** (3 P.)
+
+Ein Ball wird senkrecht nach oben geworfen: $h(t) = 15t - 5t^2$ ($h$ in m, $t$ in s).
+
+```{math-exercise}
+#| label: k9-qgl-test-9
+#| thema: klasse-9/05-quadratische-gleichungen/06-anwendungen
+#| field-labels: t1, t2, Landung
+Zu welchen Zeiten ist der Ball 10 m hoch?
+
+$t_1 =$ _[1] s  $t_2 =$ _[2] s
+
+Nach wie vielen Sekunden landet er wieder (Höhe $0$)? _[3] s
+```
+
+::: {.solution}
+$15t - 5t^2 = 10 \Rightarrow t^2 - 3t + 2 = 0 \Rightarrow t = 1{,}5 \pm 0{,}5$, also $1$ s und $2$ s. Landung: $t(15 - 5t) = 0$, also $t = 3$ s.
+:::
+
+**Aufgabe 10 – Welcher Weg?** (3 P.)
+
+Gib für jede Gleichung den Weg an, der in der Reihenfolge **1** Wurzel ziehen, **2** Ausklammern, **3** binomische Formel, **4** Vieta, **5** Ergänzung/p-q-Formel als **erster** passt.
+a) $x^2 - 9x = 0$  b) $x^2 + 8x + 16 = 0$  c) $x^2 + 6x + 4 = 0$
+
+```{math-exercise}
+#| label: k9-qgl-test-10
+#| thema: klasse-9/05-quadratische-gleichungen/05-welcher-weg
+#| field-labels: a), b), c)
+a) _[2]
+
+b) _[3]
+
+c) _[5]
+```
+
+::: {.solution}
+a) Kein Zahlenglied: ausklammern. b) $16 = 4^2$ und $8 = 2 \cdot 4$: binomische Formel. c) $D = 9 - 4 = 5$ ist keine Quadratzahl, es gibt keine ganzzahligen Lösungen: p-q-Formel.
+:::
+
+**Aufgabe 11 – Parabel und x-Achse** (3 P.)
+
+Gegeben ist $f(x) = x^2 - 4x + 3$. Bestimme den Scheitelpunkt (Tipp: quadratische Ergänzung, $x^2 - 4x + 3 = (x - 2)^2 - 1$) und die Anzahl der Nullstellen.
+
+```{math-exercise}
+#| label: k9-qgl-test-11
+#| thema: klasse-9/05-quadratische-gleichungen/04-pq-formel
+#| field-labels: xS, yS, Anzahl der Nullstellen
+$x_S =$ _[2]
+
+$y_S =$ _[-1]
+
+Anzahl der Nullstellen: _[2]
+```
+
+::: {.solution}
+$x_S = -\frac{p}{2} = 2$, $y_S = f(2) = 4 - 8 + 3 = -1$. Der Scheitel liegt unter der $x$-Achse, die Parabel ist nach oben geöffnet: zwei Nullstellen (bei $1$ und $3$).
+:::
+
+:::
