@@ -1,0 +1,750 @@
+---
+title: "Potenzgesetze"
+description: "Potenzen mit gleicher Basis multiplizieren und dividieren, Potenzen potenzieren, gleiche Exponenten."
+engine: markdown
+---
+
+Potenzen mit **gleicher Basis** oder **gleichem Exponenten** lassen sich geschickt zusammenfassen. Du lernst jedes Gesetz zuerst an
+kleinen Zahlen kennen und siehst, **warum** es gilt – dann musst du es dir nicht merken, sondern kannst es jederzeit selbst herleiten.
+
+## 1 · Potenzen mit gleicher Basis multiplizieren
+
+::: {.merke}
+$a^m \cdot a^n = a^{m+n}$ – die Basis bleibt, die Exponenten werden **addiert**.
+
+$a$ allein ist $a^1$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleiche Basis, Produkt"}
+Vereinfache $2^3 \cdot 2^4$ und überprüfe das Ergebnis.
+
+::: {.schritt frage="Schreibe beide Potenzen als Produkt. Wie viele Faktoren 2 stehen dann da?"}
+$2^3 \cdot 2^4 = (2 \cdot 2 \cdot 2) \cdot (2 \cdot 2 \cdot 2 \cdot 2)$ – insgesamt $3 + 4 = 7$ Faktoren.
+:::
+
+::: {.schritt}
+Also $2^3 \cdot 2^4 = 2^7 = 128$. Probe: $8 \cdot 16 = 128$ ✓.
+
+::: {.warum}
+Beim Multiplizieren zählen sich die Faktoren zusammen – deshalb werden die **Exponenten** addiert, nicht die Basen. Falsch wäre $2^3 \cdot 2^4 = 4^7$ (das wäre $16\,384$).
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Fasse zu einer Potenz zusammen und gib den Exponenten an.
+
+```{math-exercise}
+#| label: k9-pot-mul-1
+#| zufall: |
+#|   a = {2, 3, 5, 10}
+#|   m = 2..6
+#|   n = 2..6
+${{a}}^{ {{m}} } \cdot {{a}}^{ {{n}} } = {{a}}^{\square}$: _[{{m+n}}]
+#| loesung
+Die Basis ${{a}}$ bleibt, die Exponenten werden addiert: ${{m}} + {{n}} = {{m+n}}$, also ${{a}}^{ {{m+n}} }$.
+```
+
+::: {.hint}
+Wie viele Faktoren stehen insgesamt da?
+:::
+
+**Aufgabe 2** ★ Berechne zuerst mit dem Gesetz, dann den Wert.
+
+```{math-exercise}
+#| label: k9-pot-mul-2
+#| zufall: |
+#|   a = {2, 3, 10}
+#|   m = 1..4
+#|   n = 1..4
+${{a}}^{ {{m}} } \cdot {{a}}^{ {{n}} } =$ _[{{a^(m+n)}}]
+#| loesung
+${{a}}^{ {{m}} } \cdot {{a}}^{ {{n}} } = {{a}}^{ {{m+n}} } = {{a^(m+n)}}$.
+```
+
+::: {.hint}
+Erst die Exponenten addieren, dann die Potenz ausrechnen.
+:::
+
+**Aufgabe 3** ★★ Fasse zusammen.
+
+```{math-exercise}
+#| label: k9-pot-mul-3
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   m = 2..6
+#|   n = 2..6
+$x^{ {{m}} } \cdot x^{ {{n}} } =$ _[x^{{m+n}}]
+#| loesung
+$x^{ {{m}} } \cdot x^{ {{n}} } = x^{ {{m}} + {{n}} } = x^{ {{m+n}} }$.
+```
+
+::: {.hint}
+Gleiche Basis $x$: Die Exponenten werden addiert. Gib das Ergebnis als eine einzige Potenz ein, z. B. `x^5`.
+:::
+
+**Aufgabe 4** ★★ Welcher Exponent fehlt?
+
+```{math-exercise}
+#| label: k9-pot-mul-4
+#| zufall: |
+#|   a = {2, 3, 4, 5, 7}
+#|   m = 2..6
+#|   n = 2..6
+#|   s = m+n
+${{a}}^{\square} \cdot {{a}}^{ {{n}} } = {{a}}^{ {{s}} }$: _[{{m}}]
+#| loesung
+Die Exponenten müssen zusammen ${{s}}$ ergeben: $\square + {{n}} = {{s}}$, also $\square = {{m}}$.
+```
+
+::: {.hint}
+Die Summe der beiden Exponenten ist der Exponent rechts. Welche Zahl fehlt?
+:::
+
+**Aufgabe 5** ★★★ Achte auf die versteckte Hochzahl: $a = a^1$.
+
+```{math-exercise}
+#| label: k9-pot-mul-5
+#| zufall: |
+#|   a = {2, 3, 5, 7}
+#|   m = 2..5
+#|   n = 2..5
+${{a}} \cdot {{a}}^{ {{m}} } \cdot {{a}}^{ {{n}} } = {{a}}^{\square}$: _[{{m+n+1}}]
+#| loesung
+${{a}} = {{a}}^1$, also ${{a}}^1 \cdot {{a}}^{ {{m}} } \cdot {{a}}^{ {{n}} } = {{a}}^{1 + {{m}} + {{n}}} = {{a}}^{ {{m+n+1}} }$.
+```
+
+::: {.hint}
+Eine Basis ohne Exponent hat den Exponenten 1.
+:::
+
+**Aufgabe 6** ★★★ Mit Faktoren vor der Variablen: Fasse zusammen (erst die Zahlen, dann die Potenzen).
+
+```{math-exercise}
+#| label: k9-pot-mul-6
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   c = 2..5
+#|   d = 2..4
+#|   m = 2..5
+#|   n = 2..5
+${{c}}x^{ {{m}} } \cdot {{d}}x^{ {{n}} } =$ _[{{c*d}}*x^{{m+n}}]
+#| loesung
+${{c}}x^{ {{m}} } \cdot {{d}}x^{ {{n}} } = ({{c}} \cdot {{d}}) \cdot x^{ {{m}} + {{n}} } = {{c*d}}x^{ {{m+n}} }$.
+```
+
+::: {.hint}
+Die Zahlen vor den $x$ werden multipliziert, die Exponenten von $x$ addiert.
+:::
+
+**Aufgabe 7** ★★ 🦠 Sachaufgabe: Eine Zelle teilt sich jede halbe Stunde in zwei Zellen.
+
+```{math-exercise}
+#| label: k9-pot-mul-7
+#| field-labels: Exponent, Zellen
+#| zufall: |
+#|   s = 2..4
+#|   t = 1..3
+#|   m = 2*s
+#|   n = 2*t
+Aus einer Zelle werden in {{s}} Stunden $2^{ {{m}} }$ Zellen. In weiteren {{t}} Stunden verdoppelt sich diese Zahl wieder jede halbe Stunde. Insgesamt sind es dann $2^{\square}$ Zellen.
+
+Exponent: _[{{m+n}}] Anzahl der Zellen: _[{{2^(m+n)}}]
+#| loesung
+In {{t}} Stunden gibt es {{n}} Verdopplungen, also $2^{ {{n}} }$ zusätzliche Faktoren: $2^{ {{m}} } \cdot 2^{ {{n}} } = 2^{ {{m+n}} } = {{2^(m+n)}}$ Zellen.
+```
+
+::: {.hint}
+Jede halbe Stunde kommt ein Faktor 2 dazu – wie viele halbe Stunden sind es insgesamt?
+:::
+
+## 2 · Potenzen mit gleicher Basis dividieren
+
+::: {.merke}
+$a^m : a^n = a^{m-n}$ – die Basis bleibt, die Exponenten werden **subtrahiert** (hier $a \ne 0$ und zunächst $m \gt n$).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleiche Basis, Quotient"}
+Vereinfache $2^5 : 2^2$.
+
+::: {.schritt frage="Schreibe als Bruch mit ausgeschriebenen Faktoren. Was lässt sich kürzen?"}
+$\dfrac{2^5}{2^2} = \dfrac{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}{2 \cdot 2}$ – zwei Faktoren 2 kürzen sich weg.
+:::
+
+::: {.schritt}
+Übrig bleiben $5 - 2 = 3$ Faktoren: $2^5 : 2^2 = 2^3 = 8$. Probe: $32 : 4 = 8$ ✓.
+
+::: {.warum}
+Jeder Faktor im Nenner nimmt einen Faktor im Zähler mit – es bleibt die Differenz der Exponenten.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Fasse zu einer Potenz zusammen und gib den Exponenten an.
+
+```{math-exercise}
+#| label: k9-pot-div-1
+#| zufall: |
+#|   a = {2, 3, 5, 10}
+#|   n = 2..5
+#|   d = 2..5
+#|   m = n+d
+${{a}}^{ {{m}} } : {{a}}^{ {{n}} } = {{a}}^{\square}$: _[{{d}}]
+#| loesung
+Die Basis bleibt, die Exponenten werden subtrahiert: ${{m}} - {{n}} = {{d}}$, also ${{a}}^{ {{d}} }$.
+```
+
+::: {.hint}
+Wie viele Faktoren bleiben nach dem Kürzen übrig?
+:::
+
+**Aufgabe 2** ★ Berechne zuerst mit dem Gesetz, dann den Wert.
+
+```{math-exercise}
+#| label: k9-pot-div-2
+#| zufall: |
+#|   a = {2, 3, 5, 10}
+#|   n = 1..4
+#|   d = 1..4
+#|   m = n+d
+${{a}}^{ {{m}} } : {{a}}^{ {{n}} } =$ _[{{a^d}}]
+#| loesung
+${{a}}^{ {{m}} } : {{a}}^{ {{n}} } = {{a}}^{ {{d}} } = {{a^d}}$.
+```
+
+::: {.hint}
+Erst die Exponenten subtrahieren, dann die Potenz ausrechnen.
+:::
+
+**Aufgabe 3** ★★ Fasse zusammen.
+
+```{math-exercise}
+#| label: k9-pot-div-3
+#| zufall: |
+#|   n = 2..5
+#|   d = 2..5
+#|   m = n+d
+$x^{ {{m}} } : x^{ {{n}} } = x^{\square}$: _[{{d}}]
+#| loesung
+$x^{ {{m}} } : x^{ {{n}} } = x^{ {{m}} - {{n}} } = x^{ {{d}} }$.
+```
+
+::: {.hint}
+Gleiche Basis $x$: Die Exponenten werden subtrahiert. Trage den neuen Exponenten ein.
+:::
+
+**Aufgabe 4** ★★ Welcher Exponent fehlt?
+
+```{math-exercise}
+#| label: k9-pot-div-4
+#| zufall: |
+#|   a = {2, 3, 4, 5, 7}
+#|   n = 2..5
+#|   d = 2..5
+#|   m = n+d
+${{a}}^{\square} : {{a}}^{ {{n}} } = {{a}}^{ {{d}} }$: _[{{m}}]
+#| loesung
+Der Exponent links minus ${{n}}$ muss ${{d}}$ ergeben. Also $\square - {{n}} = {{d}}$ und $\square = {{m}}$.
+```
+
+::: {.hint}
+Ist der Exponent links größer oder kleiner als der rechts? Rechne rückwärts.
+:::
+
+**Aufgabe 5** ★★★ Auch Faktoren vor den Zehnerpotenzen lassen sich teilen: Schreibe das Ergebnis als $q \cdot 10^n$.
+
+```{math-exercise}
+#| label: k9-pot-div-5
+#| field-labels: Faktor q, Exponent n
+#| zufall: |
+#|   b = {2, 3, 4, 5}
+#|   q = 2..9
+#|   n = 2..5
+#|   d = 2..6
+#|   a = b*q
+#|   m = n+d
+$\dfrac{ {{a}} \cdot 10^{ {{m}} } }{ {{b}} \cdot 10^{ {{n}} } } = q \cdot 10^{n}$
+
+Faktor q: _[{{q}}] Exponent n: _[{{d}}]
+#| loesung
+Zahlen und Zehnerpotenzen getrennt teilen: ${{a}} : {{b}} = {{q}}$ und $10^{ {{m}} } : 10^{ {{n}} } = 10^{ {{d}} }$. Ergebnis: ${{q}} \cdot 10^{ {{d}} }$.
+```
+
+::: {.hint}
+Teile die Faktoren vor den Zehnerpotenzen und die Zehnerpotenzen getrennt.
+:::
+
+**Aufgabe 6** ★★ 💾 Sachaufgabe: Speichergrößen werden oft in Zweierpotenzen angegeben ($1\,\text{TiB} = 2^{40}$ Byte, $1\,\text{GiB} = 2^{30}$ Byte).
+
+```{math-exercise}
+#| label: k9-pot-div-6
+#| field-labels: Exponent, Anzahl
+#| zufall: |
+#|   D = 38..42
+#|   f = 30..33
+#|   d = D-f
+Ein Speicher fasst $2^{ {{D}} }$ Byte. Ein Film belegt $2^{ {{f}} }$ Byte. Es passen $2^{\square}$ Filme darauf.
+
+Exponent: _[{{d}}] Anzahl der Filme: _[{{2^d}}]
+#| loesung
+$2^{ {{D}} } : 2^{ {{f}} } = 2^{ {{D}} - {{f}} } = 2^{ {{d}} } = {{2^d}}$ Filme.
+```
+
+::: {.hint}
+Wie oft passt der kleinere Wert in den größeren? Das ist eine Division.
+:::
+
+## 3 · Potenzen potenzieren
+
+::: {.merke}
+$(a^m)^n = a^{m \cdot n}$ – die Basis bleibt, die Exponenten werden **multipliziert**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Potenz einer Potenz"}
+Vereinfache $(2^3)^2$.
+
+::: {.schritt frage="Was bedeutet der äußere Exponent 2?"}
+$(2^3)^2 = 2^3 \cdot 2^3$ – die Potenz $2^3$ steht zweimal als Faktor da.
+:::
+
+::: {.schritt}
+Mit dem Gesetz für gleiche Basen: $2^3 \cdot 2^3 = 2^{3+3} = 2^6$. Das ist $3 \cdot 2 = 6$. Also $(2^3)^2 = 2^6 = 64$.
+
+::: {.warum}
+Der äußere Exponent sagt, wie oft die ganze Potenz als Faktor vorkommt: Jedes Mal kommen $m$ Faktoren dazu – insgesamt $m \cdot n$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Fasse zu einer Potenz zusammen und gib den Exponenten an.
+
+```{math-exercise}
+#| label: k9-pot-pot-1
+#| zufall: |
+#|   a = {2, 3, 5, 10}
+#|   m = 2..5
+#|   n = 2..5
+$({{a}}^{ {{m}} })^{ {{n}} } = {{a}}^{\square}$: _[{{m*n}}]
+#| loesung
+Die Basis bleibt, die Exponenten werden multipliziert: ${{m}} \cdot {{n}} = {{m*n}}$, also ${{a}}^{ {{m*n}} }$.
+```
+
+::: {.hint}
+Wie oft steht $a^m$ als Faktor da, und wie viele Faktoren $a$ hat jede davon?
+:::
+
+**Aufgabe 2** ★ Berechne zuerst mit dem Gesetz, dann den Wert.
+
+```{math-exercise}
+#| label: k9-pot-pot-2
+#| zufall: |
+#|   a = {2, 3, 10}
+#|   m = 1..3
+#|   n = 2..3
+$({{a}}^{ {{m}} })^{ {{n}} } =$ _[{{a^(m*n)}}]
+#| loesung
+$({{a}}^{ {{m}} })^{ {{n}} } = {{a}}^{ {{m}} \cdot {{n}} } = {{a}}^{ {{m*n}} } = {{a^(m*n)}}$.
+```
+
+::: {.hint}
+Erst die Exponenten multiplizieren, dann ausrechnen.
+:::
+
+**Aufgabe 3** ★★ Fasse zu einer Potenz zusammen.
+
+```{math-exercise}
+#| label: k9-pot-pot-3
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   m = 2..6
+#|   n = 2..5
+$(x^{ {{m}} })^{ {{n}} } =$ _[x^{{m*n}}]
+#| loesung
+$(x^{ {{m}} })^{ {{n}} } = x^{ {{m}} \cdot {{n}} } = x^{ {{m*n}} }$.
+```
+
+::: {.hint}
+Hier werden die Exponenten multipliziert. Gib eine einzige Potenz ein, z. B. `x^6`.
+:::
+
+**Aufgabe 4** ★★ Welcher innere Exponent fehlt?
+
+```{math-exercise}
+#| label: k9-pot-pot-4
+#| zufall: |
+#|   a = {2, 3, 4, 5, 7}
+#|   m = 2..6
+#|   n = 2..4
+#|   s = m*n
+$({{a}}^{\square})^{ {{n}} } = {{a}}^{ {{s}} }$: _[{{m}}]
+#| loesung
+Es muss $\square \cdot {{n}} = {{s}}$ gelten, also $\square = {{s}} : {{n}} = {{m}}$.
+```
+
+::: {.hint}
+Das Produkt der beiden Exponenten ist der Exponent rechts. Welche Zahl mal dem bekannten Exponenten ergibt ihn?
+:::
+
+**Aufgabe 5** ★★★ Wie unterscheiden sich die Gesetze? Setze das passende Zeichen ein.
+
+```{math-exercise}
+#| label: k9-pot-pot-5
+#| mode: string
+#| field-labels: a, b, c, d
+a) $(2^3)^2$ _[>] $2^3 \cdot 2^2$
+b) $(3^2)^2$ _[=] $3^2 \cdot 3^2$
+c) $(2^2)^3$ _[=] $2^{2 \cdot 3}$
+d) $(2^3)^2$ _[=] $2^3 \cdot 2^3$
+```
+
+::: {.hint}
+Rechne beide Seiten mit den Gesetzen aus.
+:::
+
+::: {.solution}
+a) $2^6 = 64$ und $2^5 = 32$, also $\gt$. b) $3^4 = 81$ und $3^{2+2} = 3^4 = 81$, also $=$. c) beide $2^6 = 64$, also $=$. d) $2^6 = 64$ und $2^{3+3} = 2^6 = 64$, also $=$.
+:::
+
+**Aufgabe 6** ★★ 📦 Sachaufgabe: Ein würfelförmiger Behälter hat die Kantenlänge $10^p$ mm. Das Volumen ist $V = a^3$.
+
+```{math-exercise}
+#| label: k9-pot-pot-6
+#| zufall: |
+#|   p = {1, 2, 3}
+#|   q = 3*p
+Die Kantenlänge beträgt $10^{ {{p}} }$ mm. Berechne das Volumen in mm³ als Zehnerpotenz: $V = 10^{\square}$ mm³.
+
+Exponent: _[{{q}}]
+#| loesung
+$V = (10^{ {{p}} })^3 = 10^{ {{p}} \cdot 3} = 10^{ {{q}} }$ mm³.
+```
+
+::: {.hint}
+Das Volumen eines Würfels ist Kante mal Kante mal Kante: $a^3$. Setze $a = 10^p$ ein.
+:::
+
+## 4 · Potenzen mit gleichem Exponenten
+
+::: {.merke}
+$(a \cdot b)^n = a^n \cdot b^n$ und $\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}$ – der Exponent gilt für **jeden** Faktor.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleicher Exponent"}
+Vereinfache $(2 \cdot 3)^2$ und berechne geschickt $2^4 \cdot 5^4$.
+
+::: {.schritt frage="Schreibe (2·3)² als Produkt – was passiert mit den Faktoren?"}
+$(2 \cdot 3)^2 = (2 \cdot 3) \cdot (2 \cdot 3) = 2 \cdot 2 \cdot 3 \cdot 3 = 2^2 \cdot 3^2 = 4 \cdot 9 = 36$ ✓ (und $6^2 = 36$).
+:::
+
+::: {.schritt frage="Wie kannst du das Gesetz rückwärts nutzen?"}
+$2^4 \cdot 5^4 = (2 \cdot 5)^4 = 10^4 = 10\,000$ – viel einfacher, als $16 \cdot 625$ zu rechnen.
+
+::: {.warum}
+Beim Ausschreiben darf man die Faktoren umsortieren, so dass gleiche Basen zusammenstehen. Beim Bruch gilt dasselbe: Zähler und Nenner sind Faktoren, $\left(\frac{2}{3}\right)^2 = \frac{2}{3} \cdot \frac{2}{3} = \frac{2^2}{3^2}$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Löse die Klammer auf: Trage die Exponenten ein.
+
+```{math-exercise}
+#| label: k9-pot-gl-1
+#| field-labels: Exponent bei a, Exponent bei b
+#| zufall: |
+#|   n = 2..6
+$(a \cdot b)^{ {{n}} } = a^{\square} \cdot b^{\square}$
+
+a: _[{{n}}] b: _[{{n}}]
+#| loesung
+Der Exponent ${{n}}$ gilt für jeden Faktor in der Klammer: $(a \cdot b)^{ {{n}} } = a^{ {{n}} } \cdot b^{ {{n}} }$.
+```
+
+::: {.hint}
+Schreibe $(a \cdot b)^n$ als $n$-faches Produkt und sortiere um.
+:::
+
+**Aufgabe 2** ★ Berechne geschickt: Fasse erst zusammen.
+
+```{math-exercise}
+#| label: k9-pot-gl-2
+#| zufall: |
+#|   a = {2, 4, 5}
+#|   b = {2, 3, 5}
+#|   n = 2..3
+${{a}}^{ {{n}} } \cdot {{b}}^{ {{n}} } =$ _[{{(a*b)^n}}]
+#| loesung
+${{a}}^{ {{n}} } \cdot {{b}}^{ {{n}} } = ({{a}} \cdot {{b}})^{ {{n}} } = {{a*b}}^{ {{n}} } = {{(a*b)^n}}$.
+```
+
+::: {.hint}
+Gleicher Exponent: Multipliziere die Basen und behalte den Exponenten.
+:::
+
+**Aufgabe 3** ★★ Löse die Klammer auf.
+
+```{math-exercise}
+#| label: k9-pot-gl-3
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   c = 2..5
+#|   n = 2..3
+$({{c}}x)^{ {{n}} } =$ _[{{c^n}}*x^{{n}}]
+#| loesung
+$({{c}}x)^{ {{n}} } = {{c}}^{ {{n}} } \cdot x^{ {{n}} } = {{c^n}}x^{ {{n}} }$.
+```
+
+::: {.hint}
+Der Exponent gilt für die Zahl **und** für das $x$. Gib das Ergebnis ohne Klammern ein, z. B. `4*x^2`.
+:::
+
+**Aufgabe 4** ★★ Berechne die Potenz und gib Zähler und Nenner ein.
+
+```{math-exercise}
+#| label: k9-pot-gl-4
+#| field-labels: Zähler, Nenner
+#| zufall: |
+#|   a = {1, 2, 3, 4}
+#|   b = {3, 5, 7}
+#|   n = 2..3
+#|   bedingung: a < b
+#|   bedingung: ggT(a, b) == 1
+$\left(\dfrac{ {{a}} }{ {{b}} }\right)^{ {{n}} } = \dfrac{\square}{\square}$
+
+Zähler: _[{{a^n}}] Nenner: _[{{b^n}}]
+#| loesung
+$\left(\dfrac{ {{a}} }{ {{b}} }\right)^{ {{n}} } = \dfrac{ {{a}}^{ {{n}} } }{ {{b}}^{ {{n}} } } = \dfrac{ {{a^n}} }{ {{b^n}} }$.
+```
+
+::: {.hint}
+Zähler und Nenner werden beide mit dem Exponenten potenziert.
+:::
+
+**Aufgabe 5** ★★★ Rechne geschickt: Welche beiden Potenzen fasst du zu einem Produkt zusammen?
+
+```{math-exercise}
+#| label: k9-pot-gl-5
+#| zufall: |
+#|   p = {1, 2, 3, 4}
+#|   n = 2..3
+#|   a = ({25, 0.5, 2, 4})[p]
+#|   b = ({4, 20, 0.05, 2.5})[p]
+#|   z = round((a*b)^n, 4)
+${{a}}^{ {{n}} } \cdot {{b}}^{ {{n}} } =$ _[{{z}}]
+#| loesung
+${{a}}^{ {{n}} } \cdot {{b}}^{ {{n}} } = ({{a}} \cdot {{b}})^{ {{n}} } = {{a*b}}^{ {{n}} } = {{z}}$.
+```
+
+::: {.hint}
+Gleicher Exponent: Welche Basen ergeben miteinander multipliziert eine „schöne“ Zahl?
+:::
+
+**Aufgabe 6** ★★ 🍕 Sachaufgabe: Wie ändern sich Fläche und Volumen, wenn man alle Längen vergrößert?
+
+```{math-exercise}
+#| label: k9-pot-gl-6
+#| field-labels: Fläche, Volumen
+#| zufall: |
+#|   k = 2..4
+Die Familienpizza hat die ${{k}}$-fache Seitenlänge ${{k}} \cdot s$. Ihre Fläche $({{k}} s)^2$ ist das _[{{k^2}}]-Fache der kleinen Pizza ($s^2$). Eine würfelförmige Pralinenschachtel mit Kante $a$ wird durch eine mit Kante ${{k}} \cdot a$ ersetzt: Ihr Volumen $({{k}} a)^3$ ist das _[{{k^3}}]-Fache von $a^3$.
+#| loesung
+$({{k}}s)^2 = {{k}}^2 \cdot s^2 = {{k^2}}s^2$ und $({{k}}a)^3 = {{k}}^3 \cdot a^3 = {{k^3}}a^3$.
+```
+
+::: {.hint}
+Der Exponent gilt auch für den Faktor $k$: $(k s)^2 = k^2 s^2$.
+:::
+
+## 5 · Gemischt: Welches Gesetz passt?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gesetze kombinieren"}
+Berechne $\dfrac{(2^3)^2}{2^4}$.
+
+::: {.schritt frage="Welcher Teil zuerst: Zähler oder Nenner?"}
+Erst den Zähler: Potenz einer Potenz, die Exponenten werden multipliziert: $(2^3)^2 = 2^{3 \cdot 2} = 2^6$.
+:::
+
+::: {.schritt frage="Und jetzt?"}
+Gleiche Basis, Division: $2^6 : 2^4 = 2^{6-4} = 2^2 = 4$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Die drei Gesetze nacheinander: Trage jeweils den Exponenten ein.
+
+```{math-exercise}
+#| label: k9-pot-ges-1
+#| field-labels: a, b, c
+a) $2^3 \cdot 2^4 = 2^{\square}$: _[7]
+b) $2^{10} : 2^6 = 2^{\square}$: _[4]
+c) $(2^3)^2 = 2^{\square}$: _[6]
+```
+
+::: {.hint}
+Siehe Merkkästen oben.
+:::
+
+::: {.solution}
+a) 7 b) 4 c) 6
+:::
+
+**Aufgabe 2** ★★ Päckchen: Berechne. Die Aufgaben sind nach Gesetz sortiert (a, b: Produkt · c, d: Quotient · e, f: Potenz einer Potenz · g, h: gleicher Exponent).
+
+```{math-exercise}
+#| label: k9-pot-mix-1
+#| field-labels: a, b, c, d, e, f, g, h
+a) $2^3 \cdot 2^2 =$ _[32]
+b) $3^2 \cdot 3^3 =$ _[243]
+c) $5^6 : 5^4 =$ _[25]
+d) $10^7 : 10^4 =$ _[1000]
+e) $(2^2)^3 =$ _[64]
+f) $(3^2)^2 =$ _[81]
+g) $2^3 \cdot 5^3 =$ _[1000]
+h) $6^3 : 3^3 =$ _[8]
+```
+
+::: {.hint}
+Erkenne zuerst: Gleiche Basis (Exponenten addieren/subtrahieren), Potenz einer Potenz (multiplizieren) oder gleicher Exponent?
+:::
+
+::: {.solution}
+a) $2^5 = 32$ b) $3^5 = 243$ c) $5^2 = 25$ d) $10^3 = 1000$ e) $2^6 = 64$ f) $3^4 = 81$ g) $(2 \cdot 5)^3 = 1000$ h) $(6:3)^3 = 2^3 = 8$
+:::
+
+**Aufgabe 3** ★★★ Zwei Gesetze nacheinander.
+
+```{math-exercise}
+#| label: k9-pot-mix-2
+#| field-labels: a, b
+#| zufall: |
+#|   a1 = 2..4
+#|   a2 = 2..4
+#|   c = 2..6
+#|   k = 2..3
+#|   n = 2..4
+#|   bedingung: a1*a2 > c
+a) $(x^{ {{a1}} })^{ {{a2}} } : x^{ {{c}} } = x^{\square}$: _[{{a1*a2-c}}]
+b) $(x^{ {{k}} } \cdot x^{ {{n}} })^2 = x^{\square}$: _[{{2*(k+n)}}]
+#| loesung
+a) $(x^{ {{a1}} })^{ {{a2}} } = x^{ {{a1*a2}} }$, dann $x^{ {{a1*a2}} } : x^{ {{c}} } = x^{ {{a1*a2-c}} }$.
+
+b) $x^{ {{k}} } \cdot x^{ {{n}} } = x^{ {{k+n}} }$, dann $(x^{ {{k+n}} })^2 = x^{ {{2*(k+n)}} }$.
+```
+
+::: {.hint}
+Löse zuerst den inneren Teil, dann den äußeren. Trage den Exponenten des Ergebnisses ein.
+:::
+
+### Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir niemand, welches Gesetz gebraucht wird. Überlege selbst: Wird multipliziert, geteilt oder potenziert? Gib das Ergebnis als Zehnerpotenz an.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Rechnung steckt dahinter?"}
+Ein Rechenzentrum hat $10^4$ Server, jeder speichert $10^{12}$ Byte. Wie viele Byte sind das insgesamt?
+
+::: {.schritt frage="Wird addiert, multipliziert, geteilt?"}
+Jeder Server speichert gleich viel, also wird multipliziert: $10^4 \cdot 10^{12}$.
+:::
+
+::: {.schritt}
+Gleiche Basis, Exponenten addieren: $10^{4+12} = 10^{16}$ Byte.
+:::
+:::
+
+**Aufgabe 4** ★★ 🖥️ Ein Rechner schafft $10^9$ Rechenschritte pro Sekunde. Wie viele sind es in $10^4$ Sekunden (knapp drei Stunden)? Antwort: $10^{\square}$.
+
+```{math-exercise}
+#| label: k9-pot-mix-3
+_[13]
+```
+
+::: {.hint}
+Rechenschritte pro Sekunde mal Sekunden.
+:::
+
+::: {.solution}
+$10^9 \cdot 10^4 = 10^{13}$.
+:::
+
+**Aufgabe 5** ★★ 📡 Ein Funkmast verteilt $10^{15}$ Byte gleichmäßig auf $10^6$ Nutzer. Wie viel Byte bekommt jeder? Antwort: $10^{\square}$ Byte.
+
+```{math-exercise}
+#| label: k9-pot-mix-4
+_[9]
+```
+
+::: {.hint}
+Gleichmäßig verteilen heißt teilen.
+:::
+
+::: {.solution}
+$10^{15} : 10^{6} = 10^{9}$ Byte pro Nutzer.
+:::
+
+**Aufgabe 6** ★★ 🏞️ Ein quadratischer Park hat die Seitenlänge $10^3$ m. Seine Fläche in m² ist $10^{\square}$.
+
+```{math-exercise}
+#| label: k9-pot-mix-5
+_[6]
+```
+
+::: {.hint}
+Fläche eines Quadrats: Seite mal Seite.
+:::
+
+::: {.solution}
+$10^3 \cdot 10^3 = 10^6$ m² (das ist 1 km²).
+:::
+
+**Aufgabe 7** ★★★ 🏫 Eine Schule hat $10^3$ Schüler. Jede Schülerin und jeder Schüler schickt an $10^2$ Tagen im Jahr je $10^2$ Nachrichten, alle Nachrichten laufen über $10^2$ gleich ausgelastete Server. Wie viele Nachrichten bearbeitet ein Server im Jahr? Antwort: $10^{\square}$.
+
+```{math-exercise}
+#| label: k9-pot-mix-6
+_[5]
+```
+
+::: {.hint}
+Erst alle Nachrichten zusammen (mehrfach multiplizieren), dann auf die Server verteilen.
+:::
+
+::: {.solution}
+Insgesamt $10^3 \cdot 10^2 \cdot 10^2 = 10^7$ Nachrichten. Auf $10^2$ Server verteilt: $10^7 : 10^2 = 10^5$.
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe: Licht legt in einer Sekunde etwa $3 \cdot 10^5\,\text{km}$ zurück. Wie viele Sekunden braucht es von der Sonne zur Erde ($1{,}5 \cdot 10^8\,\text{km}$)?
+
+```{math-exercise}
+#| label: k9-pot-ges-5
+_[500] s
+```
+
+::: {.hint}
+$\frac{1{,}5 \cdot 10^8}{3 \cdot 10^5}$.
+:::
+
+::: {.solution}
+$0{,}5 \cdot 10^3 = 500\,\text{s} \approx 8$ Minuten 20 Sekunden.
+:::
