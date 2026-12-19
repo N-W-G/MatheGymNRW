@@ -1,0 +1,352 @@
+---
+title: "Binomische Formeln auffrischen"
+description: "Wiederholung: Klammern ausmultiplizieren und die drei binomischen Formeln anwenden und erkennen."
+engine: markdown
+---
+
+Quadratische Terme wie $x^2 + 6x + 9$ entstehen beim Ausmultiplizieren von Klammern. Die binomischen Formeln sind Abkürzungen dafür. Hier übst du das Ausmultiplizieren und das Erkennen der Formeln. Wie du solche Terme wieder in Klammern verwandelst, lernst du später bei den quadratischen Gleichungen.
+
+Terme tippst du so ein, wie du sie aufschreiben würdest, Potenzen mit `^`, zum Beispiel `x^2+6x+9`.
+
+## 1 · Zwei Klammern ausmultiplizieren
+
+::: {.merke}
+- Jeder Summand der ersten Klammer wird mit jedem Summanden der zweiten multipliziert:
+  $(a + b)(c + d) = ac + ad + bc + bd$.
+- Danach zusammenfassen: $x \cdot x = x^2$, die $x$-Terme addieren.
+- Beachte Vorzeichen: Minus mal Plus ergibt Minus, Minus mal Minus ergibt Plus.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Klammern ausmultiplizieren"}
+Multipliziere aus: $(x + 3)(x - 5)$.
+
+::: {.schritt frage="Welche vier Produkte entstehen?"}
+$x \cdot x = x^2$, $x \cdot (-5) = -5x$, $3 \cdot x = 3x$ und $3 \cdot (-5) = -15$.
+:::
+
+::: {.schritt}
+Zusammenfassen: $x^2 - 5x + 3x - 15 = x^2 - 2x - 15$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Beide Summen
+
+```{math-exercise}
+#| label: k9-grund-bin-1
+#| vars: x
+#| form: expanded
+#| field-labels: a, b
+#| zufall: |
+#|   a = 1..8
+#|   b = 2..9
+#|   c = 2..8
+#|   d = 1..7
+#|   bedingung: a != b
+Multipliziere aus und fasse zusammen.
+
+a) $(x + {{a}})(x + {{b}}) =$ _[x^2+{{a+b}}*x+{{a*b}}]
+b) $(x + {{c}})(x + {{d}}) =$ _[x^2+{{c+d}}*x+{{c*d}}]
+#| loesung
+a) $x^2 + {{b}}x + {{a}}x + {{a*b}} = x^2 + {{a+b}}x + {{a*b}}$ b) $x^2 + {{d}}x + {{c}}x + {{c*d}} = x^2 + {{c+d}}x + {{c*d}}$
+```
+
+::: {.hint}
+Multipliziere jeden Summanden der ersten Klammer mit jedem der zweiten und fasse dann die $x$-Terme zusammen.
+:::
+
+**Aufgabe 2** ★★ Mit Minus
+
+```{math-exercise}
+#| label: k9-grund-bin-2
+#| vars: x
+#| form: expanded
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..8
+#|   b = 2..8
+#|   c = 2..8
+#|   d = 2..8
+#|   bedingung: a != b
+Multipliziere aus und fasse zusammen.
+
+a) $(x + {{a}})(x - {{b}}) =$ _[x^2+({{a-b}})*x-{{a*b}}]
+b) $(x - {{c}})(x - {{d}}) =$ _[x^2-{{c+d}}*x+{{c*d}}]
+#| loesung
+a) $x^2 - {{b}}x + {{a}}x - {{a*b}} = x^2 + ({{a-b}})x - {{a*b}}$ b) $x^2 - {{d}}x - {{c}}x + {{c*d}} = x^2 - {{c+d}}x + {{c*d}}$
+```
+
+::: {.hint}
+Minus mal Minus ergibt Plus. Bei Teilaufgabe a) heben sich die $x$-Terme teilweise auf; das Ergebnis kann auch ein negatives Vorzeichen haben.
+:::
+
+**Aufgabe 3** ★★ Zahl vor dem x
+
+```{math-exercise}
+#| label: k9-grund-bin-3
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 2..4
+#|   b = 1..5
+#|   c = 1..3
+#|   d = 1..5
+Multipliziere aus: $({{a}}x + {{b}})({{c}}x - {{d}})$
+
+_[{{a*c}}*x^2+({{b*c-a*d}})*x-{{b*d}}]
+#| loesung
+${{a*c}}x^2 - {{a*d}}x + {{b*c}}x - {{b*d}} = {{a*c}}x^2 + ({{b*c-a*d}})x - {{b*d}}$
+```
+
+::: {.hint}
+Es entstehen wieder vier Produkte. Achte darauf, dass $a \cdot x \cdot c \cdot x$ den Faktor $a \cdot c$ vor dem $x^2$ ergibt.
+:::
+
+**Aufgabe 4** ★★ 🖼️ Bastelplatte
+
+```{math-exercise}
+#| label: k9-grund-bin-4
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 2..6
+#|   b = 1..4
+#|   bedingung: a != b
+Eine quadratische Bastelplatte hat die Seitenlänge $x$ cm. Sie wird auf einer Seite um ${{a}}$ cm verlängert und auf der anderen um ${{b}}$ cm gekürzt. Gib den Flächeninhalt der neuen Platte als ausmultiplizierten Term in $x$ an.
+
+$A =$ _[x^2+({{a-b}})*x-{{a*b}}]
+#| loesung
+Die Seiten sind $(x + {{a}})$ und $(x - {{b}})$. $A = (x + {{a}})(x - {{b}}) = x^2 - {{b}}x + {{a}}x - {{a*b}} = x^2 + ({{a-b}})x - {{a*b}}$.
+```
+
+::: {.hint}
+Stelle die beiden neuen Seitenlängen als Terme auf. Die Fläche ist ihr Produkt.
+:::
+
+**Aufgabe 5** ★★★ Welche Zahl fehlt?
+
+```{math-exercise}
+#| label: k9-grund-bin-5
+#| field-labels: Zahl im Kästchen
+#| zufall: |
+#|   a = 2..6
+#|   k = 2..9
+#|   bedingung: a != k
+Es gilt $(x + {{a}})(x + \square) = x^2 + {{a+k}}x + {{a*k}}$.
+
+$\square =$ _[{{k}}]
+#| loesung
+Das Produkt der beiden Zahlen ist ${{a*k}}$, ihre Summe ${{a+k}}$. Aus ${{a}} \cdot \square = {{a*k}}$ folgt $\square = {{k}}$. Probe: ${{a}} + {{k}} = {{a+k}}$.
+```
+
+::: {.hint}
+Das Produkt der beiden Zahlen in den Klammern ist die Zahl ohne $x$, ihre Summe der Faktor vor dem $x$.
+:::
+
+## 2 · Die drei binomischen Formeln
+
+::: {.merke}
+- 1. Formel: $(a + b)^2 = a^2 + 2ab + b^2$
+- 2. Formel: $(a - b)^2 = a^2 - 2ab + b^2$
+- 3. Formel: $(a + b)(a - b) = a^2 - b^2$
+- Bei der 1. und 2. Formel gibt es den **Mittelterm** $2ab$. Ein häufiger Fehler ist $(a + b)^2 = a^2 + b^2$, denn es fehlt $2ab$.
+- Geometrisch: Ein Quadrat mit der Seite $a + b$ besteht aus dem Quadrat $a^2$, dem Quadrat $b^2$ und zwei Rechtecken $a \cdot b$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Binomische Formel anwenden"}
+Multipliziere aus: $(2x - 3)^2$.
+
+::: {.schritt frage="Welche Formel passt, und was sind a und b?"}
+Die 2. Formel mit $a = 2x$ und $b = 3$.
+:::
+
+::: {.schritt frage="Wie setzt du ein?"}
+$a^2 = (2x)^2 = 4x^2$, $2ab = 2 \cdot 2x \cdot 3 = 12x$, $b^2 = 9$.
+:::
+
+::: {.schritt}
+$(2x - 3)^2 = 4x^2 - 12x + 9$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 1. binomische Formel
+
+```{math-exercise}
+#| label: k9-grund-bin-6
+#| vars: x
+#| form: expanded
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   bedingung: a != b
+Multipliziere aus.
+
+a) $(x + {{a}})^2 =$ _[x^2+{{2*a}}*x+{{a*a}}]
+b) $(x + {{b}})^2 =$ _[x^2+{{2*b}}*x+{{b*b}}]
+#| loesung
+a) $x^2 + 2 \cdot {{a}} \cdot x + {{a}}^2 = x^2 + {{2*a}}x + {{a*a}}$ b) $x^2 + {{2*b}}x + {{b*b}}$
+```
+
+::: {.hint}
+Quadriere den ersten Summanden, verdopple das Produkt aus beiden und quadriere den zweiten.
+:::
+
+**Aufgabe 7** ★ 2. binomische Formel
+
+```{math-exercise}
+#| label: k9-grund-bin-7
+#| vars: x
+#| form: expanded
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   bedingung: a != b
+Multipliziere aus.
+
+a) $(x - {{a}})^2 =$ _[x^2-{{2*a}}*x+{{a*a}}]
+b) $(x - {{b}})^2 =$ _[x^2-{{2*b}}*x+{{b*b}}]
+#| loesung
+a) $x^2 - 2 \cdot {{a}} \cdot x + {{a}}^2 = x^2 - {{2*a}}x + {{a*a}}$ b) $x^2 - {{2*b}}x + {{b*b}}$
+```
+
+::: {.hint}
+Bei der 2. Formel ist der Mittelterm negativ, das letzte Glied aber positiv.
+:::
+
+**Aufgabe 8** ★ 3. binomische Formel
+
+```{math-exercise}
+#| label: k9-grund-bin-8
+#| vars: x
+#| form: expanded
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   bedingung: a != b
+Multipliziere aus.
+
+a) $(x + {{a}})(x - {{a}}) =$ _[x^2-{{a*a}}]
+b) $({{b}} + x)({{b}} - x) =$ _[{{b*b}}-x^2]
+#| loesung
+a) $x^2 - {{a}}^2 = x^2 - {{a*a}}$ b) ${{b}}^2 - x^2 = {{b*b}} - x^2$
+```
+
+::: {.hint}
+Bei der 3. Formel fällt der Mittelterm weg. Das Quadrat der Zahl, die mit Minus verbunden ist, wird abgezogen.
+:::
+
+**Aufgabe 9** ★★ Mit Zahl vor dem x
+
+```{math-exercise}
+#| label: k9-grund-bin-9
+#| vars: x
+#| form: expanded
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..5
+#|   b = 1..6
+#|   c = 2..5
+#|   d = 1..6
+Multipliziere aus.
+
+a) $({{a}}x + {{b}})^2 =$ _[{{a*a}}*x^2+{{2*a*b}}*x+{{b*b}}]
+b) $({{c}}x - {{d}})^2 =$ _[{{c*c}}*x^2-{{2*c*d}}*x+{{d*d}}]
+#| loesung
+a) $({{a}}x)^2 = {{a*a}}x^2$, $2 \cdot {{a}}x \cdot {{b}} = {{2*a*b}}x$, ${{b}}^2 = {{b*b}}$ b) ${{c*c}}x^2 - {{2*c*d}}x + {{d*d}}$
+```
+
+::: {.hint}
+Der erste Summand ist jetzt $ax$. Quadriere ihn komplett, also auch die Zahl davor.
+:::
+
+**Aufgabe 10** ★★ Kopfrechnen mit Formeln
+
+```{math-exercise}
+#| label: k9-grund-bin-10
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   m = {20, 30, 40, 50}
+#|   k = 1..3
+Rechne mit den binomischen Formeln im Kopf.
+
+a) ${{m+k}}^2 = ({{m}} + {{k}})^2 =$ _[{{(m+k)*(m+k)}}]
+b) ${{m-k}}^2 = ({{m}} - {{k}})^2 =$ _[{{(m-k)*(m-k)}}]
+c) ${{m+k}} \cdot {{m-k}} = ({{m}} + {{k}})({{m}} - {{k}}) =$ _[{{m*m-k*k}}]
+#| loesung
+a) ${{m*m}} + {{2*m*k}} + {{k*k}} = {{(m+k)*(m+k)}}$ b) ${{m*m}} - {{2*m*k}} + {{k*k}} = {{(m-k)*(m-k)}}$ c) ${{m*m}} - {{k*k}} = {{m*m-k*k}}$
+```
+
+::: {.hint}
+Zerlege die Zahlen so, dass ein runder Zehner vorkommt, und wende die passende Formel an.
+:::
+
+**Aufgabe 11** ★★ 🏖️ Sandkasten erweitern
+
+```{math-exercise}
+#| label: k9-grund-bin-11
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   a = 2..6
+Ein quadratischer Sandkasten hat die Seitenlänge $x$ Meter. Er wird in beide Richtungen um ${{a}}$ Meter vergrößert und bleibt ein Quadrat. Um wie viele Quadratmeter wächst die Fläche? Gib den Zuwachs als vereinfachten Term in $x$ an.
+
+Zuwachs $=$ _[{{2*a}}*x+{{a*a}}]
+#| loesung
+Neue Fläche: $(x + {{a}})^2 = x^2 + {{2*a}}x + {{a*a}}$. Alte Fläche: $x^2$. Zuwachs: $x^2 + {{2*a}}x + {{a*a}} - x^2 = {{2*a}}x + {{a*a}}$.
+```
+
+::: {.hint}
+Zuwachs ist neue Fläche minus alte Fläche. Wende die binomische Formel auf die neue Fläche an.
+:::
+
+**Aufgabe 12** ★★★ Formel erkennen und ergänzen
+
+```{math-exercise}
+#| label: k9-grund-bin-12
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+Ergänze die Zahl im Kästchen.
+
+a) $(x + {{a}})^2 = x^2 + \square x + {{a*a}}$: $\square =$ _[{{2*a}}]
+b) $(x - {{b}})^2 = x^2 - {{2*b}}x + \square$: $\square =$ _[{{b*b}}]
+c) $(x + {{c}})(x - {{c}}) = x^2 - \square$: $\square =$ _[{{c*c}}]
+#| loesung
+a) Der Mittelterm ist $2 \cdot {{a}} = {{2*a}}$. b) Das letzte Glied ist ${{b}}^2 = {{b*b}}$. c) Bei der 3. Formel wird ${{c}}^2 = {{c*c}}$ abgezogen.
+```
+
+::: {.hint}
+Überlege, welche der drei Formeln jeweils vorliegt, und vergleiche mit dem Aufbau $a^2 \pm 2ab + b^2$ beziehungsweise $a^2 - b^2$.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Was bleibt übrig?
+
+```{math-exercise}
+#| label: k9-grund-bin-13
+#| field-labels: a
+#| zufall: |
+#|   a = {2, 3, 4, 5, 6}
+#|   k = 4*a
+Es gilt $(x + a)^2 - (x - a)^2 = {{k}}x$ für eine bestimmte Zahl $a$. Welche?
+
+$a =$ _[{{a}}]
+#| loesung
+$(x + a)^2 - (x - a)^2 = x^2 + 2ax + a^2 - x^2 + 2ax - a^2 = 4ax$. Aus $4a = {{k}}$ folgt $a = {{a}}$.
+```
+
+::: {.hint}
+Multipliziere beide Klammern mit den binomischen Formeln aus und beachte das Minus vor der zweiten Klammer.
+:::
