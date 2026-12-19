@@ -146,15 +146,15 @@ save('rohr', rohr())
 
 def zyl_netz():
     x0, y0, w, h = 40, 85, 240, 80
-    r = 30
-    cxm = x0 + 70
+    r = 38
+    cxm = x0 + 80
     inner = [f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="{SIDE}" stroke="{BL}" stroke-width="2.5"/>',
              f'<circle cx="{cxm}" cy="{y0 - r}" r="{r}" fill="{LIGHT}" stroke="{BL}" stroke-width="2.5"/>',
              f'<circle cx="{cxm}" cy="{y0 + h + r}" r="{r}" fill="{LIGHT}" stroke="{BL}" stroke-width="2.5"/>',
              text((cxm, y0 - r), 'G', 17, BL, italic=True, bold=True), text((cxm, y0 + h + r), 'G', 17, BL, italic=True, bold=True),
-             text((x0 + w / 2, y0 + h / 2), 'Mantel M', 17, BL, bold=True),
-             line((x0 + 110, y0 - 12), (x0 + w, y0 - 12), GR, 2.2),
-             text((x0 + 190, y0 - 26), 'Länge = Umfang 2πr', 14, GR, bold=True),
+             text((x0 + w / 2, y0 + h / 2 + 18), 'Mantel M', 17, BL, bold=True),
+             line((x0 + 8, y0 + 14), (x0 + w - 8, y0 + 14), GR, 2.2),
+             text((x0 + w / 2, y0 + 30), 'Länge = Umfang 2πr', 14, GR, bold=True),
              line((x0 + w + 14, y0), (x0 + w + 14, y0 + h), OR, 2.5),
              lbl((x0 + w + 28, y0 + h / 2), 'h', OR, 18)]
     return S(320, 250, 'Netz eines Zylinders: zwei Kreise und ein Rechteck, dessen Länge der Kreisumfang ist', inner)
@@ -198,7 +198,7 @@ def pyr(mode='hoehe'):
                   line(P, ctr, OR, 3, '6 4'), line(M, ctr, GR, 2.5, '6 4'), line(P, M, GR, 3.2),
                   dot(ctr, 3), lbl((ctr[0] + 12, 105), 'h', OR, 19),
                   lbl((M[0] - 20, 112), 'h' + SUB.format('s'), GR, 18),
-                  lbl((M[0] + 16, M[1] - 3), 'a/2', GR, 13), lbl((120, 203), 'a', BL)]
+                  lbl((M[0] + 38, M[1] + 14), 'a/2', GR, 13), lbl((120, 203), 'a', BL)]
     elif mode == 'kante':
         e = F2
         inner += [poly([P, ctr, e], OR, '#fff3e0', 2, op=.9),

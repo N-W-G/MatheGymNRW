@@ -173,7 +173,8 @@ In der Skizze entsteht ein **rechtwinkliges Dreieck** aus $h$, $\frac{a}{2}$ und
 
 ::: {.merke}
 - $h_s^2 = h^2 + \left(\frac{a}{2}\right)^2$
-- Seitenkante $s$: $s^2 = h_s^2 + \left(\frac{a}{2}\right)^2$
+- Seitenkante $s$ (in der Dreiecksfläche): $s^2 = h_s^2 + \left(\frac{a}{2}\right)^2$
+- Seitenkante $s$ (aus $h$): $s^2 = h^2 + \left(\frac{e}{2}\right)^2$ mit der halben Diagonale, $\left(\frac{e}{2}\right)^2 = \frac{a^2}{2}$
 - Kurz: Die Hypotenuse ist immer die längste Strecke, hier $h_s$ bzw. $s$.
 :::
 
@@ -291,10 +292,12 @@ Von der Mitte einer Kante zur Spitze – das ist die Seitenhöhe, nicht die Kör
 
 **Aufgabe 5** ★★★ Seitenkante aus Höhe und Grundkante
 
+{{< include _svg/pyramide_kante.html >}}
+
 ```{math-exercise}
 #| label: k9-prisma-p11
 #| mode: numeric
-#| tolerance: 0.1
+#| tolerance: 0.06
 #| zufall: |
 #|   a = {6, 8, 10, 12}
 #|   h = {4, 5, 6, 8, 9, 10, 12}
@@ -351,7 +354,7 @@ Grundfläche: $G = 6^2 = 36\,\text{cm}^2$. Oberfläche: $O = 36 + 60 = 96\,\text
 #| zufall: |
 #|   a = 4..12
 #|   hs = 5..15
-#|   bedingung: hs > a/2
+#|   bedingung: hs > a/2 + 1
 Eine gerade Pyramide hat ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{cm}$ als Grundfläche. Die Seitenhöhe beträgt $h_s = {{hs}}\,\text{cm}$.
 
 Mantel: _[{{2*a*hs}}] cm²
@@ -417,21 +420,45 @@ $h_s = \sqrt{ {{h}}^2 + {{half}}^2 } = {{c}}\,\text{m}$. Die Dachfläche ist der
 Das Dach hat keinen Boden: Gesucht ist nur der Mantel. Die Seitenhöhe musst du vorher ausrechnen.
 :::
 
+### Vorgemacht: Rechteck als Grundfläche
+
+::: {.schrittweise titel="Pyramide mit Rechteck-Grundfläche"}
+Die Grundfläche ist ein Rechteck mit $a = 10\,\text{cm}$ und $b = 18\,\text{cm}$, die Körperhöhe ist $h = 12\,\text{cm}$. Wie groß ist die Oberfläche?
+
+::: {.schritt frage="Warum gibt es zwei verschiedene Seitenhöhen?"}
+Die Mitte der Grundfläche ist von den Kanten $a$ und $b$ verschieden weit entfernt. Über $a$ gehört der Abstand $\frac{b}{2} = 9\,\text{cm}$, über $b$ der Abstand $\frac{a}{2} = 5\,\text{cm}$.
+:::
+
+::: {.schritt}
+Über $a$: $h_a = \sqrt{12^2 + 9^2} = \sqrt{225} = 15\,\text{cm}$. Über $b$: $h_b = \sqrt{12^2 + 5^2} = \sqrt{169} = 13\,\text{cm}$.
+:::
+
+::: {.schritt}
+Mantel: zwei Dreiecke über $a$ und zwei über $b$: $M = a \cdot h_a + b \cdot h_b = 10 \cdot 15 + 18 \cdot 13 = 150 + 234 = 384\,\text{cm}^2$
+:::
+
+::: {.schritt}
+$O = a \cdot b + M = 180 + 384 = 564\,\text{cm}^2$
+:::
+:::
+
 **Aufgabe 4** ★★★ Rechteckige Grundfläche
 
 ```{math-exercise}
 #| label: k9-prisma-p15
-#| varianten: 6
+#| varianten: 12
 #| field-labels: Dreieckshöhe über a, Dreieckshöhe über b, Oberfläche
 #| zufall: |
-#|   h = 12
-#|   x = {5, 9, 16}
-#|   y = {5, 9, 16}
+#|   h = {12, 15, 20}
+#|   i = {1, 2, 3}
+#|   j = {1, 2, 3}
+#|   x = h == 12 and (i == 1 and 5 or (i == 2 and 9 or 16)) or (h == 15 and (i == 1 and 8 or 20) or (i == 1 and 15 or 21))
+#|   y = h == 12 and (j == 1 and 5 or (j == 2 and 9 or 16)) or (h == 15 and (j == 1 and 8 or 20) or (j == 1 and 15 or 21))
 #|   bedingung: x != y
 #|   a = 2*x
 #|   b = 2*y
-#|   fx = x == 5 and 13 or (x == 9 and 15 or 20)
-#|   fy = y == 5 and 13 or (y == 9 and 15 or 20)
+#|   fx = round(sqrt(h*h + x*x), 0)
+#|   fy = round(sqrt(h*h + y*y), 0)
 Die Grundfläche einer geraden Pyramide ist ein Rechteck mit $a = {{a}}\,\text{cm}$ und $b = {{b}}\,\text{cm}$. Die Pyramide ist $h = {{h}}\,\text{cm}$ hoch. Die Dreiecke über den Seiten $a$ haben eine andere Höhe als die über den Seiten $b$. Berechne beide Höhen und die Oberfläche.
 
 Höhe der Dreiecke über $a$: _[{{fy}}] cm
@@ -452,6 +479,7 @@ Zu einer Grundkante gehört der Abstand der Mitte von **dieser** Kante: bei $a$ 
 #| zufall: |
 #|   a = 4..10
 #|   hs = 5..12
+#|   bedingung: hs > a/2 + 1
 #|   O = a*a + 2*a*hs
 Eine gerade Pyramide hat ein Quadrat mit der Seitenlänge ${{a}}\,\text{cm}$ als Grundfläche und die Oberfläche ${{O}}\,\text{cm}^2$. Wie lang ist die Seitenhöhe?
 

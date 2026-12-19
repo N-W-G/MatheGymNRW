@@ -75,7 +75,7 @@ Das Dach ist ein Prisma: Dreiecksfläche mal Hauslänge.
 #| label: k9-prisma-z2
 #| zufall: |
 #|   a = {3, 6, 9}
-#|   H = {4, 6, 8}
+#|   H = {9, 12, 15}
 #|   h = {3, 4, 5, 6}
 Ein Turm hat ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{m}$ als Grundfläche und ist bis zum Dachansatz $H = {{H}}\,\text{m}$ hoch. Darauf sitzt eine Pyramide als Dach mit der Höhe $h = {{h}}\,\text{m}$. Wie groß ist das Gesamtvolumen?
 
@@ -98,8 +98,8 @@ Quader plus Pyramide. Die Höhe $h$ gehört nur zur Pyramide.
 #| tolerance: 1%
 #| zufall: |
 #|   R = {10, 12, 15}
-#|   r = {6, 8, 10}
-#|   bedingung: r < R
+#|   r = {5, 6, 7}
+#|   bedingung: R - r >= 3
 #|   h = {100, 120, 150}
 #|   PI = 3.14159265
 #|   V = PI*(R*R - r*r)*h/1000
@@ -228,7 +228,8 @@ $O = 36 + 240 + 60 = 336\,\text{m}^2$
 #|   q = t == 1 and 4 or (t == 2 and 8 or 12)
 #|   c = t == 1 and 5 or (t == 2 and 10 or 13)
 #|   a = 2*p
-#|   H = 4..15
+#|   H = 8..15
+#|   bedingung: H >= a
 Ein Turm hat ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{m}$ als Grundfläche und ist bis zum Dachansatz $H = {{H}}\,\text{m}$ hoch. Das Pyramidendach ist $h = {{q}}\,\text{m}$ hoch. Berechne die Seitenhöhe des Dachs und die Außenfläche des Turms (Boden eingeschlossen).
 
 Seitenhöhe: _[{{c}}] m
@@ -301,7 +302,7 @@ Dach und Wände getrennt rechnen. Die beiden Giebel sind zwei gleiche Dreiecke m
 #|   l = {15, 20, 25}
 #|   PI = 3.14159265
 #|   A = 2*w*l + PI*b*l/2 + 2*b*w + PI*b*b/4
-Eine Lagerhalle hat einen Querschnitt aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{w}}\,\text{m}$ hoch) mit aufgesetztem Halbkreis (Durchmesser ${{b}}\,\text{m}$) und ist ${{l}}\,\text{m}$ lang. Sie wird außen komplett gestrichen: vier Wände, das gewölbte Dach und die beiden Stirnseiten (jeweils Rechteck mit Halbkreis). Der Boden bleibt unbehandelt. Wie viele Quadratmeter sind das (ganze Zahl)?
+Eine Lagerhalle hat einen Querschnitt aus einem Rechteck (${{b}}\,\text{m}$ breit, ${{w}}\,\text{m}$ hoch) mit aufgesetztem Halbkreis (Durchmesser ${{b}}\,\text{m}$) und ist ${{l}}\,\text{m}$ lang. Sie wird außen komplett gestrichen: die beiden langen Wände, das gewölbte Dach und die beiden Stirnseiten (jeweils Rechteck mit aufgesetztem Halbkreis). Der Boden bleibt unbehandelt. Wie viele Quadratmeter sind das (ganze Zahl)?
 
 Fläche: _[{{round(A,0)}}] m²
 #| loesung
