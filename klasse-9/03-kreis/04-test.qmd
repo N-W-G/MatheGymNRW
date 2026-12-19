@@ -43,15 +43,23 @@ b) $r =$ _[7] cm
 a) $r = \dfrac{62{,}8}{2\pi} \approx 10\,\text{cm}$ b) $r^2 = \dfrac{153{,}9}{\pi} \approx 49$, also $r = \sqrt{49} = 7\,\text{cm}$.
 :::
 
-**Aufgabe 3 – Rad** 🚲 (2 P.): Ein Fahrradrad hat den Durchmesser $65\,\text{cm}$. Wie weit rollt es bei einer Umdrehung (in m, auf zwei Nachkommastellen)? Wie viele Umdrehungen sind für $2\,\text{km}$ nötig (auf ganze Umdrehungen aufgerundet)?
+**Aufgabe 3 – Rad** 🚲 (2 P.): Ein Fahrradrad hat den Durchmesser $65\,\text{cm}$. Wie weit rollt es bei einer Umdrehung (in m, auf zwei Nachkommastellen)? Wie viele Umdrehungen sind für $2\,\text{km}$ nötig (rechne mit dem ungerundeten Umfang und runde auf ganze Umdrehungen auf)?
 
 ```{math-exercise}
 #| label: k9-kreis-test-3
 #| thema: klasse-9/03-kreis/01-umfang-flaeche
 #| mode: numeric
-#| tolerance: 1%
-#| field-labels: Umfang, Umdrehungen
+#| tolerance: 0.01
+#| field-labels: Umfang
 Eine Umdrehung: _[2.04] m
+```
+
+```{math-exercise}
+#| label: k9-kreis-test-3b
+#| thema: klasse-9/03-kreis/01-umfang-flaeche
+#| mode: numeric
+#| tolerance: 0.5
+#| field-labels: Umdrehungen
 Umdrehungen: _[980]
 ```
 
@@ -89,7 +97,7 @@ _[374] mm²
 $R = 12\,\text{mm}$, $r = 5\,\text{mm}$: $A = \pi\,(12^2 - 5^2) = \pi \cdot 119 \approx 374\,\text{mm}^2$.
 :::
 
-**Aufgabe 6 – Laufbahn** 🏃 (2 P.): Eine Laufbahn besteht aus zwei geraden Stücken von je $60\,\text{m}$ Länge und zwei Halbkreisen mit dem Radius $30\,\text{m}$. Wie lang ist eine Runde (auf eine Nachkommastelle)? Wie groß ist die Fläche innerhalb der Bahn (auf ganze m²)?
+**Aufgabe 6 – Radrennbahn** 🚴 (2 P.): Eine Radrennbahn besteht aus zwei geraden Stücken von je $60\,\text{m}$ Länge und zwei Halbkreisen mit dem Radius $30\,\text{m}$. Wie lang ist eine Runde (auf eine Nachkommastelle)? Wie groß ist die Fläche innerhalb der Bahn (auf ganze m²)?
 
 ```{math-exercise}
 #| label: k9-kreis-test-6

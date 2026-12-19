@@ -28,11 +28,11 @@ Aus dem halben Kreisbogen und der geraden Kante (dem Durchmesser).
 :::
 
 ::: {.schritt}
-Bogen: $\dfrac{1}{2} \cdot \pi \cdot d = \dfrac{1}{2} \cdot \pi \cdot 120\,\text{cm} \approx 188{,}5\,\text{cm}$
+Bogen: $\dfrac{1}{2} \cdot \pi \cdot d = \dfrac{1}{2} \cdot \pi \cdot 120\,\text{cm} \approx 188{,}496\,\text{cm}$
 :::
 
 ::: {.schritt}
-Gerade Kante: $120\,\text{cm}$. Zusammen: $u \approx 188{,}5 + 120 \approx 309\,\text{cm}$
+Gerade Kante: $120\,\text{cm}$. Zusammen: $u \approx 188{,}496 + 120 \approx 308{,}496 \approx 308\,\text{cm}$ (erst am Ende runden)
 :::
 :::
 
@@ -320,7 +320,7 @@ Halbkreis: $\dfrac{1}{2} \cdot \pi \cdot 0{,}6^2 \approx 0{,}57\,\text{m}^2$. Zu
 #|   PI = 3.14159265
 #|   A = b*h + PI*(b/2)*(b/2)/2
 #|   u = b + 2*h + PI*b/2
-Ein Fenster besteht aus einem Rechteck mit der Breite $b = {{b}}\,\text{m}$ und der Höhe $h = {{h}}\,\text{m}$. Darauf sitzt ein Halbkreis mit dem Durchmesser $b$. Berechne die Glasfläche und die Länge des äußeren Rahmens (unten ohne Rahmen, also Seiten und Bogen). Beides auf zwei Nachkommastellen.
+Ein Fenster besteht aus einem Rechteck mit der Breite $b = {{b}}\,\text{m}$ und der Höhe $h = {{h}}\,\text{m}$. Darauf sitzt ein Halbkreis mit dem Durchmesser $b$. Berechne die Glasfläche und die Länge des äußeren Rahmens (Rahmen rundherum, also zwei Seiten, Boden und Bogen). Beides auf zwei Nachkommastellen.
 
 Glasfläche: _[{{round(A,2)}}] m²
 Rahmen: _[{{round(u,2)}}] m
@@ -358,7 +358,7 @@ Dazu zwei Geraden: $2 \cdot {{g}} = {{2*g}}\,\text{m}$. Runde: $\approx {{round(
 Die beiden Halbkreise zusammen sind genau ein Kreis.
 :::
 
-**Aufgabe 12** ★★★ 🏃 Sachaufgabe
+**Aufgabe 12** ★★ 🏟️ Sachaufgabe
 
 ```{math-exercise}
 #| label: k9-kreis-z-12
@@ -369,7 +369,7 @@ Die beiden Halbkreise zusammen sind genau ein Kreis.
 #|   r = {20, 25, 30, 35}
 #|   PI = 3.14159265
 #|   A = 2*r*g + PI*r*r
-Eine Laufbahn hat im Inneren eine Rasenfläche: ein Rechteck der Länge $g = {{g}}\,\text{m}$ und der Breite $2r$ mit $r = {{r}}\,\text{m}$, an dessen Enden je ein Halbkreis mit dem Radius $r$ liegt. Wie groß ist die Rasenfläche (auf ganze m²)?
+Ein Sportplatz hat die Form eines Rechtecks der Länge $g = {{g}}\,\text{m}$ und der Breite $2r$ mit $r = {{r}}\,\text{m}$, an dessen Schmalseiten je ein Halbkreis mit dem Radius $r$ liegt. Der ganze Platz wird mit Rasen angelegt. Wie groß ist die Rasenfläche (auf ganze m²)?
 
 _[{{round(A,0)}}] m²
 #| loesung
@@ -381,7 +381,7 @@ Zusammen: $A \approx {{round(A,0)}}\,\text{m}^2$.
 Rechteck plus (zwei Halbkreise = ein ganzer Kreis).
 :::
 
-**Aufgabe 13** ★★★ 🏃 Runden zählen
+**Aufgabe 13** ★★★ 🚴 Runden zählen
 
 ```{math-exercise}
 #| label: k9-kreis-z-13
@@ -394,7 +394,7 @@ Rechteck plus (zwei Halbkreise = ein ganzer Kreis).
 #|   u = 2*g + 2*PI*r
 #|   bedingung: 5000/u - floor(5000/u) > 0.1
 #|   bedingung: 5000/u - floor(5000/u) < 0.9
-Eine Laufbahn besteht aus zwei Geraden von je ${{g}}\,\text{m}$ und zwei Halbkreisen mit dem Radius ${{r}}\,\text{m}$. Nora läuft $5\,\text{km}$. Wie viele **volle** Runden schafft sie?
+Eine Radrennbahn besteht aus zwei Geraden von je ${{g}}\,\text{m}$ und zwei Halbkreisen mit dem Radius ${{r}}\,\text{m}$. Tom fährt insgesamt $5\,\text{km}$. Wie viele **volle** Runden schafft er?
 
 _[{{floor(5000/u)}}] Runden
 #| loesung
