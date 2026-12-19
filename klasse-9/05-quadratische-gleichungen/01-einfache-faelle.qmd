@@ -1,0 +1,435 @@
+---
+title: "Einfache Fälle: Wurzelziehen und Ausklammern"
+description: "Quadratische Gleichungen ohne große Formel lösen: Wurzel ziehen, ausklammern, Satz vom Nullprodukt."
+engine: markdown
+---
+
+Eine **quadratische Gleichung** enthält die Unbekannte $x$ im Quadrat, z. B. $x^2 = 25$ oder $x^2 - 6x = 0$.
+Manche davon lösen sich ohne Formel. Zwei Tricks reichen für den Anfang: **Wurzel ziehen** und **ausklammern**.
+
+::: {.merke}
+Gibt es zwei Lösungen, trägst du **die kleinere zuerst** ein ($x_1 < x_2$).
+:::
+
+## 1 · Wurzel ziehen
+
+Steht $x$ nur im Quadrat, stellst du die Gleichung nach $x^2$ um und ziehst die Wurzel. Dabei gibt es **zwei** Zahlen,
+deren Quadrat gleich ist: $5^2 = 25$ und $(-5)^2 = 25$.
+
+::: {.merke}
+- $x^2 = c$ mit $c > 0$: zwei Lösungen $x = \pm\sqrt{c}$
+- $c = 0$: eine Lösung $x = 0$
+- $c < 0$: **keine** Lösung (ein Quadrat ist nie negativ)
+- $(x - d)^2 = c$: erst Wurzel ziehen, dann $d$ addieren: $x = d \pm \sqrt{c}$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="3x² − 48 = 0"}
+Löse $3x^2 - 48 = 0$.
+
+::: {.schritt frage="Was musst du zuerst tun, damit nur noch x² links steht?"}
+**Nach $x^2$ umstellen:** $3x^2 = 48$, dann durch $3$ teilen: $x^2 = 16$.
+:::
+
+::: {.schritt}
+**Wurzel ziehen:** $x = \pm\sqrt{16} = \pm 4$.
+
+::: {.warum}
+Auch $(-4)^2 = 16$ stimmt, deshalb gehören beide Zahlen zur Lösung.
+:::
+:::
+
+::: {.schritt}
+**Lösungen:** $x_1 = -4$ und $x_2 = 4$. Probe: $3 \cdot 4^2 - 48 = 48 - 48 = 0$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-qgl-ein-1
+#| field-labels: x1, x2
+#| zufall: |
+#|   k = 2..15
+#|   c = k*k
+Löse: $x^2 = {{c}}$
+
+$x_1 =$ _[{{-k}}]
+
+$x_2 =$ _[{{k}}]
+#| loesung
+$x = \pm\sqrt{ {{c}} } = \pm {{k}}$, denn ${{k}}^2 = {{c}}$.
+```
+
+::: {.hint}
+Welche Zahl mit sich selbst malgenommen ergibt die rechte Seite? Es gibt zwei.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k9-qgl-ein-2
+#| field-labels: x1, x2
+#| zufall: |
+#|   k = 2..12
+#|   a = 3..40
+#|   b = k*k + a
+Löse: $x^2 + {{a}} = {{b}}$
+
+$x_1 =$ _[{{-k}}]
+
+$x_2 =$ _[{{k}}]
+#| loesung
+${{a}}$ subtrahieren: $x^2 = {{b}} - {{a}} = {{k*k}}$, also $x = \pm {{k}}$.
+```
+
+::: {.hint}
+Bringe die Zahl auf die rechte Seite, sodass $x^2$ allein steht.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k9-qgl-ein-3
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 2..6
+#|   k = 2..9
+#|   b = 5..60
+#|   c = a*k*k - b
+#|   bedingung: c > 0
+Löse: ${{a}}x^2 - {{b}} = {{c}}$
+
+$x_1 =$ _[{{-k}}]
+
+$x_2 =$ _[{{k}}]
+#| loesung
+${{b}}$ addieren: ${{a}}x^2 = {{c + b}}$. Durch ${{a}}$ teilen: $x^2 = {{k*k}}$. Also $x = \pm {{k}}$.
+```
+
+::: {.hint}
+Erst die Zahl ohne $x$ auf die andere Seite, dann durch den Faktor vor $x^2$ teilen.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k9-qgl-ein-4
+#| field-labels: x1, x2
+#| zufall: |
+#|   d = -6..6
+#|   k = 1..6
+#|   bedingung: d != 0
+#|   c = k*k
+#|   sd = d < 0 and "+" or "-"
+Löse: $(x {{sd}} {{abs(d)}})^2 = {{c}}$
+
+$x_1 =$ _[{{d-k}}]
+
+$x_2 =$ _[{{d+k}}]
+#| loesung
+Wurzel ziehen: $x {{sd}} {{abs(d)}} = \pm {{k}}$. Dann ${{d}}$ auf die andere Seite: $x = {{d}} \pm {{k}}$.
+
+$x_1 = {{d}} - {{k}} = {{d-k}}$, $x_2 = {{d}} + {{k}} = {{d+k}}$.
+```
+
+::: {.hint}
+Ziehe zuerst die Wurzel aus beiden Seiten. Dann bleibt eine einfache Gleichung für $x$, mit $+$ und mit $-$.
+:::
+
+**Aufgabe 5** ★★ Wie viele Lösungen?
+
+Entscheide nur, **wie viele** Lösungen es gibt – ausrechnen musst du sie nicht.
+
+```{math-exercise}
+#| label: k9-qgl-ein-5
+#| field-labels: Anzahl
+#| zufall: |
+#|   a = 2..30
+#|   c = {-25, -9, -1, 0, 3, 7, 16, 20}
+#|   b = a + c
+#|   n = c < 0 and 0 or (c == 0 and 1 or 2)
+Wie viele Lösungen hat $x^2 + {{a}} = {{b}}$?
+
+Anzahl: _[{{n}}]
+#| loesung
+$x^2 = {{b}} - {{a}} = {{c}}$. {{c < 0 and "Ein Quadrat ist nie negativ, also gibt es keine Lösung." or (c == 0 and "Nur $x = 0$ erfüllt $x^2 = 0$: eine Lösung." or "Das ist positiv, es gibt zwei Lösungen $\\pm\\sqrt{" .. c .. "}$.")}} Anzahl: ${{n}}$.
+```
+
+::: {.hint}
+Stelle nach $x^2$ um und schaue auf das Vorzeichen der rechten Seite.
+:::
+
+**Aufgabe 6** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k9-qgl-ein-6
+#| field-labels: c
+#| zufall: |
+#|   a = 2..6
+#|   k = 2..9
+#|   c = a*k*k
+Die Gleichung ${{a}}x^2 = c$ hat die Lösungen $x_1 = -{{k}}$ und $x_2 = {{k}}$. Wie groß ist $c$?
+
+$c =$ _[{{c}}]
+#| loesung
+Setze $x = {{k}}$ ein: $c = {{a}} \cdot {{k}}^2 = {{a}} \cdot {{k*k}} = {{c}}$.
+```
+
+::: {.hint}
+Setze eine der Lösungen in die Gleichung ein.
+:::
+
+**Aufgabe 7** ★★ 🏡 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-ein-7
+#| field-labels: Seitenlänge, Umfang
+#| zufall: |
+#|   k = 3..9
+#|   A = k*k
+#|   name = {"Familie Yilmaz", "Familie Berger", "Familie Kowalski"}
+{{name}} lässt eine quadratische Terrasse mit {{A}} m² Fläche anlegen. Rundherum kommt eine Kante aus Randsteinen.
+
+Seitenlänge in m: _[{{k}}]
+
+Länge der Randsteinkante (Umfang) in m: _[{{4*k}}]
+#| loesung
+$x^2 = {{A}}$, also $x = \pm {{k}}$. Eine Länge kann nicht negativ sein, also gilt $x = {{k}}$ m.
+
+Umfang: $4 \cdot {{k}} = {{4*k}}$ m.
+```
+
+::: {.hint}
+Quadrat mit Seitenlänge $x$: Fläche $x^2$, Umfang $4x$. Eine der beiden Lösungen passt nicht zur Aufgabe.
+:::
+
+## 2 · Ausklammern und Satz vom Nullprodukt
+
+Steht rechts $0$ und fehlt die Zahl ohne $x$, klammerst du $x$ aus. Ein Produkt ist genau dann $0$, wenn **ein Faktor** $0$ ist.
+
+::: {.merke}
+**Satz vom Nullprodukt:** $a \cdot b = 0 \Rightarrow a = 0$ oder $b = 0$.
+
+$x^2 + bx = 0 \Rightarrow x(x + b) = 0 \Rightarrow x = 0$ oder $x = -b$
+
+**Nie** durch $x$ teilen – sonst geht die Lösung $x = 0$ verloren.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="x² − 7x = 0"}
+Löse $x^2 - 7x = 0$.
+
+::: {.schritt frage="Was haben beide Summanden gemeinsam?"}
+**Ausklammern:** In beiden steckt $x$. Also $x(x - 7) = 0$.
+:::
+
+::: {.schritt frage="Wann ist ein Produkt gleich 0?"}
+**Nullprodukt:** Ein Faktor muss $0$ sein: $x = 0$ oder $x - 7 = 0$.
+:::
+
+::: {.schritt}
+**Lösungen:** $x_1 = 0$ und $x_2 = 7$. Probe: $7^2 - 7 \cdot 7 = 0$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★
+
+```{math-exercise}
+#| label: k9-qgl-ein-8
+#| field-labels: x1, x2
+#| zufall: |
+#|   b = -12..12
+#|   bedingung: abs(b) > 1
+#|   sb = b < 0 and "-" or "+"
+#|   r1 = min(0, -b)
+#|   r2 = max(0, -b)
+Löse: $x^2 {{sb}} {{abs(b)}}x = 0$
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+$x$ ausklammern: $x(x {{sb}} {{abs(b)}}) = 0$. Also $x = 0$ oder $x {{sb}} {{abs(b)}} = 0$, d. h. $x = {{-b}}$.
+```
+
+::: {.hint}
+Klammere $x$ aus und wende den Satz vom Nullprodukt an.
+:::
+
+**Aufgabe 9** ★
+
+```{math-exercise}
+#| label: k9-qgl-ein-9
+#| field-labels: x1, x2
+#| zufall: |
+#|   r1 = -9..4
+#|   r2 = 1..9
+#|   bedingung: r1 != 0
+#|   bedingung: r1 < r2
+#|   s1 = r1 < 0 and "+" or "-"
+#|   s2 = "-"
+Löse: $(x {{s1}} {{abs(r1)}})(x - {{r2}}) = 0$
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Ein Faktor muss $0$ sein: $x {{s1}} {{abs(r1)}} = 0 \Rightarrow x = {{r1}}$ oder $x - {{r2}} = 0 \Rightarrow x = {{r2}}$.
+```
+
+::: {.hint}
+Die Gleichung steht schon als Produkt da. Setze jeden Faktor einzeln gleich $0$.
+:::
+
+**Aufgabe 10** ★★
+
+```{math-exercise}
+#| label: k9-qgl-ein-10
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 2..6
+#|   m = -8..8
+#|   bedingung: abs(m) > 1
+#|   bb = -a*m
+#|   sb = bb < 0 and "-" or "+"
+#|   r1 = min(0, m)
+#|   r2 = max(0, m)
+Löse: ${{a}}x^2 {{sb}} {{abs(bb)}}x = 0$
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+${{a}}x$ ausklammern: ${{a}}x(x {{m < 0 and "+" or "-"}} {{abs(m)}}) = 0$. Also $x = 0$ oder $x = {{m}}$.
+```
+
+::: {.hint}
+Du kannst nicht nur $x$, sondern auch den Zahlenfaktor ausklammern oder durch ihn teilen.
+:::
+
+**Aufgabe 11** ★★
+
+```{math-exercise}
+#| label: k9-qgl-ein-11
+#| field-labels: x1, x2
+#| zufall: |
+#|   b = -12..12
+#|   bedingung: abs(b) > 1
+#|   r1 = min(0, b)
+#|   r2 = max(0, b)
+Löse: $x^2 = {{b}}x$
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Alles auf eine Seite: $x^2 - ({{b}})x = 0$, ausklammern: $x(x - ({{b}})) = 0$. Also $x = 0$ oder $x = {{b}}$.
+```
+
+::: {.hint}
+Bringe zuerst alles auf eine Seite, sodass rechts $0$ steht.
+:::
+
+**Aufgabe 12** ★★ 
+
+```{math-exercise}
+#| label: k9-qgl-ein-12
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   bedingung: a != b
+#|   r = b - a
+#|   r1 = min(0, r)
+#|   r2 = max(0, r)
+Löse: $x^2 + {{a}}x = {{b}}x$
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+${{b}}x$ nach links: $x^2 + {{a}}x - {{b}}x = x^2 + ({{a - b}})x = 0$. Ausklammern: $x(x + ({{a - b}})) = 0$, also $x = 0$ oder $x = {{r}}$.
+```
+
+::: {.hint}
+Fasse zuerst die Summanden mit $x$ zusammen, nachdem rechts $0$ steht.
+:::
+
+**Aufgabe 13** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k9-qgl-ein-13
+#| field-labels: fehlende Lösung, richtige zweite Lösung
+#| zufall: |
+#|   b = 3..12
+#|   name = {"Jan", "Aylin", "Emil", "Lea"}
+{{name}} löst $x^2 = {{b}}x$ so: „Ich teile durch $x$ und erhalte $x = {{b}}$.“ Das ist nicht falsch, aber unvollständig.
+
+Welche Lösung fehlt? _[0]
+
+Wie lautet die andere Lösung? _[{{b}}]
+#| loesung
+Durch $x$ teilen ist nur erlaubt, wenn $x \neq 0$. Dabei geht die Lösung $x = 0$ verloren. Richtig: $x(x - {{b}}) = 0$, also $x = 0$ oder $x = {{b}}$.
+```
+
+::: {.hint}
+Frage dich: Durch welche Zahl darf man nie teilen?
+:::
+
+**Aufgabe 14** ★★ ⚽ Sachaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-ein-14
+#| field-labels: t1, t2
+#| zufall: |
+#|   T = 2..6
+#|   v = 5*T
+Ein Ball wird senkrecht nach oben geschossen. Seine Höhe in Metern nach $t$ Sekunden ist $h(t) = {{v}}t - 5t^2$. Wann ist der Ball auf Bodenhöhe ($h = 0$)?
+
+Zu Beginn: $t_1 =$ _[0] s
+
+Beim Aufprall: $t_2 =$ _[{{T}}] s
+#| loesung
+$h = 0$: ${{v}}t - 5t^2 = t({{v}} - 5t) = 0$. Also $t = 0$ (Abwurf) oder ${{v}} - 5t = 0 \Rightarrow t = {{T}}$ (Aufprall).
+```
+
+::: {.hint}
+Setze $h(t) = 0$ und klammere $t$ aus.
+:::
+
+**Aufgabe 15** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-ein-15
+#| field-labels: x1, x2, x3
+#| zufall: |
+#|   k = 2..7
+#|   a = -9..9
+#|   bedingung: abs(a) != k
+#|   bedingung: a != 0
+#|   c = k*k
+#|   sa = a < 0 and "+" or "-"
+#|   lo = min(-k, min(a, k))
+#|   hi = max(-k, max(a, k))
+#|   mi = a - lo - hi
+Löse die Gleichung mit **drei** Lösungen, kleinste zuerst: $(x^2 - {{c}})(x {{sa}} {{abs(a)}}) = 0$
+
+$x_1 =$ _[{{lo}}]
+
+$x_2 =$ _[{{mi}}]
+
+$x_3 =$ _[{{hi}}]
+#| loesung
+Nullprodukt: $x^2 - {{c}} = 0 \Rightarrow x = \pm {{k}}$ oder $x {{sa}} {{abs(a)}} = 0 \Rightarrow x = {{a}}$.
+```
+
+::: {.hint}
+Setze jeden Faktor gleich $0$. Ein Faktor liefert gleich zwei Lösungen.
+:::

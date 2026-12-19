@@ -1,0 +1,285 @@
+---
+title: "Welcher Weg passt?"
+description: "Wurzelziehen, Ausklammern, binomische Formeln, Vieta oder p-q-Formel: den günstigsten Lösungsweg wählen."
+engine: markdown
+---
+
+Du kennst jetzt viele Wege, eine quadratische Gleichung zu lösen. Die p-q-Formel funktioniert **immer** – aber oft gibt es einen
+kürzeren Weg. Wer zuerst genau hinschaut, rechnet weniger.
+
+::: {.merke}
+**Entscheidungshilfe** – von schnell nach allgemein:
+
+1. Nur $x^2$ und eine Zahl (kein $x$-Term)? **Wurzel ziehen.**
+2. Nur $x^2$ und $x$ (keine Zahl ohne $x$)? **Ausklammern**, Nullprodukt.
+3. Links ein vollständiges Quadrat ($x^2 \pm 2ax + a^2$)? **Binomische Formel**, $x = \mp a$.
+4. Kleine ganze Zahlen? **Vieta:** Produkt $q$, Summe $-p$ suchen, Probe.
+5. Sonst: **p-q-Formel** (oder Mitternachtsformel bei Vorfaktor).
+
+Vor dem Entscheiden: alles auf eine Seite bringen, Klammern ausmultiplizieren, durch den Vorfaktor von $x^2$ teilen.
+:::
+
+Bei zwei Lösungen: kleinere zuerst eingeben.
+
+## 1 · Gleichungen sortieren und lösen
+
+### Vorgemacht
+
+::: {.schrittweise titel="Den Weg wählen"}
+Löse $(x + 2)^2 = 4x + 13$.
+
+::: {.schritt frage="Kann man sofort entscheiden?"}
+**Aufräumen:** Klammer ausmultiplizieren: $x^2 + 4x + 4 = 4x + 13$. Dann $4x$ auf beiden Seiten abziehen: $x^2 + 4 = 13$.
+:::
+
+::: {.schritt frage="Welcher Weg ist jetzt der kürzeste?"}
+**Entscheiden:** Es gibt keinen $x$-Term mehr – also **Wurzel ziehen**: $x^2 = 9$.
+:::
+
+::: {.schritt}
+**Lösen:** $x_1 = -3$ und $x_2 = 3$. Probe: $(-3 + 2)^2 = 1 = 4 \cdot (-3) + 13 = 1$ ✓
+
+::: {.warum}
+Mit der p-q-Formel wäre es auch gegangen ($p = 0$, $q = -9$), aber länger.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Päckchen: Wurzel ziehen und Ausklammern
+
+Zuerst drei Gleichungen **ohne $x$-Term** (Wurzel ziehen), dann drei **ohne Zahlenglied** (Ausklammern).
+
+```{math-exercise}
+#| label: k9-qgl-ww-1
+#| field-labels: a1, a2, b1, b2, c1, c2, d1, d2, e1, e2, f1, f2
+#| zufall: |
+#|   k1 = 2..12
+#|   a = 2..5
+#|   k2 = 2..8
+#|   d = -6..6
+#|   bedingung: d != 0
+#|   k3 = 1..5
+#|   sd = d < 0 and "+" or "-"
+#|   b1 = 3..12
+#|   a2 = 2..5
+#|   m = 2..8
+#|   b3 = 2..9
+Löse ohne Formel:
+
+a) $x^2 = {{k1*k1}}$: $x_1 =$ _[{{-k1}}] $x_2 =$ _[{{k1}}]
+
+b) ${{a}}x^2 = {{a*k2*k2}}$: $x_1 =$ _[{{-k2}}] $x_2 =$ _[{{k2}}]
+
+c) $(x {{sd}} {{abs(d)}})^2 = {{k3*k3}}$: $x_1 =$ _[{{d - k3}}] $x_2 =$ _[{{d + k3}}]
+
+d) $x^2 - {{b1}}x = 0$: $x_1 =$ _[0] $x_2 =$ _[{{b1}}]
+
+e) ${{a2}}x^2 + {{a2*m}}x = 0$: $x_1 =$ _[{{-m}}] $x_2 =$ _[0]
+
+f) $x^2 = -{{b3}}x$: $x_1 =$ _[{{-b3}}] $x_2 =$ _[0]
+#| loesung
+a) $x = \pm {{k1}}$. b) $x^2 = {{k2*k2}}$, $x = \pm {{k2}}$. c) $x {{sd}} {{abs(d)}} = \pm {{k3}}$, also $x = {{d - k3}}$ oder ${{d + k3}}$.
+
+d) $x(x - {{b1}}) = 0$: $0$ und ${{b1}}$. e) ${{a2}}x(x + {{m}}) = 0$: ${{-m}}$ und $0$. f) $x^2 + {{b3}}x = 0$, $x(x + {{b3}}) = 0$: ${{-b3}}$ und $0$.
+```
+
+::: {.hint}
+Frage dich bei jeder Gleichung: Steht ein $x$-Term da (ausklammern) oder nur $x^2$ (Wurzel)?
+:::
+
+**Aufgabe 2** ★★ Welcher Weg ist der kürzeste?
+
+Trage für jede Gleichung die Nummer des günstigsten Wegs ein: **1** Wurzel ziehen, **2** Ausklammern, **3** binomische Formel,
+**4** Vieta (ganzzahlige Lösungen raten), **5** p-q-Formel (Lösungen nicht ganzzahlig).
+
+```{math-exercise}
+#| label: k9-qgl-ww-2
+#| field-labels: a), b), c), d), e)
+#| zufall: |
+#|   s = 4..9
+#|   r1 = 1..4
+#|   bedingung: r1 < s - r1
+#|   q = r1*(s - r1)
+#|   b = 3..9
+#|   a = 2..8
+#|   c = 3..9
+#|   p = {4, 6, 8}
+#|   q5 = 1..7
+#|   D = p*p/4 - q5
+#|   bedingung: D > 0
+#|   bedingung: sqrt(D) != floor(sqrt(D))
+a) $x^2 - {{s}}x + {{q}} = 0$
+
+b) $x^2 - {{b}}x = 0$
+
+c) $x^2 + {{p}}x + {{q5}} = 0$
+
+d) $x^2 + {{2*a}}x + {{a*a}} = 0$
+
+e) $x^2 - {{c*c}} = 0$
+
+a) _[4]
+
+b) _[2]
+
+c) _[5]
+
+d) _[3]
+
+e) _[1]
+#| loesung
+a) Produkt ${{q}}$, Summe ${{s}}$: Vieta ($4$). b) Kein Zahlenglied: ausklammern ($2$). c) $D = {{D}}$ ist keine Quadratzahl: pq-Formel ($5$). d) ${{a*a}}$ ist das Quadrat von ${{a}}$: binomische Formel ($3$). e) Kein $x$-Term: Wurzel ziehen ($1$).
+```
+
+::: {.hint}
+Gehe die Entscheidungshilfe von oben nach unten durch und nimm den ersten Weg, der passt.
+:::
+
+**Aufgabe 3** ★★ Gemischtes Päckchen
+
+Jede Gleichung hat einen anderen günstigsten Weg.
+
+```{math-exercise}
+#| label: k9-qgl-ww-3
+#| field-labels: a, b1, b2, c1, c2, d1, d2
+#| zufall: |
+#|   a = 2..9
+#|   ka = 2*a
+#|   f = {2, 3, 4}
+#|   kb = 2..6
+#|   cb = 5..40
+#|   bb = f*kb*kb - cb
+#|   bedingung: bb > 0
+#|   r1 = -8..3
+#|   r2 = 1..8
+#|   bedingung: r1 < r2
+#|   bedingung: abs(r1 + r2) > 1
+#|   bedingung: r1*r2 != 0
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+#|   g = {2, 3, 5}
+#|   m = 2..8
+a) $x^2 + {{ka}}x + {{a*a}} = 0$: $x =$ _[{{-a}}]
+
+b) ${{f}}x^2 - {{bb}} = {{cb}}$: $x_1 =$ _[{{-kb}}] $x_2 =$ _[{{kb}}]
+
+c) $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$: $x_1 =$ _[{{r1}}] $x_2 =$ _[{{r2}}]
+
+d) ${{g}}x^2 = {{g*m}}x$: $x_1 =$ _[0] $x_2 =$ _[{{m}}]
+#| loesung
+a) $(x + {{a}})^2 = 0$, $x = {{-a}}$. b) ${{f}}x^2 = {{cb + bb}}$, $x^2 = {{kb*kb}}$, $x = \pm {{kb}}$. c) Vieta: Produkt ${{q}}$, Summe ${{-p}}$: ${{r1}}$ und ${{r2}}$. d) ${{g}}x^2 - {{g*m}}x = 0$, $x({{g}}x - {{g*m}}) = 0$: $0$ und ${{m}}$.
+```
+
+::: {.hint}
+Binomische Formel, Wurzel, Vieta, Ausklammern – jede Gleichung ist ein anderer Typ.
+:::
+
+**Aufgabe 4** ★★★ Erst aufräumen
+
+```{math-exercise}
+#| label: k9-qgl-ww-4
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 2..6
+#|   k = 2..8
+#|   R = k*k + a*a
+Löse: $(x + {{a}})^2 = {{2*a}}x + {{R}}$
+
+$x_1 =$ _[{{-k}}]
+
+$x_2 =$ _[{{k}}]
+#| loesung
+Ausmultiplizieren: $x^2 + {{2*a}}x + {{a*a}} = {{2*a}}x + {{R}}$. ${{2*a}}x$ und ${{a*a}}$ abziehen: $x^2 = {{k*k}}$. Also $x = \pm {{k}}$.
+```
+
+::: {.hint}
+Multipliziere die Klammer aus. Dann fällt etwas weg – schau, was übrig bleibt.
+:::
+
+**Aufgabe 5** ★★★ Auf beiden Seiten $x$
+
+```{math-exercise}
+#| label: k9-qgl-ww-5
+#| field-labels: x1, x2
+#| zufall: |
+#|   A = 2..9
+#|   r1 = -8..3
+#|   r2 = 1..8
+#|   bedingung: r1 < r2
+#|   bedingung: r1*r2 != 0
+#|   B = A + r1 + r2
+#|   bedingung: B > 1
+#|   bedingung: abs(r1 + r2) > 1
+#|   c = -r1*r2
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+#|   sc2 = c < 0 and "+" or "-"
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+#|   sc = c < 0 and "-" or "+"
+Löse: $x^2 + {{A}}x = {{B}}x {{sc}} {{abs(c)}}$
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Alles nach links: $x^2 + {{A}}x - {{B}}x {{sc2}} {{abs(c)}} = 0$, zusammengefasst $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$. Vieta: Summe ${{-p}}$, Produkt ${{q}}$: $x_1 = {{r1}}$, $x_2 = {{r2}}$.
+```
+
+::: {.hint}
+Bringe alle Terme auf eine Seite und fasse die $x$-Terme zusammen. Dann wähle den Weg.
+:::
+
+**Aufgabe 6** ★★ ⛵ Das Dreiecksegel
+
+```{math-exercise}
+#| label: k9-qgl-ww-6
+#| field-labels: Grundseite, Höhe
+#| zufall: |
+#|   g = 6..14
+#|   k = 2..4
+#|   bedingung: (g*(g - k)) % 2 == 0
+#|   A = g*(g - k)/2
+Ein dreieckiges Segel hat eine Grundseite $g$ und eine Höhe, die {{k}} m kürzer als $g$ ist. Seine Fläche beträgt {{A}} m². Wie groß sind Grundseite und Höhe? (Dreiecksfläche: Grundseite mal Höhe durch 2)
+
+Grundseite in m: _[{{g}}]
+
+Höhe in m: _[{{g - k}}]
+#| loesung
+$\frac{g \cdot (g - {{k}})}{2} = {{A}}$, also $g^2 - {{k}}g - {{2*A}} = 0$. Vieta/pq-Formel: $g = {{k/2}} \pm {{g - k/2}}$, nur $g = {{g}}$ ist positiv. Höhe: ${{g}} - {{k}} = {{g - k}}$ m.
+```
+
+::: {.hint}
+Stelle erst die Gleichung aus der Flächenformel auf. Eine der beiden Lösungen ist negativ.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-ww-7
+#| field-labels: x1, x2, x3, x4
+#| zufall: |
+#|   k1 = 1..3
+#|   k2 = 4..7
+#|   S = k1*k1 + k2*k2
+#|   P = k1*k1*k2*k2
+Löse $x^4 - {{S}}x^2 + {{P}} = 0$. Tipp: Setze $z = x^2$. Es gibt vier Lösungen, die kleinste zuerst.
+
+$x_1 =$ _[{{-k2}}]
+
+$x_2 =$ _[{{-k1}}]
+
+$x_3 =$ _[{{k1}}]
+
+$x_4 =$ _[{{k2}}]
+#| loesung
+Mit $z = x^2$: $z^2 - {{S}}z + {{P}} = 0$, Vieta: $z = {{k1*k1}}$ oder $z = {{k2*k2}}$. Dann $x^2 = {{k1*k1}}$ gibt $x = \pm {{k1}}$ und $x^2 = {{k2*k2}}$ gibt $x = \pm {{k2}}$.
+```
+
+::: {.hint}
+Die Gleichung hat nur $x^4$ und $x^2$. Mit $z = x^2$ wird sie quadratisch. Danach noch einmal Wurzel ziehen.
+:::

@@ -1,0 +1,543 @@
+---
+title: "Quadratische Ergänzung"
+description: "Quadratische Terme zu einer binomischen Formel ergänzen, damit quadratische Gleichungen lösen und die p-q-Formel herleiten."
+engine: markdown
+---
+
+Eine Gleichung wie $x^2 + 6x - 7 = 0$ hat kein „einfaches“ $x^2 = c$. Mit einem Trick machst du daraus aber genau das:
+Du ergänzt so, dass links eine **binomische Formel** entsteht. Das ist die **quadratische Ergänzung**.
+
+::: {.merke}
+Gibt es zwei Lösungen, trägst du **die kleinere zuerst** ein ($x_1 < x_2$).
+:::
+
+## 1 · Zur binomischen Formel ergänzen
+
+Aus $(x + 3)^2 = x^2 + 6x + 9$ siehst du: Die fehlende Zahl ist das **Quadrat der Hälfte** der Zahl vor $x$.
+
+::: {.merke}
+$x^2 + bx + \left(\frac{b}{2}\right)^2 = \left(x + \frac{b}{2}\right)^2$
+
+Beispiel: $x^2 - 10x + 25 = (x - 5)^2$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="x² + 8x + □"}
+Ergänze $x^2 + 8x + \square$ so, dass ein Quadrat $(x + \ldots)^2$ entsteht.
+
+::: {.schritt frage="Was musst du mit der Zahl vor x machen?"}
+**Halbieren:** $8 : 2 = 4$.
+:::
+
+::: {.schritt}
+**Quadrieren:** $4^2 = 16$ – das ist die fehlende Zahl.
+:::
+
+::: {.schritt}
+**Ergebnis:** $x^2 + 8x + 16 = (x + 4)^2$. Kontrolle mit der binomischen Formel: $2 \cdot x \cdot 4 = 8x$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-qgl-qe-1
+#| field-labels: fehlende Zahl, Zahl in der Klammer
+#| zufall: |
+#|   h = 1..8
+#|   b = 2*h
+Ergänze: $x^2 + {{b}}x + \square = (x + \square)^2$
+
+Fehlende Zahl: _[{{h*h}}]
+
+Zahl in der Klammer: _[{{h}}]
+#| loesung
+Hälfte von ${{b}}$ ist ${{h}}$, und ${{h}}^2 = {{h*h}}$. Also $x^2 + {{b}}x + {{h*h}} = (x + {{h}})^2$.
+```
+
+::: {.hint}
+Halbiere die Zahl vor $x$ und quadriere das Ergebnis.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k9-qgl-qe-2
+#| field-labels: fehlende Zahl, Zahl in der Klammer
+#| zufall: |
+#|   h = 2..9
+#|   b = 2*h
+Ergänze: $x^2 - {{b}}x + \square = (x - \square)^2$
+
+Fehlende Zahl: _[{{h*h}}]
+
+Zahl in der Klammer: _[{{h}}]
+#| loesung
+Hälfte von ${{b}}$ ist ${{h}}$, ${{h}}^2 = {{h*h}}$. Also $x^2 - {{b}}x + {{h*h}} = (x - {{h}})^2$ (zweite binomische Formel).
+```
+
+::: {.hint}
+Das Minuszeichen steht auch in der Klammer, die fehlende Zahl ist aber positiv.
+:::
+
+**Aufgabe 3** ★★ Ungerade Zahl vor $x$
+
+```{math-exercise}
+#| label: k9-qgl-qe-3
+#| field-labels: fehlende Zahl, Zahl in der Klammer
+#| zufall: |
+#|   b = {3, 5, 7, 9, 11}
+Ergänze: $x^2 + {{b}}x + \square = (x + \square)^2$ (als Dezimalzahl)
+
+Fehlende Zahl: _[{{b*b/4}}]
+
+Zahl in der Klammer: _[{{b/2}}]
+#| loesung
+Hälfte von ${{b}}$ ist ${{b/2}}$, und $({{b/2}})^2 = {{b*b/4}}$.
+```
+
+::: {.hint}
+Die Hälfte einer ungeraden Zahl hat Nachkommastellen, z. B. $7 : 2 = 3{,}5$.
+:::
+
+**Aufgabe 4** ★★ 🏡 Das Eckstück
+
+```{math-exercise}
+#| label: k9-qgl-qe-4
+#| field-labels: Seite des Eckstücks, Fläche des Eckstücks
+#| zufall: |
+#|   k = 2..9
+#|   name = {"Ein Gemüsebeet", "Ein Sandkasten", "Eine Rasenfläche"}
+{{name}} ist quadratisch mit Seitenlänge $x$. Rechts und unten kommt je ein Streifen der Breite {{k}} m dazu. Damit wieder ein **Quadrat** entsteht, fehlt noch ein kleines Eckstück.
+
+Seite des Eckstücks in m: _[{{k}}]
+
+Fläche des Eckstücks in m²: _[{{k*k}}]
+#| loesung
+Das große Quadrat hat die Seite $x + {{k}}$: $(x + {{k}})^2 = x^2 + {{2*k}}x + {{k*k}}$. Die beiden Streifen liefern ${{2*k}}x$, das Eckstück fehlt mit ${{k}}^2 = {{k*k}}$ m².
+```
+
+::: {.hint}
+Zeichne das große Quadrat und teile es in Teilflächen auf: ein Quadrat, zwei Streifen, ein Eckstück.
+:::
+
+**Aufgabe 5** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k9-qgl-qe-5
+#| field-labels: b
+#| zufall: |
+#|   k = 3..12
+#|   sg = {-1, 1}
+#|   sv = sg > 0 and "+" or "-"
+#|   c = k*k
+#|   b = sg*2*k
+Für welche Zahl $b$ gilt $x^2 + bx + {{c}} = (x {{sv}} {{k}})^2$?
+
+$b =$ _[{{b}}]
+#| loesung
+Binomische Formel: $(x {{sv}} {{k}})^2 = x^2 {{sv}} {{2*k}}x + {{c}}$. Also $b = {{b}}$.
+```
+
+::: {.hint}
+Multipliziere die Klammer mit der binomischen Formel aus und vergleiche mit der linken Seite.
+:::
+
+## 2 · Gleichungen mit quadratischer Ergänzung lösen
+
+Jetzt benutzt du den Trick für Gleichungen: Du addierst auf **beiden Seiten** die fehlende Zahl, schreibst links das Quadrat
+und ziehst die Wurzel wie im ersten Kapitel.
+
+::: {.merke}
+1. Zahl ohne $x$ nach rechts: $x^2 + bx = c$
+2. $\left(\frac{b}{2}\right)^2$ auf **beiden** Seiten addieren
+3. Links als Quadrat schreiben: $\left(x + \frac{b}{2}\right)^2 = \ldots$
+4. Wurzel ziehen, nach $x$ umstellen
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="x² + 6x − 7 = 0"}
+Löse $x^2 + 6x - 7 = 0$.
+
+::: {.schritt frage="Welche Zahl gehört auf die andere Seite?"}
+**Umstellen:** $x^2 + 6x = 7$.
+:::
+
+::: {.schritt}
+**Ergänzen:** Hälfte von $6$ ist $3$, $3^2 = 9$. Auf beiden Seiten addieren: $x^2 + 6x + 9 = 7 + 9$.
+:::
+
+::: {.schritt}
+**Quadrat schreiben:** $(x + 3)^2 = 16$
+
+::: {.warum}
+Links steht jetzt die erste binomische Formel rückwärts. Das ist der ganze Sinn der Ergänzung.
+:::
+:::
+
+::: {.schritt}
+**Wurzel ziehen:** $x + 3 = \pm 4$, also $x_1 = -3 - 4 = -7$ und $x_2 = -3 + 4 = 1$.
+:::
+
+::: {.schritt}
+**Probe:** $1 + 6 - 7 = 0$ ✓ und $49 - 42 - 7 = 0$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k9-qgl-qe-6
+#| field-labels: x1, x2
+#| zufall: |
+#|   m = 1..6
+#|   k = 2..9
+#|   bedingung: k > m
+#|   b = 2*m
+#|   c = k*k - m*m
+Löse mit quadratischer Ergänzung: $x^2 + {{b}}x = {{c}}$
+
+$x_1 =$ _[{{-m-k}}]
+
+$x_2 =$ _[{{-m+k}}]
+#| loesung
+${{m}}^2 = {{m*m}}$ auf beiden Seiten addieren: $(x + {{m}})^2 = {{c + m*m}}$. Wurzel: $x + {{m}} = \pm {{k}}$, also $x = {{-m}} \pm {{k}}$: $x_1 = {{-m-k}}$ und $x_2 = {{-m+k}}$.
+```
+
+::: {.hint}
+Halbiere die Zahl vor $x$, quadriere sie und addiere sie auf beiden Seiten.
+:::
+
+**Aufgabe 7** ★★
+
+```{math-exercise}
+#| label: k9-qgl-qe-7
+#| field-labels: x1, x2
+#| zufall: |
+#|   m = 2..7
+#|   k = 1..6
+#|   bedingung: k != m
+#|   b = -2*m
+#|   q = m*m - k*k
+#|   sq = q < 0 and "-" or "+"
+Löse mit quadratischer Ergänzung: $x^2 - {{abs(b)}}x {{sq}} {{abs(q)}} = 0$
+
+$x_1 =$ _[{{m-k}}]
+
+$x_2 =$ _[{{m+k}}]
+#| loesung
+Umstellen: $x^2 - {{abs(b)}}x = {{-q}}$. Ergänzen mit ${{m}}^2 = {{m*m}}$: $(x - {{m}})^2 = {{m*m - q}}$. Wurzel: $x - {{m}} = \pm {{k}}$, also $x = {{m}} \pm {{k}}$: $x_1 = {{m-k}}$ und $x_2 = {{m+k}}$.
+```
+
+::: {.hint}
+Bei einem Minus vor dem $x$-Term steht in der Klammer ebenfalls ein Minus.
+:::
+
+**Aufgabe 8** ★★ Ungerade Zahl vor $x$
+
+```{math-exercise}
+#| label: k9-qgl-qe-8
+#| field-labels: x1, x2
+#| zufall: |
+#|   r1 = -9..4
+#|   r2 = -3..9
+#|   bedingung: r1 < r2
+#|   bedingung: (r1 + r2) % 2 != 0
+#|   bedingung: r1 * r2 != 0
+#|   bedingung: abs(r1 + r2) > 1
+#|   p = -(r1 + r2)
+#|   q = r1 * r2
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+#|   h = p/2
+#|   rs = h*h - q
+Löse mit quadratischer Ergänzung: $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Umstellen: $x^2 {{sp}} {{abs(p)}}x = {{-q}}$. Die Hälfte von ${{p}}$ ist ${{h}}$, und ${{h}}^2 = {{h*h}}$. So wird $(x {{h < 0 and "-" or "+"}} {{abs(h)}})^2 = {{rs}}$, also $x {{h < 0 and "-" or "+"}} {{abs(h)}} = \pm {{sqrt(rs)}}$ und $x_1 = {{r1}}$, $x_2 = {{r2}}$.
+```
+
+::: {.hint}
+Die Hälfte einer ungeraden Zahl ist eine Dezimalzahl. Rechne damit wie gewohnt weiter; am Ende kommen ganze Zahlen heraus.
+:::
+
+**Aufgabe 9** ★★ Scheitelpunktform
+
+```{math-exercise}
+#| label: k9-qgl-qe-9
+#| field-labels: d, e
+#| zufall: |
+#|   d = -7..7
+#|   bedingung: d != 0
+#|   q = 1..30
+#|   bedingung: q != d*d
+#|   b = 2*d
+#|   sb = b < 0 and "-" or "+"
+#|   e = q - d*d
+Schreibe $x^2 {{sb}} {{abs(b)}}x + {{q}}$ in der Form $(x + d)^2 + e$ (Zahlen mit Vorzeichen eintragen).
+
+$d =$ _[{{d}}]
+
+$e =$ _[{{e}}]
+#| loesung
+Hälfte von ${{b}}$ ist ${{d}}$: $x^2 {{sb}} {{abs(b)}}x + {{d*d}} = (x {{d < 0 and "-" or "+"}} {{abs(d)}})^2$. Da ${{q}} = {{d*d}} + ({{e}})$, gilt $x^2 {{sb}} {{abs(b)}}x + {{q}} = (x {{d < 0 and "-" or "+"}} {{abs(d)}})^2 + ({{e}})$.
+```
+
+::: {.hint}
+Ergänze quadratisch und gleiche aus: Was bleibt übrig, wenn die ergänzte Zahl nicht gleich der vorhandenen ist?
+:::
+
+**Aufgabe 10** ★★ 🥕 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-qe-10
+#| field-labels: Breite, Länge
+#| zufall: |
+#|   x0 = 3..9
+#|   b = {2, 4, 6, 8}
+#|   A = x0*(x0 + b)
+#|   h = b/2
+Ein rechteckiges Gemüsebeet ist {{b}} m länger als breit und hat {{A}} m² Fläche. Die Breite sei $x$ m.
+
+Breite in m: _[{{x0}}]
+
+Länge in m: _[{{x0 + b}}]
+#| loesung
+$x(x + {{b}}) = {{A}}$ führt auf $x^2 + {{b}}x = {{A}}$. Ergänzen mit ${{h}}^2 = {{h*h}}$: $(x + {{h}})^2 = {{A + h*h}}$, also $x + {{h}} = \pm {{x0 + h}}$. Negative Länge geht nicht: Breite $x = {{x0}}$ m, Länge ${{x0}} + {{b}} = {{x0 + b}}$ m.
+```
+
+::: {.hint}
+Stelle zuerst die Gleichung aus „Länge mal Breite = Fläche“ auf und löse sie dann wie in Aufgabe 6. Eine Lösung ist unsinnig.
+:::
+
+**Aufgabe 11** ★★★ Vorfaktor vor $x^2$
+
+```{math-exercise}
+#| label: k9-qgl-qe-11
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   m = 1..5
+#|   k = 1..5
+#|   bedingung: k != m
+#|   r1 = m - k
+#|   r2 = m + k
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   B = -2*a*m
+#|   C = a*r1*r2
+#|   sB = B < 0 and "-" or "+"
+#|   sC = C < 0 and "-" or "+"
+Löse: ${{a}}x^2 {{sB}} {{abs(B)}}x {{sC}} {{abs(C)}} = 0$
+
+$x_1 =$ _[{{min(r1, r2)}}]
+
+$x_2 =$ _[{{max(r1, r2)}}]
+#| loesung
+Durch ${{a}}$ teilen: $x^2 - {{2*m}}x {{r1*r2 < 0 and "-" or "+"}} {{abs(r1*r2)}} = 0$. Ergänzen mit ${{m}}^2 = {{m*m}}$: $(x - {{m}})^2 = {{k*k}}$, also $x = {{m}} \pm {{k}}$: $x_1 = {{min(r1, r2)}}$ und $x_2 = {{max(r1, r2)}}$.
+```
+
+::: {.hint}
+Die quadratische Ergänzung funktioniert nur, wenn vor $x^2$ eine $1$ steht. Teile zuerst die ganze Gleichung.
+:::
+
+**Aufgabe 12** ★★★ Wie viele Lösungen?
+
+```{math-exercise}
+#| label: k9-qgl-qe-12
+#| field-labels: rechte Seite, Anzahl
+#| zufall: |
+#|   m = 2..6
+#|   e = {-9, -4, -1, 0, 5, 10, 16}
+#|   b = 2*m
+#|   q = m*m - e
+#|   bedingung: q != 0
+#|   sq = q < 0 and "-" or "+"
+#|   n = e < 0 and 0 or (e == 0 and 1 or 2)
+Forme $x^2 + {{b}}x {{sq}} {{abs(q)}} = 0$ zu $(x + {{m}})^2 = \ldots$ um und entscheide, wie viele Lösungen es gibt.
+
+Rechte Seite: _[{{e}}]
+
+Anzahl der Lösungen: _[{{n}}]
+#| loesung
+${{q < 0 and "" or "-"}}{{abs(q)}}$ auf die rechte Seite und ${{m*m}}$ ergänzen: $(x + {{m}})^2 = {{e}}$. {{e < 0 and "Ein Quadrat ist nie negativ: keine Lösung." or (e == 0 and "Nur $x + " .. m .. " = 0$: eine Lösung." or "Positive Zahl: zwei Lösungen.")}} Anzahl: ${{n}}$, rechte Seite: ${{e}}$.
+```
+
+::: {.hint}
+Wenn du das Quadrat links hast, entscheidet das Vorzeichen der rechten Seite.
+:::
+
+## 3 · So entsteht die p-q-Formel
+
+Die quadratische Ergänzung funktioniert bei **jeder** Gleichung $x^2 + px + q = 0$ gleich. Rechnest du sie einmal mit Buchstaben
+durch, kommt genau die p-q-Formel heraus. Die Formel ist also nur die **fertig durchgerechnete Ergänzung**.
+
+::: {.merke}
+$x^2 + px + q = 0$
+
+$x^2 + px = -q$  (q nach rechts)
+
+$x^2 + px + \left(\frac{p}{2}\right)^2 = \left(\frac{p}{2}\right)^2 - q$  (ergänzen)
+
+$\left(x + \frac{p}{2}\right)^2 = \left(\frac{p}{2}\right)^2 - q$  (Quadrat)
+
+$x = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}$  (Wurzel ziehen)
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Herleitung an einem Beispiel"}
+Vergleiche Zeile für Zeile: links die Rechnung mit Zahlen für $x^2 + 6x - 7 = 0$, daneben die allgemeine Form.
+
+::: {.schritt frage="Was passiert im ersten Schritt?"}
+**$q$ nach rechts:** $x^2 + 6x = 7$ – allgemein $x^2 + px = -q$ mit $p = 6$, $q = -7$.
+:::
+
+::: {.schritt}
+**Ergänzen:** $\left(\frac{6}{2}\right)^2 = 9$ auf beiden Seiten, also $x^2 + 6x + 9 = 7 + 9$. Allgemein: $\left(\frac{p}{2}\right)^2 - q = 9 + 7 = 16$.
+:::
+
+::: {.schritt}
+**Quadrat und Wurzel:** $(x + 3)^2 = 16$, also $x = -3 \pm 4$. Allgemein: $x = -\frac{p}{2} \pm \sqrt{D}$ mit $D = 16$.
+
+::: {.warum}
+Die Zahl $16$ unter der Wurzel ist genau die **Diskriminante** $D = \left(\frac p2\right)^2 - q$ aus der Formel.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★ Die rechte Seite nach dem Ergänzen
+
+```{math-exercise}
+#| label: k9-qgl-qe-14
+#| field-labels: rechte Seite
+#| zufall: |
+#|   m = 1..7
+#|   k = 1..8
+#|   bedingung: k != m
+#|   p = 2*m
+#|   q = m*m - k*k
+#|   sq = q < 0 and "-" or "+"
+#|   D = k*k
+Bei $x^2 + {{p}}x {{sq}} {{abs(q)}} = 0$ steht nach dem Ergänzen links $(x + {{m}})^2$. Welche Zahl steht rechts?
+
+Rechte Seite: _[{{D}}]
+#| loesung
+Rechts steht $\left(\frac{ {{p}} }{2}\right)^2 - ({{q}}) = {{m*m}} - ({{q}}) = {{D}}$ – das ist die Diskriminante.
+```
+
+::: {.hint}
+Rechne $\left(\frac{p}{2}\right)^2 - q$ aus.
+:::
+
+**Aufgabe 14** ★★ Mit der Formel aus der Herleitung
+
+```{math-exercise}
+#| label: k9-qgl-qe-15
+#| field-labels: D, x1, x2
+#| zufall: |
+#|   r1 = -9..3
+#|   r2 = 1..9
+#|   bedingung: r1 < r2
+#|   bedingung: abs(r1 + r2) > 1
+#|   bedingung: r1*r2 != 0
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+#|   D = p*p/4 - q
+Für $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$: Berechne $D = \left(\frac{p}{2}\right)^2 - q$ und dann $x = -\frac{p}{2} \pm \sqrt{D}$.
+
+$D =$ _[{{D}}]
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+$D = \left(\frac{ {{p}} }{2}\right)^2 - ({{q}}) = {{D}}$, $\sqrt{ {{D}} } = {{sqrt(D)}}$. $x = {{-p/2}} \pm {{sqrt(D)}}$: $x_1 = {{r1}}$, $x_2 = {{r2}}$.
+```
+
+::: {.hint}
+Erst $D$ berechnen, dann die Wurzel ziehen, dann $\pm$ auflösen.
+:::
+
+**Aufgabe 15** ★★ Gleichung mit Vorfaktor herleiten
+
+```{math-exercise}
+#| label: k9-qgl-qe-17
+#| field-labels: p, q
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   p = -6..6
+#|   bedingung: abs(p) > 1
+#|   q = -8..8
+#|   bedingung: q != 0
+#|   sB = p < 0 and "-" or "+"
+#|   sC = q < 0 and "-" or "+"
+Du willst ${{a}}x^2 {{sB}} {{abs(a*p)}}x {{sC}} {{abs(a*q)}} = 0$ mit der Herleitung lösen. Durch welche Zahlen $p$ und $q$ beschreibst du die Normalform $x^2 + px + q = 0$, die du nach dem Teilen erhältst?
+
+$p =$ _[{{p}}]
+
+$q =$ _[{{q}}]
+#| loesung
+Durch ${{a}}$ teilen: $x^2 {{sB}} {{abs(p)}}x {{sC}} {{abs(q)}} = 0$. Also $p = {{p}}$ und $q = {{q}}$.
+```
+
+::: {.hint}
+Die Herleitung setzt $x^2$ **ohne** Vorfaktor voraus. Teile jeden Summanden.
+:::
+
+**Aufgabe 16** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k9-qgl-qe-16
+#| field-labels: q
+#| zufall: |
+#|   m = 1..6
+#|   k = 1..7
+#|   bedingung: k != m
+#|   p = 2*m
+#|   x1 = -m - k
+#|   q = m*m - k*k
+Die Gleichung $x^2 + {{p}}x + q = 0$ hat die Lösung $x_1 = {{x1}}$. Wie groß ist $q$? (Tipp: Aus der Herleitung folgt $x = -{{m}} \pm \sqrt{ {{m*m}} - q }$.)
+
+$q =$ _[{{q}}]
+#| loesung
+${{x1}} = -{{m}} - \sqrt{ {{m*m}} - q }$, also $\sqrt{ {{m*m}} - q } = {{k}}$ und ${{m*m}} - q = {{k*k}}$. Damit $q = {{q}}$. (Probe: $({{x1}})^2 + {{p}} \cdot ({{x1}}) + ({{q}}) = 0$.)
+```
+
+::: {.hint}
+Du kennst die Lösung. Setze sie in $x = -m \pm \sqrt{\ldots}$ ein, oder einfacher: setze $x_1$ direkt in die Gleichung ein.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k9-qgl-qe-13
+#| field-labels: t1, t2
+#| zufall: |
+#|   k = 3..9
+#|   c = k*k
+Für welche Zahlen $t$ hat die Gleichung $x^2 + tx + {{c}} = 0$ **genau eine** Lösung? Kleinere zuerst.
+
+$t_1 =$ _[{{-2*k}}]
+
+$t_2 =$ _[{{2*k}}]
+#| loesung
+Genau eine Lösung bedeutet: Das Quadrat ist $(x + \tfrac{t}{2})^2 = 0$, also $\left(\tfrac{t}{2}\right)^2 = {{c}}$ und $\tfrac{t}{2} = \pm {{k}}$. Damit $t = \pm {{2*k}}$.
+```
+
+::: {.hint}
+Eine Lösung gibt es nur, wenn die rechte Seite nach dem Ergänzen genau $0$ ist.
+:::
