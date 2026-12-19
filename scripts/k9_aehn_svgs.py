@@ -272,6 +272,23 @@ def dach():
 
 save('dach', dach())
 
+def rampe():
+    g = 150
+    S0 = (30, g); T = (300, g - 62); F = (300, g)
+    t = .55
+    P = lerp(S0, T, t); Q = (P[0], g)
+    out = [line((10, g), (330, g), TX, 2.5), line(S0, T, '#8a6d3b', 5),
+           line(T, F, GY, 3, '6 4'), line(P, Q, BL, 4),
+           right(Q, 0, 12), right(F, 90, 12)]
+    for p in (S0, T, F, P, Q):
+        out.append(dot(p, 3.5))
+    out += [lbl(off(S0, -2, 16), 'S'), lbl(off(T, 0, -14), 'T'), lbl(off(F, 12, 14), 'F'),
+            lbl(off(P, -14, -8), 'P'), lbl(off(Q, 0, 16), 'Q')]
+    return S(340, 185, 'Rampe von S (unten) nach T (oben), senkrechte Stuetze PQ, Hoehe TF am oberen Ende', out)
+
+
+save('rampe', rampe())
+
 def quadrat_dreieck():
     A, B, C = (25, 175), (315, 175), (110, 30)
     g, h = 290, 145

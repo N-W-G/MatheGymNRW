@@ -160,19 +160,26 @@ Auch hier ist der Faktor „neu durch alt“. Er ist kleiner als $1$.
 
 ```{math-exercise}
 #| label: k9-aehnl-fig-4
-#| field-labels: γ im ersten Dreieck, α im zweiten Dreieck
+#| field-labels: γ im ersten Dreieck, α im zweiten Dreieck, ähnlich? (1 = ja, 0 = nein)
 #| zufall: |
 #|   a = 40..80
 #|   b = 40..80
+#|   e = {0, 0, 6, -6}
+#|   c = 180-a-b
+#|   w = c+e
+#|   ae = e == 0 and 1 or 0
 #|   bedingung: a + b < 150
 #|   bedingung: a != b
-Ein Dreieck hat die Winkel ${{a}}°$ und ${{b}}°$. Ein zweites Dreieck hat die Winkel ${{b}}°$ und ${{180-a-b}}°$. Berechne den dritten Winkel des ersten Dreiecks und den dritten Winkel des zweiten Dreiecks. Sind die Dreiecke ähnlich?
+#|   bedingung: e == 0 or abs(a-c) != 6
+Ein Dreieck hat die Winkel ${{a}}°$ und ${{b}}°$. Ein zweites Dreieck hat die Winkel ${{b}}°$ und ${{w}}°$. Berechne den dritten Winkel des ersten Dreiecks und den dritten Winkel des zweiten Dreiecks. Sind die Dreiecke ähnlich? Trage $1$ für „ja“ und $0$ für „nein“ ein.
 
-Dritter Winkel im ersten Dreieck: _[{{180-a-b}}] °
+Dritter Winkel im ersten Dreieck: _[{{c}}] °
 
-Dritter Winkel im zweiten Dreieck: _[{{a}}] °
+Dritter Winkel im zweiten Dreieck: _[{{a-e}}] °
+
+Ähnlich (1 = ja, 0 = nein): _[{{ae}}]
 #| loesung
-Erstes Dreieck: $180° - {{a}}° - {{b}}° = {{180-a-b}}°$. Zweites Dreieck: $180° - {{b}}° - {{180-a-b}}° = {{a}}°$. Beide Dreiecke haben die Winkel ${{a}}°$, ${{b}}°$ und ${{180-a-b}}°$, sie sind also **ähnlich**.
+Erstes Dreieck: $180° - {{a}}° - {{b}}° = {{c}}°$, es hat die Winkel ${{a}}°$, ${{b}}°$, ${{c}}°$. Zweites Dreieck: $180° - {{b}}° - {{w}}° = {{a-e}}°$, es hat die Winkel ${{b}}°$, ${{w}}°$, ${{a-e}}°$. Ähnlich sind die Dreiecke genau dann, wenn sie in allen Winkeln übereinstimmen. Antwort: ${{ae}}$ (1 = ja, 0 = nein).
 ```
 
 ::: {.hint}
@@ -183,18 +190,19 @@ Die Winkelsumme im Dreieck ist $180°$.
 
 ```{math-exercise}
 #| label: k9-aehnl-fig-5
-#| field-labels: Außenlänge, Differenz
+#| field-labels: Nötige Höhe, Verhältnis Höhe zu Breite des Rahmens
+#| tolerance: 0.01
 #| zufall: |
 #|   a = {20, 30, 40}
 #|   b = a*3//2
 #|   r = {2, 3, 4, 5}
-Ein Foto ist ${{a}}\,\text{cm}$ breit und ${{b}}\,\text{cm}$ hoch. Ein Bilderrahmen legt ringsum einen Rand von ${{r}}\,\text{cm}$ darum. Das Außenrechteck ist dann ${{a+2*r}}\,\text{cm}$ breit und ${{b+2*r}}\,\text{cm}$ hoch, aber **nicht** ähnlich zum Foto. Wie hoch müsste das Außenrechteck bei der Breite ${{a+2*r}}\,\text{cm}$ sein, damit es ähnlich zum Foto ist? Und um wie viele Zentimeter ist der echte Rahmen dafür zu niedrig?
+Ein Foto ist ${{a}}\,\text{cm}$ breit und ${{b}}\,\text{cm}$ hoch. Ein Bilderrahmen legt ringsum einen Rand von ${{r}}\,\text{cm}$ darum. Das Außenrechteck ist dann ${{a+2*r}}\,\text{cm}$ breit und ${{b+2*r}}\,\text{cm}$ hoch, aber **nicht** ähnlich zum Foto. Wie hoch müsste das Außenrechteck bei der Breite ${{a+2*r}}\,\text{cm}$ sein, damit es ähnlich zum Foto ist? Und welches Verhältnis Höhe : Breite hat der echte Rahmen (Dezimalzahl, auf zwei Stellen gerundet)? Vergleiche es mit dem Verhältnis beim Foto.
 
 Nötige Höhe: _[{{(a+2*r)*b/a}}] cm
 
-Zu niedrig um: _[{{(a+2*r)*b/a - (b+2*r)}}] cm
+Verhältnis des Rahmens: _[{{round((b+2*r)/(a+2*r),2)}}]
 #| loesung
-Verhältnis Höhe : Breite beim Foto: $\frac{ {{b}} }{ {{a}} } = {{b/a}}$. Für ähnliche Form muss gelten: Höhe $= {{b/a}} \cdot {{a+2*r}}\,\text{cm} = {{(a+2*r)*b/a}}\,\text{cm}$. Der Rahmen ist aber nur ${{b+2*r}}\,\text{cm}$ hoch, also ${{(a+2*r)*b/a - (b+2*r)}}\,\text{cm}$ zu niedrig. Ein gleich breiter Rand macht ein Rechteck also nie ähnlich zum Original.
+Verhältnis Höhe : Breite beim Foto: $\frac{ {{b}} }{ {{a}} } = {{b/a}}$. Für ähnliche Form muss gelten: Höhe $= {{b/a}} \cdot {{a+2*r}}\,\text{cm} = {{(a+2*r)*b/a}}\,\text{cm}$. Der Rahmen ist aber nur ${{b+2*r}}\,\text{cm}$ hoch, sein Verhältnis ist ${{b+2*r}} : {{a+2*r}} \approx {{round((b+2*r)/(a+2*r),2)}}$ und damit kleiner als ${{b/a}}$ beim Foto. Ein gleich breiter Rand macht ein Rechteck also nie ähnlich zum Original.
 ```
 
 ::: {.hint}
@@ -337,7 +345,7 @@ Flächenfaktor: ${{A*k*k}} : {{A}} = {{k*k}}$. Weil der Flächenfaktor $k^2$ ist
 Zuerst den Flächenfaktor ausrechnen, dann daraus die Wurzel ziehen.
 :::
 
-**Aufgabe 11** ★★★ Vom Volumen zur Kante
+**Aufgabe 11** ★★ Vom Volumen zur Kante
 
 ```{math-exercise}
 #| label: k9-aehnl-fig-10

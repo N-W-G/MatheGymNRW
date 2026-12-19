@@ -232,6 +232,30 @@ Der Faktor von $SA$ zu $SA'$ ist $k = 7{,}5 : 3 = 2{,}5$. Genauso: $SB' = 2{,}5 
 :::
 :::
 
+::: {.schrittweise titel="Mit Teilstrecken"}
+V-Figur mit $AB \parallel A'B'$: $SA = 3\,\text{cm}$, $AA' = 6\,\text{cm}$, $SB = 4\,\text{cm}$. Wie lang ist $BB'$?
+
+::: {.schritt frage="Welche Verhältnisse darfst du beim 1. Strahlensatz bilden?"}
+Auch Teilstrecken: $\dfrac{SA}{AA'} = \dfrac{SB}{BB'}$. Immer „Stück bei $S$“ zu „Stück dahinter“, auf beiden Strahlen gleich.
+:::
+
+::: {.schritt}
+$\dfrac{3}{6} = \dfrac{4}{BB'}$, also $BB' = 8\,\text{cm}$.
+:::
+:::
+
+::: {.schrittweise titel="Sind die Strecken parallel? (Umkehrung)"}
+Gemessen: $SA = 3\,\text{cm}$, $SA' = 7{,}5\,\text{cm}$, $SB = 4\,\text{cm}$, $SB' = 10\,\text{cm}$. Gilt $AB \parallel A'B'$?
+
+::: {.schritt frage="Was vergleichst du?"}
+Die beiden Verhältnisse $\dfrac{SA}{SA'}$ und $\dfrac{SB}{SB'}$.
+:::
+
+::: {.schritt}
+$\dfrac{3}{7{,}5} = 0{,}4$ und $\dfrac{4}{10} = 0{,}4$. Gleich, also $AB \parallel A'B'$. Wären die Werte verschieden, wären die Strecken nicht parallel.
+:::
+:::
+
 ### Deine Aufgaben
 
 **Aufgabe 1** ★ V-Figur
@@ -310,7 +334,7 @@ $\dfrac{SA}{SA'} = \dfrac{SB}{SB'} = \dfrac{ {{b}} }{ {{b*k}} } = \dfrac{1}{ {{k
 Bilde das Verhältnis der beiden Abschnitte auf dem Strahl, den du ganz kennst.
 :::
 
-**Aufgabe 5** ★★★ Sind die Strecken parallel?
+**Aufgabe 5** ★★ Sind die Strecken parallel?
 
 Mit der Umkehrung des 1. Strahlensatzes kannst du prüfen, ob $AB \parallel A'B'$ gilt. Vergleiche die Verhältnisse und wähle $=$ (dann sind die Strecken parallel), $\lt$ oder $\gt$ (dann nicht).
 
@@ -454,7 +478,7 @@ Beim 2. Strahlensatz brauchst du die ganze Strecke ab $S$: $SA' = SA + AA' = {{a
 Den 2. Strahlensatz darfst du nur mit Strecken ab $S$ benutzen. Berechne erst $SA'$.
 :::
 
-**Aufgabe 10** ★★★ Beide Strahlensätze
+**Aufgabe 10** ★★ Beide Strahlensätze
 
 ```{math-exercise}
 #| label: k9-aehnl-ss-9
@@ -571,11 +595,11 @@ Wie viel-mal länger ist der Turmschatten als der Stabschatten?
 ```{math-exercise}
 #| label: k9-aehnl-ss-12
 #| zufall: |
-#|   sa2 = {4, 5, 6}
-#|   sa = {1, 2, 3}
-#|   w = {6, 8, 10, 12}
+#|   sa2 = {6, 8, 10}
+#|   sa = {1, 2, 3, 4, 5}
+#|   w = {6, 8, 10}
 #|   bedingung: (w*sa) % sa2 == 0
-Die Sparren eines Dachstuhls laufen in der Spitze $S$ zusammen. Das Dach ist am Boden ${{w}}\,\text{m}$ breit ($A'B'$), die Sparren sind ${{sa2}}\,\text{m}$ lang ($SA'$ und $SB'$). Ein waagerechter Querbalken $AB$ wird in ${{sa}}\,\text{m}$ Abstand von der Spitze ($SA$) eingebaut. Wie lang ist er?
+Die Sparren eines Dachstuhls laufen in der Spitze $S$ zusammen. Das Dach ist am Boden ${{w}}\,\text{m}$ breit ($A'B'$), die Sparren sind ${{sa2}}\,\text{m}$ lang ($SA'$ und $SB'$). Ein waagerechter Querbalken $AB$ wird in ${{sa}}\,\text{m}$ Abstand von der Spitze ($SA$, gemessen entlang des Sparrens) eingebaut. Wie lang ist er?
 
 $AB =$ _[{{w*sa/sa2}}] m
 #| loesung
@@ -723,7 +747,7 @@ Die Höhen verraten den Streckfaktor.
 
 **Aufgabe 20** ★★ 🛹 Skateboard-Rampe
 
-{{< include _svg/v_figur.html >}}
+{{< include _svg/rampe.html >}}
 
 ```{math-exercise}
 #| label: k9-aehnl-ss-18
@@ -732,15 +756,15 @@ Die Höhen verraten den Streckfaktor.
 #|   H = {120, 160}
 #|   x = {150, 200, 300, 400}
 #|   bedingung: (H*x) % L == 0
-Die Rampe im Skatepark ist ${{L}}\,\text{cm}$ lang und steigt am oberen Ende auf ${{H}}\,\text{cm}$ Höhe. Das untere Ende der Rampe ist das Zentrum $S$ der V-Figur, die Rampe ist der eine Strahl, der Boden der andere. Eine senkrechte Stütze steht ${{x}}\,\text{cm}$ vom unteren Ende entfernt (gemessen entlang der Rampe). Wie hoch ist die Stütze?
+Die Rampe $ST$ im Skatepark ist ${{L}}\,\text{cm}$ lang und steigt am oberen Ende $T$ auf ${{H}}\,\text{cm}$ Höhe über dem Boden. Eine senkrechte Stütze $PQ$ steht unter dem Punkt $P$ der Rampe, der ${{x}}\,\text{cm}$ vom unteren Ende $S$ entfernt ist (gemessen entlang der Rampe). Wie hoch ist die Stütze?
 
 Höhe: _[{{H*x/L}}] cm
 #| loesung
-Alle senkrechten Stützen sind parallel. 2. Strahlensatz: $\dfrac{\text{Stütze} }{ {{H}} } = \dfrac{ {{x}} }{ {{L}} }$, also Stütze $= {{H}}\,\text{cm} \cdot \dfrac{ {{x}} }{ {{L}} } = {{H*x/L}}\,\text{cm}$.
+Die Stütze $PQ$ und die Höhe $TF$ sind beide senkrecht, also parallel (Zentrum $S$). 2. Strahlensatz: $\dfrac{\text{Stütze} }{ {{H}} } = \dfrac{ {{x}} }{ {{L}} }$, also Stütze $= {{H}}\,\text{cm} \cdot \dfrac{ {{x}} }{ {{L}} } = {{H*x/L}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-Die Stützen sind parallel. Welche Strecken beginnen unten an der Rampe?
+Welche Strecken sind parallel? Und welche beginnen unten an der Rampe?
 :::
 
 **Aufgabe 21** ★★ 🔭 Daumenpeilung
@@ -767,8 +791,8 @@ Das Haus ist so viel-mal breiter als der Daumen, wie es weiter entfernt ist als 
 #| label: k9-aehnl-ss-20
 #| field-labels: Streckfaktor, Turmhöhe
 #| zufall: |
-#|   hm = {3, 4, 5, 6}
-#|   ht = {10, 15, 20, 25}
+#|   hm = {1, 1.5, 2}
+#|   ht = {15, 20, 25, 30}
 Auf einem Foto ist ein $1{,}8\,\text{m}$ großer Mensch ${{hm}}\,\text{cm}$ groß. Der Kirchturm daneben (gleiche Entfernung) ist auf dem Foto ${{ht}}\,\text{cm}$ hoch. Bestimme zuerst den Streckfaktor zwischen Foto und Wirklichkeit und dann die Höhe des Turms in Metern.
 
 Streckfaktor: _[{{180/hm}}]
@@ -782,23 +806,23 @@ $k = 180\,\text{cm} : {{hm}}\,\text{cm} = {{180/hm}}$. Turm: ${{ht}}\,\text{cm} 
 Die Wirklichkeit ist um den Streckfaktor größer als das Foto.
 :::
 
-**Aufgabe 23** ★★★ 🌾 Silo-Modell
+**Aufgabe 23** ★★★ 🌾 Silo-Anstrich
 
 ```{math-exercise}
 #| label: k9-aehnl-ss-21
-#| field-labels: Volumenfaktor, Volumen des Silos
+#| field-labels: Flächenfaktor, Farbbedarf
 #| zufall: |
 #|   n = {20, 50}
-#|   V = {1, 2, 4}
-Ein Landwirt lässt ein Modell seines neuen Getreidesilos im Maßstab $1 : {{n}}$ bauen. Das Modell fasst ${{V}}\,\text{l}$. Wie viel Kubikmeter fasst das echte Silo?
+#|   A = {5, 10, 15}
+Ein Landwirt lässt ein Modell seines neuen Getreidesilos im Maßstab $1 : {{n}}$ bauen. Die Oberfläche des Modells beträgt ${{A}}\,\text{dm}^2$. Das echte Silo soll außen gestrichen werden, $1\,\text{l}$ Farbe reicht für $5\,\text{m}^2$. Wie groß ist der Flächenfaktor, und wie viel Liter Farbe braucht man?
 
-Volumenfaktor: _[{{n*n*n}}]
+Flächenfaktor: _[{{n*n}}]
 
-Volumen: _[{{V*n*n*n/1000}}] m³
+Farbe: _[{{A*n*n/500}}] l
 #| loesung
-Volumenfaktor: ${{n}}^3 = {{n*n*n}}$. Volumen: ${{V}}\,\text{l} \cdot {{n*n*n}} = {{V*n*n*n}}\,\text{l} = {{V*n*n*n/1000}}\,\text{m}^3$ (denn $1\,\text{m}^3 = 1\,000\,\text{l}$).
+Flächenfaktor: ${{n}}^2 = {{n*n}}$. Oberfläche des Silos: ${{A}}\,\text{dm}^2 \cdot {{n*n}} = {{A*n*n}}\,\text{dm}^2 = {{A*n*n/100}}\,\text{m}^2$ (denn $1\,\text{m}^2 = 100\,\text{dm}^2$). Farbe: ${{A*n*n/100}} : 5 = {{A*n*n/500}}\,\text{l}$.
 ```
 
 ::: {.hint}
-Beim Volumen wird mit der dritten Potenz des Maßstabs gerechnet. $1\,\text{m}^3$ sind $1\,000$ Liter.
+Bei Flächen wird mit dem Quadrat des Maßstabs gerechnet. $1\,\text{m}^2$ sind $100\,\text{dm}^2$.
 :::

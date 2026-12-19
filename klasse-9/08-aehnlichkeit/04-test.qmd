@@ -25,7 +25,7 @@ b) $k =$ _[1/4]
 a) $A'(3\cdot 2\;|\;3\cdot 5) = A'(6\;|\;15)$. b) $k = \frac{3}{12} = \frac{2}{8} = \frac14$.
 :::
 
-**Aufgabe 2 – Zentrum und negativer Faktor** (4 P.): a) Der Punkt $P(4\;|\;3)$ wird vom Zentrum $Z(1\;|\;2)$ aus mit $k = 3$ gestreckt. Gib $P'$ an. b) Der Punkt $Q(2\;|\;-3)$ wird vom Ursprung aus mit $k = -2$ gestreckt. Gib $Q'$ an.
+**Aufgabe 2 – Zentrum und Verkleinerung** (4 P.): a) Der Punkt $P(4\;|\;3)$ wird vom Zentrum $Z(1\;|\;2)$ aus mit $k = 3$ gestreckt. Gib $P'$ an. b) Der Punkt $Q(8\;|\;-3)$ wird vom Zentrum $Z(2\;|\;1)$ aus mit $k = \frac12$ gestreckt. Gib $Q'$ an.
 
 ```{math-exercise}
 #| label: k9-aehnl-t2
@@ -33,11 +33,11 @@ a) $A'(3\cdot 2\;|\;3\cdot 5) = A'(6\;|\;15)$. b) $k = \frac{3}{12} = \frac{2}{8
 #| field-labels: x von P', y von P', x von Q', y von Q'
 a) $P'($ _[10] $|$ _[5] $)$
 
-b) $Q'($ _[-4] $|$ _[6] $)$
+b) $Q'($ _[5] $|$ _[-1] $)$
 ```
 
 ::: {.solution}
-a) Weg von $Z$ nach $P$: $(3\;|\;1)$, mal $3$: $(9\;|\;3)$, ab $Z$: $P'(1+9\;|\;2+3) = P'(10\;|\;5)$. b) $Q'(-2\cdot 2\;|\;-2\cdot(-3)) = Q'(-4\;|\;6)$.
+a) Weg von $Z$ nach $P$: $(3\;|\;1)$, mal $3$: $(9\;|\;3)$, ab $Z$: $P'(1+9\;|\;2+3) = P'(10\;|\;5)$. b) Weg von $Z$ nach $Q$: $(6\;|\;-4)$, mal $\frac12$: $(3\;|\;-2)$, ab $Z$: $Q'(2+3\;|\;1-2) = Q'(5\;|\;-1)$.
 :::
 
 **Aufgabe 3 – Ähnliche Dreiecke** (3 P.): Das Dreieck $ABC$ hat die Seiten $a = 6\,\text{cm}$, $b = 8\,\text{cm}$, $c = 10\,\text{cm}$. Das ähnliche Dreieck $A'B'C'$ hat die Seite $a' = 9\,\text{cm}$. Bestimme den Faktor $k$ und die Seiten $b'$ und $c'$.
@@ -110,7 +110,11 @@ $BB' =$ _[8] cm
 $k = \frac{9}{3} = 3$, $SB' = 3 \cdot 4 = 12\,\text{cm}$, $BB' = SB' - SB = 12 - 4 = 8\,\text{cm}$.
 :::
 
-**Aufgabe 7 – 2. Strahlensatz** (2 P.): a) V-Figur, $AB \parallel A'B'$: $SA = 4\,\text{cm}$, $SA' = 10\,\text{cm}$, $AB = 6\,\text{cm}$. Wie lang ist $A'B'$? b) X-Figur, $AB \parallel A'B'$: $SA = 3\,\text{cm}$, $SA' = 4{,}5\,\text{cm}$, $A'B' = 9\,\text{cm}$. Wie lang ist $AB$?
+**Aufgabe 7 – 2. Strahlensatz** (2 P.): a) V-Figur, $AB \parallel A'B'$: $SA = 4\,\text{cm}$, $SA' = 10\,\text{cm}$, $AB = 6\,\text{cm}$. Wie lang ist $A'B'$? b) X-Figur, $AB \parallel A'B'$: $SA = 3\,\text{cm}$, $SA' = 4{,}5\,\text{cm}$, $A'B' = 9\,\text{cm}$. Wie lang ist $AB$? ($A$ und $A'$ liegen jeweils auf demselben Strahl von $S$ aus.)
+
+{{< include _svg/v_figur.html >}}
+
+{{< include _svg/x_figur.html >}}
 
 ```{math-exercise}
 #| label: k9-aehnl-t7
