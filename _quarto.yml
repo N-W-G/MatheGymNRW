@@ -393,7 +393,11 @@ website:
         - section: "Grundlagen"
           href: klasse-9/00-grundlagen/index.qmd
           contents:
-            - klasse-9/00-grundlagen/01-lineare-funktionen-lgs.qmd
+            - klasse-9/00-grundlagen/00-eingangstest.qmd
+            - klasse-9/00-grundlagen/01-lineare-funktionen.qmd
+            - klasse-9/00-grundlagen/02-gleichungen-lgs.qmd
+            - klasse-9/00-grundlagen/03-flaechen-quadrate.qmd
+            - klasse-9/00-grundlagen/04-binomische-formeln.qmd
         - section: "1 · Satz des Pythagoras"
           href: klasse-9/01-pythagoras/index.qmd
           contents:
