@@ -1,0 +1,182 @@
+---
+title: "Test: Statistik kritisch lesen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Dezimalzahlen gibst du mit Komma oder Punkt ein. Bei Auswahlfeldern trägst du die Zahl ein, die in der Aufgabe erklärt ist.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Quartile** ⏱️ (4 P.): Neun Kinder brauchten für ihre Hausaufgaben (in Minuten): 14, 9, 21, 12, 17, 10, 25, 15, 19. Bestimme Median, $q_1$, $q_3$ und den Quartilsabstand.
+
+```{math-exercise}
+#| label: k9-stat-test-1
+#| thema: klasse-9/09-statistik/01-boxplot
+#| mode: numeric
+#| field-labels: Median, q1, q3, Quartilsabstand
+Median: _[15] min
+$q_1$: _[11] min
+$q_3$: _[20] min
+Quartilsabstand: _[9] min
+```
+
+::: {.solution}
+Geordnet: 9, 10, 12, 14, 15, 17, 19, 21, 25. Median $15$. Untere Hälfte 9, 10, 12, 14 → $q_1 = 11$. Obere Hälfte 17, 19, 21, 25 → $q_3 = 20$. Quartilsabstand $20 - 11 = 9$.
+:::
+
+**Aufgabe 2 – Boxplot lesen** 🏋️ (5 P.): Der Boxplot zeigt die wöchentliche Trainingszeit zweier Gruppen. Lies die Werte ab und berechne die obere Ausreißergrenze von Gruppe A (Faustregel: $q_3 + 1{,}5 \cdot$ Quartilsabstand).
+
+{{< include _svg/bp_test.html >}}
+
+```{math-exercise}
+#| label: k9-stat-test-2
+#| thema: klasse-9/09-statistik/01-boxplot
+#| mode: numeric
+#| field-labels: Median A, Quartilsabstand A, Quartilsabstand B, Spannweite A, obere Grenze A
+Median Gruppe A: _[15] min
+Quartilsabstand Gruppe A: _[10] min
+Quartilsabstand Gruppe B: _[5] min
+Spannweite Gruppe A (mit dem Kreuz): _[36] min
+Obere Ausreißergrenze Gruppe A: _[37] min
+```
+
+::: {.solution}
+Median A: $15$. Quartilsabstand A: $22 - 12 = 10$, B: $18 - 13 = 5$. Spannweite A: $41 - 5 = 36$. Obere Grenze: $22 + 1{,}5 \cdot 10 = 37$.
+:::
+
+**Aufgabe 3 – Aussagen zum Boxplot** (3 P.): Aussagen zum Boxplot aus Aufgabe 2. Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k9-stat-test-3
+#| thema: klasse-9/09-statistik/01-boxplot
+#| mode: numeric
+#| field-labels: a, b, c
+a) Der Median von Gruppe B ist größer als der von Gruppe A. _[1]
+b) Die mittleren $50\,\%$ von Gruppe A streuen stärker als die von Gruppe B. _[1]
+c) Der Wert $41$ in Gruppe A gilt nach der Faustregel als Ausreißer. _[1]
+```
+
+::: {.solution}
+a) $16 > 15$. b) $10 > 5$. c) $41 > 37$.
+:::
+
+**Aufgabe 4 – Mittelwert oder Median?** 📺 (3 P.): Sieben Kinder haben am Wochenende so viele Stunden Videos geschaut: 2, 3, 3, 4, 4, 5, 25. Berechne Mittelwert (auf zwei Nachkommastellen) und Median. Welcher Wert beschreibt das typische Kind besser ($1$ = Mittelwert, $2$ = Median)?
+
+```{math-exercise}
+#| label: k9-stat-test-4
+#| thema: klasse-9/09-statistik/02-kenngroessen
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Mittelwert, Median, besser
+Mittelwert: _[6.57] Stunden
+Median: _[4] Stunden
+Besser ($1$ = Mittelwert, $2$ = Median): _[2]
+```
+
+::: {.solution}
+Summe $46$, geteilt durch $7$ ergibt $\approx 6{,}57$. Median: der 4. Wert, also $4$. Der Ausreißer $25$ zieht den Mittelwert nach oben, der Median ist typischer.
+:::
+
+**Aufgabe 5 – Zwei Buslinien vergleichen** 🚌 (3 P.): Fahrzeiten in Minuten. Linie 1: Minimum 2, $q_1 = 4$, Median 6, $q_3 = 8$, Maximum 10. Linie 2: Minimum 1, $q_1 = 5$, Median 6, $q_3 = 12$, Maximum 20. Berechne die Quartilsabstände. Welche Linie ist verlässlicher ($1$ oder $2$)?
+
+```{math-exercise}
+#| label: k9-stat-test-5
+#| thema: klasse-9/09-statistik/02-kenngroessen
+#| mode: numeric
+#| field-labels: Quartilsabstand 1, Quartilsabstand 2, verlässlicher
+Quartilsabstand Linie 1: _[4]
+Quartilsabstand Linie 2: _[7]
+Verlässlicher ($1$ oder $2$): _[1]
+```
+
+::: {.solution}
+$8 - 4 = 4$ und $12 - 5 = 7$. Beide haben den Median $6$; Linie 1 streut weniger, ist also verlässlicher.
+:::
+
+**Aufgabe 6 – Abgeschnittene Achse** 🚲 (3 P.): Das Diagramm zeigt die Fahrradverkäufe pro Woche zweier Läden.
+
+{{< include _svg/bar_test.html >}}
+
+```{math-exercise}
+#| label: k9-stat-test-6
+#| thema: klasse-9/09-statistik/03-diagramme
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Achsenstart, scheinbar, wirklich
+Die Achse beginnt bei: _[120]
+Laden Süd wirkt so viel mal so hoch wie Laden Nord (eine Nachkommastelle): _[2.5]
+Wirklich verkauft Süd so viel mal so viele wie Nord (zwei Nachkommastellen): _[1.05]
+```
+
+::: {.solution}
+Achse ab $120$. Scheinbar $\frac{130 - 120}{124 - 120} = \frac{10}{4} = 2{,}5$. Wirklich $\frac{130}{124} \approx 1{,}05$.
+:::
+
+**Aufgabe 7 – Flächen als Symbole** 🎞️ (2 P.): Ein Streamingdienst zeigt seine Abozahlen als Quadrate, deren Seitenlänge proportional zur Zahl ist. a) Die Zahl verdreifacht sich. Um welchen Faktor wächst die Fläche? b) Das zweite Quadrat wirkt $16$-mal so groß wie das erste. Um welchen Faktor ist die Zahl wirklich gestiegen?
+
+```{math-exercise}
+#| label: k9-stat-test-7
+#| thema: klasse-9/09-statistik/03-diagramme
+#| mode: numeric
+#| field-labels: a, b
+a) Flächenfaktor: _[9]
+b) Wirklicher Faktor: _[4]
+```
+
+::: {.solution}
+a) $3^2 = 9$. b) $\sqrt{16} = 4$, die Seitenlänge und damit die Zahl wächst auf das $4$-Fache.
+:::
+
+**Aufgabe 8 – Bezugsgröße** 🚗 (3 P.): Gemeinde A hat $45$ Verkehrsunfälle bei $150\,000$ Einwohnern, Gemeinde B hat $24$ Unfälle bei $60\,000$ Einwohnern. Berechne die Unfälle je $100\,000$ Einwohner. In welcher Gemeinde ist es pro Kopf häufiger ($1$ = A, $2$ = B)?
+
+```{math-exercise}
+#| label: k9-stat-test-8
+#| thema: klasse-9/09-statistik/03-diagramme
+#| mode: numeric
+#| field-labels: A, B, häufiger
+Gemeinde A: _[30] je 100 000
+Gemeinde B: _[40] je 100 000
+Pro Kopf häufiger in ($1$ = A, $2$ = B): _[2]
+```
+
+::: {.solution}
+A: $45 : 1{,}5 = 30$. B: $24 : 0{,}6 = 40$. In B ist es pro Kopf häufiger, obwohl dort absolut weniger Unfälle passieren.
+:::
+
+**Aufgabe 9 – Zusammenhang und Stichprobe** (4 P.): Trage $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k9-stat-test-9
+#| thema: klasse-9/09-statistik/04-schluesse
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) Wenn zwei Größen gemeinsam steigen, ist bewiesen, dass die eine die andere verursacht. _[0]
+b) Hinter einem Zusammenhang kann eine dritte Größe stecken. _[1]
+c) Befragt man nur Besucher einer Skihalle zum Lieblingssport, ist das Ergebnis repräsentativ für alle Jugendlichen. _[0]
+d) Eine zufällig gezogene Stichprobe ist eher repräsentativ als eine freiwillige Online-Umfrage. _[1]
+```
+
+::: {.solution}
+a) falsch: Korrelation beweist keine Ursache. b) stimmt, z. B. das Wetter bei Eis und Sonnenbrand. c) falsch: nur Wintersportfans. d) stimmt.
+:::
+
+**Aufgabe 10 – Hochrechnung** 🚲 (3 P.): An einer Schule mit $1\,500$ Schülern wurden $200$ zufällig ausgewählte Kinder befragt, $56$ von ihnen kommen mit dem Fahrrad. Berechne den Anteil in der Stichprobe und rechne auf die ganze Schule hoch. Trage bei c) $1$ (stimmt) oder $0$ (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k9-stat-test-10
+#| thema: klasse-9/09-statistik/04-schluesse
+#| mode: numeric
+#| field-labels: Anteil, Hochrechnung, c
+Anteil in der Stichprobe: _[28] %
+Hochgerechnet auf die Schule: etwa _[420] Kinder
+c) Eine zweite Stichprobe würde genau wieder $56$ Radfahrer ergeben. _[0]
+```
+
+::: {.solution}
+$\frac{56}{200} = 0{,}28 = 28\,\%$. $0{,}28 \cdot 1\,500 = 420$. c) falsch: Jede Stichprobe schwankt, die Hochrechnung ist nur eine Schätzung.
+:::
+
+:::

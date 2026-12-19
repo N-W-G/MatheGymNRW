@@ -1,0 +1,528 @@
+---
+title: "Irreführende Diagramme"
+description: "Abgeschnittene Achsen, verschiedene Skalen, Flächen, 3D und fehlende Bezugsgrößen erkennen und nachrechnen."
+engine: markdown
+---
+
+Diagramme aus Klasse 5 und 6 (Säulen, Linien, Kreise) lesen kannst du schon. Jetzt geht es darum, **wie Diagramme täuschen können** – oft ohne dass eine Zahl falsch ist.
+Die Zahlen stimmen, der **Eindruck** nicht. Du lernst, den Trick zu erkennen und den echten Unterschied nachzurechnen.
+
+## 1 · Die Achse trickst
+
+Ein Balken soll zeigen, **wie groß** ein Wert ist. Das klappt nur, wenn die Achse bei $0$ beginnt. Beginnt sie höher, wirken kleine Unterschiede riesig.
+
+::: {.merke}
+- Balkendiagramm: Die y-Achse beginnt bei $0$, sonst ist die **Balkenhöhe** nicht mehr proportional zum Wert.
+- Beginnt die Achse bei $s$, wirken die Balken so hoch wie $(\text{Wert} - s)$.
+- Scheinbares Verhältnis $= \frac{b - s}{a - s}$, wirkliches Verhältnis $= \frac{b}{a}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Tarife, zwei Eindrücke"}
+Beide Diagramme zeigen dieselben Monatspreise: Tarif A kostet $19{,}90$ €, Tarif B $21{,}90$ €.
+
+{{< include _svg/tarife.html >}}
+
+::: {.schritt frage="Wo beginnt die Achse in Diagramm 2?"}
+Bei $19$ statt bei $0$. Der Balken von Tarif A zeigt nur $19{,}90 - 19 = 0{,}90$, der von Tarif B $21{,}90 - 19 = 2{,}90$.
+:::
+
+::: {.schritt}
+Scheinbar ist B etwa $\frac{2{,}90}{0{,}90} \approx 3{,}2$-mal so hoch wie A.
+:::
+
+::: {.schritt frage="Und in Wirklichkeit?"}
+$\frac{21{,}90}{19{,}90} \approx 1{,}10$. B ist nur etwa $10\,\%$ teurer.
+:::
+:::
+
+### Deine Aufgaben
+
+Die Aufgaben 1 bis 3 gehören zu den beiden Diagrammen oben (Tarife).
+
+**Aufgabe 1** ★ Bei welchem Diagramm beginnt die y-Achse bei $0$? In welchem wirkt der Preisunterschied größer? Trage jeweils $1$ oder $2$ ein.
+
+```{math-exercise}
+#| label: k9-stat-diag-1
+#| mode: numeric
+#| field-labels: Achse bei 0, wirkt größer
+Achse beginnt bei $0$ in Diagramm: _[1]
+Unterschied wirkt größer in Diagramm: _[2]
+```
+
+::: {.hint}
+Schau, welche Zahl ganz unten an der Achse steht.
+:::
+
+::: {.solution}
+Diagramm 1 beginnt bei $0$. In Diagramm 2 (Achse ab $19$) wirkt der Unterschied viel größer.
+:::
+
+**Aufgabe 2** ★ Wo beginnt die Achse in Diagramm 2, und wie groß ist der **tatsächliche** Preisunterschied (in €)?
+
+```{math-exercise}
+#| label: k9-stat-diag-2
+#| mode: numeric
+#| field-labels: Achsenstart, Preisunterschied
+Achsenstart: _[19]
+Preisunterschied: _[2] €
+```
+
+::: {.hint}
+Der Unterschied der Preise hängt nicht von der Achse ab, sondern von den Zahlen $19{,}90$ und $21{,}90$.
+:::
+
+::: {.solution}
+Die Achse beginnt bei $19$. Unterschied: $21{,}90 - 19{,}90 = 2$ €.
+:::
+
+**Aufgabe 3** ★★ Um welchen Faktor wirkt Tarif B in Diagramm 2 höher als Tarif A, und um welchen Faktor ist er wirklich teurer? Runde jeweils auf eine Nachkommastelle.
+
+```{math-exercise}
+#| label: k9-stat-diag-3
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: scheinbar, wirklich
+Scheinbar: _[3.2] -mal so hoch
+Wirklich: _[1.1] -mal so teuer
+```
+
+::: {.hint}
+Scheinbar zählt nur die Höhe **über der Achse**: Preis minus Achsenstart. Wirklich zählt der ganze Preis.
+:::
+
+::: {.solution}
+Scheinbar $\frac{21{,}90 - 19}{19{,}90 - 19} = \frac{2{,}90}{0{,}90} \approx 3{,}2$. Wirklich $\frac{21{,}90}{19{,}90} \approx 1{,}1$.
+:::
+
+**Aufgabe 4** ★★ 🎧 Zwei Kopfhörer-Modelle wurden in einem Test mit Punkten bewertet (höchstens $100$). In einem Balkendiagramm beginnt die Achse bei $s$ Punkten. Berechne, um welchen Faktor der Balken von Modell 2 scheinbar höher ist, und das wirkliche Verhältnis der Punkte (auf zwei Nachkommastellen).
+
+```{math-exercise}
+#| label: k9-stat-diag-4
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: scheinbar, wirklich
+#| zufall: |
+#|   s = {40, 50, 60, 80}
+#|   h = {1, 2, 4}
+#|   k = {2, 3, 4, 5}
+#|   a = s + h
+#|   b = s + k*h
+Modell 1 erhält {{a}} Punkte, Modell 2 erhält {{b}} Punkte. Die Achse beginnt bei {{s}}.
+
+Scheinbar: _[{{k}}] -mal so hoch
+Wirklich: _[{{round(b/a, 2)}}] -mal so viele Punkte
+#| loesung
+Scheinbar: ${{b}} - {{s}} = {{k*h}}$ gegen ${{a}} - {{s}} = {{h}}$, also das {{k}}-Fache. Wirklich: ${{b}} : {{a}} \approx {{round(b/a, 2)}}$.
+```
+
+::: {.hint}
+Subtrahiere bei den scheinbaren Höhen den Achsenstart von beiden Werten. Beim wirklichen Verhältnis teilst du die Werte ohne Abzug.
+:::
+
+**Aufgabe 5** ★★★ In einem Diagramm kosten zwei Eissorten $2{,}40$ € und $2{,}70$ €. Wo müsste die Achse beginnen, damit der zweite Balken **genau viermal** so hoch wie der erste wirkt? (Achsenstart in €.)
+
+```{math-exercise}
+#| label: k9-stat-diag-5
+#| mode: numeric
+#| field-labels: Achsenstart
+Achsenstart: _[2.3] €
+```
+
+::: {.hint}
+Setze die Gleichung $2{,}70 - s = 4 \cdot (2{,}40 - s)$ an und löse nach $s$.
+:::
+
+::: {.solution}
+$2{,}70 - s = 9{,}60 - 4s$, also $3s = 6{,}90$ und $s = 2{,}30$. Dann sind die Balken $0{,}10$ und $0{,}40$ hoch.
+:::
+
+## 2 · Skalen und Zeitachsen
+
+Auch bei Linien und bei Vergleichen mehrerer Diagramme kann die **Skala** täuschen: gestauchte oder gestreckte Achsen, unterschiedliche Maßstäbe oder ungleiche Zeitabstände.
+
+::: {.merke}
+- Eine **gestreckte** y-Achse (kleiner Bereich) lässt jede Schwankung wie einen Sprung wirken.
+- Wer zwei Diagramme vergleicht, muss die **Skalen** vergleichen, nicht die Balkenhöhen.
+- Gleiche Abstände auf der x-Achse müssen gleichen Zeitabständen entsprechen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Anmeldungen für Schul-AGs"}
+Beide Liniendiagramme zeigen die Anmeldungen $52, 55, 54, 58, 60$ der Jahre 2022 bis 2026.
+
+{{< include _svg/ags.html >}}
+
+::: {.schritt frage="Warum wirkt Diagramm 2 dramatischer?"}
+Die Achse reicht nur von $50$ bis $62$. Die Achse zeigt nur einen Bereich von $12$ statt $70$ Einheiten, jeder Schritt zählt also etwa $5{,}8$-mal so viel wie in Diagramm 1 ($0$ bis $70$).
+:::
+
+::: {.schritt}
+In Diagramm 2 wirkt der Wert $60$ wie $10$ Einheiten, der Wert $52$ wie $2$ Einheiten: scheinbar das $5$-Fache. Wirklich ist es ein Zuwachs von $8$ Anmeldungen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Lies aus den Diagrammen oben die Anmeldungen ab.
+
+```{math-exercise}
+#| label: k9-stat-diag-6
+#| mode: numeric
+#| field-labels: 2023, 2025
+Anmeldungen 2023: _[55]
+Anmeldungen 2025: _[58]
+```
+
+::: {.hint}
+Beide Diagramme zeigen dieselben Werte. Die Beschriftung an den Punkten hilft.
+:::
+
+::: {.solution}
+2023: $55$; 2025: $58$.
+:::
+
+**Aufgabe 7** ★ In welchem Diagramm (Anmeldungen oben) wirkt der Anstieg dramatischer ($1$ oder $2$)? Wo beginnt dort die y-Achse? Wie viel mal so hoch wirkt dort der Punkt für 2026 gegenüber dem Punkt für 2022?
+
+```{math-exercise}
+#| label: k9-stat-diag-7
+#| mode: numeric
+#| field-labels: dramatischer, Achsenstart, scheinbar
+Dramatischer in Diagramm: _[2]
+Achsenstart: _[50]
+Scheinbar: _[5] -mal so hoch
+```
+
+::: {.hint}
+Rechne wie bei den Balken: Wert minus Achsenstart, dann teilen.
+:::
+
+::: {.solution}
+Diagramm 2. Achsenstart $50$. Scheinbar $\frac{60 - 50}{52 - 50} = \frac{10}{2} = 5$.
+:::
+
+**Aufgabe 8** ★★ Um wie viele Anmeldungen und um wie viel Prozent (auf eine Nachkommastelle) sind die Anmeldungen von 2022 bis 2026 wirklich gestiegen?
+
+```{math-exercise}
+#| label: k9-stat-diag-8
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: absolut, Prozent
+Zuwachs: _[8] Anmeldungen
+Zuwachs: _[15.4] %
+```
+
+::: {.hint}
+Prozentualer Zuwachs: Zuwachs geteilt durch den **Anfangswert** (2022).
+:::
+
+::: {.solution}
+$60 - 52 = 8$. $\frac{8}{52} \approx 0{,}154$, also etwa $15{,}4\,\%$.
+:::
+
+**Aufgabe 9** ★★ ⚽ Zwei Vereine zeigen ihre Mitgliederzahlen jeweils in einem eigenen Diagramm. Beide Balken wirken fast gleich hoch.
+
+{{< include _svg/vereine.html >}}
+
+```{math-exercise}
+#| label: k9-stat-diag-9
+#| mode: numeric
+#| field-labels: Nord, Süd, Faktor, Balken
+Mitglieder Nord: _[420]
+Mitglieder Süd: _[840]
+Süd hat so viele Mitglieder wie Nord mal: _[2]
+Welcher Balken füllt mehr von seiner Achse ($1$ = Nord, $2$ = Süd, $3$ = gleich viel)? _[3]
+```
+
+::: {.hint}
+Vergleiche den Balken immer mit **seiner eigenen** Achse. Bruchteil der Achse: Wert geteilt durch Achsenende.
+:::
+
+::: {.solution}
+Nord $420$, Süd $840$, also doppelt so viele. Nord füllt $\frac{420}{500} = 84\,\%$, Süd $\frac{840}{1000} = 84\,\%$ der Achse: gleich viel.
+:::
+
+**Aufgabe 10** ★★★ 🎤 Das Diagramm zeigt die Mitglieder eines Fanclubs (in Tausend). Die Jahre stehen in **gleichen** Abständen auf der Achse, obwohl sie ungleich weit auseinanderliegen.
+
+{{< include _svg/zeitabstand.html >}}
+
+```{math-exercise}
+#| label: k9-stat-diag-10
+#| mode: numeric
+#| field-labels: 2016–2021, 2021–2024, 2025–2026, Entwicklung
+Zuwachs pro Jahr 2016 bis 2021: _[4] Tausend
+Zuwachs pro Jahr 2021 bis 2024: _[4] Tausend
+Zuwachs pro Jahr 2025 bis 2026: _[9] Tausend
+Wächst der Fanclub zuletzt langsamer ($1$), schneller ($2$) oder gleich schnell ($3$) als früher? _[2]
+```
+
+::: {.hint}
+Zuwachs pro Jahr: Zuwachs geteilt durch die Zahl der Jahre zwischen den beiden Messungen.
+:::
+
+::: {.solution}
+$\frac{60 - 40}{5} = 4$ und $\frac{72 - 60}{3} = 4$ Tausend pro Jahr, zuletzt aber $90 - 81 = 9$ Tausend. Die Kurve sieht abgeflacht aus, wächst aber zuletzt am schnellsten.
+:::
+
+## 3 · Flächen, Piktogramme und 3D
+
+Wer eine Größe durch **Flächen** darstellt, muss aufpassen: Verdoppelt man Länge **und** Breite, wird die Fläche **vier**mal so groß. Das Auge vergleicht aber Flächen.
+
+::: {.merke}
+- Wird eine Seitenlänge mit $k$ multipliziert, wird die **Fläche** mit $k^2$ multipliziert.
+- Ehrlich: Länge (Höhe) oder **Anzahl** gleicher Symbole proportional zum Wert.
+- **3D-Effekte** (Tiefe, Perspektive, herausgezogene Stücke) verändern, wie groß ein Stück wirkt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Der Umsatz des Kiosks verdoppelt sich"}
+Der Umsatz stieg von $100\,000$ € auf $200\,000$ €. Das Diagramm zeichnet ein Quadrat mit doppelter Seitenlänge.
+
+{{< include _svg/quadrate.html >}}
+
+::: {.schritt frage="Um welchen Faktor wächst die Fläche?"}
+Seitenlänge $50 \to 100$: Fläche $50^2 = 2\,500$ gegen $100^2 = 10\,000$, das ist das $4$-Fache.
+:::
+
+::: {.schritt}
+Der Umsatz hat sich **verdoppelt**, die Zeichnung wirkt aber **vervierfacht**. Ehrlich wäre ein Quadrat mit der Seitenlänge $50 \cdot \sqrt{2} \approx 71$, denn dessen Fläche ist das Doppelte.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Um welchen Faktor ändert sich die Fläche eines Quadrats, wenn die Seitenlänge mit $k$ multipliziert wird?
+
+```{math-exercise}
+#| label: k9-stat-diag-11
+#| mode: numeric
+#| field-labels: a, b, c, d, e
+a) $k = 2$: _[4]
+b) $k = 3$: _[9]
+c) $k = 1{,}5$: _[2.25]
+d) $k = 4$: _[16]
+e) $k = 0{,}5$: _[0.25]
+```
+
+::: {.hint}
+Der Faktor der Fläche ist $k \cdot k$.
+:::
+
+::: {.solution}
+$2^2 = 4$, $3^2 = 9$, $1{,}5^2 = 2{,}25$, $4^2 = 16$, $0{,}5^2 = 0{,}25$.
+:::
+
+**Aufgabe 12** ★★ 🎬 Ein Kino zeigt seine Besucherzahlen als Quadrate, deren Seitenlänge proportional zur Besucherzahl ist. Berechne das wirkliche Verhältnis der Besucherzahlen und das Verhältnis der Flächen.
+
+```{math-exercise}
+#| label: k9-stat-diag-12
+#| mode: numeric
+#| field-labels: Besucher, Flächen
+#| zufall: |
+#|   a = {20, 30, 40, 50, 60}
+#|   k = 2..5
+#|   b = k*a
+Besucher 2025: {{a}} Tausend, Besucher 2026: {{b}} Tausend.
+
+Verhältnis der Besucherzahlen: _[{{k}}]
+Verhältnis der Flächen: _[{{k*k}}]
+#| loesung
+Besucher: ${{b}} : {{a}} = {{k}}$. Die Seitenlänge ist das {{k}}-Fache, also die Fläche das ${{k}}^2 = {{k*k}}$-Fache.
+```
+
+::: {.hint}
+Die Seitenlängen verhalten sich wie die Besucherzahlen, die Flächen wie das Quadrat davon.
+:::
+
+**Aufgabe 13** ★★ In diesem 3D-Tortendiagramm steht das Stück A vorn und ist herausgezogen. Die Prozentzahlen stehen in den Stücken. Welches Stück ist in Wirklichkeit größer ($1$ = A, $2$ = B)? Wie viele Prozentpunkte beträgt der Unterschied?
+
+{{< include _svg/torte3d.html >}}
+
+```{math-exercise}
+#| label: k9-stat-diag-13
+#| mode: numeric
+#| field-labels: größer, Unterschied
+Größer ($1$ = A, $2$ = B): _[2]
+Unterschied: _[10] Prozentpunkte
+```
+
+::: {.hint}
+Vertraue den Zahlen, nicht dem ersten Eindruck. Vorn liegende, herausgezogene Stücke wirken größer.
+:::
+
+::: {.solution}
+B hat $30\,\%$, A nur $20\,\%$. Unterschied $10$ Prozentpunkte.
+:::
+
+**Aufgabe 14** ★★ Der Umsatz verdoppelt sich. Zwei Piktogramme zeigen das.
+
+{{< include _svg/pikto.html >}}
+
+```{math-exercise}
+#| label: k9-stat-diag-14
+#| mode: numeric
+#| field-labels: ehrlich, Flächenfaktor
+Welche Darstellung zeigt die Verdopplung ehrlich ($1$ oder $2$)? _[1]
+Um welchen Faktor wächst die Fläche des Symbols in Darstellung 2? _[4]
+```
+
+::: {.hint}
+In Darstellung 2 verdoppelt sich die **Seitenlänge**. Was passiert dann mit der Fläche?
+:::
+
+::: {.solution}
+Darstellung 1: doppelt so viele gleiche Symbole. In Darstellung 2 ist die Seitenlänge doppelt, die Fläche also $2^2 = 4$-mal so groß.
+:::
+
+**Aufgabe 15** ★★★ 📸 Ein Kanal stellt seine Follower als Kreise dar. Der Radius ist proportional zur Follower-Zahl. Die Fläche des zweiten Kreises ist $F$-mal so groß wie die des ersten. Um welchen Faktor ist die Follower-Zahl wirklich gestiegen?
+
+```{math-exercise}
+#| label: k9-stat-diag-15
+#| mode: numeric
+#| field-labels: Faktor
+#| zufall: |
+#|   k = 2..7
+#|   F = k*k
+Der zweite Kreis wirkt {{F}}-mal so groß wie der erste (Fläche).
+
+Die Follower-Zahl ist wirklich so viel mal größer: _[{{k}}]
+#| loesung
+Die Fläche wächst mit dem Quadrat des Radius. Aus ${{k}}^2 = {{F}}$ folgt: Der Radius, und damit die Follower-Zahl, ist das {{k}}-Fache.
+```
+
+::: {.hint}
+Das ist die Umkehrung zur Flächenformel: Welche Zahl mal sich selbst ergibt den Flächenfaktor?
+:::
+
+## 4 · Bezugsgröße und Ausschnitt
+
+Absolute Zahlen allein sagen wenig: Eine große Stadt hat mehr Diebstähle als ein Dorf. Erst der **Bezug** (pro Einwohner, pro Kopf, in Prozent) macht fair vergleichbar. Und auch der gewählte **Zeitraum** kann das Bild verändern.
+
+::: {.merke}
+- **Anzahl** oder **Anteil**? Für Vergleiche verschieden großer Gruppen immer den Anteil nehmen (z. B. je $100\,000$ Einwohner, in Prozent).
+- **Prozentpunkte** sind der Abstand zweier Prozentwerte; **Prozent** ist die relative Änderung.
+- Ein kurzer **Ausschnitt** eines Verlaufs kann das Gegenteil des ganzen Verlaufs zeigen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fahrraddiebstähle in zwei Städten"}
+Stadt A hat $180$ Diebstähle bei $600\,000$ Einwohnern, Stadt B hat $90$ Diebstähle bei $200\,000$ Einwohnern.
+
+{{< include _svg/abs_rel.html >}}
+
+::: {.schritt frage="Wo gibt es mehr Diebstähle?"}
+In A: $180$ gegen $90$. Das sagt Diagramm 1.
+:::
+
+::: {.schritt frage="Und je 100 000 Einwohner?"}
+A: $\frac{180}{6} = 30$. B: $\frac{90}{2} = 45$. Pro Kopf ist es in B **schlimmer**, obwohl dort absolut weniger gestohlen wird.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ 🚲 Berechne, wie viele Fahrraddiebstähle auf $100\,000$ Einwohner kommen.
+
+```{math-exercise}
+#| label: k9-stat-diag-16
+#| mode: numeric
+#| field-labels: je 100 000
+#| zufall: |
+#|   e = {2, 3, 4, 5, 6, 8}
+#|   r = 10..60
+#|   F = r*e
+Eine Stadt hat {{e*100000}} Einwohner und {{F}} Fahrraddiebstähle im Jahr.
+
+Diebstähle je 100 000 Einwohner: _[{{r}}]
+#| loesung
+${{e*100000}}$ Einwohner sind ${{e}}$ mal $100\,000$. Also ${{F}} : {{e}} = {{r}}$ Diebstähle je $100\,000$ Einwohner.
+```
+
+::: {.hint}
+Wie viele Gruppen von $100\,000$ Einwohnern passen in die Stadt? Teile die Diebstähle durch diese Zahl.
+:::
+
+**Aufgabe 17** ★★ Stadt A: $180$ Diebstähle, $600\,000$ Einwohner. Stadt B: $90$ Diebstähle, $200\,000$ Einwohner (Diagramm oben). Berechne die Diebstähle je $100\,000$ Einwohner und entscheide: In welcher Stadt ist es pro Kopf häufiger ($1$ = A, $2$ = B)?
+
+```{math-exercise}
+#| label: k9-stat-diag-17
+#| mode: numeric
+#| field-labels: A, B, häufiger
+Stadt A: _[30] je 100 000
+Stadt B: _[45] je 100 000
+Pro Kopf häufiger in ($1$ = A, $2$ = B): _[2]
+```
+
+::: {.hint}
+$600\,000$ Einwohner sind sechs Gruppen zu $100\,000$.
+:::
+
+::: {.solution}
+A: $180 : 6 = 30$. B: $90 : 2 = 45$. B hat pro Kopf mehr Diebstähle.
+:::
+
+**Aufgabe 18** ★★ 📉 Eine Zeitung schreibt: „Das Risiko hat sich stark erhöht!“ Der Anteil der Fahrräder mit defekter Beleuchtung stieg von $p_1\,\%$ auf $p_2\,\%$. Berechne den Anstieg in Prozentpunkten und in Prozent (bezogen auf den alten Wert).
+
+```{math-exercise}
+#| label: k9-stat-diag-18
+#| mode: numeric
+#| field-labels: Prozentpunkte, Prozent
+#| zufall: |
+#|   p1 = {1, 2, 3, 4, 5}
+#|   k = {2, 3}
+#|   p2 = p1*k
+Der Anteil stieg von {{p1}} % auf {{p2}} %.
+
+Anstieg in Prozentpunkten: _[{{p2 - p1}}]
+Anstieg in Prozent: _[{{(k - 1)*100}}] %
+#| loesung
+Prozentpunkte: ${{p2}} - {{p1}} = {{p2 - p1}}$. Prozent: ${{p2 - p1}} : {{p1}} = {{k - 1}}$, also ${{(k - 1)*100}}\,\%$ mehr als vorher.
+```
+
+::: {.hint}
+Prozentpunkte: einfach die beiden Prozentzahlen abziehen. Prozent: diese Differenz durch den alten Wert teilen und mit $100$ malnehmen.
+:::
+
+**Aufgabe 19** ★★ 📈 Die Nutzerzahl eines Streamingdienstes: Diagramm 1 zeigt nur Januar bis April, Diagramm 2 das ganze Jahr.
+
+{{< include _svg/zeitraum.html >}}
+
+```{math-exercise}
+#| label: k9-stat-diag-19
+#| mode: numeric
+#| field-labels: Jan–Apr, Jan–Dez, ganzes Jahr
+Veränderung von Januar bis April: _[18] Tausend
+Veränderung von Januar bis Dezember: _[-20] Tausend
+Welches Diagramm zeigt das ganze Jahr ($1$ oder $2$)? _[2]
+```
+
+::: {.hint}
+Veränderung = späterer Wert minus früherer Wert. Eine Abnahme ist negativ. Lies die Werte aus den Diagrammen ab: Diagramm 1 hat Beschriftungen, in Diagramm 2 sind Januar und Dezember beschriftet.
+:::
+
+::: {.solution}
+Januar bis April: $98 - 80 = +18$ Tausend. Januar bis Dezember: $60 - 80 = -20$ Tausend. Der Ausschnitt täuscht einen Aufwärtstrend vor.
+:::
+
+**Aufgabe 20** ★★ 🏅 In 9a haben $6$ von $24$ Kindern eine Eins geschrieben, in 9b $8$ von $32$. Berechne die Anteile in Prozent. Welche Klasse war „besser“ ($1$ = 9a, $2$ = 9b, $3$ = gleich gut)?
+
+```{math-exercise}
+#| label: k9-stat-diag-20
+#| mode: numeric
+#| field-labels: 9a, 9b, besser
+Anteil 9a: _[25] %
+Anteil 9b: _[25] %
+Besser ($1$ = 9a, $2$ = 9b, $3$ = gleich gut): _[3]
+```
+
+::: {.hint}
+9b hat mehr Einsen, aber auch mehr Kinder. Vergleiche Anteile statt Anzahlen.
+:::
+
+::: {.solution}
+$\frac{6}{24} = 0{,}25$ und $\frac{8}{32} = 0{,}25$: beide $25\,\%$, also gleich gut.
+:::

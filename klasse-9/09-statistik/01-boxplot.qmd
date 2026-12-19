@@ -1,33 +1,48 @@
 ---
 title: "Quartile und Boxplots"
-description: "Daten mit Median, Quartilen und Boxplot beschreiben und vergleichen."
+description: "Daten mit Median, Quartilen und Boxplot beschreiben, Ausreißer erkennen und Mittelwert und Median unterscheiden."
 engine: markdown
 ---
 
+Mittelwert, Median, Quartile und Boxplot kennst du aus Klasse 5 und 6. Hier frischst du sie kurz auf und gehst dann weiter:
+Du erkennst **Ausreißer** und entscheidest, wann Mittelwert und Median die Daten besser beschreiben. Das ist die Grundlage, um Statistik **kritisch zu lesen**.
+
 ::: {.merke}
-- **Median** (Zentralwert) teilt die geordneten Daten in zwei Hälften.
+- **Median** $\tilde{x}$: teilt die geordneten Daten in zwei Hälften.
 - **Unteres Quartil** $q_1$ = Median der unteren Hälfte, **oberes Quartil** $q_3$ = Median der oberen Hälfte.
-- **Boxplot**: Minimum – $q_1$ – Median – $q_3$ – Maximum. In der Box liegt die mittlere Hälfte der Daten.
-- **Quartilsabstand** $q_3 - q_1$ – unempfindlich gegen Ausreißer.
+- Bei **ungerader** Anzahl gehört der Median zu **keiner** Hälfte.
+- **Quartilsabstand** $q_3 - q_1$.
 :::
 
-::: {.beispiel}
-Daten: 2, 4, 5, 7, 8, 9, 12, 15 → Median $\frac{7 + 8}{2} = 7{,}5$; untere Hälfte 2, 4, 5, 7 → $q_1 = 4{,}5$; obere 8, 9, 12, 15 → $q_3 = 10{,}5$.
+## 1 · Quartile auffrischen
+
+Zuerst **ordnen**, dann den Median suchen, dann die beiden Hälften getrennt halbieren (wie in Klasse 6). In jedem Viertel liegen etwa $25\,\%$ der Daten.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Quartile von sieben und von acht Werten"}
+Bestimme Median, $q_1$ und $q_3$ für **A:** 2, 4, 5, 7, 8, 9, 12 und für **B:** 2, 4, 5, 7, 8, 9, 12, 15.
+
+::: {.schritt frage="Wo liegt der Median bei sieben Werten?"}
+**A:** Der 4. Wert ist der Median: $\tilde{x} = 7$. Er gehört zu keiner Hälfte.
 :::
 
-```{=html}
-<svg viewBox="0 0 440 80" width="440" role="img" aria-label="Boxplot zum Beispiel">
-  <g stroke="#3b5bdb" stroke-width="2.5" fill="#e7ecfb">
-    <line x1="40" y1="35" x2="99" y2="35"/><rect x="99" y="15" width="156" height="40"/><line x1="195" y1="15" x2="195" y2="55" stroke="#e8590c"/>
-    <line x1="255" y1="35" x2="400" y2="35"/><line x1="40" y1="22" x2="40" y2="48"/><line x1="400" y1="22" x2="400" y2="48"/>
-  </g>
-  <g font-size="12" fill="#2b3648" text-anchor="middle"><text x="40" y="72">2</text><text x="99" y="72">4,5</text><text x="195" y="72">7,5</text><text x="255" y="72">10,5</text><text x="400" y="72">15</text></g>
-</svg>
-```
+::: {.schritt}
+Untere Hälfte 2, 4, 5 → $q_1 = 4$. Obere Hälfte 8, 9, 12 → $q_3 = 9$.
+:::
 
-## Deine Aufgaben
+::: {.schritt frage="Und bei acht Werten?"}
+**B:** Median $= \frac{7 + 8}{2} = 7{,}5$. Jetzt hat jede Hälfte vier Werte.
+:::
 
-**Aufgabe 1:** Daten: 3, 5, 6, 8, 10, 11, 14. Bestimme Median, $q_1$ und $q_3$.
+::: {.schritt}
+Untere Hälfte 2, 4, 5, 7 → $q_1 = \frac{4+5}{2} = 4{,}5$. Obere Hälfte 8, 9, 12, 15 → $q_3 = \frac{9+12}{2} = 10{,}5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Daten: 3, 5, 6, 8, 10, 11, 14. Bestimme Median, $q_1$ und $q_3$.
 
 ```{math-exercise}
 #| label: k9-stat-box-1
@@ -45,7 +60,58 @@ Bei 7 Werten ist der 4. der Median; untere Hälfte 3, 5, 6.
 Median 8, $q_1 = 5$, $q_3 = 11$.
 :::
 
-**Aufgabe 2:** Quartilsabstand und Spannweite für die Daten aus Aufgabe 1?
+**Aufgabe 2** ★ Bestimme Median, $q_1$ und $q_3$ (die sieben Werte sind schon geordnet).
+
+```{math-exercise}
+#| label: k9-stat-box-6
+#| field-labels: Median, q1, q3
+#| zufall: |
+#|   x1 = 2..9
+#|   d2 = 1..4
+#|   d3 = 1..4
+#|   d4 = 1..4
+#|   d5 = 1..4
+#|   d6 = 1..4
+#|   d7 = 1..4
+#|   x2 = x1 + d2
+#|   x3 = x2 + d3
+#|   x4 = x3 + d4
+#|   x5 = x4 + d5
+#|   x6 = x5 + d6
+#|   x7 = x6 + d7
+Daten: {{x1}}, {{x2}}, {{x3}}, {{x4}}, {{x5}}, {{x6}}, {{x7}}
+
+Median: _[{{x4}}]
+$q_1$: _[{{x2}}]
+$q_3$: _[{{x6}}]
+#| loesung
+Der 4. Wert ist der Median: {{x4}}. Untere Hälfte {{x1}}, {{x2}}, {{x3}} → $q_1 = {{x2}}$. Obere Hälfte {{x5}}, {{x6}}, {{x7}} → $q_3 = {{x6}}$.
+```
+
+::: {.hint}
+Der Median steht in der Mitte und gehört zu keiner Hälfte. Jede Hälfte hat drei Werte.
+:::
+
+**Aufgabe 3** ★★ 🍽️ Sachaufgabe: In der Schulmensa wurde bei neun Schülerinnen und Schülern die Wartezeit an der Essensausgabe gestoppt (in Minuten): 7, 3, 12, 5, 9, 4, 15, 6, 8. Bestimme Median, $q_1$ und $q_3$.
+
+```{math-exercise}
+#| label: k9-stat-box-8
+#| mode: numeric
+#| field-labels: Median, q1, q3
+Median: _[7] min
+$q_1$: _[4.5] min
+$q_3$: _[10.5] min
+```
+
+::: {.hint}
+Die Werte sind nicht geordnet. Ordne sie zuerst, bevor du den Median suchst.
+:::
+
+::: {.solution}
+Geordnet: 3, 4, 5, 6, 7, 8, 9, 12, 15. Median $= 7$. Untere Hälfte 3, 4, 5, 6 → $q_1 = 4{,}5$. Obere Hälfte 8, 9, 12, 15 → $q_3 = 10{,}5$.
+:::
+
+**Aufgabe 4** ★★ Quartilsabstand und Spannweite für die Daten aus Aufgabe 1 (3, 5, 6, 8, 10, 11, 14)?
 
 ```{math-exercise}
 #| label: k9-stat-box-2
@@ -59,10 +125,195 @@ $q_3 - q_1$; Max − Min.
 :::
 
 ::: {.solution}
-6 und 11.
+$11 - 5 = 6$ und $14 - 3 = 11$.
 :::
 
-**Aufgabe 3:** Zu den Daten 3, 5, 6, 8, 10, 11, 14 kommt der Wert 90 hinzu. Wie ändern sich Mittelwert und Median? Gib beide neuen Werte an.
+**Aufgabe 5** ★★★ Acht geordnete Werte: 3, 5, 7, $x$, 12, 14, 15, 20. Der Median ist $10$. Wie groß ist $x$? Bestimme dann $q_1$ und $q_3$.
+
+```{math-exercise}
+#| label: k9-stat-box-9
+#| mode: numeric
+#| field-labels: x, q1, q3
+$x =$ _[8]
+$q_1 =$ _[6]
+$q_3 =$ _[14.5]
+```
+
+::: {.hint}
+Der Median liegt in der Mitte der Werte an Position 4 und 5. Der Mittelwert dieser beiden Werte muss dem Median entsprechen.
+:::
+
+::: {.solution}
+$\frac{x + 12}{2} = 10$, also $x = 8$. Untere Hälfte 3, 5, 7, 8 → $q_1 = 6$; obere Hälfte 12, 14, 15, 20 → $q_3 = 14{,}5$.
+:::
+
+## 2 · Boxplots lesen
+
+Der **Boxplot** zeichnet die fünf Werte Minimum, $q_1$, Median, $q_3$, Maximum. Neu ist jetzt der genaue Blick: Was darfst du **sicher** aus ihm lesen, und was nicht?
+
+::: {.merke}
+- Box = mittlere $50\,\%$ der Daten.
+- Linke Linie, linke Boxhälfte, rechte Boxhälfte, rechte Linie: je etwa $25\,\%$.
+- Eine **lange** Box oder lange Linien bedeuten: die Daten streuen stark.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Boxplot zu den Daten von oben (Datensatz B)"}
+Der Boxplot zu 2, 4, 5, 7, 8, 9, 12, 15:
+
+{{< include _svg/bp_beispiel.html >}}
+
+::: {.schritt frage="Welche fünf Werte werden eingezeichnet?"}
+Minimum $2$, $q_1 = 4{,}5$, Median $7{,}5$, $q_3 = 10{,}5$, Maximum $15$.
+:::
+
+::: {.schritt}
+Die Box ist $6$ breit (Quartilsabstand). In ihr liegen die mittleren $50\,\%$ der Werte.
+:::
+:::
+
+### Deine Aufgaben
+
+Die nächsten Aufgaben beziehen sich auf diesen Boxplot: die Wartezeiten von Fahrgästen an einer Bushaltestelle.
+
+{{< include _svg/bp_lesen1.html >}}
+
+**Aufgabe 6** ★ Lies die fünf Werte der Wartezeit (in Minuten) aus dem Boxplot ab.
+
+```{math-exercise}
+#| label: k9-stat-box-10
+#| mode: numeric
+#| field-labels: Minimum, q1, Median, q3, Maximum
+Minimum: _[1]
+$q_1$: _[3]
+Median: _[5]
+$q_3$: _[8]
+Maximum: _[14]
+```
+
+::: {.hint}
+Der farbige Strich in der Box ist der Median. Die Ränder der Box sind $q_1$ und $q_3$.
+:::
+
+::: {.solution}
+1, 3, 5, 8 und 14 Minuten.
+:::
+
+**Aufgabe 7** ★ Im Boxplot aus Aufgabe 6: Wie viel Prozent der Daten liegen ungefähr in der Box?
+
+```{math-exercise}
+#| label: k9-stat-box-4
+_[50] %
+```
+
+::: {.hint}
+Von $q_1$ bis $q_3$.
+:::
+
+::: {.solution}
+Die mittleren $50\,\%$.
+:::
+
+**Aufgabe 8** ★★ Wie viel Prozent der Wartezeiten liegen ungefähr in diesem Bereich? (Boxplot aus Aufgabe 6)
+
+```{math-exercise}
+#| label: k9-stat-box-11
+#| mode: numeric
+#| field-labels: a, b, c, d, e
+a) höchstens $5$ Minuten: _[50] %
+b) mehr als $8$ Minuten: _[25] %
+c) zwischen $3$ und $8$ Minuten: _[50] %
+d) zwischen $5$ und $8$ Minuten: _[25] %
+e) weniger als $3$ Minuten: _[25] %
+```
+
+::: {.hint}
+Zwischen zwei benachbarten Markierungen (Minimum, $q_1$, Median, $q_3$, Maximum) liegt jeweils ein Viertel der Daten.
+:::
+
+::: {.solution}
+a) Bis zum Median: $50\,\%$. b) Rechts von $q_3$: $25\,\%$. c) Die Box: $50\,\%$. d) Median bis $q_3$: $25\,\%$. e) Links von $q_1$: $25\,\%$.
+:::
+
+**Aufgabe 9** ★★★ Aussagen zum Boxplot der Wartezeiten (Aufgabe 6). Trage für jede Aussage ein:
+$1$ = stimmt, $0$ = stimmt nicht oder lässt sich aus dem Boxplot nicht ablesen.
+
+```{math-exercise}
+#| label: k9-stat-box-13
+#| mode: numeric
+#| field-labels: a, b, c, d, e
+a) Die Hälfte der Fahrgäste wartete höchstens $5$ Minuten. _[1]
+b) Der Mittelwert der Wartezeiten beträgt $5$ Minuten. _[0]
+c) Etwa ein Viertel der Fahrgäste wartete länger als $8$ Minuten. _[1]
+d) Die längste Wartezeit betrug $14$ Minuten. _[1]
+e) Drei Viertel der Fahrgäste wartete weniger als $3$ Minuten. _[0]
+```
+
+::: {.hint}
+Der Boxplot zeigt Median und Quartile, aber nicht den Mittelwert. Prüfe bei Prozentaussagen, welcher Abschnitt gemeint ist.
+:::
+
+::: {.solution}
+a) stimmt (bis zum Median). b) Der Mittelwert ist nicht ablesbar. c) stimmt (rechts von $q_3$). d) stimmt. e) Nur ein Viertel wartete weniger als $3$ Minuten, also falsch.
+:::
+
+## 3 · Ausreißer – Mittelwert oder Median?
+
+Manchmal gibt es einen Wert, der weit von allen anderen entfernt liegt: einen **Ausreißer**. Im Boxplot zeichnet man ihn als eigenes Kreuz ✕ ein.
+
+::: {.merke}
+- **Faustregel:** Ausreißer sind Werte **über** $q_3 + 1{,}5 \cdot (q_3 - q_1)$ oder **unter** $q_1 - 1{,}5 \cdot (q_3 - q_1)$.
+- Die Linien reichen dann nur bis zum größten bzw. kleinsten Wert **ohne** Ausreißer.
+- Der **Mittelwert** reagiert stark auf Ausreißer, der **Median** und die Quartile kaum.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ausreißer prüfen"}
+Bei der Hausaufgabenzeit einer Klasse (in Minuten) gilt $q_1 = 25$ und $q_3 = 40$. Ist der Wert $95$ ein Ausreißer?
+
+{{< include _svg/bp_lesen2.html >}}
+
+::: {.schritt frage="Wie groß ist der Quartilsabstand?"}
+$40 - 25 = 15$.
+:::
+
+::: {.schritt}
+Obere Grenze: $40 + 1{,}5 \cdot 15 = 62{,}5$. Untere Grenze: $25 - 1{,}5 \cdot 15 = 2{,}5$.
+:::
+
+::: {.schritt frage="Liegt 95 außerhalb?"}
+Ja, $95 > 62{,}5$. Der Wert ist ein Ausreißer und wird als ✕ eingezeichnet.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 10** ★ In einer Befragung zur Spielzeit (in Minuten pro Tag) gilt: Das untere Quartil ist die gegebene Zahl und das obere Quartil liegt um den Quartilsabstand höher. Berechne den Quartilsabstand sowie die Grenzen, ab denen ein Wert als Ausreißer gilt.
+
+```{math-exercise}
+#| label: k9-stat-box-14
+#| mode: numeric
+#| field-labels: Quartilsabstand, obere Grenze, untere Grenze
+#| zufall: |
+#|   q1 = 20..40
+#|   qa = 4..12
+#|   q3 = q1 + qa
+Es gilt $q_1 = {{q1}}$ und $q_3 = {{q3}}$.
+
+Quartilsabstand: _[{{qa}}]
+Obere Grenze: _[{{q3 + 1.5*qa}}]
+Untere Grenze: _[{{q1 - 1.5*qa}}]
+#| loesung
+Quartilsabstand ${{q3}} - {{q1}} = {{qa}}$. Obere Grenze ${{q3}} + 1{,}5 \cdot {{qa}} = {{q3 + 1.5*qa}}$. Untere Grenze ${{q1}} - 1{,}5 \cdot {{qa}} = {{q1 - 1.5*qa}}$.
+```
+
+::: {.hint}
+$1{,}5$ mal den Quartilsabstand nach oben von $q_3$ und nach unten von $q_1$ abtragen.
+:::
+
+**Aufgabe 11** ★ Zu den Daten 3, 5, 6, 8, 10, 11, 14 kommt der Wert 90 hinzu. Wie ändern sich Mittelwert und Median? Gib beide neuen Werte an.
 
 ```{math-exercise}
 #| label: k9-stat-box-3
@@ -80,33 +331,84 @@ Median: _[9]
 Mittelwert springt von $\approx 8{,}1$ auf $18{,}375$, der Median nur von 8 auf $\frac{8 + 10}{2} = 9$.
 :::
 
-**Aufgabe 4:** Im Beispiel-Boxplot oben: Wie viel Prozent der Daten liegen ungefähr in der Box?
+**Aufgabe 12** ★★ Zur Hausaufgabenzeit-Verteilung von oben ($q_1 = 25$, $q_3 = 40$, Grenzen $2{,}5$ und $62{,}5$): Ist der Wert ein Ausreißer? Trage $1$ (Ausreißer) oder $0$ (kein Ausreißer) ein.
 
 ```{math-exercise}
-#| label: k9-stat-box-4
-_[50] %
+#| label: k9-stat-box-15
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) $95$ Minuten: _[1]
+b) $60$ Minuten: _[0]
+c) $63$ Minuten: _[1]
+d) $3$ Minuten: _[0]
+e) $1$ Minute: _[1]
+f) $62$ Minuten: _[0]
 ```
 
 ::: {.hint}
-Von $q_1$ bis $q_3$.
+Ausreißer liegen **außerhalb** der beiden Grenzen, also über der oberen oder unter der unteren Grenze.
 :::
 
 ::: {.solution}
-Die mittleren $50\,\%$.
+Ausreißer sind $95$, $63$ und $1$. Die Werte $60$, $3$ und $62$ liegen innerhalb von $2{,}5$ bis $62{,}5$.
 :::
 
-**Aufgabe 5:** ⭐ Klasse A: Median 2,5 und Quartilsabstand 1,0 in der Mathenote. Klasse B: Median 2,5 und Quartilsabstand 2,5. In welcher Klasse sind die Noten **einheitlicher**? (A oder B)
+**Aufgabe 13** ★★ 🥖 Sachaufgabe: In einer Bäckerei verdienen die sechs Beschäftigten im Monat (in €): 2 400, 2 500, 2 600, 2 700, 2 800 und 9 500 (die Inhaberin). Bestimme Mittelwert und Median. Welcher Wert beschreibt das typische Gehalt besser? Trage $1$ für den Mittelwert oder $2$ für den Median ein.
 
 ```{math-exercise}
-#| label: k9-stat-box-5
-#| mode: string_ci
-__[A]
+#| label: k9-stat-box-16
+#| mode: numeric
+#| field-labels: Mittelwert, Median, besser geeignet
+Mittelwert: _[3750] €
+Median: _[2650] €
+Besser geeignet ($1$ = Mittelwert, $2$ = Median): _[2]
 ```
 
 ::: {.hint}
-Kleiner Quartilsabstand = Daten liegen eng beieinander.
+Beim Median bei sechs Werten die beiden mittleren Werte mitteln. Ein Wert ist viel größer als die anderen.
 :::
 
 ::: {.solution}
-In **A**.
+Summe $22\,500$, geteilt durch $6$ ergibt $3\,750$. Median: $\frac{2600 + 2700}{2} = 2\,650$. Der Ausreißer $9\,500$ zieht den Mittelwert nach oben, der Median beschreibt das typische Gehalt besser.
+:::
+
+**Aufgabe 14** ★★★ Im Datensatz 3, 5, 7, 8, 12, 14, 15, 20 wird der größte Wert verdoppelt: $20 \to 40$. Welche Kenngrößen ändern sich? Trage $1$ (ändert sich) oder $0$ (bleibt gleich) ein.
+
+```{math-exercise}
+#| label: k9-stat-box-17
+#| mode: numeric
+#| field-labels: Minimum, Median, Quartilsabstand, Maximum, Mittelwert, Spannweite
+Minimum: _[0]
+Median: _[0]
+Quartilsabstand: _[0]
+Maximum: _[1]
+Mittelwert: _[1]
+Spannweite: _[1]
+```
+
+::: {.hint}
+Überlege bei jeder Kenngröße, ob der größte Wert in ihre Berechnung eingeht.
+:::
+
+::: {.solution}
+Der Median $\frac{8+12}{2}$ und die Quartile ($\frac{5+7}{2}$, $\frac{14+15}{2}$) bleiben gleich, also auch der Quartilsabstand. Maximum, Mittelwert und Spannweite ändern sich.
+:::
+
+**Aufgabe 15** ⭐ Knobelaufgabe: Fünf ganze Zahlen $a \le b \le c \le d \le e$ haben das Minimum $2$, das Maximum $12$, den Median $6$ und den Mittelwert $7$. Wie groß ist $b + d$? Wie klein und wie groß kann $d$ höchstens sein?
+
+```{math-exercise}
+#| label: k9-stat-box-18
+#| mode: numeric
+#| field-labels: b+d, kleinstes d, größtes d
+$b + d =$ _[15]
+Kleinstmögliches $d =$ _[9]
+Größtmögliches $d =$ _[12]
+```
+
+::: {.hint}
+Die Summe aller fünf Zahlen ist fünfmal der Mittelwert. $a$, $c$ und $e$ kennst du schon. Außerdem gilt $b \le 6$ und $d \le 12$.
+:::
+
+::: {.solution}
+Summe $= 35$, also $b + d = 35 - 2 - 6 - 12 = 15$. Mit $b \le 6$ folgt $d \ge 9$; mit $d \le 12$ ist das Maximum $12$ (dann $b = 3$).
 :::
