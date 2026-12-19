@@ -106,7 +106,7 @@ Die Strecke zwischen den Messpunkten wäre bei einem rechten Winkel die Hypotenu
 a) $1{,}8^2 + 2{,}4^2 = 3{,}24 + 5{,}76 = 9 = 3^2$: ja. b) $1{,}5^2 + 2^2 = 6{,}25$, aber $2{,}6^2 = 6{,}76$: nein.
 :::
 
-**Aufgabe 4** ★★ Zahlentripel erzeugen
+**Aufgabe 4** ★ Zahlentripel erzeugen
 
 ```{math-exercise}
 #| label: k9-pyth-raum-4
@@ -166,7 +166,7 @@ Quader mit den Kanten $a$, $b$, $c$:
 - Flächendiagonale der Grundfläche: $e = \sqrt{a^2 + b^2}$
 - Raumdiagonale: $d = \sqrt{e^2 + c^2} = \sqrt{a^2 + b^2 + c^2}$
 
-Beim Würfel mit der Kante $a$ ist $e = a \cdot \sqrt{2}$ und $d = a \cdot \sqrt{3}$.
+Beim Würfel mit der Kante $a$ ist $e = a \cdot \sqrt{2}$ und $d = a \cdot \sqrt{3}$ (Merkformeln: Warum das so ist, siehst du später bei den Wurzelgesetzen; hier genügt die Rechnung mit $\sqrt{2a^2}$ bzw. $\sqrt{3a^2}$).
 :::
 
 ### Vorgemacht

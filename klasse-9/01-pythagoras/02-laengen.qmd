@@ -559,7 +559,7 @@ $|AB| = \sqrt{ ({{xb}} - {{xa}})^2 + ({{yb}} - {{ya}})^2 } = \sqrt{ {{(xb-xa)*(x
 ```
 
 ::: {.hint}
-Das Ergebnis ist keine ganze Zahl, runde am Schluss.
+Runde das Ergebnis am Schluss auf zwei Nachkommastellen.
 :::
 
 **Aufgabe 21** ★★ 🗺️ Sachaufgabe
@@ -579,7 +579,7 @@ Der Unterschied der $x$-Werte und der Unterschied der $y$-Werte sind die Kathete
 $\sqrt{(7 - 1)^2 + (9 - 1)^2} = \sqrt{36 + 64} = \sqrt{100} = 10\,\text{km}$.
 :::
 
-**Aufgabe 22** ★★★ Dreieck im Koordinatensystem
+**Aufgabe 22** ★★ Dreieck im Koordinatensystem
 
 ```{math-exercise}
 #| label: k9-pyth-len-22
@@ -679,15 +679,15 @@ Der Radweg besteht aus zwei Katheten, der Trampelpfad ist die Hypotenuse.
 a) $\sqrt{60^2 + 80^2} = 100\,\text{m}$. b) Der Radweg ist $60 + 80 = 140\,\text{m}$ lang, man spart $140 - 100 = 40\,\text{m}$.
 :::
 
-**Aufgabe 26** ★★★ 🚚
+**Aufgabe 26** ★★ 🚚
 
 ```{math-exercise}
 #| label: k9-pyth-len-26
 #| mode: numeric
 #| tolerance: 0.01
-Eine Laderampe ist $6{,}5\,\text{m}$ lang und überwindet einen Höhenunterschied von $2{,}5\,\text{m}$. Wie weit reicht die Rampe waagerecht?
+Eine Laderampe ist $6{,}5\,\text{m}$ lang und überwindet einen Höhenunterschied von $0{,}6\,\text{m}$. Wie weit reicht die Rampe waagerecht? Runde auf zwei Nachkommastellen.
 
-_[6] m
+_[6.47] m
 ```
 
 ::: {.hint}
@@ -695,7 +695,7 @@ Die schräge Rampe ist die längste Seite des Dreiecks.
 :::
 
 ::: {.solution}
-$\sqrt{6{,}5^2 - 2{,}5^2} = \sqrt{42{,}25 - 6{,}25} = \sqrt{36} = 6\,\text{m}$.
+$\sqrt{6{,}5^2 - 0{,}6^2} = \sqrt{42{,}25 - 0{,}36} = \sqrt{41{,}89} \approx 6{,}47\,\text{m}$.
 :::
 
 **Aufgabe 27** ★★★ 🪟 Zwei Schritte
@@ -735,5 +735,5 @@ Die Seiten ergeben zusammen $17\,\text{cm}$. Probiere Paare aus, deren Diagonale
 :::
 
 ::: {.solution}
-Der Umfang gibt $a + b = 17$. Wegen $a^2 + b^2 = 13^2 = 169$ passt nur das bekannte Tripel: $5^2 + 12^2 = 169$ und $5 + 12 = 17$.
+Der Umfang gibt $a + b = 17$. Wegen $a^2 + b^2 = 13^2 = 169$ und $(a+b)^2 = 17^2 = 289$ gilt $2ab = 289 - 169 = 120$, also $ab = 60$. Gesucht sind zwei Zahlen mit Summe $17$ und Produkt $60$: Das sind nur $5$ und $12$ (denn $5 \cdot 12 = 60$, $5 + 12 = 17$). Die Lösung ist eindeutig.
 :::
