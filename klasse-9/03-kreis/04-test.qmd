@@ -1,0 +1,140 @@
+---
+title: "Test: Kreis"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Rechne mit der π-Taste deines Taschenrechners (mit $3{,}14$ ist es auch in Ordnung). Runde so, wie es in der Aufgabe steht.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Kreis berechnen** (3 P.): Ein Kreis hat den Durchmesser $18\,\text{cm}$. Gib den Radius, den Umfang und den Flächeninhalt an (Umfang und Fläche auf eine Nachkommastelle).
+
+```{math-exercise}
+#| label: k9-kreis-test-1
+#| thema: klasse-9/03-kreis/01-umfang-flaeche
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Radius, Umfang, Fläche
+Radius: _[9] cm
+Umfang: _[56.5] cm
+Fläche: _[254.5] cm²
+```
+
+::: {.solution}
+$r = 18 : 2 = 9\,\text{cm}$; $u = \pi \cdot 18 \approx 56{,}5\,\text{cm}$; $A = \pi \cdot 9^2 \approx 254{,}5\,\text{cm}^2$.
+:::
+
+**Aufgabe 2 – Rückwärts rechnen** (2 P.): a) Ein Kreis hat den Umfang $62{,}8\,\text{cm}$. Wie groß ist sein Radius (auf ganze Zentimeter)? b) Ein anderer Kreis hat die Fläche $153{,}9\,\text{cm}^2$. Wie groß ist sein Radius (auf ganze Zentimeter)?
+
+```{math-exercise}
+#| label: k9-kreis-test-2
+#| thema: klasse-9/03-kreis/01-umfang-flaeche
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: a, b
+a) $r =$ _[10] cm
+b) $r =$ _[7] cm
+```
+
+::: {.solution}
+a) $r = \dfrac{62{,}8}{2\pi} \approx 10\,\text{cm}$ b) $r^2 = \dfrac{153{,}9}{\pi} \approx 49$, also $r = \sqrt{49} = 7\,\text{cm}$.
+:::
+
+**Aufgabe 3 – Rad** 🚲 (2 P.): Ein Fahrradrad hat den Durchmesser $65\,\text{cm}$. Wie weit rollt es bei einer Umdrehung (in m, auf zwei Nachkommastellen)? Wie viele Umdrehungen sind für $2\,\text{km}$ nötig (auf ganze Umdrehungen aufgerundet)?
+
+```{math-exercise}
+#| label: k9-kreis-test-3
+#| thema: klasse-9/03-kreis/01-umfang-flaeche
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Umfang, Umdrehungen
+Eine Umdrehung: _[2.04] m
+Umdrehungen: _[980]
+```
+
+::: {.solution}
+$u = \pi \cdot 0{,}65\,\text{m} \approx 2{,}04\,\text{m}$. $2000 : 2{,}042 \approx 979{,}4$, aufgerundet $980$.
+:::
+
+**Aufgabe 4 – Halbkreis** (2 P.): Ein Halbkreis hat den Radius $8\,\text{cm}$. Berechne seine Fläche und seinen gesamten Rand (Bogen und gerade Kante), jeweils auf eine Nachkommastelle.
+
+```{math-exercise}
+#| label: k9-kreis-test-4
+#| thema: klasse-9/03-kreis/02-halbkreis-ring
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Fläche, Rand
+Fläche: _[100.5] cm²
+Rand: _[41.1] cm
+```
+
+::: {.solution}
+$A = \dfrac{1}{2}\pi \cdot 8^2 \approx 100{,}5\,\text{cm}^2$. Rand: $\pi \cdot 8 + 2 \cdot 8 \approx 25{,}1 + 16 = 41{,}1\,\text{cm}$.
+:::
+
+**Aufgabe 5 – Unterlegscheibe** 🔩 (1 P.): Eine Unterlegscheibe hat außen den Durchmesser $24\,\text{mm}$ und innen ein Loch mit dem Durchmesser $10\,\text{mm}$. Wie groß ist die Fläche des Metalls (auf ganze mm²)?
+
+```{math-exercise}
+#| label: k9-kreis-test-5
+#| thema: klasse-9/03-kreis/02-halbkreis-ring
+#| mode: numeric
+#| tolerance: 1%
+_[374] mm²
+```
+
+::: {.solution}
+$R = 12\,\text{mm}$, $r = 5\,\text{mm}$: $A = \pi\,(12^2 - 5^2) = \pi \cdot 119 \approx 374\,\text{mm}^2$.
+:::
+
+**Aufgabe 6 – Laufbahn** 🏃 (2 P.): Eine Laufbahn besteht aus zwei geraden Stücken von je $60\,\text{m}$ Länge und zwei Halbkreisen mit dem Radius $30\,\text{m}$. Wie lang ist eine Runde (auf eine Nachkommastelle)? Wie groß ist die Fläche innerhalb der Bahn (auf ganze m²)?
+
+```{math-exercise}
+#| label: k9-kreis-test-6
+#| thema: klasse-9/03-kreis/02-halbkreis-ring
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Runde, Fläche
+Runde: _[308.5] m
+Fläche: _[6427] m²
+```
+
+::: {.solution}
+Runde: $2 \cdot 60 + 2\pi \cdot 30 \approx 308{,}5\,\text{m}$. Fläche: Rechteck $60 \cdot 60 = 3\,600\,\text{m}^2$ plus Kreis $\pi \cdot 30^2 \approx 2\,827\,\text{m}^2$, zusammen $\approx 6\,427\,\text{m}^2$.
+:::
+
+**Aufgabe 7 – Bogen** (2 P.): Ein Kreis hat den Radius $9\,\text{cm}$. a) Wie lang ist der Bogen zum Winkel $80^\circ$ (auf eine Nachkommastelle)? b) Ein Bogen mit dem Radius $15\,\text{cm}$ ist $15{,}7\,\text{cm}$ lang. Wie groß ist sein Winkel (auf ganze Grad)?
+
+```{math-exercise}
+#| label: k9-kreis-test-7
+#| thema: klasse-9/03-kreis/03-bogen-sektor
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: a, b
+a) $b =$ _[12.6] cm
+b) $\alpha =$ _[60] °
+```
+
+::: {.solution}
+a) $b = \dfrac{80}{360} \cdot 2\pi \cdot 9 \approx 12{,}6\,\text{cm}$ b) voller Umfang $2\pi \cdot 15 \approx 94{,}2\,\text{cm}$; $\dfrac{15{,}7}{94{,}2} \approx \dfrac{1}{6}$, also $\alpha \approx 60^\circ$.
+:::
+
+**Aufgabe 8 – Pizza** 🍕 (2 P.): Eine Pizza mit $32\,\text{cm}$ Durchmesser wird in 8 gleiche Stücke geschnitten. Wie groß ist die Fläche eines Stücks, und wie lang ist sein Bogenrand (jeweils auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k9-kreis-test-8
+#| thema: klasse-9/03-kreis/03-bogen-sektor
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Fläche, Bogen
+Fläche: _[100.5] cm²
+Bogen: _[12.6] cm
+```
+
+::: {.solution}
+$r = 16\,\text{cm}$, Winkel $45^\circ$ ($\frac{1}{8}$ des Kreises). Fläche: $\dfrac{1}{8} \cdot \pi \cdot 16^2 \approx 100{,}5\,\text{cm}^2$. Bogen: $\dfrac{1}{8} \cdot 2\pi \cdot 16 \approx 12{,}6\,\text{cm}$.
+:::
+
+:::

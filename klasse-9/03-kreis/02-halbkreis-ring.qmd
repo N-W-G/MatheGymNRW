@@ -1,0 +1,433 @@
+---
+title: "Halbkreis, Kreisring und zusammengesetzte Figuren"
+description: "Teile von Kreisen und Figuren aus Kreis und Rechteck berechnen."
+engine: markdown
+---
+
+Im Alltag sind Kreise oft nur zur Hälfte da, haben ein Loch oder hängen an einem Rechteck. In dieser Lektion setzt du die Formeln für Umfang und Fläche so ein, dass du solche Formen berechnen kannst. Rechne mit der **π-Taste**; wer mit $3{,}14$ rechnet, wird ebenfalls akzeptiert.
+
+## 1 · Halbkreis und Viertelkreis
+
+{{< include _svg/halbkreis.html >}}
+
+Ein Halbkreis hat die **halbe Fläche** des Kreises. Beim **Umfang** aufpassen: Zum halben Kreisbogen kommt die gerade Kante (der Durchmesser) dazu.
+
+::: {.merke}
+- Halbkreis: $A = \dfrac{1}{2}\pi r^2$
+- Viertelkreis: $A = \dfrac{1}{4}\pi r^2$
+- Umfang Halbkreis: $u = \pi r + 2r$ (halber Bogen + Durchmesser)
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Umfang eines Halbkreises"}
+Ein halbrunder Tisch hat den Durchmesser $d = 120\,\text{cm}$. Wie lang ist sein gesamter Rand (auf ganze Zentimeter)?
+
+::: {.schritt frage="Aus welchen zwei Teilen besteht der Rand?"}
+Aus dem halben Kreisbogen und der geraden Kante (dem Durchmesser).
+:::
+
+::: {.schritt}
+Bogen: $\dfrac{1}{2} \cdot \pi \cdot d = \dfrac{1}{2} \cdot \pi \cdot 120\,\text{cm} \approx 188{,}5\,\text{cm}$
+:::
+
+::: {.schritt}
+Gerade Kante: $120\,\text{cm}$. Zusammen: $u \approx 188{,}5 + 120 \approx 309\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-kreis-z-1
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..12
+#|   PI = 3.14159265
+#|   A = PI*r*r/2
+Ein Halbkreis hat den Radius ${{r}}\,\text{cm}$. Berechne seinen Flächeninhalt (auf eine Nachkommastelle).
+
+$A \approx$ _[{{round(A,1)}}] cm²
+#| loesung
+Ganzer Kreis: $\pi \cdot {{r}}^2\,\text{cm}^2 \approx {{round(2*A,1)}}\,\text{cm}^2$. Davon die Hälfte: $A \approx {{round(A,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Erst die Fläche des ganzen Kreises, dann halbieren.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k9-kreis-z-2
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..12
+#|   PI = 3.14159265
+#|   A = PI*r*r/4
+Ein Viertelkreis hat den Radius ${{r}}\,\text{cm}$. Berechne seinen Flächeninhalt (auf eine Nachkommastelle).
+
+$A \approx$ _[{{round(A,1)}}] cm²
+#| loesung
+Ganzer Kreis: $\pi \cdot {{r}}^2\,\text{cm}^2 \approx {{round(4*A,1)}}\,\text{cm}^2$. Davon ein Viertel: $A \approx {{round(A,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Vier Viertelkreise ergeben einen ganzen Kreis.
+:::
+
+**Aufgabe 3** ★★ Rand eines Halbkreises
+
+```{math-exercise}
+#| label: k9-kreis-z-3
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   d = 4..30 schritt 2
+#|   PI = 3.14159265
+#|   u = PI*d/2 + d
+Ein Halbkreis hat den Durchmesser ${{d}}\,\text{cm}$. Wie lang ist sein gesamter Rand (auf eine Nachkommastelle)?
+
+$u \approx$ _[{{round(u,1)}}] cm
+#| loesung
+Bogen: $\dfrac{1}{2} \cdot \pi \cdot {{d}}\,\text{cm} \approx {{round(PI*d/2,1)}}\,\text{cm}$, dazu die gerade Kante ${{d}}\,\text{cm}$.
+$u \approx {{round(u,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Vergiss die gerade Kante nicht – sie gehört zum Rand dazu.
+:::
+
+**Aufgabe 4** ★★ 🪑 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-z-4
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Fläche, Kantenband
+#| zufall: |
+#|   d = {100, 120, 140, 160}
+#|   PI = 3.14159265
+#|   A = PI*(d/2)*(d/2)/2/10000
+#|   u = (PI*d/2 + d)/100
+Eine halbrunde Tischplatte hat einen Durchmesser von ${{d}}\,\text{cm}$. Berechne die Fläche in Quadratmetern (auf zwei Nachkommastellen) und die Länge des Kantenbandes, das den **ganzen** Rand bedeckt, in Metern (auf zwei Nachkommastellen).
+
+Fläche: _[{{round(A,2)}}] m²
+Kantenband: _[{{round(u,2)}}] m
+#| loesung
+$r = {{d/2}}\,\text{cm} = {{d/200}}\,\text{m}$. Fläche: $\dfrac{1}{2}\pi \cdot ({{d/200}}\,\text{m})^2 \approx {{round(A,2)}}\,\text{m}^2$.
+Kantenband: halber Bogen + gerade Kante $\approx {{round(u,2)}}\,\text{m}$.
+```
+
+::: {.hint}
+Erst alle Maße in Meter umrechnen. Das Kantenband läuft um den ganzen Rand, also auch an der geraden Kante.
+:::
+
+**Aufgabe 5** ★★★ Radius aus dem Rand
+
+```{math-exercise}
+#| label: k9-kreis-z-5
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   r = 3..10
+#|   PI = 3.14159265
+#|   u = round((PI+2)*r,1)
+Der gesamte Rand eines Halbkreises (Bogen und gerade Kante) ist ${{u}}\,\text{cm}$ lang. Wie groß ist der Radius (auf eine Nachkommastelle)?
+
+$r \approx$ _[{{r}}] cm
+#| loesung
+Rand: $u = \pi r + 2r = (\pi + 2) \cdot r$. Also $r = \dfrac{ {{u}} }{ \pi + 2 } \approx {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Der Rand besteht aus $\pi r$ und $2r$. Klammere $r$ aus und teile.
+:::
+
+## 2 · Kreisring
+
+{{< include _svg/kreisring.html >}}
+
+Ein Kreisring ist ein Kreis mit rundem Loch in der Mitte, z. B. eine Unterlegscheibe. Seine Fläche ist der **große Kreis minus der kleine Kreis**.
+
+::: {.merke}
+$A = \pi R^2 - \pi r^2 = \pi\,(R^2 - r^2)$
+
+$R$ = äußerer Radius, $r$ = innerer Radius, Ringbreite $= R - r$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fläche eines Kreisrings"}
+Ein Ring hat den äußeren Radius $R = 5\,\text{cm}$ und den inneren Radius $r = 3\,\text{cm}$. Wie groß ist seine Fläche (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Welche beiden Kreise brauchst du?"}
+Den großen Kreis mit $R = 5\,\text{cm}$ und den kleinen (das Loch) mit $r = 3\,\text{cm}$.
+:::
+
+::: {.schritt}
+Große Fläche: $\pi \cdot 5^2 \approx 78{,}5\,\text{cm}^2$. Kleine Fläche: $\pi \cdot 3^2 \approx 28{,}3\,\text{cm}^2$.
+:::
+
+::: {.schritt}
+Beides zusammen: $A = \pi \cdot 5^2 - \pi \cdot 3^2 = \pi\,(25 - 9) = 16\pi \approx 50{,}3\,\text{cm}^2$
+
+::: {.warum}
+Rechnest du mit den gerundeten Teilergebnissen ($78{,}5 - 28{,}3 = 50{,}2$), kann die letzte Stelle abweichen. Besser: erst $R^2 - r^2$, dann mal $\pi$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k9-kreis-z-6
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..8
+#|   R = {9, 10, 11, 12}
+#|   PI = 3.14159265
+#|   A = PI*(R*R - r*r)
+Ein Kreisring hat den äußeren Radius $R = {{R}}\,\text{cm}$ und den inneren Radius $r = {{r}}\,\text{cm}$. Berechne seine Fläche (auf eine Nachkommastelle).
+
+$A \approx$ _[{{round(A,1)}}] cm²
+#| loesung
+$A = \pi\,({{R}}^2 - {{r}}^2)\,\text{cm}^2 = \pi \cdot {{R*R - r*r}}\,\text{cm}^2 \approx {{round(A,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Große Kreisfläche minus Fläche des Lochs.
+:::
+
+**Aufgabe 7** ★★ 🔩 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-z-7
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   D = {20, 24, 30, 36}
+#|   d = {8, 10, 12, 14}
+#|   PI = 3.14159265
+#|   A = PI*((D/2)*(D/2) - (d/2)*(d/2))
+Eine Unterlegscheibe aus Metall hat außen einen Durchmesser von ${{D}}\,\text{mm}$ und innen ein rundes Loch mit ${{d}}\,\text{mm}$ Durchmesser. Wie groß ist die Fläche des Metalls (auf ganze mm²)?
+
+_[{{round(A,0)}}] mm²
+#| loesung
+$R = {{D/2}}\,\text{mm}$, $r = {{d/2}}\,\text{mm}$.
+$A = \pi\,({{D/2}}^2 - {{d/2}}^2)\,\text{mm}^2 \approx {{round(A,0)}}\,\text{mm}^2$.
+```
+
+::: {.hint}
+In der Aufgabe sind Durchmesser angegeben – die Formel braucht Radien.
+:::
+
+**Aufgabe 8** ★★ 🌊 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-z-8
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 4..8
+#|   b = {1, 2, 3}
+#|   PI = 3.14159265
+#|   A = PI*((r+b)*(r+b) - r*r)
+Um einen runden Teich mit dem Radius ${{r}}\,\text{m}$ wird ein ${{b}}\,\text{m}$ breiter Weg angelegt. Wie viele Quadratmeter Fläche hat der Weg (auf ganze m²)?
+
+_[{{round(A,0)}}] m²
+#| loesung
+Äußerer Radius: $R = {{r}} + {{b}} = {{r+b}}\,\text{m}$.
+$A = \pi\,({{r+b}}^2 - {{r}}^2)\,\text{m}^2 \approx {{round(A,0)}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Der Weg reicht bis zum Radius „Teich plus Wegbreite“.
+:::
+
+**Aufgabe 9** ★★★ Innenradius gesucht
+
+```{math-exercise}
+#| label: k9-kreis-z-9
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   R = {8, 10, 12}
+#|   r = 2..6
+#|   PI = 3.14159265
+#|   A = round(PI*(R*R - r*r),0)
+Ein Kreisring hat den äußeren Radius $R = {{R}}\,\text{cm}$ und die Fläche $A = {{A}}\,\text{cm}^2$. Wie groß ist der innere Radius $r$ (auf eine Nachkommastelle)?
+
+$r \approx$ _[{{r}}] cm
+#| loesung
+$A = \pi\,(R^2 - r^2)$, also $R^2 - r^2 = {{A}} : \pi \approx {{round(A/PI,2)}}$.
+$r^2 = {{R*R}} - {{round(A/PI,2)}} = {{round(R*R - A/PI,2)}}$, also $r \approx {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Teile $A$ durch $\pi$, ziehe das Ergebnis von $R^2$ ab und nimm die Wurzel.
+:::
+
+## 3 · Zusammengesetzte Figuren
+
+{{< include _svg/fenster.html >}}
+
+Viele Figuren bestehen aus einem Rechteck und Kreisteilen. Zerlege sie in einfache Teile, rechne jeden Teil einzeln und setze zusammen. Beim **Umfang** zählt nur die **Außenkante**.
+
+::: {.merke}
+1. Figur in Rechteck(e) und Kreisteile zerlegen.
+2. Flächen: addieren (oder abziehen).
+3. Umfang: nur Linien am äußeren Rand, nicht die Schnittlinien im Inneren.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fenster mit Halbkreis"}
+Ein Fenster besteht aus einem Rechteck ($b = 1{,}2\,\text{m}$ breit, $h = 1{,}5\,\text{m}$ hoch) mit einem Halbkreis darüber. Der Durchmesser des Halbkreises ist die Breite $b$. Wie groß ist die Glasfläche (auf zwei Nachkommastellen)?
+
+::: {.schritt frage="Aus welchen Teilen besteht das Fenster?"}
+Aus einem Rechteck und einem Halbkreis mit $r = 1{,}2\,\text{m} : 2 = 0{,}6\,\text{m}$.
+:::
+
+::: {.schritt}
+Rechteck: $1{,}2 \cdot 1{,}5 = 1{,}80\,\text{m}^2$
+:::
+
+::: {.schritt}
+Halbkreis: $\dfrac{1}{2} \cdot \pi \cdot 0{,}6^2 \approx 0{,}57\,\text{m}^2$. Zusammen: $1{,}80 + 0{,}57 = 2{,}37\,\text{m}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 10** ★★ 🪟 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-z-10
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: Fläche, Rahmen
+#| zufall: |
+#|   b = {0.8, 1.0, 1.2, 1.6}
+#|   h = {1.0, 1.2, 1.5, 1.8}
+#|   PI = 3.14159265
+#|   A = b*h + PI*(b/2)*(b/2)/2
+#|   u = b + 2*h + PI*b/2
+Ein Fenster besteht aus einem Rechteck mit der Breite $b = {{b}}\,\text{m}$ und der Höhe $h = {{h}}\,\text{m}$. Darauf sitzt ein Halbkreis mit dem Durchmesser $b$. Berechne die Glasfläche und die Länge des äußeren Rahmens (unten ohne Rahmen, also Seiten und Bogen). Beides auf zwei Nachkommastellen.
+
+Glasfläche: _[{{round(A,2)}}] m²
+Rahmen: _[{{round(u,2)}}] m
+#| loesung
+Rechteck: ${{b}} \cdot {{h}} = {{round(b*h,2)}}\,\text{m}^2$; Halbkreis: $\dfrac{1}{2}\pi \cdot ({{b/2}}\,\text{m})^2 \approx {{round(PI*(b/2)*(b/2)/2,2)}}\,\text{m}^2$. Zusammen $\approx {{round(A,2)}}\,\text{m}^2$.
+Rahmen: zwei Seiten ${{2*h}}\,\text{m}$ + Boden ${{b}}\,\text{m}$ + Halbkreisbogen $\dfrac{1}{2}\pi \cdot {{b}} \approx {{round(PI*b/2,2)}}\,\text{m}$, also $\approx {{round(u,2)}}\,\text{m}$.
+```
+
+::: {.hint}
+Fläche: Rechteck plus Halbkreis. Rahmen: linke Seite, rechte Seite, Boden und der gebogene Teil – die Linie zwischen Rechteck und Halbkreis gehört **nicht** dazu.
+:::
+
+**Aufgabe 11** ★★ 🏃 Sachaufgabe
+
+{{< include _svg/bahn.html >}}
+
+```{math-exercise}
+#| label: k9-kreis-z-11
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   g = {70, 80, 90, 100}
+#|   r = {30, 32, 35, 36}
+#|   PI = 3.14159265
+#|   u = 2*g + 2*PI*r
+Eine Laufbahn besteht aus zwei geraden Stücken von je $g = {{g}}\,\text{m}$ Länge und an den Enden zwei Halbkreisen mit dem Radius $r = {{r}}\,\text{m}$ (siehe Skizze). Wie lang ist eine Runde (auf eine Nachkommastelle)?
+
+_[{{round(u,1)}}] m
+#| loesung
+Die zwei Halbkreise ergeben zusammen einen ganzen Kreis: $2\pi \cdot {{r}} \approx {{round(2*PI*r,1)}}\,\text{m}$.
+Dazu zwei Geraden: $2 \cdot {{g}} = {{2*g}}\,\text{m}$. Runde: $\approx {{round(u,1)}}\,\text{m}$.
+```
+
+::: {.hint}
+Die beiden Halbkreise zusammen sind genau ein Kreis.
+:::
+
+**Aufgabe 12** ★★★ 🏃 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-z-12
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   g = {70, 80, 90, 100}
+#|   r = {20, 25, 30, 35}
+#|   PI = 3.14159265
+#|   A = 2*r*g + PI*r*r
+Eine Laufbahn hat im Inneren eine Rasenfläche: ein Rechteck der Länge $g = {{g}}\,\text{m}$ und der Breite $2r$ mit $r = {{r}}\,\text{m}$, an dessen Enden je ein Halbkreis mit dem Radius $r$ liegt. Wie groß ist die Rasenfläche (auf ganze m²)?
+
+_[{{round(A,0)}}] m²
+#| loesung
+Rechteck: ${{g}} \cdot {{2*r}} = {{2*r*g}}\,\text{m}^2$. Die zwei Halbkreise ergeben einen Kreis: $\pi \cdot {{r}}^2 \approx {{round(PI*r*r,0)}}\,\text{m}^2$.
+Zusammen: $A \approx {{round(A,0)}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Rechteck plus (zwei Halbkreise = ein ganzer Kreis).
+:::
+
+**Aufgabe 13** ★★★ 🏃 Runden zählen
+
+```{math-exercise}
+#| label: k9-kreis-z-13
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   g = {70, 80, 90, 100}
+#|   r = {30, 32, 35, 36}
+#|   PI = 3.14159265
+#|   u = 2*g + 2*PI*r
+#|   bedingung: 5000/u - floor(5000/u) > 0.1
+#|   bedingung: 5000/u - floor(5000/u) < 0.9
+Eine Laufbahn besteht aus zwei Geraden von je ${{g}}\,\text{m}$ und zwei Halbkreisen mit dem Radius ${{r}}\,\text{m}$. Nora läuft $5\,\text{km}$. Wie viele **volle** Runden schafft sie?
+
+_[{{floor(5000/u)}}] Runden
+#| loesung
+Eine Runde: $2 \cdot {{g}} + 2\pi \cdot {{r}} \approx {{round(u,1)}}\,\text{m}$.
+$5000 : {{round(u,1)}} \approx {{round(5000/u,2)}}$, also ${{floor(5000/u)}}$ volle Runden (abrunden!).
+```
+
+::: {.hint}
+Erst die Rundenlänge, dann $5000\,\text{m}$ teilen. Nur volle Runden zählen – abrunden.
+:::
+
+**Aufgabe 14** ⭐ Knobelaufgabe
+
+{{< include _svg/quadrat_kreis.html >}}
+
+```{math-exercise}
+#| label: k9-kreis-z-14
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Ecken, Kreisanteil
+#| zufall: |
+#|   a = {4, 6, 8, 10, 12}
+#|   PI = 3.14159265
+#|   rest = a*a - PI*(a/2)*(a/2)
+In ein Quadrat mit der Seitenlänge $a = {{a}}\,\text{cm}$ wird der größte mögliche Kreis gezeichnet; er berührt alle vier Seiten (siehe Skizze). Wie groß ist die Fläche der vier „Ecken“, die der Kreis nicht abdeckt (auf eine Nachkommastelle)? Wie viel Prozent des Quadrats deckt der Kreis ab (auf eine Nachkommastelle)?
+
+Ecken: _[{{round(rest,1)}}] cm²
+Kreisanteil: _[78.5] %
+#| loesung
+Radius: $r = {{a}} : 2 = {{a/2}}\,\text{cm}$. Quadrat: ${{a*a}}\,\text{cm}^2$, Kreis: $\pi \cdot ({{a/2}}\,\text{cm})^2 \approx {{round(PI*a*a/4,1)}}\,\text{cm}^2$. Ecken: $\approx {{round(rest,1)}}\,\text{cm}^2$.
+Der Anteil ist immer gleich: $\dfrac{\pi r^2}{(2r)^2} = \dfrac{\pi}{4} \approx 78{,}5\,\%$.
+```
+
+::: {.hint}
+Der Durchmesser des Kreises ist so lang wie die Seite des Quadrats. Der Anteil hängt nicht von $a$ ab.
+:::

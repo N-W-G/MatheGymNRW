@@ -161,30 +161,108 @@ Beispiel: $r = 3\,\text{cm}$ $\Rightarrow$ $A = \pi \cdot 9 \approx 28{,}3\,\tex
 - $\pi \approx 3{,}14159$ ist irrational. Rechne mit der $\pi$-Taste oder $3{,}14$ (dann Ergebnis runden).
 :::
 
-Runde auf eine Nachkommastelle – kleine Rundungsabweichungen (z. B. mit $\pi \approx 3{,}14$) werden toleriert.
+Rechne in den Aufgaben mit der **π-Taste** deines Taschenrechners. Wer mit $3{,}14$ rechnet, bekommt ein kaum anderes Ergebnis – diese kleine Abweichung wird akzeptiert. Gerundet wird so, wie es in der Aufgabe steht.
 
-## Deine Aufgaben
+## 1 · Umfang berechnen
 
-**Aufgabe 1:** Ein Kreis hat den Radius $5\,\text{cm}$. Berechne Umfang und Fläche.
+Der Umfang ist die Länge der Kreislinie – wie weit du läufst, wenn du einmal um den Kreis herumgehst. Du brauchst nur den Radius oder den Durchmesser.
+
+::: {.merke}
+$u = 2 \cdot \pi \cdot r$ oder $u = \pi \cdot d$
+
+Ist der Durchmesser gegeben, rechnest du ohne Umweg mit $\pi \cdot d$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Umfang aus dem Radius"}
+Ein runder Teller hat den Radius $r = 12\,\text{cm}$. Wie lang ist sein Rand (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Welche Formel passt zum gegebenen Radius?"}
+$u = 2 \cdot \pi \cdot r$
+:::
+
+::: {.schritt}
+Einsetzen: $u = 2 \cdot \pi \cdot 12\,\text{cm}$
+:::
+
+::: {.schritt}
+Mit der π-Taste: $u \approx 75{,}4\,\text{cm}$
+
+::: {.warum}
+Mit $\pi \approx 3{,}14$ kommt $75{,}36\,\text{cm}$ heraus – gerundet ebenfalls $75{,}4\,\text{cm}$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
-#| label: k9-kreis-uf-1
+#| label: k9-kreis-u-1
 #| mode: numeric
-#| tolerance: 1%
-#| field-labels: u, A
-$u \approx$ _[31.4] cm
-$A \approx$ _[78.5] cm²
+#| tolerance: 0.1
+#| zufall: |
+#|   r = 2..15
+#|   PI = 3.14159265
+#|   u = 2*PI*r
+Ein Kreis hat den Radius ${{r}}\,\text{cm}$. Berechne den Umfang (auf eine Nachkommastelle).
+
+$u \approx$ _[{{round(u,1)}}] cm
+#| loesung
+$u = 2 \cdot \pi \cdot {{r}}\,\text{cm} \approx {{round(u,1)}}\,\text{cm}$.
 ```
 
 ::: {.hint}
-$u = 2 \cdot \pi \cdot 5$, $A = \pi \cdot 25$.
+Radius gegeben: $u = 2 \cdot \pi \cdot r$.
 :::
 
-::: {.solution}
-$u \approx 31{,}4\,\text{cm}$, $A \approx 78{,}5\,\text{cm}^2$.
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k9-kreis-u-2
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   d = 4..40
+#|   PI = 3.14159265
+#|   u = PI*d
+Eine runde Dose hat den Durchmesser ${{d}}\,\text{mm}$. Wie lang ist ihr Rand (auf eine Nachkommastelle)?
+
+$u \approx$ _[{{round(u,1)}}] mm
+#| loesung
+Durchmesser gegeben: $u = \pi \cdot {{d}}\,\text{mm} \approx {{round(u,1)}}\,\text{mm}$.
+```
+
+::: {.hint}
+Bei gegebenem Durchmesser gilt $u = \pi \cdot d$ – du musst nichts verdoppeln.
 :::
 
-**Aufgabe 2:** Ein Fahrradreifen hat $70\,\text{cm}$ Durchmesser. Wie weit rollt er bei einer Umdrehung? Wie viele Umdrehungen für $1\,\text{km}$ (ganze Zahl, aufgerundet)?
+**Aufgabe 3** ★★ 🌷 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-u-3
+#| mode: numeric
+#| tolerance: 0.02
+#| zufall: |
+#|   r = 0.5..4.5 schritt 0.5
+#|   PI = 3.14159265
+#|   u = 2*PI*r
+Im Schulgarten wird ein rundes Beet mit dem Radius ${{r}}\,\text{m}$ angelegt. Der Rand wird mit Randsteinen eingefasst. Wie lang ist die Kante, die eingefasst wird (auf zwei Nachkommastellen)?
+
+$u \approx$ _[{{round(u,2)}}] m
+#| loesung
+$u = 2 \cdot \pi \cdot {{r}}\,\text{m} \approx {{round(u,2)}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Kante des Beets ist der Umfang des Kreises.
+:::
+
+**Aufgabe 4** ★★ 🚲 Sachaufgabe
+
+Ein Fahrradreifen hat $70\,\text{cm}$ Durchmesser. Wie weit rollt er bei einer Umdrehung? Wie viele Umdrehungen für $1\,\text{km}$ (ganze Zahl, aufgerundet)?
 
 ```{math-exercise}
 #| label: k9-kreis-uf-2
@@ -203,7 +281,126 @@ $u = \pi \cdot 0{,}7\,\text{m}$.
 $u \approx 2{,}20\,\text{m}$; $1000 : 2{,}199 \approx 454{,}7 \to 455$.
 :::
 
-**Aufgabe 3:** Ein Kreis hat den Umfang $50\,\text{cm}$. Wie groß ist sein Radius?
+**Aufgabe 5** ★★ 🎡 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-u-4
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   r = 20..60 schritt 5
+#|   PI = 3.14159265
+#|   u = 2*PI*r
+Ein Riesenrad hat einen Radius von ${{r}}\,\text{m}$. Welche Strecke legt eine Gondel bei einer vollen Umdrehung zurück (auf ganze Meter gerundet)?
+
+_[{{round(u,0)}}] m
+#| loesung
+$u = 2 \cdot \pi \cdot {{r}}\,\text{m} \approx {{round(u,0)}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Gondel bewegt sich auf einem Kreis – gefragt ist sein Umfang.
+:::
+
+**Aufgabe 6** ★★★ Zwei Kreise vergleichen
+
+```{math-exercise}
+#| label: k9-kreis-u-5
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Unterschied, Faktor
+#| zufall: |
+#|   r = 2..10
+#|   PI = 3.14159265
+#|   dif = 2*PI*r
+Ein Kreis hat den Radius ${{r}}\,\text{cm}$, ein zweiter Kreis den doppelten Radius. Um wie viele Zentimeter ist der Umfang des großen Kreises länger (auf eine Nachkommastelle)? Wievielmal so lang ist er?
+
+Unterschied: _[{{round(dif,1)}}] cm
+Faktor: _[2]-mal
+#| loesung
+Kleiner Kreis: $u_1 = 2 \pi \cdot {{r}}$, großer Kreis: $u_2 = 2 \pi \cdot {{2*r}}$.
+Unterschied: $u_2 - u_1 = 2 \pi \cdot {{r}}\,\text{cm} \approx {{round(dif,1)}}\,\text{cm}$. Der Umfang ist **doppelt** so lang, denn $u$ wächst im gleichen Verhältnis wie $r$.
+```
+
+::: {.hint}
+Berechne beide Umfänge einzeln und vergleiche. Was fällt dir auf?
+:::
+
+## 2 · Umfang rückwärts: Radius oder Durchmesser gesucht
+
+Manchmal ist der Umfang bekannt (mit dem Maßband gemessen) und du willst wissen, wie groß der Kreis ist. Dann stellst du die Formel um.
+
+::: {.merke}
+$d = \dfrac{u}{\pi}$ und $r = \dfrac{u}{2\pi}$
+
+Immer zuerst fragen: Ist $d$ oder $r$ gesucht?
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Durchmesser aus dem Umfang"}
+Um einen Baumstamm lässt sich ein Maßband mit $157\,\text{cm}$ legen. Wie dick ist der Stamm (auf ganze Zentimeter)?
+
+::: {.schritt frage="Ist der Durchmesser oder der Radius gesucht?"}
+Der Durchmesser $d$ („wie dick“).
+:::
+
+::: {.schritt}
+Aus $u = \pi \cdot d$ folgt $d = \dfrac{u}{\pi}$.
+:::
+
+::: {.schritt}
+$d = \dfrac{157\,\text{cm}}{\pi} \approx 50\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k9-kreis-ur-1
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   u = 20..90
+#|   PI = 3.14159265
+#|   d = u/PI
+Ein Kreis hat den Umfang ${{u}}\,\text{cm}$. Wie groß ist sein Durchmesser (auf eine Nachkommastelle)?
+
+$d \approx$ _[{{round(d,1)}}] cm
+#| loesung
+$d = \dfrac{u}{\pi} = \dfrac{ {{u}} }{ \pi }\,\text{cm} \approx {{round(d,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+$u = \pi \cdot d$ – teile durch $\pi$.
+:::
+
+**Aufgabe 8** ★
+
+```{math-exercise}
+#| label: k9-kreis-ur-2
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   u = 20..90
+#|   PI = 3.14159265
+#|   r = u/(2*PI)
+Ein Kreis hat den Umfang ${{u}}\,\text{cm}$. Wie groß ist sein Radius (auf eine Nachkommastelle)?
+
+$r \approx$ _[{{round(r,1)}}] cm
+#| loesung
+$r = \dfrac{u}{2\pi} = \dfrac{ {{u}} }{ 2\pi }\,\text{cm} \approx {{round(r,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+$u = 2 \cdot \pi \cdot r$ – teile durch $2\pi$.
+:::
+
+**Aufgabe 9** ★★
+
+Ein Kreis hat den Umfang $50\,\text{cm}$. Wie groß ist sein Radius?
 
 ```{math-exercise}
 #| label: k9-kreis-uf-3
@@ -220,7 +417,220 @@ $r = \frac{u}{2\pi}$.
 $r \approx 7{,}96 \approx 8{,}0\,\text{cm}$.
 :::
 
-**Aufgabe 4:** Eine Pizza mit $30\,\text{cm}$ Durchmesser kostet $9\,€$, eine mit $40\,\text{cm}$ kostet $14\,€$. Wie viel cm² Pizza bekommt man jeweils pro Euro? (ganze Zahlen)
+**Aufgabe 10** ★★ 🌳 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-ur-3
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   u = 80..250 schritt 10
+#|   PI = 3.14159265
+#|   d = u/PI
+Ein Förster legt ein Maßband um einen Baumstamm und liest einen Umfang von ${{u}}\,\text{cm}$ ab. Wie dick (Durchmesser) ist der Stamm, wenn man ihn als Kreis ansieht (auf eine Nachkommastelle)?
+
+$d \approx$ _[{{round(d,1)}}] cm
+#| loesung
+$d = \dfrac{u}{\pi} = \dfrac{ {{u}} }{ \pi }\,\text{cm} \approx {{round(d,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Gesucht ist der Durchmesser, nicht der Radius.
+:::
+
+**Aufgabe 11** ★★★ 🚲 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-ur-4
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   d = {50, 60, 65, 70, 75}
+#|   n = {50, 100, 200}
+#|   PI = 3.14159265
+#|   s = round(n*PI*d/100,1)
+Ein Rad legt in ${{n}}$ Umdrehungen ${{s}}\,\text{m}$ zurück. Wie groß ist der Durchmesser des Rades (auf ganze Zentimeter)?
+
+$d \approx$ _[{{d}}] cm
+#| loesung
+Strecke pro Umdrehung: ${{s}}\,\text{m} : {{n}} = {{round(s/n,4)}}\,\text{m}$ (das ist der Umfang).
+$d = \dfrac{u}{\pi} \approx {{round(s/n/PI*100,1)}}\,\text{cm} \approx {{d}}\,\text{cm}$.
+```
+
+::: {.hint}
+Erst den Umfang aus der Strecke pro Umdrehung bestimmen, dann $d = u : \pi$. Achtung: Meter in Zentimeter umrechnen.
+:::
+
+**Aufgabe 12** ★★★ 🌍 Sachaufgabe
+
+Der Erdumfang am Äquator beträgt etwa $40\,000\,\text{km}$. Wie groß ist der Erdradius (auf ganze Kilometer)?
+
+```{math-exercise}
+#| label: k9-kreis-ur-5
+#| mode: numeric
+#| tolerance: 1%
+$r \approx$ _[6366] km
+```
+
+::: {.hint}
+Wie bei jedem Kreis gilt $r = \frac{u}{2\pi}$.
+:::
+
+::: {.solution}
+$r = \dfrac{40\,000}{2\pi}\,\text{km} \approx 6\,366\,\text{km}$.
+:::
+
+## 3 · Flächeninhalt berechnen
+
+Der Flächeninhalt sagt, wie viel Platz der Kreis ausfüllt. Hier steckt der Radius **im Quadrat** – und die Formel braucht immer den Radius, nie den Durchmesser.
+
+::: {.merke}
+$A = \pi \cdot r^2$
+
+Ist der Durchmesser gegeben: erst halbieren, dann einsetzen.
+
+Einheiten: Längen in cm → Fläche in cm².
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fläche aus dem Durchmesser"}
+Ein Teller hat den Durchmesser $d = 24\,\text{cm}$. Wie groß ist seine Fläche (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Welcher Wert gehört in die Formel?"}
+Der Radius: $r = 24\,\text{cm} : 2 = 12\,\text{cm}$.
+:::
+
+::: {.schritt}
+$A = \pi \cdot r^2 = \pi \cdot (12\,\text{cm})^2 = \pi \cdot 144\,\text{cm}^2$
+:::
+
+::: {.schritt}
+$A \approx 452{,}4\,\text{cm}^2$
+
+::: {.warum}
+Beim Quadrieren wird auch die Einheit quadriert: $\text{cm} \cdot \text{cm} = \text{cm}^2$. Zuerst $12^2$, dann mal $\pi$ – nicht $(\pi \cdot 12)^2$!
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★
+
+```{math-exercise}
+#| label: k9-kreis-fl-1
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..12
+#|   PI = 3.14159265
+#|   A = PI*r*r
+Ein Kreis hat den Radius ${{r}}\,\text{cm}$. Berechne den Flächeninhalt (auf eine Nachkommastelle).
+
+$A \approx$ _[{{round(A,1)}}] cm²
+#| loesung
+$A = \pi \cdot r^2 = \pi \cdot {{r}}^2\,\text{cm}^2 \approx {{round(A,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+$A = \pi \cdot r^2$ – erst $r \cdot r$, dann mal $\pi$.
+:::
+
+**Aufgabe 14** ★ Beides zusammen
+
+Ein Kreis hat den Radius $5\,\text{cm}$. Berechne Umfang und Fläche.
+
+```{math-exercise}
+#| label: k9-kreis-uf-1
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: u, A
+$u \approx$ _[31.4] cm
+$A \approx$ _[78.5] cm²
+```
+
+::: {.hint}
+$u = 2 \cdot \pi \cdot 5$, $A = \pi \cdot 25$.
+:::
+
+::: {.solution}
+$u \approx 31{,}4\,\text{cm}$, $A \approx 78{,}5\,\text{cm}^2$.
+:::
+
+**Aufgabe 15** ★★
+
+```{math-exercise}
+#| label: k9-kreis-fl-2
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   d = 6..40 schritt 2
+#|   PI = 3.14159265
+#|   r = d/2
+#|   A = PI*r*r
+Ein Kreis hat den Durchmesser ${{d}}\,\text{cm}$. Berechne den Flächeninhalt (auf eine Nachkommastelle).
+
+$A \approx$ _[{{round(A,1)}}] cm²
+#| loesung
+Radius: $r = {{d}}\,\text{cm} : 2 = {{r}}\,\text{cm}$.
+$A = \pi \cdot {{r}}^2\,\text{cm}^2 \approx {{round(A,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Die Formel braucht den Radius – halbiere zuerst den Durchmesser.
+:::
+
+**Aufgabe 16** ★★ 💦 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-fl-3
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 3..9
+#|   PI = 3.14159265
+#|   A = PI*r*r
+Ein Rasensprenger in der Mitte einer Wiese bewässert einen Kreis mit dem Radius ${{r}}\,\text{m}$. Wie viele Quadratmeter Rasen werden gleichzeitig bewässert (auf ganze m² gerundet)?
+
+_[{{round(A,0)}}] m²
+#| loesung
+$A = \pi \cdot {{r}}^2\,\text{m}^2 \approx {{round(A,0)}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Das Wasser reicht bis zum Rand des Kreises – $r$ ist die Reichweite.
+:::
+
+**Aufgabe 17** ★★ 🌿 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-fl-4
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   d = 2..6
+#|   k = {2, 3}
+#|   PI = 3.14159265
+#|   A = PI*(d/2)*(d/2)
+#|   bedingung: A/k - floor(A/k) > 0.1
+#|   bedingung: A/k - floor(A/k) < 0.9
+#|   n = ceil(A/k)
+Ein rundes Beet mit dem Durchmesser ${{d}}\,\text{m}$ soll mit Rindenmulch bedeckt werden. Ein Sack reicht für ${{k}}\,\text{m}^2$. Wie viele Säcke musst du kaufen?
+
+_[{{n}}] Säcke
+#| loesung
+$A = \pi \cdot ({{d/2}}\,\text{m})^2 \approx {{round(A,2)}}\,\text{m}^2$.
+${{round(A,2)}} : {{k}} \approx {{round(A/k,2)}}$, also ${{n}}$ Säcke (aufrunden, sonst reicht es nicht).
+```
+
+::: {.hint}
+Rechne die Fläche aus, teile durch die Fläche pro Sack – und runde **auf**.
+:::
+
+**Aufgabe 18** ★★ 🍕 Sachaufgabe
+
+Eine Pizza mit $30\,\text{cm}$ Durchmesser kostet $9\,€$, eine mit $40\,\text{cm}$ kostet $14\,€$. Wie viel cm² Pizza bekommt man jeweils pro Euro? (ganze Zahlen)
 
 ```{math-exercise}
 #| label: k9-kreis-uf-4
@@ -239,7 +649,150 @@ Fläche: $\pi \cdot 15^2$ bzw. $\pi \cdot 20^2$.
 $707 : 9 \approx 79$; $1257 : 14 \approx 90$ – die große lohnt sich mehr.
 :::
 
-**Aufgabe 5:** ⭐ Verdoppelt man den Radius eines Kreises, wird die Fläche wie viel-mal so groß?
+**Aufgabe 19** ★★★ Flächenzuwachs
+
+```{math-exercise}
+#| label: k9-kreis-fl-5
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..8
+#|   PI = 3.14159265
+#|   neu = PI*(r+1)*(r+1)
+#|   alt = PI*r*r
+#|   z = neu - alt
+Ein kreisrundes Beet hat den Radius ${{r}}\,\text{m}$. Es wird rundherum um $1\,\text{m}$ vergrößert. Um wie viele Quadratmeter wächst die Fläche (auf eine Nachkommastelle)?
+
+_[{{round(z,1)}}] m²
+#| loesung
+Vorher: $\pi \cdot {{r}}^2 \approx {{round(alt,1)}}\,\text{m}^2$. Nachher: $\pi \cdot {{r+1}}^2 \approx {{round(neu,1)}}\,\text{m}^2$.
+Zuwachs: ${{round(neu,1)}} - {{round(alt,1)}} \approx {{round(z,1)}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Der neue Radius ist $r + 1$. Rechne beide Flächen aus und bilde die Differenz.
+:::
+
+## 4 · Flächeninhalt rückwärts: Radius gesucht
+
+Ist die Fläche gegeben, rechnest du rückwärts: erst durch $\pi$ teilen, dann die **Wurzel** ziehen.
+
+::: {.merke}
+$r = \sqrt{\dfrac{A}{\pi}}$ und $d = 2r$
+
+Taschenrechner: erst $A : \pi$, Ergebnis mit $\sqrt{\ \ }$, dann – falls gefragt – verdoppeln.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Radius aus der Fläche"}
+Ein Kreis hat die Fläche $A = 100\,\text{cm}^2$. Wie groß ist sein Radius (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Wie lautet die Formel, die du umstellen musst?"}
+$A = \pi \cdot r^2$
+:::
+
+::: {.schritt}
+Durch $\pi$ teilen: $r^2 = \dfrac{100}{\pi} \approx 31{,}83$
+:::
+
+::: {.schritt}
+Wurzel ziehen: $r = \sqrt{31{,}83} \approx 5{,}6\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 20** ★★
+
+```{math-exercise}
+#| label: k9-kreis-fr-1
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   r = 3..15
+#|   PI = 3.14159265
+#|   A = round(PI*r*r,0)
+Ein Kreis hat den Flächeninhalt ${{A}}\,\text{cm}^2$. Wie groß ist sein Radius (auf eine Nachkommastelle)?
+
+$r \approx$ _[{{r}}] cm
+#| loesung
+$r^2 = \dfrac{ {{A}} }{ \pi } \approx {{round(A/PI,2)}}$, also $r = \sqrt{ {{round(A/PI,2)}} } \approx {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Erst durch $\pi$ teilen, dann die Wurzel ziehen.
+:::
+
+**Aufgabe 21** ★★
+
+```{math-exercise}
+#| label: k9-kreis-fr-2
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   r = 3..15
+#|   PI = 3.14159265
+#|   A = round(PI*r*r,0)
+#|   d = 2*r
+Ein Kreis hat den Flächeninhalt ${{A}}\,\text{cm}^2$. Wie groß ist sein **Durchmesser** (auf eine Nachkommastelle)?
+
+$d \approx$ _[{{d}}] cm
+#| loesung
+$r = \sqrt{ {{A}} : \pi } \approx {{r}}\,\text{cm}$, also $d = 2 \cdot r = {{d}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Formel liefert zuerst den Radius. Gefragt ist aber der Durchmesser.
+:::
+
+**Aufgabe 22** ★★ 🛋️ Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-fr-3
+#| mode: numeric
+#| tolerance: 0.02
+#| zufall: |
+#|   A = {3, 4, 5, 6, 7, 8, 9, 10, 12}
+#|   PI = 3.14159265
+#|   d = 2*sqrt(A/PI)
+Ein runder Teppich soll genau ${{A}}\,\text{m}^2$ groß sein. Welchen Durchmesser hat er (auf zwei Nachkommastellen)?
+
+$d \approx$ _[{{round(d,2)}}] m
+#| loesung
+$r = \sqrt{ {{A}} : \pi } \approx {{round(d/2,3)}}\,\text{m}$, also $d = 2r \approx {{round(d,2)}}\,\text{m}$.
+```
+
+::: {.hint}
+Wurzel ziehen liefert den Radius – am Ende verdoppeln.
+:::
+
+**Aufgabe 23** ★★★ Vom Umfang zur Fläche
+
+```{math-exercise}
+#| label: k9-kreis-fr-4
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 3..12
+#|   PI = 3.14159265
+#|   u = round(2*PI*r,1)
+#|   A = PI*r*r
+Ein Kreis hat den Umfang ${{u}}\,\text{cm}$. Wie groß ist sein Flächeninhalt (auf eine Nachkommastelle)?
+
+$A \approx$ _[{{round(A,1)}}] cm²
+#| loesung
+Zuerst der Radius: $r = \dfrac{u}{2\pi} = \dfrac{ {{u}} }{ 2\pi } \approx {{r}}\,\text{cm}$.
+Dann die Fläche: $A = \pi \cdot {{r}}^2\,\text{cm}^2 \approx {{round(A,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Zwei Schritte: aus dem Umfang den Radius bestimmen, dann mit dem Radius die Fläche.
+:::
+
+**Aufgabe 24** ⭐ Knobelaufgabe
+
+Verdoppelt man den Radius eines Kreises, wird die Fläche wie viel-mal so groß?
 
 ```{math-exercise}
 #| label: k9-kreis-uf-5

@@ -1,0 +1,491 @@
+---
+title: "Kreisbogen und Kreissektor"
+description: "Bogenlänge und Fläche eines Kreisausschnitts aus dem Winkel berechnen."
+engine: markdown
+---
+
+Eine Pizza wird in Stücke geschnitten, ein Scheibenwischer fegt nur einen Teil der Scheibe, eine Gleiskurve ist nur ein Stück eines Kreises. Immer geht es um einen **Anteil** des Kreises. Den Anteil liefert der **Mittelpunktswinkel** $\alpha$: Der volle Kreis hat $360^\circ$, ein Stück mit $\alpha$ ist der Bruchteil $\dfrac{\alpha}{360^\circ}$ davon.
+
+Rechne mit der **π-Taste**; wer mit $3{,}14$ rechnet, wird ebenfalls akzeptiert.
+
+## 1 · Kreisbogen
+
+{{< include _svg/bogen.html >}}
+
+Der **Kreisbogen** $b$ ist das Stück der Kreislinie zwischen den beiden Schenkeln des Winkels $\alpha$.
+
+::: {.merke}
+$b = \dfrac{\alpha}{360^\circ} \cdot 2\pi r$
+
+Beispiele: $\alpha = 90^\circ$ ist ein Viertel, $\alpha = 180^\circ$ ein halber Kreis, $\alpha = 60^\circ$ ein Sechstel.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Bogenlänge berechnen"}
+Ein Kreis hat den Radius $r = 6\,\text{cm}$. Wie lang ist der Bogen zum Winkel $\alpha = 60^\circ$ (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Welchen Bruchteil des Kreises bildet der Winkel?"}
+$\dfrac{60^\circ}{360^\circ} = \dfrac{1}{6}$
+:::
+
+::: {.schritt}
+Voller Umfang: $u = 2\pi \cdot 6\,\text{cm} \approx 37{,}7\,\text{cm}$
+:::
+
+::: {.schritt}
+Bogen: $b = \dfrac{1}{6} \cdot 37{,}7\,\text{cm} \approx 6{,}3\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k9-kreis-bs-1
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   r = 2..12
+#|   w = {60, 90, 120, 180}
+#|   PI = 3.14159265
+#|   b = w/360*2*PI*r
+Ein Kreis hat den Radius ${{r}}\,\text{cm}$. Wie lang ist der Bogen zum Winkel $\alpha = {{w}}^\circ$ (auf eine Nachkommastelle)?
+
+$b \approx$ _[{{round(b,1)}}] cm
+#| loesung
+Voller Umfang: $2\pi \cdot {{r}} \approx {{round(2*PI*r,1)}}\,\text{cm}$. Anteil: $\dfrac{ {{w}} }{ 360 }$.
+$b = \dfrac{ {{w}} }{ 360 } \cdot 2\pi \cdot {{r}}\,\text{cm} \approx {{round(b,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Anteil des Kreises bestimmen, dann mit dem vollen Umfang multiplizieren.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k9-kreis-bs-2
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   r = 3..10
+#|   w = {40, 50, 70, 80, 100, 130, 150, 200}
+#|   PI = 3.14159265
+#|   b = w/360*2*PI*r
+Ein Kreis hat den Radius ${{r}}\,\text{cm}$. Wie lang ist der Bogen zum Winkel $\alpha = {{w}}^\circ$ (auf eine Nachkommastelle)?
+
+$b \approx$ _[{{round(b,1)}}] cm
+#| loesung
+$b = \dfrac{ {{w}} }{ 360 } \cdot 2\pi \cdot {{r}}\,\text{cm} \approx {{round(b,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Der Bruch $\frac{\alpha}{360}$ muss nicht schön sein – rechne direkt mit dem Taschenrechner.
+:::
+
+**Aufgabe 3** ★★ 🚗 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-bs-3
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   r = {40, 45, 50, 55, 60}
+#|   w = {100, 110, 120, 130}
+#|   PI = 3.14159265
+#|   b = w/360*2*PI*r
+Der Wischerarm eines Autos ist ${{r}}\,\text{cm}$ lang und schwenkt über einen Winkel von ${{w}}^\circ$. Welchen Weg legt die Spitze des Wischers bei einem Hub zurück (auf ganze Zentimeter)?
+
+_[{{round(b,0)}}] cm
+#| loesung
+Die Spitze bewegt sich auf einem Kreisbogen: $b = \dfrac{ {{w}} }{ 360 } \cdot 2\pi \cdot {{r}}\,\text{cm} \approx {{round(b,0)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Länge des Wischerarms ist der Radius der Kreisbahn.
+:::
+
+**Aufgabe 4** ★★ 🚆 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-bs-4
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   r = {200, 250, 300, 400, 500}
+#|   w = {20, 30, 40, 50, 60}
+#|   PI = 3.14159265
+#|   b = w/360*2*PI*r
+Eine Bahnstrecke macht eine Kurve, die ein Kreisbogen mit dem Radius ${{r}}\,\text{m}$ ist. Der Bogen überstreicht einen Winkel von ${{w}}^\circ$. Wie lang ist das Gleis in der Kurve (auf ganze Meter)?
+
+_[{{round(b,0)}}] m
+#| loesung
+$b = \dfrac{ {{w}} }{ 360 } \cdot 2\pi \cdot {{r}}\,\text{m} \approx {{round(b,0)}}\,\text{m}$.
+```
+
+::: {.hint}
+Winkel durch $360$, mal vollem Umfang.
+:::
+
+**Aufgabe 5** ★★★ Winkel gesucht
+
+```{math-exercise}
+#| label: k9-kreis-bs-5
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   r = 4..12
+#|   w = {30, 45, 60, 75, 90, 120, 150, 210, 240}
+#|   PI = 3.14159265
+#|   b = round(w/360*2*PI*r,1)
+Ein Kreisbogen mit dem Radius ${{r}}\,\text{cm}$ ist ${{b}}\,\text{cm}$ lang. Zu welchem Winkel $\alpha$ gehört er (auf ganze Grad)?
+
+$\alpha \approx$ _[{{w}}] °
+#| loesung
+Voller Umfang: $2\pi \cdot {{r}} \approx {{round(2*PI*r,2)}}\,\text{cm}$. Anteil: ${{b}} : {{round(2*PI*r,2)}} \approx {{round(b/(2*PI*r),3)}}$.
+$\alpha \approx {{round(b/(2*PI*r),3)}} \cdot 360^\circ \approx {{w}}^\circ$.
+```
+
+::: {.hint}
+Welchen Bruchteil des ganzen Umfangs macht der Bogen aus? Mal $360^\circ$ ergibt den Winkel.
+:::
+
+**Aufgabe 6** ★★★ Radius gesucht
+
+```{math-exercise}
+#| label: k9-kreis-bs-6
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   r = 3..15
+#|   w = {45, 60, 90, 120, 180}
+#|   PI = 3.14159265
+#|   b = round(w/360*2*PI*r,1)
+Ein Kreisbogen zum Winkel $\alpha = {{w}}^\circ$ ist ${{b}}\,\text{cm}$ lang. Wie groß ist der Radius (auf eine Nachkommastelle)?
+
+$r \approx$ _[{{r}}] cm
+#| loesung
+${{b}}\,\text{cm}$ sind $\dfrac{ {{w}} }{ 360 }$ des Umfangs. Voller Umfang: ${{b}} \cdot \dfrac{360}{ {{w}} } \approx {{round(b*360/w,2)}}\,\text{cm}$.
+$r = \dfrac{u}{2\pi} \approx {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Erst den ganzen Umfang ausrechnen (Bogen durch Anteil), dann daraus den Radius.
+:::
+
+## 2 · Kreissektor (Kreisausschnitt)
+
+{{< include _svg/sektor.html >}}
+
+Der **Kreissektor** ist das „Tortenstück“: Er wird vom Bogen und den zwei Radien begrenzt. Seine Fläche ist derselbe Bruchteil der Kreisfläche wie der Bogen am Umfang.
+
+::: {.merke}
+$A = \dfrac{\alpha}{360^\circ} \cdot \pi r^2$
+
+Rand eines Sektors: $u = b + 2r$ (Bogen plus zwei Radien).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fläche eines Pizzastücks"}
+Eine Pizza mit $30\,\text{cm}$ Durchmesser wird in 8 gleiche Stücke geschnitten. Wie groß ist ein Stück (auf ganze cm²)?
+
+::: {.schritt frage="Welcher Winkel gehört zu einem Stück?"}
+$360^\circ : 8 = 45^\circ$, also $\dfrac{1}{8}$ des Kreises.
+:::
+
+::: {.schritt}
+Radius: $r = 30\,\text{cm} : 2 = 15\,\text{cm}$. Ganze Pizza: $\pi \cdot 15^2 \approx 707\,\text{cm}^2$
+:::
+
+::: {.schritt}
+Ein Stück: $A = \dfrac{1}{8} \cdot 707\,\text{cm}^2 \approx 88\,\text{cm}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k9-kreis-bs-7
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..12
+#|   w = {60, 90, 120, 180}
+#|   PI = 3.14159265
+#|   A = w/360*PI*r*r
+Ein Kreissektor hat den Radius ${{r}}\,\text{cm}$ und den Winkel $\alpha = {{w}}^\circ$. Berechne seine Fläche (auf eine Nachkommastelle).
+
+$A \approx$ _[{{round(A,1)}}] cm²
+#| loesung
+Ganzer Kreis: $\pi \cdot {{r}}^2 \approx {{round(PI*r*r,1)}}\,\text{cm}^2$.
+$A = \dfrac{ {{w}} }{ 360 } \cdot \pi \cdot {{r}}^2\,\text{cm}^2 \approx {{round(A,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Fläche des ganzen Kreises mal Anteil $\frac{\alpha}{360}$.
+:::
+
+**Aufgabe 8** ★
+
+```{math-exercise}
+#| label: k9-kreis-bs-8
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 3..10
+#|   w = {40, 50, 70, 80, 100, 130, 150, 200}
+#|   PI = 3.14159265
+#|   A = w/360*PI*r*r
+Ein Kreissektor hat den Radius ${{r}}\,\text{cm}$ und den Winkel $\alpha = {{w}}^\circ$. Berechne seine Fläche (auf eine Nachkommastelle).
+
+$A \approx$ _[{{round(A,1)}}] cm²
+#| loesung
+$A = \dfrac{ {{w}} }{ 360 } \cdot \pi \cdot {{r}}^2\,\text{cm}^2 \approx {{round(A,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+$A = \frac{\alpha}{360^\circ} \cdot \pi r^2$ – die Fläche braucht $r^2$, nicht $r$.
+:::
+
+**Aufgabe 9** ★★ 🍕 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-bs-9
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   d = {28, 30, 32, 36}
+#|   n = {6, 8, 10, 12}
+#|   PI = 3.14159265
+#|   A = PI*(d/2)*(d/2)/n
+Eine Pizza mit ${{d}}\,\text{cm}$ Durchmesser wird in ${{n}}$ gleich große Stücke geschnitten. Wie groß ist ein Stück (auf ganze cm²)?
+
+_[{{round(A,0)}}] cm²
+#| loesung
+Winkel: $360^\circ : {{n}} = {{360/n}}^\circ$. Radius: ${{d/2}}\,\text{cm}$.
+$A = \dfrac{1}{ {{n}} } \cdot \pi \cdot {{d/2}}^2\,\text{cm}^2 \approx {{round(A,0)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Bei gleich großen Stücken ist jedes Stück ein Bruchteil der ganzen Pizza.
+:::
+
+**Aufgabe 10** ★★ 💦 Sachaufgabe
+
+```{math-exercise}
+#| label: k9-kreis-bs-10
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 4..9
+#|   w = {90, 120, 150, 180, 210, 270}
+#|   PI = 3.14159265
+#|   A = w/360*PI*r*r
+Ein Rasensprenger steht an einer Hausecke und schwenkt nur über einen Winkel von ${{w}}^\circ$. Seine Reichweite beträgt ${{r}}\,\text{m}$. Wie viele Quadratmeter Rasen bewässert er (auf ganze m²)?
+
+_[{{round(A,0)}}] m²
+#| loesung
+Die bewässerte Fläche ist ein Kreissektor: $A = \dfrac{ {{w}} }{ 360 } \cdot \pi \cdot {{r}}^2\,\text{m}^2 \approx {{round(A,0)}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Reichweite = Radius, Schwenkwinkel = Mittelpunktswinkel.
+:::
+
+**Aufgabe 11** ★★ Rand eines Sektors
+
+```{math-exercise}
+#| label: k9-kreis-bs-11
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   r = 3..12
+#|   w = {45, 60, 90, 120, 135, 150}
+#|   PI = 3.14159265
+#|   b = w/360*2*PI*r
+#|   u = b + 2*r
+Ein Kreissektor hat den Radius ${{r}}\,\text{cm}$ und den Winkel $\alpha = {{w}}^\circ$. Wie lang ist sein gesamter Rand (Bogen und beide Radien), auf eine Nachkommastelle?
+
+$u \approx$ _[{{round(u,1)}}] cm
+#| loesung
+Bogen: $b = \dfrac{ {{w}} }{ 360 } \cdot 2\pi \cdot {{r}}\,\text{cm} \approx {{round(b,1)}}\,\text{cm}$. Zwei Radien: $2 \cdot {{r}} = {{2*r}}\,\text{cm}$.
+$u \approx {{round(u,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Der Rand besteht aus drei Linien: einem Bogen und zwei geraden Strecken.
+:::
+
+**Aufgabe 12** ★★★ Winkel gesucht
+
+```{math-exercise}
+#| label: k9-kreis-bs-12
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   r = 4..12
+#|   w = {30, 45, 60, 75, 90, 120, 150, 210, 240}
+#|   PI = 3.14159265
+#|   A = round(w/360*PI*r*r,1)
+Ein Kreissektor mit dem Radius ${{r}}\,\text{cm}$ hat die Fläche $A = {{A}}\,\text{cm}^2$. Wie groß ist der Winkel $\alpha$ (auf ganze Grad)?
+
+$\alpha \approx$ _[{{w}}] °
+#| loesung
+Ganzer Kreis: $\pi \cdot {{r}}^2 \approx {{round(PI*r*r,2)}}\,\text{cm}^2$. Anteil: ${{A}} : {{round(PI*r*r,2)}} \approx {{round(A/(PI*r*r),3)}}$.
+$\alpha \approx {{round(A/(PI*r*r),3)}} \cdot 360^\circ \approx {{w}}^\circ$.
+```
+
+::: {.hint}
+Welchen Bruchteil der Kreisfläche hat der Sektor? Mal $360^\circ$ ergibt den Winkel.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt musst du selbst erkennen, was gefragt ist: Geht es um eine **Länge** (Umfang, Bogen, Rand) oder um eine **Fläche**? Und ist es ein ganzer Kreis oder nur ein Teil davon?
+
+::: {.merke}
+- Länge → $u = 2\pi r$ bzw. $b = \dfrac{\alpha}{360^\circ} \cdot 2\pi r$
+- Fläche → $A = \pi r^2$ bzw. $A = \dfrac{\alpha}{360^\circ} \cdot \pi r^2$
+- Durchmesser gegeben? Erst halbieren.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Länge oder Fläche?"}
+Ein Springbrunnen ist rund mit dem Durchmesser $4\,\text{m}$. Der Rand soll mit einer Kette abgesperrt werden. Wie lang muss die Kette sein (auf ganze Zentimeter)?
+
+::: {.schritt frage="Länge oder Fläche – und welche Formel?"}
+Der Rand ist eine **Länge**: Umfang $u = \pi \cdot d$.
+:::
+
+::: {.schritt}
+$u = \pi \cdot 4\,\text{m} \approx 12{,}57\,\text{m} \approx 1\,257\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 13** ★★ 🌷 Beet
+
+Ein rundes Beet hat einen Durchmesser von $3\,\text{m}$. Es wird mit einem Zaun umgeben (Länge in Metern, auf zwei Nachkommastellen). Außerdem soll neue Erde aufgebracht werden; ein Sack reicht für $2\,\text{m}^2$. Wie viele Säcke werden gebraucht?
+
+```{math-exercise}
+#| label: k9-kreis-bs-13
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: Zaun, Säcke
+Zaun: _[9.42] m
+Säcke: _[4]
+```
+
+::: {.hint}
+Zaun = Länge (Umfang), Erde = Fläche. Säcke aufrunden.
+:::
+
+::: {.solution}
+Zaun: $u = \pi \cdot 3 \approx 9{,}42\,\text{m}$. Fläche: $\pi \cdot 1{,}5^2 \approx 7{,}07\,\text{m}^2$; $7{,}07 : 2 \approx 3{,}5$, also $4$ Säcke.
+:::
+
+**Aufgabe 14** ★★ 🎂 Torte
+
+Eine Torte hat den Durchmesser $26\,\text{cm}$ und wird in 12 gleiche Stücke geschnitten. Wie lang ist der Bogenrand eines Stücks (auf eine Nachkommastelle) und wie groß ist die Fläche eines Stücks (auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k9-kreis-bs-14
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Bogen, Fläche
+Bogen: _[6.8] cm
+Fläche: _[44.2] cm²
+```
+
+::: {.hint}
+Jedes Stück hat den Winkel $360^\circ : 12$. Der Bogen ist eine Länge, die Fläche ein Sektor.
+:::
+
+::: {.solution}
+$r = 13\,\text{cm}$. Bogen: $\dfrac{1}{12} \cdot 2\pi \cdot 13 \approx 6{,}8\,\text{cm}$. Fläche: $\dfrac{1}{12} \cdot \pi \cdot 13^2 \approx 44{,}2\,\text{cm}^2$.
+:::
+
+**Aufgabe 15** ★★ 🛋️ Tischdecke
+
+Ein runder Tisch hat einen Durchmesser von $120\,\text{cm}$. Die Tischdecke hängt rundherum $20\,\text{cm}$ über. Wie viel Stoff wird für die Decke gebraucht (in m², auf zwei Nachkommastellen)? Wie lang ist der Saum am Rand der Decke (in m, auf zwei Nachkommastellen)?
+
+```{math-exercise}
+#| label: k9-kreis-bs-15
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: Stoff, Saum
+Stoff: _[2.01] m²
+Saum: _[5.03] m
+```
+
+::: {.hint}
+Die Decke ist ein Kreis mit dem Radius „Tischradius plus Überhang“ – Zentimeter in Meter umrechnen.
+:::
+
+::: {.solution}
+$R = 60 + 20 = 80\,\text{cm} = 0{,}8\,\text{m}$. Stoff: $\pi \cdot 0{,}8^2 \approx 2{,}01\,\text{m}^2$. Saum: $2\pi \cdot 0{,}8 \approx 5{,}03\,\text{m}$.
+:::
+
+**Aufgabe 16** ★★★ 🚙 Scheibenwischer
+
+Ein Scheibenwischer schwenkt über einen Winkel von $110^\circ$. Das Wischerblatt beginnt $15\,\text{cm}$ und endet $55\,\text{cm}$ vom Drehpunkt entfernt. Wie groß ist die gewischte Fläche (auf ganze cm²)?
+
+```{math-exercise}
+#| label: k9-kreis-bs-16
+#| mode: numeric
+#| tolerance: 1%
+_[2688] cm²
+```
+
+::: {.hint}
+Großer Sektor ($r = 55\,\text{cm}$) minus kleiner Sektor ($r = 15\,\text{cm}$) – beide mit dem Winkel $110^\circ$.
+:::
+
+::: {.solution}
+$\dfrac{110}{360} \cdot \pi \cdot (55^2 - 15^2)\,\text{cm}^2 = \dfrac{110}{360} \cdot \pi \cdot 2800\,\text{cm}^2 \approx 2\,688\,\text{cm}^2$.
+:::
+
+**Aufgabe 17** ★★★ 🐑 Weide
+
+Ein Schaf ist mit einer $4\,\text{m}$ langen Leine an einem Pfahl direkt an einer geraden Mauer angebunden, sodass es nur auf einer Seite der Mauer grasen kann. Wie groß ist die Fläche, auf der es fressen kann (auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k9-kreis-bs-17
+#| mode: numeric
+#| tolerance: 1%
+_[25.1] m²
+```
+
+::: {.hint}
+Auf der freien Seite der Mauer kann sich das Schaf in einem Halbkreis bewegen.
+:::
+
+::: {.solution}
+Halbkreis mit $r = 4\,\text{m}$: $\dfrac{1}{2} \cdot \pi \cdot 4^2\,\text{m}^2 \approx 25{,}1\,\text{m}^2$.
+:::
+
+**Aufgabe 18** ⭐ Knobelaufgabe
+
+Ein Kreisbogen ist genau so lang wie der Radius des Kreises ($b = r$). Wie groß ist der zugehörige Winkel $\alpha$ (auf eine Nachkommastelle)? Hängt er vom Radius ab?
+
+```{math-exercise}
+#| label: k9-kreis-bs-18
+#| mode: numeric
+#| tolerance: 0.1
+$\alpha \approx$ _[57.3] °
+```
+
+::: {.hint}
+Setze $r = \frac{\alpha}{360^\circ} \cdot 2\pi r$ an. Was passiert mit dem $r$ auf beiden Seiten?
+:::
+
+::: {.solution}
+$r = \dfrac{\alpha}{360^\circ} \cdot 2\pi r$. Das $r$ kürzt sich: $\alpha = \dfrac{360^\circ}{2\pi} \approx 57{,}3^\circ$ – unabhängig vom Radius. Dieser Winkel heißt später in der Trigonometrie „1 im Bogenmaß“.
+:::
