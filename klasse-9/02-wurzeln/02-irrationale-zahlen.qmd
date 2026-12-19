@@ -1,0 +1,444 @@
+---
+title: "Irrationale Zahlen"
+description: "Zahlenmengen, abbrechende und periodische Dezimalzahlen, √2 und andere irrationale Zahlen."
+engine: markdown
+---
+
+Mit $\sqrt{2}$ stößt du an eine Grenze: Diese Zahl lässt sich **nicht** als Bruch schreiben. Hier lernst du, welche Zahlen es
+überhaupt gibt, wie man Brüche und Dezimalzahlen ineinander umwandelt und woran man irrationale Zahlen erkennt.
+
+## 1 · Zahlenmengen
+
+::: {.merke}
+- $\mathbb{N}$: natürliche Zahlen $0, 1, 2, \dots$ · $\mathbb{Z}$: ganze Zahlen $\dots, -1, 0, 1, \dots$
+- $\mathbb{Q}$: **rationale** Zahlen = alle Zahlen, die sich als Bruch $\frac{p}{q}$ schreiben lassen.
+- $\mathbb{R}$: **reelle** Zahlen = alle Punkte des Zahlenstrahls. Dazu gehören auch die **irrationalen** Zahlen (z. B. $\sqrt{2}$, $\pi$).
+- Es gilt $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$.
+- Kriterium: $\sqrt{n}$ ist **irrational**, wenn $n$ keine Quadratzahl ist (z. B. $\sqrt{30}$); ist $n$ eine Quadratzahl, geht die Wurzel auf.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zahlen einordnen"}
+In welche **kleinste** Menge gehört jede der Zahlen $-3$, $0{,}25$, $\sqrt{9}$ und $\sqrt{5}$?
+
+::: {.schritt frage="Was ist mit −3?"}
+Negativ, aber ohne Komma: $-3 \in \mathbb{Z}$.
+:::
+
+::: {.schritt}
+$0{,}25 = \frac{1}{4}$ ist ein Bruch, also $0{,}25 \in \mathbb{Q}$.
+:::
+
+::: {.schritt}
+$\sqrt{9} = 3$ ist eine natürliche Zahl, also $\sqrt{9} \in \mathbb{N}$. Die Wurzel sieht nur „gefährlich“ aus.
+:::
+
+::: {.schritt}
+$\sqrt{5}$ liegt zwischen 2 und 3, ist aber keine Quadratzahl-Wurzel: $\sqrt{5}$ ist **irrational**, also nur in $\mathbb{R}$.
+:::
+:::
+
+### Deine Aufgaben
+
+In den Aufgaben 1 bis 3 trägst du für die **kleinste** passende Menge einen Code ein (steht bei jeder Aufgabe): **1** = $\mathbb{N}$, **2** = $\mathbb{Z}$, **3** = $\mathbb{Q}$, **4** = $\mathbb{R}$, aber nicht $\mathbb{Q}$ (also irrational).
+
+**Aufgabe 1** ★ Ordne die Zahl ein. Code: 1 = $\mathbb{N}$, 2 = $\mathbb{Z}$, 3 = $\mathbb{Q}$, 4 = $\mathbb{R}$, aber nicht $\mathbb{Q}$ (irrational).
+
+```{math-exercise}
+#| label: k9-wurzel-ir-1
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) $12$: _[1]
+b) $-5$: _[2]
+c) $0{,}75$: _[3]
+d) $\frac{2}{3}$: _[3]
+```
+
+::: {.hint}
+Die kleinste Menge ist die erste in der Reihe $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$, in der die Zahl liegt.
+:::
+
+::: {.solution}
+a) $12 \in \mathbb{N}$ b) $-5 \in \mathbb{Z}$ c) $0{,}75 = \frac34 \in \mathbb{Q}$ d) $\frac23 \in \mathbb{Q}$
+:::
+
+**Aufgabe 2** ★★ Auch Wurzeln und $\pi$ gehören in eine dieser Mengen. Code: 1 = $\mathbb{N}$, 2 = $\mathbb{Z}$, 3 = $\mathbb{Q}$, 4 = $\mathbb{R}$, aber nicht $\mathbb{Q}$ (irrational).
+
+```{math-exercise}
+#| label: k9-wurzel-ir-2
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) $\sqrt{16}$: _[1]
+b) $\sqrt{2}$: _[4]
+c) $-\sqrt{25}$: _[2]
+d) $\sqrt{0{,}49}$: _[3]
+e) $\pi$: _[4]
+f) $\sqrt{\frac{1}{9}}$: _[3]
+```
+
+::: {.hint}
+Rechne zuerst nach, ob die Wurzel aufgeht. Wenn ja, kennst du die Zahl.
+:::
+
+::: {.solution}
+a) $4 \in \mathbb{N}$ b) irrational c) $-5 \in \mathbb{Z}$ d) $0{,}7 \in \mathbb{Q}$ e) irrational f) $\frac13 \in \mathbb{Q}$
+:::
+
+**Aufgabe 3** ★★ 🌡️ Welche Zahlenmenge braucht man für diese Alltagsgrößen? (kleinste Menge) Code: 1 = $\mathbb{N}$, 2 = $\mathbb{Z}$, 3 = $\mathbb{Q}$, 4 = $\mathbb{R}$, aber nicht $\mathbb{Q}$ (irrational).
+
+```{math-exercise}
+#| label: k9-wurzel-ir-3
+#| mode: numeric
+#| field-labels: Schüler, Temperatur, Kontostand, Saft
+a) Anzahl der Schüler in einer Klasse: $27$: _[1]
+b) Temperatur an einem Wintertag: $-4\,°\text{C}$: _[2]
+c) Kontostand: $-35{,}50\,€$: _[3]
+d) Ein Drittel Liter Saft: $\frac{1}{3}\,\text{l}$: _[3]
+```
+
+::: {.hint}
+Zählt man Dinge, reichen die natürlichen Zahlen. Kommen negative Werte oder Komma-Werte dazu, braucht man mehr.
+:::
+
+::: {.solution}
+a) $\mathbb{N}$ b) $\mathbb{Z}$ c) $\mathbb{Q}$ (Dezimalzahl, ein Bruch) d) $\mathbb{Q}$
+:::
+
+**Aufgabe 4** ★★ Wie viele der vier Zahlen sind irrational? (Trage die Anzahl ein.)
+
+```{math-exercise}
+#| label: k9-wurzel-ir-4
+#| zufall: |
+#|   n1 = {16, 20, 25, 30, 36, 45}
+#|   n2 = {49, 50, 64, 70, 81, 90}
+#|   n3 = {100, 101, 121, 125, 144, 150}
+#|   n4 = {169, 175, 196, 200, 225, 250}
+#|   i1 = sqrt(n1) != floor(sqrt(n1)) and 1 or 0
+#|   i2 = sqrt(n2) != floor(sqrt(n2)) and 1 or 0
+#|   i3 = sqrt(n3) != floor(sqrt(n3)) and 1 or 0
+#|   i4 = sqrt(n4) != floor(sqrt(n4)) and 1 or 0
+#|   anz = i1 + i2 + i3 + i4
+#|   t1 = i1 == 1 and "keine Quadratzahl, irrational" or "Quadratzahl, rational"
+#|   t2 = i2 == 1 and "keine Quadratzahl, irrational" or "Quadratzahl, rational"
+#|   t3 = i3 == 1 and "keine Quadratzahl, irrational" or "Quadratzahl, rational"
+#|   t4 = i4 == 1 and "keine Quadratzahl, irrational" or "Quadratzahl, rational"
+$\sqrt{ {{n1}} }$, $\sqrt{ {{n2}} }$, $\sqrt{ {{n3}} }$, $\sqrt{ {{n4}} }$
+
+Anzahl der irrationalen Zahlen: _[{{anz}}]
+#| loesung
+Eine Wurzel ist genau dann rational, wenn die Zahl unter der Wurzel eine Quadratzahl ist.
+
+- $\sqrt{ {{n1}} }$: {{n1}} ist {{t1}}.
+- $\sqrt{ {{n2}} }$: {{n2}} ist {{t2}}.
+- $\sqrt{ {{n3}} }$: {{n3}} ist {{t3}}.
+- $\sqrt{ {{n4}} }$: {{n4}} ist {{t4}}.
+
+Insgesamt {{anz}} irrationale Zahlen.
+```
+
+::: {.hint}
+Prüfe bei jeder Zahl, ob sie eine Quadratzahl ist. Quadratzahlen bis 15²: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.
+:::
+
+**Aufgabe 5** ★★★ Trage ein: 1 = wahr, 0 = falsch.
+
+```{math-exercise}
+#| label: k9-wurzel-ir-5
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+a) Jede ganze Zahl ist auch eine rationale Zahl. _[1]
+b) Die Wurzel aus jeder natürlichen Zahl ist irrational. _[0]
+c) $0{,}5$ ist eine irrationale Zahl. _[0]
+d) Zwischen $1$ und $2$ liegen unendlich viele rationale Zahlen. _[1]
+e) Jede irrationale Zahl ist eine reelle Zahl. _[1]
+f) $\sqrt{9}$ ist irrational. _[0]
+```
+
+::: {.hint}
+Denke an die Reihenfolge $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$ und an Gegenbeispiele wie $\sqrt{4}$.
+:::
+
+::: {.solution}
+a) wahr: $z = \frac{z}{1}$. b) falsch: $\sqrt{4} = 2$. c) falsch: $0{,}5 = \frac12$. d) wahr. e) wahr. f) falsch: $\sqrt{9} = 3$.
+:::
+
+## 2 · Brüche und Dezimalzahlen
+
+Jeden Bruch kannst du durch schriftliches Teilen in eine Dezimalzahl verwandeln. Dabei gibt es nur zwei Möglichkeiten: Die Dezimalzahl
+**bricht ab** (z. B. $\frac{3}{8} = 0{,}375$) oder sie ist **periodisch** (z. B. $\frac{1}{3} = 0{,}\overline{3}$ – die Ziffer wiederholt sich).
+
+::: {.merke}
+- Abbrechend: Nenner $10, 100, 1000, \dots$ nehmen, kürzen: $0{,}375 = \frac{375}{1000} = \frac{3}{8}$.
+- Rein periodisch mit **einer** Ziffer: $0{,}\overline{a} = \frac{a}{9}$; mit **zwei** Ziffern: $0{,}\overline{ab} = \frac{ab}{99}$.
+- Alle abbrechenden und periodischen Dezimalzahlen sind rational. Irrationale Zahlen sind **weder abbrechend noch periodisch**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Periodische Dezimalzahl in einen Bruch verwandeln"}
+Schreibe $0{,}\overline{27}$ als Bruch.
+
+::: {.schritt frage="Wie bekommt man die Periode „weg“?"}
+Setze $x = 0{,}272727\dots$ und multipliziere mit $100$ (zwei Ziffern in der Periode): $100x = 27{,}272727\dots$
+:::
+
+::: {.schritt}
+Subtrahiere: $100x - x = 27$, also $99x = 27$ und $x = \frac{27}{99} = \frac{3}{11}$.
+:::
+
+::: {.schritt}
+Probe mit dem Taschenrechner: $3 : 11 = 0{,}272727\dots$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Schreibe als Dezimalzahl (die Zahl bricht ab).
+
+```{math-exercise}
+#| label: k9-wurzel-ir-6
+#| mode: numeric
+#| zufall: |
+#|   n = {2, 4, 5, 8, 10, 20, 25}
+#|   z = 1..24
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+$\dfrac{ {{z}} }{ {{n}} } =$ _[{{z/n}}]
+#| loesung
+Erweitere auf den Nenner $10$, $100$ oder $1000$ oder teile ${{z}} : {{n}}$ schriftlich: $\frac{ {{z}} }{ {{n}} } = {{z/n}}$.
+```
+
+::: {.hint}
+Teile den Zähler durch den Nenner, oder erweitere den Bruch auf einen Zehnerpotenz-Nenner.
+:::
+
+**Aufgabe 7** ★ Schreibe als **vollständig gekürzten** Bruch.
+
+```{math-exercise}
+#| label: k9-wurzel-ir-7
+#| mode: exact
+#| zufall: |
+#|   n = {4, 5, 8, 20, 25}
+#|   z = 1..24
+#|   bedingung: z < n
+#|   bedingung: ggT(z, n) == 1
+${{z/n}} =$ _[{{z}}/{{n}}]
+#| loesung
+Die Nachkommastellen bestimmen den Nenner (Zehntel, Hundertstel, Tausendstel). Nach dem Kürzen bleibt $\frac{ {{z}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Sprich die Dezimalzahl als Bruch („fünfundzwanzig Hundertstel“) und kürze dann.
+:::
+
+**Aufgabe 8** ★★ Schreibe die periodische Dezimalzahl als Bruch.
+
+```{math-exercise}
+#| label: k9-wurzel-ir-8
+#| zufall: |
+#|   p = 1..8
+#|   qq = 12..98
+#| field-labels: a, b
+a) $0{,}\overline{ {{p}} } =$ _[{{p}}/9]
+b) $0{,}\overline{ {{qq}} } =$ _[{{qq}}/99]
+#| loesung
+a) Eine Ziffer in der Periode: $0{,}\overline{ {{p}} } = \frac{ {{p}} }{9}$.
+
+b) Zwei Ziffern in der Periode: $0{,}\overline{ {{qq}} } = \frac{ {{qq}} }{99}$ (wenn möglich noch kürzen).
+```
+
+::: {.hint}
+Eine Ziffer in der Periode gibt den Nenner 9, zwei Ziffern den Nenner 99.
+:::
+
+**Aufgabe 9** ★★ 🧃 Bei einem Kindergeburtstag werden mehrere Liter Saft gerecht auf die Kinder verteilt.
+
+```{math-exercise}
+#| label: k9-wurzel-ir-9
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   n = {3, 6, 9}
+#|   l = 2..10
+#|   bedingung: l % 3 != 0
+#| field-labels: Bruch, Dezimalzahl
+${{l}}$ Liter Saft für ${{n}}$ Kinder.
+
+Jedes Kind bekommt $\frac{\square}{\square}$ Liter: _[{{l}}/{{n}}] l
+
+Als Dezimalzahl, auf Tausendstel gerundet: _[{{round(l/n, 3)}}] l
+#| loesung
+Jedes Kind bekommt ${{l}} : {{n}} = \frac{ {{l}} }{ {{n}} }$ Liter, das sind ungefähr ${{round(l/n, 3)}}$ Liter (periodische Dezimalzahl).
+```
+
+::: {.hint}
+Teile die Saftmenge durch die Zahl der Kinder. Der Bruch ist die genaue Antwort, die Dezimalzahl nur eine Rundung.
+:::
+
+**Aufgabe 10** ★★★ Warum ist $0{,}\overline{9} = 1$? Rechne mit $x = 0{,}999\dots$
+
+```{math-exercise}
+#| label: k9-wurzel-ir-10
+#| mode: numeric
+#| field-labels: 10x − x, Wert von x
+$10x = 9{,}999\dots$, also $10x - x =$ _[9]
+
+Dann ist $9x = 9$, also $x =$ _[1]
+```
+
+::: {.hint}
+Ziehe $x = 0{,}999\dots$ von $10x = 9{,}999\dots$ ab: Die Nachkommastellen heben sich auf.
+:::
+
+::: {.solution}
+$10x - x = 9{,}999\dots - 0{,}999\dots = 9$, also $9x = 9$ und $x = 1$. Es gibt also zwei Schreibweisen für dieselbe Zahl.
+:::
+
+## 3 · Irrationale Zahlen erkennen und einschließen
+
+Ist $n$ keine Quadratzahl, dann ist $\sqrt{n}$ **irrational**: Die Dezimaldarstellung hört nie auf und wiederholt sich nie.
+Du kannst solche Zahlen trotzdem beliebig genau **einschließen** (Intervallschachtelung).
+
+::: {.merke}
+- $\sqrt{n}$ ist irrational, wenn $n$ keine Quadratzahl ist. (Auch $\pi$ ist irrational.)
+- Eine irrationale Zahl kann man nicht als Bruch schreiben, aber auf dem Zahlenstrahl markieren, z. B. $\sqrt{2}$ als Diagonale eines Einheitsquadrats.
+- Intervallschachtelung: Grenzen Schritt für Schritt auf Zehntel, Hundertstel, … verfeinern.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Intervallschachtelung für √2"}
+Schließe $\sqrt{2}$ auf Hundertstel genau ein.
+
+::: {.schritt frage="Zwischen welchen ganzen Zahlen liegt √2?"}
+$1^2 = 1 < 2 < 4 = 2^2$, also $1 < \sqrt{2} < 2$.
+:::
+
+::: {.schritt}
+Zehntel: $1{,}4^2 = 1{,}96 < 2$ und $1{,}5^2 = 2{,}25 > 2$, also $1{,}4 < \sqrt{2} < 1{,}5$.
+:::
+
+::: {.schritt}
+Hundertstel: $1{,}41^2 = 1{,}9881 < 2$ und $1{,}42^2 = 2{,}0164 > 2$, also $1{,}41 < \sqrt{2} < 1{,}42$.
+:::
+
+::: {.warum}
+Jeder Schritt macht das Intervall zehnmal schmaler. Es hört nie auf, weil $\sqrt{2}$ nicht abbricht.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Trage 1 ein, wenn die Zahl irrational ist (1 = ja), sonst 0 (0 = nein).
+
+```{math-exercise}
+#| label: k9-wurzel-ir-11
+#| mode: numeric
+#| zufall: |
+#|   n1 = {16, 20, 25, 30, 36, 45, 49}
+#|   n2 = {50, 64, 70, 81, 90, 100, 101}
+#|   n3 = {121, 125, 144, 150, 169, 175}
+#|   i1 = sqrt(n1) != floor(sqrt(n1)) and 1 or 0
+#|   i2 = sqrt(n2) != floor(sqrt(n2)) and 1 or 0
+#|   i3 = sqrt(n3) != floor(sqrt(n3)) and 1 or 0
+#| field-labels: a, b, c
+a) $\sqrt{ {{n1}} }$: _[{{i1}}]
+b) $\sqrt{ {{n2}} }$: _[{{i2}}]
+c) $\sqrt{ {{n3}} }$: _[{{i3}}]
+#| loesung
+Irrational genau dann, wenn die Zahl unter der Wurzel keine Quadratzahl ist: ${{i1}}$, ${{i2}}$, ${{i3}}$ (1 = irrational, 0 = rational).
+```
+
+::: {.hint}
+Ist die Zahl unter der Wurzel eine Quadratzahl, geht die Wurzel auf und ist rational.
+:::
+
+**Aufgabe 12** ★★ Schließe die Wurzel auf **Hundertstel** ein. Quadrieren darfst du mit dem Taschenrechner.
+
+```{math-exercise}
+#| label: k9-wurzel-ir-12
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {2, 3, 5, 6, 7, 8, 10, 11, 12, 13}
+#|   t = floor(sqrt(a)*100)
+#|   u = t/100
+#|   o = (t+1)/100
+#| field-labels: untere Grenze, obere Grenze
+$\sqrt{ {{a}} }$ liegt zwischen _[{{u}}] und _[{{o}}].
+#| loesung
+${{u}}^2 = {{round(u*u, 4)}} < {{a}}$ und ${{o}}^2 = {{round(o*o, 4)}} > {{a}}$. Also ${{u}} < \sqrt{ {{a}} } < {{o}}$.
+```
+
+::: {.hint}
+Zuerst Zehntel einschließen, dann die Hundertstel zwischen den beiden Zehnteln probieren.
+:::
+
+**Aufgabe 13** ★★ 🖼️ Ein quadratisches Bild wird mit einer Strebe in der Diagonalen verstärkt. Wie lang ist die Strebe?
+
+```{math-exercise}
+#| label: k9-wurzel-ir-13
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   s = {20, 30, 40, 50, 60}
+#|   d = round(s*sqrt(2), 1)
+#| field-labels: d zum Quadrat, Strebe
+Das Bild ist ${{s}}\,\text{cm}$ lang und breit.
+
+Satz des Pythagoras: $d^2 =$ _[{{2*s*s}}]
+
+Länge der Strebe, auf Zehntel gerundet: $d \approx$ _[{{d}}] cm
+#| loesung
+$d^2 = {{s}}^2 + {{s}}^2 = {{2*s*s}}$, also $d = \sqrt{ {{2*s*s}} } \approx {{d}}\,\text{cm}$. Das ist ${{s}} \cdot \sqrt{2}$.
+```
+
+::: {.hint}
+Die Diagonale ist die Hypotenuse eines rechtwinkligen Dreiecks mit zwei gleich langen Katheten.
+:::
+
+**Aufgabe 14** ★★★ Auch die **Summe** oder das **Produkt** irrationaler Zahlen kann rational sein. Rechne.
+
+```{math-exercise}
+#| label: k9-wurzel-ir-14
+#| mode: numeric
+#| zufall: |
+#|   a = {2, 3, 5, 7}
+#|   c = 3..9
+#|   b = {2, 3, 5, 6, 7}
+#|   d = 2..6
+#| field-labels: a, b, c
+a) $\sqrt{ {{a}} } + \left({{c}} - \sqrt{ {{a}} }\right) =$ _[{{c}}]
+b) $\sqrt{ {{b}} } \cdot \sqrt{ {{b}} } =$ _[{{b}}]
+c) $\left({{d}} + \sqrt{ {{a}} }\right) + \left({{d}} - \sqrt{ {{a}} }\right) =$ _[{{2*d}}]
+#| loesung
+a) Die Wurzeln heben sich auf: $\sqrt{ {{a}} } - \sqrt{ {{a}} } = 0$, übrig bleibt ${{c}}$.
+
+b) $\sqrt{ {{b}} } \cdot \sqrt{ {{b}} } = {{b}}$.
+
+c) ${{d}} + {{d}} + \sqrt{ {{a}} } - \sqrt{ {{a}} } = {{2*d}}$.
+```
+
+::: {.hint}
+Sortiere die Terme. Bei Plus und Minus derselben Wurzel bleibt nichts Irrationales übrig.
+:::
+
+**Aufgabe 15** ⭐ Knobelaufgabe: $\sqrt{2}$ ist nicht als Bruch darstellbar. Beweisidee: Angenommen $\sqrt{2} = \frac{p}{q}$ mit einem **gekürzten** Bruch.
+
+```{math-exercise}
+#| label: k9-wurzel-ir-15
+#| mode: numeric
+#| field-labels: Faktor bei q², Faktor bei m², Faktor bei m²
+Quadrieren gibt $2 = \frac{p^2}{q^2}$, also $p^2 =$ _[2]$\cdot q^2$. Damit ist $p^2$ gerade, also auch $p = 2m$.
+
+Dann ist $(2m)^2 =$ _[4]$\cdot m^2$, und $4m^2 = 2q^2$ liefert $q^2 =$ _[2]$\cdot m^2$.
+```
+
+::: {.hint}
+Wenn $p^2$ gerade ist, muss $p$ gerade sein. Das gleiche Argument gilt dann auch für $q$.
+:::
+
+::: {.solution}
+$p^2 = 2q^2$ → $p$ gerade, $p = 2m$ → $4m^2 = 2q^2$ → $q^2 = 2m^2$ → $q$ gerade. Dann wären $p$ und $q$ beide gerade, der Bruch wäre also nicht gekürzt – **Widerspruch**. Also gibt es keinen solchen Bruch.
+:::
