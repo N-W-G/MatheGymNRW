@@ -1,0 +1,427 @@
+---
+title: "Zehnerpotenzen und wissenschaftliche Schreibweise"
+description: "Sehr große und sehr kleine Zahlen mit Zehnerpotenzen schreiben: Lichtjahre, Atome, Speicher, Bevölkerung."
+engine: markdown
+---
+
+Ein Lichtjahr hat 13 Stellen, ein Atom ist 0,0000000001 m groß. Solche Zahlen zählt kein Mensch gern Nullen ab –
+darum schreiben Naturwissenschaft und Technik sie mit **Zehnerpotenzen**. Die Potenzschreibweise $a^n$ kennst du aus
+Klasse 5 und 6; hier lernst du, sie für sehr große und sehr kleine Zahlen zu nutzen.
+
+## 1 · Potenzen und Zehnerpotenzen
+
+::: {.merke}
+$a^n = \underbrace{a \cdot a \cdots a}_{n\ \text{Faktoren}}$ ($a$ Basis, $n$ Exponent)
+
+$10^n$ ist eine **1 mit $n$ Nullen**: $10^3 = 1\,000$, $10^6 = 1\,000\,000$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Potenzen und Zehnerpotenzen"}
+Berechne $2^5$ und $10^6$.
+
+::: {.schritt frage="Wie oft steht die 2 als Faktor da?"}
+Der Exponent sagt es: fünfmal. $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$.
+:::
+
+::: {.schritt frage="Und bei 10^6? Wie viele Nullen erwartest du?"}
+$10^6 = 10 \cdot 10 \cdot 10 \cdot 10 \cdot 10 \cdot 10 = 1\,000\,000$ – sechs Nullen.
+
+::: {.warum}
+Jeder Faktor 10 hängt eine Null an: $10^1 = 10$, $10^2 = 100$, $10^3 = 1\,000$ … Der Exponent verrät also gleich die Anzahl der Nullen.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne die Potenz.
+
+```{math-exercise}
+#| label: k9-pot-zehn-1
+#| zufall: |
+#|   a = {2, 3, 4, 5, 6}
+#|   n = 2..4
+${{a}}^{ {{n}} } =$ _[{{a^n}}]
+#| loesung
+${{a}}^{ {{n}} } = {{a}}$ wird {{n}}-mal als Faktor geschrieben und multipliziert: Ergebnis ${{a^n}}$.
+```
+
+::: {.hint}
+Der Exponent sagt, wie oft die Basis als Faktor vorkommt – nicht, mit welcher Zahl sie malgenommen wird.
+:::
+
+**Aufgabe 2** ★ Schreibe die Zehnerpotenz als Zahl.
+
+```{math-exercise}
+#| label: k9-pot-zehn-2
+#| zufall: |
+#|   n = 3..9
+$10^{ {{n}} } =$ _[{{10^n}}]
+#| loesung
+$10^{ {{n}} }$ ist eine 1 mit {{n}} Nullen: ${{10^n}}$.
+```
+
+::: {.hint}
+Zähle die Nullen mit dem Exponenten.
+:::
+
+**Aufgabe 3** ★★ Schreibe als gewöhnliche Zahl.
+
+```{math-exercise}
+#| label: k9-pot-zehn-3
+#| zufall: |
+#|   a = 2..9
+#|   n = 3..7
+${{a}} \cdot 10^{ {{n}} } =$ _[{{a*10^n}}]
+#| loesung
+${{a}} \cdot 10^{ {{n}} } = {{a}} \cdot {{10^n}} = {{a*10^n}}$.
+```
+
+::: {.hint}
+Erst die Zehnerpotenz als Zahl schreiben, dann mit dem Faktor multiplizieren – oder an die {{a}} gleich die Nullen anhängen.
+:::
+
+**Aufgabe 4** ★★ Welcher Exponent gehört in die Lücke?
+
+```{math-exercise}
+#| label: k9-pot-zehn-4
+#| zufall: |
+#|   m = {12, 25, 35, 48, 65, 72, 85}
+#|   k = 2..6
+#|   z = m*10^k
+${{z}} = {{m}} \cdot 10^{\square}$: _[{{k}}]
+#| loesung
+${{z}}$ endet auf {{k}} Nullen, also ${{z}} = {{m}} \cdot 10^{ {{k}} }$.
+```
+
+::: {.hint}
+Wie viele Nullen stehen hinter den „vorderen“ Ziffern?
+:::
+
+**Aufgabe 5** ★★★ Gleiche Zahlen, aber vertauscht: Vergleiche. Vorsicht, Basis und Exponent sind nicht austauschbar.
+
+```{math-exercise}
+#| label: k9-pot-zehn-5
+#| mode: string
+#| field-labels: a, b, c, d
+a) $2^5$ _[>] $5^2$
+b) $3^4$ _[>] $4^3$
+c) $10^3$ _[<] $3^{10}$
+d) $2^{10}$ _[>] $10^2$
+```
+
+::: {.hint}
+Rechne beide Seiten aus. Bei c) lohnt es, $3^{10}$ in Schritten zu rechnen: $3^5 = 243$.
+:::
+
+::: {.solution}
+a) $32 \gt 25$ b) $81 \gt 64$ c) $1\,000 \lt 59\,049$ d) $1\,024 \gt 100$
+:::
+
+**Aufgabe 6** ★★ 💾 Sachaufgabe: Eine Festplatte fasst {{d}}$\cdot 10^{12}$ Byte. Ein Foto braucht {{f}}$\cdot 10^6$ Byte.
+
+```{math-exercise}
+#| label: k9-pot-zehn-6
+#| zufall: |
+#|   d = {1, 2, 4, 8}
+#|   f = {2, 4, 5, 8}
+#|   z = d*1000000//f
+Eine Festplatte fasst ${{d}} \cdot 10^{12}$ Byte. Ein Foto belegt ${{f}} \cdot 10^{6}$ Byte. Wie viele Fotos passen auf die Festplatte?
+
+Anzahl Fotos: _[{{z}}]
+#| loesung
+Festplatte: ${{d}} \cdot 10^{12}$ Byte, Foto: ${{f}} \cdot 10^{6}$ Byte. $10^{12} : 10^{6} = 10^{6} = 1\,000\,000$, also ${{d}} \cdot 1\,000\,000 : {{f}} = {{z}}$ Fotos.
+```
+
+::: {.hint}
+$10^{12}$ ist eine Million Mal so groß wie $10^{6}$ (zwölf Nullen gegen sechs Nullen).
+:::
+
+## 2 · Wissenschaftliche Schreibweise (große Zahlen)
+
+Wer $9\,460\,000\,000\,000\,\text{km}$ liest, muss erst Nullen zählen. Besser lesbar: eine Zahl zwischen 1 und 10, mal eine Zehnerpotenz.
+
+::: {.merke}
+Wissenschaftliche Schreibweise: $a \cdot 10^n$ mit $1 \le a \lt 10$.
+
+$340\,000 = 3{,}4 \cdot 10^5$ – das Komma wandert 5 Stellen nach links, der Exponent ist 5.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein Lichtjahr"}
+Ein Lichtjahr ist $9\,460\,000\,000\,000\,\text{km}$ lang. Schreibe in wissenschaftlicher Schreibweise und umgekehrt $3{,}2 \cdot 10^4$ als Zahl.
+
+::: {.schritt frage="Wohin gehört das Komma, damit die Zahl zwischen 1 und 10 liegt?"}
+Hinter die erste Ziffer: $9{,}46$.
+:::
+
+::: {.schritt frage="Um wie viele Stellen musste es wandern?"}
+Von hinter der letzten Ziffer bis hinter die 9 sind es 12 Stellen: $9\,460\,000\,000\,000 = 9{,}46 \cdot 10^{12}$.
+
+::: {.warum}
+$9{,}46 \cdot 10^{12} = 9{,}46 \cdot 1\,000\,000\,000\,000$. Mit jeder Zehnerpotenz rutscht das Komma eine Stelle nach rechts, bei 12 Stellen entsteht die lange Zahl.
+:::
+:::
+
+::: {.schritt}
+Rückwärts: $3{,}2 \cdot 10^4 = 3{,}2 \cdot 10\,000 = 32\,000$ – das Komma wandert 4 Stellen nach rechts.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schreibe als gewöhnliche Zahl.
+
+```{math-exercise}
+#| label: k9-pot-zehn-7
+#| zufall: |
+#|   m = 12..98
+#|   n = 3..7
+#|   bedingung: m % 10 != 0
+${{m/10}} \cdot 10^{ {{n}} } =$ _[{{m*10^(n-1)}}]
+#| loesung
+${{m/10}} \cdot 10^{ {{n}} }$: Das Komma wandert {{n}} Stellen nach rechts, fehlende Stellen werden mit Nullen gefüllt: ${{m*10^(n-1)}}$.
+```
+
+::: {.hint}
+Das Komma wandert so viele Stellen nach rechts, wie der Exponent sagt.
+:::
+
+**Aufgabe 2** ★ Die Erde ist etwa $150\,000\,000\,\text{km}$ von der Sonne entfernt. Schreibe als $a \cdot 10^n$: Wie groß ist $n$?
+
+```{math-exercise}
+#| label: k9-pot-ges-3
+$1{,}5 \cdot 10^{\square}$: _[8]
+```
+
+::: {.hint}
+Komma um wie viele Stellen verschieben?
+:::
+
+::: {.solution}
+$1{,}5 \cdot 10^8\,\text{km}$.
+:::
+
+**Aufgabe 3** ★★ Schreibe in wissenschaftlicher Schreibweise.
+
+```{math-exercise}
+#| label: k9-pot-zehn-8
+#| field-labels: Faktor, Exponent
+#| zufall: |
+#|   m = 12..98
+#|   k = 2..6
+#|   z = m*10^k
+#|   bedingung: m % 10 != 0
+${{z}} = {{m/10}}$ (Faktor) $\cdot 10^{n}$
+
+Faktor: _[{{m/10}}] Exponent: _[{{k+1}}]
+#| loesung
+Das Komma steht hinter der letzten Ziffer. Es wandert {{k+1}} Stellen nach links, bis es hinter der ersten Ziffer steht: ${{z}} = {{m/10}} \cdot 10^{ {{k+1}} }$.
+```
+
+::: {.hint}
+Der Faktor muss zwischen 1 und 10 liegen. Zähle, um wie viele Stellen das Komma dafür nach links wandert.
+:::
+
+**Aufgabe 4** ★★ 🌍 Sachaufgabe: Gib die Einwohnerzahlen in wissenschaftlicher Schreibweise an. Trage jeweils den Exponenten ein.
+
+```{math-exercise}
+#| label: k9-pot-zehn-9
+#| field-labels: a, b, c
+a) Weltbevölkerung ($8\,000\,000\,000$ Menschen): $8 \cdot 10^{\square}$ _[9]
+b) Deutschland ($84\,000\,000$ Einwohner): $8{,}4 \cdot 10^{\square}$ _[7]
+c) Island ($380\,000$ Einwohner): $3{,}8 \cdot 10^{\square}$ _[5]
+```
+
+::: {.hint}
+Zähle jeweils, um wie viele Stellen das Komma wandern muss, damit der Faktor zwischen 1 und 10 liegt.
+:::
+
+::: {.solution}
+a) $8 \cdot 10^{9}$ b) $8{,}4 \cdot 10^{7}$ c) $3{,}8 \cdot 10^{5}$
+:::
+
+**Aufgabe 5** ★★★ Diese Schreibweisen sind noch nicht „wissenschaftlich“, weil der Faktor nicht zwischen 1 und 10 liegt. Schreibe richtig.
+
+```{math-exercise}
+#| label: k9-pot-zehn-10
+#| field-labels: Faktor a, Exponent a, Faktor b, Exponent b
+#| zufall: |
+#|   m = 12..98
+#|   n = 2..7
+#|   x = 2..9
+#|   p = 4..9
+#|   bedingung: m % 10 != 0
+a) ${{m}} \cdot 10^{ {{n}} } =$ _[{{m/10}}] $\cdot 10^{ }$ _[{{n+1}}]
+
+b) ${{x/10}} \cdot 10^{ {{p}} } =$ _[{{x}}] $\cdot 10^{ }$ _[{{p-1}}]
+#| loesung
+a) ${{m}} = {{m/10}} \cdot 10$, also ${{m}} \cdot 10^{ {{n}} } = {{m/10}} \cdot 10 \cdot 10^{ {{n}} } = {{m/10}} \cdot 10^{ {{n+1}} }$.
+
+b) ${{x/10}} = {{x}} : 10$, also ${{x/10}} \cdot 10^{ {{p}} } = {{x}} \cdot 10^{ {{p-1}} }$.
+```
+
+::: {.hint}
+Verschiebt sich das Komma im Faktor nach links, wird der Exponent um so viel größer – nach rechts um so viel kleiner. Die Zahl insgesamt bleibt gleich.
+:::
+
+## 3 · Kleine Zahlen: negative Zehnerpotenzen
+
+Ein Haar ist 0,00008 m dick, ein Atom noch viel kleiner. Für sehr kleine Zahlen nimmt man **negative Exponenten**.
+
+::: {.merke}
+$10^{-n} = \dfrac{1}{10^n}$, z. B. $10^{-3} = \dfrac{1}{1000} = 0{,}001$ (ein Tausendstel).
+
+$0{,}00072 = 7{,}2 \cdot 10^{-4}$ – das Komma wandert 4 Stellen nach rechts, der Exponent ist $-4$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zehnerpotenzen mit negativem Exponenten"}
+Warum ist $10^{-3} = 0{,}001$? Und wie schreibt man $0{,}00072$ wissenschaftlich?
+
+::: {.schritt frage="Was passiert, wenn der Exponent um 1 kleiner wird?"}
+$10^3 = 1000$, $10^2 = 100$, $10^1 = 10$, $10^0 = 1$ – bei jedem Schritt teilst du durch 10. So geht es weiter: $10^{-1} = 0{,}1$, $10^{-2} = 0{,}01$, $10^{-3} = 0{,}001$.
+
+::: {.warum}
+$10^{-3}$ ist der Kehrwert von $10^3$: $\frac{1}{10 \cdot 10 \cdot 10} = \frac{1}{1000} = 0{,}001$.
+:::
+:::
+
+::: {.schritt frage="Wohin muss das Komma bei 0,00072?"}
+Hinter die erste Ziffer ungleich 0, also zwischen 7 und 2: $7{,}2$. Das sind 4 Stellen nach rechts.
+:::
+
+::: {.schritt}
+Wandert das Komma nach rechts, wird der Exponent negativ: $0{,}00072 = 7{,}2 \cdot 10^{-4}$. Probe: $7{,}2 \cdot 0{,}0001 = 0{,}00072$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schreibe als Dezimalzahl (oder als Bruch).
+
+```{math-exercise}
+#| label: k9-pot-zehn-11
+#| zufall: |
+#|   n = 1..6
+#|   z = ("0"):rep(n-1)
+$10^{-{{n}}} =$ _[1/{{10^n}}]
+#| loesung
+$10^{-{{n}}} = \frac{1}{ {{10^n}} } = 0{,}{{z}}1$.
+```
+
+::: {.hint}
+$10^{-n}$ ist der Kehrwert von $10^n$. Die 1 steht dann an der $n$-ten Stelle hinter dem Komma.
+:::
+
+**Aufgabe 2** ★ Welcher Exponent gehört in die Lücke?
+
+```{math-exercise}
+#| label: k9-pot-zehn-12
+#| zufall: |
+#|   n = 2..7
+#|   z = ("0"):rep(n-1)
+$0{,}{{z}}1 = 10^{\square}$: _[-{{n}}]
+#| loesung
+Die 1 steht an der {{n}}. Stelle hinter dem Komma, also $0{,}{{z}}1 = \frac{1}{ {{10^n}} } = 10^{-{{n}}}$.
+```
+
+::: {.hint}
+Zähle die Stellen hinter dem Komma bis zur 1. Der Exponent ist negativ.
+:::
+
+**Aufgabe 3** ★★ Schreibe als Dezimalzahl (oder als Bruch).
+
+```{math-exercise}
+#| label: k9-pot-zehn-13
+#| zufall: |
+#|   a = 2..9
+#|   n = 2..6
+#|   z = ("0"):rep(n-1)
+${{a}} \cdot 10^{-{{n}}} =$ _[{{a}}/{{10^n}}]
+#| loesung
+${{a}} \cdot 10^{-{{n}}} = {{a}} \cdot 0{,}{{z}}1 = 0{,}{{z}}{{a}}$.
+```
+
+::: {.hint}
+Das Komma wandert vom Faktor aus so viele Stellen nach links, wie der Exponent angibt.
+:::
+
+**Aufgabe 4** ★★ Schreibe in wissenschaftlicher Schreibweise.
+
+```{math-exercise}
+#| label: k9-pot-zehn-14
+#| field-labels: Faktor, Exponent
+#| zufall: |
+#|   m = 12..98
+#|   z = 1..4
+#|   s = ("0"):rep(z)
+#|   bedingung: m % 10 != 0
+$0{,}{{s}}{{m}}$ = Faktor $\cdot 10^{n}$
+
+Faktor: _[{{m/10}}] Exponent: _[-{{z+1}}]
+#| loesung
+Das Komma wandert {{z+1}} Stellen nach rechts, bis es hinter der ersten Ziffer ungleich 0 steht: $0{,}{{s}}{{m}} = {{m/10}} \cdot 10^{-{{z+1}}}$.
+```
+
+::: {.hint}
+Der Faktor liegt zwischen 1 und 10. Das Komma wandert nach rechts, also ist der Exponent negativ.
+:::
+
+**Aufgabe 5** ★★★ Welche Zahl ist größer? Vergleiche, ohne auszurechnen: erst die Exponenten, dann die Faktoren.
+
+```{math-exercise}
+#| label: k9-pot-zehn-15
+#| mode: string
+#| field-labels: a, b, c, d
+a) $3 \cdot 10^{-3}$ _[>] $8 \cdot 10^{-4}$
+b) $6 \cdot 10^{-2}$ _[<] $1 \cdot 10^{-1}$
+c) $2{,}5 \cdot 10^{7}$ _[>] $9{,}9 \cdot 10^{6}$
+d) $4 \cdot 10^{-5}$ _[=] $0{,}00004$
+```
+
+::: {.hint}
+Bei verschiedenem Exponenten entscheidet der Exponent. Nur bei gleichem Exponenten entscheiden die Faktoren.
+:::
+
+::: {.solution}
+a) $0{,}003 \gt 0{,}0008$ b) $0{,}06 \lt 0{,}1$ c) $25\,000\,000 \gt 9\,900\,000$ d) $4 \cdot 10^{-5} = 0{,}00004$
+:::
+
+**Aufgabe 6** ★★ 🔬 Sachaufgabe: Typische Größen. Trage jeweils den Exponenten ein.
+
+```{math-exercise}
+#| label: k9-pot-zehn-16
+#| field-labels: a, b, c, d
+a) Haardicke ($0{,}00008\,\text{m}$): $8 \cdot 10^{\square}\,\text{m}$ _[-5]
+b) rotes Blutkörperchen ($0{,}000007\,\text{m}$): $7 \cdot 10^{\square}\,\text{m}$ _[-6]
+c) Virus ($0{,}0000001\,\text{m}$): $1 \cdot 10^{\square}\,\text{m}$ _[-7]
+d) Atom ($0{,}0000000001\,\text{m}$): $1 \cdot 10^{\square}\,\text{m}$ _[-10]
+```
+
+::: {.hint}
+Zähle die Stellen, um die das Komma nach rechts wandern muss, bis die erste Ziffer ungleich 0 vor dem Komma steht.
+:::
+
+::: {.solution}
+a) $8 \cdot 10^{-5}$ b) $7 \cdot 10^{-6}$ c) $1 \cdot 10^{-7}$ d) $1 \cdot 10^{-10}$
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Ein Atom ist etwa $10^{-10}\,\text{m}$ groß. Wie viele Atome müssen nebeneinander liegen, damit die Reihe $1\,\text{mm} = 10^{-3}\,\text{m}$ lang ist? Schreibe die Zahl ganz aus.
+
+```{math-exercise}
+#| label: k9-pot-zehn-17
+_[10000000]
+```
+
+::: {.hint}
+Wie oft passt $0{,}0000000001$ in $0{,}001$? Vergleiche, an welcher Stelle hinter dem Komma die 1 jeweils steht.
+:::
+
+::: {.solution}
+$10^{-3} : 10^{-10} = 10^{7} = 10\,000\,000$ Atome. Probe: $10^7 \cdot 10^{-10} = 10^{-3}$.
+:::

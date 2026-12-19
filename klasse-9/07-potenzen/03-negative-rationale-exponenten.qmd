@@ -1,0 +1,490 @@
+---
+title: "Negative und rationale Exponenten"
+description: "Exponent null und negative Exponenten, dritte Wurzeln, Wurzeln als Potenzen mit Bruch im Exponenten."
+engine: markdown
+---
+
+Bisher waren die Exponenten positive ganze Zahlen. Doch was soll $2^0$ oder $2^{-3}$ bedeuten – oder sogar $2^{\frac12}$? Die Antwort ist
+immer dieselbe: Man legt es so fest, dass die **Potenzgesetze weiter gelten**. Das schauen wir uns an kleinen Zahlen an.
+
+## 1 · Exponent null und negative Exponenten
+
+::: {.merke}
+$a^0 = 1$ (für $a \ne 0$)
+
+$a^{-n} = \dfrac{1}{a^n}$, z. B. $2^{-3} = \dfrac{1}{8}$ und $10^{-3} = 0{,}001$.
+
+$\left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^{n}$ – Kehrbruch bilden.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Warum a⁰ = 1 und a⁻ⁿ = 1/aⁿ?"}
+Was bedeuten $2^0$ und $2^{-3}$?
+
+::: {.schritt frage="Teile die Zweierpotenzen schrittweise durch 2. Was passiert?"}
+$2^3 = 8$, $2^2 = 4$, $2^1 = 2$, $2^0 = 1$, $2^{-1} = \frac12$, $2^{-2} = \frac14$, $2^{-3} = \frac18$. Bei jedem Schritt wird der Exponent um 1 kleiner und der Wert halbiert.
+:::
+
+::: {.schritt frage="Warum muss 2⁰ gerade 1 sein?"}
+Mit dem Divisionsgesetz: $2^3 : 2^3 = 2^{3-3} = 2^0$. Andererseits ist $8 : 8 = 1$. Also $2^0 = 1$.
+
+::: {.warum}
+Genauso: $2^2 : 2^5 = 2^{2-5} = 2^{-3}$, andererseits $\frac{4}{32} = \frac{1}{8} = \frac{1}{2^3}$. Also $2^{-3} = \frac{1}{2^3}$.
+:::
+:::
+
+::: {.schritt}
+Merke: Ein negativer Exponent macht die Zahl **nicht** negativ, er bildet den Kehrwert: $2^{-3} = \frac{1}{8}$, nicht $-8$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne.
+
+```{math-exercise}
+#| label: k9-pot-ges-2
+#| mode: numeric
+#| field-labels: a, b, c
+a) $5^{-2} =$ _[1/25]
+b) $7^0 =$ _[1]
+c) $10^{-4} =$ _[0.0001]
+```
+
+::: {.hint}
+$a^{-n} = \frac{1}{a^n}$.
+:::
+
+::: {.solution}
+a) $\frac{1}{25}$ b) 1 c) 0,0001
+:::
+
+**Aufgabe 2** ★ Schreibe als Bruch.
+
+```{math-exercise}
+#| label: k9-pot-neg-1
+#| zufall: |
+#|   a = {2, 3, 4, 5, 10}
+#|   n = 1..3
+${{a}}^{-{{n}}} =$ _[1/{{a^n}}]
+#| loesung
+${{a}}^{-{{n}}} = \dfrac{1}{ {{a}}^{ {{n}} } } = \dfrac{1}{ {{a^n}} }$.
+```
+
+::: {.hint}
+Ein negativer Exponent bedeutet: Kehrwert der Potenz mit positivem Exponenten.
+:::
+
+**Aufgabe 3** ★★ Welcher Exponent gehört in die Lücke?
+
+```{math-exercise}
+#| label: k9-pot-neg-2
+#| zufall: |
+#|   a = {2, 3, 5, 10}
+#|   n = 2..4
+$\dfrac{1}{ {{a^n}} } = {{a}}^{\square}$: _[-{{n}}]
+#| loesung
+${{a^n}} = {{a}}^{ {{n}} }$, also $\dfrac{1}{ {{a^n}} } = \dfrac{1}{ {{a}}^{ {{n}} } } = {{a}}^{-{{n}}}$.
+```
+
+::: {.hint}
+Schreibe den Nenner zuerst als Potenz von $a$.
+:::
+
+**Aufgabe 4** ★★ Die Gesetze gelten weiter. Welcher Exponent kommt heraus?
+
+```{math-exercise}
+#| label: k9-pot-neg-3
+#| zufall: |
+#|   a = {2, 3, 5, 10}
+#|   m = 1..4
+#|   n = 5..8
+${{a}}^{ {{m}} } \cdot {{a}}^{-{{n}}} = {{a}}^{\square}$: _[{{m-n}}]
+#| loesung
+Exponenten addieren: ${{m}} + (-{{n}}) = {{m-n}}$, also ${{a}}^{ {{m-n}} }$.
+```
+
+::: {.hint}
+Gleiche Basis, Produkt: Die Exponenten werden addiert – auch wenn einer negativ ist.
+:::
+
+**Aufgabe 5** ★★★ Kehrbruch: Berechne als gekürzten Bruch.
+
+```{math-exercise}
+#| label: k9-pot-neg-4
+#| zufall: |
+#|   a = {2, 3, 4, 5}
+#|   b = {2, 3, 5, 7}
+#|   n = 1..3
+#|   bedingung: a != b
+#|   bedingung: ggT(a, b) == 1
+$\left(\dfrac{ {{a}} }{ {{b}} }\right)^{-{{n}}} =$ _[{{b^n}}/{{a^n}}]
+#| loesung
+Negativer Exponent: Kehrwert. $\left(\dfrac{ {{a}} }{ {{b}} }\right)^{-{{n}}} = \left(\dfrac{ {{b}} }{ {{a}} }\right)^{ {{n}} } = \dfrac{ {{b^n}} }{ {{a^n}} }$.
+```
+
+::: {.hint}
+Erst den Bruch umdrehen (Kehrbruch), dann potenzieren – der Exponent wird dabei positiv.
+:::
+
+**Aufgabe 6** ★★★ Fasse zusammen. Das Ergebnis darf einen negativen Exponenten haben (z. B. `x^-2`).
+
+```{math-exercise}
+#| label: k9-pot-neg-5
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   m = 1..4
+#|   n = 5..8
+$x^{ {{m}} } \cdot x^{-{{n}}} =$ _[x^{{m-n}}]
+#| loesung
+$x^{ {{m}} } \cdot x^{-{{n}}} = x^{ {{m}} + (-{{n}}) } = x^{ {{m-n}} } = \dfrac{1}{x^{ {{n-m}} } }$.
+```
+
+::: {.hint}
+Gleiche Basis $x$: Die Exponenten werden addiert.
+:::
+
+**Aufgabe 7** ★★★ 🔬 Sachaufgabe: Ein Bakterium ist $2 \cdot 10^{-6}\,\text{m}$ lang. Wie viele passen hintereinander auf $1\,\text{mm}$?
+
+```{math-exercise}
+#| label: k9-pot-ges-4
+_[500]
+```
+
+::: {.hint}
+$1\,\text{mm} = 10^{-3}\,\text{m}$.
+:::
+
+::: {.solution}
+$10^{-3} : (2 \cdot 10^{-6}) = 500$.
+:::
+
+## 2 · Dritte Wurzeln und Wurzeln als Potenzen
+
+Die Quadratwurzel $\sqrt{a}$ kennst du aus 9.2. Es gibt auch die **dritte Wurzel**: Sie fragt nach der Zahl, die dreimal mit sich
+malgenommen $a$ ergibt – wichtig zum Beispiel, wenn man aus dem Volumen eines Würfels seine Kante bestimmen will.
+
+::: {.merke}
+$\sqrt[3]{a}$ ist die Zahl, deren dritte Potenz $a$ ist: $\sqrt[3]{27} = 3$, denn $3^3 = 27$.
+
+Wurzeln sind Potenzen mit Bruch im Exponenten: $a^{\frac12} = \sqrt{a}$, $\;a^{\frac13} = \sqrt[3]{a}$, $\;a^{\frac1n} = \sqrt[n]{a}$ (für $a \ge 0$).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Warum ist a hoch ein Halb die Wurzel?"}
+Berechne $\sqrt[3]{64}$, $25^{\frac12}$ und $27^{\frac13}$.
+
+::: {.schritt frage="Welche Zahl ergibt dreimal mit sich malgenommen 64?"}
+$4 \cdot 4 \cdot 4 = 64$, also $\sqrt[3]{64} = 4$.
+:::
+
+::: {.schritt frage="Was könnte 25^(1/2) bedeuten? Probiere mit dem Potenzgesetz (a^m)^n."}
+Wenn die Gesetze weitergelten sollen, muss $\left(25^{\frac12}\right)^2 = 25^{\frac12 \cdot 2} = 25^1 = 25$ sein. Die Zahl $25^{\frac12}$ ist also die Zahl, die quadriert 25 ergibt: $25^{\frac12} = \sqrt{25} = 5$.
+
+::: {.warum}
+Genauso muss $\left(27^{\frac13}\right)^3 = 27^1$ sein, also ist $27^{\frac13} = \sqrt[3]{27} = 3$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne die dritte Wurzel.
+
+```{math-exercise}
+#| label: k9-pot-wur-1
+#| zufall: |
+#|   k = 2..10
+$\sqrt[3]{ {{k^3}} } =$ _[{{k}}]
+#| loesung
+${{k}} \cdot {{k}} \cdot {{k}} = {{k^3}}$, also $\sqrt[3]{ {{k^3}} } = {{k}}$.
+```
+
+::: {.hint}
+Welche Zahl ergibt dreimal mit sich selbst multipliziert die Zahl unter der Wurzel? Probiere.
+:::
+
+**Aufgabe 2** ★ Berechne die Potenz mit dem Exponenten $\frac12$.
+
+```{math-exercise}
+#| label: k9-pot-wur-2
+#| zufall: |
+#|   k = 2..12
+${{k^2}}^{\frac{1}{2} } =$ _[{{k}}]
+#| loesung
+${{k^2}}^{\frac{1}{2} } = \sqrt{ {{k^2}} } = {{k}}$.
+```
+
+::: {.hint}
+Der Exponent $\frac12$ bedeutet: Quadratwurzel ziehen.
+:::
+
+**Aufgabe 3** ★★ Schreibe als Potenz: Welcher Bruch gehört in den Exponenten?
+
+```{math-exercise}
+#| label: k9-pot-wur-3
+#| field-labels: a, b
+#| zufall: |
+#|   a = {2, 3, 5, 7, 10}
+#|   b = {2, 3, 5, 6, 10}
+a) $\sqrt{ {{a}} } = {{a}}^{\square}$: _[1/2]
+b) $\sqrt[3]{ {{b}} } = {{b}}^{\square}$: _[1/3]
+#| loesung
+a) $\sqrt{ {{a}} } = {{a}}^{\frac12}$ b) $\sqrt[3]{ {{b}} } = {{b}}^{\frac13}$.
+```
+
+::: {.hint}
+Die Zahl der Wurzel (2 bzw. 3) steht im Nenner des Exponenten.
+:::
+
+**Aufgabe 4** ★★ Berechne die Potenz mit dem Exponenten $\frac13$.
+
+```{math-exercise}
+#| label: k9-pot-wur-4
+#| zufall: |
+#|   k = 2..9
+${{k^3}}^{\frac{1}{3} } =$ _[{{k}}]
+#| loesung
+${{k^3}}^{\frac{1}{3} } = \sqrt[3]{ {{k^3}} } = {{k}}$, denn ${{k}}^3 = {{k^3}}$.
+```
+
+::: {.hint}
+Der Exponent $\frac13$ bedeutet: dritte Wurzel ziehen.
+:::
+
+**Aufgabe 5** ★★★ Vierte und fünfte Wurzeln: Berechne.
+
+```{math-exercise}
+#| label: k9-pot-wur-5
+#| zufall: |
+#|   n = {4, 5}
+#|   k = 2..3
+#|   a = k^n
+${{a}}^{\frac{1}{ {{n}} } } =$ _[{{k}}]
+#| loesung
+${{a}}^{\frac{1}{ {{n}} } }$ ist die {{n}}. Wurzel aus ${{a}}$. Es gilt ${{k}}^{ {{n}} } = {{a}}$, also ${{a}}^{\frac{1}{ {{n}} } } = {{k}}$.
+```
+
+::: {.hint}
+Welche kleine Zahl ergibt, {{n}}-mal mit sich selbst multipliziert, die Zahl in der Aufgabe? Probiere 2 und 3.
+:::
+
+**Aufgabe 6** ★★★ Welche Zahl ist größer? Setze das passende Zeichen ein.
+
+```{math-exercise}
+#| label: k9-pot-wur-6
+#| mode: string
+#| field-labels: a, b, c, d
+a) $27^{\frac{1}{3} }$ _[>] $4^{\frac{1}{2} }$
+b) $64^{\frac{1}{2} }$ _[>] $64^{\frac{1}{3} }$
+c) $1^{\frac{1}{2} }$ _[=] $1^{\frac{1}{5} }$
+d) $81^{\frac{1}{4} }$ _[<] $81^{\frac{1}{2} }$
+```
+
+::: {.hint}
+Berechne beide Seiten einzeln.
+:::
+
+::: {.solution}
+a) $3 \gt 2$ b) $8 \gt 4$ c) $1 = 1$ d) $3 \lt 9$
+:::
+
+**Aufgabe 7** ★★ 📦 Sachaufgabe: Aus dem Volumen eines Würfels wird die Kante berechnet.
+
+```{math-exercise}
+#| label: k9-pot-wur-7
+#| field-labels: Aquarium, Sandkasten
+#| zufall: |
+#|   k = 3..6
+#|   s = 2..9
+#|   V = k^3
+#|   A = s^2
+Ein würfelförmiges Aquarium fasst ${{V}}$ Liter ($1\,\text{l} = 1\,\text{dm}^3$), die Kante ist ${{V}}^{\frac13}$ dm lang. Ein quadratischer Sandkasten hat eine Fläche von ${{A}}\,\text{m}^2$, seine Seite ist ${{A}}^{\frac12}$ m lang.
+
+Kante des Aquariums in dm: _[{{k}}] Seite des Sandkastens in m: _[{{s}}]
+#| loesung
+${{V}}^{\frac13} = \sqrt[3]{ {{V}} } = {{k}}$ dm, denn ${{k}}^3 = {{V}}$. Und ${{A}}^{\frac12} = \sqrt{ {{A}} } = {{s}}$ m, denn ${{s}}^2 = {{A}}$.
+```
+
+::: {.hint}
+Die Kante eines Würfels ist die dritte Wurzel aus dem Volumen, die Seite eines Quadrats die Quadratwurzel aus der Fläche.
+:::
+
+## 3 · Allgemeine rationale Exponenten
+
+::: {.merke}
+$a^{\frac{m}{n}} = \left(a^{\frac1n}\right)^m = \left(\sqrt[n]{a}\right)^m$ (für $a \gt 0$) – erst die Wurzel, dann die Potenz.
+
+$a^{-\frac{m}{n}} = \dfrac{1}{a^{\frac{m}{n}}}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Rationale Exponenten"}
+Berechne $8^{\frac23}$ und $16^{-\frac34}$.
+
+::: {.schritt frage="Wie lässt sich 2/3 aufspalten, damit du die bekannten Gesetze nutzen kannst?"}
+$\frac23 = \frac13 \cdot 2$, also $8^{\frac23} = \left(8^{\frac13}\right)^2$ (Potenz einer Potenz). Dritte Wurzel zuerst: $8^{\frac13} = 2$. Dann quadrieren: $2^2 = 4$.
+
+::: {.warum}
+Das Potenzgesetz $(a^m)^n = a^{m \cdot n}$ gilt weiter – nur sind jetzt die Exponenten Brüche. Erst die Wurzel zu ziehen hält die Zahlen klein.
+:::
+:::
+
+::: {.schritt frage="Und das Minus im Exponenten?"}
+Negativer Exponent heißt Kehrwert: $16^{-\frac34} = \dfrac{1}{16^{\frac34}}$. Es ist $16^{\frac14} = 2$, also $16^{\frac34} = 2^3 = 8$. Ergebnis: $\dfrac18$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Schreibe mit Wurzel und gib die Zahlen in die Lücken ein.
+
+```{math-exercise}
+#| label: k9-pot-rat-1
+#| field-labels: Wurzelexponent, Potenz
+#| zufall: |
+#|   m = 2..5
+#|   n = {2, 3, 4}
+#|   bedingung: m != n
+$a^{\frac{ {{m}} }{ {{n}} } } = \left(\sqrt[\square]{a}\right)^{\square}$
+
+Wurzelexponent: _[{{n}}] Potenz: _[{{m}}]
+#| loesung
+Der Nenner ${{n}}$ gibt die Wurzel an, der Zähler ${{m}}$ die Potenz: $a^{\frac{ {{m}} }{ {{n}} } } = \left(\sqrt[ {{n}} ]{a}\right)^{ {{m}} }$.
+```
+
+::: {.hint}
+Nenner = Wurzel, Zähler = Potenz.
+:::
+
+**Aufgabe 2** ★ Berechne.
+
+```{math-exercise}
+#| label: k9-pot-rat-2
+#| zufall: |
+#|   k = 2..6
+#|   m = 3..4
+#|   a = k^2
+${{a}}^{\frac{ {{m}} }{2} } =$ _[{{k^m}}]
+#| loesung
+Erst die Wurzel: ${{a}}^{\frac12} = {{k}}$. Dann die Potenz: ${{k}}^{ {{m}} } = {{k^m}}$.
+```
+
+::: {.hint}
+Ziehe zuerst die Quadratwurzel, dann potenziere mit dem Zähler.
+:::
+
+**Aufgabe 3** ★★ Berechne.
+
+```{math-exercise}
+#| label: k9-pot-rat-3
+#| zufall: |
+#|   k = 2..4
+#|   m = {2, 4, 5}
+#|   a = k^3
+${{a}}^{\frac{ {{m}} }{3} } =$ _[{{k^m}}]
+#| loesung
+Erst die dritte Wurzel: ${{a}}^{\frac13} = {{k}}$. Dann die Potenz: ${{k}}^{ {{m}} } = {{k^m}}$.
+```
+
+::: {.hint}
+Ziehe zuerst die dritte Wurzel, dann potenziere mit dem Zähler.
+:::
+
+**Aufgabe 4** ★★ Berechne als Bruch.
+
+```{math-exercise}
+#| label: k9-pot-rat-4
+#| zufall: |
+#|   n = {2, 3}
+#|   k = 2..4
+#|   m = 1..3
+#|   a = k^n
+${{a}}^{-\frac{ {{m}} }{ {{n}} } } =$ _[1/{{k^m}}]
+#| loesung
+Negativer Exponent: Kehrwert. ${{a}}^{\frac{ {{m}} }{ {{n}} } } = ({{a}}^{\frac{1}{ {{n}} } })^{ {{m}} } = {{k}}^{ {{m}} } = {{k^m}}$. Also ${{a}}^{-\frac{ {{m}} }{ {{n}} } } = \frac{1}{ {{k^m}} }$.
+```
+
+::: {.hint}
+Zwei Schritte: Das Minus bedeutet Kehrwert, der Bruch im Exponenten bedeutet Wurzel und Potenz.
+:::
+
+**Aufgabe 5** ★★★ Die Potenzgesetze gelten weiter. Welcher Exponent kommt heraus?
+
+```{math-exercise}
+#| label: k9-pot-rat-5
+#| zufall: |
+#|   a = {2, 3, 5, 10}
+#|   n = {2, 3, 4}
+#|   p = 1..7
+#|   q = 1..7
+#|   bedingung: (p + q) % n == 0
+#|   bedingung: ggT(p, n) == 1
+#|   bedingung: ggT(q, n) == 1
+#|   bedingung: p + q <= 3*n
+${{a}}^{\frac{ {{p}} }{ {{n}} } } \cdot {{a}}^{\frac{ {{q}} }{ {{n}} } } = {{a}}^{\square}$: _[{{(p+q)//n}}]
+#| loesung
+Exponenten addieren: $\frac{ {{p}} }{ {{n}} } + \frac{ {{q}} }{ {{n}} } = \frac{ {{p+q}} }{ {{n}} } = {{(p+q)//n}}$. Also ${{a}}^{ {{(p+q)//n}} } = {{a^((p+q)//n)}}$.
+```
+
+::: {.hint}
+Gleiche Basis: Die Exponenten werden addiert – hier sind es Brüche mit gleichem Nenner.
+:::
+
+**Aufgabe 6** ★★★ Schreibe die Wurzel als Potenz und gib den Exponenten als Bruch an.
+
+```{math-exercise}
+#| label: k9-pot-rat-6
+#| field-labels: a, b, c
+a) $\sqrt{x^3} = x^{\square}$: _[3/2]
+b) $\sqrt[3]{x^2} = x^{\square}$: _[2/3]
+c) $\dfrac{1}{\sqrt{x}} = x^{\square}$: _[-1/2]
+```
+
+::: {.hint}
+Zähler = Exponent unter der Wurzel, Nenner = Wurzelexponent. Bei c) zuerst den Kehrwert als negativen Exponenten schreiben.
+:::
+
+::: {.solution}
+a) $\sqrt{x^3} = x^{\frac32}$ b) $\sqrt[3]{x^2} = x^{\frac23}$ c) $\frac{1}{\sqrt{x}} = \frac{1}{x^{\frac12}} = x^{-\frac12}$
+:::
+
+**Aufgabe 7** ★★ 🪐 Sachaufgabe: Ein Planet, der seinen Stern im Abstand $a$ (in Astronomischen Einheiten, die Erde hat $a = 1$) umkreist, braucht $T = a^{\frac32}$ Jahre für einen Umlauf.
+
+```{math-exercise}
+#| label: k9-pot-rat-7
+#| zufall: |
+#|   a = {4, 9, 16}
+#|   k = a^(3/2)
+Ein Planet kreist im Abstand $a = {{a}}$ AE. Wie viele Jahre dauert ein Umlauf?
+
+$T =$ _[{{k}}] Jahre
+#| loesung
+$T = {{a}}^{\frac32} = \left({{a}}^{\frac12}\right)^3 = \left(\sqrt{ {{a}} }\right)^3 = {{k}}$ Jahre.
+```
+
+::: {.hint}
+Erst die Wurzel ziehen, dann die dritte Potenz bilden.
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe: Welche Zahl gehört in die Lücke? Der Exponent kann negativ oder ein Bruch sein.
+
+```{math-exercise}
+#| label: k9-pot-rat-8
+#| field-labels: a, b, c
+a) $4^{x} = \dfrac{1}{16}$, also $x =$ _[-2]
+b) $27^{x} = 3$, also $x =$ _[1/3]
+c) $\left(\dfrac12\right)^{x} = 8$, also $x =$ _[-3]
+```
+
+::: {.hint}
+Schreibe beide Seiten als Potenz derselben Basis: bei a) $16 = 4^2$, bei b) $3 = 27^{\frac13}$, bei c) $8 = \left(\frac12\right)^{-3}$.
+:::
+
+::: {.solution}
+a) $\frac{1}{16} = 4^{-2}$ b) $27^{\frac13} = 3$ c) $\left(\frac12\right)^{-3} = 2^3 = 8$
+:::
