@@ -106,7 +106,7 @@ Eine Parabel hat die Nullstellen ${{r1}}$ und ${{r2}}$ und geht durch $P({{p}} \
 
 $a =$ _[{{a}}]
 
-$f(x) =$ __[{{a}}*(x - ({{r1}}))*(x - ({{r2}}))]
+$f(x) =$ __[{{a}}*(x - ({{r1}}))*(x - ({{r2}}))] (beliebige Form)
 #| loesung
 Ansatz $f(x) = a(x - ({{r1}}))(x - {{r2}})$. $P$ einsetzen: ${{q}} = a \cdot ({{p}} - ({{r1}})) \cdot ({{p}} - {{r2}}) = a \cdot {{(p - r1)*(p - r2)}}$, also $a = {{a}}$.
 ```
@@ -122,11 +122,10 @@ Setze erst die Nullstellen in die Faktoren ein, dann die Koordinaten von $P$. Es
 #| vars: x
 #| field-labels: a, h(x)
 #| zufall: |
-#|   w = {8, 10, 20}
-#|   m = {1, 2}
-#|   hh = w//4*m
+#|   w = {4, 6, 8}
+#|   hh = {2, 2.5, 3}
 #|   a = -4*hh/(w*w)
-Ein Radwegtunnel hat einen parabelförmigen Querschnitt. Der linke Fußpunkt liegt im Ursprung $(0 \mid 0)$, der rechte bei $({{w}} \mid 0)$, und in der Mitte ist der Tunnel ${{hh}}$ m hoch (alles in m). Die Querschnittskurve ist $h(x) = a\,x\,(x - {{w}})$.
+Ein Radwegtunnel hat einen parabelförmigen Querschnitt. Der linke Fußpunkt liegt im Ursprung $(0 \mid 0)$, der rechte bei $({{w}} \mid 0)$, und in der Mitte ist der Tunnel ${{hh}}$ m hoch (alles in m). Die Querschnittskurve ist $h(x) = a\,x\,(x - {{w}})$. Gib $h(x)$ in einer beliebigen Form an.
 
 $a =$ _[{{a}}]
 
@@ -379,7 +378,7 @@ Das Seil hängt am tiefsten im Scheitelpunkt. Für den Pylon setzt du $x = 0$ ei
 #| label: k9-quad-fakt-12
 #| field-labels: Flugdauer, größte Höhe
 #| zufall: |
-#|   v = {20, 30}
+#|   v = {10, 25, 30, 40}
 #|   hh = v*v/20
 Eine Wasserrakete startet vom Boden. Ihre Höhe ist $h(t) = -5t^2 + {{v}}t$ ($t$ in s, $h$ in m).
 
@@ -394,7 +393,7 @@ $h(t) = -5t(t - {{v/5}})$, Nullstellen $0$ und ${{v/5}}$: Flugdauer ${{v/5}}$ s.
 Klammere $t$ aus. Der höchste Punkt liegt in der Mitte der beiden Nullstellen.
 :::
 
-**Aufgabe 13** ★★★ 🐇 Gehege an der Hauswand
+**Aufgabe 13** ★★ 🐇 Gehege an der Hauswand
 
 ```{math-exercise}
 #| label: k9-quad-fakt-13

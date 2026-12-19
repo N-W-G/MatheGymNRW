@@ -19,7 +19,10 @@ $u \cdot v = q$ und $u + v = p$.
 Dann ist $x^2 + px + q = (x + u)(x + v)$, die Nullstellen sind $-u$ und $-v$.
 
 - $q > 0$: $u$ und $v$ haben **dasselbe** Vorzeichen (das von $p$).
-- $q < 0$: $u$ und $v$ haben **verschiedene** Vorzeichen.
+- $q < 0$: $u$ und $v$ haben **verschiedene** Vorzeichen. Die Zahl mit dem **größeren Betrag** hat das Vorzeichen von $p$.
+  Beispiel $x^2 + 2x - 15$: $u \cdot v = -15$, $u + v = 2$, der größere Betrag ($5$) ist positiv wie $p$, also $u = 5$ und $v = -3$.
+- **Vieta:** Die Nullstellen $x_1, x_2$ erfüllen $x_1 \cdot x_2 = q$ und $x_1 + x_2 = -p$ (also $u, v$ mit umgedrehtem Vorzeichen).
+- $a \neq 1$: **erst $a$ ausklammern**: $ax^2 + bx + c = a\,(x^2 + \tfrac{b}{a}x + \tfrac{c}{a})$, dann Zahlenpaare für die Klammer. Beispiel $2x^2 - 4x - 6 = 2\,(x^2 - 2x - 3)$.
 - Findest du kein ganzzahliges Paar, hilft dieser Weg nicht (siehe Thema 5).
 :::
 
@@ -42,6 +45,22 @@ $f(x) = (x + 2)(x - 3)$. Nullstellen: $x_1 = -2$ und $x_2 = 3$. Der Graph schnei
 ::: {.warum}
 Ausmultipliziert: $(x + 2)(x - 3) = x^2 - 3x + 2x - 6 = x^2 - x - 6$ ✓. Genau deshalb müssen $u + v = p$ und $u \cdot v = q$ gelten.
 :::
+:::
+:::
+
+::: {.schrittweise titel="Mit a ≠ 1: 2x² − 4x − 6"}
+Bestimme die Nullstellen von $f(x) = 2x^2 - 4x - 6$.
+
+::: {.schritt frage="Warum geht die Zahlenpaar-Methode so nicht direkt?"}
+Sie braucht vorne $x^2$ ohne Zahl. Also klammerst du die $2$ aus allen drei Gliedern aus: $f(x) = 2\,(x^2 - 2x - 3)$.
+:::
+
+::: {.schritt frage="Welches Zahlenpaar passt für die Klammer?"}
+$p = -2$, $q = -3$. Gesucht: $u \cdot v = -3$ und $u + v = -2$. Das Paar $u = 1$ und $v = -3$ passt, denn $1 \cdot (-3) = -3$ und $1 + (-3) = -2$.
+:::
+
+::: {.schritt}
+$f(x) = 2(x + 1)(x - 3)$. Der Faktor $2$ ändert die Nullstellen nicht: $x_1 = -1$ und $x_2 = 3$.
 :::
 :::
 
@@ -112,7 +131,7 @@ $x_1 =$ _[{{r1}}]
 
 $x_2 =$ _[{{r2}}]
 #| loesung
-Gesucht: $u \cdot v = {{q}}$ und $u + v = {{p}}$. Das Paar $u = {{-r1}}$, $v = {{-r2}}$ passt. Also $f(x) = (x {{r1 < 0 and "-" or "+"}} {{abs(r1)}})(x {{r2 < 0 and "-" or "+"}} {{abs(r2)}})$ mit den Nullstellen ${{r1}}$ und ${{r2}}$.
+Gesucht: $u \cdot v = {{q}}$ und $u + v = {{p}}$. Das Paar $u = {{-r1}}$, $v = {{-r2}}$ passt. Also $f(x) = (x {{r1 < 0 and "+" or "-"}} {{abs(r1)}})(x {{r2 < 0 and "+" or "-"}} {{abs(r2)}})$ mit den Nullstellen ${{r1}}$ und ${{r2}}$.
 ```
 
 ::: {.hint}
@@ -148,7 +167,41 @@ Es gilt $u \cdot v = {{q}}$ und $u + v = {{p}}$. Das passt für $u = {{-r2}}$ un
 $u$ und $v$ stehen mit **Plus** in der Klammer. Eine Nullstelle $x_0$ gehört zur Klammer $(x - x_0)$, also zu $u = -x_0$.
 :::
 
-**Aufgabe 5** ★★★ 🎈 Schul-Café: Gewinnzone
+**Aufgabe 5** ★★★ Erst a ausklammern
+
+```{math-exercise}
+#| label: k9-quad-nst-32
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {2, 3, 4, -2}
+#|   r1 = -6..4
+#|   r2 = -3..6
+#|   bedingung: r1 < r2
+#|   bedingung: r1 != 0
+#|   bedingung: r2 != 0
+#|   bedingung: r1 + r2 != 0
+#|   b = -a*(r1 + r2)
+#|   c = a*r1*r2
+#|   p = -(r1 + r2)
+#|   q = r1*r2
+#|   sb = b < 0 and "-" or "+"
+#|   sc = c < 0 and "-" or "+"
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+Bestimme die Nullstellen von $f(x) = {{a}}x^2 {{sb}} {{abs(b)}}x {{sc}} {{abs(c)}}$ mit Zahlenpaaren. Gib zuerst die kleinere an.
+
+$x_1 =$ _[{{r1}}]
+
+$x_2 =$ _[{{r2}}]
+#| loesung
+Erst ${{a}}$ ausklammern: $f(x) = {{a}}\,(x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}})$. Für die Klammer gilt $u \cdot v = {{q}}$ und $u + v = {{p}}$, das passt für $u = {{-r1}}$ und $v = {{-r2}}$. Also $f(x) = {{a}}(x {{r1 < 0 and "+" or "-"}} {{abs(r1)}})(x {{r2 < 0 and "+" or "-"}} {{abs(r2)}})$ mit den Nullstellen ${{r1}}$ und ${{r2}}$.
+```
+
+::: {.hint}
+Klammere zuerst den Faktor vor $x^2$ aus allen drei Gliedern aus. Das Zahlenpaar suchst du für die Klammer.
+:::
+
+**Aufgabe 6** ★★★ 🎈 Schul-Café: Gewinnzone
 
 ```{math-exercise}
 #| label: k9-quad-nst-20
@@ -204,7 +257,7 @@ $f(-1) = 1 + 2 - 3 = 0$ ✓ und $f(3) = 9 - 6 - 3 = 0$ ✓. Der Graph schneidet 
 
 ### Deine Aufgaben
 
-**Aufgabe 6** ★ Ablesen: $x^2 - k^2$
+**Aufgabe 7** ★ Ablesen: $x^2 - k^2$
 
 Gib die Funktion im Plotter ein (zum Beispiel `x^2 - 9`) oder stelle $a$, $b$, $c$ passend ein, und lies die Nullstellen ab.
 
@@ -226,7 +279,7 @@ Der Graph schneidet die $x$-Achse bei $-{{k}}$ und ${{k}}$. Probe: $(\pm {{k}})^
 Zoome im Plotter an die $x$-Achse und prüfe deine Werte durch Einsetzen.
 :::
 
-**Aufgabe 7** ★ Normalform mit Streckfaktor
+**Aufgabe 8** ★ Normalform mit Streckfaktor
 
 ```{math-exercise}
 #| label: k9-quad-nst-22
@@ -256,7 +309,7 @@ Im Plotter schneidet der Graph die $x$-Achse bei ${{r1}}$ und ${{r2}}$. Probe: $
 Stelle die Zahlen im Plotter ein. Bei $a < 0$ ist die Parabel nach unten geöffnet.
 :::
 
-**Aufgabe 8** ★★ Berührpunkt
+**Aufgabe 9** ★★ Berührpunkt
 
 ```{math-exercise}
 #| label: k9-quad-nst-23
@@ -277,7 +330,7 @@ Im Plotter liegt der Scheitelpunkt auf der $x$-Achse bei $x = {{d}}$. Algebraisc
 Eine Berührung heißt: Der Scheitelpunkt liegt auf der $x$-Achse. Dort ist sein $y$-Wert $0$.
 :::
 
-**Aufgabe 9** ★★ 🏀 Wurf vom Balkon
+**Aufgabe 10** ★★ 🏀 Wurf vom Balkon
 
 ```{math-exercise}
 #| label: k9-quad-nst-24
@@ -300,7 +353,7 @@ Der Graph schneidet die $x$-Achse bei $x = {{r1}}$ und $x = {{r2}}$. Negative We
 Stelle $a = -0{,}5$ sowie $b$ und $c$ im Plotter ein. Welche Nullstelle liegt nach dem Wurf?
 :::
 
-**Aufgabe 10** ★★★ Regler: Anzahl der Nullstellen
+**Aufgabe 11** ★★★ Regler: Anzahl der Nullstellen
 
 Im Plotter oben stellst du $a = 1$ und $b = -6$ ein und veränderst $c$. Beobachte, wie sich die Parabel nach oben schiebt.
 
@@ -363,7 +416,7 @@ $f$ hat keine Nullstelle, der Graph schneidet die $x$-Achse nicht.
 
 ### Deine Aufgaben
 
-**Aufgabe 11** ★ Anzahl bestimmen
+**Aufgabe 12** ★ Anzahl bestimmen
 
 ```{math-exercise}
 #| label: k9-quad-nst-26
@@ -387,7 +440,7 @@ Scheitelpunkt $S({{d}} \mid {{e}})$ liegt {{e > 0 and "über" or (e < 0 and "unt
 Vergleiche die Lage des Scheitelpunkts mit der $x$-Achse und die Öffnungsrichtung.
 :::
 
-**Aufgabe 12** ★★ Päckchen: Wie viele Nullstellen?
+**Aufgabe 13** ★★ Päckchen: Wie viele Nullstellen?
 
 Entscheide nur mit $a$ und dem Scheitelpunkt, ohne zu rechnen. Gib die Anzahl der Nullstellen an (0, 1 oder 2).
 
@@ -416,7 +469,7 @@ a) nach oben, $S$ unter der Achse: 2. b) nach oben, $S$ über der Achse: 0. c) n
 :::
 
 
-**Aufgabe 13** ★★ Parameter e verändern
+**Aufgabe 14** ★★ Parameter e verändern
 
 ```{math-exercise}
 #| label: k9-quad-nst-27
@@ -440,15 +493,15 @@ a) Der Scheitelpunkt liegt unter der $x$-Achse, die Parabel ist nach oben geöff
 Der Wert $e$ ist die $y$-Koordinate des Scheitelpunkts. Wo liegt der Scheitelpunkt für $e < 0$, $e = 0$, $e > 0$?
 :::
 
-**Aufgabe 14** ★★ 🎪 Slackline
+**Aufgabe 15** ★★ 🎪 Slackline
 
 ```{math-exercise}
 #| label: k9-quad-nst-28
 #| field-labels: Berührpunkte
 #| zufall: |
-#|   e = {0, 0.2, 0.4, 0.6, 1}
+#|   e = {0, 0, 0.1, 0.2, 0.3, 0.4}
 #|   n = e == 0 and 1 or 0
-Eine Slackline hängt zwischen zwei Bäumen durch. Ihre Höhe über dem Boden ist $h(x) = 0{,}2\,(x - 5)^2 + {{e}}$ ($x$ und $h$ in m). Wo $h = 0$ ist, liegt das Band auf dem Boden. An wie vielen Stellen berührt das Band den Boden?
+Eine Slackline hängt zwischen zwei Bäumen durch. Ihre Höhe über dem Boden ist $h(x) = 0{,}02\,(x - 5)^2 + {{e}}$ ($x$ und $h$ in m). Wo $h = 0$ ist, liegt das Band auf dem Boden. An wie vielen Stellen berührt das Band den Boden?
 
 Anzahl: _[{{n}}]
 #| loesung
@@ -459,11 +512,11 @@ Das Band hängt am tiefsten im Scheitelpunkt $S(5 \mid {{e}})$ ({{e == 0 and "da
 Der tiefste Punkt des Bandes ist der Scheitelpunkt. Wie hoch liegt er über dem Boden?
 :::
 
-**Aufgabe 15** ★★★ Grenzwert für e
+**Aufgabe 16** ★★ Grenzwert für e
 
 ```{math-exercise}
 #| label: k9-quad-nst-29
-#| field-labels: e für eine Nullstelle, ganzzahliger Grenzwert
+#| field-labels: e für eine Nullstelle, ganze Zahl e mit zwei Nullstellen
 #| zufall: |
 #|   a = {1, 2, 3, -1, -2, -3}
 #|   d = {-3, -2, -1, 1, 2, 3}
@@ -484,3 +537,113 @@ Eine Nullstelle gibt es, wenn der Scheitelpunkt $S({{d}} \mid e)$ auf der $x$-Ac
 Für $e = 0$ liegt der Scheitelpunkt auf der Achse. In welche Richtung muss er sich bei dieser Öffnung verschieben, damit es zwei Schnittpunkte gibt?
 :::
 
+## 4 · Welchen Weg wähle ich?
+
+Du kennst jetzt vier Wege ohne Formel. Bei einer Aufgabe entscheidest **du**, welcher am schnellsten zum Ziel führt.
+Der Blick auf die **Form** der Funktion verrät es.
+
+::: {.merke}
+- **Weg 1, Wurzelziehen:** $a(x - d)^2 + e$ oder $(x - d)^2 = $ Zahl. Zwei Vorzeichen, bei negativer Zahl keine Lösung.
+- **Weg 2, Nullprodukt:** Produkt wie $a(x - x_1)(x - x_2)$ oder $(mx + n)(x + k)$. Jeden Faktor gleich null setzen.
+- **Weg 3, Ausklammern:** $ax^2 + bx$ ohne Absolutglied. $x$ vor die Klammer, nie durch $x$ teilen.
+- **Weg 4, Zahlenpaare:** $x^2 + px + q$ mit ganzzahligem Paar. Bei $a \neq 1$ erst $a$ ausklammern.
+- Findest du mit keinem Weg glatte Zahlen, brauchst du die p-q-Formel aus Thema 5.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Weg wählen"}
+Löse $f(x) = x^2 - 7x$ und $g(x) = x^2 - 7x + 10$. Beide sehen ähnlich aus, aber der Weg ist verschieden.
+
+::: {.schritt frage="Was fehlt bei f?"}
+$f$ hat **kein Absolutglied**: Beide Glieder enthalten $x$. Weg 3: $x\,(x - 7) = 0$, also $x_1 = 0$ und $x_2 = 7$.
+:::
+
+::: {.schritt frage="Und bei g?"}
+$g$ hat ein Absolutglied und steht in Normalform mit $a = 1$. Weg 4: $u \cdot v = 10$ und $u + v = -7$ passt für $u = -2$ und $v = -5$. Also $g(x) = (x - 2)(x - 5)$ mit $x_1 = 2$ und $x_2 = 5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 17** ★★ Welcher Weg passt?
+
+Die Wege: **1** Wurzelziehen, **2** Nullprodukt, **3** Ausklammern, **4** Zahlenpaare. Gib die Nummer des Wegs an, der am schnellsten zum Ziel führt.
+
+```{math-exercise}
+#| label: k9-quad-nst-33
+#| field-labels: a, b, c, d, e, f
+a) $x^2 - 5x$ _[3]
+
+b) $(x - 1)^2 - 9$ _[1]
+
+c) $(2x + 4)(x - 3)$ _[2]
+
+d) $x^2 - x - 6$ _[4]
+
+e) $-2x^2 + 8x$ _[3]
+
+f) $x^2 + 8x + 15$ _[4]
+```
+
+::: {.hint}
+Hat die Funktion ein Absolutglied? Steht sie schon als Produkt oder als Quadrat mit Rest da?
+:::
+
+::: {.solution}
+a) kein Absolutglied: Ausklammern. b) Scheitelpunktform: Wurzelziehen. c) schon ein Produkt: Nullprodukt. d) Normalform mit $a = 1$ und Absolutglied: Zahlenpaare. e) kein Absolutglied: Ausklammern. f) Zahlenpaare.
+:::
+
+**Aufgabe 18** ★★ Nullstellen im Mix
+
+Löse mit dem Weg, den du in der letzten Aufgabe gewählt hast. Gib jeweils die **kleinere** Nullstelle an.
+
+```{math-exercise}
+#| label: k9-quad-nst-34
+#| field-labels: a, b, c, d, e, f
+a) $x^2 - 5x$ _[0]
+
+b) $(x - 1)^2 - 9$ _[-2]
+
+c) $(2x + 4)(x - 3)$ _[-2]
+
+d) $x^2 - x - 6$ _[-2]
+
+e) $-2x^2 + 8x$ _[0]
+
+f) $x^2 + 8x + 15$ _[-5]
+```
+
+::: {.hint}
+Bei c) steht eine Zahl vor $x$ im Faktor: erst $-4$ auf die andere Seite, dann durch $2$ teilen.
+:::
+
+::: {.solution}
+a) $x(x - 5) = 0$: $0$ und $5$. b) $(x - 1)^2 = 9$: $x = 1 \pm 3$, also $-2$ und $4$. c) $2x + 4 = 0$ gibt $-2$, $x - 3 = 0$ gibt $3$. d) $(x + 2)(x - 3)$: $-2$ und $3$. e) $-2x(x - 4)$: $0$ und $4$. f) $(x + 3)(x + 5)$: $-5$ und $-3$.
+:::
+
+**Aufgabe 19** ★★★ Vier Wege, eine Entscheidung
+
+```{math-exercise}
+#| label: k9-quad-nst-35
+#| field-labels: a, b, c, d
+#| mode: numeric
+#| tolerance: 0.011
+Bestimme die **größere** Nullstelle (bei c auf zwei Nachkommastellen) und überlege dir vorher den Weg.
+
+a) $2(x + 1)^2 - 18$ _[2]
+
+b) $3x^2 - 12x$ _[4]
+
+c) $(x - 2)^2 - 5$ _[4.24]
+
+d) $2x^2 - 4x - 30$ _[5]
+```
+
+::: {.hint}
+a) Wurzelziehen mit Faktor $a$. b) Ausklammern. c) Wurzelziehen, die Wurzel ist nicht glatt. d) Erst die $2$ ausklammern, dann Zahlenpaare.
+:::
+
+::: {.solution}
+a) $(x + 1)^2 = 9$, $x = -1 \pm 3$: $-4$ und $2$. b) $3x(x - 4)$: $0$ und $4$. c) $x = 2 \pm \sqrt{5}$, also $\approx -0{,}24$ und $\approx 4{,}24$. d) $2(x^2 - 2x - 15) = 2(x + 3)(x - 5)$: $-3$ und $5$.
+:::

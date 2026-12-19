@@ -176,24 +176,24 @@ Die Starthöhe ist der Funktionswert bei $x = 0$, in der Normalform das Glied oh
 
 ```{math-exercise}
 #| label: k9-quad-nf-6
-#| field-labels: b, c
+#| field-labels: fehlender Summand (Zahl vor x), Fehler bei c
 #| zufall: |
 #|   d = 2..7
 #|   e = {-5, -4, -3, -2, 2, 3, 4, 5}
 #|   b = -2*d
-#|   c = d*d + e
 #|   se = e < 0 and "-" or "+"
-Lena rechnet: $(x - {{d}})^2 {{se}} {{abs(e)}} = x^2 - {{d*d}} {{se}} {{abs(e)}} = x^2 {{e-d*d < 0 and "-" or "+"}} {{abs(e - d*d)}}$. Das ist falsch, die Normalform hat die Form $x^2 + bx + c$. Bestimme die richtigen Werte.
+#|   sl = e - d*d < 0 and "-" or "+"
+Lena rechnet: $(x - {{d}})^2 {{se}} {{abs(e)}} = x^2 - {{d*d}} {{se}} {{abs(e)}} = x^2 {{sl}} {{abs(e - d*d)}}$. Ihr Ergebnis ist falsch, weil ein Summand fehlt.
 
-$b =$ _[{{b}}]
+Der fehlende Summand ist $bx$. Gib die Zahl $b$ an: _[{{b}}]
 
-$c =$ _[{{c}}]
+Um wie viel liegt Lenas Absolutglied $c$ unter dem richtigen? _[{{2*d*d}}]
 #| loesung
-Lena hat den mittleren Summanden vergessen: $(x - {{d}})^2 = x^2 - {{2*d}}x + {{d*d}}$, nicht $x^2 - {{d*d}}$. Richtig: $x^2 - {{2*d}}x + {{d*d}} + ({{e}})$, also $b = {{b}}$ und $c = {{c}}$.
+Lena hat die Mitte der binomischen Formel vergessen: $(x - {{d}})^2 = x^2 - {{2*d}}x + {{d*d}}$, nicht $x^2 - {{d*d}}$. Der fehlende Summand ist ${{b}}x$, also $b = {{b}}$. Richtig ist $x^2 - {{2*d}}x + {{d*d}} + ({{e}})$ mit dem Absolutglied ${{d*d + e}}$. Lena hat ${{e - d*d}}$ erhalten, der Unterschied ist ${{d*d + e}} - ({{e - d*d}}) = {{2*d*d}}$.
 ```
 
 ::: {.hint}
-Lena hat die binomische Formel nicht vollständig angewendet. Wie viele Summanden hat $(x - d)^2$ ausmultipliziert?
+Wie viele Summanden hat $(x - d)^2$ ausmultipliziert? Welcher davon kommt in Lenas Rechnung nicht vor?
 :::
 
 ## 2 · Von der Normalform zur Scheitelpunktform
@@ -207,6 +207,9 @@ Jetzt umgekehrt: Aus $x^2 + bx + c$ soll ein **Quadrat** entstehen. Das gelingt 
 1. $b$ halbieren: $\frac{b}{2}$.
 2. $x^2 + bx + c = \left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2 + c$.
 3. Zusammenfassen: $S\left(-\frac{b}{2} \;\middle|\; c - \frac{b^2}{4}\right)$.
+
+**Für $a \neq 1$:** Klammere $a$ bei $x^2$ und $x$ aus: $ax^2 + bx + c = a\left(x^2 + \frac{b}{a}x\right) + c$. Ergänze **in der Klammer**
+und multipliziere das Abgezogene danach mit $a$, bevor du $c$ addierst.
 :::
 
 ### Vorgemacht
@@ -332,11 +335,15 @@ Die Hälfte einer ungeraden Zahl ist eine Dezimalzahl mit ,5. Quadriere sie gena
 #|   ac = a == -1 and "-" or a
 #|   sb = b < 0 and "-" or "+"
 #|   sc = c < 0 and "-" or "+"
+#|   sr = r < 0 and "-" or "+"
+#|   s2 = 2*r < 0 and "-" or "+"
+#|   sm = a*r*r < 0 and "-" or "+"
+#|   se = e < 0 and "-" or "+"
 Bestimme den Scheitelpunkt von $f(x) = {{ac}}x^2 {{sb}} {{abs(b)}}x {{sc}} {{abs(c)}}$.
 
 $S($_[{{d}}]$\mid$_[{{e}}]$)$
 #| loesung
-Klammere $a$ aus: $f(x) = {{ac}}\left(x^2 + {{2*r}}x\right) + ({{c}})$. Ergänze: $x^2 + {{2*r}}x = (x + {{r}})^2 - {{r*r}}$. Also $f(x) = {{a}}(x + {{r}})^2 - ({{a*r*r}}) + ({{c}}) = {{a}}(x + {{r}})^2 + ({{e}})$. $S({{d}} \mid {{e}})$.
+Klammere $a$ aus: $f(x) = {{ac}}\left(x^2 {{s2}} {{abs(2*r)}}x\right) {{sc}} {{abs(c)}}$. Ergänze: $x^2 {{s2}} {{abs(2*r)}}x = (x {{sr}} {{abs(r)}})^2 - {{r*r}}$. Also $f(x) = {{ac}}(x {{sr}} {{abs(r)}})^2 {{sm == "+" and "-" or "+"}} {{abs(a*r*r)}} {{sc}} {{abs(c)}} = {{ac}}(x {{sr}} {{abs(r)}})^2 {{se}} {{abs(e)}}$. $S({{d}} \mid {{e}})$.
 ```
 
 ::: {.hint}

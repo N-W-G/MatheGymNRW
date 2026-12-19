@@ -46,18 +46,19 @@ Die Parabel ist __[breiter]
 $S(1 \mid 3)$. Wegen $a = -0{,}5 < 0$ nach unten geöffnet, wegen $|a| = 0{,}5 < 1$ breiter als die Normalparabel.
 :::
 
-**Aufgabe 3 – Scheitelpunktform aufstellen** (2 P.)
+**Aufgabe 3 – Scheitelpunktform aufstellen** (3 P.)
 
-Eine Parabel hat den Scheitelpunkt $S(1 \mid -2)$ und geht durch $P(3 \mid 6)$.
+Eine Parabel hat den Scheitelpunkt $S(1 \mid -2)$ und geht durch $P(3 \mid 6)$. Sie hat die Scheitelpunktform $f(x) = a(x - d)^2 + e$. Gib $a$, $d$ und $e$ an.
 
 ```{math-exercise}
 #| label: k9-quad-test-3
 #| thema: klasse-9/04-quadratische-funktionen/02-streckung-scheitelpunktform
-#| vars: x
-#| field-labels: a, f(x)
+#| field-labels: a, d, e
 $a =$ _[2]
 
-$f(x) =$ __[2*(x - 1)^2 - 2]
+$d =$ _[1]
+
+$e =$ _[-2]
 ```
 
 ::: {.solution}

@@ -273,8 +273,7 @@ $S(5 \mid 6)$: $6\,\text{m}$ hoch bei $5\,\text{m}$.
 
 ```{math-exercise}
 #| label: k9-quad-sf-7
-#| vars: x
-#| field-labels: a, f(x)
+#| field-labels: a, d, e
 #| zufall: |
 #|   a = {2, 3, -1, -2, 4, -3}
 #|   d = {-3, -2, -1, 1, 2, 3}
@@ -282,11 +281,13 @@ $S(5 \mid 6)$: $6\,\text{m}$ hoch bei $5\,\text{m}$.
 #|   k = {-2, -1, 1, 2}
 #|   p = d + k
 #|   q = a*k*k + e
-Eine Parabel hat den Scheitelpunkt $S({{d}} \mid {{e}})$ und geht durch $P({{p}} \mid {{q}})$.
+Eine Parabel hat den Scheitelpunkt $S({{d}} \mid {{e}})$ und geht durch $P({{p}} \mid {{q}})$. Gib die Werte der Scheitelpunktform $f(x) = a(x - d)^2 + e$ an.
 
 $a =$ _[{{a}}]
 
-$f(x) =$ __[{{a}}*(x - ({{d}}))^2 + ({{e}})]
+$d =$ _[{{d}}]
+
+$e =$ _[{{e}}]
 #| loesung
 Ansatz $f(x) = a(x - ({{d}}))^2 + ({{e}})$. $P$ einsetzen: ${{q}} = a \cdot ({{p}} - ({{d}}))^2 + ({{e}}) = {{k*k}}a + ({{e}})$, also ${{k*k}}a = {{q-e}}$ und $a = {{a}}$.
 ```
@@ -299,17 +300,18 @@ Setze $S$ in die Scheitelpunktform ein und danach die Koordinaten von $P$. Es bl
 
 ```{math-exercise}
 #| label: k9-quad-sf-8
-#| vars: x
-#| field-labels: a, h(x)
+#| field-labels: a, d, e
 #| zufall: |
 #|   d = {2, 4}
 #|   e = {1, 2, 3, 4}
 #|   a = -e/(d*d)
-Der Wasserstrahl eines Springbrunnens verlässt die Düse im Ursprung $(0 \mid 0)$. Sein höchster Punkt liegt bei $x = {{d}}$ m (waagrecht gemessen) in ${{e}}$ m Höhe. Die Bahn ist eine nach unten geöffnete Parabel $h(x) = a(x - d)^2 + e$.
+Der Wasserstrahl eines Springbrunnens verlässt die Düse im Ursprung $(0 \mid 0)$. Sein höchster Punkt liegt bei $x = {{d}}$ m (waagrecht gemessen) in ${{e}}$ m Höhe. Die Bahn ist eine nach unten geöffnete Parabel $h(x) = a(x - d)^2 + e$. Gib $a$, $d$ und $e$ an.
 
 $a =$ _[{{a}}]
 
-$h(x) =$ __[{{a}}*(x - {{d}})^2 + {{e}}]
+$d =$ _[{{d}}]
+
+$e =$ _[{{e}}]
 #| loesung
 Der Scheitelpunkt ist $S({{d}} \mid {{e}})$. Die Düse $(0 \mid 0)$ einsetzen: $0 = a(0 - {{d}})^2 + {{e}} = {{d*d}}a + {{e}}$, also $a = -\frac{ {{e}} }{ {{d*d}} } = {{a}}$.
 ```
@@ -330,7 +332,7 @@ Der höchste Punkt ist der Scheitelpunkt. Die Düse ist ein weiterer Punkt der P
 #|   e = {-4, -2, 1, 3, 5}
 #|   k = {1, 2, 3}
 #|   q = a*k*k + e
-Eine Parabel mit dem Streckfaktor $a = {{a}}$ und dem Scheitelpunkt $S(d \mid {{e}})$ geht durch $A({{d-k}} \mid {{q}})$ und durch $B({{d+k}} \mid {{q}})$. Der Wert $d$ ist nicht gegeben, nur die Punkte.
+Eine Parabel mit dem Streckfaktor $a = {{a}}$ und dem Scheitelpunkt $S(d \mid {{e}})$ geht durch $A({{d-k}} \mid {{q}})$ und durch $B({{d+k}} \mid {{q}})$. Der Wert $d$ ist nicht gegeben, nur die Punkte. Gib $f(x)$ in einer beliebigen Form an.
 
 $d =$ _[{{d}}]
 
