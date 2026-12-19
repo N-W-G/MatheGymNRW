@@ -1,0 +1,467 @@
+---
+title: "Lineare Funktionen auffrischen"
+description: "Wiederholung aus Klasse 8: Steigung und y-Achsenabschnitt ablesen, Geraden aufstellen, Nullstellen und Schnittpunkte."
+engine: markdown
+---
+
+Lineare Funktionen sind die Grundlage für alles, was in Klasse 9 mit Funktionen passiert, bei den Parabeln genauso wie beim Ablesen von Graphen. Hier frischst du auf, was du aus Klasse 8 brauchst.
+
+## 1 · Funktionsterm lesen und einsetzen
+
+::: {.merke}
+- $f(x) = mx + b$: $m$ ist die **Steigung**, $b$ der **y-Achsenabschnitt**.
+- Funktionswert: $x$ einsetzen und ausrechnen. Bei negativen Zahlen Klammern setzen.
+- Punktprobe: Ein Punkt $P(a \mid c)$ liegt auf dem Graphen, wenn $f(a) = c$ gilt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Funktionswert und Punktprobe"}
+Gegeben ist $f(x) = -2x + 5$. Bestimme $f(3)$ und prüfe, ob $P(2 \mid 1)$ auf dem Graphen liegt.
+
+::: {.schritt frage="Was sind m und b?"}
+$m = -2$ und $b = 5$.
+:::
+
+::: {.schritt frage="Wie berechnest du f(3)?"}
+Für $x$ die $3$ einsetzen: $f(3) = -2 \cdot 3 + 5 = -1$.
+:::
+
+::: {.schritt frage="Wie prüfst du den Punkt?"}
+Mit $x = 2$ rechnen: $f(2) = -2 \cdot 2 + 5 = 1$. Das ist der $y$-Wert von $P$, also liegt $P$ auf dem Graphen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Päckchen
+
+```{math-exercise}
+#| label: k9-grund-lin-5
+#| field-labels: m (a), b (a), m (b), b (b), m (c), b (c)
+#| zufall: |
+#|   m1 = 2..5
+#|   b1 = 1..6
+#|   m2 = 2..5
+#|   b2 = 1..6
+#|   m3 = 2..5
+#|   b3 = 1..6
+Lies Steigung $m$ und y-Achsenabschnitt $b$ ab.
+
+a) $f(x) = {{m1}}x + {{b1}}$: $m =$ _[{{m1}}] $\quad b =$ _[{{b1}}]
+b) $g(x) = -{{m2}}x + {{b2}}$: $m =$ _[{{-m2}}] $\quad b =$ _[{{b2}}]
+c) $h(x) = {{m3}}x - {{b3}}$: $m =$ _[{{m3}}] $\quad b =$ _[{{-b3}}]
+#| loesung
+a) $m = {{m1}}$, $b = {{b1}}$ b) $m = -{{m2}}$, $b = {{b2}}$ c) $m = {{m3}}$, $b = -{{b3}}$ (das Minus gehört zu $b$).
+```
+
+::: {.hint}
+Vor dem $x$ steht die Steigung, die Zahl ohne $x$ ist der y-Achsenabschnitt. Das Vorzeichen gehört mit dazu.
+:::
+
+**Aufgabe 2** ★ Funktionswerte
+
+```{math-exercise}
+#| label: k9-grund-lin-6
+#| field-labels: f(p), f(-q)
+#| zufall: |
+#|   m = {-3, -2, 2, 3, 4}
+#|   b = {-5, -3, -1, 2, 4, 6}
+#|   p = 1..5
+#|   q = 1..4
+Gegeben ist $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Berechne die Funktionswerte.
+
+$f({{p}}) =$ _[{{m*p+b}}] $\quad f(-{{q}}) =$ _[{{-m*q+b}}]
+#| loesung
+$f({{p}}) = {{m}} \cdot {{p}} {{b < 0 and "-" or "+"}} {{abs(b)}} = {{m*p+b}}$ und $f(-{{q}}) = {{m}} \cdot (-{{q}}) {{b < 0 and "-" or "+"}} {{abs(b)}} = {{-m*q+b}}$.
+```
+
+::: {.hint}
+Setze die Zahl für $x$ ein, bei negativen Zahlen in Klammern.
+:::
+
+**Aufgabe 3** ★★ Welcher Punkt liegt auf dem Graphen?
+
+```{math-exercise}
+#| label: k9-grund-lin-7
+#| field-labels: Nummer
+#| zufall: |
+#|   m = {-3, -2, 2, 3, 4}
+#|   b = {-4, -2, 1, 3, 5}
+#|   a1 = -3..-1
+#|   a2 = 0..2
+#|   a3 = 3..5
+#|   k = {1, 2, 3}
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   y1 = m*a1 + b + (k == 1 and 0 or d)
+#|   y2 = m*a2 + b + (k == 2 and 0 or d)
+#|   y3 = m*a3 + b + (k == 3 and 0 or d)
+Gegeben ist $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$. Genau einer der drei Punkte liegt auf dem Graphen:
+
+(1) $P_1({{a1}} \mid {{y1}})$
+
+(2) $P_2({{a2}} \mid {{y2}})$
+
+(3) $P_3({{a3}} \mid {{y3}})$
+
+Nummer des Punktes: _[{{k}}]
+#| loesung
+$f({{a1}}) = {{m*a1+b}}$, $f({{a2}}) = {{m*a2+b}}$, $f({{a3}}) = {{m*a3+b}}$. Nur bei $P_{ {{k}} }$ stimmt der $y$-Wert.
+```
+
+::: {.hint}
+Setze jeweils die $x$-Koordinate in den Funktionsterm ein und vergleiche mit dem $y$-Wert.
+:::
+
+**Aufgabe 4** ★★ Fehlende Koordinate
+
+```{math-exercise}
+#| label: k9-grund-lin-8
+#| field-labels: x
+#| zufall: |
+#|   m = {-4, -3, -2, 2, 3, 5}
+#|   b = {-6, -3, -1, 2, 4, 7}
+#|   x0 = {-5, -3, -2, 1, 2, 4, 6}
+#|   y = m*x0 + b
+Der Punkt $Q(x \mid {{y}})$ liegt auf dem Graphen von $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+
+$x =$ _[{{x0}}]
+#| loesung
+${{y}} = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$ führt zu ${{m}}x = {{y-b}}$ und damit $x = {{x0}}$.
+```
+
+::: {.hint}
+Setze den $y$-Wert für $f(x)$ ein und löse die Gleichung nach $x$.
+:::
+
+**Aufgabe 5** ★★ 📱 Handytarif
+
+```{math-exercise}
+#| label: k9-grund-lin-9
+#| field-labels: Kosten, Zusatz-GB
+#| zufall: |
+#|   m = {2, 3, 4}
+#|   b = {6, 8, 10, 12}
+#|   x1 = 3..8
+#|   x2 = 4..9
+#|   y = m*x2 + b
+Ein Handytarif kostet ${{b}}$ € im Monat. Dazu kommen ${{m}}$ € je Zusatz-Gigabyte. Die Kosten in Euro für $x$ Zusatz-GB sind $K(x) = {{m}}x + {{b}}$.
+
+Ein Monat mit ${{x1}}$ Zusatz-GB kostet _[{{m*x1+b}}] €.
+Eine Rechnung über ${{y}}$ € gehört zu _[{{x2}}] Zusatz-GB.
+#| loesung
+$K({{x1}}) = {{m}} \cdot {{x1}} + {{b}} = {{m*x1+b}}$. Aus ${{m}}x + {{b}} = {{y}}$ folgt ${{m}}x = {{y-b}}$, also $x = {{x2}}$.
+```
+
+::: {.hint}
+Beim ersten Teil setzt du $x$ ein, beim zweiten setzt du das Ergebnis gleich $K(x)$.
+:::
+
+## 2 · Geradengleichung aufstellen
+
+::: {.merke}
+- Steigung aus zwei Punkten: $m = \dfrac{y_2 - y_1}{x_2 - x_1}$.
+- Danach einen Punkt in $y = mx + b$ einsetzen und $b$ ausrechnen.
+- **Parallele** Geraden haben dieselbe Steigung.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gerade durch zwei Punkte"}
+Bestimme die Gerade durch $P(1 \mid 2)$ und $Q(3 \mid 8)$.
+
+::: {.schritt frage="Wie groß ist die Steigung?"}
+$m = \dfrac{8 - 2}{3 - 1} = \dfrac{6}{2} = 3$.
+:::
+
+::: {.schritt frage="Wie findest du b?"}
+$P$ in $y = 3x + b$ einsetzen: $2 = 3 \cdot 1 + b$, also $b = -1$.
+:::
+
+::: {.schritt}
+Die Gerade ist $f(x) = 3x - 1$. Probe mit $Q$: $3 \cdot 3 - 1 = 8$ stimmt.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+Bestimme die Gerade durch $P(0 \mid -3)$ und $Q(2 \mid 1)$.
+
+```{math-exercise}
+#| label: k9-grund-lin-1
+#| vars: x
+$f(x) =$ __[2*x - 3]
+```
+
+::: {.hint}
+$b$ liest du an $P$ ab, weil $P$ auf der y-Achse liegt.
+:::
+
+::: {.solution}
+$m = \dfrac{1 - (-3)}{2 - 0} = 2$ und $b = -3$, also $f(x) = 2x - 3$.
+:::
+
+**Aufgabe 7** ★ Steigung berechnen
+
+```{math-exercise}
+#| label: k9-grund-lin-10
+#| field-labels: m
+#| zufall: |
+#|   m = {-3, -2, 2, 3, 4}
+#|   x1 = -3..2
+#|   dx = {1, 2, 3}
+#|   y1 = -4..4
+#|   x2 = x1 + dx
+#|   y2 = y1 + m*dx
+Berechne die Steigung der Geraden durch $P({{x1}} \mid {{y1}})$ und $Q({{x2}} \mid {{y2}})$.
+
+$m =$ _[{{m}}]
+#| loesung
+$m = \dfrac{ {{y2}} - ({{y1}}) }{ {{x2}} - ({{x1}}) } = \dfrac{ {{y2-y1}} }{ {{dx}} } = {{m}}$.
+```
+
+::: {.hint}
+Rechne $y$-Differenz geteilt durch $x$-Differenz, beide in derselben Reihenfolge.
+:::
+
+**Aufgabe 8** ★★ Steigung und Punkt gegeben
+
+```{math-exercise}
+#| label: k9-grund-lin-11
+#| vars: x
+#| field-labels: b, f(x)
+#| zufall: |
+#|   m = {-3, -2, 2, 3, 4}
+#|   b = {-5, -3, -1, 2, 4, 6}
+#|   p = 1..4
+#|   q = m*p + b
+Eine Gerade hat die Steigung $m = {{m}}$ und geht durch $P({{p}} \mid {{q}})$.
+
+$b =$ _[{{b}}]
+$f(x) =$ __[{{m}}*x + ({{b}})]
+#| loesung
+${{q}} = {{m}} \cdot {{p}} + b$ führt zu $b = {{q}} - ({{m*p}}) = {{b}}$. Also $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+```
+
+::: {.hint}
+Setze $m$ und die Koordinaten von $P$ in $y = mx + b$ ein und löse nach $b$ auf.
+:::
+
+**Aufgabe 9** ★★ Gerade durch zwei Punkte
+
+```{math-exercise}
+#| label: k9-grund-lin-12
+#| vars: x
+#| field-labels: m, b, f(x)
+#| zufall: |
+#|   m = {-3, -2, 2, 3}
+#|   b = {-4, -2, 1, 3, 5}
+#|   x1 = -2..1
+#|   dx = {1, 2, 3}
+#|   x2 = x1 + dx
+#|   y1 = m*x1 + b
+#|   y2 = m*x2 + b
+Bestimme die Gerade durch $P({{x1}} \mid {{y1}})$ und $Q({{x2}} \mid {{y2}})$.
+
+$m =$ _[{{m}}]
+$b =$ _[{{b}}]
+$f(x) =$ __[{{m}}*x + ({{b}})]
+#| loesung
+$m = \dfrac{ {{y2}} - ({{y1}}) }{ {{x2}} - ({{x1}}) } = {{m}}$. Mit $P$: ${{y1}} = {{m}} \cdot ({{x1}}) + b$, also $b = {{b}}$. Damit $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+```
+
+::: {.hint}
+Erst $m$ aus den beiden Punkten, dann einen Punkt einsetzen, um $b$ zu bestimmen.
+:::
+
+**Aufgabe 10** ★★ Parallele Gerade
+
+```{math-exercise}
+#| label: k9-grund-lin-13
+#| vars: x
+#| field-labels: m, b, f(x)
+#| zufall: |
+#|   m = {-3, -2, 2, 3, 4}
+#|   c = {-4, -1, 2, 5}
+#|   b = {-6, -3, -1, 1, 4, 6}
+#|   p = {-3, -2, 1, 2, 3}
+#|   q = m*p + b
+#|   bedingung: b != c
+Die Gerade $g(x) = {{m}}x {{c < 0 and "-" or "+"}} {{abs(c)}}$ ist gegeben. Die Gerade $f$ verläuft parallel zu $g$ und geht durch $P({{p}} \mid {{q}})$.
+
+$m =$ _[{{m}}]
+$b =$ _[{{b}}]
+$f(x) =$ __[{{m}}*x + ({{b}})]
+#| loesung
+Parallele Geraden haben dieselbe Steigung, also $m = {{m}}$. Mit $P$: ${{q}} = {{m}} \cdot ({{p}}) + b$ ergibt $b = {{b}}$. Damit $f(x) = {{m}}x {{b < 0 and "-" or "+"}} {{abs(b)}}$.
+```
+
+::: {.hint}
+Parallel heißt: gleiche Steigung. Den y-Achsenabschnitt der gegebenen Geraden darfst du nicht übernehmen.
+:::
+
+**Aufgabe 11** ★★ 🏊 Pool leerpumpen
+
+```{math-exercise}
+#| label: k9-grund-lin-14
+#| field-labels: Änderung je Minute, Höhe am Anfang
+#| zufall: |
+#|   m = {-2, -3, -4}
+#|   b = {60, 70, 80, 90}
+#|   t1 = {2, 3, 4}
+#|   t2 = {7, 8, 9, 10}
+#|   h1 = b + m*t1
+#|   h2 = b + m*t2
+Ein Gartenpool wird leer gepumpt. Die Wasserhöhe sinkt gleichmäßig. Nach ${{t1}}$ Minuten ist das Wasser noch ${{h1}}$ cm hoch, nach ${{t2}}$ Minuten noch ${{h2}}$ cm.
+
+Die Höhe ändert sich um _[{{m}}] cm je Minute (mit Vorzeichen).
+Am Anfang stand das Wasser _[{{b}}] cm hoch.
+#| loesung
+$m = \dfrac{ {{h2}} - {{h1}} }{ {{t2}} - {{t1}} } = {{m}}$. Aus ${{h1}} = {{m}} \cdot {{t1}} + b$ folgt $b = {{b}}$.
+```
+
+::: {.hint}
+Die Zeit ist die $x$-Größe, die Höhe die $y$-Größe. Sinkt das Wasser, ist die Steigung negativ.
+:::
+
+## 3 · Nullstellen und Schnittpunkte
+
+::: {.merke}
+- **Nullstelle:** $f(x) = 0$ setzen und nach $x$ auflösen.
+- **Schnittpunkt** zweier Geraden: Funktionsterme gleichsetzen, $x$ berechnen, dann in eine Funktion einsetzen, um $y$ zu erhalten.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Schnittpunkt zweier Geraden"}
+Wo schneiden sich $f(x) = 2x - 1$ und $g(x) = -x + 5$?
+
+::: {.schritt frage="Was setzt du gleich?"}
+$2x - 1 = -x + 5$.
+:::
+
+::: {.schritt frage="Wie bekommst du x?"}
+$3x = 6$, also $x = 2$.
+:::
+
+::: {.schritt frage="Und y?"}
+$f(2) = 2 \cdot 2 - 1 = 3$. Der Schnittpunkt ist $S(2 \mid 3)$. Probe mit $g$: $-2 + 5 = 3$ stimmt.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Nullstelle
+
+Nullstelle von $f(x) = -4x + 10$?
+
+```{math-exercise}
+#| label: k9-grund-lin-2
+#| mode: numeric
+$x =$ _[2.5]
+```
+
+::: {.hint}
+Setze $-4x + 10 = 0$.
+:::
+
+::: {.solution}
+$-4x + 10 = 0$ führt zu $4x = 10$, also $x = 2{,}5$.
+:::
+
+**Aufgabe 13** ★★ Schnittpunkt zweier Geraden
+
+```{math-exercise}
+#| label: k9-grund-lin-15
+#| field-labels: x, y
+#| zufall: |
+#|   m1 = {2, 3, 4}
+#|   m2 = {-4, -3, -2, 5}
+#|   xs = -3..4
+#|   ys = -5..6
+#|   b1 = ys - m1*xs
+#|   b2 = ys - m2*xs
+#|   bedingung: b1 != 0
+#|   bedingung: b2 != 0
+#|   bedingung: m1 != m2
+Berechne den Schnittpunkt von $f(x) = {{m1}}x {{b1 < 0 and "-" or "+"}} {{abs(b1)}}$ und $g(x) = {{m2}}x {{b2 < 0 and "-" or "+"}} {{abs(b2)}}$.
+
+$S($ _[{{xs}}] $\mid$ _[{{ys}}] $)$
+#| loesung
+Gleichsetzen: ${{m1}}x {{b1 < 0 and "-" or "+"}} {{abs(b1)}} = {{m2}}x {{b2 < 0 and "-" or "+"}} {{abs(b2)}}$ ergibt ${{m1-m2}}x = {{b2-b1}}$, also $x = {{xs}}$. Einsetzen in $f$: $y = {{ys}}$.
+```
+
+::: {.hint}
+Setze die beiden Funktionsterme gleich. Das $y$ erhältst du durch Einsetzen des $x$-Werts in eine der Funktionen.
+:::
+
+**Aufgabe 14** ★★ 🏋️ Zwei Fitnessstudios
+
+```{math-exercise}
+#| label: k9-grund-lin-16
+#| field-labels: Monate, Kosten
+#| zufall: |
+#|   m1 = {15, 20, 25}
+#|   d = {5, 10}
+#|   m2 = m1 + d
+#|   xs = 3..8
+#|   bB = {0, 20, 30}
+#|   bA = bB + d*xs
+Studio A verlangt ${{bA}}$ € Anmeldegebühr und ${{m1}}$ € im Monat. Studio B verlangt ${{bB}}$ € Anmeldegebühr und ${{m2}}$ € im Monat. Nach wie vielen Monaten haben beide Studios insgesamt gleich viel gekostet, und wie viel ist das dann?
+
+Nach _[{{xs}}] Monaten, das sind _[{{bA + m1*xs}}] €.
+#| loesung
+A: ${{m1}}x + {{bA}}$, B: ${{m2}}x + {{bB}}$. Gleichsetzen: ${{m1}}x + {{bA}} = {{m2}}x + {{bB}}$ ergibt ${{d}}x = {{bA-bB}}$, also $x = {{xs}}$. Kosten: ${{m1}} \cdot {{xs}} + {{bA}} = {{bA + m1*xs}}$ €.
+```
+
+::: {.hint}
+Stelle für jedes Studio eine Kostenfunktion in den Monaten auf und setze sie gleich.
+:::
+
+**Aufgabe 15** ★★★ Nullstelle einer Geraden durch zwei Punkte
+
+```{math-exercise}
+#| label: k9-grund-lin-17
+#| field-labels: Nullstelle
+#| zufall: |
+#|   m = {-3, -2, 2, 3}
+#|   x0 = -4..5
+#|   s = {-2, -1, 1, 2, 3}
+#|   dx = {1, 2}
+#|   p = x0 + s
+#|   q = m*s
+#|   r = p + dx
+#|   t = q + m*dx
+Eine Gerade geht durch $P({{p}} \mid {{q}})$ und $R({{r}} \mid {{t}})$. An welcher Stelle schneidet sie die x-Achse?
+
+$x =$ _[{{x0}}]
+#| loesung
+$m = \dfrac{ {{t}} - ({{q}}) }{ {{r}} - ({{p}}) } = {{m}}$ und $b = {{q}} - {{m}} \cdot ({{p}}) = {{q - m*p}}$. Nullstelle: ${{m}}x {{(q - m*p) < 0 and "-" or "+"}} {{abs(q - m*p)}} = 0$ ergibt $x = {{x0}}$.
+```
+
+::: {.hint}
+Zuerst die Geradengleichung bestimmen, danach die Nullstelle berechnen.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe: Dreieck unter der Geraden
+
+```{math-exercise}
+#| label: k9-grund-lin-18
+#| field-labels: Flächeninhalt
+#| mode: numeric
+#| zufall: |
+#|   m = {2, 3, 4, 5}
+#|   x0 = {2, 3, 4, 5, 6}
+#|   b = m*x0
+Die Gerade $f(x) = -{{m}}x + {{b}}$ schneidet die beiden Koordinatenachsen. Zusammen mit den Achsen entsteht ein rechtwinkliges Dreieck. Wie groß ist sein Flächeninhalt in Flächeneinheiten?
+
+$A =$ _[{{x0*b/2}}]
+#| loesung
+Schnitt mit der y-Achse bei $y = {{b}}$. Nullstelle: $-{{m}}x + {{b}} = 0$ ergibt $x = {{x0}}$. Das Dreieck hat die Katheten ${{x0}}$ und ${{b}}$: $A = \frac{1}{2} \cdot {{x0}} \cdot {{b}} = {{x0*b/2}}$.
+```
+
+::: {.hint}
+Die beiden Achsenschnittpunkte sind die Eckpunkte neben dem Ursprung. Die Katheten sind die Längen auf den Achsen.
+:::

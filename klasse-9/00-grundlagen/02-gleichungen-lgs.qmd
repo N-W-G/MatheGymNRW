@@ -1,0 +1,464 @@
+---
+title: "Terme, Gleichungen und LGS auffrischen"
+description: "Wiederholung aus Klasse 7 und 8: Terme vereinfachen, lineare Gleichungen lösen, Gleichungssysteme mit zwei Unbekannten."
+engine: markdown
+---
+
+Bei quadratischen Funktionen und Gleichungen musst du Terme sicher umformen und lineare Gleichungen im Schlaf lösen. Das üben wir hier noch einmal, dazu Gleichungssysteme.
+
+## 1 · Terme vereinfachen und Klammern auflösen
+
+::: {.merke}
+- Gleiche Variablen zusammenfassen: $3x + 5x = 8x$, aber $3x + 5y$ bleibt stehen.
+- **Ausmultiplizieren:** $k(x + a) = kx + ka$.
+- Steht vor der Klammer ein Minus, drehen sich alle Vorzeichen um: $-(x - 4) = -x + 4$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Klammern auflösen und zusammenfassen"}
+Vereinfache $3(x + 4) - (2x - 5)$.
+
+::: {.schritt frage="Was passiert mit der ersten Klammer?"}
+Ausmultiplizieren: $3(x + 4) = 3x + 12$.
+:::
+
+::: {.schritt frage="Und mit der zweiten?"}
+Das Minus davor dreht die Vorzeichen um: $-(2x - 5) = -2x + 5$.
+:::
+
+::: {.schritt}
+Zusammenfassen: $3x + 12 - 2x + 5 = x + 17$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Päckchen zusammenfassen
+
+```{math-exercise}
+#| label: k9-grund-gl-1
+#| vars: x, y
+#| form: simplified
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 3..9
+#|   b = 2..7
+#|   c = 2..8
+#|   d = 1..6
+#|   bedingung: a > b
+#|   bedingung: b != d
+Fasse so weit wie möglich zusammen.
+
+a) ${{a}}x + {{c}}y - {{b}}x + {{d}}y =$ _[{{a-b}}*x+{{c+d}}*y]
+b) ${{a}}x - {{b}} + {{c}}x + {{d}} =$ _[{{a+c}}*x+{{d-b}}]
+c) ${{a+b}}x - {{c}}y - {{a}}x - {{d}}y =$ _[{{b}}*x-{{c+d}}*y]
+#| loesung
+a) $({{a}} - {{b}})x + ({{c}} + {{d}})y = {{a-b}}x + {{c+d}}y$ b) $({{a}} + {{c}})x + ({{d}} - {{b}}) = {{a+c}}x + {{d-b}}$ c) ${{a+b}}x - {{a}}x = {{b}}x$ und $-{{c}}y - {{d}}y = -{{c+d}}y$.
+```
+
+::: {.hint}
+Sortiere nach $x$, $y$ und reinen Zahlen. Das Vorzeichen vor einem Summanden gehört zu ihm.
+:::
+
+**Aufgabe 2** ★ Ausmultiplizieren
+
+```{math-exercise}
+#| label: k9-grund-gl-2
+#| vars: x
+#| form: expanded
+#| field-labels: a, b
+#| zufall: |
+#|   k = 2..9
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+Multipliziere aus.
+
+a) ${{k}}(x + {{a}}) =$ _[{{k}}*x+{{k*a}}]
+b) ${{c}}({{b}}x - {{a}}) =$ _[{{c*b}}*x-{{c*a}}]
+#| loesung
+a) ${{k}} \cdot x + {{k}} \cdot {{a}} = {{k}}x + {{k*a}}$ b) ${{c}} \cdot {{b}}x - {{c}} \cdot {{a}} = {{c*b}}x - {{c*a}}$
+```
+
+::: {.hint}
+Jeder Summand in der Klammer wird mit dem Faktor vor der Klammer multipliziert.
+:::
+
+**Aufgabe 3** ★★ Minus vor der Klammer
+
+```{math-exercise}
+#| label: k9-grund-gl-3
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   a = 4..9
+#|   c = 2..3
+#|   d = 2..9
+#|   k = 2..4
+#|   e = 2..8
+#|   bedingung: a - c - k >= 2
+Löse die Klammern auf und vereinfache: ${{a}}x - ({{c}}x - {{d}}) + {{k}}({{e}} - x)$
+
+_[{{a-c-k}}*x+{{d+k*e}}]
+#| loesung
+${{a}}x - {{c}}x + {{d}} + {{k*e}} - {{k}}x = ({{a}} - {{c}} - {{k}})x + {{d+k*e}} = {{a-c-k}}x + {{d+k*e}}$.
+```
+
+::: {.hint}
+Beim Auflösen der Klammer mit dem Minus drehen sich beide Vorzeichen um. Achte auch auf das Minus in der zweiten Klammer.
+:::
+
+**Aufgabe 4** ★★ 🎟️ Konzertkarten
+
+```{math-exercise}
+#| label: k9-grund-gl-4
+#| vars: x
+#| form: simplified
+#| zufall: |
+#|   a = 2..4
+#|   b = 2..3
+#|   c = 3..8
+Eine Stehplatzkarte kostet $x$ Euro, eine Sitzplatzkarte ${{c}}$ Euro mehr. Eine Gruppe kauft ${{a}}$ Stehplatzkarten und ${{b}}$ Sitzplatzkarten. Gib den Gesamtpreis als vereinfachten Term in $x$ an.
+
+$P =$ _[{{a+b}}*x+{{b*c}}]
+#| loesung
+Sitzplatz: $(x + {{c}})$. Gesamt: ${{a}}x + {{b}}(x + {{c}}) = {{a}}x + {{b}}x + {{b*c}} = {{a+b}}x + {{b*c}}$.
+```
+
+::: {.hint}
+Stelle zuerst den Preis einer Sitzplatzkarte als Term auf und multipliziere dann mit der Anzahl.
+:::
+
+**Aufgabe 5** ★★ Welche Zahl fehlt?
+
+```{math-exercise}
+#| label: k9-grund-gl-5
+#| field-labels: Zahl im Kästchen, Zahl beim x
+#| zufall: |
+#|   k = 3..7
+#|   a = 2..8
+#|   c = 2..6
+Es soll ${{k}}(x + \square) = {{k}}x + {{k*a}}$ gelten. Außerdem gilt $\triangle \cdot (x - {{c}}) = {{k}}x - {{k*c}}$.
+
+$\square =$ _[{{a}}] $\quad \triangle =$ _[{{k}}]
+#| loesung
+${{k}} \cdot \square = {{k*a}}$ ergibt $\square = {{a}}$. Beim zweiten Term muss $\triangle \cdot x = {{k}}x$ gelten, also $\triangle = {{k}}$. Probe: ${{k}} \cdot {{c}} = {{k*c}}$.
+```
+
+::: {.hint}
+Vergleiche den ausmultiplizierten Term mit dem gegebenen und überlege, womit man multiplizieren muss.
+:::
+
+## 2 · Lineare Gleichungen lösen
+
+::: {.merke}
+- Auf beiden Seiten **dasselbe** tun (addieren, subtrahieren, mal, geteilt durch), bis $x$ allein steht.
+- Erst Klammern auflösen und zusammenfassen, dann $x$-Terme auf eine Seite, Zahlen auf die andere.
+- Probe: Lösung in die **ursprüngliche** Gleichung einsetzen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="x auf beiden Seiten"}
+Löse $2(x - 3) = 5x + 9$.
+
+::: {.schritt frage="Womit beginnst du?"}
+Klammer auflösen: $2x - 6 = 5x + 9$.
+:::
+
+::: {.schritt frage="Wie sortierst du?"}
+$-2x$ auf beiden Seiten: $-6 = 3x + 9$. Dann $-9$: $-15 = 3x$.
+:::
+
+::: {.schritt}
+Durch $3$ teilen: $x = -5$. Probe: links $2 \cdot (-8) = -16$, rechts $-25 + 9 = -16$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k9-grund-gl-6
+#| field-labels: x
+#| zufall: |
+#|   a = 2..9
+#|   x0 = -6..9
+#|   b = 1..12
+#|   c = a*x0 + b
+Löse die Gleichung: ${{a}}x + {{b}} = {{c}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+${{a}}x = {{c}} - {{b}} = {{c-b}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Erst die Zahl ohne $x$ auf die andere Seite bringen, dann teilen.
+:::
+
+**Aufgabe 7** ★ $x$ auf beiden Seiten
+
+```{math-exercise}
+#| label: k9-grund-gl-7
+#| field-labels: x
+#| zufall: |
+#|   a = 4..9
+#|   c = 2..3
+#|   x0 = -5..8
+#|   b = 1..9
+#|   d = a*x0 + b - c*x0
+#|   bedingung: d != 0
+Löse die Gleichung: ${{a}}x + {{b}} = {{c}}x {{d < 0 and "-" or "+"}} {{abs(d)}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+${{a}}x - {{c}}x = {{d}} - {{b}}$ ergibt ${{a-c}}x = {{d-b}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Bringe alle $x$-Terme auf eine Seite und alle Zahlen auf die andere.
+:::
+
+**Aufgabe 8** ★★ Mit Klammern
+
+```{math-exercise}
+#| label: k9-grund-gl-8
+#| field-labels: x
+#| zufall: |
+#|   a = 2..5
+#|   b = 1..6
+#|   c = 6..9
+#|   x0 = 2..9
+#|   d = a*(x0 - b) - c*x0
+Löse die Gleichung: ${{a}}(x - {{b}}) = {{c}}x {{d < 0 and "-" or "+"}} {{abs(d)}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+${{a}}x - {{a*b}} = {{c}}x {{d < 0 and "-" or "+"}} {{abs(d)}}$. Sortieren: ${{a-c}}x = {{d + a*b}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Klammer zuerst ausmultiplizieren, dann wie gewohnt sortieren. Achte auf das Vorzeichen beim Teilen.
+:::
+
+**Aufgabe 9** ★★ 🌷 Beetzaun
+
+```{math-exercise}
+#| label: k9-grund-gl-9
+#| field-labels: Breite, Länge
+#| zufall: |
+#|   x0 = 3..9
+#|   a = 2..6
+#|   U = 4*x0 + 2*a
+Ein rechteckiges Beet ist ${{a}}$ m länger als breit. Für den Zaun rundherum werden ${{U}}$ m gebraucht. Mit der Breite $x$ in Metern gilt $2x + 2(x + {{a}}) = {{U}}$.
+
+Breite: _[{{x0}}] m
+Länge: _[{{x0+a}}] m
+#| loesung
+$2x + 2x + {{2*a}} = {{U}}$ ergibt $4x = {{U - 2*a}}$, also $x = {{x0}}$. Die Länge ist ${{x0}} + {{a}} = {{x0+a}}$ m.
+```
+
+::: {.hint}
+Die Gleichung ist schon gegeben. Löse sie wie jede lineare Gleichung und berechne danach die Länge.
+:::
+
+**Aufgabe 10** ★★★ Klammern auf beiden Seiten
+
+```{math-exercise}
+#| label: k9-grund-gl-10
+#| field-labels: x
+#| zufall: |
+#|   a = {3, 4, 5}
+#|   c = {2, 3}
+#|   b = 1..5
+#|   d = 1..5
+#|   x0 = -4..6
+#|   e = a*(x0 + b) - c*(x0 - d)
+#|   bedingung: a != c
+#|   bedingung: e != 0
+Löse die Gleichung: ${{a}}(x + {{b}}) = {{c}}(x - {{d}}) {{e < 0 and "-" or "+"}} {{abs(e)}}$
+
+$x =$ _[{{x0}}]
+#| loesung
+${{a}}x + {{a*b}} = {{c}}x - {{c*d}} {{e < 0 and "-" or "+"}} {{abs(e)}}$. Sortieren: ${{a-c}}x = {{-c*d + e - a*b}}$, also $x = {{x0}}$.
+```
+
+::: {.hint}
+Löse beide Klammern auf und fasse die Zahlen auf der rechten Seite zusammen, bevor du sortierst.
+:::
+
+## 3 · Lineare Gleichungssysteme
+
+::: {.merke}
+- **Additionsverfahren:** Gleichungen so addieren (oder subtrahieren), dass eine Unbekannte wegfällt; bei Bedarf vorher eine Gleichung mit einer Zahl multiplizieren.
+- **Einsetzungsverfahren:** Ist eine Gleichung nach $y$ aufgelöst, setzt du diesen Term in die andere ein.
+- Danach die zweite Unbekannte durch Einsetzen berechnen und eine Probe machen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Additionsverfahren mit Multiplizieren"}
+Löse $\text{I: } 2x + y = 7$ und $\text{II: } 3x - 2y = 7$.
+
+::: {.schritt frage="Was machst du, damit y wegfällt?"}
+I mit $2$ multiplizieren: $4x + 2y = 14$. Dann steht $+2y$ in I und $-2y$ in II.
+:::
+
+::: {.schritt}
+Addieren: $7x = 21$, also $x = 3$.
+:::
+
+::: {.schritt frage="Und y?"}
+$x = 3$ in I: $6 + y = 7$, also $y = 1$. Probe in II: $9 - 2 = 7$ stimmt.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Gleichungssystem: einfach addieren
+
+Löse: $3x + y = 11$ und $x - y = 1$.
+
+```{math-exercise}
+#| label: k9-grund-lin-3
+#| field-labels: x, y
+$x =$ _[3]
+$y =$ _[2]
+```
+
+::: {.hint}
+Addiere die beiden Gleichungen, dann fällt $y$ weg.
+:::
+
+::: {.solution}
+Addieren: $4x = 12$, also $x = 3$. Einsetzen in $x - y = 1$: $y = 2$. Probe: $3 \cdot 3 + 2 = 11$.
+:::
+
+**Aufgabe 12** ★ Einsetzungsverfahren
+
+```{math-exercise}
+#| label: k9-grund-lgs-1
+#| field-labels: x, y
+#| zufall: |
+#|   p = {-3, 2, 3, 4}
+#|   xs = -3..5
+#|   ys = -4..6
+#|   q = ys - p*xs
+#|   bedingung: q != 0
+#|   s = xs + ys
+Löse das System: $\text{I: } y = {{p}}x {{q < 0 and "-" or "+"}} {{abs(q)}}$ und $\text{II: } x + y = {{s}}$
+
+$x =$ _[{{xs}}]
+$y =$ _[{{ys}}]
+#| loesung
+I in II: $x + {{p}}x {{q < 0 and "-" or "+"}} {{abs(q)}} = {{s}}$ ergibt ${{1+p}}x = {{s-q}}$, also $x = {{xs}}$. Dann $y = {{ys}}$.
+```
+
+::: {.hint}
+Setze den Term für $y$ aus Gleichung I in Gleichung II ein.
+:::
+
+**Aufgabe 13** ★★ Additionsverfahren mit Multiplizieren
+
+```{math-exercise}
+#| label: k9-grund-lgs-2
+#| field-labels: x, y
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   b = {1, 2, 3}
+#|   k = {2, 3}
+#|   d = {2, 3, 5}
+#|   xs = -3..5
+#|   ys = -3..5
+#|   c1 = a*xs + b*ys
+#|   c2 = d*xs - k*b*ys
+Löse das System: $\text{I: } {{a}}x + {{b}}y = {{c1}}$ und $\text{II: } {{d}}x - {{k*b}}y = {{c2}}$
+
+$x =$ _[{{xs}}]
+$y =$ _[{{ys}}]
+#| loesung
+I mal ${{k}}$: ${{k*a}}x + {{k*b}}y = {{k*c1}}$. Addieren mit II: ${{k*a+d}}x = {{k*c1+c2}}$, also $x = {{xs}}$. Einsetzen in I: ${{b}}y = {{c1 - a*xs}}$, also $y = {{ys}}$.
+```
+
+::: {.hint}
+Multipliziere eine Gleichung so, dass vor $y$ in beiden Gleichungen dieselbe Zahl mit entgegengesetztem Vorzeichen steht.
+:::
+
+**Aufgabe 14** ★★ 🎬 Kinotickets
+
+```{math-exercise}
+#| label: k9-grund-lgs-3
+#| field-labels: Normalpreis, ermäßigt
+#| zufall: |
+#|   e = {8, 9, 10, 11, 12}
+#|   k = {4, 5, 6, 7}
+#|   a1 = {2, 3}
+#|   b1 = {1, 2}
+#|   a2 = {1, 2}
+#|   b2 = {3, 4}
+#|   c1 = a1*e + b1*k
+#|   c2 = a2*e + b2*k
+Eine Gruppe zahlt für ${{a1}}$ Normalkarten und ${{b1}}$ ermäßigte Karten ${{c1}}$ €. Eine andere Gruppe zahlt für ${{a2}}$ Normalkarten und ${{b2}}$ ermäßigte Karten ${{c2}}$ €. Was kostet jede Kartenart?
+
+Normalkarte: _[{{e}}] €
+Ermäßigte Karte: _[{{k}}] €
+#| loesung
+Mit $x$ (normal) und $y$ (ermäßigt): ${{a1}}x + {{b1}}y = {{c1}}$ und ${{a2}}x + {{b2}}y = {{c2}}$. Das System liefert $x = {{e}}$ und $y = {{k}}$. Probe: ${{a1}} \cdot {{e}} + {{b1}} \cdot {{k}} = {{c1}}$.
+```
+
+::: {.hint}
+Wähle Buchstaben für die beiden Preise und stelle aus jedem Satz eine Gleichung auf.
+:::
+
+**Aufgabe 15** ★★★ Beide Gleichungen anpassen
+
+```{math-exercise}
+#| label: k9-grund-lgs-4
+#| field-labels: x, y
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   b = {2, 3, 5}
+#|   d = {3, 4, 5}
+#|   e = {2, 3, 4}
+#|   xs = -3..5
+#|   ys = -3..5
+#|   c1 = a*xs + b*ys
+#|   c2 = d*xs + e*ys
+#|   bedingung: a*e != b*d
+Löse das System: $\text{I: } {{a}}x + {{b}}y = {{c1}}$ und $\text{II: } {{d}}x + {{e}}y = {{c2}}$
+
+$x =$ _[{{xs}}]
+$y =$ _[{{ys}}]
+#| loesung
+I mal ${{d}}$ und II mal ${{a}}$ gibt dieselbe Zahl vor $x$. Subtrahieren: ${{b*d - a*e}}y = {{c1*d - c2*a}}$, also $y = {{ys}}$. Einsetzen in I: $x = {{xs}}$.
+```
+
+::: {.hint}
+Multipliziere beide Gleichungen so, dass vor $x$ (oder vor $y$) in beiden dieselbe Zahl steht.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe: Mutter und Tochter
+
+```{math-exercise}
+#| label: k9-grund-lgs-5
+#| field-labels: Tochter, Mutter
+#| zufall: |
+#|   t = 6..12
+#|   f = {3, 4}
+#|   y = t*(f-2)
+#|   bedingung: (f-1)*t >= 18
+#|   bedingung: t*f <= 48
+Heute ist Mias Mutter ${{f}}$-mal so alt wie Mia. In ${{y}}$ Jahren ist sie nur noch doppelt so alt wie Mia. Wie alt sind beide heute?
+
+Mia: _[{{t}}] Jahre
+Mutter: _[{{f*t}}] Jahre
+#| loesung
+Mit Mias Alter $t$ und dem Alter $m$ der Mutter: $m = {{f}}t$ und $m + {{y}} = 2(t + {{y}})$. Einsetzen: ${{f}}t + {{y}} = 2t + {{2*y}}$ ergibt $t = {{t}}$, also $m = {{f*t}}$.
+```
+
+::: {.hint}
+Zwei Gleichungen: eine für heute, eine für das Alter in einigen Jahren. Bei der zweiten sind beide Personen älter geworden.
+:::

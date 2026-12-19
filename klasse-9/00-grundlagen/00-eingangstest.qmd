@@ -1,0 +1,201 @@
+---
+title: "Eingangstest: Was kannst du aus Klasse 7 und 8?"
+description: "Wiederholungstest zu Klasse 7 und 8: lineare Funktionen, Gleichungen und Gleichungssysteme, Flächen, binomische Formeln."
+test: eingang
+zeit: 48
+engine: markdown
+---
+
+Hier testest du, was du aus den Klassen 7 und 8 für Klasse 9 mitbringst. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest, ganz ohne Note. Terme tippst du so ein, wie du sie aufschreiben würdest, Potenzen mit `^`, zum Beispiel `x^2+6x+9` oder `3x-4`. Du hast 48 Minuten, wenn du die Uhr startest.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Lineare Funktion lesen**
+
+```{math-exercise}
+#| label: k9-grund-eingang-1
+#| thema: klasse-9/00-grundlagen/01-lineare-funktionen
+#| field-labels: m, f(4), x
+Gegeben ist $f(x) = -3x + 7$.
+
+Die Steigung ist $m =$ _[-3]
+Der Funktionswert ist $f(4) =$ _[-5]
+Der Punkt $Q(x \mid -8)$ liegt auf dem Graphen, also $x =$ _[5]
+```
+
+::: {.solution}
+$m = -3$. $f(4) = -3 \cdot 4 + 7 = -5$. Aus $-3x + 7 = -8$ folgt $-3x = -15$, also $x = 5$.
+:::
+
+**Aufgabe 2 – Gerade durch zwei Punkte**
+
+```{math-exercise}
+#| label: k9-grund-eingang-2
+#| thema: klasse-9/00-grundlagen/01-lineare-funktionen
+#| vars: x
+#| field-labels: m, b, f(x)
+Bestimme die Gerade durch $A(1 \mid 5)$ und $B(4 \mid -1)$.
+
+$m =$ _[-2]
+$b =$ _[7]
+$f(x) =$ __[-2*x + 7]
+```
+
+::: {.solution}
+$m = \dfrac{-1 - 5}{4 - 1} = -2$. Mit $A$: $5 = -2 \cdot 1 + b$, also $b = 7$. Damit $f(x) = -2x + 7$.
+:::
+
+**Aufgabe 3 – Zwei Leihangebote** 🚲
+
+```{math-exercise}
+#| label: k9-grund-eingang-3
+#| thema: klasse-9/00-grundlagen/01-lineare-funktionen
+#| field-labels: Stunden, Kosten
+Verleih A nimmt $6$ € Grundpreis und $3$ € je Stunde. Verleih B nimmt $18$ € Grundpreis und $1$ € je Stunde. Nach wie vielen Stunden kosten beide gleich viel, und wie viel ist das?
+
+Nach _[6] Stunden, das sind _[24] €.
+```
+
+::: {.solution}
+$6 + 3x = 18 + x$ ergibt $2x = 12$, also $x = 6$. Kosten: $6 + 3 \cdot 6 = 24$ €.
+:::
+
+**Aufgabe 4 – Terme vereinfachen**
+
+```{math-exercise}
+#| label: k9-grund-eingang-4
+#| thema: klasse-9/00-grundlagen/02-gleichungen-lgs
+#| vars: x
+#| form: simplified
+#| field-labels: a, b
+Löse die Klammern auf und fasse zusammen.
+
+a) $5x - (2x - 7) + 3 =$ _[3*x+10]
+b) $4(2x + 3) - 5x =$ _[3*x+12]
+```
+
+::: {.solution}
+a) $5x - 2x + 7 + 3 = 3x + 10$ b) $8x + 12 - 5x = 3x + 12$
+:::
+
+**Aufgabe 5 – Gleichungen lösen**
+
+```{math-exercise}
+#| label: k9-grund-eingang-5
+#| thema: klasse-9/00-grundlagen/02-gleichungen-lgs
+#| field-labels: a, b
+a) $6x - 5 = 2x + 15$, also $x =$ _[5]
+b) $3(x + 4) = 5x - 6$, also $x =$ _[9]
+```
+
+::: {.solution}
+a) $4x = 20$, $x = 5$ b) $3x + 12 = 5x - 6$, also $18 = 2x$ und $x = 9$
+:::
+
+**Aufgabe 6 – Gleichungssysteme**
+
+```{math-exercise}
+#| label: k9-grund-eingang-6
+#| thema: klasse-9/00-grundlagen/02-gleichungen-lgs
+#| field-labels: x (a), y (a), x (b), y (b)
+a) $\text{I: } x + 2y = 10$ und $\text{II: } 3x - y = 9$: $x =$ _[4] $\quad y =$ _[3]
+b) $\text{I: } y = 2x - 1$ und $\text{II: } 3x + y = 14$: $x =$ _[3] $\quad y =$ _[5]
+```
+
+::: {.solution}
+a) II mal $2$: $6x - 2y = 18$. Addieren mit I: $7x = 28$, $x = 4$, $y = 3$. b) I in II: $3x + 2x - 1 = 14$, $x = 3$, $y = 5$.
+:::
+
+**Aufgabe 7 – Flächeninhalte**
+
+```{math-exercise}
+#| label: k9-grund-eingang-7
+#| thema: klasse-9/00-grundlagen/03-flaechen-quadrate
+#| mode: numeric
+#| field-labels: Trapez, Höhe, Garten
+a) Ein Trapez hat die parallelen Seiten $12$ cm und $8$ cm und die Höhe $5$ cm. Fläche: _[50] cm²
+b) Ein Dreieck hat die Fläche $36$ cm² und die Grundseite $9$ cm. Höhe: _[8] cm
+c) 🏡 Ein Grundstück ist $25$ m lang und $14$ m breit. In einer Ecke steht ein Haus mit $8$ m mal $5$ m. Gartenfläche: _[310] m²
+```
+
+::: {.solution}
+a) $\frac{12 + 8}{2} \cdot 5 = 50$ b) $36 = \frac{9 \cdot h}{2}$, also $h = 8$ c) $25 \cdot 14 - 8 \cdot 5 = 350 - 40 = 310$
+:::
+
+**Aufgabe 8 – Quadrate**
+
+```{math-exercise}
+#| label: k9-grund-eingang-8
+#| thema: klasse-9/00-grundlagen/03-flaechen-quadrate
+#| mode: numeric
+#| field-labels: Quadrat, Seite, Umfang, Faktor
+a) $13^2 =$ _[169]
+b) Ein Quadrat hat die Fläche $144$ cm². Seitenlänge: _[12] cm, Umfang: _[48] cm
+c) Die Seite eines Quadrats wird auf das Dreifache vergrößert. Die Fläche wird das _[9]-Fache.
+```
+
+::: {.solution}
+a) $13 \cdot 13 = 169$ b) $12 \cdot 12 = 144$, Umfang $4 \cdot 12 = 48$ c) $(3a)^2 = 9a^2$
+:::
+
+**Aufgabe 9 – Binomische Formeln**
+
+```{math-exercise}
+#| label: k9-grund-eingang-9
+#| thema: klasse-9/00-grundlagen/04-binomische-formeln
+#| vars: x
+#| form: expanded
+#| field-labels: a, b, c, d
+Multipliziere aus.
+
+a) $(x + 6)^2 =$ _[x^2+12*x+36]
+b) $(x - 5)^2 =$ _[x^2-10*x+25]
+c) $(x + 7)(x - 7) =$ _[x^2-49]
+d) $(3x + 2)^2 =$ _[9*x^2+12*x+4]
+```
+
+```{math-exercise}
+#| label: k9-grund-eingang-9e
+#| thema: klasse-9/00-grundlagen/04-binomische-formeln
+#| mode: numeric
+#| field-labels: e
+e) Rechne mit einer Formel und gib das Ergebnis als eine Zahl an: $31^2 = (30 + 1)^2 =$ _[961]
+```
+
+::: {.solution}
+a) $x^2 + 12x + 36$ b) $x^2 - 10x + 25$ c) $x^2 - 49$ d) $9x^2 + 12x + 4$ e) $900 + 60 + 1 = 961$
+:::
+
+**Aufgabe 10 – Negative Zahlen und Brüche**
+
+```{math-exercise}
+#| label: k9-grund-eingang-10
+#| thema: klasse-7/04-rationale-zahlen/03-multiplizieren-dividieren
+#| mode: numeric
+#| field-labels: a, b, c, d
+a) $(-3)^2 =$ _[9]
+b) $-2 \cdot (-4) =$ _[8]
+c) $\dfrac{1}{2} + \dfrac{3}{4} =$ _[1.25] (als Dezimalzahl)
+d) $-5 - (-2) =$ _[-3]
+```
+
+::: {.solution}
+a) $(-3) \cdot (-3) = 9$ b) Minus mal Minus ergibt Plus: $8$ c) $\frac{2}{4} + \frac{3}{4} = \frac{5}{4} = 1{,}25$ d) $-5 + 2 = -3$
+:::
+
+**Aufgabe 11 – Verhältnisse und Dreisatz** 🛒
+
+```{math-exercise}
+#| label: k9-grund-eingang-11
+#| thema: klasse-7/01-zuordnungen/03-dreisatz
+#| mode: numeric
+#| field-labels: Preis, Länge
+a) $5$ Hefte kosten $6{,}50$ €. Preis für $8$ Hefte: _[10.4] €
+b) Eine Karte hat den Maßstab $1 : 50\,000$. $3$ cm auf der Karte sind in Wirklichkeit _[1.5] km.
+```
+
+::: {.solution}
+a) $1$ Heft kostet $1{,}30$ €, also kosten $8$ Hefte $10{,}40$ €. b) $3 \cdot 50\,000 = 150\,000$ cm $= 1{,}5$ km.
+:::
+
+:::

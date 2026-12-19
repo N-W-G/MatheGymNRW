@@ -1,0 +1,307 @@
+---
+title: "Flächen und Quadrate auffrischen"
+description: "Wiederholung: Flächeninhalt von Rechteck, Dreieck, Parallelogramm und Trapez, zusammengesetzte Figuren, Quadratzahlen."
+engine: markdown
+---
+
+Beim Satz des Pythagoras geht es um Quadrate über den Seiten eines Dreiecks, und bei den Parabeln spielen Quadratzahlen die Hauptrolle. Hier wiederholst du die Flächenformeln und das Rechnen mit Quadraten.
+
+## 1 · Flächeninhalt von Vielecken
+
+::: {.merke}
+- Rechteck: $A = a \cdot b$, Umfang $U = 2(a + b)$.
+- Dreieck: $A = \dfrac{g \cdot h}{2}$, Parallelogramm: $A = g \cdot h$.
+- Trapez: $A = \dfrac{a + c}{2} \cdot h$ ($a$ und $c$ sind die parallelen Seiten).
+- Zusammengesetzte Figuren: in bekannte Teile zerlegen oder von einem großen Rechteck etwas abziehen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Trapez berechnen"}
+Ein Trapez hat die parallelen Seiten $a = 9$ cm und $c = 5$ cm und die Höhe $h = 4$ cm. Wie groß ist die Fläche?
+
+::: {.schritt frage="Welche Formel brauchst du?"}
+$A = \dfrac{a + c}{2} \cdot h$.
+:::
+
+::: {.schritt}
+Einsetzen: $A = \dfrac{9 + 5}{2} \cdot 4 = 7 \cdot 4 = 28$.
+:::
+
+::: {.schritt frage="Welche Einheit hat das Ergebnis?"}
+Längen in cm ergeben Flächen in cm², also $A = 28\ \text{cm}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Vier Flächen
+
+```{math-exercise}
+#| label: k9-grund-fl-1
+#| mode: numeric
+#| field-labels: Rechteck, Dreieck, Parallelogramm, Trapez
+#| zufall: |
+#|   a = 3..12
+#|   b = 3..12
+#|   g = {6, 8, 10, 12}
+#|   h = 3..9
+#|   g2 = 5..12
+#|   h2 = 3..8
+#|   t1 = {8, 10, 12}
+#|   t2 = {4, 6}
+#|   h3 = 3..9
+Berechne die Flächeninhalte in cm².
+
+a) Rechteck mit ${{a}}$ cm und ${{b}}$ cm: _[{{a*b}}] cm²
+b) Dreieck mit Grundseite ${{g}}$ cm und Höhe ${{h}}$ cm: _[{{g*h/2}}] cm²
+c) Parallelogramm mit Grundseite ${{g2}}$ cm und Höhe ${{h2}}$ cm: _[{{g2*h2}}] cm²
+d) Trapez mit $a = {{t1}}$ cm, $c = {{t2}}$ cm, $h = {{h3}}$ cm: _[{{(t1+t2)/2*h3}}] cm²
+#| loesung
+a) ${{a}} \cdot {{b}} = {{a*b}}$ b) $\frac{ {{g}} \cdot {{h}} }{2} = {{g*h/2}}$ c) ${{g2}} \cdot {{h2}} = {{g2*h2}}$ d) $\frac{ {{t1}} + {{t2}} }{2} \cdot {{h3}} = {{(t1+t2)/2*h3}}$
+```
+
+::: {.hint}
+Beim Dreieck wird durch $2$ geteilt, beim Trapez nimmst du den Mittelwert der parallelen Seiten mal die Höhe.
+:::
+
+**Aufgabe 2** ★ Fehlende Seite beim Rechteck
+
+```{math-exercise}
+#| label: k9-grund-fl-2
+#| mode: numeric
+#| field-labels: Seite b, Umfang
+#| zufall: |
+#|   a = 4..12
+#|   b = 3..9
+#|   A = a*b
+#|   bedingung: a != b
+Ein Rechteck hat den Flächeninhalt ${{A}}$ cm² und eine Seite mit ${{a}}$ cm.
+
+Die andere Seite ist _[{{b}}] cm lang.
+Der Umfang beträgt _[{{2*(a+b)}}] cm.
+#| loesung
+$b = {{A}} : {{a}} = {{b}}$ cm. Umfang: $2 \cdot ({{a}} + {{b}}) = {{2*(a+b)}}$ cm.
+```
+
+::: {.hint}
+Aus $A = a \cdot b$ folgt $b = A : a$. Für den Umfang brauchst du beide Seiten.
+:::
+
+**Aufgabe 3** ★★ Höhe im Dreieck
+
+```{math-exercise}
+#| label: k9-grund-fl-3
+#| mode: numeric
+#| field-labels: Höhe
+#| zufall: |
+#|   g = 4..12
+#|   h = 3..9
+#|   A = g*h/2
+#|   bedingung: (g*h) % 2 == 0
+Ein Dreieck hat den Flächeninhalt ${{A}}$ cm² und die Grundseite $g = {{g}}$ cm. Wie hoch ist das Dreieck?
+
+$h =$ _[{{h}}] cm
+#| loesung
+${{A}} = \frac{ {{g}} \cdot h }{2}$ ergibt ${{2*A}} = {{g}} \cdot h$, also $h = {{h}}$ cm.
+```
+
+::: {.hint}
+Stelle die Flächenformel auf und löse sie nach der gesuchten Größe auf.
+:::
+
+**Aufgabe 4** ★★ 🏡 Gartengrundstück
+
+```{math-exercise}
+#| label: k9-grund-fl-4
+#| mode: numeric
+#| field-labels: Gartenfläche
+#| zufall: |
+#|   a = {16, 18, 20, 24}
+#|   b = {10, 12, 14}
+#|   c = {4, 6}
+#|   d = {3, 4, 5}
+Ein Grundstück ist ${{a}}$ m lang und ${{b}}$ m breit. In einer Ecke steht ein rechteckiges Haus mit ${{c}}$ m mal ${{d}}$ m. Der Rest ist Garten. Wie groß ist die Gartenfläche?
+
+_[{{a*b - c*d}}] m²
+#| loesung
+Grundstück: ${{a}} \cdot {{b}} = {{a*b}}$ m². Haus: ${{c}} \cdot {{d}} = {{c*d}}$ m². Garten: ${{a*b}} - {{c*d}} = {{a*b - c*d}}$ m².
+```
+
+::: {.hint}
+Rechne die große Fläche aus und ziehe die Fläche des Hauses ab.
+:::
+
+**Aufgabe 5** ★★★ Trapez rückwärts
+
+```{math-exercise}
+#| label: k9-grund-fl-5
+#| mode: numeric
+#| field-labels: c
+#| zufall: |
+#|   a = {10, 12, 14}
+#|   c = {4, 6, 8}
+#|   h = {4, 6, 8}
+#|   A = (a+c)/2*h
+Ein Trapez hat die Fläche ${{A}}$ cm², die Höhe ${{h}}$ cm und eine parallele Seite $a = {{a}}$ cm. Wie lang ist die andere parallele Seite $c$?
+
+$c =$ _[{{c}}] cm
+#| loesung
+${{A}} = \frac{ {{a}} + c }{2} \cdot {{h}}$. Durch ${{h}}$ teilen: ${{A/h}} = \frac{ {{a}} + c }{2}$. Mal $2$: ${{2*A/h}} = {{a}} + c$, also $c = {{c}}$ cm.
+```
+
+::: {.hint}
+Löse die Formel Schritt für Schritt von außen nach innen auf: erst durch $h$, dann mal $2$, dann $a$ abziehen.
+:::
+
+## 2 · Quadrate und Quadratzahlen
+
+::: {.merke}
+- Quadrat mit Seite $a$: $A = a \cdot a = a^2$ und $U = 4a$.
+- Quadratzahlen: $1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225$.
+- Umkehrung: Zu einer Quadratzahl gehört die Seitenlänge, die mit sich selbst multipliziert die Fläche ergibt, zum Beispiel $\sqrt{49} = 7$. Das Wurzelzeichen lernst du in Klasse 9 im Kapitel Wurzeln ausführlich kennen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Von der Fläche zur Seite"}
+Ein Quadrat hat den Flächeninhalt $64\ \text{cm}^2$. Wie lang sind Seite und Umfang?
+
+::: {.schritt frage="Welche Zahl mal sich selbst ergibt 64?"}
+$8 \cdot 8 = 64$, also ist die Seite $8$ cm lang.
+:::
+
+::: {.schritt}
+Umfang: $U = 4 \cdot 8 = 32$ cm.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Seitenlänge aus der Quadratfläche
+
+Ein Quadrat hat den Flächeninhalt $49$ cm². Seine Seitenlänge ist $\sqrt{49}$ cm.
+
+```{math-exercise}
+#| label: k9-grund-lin-4
+#| mode: numeric
+#| field-labels: Seitenlänge
+$\sqrt{49} =$ _[7]
+```
+
+::: {.hint}
+Du suchst die Zahl, die mit sich selbst multipliziert $49$ ergibt.
+:::
+
+::: {.solution}
+$7 \cdot 7 = 49$, also $\sqrt{49} = 7$.
+:::
+
+**Aufgabe 7** ★ Quadratzahlen berechnen
+
+```{math-exercise}
+#| label: k9-grund-fl-6
+#| mode: numeric
+#| field-labels: a, b, c, d, e, f
+#| zufall: |
+#|   n1 = 6..9
+#|   n2 = 11..15
+#|   n3 = 11..15
+#|   d1 = {0.5, 1.5, 2.5}
+#|   d2 = {0.3, 1.2, 2.5}
+#|   k = 2..9
+#|   bedingung: n2 != n3
+Berechne.
+
+a) ${{n1}}^2 =$ _[{{n1*n1}}] $\quad$ b) ${{n2}}^2 =$ _[{{n2*n2}}] $\quad$ c) ${{n3}}^2 =$ _[{{n3*n3}}]
+d) $({{d1}})^2 =$ _[{{d1*d1}}] $\quad$ e) $({{d2}})^2 =$ _[{{d2*d2}}] $\quad$ f) $({{10*k}})^2 =$ _[{{100*k*k}}]
+#| loesung
+a) ${{n1*n1}}$ b) ${{n2*n2}}$ c) ${{n3*n3}}$ d) ${{d1*d1}}$ e) ${{d2*d2}}$ f) ${{10*k}} \cdot {{10*k}} = {{100*k*k}}$. Bei Dezimalzahlen erst ohne Komma rechnen, dann die Kommastellen verdoppeln.
+```
+
+::: {.hint}
+$a^2$ bedeutet $a \cdot a$, nicht $a \cdot 2$.
+:::
+
+**Aufgabe 8** ★ Von der Fläche zur Seite
+
+```{math-exercise}
+#| label: k9-grund-fl-7
+#| mode: numeric
+#| field-labels: Seitenlänge, Umfang
+#| zufall: |
+#|   s = 3..15
+#|   A = s*s
+Ein Quadrat hat den Flächeninhalt ${{A}}$ cm².
+
+Die Seitenlänge ist _[{{s}}] cm.
+Der Umfang beträgt _[{{4*s}}] cm.
+#| loesung
+${{s}} \cdot {{s}} = {{A}}$, also ist die Seite ${{s}}$ cm lang. Umfang: $4 \cdot {{s}} = {{4*s}}$ cm.
+```
+
+::: {.hint}
+Welche Zahl mal sich selbst ergibt die Fläche? Für den Umfang brauchst du vier Seiten.
+:::
+
+**Aufgabe 9** ★★ 🧱 Terrasse fliesen
+
+```{math-exercise}
+#| label: k9-grund-fl-8
+#| mode: numeric
+#| field-labels: Terrassenfläche, Anzahl Fliesen
+#| zufall: |
+#|   a = {3, 4, 5}
+#|   b = {2, 3, 4}
+#|   s = {20, 25, 50}
+Eine Terrasse ist ${{a}}$ m lang und ${{b}}$ m breit. Sie wird mit quadratischen Fliesen der Seitenlänge ${{s}}$ cm ausgelegt (ohne Fugen und ohne Verschnitt).
+
+Die Terrasse hat _[{{a*b}}] m².
+Man braucht _[{{(100*a/s)*(100*b/s)}}] Fliesen.
+#| loesung
+Fläche: ${{a}} \cdot {{b}} = {{a*b}}$ m². Länge ${{100*a}}$ cm, Breite ${{100*b}}$ cm. Entlang der Länge passen ${{100*a}} : {{s}} = {{100*a/s}}$ Fliesen, entlang der Breite ${{100*b/s}}$. Zusammen ${{100*a/s}} \cdot {{100*b/s}} = {{(100*a/s)*(100*b/s)}}$ Fliesen.
+```
+
+::: {.hint}
+Rechne die Terrasse in cm um und überlege, wie viele Fliesen in jede Richtung passen.
+:::
+
+**Aufgabe 10** ★★★ Seite wird verändert
+
+```{math-exercise}
+#| label: k9-grund-fl-9
+#| mode: numeric
+#| field-labels: Faktor Fläche, Faktor Umfang
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+Die Seitenlänge eines Quadrats wird auf das ${{k}}$-Fache vergrößert. Die neue Fläche ist das _[{{k*k}}]-Fache der alten, der neue Umfang das _[{{k}}]-Fache.
+#| loesung
+Bei Seite $a$ ist $A = a^2$. Bei der Seite ${{k}}a$ ist $A = ({{k}}a)^2 = {{k*k}}a^2$, also ${{k*k}}$-mal so groß. Der Umfang $4 \cdot {{k}}a = {{k}} \cdot 4a$ wird nur ${{k}}$-mal so groß.
+```
+
+::: {.hint}
+Probiere es mit einer Zahl aus, zum Beispiel einem Quadrat mit Seite $1$ cm.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe: Zwei Quadrate
+
+```{math-exercise}
+#| label: k9-grund-fl-10
+#| mode: numeric
+#| field-labels: größere Seite, kleinere Seite
+#| zufall: |
+#|   a = 5..12
+#|   d = {1, 2, 3}
+#|   b = a - d
+#|   Q = a*a + b*b
+Zwei Quadrate haben zusammen den Flächeninhalt ${{Q}}$ cm². Ihre Seitenlängen sind ganze Zahlen in cm und unterscheiden sich um ${{d}}$ cm. Wie lang sind die Seiten?
+
+Größeres Quadrat: _[{{a}}] cm
+Kleineres Quadrat: _[{{b}}] cm
+#| loesung
+Probieren: ${{a}}^2 + {{b}}^2 = {{a*a}} + {{b*b}} = {{Q}}$ und ${{a}} - {{b}} = {{d}}$.
+```
+
+::: {.hint}
+Schreibe die Quadratzahlen auf und suche zwei, deren Summe passt und deren Seiten sich um den genannten Wert unterscheiden.
+:::
