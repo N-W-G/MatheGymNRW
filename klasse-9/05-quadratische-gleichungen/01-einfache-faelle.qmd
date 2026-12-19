@@ -45,43 +45,80 @@ Auch $(-4)^2 = 16$ stimmt, deshalb gehören beide Zahlen zur Lösung.
 :::
 :::
 
+### Noch einmal vorgemacht: Gleichung mit Klammer
+
+::: {.schrittweise titel="(x − 3)² = 16"}
+Löse $(x - 3)^2 = 16$.
+
+::: {.schritt frage="Steht hier schon x² allein? Was kannst du trotzdem tun?"}
+**Wurzel ziehen:** Das Quadrat steht schon allein auf einer Seite. Ziehe die Wurzel aus **beiden** Seiten: $x - 3 = \pm 4$.
+:::
+
+::: {.schritt frage="Wie bekommst du das x allein?"}
+**Zwei Gleichungen:** $x - 3 = 4$ oder $x - 3 = -4$. Auf beiden Seiten $3$ addieren: $x = 7$ oder $x = -1$.
+:::
+
+::: {.schritt}
+**Lösungen:** $x_1 = -1$ und $x_2 = 7$. Probe: $(7 - 3)^2 = 16$ ✓ und $(-1 - 3)^2 = (-4)^2 = 16$ ✓
+:::
+:::
+
+### Noch einmal vorgemacht: Wurzel nicht glatt
+
+::: {.schrittweise titel="x² = 10 und x² + 5 = 1"}
+Nicht jede Zahl ist ein Quadrat. Löse a) $x^2 = 10$ und b) $x^2 + 5 = 1$.
+
+::: {.schritt frage="Was machst du, wenn 10 keine Quadratzahl ist?"}
+**a)** $x = \pm\sqrt{10}$. Mit dem Taschenrechner: $\sqrt{10} \approx 3{,}162$. Auf zwei Nachkommastellen gerundet:
+$x_1 \approx -3{,}16$ und $x_2 \approx 3{,}16$. Probe: $3{,}16^2 \approx 9{,}99$ ✓ (fast $10$, weil gerundet).
+:::
+
+::: {.schritt frage="Was passiert, wenn rechts etwas Negatives steht?"}
+**b)** $5$ abziehen: $x^2 = -4$. Kein Quadrat ist negativ, denn $(+2)^2 = 4$ und $(-2)^2 = 4$.
+:::
+
+::: {.schritt}
+**Ergebnis b):** Die Gleichung hat **keine Lösung**. Schreibe das auch so auf: „keine Lösung“.
+:::
+:::
+
 ### Deine Aufgaben
 
 **Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k9-qgl-ein-1
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   k = 2..15
 #|   c = k*k
 Löse: $x^2 = {{c}}$
 
-$x_1 =$ _[{{-k}}]
+Kleinere Lösung $x_1 =$ _[{{-k}}]
 
-$x_2 =$ _[{{k}}]
+Größere Lösung $x_2 =$ _[{{k}}]
 #| loesung
 $x = \pm\sqrt{ {{c}} } = \pm {{k}}$, denn ${{k}}^2 = {{c}}$.
 ```
 
 ::: {.hint}
-Welche Zahl mit sich selbst malgenommen ergibt die rechte Seite? Es gibt zwei.
+Welche Zahl mit sich selbst malgenommen ergibt die rechte Seite?
 :::
 
 **Aufgabe 2** ★
 
 ```{math-exercise}
 #| label: k9-qgl-ein-2
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   k = 2..12
 #|   a = 3..40
 #|   b = k*k + a
 Löse: $x^2 + {{a}} = {{b}}$
 
-$x_1 =$ _[{{-k}}]
+Kleinere Lösung $x_1 =$ _[{{-k}}]
 
-$x_2 =$ _[{{k}}]
+Größere Lösung $x_2 =$ _[{{k}}]
 #| loesung
 ${{a}}$ subtrahieren: $x^2 = {{b}} - {{a}} = {{k*k}}$, also $x = \pm {{k}}$.
 ```
@@ -94,7 +131,7 @@ Bringe die Zahl auf die rechte Seite, sodass $x^2$ allein steht.
 
 ```{math-exercise}
 #| label: k9-qgl-ein-3
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   a = 2..6
 #|   k = 2..9
@@ -103,9 +140,9 @@ Bringe die Zahl auf die rechte Seite, sodass $x^2$ allein steht.
 #|   bedingung: c > 0
 Löse: ${{a}}x^2 - {{b}} = {{c}}$
 
-$x_1 =$ _[{{-k}}]
+Kleinere Lösung $x_1 =$ _[{{-k}}]
 
-$x_2 =$ _[{{k}}]
+Größere Lösung $x_2 =$ _[{{k}}]
 #| loesung
 ${{b}}$ addieren: ${{a}}x^2 = {{c + b}}$. Durch ${{a}}$ teilen: $x^2 = {{k*k}}$. Also $x = \pm {{k}}$.
 ```
@@ -118,7 +155,7 @@ Erst die Zahl ohne $x$ auf die andere Seite, dann durch den Faktor vor $x^2$ tei
 
 ```{math-exercise}
 #| label: k9-qgl-ein-4
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   d = -6..6
 #|   k = 1..6
@@ -127,9 +164,9 @@ Erst die Zahl ohne $x$ auf die andere Seite, dann durch den Faktor vor $x^2$ tei
 #|   sd = d < 0 and "+" or "-"
 Löse: $(x {{sd}} {{abs(d)}})^2 = {{c}}$
 
-$x_1 =$ _[{{d-k}}]
+Kleinere Lösung $x_1 =$ _[{{d-k}}]
 
-$x_2 =$ _[{{d+k}}]
+Größere Lösung $x_2 =$ _[{{d+k}}]
 #| loesung
 Wurzel ziehen: $x {{sd}} {{abs(d)}} = \pm {{k}}$. Dann ${{d}}$ auf die andere Seite: $x = {{d}} \pm {{k}}$.
 
@@ -163,7 +200,7 @@ $x^2 = {{b}} - {{a}} = {{c}}$. {{c < 0 and "Ein Quadrat ist nie negativ, also gi
 Stelle nach $x^2$ um und schaue auf das Vorzeichen der rechten Seite.
 :::
 
-**Aufgabe 6** ★★★ Umkehraufgabe
+**Aufgabe 6** ★★ Umkehraufgabe
 
 ```{math-exercise}
 #| label: k9-qgl-ein-6
@@ -181,6 +218,51 @@ Setze $x = {{k}}$ ein: $c = {{a}} \cdot {{k}}^2 = {{a}} \cdot {{k*k}} = {{c}}$.
 
 ::: {.hint}
 Setze eine der Lösungen in die Gleichung ein.
+:::
+
+**Aufgabe 6a** ★★ Wurzel nicht glatt
+
+```{math-exercise}
+#| label: k9-qgl-ein-16
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: kleinere Lösung, größere Lösung
+#| zufall: |
+#|   c = {2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 17, 18, 20}
+#|   s = sqrt(c)
+Löse $x^2 = {{c}}$. Runde auf **zwei Nachkommastellen**.
+
+Kleinere Lösung $x_1 =$ _[{{round(-s, 2)}}]
+
+Größere Lösung $x_2 =$ _[{{round(s, 2)}}]
+#| loesung
+$x = \pm\sqrt{ {{c}} } \approx \pm {{round(s, 3)}}$, gerundet $x_1 \approx {{round(-s, 2)}}$ und $x_2 \approx {{round(s, 2)}}$.
+```
+
+::: {.hint}
+Es gibt keine ganze Zahl, deren Quadrat die rechte Seite ist. Nimm den Taschenrechner (Wurzeltaste) und runde.
+:::
+
+**Aufgabe 6b** ★★ Fläche gegeben
+
+```{math-exercise}
+#| label: k9-qgl-ein-17
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Seitenlänge
+#| zufall: |
+#|   A = {20, 30, 40, 50, 60, 70, 80}
+#|   s = sqrt(A)
+#|   name = {"Ein quadratisches Blumenbeet", "Eine quadratische Terrasse", "Ein quadratisches Stück Rasen"}
+{{name}} hat {{A}} m² Fläche. Wie lang ist eine Seite? Runde auf **zwei Nachkommastellen**.
+
+Seitenlänge in m: _[{{round(s, 2)}}]
+#| loesung
+$x^2 = {{A}}$, also $x = \sqrt{ {{A}} } \approx {{round(s, 2)}}$ m (die negative Lösung passt nicht zu einer Länge).
+```
+
+::: {.hint}
+Quadrat mit Seitenlänge $x$ hat die Fläche $x^2$. Mit dem Taschenrechner die Wurzel ziehen und runden.
 :::
 
 **Aufgabe 7** ★★ 🏡 Sachaufgabe
@@ -237,13 +319,35 @@ Löse $x^2 - 7x = 0$.
 :::
 :::
 
+### Noch einmal vorgemacht: Vorfaktor und alles auf eine Seite
+
+::: {.schrittweise titel="3x² = 12x"}
+Löse $3x^2 = 12x$.
+
+::: {.schritt frage="Was musst du tun, bevor du ausklammern kannst?"}
+**Alles auf eine Seite:** $12x$ abziehen: $3x^2 - 12x = 0$. Rechts muss $0$ stehen.
+:::
+
+::: {.schritt frage="Was haben $3x^2$ und $12x$ gemeinsam?"}
+**Ausklammern:** In beiden steckt $3x$: $3x(x - 4) = 0$.
+
+::: {.warum}
+Teile **nicht** durch $x$! Sonst verlierst du die Lösung $x = 0$. Das Ausklammern behält sie.
+:::
+:::
+
+::: {.schritt}
+**Nullprodukt:** $3x = 0$ oder $x - 4 = 0$. Lösungen: $x_1 = 0$ und $x_2 = 4$. Probe: $3 \cdot 4^2 = 48 = 12 \cdot 4$ ✓
+:::
+:::
+
 ### Deine Aufgaben
 
 **Aufgabe 8** ★
 
 ```{math-exercise}
 #| label: k9-qgl-ein-8
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   b = -12..12
 #|   bedingung: abs(b) > 1
@@ -252,9 +356,9 @@ Löse $x^2 - 7x = 0$.
 #|   r2 = max(0, -b)
 Löse: $x^2 {{sb}} {{abs(b)}}x = 0$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 $x$ ausklammern: $x(x {{sb}} {{abs(b)}}) = 0$. Also $x = 0$ oder $x {{sb}} {{abs(b)}} = 0$, d. h. $x = {{-b}}$.
 ```
@@ -267,7 +371,7 @@ Klammere $x$ aus und wende den Satz vom Nullprodukt an.
 
 ```{math-exercise}
 #| label: k9-qgl-ein-9
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   r1 = -9..4
 #|   r2 = 1..9
@@ -277,9 +381,9 @@ Klammere $x$ aus und wende den Satz vom Nullprodukt an.
 #|   s2 = "-"
 Löse: $(x {{s1}} {{abs(r1)}})(x - {{r2}}) = 0$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 Ein Faktor muss $0$ sein: $x {{s1}} {{abs(r1)}} = 0 \Rightarrow x = {{r1}}$ oder $x - {{r2}} = 0 \Rightarrow x = {{r2}}$.
 ```
@@ -292,7 +396,7 @@ Die Gleichung steht schon als Produkt da. Setze jeden Faktor einzeln gleich $0$.
 
 ```{math-exercise}
 #| label: k9-qgl-ein-10
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   a = 2..6
 #|   m = -8..8
@@ -303,9 +407,9 @@ Die Gleichung steht schon als Produkt da. Setze jeden Faktor einzeln gleich $0$.
 #|   r2 = max(0, m)
 Löse: ${{a}}x^2 {{sb}} {{abs(bb)}}x = 0$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 ${{a}}x$ ausklammern: ${{a}}x(x {{m < 0 and "+" or "-"}} {{abs(m)}}) = 0$. Also $x = 0$ oder $x = {{m}}$.
 ```
@@ -318,7 +422,7 @@ Du kannst nicht nur $x$, sondern auch den Zahlenfaktor ausklammern oder durch ih
 
 ```{math-exercise}
 #| label: k9-qgl-ein-11
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   b = -12..12
 #|   bedingung: abs(b) > 1
@@ -326,9 +430,9 @@ Du kannst nicht nur $x$, sondern auch den Zahlenfaktor ausklammern oder durch ih
 #|   r2 = max(0, b)
 Löse: $x^2 = {{b}}x$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 Alles auf eine Seite: $x^2 - ({{b}})x = 0$, ausklammern: $x(x - ({{b}})) = 0$. Also $x = 0$ oder $x = {{b}}$.
 ```
@@ -341,7 +445,7 @@ Bringe zuerst alles auf eine Seite, sodass rechts $0$ steht.
 
 ```{math-exercise}
 #| label: k9-qgl-ein-12
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   a = 2..9
 #|   b = 2..9
@@ -351,9 +455,9 @@ Bringe zuerst alles auf eine Seite, sodass rechts $0$ steht.
 #|   r2 = max(0, r)
 Löse: $x^2 + {{a}}x = {{b}}x$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 ${{b}}x$ nach links: $x^2 + {{a}}x - {{b}}x = x^2 + ({{a - b}})x = 0$. Ausklammern: $x(x + ({{a - b}})) = 0$, also $x = 0$ oder $x = {{r}}$.
 ```
@@ -389,7 +493,7 @@ Frage dich: Durch welche Zahl darf man nie teilen?
 #| label: k9-qgl-ein-14
 #| field-labels: t1, t2
 #| zufall: |
-#|   T = 2..6
+#|   T = 2..3
 #|   v = 5*T
 Ein Ball wird senkrecht nach oben geschossen. Seine Höhe in Metern nach $t$ Sekunden ist $h(t) = {{v}}t - 5t^2$. Wann ist der Ball auf Bodenhöhe ($h = 0$)?
 
@@ -408,7 +512,7 @@ Setze $h(t) = 0$ und klammere $t$ aus.
 
 ```{math-exercise}
 #| label: k9-qgl-ein-15
-#| field-labels: x1, x2, x3
+#| field-labels: kleinste Lösung, mittlere Lösung, größte Lösung
 #| zufall: |
 #|   k = 2..7
 #|   a = -9..9
@@ -421,11 +525,11 @@ Setze $h(t) = 0$ und klammere $t$ aus.
 #|   mi = a - lo - hi
 Löse die Gleichung mit **drei** Lösungen, kleinste zuerst: $(x^2 - {{c}})(x {{sa}} {{abs(a)}}) = 0$
 
-$x_1 =$ _[{{lo}}]
+Kleinste Lösung $x_1 =$ _[{{lo}}]
 
-$x_2 =$ _[{{mi}}]
+Mittlere Lösung $x_2 =$ _[{{mi}}]
 
-$x_3 =$ _[{{hi}}]
+Größte Lösung $x_3 =$ _[{{hi}}]
 #| loesung
 Nullprodukt: $x^2 - {{c}} = 0 \Rightarrow x = \pm {{k}}$ oder $x {{sa}} {{abs(a)}} = 0 \Rightarrow x = {{a}}$.
 ```

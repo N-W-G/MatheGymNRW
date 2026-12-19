@@ -2,7 +2,7 @@
 title: "Test: Quadratische Gleichungen"
 description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
 test: klassenarbeit
-zeit: 60
+zeit: 70
 engine: markdown
 ---
 
@@ -10,21 +10,27 @@ engine: markdown
 
 Bei zwei Lösungen trägst du **die kleinere zuerst** ein. Dezimalzahlen darfst du mit Komma oder Punkt schreiben.
 
-**Aufgabe 1 – Einfache Fälle** (4 P.)
+**Aufgabe 1 – Einfache Fälle** (8 P.)
 
-Löse. a) $3x^2 = 75$  b) $x^2 - 8x = 0$
+Löse. a) $3x^2 = 75$  b) $2x^2 - 8x = 0$  c) $(x - 1)^2 = 16$  d) $x^2 = 10$ (auf zwei Nachkommastellen runden)
 
 ```{math-exercise}
 #| label: k9-qgl-test-1
 #| thema: klasse-9/05-quadratische-gleichungen/01-einfache-faelle
-#| field-labels: a) x1, a) x2, b) x1, b) x2
-a) $x_1 =$ _[-5]  $x_2 =$ _[5]
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a) kleinere Lösung, a) größere Lösung, b) kleinere Lösung, b) größere Lösung, c) kleinere Lösung, c) größere Lösung, d) kleinere Lösung, d) größere Lösung
+a) kleinere Lösung $x_1 =$ _[-5]  größere Lösung $x_2 =$ _[5]
 
-b) $x_1 =$ _[0]  $x_2 =$ _[8]
+b) kleinere Lösung $x_1 =$ _[0]  größere Lösung $x_2 =$ _[4]
+
+c) kleinere Lösung $x_1 =$ _[-3]  größere Lösung $x_2 =$ _[5]
+
+d) kleinere Lösung $x_1 =$ _[-3.16]  größere Lösung $x_2 =$ _[3.16]
 ```
 
 ::: {.solution}
-a) $x^2 = 25$, also $x = \pm 5$. b) $x(x - 8) = 0$, also $x = 0$ oder $x = 8$.
+a) $x^2 = 25$, also $x = \pm 5$. b) $2x(x - 4) = 0$, also $x = 0$ oder $x = 4$. c) $x - 1 = \pm 4$, also $x = 1 \pm 4$: $-3$ und $5$. d) $x = \pm\sqrt{10} \approx \pm 3{,}16$.
 :::
 
 **Aufgabe 2 – Wie viele Lösungen?** (3 P.)
@@ -53,12 +59,12 @@ Löse $x^2 + 10x - 11 = 0$ durch quadratische Ergänzung. Welche Zahl ergänzt d
 ```{math-exercise}
 #| label: k9-qgl-test-3
 #| thema: klasse-9/05-quadratische-gleichungen/03-quadratische-ergaenzung
-#| field-labels: ergänzte Zahl, x1, x2
+#| field-labels: ergänzte Zahl, kleinere Lösung, größere Lösung
 Ergänzte Zahl: _[25]
 
-$x_1 =$ _[-11]
+Kleinere Lösung $x_1 =$ _[-11]
 
-$x_2 =$ _[1]
+Größere Lösung $x_2 =$ _[1]
 ```
 
 ::: {.solution}
@@ -93,10 +99,10 @@ Löse. a) $x^2 + 3x - 10 = 0$  b) $2x^2 - 4x - 30 = 0$
 ```{math-exercise}
 #| label: k9-qgl-test-5
 #| thema: klasse-9/05-quadratische-gleichungen/04-pq-formel
-#| field-labels: a) x1, a) x2, b) x1, b) x2
-a) $x_1 =$ _[-5]  $x_2 =$ _[2]
+#| field-labels: a) kleinere Lösung, a) größere Lösung, b) kleinere Lösung, b) größere Lösung
+a) kleinere Lösung $x_1 =$ _[-5]  größere Lösung $x_2 =$ _[2]
 
-b) $x_1 =$ _[-3]  $x_2 =$ _[5]
+b) kleinere Lösung $x_1 =$ _[-3]  größere Lösung $x_2 =$ _[5]
 ```
 
 ::: {.solution}
@@ -112,10 +118,10 @@ Löse $x^2 - 4x + 1 = 0$ und runde auf **zwei Nachkommastellen**.
 #| thema: klasse-9/05-quadratische-gleichungen/04-pq-formel
 #| mode: numeric
 #| tolerance: 0.01
-#| field-labels: x1, x2
-$x_1 =$ _[0.27]
+#| field-labels: kleinere Lösung, größere Lösung
+Kleinere Lösung $x_1 =$ _[0.27]
 
-$x_2 =$ _[3.73]
+Größere Lösung $x_2 =$ _[3.73]
 ```
 
 ::: {.solution}
@@ -129,10 +135,10 @@ a) Löse $x^2 + 12x + 36 = 0$ mit einer binomischen Formel. b) Löse $x^2 - 7x +
 ```{math-exercise}
 #| label: k9-qgl-test-7
 #| thema: klasse-9/05-quadratische-gleichungen/02-faktorisieren-vieta
-#| field-labels: a) x, b) x1, b) x2, c) p, c) q
+#| field-labels: a) x, b) kleinere Lösung, b) größere Lösung, c) p, c) q
 a) $x =$ _[-6]
 
-b) $x_1 =$ _[3]  $x_2 =$ _[4]
+b) kleinere Lösung $x_1 =$ _[3]  größere Lösung $x_2 =$ _[4]
 
 c) $p =$ _[-4]  $q =$ _[-12]
 ```
@@ -160,26 +166,26 @@ $x(x + 5) = 84$, also $x^2 + 5x - 84 = 0$ und $x = -2{,}5 \pm \sqrt{6{,}25 + 84}
 
 **Aufgabe 9 – Ballwurf** (3 P.)
 
-Ein Ball wird senkrecht nach oben geworfen: $h(t) = 30t - 5t^2$ ($h$ in m, $t$ in s).
+Ein Ball wird senkrecht nach oben geworfen: $h(t) = 15t - 5t^2$ ($h$ in m, $t$ in s).
 
 ```{math-exercise}
 #| label: k9-qgl-test-9
 #| thema: klasse-9/05-quadratische-gleichungen/06-anwendungen
 #| field-labels: t1, t2, Landung
-Zu welchen Zeiten ist der Ball 25 m hoch?
+Zu welchen Zeiten ist der Ball 10 m hoch?
 
-$t_1 =$ _[1] s  $t_2 =$ _[5] s
+$t_1 =$ _[1] s  $t_2 =$ _[2] s
 
-Nach wie vielen Sekunden landet er wieder (Höhe $0$)? _[6] s
+Nach wie vielen Sekunden landet er wieder (Höhe $0$)? _[3] s
 ```
 
 ::: {.solution}
-$30t - 5t^2 = 25 \Rightarrow t^2 - 6t + 5 = 0 \Rightarrow t = 3 \pm 2$, also $1$ s und $5$ s. Landung: $t(30 - 5t) = 0$, also $t = 6$ s.
+$15t - 5t^2 = 10 \Rightarrow t^2 - 3t + 2 = 0 \Rightarrow t = 1{,}5 \pm 0{,}5$, also $1$ s und $2$ s. Landung: $t(15 - 5t) = 0$, also $t = 3$ s.
 :::
 
 **Aufgabe 10 – Welcher Weg?** (3 P.)
 
-Gib für jede Gleichung den günstigsten Weg an: **1** Wurzel ziehen, **2** Ausklammern, **3** binomische Formel, **4** Vieta, **5** p-q-Formel.
+Gib für jede Gleichung den Weg an, der in der Reihenfolge **1** Wurzel ziehen, **2** Ausklammern, **3** binomische Formel, **4** Vieta, **5** Ergänzung/p-q-Formel als **erster** passt.
 a) $x^2 - 9x = 0$  b) $x^2 + 8x + 16 = 0$  c) $x^2 + 6x + 4 = 0$
 
 ```{math-exercise}
@@ -199,7 +205,7 @@ a) Kein Zahlenglied: ausklammern. b) $16 = 4^2$ und $8 = 2 \cdot 4$: binomische 
 
 **Aufgabe 11 – Parabel und x-Achse** (3 P.)
 
-Gegeben ist $f(x) = x^2 - 4x + 3$. Bestimme den Scheitelpunkt und die Anzahl der Nullstellen.
+Gegeben ist $f(x) = x^2 - 4x + 3$. Bestimme den Scheitelpunkt (Tipp: quadratische Ergänzung, $x^2 - 4x + 3 = (x - 2)^2 - 1$) und die Anzahl der Nullstellen.
 
 ```{math-exercise}
 #| label: k9-qgl-test-11

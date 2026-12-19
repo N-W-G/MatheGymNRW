@@ -200,7 +200,7 @@ Unter der Wurzel steht $9 > 0$, also gibt es zwei Lösungen. Achte auf die Klamm
 
 ```{math-exercise}
 #| label: k9-qgl-pq-2
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   r1 = -9..3
 #|   r2 = 1..9
@@ -215,9 +215,9 @@ Unter der Wurzel steht $9 > 0$, also gibt es zwei Lösungen. Achte auf die Klamm
 #|   D = h*h - q
 $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 $p = {{p}}$, $q = {{q}}$: $x_{1,2} = {{-h}} \pm \sqrt{ {{D}} } = {{-h}} \pm {{sqrt(D)}}$, also $x_1 = {{r1}}$ und $x_2 = {{r2}}$.
 ```
@@ -230,7 +230,7 @@ Lies $p$ und $q$ mit Vorzeichen ab und setze in die Formel ein. Klammern bei neg
 
 ```{math-exercise}
 #| label: k9-qgl-pq-8
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   r1 = -10..4
 #|   r2 = -3..9
@@ -246,9 +246,9 @@ Lies $p$ und $q$ mit Vorzeichen ab und setze in die Formel ein. Klammern bei neg
 #|   D = h*h - q
 $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 $p = {{p}}$, also $\frac{p}{2} = {{h}}$. $D = ({{h}})^2 - ({{q}}) = {{D}}$ und $\sqrt{ {{D}} } = {{sqrt(D)}}$. Damit $x_{1,2} = {{-h}} \pm {{sqrt(D)}}$: $x_1 = {{r1}}$, $x_2 = {{r2}}$.
 ```
@@ -261,7 +261,7 @@ Die Hälfte von $p$ ist eine Dezimalzahl. Das Endergebnis ist trotzdem ganzzahli
 
 ```{math-exercise}
 #| label: k9-qgl-pq-3
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   a = {2, 3, 4, 5}
 #|   r1 = -8..3
@@ -279,9 +279,9 @@ Die Hälfte von $p$ ist eine Dezimalzahl. Das Endergebnis ist trotzdem ganzzahli
 #|   sq = q < 0 and "-" or "+"
 Löse: ${{a}}x^2 {{sB}} {{abs(B)}}x {{sC}} {{abs(C)}} = 0$ (Erst durch ${{a}}$ teilen!)
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 Durch ${{a}}$ teilen: $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$. Dann pq-Formel mit $p = {{p}}$, $q = {{q}}$: $x_{1,2} = {{-p/2}} \pm \sqrt{ {{p*p/4 - q}} } = {{-p/2}} \pm {{sqrt(p*p/4 - q)}}$, also $x_1 = {{r1}}$ und $x_2 = {{r2}}$.
 ```
@@ -318,7 +318,7 @@ Rechne zuerst die Diskriminante aus. Wenn sie $0$ ist, fällt das $\pm$ weg.
 #| label: k9-qgl-pq-11
 #| mode: numeric
 #| tolerance: 0.01
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   p = -8..8
 #|   q = -9..3
@@ -333,9 +333,9 @@ Rechne zuerst die Diskriminante aus. Wenn sie $0$ ist, fällt das $\pm$ weg.
 #|   x2 = -p/2 + sqrt(D)
 Löse $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$. Die Wurzel ist nicht glatt – gib die Lösungen **auf zwei Nachkommastellen gerundet** an, die kleinere zuerst.
 
-$x_1 =$ _[{{round(x1, 2)}}]
+Kleinere Lösung $x_1 =$ _[{{round(x1, 2)}}]
 
-$x_2 =$ _[{{round(x2, 2)}}]
+Größere Lösung $x_2 =$ _[{{round(x2, 2)}}]
 #| loesung
 $D = {{D}}$, $\sqrt{ {{D}} } \approx {{round(sqrt(D), 3)}}$. Also $x_1 = {{-p/2}} - \sqrt{ {{D}} } \approx {{round(x1, 2)}}$ und $x_2 = {{-p/2}} + \sqrt{ {{D}} } \approx {{round(x2, 2)}}$.
 ```
@@ -348,7 +348,7 @@ Rechne die Wurzel mit dem Taschenrechner aus und runde erst ganz am Ende.
 
 ```{math-exercise}
 #| label: k9-qgl-pq-12
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   r1 = -7..3
 #|   r2 = 1..8
@@ -370,9 +370,9 @@ Rechne die Wurzel mit dem Taschenrechner aus und runde erst ganz am Ende.
 #|   sq = q < 0 and "-" or "+"
 Löse: $(x {{sa}} {{abs(a)}})(x {{sb}} {{abs(b)}}) = {{c}}$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 Ausmultiplizieren: $x^2 {{sp}} {{abs(p)}}x {{sab}} {{abs(a*b)}} = {{c}}$. Normalform: $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$. pq-Formel: $x_{1,2} = {{-p/2}} \pm \sqrt{ {{p*p/4 - q}} }$, also $x_1 = {{r1}}$, $x_2 = {{r2}}$.
 ```
@@ -406,7 +406,7 @@ Stelle erst aus „Länge mal Breite = Fläche“ eine Gleichung auf und bringe 
 
 ```{math-exercise}
 #| label: k9-qgl-mn-1
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   n = {-5, -3, -1, 1, 3, 5}
 #|   s = -4..4
@@ -422,9 +422,9 @@ Stelle erst aus „Länge mal Breite = Fläche“ eine Gleichung auf und bringe 
 #|   r2 = max(n/2, s)
 Löse mit der Mitternachtsformel (Dezimalzahlen erlaubt): $2x^2 {{sb}} {{abs(b)}}x {{sc}} {{abs(c)}} = 0$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 $a = 2$, $b = {{b}}$, $c = {{c}}$: $D = ({{b}})^2 - 4 \cdot 2 \cdot ({{c}}) = {{D}}$ und $\sqrt{ {{D}} } = {{sqrt(D)}}$. $x_{1,2} = \frac{ {{-b}} \pm {{sqrt(D)}} }{4}$, also $x_1 = {{r1}}$ und $x_2 = {{r2}}$.
 ```
@@ -549,7 +549,7 @@ Lies den Scheitelpunkt ab. Die Parabel öffnet nach oben: Liegt der Scheitel unt
 
 ```{math-exercise}
 #| label: k9-qgl-gr-3
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   d = -6..6
 #|   k = 1..6
@@ -557,9 +557,9 @@ Lies den Scheitelpunkt ab. Die Parabel öffnet nach oben: Liegt der Scheitel unt
 #|   sd = d < 0 and "+" or "-"
 Bestimme die Nullstellen von $f(x) = (x {{sd}} {{abs(d)}})^2 - {{k*k}}$.
 
-$x_1 =$ _[{{d - k}}]
+Kleinere Lösung $x_1 =$ _[{{d - k}}]
 
-$x_2 =$ _[{{d + k}}]
+Größere Lösung $x_2 =$ _[{{d + k}}]
 #| loesung
 $f(x) = 0$: $(x {{sd}} {{abs(d)}})^2 = {{k*k}}$, also $x {{sd}} {{abs(d)}} = \pm {{k}}$ und $x = {{d}} \pm {{k}}$. Also $x_1 = {{d - k}}$ und $x_2 = {{d + k}}$ – symmetrisch um $x_S = {{d}}$.
 ```

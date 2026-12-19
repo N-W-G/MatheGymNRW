@@ -53,7 +53,7 @@ $-7$ löst die Gleichung auch ($-7 \cdot (-4) = 28$), gehört aber nicht zur Fra
 
 ```{math-exercise}
 #| label: k9-qgl-an-1
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   r1 = -7..-1
 #|   r2 = 2..9
@@ -62,9 +62,9 @@ $-7$ löst die Gleichung auch ($-7 \cdot (-4) = 28$), gehört aber nicht zur Fra
 #|   c = -r1*r2
 Das Quadrat einer Zahl ist um {{c}} größer als das {{k}}-Fache der Zahl. Welche Zahlen kommen infrage? (kleinere zuerst)
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 Ansatz: $x^2 = {{k}}x + {{c}}$, also $x^2 - {{k}}x - {{c}} = 0$. pq-Formel: $x_{1,2} = {{k/2}} \pm \sqrt{ {{k*k/4 + c}} } = {{k/2}} \pm {{r2 - k/2}}$. Beide Zahlen passen: $x_1 = {{r1}}$, $x_2 = {{r2}}$.
 ```

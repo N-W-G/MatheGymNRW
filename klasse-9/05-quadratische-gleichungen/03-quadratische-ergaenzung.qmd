@@ -109,8 +109,8 @@ Die Hälfte einer ungeraden Zahl hat Nachkommastellen, z. B. $7 : 2 = 3{,}5$.
 #| label: k9-qgl-qe-4
 #| field-labels: Seite des Eckstücks, Fläche des Eckstücks
 #| zufall: |
-#|   k = 2..9
-#|   name = {"Ein Gemüsebeet", "Ein Sandkasten", "Eine Rasenfläche"}
+#|   k = 1..4
+#|   name = {"Ein Blumenbeet", "Eine Terrasse", "Eine Rasenfläche"}
 {{name}} ist quadratisch mit Seitenlänge $x$. Rechts und unten kommt je ein Streifen der Breite {{k}} m dazu. Damit wieder ein **Quadrat** entsteht, fehlt noch ein kleines Eckstück.
 
 Seite des Eckstücks in m: _[{{k}}]
@@ -188,13 +188,101 @@ Links steht jetzt die erste binomische Formel rückwärts. Das ist der ganze Sin
 :::
 :::
 
+### Noch einmal vorgemacht: Ungerades, negatives p
+
+::: {.schrittweise titel="x² − 5x + 4 = 0"}
+Löse $x^2 - 5x + 4 = 0$.
+
+::: {.schritt frage="Welche Zahl gehört auf die andere Seite?"}
+**Umstellen:** $x^2 - 5x = -4$.
+:::
+
+::: {.schritt frage="Wie groß ist die Hälfte von −5?"}
+**Ergänzen:** Hälfte von $-5$ ist $-2{,}5$, und $(-2{,}5)^2 = 6{,}25$. Auf beiden Seiten addieren: $x^2 - 5x + 6{,}25 = -4 + 6{,}25 = 2{,}25$.
+:::
+
+::: {.schritt}
+**Quadrat schreiben:** Das Minus bleibt in der Klammer: $(x - 2{,}5)^2 = 2{,}25$.
+:::
+
+::: {.schritt}
+**Wurzel ziehen:** $x - 2{,}5 = \pm 1{,}5$, also $x = 2{,}5 \pm 1{,}5$: $x_1 = 1$ und $x_2 = 4$. Probe: $1 - 5 + 4 = 0$ ✓ und $16 - 20 + 4 = 0$ ✓
+:::
+:::
+
+### Noch einmal vorgemacht: Vorfaktor vor x²
+
+::: {.schrittweise titel="2x² + 12x − 14 = 0"}
+Löse $2x^2 + 12x - 14 = 0$.
+
+::: {.schritt frage="Warum geht die Ergänzung hier noch nicht?"}
+**Durch 2 teilen:** Vor $x^2$ muss eine $1$ stehen. Teile **jeden** Summanden: $x^2 + 6x - 7 = 0$.
+:::
+
+::: {.schritt}
+**Weiter wie oben:** $x^2 + 6x = 7$, $+9$ auf beiden Seiten: $(x + 3)^2 = 16$, also $x = -3 \pm 4$: $x_1 = -7$ und $x_2 = 1$.
+:::
+
+::: {.schritt}
+**Probe an der Ausgangsgleichung:** $2 \cdot 1 + 12 - 14 = 0$ ✓
+:::
+:::
+
+### Noch einmal vorgemacht: Keine Lösung
+
+::: {.schrittweise titel="x² + 4x + 7 = 0"}
+Löse $x^2 + 4x + 7 = 0$.
+
+::: {.schritt}
+**Umstellen und ergänzen:** $x^2 + 4x = -7$. Hälfte von $4$ ist $2$, $2^2 = 4$: $x^2 + 4x + 4 = -7 + 4$, also $(x + 2)^2 = -3$.
+:::
+
+::: {.schritt frage="Kann ein Quadrat gleich −3 sein?"}
+**Entscheiden:** Nein, ein Quadrat ist nie negativ. Die Gleichung hat **keine Lösung**.
+
+::: {.warum}
+Das Vorzeichen der rechten Seite entscheidet: positiv = zwei Lösungen, $0$ = eine Lösung, negativ = keine.
+:::
+:::
+:::
+
+### Noch einmal vorgemacht: Nicht ganzzahlig
+
+::: {.schrittweise titel="x² + 6x + 4 = 0"}
+Löse $x^2 + 6x + 4 = 0$ und runde auf zwei Nachkommastellen.
+
+::: {.schritt}
+**Ergänzen:** $x^2 + 6x = -4$, $+9$: $(x + 3)^2 = 5$.
+:::
+
+::: {.schritt}
+**Wurzel ziehen:** $x + 3 = \pm\sqrt{5} \approx \pm 2{,}236$, also $x = -3 \pm 2{,}236$: $x_1 \approx -5{,}24$ und $x_2 \approx -0{,}76$. Probe: $(-0{,}76)^2 + 6 \cdot (-0{,}76) + 4 \approx 0{,}02$ (fast $0$, wegen der Rundung).
+:::
+:::
+
+### Vorgemacht: Scheitelform
+
+Bei **Aufgabe 9** brauchst du die Scheitelform. So geht sie:
+
+::: {.schrittweise titel="x² + 6x + 4 in Scheitelform"}
+Schreibe $x^2 + 6x + 4$ als $(x + d)^2 + e$.
+
+::: {.schritt frage="Welche Zahl macht aus x² + 6x ein Quadrat?"}
+**Ergänzen:** $x^2 + 6x + 9 = (x + 3)^2$. Also ist $d = 3$.
+:::
+
+::: {.schritt frage="Was musst du ausgleichen?"}
+**Ausgleichen:** Du hast $9$ addiert, die Ausgangszahl ist aber $4$. $x^2 + 6x + 4 = (x^2 + 6x + 9) - 9 + 4 = (x + 3)^2 - 5$. Also $e = -5$.
+:::
+:::
+
 ### Deine Aufgaben
 
 **Aufgabe 6** ★
 
 ```{math-exercise}
 #| label: k9-qgl-qe-6
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   m = 1..6
 #|   k = 2..9
@@ -203,9 +291,9 @@ Links steht jetzt die erste binomische Formel rückwärts. Das ist der ganze Sin
 #|   c = k*k - m*m
 Löse mit quadratischer Ergänzung: $x^2 + {{b}}x = {{c}}$
 
-$x_1 =$ _[{{-m-k}}]
+Kleinere Lösung $x_1 =$ _[{{-m-k}}]
 
-$x_2 =$ _[{{-m+k}}]
+Größere Lösung $x_2 =$ _[{{-m+k}}]
 #| loesung
 ${{m}}^2 = {{m*m}}$ auf beiden Seiten addieren: $(x + {{m}})^2 = {{c + m*m}}$. Wurzel: $x + {{m}} = \pm {{k}}$, also $x = {{-m}} \pm {{k}}$: $x_1 = {{-m-k}}$ und $x_2 = {{-m+k}}$.
 ```
@@ -218,7 +306,7 @@ Halbiere die Zahl vor $x$, quadriere sie und addiere sie auf beiden Seiten.
 
 ```{math-exercise}
 #| label: k9-qgl-qe-7
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   m = 2..7
 #|   k = 1..6
@@ -228,9 +316,9 @@ Halbiere die Zahl vor $x$, quadriere sie und addiere sie auf beiden Seiten.
 #|   sq = q < 0 and "-" or "+"
 Löse mit quadratischer Ergänzung: $x^2 - {{abs(b)}}x {{sq}} {{abs(q)}} = 0$
 
-$x_1 =$ _[{{m-k}}]
+Kleinere Lösung $x_1 =$ _[{{m-k}}]
 
-$x_2 =$ _[{{m+k}}]
+Größere Lösung $x_2 =$ _[{{m+k}}]
 #| loesung
 Umstellen: $x^2 - {{abs(b)}}x = {{-q}}$. Ergänzen mit ${{m}}^2 = {{m*m}}$: $(x - {{m}})^2 = {{m*m - q}}$. Wurzel: $x - {{m}} = \pm {{k}}$, also $x = {{m}} \pm {{k}}$: $x_1 = {{m-k}}$ und $x_2 = {{m+k}}$.
 ```
@@ -243,7 +331,7 @@ Bei einem Minus vor dem $x$-Term steht in der Klammer ebenfalls ein Minus.
 
 ```{math-exercise}
 #| label: k9-qgl-qe-8
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   r1 = -9..4
 #|   r2 = -3..9
@@ -259,9 +347,9 @@ Bei einem Minus vor dem $x$-Term steht in der Klammer ebenfalls ein Minus.
 #|   rs = h*h - q
 Löse mit quadratischer Ergänzung: $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 Umstellen: $x^2 {{sp}} {{abs(p)}}x = {{-q}}$. Die Hälfte von ${{p}}$ ist ${{h}}$, und ${{h}}^2 = {{h*h}}$. So wird $(x {{h < 0 and "-" or "+"}} {{abs(h)}})^2 = {{rs}}$, also $x {{h < 0 and "-" or "+"}} {{abs(h)}} = \pm {{sqrt(rs)}}$ und $x_1 = {{r1}}$, $x_2 = {{r2}}$.
 ```
@@ -302,8 +390,8 @@ Ergänze quadratisch und gleiche aus: Was bleibt übrig, wenn die ergänzte Zahl
 #| label: k9-qgl-qe-10
 #| field-labels: Breite, Länge
 #| zufall: |
-#|   x0 = 3..9
-#|   b = {2, 4, 6, 8}
+#|   x0 = 2..5
+#|   b = {2, 4, 6}
 #|   A = x0*(x0 + b)
 #|   h = b/2
 Ein rechteckiges Gemüsebeet ist {{b}} m länger als breit und hat {{A}} m² Fläche. Die Breite sei $x$ m.
@@ -319,11 +407,11 @@ $x(x + {{b}}) = {{A}}$ führt auf $x^2 + {{b}}x = {{A}}$. Ergänzen mit ${{h}}^2
 Stelle zuerst die Gleichung aus „Länge mal Breite = Fläche“ auf und löse sie dann wie in Aufgabe 6. Eine Lösung ist unsinnig.
 :::
 
-**Aufgabe 11** ★★★ Vorfaktor vor $x^2$
+**Aufgabe 11** ★★ Vorfaktor vor $x^2$
 
 ```{math-exercise}
 #| label: k9-qgl-qe-11
-#| field-labels: x1, x2
+#| field-labels: kleinere Lösung, größere Lösung
 #| zufall: |
 #|   a = {2, 3, 4}
 #|   m = 1..5
@@ -339,9 +427,9 @@ Stelle zuerst die Gleichung aus „Länge mal Breite = Fläche“ auf und löse 
 #|   sC = C < 0 and "-" or "+"
 Löse: ${{a}}x^2 {{sB}} {{abs(B)}}x {{sC}} {{abs(C)}} = 0$
 
-$x_1 =$ _[{{min(r1, r2)}}]
+Kleinere Lösung $x_1 =$ _[{{min(r1, r2)}}]
 
-$x_2 =$ _[{{max(r1, r2)}}]
+Größere Lösung $x_2 =$ _[{{max(r1, r2)}}]
 #| loesung
 Durch ${{a}}$ teilen: $x^2 - {{2*m}}x {{r1*r2 < 0 and "-" or "+"}} {{abs(r1*r2)}} = 0$. Ergänzen mit ${{m}}^2 = {{m*m}}$: $(x - {{m}})^2 = {{k*k}}$, also $x = {{m}} \pm {{k}}$: $x_1 = {{min(r1, r2)}}$ und $x_2 = {{max(r1, r2)}}$.
 ```
@@ -350,7 +438,7 @@ Durch ${{a}}$ teilen: $x^2 - {{2*m}}x {{r1*r2 < 0 and "-" or "+"}} {{abs(r1*r2)}
 Die quadratische Ergänzung funktioniert nur, wenn vor $x^2$ eine $1$ steht. Teile zuerst die ganze Gleichung.
 :::
 
-**Aufgabe 12** ★★★ Wie viele Lösungen?
+**Aufgabe 12** ★★ Wie viele Lösungen?
 
 ```{math-exercise}
 #| label: k9-qgl-qe-12
@@ -374,6 +462,35 @@ ${{q < 0 and "" or "-"}}{{abs(q)}}$ auf die rechte Seite und ${{m*m}}$ ergänzen
 
 ::: {.hint}
 Wenn du das Quadrat links hast, entscheidet das Vorzeichen der rechten Seite.
+:::
+
+**Aufgabe 12a** ★★★ Nicht ganzzahlige Lösungen
+
+```{math-exercise}
+#| label: k9-qgl-qe-18
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: kleinere Lösung, größere Lösung
+#| zufall: |
+#|   m = 2..5
+#|   q = 1..23
+#|   bedingung: q < m*m - 1
+#|   D = m*m - q
+#|   bedingung: sqrt(D) != floor(sqrt(D))
+#|   p = 2*m
+#|   x1 = -m - sqrt(D)
+#|   x2 = -m + sqrt(D)
+Löse $x^2 + {{p}}x + {{q}} = 0$ mit quadratischer Ergänzung und runde auf **zwei Nachkommastellen**.
+
+Kleinere Lösung $x_1 =$ _[{{round(x1, 2)}}]
+
+Größere Lösung $x_2 =$ _[{{round(x2, 2)}}]
+#| loesung
+$x^2 + {{p}}x = -{{q}}$, ${{m}}^2 = {{m*m}}$ ergänzen: $(x + {{m}})^2 = {{D}}$. Wurzel: $x + {{m}} = \pm\sqrt{ {{D}} } \approx \pm {{round(sqrt(D), 3)}}$. Also $x_1 \approx {{round(x1, 2)}}$ und $x_2 \approx {{round(x2, 2)}}$.
+```
+
+::: {.hint}
+Die rechte Seite ist keine Quadratzahl. Lass die Wurzel stehen und rechne am Ende mit dem Taschenrechner.
 :::
 
 ## 3 · So entsteht die p-q-Formel
@@ -430,7 +547,7 @@ Die Zahl $16$ unter der Wurzel ist genau die **Diskriminante** $D = \left(\frac 
 #|   q = m*m - k*k
 #|   sq = q < 0 and "-" or "+"
 #|   D = k*k
-Bei $x^2 + {{p}}x {{sq}} {{abs(q)}} = 0$ steht nach dem Ergänzen links $(x + {{m}})^2$. Welche Zahl steht rechts?
+Bei $x^2 + {{p}}x {{sq}} {{abs(q)}} = 0$ steht nach dem Ergänzen links $(x + {{m}})^2$. Welche Zahl steht rechts? (Dezimalzahl erlaubt)
 
 Rechte Seite: _[{{D}}]
 #| loesung
@@ -445,7 +562,7 @@ Rechne $\left(\frac{p}{2}\right)^2 - q$ aus.
 
 ```{math-exercise}
 #| label: k9-qgl-qe-15
-#| field-labels: D, x1, x2
+#| field-labels: D, kleinere Lösung, größere Lösung
 #| zufall: |
 #|   r1 = -9..3
 #|   r2 = 1..9
@@ -461,9 +578,9 @@ Für $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$: Berechne $D = \left(\frac{p
 
 $D =$ _[{{D}}]
 
-$x_1 =$ _[{{r1}}]
+Kleinere Lösung $x_1 =$ _[{{r1}}]
 
-$x_2 =$ _[{{r2}}]
+Größere Lösung $x_2 =$ _[{{r2}}]
 #| loesung
 $D = \left(\frac{ {{p}} }{2}\right)^2 - ({{q}}) = {{D}}$, $\sqrt{ {{D}} } = {{sqrt(D)}}$. $x = {{-p/2}} \pm {{sqrt(D)}}$: $x_1 = {{r1}}$, $x_2 = {{r2}}$.
 ```
