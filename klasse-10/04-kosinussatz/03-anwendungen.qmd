@@ -1,0 +1,341 @@
+---
+title: "Anwendungen"
+description: "Kosinussatz in Vermessung, Luft- und Schifffahrt sowie gemischte Sachaufgaben."
+engine: markdown
+---
+
+Der Kosinussatz kommt immer dann ins Spiel, wenn man eine Strecke nicht direkt messen kann: quer über einen See, durch einen Berg oder zwischen zwei Flugzeugen. Gemessen werden zwei Strecken und der Winkel dazwischen, den Rest berechnest du.
+
+::: {.merke}
+1. Skizze mit Buchstaben, bekannte Größen eintragen.
+2. Erkennen: zwei Seiten und der Winkel dazwischen (SWS) oder drei Seiten (SSS)?
+3. Kosinussatz anwenden. Bei einer **Kursänderung** um $w$ Grad ist der Innenwinkel im Dreieck $180° - w$.
+4. Antwortsatz mit Einheit.
+:::
+
+## 5 · Anwendungen mit dem Kosinussatz
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kursänderung im Flug"}
+{{< include _svg/flug.html >}}
+
+Ein Flugzeug fliegt von $A$ aus $120\,\text{km}$ geradeaus nach $B$, ändert dort den Kurs um $50°$ und fliegt weitere $90\,\text{km}$ nach $C$. Wie weit ist $C$ von $A$ entfernt?
+
+::: {.schritt frage="Welcher Winkel liegt im Dreieck?"}
+Der Kurs wird um $50°$ geändert, der Innenwinkel bei $B$ ist daher $\beta = 180° - 50° = 130°$.
+:::
+
+::: {.schritt frage="Kosinussatz"}
+$b^2 = a^2 + c^2 - 2ac\cos\beta = 90^2 + 120^2 - 2 \cdot 90 \cdot 120 \cdot \cos 130° \approx 36384{,}2$.
+:::
+
+::: {.schritt frage="Antwortsatz"}
+$b \approx 190{,}7\,\text{km}$: Das Flugzeug ist etwa 190,7 km Luftlinie vom Start entfernt.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ 🏞 Entfernung über einen See
+
+{{< include _svg/see.html >}}
+
+```{math-exercise}
+#| label: k10-kos-anw-1
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   i = 1..12
+#|   a = ({210, 180, 300, 300, 180, 210, 240, 120, 120, 120, 150, 150})[i]
+#|   b = ({160, 90, 200, 200, 260, 200, 260, 160, 130, 130, 260, 130})[i]
+#|   g = ({82, 48, 74, 55, 74, 62, 82, 68, 62, 48, 48, 74})[i]
+#|   c2 = ({60347.57, 18820.17, 96923.52, 61170.83, 74200.34, 44664.39, 107831.2, 25615.11, 16652.49, 10423.13, 37907.81, 28650.14})[i]
+#|   c = ({245.7, 137.2, 311.3, 247.3, 272.4, 211.3, 328.4, 160, 129, 102.1, 194.7, 169.3})[i]
+Zwei Bojen $A$ und $B$ liegen im See. Vom Messpunkt $P$ am Ufer aus sind sie ${{a}}\,\text{m}$ und ${{b}}\,\text{m}$ entfernt, der Winkel $\varphi$ zwischen den Peilungen beträgt ${{g}}°$. Wie weit liegen die Bojen auseinander (auf $0{,}1\,\text{m}$)?
+
+$AB \approx$ _[{{c}}] m
+#| loesung
+$AB^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot \cos {{g}}° \approx {{c2}}$, also $AB \approx {{c}}\,\text{m}$.
+```
+
+::: {.hint}
+Der gemessene Winkel liegt zwischen den beiden gemessenen Strecken und gegenüber der gesuchten.
+:::
+
+**Aufgabe 2** ★★ ✈️ Kurswechsel im Flug
+
+{{< include _svg/flug.html >}}
+
+```{math-exercise}
+#| label: k10-kos-anw-2
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   i = 1..12
+#|   s1 = ({240, 80, 150, 240, 200, 200, 150, 150, 150, 150, 150, 240})[i]
+#|   w = ({30, 70, 50, 60, 20, 30, 20, 30, 30, 20, 70, 40})[i]
+#|   s2 = ({210, 130, 90, 90, 60, 210, 90, 60, 210, 170, 90, 130})[i]
+#|   g = ({150, 110, 130, 120, 160, 150, 160, 150, 150, 160, 110, 140})[i]
+#|   c2 = ({188995.4, 30414, 47955.3, 87300, 66152.6, 156846.1, 55971.7, 41688.5, 121159.6, 99324.3, 39834.5, 122301.2})[i]
+#|   c = ({434.7, 174.4, 219, 295.5, 257.2, 396, 236.6, 204.2, 348.1, 315.2, 199.6, 349.7})[i]
+Ein Flugzeug fliegt von $A$ aus ${{s1}}\,\text{km}$ geradeaus nach $B$, ändert dort den Kurs um ${{w}}°$ und fliegt weitere ${{s2}}\,\text{km}$ nach $C$. Wie weit ist $C$ von $A$ entfernt (auf $0{,}1\,\text{km}$)?
+
+$AC \approx$ _[{{c}}] km
+#| loesung
+Innenwinkel bei $B$: $180° - {{w}}° = {{g}}°$. $AC^2 = {{s1}}^2 + {{s2}}^2 - 2 \cdot {{s1}} \cdot {{s2}} \cdot \cos {{g}}° \approx {{c2}}$, $AC \approx {{c}}\,\text{km}$.
+```
+
+::: {.hint}
+Die Kursänderung ist **nicht** der Winkel im Dreieck. Mach dir an der Skizze klar, welcher Winkel im Dreieck liegt.
+:::
+
+**Aufgabe 3** ★★ 🚡 Seilbahn mit Knick
+
+{{< include _svg/seilbahn.html >}}
+
+```{math-exercise}
+#| label: k10-kos-anw-3
+#| mode: numeric
+#| tolerance: 1.5
+#| zufall: |
+#|   i = 1..12
+#|   a = ({950, 400, 950, 500, 650, 500, 800, 950, 950, 400, 400, 500})[i]
+#|   b = ({750, 900, 750, 450, 750, 350, 450, 900, 600, 350, 350, 750})[i]
+#|   g = ({155, 160, 150, 160, 165, 170, 150, 170, 165, 170, 155, 165})[i]
+#|   c2 = ({2756488.6, 1646578.69, 2699086.2, 875361.68, 1926777.68, 717182.71, 1466038.29, 3396521.26, 2363655.44, 558246.17, 536266.18, 1536944.37})[i]
+#|   c = ({1660.3, 1283.2, 1642.9, 935.6, 1388.1, 846.9, 1210.8, 1843, 1537.4, 747.2, 732.3, 1239.7})[i]
+Eine Seilbahn führt von der Talstation $T$ zur Mittelstation $M$ (${{a}}\,\text{m}$) und weiter zur Bergstation $G$ (${{b}}\,\text{m}$). Bei $M$ bilden die beiden Seilabschnitte einen Winkel $\mu = {{g}}°$. Wie lang wäre die direkte Verbindung $TG$ (auf $1\,\text{m}$ genau)?
+
+$TG \approx$ _[{{c}}] m
+#| loesung
+$TG^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot \cos {{g}}° \approx {{c2}}$, also $TG \approx {{c}}\,\text{m}$. Der Knick ist flach, daher ist $TG$ nur etwas kürzer als $a + b$.
+```
+
+::: {.hint}
+Der Winkel zwischen den beiden Seilabschnitten ist der eingeschlossene Winkel.
+:::
+
+**Aufgabe 4** ★★★ ⛵ Kurswechsel beim Segeln
+
+{{< include _svg/regatta.html >}}
+
+```{math-exercise}
+#| label: k10-kos-anw-4
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   i = 1..12
+#|   s1 = ({6, 5, 7, 4, 8, 6.5, 5, 9, 4.5, 7.5, 5.5, 6})[i]
+#|   s2 = ({4.5, 4, 5, 3, 6, 5.5, 5.5, 7, 3.5, 6, 4, 6})[i]
+#|   d = ({8, 7, 9, 6, 10.5, 9, 8.5, 12, 7, 10, 8, 10})[i]
+#|   cb = ({-0.1435, -0.2, -0.1, -0.4583, -0.1068, -0.1189, -0.3091, -0.1111, -0.5238, -0.0861, -0.4034, -0.3889})[i]
+#|   be = ({98.3, 101.5, 95.7, 117.3, 96.1, 96.8, 108, 96.4, 121.6, 94.9, 113.8, 112.9})[i]
+#|   w = ({81.7, 78.5, 84.3, 62.7, 83.9, 83.2, 72, 83.6, 58.4, 85.1, 66.2, 67.1})[i]
+Eine Regatta führt von Boje $A$ zu Boje $B$ (${{s1}}\,\text{km}$), dann zu Boje $C$ (${{s2}}\,\text{km}$) und direkt zurück nach $A$ (${{d}}\,\text{km}$). Um wie viel Grad muss ein Boot bei $B$ seinen Kurs ändern? (Kursänderung $= 180° - \beta$, auf $0{,}1°$)
+
+Kursänderung $\approx$ _[{{w}}]°
+#| loesung
+$\beta$ liegt $AC = {{d}}$ gegenüber: $\cos\beta = \dfrac{ {{s2}}^2 + {{s1}}^2 - {{d}}^2 }{ 2 \cdot {{s2}} \cdot {{s1}} } \approx {{cb}}$, $\beta \approx {{be}}°$. Kursänderung: $180° - {{be}}° = {{w}}°$.
+```
+
+::: {.hint}
+Erst den Innenwinkel $\beta$ berechnen, dann die Kursänderung als Ergänzung zu $180°$ bestimmen.
+:::
+
+## 6 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt entscheidest **du**, welches Verfahren passt: Satz des Pythagoras, Sinus/Kosinus/Tangens im rechtwinkligen Dreieck oder der Kosinussatz? Skizziere zuerst und prüfe, ob ein rechter Winkel vorkommt.
+
+::: {.merke}
+- Rechter Winkel, zwei Seiten gegeben: **Pythagoras**.
+- Rechter Winkel, ein Winkel beteiligt: **Sinus, Kosinus, Tangens**.
+- Kein rechter Winkel: **Kosinussatz** (SWS oder SSS).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welches Verfahren?"}
+Von zwei Hütten $H_1$ und $H_2$ gehen Wege aus, die sich am Gipfel $G$ unter $70°$ treffen. Die Wege sind $2{,}4\,\text{km}$ und $3{,}5\,\text{km}$ lang. Wie weit ist es Luftlinie von $H_1$ nach $H_2$?
+
+::: {.schritt frage="Rechter Winkel?"}
+Nein, es sind $70°$. Pythagoras und Sinus/Kosinus/Tangens scheiden aus.
+:::
+
+::: {.schritt frage="Was ist gegeben?"}
+Zwei Seiten und der eingeschlossene Winkel (SWS): **Kosinussatz**.
+:::
+
+::: {.schritt frage="Rechnen"}
+$c^2 = 2{,}4^2 + 3{,}5^2 - 2 \cdot 2{,}4 \cdot 3{,}5 \cdot \cos 70° \approx 12{,}26$, also $c \approx 3{,}5\,\text{km}$.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🪜 Leiter
+
+```{math-exercise}
+#| label: k10-kos-gem-1
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   i = 1..6
+#|   l = ({2.5, 3, 3.9, 2.6, 4.1, 3.4})[i]
+#|   x = ({1.5, 1.8, 1.5, 1, 0.9, 1.6})[i]
+#|   h = ({2, 2.4, 3.6, 2.4, 4, 3})[i]
+Eine ${{l}}\,\text{m}$ lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß steht ${{x}}\,\text{m}$ von der Wand entfernt. In welcher Höhe berührt sie die Wand?
+
+$h =$ _[{{h}}] m
+#| loesung
+Rechter Winkel zwischen Boden und Wand: $h^2 = {{l}}^2 - {{x}}^2$, also $h = {{h}}\,\text{m}$ (Pythagoras).
+```
+
+::: {.hint}
+Gibt es einen rechten Winkel? Dann genügt ein einfacheres Verfahren.
+:::
+
+**Aufgabe 2** ★★ 🥾 Zwei Wanderwege
+
+```{math-exercise}
+#| label: k10-kos-gem-2
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..10
+#|   a = ({2.4, 3.2, 4, 4, 3.2, 1.8, 3.2, 2.4, 4, 2.4})[i]
+#|   b = ({3.5, 2.7, 2.7, 3.5, 4.5, 3.5, 3.5, 2.1, 4.5, 2.7})[i]
+#|   g = ({70, 75, 120, 60, 70, 60, 75, 110, 70, 110})[i]
+#|   c2 = ({12.26, 13.06, 34.09, 14.25, 20.64, 9.19, 16.69, 13.62, 23.94, 17.48})[i]
+#|   c = ({3.5, 3.6, 5.8, 3.8, 4.5, 3, 4.1, 3.7, 4.9, 4.2})[i]
+Von einem Gipfel führen zwei Wege zu zwei Hütten, ${{a}}\,\text{km}$ und ${{b}}\,\text{km}$ lang. Sie schließen am Gipfel einen Winkel von ${{g}}°$ ein. Wie weit sind die Hütten Luftlinie voneinander entfernt (auf $0{,}1\,\text{km}$)?
+
+_[{{c}}] km
+#| loesung
+Kein rechter Winkel, zwei Seiten und der eingeschlossene Winkel: $c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot \cos {{g}}° \approx {{c2}}$, $c \approx {{c}}\,\text{km}$.
+```
+
+::: {.hint}
+Skizze machen: Welche Größen sind gegeben, und liegt ein rechter Winkel vor?
+:::
+
+**Aufgabe 3** ★★ 🚩 Wimpel
+
+```{math-exercise}
+#| label: k10-kos-gem-3
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..8
+#|   a = ({40, 30, 50, 45, 36, 40, 60, 50})[i]
+#|   b = ({60, 50, 70, 60, 48, 50, 80, 60})[i]
+#|   c = ({70, 60, 80, 90, 60, 80, 100, 100})[i]
+#|   cg = ({0.0625, -0.0667, 0.1429, -0.4583, 0, -0.575, 0, -0.65})[i]
+#|   g = ({86.4, 93.8, 81.8, 117.3, 90, 125.1, 90, 130.5})[i]
+Ein dreieckiger Wimpel hat die Seiten ${{a}}\,\text{cm}$, ${{b}}\,\text{cm}$ und ${{c}}\,\text{cm}$. Wie groß ist der Winkel an der Spitze zwischen den Seiten $a$ und $b$ (auf $0{,}1°$)?
+
+_[{{g}}]°
+#| loesung
+Alle drei Seiten sind bekannt (SSS): $\cos\gamma = \dfrac{ {{a}}^2 + {{b}}^2 - {{c}}^2 }{ 2 \cdot {{a}} \cdot {{b}} } \approx {{cg}}$, $\gamma \approx {{g}}°$.
+```
+
+::: {.hint}
+Der gesuchte Winkel liegt der dritten Seite gegenüber.
+:::
+
+**Aufgabe 4** ★★ ♿ Rampe
+
+```{math-exercise}
+#| label: k10-kos-gem-4
+#| mode: numeric
+#| tolerance: 0.02
+#| zufall: |
+#|   i = 1..10
+#|   l = ({8, 4, 6, 3, 5, 4, 5, 3, 5, 5})[i]
+#|   w = ({8, 12, 8, 10, 12, 6, 6, 6, 10, 8})[i]
+#|   h = ({1.11, 0.83, 0.84, 0.52, 1.04, 0.42, 0.52, 0.31, 0.87, 0.7})[i]
+Eine Rampe ist ${{l}}\,\text{m}$ lang und steigt unter ${{w}}°$ an. Welchen Höhenunterschied überwindet sie (auf $0{,}01\,\text{m}$)?
+
+$h \approx$ _[{{h}}] m
+#| loesung
+Rechtwinkliges Dreieck mit Hypotenuse ${{l}}\,\text{m}$ und Gegenkathete $h$: $h = {{l}} \cdot \sin {{w}}° \approx {{h}}\,\text{m}$.
+```
+
+::: {.hint}
+Der Winkel zur Waagerechten und eine Seite im rechtwinkligen Dreieck: Welche Funktion verbindet Gegenkathete und Hypotenuse?
+:::
+
+**Aufgabe 5** ★★ 🪜 Treppe
+
+```{math-exercise}
+#| label: k10-kos-gem-5
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..8
+#|   h = ({2.8, 3, 2.7, 2.5, 3.2, 2.4, 3, 2.6})[i]
+#|   l = ({4, 4.5, 3.6, 4, 4.8, 3.6, 5, 4.2})[i]
+#|   q = ({0.7, 0.6667, 0.75, 0.625, 0.6667, 0.6667, 0.6, 0.619})[i]
+#|   w = ({35, 33.7, 36.9, 32, 33.7, 33.7, 31, 31.8})[i]
+Eine Treppe überwindet einen Höhenunterschied von ${{h}}\,\text{m}$ auf einer waagerechten Länge von ${{l}}\,\text{m}$. Wie groß ist ihr Neigungswinkel (auf $0{,}1°$)?
+
+_[{{w}}]°
+#| loesung
+Rechtwinkliges Dreieck mit den Katheten ${{h}}\,\text{m}$ und ${{l}}\,\text{m}$: $\tan\varphi = \dfrac{ {{h}} }{ {{l}} } \approx {{q}}$, also $\varphi \approx {{w}}°$.
+```
+
+::: {.hint}
+Beide Katheten sind bekannt, ein Winkel ist gesucht.
+:::
+
+**Aufgabe 6** ★★★ ⛺ Zeltgiebel (zwei Schritte)
+
+{{< include _svg/giebel.html >}}
+
+```{math-exercise}
+#| label: k10-kos-gem-6
+#| mode: numeric
+#| tolerance: 0.15
+#| field-labels: Breite, Höhe
+#| zufall: |
+#|   i = 1..8
+#|   s = ({2.4, 2.6, 2, 2.2, 3, 2.8, 2.5, 3.2})[i]
+#|   g = ({80, 76, 84, 70, 90, 64, 72, 80})[i]
+#|   gh = ({40, 38, 42, 35, 45, 32, 36, 40})[i]
+#|   base = ({3.1, 3.2, 2.7, 2.5, 4.2, 3, 2.9, 4.1})[i]
+#|   hh = ({1.8, 2, 1.5, 1.8, 2.1, 2.4, 2, 2.5})[i]
+Ein Zeltdach ist im Querschnitt ein gleichschenkliges Dreieck mit zwei Schenkeln von je ${{s}}\,\text{m}$ und einem Öffnungswinkel von ${{g}}°$ an der Spitze. Berechne die Breite der Grundseite und die Höhe des Zelts (auf $0{,}1\,\text{m}$).
+
+Breite $\approx$ _[{{base}}] m  Höhe $\approx$ _[{{hh}}] m
+#| loesung
+Breite mit dem Kosinussatz: $g^2 = {{s}}^2 + {{s}}^2 - 2 \cdot {{s}} \cdot {{s}} \cdot \cos {{g}}°$, also $g \approx {{base}}\,\text{m}$. Die Höhe teilt das Dreieck in zwei rechtwinklige Dreiecke: $h = {{s}} \cdot \cos {{gh}}° \approx {{hh}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Höhe halbiert die Grundseite und den Öffnungswinkel. Zwei Wege führen zur Breite: Kosinussatz oder das halbe rechtwinklige Dreieck.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe: Wie groß, wie klein?
+
+Zwei Seiten eines Dreiecks sind $a = 5\,\text{cm}$ und $b = 3\,\text{cm}$. Der Winkel $\gamma$ dazwischen darf zwischen $0°$ und $180°$ liegen (die Grenzen sind das „flache“ Dreieck). Wie lang ist $c$ höchstens und wie lang mindestens?
+
+```{math-exercise}
+#| label: k10-kos-knobel
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: kleinste Länge, größte Länge
+Kleinster Wert für $c$: _[2] cm
+
+Größter Wert für $c$: _[8] cm
+```
+
+::: {.hint}
+Wo wird $-2ab\cos\gamma$ am kleinsten, wo am größten? Denke an $\cos 0°$ und $\cos 180°$.
+:::
+
+::: {.solution}
+Für $\gamma = 0°$: $c^2 = 25 + 9 - 30 = 4$, $c = 2$. Für $\gamma = 180°$: $c^2 = 25 + 9 + 30 = 64$, $c = 8$. Also $2 < c < 8$ für ein echtes Dreieck.
+:::
+

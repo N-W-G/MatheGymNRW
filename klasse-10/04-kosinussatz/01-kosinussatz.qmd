@@ -1,0 +1,453 @@
+---
+title: "Der Kosinussatz"
+description: "Von Pythagoras zum Kosinussatz und die dritte Seite eines Dreiecks berechnen."
+engine: markdown
+---
+
+Im **rechtwinkligen** Dreieck genügt der Satz des Pythagoras. Aber ein Beet, ein Grundstück oder die Strecke quer über einen See ist selten rechtwinklig. Der **Kosinussatz** erweitert Pythagoras auf jedes Dreieck: Aus zwei Seiten und dem Winkel dazwischen berechnest du die dritte Seite.
+
+{{< include _svg/dreieck.html >}}
+
+Die Ecken heißen $A$, $B$, $C$. Die Seite $a$ liegt der Ecke $A$ gegenüber, $b$ liegt $B$ gegenüber, $c$ liegt $C$ gegenüber. Der Winkel $\gamma$ liegt bei $C$, also **gegenüber von $c$** und zwischen $a$ und $b$. Stelle den Taschenrechner auf **DEG** (Gradmaß).
+
+::: {.merke}
+$$c^2 = a^2 + b^2 - 2ab\cos\gamma$$
+$\gamma$ liegt $c$ gegenüber. Genauso: $a^2 = b^2 + c^2 - 2bc\cos\alpha$ und $b^2 = a^2 + c^2 - 2ac\cos\beta$.
+Für $\gamma = 90°$ ist $\cos\gamma = 0$: Es bleibt der Satz des Pythagoras.
+:::
+
+## 1 · Von Pythagoras zum Kosinussatz
+
+Warum gilt der Satz? Du ziehst im Dreieck die Höhe $h$ von $A$ auf die Seite $a$. Der Fußpunkt $D$ teilt $a$ in die Stücke $q$ und $a-q$. Mit dem Satz des Pythagoras in zwei rechtwinkligen Teildreiecken kommst du genau auf den Kosinussatz.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Herleitung aus Pythagoras"}
+{{< include _svg/herleitung.html >}}
+
+Wir wollen $c^2$ aus $a$, $b$ und $\gamma$ ausdrücken.
+
+::: {.schritt frage="Pythagoras im Dreieck ABD?"}
+Das Dreieck $ABD$ hat bei $D$ einen rechten Winkel: $c^2 = h^2 + (a-q)^2 = h^2 + a^2 - 2aq + q^2$.
+:::
+
+::: {.schritt frage="Pythagoras im Dreieck ADC?"}
+Auch dort ist bei $D$ ein rechter Winkel: $b^2 = h^2 + q^2$.
+:::
+
+::: {.schritt frage="Was passiert, wenn du beides zusammensetzt?"}
+Aus dem ersten Schritt wird $c^2 = a^2 - 2aq + (h^2 + q^2) = a^2 + b^2 - 2aq$.
+:::
+
+::: {.schritt frage="Wie kommt der Winkel $\gamma$ hinein?"}
+Im Dreieck $ADC$ ist $q$ die Ankathete von $\gamma$: $q = b\cos\gamma$. Eingesetzt: $c^2 = a^2 + b^2 - 2ab\cos\gamma$. Bei $\gamma = 90°$ liegt $D$ auf $C$, es ist $q = 0$ und $c^2 = a^2 + b^2$.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rechter Winkel
+
+{{< include _svg/pyth.html >}}
+
+```{math-exercise}
+#| label: k10-kos-idee-1
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   i = 1..8
+#|   a = ({3, 6, 5, 8, 9, 12, 7, 20})[i]
+#|   b = ({4, 8, 12, 15, 12, 16, 24, 21})[i]
+#|   c = ({5, 10, 13, 17, 15, 20, 25, 29})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $\gamma = 90°$. Setze in den Kosinussatz ein ($\cos 90° = 0$) und berechne $c$.
+
+$c =$ _[{{c}}] cm
+#| loesung
+$c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot 0 = {{a*a+b*b}}$, also $c = {{c}}\,\text{cm}$ (genau der Satz des Pythagoras).
+```
+
+::: {.hint}
+Der Term $-2ab\cos\gamma$ fällt bei $\gamma = 90°$ weg.
+:::
+
+**Aufgabe 2** ★ Der Kosinussatz ohne Zahlen
+
+Fehlt im Kosinussatz der Term $-2ab\cos\gamma$, gilt der Satz des … ?
+
+```{math-exercise}
+#| label: k10-kos-5
+#| mode: string_ci
+__[Pythagoras]
+```
+
+::: {.hint}
+Bei welchem Winkel ist $\cos\gamma = 0$?
+:::
+
+::: {.solution}
+Pythagoras ($\gamma = 90°$).
+:::
+
+**Aufgabe 3** ★ Mit $\cos 60° = 0{,}5$
+
+{{< include _svg/sws.html >}}
+
+```{math-exercise}
+#| label: k10-kos-idee-2
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   i = 1..12
+#|   a = ({3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8})[i]
+#|   b = ({4, 7, 3, 7, 3, 7, 3, 7, 3, 6, 3, 6})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $\gamma = 60°$. Es gilt $\cos 60° = 0{,}5$. Berechne $c^2$ (noch ohne Wurzel).
+
+$c^2 =$ _[{{a*a+b*b-a*b}}] cm²
+#| loesung
+$c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot 0{,}5 = {{a*a}} + {{b*b}} - {{a*b}} = {{a*a+b*b-a*b}}$.
+```
+
+::: {.hint}
+$2 \cdot a \cdot b \cdot 0{,}5$ ist einfach $a \cdot b$.
+:::
+
+**Aufgabe 4** ★★ Stumpfer Winkel
+
+{{< include _svg/stumpf.html >}}
+
+```{math-exercise}
+#| label: k10-kos-idee-3
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   i = 1..8
+#|   a = ({3, 5, 7, 8, 5, 16, 11, 24})[i]
+#|   b = ({5, 3, 8, 7, 16, 5, 24, 11})[i]
+#|   c = ({7, 7, 13, 13, 19, 19, 31, 31})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $\gamma = 120°$. Es gilt $\cos 120° = -0{,}5$. Berechne $c$.
+
+$c =$ _[{{c}}] cm
+#| loesung
+$c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot (-0{,}5) = {{a*a}} + {{b*b}} + {{a*b}} = {{c*c}}$, also $c = {{c}}\,\text{cm}$. Wegen des stumpfen Winkels ist $c$ größer als $\sqrt{a^2+b^2}$.
+```
+
+::: {.hint}
+Der Kosinus ist negativ, also wird aus dem Minus vor $2ab\cos\gamma$ ein Plus.
+:::
+
+**Aufgabe 5** ★★ Andere Buchstaben
+
+{{< include _svg/beet.html >}}
+
+```{math-exercise}
+#| label: k10-kos-idee-4
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   i = 1..10
+#|   p = ({3, 8, 5, 8, 7, 15, 8, 15, 5, 21})[i]
+#|   q = ({8, 3, 8, 5, 15, 7, 15, 8, 21, 5})[i]
+#|   r = ({7, 7, 7, 7, 13, 13, 13, 13, 19, 19})[i]
+Im Dreieck $PQR$ schließen die Seiten $p = {{p}}\,\text{cm}$ und $q = {{q}}\,\text{cm}$ den Winkel $\rho = 60°$ ein ($\rho$ liegt der Seite $r$ gegenüber). Berechne $r$.
+
+$r =$ _[{{r}}] cm
+#| loesung
+Der Winkel $\rho$ liegt $r$ gegenüber: $r^2 = {{p}}^2 + {{q}}^2 - 2 \cdot {{p}} \cdot {{q}} \cdot 0{,}5 = {{p*p+q*q-p*q}}$, also $r = {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Buchstaben haben nur andere Namen: gesucht ist die Seite, die dem gegebenen Winkel gegenüberliegt.
+:::
+
+**Aufgabe 6** ★★★ Spitz, rechtwinklig oder stumpf?
+
+```{math-exercise}
+#| label: k10-kos-idee-5
+#| mode: string
+#| field-labels: a² + b² im Vergleich zu c², γ im Vergleich zu 90°
+#| zufall: |
+#|   i = 1..8
+#|   a = ({4, 3, 5, 6, 4, 8, 7, 5})[i]
+#|   b = ({5, 4, 12, 7, 6, 15, 9, 6})[i]
+#|   c = ({6, 6, 13, 8, 9, 17, 10, 10})[i]
+#|   z = ({">", "<", "=", ">", "<", "=", ">", "<"})[i]
+#|   z2 = ({"<", ">", "=", "<", ">", "=", "<", ">"})[i]
+Ein Dreieck hat die Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Der Winkel $\gamma$ liegt $c$ gegenüber. Vergleiche, ohne $\gamma$ auszurechnen.
+
+$a^2 + b^2$ _[{{z}}] $c^2$
+
+$\gamma$ _[{{z2}}] $90°$
+#| loesung
+$a^2 + b^2 = {{a*a+b*b}}$ und $c^2 = {{c*c}}$. Nach dem Kosinussatz ist $a^2 + b^2 - c^2 = 2ab\cos\gamma$: Das Vorzeichen dieser Differenz ist das Vorzeichen von $\cos\gamma$. Also $a^2 + b^2$ {{z}} $c^2$ und $\gamma$ {{z2}} $90°$.
+```
+
+::: {.hint}
+Stelle den Kosinussatz nach $a^2 + b^2 - c^2$ um. Bei $\gamma = 90°$ ist $c^2 = a^2 + b^2$.
+:::
+
+**Aufgabe 7** ★★ 🌷 Dreieckiges Beet
+
+{{< include _svg/beet.html >}}
+
+```{math-exercise}
+#| label: k10-kos-idee-6
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   i = 1..8
+#|   p = ({3, 5, 6, 3, 8, 5, 6, 10})[i]
+#|   q = ({5, 3, 10, 8, 5, 8, 16, 6})[i]
+#|   g = ({120, 120, 120, 60, 60, 60, 60, 120})[i]
+#|   cg = ({-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5})[i]
+#|   r = ({7, 7, 14, 7, 7, 7, 14, 14})[i]
+Ein dreieckiges Beet hat zwei Kanten von $p = {{p}}\,\text{m}$ und $q = {{q}}\,\text{m}$. Sie schließen an der Ecke $R$ einen Winkel von ${{g}}°$ ein. Wie lang ist die dritte Kante $r$? Es gilt $\cos {{g}}° = {{cg}}$.
+
+$r =$ _[{{r}}] m
+#| loesung
+$r^2 = {{p}}^2 + {{q}}^2 - 2 \cdot {{p}} \cdot {{q}} \cdot ({{cg}}) = {{r*r}}$, also $r = {{r}}\,\text{m}$.
+```
+
+::: {.hint}
+Welcher Winkel liegt der gesuchten Kante gegenüber? Das ist der eingeschlossene Winkel.
+:::
+
+## 2 · Die dritte Seite berechnen (zwei Seiten und der Winkel dazwischen)
+
+Kennst du **zwei Seiten und den eingeschlossenen Winkel** (SWS), liegt das Dreieck fest. Der Kosinussatz liefert die dritte Seite. Benenne die Ecken so, dass die gesuchte Seite $c$ heißt und $\gamma$ ihr gegenüberliegt.
+
+::: {.merke}
+1. Skizze mit Buchstaben: gesuchte Seite $c$, gegebener Winkel $\gamma$ gegenüber.
+2. Einsetzen: $c^2 = a^2 + b^2 - 2ab\cos\gamma$.
+3. $c^2$ ausrechnen (Produkt $2ab\cos\gamma$ zuerst, dann subtrahieren).
+4. **Wurzel ziehen** und runden.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Dritte Seite berechnen"}
+{{< include _svg/sws.html >}}
+
+Im Dreieck $ABC$ ist $a = 6\,\text{cm}$, $b = 9\,\text{cm}$ und $\gamma = 50°$. Berechne $c$.
+
+::: {.schritt frage="Welche Formel passt?"}
+Zwei Seiten und der eingeschlossene Winkel sind gegeben, $c$ liegt $\gamma$ gegenüber: $c^2 = a^2 + b^2 - 2ab\cos\gamma$.
+:::
+
+::: {.schritt frage="Einsetzen und $c^2$ berechnen"}
+$c^2 = 6^2 + 9^2 - 2 \cdot 6 \cdot 9 \cdot \cos 50° \approx 36 + 81 - 69{,}42 = 47{,}58$.
+:::
+
+::: {.schritt frage="Wurzel ziehen"}
+$c = \sqrt{47{,}58} \approx 6{,}9\,\text{cm}$. Runde erst am Ende.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/sws.html >}}
+
+$a = 5$, $b = 7$, $\gamma = 60°$. Berechne $c$ auf eine Nachkommastelle.
+
+```{math-exercise}
+#| label: k10-kos-1
+#| mode: numeric
+#| tolerance: 0.1
+$c \approx$ _[6.2]
+```
+
+::: {.hint}
+$c^2 = 25 + 49 - 70 \cdot 0{,}5$.
+:::
+
+::: {.solution}
+$c^2 = 39$, $c \approx 6{,}2$.
+:::
+
+**Aufgabe 2** ★ Spitzer Winkel
+
+{{< include _svg/sws.html >}}
+
+```{math-exercise}
+#| label: k10-kos-sws-2
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..14
+#|   a = ({8, 4, 12, 10, 9, 12, 10, 9, 10, 5, 12, 12, 6, 7})[i]
+#|   b = ({6, 13, 7, 7, 8, 5, 11, 6, 8, 13, 11, 11, 5, 8})[i]
+#|   g = ({75, 70, 35, 40, 55, 45, 70, 55, 70, 35, 50, 55, 50, 70})[i]
+#|   c2 = ({75.15, 149.43, 55.38, 41.75, 62.4, 84.15, 145.76, 55.05, 109.28, 87.51, 95.3, 113.58, 22.43, 74.69})[i]
+#|   c = ({8.7, 12.2, 7.4, 6.5, 7.9, 9.2, 12.1, 7.4, 10.5, 9.4, 9.8, 10.7, 4.7, 8.6})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $\gamma = {{g}}°$. Berechne $c$ auf eine Nachkommastelle.
+
+$c \approx$ _[{{c}}] cm
+#| loesung
+$c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot \cos {{g}}° \approx {{c2}}$, also $c \approx {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne erst $c^2$ aus und ziehe dann die Wurzel. Taschenrechner auf DEG.
+:::
+
+**Aufgabe 3** ★★ Stumpfer Winkel
+
+{{< include _svg/stumpf.html >}}
+
+```{math-exercise}
+#| label: k10-kos-sws-3
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..14
+#|   a = ({10, 4, 5, 10, 7, 4, 9, 6, 4, 5, 4, 5, 5, 4})[i]
+#|   b = ({9, 8, 8, 7, 11, 9, 6, 8, 5, 8, 6, 7, 8, 11})[i]
+#|   g = ({130, 140, 130, 125, 130, 115, 110, 100, 115, 105, 130, 105, 135, 140})[i]
+#|   cg = ({-0.6428, -0.766, -0.6428, -0.5736, -0.6428, -0.4226, -0.342, -0.1736, -0.4226, -0.2588, -0.6428, -0.2588, -0.7071, -0.766})[i]
+#|   c2 = ({296.7, 129.03, 140.42, 229.3, 268.99, 127.43, 153.94, 116.67, 57.9, 109.71, 82.85, 92.12, 145.57, 204.41})[i]
+#|   c = ({17.2, 11.4, 11.9, 15.1, 16.4, 11.3, 12.4, 10.8, 7.6, 10.5, 9.1, 9.6, 12.1, 14.3})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $\gamma = {{g}}°$ (stumpf). Berechne $c$ auf eine Nachkommastelle.
+
+$c \approx$ _[{{c}}] cm
+#| loesung
+$\cos {{g}}° \approx {{cg}}$ ist negativ, also $c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot ({{cg}}) \approx {{c2}}$ und $c \approx {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Bei stumpfem Winkel ist der Kosinus negativ. Setze ihn in Klammern ein, damit das Vorzeichen stimmt.
+:::
+
+**Aufgabe 4** ★★ Welche Seite ist gesucht?
+
+{{< include _svg/sws-ab.html >}}
+
+```{math-exercise}
+#| label: k10-kos-sws-4
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..14
+#|   b = ({10, 8, 9, 8, 5, 6, 9, 6, 10, 5, 7, 10, 7, 5})[i]
+#|   c = ({8, 6, 8, 4, 6, 4, 8, 4, 4, 8, 12, 11, 9, 4})[i]
+#|   al = ({40, 65, 65, 50, 100, 100, 50, 110, 50, 110, 110, 55, 35, 120})[i]
+#|   ca = ({0.766, 0.4226, 0.4226, 0.6428, -0.1736, -0.1736, 0.6428, -0.342, 0.6428, -0.342, -0.342, 0.5736, 0.8192, -0.5})[i]
+#|   a2 = ({41.43, 59.43, 84.14, 38.86, 71.42, 60.34, 52.44, 68.42, 64.58, 116.36, 250.46, 94.81, 26.79, 61})[i]
+#|   a = ({6.4, 7.7, 9.2, 6.2, 8.5, 7.8, 7.2, 8.3, 8, 10.8, 15.8, 9.7, 5.2, 7.8})[i]
+Im Dreieck $ABC$ sind $b = {{b}}\,\text{cm}$, $c = {{c}}\,\text{cm}$ und $\alpha = {{al}}°$ gegeben. Berechne $a$ auf eine Nachkommastelle.
+
+$a \approx$ _[{{a}}] cm
+#| loesung
+Gesucht ist $a$, gegenüber liegt $\alpha$: $a^2 = b^2 + c^2 - 2bc\cos\alpha = {{b}}^2 + {{c}}^2 - 2 \cdot {{b}} \cdot {{c}} \cdot ({{ca}}) \approx {{a2}}$, also $a \approx {{a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Der Winkel im Kosinus liegt der gesuchten Seite gegenüber. Hier ist die gesuchte Seite nicht $c$.
+:::
+
+**Aufgabe 5** ★★ Päckchen: die dritte Seite
+
+```{math-exercise}
+#| label: k10-kos-sws-5
+#| mode: numeric
+#| tolerance: 0.15
+#| field-labels: a, b, c, d, e, f, g, h
+Berechne jeweils $c$ aus $a$, $b$ und dem eingeschlossenen Winkel $\gamma$ (in cm, eine Nachkommastelle). Erst vier spitze, dann vier stumpfe Winkel.
+
+a) $a = 4$, $b = 6$, $\gamma = 30°$: $c \approx$ _[3.2]
+
+b) $a = 5$, $b = 8$, $\gamma = 45°$: $c \approx$ _[5.7]
+
+c) $a = 7$, $b = 9$, $\gamma = 60°$: $c \approx$ _[8.2]
+
+d) $a = 6$, $b = 10$, $\gamma = 75°$: $c \approx$ _[10.2]
+
+e) $a = 5$, $b = 7$, $\gamma = 100°$: $c \approx$ _[9.3]
+
+f) $a = 4$, $b = 9$, $\gamma = 120°$: $c \approx$ _[11.5]
+
+g) $a = 6$, $b = 6$, $\gamma = 135°$: $c \approx$ _[11.1]
+
+h) $a = 8$, $b = 10$, $\gamma = 150°$: $c \approx$ _[17.4]
+```
+
+::: {.hint}
+Gleiches Verfahren, andere Zahlen: Bei den stumpfen Winkeln ist der Kosinus negativ.
+:::
+
+::: {.solution}
+a) $c \approx 3{,}2$; b) $c \approx 5{,}7$; c) $c \approx 8{,}2$; d) $c \approx 10{,}2$; e) $c \approx 9{,}3$; f) $c \approx 11{,}5$; g) $c \approx 11{,}1$; h) $c \approx 17{,}4$.
+:::
+
+**Aufgabe 6** ★★ 🥾 Zwei Wanderer
+
+{{< include _svg/wanderer.html >}}
+
+Zwei Wanderer starten am selben Punkt $S$. Einer geht $3\,\text{km}$ nach Norden, der andere $4\,\text{km}$ in eine Richtung, die mit der ersten Richtung einen Winkel von $120°$ einschließt. Wie weit sind sie dann voneinander entfernt?
+
+```{math-exercise}
+#| label: k10-kos-4
+#| mode: numeric
+#| tolerance: 0.1
+_[6.1] km
+```
+
+::: {.hint}
+Kosinussatz mit $\gamma = 120°$, $\cos 120° = -0{,}5$.
+:::
+
+::: {.solution}
+$c^2 = 9 + 16 + 12 = 37$, $c \approx 6{,}1\,\text{km}$.
+:::
+
+**Aufgabe 7** ★★ 🏡 Dreieckiges Grundstück
+
+{{< include _svg/sws.html >}}
+
+```{math-exercise}
+#| label: k10-kos-sws-7
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   i = 1..12
+#|   a = ({20, 18, 20, 12, 15, 25, 20, 25, 20, 20, 15, 18})[i]
+#|   b = ({16, 22, 24, 22, 22, 14, 24, 14, 16, 24, 22, 14})[i]
+#|   g = ({80, 60, 110, 70, 110, 100, 50, 110, 100, 100, 50, 50})[i]
+#|   c2 = ({544.87, 412, 1304.34, 447.41, 934.73, 942.55, 358.92, 1060.41, 767.13, 1142.7, 284.76, 196.04})[i]
+#|   c = ({23.3, 20.3, 36.1, 21.2, 30.6, 30.7, 18.9, 32.6, 27.7, 33.8, 16.9, 14})[i]
+#|   u = ({59.3, 60.3, 80.1, 55.2, 67.6, 69.7, 62.9, 71.6, 63.7, 77.8, 53.9, 46})[i]
+Ein dreieckiges Grundstück hat zwei Grenzen von ${{a}}\,\text{m}$ und ${{b}}\,\text{m}$, die sich unter einem Winkel von ${{g}}°$ treffen. Es soll rundherum eingezäunt werden. Wie lang ist der Zaun (Umfang auf $0{,}1\,\text{m}$ genau)?
+
+$u \approx$ _[{{u}}] m
+#| loesung
+Dritte Grenze: $c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot \cos {{g}}° \approx {{c2}}$, $c \approx {{c}}\,\text{m}$. Umfang: $u = {{a}} + {{b}} + {{c}} \approx {{u}}\,\text{m}$.
+```
+
+::: {.hint}
+Zuerst die fehlende Grenze, dann alle drei Längen addieren.
+:::
+
+**Aufgabe 8** ★★★ Fehler finden
+
+Lena rechnet im Dreieck mit $a = 6$, $b = 8$ und $\gamma = 60°$ so: $c^2 = (a^2 + b^2 - 2ab) \cdot \cos\gamma$. Sie setzt die Klammer an der falschen Stelle.
+
+```{math-exercise}
+#| label: k10-kos-sws-8
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Lenas Wert, richtiger Wert
+Lenas Ergebnis für $c^2$: _[2]
+
+Richtiger Wert für $c^2$: _[52]
+```
+
+::: {.hint}
+Beim Kosinussatz wird nur das Produkt $2ab\cos\gamma$ von $a^2 + b^2$ abgezogen. Rechne Lenas Klammer erst aus und multipliziere dann mit dem Kosinus.
+:::
+
+::: {.solution}
+Lena: $(36 + 64 - 96) \cdot 0{,}5 = 4 \cdot 0{,}5 = 2$. Richtig: $c^2 = 36 + 64 - 2 \cdot 6 \cdot 8 \cdot 0{,}5 = 100 - 48 = 52$.
+:::
+

@@ -1,0 +1,195 @@
+---
+title: "Test: Kosinussatz"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Die Skizzen sind nicht maßstabsgetreu. Stelle den Taschenrechner auf **DEG**. Zahlenantworten ohne Einheit, die Einheit steht hinter dem Feld. Dezimalzahlen darfst du mit Komma oder Punkt eingeben. Gerundet wird auf eine Nachkommastelle, wenn nichts anderes dasteht. Rechne mit den ungerundeten Zwischenergebnissen weiter.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Pythagoras als Spezialfall** (3 P.)
+
+{{< include _svg/pyth.html >}}
+
+```{math-exercise}
+#| label: k10-kos-test-1
+#| thema: klasse-10/04-kosinussatz/01-kosinussatz
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a, b, c
+Im Dreieck $ABC$ ist $a = 6\,\text{cm}$, $b = 8\,\text{cm}$ und $\gamma = 90°$.
+
+a) $\cos 90° =$ _[0]
+
+b) $c^2 = a^2 + b^2 - 2ab\cos\gamma =$ _[100] cm²
+
+c) $c =$ _[10] cm
+```
+
+::: {.solution}
+a) $\cos 90° = 0$. b) $c^2 = 36 + 64 - 0 = 100$. c) $c = 10\,\text{cm}$.
+:::
+
+**Aufgabe 2 – Dritte Seite** (2 P.)
+
+{{< include _svg/sws.html >}}
+
+```{math-exercise}
+#| label: k10-kos-test-2
+#| thema: klasse-10/04-kosinussatz/01-kosinussatz
+#| mode: numeric
+#| tolerance: 0.15
+#| field-labels: c², c
+Im Dreieck $ABC$ ist $a = 8\,\text{cm}$, $b = 11\,\text{cm}$ und $\gamma = 40°$.
+
+a) $c^2 \approx$ _[50.2] cm² (auf eine Nachkommastelle)
+
+b) $c \approx$ _[7.1] cm
+```
+
+::: {.solution}
+a) $c^2 = 64 + 121 - 2 \cdot 8 \cdot 11 \cdot \cos 40° \approx 50{,}18$. b) $c \approx 7{,}1\,\text{cm}$.
+:::
+
+**Aufgabe 3 – Stumpfer Winkel** (2 P.)
+
+{{< include _svg/stumpf.html >}}
+
+```{math-exercise}
+#| label: k10-kos-test-3
+#| thema: klasse-10/04-kosinussatz/01-kosinussatz
+#| mode: numeric
+#| tolerance: 0.15
+#| field-labels: cos 125°, c
+Im Dreieck $ABC$ ist $a = 6\,\text{cm}$, $b = 9\,\text{cm}$ und $\gamma = 125°$.
+
+a) $\cos 125° \approx$ _[-0.5736] (auf vier Nachkommastellen)
+
+b) $c \approx$ _[13.4] cm
+```
+
+::: {.solution}
+a) $\cos 125° \approx -0{,}5736$. b) $c^2 = 36 + 81 + 2 \cdot 6 \cdot 9 \cdot 0{,}5736 \approx 178{,}9$, $c \approx 13{,}4\,\text{cm}$.
+:::
+
+**Aufgabe 4 – Spitz, rechtwinklig oder stumpf?** (2 P.)
+
+```{math-exercise}
+#| label: k10-kos-test-4
+#| thema: klasse-10/04-kosinussatz/01-kosinussatz
+#| mode: string
+#| field-labels: Dreieck 1, Dreieck 2
+Zwei Dreiecke haben die Seiten $a, b, c$ wie angegeben; $\gamma$ liegt $c$ gegenüber. Vergleiche $\gamma$ mit $90°$.
+
+Dreieck 1: $a = 3$, $b = 4$, $c = 6$: $\gamma$ _[>] $90°$
+
+Dreieck 2: $a = 6$, $b = 7$, $c = 8$: $\gamma$ _[<] $90°$
+```
+
+::: {.solution}
+Dreieck 1: $a^2 + b^2 = 25 < 36 = c^2$, also stumpf, $\gamma > 90°$. Dreieck 2: $a^2 + b^2 = 85 > 64 = c^2$, also spitz, $\gamma < 90°$.
+:::
+
+**Aufgabe 5 – Winkel aus drei Seiten** (2 P.)
+
+{{< include _svg/sss.html >}}
+
+```{math-exercise}
+#| label: k10-kos-test-5
+#| thema: klasse-10/04-kosinussatz/02-winkel-berechnen
+#| mode: numeric
+#| tolerance: 0.15
+#| field-labels: cos γ, γ
+Ein Dreieck hat die Seiten $a = 7\,\text{cm}$, $b = 9\,\text{cm}$ und $c = 12\,\text{cm}$.
+
+a) $\cos\gamma \approx$ _[-0.1111] (auf vier Nachkommastellen)
+
+b) $\gamma \approx$ _[96.4]°
+```
+
+::: {.solution}
+a) $\cos\gamma = \dfrac{49 + 81 - 144}{2 \cdot 7 \cdot 9} = \dfrac{-14}{126} \approx -0{,}1111$. b) $\gamma = \cos^{-1}(-0{,}1111) \approx 96{,}4°$.
+:::
+
+**Aufgabe 6 – Dreieck vollständig berechnen** (3 P.)
+
+```{math-exercise}
+#| label: k10-kos-test-6
+#| thema: klasse-10/04-kosinussatz/02-winkel-berechnen
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: b, α, γ
+Im Dreieck $ABC$ ist $a = 9\,\text{cm}$, $c = 13\,\text{cm}$ und $\beta = 52°$ (der Winkel bei $B$ liegt zwischen $a$ und $c$). Berechne $b$, $\alpha$ und $\gamma$ (eine Nachkommastelle).
+
+$b \approx$ _[10.3] cm  $\alpha \approx$ _[43.6]°  $\gamma \approx$ _[84.4]°
+```
+
+::: {.solution}
+$b^2 = 81 + 169 - 2 \cdot 9 \cdot 13 \cdot \cos 52° \approx 105{,}94$, $b \approx 10{,}3\,\text{cm}$. $\cos\alpha = \dfrac{b^2 + c^2 - a^2}{2bc}$ liefert $\alpha \approx 43{,}6°$, und $\gamma = 180° - 52° - \alpha \approx 84{,}4°$.
+:::
+
+**Aufgabe 7 – Entfernung über den See** (2 P.)
+
+{{< include _svg/see.html >}}
+
+```{math-exercise}
+#| label: k10-kos-test-7
+#| thema: klasse-10/04-kosinussatz/03-anwendungen
+#| mode: numeric
+#| tolerance: 1.5
+#| field-labels: Winkel, Entfernung
+Zwei Bojen $A$ und $B$ liegen im See. Vom Ufer-Messpunkt $P$ sind sie $180\,\text{m}$ und $240\,\text{m}$ entfernt, der Winkel zwischen den Peilungen beträgt $64°$.
+
+a) Welcher Winkel liegt der Strecke $AB$ gegenüber? _[64]°
+
+b) Wie weit sind die Bojen voneinander entfernt (auf $1\,\text{m}$)? _[228] m
+```
+
+::: {.solution}
+a) Der Winkel am Messpunkt liegt $AB$ gegenüber: $64°$. b) $AB^2 = 180^2 + 240^2 - 2 \cdot 180 \cdot 240 \cdot \cos 64° \approx 52125$, $AB \approx 228\,\text{m}$.
+:::
+
+**Aufgabe 8 – Kursänderung** (2 P.)
+
+{{< include _svg/regatta.html >}}
+
+```{math-exercise}
+#| label: k10-kos-test-8
+#| thema: klasse-10/04-kosinussatz/03-anwendungen
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: β, Kursänderung
+Ein Boot segelt von $A$ nach $B$ ($6{,}0\,\text{km}$), von $B$ nach $C$ ($4{,}5\,\text{km}$) und direkt zurück nach $A$ ($8{,}0\,\text{km}$).
+
+a) Innenwinkel $\beta$ bei $B$: _[98.3]°
+
+b) Kursänderung bei $B$ ($180° - \beta$): _[81.7]°
+```
+
+::: {.solution}
+a) $\cos\beta = \dfrac{4{,}5^2 + 6^2 - 8^2}{2 \cdot 4{,}5 \cdot 6} \approx -0{,}1435$, $\beta \approx 98{,}3°$. b) $180° - 98{,}3° = 81{,}7°$.
+:::
+
+**Aufgabe 9 – Parallelogramm** (2 P.)
+
+{{< include _svg/parallelogramm.html >}}
+
+```{math-exercise}
+#| label: k10-kos-test-9
+#| thema: klasse-10/04-kosinussatz/02-winkel-berechnen
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: e, f
+Ein Parallelogramm $ABCD$ hat die Seiten $a = 10\,\text{cm}$ und $b = 6\,\text{cm}$ und den Winkel $\alpha = 70°$ bei $A$. Berechne beide Diagonalen.
+
+$e = AC \approx$ _[13.3] cm  $f = BD \approx$ _[9.7] cm
+```
+
+::: {.solution}
+$e^2 = 10^2 + 6^2 - 2 \cdot 10 \cdot 6 \cdot \cos 110° \approx 177$, $e \approx 13{,}3\,\text{cm}$; $f^2 = 10^2 + 6^2 - 2 \cdot 10 \cdot 6 \cdot \cos 70° \approx 95$, $f \approx 9{,}7\,\text{cm}$.
+:::
+
+:::
