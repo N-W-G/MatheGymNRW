@@ -1,0 +1,205 @@
+---
+title: "Test: Trigonometrie"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Die Skizzen sind nicht maßstabsgetreu, der rechte Winkel liegt immer bei $C$ (bzw. $L$). Stelle den Taschenrechner auf **DEG**. Zahlenantworten ohne Einheit, die Einheit steht hinter dem Feld. Dezimalzahlen darfst du mit Komma oder Punkt eingeben. Gerundet wird auf eine Nachkommastelle, wenn nichts anderes dasteht. Verhältnisse gibst du als Bruch ein (zum Beispiel `3/5`), Seiten als Kleinbuchstaben.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Seiten benennen** (3 P.)
+
+{{< include _svg/klm.html >}}
+
+```{math-exercise}
+#| label: k10-trig-test-1
+#| thema: klasse-10/03-trigonometrie/01-sin-cos-tan
+#| mode: string_ci
+#| field-labels: a, b, c
+Im Dreieck $KLM$ liegt der rechte Winkel bei $L$. Die Seite $k$ liegt $K$ gegenüber, $l$ liegt $L$ gegenüber und $m$ liegt $M$ gegenüber.
+
+a) Die Hypotenuse ist die Seite _[l]
+
+b) Die Gegenkathete des Winkels $\beta$ (bei $M$) ist die Seite _[m]
+
+c) Die Ankathete des Winkels $\beta$ (bei $M$) ist die Seite _[k]
+```
+
+::: {.solution}
+a) Gegenüber vom rechten Winkel bei $L$ liegt $l$. b) Dem Winkel bei $M$ liegt $m$ gegenüber. c) Die übrige Kathete ist $k$.
+:::
+
+**Aufgabe 2 – Sinus, Kosinus, Tangens** (3 P.)
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-test-2
+#| thema: klasse-10/03-trigonometrie/01-sin-cos-tan
+#| field-labels: a, b, c
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = 20\,\text{cm}$, $b = 21\,\text{cm}$ und $c = 29\,\text{cm}$. Gib die Werte als Bruch an.
+
+a) $\sin\alpha =$ _[20/29]
+
+b) $\cos\alpha =$ _[21/29]
+
+c) $\tan\beta =$ _[21/20]
+```
+
+::: {.solution}
+a) Gegenkathete von $\alpha$ durch Hypotenuse: $\frac{20}{29}$. b) Ankathete durch Hypotenuse: $\frac{21}{29}$. c) Von $\beta$ aus ist $b$ die Gegenkathete und $a$ die Ankathete: $\tan\beta = \frac{21}{20}$.
+:::
+
+**Aufgabe 3 – Taschenrechner** (3 P.)
+
+```{math-exercise}
+#| label: k10-trig-test-3
+#| thema: klasse-10/03-trigonometrie/01-sin-cos-tan
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: a, b, c
+Berechne auf drei Nachkommastellen:
+
+a) $\sin 37° =$ _[0.602]
+
+b) $\cos 62° =$ _[0.469]
+
+c) $\tan 48° =$ _[1.111]
+```
+
+::: {.solution}
+a) $\sin 37° \approx 0{,}602$ b) $\cos 62° \approx 0{,}469$ c) $\tan 48° \approx 1{,}111$
+:::
+
+**Aufgabe 4 – Seiten aus der Hypotenuse** (3 P.)
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-test-4
+#| thema: klasse-10/03-trigonometrie/02-seiten-berechnen
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a, b, β
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $c = 15\,\text{cm}$ und $\alpha = 40°$.
+
+a) $a =$ _[9.6] cm
+
+b) $b =$ _[11.5] cm
+
+c) $\beta =$ _[50]°
+```
+
+::: {.solution}
+a) $a = 15 \cdot \sin 40° \approx 9{,}6\,\text{cm}$. b) $b = 15 \cdot \cos 40° \approx 11{,}5\,\text{cm}$. c) $\beta = 90° - 40° = 50°$.
+:::
+
+**Aufgabe 5 – Kathete und Hypotenuse** (2 P.)
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-test-5
+#| thema: klasse-10/03-trigonometrie/02-seiten-berechnen
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a, c
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $b = 12\,\text{cm}$ und $\alpha = 35°$.
+
+a) $a =$ _[8.4] cm
+
+b) $c =$ _[14.6] cm
+```
+
+::: {.solution}
+a) $a = b \cdot \tan 35° \approx 8{,}4\,\text{cm}$. b) $c = \frac{b}{\cos 35°} \approx 14{,}6\,\text{cm}$.
+:::
+
+**Aufgabe 6 – Winkel berechnen** (3 P.)
+
+```{math-exercise}
+#| label: k10-trig-test-6
+#| thema: klasse-10/03-trigonometrie/03-winkel-berechnen
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a, b, c
+In einem rechtwinkligen Dreieck ist $\alpha$ ein spitzer Winkel. Berechne ihn.
+
+a) Gegenkathete $5\,\text{cm}$, Ankathete $8\,\text{cm}$: $\alpha =$ _[32]°
+
+b) Gegenkathete $7\,\text{cm}$, Hypotenuse $12\,\text{cm}$: $\alpha =$ _[35.7]°
+
+c) Ankathete $9\,\text{cm}$, Hypotenuse $15\,\text{cm}$: $\alpha =$ _[53.1]°
+```
+
+::: {.solution}
+a) $\tan^{-1}\!\left(\frac{5}{8}\right) \approx 32{,}0°$ b) $\sin^{-1}\!\left(\frac{7}{12}\right) \approx 35{,}7°$ c) $\cos^{-1}\!\left(\frac{9}{15}\right) = \cos^{-1}(0{,}6) \approx 53{,}1°$
+:::
+
+**Aufgabe 7 – Dreieck vollständig berechnen** (3 P.)
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-test-7
+#| thema: klasse-10/03-trigonometrie/03-winkel-berechnen
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: c, α, β
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = 9\,\text{cm}$ und $b = 12\,\text{cm}$.
+
+a) $c =$ _[15] cm
+
+b) $\alpha =$ _[36.9]°
+
+c) $\beta =$ _[53.1]°
+```
+
+::: {.solution}
+a) $c = \sqrt{81 + 144} = 15\,\text{cm}$. b) $\alpha = \tan^{-1}\!\left(\frac{9}{12}\right) \approx 36{,}9°$. c) $\beta = 90° - 36{,}9° = 53{,}1°$.
+:::
+
+**Aufgabe 8 – Steigung** (3 P.) 🚴
+
+```{math-exercise}
+#| label: k10-trig-test-8
+#| thema: klasse-10/03-trigonometrie/04-anwendungen
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Winkel, Höhe, Prozent
+Eine Straße hat $14\,\%$ Steigung.
+
+a) Wie groß ist der Neigungswinkel? _[8]°
+
+b) Wie viele Meter Höhenunterschied sind es auf $800\,\text{m}$ **waagerechter** Strecke? _[112] m
+
+c) Ein anderer Weg steigt unter $10°$ an. Wie viel Prozent Steigung sind das? _[17.6] %
+```
+
+::: {.solution}
+a) $\alpha = \tan^{-1}(0{,}14) \approx 8{,}0°$. b) $800\,\text{m} \cdot 0{,}14 = 112\,\text{m}$. c) $\tan 10° \cdot 100 \approx 17{,}6\,\%$.
+:::
+
+**Aufgabe 9 – Höhe messen** (2 P.) 🏢
+
+```{math-exercise}
+#| label: k10-trig-test-9
+#| thema: klasse-10/03-trigonometrie/04-anwendungen
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: Höhe, Entfernung
+Du stehst $35\,\text{m}$ vom Fuß eines Hochhauses entfernt. Deine Augen sind $1{,}7\,\text{m}$ über dem Boden, und du misst zur Dachkante einen Höhenwinkel von $52°$.
+
+a) Wie hoch ist das Hochhaus? _[46.5] m
+
+b) Aus welcher waagerechten Entfernung sieht man die Dachkante unter $30°$? _[77.6] m
+```
+
+::: {.solution}
+a) Über der Augenhöhe: $35 \cdot \tan 52° \approx 44{,}8\,\text{m}$, dazu $1{,}7\,\text{m}$: $46{,}5\,\text{m}$. b) Die Höhe über Augenhöhe bleibt $44{,}8\,\text{m}$: $d = \frac{44{,}8}{\tan 30°} \approx 77{,}6\,\text{m}$.
+:::
+
+:::
