@@ -1,0 +1,599 @@
+---
+title: "Seiten berechnen"
+description: "Mit Sinus, Kosinus und Tangens fehlende Seiten im rechtwinkligen Dreieck berechnen."
+engine: markdown
+---
+
+Kennst du **einen Winkel** (außer dem rechten) und **eine Seite**, kannst du alle anderen Seiten berechnen. Das Vorgehen ist immer gleich:
+
+1. Skizze machen, den bekannten Winkel markieren, die Seiten aus seiner Sicht benennen (GK, AK, H).
+2. Die Funktion wählen, die die **gegebene** und die **gesuchte** Seite verbindet.
+3. Gleichung aufstellen und nach der gesuchten Seite umstellen.
+4. Rechnen (Taschenrechner im **DEG**-Modus) und mit Einheit antworten.
+
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 330 210" width="416" role="img" aria-label="Rechtwinkliges Dreieck mit Gegenkathete, Ankathete und Hypotenuse"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="59.3,166 270.7,166 270.7,44" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1" stroke-linejoin="round"/><path d="M59.3 166 L101.3 166 A42 42 0 0 0 95.7 145 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M101.3 166 A42 42 0 0 0 95.7 145" fill="none" stroke="#e8590c" stroke-width="2"/><text x="117.3" y="150.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M270.7 152 L256.7 152 L256.7 166" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="263.5" cy="158.9" r="2.2" fill="#ae3ec9"/><line x1="270.7" y1="44" x2="270.7" y2="166" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><line x1="59.3" y1="166" x2="270.7" y2="166" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><line x1="59.3" y1="166" x2="270.7" y2="44" stroke="#3b5bdb" stroke-width="5" stroke-linecap="round"/><text x="305" y="105" font-size="14" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-weight="600">GK = ?</text><text x="165" y="184.4" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">AK</text><text x="147.2" y="74.2" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">H = 10 cm</text><circle cx="59.3" cy="166" r="5" fill="#e8590c"/></g></svg>
+```
+
+::: {.bsp-cap}
+$\alpha = 30°$, $H = 10\,\text{cm}$: $\;GK = 10 \cdot \sin 30° = 5\,\text{cm}$
+:::
+::::
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 330 210" width="416" role="img" aria-label="Rechtwinkliges Dreieck mit Gegenkathete, Ankathete und Hypotenuse"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="92.3,166 237.7,166 237.7,44" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1" stroke-linejoin="round"/><path d="M92.3 166 L134.3 166 A42 42 0 0 0 124.5 139 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M134.3 166 A42 42 0 0 0 124.5 139" fill="none" stroke="#e8590c" stroke-width="2"/><text x="148.7" y="145.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M237.7 152 L223.7 152 L223.7 166" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="230.6" cy="158.9" r="2.2" fill="#ae3ec9"/><line x1="237.7" y1="44" x2="237.7" y2="166" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><line x1="92.3" y1="166" x2="237.7" y2="166" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><line x1="92.3" y1="166" x2="237.7" y2="44" stroke="#3b5bdb" stroke-width="5" stroke-linecap="round"/><text x="272.1" y="105" font-size="14" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-weight="600">GK = ?</text><text x="165" y="184.4" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">AK = 4 cm</text><text x="152.8" y="90.4" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">H</text><circle cx="92.3" cy="166" r="5" fill="#e8590c"/></g></svg>
+```
+
+::: {.bsp-cap}
+$\alpha = 40°$, $AK = 4\,\text{cm}$: $\;GK = 4 \cdot \tan 40° \approx 3{,}36\,\text{cm}$
+:::
+::::
+
+
+:::::
+
+::: {.be-text}
+Zwei Beispiele: Mit $\alpha = 30°$ und $H = 10\,\text{cm}$ ist $GK = 10 \cdot \sin 30° = 5\,\text{cm}$. Mit $\alpha = 40°$ und $AK = 4\,\text{cm}$ ist $GK = 4 \cdot \tan 40° \approx 3{,}36\,\text{cm}$.
+
+Zuerst fragen: Welche Seite ist gegeben, welche gesucht – und von welchem Winkel aus?
+:::
+::::::
+
+Ergebnisse auf eine Nachkommastelle; kleine Rundungsabweichungen werden toleriert.
+
+## 1 · Kathete aus der Hypotenuse
+
+Ist die **Hypotenuse** gegeben und eine **Kathete** gesucht, helfen Sinus und Kosinus.
+
+::: {.merke}
+$$GK = H \cdot \sin\alpha \qquad AK = H \cdot \cos\alpha$$
+Aus $\sin\alpha = \frac{GK}{H}$ wird durch Multiplizieren mit $H$ die Gegenkathete, aus $\cos\alpha = \frac{AK}{H}$ die Ankathete.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kathete aus der Hypotenuse"}
+{{< include _svg/abc.html >}}
+
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $c = 8\,\text{cm}$ und $\alpha = 35°$. Berechne $a$.
+
+::: {.schritt frage="Welche Seiten sind im Spiel – von α aus gesehen?"}
+Gegeben ist die Hypotenuse $c$, gesucht die Seite $a$. Sie liegt $\alpha$ gegenüber, ist also die Gegenkathete.
+:::
+
+::: {.schritt frage="Welche Funktion passt?"}
+Gegenkathete und Hypotenuse: der **Sinus**. $\sin 35° = \frac{a}{8\,\text{cm}}$.
+:::
+
+::: {.schritt frage="Wie rechnest du?"}
+$a = 8\,\text{cm} \cdot \sin 35° \approx 4{,}6\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Hypotenuse $10\,\text{cm}$, $\alpha = 30°$. Berechne Gegen- und Ankathete.
+
+```{math-exercise}
+#| label: k10-trig-1
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: GK, AK
+Gegenkathete: _[5] cm
+Ankathete: _[8.7] cm
+```
+
+::: {.hint}
+$10 \cdot \sin 30°$, $10 \cdot \cos 30°$.
+:::
+
+::: {.solution}
+$5\,\text{cm}$; $\approx 8{,}7\,\text{cm}$.
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-2
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   c = 5..24
+#|   al = 15..75
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   a = round(c*xs, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $c = {{c}}\,\text{cm}$ und $\alpha = {{al}}°$. Berechne die Seite $a$ auf eine Nachkommastelle.
+
+$a =$ _[{{a}}] cm
+#| loesung
+$a$ ist die Gegenkathete von $\alpha$, $c$ die Hypotenuse: $a = c \cdot \sin\alpha = {{c}}\,\text{cm} \cdot \sin {{al}}° \approx {{a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Gegenkathete und Hypotenuse – welche Funktion verbindet sie?
+:::
+
+**Aufgabe 3** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-3
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   c = 5..24
+#|   al = 15..75
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   b = round(c*xc, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $c = {{c}}\,\text{cm}$ und $\alpha = {{al}}°$. Berechne die Seite $b$ auf eine Nachkommastelle.
+
+$b =$ _[{{b}}] cm
+#| loesung
+$b$ ist die Ankathete von $\alpha$: $b = c \cdot \cos\alpha = {{c}}\,\text{cm} \cdot \cos {{al}}° \approx {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Ankathete und Hypotenuse – welche Funktion verbindet sie?
+:::
+
+**Aufgabe 4** ★★
+
+{{< include _svg/gedreht.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-4
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   q = 6..24
+#|   sw = {0, 1}
+#|   ss = {0, 1}
+#|   w = (sw == 0) and "\\alpha" or "\\beta"
+#|   nm = (ss == 0) and "p" or "r"
+#|   gw = 15..75
+#|   bs = (sw == ss) and 1 or 0
+#|   xw = gw*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   v = (bs == 1) and round(q*xs, 1) or round(q*xc, 1)
+#|   fn = (bs == 1) and "\\sin" or "\\cos"
+#|   rl = (bs == 1) and "Gegenkathete" or "Ankathete"
+Im gedrehten Dreieck $PQR$ (rechter Winkel bei $Q$, $\alpha$ bei $P$, $\beta$ bei $R$) ist $q = {{q}}\,\text{cm}$ und ${{w}} = {{gw}}°$. Berechne die Seite ${{nm}}$ auf eine Nachkommastelle.
+
+${{nm}} =$ _[{{v}}] cm
+#| loesung
+${{nm}}$ ist die {{rl}} von ${{w}}$, $q$ die Hypotenuse: ${{nm}} = q \cdot {{fn}} {{w}} = {{q}}\,\text{cm} \cdot {{fn}}\,{{gw}}° \approx {{v}}\,\text{cm}$.
+```
+
+::: {.hint}
+Von welchem Winkel aus gesehen ist die gesuchte Seite die Gegenkathete, von welchem die Ankathete?
+:::
+
+**Aufgabe 5** ★★ 🪁 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-trig-4
+#| mode: numeric
+#| tolerance: 0.2
+Ein Drachen hängt an einer $50\,\text{m}$ langen Schnur, die mit dem Boden $40°$ bildet. Wie hoch ist er (Hand auf $1\,\text{m}$ Höhe)?
+
+_[33.1] m
+```
+
+::: {.hint}
+$50 \cdot \sin 40° + 1$.
+:::
+
+::: {.solution}
+$\approx 32{,}1 + 1 = 33{,}1\,\text{m}$.
+:::
+
+**Aufgabe 6** ★★★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-6
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a, b
+#| zufall: |
+#|   c = 8..24
+#|   be = {20, 25, 30, 35, 55, 60, 65, 70}
+#|   xw = be*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   a = round(c*xc, 1)
+#|   b = round(c*xs, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $c = {{c}}\,\text{cm}$, aber diesmal ist der Winkel $\beta = {{be}}°$ gegeben (bei $B$). Berechne $a$ und $b$ auf eine Nachkommastelle.
+
+$a =$ _[{{a}}] cm
+
+$b =$ _[{{b}}] cm
+#| loesung
+Von $\beta$ aus ist $b$ die Gegenkathete und $a$ die Ankathete: $b = c \cdot \sin\beta = {{c}}\,\text{cm} \cdot \sin {{be}}° \approx {{b}}\,\text{cm}$ und $a = c \cdot \cos\beta = {{c}}\,\text{cm} \cdot \cos {{be}}° \approx {{a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Achtung: Die Rollen von Gegen- und Ankathete sind vertauscht, weil $\beta$ bei $B$ liegt.
+:::
+
+## 2 · Kathete aus der anderen Kathete
+
+Ist eine **Kathete** gegeben und die **andere** gesucht, passt der Tangens.
+
+::: {.merke}
+$$GK = AK \cdot \tan\alpha \qquad AK = \frac{GK}{\tan\alpha}$$
+Ist die gesuchte Kathete die **Ankathete**, musst du **durch** $\tan\alpha$ teilen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kathete aus der anderen Kathete"}
+{{< include _svg/abc.html >}}
+
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $b = 7\,\text{cm}$ und $\alpha = 32°$. Berechne $a$. Berechne danach umgekehrt $b$ aus $a$, wenn $a = 4{,}4\,\text{cm}$ ist.
+
+::: {.schritt frage="Gesucht ist die Gegenkathete a. Welche Funktion?"}
+Gegeben ist die Ankathete $b$. Gegenkathete und Ankathete verbindet der **Tangens**: $\tan 32° = \frac{a}{7\,\text{cm}}$, also $a = 7\,\text{cm} \cdot \tan 32° \approx 4{,}4\,\text{cm}$.
+:::
+
+::: {.schritt frage="Und wenn die Ankathete gesucht ist?"}
+Aus $\tan 32° = \frac{4{,}4\,\text{cm}}{b}$ folgt $b = \frac{4{,}4\,\text{cm}}{\tan 32°} \approx 7{,}0\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-7
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   b = 3..20
+#|   al = 15..70
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   a = round(b*xt, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $b = {{b}}\,\text{cm}$ und $\alpha = {{al}}°$. Berechne die Seite $a$ auf eine Nachkommastelle.
+
+$a =$ _[{{a}}] cm
+#| loesung
+$a$ ist die Gegenkathete, $b$ die Ankathete von $\alpha$: $a = b \cdot \tan\alpha = {{b}}\,\text{cm} \cdot \tan {{al}}° \approx {{a}}\,\text{cm}$.
+```
+
+::: {.hint}
+Gegebene und gesuchte Seite sind beide Katheten.
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-8
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = 3..20
+#|   al = 15..70
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   b = round(a/xt, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $\alpha = {{al}}°$. Berechne die Seite $b$ auf eine Nachkommastelle.
+
+$b =$ _[{{b}}] cm
+#| loesung
+$\tan\alpha = \frac{a}{b}$, also $b = \frac{a}{\tan\alpha} = \frac{ {{a}} }{\tan {{al}}°} \approx {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die gesuchte Seite steht im Nenner von $\tan\alpha = \frac{a}{b}$. Stelle die Gleichung um.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/klm.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-9
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   geg = {0, 1}
+#|   win = {0, 1}
+#|   x0 = 5..20
+#|   gw = 20..70
+#|   bedingung: gw != 45
+#|   mul = (geg + win == 1) and 1 or 0
+#|   xw = gw*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   v = (mul == 1) and round(x0*xt, 1) or round(x0/xt, 1)
+#|   gr = (mul == 1) and "Ankathete" or "Gegenkathete"
+#|   gn = (geg == 0) and "k" or "m"
+#|   tn = (geg == 0) and "m" or "k"
+#|   wn = (win == 0) and "\\alpha" or "\\beta"
+#|   an = (win == 0) and "K" or "M"
+Im Dreieck $KLM$ (rechter Winkel bei $L$, $\alpha$ bei $K$, $\beta$ bei $M$; $k$ liegt $K$ gegenüber, $m$ liegt $M$ gegenüber) ist ${{gn}} = {{x0}}\,\text{cm}$ und ${{wn}} = {{gw}}°$. Berechne ${{tn}}$ auf eine Nachkommastelle.
+
+${{tn}} =$ _[{{v}}] cm
+#| loesung
+Von ${{wn}}$ (bei ${{an}}$) aus ist ${{gn}}$ die {{gr}}. Der Tangens verbindet die beiden Katheten ($\tan {{wn}} = \frac{GK}{AK}$), also ${{tn}} \approx {{v}}\,\text{cm}$.
+```
+
+::: {.hint}
+Entscheide zuerst, ob die gegebene Seite von $\alpha$ (bzw. $\beta$) aus die Gegen- oder die Ankathete ist. Davon hängt ab, ob du malnimmst oder teilst.
+:::
+
+**Aufgabe 4** ★★ 🪜 Sachaufgabe
+
+{{< include _svg/leiter.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-10
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = {1.0, 1.2, 1.5, 1.8}
+#|   al = 68..76
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   h = round(a*xt, 1)
+Eine Leiter steht mit dem Fuß $a = {{a}}\,\text{m}$ von einer senkrechten Wand entfernt und bildet mit dem Boden einen Winkel von ${{al}}°$. In welcher Höhe $h$ berührt sie die Wand (auf eine Nachkommastelle)?
+
+$h =$ _[{{h}}] m
+#| loesung
+Die Höhe $h$ ist die Gegenkathete, der Abstand $a$ die Ankathete von $\alpha$: $h = a \cdot \tan\alpha = {{a}}\,\text{m} \cdot \tan {{al}}° \approx {{h}}\,\text{m}$.
+```
+
+::: {.hint}
+Der Fuß der Leiter, die Wand und die Leiter bilden ein rechtwinkliges Dreieck. Welche Seiten sind gegeben und gesucht?
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k10-trig-sei-11
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = 4..16
+#|   al = 20..70
+#|   bedingung: al != 45
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   b = round(a/xt, 1)
+#|   f = round(a*xt, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $\alpha = {{al}}°$. Mia soll $b$ berechnen. Sie rechnet $b = a \cdot \tan\alpha \approx {{f}}\,\text{cm}$. Das ist falsch. Wie lang ist $b$ wirklich (auf eine Nachkommastelle)?
+
+$b =$ _[{{b}}] cm
+#| loesung
+$b$ ist die Ankathete, $a$ die Gegenkathete von $\alpha$. Mia hat vergessen, dass man hier **teilt**: $b = \frac{a}{\tan\alpha} = \frac{ {{a}} }{\tan {{al}}°} \approx {{b}}\,\text{cm}$.
+```
+
+::: {.hint}
+Wo steht $b$ in $\tan\alpha = \frac{GK}{AK}$ – im Zähler oder im Nenner?
+:::
+
+## 3 · Hypotenuse aus einer Kathete
+
+Ist die **Hypotenuse** gesucht, steht sie im **Nenner** von Sinus oder Kosinus. Du musst also durch $\sin\alpha$ bzw. $\cos\alpha$ **teilen**.
+
+::: {.merke}
+$$H = \frac{GK}{\sin\alpha} \qquad H = \frac{AK}{\cos\alpha}$$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Hypotenuse berechnen"}
+{{< include _svg/abc.html >}}
+
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = 5\,\text{cm}$ und $\alpha = 40°$. Berechne die Hypotenuse $c$.
+
+::: {.schritt frage="Welche Funktion verbindet a und c?"}
+$a$ ist die Gegenkathete, $c$ die Hypotenuse: der **Sinus**. $\sin 40° = \frac{5\,\text{cm}}{c}$.
+:::
+
+::: {.schritt frage="Wie stellst du nach c um?"}
+Mit $c$ multiplizieren und durch $\sin 40°$ teilen: $c = \frac{5\,\text{cm}}{\sin 40°} \approx 7{,}8\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-12
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = 3..15
+#|   al = 20..70
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   c = round(a/xs, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $\alpha = {{al}}°$. Berechne die Hypotenuse $c$ auf eine Nachkommastelle.
+
+$c =$ _[{{c}}] cm
+#| loesung
+$\sin\alpha = \frac{a}{c}$, also $c = \frac{a}{\sin\alpha} = \frac{ {{a}} }{\sin {{al}}°} \approx {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Hypotenuse steht im Nenner von $\sin\alpha = \frac{a}{c}$.
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-13
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   b = 3..15
+#|   al = 20..70
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   c = round(b/xc, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $b = {{b}}\,\text{cm}$ und $\alpha = {{al}}°$. Berechne die Hypotenuse $c$ auf eine Nachkommastelle.
+
+$c =$ _[{{c}}] cm
+#| loesung
+$\cos\alpha = \frac{b}{c}$, also $c = \frac{b}{\cos\alpha} = \frac{ {{b}} }{\cos {{al}}°} \approx {{c}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die gegebene Seite $b$ ist die Ankathete von $\alpha$.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/klm.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-14
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   geg = {0, 1}
+#|   win = {0, 1}
+#|   x0 = 4..16
+#|   gw = 20..70
+#|   gk = (geg == win) and 1 or 0
+#|   xw = gw*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   v = (gk == 1) and round(x0/xs, 1) or round(x0/xc, 1)
+#|   gn = (geg == 0) and "k" or "m"
+#|   wn = (win == 0) and "\\alpha" or "\\beta"
+#|   fn = (gk == 1) and "\\sin" or "\\cos"
+#|   rl = (gk == 1) and "Gegenkathete" or "Ankathete"
+Im Dreieck $KLM$ (rechter Winkel bei $L$, $\alpha$ bei $K$, $\beta$ bei $M$; $k$ liegt $K$ gegenüber, $m$ liegt $M$ gegenüber, $l$ ist die Hypotenuse) ist ${{gn}} = {{x0}}\,\text{cm}$ und ${{wn}} = {{gw}}°$. Berechne $l$ auf eine Nachkommastelle.
+
+$l =$ _[{{v}}] cm
+#| loesung
+${{gn}}$ ist die {{rl}} von ${{wn}}$, $l$ die Hypotenuse: $l = \frac{ {{gn}} }{ {{fn}} {{wn}} } = \frac{ {{x0}} }{ {{fn}}\,{{gw}}° } \approx {{v}}\,\text{cm}$.
+```
+
+::: {.hint}
+Gegenkathete oder Ankathete? Das entscheidet, ob der Sinus oder der Kosinus passt.
+:::
+
+**Aufgabe 4** ★★ 🏠 Sachaufgabe
+
+{{< include _svg/dach.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-15
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   h = {2.4, 2.8, 3.2, 3.6}
+#|   al = {30, 35, 38, 40, 45}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   s = round(h/xs, 1)
+Ein Satteldach hat die Neigung $\alpha = {{al}}°$ und vom Dachboden bis zum First die Höhe $h = {{h}}\,\text{m}$. Wie lang ist ein Sparren $s$ von der Traufe bis zum First (auf eine Nachkommastelle, ohne Überstand)?
+
+$s =$ _[{{s}}] m
+#| loesung
+Die Höhe $h$ ist die Gegenkathete von $\alpha$, der Sparren $s$ die Hypotenuse: $s = \frac{h}{\sin\alpha} = \frac{ {{h}} }{\sin {{al}}°} \approx {{s}}\,\text{m}$.
+```
+
+::: {.hint}
+Der Sparren ist die längste Seite im rechtwinkligen Dreieck aus Höhe, halber Spannweite und Sparren.
+:::
+
+**Aufgabe 5** ★★★ 🚠 Sachaufgabe
+
+{{< include _svg/rampe.html >}}
+
+```{math-exercise}
+#| label: k10-trig-sei-16
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   h = {250, 300, 400, 450, 600}
+#|   al = {20, 24, 28, 32, 36}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   s = round(h/xs, 0)
+Eine Seilbahn überwindet einen Höhenunterschied von ${{h}}\,\text{m}$. Das Tragseil steigt gleichmäßig unter ${{al}}°$ an (gemessen gegen die Waagerechte). Wie lang ist das Seil (in Metern, auf ganze Meter gerundet)?
+
+Länge: _[{{s}}] m
+#| loesung
+Der Höhenunterschied ist die Gegenkathete von $\alpha$, das Seil die Hypotenuse: $s = \frac{ {{h}} }{\sin {{al}}°} \approx {{s}}\,\text{m}$.
+```
+
+::: {.hint}
+Zeichne das rechtwinklige Dreieck aus Höhe, Bodenstrecke und Seil, und markiere den Winkel.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+Ein gleichschenkliges Dreieck hat die Basis $10\,\text{cm}$ und an der Basis zwei Winkel von je $50°$. Die Höhe zur Basis teilt es in zwei rechtwinklige Dreiecke.
+
+```{math-exercise}
+#| label: k10-trig-sei-17
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Schenkel, Höhe
+Wie lang ist ein Schenkel (auf eine Nachkommastelle)? _[7.8] cm
+
+Wie hoch ist das Dreieck (auf eine Nachkommastelle)? _[6.0] cm
+```
+
+::: {.hint}
+Die Höhe halbiert die Basis. Im rechtwinkligen Teildreieck ist die halbe Basis eine Kathete.
+:::
+
+::: {.solution}
+Die halbe Basis ist $5\,\text{cm}$ (Ankathete von $50°$). Schenkel: $s = \frac{5}{\cos 50°} \approx 7{,}8\,\text{cm}$. Höhe: $h = 5 \cdot \tan 50° \approx 6{,}0\,\text{cm}$.
+:::

@@ -1,0 +1,601 @@
+---
+title: "Winkel berechnen"
+description: "Mit den Umkehrfunktionen sin⁻¹, cos⁻¹ und tan⁻¹ Winkel im rechtwinkligen Dreieck bestimmen."
+engine: markdown
+---
+
+Jetzt dreht sich die Frage um: Zwei **Seiten** sind bekannt, gesucht ist ein **Winkel**. Du bildest zuerst das passende Seitenverhältnis und suchst dann mit der Umkehrfunktion den Winkel dazu.
+
+:::::: {.bild-erklaerung}
+
+::::: {.ib-beispiele}
+
+:::: {.ib-bsp}
+```{=html}
+<svg viewBox="0 0 330 210" width="416" role="img" aria-label="Rechtwinkliges Dreieck mit Gegenkathete, Ankathete und Hypotenuse"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="83.7,166 246.3,166 246.3,44" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1" stroke-linejoin="round"/><path d="M83.7 166 L125.7 166 A42 42 0 0 0 117.3 140.8 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M125.7 166 A42 42 0 0 0 117.3 140.8" fill="none" stroke="#e8590c" stroke-width="2"/><text x="140.6" y="147" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M246.3 152 L232.3 152 L232.3 166" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="239.2" cy="158.9" r="2.2" fill="#ae3ec9"/><line x1="246.3" y1="44" x2="246.3" y2="166" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><line x1="83.7" y1="166" x2="246.3" y2="166" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><line x1="83.7" y1="166" x2="246.3" y2="44" stroke="#3b5bdb" stroke-width="5" stroke-linecap="round"/><text x="292.9" y="105" font-size="14" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-weight="600">GK = 3 cm</text><text x="165" y="184.4" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">AK</text><text x="143.3" y="76" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">H = 5 cm</text><circle cx="83.7" cy="166" r="5" fill="#e8590c"/></g></svg>
+```
+
+::: {.bsp-cap}
+$\sin\alpha = \frac35 = 0{,}6$ $\Rightarrow$ $\alpha = \sin^{-1}(0{,}6) \approx 36{,}9°$
+:::
+::::
+
+
+:::::
+
+::: {.be-text}
+Hier sind die Gegenkathete ($3\,\text{cm}$) und die Hypotenuse ($5\,\text{cm}$) bekannt. Aus $\sin\alpha = \frac{3}{5} = 0{,}6$ folgt $\alpha = \sin^{-1}(0{,}6) \approx 36{,}9°$.
+
+Wieder gilt: Taschenrechner im **DEG**-Modus. Winkel gibst du auf eine Nachkommastelle an.
+:::
+::::::
+
+::: {.merke}
+$$\alpha = \sin^{-1}\!\left(\frac{GK}{H}\right) \qquad \alpha = \cos^{-1}\!\left(\frac{AK}{H}\right) \qquad \alpha = \tan^{-1}\!\left(\frac{GK}{AK}\right)$$
+Die beiden spitzen Winkel ergeben zusammen $90°$: $\beta = 90° - \alpha$.
+:::
+
+## 1 · Winkel aus zwei Katheten
+
+Kennst du **beide Katheten**, gehört der Tangens dazu. Achte darauf, welche Kathete von dem gesuchten Winkel aus die Gegenkathete ist.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkel aus den Katheten"}
+{{< include _svg/abc-ohne.html >}}
+
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = 4\,\text{cm}$ und $b = 7\,\text{cm}$. Berechne $\alpha$.
+
+::: {.schritt frage="Welche Funktion passt?"}
+Von $\alpha$ aus ist $a$ die Gegenkathete und $b$ die Ankathete. Beide Katheten: der **Tangens**. $\tan\alpha = \frac{4}{7}$.
+:::
+
+::: {.schritt frage="Wie bekommst du den Winkel?"}
+$\alpha = \tan^{-1}\!\left(\frac{4}{7}\right) \approx 29{,}7°$. Probe: $\tan 29{,}7° \approx 0{,}57 \approx \frac{4}{7}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Gegenkathete $7$, Ankathete $7$. Wie groß ist $\alpha$?
+
+```{math-exercise}
+#| label: k10-trig-2
+#| mode: numeric
+#| tolerance: 0.1
+$\alpha =$ _[45]°
+```
+
+::: {.hint}
+$\tan\alpha = 1$.
+:::
+
+::: {.solution}
+$45°$.
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/abc-ohne.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-2
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = 3..15
+#|   b = 3..15
+#|   bedingung: a != b
+#|   x1 = (a/b)/(1+sqrt(1+(a/b)*(a/b)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   w = round(x, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $b = {{b}}\,\text{cm}$. Berechne $\alpha$ auf eine Nachkommastelle.
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+Von $\alpha$ aus ist $a$ die Gegenkathete und $b$ die Ankathete: $\tan\alpha = \frac{ {{a}} }{ {{b}} }$, also $\alpha = \tan^{-1}\!\left(\frac{ {{a}} }{ {{b}} }\right) \approx {{w}}°$.
+```
+
+::: {.hint}
+Beide gegebenen Seiten sind Katheten: Tangens.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/klm.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-3
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   k = 3..15
+#|   m = 3..15
+#|   bedingung: k != m
+#|   ws = {0, 1}
+#|   wn = (ws == 0) and "\\alpha" or "\\beta"
+#|   xa1 = (k/m)/(1+sqrt(1+(k/m)*(k/m)))
+#|   xa2 = xa1/(1+sqrt(1+xa1*xa1))
+#|   xa3 = xa2/(1+sqrt(1+xa2*xa2))
+#|   xa = 8*(xa3 - xa3^3/3 + xa3^5/5 - xa3^7/7 + xa3^9/9)*180/pi
+#|   xb1 = (m/k)/(1+sqrt(1+(m/k)*(m/k)))
+#|   xb2 = xb1/(1+sqrt(1+xb1*xb1))
+#|   xb3 = xb2/(1+sqrt(1+xb2*xb2))
+#|   xb = 8*(xb3 - xb3^3/3 + xb3^5/5 - xb3^7/7 + xb3^9/9)*180/pi
+#|   w = (ws == 0) and round(xa, 1) or round(xb, 1)
+#|   gk = (ws == 0) and "k" or "m"
+#|   ak = (ws == 0) and "m" or "k"
+#|   zn = (ws == 0) and k or m
+#|   nn = (ws == 0) and m or k
+Im Dreieck $KLM$ (rechter Winkel bei $L$, $\alpha$ bei $K$, $\beta$ bei $M$; $k$ liegt $K$ gegenüber, $m$ liegt $M$ gegenüber) ist $k = {{k}}\,\text{cm}$ und $m = {{m}}\,\text{cm}$. Berechne ${{wn}}$ auf eine Nachkommastelle.
+
+${{wn}} =$ _[{{w}}]°
+#| loesung
+Von ${{wn}}$ aus ist ${{gk}}$ die Gegenkathete und ${{ak}}$ die Ankathete: $\tan{{wn}} = \frac{ {{zn}} }{ {{nn}} }$, also ${{wn}} \approx {{w}}°$.
+```
+
+::: {.hint}
+Welche der beiden Seiten liegt dem gesuchten Winkel gegenüber?
+:::
+
+**Aufgabe 4** ★★ ♿ Sachaufgabe
+
+{{< include _svg/rampe.html >}}
+
+```{math-exercise}
+#| label: k10-trig-3
+#| mode: numeric
+#| tolerance: 0.1
+Eine Rampe steigt auf $4\,\text{m}$ Länge (waagerecht) um $0{,}5\,\text{m}$ an. Steigungswinkel?
+
+_[7.1]°
+```
+
+::: {.hint}
+$\tan\alpha = \frac{0{,}5}{4}$.
+:::
+
+::: {.solution}
+$\alpha \approx 7{,}1°$.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k10-trig-win-5
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: α, β, α + β
+#| zufall: |
+#|   a = 3..15
+#|   b = 3..15
+#|   bedingung: a != b
+#|   x1 = (a/b)/(1+sqrt(1+(a/b)*(a/b)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   y1 = (b/a)/(1+sqrt(1+(b/a)*(b/a)))
+#|   y2 = y1/(1+sqrt(1+y1*y1))
+#|   y3 = y2/(1+sqrt(1+y2*y2))
+#|   y = 8*(y3 - y3^3/3 + y3^5/5 - y3^7/7 + y3^9/9)*180/pi
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $b = {{b}}\,\text{cm}$. Berechne beide spitzen Winkel auf eine Nachkommastelle. Zur Kontrolle: Wie groß ist ihre Summe?
+
+$\alpha =$ _[{{round(x, 1)}}]°
+
+$\beta =$ _[{{round(y, 1)}}]°
+
+$\alpha + \beta =$ _[90]°
+#| loesung
+$\alpha = \tan^{-1}\!\left(\frac{ {{a}} }{ {{b}} }\right) \approx {{round(x, 1)}}°$. Für $\beta$ tauschen die Katheten die Rollen: $\beta = \tan^{-1}\!\left(\frac{ {{b}} }{ {{a}} }\right) \approx {{round(y, 1)}}°$. Die Summe ist $90°$.
+```
+
+::: {.hint}
+Für $\beta$ ist $b$ die Gegenkathete. Du kannst $\beta$ auch als $90° - \alpha$ rechnen.
+:::
+
+## 2 · Winkel aus Kathete und Hypotenuse
+
+Ist die **Hypotenuse** im Spiel, brauchst du Sinus oder Kosinus:
+
+- Kathete **gegenüber** dem Winkel und Hypotenuse: $\sin^{-1}$.
+- Kathete **am** Winkel und Hypotenuse: $\cos^{-1}$.
+
+Das Verhältnis ist dabei immer kleiner als $1$, weil die Hypotenuse die längste Seite ist.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkel mit der Hypotenuse"}
+{{< include _svg/abc.html >}}
+
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $b = 6\,\text{cm}$ und $c = 10\,\text{cm}$. Berechne $\alpha$.
+
+::: {.schritt frage="Welche Funktion passt?"}
+Von $\alpha$ aus ist $b$ die Ankathete, $c$ die Hypotenuse: der **Kosinus**. $\cos\alpha = \frac{6}{10} = 0{,}6$.
+:::
+
+::: {.schritt frage="Wie bekommst du den Winkel?"}
+$\alpha = \cos^{-1}(0{,}6) \approx 53{,}1°$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-6
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = 4..9
+#|   c = 10..25
+#|   xq = (a/c)/sqrt(1-(a/c)*(a/c))
+#|   x1 = (xq)/(1+sqrt(1+(xq)*(xq)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   w = round(x, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne $\alpha$ auf eine Nachkommastelle.
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+$a$ ist die Gegenkathete, $c$ die Hypotenuse: $\sin\alpha = \frac{ {{a}} }{ {{c}} }$, also $\alpha = \sin^{-1}\!\left(\frac{ {{a}} }{ {{c}} }\right) \approx {{w}}°$.
+```
+
+::: {.hint}
+Gegenkathete und Hypotenuse: Sinus.
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-7
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   b = 4..9
+#|   c = 10..25
+#|   xq = sqrt(1-(b/c)*(b/c))/(b/c)
+#|   x1 = (xq)/(1+sqrt(1+(xq)*(xq)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   w = round(x, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne $\alpha$ auf eine Nachkommastelle.
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+$b$ ist die Ankathete, $c$ die Hypotenuse: $\cos\alpha = \frac{ {{b}} }{ {{c}} }$, also $\alpha = \cos^{-1}\!\left(\frac{ {{b}} }{ {{c}} }\right) \approx {{w}}°$.
+```
+
+::: {.hint}
+Ankathete und Hypotenuse: Kosinus.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/gedreht.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-8
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   q = 10..24
+#|   x0 = 4..9
+#|   sw = {0, 1}
+#|   ss = {0, 1}
+#|   wn = (sw == 0) and "\\alpha" or "\\beta"
+#|   gn = (ss == 0) and "p" or "r"
+#|   bs = (sw == ss) and 1 or 0
+#|   xaq = (x0/q)/sqrt(1-(x0/q)*(x0/q))
+#|   xa1 = (xaq)/(1+sqrt(1+(xaq)*(xaq)))
+#|   xa2 = xa1/(1+sqrt(1+xa1*xa1))
+#|   xa3 = xa2/(1+sqrt(1+xa2*xa2))
+#|   xa = 8*(xa3 - xa3^3/3 + xa3^5/5 - xa3^7/7 + xa3^9/9)*180/pi
+#|   xbq = sqrt(1-(x0/q)*(x0/q))/(x0/q)
+#|   xb1 = (xbq)/(1+sqrt(1+(xbq)*(xbq)))
+#|   xb2 = xb1/(1+sqrt(1+xb1*xb1))
+#|   xb3 = xb2/(1+sqrt(1+xb2*xb2))
+#|   xb = 8*(xb3 - xb3^3/3 + xb3^5/5 - xb3^7/7 + xb3^9/9)*180/pi
+#|   w = (bs == 1) and round(xa, 1) or round(xb, 1)
+#|   fn = (bs == 1) and "\\sin" or "\\cos"
+#|   rl = (bs == 1) and "Gegenkathete" or "Ankathete"
+Im gedrehten Dreieck $PQR$ (rechter Winkel bei $Q$, $\alpha$ bei $P$, $\beta$ bei $R$; $p$ liegt $P$ gegenüber, $r$ liegt $R$ gegenüber, $q$ ist die Hypotenuse) ist ${{gn}} = {{x0}}\,\text{cm}$ und $q = {{q}}\,\text{cm}$. Berechne ${{wn}}$ auf eine Nachkommastelle.
+
+${{wn}} =$ _[{{w}}]°
+#| loesung
+Von ${{wn}}$ aus ist ${{gn}}$ die {{rl}}: ${{fn}} {{wn}} = \frac{ {{x0}} }{ {{q}} }$, also ${{wn}} = {{fn}}^{-1}\!\left(\frac{ {{x0}} }{ {{q}} }\right) \approx {{w}}°$.
+```
+
+::: {.hint}
+Von $\alpha$ aus ist $p$ die Gegenkathete, von $\beta$ aus ist $p$ die Ankathete. Entsprechendes gilt für $r$.
+:::
+
+**Aufgabe 4** ★★ 🪜 Sachaufgabe
+
+{{< include _svg/leiter.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-9
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   l = {3.0, 3.5, 4.0, 4.5, 5.0}
+#|   a = {0.8, 1.0, 1.2, 1.4, 1.6}
+#|   bedingung: a/l >= 0.25
+#|   bedingung: a/l <= 0.42
+#|   xq = sqrt(1-(a/l)*(a/l))/(a/l)
+#|   x1 = (xq)/(1+sqrt(1+(xq)*(xq)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   w = round(x, 1)
+Eine Leiter der Länge $l = {{l}}\,\text{m}$ steht mit dem Fuß $a = {{a}}\,\text{m}$ von der Wand entfernt. Welchen Winkel $\alpha$ bildet sie mit dem Boden (auf eine Nachkommastelle)? Sicher steht sie bei etwa $65°$ bis $75°$.
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+Der Abstand $a$ ist die Ankathete von $\alpha$, die Leiter $l$ die Hypotenuse: $\cos\alpha = \frac{ {{a}} }{ {{l}} }$, also $\alpha = \cos^{-1}\!\left(\frac{ {{a}} }{ {{l}} }\right) \approx {{w}}°$.
+```
+
+::: {.hint}
+Leiter, Boden und Wand bilden ein rechtwinkliges Dreieck. Welche Seite ist von $\alpha$ aus gegeben?
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k10-trig-win-10
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   m = 2..5
+#|   n = 1..4
+#|   bedingung: n < m
+#|   a = m*m-n*n
+#|   c = m*m+n*n
+#|   xaq = (a/c)/sqrt(1-(a/c)*(a/c))
+#|   xa1 = (xaq)/(1+sqrt(1+(xaq)*(xaq)))
+#|   xa2 = xa1/(1+sqrt(1+xa1*xa1))
+#|   xa3 = xa2/(1+sqrt(1+xa2*xa2))
+#|   xa = 8*(xa3 - xa3^3/3 + xa3^5/5 - xa3^7/7 + xa3^9/9)*180/pi
+#|   xbq = sqrt(1-(a/c)*(a/c))/(a/c)
+#|   xb1 = (xbq)/(1+sqrt(1+(xbq)*(xbq)))
+#|   xb2 = xb1/(1+sqrt(1+xb1*xb1))
+#|   xb3 = xb2/(1+sqrt(1+xb2*xb2))
+#|   xb = 8*(xb3 - xb3^3/3 + xb3^5/5 - xb3^7/7 + xb3^9/9)*180/pi
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Lea rechnet $\alpha = \cos^{-1}\!\left(\frac{ {{a}} }{ {{c}} }\right) \approx {{round(xb, 1)}}°$. Das ist falsch. Wie groß ist $\alpha$ wirklich (auf eine Nachkommastelle)?
+
+$\alpha =$ _[{{round(xa, 1)}}]°
+#| loesung
+$a$ ist die **Gegen**kathete von $\alpha$, also gehört der Sinus dazu: $\alpha = \sin^{-1}\!\left(\frac{ {{a}} }{ {{c}} }\right) \approx {{round(xa, 1)}}°$. Leas Wert ${{round(xb, 1)}}°$ ist der Winkel $\beta$ bei $B$.
+```
+
+::: {.hint}
+Von $\alpha$ aus gesehen: Liegt $a$ gegenüber oder am Winkel an?
+:::
+
+## 3 · Dreieck vollständig berechnen
+
+Oft sind nicht nur ein Winkel oder eine Seite gesucht, sondern **alles**: alle drei Seiten und beide spitzen Winkel. Dann gehst du Schritt für Schritt vor: Immer eine Größe berechnen, die du aus dem Gegebenen direkt bekommst. Rechne, wenn möglich, mit den gegebenen Werten weiter statt mit gerundeten Zwischenergebnissen.
+
+::: {.merke}
+- Zwei Katheten gegeben: Hypotenuse mit Pythagoras, Winkel mit $\tan^{-1}$.
+- Winkel und eine Seite gegeben: $\beta = 90° - \alpha$, die übrigen Seiten mit $\sin$, $\cos$, $\tan$.
+- Hypotenuse und Kathete gegeben: andere Kathete mit Pythagoras, Winkel mit $\sin^{-1}$ oder $\cos^{-1}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Alle fehlenden Größen"}
+{{< include _svg/abc.html >}}
+
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = 5\,\text{cm}$ und $b = 12\,\text{cm}$. Berechne $c$, $\alpha$ und $\beta$.
+
+::: {.schritt frage="Wie bekommst du c?"}
+Zwei Katheten gegeben: Pythagoras. $c = \sqrt{5^2 + 12^2} = \sqrt{169} = 13\,\text{cm}$.
+:::
+
+::: {.schritt frage="Wie bekommst du die Winkel?"}
+$\alpha = \tan^{-1}\!\left(\frac{5}{12}\right) \approx 22{,}6°$. Dann $\beta = 90° - 22{,}6° = 67{,}4°$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zwei Katheten gegeben
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-11
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: c, α, β
+#| zufall: |
+#|   a = 3..15
+#|   b = 3..15
+#|   bedingung: a != b
+#|   c = round(sqrt(a*a+b*b), 1)
+#|   x1 = (a/b)/(1+sqrt(1+(a/b)*(a/b)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   al = round(x, 1)
+#|   be = round(90 - x, 1)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $b = {{b}}\,\text{cm}$. Berechne (jeweils auf eine Nachkommastelle):
+
+$c =$ _[{{c}}] cm
+
+$\alpha =$ _[{{al}}]°
+
+$\beta =$ _[{{be}}]°
+#| loesung
+$c = \sqrt{ {{a}}^2 + {{b}}^2 } \approx {{c}}\,\text{cm}$; $\alpha = \tan^{-1}\!\left(\frac{ {{a}} }{ {{b}} }\right) \approx {{al}}°$; $\beta = 90° - \alpha \approx {{be}}°$.
+```
+
+::: {.hint}
+Zuerst die Hypotenuse mit Pythagoras, dann die Winkel.
+:::
+
+**Aufgabe 2** ★★ Hypotenuse und Winkel gegeben
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-12
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a, b, β
+#| zufall: |
+#|   c = 8..20
+#|   al = 20..70
+#|   bedingung: al != 45
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $c = {{c}}\,\text{cm}$ und $\alpha = {{al}}°$. Berechne (jeweils auf eine Nachkommastelle):
+
+$a =$ _[{{round(c*xs, 1)}}] cm
+
+$b =$ _[{{round(c*xc, 1)}}] cm
+
+$\beta =$ _[{{90-al}}]°
+#| loesung
+$a = c \cdot \sin\alpha \approx {{round(c*xs, 1)}}\,\text{cm}$; $b = c \cdot \cos\alpha \approx {{round(c*xc, 1)}}\,\text{cm}$; $\beta = 90° - {{al}}° = {{90-al}}°$.
+```
+
+::: {.hint}
+Den dritten Winkel liefert die Winkelsumme $90°$ der beiden spitzen Winkel.
+:::
+
+**Aufgabe 3** ★★ Kathete und Winkel gegeben
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-13
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: b, c, β
+#| zufall: |
+#|   a = 4..16
+#|   al = 20..70
+#|   bedingung: al != 45
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und $\alpha = {{al}}°$. Berechne (jeweils auf eine Nachkommastelle):
+
+$b =$ _[{{round(a/xt, 1)}}] cm
+
+$c =$ _[{{round(a/xs, 1)}}] cm
+
+$\beta =$ _[{{90-al}}]°
+#| loesung
+$b = \frac{a}{\tan\alpha} \approx {{round(a/xt, 1)}}\,\text{cm}$; $c = \frac{a}{\sin\alpha} \approx {{round(a/xs, 1)}}\,\text{cm}$; $\beta = 90° - {{al}}° = {{90-al}}°$.
+```
+
+::: {.hint}
+Die gegebene Seite $a$ ist die Gegenkathete von $\alpha$.
+:::
+
+**Aufgabe 4** ★★ ⛷️ Sachaufgabe
+
+{{< include _svg/rampe.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-14
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: α, s
+#| zufall: |
+#|   b = {300, 400, 450, 500, 600}
+#|   h = {60, 80, 100, 120, 150}
+#|   bedingung: h >= 0.2*b
+#|   bedingung: h <= 0.45*b
+#|   x1 = (h/b)/(1+sqrt(1+(h/b)*(h/b)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   s = round(sqrt(b*b+h*h), 0)
+Eine Skipiste überwindet waagerecht gemessen $b = {{b}}\,\text{m}$ und dabei einen Höhenunterschied von $h = {{h}}\,\text{m}$. Berechne den mittleren Neigungswinkel $\alpha$ (auf eine Nachkommastelle) und die Länge $s$ der Piste (auf ganze Meter gerundet).
+
+$\alpha =$ _[{{round(x, 1)}}]°
+
+$s =$ _[{{s}}] m
+#| loesung
+$\tan\alpha = \frac{ {{h}} }{ {{b}} }$, also $\alpha \approx {{round(x, 1)}}°$. Länge der Piste mit Pythagoras: $s = \sqrt{ {{b}}^2 + {{h}}^2 } \approx {{s}}\,\text{m}$.
+```
+
+::: {.hint}
+Piste, waagerechte Strecke und Höhenunterschied bilden ein rechtwinkliges Dreieck. Die Länge der Piste ist die Hypotenuse.
+:::
+
+**Aufgabe 5** ★★★ Hypotenuse und Kathete gegeben
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-win-15
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: b, α, β
+#| zufall: |
+#|   a = 5..14
+#|   c = 15..25
+#|   bedingung: a < c
+#|   b = round(sqrt(c*c-a*a), 1)
+#|   xq = (a/c)/sqrt(1-(a/c)*(a/c))
+#|   x1 = (xq)/(1+sqrt(1+(xq)*(xq)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$ und die Hypotenuse $c = {{c}}\,\text{cm}$. Berechne (jeweils auf eine Nachkommastelle):
+
+$b =$ _[{{b}}] cm
+
+$\alpha =$ _[{{round(x, 1)}}]°
+
+$\beta =$ _[{{round(90-x, 1)}}]°
+#| loesung
+$b = \sqrt{c^2 - a^2} = \sqrt{ {{c}}^2 - {{a}}^2 } \approx {{b}}\,\text{cm}$; $\alpha = \sin^{-1}\!\left(\frac{ {{a}} }{ {{c}} }\right) \approx {{round(x, 1)}}°$; $\beta = 90° - \alpha \approx {{round(90-x, 1)}}°$.
+```
+
+::: {.hint}
+Die fehlende Kathete bekommst du mit dem Satz des Pythagoras, die Winkel mit der Umkehrfunktion.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k10-trig-win-16
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a, b, c
+In einem rechtwinkligen Dreieck gilt für einen spitzen Winkel $\alpha$ (auf eine Nachkommastelle):
+
+a) Die Gegenkathete ist doppelt so lang wie die Ankathete: $\alpha =$ _[63.4]°
+
+b) Die Gegenkathete ist halb so lang wie die Hypotenuse: $\alpha =$ _[30]°
+
+c) Die Hypotenuse ist dreimal so lang wie die Ankathete: $\alpha =$ _[70.5]°
+```
+
+::: {.hint}
+Setze eine Seite gleich $1$ und lies das Verhältnis ab.
+:::
+
+::: {.solution}
+a) $\tan\alpha = 2$, $\alpha = \tan^{-1}(2) \approx 63{,}4°$. b) $\sin\alpha = \frac{1}{2}$, $\alpha = 30°$. c) $\cos\alpha = \frac{1}{3}$, $\alpha = \cos^{-1}\!\left(\frac{1}{3}\right) \approx 70{,}5°$.
+:::

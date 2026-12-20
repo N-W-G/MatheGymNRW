@@ -1,12 +1,161 @@
 ---
 title: "Sinus, Kosinus und Tangens"
-description: "Im rechtwinkligen Dreieck Seiten und Winkel berechnen."
+description: "Seitenverhältnisse im rechtwinkligen Dreieck: Gegenkathete, Ankathete, Hypotenuse, Sinus, Kosinus, Tangens und der Taschenrechner."
 engine: markdown
 ---
 
-## Im Bild
+Wie steil ist eine Straße, ein Dach, eine Rampe? Dafür brauchst du den **Winkel** – und der hängt im rechtwinkligen Dreieck fest mit den **Seitenverhältnissen** zusammen. Diese Seite zeigt dir, warum das so ist, und gibt den Verhältnissen Namen: Sinus, Kosinus und Tangens.
 
-Im rechtwinkligen Dreieck hängen **Winkel** und **Seitenverhältnisse** fest zusammen: Ist der Winkel gleich, sind auch die Verhältnisse gleich – egal wie groß das Dreieck ist. Damit das klappt, muss man die Seiten **aus Sicht des Winkels** benennen – und das Dreieck kann beliebig gedreht sein.
+## 1 · Gleicher Winkel, gleiche Verhältnisse
+
+Aus Klasse 9 weißt du: Dreiecke mit **gleichen Winkeln** sind **ähnlich**, ihre Seiten stehen im gleichen Verhältnis. Im Bild liegen zwei rechtwinklige Dreiecke ineinander, beide mit dem Winkel $\alpha$ bei $A$. Das große ist eine Vergrößerung des kleinen.
+
+{{< include _svg/aehnlich.html >}}
+
+::: {.merke}
+Ist $\alpha$ in einem rechtwinkligen Dreieck gleich, so sind alle Seitenverhältnisse gleich, egal wie groß das Dreieck ist:
+$$\frac{BC}{AC} = \frac{B'C'}{AC'}$$
+Der Winkel legt die Verhältnisse fest – und umgekehrt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein größeres Dreieck mit demselben Winkel"}
+Im Dreieck $ABC$ ist $AC = 4\,\text{cm}$ und $BC = 3\,\text{cm}$. Das größere Dreieck $AC'B'$ hat denselben Winkel $\alpha$, und $AC' = 12\,\text{cm}$. Wie lang ist $B'C'$?
+
+::: {.schritt frage="Welches Verhältnis bleibt gleich?"}
+Beide Dreiecke haben bei $A$ den Winkel $\alpha$ und bei $C$ bzw. $C'$ einen rechten Winkel, sind also ähnlich. Deshalb gilt $\frac{BC}{AC} = \frac{B'C'}{AC'}$.
+:::
+
+::: {.schritt frage="Wie rechnest du?"}
+Im kleinen Dreieck ist $\frac{BC}{AC} = \frac{3}{4} = 0{,}75$. Also ist $B'C' = 0{,}75 \cdot 12\,\text{cm} = 9\,\text{cm}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k10-trig-aehn-1
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   sw = {0, 1}
+#|   a = (sw == 0) and (m*m-n*n) or (2*m*n)
+#|   b = (sw == 0) and (2*m*n) or (m*m-n*n)
+#|   f = 2..5
+Im Dreieck $ABC$ ist $AC = {{b}}\,\text{cm}$ und $BC = {{a}}\,\text{cm}$. Das größere Dreieck $AC'B'$ hat denselben Winkel $\alpha$ bei $A$, und $AC' = {{b*f}}\,\text{cm}$. Wie lang ist $B'C'$?
+
+$B'C' =$ _[{{a*f}}] cm
+#| loesung
+Der Winkel ist gleich, also gilt $\frac{B'C'}{AC'} = \frac{BC}{AC} = \frac{ {{a}} }{ {{b}} }$. Das große Dreieck ist ${{f}}$-mal so groß: $B'C' = {{f}} \cdot {{a}}\,\text{cm} = {{a*f}}\,\text{cm}$.
+```
+
+::: {.hint}
+Wie oft passt $AC$ in $AC'$? Genauso viel größer ist auch $BC$ im großen Dreieck.
+:::
+
+**Aufgabe 2** ★★
+
+```{math-exercise}
+#| label: k10-trig-aehn-2
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {2, 3, 5, 7}
+#|   b = {8, 9, 11}
+#|   g = 12..30
+#|   r = round(a/b, 3)
+#|   x = round(a*g/b, 2)
+Im Dreieck $ABC$ ist $BC = {{a}}\,\text{cm}$ und $AC = {{b}}\,\text{cm}$. Das Dreieck $AC'B'$ hat denselben Winkel $\alpha$ bei $A$ und einen rechten Winkel bei $C'$. Es ist $AC' = {{g}}\,\text{cm}$. Berechne $B'C'$ auf zwei Nachkommastellen.
+
+$B'C' =$ _[{{x}}] cm
+#| loesung
+$\frac{B'C'}{AC'} = \frac{BC}{AC} = \frac{ {{a}} }{ {{b}} } \approx {{r}}$, also $B'C' = \frac{ {{a}} }{ {{b}} } \cdot {{g}}\,\text{cm} \approx {{x}}\,\text{cm}$.
+```
+
+::: {.hint}
+Bilde zuerst das Verhältnis $BC : AC$ im kleinen Dreieck und wende es im großen an.
+:::
+
+**Aufgabe 3** ★★ 🌲 Sachaufgabe
+
+Die Sonne steht überall gleich hoch, also bilden die Sonnenstrahlen am Stab und am Baum **denselben Winkel** mit dem Boden.
+
+```{math-exercise}
+#| label: k10-trig-aehn-3
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   st = {1.2, 1.5, 2.0}
+#|   sa = {1.6, 2.0, 2.5, 3.0}
+#|   sb = {14, 16, 18, 20, 24}
+#|   h = round(st*sb/sa, 1)
+Ein senkrechter Stab ist ${{st}}\,\text{m}$ hoch und wirft einen Schatten von ${{sa}}\,\text{m}$. Im selben Moment wirft ein Baum einen Schatten von ${{sb}}\,\text{m}$. Wie hoch ist der Baum (auf Zehntelmeter gerundet)?
+
+Höhe des Baums: _[{{h}}] m
+#| loesung
+Stab und Baum bilden mit ihrem Schatten ähnliche rechtwinklige Dreiecke. Es gilt $\frac{h}{ {{sb}} } = \frac{ {{st}} }{ {{sa}} }$, also $h = \frac{ {{st}} }{ {{sa}} } \cdot {{sb}}\,\text{m} \approx {{h}}\,\text{m}$.
+```
+
+::: {.hint}
+Das Verhältnis „Höhe : Schatten“ ist beim Stab und beim Baum gleich.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k10-trig-aehn-4
+#| mode: string_ci
+#| field-labels: a, b, c
+Ein rechtwinkliges Dreieck wird so vergrößert, dass alle Seiten doppelt so lang sind. Antworte jeweils mit `ja` oder `nein`.
+
+a) Wird der Winkel $\alpha$ größer? _[nein]
+
+b) Ändert sich das Verhältnis $\frac{BC}{AC}$? _[nein]
+
+c) Wird die Seite $BC$ länger? _[ja]
+#| loesung
+a) Nein: Die vergrößerte Figur ist ähnlich, alle Winkel bleiben gleich. b) Nein: Beide Seiten werden verdoppelt, der Faktor kürzt sich. c) Ja: Jede Seite wird doppelt so lang.
+```
+
+::: {.hint}
+Eine Vergrößerung ändert die Längen, aber nicht die Form.
+:::
+
+**Aufgabe 5** ★★
+
+```{math-exercise}
+#| label: k10-trig-aehn-5
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {3, 5, 6, 9}
+#|   b = {8, 10, 12, 16}
+#|   k = {2, 3, 4}
+#|   x = round(a*k/b, 3)
+Lea behauptet: „Im Dreieck $ABC$ ist $BC = {{a}}\,\text{cm}$ und $AC = {{b}}\,\text{cm}$. Wenn ich es auf das ${{k}}$-Fache vergrößere, ist $\frac{BC}{AC}$ im großen Dreieck viel größer.“ Wie groß ist das Verhältnis $\frac{BC}{AC}$ im **vergrößerten** Dreieck (auf drei Nachkommastellen)?
+
+$\frac{BC}{AC} =$ _[{{round(a/b, 3)}}]
+#| loesung
+Beide Seiten werden mit ${{k}}$ multipliziert, das Verhältnis bleibt gleich: $\frac{ {{a*k}} }{ {{b*k}} } = \frac{ {{a}} }{ {{b}} } \approx {{round(a/b, 3)}}$. Lea irrt sich.
+```
+
+::: {.hint}
+Wende den Faktor auf Zähler **und** Nenner an.
+:::
+
+## 2 · Gegenkathete, Ankathete, Hypotenuse
+
+Damit man über Seiten und Winkel sprechen kann, bekommen die Seiten Namen – und zwar **aus Sicht des Winkels**, um den es geht. Der rechte Winkel steht immer gegenüber der **Hypotenuse**, der längsten Seite. Die beiden anderen Seiten heißen Katheten.
+
+{{< include _svg/abc.html >}}
+
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist die Seite $a$ die Gegenkathete von $\alpha$ und die Seite $b$ die Ankathete von $\alpha$.
 
 :::::::: {.panel-tabset}
 
@@ -45,6 +194,7 @@ Gespiegelt: $\alpha$ ist jetzt rechts – die Gegenkathete ist wieder die Seite,
 Gedreht: Erst den rechten Winkel suchen (Hypotenuse gegenüber), dann von $\alpha$ aus benennen.
 :::
 ::::
+
 
 :::::
 
@@ -91,6 +241,7 @@ Gedreht, von $\beta$ aus gesehen – die Hypotenuse bleibt immer gleich.
 :::
 ::::
 
+
 :::::
 
 ::: {.be-text}
@@ -100,148 +251,564 @@ Gegenkathete und Ankathete **tauschen die Rollen**, wenn du vom anderen Winkel a
 :::
 ::::::
 
-### Rechnen
-
-:::::: {.bild-erklaerung}
-
-::::: {.ib-beispiele}
-
-:::: {.ib-bsp}
-```{=html}
-<svg viewBox="0 0 330 210" width="416" role="img" aria-label="Rechtwinkliges Dreieck mit Gegenkathete, Ankathete und Hypotenuse"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="59.3,166 270.7,166 270.7,44" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1" stroke-linejoin="round"/><path d="M59.3 166 L101.3 166 A42 42 0 0 0 95.7 145 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M101.3 166 A42 42 0 0 0 95.7 145" fill="none" stroke="#e8590c" stroke-width="2"/><text x="117.3" y="150.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M270.7 152 L256.7 152 L256.7 166" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="263.5" cy="158.9" r="2.2" fill="#ae3ec9"/><line x1="270.7" y1="44" x2="270.7" y2="166" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><line x1="59.3" y1="166" x2="270.7" y2="166" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><line x1="59.3" y1="166" x2="270.7" y2="44" stroke="#3b5bdb" stroke-width="5" stroke-linecap="round"/><text x="305" y="105" font-size="14" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-weight="600">GK = ?</text><text x="165" y="184.4" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">AK</text><text x="147.2" y="74.2" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">H = 10 cm</text><circle cx="59.3" cy="166" r="5" fill="#e8590c"/></g></svg>
-```
-
-::: {.bsp-cap}
-$\alpha = 30°$, $H = 10\,\text{cm}$: $\;GK = 10 \cdot \sin 30° = 5\,\text{cm}$
-:::
-::::
-
-:::: {.ib-bsp}
-```{=html}
-<svg viewBox="0 0 330 210" width="416" role="img" aria-label="Rechtwinkliges Dreieck mit Gegenkathete, Ankathete und Hypotenuse"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="92.3,166 237.7,166 237.7,44" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1" stroke-linejoin="round"/><path d="M92.3 166 L134.3 166 A42 42 0 0 0 124.5 139 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M134.3 166 A42 42 0 0 0 124.5 139" fill="none" stroke="#e8590c" stroke-width="2"/><text x="148.7" y="145.5" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M237.7 152 L223.7 152 L223.7 166" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="230.6" cy="158.9" r="2.2" fill="#ae3ec9"/><line x1="237.7" y1="44" x2="237.7" y2="166" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><line x1="92.3" y1="166" x2="237.7" y2="166" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><line x1="92.3" y1="166" x2="237.7" y2="44" stroke="#3b5bdb" stroke-width="5" stroke-linecap="round"/><text x="272.1" y="105" font-size="14" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-weight="600">GK = ?</text><text x="165" y="184.4" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">AK = 4 cm</text><text x="152.8" y="90.4" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">H</text><circle cx="92.3" cy="166" r="5" fill="#e8590c"/></g></svg>
-```
-
-::: {.bsp-cap}
-$\alpha = 40°$, $AK = 4\,\text{cm}$: $\;GK = 4 \cdot \tan 40° \approx 3{,}36\,\text{cm}$
-:::
-::::
-
-:::: {.ib-bsp}
-```{=html}
-<svg viewBox="0 0 330 210" width="416" role="img" aria-label="Rechtwinkliges Dreieck mit Gegenkathete, Ankathete und Hypotenuse"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="83.7,166 246.3,166 246.3,44" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1" stroke-linejoin="round"/><path d="M83.7 166 L125.7 166 A42 42 0 0 0 117.3 140.8 Z" fill="#e8590c" fill-opacity="0.28" stroke="none"/><path d="M125.7 166 A42 42 0 0 0 117.3 140.8" fill="none" stroke="#e8590c" stroke-width="2"/><text x="140.6" y="147" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><path d="M246.3 152 L232.3 152 L232.3 166" fill="none" stroke="#ae3ec9" stroke-width="2"/><circle cx="239.2" cy="158.9" r="2.2" fill="#ae3ec9"/><line x1="246.3" y1="44" x2="246.3" y2="166" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><line x1="83.7" y1="166" x2="246.3" y2="166" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round"/><line x1="83.7" y1="166" x2="246.3" y2="44" stroke="#3b5bdb" stroke-width="5" stroke-linecap="round"/><text x="292.9" y="105" font-size="14" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-weight="600">GK = 3 cm</text><text x="165" y="184.4" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">AK</text><text x="143.3" y="76" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">H = 5 cm</text><circle cx="83.7" cy="166" r="5" fill="#e8590c"/></g></svg>
-```
-
-::: {.bsp-cap}
-$\sin\alpha = \frac35 = 0{,}6$ $\Rightarrow$ $\alpha = \sin^{-1}(0{,}6) \approx 36{,}9°$
-:::
-::::
-
-:::::
-
-::: {.be-text}
-$$\sin\alpha = \frac{GK}{H} \qquad \cos\alpha = \frac{AK}{H} \qquad \tan\alpha = \frac{GK}{AK}$$
-
-Eselsbrücke **„GAGA – HummelHummel – AnHalter“**: oben $G, A, G$, unten $H, H, A$ – in der Reihenfolge sin, cos, tan.
-
-**Vorgehen:** Welche Seiten sind gegeben bzw. gesucht? → passende Funktion wählen.
-:::
-::::::
-
 ::::::::
 
 ::: {.merke}
+- Hypotenuse: gegenüber vom rechten Winkel.
+- Gegenkathete von $\alpha$: liegt $\alpha$ gegenüber.
+- Ankathete von $\alpha$: liegt an $\alpha$ an.
+- Von $\beta$ aus sind Gegen- und Ankathete **vertauscht**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Seiten im gedrehten Dreieck benennen"}
+{{< include _svg/gedreht.html >}}
+
+Im Dreieck $PQR$ liegt der rechte Winkel bei $Q$. Die Seiten heißen $p$ (gegenüber von $P$), $q$ (gegenüber von $Q$) und $r$ (gegenüber von $R$). Benenne die Seiten aus Sicht von $\alpha$ bei $P$.
+
+::: {.schritt frage="Welche Seite ist die Hypotenuse?"}
+Die Seite gegenüber vom rechten Winkel bei $Q$ ist $q$. Das Dreieck ist gedreht, an der Hypotenuse ändert das nichts.
+:::
+
+::: {.schritt frage="Und die beiden Katheten?"}
+Von $P$ aus liegt $p$ gegenüber: $p$ ist die **Gegenkathete**. Die Seite $r$ liegt an $P$ an: $r$ ist die **Ankathete**.
+:::
+:::
+
+### Deine Aufgaben
+
+Die Seiten sind klein geschrieben wie die gegenüberliegenden Ecken ($a$ liegt $A$ gegenüber).
+
+**Aufgabe 1** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-ben-1
+#| mode: string_ci
+#| field-labels: Hypotenuse, Gegenkathete, Ankathete
+#| zufall: |
+#|   s = {0, 1}
+#|   w = (s == 0) and "\\alpha" or "\\beta"
+#|   g = (s == 0) and "a" or "b"
+#|   k = (s == 0) and "b" or "a"
+Im Dreieck $ABC$ liegt der rechte Winkel bei $C$. Gib die Seiten als Kleinbuchstaben an. Betrachte den Winkel ${{w}}$.
+
+Hypotenuse: _[c]
+
+Gegenkathete von ${{w}}$: _[{{g}}]
+
+Ankathete von ${{w}}$: _[{{k}}]
+#| loesung
+Die Hypotenuse liegt dem rechten Winkel bei $C$ gegenüber: $c$. Von ${{w}}$ aus ist ${{g}}$ die Gegenkathete und ${{k}}$ die Ankathete.
+```
+
+::: {.hint}
+Der rechte Winkel liegt bei $C$. Welche Seite berührt den betrachteten Winkel nicht?
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/gedreht.html >}}
+
+```{math-exercise}
+#| label: k10-trig-ben-2
+#| mode: string_ci
+#| field-labels: Gegenkathete, Ankathete
+#| zufall: |
+#|   s = {0, 1}
+#|   w = (s == 0) and "\\alpha" or "\\beta"
+#|   g = (s == 0) and "p" or "r"
+#|   k = (s == 0) and "r" or "p"
+Das Dreieck $PQR$ ist gedreht, der rechte Winkel liegt bei $Q$. Betrachte den Winkel ${{w}}$ (in der Skizze eingezeichnet).
+
+Gegenkathete von ${{w}}$: _[{{g}}]
+
+Ankathete von ${{w}}$: _[{{k}}]
+#| loesung
+Die Hypotenuse ist $q$. Von ${{w}}$ aus liegt ${{g}}$ gegenüber (Gegenkathete) und ${{k}}$ liegt am Winkel an (Ankathete).
+```
+
+::: {.hint}
+Suche zuerst den rechten Winkel und damit die Hypotenuse. Dann entscheidet der betrachtete Winkel.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/klm.html >}}
+
+```{math-exercise}
+#| label: k10-trig-ben-3
+#| mode: string_ci
+#| field-labels: Hypotenuse, Gegenkathete, Ankathete
+#| zufall: |
+#|   s = {0, 1}
+#|   w = (s == 0) and "\\alpha" or "\\beta"
+#|   g = (s == 0) and "k" or "m"
+#|   k = (s == 0) and "m" or "k"
+Im Dreieck $KLM$ liegt der rechte Winkel bei $L$ ($k$ liegt $K$ gegenüber, $l$ liegt $L$ gegenüber, $m$ liegt $M$ gegenüber). Betrachte den Winkel ${{w}}$.
+
+Hypotenuse: _[l]
+
+Gegenkathete von ${{w}}$: _[{{g}}]
+
+Ankathete von ${{w}}$: _[{{k}}]
+#| loesung
+Die Hypotenuse liegt dem rechten Winkel bei $L$ gegenüber: $l$. Für ${{w}}$ ist ${{g}}$ die Gegenkathete und ${{k}}$ die Ankathete.
+```
+
+::: {.hint}
+Die Buchstaben unterscheiden sich vom Dreieck $ABC$, die Regel bleibt gleich.
+:::
+
+**Aufgabe 4** ★★★
+
+```{math-exercise}
+#| label: k10-trig-ben-4
+#| mode: string_ci
+#| field-labels: Hypotenuse, Gegenkathete, Ankathete
+#| zufall: |
+#|   u = {"D", "K", "P"}
+#|   v = {"E", "L", "Q"}
+#|   w = {"F", "M", "R"}
+#|   rt = 1..3
+#|   x = 1..3
+#|   bedingung: x != rt
+#|   s1 = u..v
+#|   s2 = u..w
+#|   s3 = v..w
+#|   rn = (rt == 1) and u or ((rt == 2) and v or w)
+#|   xn = (x == 1) and u or ((x == 2) and v or w)
+#|   hy = (rt == 1) and s3 or ((rt == 2) and s2 or s1)
+#|   gk = (x == 1) and s3 or ((x == 2) and s2 or s1)
+#|   ak = (x + rt == 3) and s1 or ((x + rt == 4) and s2 or s3)
+Ohne Skizze: Im Dreieck ${{u}}{{v}}{{w}}$ liegt der rechte Winkel bei ${{rn}}$. Betrachte den Winkel bei ${{xn}}$. Gib jede Seite mit ihren beiden Eckbuchstaben in **alphabetischer** Reihenfolge an (z. B. `DE`).
+
+Hypotenuse: _[{{hy}}]
+
+Gegenkathete des Winkels bei ${{xn}}$: _[{{gk}}]
+
+Ankathete des Winkels bei ${{xn}}$: _[{{ak}}]
+#| loesung
+Die Hypotenuse liegt dem rechten Winkel bei ${{rn}}$ gegenüber: ${{hy}}$. Die Gegenkathete liegt dem Winkel bei ${{xn}}$ gegenüber: ${{gk}}$. Die Ankathete verbindet ${{xn}}$ mit ${{rn}}$: ${{ak}}$.
+```
+
+::: {.hint}
+Eine kleine Skizze hilft: Zeichne die drei Ecken und markiere den rechten Winkel.
+:::
+
+**Aufgabe 5** ★★
+
+```{math-exercise}
+#| label: k10-trig-ben-5
+#| mode: string_ci
+#| field-labels: a, b, c
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a$ die Gegenkathete von $\alpha$. Antworte mit `ja` oder `nein`.
+
+a) Ist $a$ auch die Ankathete von $\beta$? _[ja]
+
+b) Ist $c$ aus Sicht von $\beta$ die Hypotenuse? _[ja]
+
+c) Kann die Gegenkathete von $\alpha$ länger sein als $c$? _[nein]
+#| loesung
+a) Ja: $a$ liegt $\alpha$ gegenüber und liegt an $\beta$ an. b) Ja: Die Hypotenuse hängt nur vom rechten Winkel ab. c) Nein: Die Hypotenuse ist die längste Seite.
+```
+
+::: {.hint}
+Zeichne das Dreieck und markiere beide Winkel.
+:::
+
+## 3 · Sinus, Kosinus, Tangens
+
+Jetzt bekommen die festen Verhältnisse Namen. Der **Sinus** vergleicht Gegenkathete und Hypotenuse, der **Kosinus** Ankathete und Hypotenuse, der **Tangens** die beiden Katheten.
+
+::: {.merke}
 $$\sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} \qquad \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} \qquad \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}}$$
-
-Winkel aus einem Seitenverhältnis: mit $\sin^{-1}$, $\cos^{-1}$, $\tan^{-1}$ (Taschenrechner im Gradmodus!).
+Eselsbrücke **„GAGA – HummelHummel – AnHalter“** ($G/H$, $A/H$, $G/A$).
 :::
 
-Ergebnisse auf eine Nachkommastelle; kleine Abweichungen werden toleriert.
+Weil sich das Verhältnis bei gleichem Winkel nie ändert, kann man es **ein für alle Mal** für jeden Winkel ausrechnen – dafür gibt es die Tasten $\sin$, $\cos$, $\tan$ am Taschenrechner.
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Hypotenuse $10\,\text{cm}$, $\alpha = 30°$. Berechne Gegen- und Ankathete.
+::: {.schrittweise titel="Sinus, Kosinus und Tangens aus den Seiten"}
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = 3\,\text{cm}$, $b = 4\,\text{cm}$ und $c = 5\,\text{cm}$. Bestimme $\sin\alpha$, $\cos\alpha$ und $\tan\alpha$.
+
+::: {.schritt frage="Welche Seite ist was – von α aus?"}
+Gegenkathete von $\alpha$: $a = 3\,\text{cm}$. Ankathete: $b = 4\,\text{cm}$. Hypotenuse: $c = 5\,\text{cm}$.
+:::
+
+::: {.schritt frage="Wie lauten die Verhältnisse?"}
+$\sin\alpha = \frac{3}{5} = 0{,}6$, $\;\cos\alpha = \frac{4}{5} = 0{,}8$, $\;\tan\alpha = \frac{3}{4} = 0{,}75$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/abc.html >}}
 
 ```{math-exercise}
-#| label: k10-trig-1
+#| label: k10-trig-def-1
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   k = {1, 2}
+#|   a = (m*m-n*n)*k
+#|   b = 2*m*n*k
+#|   c = (m*m+n*n)*k
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Gib $\sin\alpha$ als Bruch an.
+
+$\sin\alpha =$ _[{{a}}/{{c}}]
+#| loesung
+Gegenkathete von $\alpha$ ist $a$, Hypotenuse ist $c$: $\sin\alpha = \frac{a}{c} = \frac{ {{a}} }{ {{c}} }$.
+```
+
+::: {.hint}
+Sinus = Gegenkathete durch Hypotenuse.
+:::
+
+**Aufgabe 2** ★
+
+{{< include _svg/abc.html >}}
+
+```{math-exercise}
+#| label: k10-trig-def-2
+#| field-labels: cos α, tan α
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   k = {1, 2}
+#|   a = (m*m-n*n)*k
+#|   b = 2*m*n*k
+#|   c = (m*m+n*n)*k
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Gib die Werte als Bruch an.
+
+$\cos\alpha =$ _[{{b}}/{{c}}]
+
+$\tan\alpha =$ _[{{a}}/{{b}}]
+#| loesung
+$\cos\alpha = \frac{b}{c} = \frac{ {{b}} }{ {{c}} }$ (Ankathete durch Hypotenuse) und $\tan\alpha = \frac{a}{b} = \frac{ {{a}} }{ {{b}} }$ (Gegenkathete durch Ankathete).
+```
+
+::: {.hint}
+Die Ankathete von $\alpha$ ist $b$.
+:::
+
+**Aufgabe 3** ★★
+
+{{< include _svg/gedreht.html >}}
+
+```{math-exercise}
+#| label: k10-trig-def-3
+#| field-labels: sin α, sin β, tan β
+#| zufall: |
+#|   m = 2..4
+#|   n = 1..3
+#|   bedingung: n < m
+#|   p = m*m-n*n
+#|   r = 2*m*n
+#|   q = m*m+n*n
+Im gedrehten Dreieck $PQR$ (rechter Winkel bei $Q$, $\alpha$ bei $P$, $\beta$ bei $R$) ist $p = {{p}}\,\text{cm}$, $r = {{r}}\,\text{cm}$ und $q = {{q}}\,\text{cm}$. Gib die Werte als Bruch an.
+
+$\sin\alpha =$ _[{{p}}/{{q}}]
+
+$\sin\beta =$ _[{{r}}/{{q}}]
+
+$\tan\beta =$ _[{{r}}/{{p}}]
+#| loesung
+Von $\alpha$ aus ist $p$ die Gegenkathete: $\sin\alpha = \frac{ {{p}} }{ {{q}} }$. Von $\beta$ aus ist $r$ die Gegenkathete: $\sin\beta = \frac{ {{r}} }{ {{q}} }$ und $\tan\beta = \frac{ {{r}} }{ {{p}} }$ (Ankathete von $\beta$ ist $p$).
+```
+
+::: {.hint}
+Für $\beta$ tauschen Gegen- und Ankathete die Rollen.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k10-trig-def-4
+#| mode: string_ci
+#| field-labels: a, b, c
+In einem rechtwinkligen Dreieck sind jeweils zwei Seiten aus Sicht eines Winkels bekannt. Welche Funktion verbindet sie? Antworte mit `sin`, `cos` oder `tan`.
+
+a) Gegenkathete und Hypotenuse: _[sin]
+
+b) Gegenkathete und Ankathete: _[tan]
+
+c) Ankathete und Hypotenuse: _[cos]
+#| loesung
+a) Gegenkathete durch Hypotenuse ist der Sinus. b) Gegenkathete durch Ankathete ist der Tangens. c) Ankathete durch Hypotenuse ist der Kosinus.
+```
+
+::: {.hint}
+GAGA – HummelHummel – AnHalter.
+:::
+
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k10-trig-def-5
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: Winkel, Produkt
+#| zufall: |
+#|   al = 12..38
+#|   be = 90 - al
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   yw = be*pi/180
+#|   ys = yw - yw^3/6 + yw^5/120 - yw^7/5040 + yw^9/362880 - yw^11/39916800
+#|   yc = 1 - yw^2/2 + yw^4/24 - yw^6/720 + yw^8/40320 - yw^10/3628800 + yw^12/479001600
+#|   yt = ys/yc
+#|   pr = round(xt*yt, 3)
+Im Dreieck $ABC$ (rechter Winkel bei $C$) ist $\alpha = {{al}}°$.
+
+a) Es gilt $\sin\alpha = \cos(\,\dots)$: Wie groß ist der Winkel in der Klammer (in °)? _[{{be}}]
+
+b) Berechne $\tan\alpha \cdot \tan\beta$ (auf drei Nachkommastellen): _[{{pr}}]
+#| loesung
+a) $\beta = 90° - {{al}}° = {{be}}°$, und $\sin\alpha = \frac{a}{c} = \cos\beta$. b) $\tan\alpha = \frac{a}{b}$ und $\tan\beta = \frac{b}{a}$, das Produkt ist $1$.
+```
+
+::: {.hint}
+Die Gegenkathete von $\alpha$ ist die Ankathete von $\beta$. Die beiden spitzen Winkel ergeben zusammen $90°$.
+:::
+
+## 4 · Der Taschenrechner
+
+Mit den Tasten $\sin$, $\cos$, $\tan$ liest du das Seitenverhältnis zu einem Winkel ab. Mit den **Umkehrfunktionen** $\sin^{-1}$, $\cos^{-1}$, $\tan^{-1}$ (meist über die Taste $\text{SHIFT}$ oder $\text{2nd}$) findest du zu einem Verhältnis den Winkel.
+
+::: {.merke}
+**Gradmodus einstellen!** Im Display muss **DEG** stehen (nicht RAD und nicht GRAD). Sonst rechnet der Taschenrechner mit dem Bogenmaß und liefert falsche Werte – der häufigste Fehler in der Trigonometrie.
+
+Test: $\sin 30° = 0{,}5$. Zeigt dein Rechner das nicht, ist der Modus falsch.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Werte und Winkel am Taschenrechner"}
+Berechne $\tan 35°$ und bestimme den Winkel $\alpha$ mit $\sin\alpha = 0{,}4$ (je auf drei bzw. eine Nachkommastelle gerundet).
+
+::: {.schritt frage="Wie berechnest du tan 35°?"}
+Modus **DEG** prüfen, dann $\tan\,35\,=$ eingeben: $\tan 35° \approx 0{,}700$.
+:::
+
+::: {.schritt frage="Wie findest du den Winkel zu sin α = 0,4?"}
+Mit der Umkehrfunktion: $\sin^{-1}(0{,}4) \approx 23{,}6°$. Probe: $\sin 23{,}6° \approx 0{,}400$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k10-trig-tr-1
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   al = {10, 15, 20, 25, 35, 40, 50, 55, 65, 70, 75, 80}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   v = round(xs, 3)
+Stelle den Taschenrechner auf **DEG**. Berechne auf drei Nachkommastellen:
+
+$\sin {{al}}° =$ _[{{v}}]
+#| loesung
+$\sin {{al}}° \approx {{v}}$ (Modus DEG).
+```
+
+::: {.hint}
+Erst den Modus prüfen: Im Display muss DEG stehen.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k10-trig-tr-2
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: cos, tan
+#| zufall: |
+#|   al = {12, 18, 24, 28, 33, 38, 42, 47, 52, 58, 63, 68}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+Berechne auf drei Nachkommastellen (Modus DEG):
+
+$\cos {{al}}° =$ _[{{round(xc, 3)}}]
+
+$\tan {{al}}° =$ _[{{round(xt, 3)}}]
+#| loesung
+$\cos {{al}}° \approx {{round(xc, 3)}}$ und $\tan {{al}}° \approx {{round(xt, 3)}}$.
+```
+
+::: {.hint}
+Die Tasten heißen $\cos$ und $\tan$. Ergebnisse unter $1$ beim Kosinus, beim Tangens sind auch Werte über $1$ möglich.
+:::
+
+**Aufgabe 3** ★★ Päckchen
+
+```{math-exercise}
+#| label: k10-trig-tr-3
 #| mode: numeric
 #| tolerance: 0.1
-#| field-labels: GK, AK
-Gegenkathete: _[5] cm
-Ankathete: _[8.7] cm
+#| field-labels: a, b, c, d, e, f, g, h, i
+#| zufall: |
+#|   s1 = {0.2, 0.3, 0.4}
+#|   s2 = {0.5, 0.6, 0.7}
+#|   s3 = {0.8, 0.9, 0.95}
+#|   c1 = {0.2, 0.3, 0.4}
+#|   c2 = {0.5, 0.6, 0.7}
+#|   c3 = {0.8, 0.9, 0.95}
+#|   t1 = {0.3, 0.5, 0.8}
+#|   t2 = {1.2, 1.5, 2.0}
+#|   t3 = {2.5, 3.0, 4.0}
+#|   aaq = (s1)/sqrt(1-(s1)*(s1))
+#|   aa1 = (aaq)/(1+sqrt(1+(aaq)*(aaq)))
+#|   aa2 = aa1/(1+sqrt(1+aa1*aa1))
+#|   aa3 = aa2/(1+sqrt(1+aa2*aa2))
+#|   aa = 8*(aa3 - aa3^3/3 + aa3^5/5 - aa3^7/7 + aa3^9/9)*180/pi
+#|   abq = (s2)/sqrt(1-(s2)*(s2))
+#|   ab1 = (abq)/(1+sqrt(1+(abq)*(abq)))
+#|   ab2 = ab1/(1+sqrt(1+ab1*ab1))
+#|   ab3 = ab2/(1+sqrt(1+ab2*ab2))
+#|   ab = 8*(ab3 - ab3^3/3 + ab3^5/5 - ab3^7/7 + ab3^9/9)*180/pi
+#|   acq = (s3)/sqrt(1-(s3)*(s3))
+#|   ac1 = (acq)/(1+sqrt(1+(acq)*(acq)))
+#|   ac2 = ac1/(1+sqrt(1+ac1*ac1))
+#|   ac3 = ac2/(1+sqrt(1+ac2*ac2))
+#|   ac = 8*(ac3 - ac3^3/3 + ac3^5/5 - ac3^7/7 + ac3^9/9)*180/pi
+#|   baq = sqrt(1-(c1)*(c1))/(c1)
+#|   ba1 = (baq)/(1+sqrt(1+(baq)*(baq)))
+#|   ba2 = ba1/(1+sqrt(1+ba1*ba1))
+#|   ba3 = ba2/(1+sqrt(1+ba2*ba2))
+#|   ba = 8*(ba3 - ba3^3/3 + ba3^5/5 - ba3^7/7 + ba3^9/9)*180/pi
+#|   bbq = sqrt(1-(c2)*(c2))/(c2)
+#|   bb1 = (bbq)/(1+sqrt(1+(bbq)*(bbq)))
+#|   bb2 = bb1/(1+sqrt(1+bb1*bb1))
+#|   bb3 = bb2/(1+sqrt(1+bb2*bb2))
+#|   bb = 8*(bb3 - bb3^3/3 + bb3^5/5 - bb3^7/7 + bb3^9/9)*180/pi
+#|   bcq = sqrt(1-(c3)*(c3))/(c3)
+#|   bc1 = (bcq)/(1+sqrt(1+(bcq)*(bcq)))
+#|   bc2 = bc1/(1+sqrt(1+bc1*bc1))
+#|   bc3 = bc2/(1+sqrt(1+bc2*bc2))
+#|   bc = 8*(bc3 - bc3^3/3 + bc3^5/5 - bc3^7/7 + bc3^9/9)*180/pi
+#|   ca1 = (t1)/(1+sqrt(1+(t1)*(t1)))
+#|   ca2 = ca1/(1+sqrt(1+ca1*ca1))
+#|   ca3 = ca2/(1+sqrt(1+ca2*ca2))
+#|   ca = 8*(ca3 - ca3^3/3 + ca3^5/5 - ca3^7/7 + ca3^9/9)*180/pi
+#|   cb1 = (t2)/(1+sqrt(1+(t2)*(t2)))
+#|   cb2 = cb1/(1+sqrt(1+cb1*cb1))
+#|   cb3 = cb2/(1+sqrt(1+cb2*cb2))
+#|   cb = 8*(cb3 - cb3^3/3 + cb3^5/5 - cb3^7/7 + cb3^9/9)*180/pi
+#|   cc1 = (t3)/(1+sqrt(1+(t3)*(t3)))
+#|   cc2 = cc1/(1+sqrt(1+cc1*cc1))
+#|   cc3 = cc2/(1+sqrt(1+cc2*cc2))
+#|   cc = 8*(cc3 - cc3^3/3 + cc3^5/5 - cc3^7/7 + cc3^9/9)*180/pi
+Bestimme den Winkel $\alpha$ in Grad (auf eine Nachkommastelle, Modus DEG).
+
+a) $\sin\alpha = {{s1}}$: $\alpha =$ _[{{round(aa, 1)}}]°
+
+b) $\sin\alpha = {{s2}}$: $\alpha =$ _[{{round(ab, 1)}}]°
+
+c) $\sin\alpha = {{s3}}$: $\alpha =$ _[{{round(ac, 1)}}]°
+
+d) $\cos\alpha = {{c1}}$: $\alpha =$ _[{{round(ba, 1)}}]°
+
+e) $\cos\alpha = {{c2}}$: $\alpha =$ _[{{round(bb, 1)}}]°
+
+f) $\cos\alpha = {{c3}}$: $\alpha =$ _[{{round(bc, 1)}}]°
+
+g) $\tan\alpha = {{t1}}$: $\alpha =$ _[{{round(ca, 1)}}]°
+
+h) $\tan\alpha = {{t2}}$: $\alpha =$ _[{{round(cb, 1)}}]°
+
+i) $\tan\alpha = {{t3}}$: $\alpha =$ _[{{round(cc, 1)}}]°
+#| loesung
+a) $\sin^{-1}({{s1}}) \approx {{round(aa, 1)}}°$ b) $\sin^{-1}({{s2}}) \approx {{round(ab, 1)}}°$ c) $\sin^{-1}({{s3}}) \approx {{round(ac, 1)}}°$ d) $\cos^{-1}({{c1}}) \approx {{round(ba, 1)}}°$ e) $\cos^{-1}({{c2}}) \approx {{round(bb, 1)}}°$ f) $\cos^{-1}({{c3}}) \approx {{round(bc, 1)}}°$ g) $\tan^{-1}({{t1}}) \approx {{round(ca, 1)}}°$ h) $\tan^{-1}({{t2}}) \approx {{round(cb, 1)}}°$ i) $\tan^{-1}({{t3}}) \approx {{round(cc, 1)}}°$
 ```
 
 ::: {.hint}
-$10 \cdot \sin 30°$, $10 \cdot \cos 30°$.
+Die Umkehrfunktion erreichst du mit $\text{SHIFT}$ bzw. $\text{2nd}$ und der Taste $\sin$, $\cos$ oder $\tan$.
 :::
 
-::: {.solution}
-$5\,\text{cm}$; $\approx 8{,}7\,\text{cm}$.
-:::
-
-**Aufgabe 2:** Gegenkathete $7$, Ankathete $7$. Wie groß ist $\alpha$?
+**Aufgabe 4** ★★ ☀️ Sachaufgabe
 
 ```{math-exercise}
-#| label: k10-trig-2
+#| label: k10-trig-tr-4
 #| mode: numeric
 #| tolerance: 0.1
-$\alpha =$ _[45]°
+#| zufall: |
+#|   st = {1.0, 1.2, 1.5, 2.0}
+#|   sa = {1.5, 1.8, 2.0, 2.5, 3.0}
+#|   x1 = (st/sa)/(1+sqrt(1+(st/sa)*(st/sa)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   w = round(x, 1)
+Ein senkrechter Stab ist ${{st}}\,\text{m}$ hoch und wirft einen Schatten von ${{sa}}\,\text{m}$. Unter welchem Winkel $\alpha$ über dem Horizont steht die Sonne (auf eine Nachkommastelle gerundet)?
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+Der Stab ist die Gegenkathete, der Schatten die Ankathete von $\alpha$: $\tan\alpha = \frac{ {{st}} }{ {{sa}} }$, also $\alpha = \tan^{-1}\!\left(\frac{ {{st}} }{ {{sa}} }\right) \approx {{w}}°$.
 ```
 
 ::: {.hint}
-$\tan\alpha = 1$.
+Welche Seite im Dreieck aus Stab, Schatten und Sonnenstrahl ist die Gegenkathete des Sonnenwinkels?
 :::
 
-::: {.solution}
-$45°$.
-:::
-
-**Aufgabe 3:** Eine Rampe steigt auf $4\,\text{m}$ Länge (waagerecht) um $0{,}5\,\text{m}$ an. Steigungswinkel?
+**Aufgabe 5** ★★★
 
 ```{math-exercise}
-#| label: k10-trig-3
+#| label: k10-trig-tr-5
 #| mode: numeric
-#| tolerance: 0.1
-_[7.1]°
+#| tolerance: 0.001
+Ben tippt `sin 30` in den Taschenrechner und liest $-0{,}988$ ab. Das kann nicht stimmen: Der Wert von $\sin$ liegt immer zwischen $-1$ und $1$, und für $30°$ muss er positiv sein. Sein Rechner stand im Modus RAD (Bogenmaß). Welchen Wert zeigt der Rechner im richtigen Modus DEG?
+
+$\sin 30° =$ _[0.5]
+#| loesung
+Im Modus DEG gilt $\sin 30° = 0{,}5$. Im Modus RAD hat der Rechner „$30$ Radiant“ eingesetzt und deshalb $-0{,}988$ gezeigt.
 ```
 
 ::: {.hint}
-$\tan\alpha = \frac{0{,}5}{4}$.
+Mit der richtigen Einstellung liefert $\sin 30°$ einen kurzen, bekannten Wert.
 :::
 
-::: {.solution}
-$\alpha \approx 7{,}1°$.
+::: {.merke}
+Ist ein Ergebnis unplausibel (ein Sinus über $1$, eine Seite länger als die Hypotenuse), prüfe zuerst den **Modus DEG**.
 :::
 
-**Aufgabe 4:** Ein Drachen hängt an einer $50\,\text{m}$ langen Schnur, die mit dem Boden $40°$ bildet. Wie hoch ist er (Hand auf $1\,\text{m}$ Höhe)?
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+Ein gleichseitiges Dreieck mit der Seite $2\,\text{cm}$ wird durch eine Höhe in zwei rechtwinklige Dreiecke mit den Winkeln $30°$, $60°$ und $90°$ geteilt.
 
 ```{math-exercise}
-#| label: k10-trig-4
+#| label: k10-trig-tr-6
 #| mode: numeric
-#| tolerance: 0.2
-_[33.1] m
+#| tolerance: 0.01
+#| field-labels: Höhe, sin 30°, tan 60°
+a) Wie lang ist die Höhe (in cm, auf zwei Nachkommastellen)? _[1.73]
+
+b) Wie groß ist $\sin 30°$ (aus den Seiten des halben Dreiecks)? _[0.5]
+
+c) Wie groß ist $\tan 60°$ (auf zwei Nachkommastellen)? _[1.73]
 ```
 
 ::: {.hint}
-$50 \cdot \sin 40° + 1$.
+Das halbe Dreieck hat die Hypotenuse $2$ und eine Kathete $1$. Die andere Kathete ist die Höhe (Pythagoras).
 :::
 
 ::: {.solution}
-$\approx 32{,}1 + 1 = 33{,}1\,\text{m}$.
-:::
-
-**Aufgabe 5:** ⭐ Ein Turm wirft einen $30\,\text{m}$ langen Schatten, die Sonne steht $55°$ hoch. Wie hoch ist der Turm?
-
-```{math-exercise}
-#| label: k10-trig-5
-#| mode: numeric
-#| tolerance: 0.2
-_[42.8] m
-```
-
-::: {.hint}
-$\tan 55° = \frac{h}{30}$.
-:::
-
-::: {.solution}
-$h = 30 \cdot \tan 55° \approx 42{,}8\,\text{m}$.
+a) $h = \sqrt{2^2 - 1^2} = \sqrt{3} \approx 1{,}73\,\text{cm}$. b) Die Gegenkathete von $30°$ ist die halbe Seite $1\,\text{cm}$: $\sin 30° = \frac{1}{2} = 0{,}5$. c) Gegenkathete von $60°$ ist die Höhe: $\tan 60° = \frac{\sqrt{3}}{1} \approx 1{,}73$.
 :::

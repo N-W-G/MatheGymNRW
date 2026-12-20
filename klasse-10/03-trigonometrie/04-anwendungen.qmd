@@ -1,0 +1,513 @@
+---
+title: "Anwendungen der Trigonometrie"
+description: "Steigung in Prozent und Winkel, Höhen und Entfernungen aus Winkelmessungen, Dach, Leiter, Rampe und Flugbahn."
+engine: markdown
+---
+
+Trigonometrie ist vor allem eines: **Messen ohne Hinkommen**. Die Höhe eines Turms, die Breite eines Flusses, die Neigung einer Straße – oft misst du nur einen Winkel und eine Strecke und rechnest den Rest. Auf dieser Seite wendest du alles Gelernte an.
+
+## 1 · Steigung in Prozent und Neigungswinkel
+
+Auf Verkehrsschildern steht die Steigung in **Prozent**: „12 %“ heißt, auf $100\,\text{m}$ **waagerecht** geht es $12\,\text{m}$ hinauf. Das ist genau der Tangens des Winkels, mal $100$.
+
+{{< include _svg/rampe.html >}}
+
+::: {.merke}
+$$p\,\% = \tan\alpha \cdot 100 \qquad \alpha = \tan^{-1}\!\left(\frac{p}{100}\right)$$
+Die Prozentzahl bezieht sich auf die **waagerechte** Strecke ($b$), nicht auf die Strecke $s$ auf der Straße.
+
+| Steigung | 5 % | 10 % | 20 % | 50 % | 100 % |
+|---|---|---|---|---|---|
+| Winkel | $\approx 2{,}9°$ | $\approx 5{,}7°$ | $\approx 11{,}3°$ | $\approx 26{,}6°$ | $45°$ |
+
+Eine Steigung von 100 % ist **nicht** $90°$, sondern $45°$: Höhe und waagerechte Strecke sind gleich lang.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Steigung in Prozent in einen Winkel umrechnen"}
+Eine Straße hat $12\,\%$ Steigung. Wie groß ist der Neigungswinkel, und wie viele Meter Höhenunterschied sind es auf $500\,\text{m}$ waagerechter Strecke?
+
+::: {.schritt frage="Wie wird aus 12 % ein Winkel?"}
+$12\,\% = 0{,}12 = \tan\alpha$, also $\alpha = \tan^{-1}(0{,}12) \approx 6{,}8°$.
+:::
+
+::: {.schritt frage="Und der Höhenunterschied?"}
+Auf $500\,\text{m}$ waagerecht: $h = 500\,\text{m} \cdot 0{,}12 = 60\,\text{m}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k10-trig-anw-1
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   p = {4, 5, 6, 8, 10, 12, 14, 15, 18, 20, 25}
+#|   x1 = (p/100)/(1+sqrt(1+(p/100)*(p/100)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   w = round(x, 1)
+Ein Verkehrsschild zeigt ${{p}}\,\%$ Steigung. Wie groß ist der Neigungswinkel (auf eine Nachkommastelle)?
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+${{p}}\,\% = {{round(p/100, 2)}}$, also $\alpha = \tan^{-1}({{round(p/100, 2)}}) \approx {{w}}°$.
+```
+
+::: {.hint}
+Wandle die Prozentzahl in eine Dezimalzahl um: Das ist der Tangens des Winkels.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k10-trig-anw-2
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   al = {2, 3, 4, 5, 6, 8, 10, 12}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   p = round(100*xt, 1)
+Eine Zahnradbahn steigt unter einem Winkel von ${{al}}°$ an. Wie viel Prozent Steigung sind das (auf eine Nachkommastelle)?
+
+Steigung: _[{{p}}] %
+#| loesung
+$\tan {{al}}° \approx {{round(xt, 3)}}$, das sind $\approx {{p}}\,\%$.
+```
+
+::: {.hint}
+Prozent = Tangens des Winkels mal $100$.
+:::
+
+**Aufgabe 3** ★★ ♿ Sachaufgabe
+
+{{< include _svg/rampe.html >}}
+
+```{math-exercise}
+#| label: k10-trig-anw-3
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: b, α
+#| zufall: |
+#|   h = {0.15, 0.24, 0.3, 0.36}
+#|   b = round(h/0.06, 1)
+#|   x1 = (0.06)/(1+sqrt(1+(0.06)*(0.06)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+Eine Rampe für Rollstühle darf höchstens $6\,\%$ Steigung haben. Sie soll in einem Rampenlauf (ohne Zwischenpodest) einen Höhenunterschied von $h = {{h}}\,\text{m}$ überwinden. Wie lang muss die Rampe mindestens **waagerecht gemessen** sein ($b$ in m), und wie groß ist dann ihr Neigungswinkel (auf eine Nachkommastelle)?
+
+$b =$ _[{{b}}] m
+
+$\alpha =$ _[{{round(x, 1)}}]°
+#| loesung
+$6\,\% = 0{,}06 = \frac{h}{b}$, also $b = \frac{ {{h}} }{0{,}06} = {{b}}\,\text{m}$. Der Winkel: $\alpha = \tan^{-1}(0{,}06) \approx {{round(x, 1)}}°$.
+```
+
+::: {.hint}
+Die Steigung ist das Verhältnis Höhe zu waagerechter Strecke.
+:::
+
+**Aufgabe 4** ★★ 🚲 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-trig-anw-4
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   p = {6, 8, 10, 12, 15}
+#|   s = {1500, 2000, 2500, 3000, 4000}
+#|   x1 = (p/100)/(1+sqrt(1+(p/100)*(p/100)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   yw = x*pi/180
+#|   ys = yw - yw^3/6 + yw^5/120 - yw^7/5040 + yw^9/362880 - yw^11/39916800
+#|   yc = 1 - yw^2/2 + yw^4/24 - yw^6/720 + yw^8/40320 - yw^10/3628800 + yw^12/479001600
+#|   yt = ys/yc
+#|   h = round(s*ys, 0)
+Eine Passstraße hat ${{p}}\,\%$ Gefälle. Man fährt eine Strecke von ${{s}}\,\text{m}$ **auf der Straße** bergab. Wie viele Höhenmeter verliert man (auf ganze Meter gerundet)?
+
+Höhenverlust: _[{{h}}] m
+#| loesung
+Neigungswinkel: $\alpha = \tan^{-1}({{round(p/100, 2)}}) \approx {{round(x, 1)}}°$. Die Fahrstrecke ist die Hypotenuse, der Höhenverlust die Gegenkathete: $h = {{s}}\,\text{m} \cdot \sin\alpha \approx {{h}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Prozentangabe bezieht sich auf die waagerechte Strecke, die Länge ist hier aber auf der Straße gemessen. Berechne zuerst den Winkel.
+:::
+
+**Aufgabe 5** ★★
+
+```{math-exercise}
+#| label: k10-trig-anw-5
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   p = {12, 15, 18, 20}
+#|   w = {5, 6, 7, 10, 12}
+#|   x1 = (p/100)/(1+sqrt(1+(p/100)*(p/100)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   d = round(abs(x - w), 1)
+Ein Radweg hat eine Steigung von ${{p}}\,\%$, ein Fußweg steigt unter ${{w}}°$ an. Um wie viel Grad unterscheiden sich die beiden Neigungswinkel (positiver Wert, auf eine Nachkommastelle)?
+
+Unterschied: _[{{d}}]°
+#| loesung
+Radweg: $\alpha = \tan^{-1}({{round(p/100, 2)}}) \approx {{round(x, 1)}}°$. Fußweg: ${{w}}°$. Unterschied: $|{{round(x, 1)}}° - {{w}}°| \approx {{d}}°$.
+```
+
+::: {.hint}
+Vergleiche Winkel mit Winkeln: Rechne die Prozentangabe zuerst in einen Winkel um.
+:::
+
+## 2 · Höhen und Entfernungen messen
+
+Mit einem Winkelmesser (oder einer Handy-Wasserwaage) misst du den **Höhenwinkel** zur Spitze eines Turms oder Baums. Kennst du die Entfernung zum Fuß, ergibt sich die Höhe mit dem Tangens. Weil du das Messgerät in **Augenhöhe** hältst, kommt die Augenhöhe am Ende dazu.
+
+{{< include _svg/turm.html >}}
+
+::: {.merke}
+$$h_{\text{gesamt}} = d \cdot \tan\alpha + e \qquad d = \frac{h}{\tan\alpha}$$
+$d$: waagerechter Abstand zum Fuß, $e$: Augenhöhe, $h$: Höhe über der Augenhöhe.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Höhe eines Turms bestimmen"}
+Du stehst $40\,\text{m}$ vom Fuß eines Turms entfernt, deine Augen sind $1{,}6\,\text{m}$ über dem Boden. Du misst zur Turmspitze einen Höhenwinkel von $32°$. Wie hoch ist der Turm?
+
+::: {.schritt frage="Welches Dreieck rechnest du?"}
+Das rechtwinklige Dreieck aus Augenhöhe-Waagerechter ($d = 40\,\text{m}$, Ankathete), Blicklinie und Turm. Gesucht ist die Gegenkathete $h$.
+:::
+
+::: {.schritt frage="Wie rechnest du?"}
+$h = 40\,\text{m} \cdot \tan 32° \approx 25{,}0\,\text{m}$. Dazu kommt die Augenhöhe: $25{,}0\,\text{m} + 1{,}6\,\text{m} = 26{,}6\,\text{m}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🗼 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-trig-5
+#| mode: numeric
+#| tolerance: 0.2
+Ein Turm wirft einen $30\,\text{m}$ langen Schatten, die Sonne steht $55°$ hoch. Wie hoch ist der Turm?
+
+_[42.8] m
+```
+
+::: {.hint}
+$\tan 55° = \frac{h}{30}$.
+:::
+
+::: {.solution}
+$h = 30 \cdot \tan 55° \approx 42{,}8\,\text{m}$.
+:::
+
+**Aufgabe 2** ★ 🌳 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-trig-anw-6
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   d = {10, 15, 20, 25}
+#|   al = {25, 30, 35, 40, 45, 50}
+#|   e = {1.5, 1.6, 1.7, 1.8}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   h = round(d*xt + e, 1)
+Du stehst $d = {{d}}\,\text{m}$ von einem Baum entfernt. Zur Baumspitze misst du einen Höhenwinkel von ${{al}}°$, deine Augen sind ${{e}}\,\text{m}$ über dem Boden. Wie hoch ist der Baum (auf eine Nachkommastelle)?
+
+Höhe des Baums: _[{{h}}] m
+#| loesung
+Über der Augenhöhe: $d \cdot \tan\alpha = {{d}}\,\text{m} \cdot \tan {{al}}° \approx {{round(d*xt, 1)}}\,\text{m}$. Dazu die Augenhöhe: ${{round(d*xt, 1)}}\,\text{m} + {{e}}\,\text{m} \approx {{h}}\,\text{m}$.
+```
+
+::: {.hint}
+Der Höhenwinkel gilt ab Augenhöhe. Vergiss die Augenhöhe am Ende nicht.
+:::
+
+**Aufgabe 3** ★★ ⛪ Sachaufgabe
+
+```{math-exercise}
+#| label: k10-trig-anw-7
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   hg = {36, 42, 48, 55, 60, 72}
+#|   al = {20, 25, 30, 35, 40, 45}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   d = round((hg - 1.6)/xt, 1)
+Ein Kirchturm ist ${{hg}}\,\text{m}$ hoch. Du misst mit einem Gerät in $1{,}6\,\text{m}$ Höhe den Höhenwinkel ${{al}}°$ zur Turmspitze. Wie weit bist du waagerecht vom Fuß des Turms entfernt (auf eine Nachkommastelle)?
+
+Entfernung: _[{{d}}] m
+#| loesung
+Über der Augenhöhe liegen ${{hg}}\,\text{m} - 1{,}6\,\text{m} = {{round(hg - 1.6, 1)}}\,\text{m}$. Dann ist $\tan {{al}}° = \frac{ {{round(hg - 1.6, 1)}} }{d}$, also $d = \frac{ {{round(hg - 1.6, 1)}} }{\tan {{al}}°} \approx {{d}}\,\text{m}$.
+```
+
+::: {.hint}
+Ziehe zuerst die Augenhöhe von der Turmhöhe ab. Die gesuchte Entfernung ist die Ankathete.
+:::
+
+**Aufgabe 4** ★★ 🌊 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-trig-anw-8
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   ab = {20, 30, 40, 50}
+#|   be = {40, 45, 50, 55, 60}
+#|   xw = be*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   w = round(ab*xt, 1)
+#|   bedingung: ab*xt <= 80
+Du willst die Breite eines Flusses bestimmen. Auf der anderen Seite steht ein Baum $T$. Du stehst am Ufer im Punkt $A$ direkt gegenüber von $T$ (die Strecke $AT$ ist die Flussbreite und steht senkrecht zum Ufer). Dann gehst du am Ufer ${{ab}}\,\text{m}$ bis zum Punkt $B$ und misst den Winkel zwischen der Uferlinie $BA$ und der Blickrichtung $BT$: ${{be}}°$. Wie breit ist der Fluss (auf eine Nachkommastelle)?
+
+Breite: _[{{w}}] m
+#| loesung
+Im rechtwinkligen Dreieck $ABT$ (rechter Winkel bei $A$) ist $AB = {{ab}}\,\text{m}$ die Ankathete und $AT$ die Gegenkathete von ${{be}}°$: $AT = {{ab}}\,\text{m} \cdot \tan {{be}}° \approx {{w}}\,\text{m}$.
+```
+
+::: {.hint}
+Zeichne eine Skizze mit den drei Punkten $A$, $B$, $T$. Wo liegt der rechte Winkel?
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k10-trig-anw-9
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   d = {25, 30, 35, 45}
+#|   al = {30, 35, 40, 45, 50}
+#|   e = {1.6, 1.7, 1.8}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   fa = round(d*xt, 1)
+#|   h = round(d*xt + e, 1)
+Ben steht $d = {{d}}\,\text{m}$ vor einem Mast, misst den Höhenwinkel ${{al}}°$ zur Mastspitze und hat die Augenhöhe ${{e}}\,\text{m}$. Er rechnet $d \cdot \tan\alpha \approx {{fa}}\,\text{m}$ und sagt: „Der Mast ist ${{fa}}\,\text{m}$ hoch.“ Wie hoch ist der Mast wirklich (auf eine Nachkommastelle)?
+
+Höhe des Masts: _[{{h}}] m
+#| loesung
+Ben hat nur die Höhe **über Augenhöhe** berechnet. Es fehlen noch ${{e}}\,\text{m}$ bis zum Boden: ${{fa}}\,\text{m} + {{e}}\,\text{m} = {{h}}\,\text{m}$.
+```
+
+::: {.hint}
+Bis wohin reicht Bens Blicklinie waagerecht, wenn er den Winkel misst?
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir niemand, welche Funktion du brauchst. Gehe immer gleich vor: **Skizze** zeichnen, Winkel und bekannte Seiten eintragen, **Funktion wählen**, rechnen, am Ende prüfen: Passt das Ergebnis zur Skizze (Hypotenuse am längsten)?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Dach: Neigungswinkel bestimmen"}
+{{< include _svg/dach.html >}}
+
+Ein Haus ist $9\,\text{m}$ breit (Spannweite des Satteldachs), die Firsthöhe über dem Dachboden beträgt $3\,\text{m}$. Welche Neigung hat das Dach?
+
+::: {.schritt frage="Welches Dreieck gehört dazu?"}
+Die Höhe teilt das gleichschenklige Dach in zwei rechtwinklige Dreiecke. Die halbe Spannweite ($4{,}5\,\text{m}$) ist die Ankathete, die Höhe ($3\,\text{m}$) die Gegenkathete von $\alpha$.
+:::
+
+::: {.schritt frage="Welche Funktion und welches Ergebnis?"}
+Beide Katheten: Tangens. $\alpha = \tan^{-1}\!\left(\frac{3}{4{,}5}\right) \approx 33{,}7°$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🏠 Dach
+
+{{< include _svg/dach.html >}}
+
+```{math-exercise}
+#| label: k10-trig-anw-10
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   b = {8, 9, 10, 11, 12}
+#|   h = {2.4, 2.8, 3.2, 3.6}
+#|   b2 = b/2
+#|   x1 = (h/b2)/(1+sqrt(1+(h/b2)*(h/b2)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   w = round(x, 1)
+Ein Satteldach (gleichschenklig) überspannt ein Haus der Breite $b = {{b}}\,\text{m}$. Der First liegt $h = {{h}}\,\text{m}$ über dem Dachboden. Wie groß ist die Dachneigung $\alpha$ (auf eine Nachkommastelle)?
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+Halbe Spannweite: ${{b2}}\,\text{m}$ (Ankathete), Höhe ${{h}}\,\text{m}$ (Gegenkathete): $\alpha = \tan^{-1}\!\left(\frac{ {{h}} }{ {{b2}} }\right) \approx {{w}}°$.
+```
+
+::: {.hint}
+Teile die Hausbreite durch zwei: Das ist eine Kathete im rechtwinkligen Teildreieck.
+:::
+
+**Aufgabe 2** ★★ 🪜 Leiter
+
+{{< include _svg/leiter.html >}}
+
+```{math-exercise}
+#| label: k10-trig-anw-11
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Abstand, Höhe
+#| zufall: |
+#|   l = {4, 5, 6}
+#|   al = {70, 72, 74, 75}
+#|   xw = al*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   a = round(l*xc, 1)
+#|   h = round(l*xs, 1)
+Eine Anlegeleiter ist $l = {{l}}\,\text{m}$ lang und soll mit dem Boden einen sicheren Winkel von ${{al}}°$ bilden. Wie weit steht ihr Fuß von der Wand ab, und in welcher Höhe berührt sie die Wand (jeweils auf eine Nachkommastelle)?
+
+Abstand von der Wand: _[{{a}}] m
+
+Höhe an der Wand: _[{{h}}] m
+#| loesung
+Leiter = Hypotenuse. Abstand (Ankathete): $a = {{l}}\,\text{m} \cdot \cos {{al}}° \approx {{a}}\,\text{m}$. Höhe (Gegenkathete): $h = {{l}}\,\text{m} \cdot \sin {{al}}° \approx {{h}}\,\text{m}$.
+```
+
+::: {.hint}
+Die Leiter ist die längste Seite im Dreieck aus Leiter, Boden und Wand.
+:::
+
+**Aufgabe 3** ★★ ✈️ Flugbahn
+
+{{< include _svg/flug.html >}}
+
+```{math-exercise}
+#| label: k10-trig-anw-12
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   h = {300, 450, 600, 900, 1200}
+#|   xw = 3*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   d = round(h/xt/1000, 1)
+Ein Flugzeug fliegt im Landeanflug mit einem Gleitwinkel von $3°$ gegen die Waagerechte. Es befindet sich ${{h}}\,\text{m}$ über der Landebahn. Wie weit ist es waagerecht noch von der Landebahn entfernt (in km, auf eine Nachkommastelle)?
+
+Entfernung: _[{{d}}] km
+#| loesung
+Die Höhe ${{h}}\,\text{m}$ ist die Gegenkathete, die gesuchte Bodenstrecke die Ankathete von $3°$: $d = \frac{ {{h}}\,\text{m} }{\tan 3°} \approx {{round(h/xt, 0)}}\,\text{m} \approx {{d}}\,\text{km}$.
+```
+
+::: {.hint}
+Rechne zuerst in Metern und wandle am Ende in Kilometer um.
+:::
+
+**Aufgabe 4** ★★★ 🚗 Zufahrt
+
+```{math-exercise}
+#| label: k10-trig-anw-13
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: α, s
+#| zufall: |
+#|   h = {2.4, 2.7, 3.0, 3.3}
+#|   p = {10, 12, 14, 15}
+#|   x1 = (p/100)/(1+sqrt(1+(p/100)*(p/100)))
+#|   x2 = x1/(1+sqrt(1+x1*x1))
+#|   x3 = x2/(1+sqrt(1+x2*x2))
+#|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
+#|   yw = x*pi/180
+#|   ys = yw - yw^3/6 + yw^5/120 - yw^7/5040 + yw^9/362880 - yw^11/39916800
+#|   yc = 1 - yw^2/2 + yw^4/24 - yw^6/720 + yw^8/40320 - yw^10/3628800 + yw^12/479001600
+#|   yt = ys/yc
+#|   s = round(h*sqrt(1+(p/100)*(p/100))/(p/100), 1)
+#|   b = round(h/(p/100), 1)
+Die Zufahrt zu einer Tiefgarage hat ${{p}}\,\%$ Gefälle und überwindet einen Höhenunterschied von ${{h}}\,\text{m}$. Wie groß ist der Neigungswinkel (auf eine Nachkommastelle), und wie lang ist die Rampe auf der Fahrbahn gemessen (auf eine Nachkommastelle)?
+
+$\alpha =$ _[{{round(x, 1)}}]°
+
+Länge der Rampe: _[{{s}}] m
+#| loesung
+$\alpha = \tan^{-1}({{round(p/100, 2)}}) \approx {{round(x, 1)}}°$. Waagerechte Strecke: $b = \frac{ {{h}} }{ {{round(p/100, 2)}} } \approx {{b}}\,\text{m}$. Die Rampe ist die Hypotenuse (Pythagoras): $s = \sqrt{b^2 + h^2} \approx {{s}}\,\text{m}$.
+```
+
+::: {.hint}
+Zwei Schritte: Erst aus der Prozentangabe den Winkel bestimmen. Die Länge rechnest du am genauesten ohne den gerundeten Winkel: waagerechte Strecke aus Höhe und Steigung, dann Pythagoras.
+:::
+
+**Aufgabe 5** ★★★ 🌲 Baum auf dem Hügel
+
+```{math-exercise}
+#| label: k10-trig-anw-14
+#| mode: numeric
+#| tolerance: 0.2
+#| zufall: |
+#|   d = {40, 50, 60}
+#|   a1 = {36, 38, 40}
+#|   a2 = {10, 12, 14}
+#|   xw = a1*pi/180
+#|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
+#|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
+#|   xt = xs/xc
+#|   yw = a2*pi/180
+#|   ys = yw - yw^3/6 + yw^5/120 - yw^7/5040 + yw^9/362880 - yw^11/39916800
+#|   yc = 1 - yw^2/2 + yw^4/24 - yw^6/720 + yw^8/40320 - yw^10/3628800 + yw^12/479001600
+#|   yt = ys/yc
+#|   h = round(d*(xt - yt), 1)
+Ein Baum steht auf einem Hügel. Du stehst waagerecht $d = {{d}}\,\text{m}$ vom Baum entfernt. Die Baumspitze siehst du unter einem Höhenwinkel von ${{a1}}°$, den Baumfuß auf dem Hügel unter ${{a2}}°$ (der Fuß liegt also höher als deine Augen; beide Winkel von deiner Augenhöhe aus gemessen). Wie hoch ist der Baum (auf eine Nachkommastelle)?
+
+Höhe des Baums: _[{{h}}] m
+#| loesung
+Die Spitze liegt $d \cdot \tan {{a1}}° \approx {{round(d*xt, 1)}}\,\text{m}$ über deiner Augenhöhe, der Fuß $d \cdot \tan {{a2}}° \approx {{round(d*yt, 1)}}\,\text{m}$. Der Baum ist der Unterschied: $\approx {{h}}\,\text{m}$.
+```
+
+::: {.hint}
+Zwei rechtwinklige Dreiecke mit derselben waagerechten Seite: Der Baum ist der Abstand zwischen den beiden Gegenkatheten.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe
+
+Du willst die Höhe eines Turms bestimmen, kommst aber nicht an den Fuß heran. Vom Punkt $P_1$ misst du zur Turmspitze $30°$. Du gehst $40\,\text{m}$ **direkt auf den Turm zu** bis $P_2$ und misst jetzt $45°$. (Augenhöhe vernachlässigen.)
+
+```{math-exercise}
+#| label: k10-trig-anw-15
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: d, h
+Wie weit ist $P_2$ vom Fuß des Turms entfernt (auf eine Nachkommastelle)? _[54.6] m
+
+Wie hoch ist der Turm (auf eine Nachkommastelle)? _[54.6] m
+```
+
+::: {.hint}
+Bei $45°$ sind Höhe und Abstand gleich lang. Stelle für $P_1$ eine zweite Gleichung mit $\tan 30°$ auf: $\tan 30° = \frac{h}{h + 40}$.
+:::
+
+::: {.solution}
+Bei $P_2$ gilt $\tan 45° = 1 = \frac{h}{d}$, also $d = h$. Bei $P_1$ ist der Abstand $h + 40$: $\tan 30° = \frac{h}{h + 40}$. Umstellen: $h \cdot (1 - \tan 30°) = 40 \cdot \tan 30°$, also $h = \frac{40 \cdot \tan 30°}{1 - \tan 30°} \approx 54{,}6\,\text{m}$. Der Turm ist $54{,}6\,\text{m}$ hoch, und $P_2$ ist ebenfalls $54{,}6\,\text{m}$ vom Fuß entfernt.
+:::
