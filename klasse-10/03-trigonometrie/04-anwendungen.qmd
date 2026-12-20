@@ -70,13 +70,13 @@ Wandle die Prozentzahl in eine Dezimalzahl um: Das ist der Tangens des Winkels.
 #| mode: numeric
 #| tolerance: 0.1
 #| zufall: |
-#|   al = {2, 3, 4, 5, 6, 8, 10, 12, 15}
+#|   al = {2, 3, 4, 5, 6, 8, 10, 12}
 #|   xw = al*pi/180
 #|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
 #|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
 #|   xt = xs/xc
 #|   p = round(100*xt, 1)
-Ein Bahngleis steigt unter einem Winkel von ${{al}}°$ an. Wie viel Prozent Steigung sind das (auf eine Nachkommastelle)?
+Eine Zahnradbahn steigt unter einem Winkel von ${{al}}°$ an. Wie viel Prozent Steigung sind das (auf eine Nachkommastelle)?
 
 Steigung: _[{{p}}] %
 #| loesung
@@ -97,13 +97,13 @@ Prozent = Tangens des Winkels mal $100$.
 #| tolerance: 0.1
 #| field-labels: b, α
 #| zufall: |
-#|   h = {0.3, 0.45, 0.6, 0.9, 1.2}
+#|   h = {0.15, 0.24, 0.3, 0.36}
 #|   b = round(h/0.06, 1)
 #|   x1 = (0.06)/(1+sqrt(1+(0.06)*(0.06)))
 #|   x2 = x1/(1+sqrt(1+x1*x1))
 #|   x3 = x2/(1+sqrt(1+x2*x2))
 #|   x = 8*(x3 - x3^3/3 + x3^5/5 - x3^7/7 + x3^9/9)*180/pi
-Eine Rampe für Rollstühle darf höchstens $6\,\%$ Steigung haben. Sie soll einen Höhenunterschied von $h = {{h}}\,\text{m}$ überwinden. Wie lang muss die Rampe mindestens **waagerecht gemessen** sein ($b$ in m), und wie groß ist dann ihr Neigungswinkel (auf eine Nachkommastelle)?
+Eine Rampe für Rollstühle darf höchstens $6\,\%$ Steigung haben. Sie soll in einem Rampenlauf (ohne Zwischenpodest) einen Höhenunterschied von $h = {{h}}\,\text{m}$ überwinden. Wie lang muss die Rampe mindestens **waagerecht gemessen** sein ($b$ in m), und wie groß ist dann ihr Neigungswinkel (auf eine Nachkommastelle)?
 
 $b =$ _[{{b}}] m
 
@@ -145,7 +145,7 @@ Neigungswinkel: $\alpha = \tan^{-1}({{round(p/100, 2)}}) \approx {{round(x, 1)}}
 Die Prozentangabe bezieht sich auf die waagerechte Strecke, die Länge ist hier aber auf der Straße gemessen. Berechne zuerst den Winkel.
 :::
 
-**Aufgabe 5** ★★★
+**Aufgabe 5** ★★
 
 ```{math-exercise}
 #| label: k10-trig-anw-5
@@ -223,8 +223,8 @@ $h = 30 \cdot \tan 55° \approx 42{,}8\,\text{m}$.
 #| mode: numeric
 #| tolerance: 0.1
 #| zufall: |
-#|   d = {15, 20, 25, 30, 40}
-#|   al = {25, 30, 35, 40, 45, 50, 55}
+#|   d = {10, 15, 20, 25}
+#|   al = {25, 30, 35, 40, 45, 50}
 #|   e = {1.5, 1.6, 1.7, 1.8}
 #|   xw = al*pi/180
 #|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
@@ -274,13 +274,14 @@ Ziehe zuerst die Augenhöhe von der Turmhöhe ab. Die gesuchte Entfernung ist di
 #| mode: numeric
 #| tolerance: 0.1
 #| zufall: |
-#|   ab = {30, 40, 50, 60, 80}
-#|   be = {50, 55, 60, 65, 70}
+#|   ab = {20, 30, 40, 50}
+#|   be = {40, 45, 50, 55, 60}
 #|   xw = be*pi/180
 #|   xs = xw - xw^3/6 + xw^5/120 - xw^7/5040 + xw^9/362880 - xw^11/39916800
 #|   xc = 1 - xw^2/2 + xw^4/24 - xw^6/720 + xw^8/40320 - xw^10/3628800 + xw^12/479001600
 #|   xt = xs/xc
 #|   w = round(ab*xt, 1)
+#|   bedingung: ab*xt <= 80
 Du willst die Breite eines Flusses bestimmen. Auf der anderen Seite steht ein Baum $T$. Du stehst am Ufer im Punkt $A$ direkt gegenüber von $T$ (die Strecke $AT$ ist die Flussbreite und steht senkrecht zum Ufer). Dann gehst du am Ufer ${{ab}}\,\text{m}$ bis zum Punkt $B$ und misst den Winkel zwischen der Uferlinie $BA$ und der Blickrichtung $BT$: ${{be}}°$. Wie breit ist der Fluss (auf eine Nachkommastelle)?
 
 Breite: _[{{w}}] m
@@ -435,7 +436,7 @@ Rechne zuerst in Metern und wandle am Ende in Kilometer um.
 #| field-labels: α, s
 #| zufall: |
 #|   h = {2.4, 2.7, 3.0, 3.3}
-#|   p = {12, 15, 18}
+#|   p = {10, 12, 14, 15}
 #|   x1 = (p/100)/(1+sqrt(1+(p/100)*(p/100)))
 #|   x2 = x1/(1+sqrt(1+x1*x1))
 #|   x3 = x2/(1+sqrt(1+x2*x2))
@@ -444,18 +445,19 @@ Rechne zuerst in Metern und wandle am Ende in Kilometer um.
 #|   ys = yw - yw^3/6 + yw^5/120 - yw^7/5040 + yw^9/362880 - yw^11/39916800
 #|   yc = 1 - yw^2/2 + yw^4/24 - yw^6/720 + yw^8/40320 - yw^10/3628800 + yw^12/479001600
 #|   yt = ys/yc
-#|   s = round(h/ys, 1)
+#|   s = round(h*sqrt(1+(p/100)*(p/100))/(p/100), 1)
+#|   b = round(h/(p/100), 1)
 Die Zufahrt zu einer Tiefgarage hat ${{p}}\,\%$ Gefälle und überwindet einen Höhenunterschied von ${{h}}\,\text{m}$. Wie groß ist der Neigungswinkel (auf eine Nachkommastelle), und wie lang ist die Rampe auf der Fahrbahn gemessen (auf eine Nachkommastelle)?
 
 $\alpha =$ _[{{round(x, 1)}}]°
 
 Länge der Rampe: _[{{s}}] m
 #| loesung
-$\alpha = \tan^{-1}({{round(p/100, 2)}}) \approx {{round(x, 1)}}°$. Die Rampe ist die Hypotenuse: $s = \frac{h}{\sin\alpha} = \frac{ {{h}} }{\sin {{round(x, 1)}}°} \approx {{s}}\,\text{m}$.
+$\alpha = \tan^{-1}({{round(p/100, 2)}}) \approx {{round(x, 1)}}°$. Waagerechte Strecke: $b = \frac{ {{h}} }{ {{round(p/100, 2)}} } \approx {{b}}\,\text{m}$. Die Rampe ist die Hypotenuse (Pythagoras): $s = \sqrt{b^2 + h^2} \approx {{s}}\,\text{m}$.
 ```
 
 ::: {.hint}
-Zwei Schritte: Erst aus der Prozentangabe den Winkel bestimmen, dann mit Winkel und Höhe die Länge der Rampe.
+Zwei Schritte: Erst aus der Prozentangabe den Winkel bestimmen. Die Länge rechnest du am genauesten ohne den gerundeten Winkel: waagerechte Strecke aus Höhe und Steigung, dann Pythagoras.
 :::
 
 **Aufgabe 5** ★★★ 🌲 Baum auf dem Hügel
@@ -477,7 +479,7 @@ Zwei Schritte: Erst aus der Prozentangabe den Winkel bestimmen, dann mit Winkel 
 #|   yc = 1 - yw^2/2 + yw^4/24 - yw^6/720 + yw^8/40320 - yw^10/3628800 + yw^12/479001600
 #|   yt = ys/yc
 #|   h = round(d*(xt - yt), 1)
-Ein Baum steht auf einem Hügel. Du stehst waagerecht $d = {{d}}\,\text{m}$ vom Baum entfernt. Die Baumspitze siehst du unter einem Höhenwinkel von ${{a1}}°$, den Baumfuß auf dem Hügel unter ${{a2}}°$ (beide Winkel von deiner Augenhöhe aus gemessen). Wie hoch ist der Baum (auf eine Nachkommastelle)?
+Ein Baum steht auf einem Hügel. Du stehst waagerecht $d = {{d}}\,\text{m}$ vom Baum entfernt. Die Baumspitze siehst du unter einem Höhenwinkel von ${{a1}}°$, den Baumfuß auf dem Hügel unter ${{a2}}°$ (der Fuß liegt also höher als deine Augen; beide Winkel von deiner Augenhöhe aus gemessen). Wie hoch ist der Baum (auf eine Nachkommastelle)?
 
 Höhe des Baums: _[{{h}}] m
 #| loesung

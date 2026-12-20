@@ -89,11 +89,11 @@ save('rampe', S(320, 185, 'Rampe oder Straße mit Steigungswinkel alpha, Länge 
 G = 170
 inner = [line((10, G), (310, G), GY, 3),
          poly([(250, G), (250, 20), (276, 20), (276, G)], GY, '#e9ecef', 2, op=1),
-         line((60, 128), (250, 128), GY, 1.5, '6 4'), line((60, 128), (250, 52), BL, 2.5),
+         line((60, 128), (250, 128), GY, 1.5, '6 4'), line((60, 128), (250, 20), BL, 2.5),
          line((60, 128), (60, G), TX, 4), dot((60, 128), 5, TX),
-         line((250, 128), (250, 52), RD, 4),
-         wedge((60, 128), 0, angle_of((60, 128), (250, 52)), 52, OR, label='α', lr=76, lsize=16),
-         lab('d', (155, 146), GR), lab('e', (46, 150), TX), lab('h', (236, 92), RD)]
+         line((250, 128), (250, 20), RD, 4),
+         wedge((60, 128), 0, angle_of((60, 128), (250, 20)), 52, OR, label='α', lr=76, lsize=16),
+         lab('d', (155, 146), GR), lab('e', (46, 150), TX), lab('h', (236, 78), RD)]
 save('turm', S(320, 190, 'Beobachter mit Augenhöhe e im Abstand d vor einem Turm, Blickwinkel alpha zur Turmspitze', inner))
 
 # 7 Leiter an der Wand

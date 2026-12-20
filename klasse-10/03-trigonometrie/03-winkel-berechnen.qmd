@@ -522,6 +522,8 @@ Die gegebene Seite $a$ ist die Gegenkathete von $\alpha$.
 #| zufall: |
 #|   b = {300, 400, 450, 500, 600}
 #|   h = {60, 80, 100, 120, 150}
+#|   bedingung: h >= 0.2*b
+#|   bedingung: h <= 0.45*b
 #|   x1 = (h/b)/(1+sqrt(1+(h/b)*(h/b)))
 #|   x2 = x1/(1+sqrt(1+x1*x1))
 #|   x3 = x2/(1+sqrt(1+x2*x2))
