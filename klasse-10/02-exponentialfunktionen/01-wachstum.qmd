@@ -1,113 +1,104 @@
 ---
 title: "Exponentielles Wachstum"
-description: "Wachstum mit festem Faktor: f(x) = a · bˣ."
+description: "Wachstum mit festem Faktor: Wachstumsfaktor q bei Zu- und Abnahme, Funktionsterm f(x) = a · qˣ."
 engine: markdown
 ---
 
+Manche Dinge wachsen **gleichmäßig** (jede Woche 5 € mehr im Sparschwein), andere wachsen **immer schneller**
+(eine Nachricht, die jeder an drei Freunde weiterleitet). Das zweite nennt man **exponentielles Wachstum**.
+Es gilt auch rückwärts: Ein Wert, der jedes Jahr 20 % verliert, nimmt exponentiell ab.
+
 ::: {.merke}
-- **Lineares Wachstum**: pro Schritt kommt **derselbe Betrag** dazu ($+3, +3, \ldots$).
-- **Exponentielles Wachstum**: pro Schritt wird mit **demselben Faktor** multipliziert ($\cdot 2, \cdot 2, \ldots$).
-- $f(x) = a \cdot b^x$: Anfangswert $a$, [Wachstumsfaktor]{.begriff} $b$. Bei $p\,\%$ Zunahme ist $b = 1 + \frac{p}{100}$, bei Abnahme $b = 1 - \frac{p}{100}$.
+- **Linear:** pro Schritt kommt **derselbe Betrag** dazu ($+3, +3, \ldots$). Die **Differenzen** sind gleich.
+- **Exponentiell:** pro Schritt wird mit **demselben Faktor** multipliziert ($\cdot 2, \cdot 2, \ldots$). Die **Quotienten** sind gleich.
+- $f(x) = a \cdot q^x$: Anfangswert $a$, [Wachstumsfaktor]{.begriff} $q$.
 :::
 
-Vergleiche: $g$ wächst linear, $f$ exponentiell. Wer gewinnt auf lange Sicht? Verändere unter **Parameter** den Wachstumsfaktor.
+Vergleiche: $g$ wächst linear, $f$ exponentiell. Wer gewinnt auf lange Sicht? Verändere unter **Parameter** den Anfangswert $a$ und den Faktor $q$.
 
 ```{plotter}
 #| bereich: -1, 8, -2, 40
 #| hoehe: 360
-f(x) = 2*1,5^x
+#| parameter: f
+f(x) = a*q^x | a = 2, q = 1.5
 g(x) = 3x + 2
 ```
 
-## Vorgemacht
+## 1 · Linear oder exponentiell?
 
-::: {.schrittweise titel="Wann ist ein Wert erreicht?"}
-$2\,000\,€$ werden mit $4\,\%$ Zinsen pro Jahr angelegt. Nach wie vielen Jahren sind es erstmals mehr als $3\,000\,€$?
+Bevor du rechnest, musst du erkennen, **welche Art** Wachstum vorliegt. Der Trick: Schau, ob von Wert zu Wert
+**dasselbe addiert** (Differenzen gleich) oder **dasselbe multipliziert** wird (Quotienten gleich).
 
-::: {.schritt frage="Wie lauten Anfangswert und Wachstumsfaktor?"}
-**Modell aufstellen:** Anfangswert $a = 2\,000$, Wachstumsfaktor $b = 1 + \frac{4}{100} = 1{,}04$:
-$\;f(x) = 2\,000 \cdot 1{,}04^x$
+::: {.merke}
+Folge $a_0, a_1, a_2, \ldots$: Sind alle $a_{n+1} - a_n$ gleich, ist sie linear.
+Sind alle $a_{n+1} : a_n$ gleich, ist sie exponentiell, und der Quotient ist der Faktor $q$.
 :::
 
-::: {.schritt}
-**Gleichung:** $\;2\,000 \cdot 1{,}04^x = 3\,000 \;\Rightarrow\; 1{,}04^x = 1{,}5$
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Art Wachstum?"}
+Die Folge $3,\ 6,\ 12,\ 24,\ 48$ ist gegeben. Linear oder exponentiell? Wie lautet der nächste Wert?
+
+::: {.schritt frage="Was passiert, wenn du die Differenzen bildest?"}
+$6 - 3 = 3$, $12 - 6 = 6$, $24 - 12 = 12$: Die Differenzen sind **nicht** gleich, also ist die Folge nicht linear.
 :::
 
-::: {.schritt frage="Wie findest du x ohne Formel?"}
-**Ausprobieren** mit dem Taschenrechner: $\;1{,}04^{10} \approx 1{,}480$ (zu wenig), $\;1{,}04^{11} \approx 1{,}539$ (genug)
+::: {.schritt frage="Und die Quotienten?"}
+$6 : 3 = 2$, $12 : 6 = 2$, $24 : 12 = 2$, $48 : 24 = 2$: Die Quotienten sind alle gleich, die Folge ist **exponentiell** mit $q = 2$.
 
 ::: {.warum}
-Exakt geht es mit dem Logarithmus: $x = \frac{\log 1{,}5}{\log 1{,}04} \approx 10{,}3$. Weil Zinsen nur am Jahresende gutgeschrieben werden, braucht man die nächste ganze Zahl.
+Beim Teilen fragst du: „Womit muss ich den Wert davor malnehmen, um diesen zu bekommen?“ Kommt immer dieselbe Zahl heraus, ist das der feste Faktor.
 :::
 :::
 
 ::: {.schritt}
-**Antwort:** Nach $10$ Jahren sind es $\approx 2\,960{,}49\,€$, nach $11$ Jahren $\approx 3\,078{,}91\,€$ – also nach **11 Jahren**.
+Nächster Wert: $48 \cdot 2 = 96$.
 :::
 :::
 
-## Deine Aufgaben
+### Deine Aufgaben
 
-**Aufgabe 1:** Eine Bakterienkultur hat 500 Bakterien und verdoppelt sich jede Stunde. Wie viele sind es nach 4 Stunden?
+**Aufgabe 1** ★ Art und nächster Wert
 
 ```{math-exercise}
-#| label: k10-exp-w-1
-_[8000]
+#| label: k10-exp-w-6
+#| mode: string_ci
+#| field-labels: Art, nächster Wert
+#| zufall: |
+#|   t = {0, 1}
+#|   a = {2, 3, 4, 5}
+#|   d = {3, 4, 5, 6}
+#|   q = {2, 3}
+#|   v1 = t == 0 and a + d or a*q
+#|   v2 = t == 0 and a + 2*d or a*q*q
+#|   v3 = t == 0 and a + 3*d or a*q*q*q
+#|   v4 = t == 0 and a + 4*d or a*q*q*q*q
+#|   art = t == 0 and "linear" or "exponentiell"
+#|   we = t == 0 and d or q
+Gegeben ist die Folge ${{a}},\ {{v1}},\ {{v2}},\ {{v3}},\ \ldots$ Schreibe *linear* oder *exponentiell* und gib den nächsten Wert an.
+
+Art: __[{{art}}]
+
+nächster Wert: _[{{v4}}]
+#| loesung
+{{t == 0 and "Die Differenzen sind alle gleich: Es wird immer" or "Die Quotienten sind alle gleich: Es wird immer mit"}} ${{we}}$ {{t == 0 and "addiert." or "multipliziert."}} Die Folge ist also {{art}}. Nächster Wert: ${{v3}} {{t == 0 and "+" or "\\cdot"}} {{we}} = {{v4}}$.
 ```
 
 ::: {.hint}
-$500 \cdot 2^4$.
+Bilde zwei Differenzen und zwei Quotienten und schau, welche gleich bleiben.
 :::
 
-::: {.solution}
-$500 \cdot 16 = 8\,000$.
-:::
+**Aufgabe 2** ★★ Mehrere Folgen prüfen
 
-**Aufgabe 2:** Ein Kapital von $1\,000\,€$ wächst jährlich um 3 %. Gib den Wachstumsfaktor und das Kapital nach 10 Jahren an (auf Cent).
-
-```{math-exercise}
-#| label: k10-exp-w-2
-#| mode: numeric
-#| tolerance: 0.05
-#| field-labels: b, Kapital
-$b =$ _[1.03]
-nach 10 Jahren: _[1343.92] €
-```
-
-::: {.hint}
-$1\,000 \cdot 1{,}03^{10}$.
-:::
-
-::: {.solution}
-$b = 1{,}03$; $\approx 1\,343{,}92\,€$.
-:::
-
-**Aufgabe 3:** Ein Auto verliert jährlich 15 % an Wert. Neupreis $30\,000\,€$. Wert nach 3 Jahren? (ganze Euro)
-
-```{math-exercise}
-#| label: k10-exp-w-3
-#| mode: numeric
-#| tolerance: 2
-_[18424] €
-```
-
-::: {.hint}
-$b = 0{,}85$.
-:::
-
-::: {.solution}
-$30\,000 \cdot 0{,}85^3 \approx 18\,424\,€$.
-:::
-
-**Aufgabe 4:** Linear oder exponentiell? Schreibe *linear* oder *exponentiell*.
+Linear oder exponentiell? Schreibe *linear* oder *exponentiell*.
 
 ```{math-exercise}
 #| label: k10-exp-w-4
 #| mode: string_ci
 #| field-labels: a, b, c
-a) 2, 6, 18, 54: __[exponentiell]
-b) 2, 6, 10, 14: __[linear]
-c) 100, 50, 25, 12,5: __[exponentiell]
+a) 2; 6; 18; 54: __[exponentiell]
+b) 2; 6; 10; 14: __[linear]
+c) 100; 50; 25; 12,5: __[exponentiell]
 ```
 
 ::: {.hint}
@@ -118,7 +109,524 @@ Prüfe Differenzen und Quotienten.
 a) $\cdot 3$ b) $+4$ c) $\cdot 0{,}5$
 :::
 
-**Aufgabe 5:** ⭐ Ein Blatt Papier ist $0{,}1\,\text{mm}$ dick. Wie dick wäre es nach 20-maligem Falten (jedes Mal Verdopplung)? In Metern, auf ganze Meter.
+**Aufgabe 3** ★★ Wachstumsfaktor bestimmen
+
+```{math-exercise}
+#| label: k10-exp-w-7
+#| mode: numeric
+#| field-labels: q, nächster Wert
+#| zufall: |
+#|   a = {3, 5, 10, 20}
+#|   q = {2, 3, 4, 5}
+#|   v1 = a*q
+#|   v2 = a*q*q
+#|   v3 = a*q*q*q
+#|   v4 = a*q*q*q*q
+Eine Größe wächst exponentiell: ${{a}},\ {{v1}},\ {{v2}},\ {{v3}},\ \ldots$
+
+Wachstumsfaktor $q =$ _[{{q}}]
+
+nächster Wert: _[{{v4}}]
+#| loesung
+$q = {{v1}} : {{a}} = {{q}}$ (ebenso ${{v3}} : {{v2}} = {{q}}$). Nächster Wert: ${{v3}} \cdot {{q}} = {{v4}}$.
+```
+
+::: {.hint}
+Teile einen Wert durch den Wert davor.
+:::
+
+**Aufgabe 4** ★★★ Lücke in der Tabelle
+
+```{math-exercise}
+#| label: k10-exp-w-8
+#| mode: numeric
+#| field-labels: fehlender Wert, q
+#| zufall: |
+#|   a = {2, 3, 4, 5, 6}
+#|   q = {2, 3, 4}
+#|   v1 = a*q
+#|   v2 = a*q*q
+#|   v3 = a*q*q*q
+Die Werte wachsen exponentiell: ${{a}},\ \square,\ {{v2}},\ {{v3}},\ \ldots$
+
+fehlender Wert: _[{{v1}}]
+
+Wachstumsfaktor $q =$ _[{{q}}]
+#| loesung
+Die beiden bekannten Nachbarn bestimmen den Faktor: $q = {{v3}} : {{v2}} = {{q}}$. Die Lücke liegt davor, also wird **geteilt**: ${{v2}} : {{q}} = {{v1}}$. Probe: ${{a}} \cdot {{q}} = {{v1}}$.
+```
+
+::: {.hint}
+Zuerst den Faktor aus zwei Werten bestimmen, die nebeneinander stehen. Die Lücke liegt *vor* einem bekannten Wert.
+:::
+
+**Aufgabe 5** ★★ 💼 Zwei Bonus-Angebote
+
+```{math-exercise}
+#| label: k10-exp-w-9
+#| mode: numeric
+#| field-labels: Modell A, Modell B
+#| zufall: |
+#|   a = {10, 20, 25}
+#|   n = {7, 8, 9, 10}
+#|   b = a*n
+#|   c = 2^(n-1)
+Beim Ferienjob bietet dir die Chefin pro Monat einen Bonus an. **Modell A:** im 1. Monat ${{a}}\,€$, jeden Monat ${{a}}\,€$ mehr als im Vormonat. **Modell B:** im 1. Monat $1\,€$, jeden Monat doppelt so viel wie im Vormonat. Wie hoch ist der Bonus im {{n}}. Monat?
+
+Modell A: _[{{b}}] €
+
+Modell B: _[{{c}}] €
+#| loesung
+A ist linear: Im {{n}}. Monat wurde {{n - 1}}-mal ${{a}}$ addiert, also ${{a}} \cdot {{n}} = {{b}}$ (Euro). B ist exponentiell mit $q = 2$: ${{n - 1}}$-mal verdoppelt, also $1 \cdot 2^{ {{n - 1}} } = {{c}}$ (Euro).
+```
+
+::: {.hint}
+Im 1. Monat ist noch gar nichts gewachsen. Im $n$-ten Monat wurde $(n-1)$-mal gewachsen.
+:::
+
+## 2 · Zunahme: der Wachstumsfaktor $q = 1 + \frac{p}{100}$
+
+„Pro Woche $8\,\%$ mehr“ heißt: Zum alten Wert kommen $8\,\%$ **dieses** Werts dazu. Der neue Wert ist also $100\,\% + 8\,\% = 108\,\%$
+des alten, und $108\,\% = 1{,}08$. Mit diesem **einen** Faktor rechnest du den ganzen Schritt in einer Multiplikation.
+
+::: {.merke}
+Zunahme um $p\,\%$ pro Schritt: $q = 1 + \dfrac{p}{100}$.
+Nach $n$ Schritten: $\text{Wert}_n = \text{Anfangswert} \cdot q^n$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="8 % Wachstum pro Woche"}
+Ein Konto hat $2\,500$ Follower und wächst jede Woche um $8\,\%$. Wie viele Follower sind es nach 3 Wochen?
+
+::: {.schritt frage="Wie bekommst du aus 8 % den Faktor q?"}
+Alter Wert $= 100\,\%$, dazu $8\,\%$: $108\,\% = \frac{108}{100} = 1{,}08$. Also $q = 1{,}08$.
+:::
+
+::: {.schritt frage="Wie rechnest du ohne Formel weiter?"}
+Woche für Woche mit $q$ malnehmen:
+
+$2\,500 \cdot 1{,}08 = 2\,700$ (nach 1 Woche)
+
+$2\,700 \cdot 1{,}08 = 2\,916$ (nach 2 Wochen)
+
+$2\,916 \cdot 1{,}08 = 3\,149{,}28$ (nach 3 Wochen)
+:::
+
+::: {.schritt}
+Dreimal derselbe Faktor ist eine Potenz: $2\,500 \cdot 1{,}08^3 = 3\,149{,}28$. Gerundet: **3 149 Follower**.
+
+::: {.warum}
+$1{,}08^3 = 1{,}08 \cdot 1{,}08 \cdot 1{,}08$. Im Taschenrechner: erst $1{,}08$, dann die Potenztaste ($x^y$ oder $\wedge$), dann $3$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Faktor aus Prozentsatz
+
+```{math-exercise}
+#| label: k10-exp-w-10
+#| mode: numeric
+#| zufall: |
+#|   p = {2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 50}
+#|   q = round(1 + p/100, 2)
+Eine Größe nimmt pro Woche um ${{p}}\,\%$ zu. Gib den Wachstumsfaktor $q$ an.
+
+$q =$ _[{{q}}]
+#| loesung
+${{p}}\,\% = \frac{ {{p}} }{100}$. Es gilt $q = 1 + \frac{ {{p}} }{100} = 1 + {{round(p/100, 2)}} = {{q}}$.
+```
+
+::: {.hint}
+Der alte Wert bleibt erhalten (100 %), dazu kommt der Zuwachs.
+:::
+
+**Aufgabe 7** ★ 🦠 Bakterien
+
+Eine Bakterienkultur hat 500 Bakterien und verdoppelt sich jede Stunde. Wie viele sind es nach 4 Stunden?
+
+```{math-exercise}
+#| label: k10-exp-w-1
+_[8000]
+```
+
+::: {.hint}
+Verdoppeln heißt: Faktor $q = 2$. Vier Stunden: vier Verdopplungen.
+:::
+
+::: {.solution}
+$500 \cdot 2^4 = 500 \cdot 16 = 8\,000$.
+:::
+
+**Aufgabe 8** ★★ 🏙️ Stadt
+
+```{math-exercise}
+#| label: k10-exp-w-11
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {12000, 25000, 40000, 85000}
+#|   p = {1, 2, 3}
+#|   n = {5, 8, 10}
+#|   q = round(1 + p/100, 2)
+#|   e = round(a*q^n, 0)
+Eine Stadt hat ${{a}}$ Einwohner und wächst jedes Jahr um ${{p}}\,\%$. Wie viele Einwohner hat sie nach {{n}} Jahren (auf ganze Einwohner gerundet)?
+
+_[{{e}}] Einwohner
+#| loesung
+$q = 1 + \frac{ {{p}} }{100} = {{q}}$. Nach {{n}} Jahren: ${{a}} \cdot {{q}}^{ {{n}} } \approx {{e}}$ (Einwohner).
+```
+
+::: {.hint}
+Erst $q$ aus dem Prozentsatz, dann Anfangswert mal $q$ hoch Anzahl der Jahre.
+:::
+
+**Aufgabe 9** ★★ 🎬 Video-Aufrufe
+
+```{math-exercise}
+#| label: k10-exp-w-13
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {400, 600, 800, 1200}
+#|   p = {10, 15, 20, 25}
+#|   n = {4, 5, 6}
+#|   q = round(1 + p/100, 2)
+#|   e = round(a*q^(n-1), 0)
+Ein Video hat am **1. Tag** ${{a}}$ Aufrufe. An jedem weiteren Tag steigen die täglichen Aufrufe um ${{p}}\,\%$ gegenüber dem Vortag. Wie viele Aufrufe hat es am {{n}}. Tag (auf ganze Zahl gerundet)?
+
+_[{{e}}] Aufrufe
+#| loesung
+Am 1. Tag ist noch nichts gewachsen; bis zum {{n}}. Tag sind es ${{n - 1}}$ Schritte mit $q = {{q}}$: ${{a}} \cdot {{q}}^{ {{n - 1}} } \approx {{e}}$ (Aufrufe).
+```
+
+::: {.hint}
+Zähle die Schritte zwischen Tag 1 und dem gefragten Tag – es ist einer weniger als die Tagesnummer.
+:::
+
+**Aufgabe 10** ★★★ Rückwärts rechnen
+
+```{math-exercise}
+#| label: k10-exp-w-12
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {500, 1000, 2000, 2500}
+#|   p = {10, 20, 25, 50}
+#|   n = {3, 4, 5}
+#|   q = 1 + p/100
+#|   e = round(a*q^n, 0)
+Eine Meldung verbreitet sich: Nach {{n}} Tagen haben ${{e}}$ Personen sie gesehen. Die Zahl wuchs jeden Tag um ${{p}}\,\%$. Wie viele Personen hatten die Meldung am Anfang (Tag 0) gesehen?
+
+_[{{a}}] Personen
+#| loesung
+Es gilt $\text{Anfangswert} \cdot {{q}}^{ {{n}} } = {{e}}$. Rückwärts wird **geteilt**: ${{e}} : {{q}}^{ {{n}} } \approx {{a}}$.
+```
+
+::: {.hint}
+Vorwärts hast du mit $q^n$ multipliziert. Wie kommst du zurück?
+:::
+
+## 3 · Abnahme: der Wachstumsfaktor $q = 1 - \frac{p}{100}$
+
+Bei Abnahme gilt dasselbe Prinzip, nur ist der Faktor **kleiner als 1**. „Der Wert sinkt pro Jahr um $15\,\%$“ heißt:
+Es bleiben $100\,\% - 15\,\% = 85\,\%$ übrig, also $q = 0{,}85$.
+
+::: {.merke}
+Abnahme um $p\,\%$ pro Schritt: $q = 1 - \dfrac{p}{100}$ (also $0 < q < 1$).
+Zunahme: $q > 1$, Abnahme: $q < 1$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wertverlust bei einem Roller"}
+Ein Elektroroller kostet neu $2\,400\,€$ und verliert jedes Jahr $12\,\%$ an Wert. Was ist er nach 3 Jahren noch wert?
+
+::: {.schritt frage="Wie viel Prozent bleiben jedes Jahr übrig?"}
+$100\,\% - 12\,\% = 88\,\%$, also $q = 0{,}88$.
+:::
+
+::: {.schritt frage="Wie sieht die Abnahme Jahr für Jahr aus?"}
+$2\,400 \cdot 0{,}88 = 2\,112$ (nach 1 Jahr)
+
+$2\,112 \cdot 0{,}88 = 1\,858{,}56$ (nach 2 Jahren)
+
+$1\,858{,}56 \cdot 0{,}88 \approx 1\,635{,}53$ (nach 3 Jahren)
+:::
+
+::: {.schritt}
+Kurz: $2\,400 \cdot 0{,}88^3 \approx 1\,635{,}53$. Der Roller ist nach 3 Jahren noch etwa **1 636 €** wert.
+
+::: {.warum}
+Der Wert wird nie genau null: Man nimmt jedes Mal nur einen *Teil* weg. Die Abnahme wird dabei in Euro immer kleiner ($288$ €, dann $253{,}44$ €, dann $223{,}03$ €).
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Faktor aus Prozentsatz
+
+```{math-exercise}
+#| label: k10-exp-w-14
+#| mode: numeric
+#| zufall: |
+#|   p = {2, 5, 8, 10, 15, 20, 25, 30, 40}
+#|   q = round(1 - p/100, 2)
+Ein Gebrauchtwert sinkt pro Jahr um ${{p}}\,\%$. Gib den Wachstumsfaktor $q$ an.
+
+$q =$ _[{{q}}]
+#| loesung
+Es bleiben $100\,\% - {{p}}\,\% = {{100 - p}}\,\%$ übrig. $q = 1 - \frac{ {{p}} }{100} = {{q}}$.
+```
+
+::: {.hint}
+Ziehe den Prozentsatz von 100 % ab.
+:::
+
+**Aufgabe 12** ★ Prozentsatz aus Faktor
+
+```{math-exercise}
+#| label: k10-exp-w-15
+#| mode: numeric
+#| zufall: |
+#|   q = {0.98, 0.95, 0.92, 0.9, 0.85, 0.8, 0.75, 0.6}
+#|   r = round(q*100, 1)
+#|   p = round((1 - q)*100, 1)
+Eine Menge wird pro Tag mit dem Faktor $q = {{q}}$ multipliziert. Um wie viel Prozent nimmt sie pro Tag ab?
+
+_[{{p}}] %
+#| loesung
+$q = {{q}}$ bedeutet: ${{r}}\,\%$ bleiben übrig. Also nimmt die Menge um $100\,\% - {{r}}\,\% = {{p}}\,\%$ ab.
+```
+
+::: {.hint}
+Wandle $q$ in Prozent um und schau, wie viel an 100 % fehlt.
+:::
+
+**Aufgabe 13** ★★ 🚗 Auto
+
+Ein Auto verliert jährlich 15 % an Wert. Neupreis $30\,000\,€$. Wert nach 3 Jahren? (ganze Euro)
+
+```{math-exercise}
+#| label: k10-exp-w-3
+#| mode: numeric
+#| tolerance: 2
+_[18424] €
+```
+
+::: {.hint}
+Wie viel Prozent bleiben pro Jahr übrig? Das ist $q$.
+:::
+
+::: {.solution}
+$q = 0{,}85$, also $30\,000 \cdot 0{,}85^3 \approx 18\,424\,€$.
+:::
+
+**Aufgabe 14** ★★ 📱 Gebrauchtes Handy
+
+```{math-exercise}
+#| label: k10-exp-w-16
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {300, 500, 700, 900, 1200}
+#|   p = {20, 25, 30, 35, 40}
+#|   n = {2, 3, 4}
+#|   q = round(1 - p/100, 2)
+#|   e = round(a*q^n, 0)
+Ein Handy kostet neu ${{a}}\,€$ und verliert jedes Jahr ${{p}}\,\%$ seines Werts. Was ist es nach {{n}} Jahren noch wert (auf ganze Euro gerundet)?
+
+_[{{e}}] €
+#| loesung
+$q = {{q}}$. Nach {{n}} Jahren: ${{a}} \cdot {{q}}^{ {{n}} } \approx {{e}}$ (Euro).
+```
+
+::: {.hint}
+Wie viel Prozent bleiben jedes Jahr übrig?
+:::
+
+**Aufgabe 15** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k10-exp-w-17
+#| mode: numeric
+#| tolerance: 0.06
+#| field-labels: Restwert, Anteil
+#| zufall: |
+#|   n = {2, 4, 5, 10}
+#|   p = 100//n
+#|   a = {200, 500, 1000, 2000}
+#|   q = round(1 - p/100, 2)
+#|   e = round(a*q^n, 2)
+#|   an = round(100*q^n, 1)
+Ein Gerät kostet ${{a}}\,€$ und verliert jedes Jahr ${{p}}\,\%$ an Wert. Lena rechnet: „${{n}} \cdot {{p}}\,\% = 100\,\%$, also ist das Gerät nach {{n}} Jahren nichts mehr wert.“ Das stimmt nicht. Berechne den tatsächlichen Restwert nach {{n}} Jahren und gib an, wie viel Prozent vom Anfangswert dann noch übrig sind.
+
+Restwert: _[{{e}}] €
+
+Anteil vom Anfangswert: _[{{an}}] %
+#| loesung
+Lenas Fehler: Die ${{p}}\,\%$ beziehen sich jedes Jahr auf den **aktuellen** Wert, nicht auf den Anfangswert. Richtig: $q = {{q}}$, Restwert ${{a}} \cdot {{q}}^{ {{n}} } \approx {{e}}$ (Euro). Das sind $100 \cdot {{q}}^{ {{n}} } \approx {{an}}\,\%$ des Anfangswerts.
+```
+
+::: {.hint}
+Jedes Jahr wird nur ein Teil des *noch vorhandenen* Werts abgezogen.
+:::
+
+## 4 · Der Funktionsterm $f(x) = a \cdot q^x$
+
+Alle bisherigen Rechnungen lassen sich in **einer Funktion** zusammenfassen: $x$ ist die Anzahl der Schritte (Jahre, Tage …),
+$f(x)$ der Wert danach. Zu Beginn ($x = 0$) ist $q^0 = 1$, also $f(0) = a$: Der Anfangswert ist der Wert bei $x = 0$.
+Auch das Zinseszins-Rechnen aus Klasse 8 ($K_n = K_0 \cdot q^n$) ist genau das.
+
+::: {.merke}
+$f(x) = a \cdot q^x$ mit $a \neq 0$ und $q > 0$, $q \neq 1$.
+
+- $a = f(0)$ ist der Anfangswert.
+- $q = f(x+1) : f(x)$ ist der Wachstumsfaktor je Schritt.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term aus einer Tabelle"}
+Ein Spielstand hat zu Beginn $5$ Punkte und nach einem Schritt $7{,}5$ Punkte. Er wächst exponentiell. Stelle den Funktionsterm auf und berechne den Wert nach 4 Schritten.
+
+::: {.schritt frage="Was ist a, was ist q?"}
+$a = f(0) = 5$. Der Faktor ist der Quotient zweier aufeinanderfolgender Werte: $q = 7{,}5 : 5 = 1{,}5$.
+:::
+
+::: {.schritt}
+Term: $f(x) = 5 \cdot 1{,}5^x$.
+:::
+
+::: {.schritt frage="Wie rechnest du f(4) aus?"}
+$f(4) = 5 \cdot 1{,}5^4 = 5 \cdot 5{,}0625 = 25{,}3125$.
+
+::: {.warum}
+Erst die Potenz, dann mal $a$ – Potenz vor Punkt vor Strich. Ohne Formel: viermal mit $1{,}5$ multiplizieren ($5 \to 7{,}5 \to 11{,}25 \to 16{,}875 \to 25{,}3125$).
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ Term aus Anfangswert und Prozentsatz
+
+```{math-exercise}
+#| label: k10-exp-w-18
+#| vars: x
+#| zufall: |
+#|   a = {100, 250, 400, 500, 1200}
+#|   p = {2, 3, 5, 8, 10, 20}
+#|   s = {1, -1}
+#|   q = round(1 + s*p/100, 2)
+Ein Wert beträgt anfangs ${{a}}$ und {{s > 0 and "wächst" or "sinkt"}} pro Schritt um ${{p}}\,\%$. Gib den Funktionsterm $f(x) = a \cdot q^x$ an ($x$ = Anzahl der Schritte).
+
+$f(x) =$ __[{{a}}*{{q}}^x]
+#| loesung
+$a = {{a}}$ und $q = 1 {{s > 0 and "+" or "-"}} \frac{ {{p}} }{100} = {{q}}$, also $f(x) = {{a}} \cdot {{q}}^x$.
+```
+
+::: {.hint}
+Bei Zunahme addierst du den Prozentsatz zu 100 %, bei Abnahme ziehst du ihn ab.
+:::
+
+**Aufgabe 17** ★ 💶 Zinseszins
+
+Ein Kapital von $1\,000\,€$ wächst jährlich um 3 %. Gib den Wachstumsfaktor und das Kapital nach 10 Jahren an (auf Cent).
+
+```{math-exercise}
+#| label: k10-exp-w-2
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: q, Kapital
+$q =$ _[1.03]
+
+nach 10 Jahren: _[1343.92] €
+```
+
+::: {.hint}
+Rechne $1\,000 \cdot q^{10}$ mit deinem Taschenrechner.
+:::
+
+::: {.solution}
+$q = 1{,}03$; $1\,000 \cdot 1{,}03^{10} \approx 1\,343{,}92\,€$.
+:::
+
+**Aufgabe 18** ★★ Term aus Tabelle
+
+```{math-exercise}
+#| label: k10-exp-w-19
+#| vars: x
+#| zufall: |
+#|   a = {5, 10, 20, 50}
+#|   q = {2, 3, 1.5, 0.5, 0.8, 1.2}
+#|   b = a*q
+Eine Größe wächst exponentiell: Beim Start ($x = 0$) beträgt sie ${{a}}$, nach einem Schritt ($x = 1$) beträgt sie ${{b}}$. Gib den Funktionsterm an.
+
+$f(x) =$ __[{{a}}*{{q}}^x]
+#| loesung
+$a = f(0) = {{a}}$, $q = {{b}} : {{a}} = {{q}}$, also $f(x) = {{a}} \cdot {{q}}^x$.
+```
+
+::: {.hint}
+Der Wachstumsfaktor ist der Quotient zweier aufeinanderfolgender Werte.
+:::
+
+**Aufgabe 19** ★★ 🌿 Wasserpflanze
+
+```{math-exercise}
+#| label: k10-exp-w-20
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = {0.5, 0.8, 1.5, 2}
+#|   p = {20, 25, 30, 40, 50}
+#|   n = {4, 5, 6}
+#|   q = round(1 + p/100, 2)
+#|   e = round(a*q^n, 1)
+Eine Wasserpflanze bedeckt in einem Teich zu Beginn ${{a}}\,\text{m}^2$ und breitet sich jede Woche um ${{p}}\,\%$ ihrer aktuellen Fläche aus. Welche Fläche bedeckt sie nach {{n}} Wochen (auf $0{,}1\,\text{m}^2$ gerundet)?
+
+_[{{e}}] m²
+#| loesung
+$q = {{q}}$, also $f(x) = {{a}} \cdot {{q}}^x$ und $f({{n}}) = {{a}} \cdot {{q}}^{ {{n}} } \approx {{e}}$ ($\text{m}^2$).
+```
+
+::: {.hint}
+Stelle zuerst den Funktionsterm auf, dann setze die Anzahl der Wochen ein.
+:::
+
+**Aufgabe 20** ★★★ Term aus zwei Punkten
+
+```{math-exercise}
+#| label: k10-exp-w-21
+#| mode: numeric
+#| field-labels: a, q, f(3)
+#| zufall: |
+#|   a = {4, 8, 12, 20}
+#|   q = {2, 3, 1.5, 0.5}
+#|   b = a*q*q
+#|   c = a*q*q*q
+Eine Exponentialfunktion $f(x) = a \cdot q^x$ mit $q > 0$ verläuft durch die Punkte $P(0 \mid {{a}})$ und $Q(2 \mid {{b}})$. Bestimme $a$, $q$ und den Funktionswert $f(3)$.
+
+$a =$ _[{{a}}]
+
+$q =$ _[{{q}}]
+
+$f(3) =$ _[{{c}}]
+#| loesung
+$a = f(0) = {{a}}$. Von $x = 0$ nach $x = 2$ wird **zweimal** mit $q$ multipliziert: $q^2 = {{b}} : {{a}} = {{q*q}}$, also $q = \sqrt{ {{q*q}} } = {{q}}$ (positiv). Dann $f(3) = {{a}} \cdot {{q}}^3 = {{c}}$.
+```
+
+::: {.hint}
+Zwischen den beiden Punkten liegen zwei Schritte. Wie oft wurde also mit $q$ multipliziert?
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe
+
+Ein Blatt Papier ist $0{,}1\,\text{mm}$ dick. Wie dick wäre es nach 20-maligem Falten (jedes Mal Verdopplung)? In Metern, auf ganze Meter.
 
 ```{math-exercise}
 #| label: k10-exp-w-5
@@ -128,9 +636,9 @@ _[105] m
 ```
 
 ::: {.hint}
-$0{,}1 \cdot 2^{20}\,\text{mm}$.
+Rechne erst in Millimetern: $0{,}1 \cdot 2^{20}$.
 :::
 
 ::: {.solution}
-$2^{20} = 1\,048\,576$; $\approx 104\,858\,\text{mm} \approx 105\,\text{m}$!
+$2^{20} = 1\,048\,576$; $0{,}1 \cdot 1\,048\,576 \approx 104\,858\,\text{mm} \approx 105\,\text{m}$ – so hoch wie ein Hochhaus!
 :::

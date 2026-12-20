@@ -1,0 +1,430 @@
+---
+title: "Anwendungen und Grenzen des Modells"
+description: "Verdopplungs- und Halbwertszeit genau berechnen, Grenzen des exponentiellen Modells erkennen, gemischte Sachaufgaben."
+engine: markdown
+---
+
+Jetzt kannst du Exponentialgleichungen lösen. In dieser Lektion setzt du das ein: Du berechnest Verdopplungs- und Halbwertszeiten **genau**,
+prüfst, wo ein exponentielles Modell **aufhört, sinnvoll zu sein**, und entscheidest bei gemischten Sachaufgaben selbst, welches Werkzeug du brauchst.
+
+## 1 · Verdopplungs- und Halbwertszeit genau berechnen
+
+Bisher hast du die Verdopplungszeit durch Probieren oder mit ganzen Verdopplungen bestimmt. Mit dem Logarithmus geht es genau:
+Die Verdopplungszeit $T$ ist die Zeit, nach der $q^T = 2$ gilt; die Halbwertszeit die Zeit mit $q^T = 0{,}5$.
+
+::: {.merke}
+- Verdopplungszeit: $q^T = 2 \;\Rightarrow\; T = \dfrac{\lg(2)}{\lg(q)}$ ($q > 1$).
+- Halbwertszeit: $q^T = 0{,}5 \;\Rightarrow\; T = \dfrac{\lg(0{,}5)}{\lg(q)}$ ($0 < q < 1$).
+- Umgekehrt: Aus der Verdopplungszeit $T$ folgt $q = 2^{1/T}$, aus der Halbwertszeit $q = 0{,}5^{1/T}$.
+- Nach der Zeit $t$ ist der Bestand das $2^{t/T}$-Fache (Verdopplung) bzw. das $0{,}5^{t/T}$-Fache (Halbierung).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Verdopplungszeit bei 5 % Wachstum"}
+Ein Kapital wächst um $5\,\%$ pro Jahr. Nach wie vielen Jahren hat es sich verdoppelt?
+
+::: {.schritt frage="Welche Gleichung beschreibt „verdoppelt“?"}
+$q = 1{,}05$. Der Anfangswert ist egal – es soll das Doppelte herauskommen: $1{,}05^T = 2$.
+:::
+
+::: {.schritt frage="Wie löst du sie?"}
+Der Logarithmus fragt „$1{,}05$ hoch wie viel ergibt $2$?“: $T = \dfrac{\lg(2)}{\lg(1{,}05)} = \dfrac{0{,}3010}{0{,}02119} \approx 14{,}21$.
+:::
+
+::: {.schritt}
+**Antwort:** Etwa $14{,}2$ Jahre. Zum Vergleich: Beim Probieren in Lektion 4 hast du gesehen, dass nach $14$ Jahren noch nicht ganz verdoppelt ist ($1{,}05^{14} \approx 1{,}98$) und nach $15$ Jahren schon mehr ($\approx 2{,}08$). Das passt.
+
+::: {.warum}
+Faustregel: Die Verdopplungszeit ist ungefähr $\frac{70}{p}$ Jahre. Bei $5\,\%$ sind das $\frac{70}{5} = 14$ Jahre – nah an $14{,}2$.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Verdopplungszeit aus Prozentsatz
+
+```{math-exercise}
+#| label: k10-exp-a-1
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   p = {3, 4, 5, 6, 8, 10}
+#|   q = round(1 + p/100, 2)
+#|   T = p == 3 and 23.45 or (p == 4 and 17.67 or (p == 5 and 14.21 or (p == 6 and 11.9 or (p == 8 and 9.01 or 7.27))))
+Ein Bestand wächst jede Woche um ${{p}}\,\%$. Berechne seine Verdopplungszeit (auf zwei Nachkommastellen, in Wochen).
+
+$T \approx$ _[{{T}}] Wochen
+#| loesung
+$q = {{q}}$ und $q^T = 2$. Also $T = \dfrac{\lg(2)}{\lg({{q}})} \approx {{T}}$.
+```
+
+::: {.hint}
+Die Verdopplungszeit löst die Gleichung $q^T = 2$.
+:::
+
+**Aufgabe 2** ★★ Halbwertszeit aus Prozentsatz
+
+```{math-exercise}
+#| label: k10-exp-a-2
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   p = {5, 10, 15, 20, 30}
+#|   q = round(1 - p/100, 2)
+#|   T = p == 5 and 13.51 or (p == 10 and 6.58 or (p == 15 and 4.27 or (p == 20 and 3.11 or 1.94)))
+Eine Substanz nimmt pro Tag um ${{p}}\,\%$ ab. Berechne ihre Halbwertszeit (auf zwei Nachkommastellen, in Tagen).
+
+$T \approx$ _[{{T}}] Tage
+#| loesung
+$q = {{q}}$ und $q^T = 0{,}5$. Also $T = \dfrac{\lg(0{,}5)}{\lg({{q}})} \approx {{T}}$. Beide Logarithmen sind negativ, das Ergebnis ist positiv.
+```
+
+::: {.hint}
+Löse $q^T = 0{,}5$. Dein Taschenrechner zeigt für $\lg$ von Zahlen kleiner 1 negative Werte – das ist richtig so.
+:::
+
+**Aufgabe 3** ★★ Prozentsatz aus Verdopplungszeit
+
+```{math-exercise}
+#| label: k10-exp-a-3
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   T = {2, 3, 5, 7, 10}
+#|   p = round(100*(2^(1/T) - 1), 2)
+Die Zahl der Nutzer einer Plattform verdoppelt sich alle ${{T}}$ Tage. Um wie viel Prozent wächst sie pro Tag (auf $0{,}1\,\%$ gerundet)?
+
+_[{{p}}] %
+#| loesung
+Nach ${{T}}$ Tagen gilt $q^{ {{T}} } = 2$, also $q = 2^{1/{{T}}} \approx {{round(2^(1/T), 4)}}$. Das sind ${{p}}\,\%$ Zunahme pro Tag.
+```
+
+::: {.hint}
+Aus $q^T = 2$ folgt $q = 2^{1/T}$. Tippe den Bruch $1/T$ in Klammern in den Taschenrechner.
+:::
+
+**Aufgabe 4** ★★ 🦠 Ausbruch
+
+```{math-exercise}
+#| label: k10-exp-a-4
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = {100, 200, 500}
+#|   T = {3, 4, 5}
+#|   k = {4.3, 5.6, 6.4}
+#|   t = round(k*T, 1)
+#|   c = round(a*2^k, 0)
+Bei einem Ausbruch einer Erkältungswelle verdoppelt sich die Zahl der Erkrankten ungebremst alle ${{T}}$ Tage. Es gibt anfangs ${{a}}$ Fälle. Nach wie vielen Tagen sind es ${{c}}$ Fälle (auf $0{,}1$ Tage genau)?
+
+_[{{t}}] Tage
+#| loesung
+${{a}} \cdot 2^{t/{{T}}} = {{c}}$, also $2^{t/{{T}}} = {{c}} : {{a}}$. Logarithmus: $\frac{t}{ {{T}} } = \frac{\lg({{c}} : {{a}})}{\lg(2)} \approx {{k}}$. Also $t \approx {{k}} \cdot {{T}} = {{t}}$ Tage.
+```
+
+::: {.hint}
+Erst die Gleichung aufstellen und durch den Anfangswert teilen. Beachte: Die Hochzahl ist $\frac{t}{T}$, nicht $t$. Zum Schluss mit $T$ multiplizieren.
+:::
+
+**Aufgabe 5** ★★★ 💊 Wann bleibt nur noch ein Anteil?
+
+```{math-exercise}
+#| label: k10-exp-a-5
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   T = {4, 6, 8}
+#|   t = {5.5, 9.5, 13, 17.5, 21}
+#|   r = round(100*0.5^(t/T), 2)
+Ein Wirkstoff hat eine Halbwertszeit von ${{T}}$ Stunden. Nach wie vielen Stunden sind nur noch ${{r}}\,\%$ der Anfangsmenge im Körper (auf $0{,}1$ Stunden genau)?
+
+_[{{t}}] Stunden
+#| loesung
+$0{,}5^{t/{{T}}} = {{round(r/100, 4)}}$. Mit dem Logarithmus: $\frac{t}{ {{T}} } = \frac{\lg({{round(r/100, 4)}})}{\lg(0{,}5)}$, also $t = {{T}} \cdot \frac{\lg({{round(r/100, 4)}})}{\lg(0{,}5)} \approx {{t}}$ Stunden.
+```
+
+::: {.hint}
+Schreibe den Anteil als Dezimalzahl und löse $0{,}5^{t/T} = \text{Anteil}$. Die Hochzahl ist wieder $\frac{t}{T}$.
+:::
+
+## 2 · Grenzen des exponentiellen Modells
+
+Eine Exponentialfunktion wächst **über jede Grenze**. Aber in der Wirklichkeit gibt es immer Grenzen: Der Teich ist nur so groß, es gibt nur $8$ Milliarden Menschen,
+das Futter wird knapp. Ein exponentielles Modell passt deshalb meist nur für einen **begrenzten Zeitraum**. Als Rechnerin oder Rechner prüfst du:
+**Liefert das Modell Werte, die in der Wirklichkeit unmöglich sind?** Dann ist die Grenze des Modells erreicht.
+
+::: {.merke}
+Ein Modell $f(x) = a \cdot q^x$ ist **gültig**, solange seine Werte sinnvoll bleiben (kleiner als der Platz, die Bevölkerung, die Menge der Nahrung …).
+Typisch: Am Anfang wächst es fast exponentiell, später flacht es ab („Sättigung“).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wann ist der Teich voll?"}
+Auf einem Teich mit $1\,000\,\text{m}^2$ Fläche bedecken Wasserlinsen zu Beginn $2\,\text{m}^2$ und verdoppeln ihre Fläche täglich. Bis wann ist das Modell sinnvoll?
+
+::: {.schritt frage="Wie lautet das Modell, und welche Grenze gibt es?"}
+$f(x) = 2 \cdot 2^x$ ($x$ in Tagen). Die Fläche kann nie größer als $1\,000\,\text{m}^2$ sein.
+:::
+
+::: {.schritt frage="Wann erreicht das Modell diese Grenze?"}
+$2 \cdot 2^x = 1\,000 \Rightarrow 2^x = 500 \Rightarrow x = \dfrac{\lg(500)}{\lg(2)} \approx 8{,}97$.
+:::
+
+::: {.schritt frage="Was bedeutet das?"}
+Nach etwa $9$ Tagen ist der Teich voll. Das Modell würde nach $10$ Tagen $2 \cdot 2^{10} = 2\,048\,\text{m}^2$ ergeben – das ist mehr als der Teich groß ist, also **unmöglich**. Das Modell gilt nur bis etwa zum 9. Tag.
+
+::: {.warum}
+Am Ende wird die Fläche nicht mehr verdoppelt, sondern die Pflanzen stoßen aneinander, Licht fehlt und das Wachstum bremst ab. Genau das kann $a \cdot q^x$ nicht abbilden.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Passt das Modell?
+
+Entscheide für jede Situation, ob ein exponentielles Modell über den genannten Zeitraum sinnvoll ist. Schreibe *ja* oder *nein*.
+
+```{math-exercise}
+#| label: k10-exp-a-6
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) Ein Guthaben mit $3\,\%$ festem Jahreszins über 5 Jahre: __[ja]
+
+b) Die Einwohnerzahl einer Insel soll mit $5\,\%$ pro Jahr über 500 Jahre wachsen: __[nein]
+
+c) Der Zerfall eines radioaktiven Stoffes über mehrere Halbwertszeiten: __[ja]
+
+d) Ein Kanal soll jede Woche um $20\,\%$ mehr Abonnenten bekommen, zehn Jahre lang: __[nein]
+```
+
+::: {.hint}
+Frage dich: Wäre das Ergebnis am Ende des Zeitraums noch möglich oder gäbe es mehr Abonnenten, Menschen … als es überhaupt gibt?
+:::
+
+::: {.solution}
+a) Zinsen sind vertraglich fest, kurzer Zeitraum: sinnvoll. b) $1{,}05^{500} \approx 4 \cdot 10^{10}$: Die Insel hätte unmöglich viele Einwohner. c) Der Zerfall folgt dem Modell sehr genau. d) $1{,}2^{520} \approx 10^{41}$: viel mehr als es Menschen gibt.
+:::
+
+**Aufgabe 7** ★★ 🧑‍🎓 Gerücht an der Schule
+
+```{math-exercise}
+#| label: k10-exp-a-7
+#| mode: numeric
+#| zufall: |
+#|   k = {9, 10, 11}
+#|   S = 2^(k-1) + 100
+Ein Gerücht verbreitet sich an einer Schule: Eine Person kennt es um 8 Uhr, danach verdoppelt sich die Zahl der Eingeweihten **jede Stunde**. An der Schule sind ${{S}}$ Personen. Nach wie vielen vollen Stunden ergibt das Modell **erstmals mehr** Eingeweihte als Personen an der Schule?
+
+_[{{k}}] Stunden
+#| loesung
+Nach $x$ Stunden kennen $2^x$ Personen das Gerücht. Zweierpotenzen: $2^{ {{k - 1}} } = {{2^(k-1)}}$ (zu wenig) und $2^{ {{k}} } = {{2^k}}$ (mehr als ${{S}}$). Also nach ${{k}}$ Stunden. Danach stimmt das Modell nicht mehr, denn niemand kann mehr als alle Personen kennen.
+```
+
+::: {.hint}
+Probiere Zweierpotenzen und vergleiche mit der Zahl der Personen an der Schule.
+:::
+
+**Aufgabe 8** ★★ Absurde Vorhersage
+
+```{math-exercise}
+#| label: k10-exp-a-8
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Fläche in m², Vielfaches des Teichs
+#| zufall: |
+#|   q = {1.3, 1.4, 1.5}
+#|   n = {20, 25, 30}
+#|   f = round(2*q^n, 0)
+#|   v = round(f/1000, 0)
+Auf einem Teich von $1\,000\,\text{m}^2$ wachsen Algen. Ein Modell sagt voraus: $f(x) = 2 \cdot {{q}}^x$ (Fläche in $\text{m}^2$, $x$ in Tagen). Berechne die vorhergesagte Fläche nach {{n}} Tagen und gib an, wievielmal so groß das ist wie der ganze Teich (auf ganze Zahl gerundet).
+
+Fläche: _[{{f}}] m²
+
+Vielfaches des Teichs: _[{{v}}]
+#| loesung
+$f({{n}}) = 2 \cdot {{q}}^{ {{n}} } \approx {{f}}\,\text{m}^2$. Geteilt durch $1\,000$: etwa ${{v}}$-mal der Teich. Das ist unmöglich – das Modell ist hier längst nicht mehr gültig.
+```
+
+::: {.hint}
+Setze die Anzahl der Tage in den Funktionsterm ein und teile durch die Teichfläche.
+:::
+
+**Aufgabe 9** ★★★ 📲 Mehr Nutzer als Menschen?
+
+Eine neue App hat $10\,000$ Nutzer und verdoppelt ihre Nutzerzahl alle $6$ Monate. Nach wie vielen Jahren würde die Nutzerzahl im Modell erstmals die Weltbevölkerung von $8$ Milliarden übersteigen? (Auf $0{,}1$ Jahre.) Was sagt das über das Modell?
+
+```{math-exercise}
+#| label: k10-exp-a-9
+#| mode: numeric
+#| tolerance: 0.1
+_[9.8] Jahre
+```
+
+::: {.hint}
+Stelle $10\,000 \cdot 2^{n} = 8\,000\,000\,000$ auf ($n$ = Anzahl der Verdopplungen), löse mit dem Logarithmus und rechne die Verdopplungen in Jahre um.
+:::
+
+::: {.solution}
+$2^n = 800\,000$, also $n = \frac{\lg(800\,000)}{\lg(2)} \approx 19{,}6$ Verdopplungen. Das sind $19{,}6 \cdot 6$ Monate $= 117{,}7$ Monate $\approx 9{,}8$ Jahre. Lange vorher (die Zahl der Menschen mit Smartphone ist viel kleiner) bremst das Wachstum ab – das Modell gilt nur für die Anfangsphase.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe: Das Schachbrett
+
+Auf dem ersten Feld eines Schachbretts liegt **1 Reiskorn**, auf jedem weiteren Feld doppelt so viele wie auf dem Feld davor (Feld 2: 2 Körner, Feld 3: 4 Körner, …). Auf welchem Feld liegen erstmals **mehr als eine Million** Körner?
+
+```{math-exercise}
+#| label: k10-exp-a-10
+#| mode: numeric
+Feld Nummer _[21]
+```
+
+::: {.hint}
+Auf Feld 1 sind es $2^0$ Körner. Auf welchem Feld $n$ liegen $2^{n-1}$ Körner? Wann ist das größer als $1\,000\,000$?
+:::
+
+::: {.solution}
+Auf Feld $n$ liegen $2^{n-1}$ Körner. $2^{19} = 524\,288$ (Feld 20, zu wenig), $2^{20} = 1\,048\,576$ (Feld 21, mehr als eine Million). Auf Feld 64 wären es $2^{63} \approx 9 \cdot 10^{18}$ Körner – mehr, als je Reis angebaut wurde.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir niemand, welche Rechnung dran ist. Entscheide bei jeder Aufgabe selbst: Ist Zunahme oder Abnahme gegeben?
+Suchst du einen **Wert** (einsetzen) oder eine **Zeit** (Gleichung, Logarithmus)? Ist ein Prozentsatz, ein Faktor oder eine Verdopplungs-/Halbwertszeit gegeben?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Wirkstoffdosen"}
+Ein Wirkstoff hat eine Halbwertszeit von $5$ Stunden. Um 8 Uhr werden $100\,\text{mg}$ eingenommen, um 13 Uhr weitere $100\,\text{mg}$. Wie viel Wirkstoff ist um 18 Uhr im Körper?
+
+::: {.schritt frage="Was ist gegeben, was gesucht – und wie kommst du zum Ziel?"}
+Gegeben: Halbwertszeit, zwei Zeitpunkte. Gesucht: eine **Menge** zu einem Zeitpunkt, also einsetzen und rechnen (keine Gleichung, kein Logarithmus). Wegen der zweiten Dosis in zwei Etappen rechnen.
+:::
+
+::: {.schritt frage="Wie viel ist um 13 Uhr da, bevor die zweite Dosis kommt?"}
+Von 8 bis 13 Uhr vergeht genau eine Halbwertszeit: $100 \cdot 0{,}5 = 50\,\text{mg}$. Dann die zweite Dosis: $50 + 100 = 150\,\text{mg}$.
+:::
+
+::: {.schritt frage="Und bis 18 Uhr?"}
+Wieder $5$ Stunden, eine Halbwertszeit: $150 \cdot 0{,}5 = 75\,\text{mg}$.
+:::
+
+::: {.schritt}
+Um 18 Uhr sind noch **75 mg** im Körper. Kontrolle: Jede Dosis einzeln abbauen: $100 \cdot 0{,}5^2 + 100 \cdot 0{,}5 = 25 + 50 = 75$ ✓ (die erste Dosis hatte 10 Stunden Zeit, die zweite 5).
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★★ 🦠 Neue Infektionen
+
+```{math-exercise}
+#| label: k10-exp-a-11
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {800, 1200, 2000}
+#|   p = {20, 25, 30, 40}
+#|   n = {4, 5, 6}
+#|   q = round(1 + p/100, 2)
+#|   e = round(a*q^n, 0)
+In einer Stadt gibt es ${{a}}$ Neuinfektionen pro Woche. Ohne Gegenmaßnahmen wächst die Zahl jede Woche um ${{p}}\,\%$. Wie viele Neuinfektionen pro Woche wären es nach {{n}} Wochen (auf ganze Zahl gerundet)?
+
+_[{{e}}] Neuinfektionen
+#| loesung
+Zunahme um ${{p}}\,\%$: $q = {{q}}$. Wert gesucht, also einsetzen: ${{a}} \cdot {{q}}^{ {{n}} } \approx {{e}}$.
+```
+
+::: {.hint}
+Gesucht ist ein Wert nach einer bekannten Zeit: Faktor bestimmen und einsetzen.
+:::
+
+**Aufgabe 12** ★★ 🔍 Abo-Preise im Vergleich
+
+```{math-exercise}
+#| label: k10-exp-a-12
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: Anbieter A, Anbieter B
+Zwei Streamingdienste kosten heute je $9{,}99\,€$ pro Monat. Anbieter A erhöht den Preis jedes Jahr um $2\,€$, Anbieter B jedes Jahr um $8\,\%$. Wie viel kostet es bei jedem Anbieter nach 10 Jahren (auf Cent gerundet)?
+
+Anbieter A: _[29.99] €
+
+Anbieter B: _[21.57] €
+```
+
+::: {.hint}
+Bei einem der beiden Anbieter kommt jedes Jahr derselbe Betrag dazu, beim anderen derselbe Faktor.
+:::
+
+::: {.solution}
+A (linear): $9{,}99 + 10 \cdot 2 = 29{,}99\,€$. B (exponentiell): $9{,}99 \cdot 1{,}08^{10} \approx 21{,}57\,€$. A steigt anfangs schneller (jedes Jahr $+2\,€$ gegenüber $+0{,}80\,€$ bei B), aber B holt nach etwa 22 Jahren auf und wird danach immer teurer.
+:::
+
+**Aufgabe 13** ★★★ 🛴 Wann ist der Roller zu wenig wert?
+
+```{math-exercise}
+#| label: k10-exp-a-13
+#| mode: numeric
+#| zufall: |
+#|   a = {1800, 2400, 3000}
+#|   p = {10, 12, 15}
+#|   x = {4.3, 6.6, 8.4, 10.7}
+#|   q = round(1 - p/100, 2)
+#|   c = round(a*q^x, 0)
+Ein E-Roller kostet neu ${{a}}\,€$ und verliert jedes Jahr ${{p}}\,\%$ seines Werts. Nach wie vielen **vollen** Jahren ist er erstmals weniger als ${{c}}\,€$ wert?
+
+_[{{ceil(x)}}] Jahre
+#| loesung
+$q = {{q}}$. ${{a}} \cdot {{q}}^x = {{c}}$, also ${{q}}^x = {{c}} : {{a}}$ und $x = \dfrac{\lg({{c}} : {{a}})}{\lg({{q}})} \approx {{x}}$. Nach ${{ceil(x)}}$ vollen Jahren ist der Wert zum ersten Mal unter ${{c}}\,€$.
+```
+
+::: {.hint}
+Stelle die Gleichung für den Zeitpunkt auf, an dem genau der Zielwert erreicht ist, und runde das Ergebnis passend: Es sind „volle Jahre“, und der Wert soll *kleiner* als das Ziel sein.
+:::
+
+**Aufgabe 14** ★★★ 🥛 Haltbarkeit
+
+```{math-exercise}
+#| label: k10-exp-a-14
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {20, 50, 100}
+#|   T = {20, 30}
+#|   k = {7.3, 8.6, 9.4, 10.7}
+#|   c = round(a*2^k, 0)
+#|   t = round(k*T, 1)
+In einer Milchprobe befinden sich anfangs ${{a}}$ Keime (in einer Messeinheit). Sie verdoppeln sich alle ${{T}}$ Minuten. Ab ${{c}}$ Keimen gilt die Probe als verdorben. Nach wie vielen Minuten ist das erreicht (auf ganze Minuten)?
+
+_[{{t}}] Minuten
+#| loesung
+${{a}} \cdot 2^{t/{{T}}} = {{c}}$, also $2^{t/{{T}}} = {{c}} : {{a}}$. Logarithmus: $\frac{t}{ {{T}} } = \frac{\lg({{c}} : {{a}})}{\lg(2)} \approx {{k}}$. Also $t \approx {{k}} \cdot {{T}} = {{t}}$ Minuten.
+```
+
+::: {.hint}
+Die Hochzahl ist die Zahl der Verdopplungen, $\frac{t}{T}$. Berechne diese zuerst, dann die Zeit.
+:::
+
+**Aufgabe 15** ★★★ ☕ Zwei Dosen Koffein
+
+```{math-exercise}
+#| label: k10-exp-a-15
+#| mode: numeric
+#| zufall: |
+#|   a = {80, 100, 120, 160}
+#|   b = {60, 80, 100}
+#|   z = (a/2 + b)/2
+Koffein hat im Körper eine Halbwertszeit von $5$ Stunden. Um 8 Uhr nimmst du ${{a}}\,\text{mg}$ zu dir, um 13 Uhr weitere ${{b}}\,\text{mg}$. Wie viel Koffein ist um 18 Uhr im Körper?
+
+_[{{z}}] mg
+#| loesung
+Bis 13 Uhr: eine Halbwertszeit, ${{a}} : 2 = {{a/2}}$ mg. Dazu die zweite Dosis: ${{a/2}} + {{b}} = {{a/2 + b}}$ mg. Bis 18 Uhr: wieder eine Halbwertszeit, ${{a/2 + b}} : 2 = {{z}}$ mg.
+```
+
+::: {.hint}
+Rechne in zwei Etappen: erst bis zur zweiten Einnahme, dann bis zum Zielzeitpunkt. Die zweite Dosis wird erst *nach* dem Abbau addiert.
+:::

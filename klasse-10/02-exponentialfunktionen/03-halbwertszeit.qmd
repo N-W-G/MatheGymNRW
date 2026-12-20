@@ -1,0 +1,378 @@
+---
+title: "Verdopplungszeit und Halbwertszeit"
+description: "Wie lange dauert es, bis sich ein Bestand verdoppelt oder halbiert? Rechnen mit festen Zeitschritten."
+engine: markdown
+---
+
+Bei exponentiellem Wachstum ist die Frage „Wie viel Prozent pro Tag?“ nicht die einzige sinnvolle. Oft fragt man anders:
+**Wie lange dauert es, bis sich der Bestand verdoppelt?** Bei einer Abnahme: **Wie lange, bis nur noch die Hälfte da ist?**
+Das Schöne: Diese Zeit ist bei exponentiellen Vorgängen **immer gleich lang**, egal wo du anfängst.
+
+## 1 · Verdopplungszeit
+
+::: {.merke}
+Die **Verdopplungszeit** $T$ ist die Zeit, in der sich ein Bestand verdoppelt.
+
+Nach der Zeit $t$ gibt es $n = \dfrac{t}{T}$ Verdopplungen:
+$\;\text{Bestand}(t) = a \cdot 2^{\,t/T}$ ($a$ = Anfangsbestand).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Bakterien verdoppeln sich alle 3 Stunden"}
+Eine Kultur startet mit $300$ Bakterien, die Verdopplungszeit beträgt $3$ Stunden. Wie viele Bakterien sind es nach $12$ Stunden? Wann sind es erstmals mehr als $10\,000$?
+
+::: {.schritt frage="Wie viele Verdopplungen passen in 12 Stunden?"}
+$n = \frac{12}{3} = 4$ Verdopplungen.
+:::
+
+::: {.schritt frage="Wie rechnest du ohne Formel?"}
+Verdopple Schritt für Schritt:
+
+| Zeit | 0 h | 3 h | 6 h | 9 h | 12 h | 15 h | 18 h |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Bakterien | 300 | 600 | 1 200 | 2 400 | 4 800 | 9 600 | 19 200 |
+
+Nach $12$ Stunden sind es **4 800**. Mit Formel: $300 \cdot 2^4 = 300 \cdot 16 = 4\,800$.
+:::
+
+::: {.schritt frage="Wann ist die Grenze 10 000 überschritten?"}
+Aus der Tabelle: nach $15$ h sind es $9\,600$ (noch zu wenig), nach $18$ h sind es $19\,200$ (mehr als genug). Die Grenze $10\,000$ wird also **kurz nach 15 Stunden** überschritten.
+
+::: {.warum}
+Mit ganzen Verdopplungen kannst du nur eingrenzen: „Zwischen 15 h und 18 h.“ Wann genau die $10\,000$ erreicht werden, bekommst du später mit dem Logarithmus.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🧫 Zellkultur
+
+```{math-exercise}
+#| label: k10-exp-h-1
+#| mode: numeric
+#| field-labels: Verdopplungen, Zellen
+#| zufall: |
+#|   a = {100, 200, 500}
+#|   T = {2, 3, 4, 6}
+#|   k = {3, 4, 5}
+#|   t = k*T
+#|   e = a*2^k
+Eine Zellkultur startet mit ${{a}}$ Zellen. Die Zellen verdoppeln sich alle ${{T}}$ Stunden. Wie viele Verdopplungen finden in ${{t}}$ Stunden statt, und wie viele Zellen sind es dann?
+
+Verdopplungen: _[{{k}}]
+
+Zellen: _[{{e}}]
+#| loesung
+${{t}} : {{T}} = {{k}}$ Verdopplungen. Zellen: ${{a}} \cdot 2^{ {{k}} } = {{a}} \cdot {{2^k}} = {{e}}$.
+```
+
+::: {.hint}
+Teile die Gesamtzeit durch die Verdopplungszeit.
+:::
+
+**Aufgabe 2** ★★ 🥛 Wie lange bis zum Vielfachen?
+
+```{math-exercise}
+#| label: k10-exp-h-2
+#| mode: numeric
+#| zufall: |
+#|   T = {20, 30, 40, 60}
+#|   k = {2, 3, 4, 5}
+#|   f = 2^k
+#|   t = k*T
+Bakterien im Joghurt verdoppeln sich unter günstigen Bedingungen alle ${{T}}$ Minuten. Nach wie vielen Minuten hat sich ihre Zahl auf das {{f}}-Fache erhöht?
+
+_[{{t}}] Minuten
+#| loesung
+${{f}} = 2^{ {{k}} }$, also ${{k}}$ Verdopplungen. Zeit: ${{k}} \cdot {{T}} = {{t}}$ Minuten.
+```
+
+::: {.hint}
+Wie oft musst du verdoppeln, um auf das gewünschte Vielfache zu kommen? Probiere $2, 4, 8, \ldots$
+:::
+
+**Aufgabe 3** ★★ Verdopplungszeit bestimmen
+
+```{math-exercise}
+#| label: k10-exp-h-3
+#| mode: numeric
+#| zufall: |
+#|   a = {300, 500, 1000}
+#|   k = {3, 4, 5}
+#|   T = {3, 4, 5, 6}
+#|   t = k*T
+#|   e = a*2^k
+Eine Lernplattform hatte zu Beginn ${{a}}$ Nutzer und nach ${{t}}$ Wochen ${{e}}$ Nutzer. Die Nutzerzahl wächst exponentiell. Wie lang ist die Verdopplungszeit?
+
+_[{{T}}] Wochen
+#| loesung
+${{e}} : {{a}} = {{2^k}} = 2^{ {{k}} }$, es gab also ${{k}}$ Verdopplungen in ${{t}}$ Wochen. Eine Verdopplung dauert ${{t}} : {{k}} = {{T}}$ Wochen.
+```
+
+::: {.hint}
+Um welchen Faktor ist die Zahl insgesamt gewachsen? Wie viele Verdopplungen entspricht das?
+:::
+
+**Aufgabe 4** ★★ 📈 Nicht ganze Verdopplungen
+
+```{math-exercise}
+#| label: k10-exp-h-4
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {400, 600, 800}
+#|   T = {4, 6, 8}
+#|   t = 2.5*T
+#|   e = round(a*2^2.5, 0)
+Ein Kanal hat ${{a}}$ Abonnenten und verdoppelt seine Zahl alle ${{T}}$ Wochen. Wie viele Abonnenten hat er nach ${{t}}$ Wochen (auf ganze Zahl gerundet)? Rechne mit $a \cdot 2^{t/T}$.
+
+_[{{e}}] Abonnenten
+#| loesung
+$\frac{t}{T} = \frac{ {{t}} }{ {{T}} } = 2{,}5$ Verdopplungen. ${{a}} \cdot 2^{2{,}5} \approx {{e}}$.
+```
+
+::: {.hint}
+Die Hochzahl muss keine ganze Zahl sein: Gib sie als $2{,}5$ in den Taschenrechner ein.
+:::
+
+**Aufgabe 5** ★★★ 💶 Verdopplungszeit beim Sparen (Probieren)
+
+```{math-exercise}
+#| label: k10-exp-h-5
+#| mode: numeric
+#| zufall: |
+#|   p = {4, 5, 6, 8, 10, 12}
+#|   q = round(1 + p/100, 2)
+#|   n = p == 4 and 18 or (p == 5 and 15 or (p == 6 and 12 or (p == 8 and 10 or (p == 10 and 8 or 7))))
+#|   v = round(q^n, 3)
+#|   w = round(q^(n-1), 3)
+Ein Kapital wird mit ${{p}}\,\%$ pro Jahr verzinst (Zinseszins). Nach wie vielen **vollen Jahren** hat es sich erstmals mehr als verdoppelt? Probiere mit dem Taschenrechner: Für welches $n$ ist $q^n > 2$?
+
+_[{{n}}] Jahre
+#| loesung
+$q = {{q}}$. Probieren: ${{q}}^{ {{n - 1}} } \approx {{w}}$ (noch kleiner als 2), ${{q}}^{ {{n}} } \approx {{v}}$ (größer als 2). Also nach ${{n}}$ Jahren.
+```
+
+::: {.hint}
+Potenziere $q$ so lange, bis der Wert über 2 liegt. Starte mit einem Schätzwert und gehe in Einerschritten weiter.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Der Seerosenteich
+
+Auf einem Teich verdoppelt sich die von Seerosen bedeckte Fläche **jeden Tag**. Am 30. Tag ist der Teich ganz bedeckt. Am wievielten Tag war er nur zur Hälfte, am wievielten nur zu einem Viertel bedeckt?
+
+```{math-exercise}
+#| label: k10-exp-h-6
+#| mode: numeric
+#| field-labels: Hälfte, Viertel
+Zur Hälfte bedeckt am Tag _[29]
+
+zu einem Viertel bedeckt am Tag _[28]
+```
+
+::: {.hint}
+Denke rückwärts: Was passiert an dem Tag *vor* „ganz bedeckt“?
+:::
+
+::: {.solution}
+Weil sich die Fläche täglich verdoppelt, war sie einen Tag vor dem vollen Teich halb so groß: Tag 29. Zwei Tage vorher war es ein Viertel: Tag 28. Das Wachstum wirkt am Ende dramatisch – am Tag 25 sind erst gut 3 % bedeckt.
+:::
+
+## 2 · Halbwertszeit
+
+::: {.merke}
+Die **Halbwertszeit** $T$ ist die Zeit, in der sich eine Menge halbiert.
+
+Nach der Zeit $t$ gibt es $n = \dfrac{t}{T}$ Halbierungen:
+$\;\text{Menge}(t) = a \cdot \left(\dfrac{1}{2}\right)^{t/T} = a \cdot 0{,}5^{\,t/T}$.
+
+Der Wachstumsfaktor pro Zeiteinheit ist $q = 0{,}5^{\,1/T}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Koffein im Körper"}
+Ein Energy-Getränk bringt $160\,\text{mg}$ Koffein in den Körper. Die Halbwertszeit im Körper beträgt $5$ Stunden. Wie viel ist nach $15$ Stunden noch da? Und nach $8$ Stunden?
+
+::: {.schritt frage="Wie viele Halbierungen sind es in 15 Stunden?"}
+$n = \frac{15}{5} = 3$ Halbierungen.
+:::
+
+::: {.schritt frage="Wie sieht das in Zahlen aus?"}
+$160 \to 80 \to 40 \to 20$ (jeweils nach $5$ Stunden die Hälfte). Nach $15$ Stunden sind noch **20 mg** da.
+
+Mit Formel: $160 \cdot 0{,}5^3 = 160 \cdot 0{,}125 = 20$.
+:::
+
+::: {.schritt frage="Und nach 8 Stunden? Das ist keine ganze Zahl von Halbierungen."}
+$n = \frac{8}{5} = 1{,}6$ Halbierungen. Die Formel funktioniert trotzdem: $160 \cdot 0{,}5^{1{,}6} \approx 160 \cdot 0{,}330 = 52{,}8$. Nach $8$ Stunden sind noch etwa **53 mg** da.
+
+::: {.warum}
+Zur Kontrolle: nach $5$ h sind es $80$ mg, nach $10$ h $40$ mg. $8$ Stunden liegen dazwischen, und $53$ mg liegt zwischen $80$ und $40$ – das passt.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ ☕ Koffein
+
+```{math-exercise}
+#| label: k10-exp-h-7
+#| mode: numeric
+#| field-labels: Halbierungen, Rest in mg
+#| zufall: |
+#|   a = {80, 160, 240, 320}
+#|   T = {4, 5, 6}
+#|   k = {2, 3, 4}
+#|   t = k*T
+#|   e = a/2^k
+Nach dem Genuss mehrerer Tassen Kaffee sind ${{a}}\,\text{mg}$ Koffein im Körper. Die Halbwertszeit beträgt ${{T}}$ Stunden. Wie viele Halbierungen finden in ${{t}}$ Stunden statt, und wie viel Koffein ist dann noch im Körper?
+
+Halbierungen: _[{{k}}]
+
+Rest: _[{{e}}] mg
+#| loesung
+${{t}} : {{T}} = {{k}}$ Halbierungen. Rest: ${{a}} \cdot 0{,}5^{ {{k}} } = {{a}} : {{2^k}} = {{e}}$ (mg).
+```
+
+::: {.hint}
+Halbieren heißt durch 2 teilen – so oft, wie die Halbwertszeit in die Gesamtzeit passt.
+:::
+
+**Aufgabe 8** ★ Halbwertszeit ablesen
+
+```{math-exercise}
+#| label: k10-exp-h-8
+#| mode: numeric
+#| zufall: |
+#|   m = {480, 640, 960}
+#|   T = {6, 9, 12}
+#|   t2 = 2*T
+#|   m1 = m/2
+#|   m2 = m/4
+Die Menge eines Stoffes wird gemessen: Zu Beginn (0 h) sind es ${{m}}\,\text{g}$, nach ${{T}}$ Stunden ${{m1}}\,\text{g}$ und nach ${{t2}}$ Stunden ${{m2}}\,\text{g}$. Wie groß ist die Halbwertszeit?
+
+_[{{T}}] Stunden
+#| loesung
+In ${{T}}$ Stunden sinkt die Menge von ${{m}}$ auf ${{m1}}$ (halbiert), in den nächsten ${{T}}$ Stunden von ${{m1}}$ auf ${{m2}}$ (wieder halbiert). Halbwertszeit: ${{T}}$ Stunden.
+```
+
+::: {.hint}
+Suche zwei Werte, von denen der zweite genau die Hälfte des ersten ist, und lies die Zeitspanne dazwischen ab.
+:::
+
+**Aufgabe 9** ★★ ☢️ Nicht ganze Halbwertszeiten
+
+```{math-exercise}
+#| label: k10-exp-h-9
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = {20, 40, 80}
+#|   T = {3, 6, 8}
+#|   t = 1.5*T
+#|   e = round(a*0.5^1.5, 1)
+Ein radioaktives Präparat hat anfangs eine Masse von ${{a}}\,\text{g}$ und eine Halbwertszeit von ${{T}}$ Tagen. Wie viel Gramm sind nach ${{t}}$ Tagen noch vorhanden (auf $0{,}1\,\text{g}$ gerundet)?
+
+_[{{e}}] g
+#| loesung
+$\frac{t}{T} = \frac{ {{t}} }{ {{T}} } = 1{,}5$ Halbwertszeiten. ${{a}} \cdot 0{,}5^{1{,}5} \approx {{e}}$ (g).
+```
+
+::: {.hint}
+Die Anzahl der Halbwertszeiten ist $t : T$ und muss keine ganze Zahl sein.
+:::
+
+**Aufgabe 10** ★★ 💊 Medikament
+
+```{math-exercise}
+#| label: k10-exp-h-10
+#| mode: numeric
+#| field-labels: noch im Körper, abgebaut
+#| zufall: |
+#|   a = {240, 400, 800}
+#|   T = {4, 6}
+#|   k = {2, 3}
+#|   t = k*T
+#|   e = round(100/2^k, 1)
+#|   r = round(100 - 100/2^k, 1)
+Der Wirkstoff eines Schmerzmittels hat eine Halbwertszeit von ${{T}}$ Stunden. Nach der Einnahme von ${{a}}\,\text{mg}$ vergehen ${{t}}$ Stunden. Wie viel Prozent des Wirkstoffs sind dann noch im Körper, wie viel Prozent sind abgebaut?
+
+noch im Körper: _[{{e}}] %
+
+abgebaut: _[{{r}}] %
+#| loesung
+${{t}} : {{T}} = {{k}}$ Halbierungen: ${{k}}$-mal die Hälfte ergibt $\frac{1}{ {{2^k}} } = {{e}}\,\%$ der Anfangsmenge. Abgebaut: $100\,\% - {{e}}\,\% = {{r}}\,\%$. (Die Menge ${{a}}\,\text{mg}$ wird dafür nicht gebraucht.)
+```
+
+::: {.hint}
+Rechne mit 100 % als Anfangsmenge und halbiere so oft, wie es Halbwertszeiten gibt.
+:::
+
+**Aufgabe 11** ★★★ Wann ist der Wert unterschritten?
+
+```{math-exercise}
+#| label: k10-exp-h-11
+#| mode: numeric
+#| zufall: |
+#|   m = {5, 10, 25}
+#|   k = {3, 4, 5}
+#|   T = {4, 5, 6}
+#|   a = m*2^k
+#|   g = m + 1
+#|   t = k*T
+Der Körper baut einen Wirkstoff mit einer Halbwertszeit von ${{T}}$ Stunden ab. Zu Beginn sind ${{a}}\,\text{mg}$ im Blut. Nach wie vielen Stunden ist die Menge erstmals **unter** ${{g}}\,\text{mg}$ gesunken? Das passiert genau nach einer ganzen Zahl von Halbwertszeiten.
+
+_[{{t}}] Stunden
+#| loesung
+Halbiere Schritt für Schritt, bis die Menge unter ${{g}}$ liegt. Nach ${{k - 1}}$ Halbierungen sind es ${{2*m}}\,\text{mg}$ (noch zu viel), nach ${{k}}$ Halbierungen ${{m}}\,\text{mg}$ (unter ${{g}}$). Zeit: ${{k}} \cdot {{T}} = {{t}}$ Stunden.
+```
+
+::: {.hint}
+Halbiere die Menge Schritt für Schritt (Tabelle) und zähle die Halbierungen, bis die Grenze unterschritten ist.
+:::
+
+**Aufgabe 12** ★★★ Abnahme pro Stunde
+
+```{math-exercise}
+#| label: k10-exp-h-12
+#| mode: numeric
+#| tolerance: 0.3
+#| zufall: |
+#|   T = {2, 4, 5, 10}
+#|   q = round(0.5^(1/T), 4)
+#|   p = round(100*(1 - 0.5^(1/T)), 2)
+Ein Stoff hat eine Halbwertszeit von ${{T}}$ Stunden. Pro Stunde wird die Menge mit einem festen Faktor $q$ multipliziert. Um wie viel Prozent nimmt die Menge **pro Stunde** ab (auf $0{,}1\,\%$ gerundet)? Rechne ohne vorzeitiges Runden.
+
+_[{{p}}] %
+#| loesung
+Nach ${{T}}$ Stunden soll $q^{ {{T}} } = 0{,}5$ gelten, also $q = 0{,}5^{1/{{T}}} \approx {{q}}$. Die Abnahme pro Stunde beträgt $1 - q \approx {{round(1 - q, 4)}}$, also etwa ${{p}}\,\%$.
+```
+
+::: {.hint}
+$q^T = 0{,}5$ bedeutet $q = 0{,}5^{1/T}$. Tippe $1/T$ in Klammern in den Taschenrechner.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Zwei Stoffe
+
+Zwei Proben haben anfangs je $80\,\text{mg}$. Probe A hat die Halbwertszeit $3$ Tage, Probe B die Halbwertszeit $4$ Tage. Wie viel mg ist von jeder Probe nach $12$ Tagen übrig?
+
+```{math-exercise}
+#| label: k10-exp-h-13
+#| mode: numeric
+#| field-labels: Probe A, Probe B
+Probe A: _[5] mg
+
+Probe B: _[10] mg
+```
+
+::: {.hint}
+Zähle für jede Probe getrennt, wie viele ihrer Halbwertszeiten in $12$ Tage passen.
+:::
+
+::: {.solution}
+A: $12 : 3 = 4$ Halbierungen: $80 \to 40 \to 20 \to 10 \to 5$. B: $12 : 4 = 3$ Halbierungen: $80 \to 40 \to 20 \to 10$. Probe B hat die längere Halbwertszeit und damit **doppelt so viel** übrig.
+:::
