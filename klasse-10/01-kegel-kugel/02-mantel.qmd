@@ -118,7 +118,7 @@ $r = 4 : 2 = 2\,\text{m}$. $s = \sqrt{2^2 + 3^2} = \sqrt{13} \approx 3{,}6\,\tex
 Die Stange liegt auf der Mantellinie. Beachte: Angegeben ist der Durchmesser.
 :::
 
-**Aufgabe 5** ★★★ Erst die Höhe, dann das Volumen
+**Aufgabe 5** ★★ Erst die Höhe, dann das Volumen
 
 ```{math-exercise}
 #| label: k10-kk-man-5
@@ -248,7 +248,7 @@ Zuerst die Mantellinie mit Pythagoras, dann Mantel plus Grundkreis.
 
 **Aufgabe 9** ★★ 🏰 Turmdach
 
-Ein Burgturm hat ein kegelförmiges Dach. Der Turm hat den Durchmesser $6\,\text{m}$, das Dach ist $4\,\text{m}$ hoch. Das Dach wird mit Schiefer gedeckt (nur der Mantel). Wie groß ist die Dachfläche? Wie viele ganze Eimer Dachfarbe braucht man, wenn ein Eimer für $8\,\text{m}^2$ reicht?
+Ein Burgturm hat ein kegelförmiges Dach. Der Turm hat den Durchmesser $6\,\text{m}$, das Dach ist $4\,\text{m}$ hoch. Das Dach wird gestrichen (nur der Mantel). Wie groß ist die Dachfläche? Wie viele ganze Eimer Dachfarbe braucht man, wenn ein Eimer für $8\,\text{m}^2$ reicht?
 
 ```{math-exercise}
 #| label: k10-kk-man-9
@@ -292,12 +292,13 @@ Setze in $M = \pi r s$ ein und teile durch $\pi r$.
 #| zufall: |
 #|   r = 2..8
 #|   s = 3..12
+#|   bedingung: s > r
 #|   k = r*(r+s)
 Ein Kegel hat die Mantellinie $s = {{s}}\,\text{cm}$ und die Oberfläche $O = {{k}}\pi\,\text{cm}^2$. Wie groß ist der Radius? (Tipp: Es kommt eine ganze Zahl heraus.)
 
 $r =$ _[{{r}}] cm
 #| loesung
-$O = \pi r\,(r + s)$ ergibt ${{k}} = r\,(r + {{s}})$, also $r^2 + {{s}}r - {{k}} = 0$. Mit der Lösungsformel (oder durch Probieren) erhält man $r = {{r}}\,\text{cm}$, denn ${{r}} \cdot {{r+s}} = {{k}}$.
+$O = \pi r\,(r + s)$ ergibt ${{k}} = r\,(r + {{s}})$, also $r^2 + {{s}}r - {{k}} = 0$. Mit der Lösungsformel (oder durch Probieren) erhält man, da ein Radius nicht negativ sein kann, $r = {{r}}\,\text{cm}$, denn ${{r}} \cdot {{r+s}} = {{k}}$.
 ```
 
 ::: {.hint}

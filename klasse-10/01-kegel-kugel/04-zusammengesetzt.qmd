@@ -286,14 +286,14 @@ Mantel großer Kegel: _[252.9] dm²
 Mantel Spitze: _[63.2] dm²
 Anstrichfläche: _[217.9] dm²
 #| loesung
-Großer Kegel: $S = \sqrt{6^2 + 12^2} = \sqrt{180} \approx 13{,}42\,\text{dm}$, $M = \pi \cdot 6 \cdot 13{,}42 \approx 252{,}9\,\text{dm}^2$. Spitze: $s = \sqrt{3^2 + 6^2} = \sqrt{45} \approx 6{,}71\,\text{dm}$, $M = \pi \cdot 3 \cdot 6{,}71 \approx 63{,}2\,\text{dm}^2$. Mantel des Stumpfs: $252{,}9 - 63{,}2 = 189{,}7\,\text{dm}^2$. Obere Fläche: $\pi \cdot 3^2 \approx 28{,}3\,\text{dm}^2$. Anstrich: $189{,}7 + 28{,}3 \approx 217{,}9\,\text{dm}^2$ (ohne Rundung genauer: $217{,}94$).
+Großer Kegel: $S = \sqrt{6^2 + 12^2} = \sqrt{180} \approx 13{,}42\,\text{dm}$, $M = \pi \cdot 6 \cdot 13{,}42 \approx 252{,}9\,\text{dm}^2$. Spitze: $s = \sqrt{3^2 + 6^2} = \sqrt{45} \approx 6{,}71\,\text{dm}$, $M = \pi \cdot 3 \cdot 6{,}71 \approx 63{,}2\,\text{dm}^2$. Mantel des Stumpfs (mit den ungerundeten Werten): $189{,}67\,\text{dm}^2$. Obere Fläche: $\pi \cdot 3^2 \approx 28{,}27\,\text{dm}^2$. Anstrich: $189{,}67 + 28{,}27 = 217{,}94$, also $\approx 217{,}9\,\text{dm}^2$.
 ```
 
 ::: {.hint}
 Der Mantel des Stumpfs ist der Mantel des großen Kegels minus der Mantel der abgeschnittenen Spitze. Den Boden streichst du nicht.
 :::
 
-**Aufgabe 11** ★★★ 🐦 Vogeltränke
+**Aufgabe 11** ★★★ ⛲ Betonbrunnen
 
 ```{math-exercise}
 #| label: k10-kk-zus-11
@@ -303,11 +303,11 @@ Der Mantel des Stumpfs ist der Mantel des großen Kegels minus der Mantel der ab
 #|   r = {3, 4, 5, 6}
 #|   h = {8, 10, 12}
 #|   O = 3*pi*r*r + 2*pi*r*h
-Eine Vogeltränke aus Beton ist ein Zylinder (Radius $r = {{r}}\,\text{dm}$, Höhe $h = {{h}}\,\text{dm}$). In die Oberseite ist eine halbkugelförmige Mulde mit demselben Radius $r$ gefräst. Wie groß ist die gesamte Oberfläche (Boden, Mantel und Mulde, auf eine Nachkommastelle)?
+Ein Brunnen aus Beton ist ein Zylinder (Radius $r = {{r}}\,\text{dm}$, Höhe $h = {{h}}\,\text{dm}$). In die Oberseite ist ein halbkugelförmiges Becken mit demselben Radius $r$ gefräst. Wie groß ist die gesamte Oberfläche (Boden, Mantel und Becken, auf eine Nachkommastelle)?
 
 $O =$ _[{{round(O,1)}}] dm²
 #| loesung
-Boden: $\pi r^2 = \pi \cdot {{r}}^2 \approx {{round(pi*r*r,1)}}\,\text{dm}^2$. Mantel: $2\pi r h \approx {{round(2*pi*r*h,1)}}\,\text{dm}^2$. Mulde (Halbkugel innen): $2\pi r^2 \approx {{round(2*pi*r*r,1)}}\,\text{dm}^2$. Die Deckfläche ist komplett weggefräst, es bleibt kein Ring übrig. $O \approx {{round(O,1)}}\,\text{dm}^2$.
+Boden: $\pi r^2 = \pi \cdot {{r}}^2 \approx {{round(pi*r*r,1)}}\,\text{dm}^2$. Mantel: $2\pi r h \approx {{round(2*pi*r*h,1)}}\,\text{dm}^2$. Becken (Halbkugel innen): $2\pi r^2 \approx {{round(2*pi*r*r,1)}}\,\text{dm}^2$. Die Deckfläche ist komplett weggefräst, es bleibt kein Ring übrig. $O \approx {{round(O,1)}}\,\text{dm}^2$.
 ```
 
 ::: {.hint}
@@ -338,7 +338,7 @@ $188{,}5 \cdot 0{,}75 \approx 141$ Tonnen
 
 ### Deine Aufgaben
 
-**Aufgabe 12** ★★ 🌕 Mond
+**Aufgabe 12** ★ 🌕 Mond
 
 Der Mond ist ungefähr eine Kugel mit dem Radius $1\,740\,\text{km}$. Wie groß ist seine Oberfläche in Millionen km² (auf eine Nachkommastelle)?
 
@@ -405,7 +405,7 @@ $V = \dfrac{1}{3}\pi \cdot 3{,}5^2 \cdot 9 \approx 115{,}5\,\text{cm}^3 = 115{,}
 Wie viele ganze Becher in den Kanister passen, ist eine Division mit anschließendem Abrunden.
 :::
 
-**Aufgabe 16** ★★★ 💧 Zisterne
+**Aufgabe 16** ★★ 💧 Zisterne
 
 Eine Zisterne hat die Form einer Halbkugel, die auf der ebenen Seite liegt (oben offen). Sie hat oben den Durchmesser $3\,\text{m}$. Wie viele Liter Wasser passen höchstens hinein (auf ganze Liter)? Wie viel Quadratmeter muss man innen abdichten (auf eine Nachkommastelle)?
 
@@ -424,19 +424,21 @@ $r = 1{,}5\,\text{m}$. Volumen: $\dfrac{2}{3}\pi \cdot 1{,}5^3 \approx 7{,}07\,\
 Eine Halbkugel hat die Hälfte der Werte einer Kugel. Bei der Fläche zählt nur die gewölbte Seite, oben ist die Zisterne offen. $1\,\text{m}^3 = 1\,000\,\text{l}$.
 :::
 
-**Aufgabe 17** ★★★ 🎾 Tennisballdose
+**Aufgabe 17** ★★★ 🥣 Suppenschüssel
 
-In einer Dose stecken drei Tennisbälle genau übereinander (Ball: Radius $3{,}3\,\text{cm}$). Die Dose ist ein Zylinder, der genau passt. Wie viel Luft (Hohlraum) bleibt in der Dose (auf ganze cm³)?
+Eine halbkugelförmige Suppenschüssel fasst genau $1$ Liter ($= 1\,000\,\text{cm}^3$). Wie groß ist der Innenradius (auf eine Nachkommastelle)? Wie viel cm² misst die Innenfläche der Schüssel (auf ganze cm²)?
 
 ```{math-exercise}
 #| label: k10-kk-zus-17
 #| mode: numeric
 #| tolerance: 1%
-Luft: _[226] cm³
+#| field-labels: Innenradius, Innenfläche
+Radius: _[7.8] cm
+Innenfläche: _[384] cm²
 #| loesung
-Die Dose hat den Radius $3{,}3\,\text{cm}$ und die Höhe $3 \cdot 6{,}6 = 19{,}8\,\text{cm}$: $V_Z = \pi \cdot 3{,}3^2 \cdot 19{,}8 \approx 677{,}3\,\text{cm}^3$. Drei Kugeln: $3 \cdot \dfrac{4}{3}\pi \cdot 3{,}3^3 \approx 451{,}6\,\text{cm}^3$. Luft: $677{,}3 - 451{,}6 \approx 226\,\text{cm}^3$ (genau ein Drittel der Dose).
+$V = \dfrac{2}{3}\pi r^3 = 1\,000$ ergibt $r^3 = \dfrac{3 \cdot 1\,000}{2\pi} \approx 477{,}5$, also $r \approx 7{,}8\,\text{cm}$. Innenfläche (nur die Halbkugelschale): $2\pi r^2 \approx 2\pi \cdot 7{,}816^2 \approx 384\,\text{cm}^2$.
 ```
 
 ::: {.hint}
-Die Dose ist drei Balldurchmesser hoch. Luft = Zylinder minus drei Kugeln.
+Stelle die Volumenformel der Halbkugel nach $r^3$ um und ziehe die dritte Wurzel. Rechne mit dem ungerundeten Radius weiter.
 :::
