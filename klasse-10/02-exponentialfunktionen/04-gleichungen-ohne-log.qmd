@@ -129,7 +129,31 @@ Stelle die Gleichung auf: Anfangswert mal Faktor hoch $x$ ergibt den Endwert.
 
 **Aufgabe 5** ★★★ Gleiche Basis
 
-Manche Gleichungen haben auf beiden Seiten verschiedene Basen, die sich aber auf **dieselbe Basis** zurückführen lassen. Beispiel: $4^x = 32$. Wegen $4 = 2^2$ und $32 = 2^5$ ist $(2^2)^x = 2^{2x} = 2^5$, also $2x = 5$ und $x = 2{,}5$.
+Manche Gleichungen haben auf beiden Seiten verschiedene Basen, die sich aber auf **dieselbe Basis** zurückführen lassen.
+
+::: {.schrittweise titel="4^x = 32 lösen"}
+Löse $4^x = 32$.
+
+::: {.schritt frage="Welche kleine Zahl steckt in beiden Zahlen?"}
+$4 = 2 \cdot 2 = 2^2$ und $32 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 2^5$. Beide sind Potenzen von $2$.
+:::
+
+::: {.schritt frage="Wie sieht die Gleichung dann aus?"}
+$(2^2)^x = 2^5$.
+:::
+
+::: {.schritt frage="Wie vereinfachst du die Potenz einer Potenz?"}
+Hochzahlen werden multipliziert: $(2^2)^x = 2^{2 \cdot x} = 2^{2x}$. (Kleines Beispiel: $(2^2)^3 = 4^3 = 64 = 2^6$, und $2 \cdot 3 = 6$.) Es entsteht $2^{2x} = 2^5$.
+:::
+
+::: {.schritt frage="Wie kommst du zu x?"}
+Gleiche Basis, gleiche Potenz: Dann müssen auch die Hochzahlen gleich sein. $2x = 5$, also $x = 2{,}5$.
+:::
+
+::: {.schritt}
+Probe: $4^{2{,}5} = 4^2 \cdot 4^{0{,}5} = 16 \cdot 2 = 32$ ✓.
+:::
+:::
 
 ```{math-exercise}
 #| label: k10-exp-e-5
@@ -179,8 +203,24 @@ $2\,000 \cdot 1{,}04^x = 3\,000$. Durch $2\,000$ teilen: $1{,}04^x = 1{,}5$.
 $1{,}04^{10} \approx 1{,}480$ (zu wenig) und $1{,}04^{11} \approx 1{,}539$ (zu viel). Also liegt $x$ zwischen $10$ und $11$.
 :::
 
+::: {.schritt frage="Wie gibst du das in den Taschenrechner ein?"}
+Tippe die Basis $1{,}04$, dann die Potenztaste ($x^y$, $y^x$ oder $\wedge$), dann die Hochzahl $10{,}3$ (mit Komma) und $=$. Bei manchen Rechnern setzt du die Hochzahl in Klammern: $1{,}04\ \wedge\ (10{,}3)$.
+:::
+
+::: {.schritt frage="Wie entscheidest du, in welche Richtung das nächste Zehntel geht?"}
+Vergleiche jeden Wert mit dem Ziel $1{,}5$. Weil $1{,}04^x$ mit wachsendem $x$ **größer** wird, gilt: Ist der Wert **zu klein**, probierst du ein **größeres** $x$; ist er **zu groß**, ein **kleineres** $x$.
+
+| $x$ | $1{,}04^x$ | Urteil | nächster Schritt |
+|---|---|---|---|
+| $10$ | $1{,}480$ | zu klein | größeres $x$ |
+| $11$ | $1{,}539$ | zu groß | kleineres $x$ |
+| $10{,}5$ | $1{,}509$ | zu groß | zwischen $10$ und $10{,}5$ |
+| $10{,}3$ | $1{,}498$ | zu klein, aber sehr nah | $10{,}4$ prüfen |
+| $10{,}4$ | $1{,}504$ | zu groß | Lösung zwischen $10{,}3$ und $10{,}4$ |
+:::
+
 ::: {.schritt frage="Wie gehst du in Zehnteln weiter?"}
-$1{,}04^{10{,}3} \approx 1{,}498$ (fast), $1{,}04^{10{,}4} \approx 1{,}504$ (etwas zu viel). Also $x \approx 10{,}3$ bis $10{,}4$.
+$1{,}04^{10{,}3} \approx 1{,}498$ (etwas zu klein) und $1{,}04^{10{,}4} \approx 1{,}504$ (etwas zu groß). Also liegt $x$ zwischen $10{,}3$ und $10{,}4$, näher an $10{,}3$. Also $x \approx 10{,}3$.
 
 ::: {.warum}
 Im Plotter siehst du das als Schnittpunkt: Die Kurve $y = 1{,}04^x$ trifft die Linie $y = 1{,}5$ bei etwa $x \approx 10{,}3$.

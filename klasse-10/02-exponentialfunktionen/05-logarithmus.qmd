@@ -135,9 +135,9 @@ $\log_b({{y}}) = {{k}}$ heißt: $b^{ {{k}} } = {{y}}$. Welche Zahl ergibt hoch $
 Schreibe die Aufgabe als Potenzgleichung $b^{\text{Hochzahl}} = \text{Zahl}$ und überlege, welche Zahl passt.
 :::
 
-**Aufgabe 5** ★★ 🧪 pH-Wert
+**Aufgabe 5** ★ 🧪 pH-Wert
 
-Chemiker beschreiben, wie sauer eine Flüssigkeit ist, mit dem pH-Wert: $\text{pH} = -\lg(c)$, wobei $c$ die Konzentration der Wasserstoff-Ionen in mol pro Liter ist.
+Chemiker beschreiben, wie sauer oder basisch eine Flüssigkeit ist, mit dem pH-Wert: $\text{pH} = -\lg(c)$, wobei $c$ die Konzentration der Wasserstoff-Ionen in mol pro Liter ist. Werte unter $7$ sind sauer, über $7$ basisch.
 
 ```{math-exercise}
 #| label: k10-exp-l-5
@@ -155,23 +155,20 @@ $\text{pH} = -\lg\!\left(10^{ -{{k}} }\right) = -(-{{k}}) = {{k}}$.
 $\lg(10^k) = k$. Beachte das Minuszeichen vor dem Logarithmus in der Formel.
 :::
 
-**Aufgabe 6** ★★★ Fehler finden
+**Aufgabe 6** ★★ Fehler finden
 
 ```{math-exercise}
 #| label: k10-exp-l-6
 #| mode: numeric
-#| field-labels: richtiger Wert, Bens Ergebnis
 #| zufall: |
 #|   q = {2, 3, 5}
 #|   k = {2, 3, 4}
 #|   y = q^k
 #|   b = q^(k-1)
 #|   bedingung: b != k
-Ben berechnet $\log_{ {{q}} }({{y}})$ so: „${{y}} : {{q}} = {{b}}$, also ist der Logarithmus ${{b}}$.“ Das ist falsch. Wie lautet der richtige Wert, und was hat Ben gerechnet?
+Ben berechnet $\log_{ {{q}} }({{y}})$ so: „${{y}} : {{q}} = {{b}}$, also ist der Logarithmus ${{b}}$.“ Das ist falsch. Wie lautet der richtige Wert?
 
 richtiger Wert: _[{{k}}]
-
-Bens Ergebnis: _[{{b}}]
 #| loesung
 Ben hat geteilt. Der Logarithmus fragt aber nach der **Hochzahl**: ${{q}}^{ {{k}} } = {{y}}$, also $\log_{ {{q}} }({{y}}) = {{k}}$. Bens Ergebnis ${{b}}$ ist ${{y}} : {{q}}$.
 ```
@@ -191,7 +188,17 @@ Dein Taschenrechner kann zwei Logarithmen: **$\log$** oder **$\lg$** (Basis $10$
 **Warum?** Aus $q^x = y$ folgt (Logarithmus auf beiden Seiten) $\lg(q^x) = \lg(y)$. Nach der Regel „**Hochzahl nach vorn**“, $\lg(q^x) = x \cdot \lg(q)$, ist $x \cdot \lg(q) = \lg(y)$, also $x = \frac{\lg(y)}{\lg(q)}$.
 :::
 
-Prüfe die Regel „Hochzahl nach vorn“ an einem Beispiel: $\lg(10^3) = 3$, und $3 \cdot \lg(10) = 3 \cdot 1 = 3$ ✓.
+::: {.warum}
+**Warum gilt „Hochzahl nach vorn“?** Jede positive Zahl $q$ lässt sich als Potenz von $10$ schreiben: $q = 10^m$, und die Hochzahl $m$ ist genau $\lg(q)$. Dann ist $q^x = (10^m)^x = 10^{m \cdot x}$ (Potenzgesetz: Hochzahlen multiplizieren). Der $\lg$ von $10^{m \cdot x}$ ist die Hochzahl $m \cdot x$, also $\lg(q^x) = x \cdot m = x \cdot \lg(q)$.
+
+Kleines Zahlenbeispiel: $q = 100 = 10^2$, also $m = 2$. Dann ist $100^3 = (10^2)^3 = 10^6$, also $\lg(100^3) = 6$, und tatsächlich $3 \cdot \lg(100) = 3 \cdot 2 = 6$ ✓.
+:::
+
+Noch ein Beispiel zur Probe: $\lg(10^3) = 3$, und $3 \cdot \lg(10) = 3 \cdot 1 = 3$ ✓.
+
+::: {.merke}
+**Nicht zwischendurch runden:** Rechne $\frac{\lg(c)}{\lg(q)}$ am besten in **einer Zeile** mit dem Taschenrechner (Zähler und Nenner in Klammern) und runde erst das Endergebnis. Wer $\lg(q)$ vorher auf drei Stellen rundet, kann im Ergebnis schon in der ersten Nachkommastelle danebenliegen.
+:::
 
 ### Vorgemacht
 
@@ -335,7 +342,7 @@ Jetzt kannst du jede Gleichung der Form $q^x = c$ lösen: Die Lösung ist per De
 2. **Logarithmus bilden** („Hochzahl gesucht“): $x = \log_q\!\left(\dfrac{c}{a}\right) = \dfrac{\lg(c/a)}{\lg(q)}$.
 3. **Probe** und Antwortsatz (bei Jahren, Tagen … sinnvoll runden).
 
-Ist $q < 1$ (Abnahme), sind $\lg(q)$ und $\lg(c/a)$ beide negativ – das Ergebnis $x$ wird trotzdem positiv.
+Ist $q < 1$ (Abnahme) und der Zielwert $c$ kleiner als der Startwert $a$ (also $c/a < 1$), sind $\lg(q)$ und $\lg(c/a)$ beide negativ – der Quotient und damit das Ergebnis $x$ wird trotzdem positiv.
 :::
 
 ### Vorgemacht

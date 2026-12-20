@@ -33,7 +33,7 @@ Der Logarithmus fragt „$1{,}05$ hoch wie viel ergibt $2$?“: $T = \dfrac{\lg(
 :::
 
 ::: {.schritt}
-**Antwort:** Etwa $14{,}2$ Jahre. Zum Vergleich: Beim Probieren in Lektion 4 hast du gesehen, dass nach $14$ Jahren noch nicht ganz verdoppelt ist ($1{,}05^{14} \approx 1{,}98$) und nach $15$ Jahren schon mehr ($\approx 2{,}08$). Das passt.
+**Antwort:** Etwa $14{,}2$ Jahre. Zum Vergleich: Beim Probieren wie in Lektion 3 (Aufgabe 5) siehst du, dass nach $14$ Jahren noch nicht ganz verdoppelt ist ($1{,}05^{14} \approx 1{,}98$) und nach $15$ Jahren schon mehr ($\approx 2{,}08$). Das passt.
 
 ::: {.warum}
 Faustregel: Die Verdopplungszeit ist ungefähr $\frac{70}{p}$ Jahre. Bei $5\,\%$ sind das $\frac{70}{5} = 14$ Jahre – nah an $14{,}2$.
@@ -191,7 +191,7 @@ Entscheide für jede Situation, ob ein exponentielles Modell über den genannten
 ```{math-exercise}
 #| label: k10-exp-a-6
 #| mode: string_ci
-#| field-labels: a, b, c, d
+#| field-labels: a, b, c, d, Begründung zu b
 a) Ein Guthaben mit $3\,\%$ festem Jahreszins über 5 Jahre: __[ja]
 
 b) Die Einwohnerzahl einer Insel soll mit $5\,\%$ pro Jahr über 500 Jahre wachsen: __[nein]
@@ -199,6 +199,8 @@ b) Die Einwohnerzahl einer Insel soll mit $5\,\%$ pro Jahr über 500 Jahre wachs
 c) Der Zerfall eines radioaktiven Stoffes über mehrere Halbwertszeiten: __[ja]
 
 d) Ein Kanal soll jede Woche um $20\,\%$ mehr Abonnenten bekommen, zehn Jahre lang: __[nein]
+
+Begründung zu b): Mit dem Taschenrechner ist $1{,}05^{500} \approx 4 \cdot 10^{x}$. Wie groß ist $x$ (ganze Zahl)? $x =$ __[10]
 ```
 
 ::: {.hint}
@@ -240,6 +242,7 @@ Probiere Zweierpotenzen und vergleiche mit der Zahl der Personen an der Schule.
 #|   n = {20, 25, 30}
 #|   f = round(2*q^n, 0)
 #|   v = round(f/1000, 0)
+#|   bedingung: f > 2000
 Auf einem Teich von $1\,000\,\text{m}^2$ wachsen Algen. Ein Modell sagt voraus: $f(x) = 2 \cdot {{q}}^x$ (Fläche in $\text{m}^2$, $x$ in Tagen). Berechne die vorhergesagte Fläche nach {{n}} Tagen und gib an, wievielmal so groß das ist wie der ganze Teich (auf ganze Zahl gerundet).
 
 Fläche: _[{{f}}] m²
@@ -409,7 +412,7 @@ ${{a}} \cdot 2^{t/{{T}}} = {{c}}$, also $2^{t/{{T}}} = {{c}} : {{a}}$. Logarithm
 Die Hochzahl ist die Zahl der Verdopplungen, $\frac{t}{T}$. Berechne diese zuerst, dann die Zeit.
 :::
 
-**Aufgabe 15** ★★★ ☕ Zwei Dosen Koffein
+**Aufgabe 15** ★★ ☕ Zwei Dosen Koffein
 
 ```{math-exercise}
 #| label: k10-exp-a-15
