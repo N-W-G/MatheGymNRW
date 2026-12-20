@@ -1,20 +1,48 @@
 ---
-title: "Pyramide, Kegel und Kugel"
-description: "Volumen von Spitzkörpern und Kugeln berechnen."
+title: "Kegel: Volumen"
+description: "Volumen von Kegeln berechnen und rückwärts nach Radius oder Höhe auflösen."
 engine: markdown
 ---
 
+Eistüte, Schultüte, Trichter, Sandhaufen: Alle sind **Kegel**. Wie bei der Pyramide gilt: Ein Kegel fasst genau **ein Drittel** des Zylinders, der dieselbe Grundfläche und dieselbe Höhe hat. In dieser Lektion berechnest du das Volumen – und drehst die Rechnung auch um.
+
+Rechne mit der **π-Taste**; wer mit $3{,}14$ rechnet, wird ebenfalls als richtig gewertet. Runde so, wie es in der Aufgabe steht.
+
+## 1 · Volumen eines Kegels
+
+{{< include _svg/kegel.html >}}
+
+Die Grundfläche ist ein Kreis mit dem Radius $r$. Die **Höhe** $h$ geht von der Spitze senkrecht zum Mittelpunkt der Grundfläche. Die schräge Strecke am Rand heißt **Mantellinie** $s$ (damit rechnen wir erst in der nächsten Lektion).
+
 ::: {.merke}
-- **Pyramide** und **Kegel**: $V = \frac13 \cdot G \cdot h$ – genau ein Drittel des passenden Prismas bzw. Zylinders.
-  Kegel: $V = \frac13 \pi r^2 h$.
-- **Kugel**: $V = \frac43 \pi r^3$, $\;O = 4\pi r^2$.
+- $V = \dfrac{1}{3} \cdot G \cdot h$ mit $G = \pi r^2$
+- also $V = \dfrac{1}{3}\,\pi r^2 h$
+- Der Radius ist der **halbe** Durchmesser.
 :::
 
-Ergebnisse runden; kleine Rundungsabweichungen werden toleriert.
+### Vorgemacht
 
-## Deine Aufgaben
+::: {.schrittweise titel="Volumen eines Kegels"}
+Ein kegelförmiger Sandhaufen hat einen Grundkreis mit dem Durchmesser $d = 8\,\text{m}$ und ist $3\,\text{m}$ hoch. Wie viel Sand liegt dort (auf eine Nachkommastelle)?
 
-**Aufgabe 1:** Eine quadratische Pyramide hat die Grundkante $6\,\text{cm}$ und die Höhe $10\,\text{cm}$. Volumen?
+::: {.schritt frage="Welcher Radius gehört zum Durchmesser?"}
+$r = d : 2 = 8\,\text{m} : 2 = 4\,\text{m}$
+:::
+
+::: {.schritt}
+Grundfläche: $G = \pi r^2 = \pi \cdot 4^2 = 16\pi\,\text{m}^2$
+:::
+
+::: {.schritt}
+$V = \dfrac{1}{3} \cdot G \cdot h = \dfrac{1}{3} \cdot 16\pi \cdot 3 = 16\pi \approx 50{,}3\,\text{m}^3$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zum Warmwerden: die Pyramide aus Klasse 9
+
+Das Drittel kennst du schon von der Pyramide: Eine quadratische Pyramide hat die Grundkante $6\,\text{cm}$ und die Höhe $10\,\text{cm}$. Volumen?
 
 ```{math-exercise}
 #| label: k10-kk-vol-1
@@ -29,7 +57,9 @@ $G = 36$.
 $\frac13 \cdot 36 \cdot 10 = 120\,\text{cm}^3$.
 :::
 
-**Aufgabe 2:** Eine Eistüte (Kegel) hat $3\,\text{cm}$ Radius und ist $12\,\text{cm}$ hoch. Wie viel passt hinein? (ganze cm³)
+**Aufgabe 2** ★ 🍦 Eistüte
+
+Eine Eistüte (Kegel) hat $3\,\text{cm}$ Radius und ist $12\,\text{cm}$ hoch. Wie viel passt hinein? (ganze cm³)
 
 ```{math-exercise}
 #| label: k10-kk-vol-2
@@ -46,26 +76,30 @@ $\frac13 \pi \cdot 9 \cdot 12$.
 $36\pi \approx 113\,\text{cm}^3$.
 :::
 
-**Aufgabe 3:** Ein Fußball hat $11\,\text{cm}$ Radius. Volumen in Litern (1 Nachkommastelle) und Oberfläche in cm² (ganze Zahl)?
+**Aufgabe 3** ★ Radius und Höhe sind gegeben
 
 ```{math-exercise}
-#| label: k10-kk-vol-3
+#| label: k10-kk-vol-6
 #| mode: numeric
 #| tolerance: 1%
-#| field-labels: V, O
-Volumen: _[5.6] Liter
-Oberfläche: _[1521] cm²
+#| zufall: |
+#|   r = 2..9
+#|   h = 3..14
+#|   V = pi*r*r*h/3
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Berechne sein Volumen auf eine Nachkommastelle.
+
+$V =$ _[{{round(V,1)}}] cm³
+#| loesung
+$V = \dfrac{1}{3} \cdot \pi \cdot {{r}}^2 \cdot {{h}} = \dfrac{1}{3} \cdot \pi \cdot {{r*r}} \cdot {{h}} \approx {{round(V,1)}}\,\text{cm}^3$.
 ```
 
 ::: {.hint}
-$\frac43 \pi \cdot 1331$; $4\pi \cdot 121$.
+Erst die Grundfläche $\pi r^2$, dann mit der Höhe malnehmen und durch $3$ teilen.
 :::
 
-::: {.solution}
-$V \approx 5\,575\,\text{cm}^3 \approx 5{,}6\,\text{l}$; $O \approx 1\,521\,\text{cm}^2$.
-:::
+**Aufgabe 4** ★ Zylinder oder Kegel?
 
-**Aufgabe 4:** Ein Zylinder und ein Kegel haben dieselbe Grundfläche und Höhe. Der Zylinder fasst $3$ Liter. Wie viel fasst der Kegel?
+Ein Zylinder und ein Kegel haben dieselbe Grundfläche und Höhe. Der Zylinder fasst $3$ Liter. Wie viel fasst der Kegel?
 
 ```{math-exercise}
 #| label: k10-kk-vol-4
@@ -80,19 +114,182 @@ Faktor $\frac13$.
 $1$ Liter.
 :::
 
-**Aufgabe 5:** ⭐ Die Erde hat etwa den Radius $6\,400\,\text{km}$, der Mond $1\,700\,\text{km}$. Wie viele Monde würden ungefähr in die Erde passen (ganze Zahl)?
+**Aufgabe 5** ★★ 🎒 Schultüte
+
+Eine Schultüte ist ein Kegel: Der Durchmesser der Öffnung beträgt $20\,\text{cm}$, die Höhe $70\,\text{cm}$. Wie viele Liter Süßigkeiten passen höchstens hinein (auf eine Nachkommastelle)? Es gilt $1\,\text{l} = 1\,000\,\text{cm}^3$.
 
 ```{math-exercise}
-#| label: k10-kk-vol-5
+#| label: k10-kk-vol-7
 #| mode: numeric
-#| tolerance: 2
-_[53]
+#| tolerance: 1%
+Süßigkeiten: _[7.3] Liter
+#| loesung
+$r = 10\,\text{cm}$, $V = \dfrac{1}{3} \cdot \pi \cdot 10^2 \cdot 70 \approx 7\,330\,\text{cm}^3 \approx 7{,}3\,\text{l}$.
 ```
 
 ::: {.hint}
-Das Verhältnis der Volumen ist $\left(\frac{6400}{1700}\right)^3$ – $\frac43\pi$ kürzt sich weg.
+Der Durchmesser ist angegeben – rechne zuerst mit dem Radius weiter. Danach von cm³ in Liter umrechnen.
 :::
 
-::: {.solution}
-$3{,}765^3 \approx 53$.
+**Aufgabe 6** ★★ 🚜 Streutrichter
+
+Der kegelförmige Salztrichter eines Streufahrzeugs hat oben einen Durchmesser von $60\,\text{cm}$ und ist $45\,\text{cm}$ tief. Wie viele Liter Streusalz passen hinein (auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k10-kk-vol-8
+#| mode: numeric
+#| tolerance: 1%
+Salz: _[42.4] Liter
+#| loesung
+$r = 30\,\text{cm}$, $V = \dfrac{1}{3} \cdot \pi \cdot 30^2 \cdot 45 \approx 42\,412\,\text{cm}^3 \approx 42{,}4\,\text{l}$.
+```
+
+::: {.hint}
+Rechne in Zentimetern und rechne das Ergebnis am Ende in Liter um.
+:::
+
+**Aufgabe 7** ★★★ 🏗️ Sand in Fuhren
+
+```{math-exercise}
+#| label: k10-kk-vol-9
+#| mode: numeric
+#| tolerance: 0.5
+#| zufall: |
+#|   d = {6, 8, 10, 12}
+#|   h = {3, 4, 5}
+#|   V = pi*(d/2)*(d/2)*h/3
+#|   bedingung: V/8 - floor(V/8) > 0.1
+#|   bedingung: V/8 - floor(V/8) < 0.9
+Auf einem Bauhof liegt ein kegelförmiger Sandhaufen mit dem Durchmesser ${{d}}\,\text{m}$ und der Höhe ${{h}}\,\text{m}$. Ein Lkw nimmt pro Fuhre $8\,\text{m}^3$ mit. Wie viele Fuhren sind nötig, um den ganzen Haufen abzufahren (Fuhren aufrunden)?
+
+Fuhren: _[{{ceil(V/8)}}]
+#| loesung
+$r = {{d/2}}\,\text{m}$, $V = \dfrac{1}{3} \cdot \pi \cdot {{d/2}}^2 \cdot {{h}} \approx {{round(V,1)}}\,\text{m}^3$. Dann $V : 8 \approx {{round(V/8,2)}}$, also {{ceil(V/8)}} Fuhren (aufgerundet, die letzte Fuhre ist nicht ganz voll).
+```
+
+::: {.hint}
+Erst das Volumen, dann durch das Fassungsvermögen teilen. Eine angebrochene Fuhre ist trotzdem eine Fuhre.
+:::
+
+## 2 · Rückwärts: Radius oder Höhe gesucht
+
+Manchmal ist das Volumen bekannt und etwas anderes fehlt. Dann stellst du die Formel um: Aus $V = \frac{1}{3}\pi r^2 h$ wird
+
+$$h = \frac{3V}{\pi r^2} \qquad\text{und}\qquad r = \sqrt{\frac{3V}{\pi h}}$$
+
+::: {.merke}
+- Höhe gesucht: $h = \dfrac{3V}{\pi r^2}$
+- Radius gesucht: $r^2 = \dfrac{3V}{\pi h}$, dann die **Wurzel** ziehen.
+- Immer: mit dem Radius rechnen, nicht mit dem Durchmesser.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Radius aus dem Volumen"}
+Ein Kegel mit der Höhe $h = 12\,\text{cm}$ hat das Volumen $V = 100\,\text{cm}^3$. Wie groß ist sein Radius (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Wie bekommst du r² allein?"}
+$V = \dfrac{1}{3}\pi r^2 h$ wird mit $3$ malgenommen und durch $\pi h$ geteilt: $r^2 = \dfrac{3V}{\pi h}$
+:::
+
+::: {.schritt}
+Zahlen einsetzen: $r^2 = \dfrac{3 \cdot 100}{\pi \cdot 12} = \dfrac{300}{37{,}70} \approx 7{,}96$
+:::
+
+::: {.schritt}
+Wurzel ziehen: $r = \sqrt{7{,}96} \approx 2{,}8\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★★ Höhe gesucht
+
+```{math-exercise}
+#| label: k10-kk-vol-10
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..8
+#|   h = 4..15
+#|   V = round(pi*r*r*h/3, 1)
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und das Volumen $V = {{V}}\,\text{cm}^3$. Wie hoch ist er (auf eine Nachkommastelle)?
+
+$h =$ _[{{h}}] cm
+#| loesung
+$h = \dfrac{3V}{\pi r^2} = \dfrac{3 \cdot {{V}}}{\pi \cdot {{r*r}}} \approx {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Löse die Formel nach $h$ auf: $V$ mal $3$, geteilt durch die Grundfläche $\pi r^2$.
+:::
+
+**Aufgabe 9** ★★ Radius gesucht, Volumen in Vielfachen von π
+
+```{math-exercise}
+#| label: k10-kk-vol-11
+#| zufall: |
+#|   r = 2..9
+#|   j = {1, 2, 3, 4}
+#|   h = 3*j
+#|   k = r*r*j
+Ein Kegel ist $h = {{h}}\,\text{cm}$ hoch und hat das Volumen $V = {{k}}\pi\,\text{cm}^3$. Wie groß ist der Radius?
+
+$r =$ _[{{r}}] cm
+#| loesung
+$V = \dfrac{1}{3}\pi r^2 h$ ergibt ${{k}}\pi = \dfrac{1}{3}\pi r^2 \cdot {{h}} = {{j}}\pi r^2$. Also $r^2 = {{r*r}}$ und $r = {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Das $\pi$ steht auf beiden Seiten und kürzt sich weg. Danach bleibt $r^2$ übrig.
+:::
+
+**Aufgabe 10** ★★★ 🥤 Trichter
+
+Ein Trichter in Kegelform ist $12\,\text{cm}$ tief und fasst genau $0{,}5$ Liter. Wie groß ist der Durchmesser der Öffnung (auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k10-kk-vol-12
+#| mode: numeric
+#| tolerance: 1%
+Durchmesser: _[12.6] cm
+#| loesung
+$V = 500\,\text{cm}^3$. $r^2 = \dfrac{3 \cdot 500}{\pi \cdot 12} \approx 39{,}8$, also $r \approx 6{,}3\,\text{cm}$ und $d = 2r \approx 12{,}6\,\text{cm}$.
+```
+
+::: {.hint}
+$0{,}5\,\text{l} = 500\,\text{cm}^3$. Gefragt ist der **Durchmesser**, nicht der Radius.
+:::
+
+**Aufgabe 11** ★★★ Fehler finden
+
+Jonas will das Volumen eines Kegels mit dem Durchmesser $10\,\text{cm}$ und der Höhe $12\,\text{cm}$ berechnen. Er schreibt: $V = \frac{1}{3} \cdot \pi \cdot 10^2 \cdot 12 \approx 1\,256{,}6\,\text{cm}^3$. Das ist zu groß. Berechne das richtige Volumen (auf eine Nachkommastelle).
+
+```{math-exercise}
+#| label: k10-kk-vol-13
+#| mode: numeric
+#| tolerance: 1%
+Richtiges Volumen: _[314.2] cm³
+#| loesung
+Jonas hat den Durchmesser statt des Radius eingesetzt. Richtig ist $r = 5\,\text{cm}$: $V = \dfrac{1}{3} \cdot \pi \cdot 5^2 \cdot 12 = 100\pi \approx 314{,}2\,\text{cm}^3$. Sein Ergebnis ist genau $4$-mal so groß, weil der Radius quadriert wird.
+```
+
+::: {.hint}
+Schau dir an, was Jonas für $r$ eingesetzt hat.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe: Das Glas ist halb voll – oder?
+
+Ein kegelförmiges Glas steht mit der Spitze nach unten. Es wird nur bis zur **halben Höhe** gefüllt. Der Wasserkegel ist dem Glas ähnlich: Sein Radius ist auch halb so groß. Wie viel Prozent des Glasvolumens sind gefüllt?
+
+```{math-exercise}
+#| label: k10-kk-vol-14
+#| mode: numeric
+Gefüllt: _[12.5] %
+#| loesung
+Radius und Höhe sind jeweils halb so groß. Das Volumen enthält $r^2 \cdot h$, also den Faktor $\left(\dfrac{1}{2}\right)^2 \cdot \dfrac{1}{2} = \dfrac{1}{8}$. Das sind $12{,}5\,\%$ – nicht $50\,\%$!
+```
+
+::: {.hint}
+Setze für das volle Glas $r$ und $h$ ein, für das halbe $\frac{r}{2}$ und $\frac{h}{2}$, und vergleiche die beiden Rechnungen.
 :::

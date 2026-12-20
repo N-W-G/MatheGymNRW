@@ -1,0 +1,442 @@
+---
+title: "Zusammengesetzte Körper"
+description: "Volumen und Oberfläche von Körpern aus Zylinder, Kegel, Halbkugel und Kugel."
+engine: markdown
+---
+
+Eistüte mit Eiskugel, Silo mit spitzem Dach, Medikamentenkapsel: Im Alltag sind Körper selten „rein“. Meist sind sie aus **Teilkörpern** zusammengesetzt, die du schon kennst. Das Rezept ist immer dasselbe: zerlegen, einzeln rechnen, zusammenführen. Bei der Oberfläche musst du dazu genau hinschauen, welche Flächen **außen** liegen.
+
+Rechne mit der **π-Taste**; wer mit $3{,}14$ rechnet, wird ebenfalls als richtig gewertet. Runde so, wie es in der Aufgabe steht.
+
+## 1 · Volumen zusammengesetzter Körper
+
+{{< include _svg/eistuete.html >}}
+
+::: {.merke}
+- Körper in bekannte Teile **zerlegen**, die Teilvolumen **addieren**.
+- Wird etwas **abgeschnitten oder ausgehöhlt**: Teilvolumen **subtrahieren**.
+- Halbkugel: $V = \dfrac{1}{2} \cdot \dfrac{4}{3}\pi r^3 = \dfrac{2}{3}\pi r^3$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Eistüte mit Eiskugel"}
+Eine Eistüte besteht aus einem Kegel mit dem Radius $r = 3\,\text{cm}$ und der Höhe $h = 10\,\text{cm}$. Obendrauf liegt eine Halbkugel Eis mit demselben Radius. Wie groß ist das gesamte Volumen (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Aus welchen Teilen besteht der Körper?"}
+Aus einem Kegel und einer Halbkugel, beide mit $r = 3\,\text{cm}$.
+:::
+
+::: {.schritt}
+Kegel: $V_K = \dfrac{1}{3}\pi \cdot 3^2 \cdot 10 = 30\pi\,\text{cm}^3$
+:::
+
+::: {.schritt}
+Halbkugel: $V_H = \dfrac{2}{3}\pi \cdot 3^3 = 18\pi\,\text{cm}^3$
+:::
+
+::: {.schritt}
+Zusammen: $V = 30\pi + 18\pi = 48\pi \approx 150{,}8\,\text{cm}^3$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🍨 Eistüte mit Halbkugel
+
+```{math-exercise}
+#| label: k10-kk-zus-1
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..5
+#|   h = 6..12
+#|   V = pi*r*r*h/3 + 2*pi*r*r*r/3
+Eine Eistüte besteht aus einem Kegel mit dem Radius $r = {{r}}\,\text{cm}$ und der Höhe $h = {{h}}\,\text{cm}$ und einer aufgesetzten Halbkugel mit demselben Radius. Wie groß ist das Gesamtvolumen (auf eine Nachkommastelle)?
+
+$V =$ _[{{round(V,1)}}] cm³
+#| loesung
+Kegel: $\dfrac{1}{3}\pi \cdot {{r}}^2 \cdot {{h}} \approx {{round(pi*r*r*h/3,1)}}\,\text{cm}^3$. Halbkugel: $\dfrac{2}{3}\pi \cdot {{r}}^3 \approx {{round(2*pi*r*r*r/3,1)}}\,\text{cm}^3$. Zusammen $V \approx {{round(V,1)}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Die Halbkugel ist die Hälfte einer Kugel: $\frac{1}{2} \cdot \frac{4}{3}\pi r^3$.
+:::
+
+{{< include _svg/silo.html >}}
+
+**Aufgabe 2** ★ 🌾 Silo mit Kegeldach
+
+```{math-exercise}
+#| label: k10-kk-zus-2
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = {2, 3, 4, 5}
+#|   h1 = 6..12
+#|   h2 = {2, 3, 4}
+#|   V = pi*r*r*h1 + pi*r*r*h2/3
+Ein Getreidesilo besteht aus einem Zylinder (Radius $r = {{r}}\,\text{m}$, Höhe $h_1 = {{h1}}\,\text{m}$) mit einem Kegel als Dach (gleicher Radius, Höhe $h_2 = {{h2}}\,\text{m}$). Wie viel Kubikmeter fasst das Silo insgesamt (auf eine Nachkommastelle)?
+
+$V =$ _[{{round(V,1)}}] m³
+#| loesung
+Zylinder: $\pi \cdot {{r}}^2 \cdot {{h1}} \approx {{round(pi*r*r*h1,1)}}\,\text{m}^3$. Kegel: $\dfrac{1}{3}\pi \cdot {{r}}^2 \cdot {{h2}} \approx {{round(pi*r*r*h2/3,1)}}\,\text{m}^3$. Zusammen $V \approx {{round(V,1)}}\,\text{m}^3$.
+```
+
+::: {.hint}
+Das Dach zählt mit zum Volumen. Zylinder: $\pi r^2 h_1$, Kegel: $\frac{1}{3}\pi r^2 h_2$.
+:::
+
+{{< include _svg/kapsel.html >}}
+
+**Aufgabe 3** ★★ 💊 Kapsel
+
+```{math-exercise}
+#| label: k10-kk-zus-3
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = {2, 3, 4}
+#|   h = {6, 8, 10, 12}
+#|   V = pi*r*r*h + 4*pi*r*r*r/3
+Eine Medikamentenkapsel besteht aus einem Zylinder (Radius $r = {{r}}\,\text{mm}$, Höhe $h = {{h}}\,\text{mm}$) und zwei Halbkugeln mit demselben Radius an den Enden. Berechne das Volumen (auf eine Nachkommastelle).
+
+$V =$ _[{{round(V,1)}}] mm³
+#| loesung
+Zwei Halbkugeln ergeben eine ganze Kugel: $\dfrac{4}{3}\pi \cdot {{r}}^3 \approx {{round(4*pi*r*r*r/3,1)}}\,\text{mm}^3$. Zylinder: $\pi \cdot {{r}}^2 \cdot {{h}} \approx {{round(pi*r*r*h,1)}}\,\text{mm}^3$. Zusammen $V \approx {{round(V,1)}}\,\text{mm}^3$.
+```
+
+::: {.hint}
+Zwei Halbkugeln mit gleichem Radius passen zu einer ganzen Kugel zusammen. Die Höhe $h$ gilt nur für den Zylinder.
+:::
+
+**Aufgabe 4** ★★ 🪵 Kugel aus dem Holzwürfel
+
+```{math-exercise}
+#| label: k10-kk-zus-4
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   a = {8, 10, 12, 14, 16}
+#|   V = a*a*a - pi*a*a*a/6
+Aus einem Holzwürfel mit der Kantenlänge ${{a}}\,\text{cm}$ wird auf der Drechselbank die größtmögliche Kugel gedreht. Wie viel Holz fällt als Abfall an (auf eine Nachkommastelle)?
+
+Abfall: _[{{round(V,1)}}] cm³
+#| loesung
+Die Kugel hat den Durchmesser ${{a}}\,\text{cm}$, also $r = {{a/2}}\,\text{cm}$. $V_K = \dfrac{4}{3}\pi \cdot {{a/2}}^3 \approx {{round(pi*a*a*a/6,1)}}\,\text{cm}^3$. Würfel: ${{a}}^3 = {{a*a*a}}\,\text{cm}^3$. Abfall: ${{a*a*a}} - {{round(pi*a*a*a/6,1)}} \approx {{round(V,1)}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Die größte Kugel hat den Durchmesser der Würfelkante. Der Abfall ist der Unterschied zwischen Würfel und Kugel.
+:::
+
+{{< include _svg/kegelstumpf.html >}}
+
+**Aufgabe 5** ★★★ Betonsockel (Kegelstumpf)
+
+Ein Sockel für einen Fahnenmast ist ein **Kegelstumpf**: unten Radius $R = 6\,\text{dm}$, oben Radius $r = 3\,\text{dm}$, Höhe $h = 6\,\text{dm}$. Ergänzt man ihn mit der abgeschnittenen Spitze zu einem Kegel, so ist dieser große Kegel $12\,\text{dm}$ hoch und die abgeschnittene Spitze $6\,\text{dm}$ hoch. Wie viele Liter Beton braucht man für den Sockel (auf eine Nachkommastelle)? Es gilt $1\,\text{dm}^3 = 1\,\text{l}$.
+
+```{math-exercise}
+#| label: k10-kk-zus-5
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: großer Kegel, Spitze, Sockel
+großer Kegel: _[452.4] dm³
+abgeschnittene Spitze: _[56.5] dm³
+Sockel: _[395.8] Liter
+#| loesung
+Großer Kegel: $\dfrac{1}{3}\pi \cdot 6^2 \cdot 12 = 144\pi \approx 452{,}4\,\text{dm}^3$. Spitze: $\dfrac{1}{3}\pi \cdot 3^2 \cdot 6 = 18\pi \approx 56{,}5\,\text{dm}^3$. Sockel: $144\pi - 18\pi = 126\pi \approx 395{,}8\,\text{dm}^3 = 395{,}8\,\text{l}$.
+```
+
+::: {.hint}
+Sockel = großer Kegel minus abgeschnittene Spitze.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Kegel gegen Halbkugel
+
+```{math-exercise}
+#| label: k10-kk-zus-6
+#| zufall: |
+#|   r = 3..12
+Ein Kegel und eine Halbkugel haben beide den Radius $r = {{r}}\,\text{cm}$ und dasselbe Volumen. Wie hoch ist der Kegel?
+
+$h =$ _[{{2*r}}] cm
+#| loesung
+$\dfrac{1}{3}\pi r^2 h = \dfrac{2}{3}\pi r^3$. Mit $3$ malnehmen und durch $\pi r^2$ teilen: $h = 2r = 2 \cdot {{r}} = {{2*r}}\,\text{cm}$. Der Kegel ist also genau so hoch wie der Durchmesser.
+```
+
+::: {.hint}
+Setze beide Volumenformeln gleich. Was kürzt sich weg?
+:::
+
+## 2 · Oberfläche zusammengesetzter Körper
+
+Bei der Oberfläche zählt nur die **Außenhaut**. Flächen, an denen zwei Teilkörper zusammenstoßen, liegen innen und fallen weg. Frag dich immer: Was könnte ich anfassen oder anstreichen?
+
+::: {.merke}
+- Nur die **sichtbaren** Außenflächen addieren.
+- Berührflächen (Kreis zwischen Zylinder und Kegel) fallen weg.
+- Halbkugel (nur die gekrümmte Fläche): $2\pi r^2$
+- Ausgehöhlte Mulden zählen mit: Ihre Innenfläche gehört zur Oberfläche.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Silo: Blech für Mantel und Dach"}
+Ein Silo hat einen zylindrischen Teil (Radius $r = 3\,\text{m}$, Höhe $h_1 = 8\,\text{m}$) und ein Kegeldach (Höhe $h_2 = 4\,\text{m}$). Boden und Dach-Zylinder-Grenze zählen nicht. Wie viel Blech braucht man für Mantel und Dach (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Welche Flächen liegen außen?"}
+Der Zylindermantel und der Kegelmantel. Der Kreis zwischen Zylinder und Dach liegt innen, der Boden steht auf dem Fundament.
+:::
+
+::: {.schritt}
+Zylindermantel: $M_Z = 2\pi r h_1 = 2\pi \cdot 3 \cdot 8 = 48\pi\,\text{m}^2$
+:::
+
+::: {.schritt}
+Mantellinie des Dachs: $s = \sqrt{3^2 + 4^2} = 5\,\text{m}$. Kegelmantel: $M_K = \pi r s = \pi \cdot 3 \cdot 5 = 15\pi\,\text{m}^2$
+:::
+
+::: {.schritt}
+Zusammen: $48\pi + 15\pi = 63\pi \approx 197{,}9\,\text{m}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ 🍦 Wie viel Eis und Waffel?
+
+```{math-exercise}
+#| label: k10-kk-zus-7
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Eis, Waffel
+#| zufall: |
+#|   r = {2, 3, 4}
+#|   s = {8, 10, 12}
+Eine Eistüte hat einen Kegel mit dem Radius $r = {{r}}\,\text{cm}$ und der Mantellinie $s = {{s}}\,\text{cm}$. Obendrauf liegt eine Halbkugel Eis mit demselben Radius. Wie groß ist die Fläche der Halbkugel (nur die gewölbte Seite) und wie groß ist die Fläche der Waffel (nur der Mantel)? Auf eine Nachkommastelle.
+
+Eis: _[{{round(2*pi*r*r,1)}}] cm²
+Waffel: _[{{round(pi*r*s,1)}}] cm²
+#| loesung
+Halbkugel: $2\pi r^2 = 2\pi \cdot {{r}}^2 \approx {{round(2*pi*r*r,1)}}\,\text{cm}^2$. Waffel: $\pi r s = \pi \cdot {{r}} \cdot {{s}} \approx {{round(pi*r*s,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Die Halbkugel ist die Hälfte von $4\pi r^2$. Beim Kegel zählt nur der Mantel.
+:::
+
+**Aufgabe 8** ★★ 🌾 Silo: Blech
+
+```{math-exercise}
+#| label: k10-kk-zus-8
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Mantellinie, Blech
+#| zufall: |
+#|   t = {1, 2, 3, 4}
+#|   r = t == 1 and 3 or (t == 2 and 4 or (t == 3 and 6 or 8))
+#|   h2 = t == 1 and 4 or (t == 2 and 3 or (t == 3 and 8 or 6))
+#|   s = t == 1 and 5 or (t == 2 and 5 or 10)
+#|   h1 = {6, 8, 10, 12}
+#|   B = 2*pi*r*h1 + pi*r*s
+Ein Silo hat einen zylindrischen Teil (Radius $r = {{r}}\,\text{m}$, Höhe $h_1 = {{h1}}\,\text{m}$) und ein Kegeldach (Höhe $h_2 = {{h2}}\,\text{m}$). Berechne zuerst die Mantellinie des Dachs und dann die Blechfläche für Zylindermantel und Dach (auf eine Nachkommastelle).
+
+Mantellinie: _[{{s}}] m
+Blech: _[{{round(B,1)}}] m²
+#| loesung
+$s = \sqrt{ {{r}}^2 + {{h2}}^2 } = {{s}}\,\text{m}$. Zylindermantel: $2\pi \cdot {{r}} \cdot {{h1}} \approx {{round(2*pi*r*h1,1)}}\,\text{m}^2$. Dach: $\pi \cdot {{r}} \cdot {{s}} \approx {{round(pi*r*s,1)}}\,\text{m}^2$. Zusammen $\approx {{round(B,1)}}\,\text{m}^2$.
+```
+
+::: {.hint}
+Dach und Zylinder: je nur der Mantel. Die Mantellinie des Dachs bekommst du mit Pythagoras aus $r$ und $h_2$.
+:::
+
+**Aufgabe 9** ★★ 💊 Kapsel: Oberfläche
+
+```{math-exercise}
+#| label: k10-kk-zus-9
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = {2, 3, 4}
+#|   h = {6, 8, 10}
+#|   O = 4*pi*r*r + 2*pi*r*h
+Eine Kapsel besteht aus einem Zylinder (Radius $r = {{r}}\,\text{mm}$, Höhe $h = {{h}}\,\text{mm}$) und zwei Halbkugeln mit demselben Radius. Wie groß ist die Oberfläche (auf eine Nachkommastelle)?
+
+$O =$ _[{{round(O,1)}}] mm²
+#| loesung
+Die Halbkugeln ergeben zusammen eine Kugel: $4\pi \cdot {{r}}^2 \approx {{round(4*pi*r*r,1)}}\,\text{mm}^2$. Der Zylinder hat nur seinen Mantel außen: $2\pi \cdot {{r}} \cdot {{h}} \approx {{round(2*pi*r*h,1)}}\,\text{mm}^2$. Zusammen $O \approx {{round(O,1)}}\,\text{mm}^2$.
+```
+
+::: {.hint}
+Die Kreisflächen von Deckel und Boden des Zylinders sind von den Halbkugeln verdeckt.
+:::
+
+**Aufgabe 10** ★★★ Betonsockel anstreichen
+
+Der Betonsockel aus Aufgabe 5 (Kegelstumpf: unten $R = 6\,\text{dm}$, oben $r = 3\,\text{dm}$, Höhe $h = 6\,\text{dm}$) steht auf dem Boden und soll außen **mit Mantel und oberer Kreisfläche** gestrichen werden. Der ergänzte große Kegel hat die Höhe $12\,\text{dm}$, die abgeschnittene Spitze $6\,\text{dm}$.
+
+```{math-exercise}
+#| label: k10-kk-zus-10
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Mantel groß, Mantel Spitze, Anstrich
+Mantel großer Kegel: _[252.9] dm²
+Mantel Spitze: _[63.2] dm²
+Anstrichfläche: _[217.9] dm²
+#| loesung
+Großer Kegel: $S = \sqrt{6^2 + 12^2} = \sqrt{180} \approx 13{,}42\,\text{dm}$, $M = \pi \cdot 6 \cdot 13{,}42 \approx 252{,}9\,\text{dm}^2$. Spitze: $s = \sqrt{3^2 + 6^2} = \sqrt{45} \approx 6{,}71\,\text{dm}$, $M = \pi \cdot 3 \cdot 6{,}71 \approx 63{,}2\,\text{dm}^2$. Mantel des Stumpfs: $252{,}9 - 63{,}2 = 189{,}7\,\text{dm}^2$. Obere Fläche: $\pi \cdot 3^2 \approx 28{,}3\,\text{dm}^2$. Anstrich: $189{,}7 + 28{,}3 \approx 217{,}9\,\text{dm}^2$ (ohne Rundung genauer: $217{,}94$).
+```
+
+::: {.hint}
+Der Mantel des Stumpfs ist der Mantel des großen Kegels minus der Mantel der abgeschnittenen Spitze. Den Boden streichst du nicht.
+:::
+
+**Aufgabe 11** ★★★ 🐦 Vogeltränke
+
+```{math-exercise}
+#| label: k10-kk-zus-11
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = {3, 4, 5, 6}
+#|   h = {8, 10, 12}
+#|   O = 3*pi*r*r + 2*pi*r*h
+Eine Vogeltränke aus Beton ist ein Zylinder (Radius $r = {{r}}\,\text{dm}$, Höhe $h = {{h}}\,\text{dm}$). In die Oberseite ist eine halbkugelförmige Mulde mit demselben Radius $r$ gefräst. Wie groß ist die gesamte Oberfläche (Boden, Mantel und Mulde, auf eine Nachkommastelle)?
+
+$O =$ _[{{round(O,1)}}] dm²
+#| loesung
+Boden: $\pi r^2 = \pi \cdot {{r}}^2 \approx {{round(pi*r*r,1)}}\,\text{dm}^2$. Mantel: $2\pi r h \approx {{round(2*pi*r*h,1)}}\,\text{dm}^2$. Mulde (Halbkugel innen): $2\pi r^2 \approx {{round(2*pi*r*r,1)}}\,\text{dm}^2$. Die Deckfläche ist komplett weggefräst, es bleibt kein Ring übrig. $O \approx {{round(O,1)}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Die Mulde hat denselben Radius wie der Zylinder. Der obere Kreis verschwindet also ganz, dafür kommt die Innenfläche der Halbkugel dazu.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir niemand, welcher Körper vorkommt. Entscheide selbst: Was ist gesucht – Volumen, Oberfläche oder ein Radius? Welche Körper stecken in der Aufgabe? Eine Skizze hilft.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gemischt: Getreidehaufen"}
+Ein Getreidehaufen auf einem Hof ist ein Kegel mit dem Durchmesser $12\,\text{m}$ und der Höhe $5\,\text{m}$. Ein Kubikmeter Getreide wiegt etwa $0{,}75\,\text{t}$. Wie viele Tonnen liegen dort (auf ganze Tonnen)?
+
+::: {.schritt frage="Welcher Körper, was ist gesucht?"}
+Ein Kegel; gesucht ist zuerst das Volumen, danach die Masse in Tonnen.
+:::
+
+::: {.schritt}
+$r = 6\,\text{m}$, $V = \dfrac{1}{3}\pi \cdot 6^2 \cdot 5 = 60\pi \approx 188{,}5\,\text{m}^3$
+:::
+
+::: {.schritt}
+$188{,}5 \cdot 0{,}75 \approx 141$ Tonnen
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★★ 🌕 Mond
+
+Der Mond ist ungefähr eine Kugel mit dem Radius $1\,740\,\text{km}$. Wie groß ist seine Oberfläche in Millionen km² (auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k10-kk-zus-12
+#| mode: numeric
+#| tolerance: 1%
+Oberfläche: _[38.0] Mio. km²
+#| loesung
+$O = 4\pi \cdot 1\,740^2 \approx 38\,046\,000\,\text{km}^2 \approx 38{,}0$ Millionen $\text{km}^2$.
+```
+
+::: {.hint}
+Eine Kugel: Welche Formel gehört zur Oberfläche? Das Ergebnis ist sehr groß – teile am Ende durch eine Million.
+:::
+
+**Aufgabe 13** ★★ 🌦️ Wetterballon
+
+Ein Wetterballon ist kugelförmig mit dem Durchmesser $2\,\text{m}$ und mit Helium gefüllt. Ein Kubikmeter Helium wiegt etwa $0{,}18\,\text{kg}$. Wie viel wiegt die Füllung (in kg, auf zwei Nachkommastellen)?
+
+```{math-exercise}
+#| label: k10-kk-zus-13
+#| mode: numeric
+#| tolerance: 1%
+Heliummasse: _[0.75] kg
+#| loesung
+$r = 1\,\text{m}$, $V = \dfrac{4}{3}\pi \cdot 1^3 \approx 4{,}19\,\text{m}^3$. Masse: $4{,}19 \cdot 0{,}18\,\text{kg} \approx 0{,}75\,\text{kg}$.
+```
+
+::: {.hint}
+Erst das Volumen, dann mit dem Gewicht pro Kubikmeter malnehmen.
+:::
+
+**Aufgabe 14** ★★ 🧂 Streusalzhalde
+
+Eine Straßenmeisterei lagert Streusalz in einem kegelförmigen Haufen mit dem Durchmesser $20\,\text{m}$ und der Höhe $6\,\text{m}$. Ein Kubikmeter Salz wiegt etwa $1{,}2\,\text{t}$. Wie viele Tonnen Salz liegen dort (auf ganze Tonnen)?
+
+```{math-exercise}
+#| label: k10-kk-zus-14
+#| mode: numeric
+#| tolerance: 1%
+Salz: _[754] t
+#| loesung
+$r = 10\,\text{m}$, $V = \dfrac{1}{3}\pi \cdot 10^2 \cdot 6 = 200\pi \approx 628{,}3\,\text{m}^3$. Masse: $628{,}3 \cdot 1{,}2 \approx 754\,\text{t}$.
+```
+
+::: {.hint}
+Kegelvolumen mal Gewicht pro Kubikmeter. Der Durchmesser ist gegeben.
+:::
+
+**Aufgabe 15** ★★ 🥤 Spitzbecher am Wasserspender
+
+Ein Spitzbecher aus Papier ist ein Kegel: Radius $3{,}5\,\text{cm}$, Höhe $9\,\text{cm}$. Wie viele solche Becher kann man höchstens ganz füllen, wenn ein Kanister $5\,\text{l}$ Wasser enthält? Es gilt $1\,\text{cm}^3 = 1\,\text{ml}$.
+
+```{math-exercise}
+#| label: k10-kk-zus-15
+#| mode: numeric
+Becher: _[43]
+#| loesung
+$V = \dfrac{1}{3}\pi \cdot 3{,}5^2 \cdot 9 \approx 115{,}5\,\text{cm}^3 = 115{,}5\,\text{ml}$. Es gilt $5\,000 : 115{,}5 \approx 43{,}3$, also kann man $43$ Becher ganz füllen.
+```
+
+::: {.hint}
+Wie viele ganze Becher in den Kanister passen, ist eine Division mit anschließendem Abrunden.
+:::
+
+**Aufgabe 16** ★★★ 💧 Zisterne
+
+Eine Zisterne hat die Form einer Halbkugel, die auf der ebenen Seite liegt (oben offen). Sie hat oben den Durchmesser $3\,\text{m}$. Wie viele Liter Wasser passen höchstens hinein (auf ganze Liter)? Wie viel Quadratmeter muss man innen abdichten (auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k10-kk-zus-16
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Wasser, Dichtung
+Wasser: _[7069] Liter
+Innenfläche: _[14.1] m²
+#| loesung
+$r = 1{,}5\,\text{m}$. Volumen: $\dfrac{2}{3}\pi \cdot 1{,}5^3 \approx 7{,}07\,\text{m}^3 = 7\,069\,\text{l}$. Innenfläche: nur die Halbkugelschale $2\pi r^2 = 2\pi \cdot 1{,}5^2 \approx 14{,}1\,\text{m}^2$.
+```
+
+::: {.hint}
+Eine Halbkugel hat die Hälfte der Werte einer Kugel. Bei der Fläche zählt nur die gewölbte Seite, oben ist die Zisterne offen. $1\,\text{m}^3 = 1\,000\,\text{l}$.
+:::
+
+**Aufgabe 17** ★★★ 🎾 Tennisballdose
+
+In einer Dose stecken drei Tennisbälle genau übereinander (Ball: Radius $3{,}3\,\text{cm}$). Die Dose ist ein Zylinder, der genau passt. Wie viel Luft (Hohlraum) bleibt in der Dose (auf ganze cm³)?
+
+```{math-exercise}
+#| label: k10-kk-zus-17
+#| mode: numeric
+#| tolerance: 1%
+Luft: _[226] cm³
+#| loesung
+Die Dose hat den Radius $3{,}3\,\text{cm}$ und die Höhe $3 \cdot 6{,}6 = 19{,}8\,\text{cm}$: $V_Z = \pi \cdot 3{,}3^2 \cdot 19{,}8 \approx 677{,}3\,\text{cm}^3$. Drei Kugeln: $3 \cdot \dfrac{4}{3}\pi \cdot 3{,}3^3 \approx 451{,}6\,\text{cm}^3$. Luft: $677{,}3 - 451{,}6 \approx 226\,\text{cm}^3$ (genau ein Drittel der Dose).
+```
+
+::: {.hint}
+Die Dose ist drei Balldurchmesser hoch. Luft = Zylinder minus drei Kugeln.
+:::

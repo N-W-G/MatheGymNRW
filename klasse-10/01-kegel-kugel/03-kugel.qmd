@@ -1,0 +1,317 @@
+---
+title: "Kugel: Volumen und Oberfläche"
+description: "Volumen und Oberfläche der Kugel berechnen, auch rückwärts mit Wurzeln."
+engine: markdown
+---
+
+Fußball, Murmel, Gasballon, Planet: Die Kugel ist der „runde“ Körper schlechthin. Sie hat keine ebenen Flächen und keine Kanten, trotzdem kommst du mit zwei Formeln aus. Sie hängen nur vom **Radius** $r$ ab. Und weil der Radius in beiden Formeln mit einer Potenz steht, spielen hier Quadrate, Kuben und Wurzeln eine große Rolle.
+
+Rechne mit der **π-Taste**; wer mit $3{,}14$ rechnet, wird ebenfalls als richtig gewertet. Runde so, wie es in der Aufgabe steht.
+
+## 1 · Volumen und Oberfläche berechnen
+
+{{< include _svg/kugel.html >}}
+
+::: {.merke}
+- Volumen: $V = \dfrac{4}{3}\,\pi r^3$
+- Oberfläche: $O = 4\pi r^2$
+- $r^3 = r \cdot r \cdot r$, $\;r^2 = r \cdot r$. Ist der Durchmesser $d$ gegeben, nimm $r = d : 2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Volumen und Oberfläche einer Kugel"}
+Eine Kugel hat den Radius $r = 6\,\text{cm}$. Berechne Volumen und Oberfläche (auf eine Nachkommastelle).
+
+::: {.schritt frage="Zuerst das Volumen: Was kommt in die Formel?"}
+$V = \dfrac{4}{3}\,\pi r^3 = \dfrac{4}{3}\,\pi \cdot 6^3 = \dfrac{4}{3}\,\pi \cdot 216 = 288\pi \approx 904{,}8\,\text{cm}^3$
+:::
+
+::: {.schritt}
+$O = 4\pi r^2 = 4\pi \cdot 6^2 = 4\pi \cdot 36 = 144\pi \approx 452{,}4\,\text{cm}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Radius ist gegeben
+
+```{math-exercise}
+#| label: k10-kk-kug-1
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Volumen, Oberfläche
+#| zufall: |
+#|   r = 2..12
+#|   V = 4*pi*r*r*r/3
+#|   O = 4*pi*r*r
+Eine Kugel hat den Radius $r = {{r}}\,\text{cm}$. Berechne Volumen und Oberfläche (auf eine Nachkommastelle).
+
+Volumen: _[{{round(V,1)}}] cm³
+Oberfläche: _[{{round(O,1)}}] cm²
+#| loesung
+$V = \dfrac{4}{3}\,\pi \cdot {{r}}^3 = \dfrac{4}{3}\,\pi \cdot {{r*r*r}} \approx {{round(V,1)}}\,\text{cm}^3$ und $O = 4\pi \cdot {{r}}^2 = 4\pi \cdot {{r*r}} \approx {{round(O,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Für das Volumen brauchst du $r^3$, für die Oberfläche $r^2$.
+:::
+
+**Aufgabe 2** ★ ⚽ Fußball
+
+Ein Fußball hat $11\,\text{cm}$ Radius. Volumen in Litern (1 Nachkommastelle) und Oberfläche in cm² (ganze Zahl)?
+
+```{math-exercise}
+#| label: k10-kk-vol-3
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: V, O
+Volumen: _[5.6] Liter
+Oberfläche: _[1521] cm²
+```
+
+::: {.hint}
+$\frac43 \pi \cdot 1331$; $4\pi \cdot 121$.
+:::
+
+::: {.solution}
+$V \approx 5\,575\,\text{cm}^3 \approx 5{,}6\,\text{l}$; $O \approx 1\,521\,\text{cm}^2$.
+:::
+
+**Aufgabe 3** ★★ 🔮 Murmel
+
+```{math-exercise}
+#| label: k10-kk-kug-2
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   d = {10, 12, 14, 16, 20, 24}
+#|   V = pi*d*d*d/6
+Eine Glasmurmel hat den Durchmesser $d = {{d}}\,\text{mm}$. Wie groß ist ihr Volumen (auf ganze mm³)?
+
+$V =$ _[{{round(V,0)}}] mm³
+#| loesung
+$r = {{d}} : 2 = {{d/2}}\,\text{mm}$. $V = \dfrac{4}{3}\,\pi \cdot {{d/2}}^3 \approx {{round(V,0)}}\,\text{mm}^3$.
+```
+
+::: {.hint}
+Gegeben ist der Durchmesser, in die Formel gehört der Radius.
+:::
+
+**Aufgabe 4** ★★ 🎈 Gasballon
+
+```{math-exercise}
+#| label: k10-kk-kug-3
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   d = {24, 28, 30, 36, 40, 50}
+#|   V = pi*d*d*d/6000
+Ein kugelförmiger Gasballon hat den Durchmesser ${{d}}\,\text{cm}$. Wie viele Liter Gas passen hinein (auf eine Nachkommastelle)? Es gilt $1\,\text{l} = 1\,000\,\text{cm}^3$.
+
+Gas: _[{{round(V,1)}}] Liter
+#| loesung
+$r = {{d/2}}\,\text{cm}$. $V = \dfrac{4}{3}\,\pi \cdot {{d/2}}^3 \approx {{round(V*1000,0)}}\,\text{cm}^3 \approx {{round(V,1)}}\,\text{l}$.
+```
+
+::: {.hint}
+Rechne in Zentimetern und teile am Ende durch $1\,000$.
+:::
+
+**Aufgabe 5** ★★ 🏅 Kugelstoßen
+
+Die Kugel beim Kugelstoßen ist aus Eisen und hat den Durchmesser $12\,\text{cm}$. Ein Kubikzentimeter Eisen wiegt $7{,}8\,\text{g}$. Wie viel wiegt die Kugel (in kg, auf eine Nachkommastelle)? Sie ist massiv.
+
+```{math-exercise}
+#| label: k10-kk-kug-4
+#| mode: numeric
+#| tolerance: 1%
+Masse: _[7.1] kg
+#| loesung
+$r = 6\,\text{cm}$, $V = \dfrac{4}{3}\,\pi \cdot 6^3 = 288\pi \approx 904{,}8\,\text{cm}^3$. Masse: $904{,}8 \cdot 7{,}8\,\text{g} \approx 7\,057\,\text{g} \approx 7{,}1\,\text{kg}$.
+```
+
+::: {.hint}
+Masse = Volumen mal Gewicht pro Kubikzentimeter. Zum Schluss von Gramm in Kilogramm umrechnen.
+:::
+
+**Aufgabe 6** ★★ 🌦️ Wetterballon: Oberfläche aus dem Durchmesser
+
+```{math-exercise}
+#| label: k10-kk-kug-5
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   d = {20, 24, 30, 36, 40, 60}
+#|   O = pi*d*d
+Die Hülle eines Wetterballons ist eine Kugel mit dem Durchmesser $d = {{d}}\,\text{dm}$. Wie groß ist die Oberfläche der Hülle (auf ganze dm²)?
+
+$O =$ _[{{round(O,0)}}] dm²
+#| loesung
+$r = {{d/2}}\,\text{dm}$. $O = 4\pi r^2 = 4\pi \cdot {{d/2}}^2 \approx {{round(O,0)}}\,\text{dm}^2$.
+```
+
+::: {.hint}
+Es gilt $4\pi r^2 = \pi d^2$. Du kannst also auch gleich mit dem Durchmesser rechnen.
+:::
+
+**Aufgabe 7** ★★★ Die Kugel im Zylinder
+
+{{< include _svg/kugel_zylinder.html >}}
+
+Eine Kugel mit dem Radius $r$ passt genau in einen Zylinder: Sie berührt Boden, Deckel und Mantel. Welcher Bruchteil des Zylindervolumens wird von der Kugel ausgefüllt? Gib den Bruch in der Form `a/b` an.
+
+```{math-exercise}
+#| label: k10-kk-kug-6
+#| mode: numeric
+#| tolerance: 1%
+Anteil: _[2/3]
+#| loesung
+Der Zylinder hat den Radius $r$ und die Höhe $2r$: $V_Z = \pi r^2 \cdot 2r = 2\pi r^3$. Die Kugel hat $V_K = \dfrac{4}{3}\pi r^3$. Anteil: $\dfrac{ \frac{4}{3}\pi r^3 }{ 2\pi r^3 } = \dfrac{4}{3} : 2 = \dfrac{2}{3}$.
+```
+
+::: {.hint}
+Die Höhe des Zylinders ist so groß wie der Durchmesser der Kugel. Das $\pi r^3$ kürzt sich im Bruch.
+:::
+
+## 2 · Rückwärts: Der Radius ist gesucht
+
+Ist das Volumen oder die Oberfläche bekannt, löst du nach $r$ auf. Dabei brauchst du eine **Wurzel**:
+
+$$O = 4\pi r^2 \;\Rightarrow\; r = \sqrt{\frac{O}{4\pi}} \qquad\qquad V = \frac{4}{3}\pi r^3 \;\Rightarrow\; r = \sqrt[3]{\frac{3V}{4\pi}}$$
+
+::: {.merke}
+- Aus der Oberfläche: $r = \sqrt{\dfrac{O}{4\pi}}$ (Quadratwurzel)
+- Aus dem Volumen: $r = \sqrt[3]{\dfrac{3V}{4\pi}}$ (**dritte Wurzel**)
+- Am Taschenrechner: dritte Wurzel mit der Taste $\sqrt[3]{\;}$ oder mit „hoch $\frac{1}{3}$“ – das kennst du aus den Potenzen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Radius aus dem Volumen"}
+Eine Kugel hat das Volumen $V = 500\,\text{cm}^3$. Wie groß ist ihr Radius (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Wie bekommst du r³ allein?"}
+$V = \dfrac{4}{3}\pi r^3$ wird mit $3$ malgenommen und durch $4\pi$ geteilt: $r^3 = \dfrac{3V}{4\pi}$
+:::
+
+::: {.schritt}
+$r^3 = \dfrac{3 \cdot 500}{4\pi} = \dfrac{1500}{12{,}566} \approx 119{,}4$
+:::
+
+::: {.schritt}
+Dritte Wurzel: $r = \sqrt[3]{119{,}4} \approx 4{,}9\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★★ Radius aus der Oberfläche
+
+```{math-exercise}
+#| label: k10-kk-kug-7
+#| zufall: |
+#|   r = 2..10
+#|   k = 4*r*r
+Eine Kugel hat die Oberfläche $O = {{k}}\pi\,\text{cm}^2$. Wie groß ist ihr Radius?
+
+$r =$ _[{{r}}] cm
+#| loesung
+$4\pi r^2 = {{k}}\pi$. Das $\pi$ kürzt sich: $r^2 = {{k}} : 4 = {{r*r}}$, also $r = \sqrt{ {{r*r}} } = {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Kürze $\pi$ und teile durch $4$. Dann steht $r^2$ allein da.
+:::
+
+**Aufgabe 9** ★★★ Radius aus dem Volumen
+
+```{math-exercise}
+#| label: k10-kk-kug-8
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..12
+#|   V = round(4*pi*r*r*r/3, 0)
+Eine Kugel hat das Volumen $V = {{V}}\,\text{cm}^3$. Bestimme ihren Radius auf eine Nachkommastelle.
+
+$r =$ _[{{r}}] cm
+#| loesung
+$r^3 = \dfrac{3V}{4\pi} = \dfrac{3 \cdot {{V}}}{4\pi} \approx {{round(3*V/(4*pi),1)}}$. Dritte Wurzel: $r \approx {{r}}\,\text{cm}$.
+```
+
+::: {.hint}
+Erst $r^3$ ausrechnen, dann die dritte Wurzel ziehen.
+:::
+
+**Aufgabe 10** ★★★ 🎉 Partyballon
+
+Ein kugelförmiger Ballon fasst $10$ Liter. Wie groß ist sein Durchmesser (in cm, auf eine Nachkommastelle)? Es gilt $1\,\text{l} = 1\,\text{dm}^3$.
+
+```{math-exercise}
+#| label: k10-kk-kug-9
+#| mode: numeric
+#| tolerance: 1%
+Durchmesser: _[26.7] cm
+#| loesung
+$V = 10\,\text{dm}^3$. $r^3 = \dfrac{3 \cdot 10}{4\pi} \approx 2{,}387$, also $r \approx 1{,}337\,\text{dm} = 13{,}37\,\text{cm}$. Durchmesser: $d = 2r \approx 26{,}7\,\text{cm}$.
+```
+
+::: {.hint}
+Rechne in dm. Gefragt ist am Ende der Durchmesser in cm: $1\,\text{dm} = 10\,\text{cm}$.
+:::
+
+**Aufgabe 11** ★★★ 🏀 Basketball
+
+Ein Basketball hat einen Umfang von $75\,\text{cm}$ (größter Kreis um die Kugel). Berechne die Oberfläche (ganze cm²) und das Volumen (ganze cm³).
+
+```{math-exercise}
+#| label: k10-kk-kug-10
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Oberfläche, Volumen
+Oberfläche: _[1790] cm²
+Volumen: _[7124] cm³
+#| loesung
+Aus $u = 2\pi r$ folgt $r = \dfrac{75}{2\pi} \approx 11{,}94\,\text{cm}$. Dann $O = 4\pi r^2 \approx 1\,790\,\text{cm}^2$ und $V = \dfrac{4}{3}\pi r^3 \approx 7\,124\,\text{cm}^3$.
+```
+
+::: {.hint}
+Zuerst den Radius aus dem Umfang $u = 2\pi r$ bestimmen. Rechne mit dem ungerundeten Wert weiter.
+:::
+
+**Aufgabe 12** ★★★ Radius verdoppelt
+
+Eine Kugel wird so vergrößert, dass ihr Radius doppelt so groß ist. Um welchen Faktor wächst die Oberfläche, um welchen das Volumen?
+
+```{math-exercise}
+#| label: k10-kk-kug-11
+#| field-labels: Oberfläche, Volumen
+Faktor Oberfläche: _[4]
+Faktor Volumen: _[8]
+#| loesung
+Neue Oberfläche: $4\pi\,(2r)^2 = 4 \cdot 4\pi r^2$, also Faktor $4$. Neues Volumen: $\dfrac{4}{3}\pi\,(2r)^3 = 8 \cdot \dfrac{4}{3}\pi r^3$, also Faktor $8$.
+```
+
+::: {.hint}
+Setze $2r$ für $r$ in beide Formeln ein und vergleiche.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Wie viele Monde passen in die Erde?
+
+Die Erde hat etwa den Radius $6\,400\,\text{km}$, der Mond $1\,700\,\text{km}$. Wie viele Monde würden ungefähr in die Erde passen (ganze Zahl)?
+
+```{math-exercise}
+#| label: k10-kk-vol-5
+#| mode: numeric
+#| tolerance: 2
+_[53]
+```
+
+::: {.hint}
+Das Verhältnis der Volumen ist $\left(\frac{6400}{1700}\right)^3$ – $\frac43\pi$ kürzt sich weg.
+:::
+
+::: {.solution}
+$3{,}765^3 \approx 53$.
+:::

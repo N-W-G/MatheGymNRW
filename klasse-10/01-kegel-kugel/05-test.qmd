@@ -1,0 +1,140 @@
+---
+title: "Test: Kegel und Kugel"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Rechne mit der π-Taste deines Taschenrechners (mit $3{,}14$ ist es auch in Ordnung). Runde so, wie es in der Aufgabe steht. Dezimalzahlen kannst du mit Komma oder Punkt eingeben.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Kegel** (2 P.): Ein Kegel hat den Radius $r = 6\,\text{cm}$ und die Höhe $h = 8\,\text{cm}$. Berechne die Mantellinie und das Volumen (auf eine Nachkommastelle).
+
+```{math-exercise}
+#| label: k10-kk-t-1
+#| thema: klasse-10/01-kegel-kugel/01-volumen
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Mantellinie, Volumen
+Mantellinie: _[10] cm
+Volumen: _[301.6] cm³
+```
+
+::: {.solution}
+$s = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\,\text{cm}$; $V = \dfrac{1}{3}\pi \cdot 6^2 \cdot 8 = 96\pi \approx 301{,}6\,\text{cm}^3$.
+:::
+
+**Aufgabe 2 – Kegel: Oberfläche** (2 P.): Ein Kegel hat den Radius $r = 5\,\text{cm}$ und die Mantellinie $s = 13\,\text{cm}$. Berechne die Mantelfläche und die Oberfläche (auf eine Nachkommastelle).
+
+```{math-exercise}
+#| label: k10-kk-t-2
+#| thema: klasse-10/01-kegel-kugel/02-mantel
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Mantel, Oberfläche
+Mantel: _[204.2] cm²
+Oberfläche: _[282.7] cm²
+```
+
+::: {.solution}
+$M = \pi \cdot 5 \cdot 13 = 65\pi \approx 204{,}2\,\text{cm}^2$; $O = \pi \cdot 5^2 + 65\pi = 90\pi \approx 282{,}7\,\text{cm}^2$.
+:::
+
+**Aufgabe 3 – Kegel rückwärts** (2 P.): Ein Kegel ist $4\,\text{cm}$ hoch und hat das Volumen $V = 12\pi\,\text{cm}^3$. Wie groß sind sein Radius und seine Mantellinie?
+
+```{math-exercise}
+#| label: k10-kk-t-3
+#| thema: klasse-10/01-kegel-kugel/02-mantel
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Radius, Mantellinie
+Radius: _[3] cm
+Mantellinie: _[5] cm
+```
+
+::: {.solution}
+$12\pi = \dfrac{1}{3}\pi r^2 \cdot 4$ ergibt $r^2 = 9$, also $r = 3\,\text{cm}$. Dann $s = \sqrt{3^2 + 4^2} = 5\,\text{cm}$.
+:::
+
+**Aufgabe 4 – Kugel** (2 P.): Eine Kugel hat den Radius $r = 6\,\text{cm}$. Berechne Volumen und Oberfläche (auf eine Nachkommastelle).
+
+```{math-exercise}
+#| label: k10-kk-t-4
+#| thema: klasse-10/01-kegel-kugel/03-kugel
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Volumen, Oberfläche
+Volumen: _[904.8] cm³
+Oberfläche: _[452.4] cm²
+```
+
+::: {.solution}
+$V = \dfrac{4}{3}\pi \cdot 6^3 = 288\pi \approx 904{,}8\,\text{cm}^3$; $O = 4\pi \cdot 6^2 = 144\pi \approx 452{,}4\,\text{cm}^2$.
+:::
+
+**Aufgabe 5 – Gasballon** 🎈 (2 P.): Ein kugelförmiger Ballon fasst $33{,}5$ Liter ($= 33\,500\,\text{cm}^3$). Wie groß ist sein Radius (auf ganze cm)? Wie groß ist seine Oberfläche in dm² (auf ganze dm²)?
+
+```{math-exercise}
+#| label: k10-kk-t-5
+#| thema: klasse-10/01-kegel-kugel/03-kugel
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Radius, Oberfläche
+Radius: _[20] cm
+Oberfläche: _[50] dm²
+```
+
+::: {.solution}
+$r^3 = \dfrac{3 \cdot 33\,500}{4\pi} \approx 7\,997$, also $r \approx 20\,\text{cm}$ $= 2\,\text{dm}$. $O = 4\pi \cdot 2^2 = 16\pi \approx 50\,\text{dm}^2$.
+:::
+
+**Aufgabe 6 – Eistüte** 🍦 (3 P.): Eine Eiswaffel ist ein Kegel mit dem Radius $2\,\text{cm}$ und der Höhe $8\,\text{cm}$. Obendrauf liegt eine Halbkugel Eis mit demselben Radius. Berechne das Volumen des Kegels, das Volumen der Halbkugel und das Gesamtvolumen (jeweils auf eine Nachkommastelle).
+
+```{math-exercise}
+#| label: k10-kk-t-6
+#| thema: klasse-10/01-kegel-kugel/04-zusammengesetzt
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Kegel, Halbkugel, Gesamt
+Kegel: _[33.5] cm³
+Halbkugel: _[16.8] cm³
+Gesamt: _[50.3] cm³
+```
+
+::: {.solution}
+Kegel: $\dfrac{1}{3}\pi \cdot 2^2 \cdot 8 = \dfrac{32}{3}\pi \approx 33{,}5\,\text{cm}^3$. Halbkugel: $\dfrac{2}{3}\pi \cdot 2^3 = \dfrac{16}{3}\pi \approx 16{,}8\,\text{cm}^3$. Gesamt: $16\pi \approx 50{,}3\,\text{cm}^3$.
+:::
+
+**Aufgabe 7 – Silo** 🌾 (2 P.): Ein Silo besteht aus einem Zylinder (Radius $3\,\text{m}$, Höhe $7\,\text{m}$) und einem Kegeldach (Höhe $4\,\text{m}$, gleicher Radius). Berechne die Mantellinie des Dachs und die Blechfläche für Zylindermantel und Dach (auf eine Nachkommastelle).
+
+```{math-exercise}
+#| label: k10-kk-t-7
+#| thema: klasse-10/01-kegel-kugel/04-zusammengesetzt
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Mantellinie, Blech
+Mantellinie: _[5] m
+Blech: _[179.1] m²
+```
+
+::: {.solution}
+$s = \sqrt{3^2 + 4^2} = 5\,\text{m}$. Zylindermantel: $2\pi \cdot 3 \cdot 7 = 42\pi$; Dach: $\pi \cdot 3 \cdot 5 = 15\pi$. Zusammen $57\pi \approx 179{,}1\,\text{m}^2$.
+:::
+
+**Aufgabe 8 – Planschbecken** 🏊 (1 P.): Ein Planschbecken hat die Form einer Halbkugel mit dem Durchmesser $1{,}6\,\text{m}$ (oben offen, ebene Seite oben). Wie viele Liter Wasser passen höchstens hinein (auf ganze Liter)?
+
+```{math-exercise}
+#| label: k10-kk-t-8
+#| thema: klasse-10/01-kegel-kugel/04-zusammengesetzt
+#| mode: numeric
+#| tolerance: 1%
+Wasser: _[1072] Liter
+```
+
+::: {.solution}
+$r = 0{,}8\,\text{m}$. $V = \dfrac{2}{3}\pi \cdot 0{,}8^3 \approx 1{,}072\,\text{m}^3 = 1\,072\,\text{l}$.
+:::
+
+:::

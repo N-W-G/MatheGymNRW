@@ -1,0 +1,322 @@
+---
+title: "Kegel: Mantellinie und Oberfläche"
+description: "Mantellinie mit Pythagoras, Mantelfläche und Oberfläche des Kegels."
+engine: markdown
+---
+
+Wie viel Papier braucht ein Partyhut? Wie viel Stoff ein Zelt? Dafür brauchst du die **Oberfläche** des Kegels. Sie besteht aus dem Grundkreis und dem gebogenen **Mantel**. Für den Mantel brauchst du die schräge Seitenlänge, die **Mantellinie** $s$ – und die bekommst du mit dem Satz des Pythagoras.
+
+Rechne mit der **π-Taste**; wer mit $3{,}14$ rechnet, wird ebenfalls als richtig gewertet. Runde so, wie es in der Aufgabe steht.
+
+## 1 · Die Mantellinie mit Pythagoras
+
+{{< include _svg/kegel.html >}}
+
+Schneidest du den Kegel senkrecht durch die Spitze, siehst du ein **rechtwinkliges Dreieck**: Die Katheten sind der Radius $r$ und die Höhe $h$, die Hypotenuse ist die Mantellinie $s$.
+
+::: {.merke}
+- $s^2 = r^2 + h^2$, also $s = \sqrt{r^2 + h^2}$
+- Umgestellt: $h = \sqrt{s^2 - r^2}$ und $r = \sqrt{s^2 - h^2}$
+- Die Hypotenuse $s$ ist immer die längste der drei Strecken.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mantellinie berechnen"}
+Ein Kegel hat den Radius $r = 5\,\text{cm}$ und die Höhe $h = 12\,\text{cm}$. Wie lang ist die Mantellinie?
+
+::: {.schritt frage="Welches Dreieck steckt im Kegel?"}
+Ein rechtwinkliges Dreieck mit den Katheten $r = 5\,\text{cm}$ und $h = 12\,\text{cm}$. Die Mantellinie $s$ ist die Hypotenuse.
+:::
+
+::: {.schritt}
+$s^2 = r^2 + h^2 = 5^2 + 12^2 = 25 + 144 = 169$
+:::
+
+::: {.schritt}
+$s = \sqrt{169} = 13\,\text{cm}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Mantellinie aus Radius und Höhe
+
+```{math-exercise}
+#| label: k10-kk-man-1
+#| zufall: |
+#|   t = {1, 2, 3, 4, 5, 6, 7, 8}
+#|   r = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or (t == 4 and 9 or (t == 5 and 8 or (t == 6 and 12 or (t == 7 and 4 or 12))))))
+#|   h = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or (t == 4 and 12 or (t == 5 and 15 or (t == 6 and 16 or (t == 7 and 3 or 5))))))
+#|   s = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or (t == 4 and 15 or (t == 5 and 17 or (t == 6 and 20 or (t == 7 and 5 or 13))))))
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Wie lang ist die Mantellinie?
+
+$s =$ _[{{s}}] cm
+#| loesung
+$s^2 = {{r}}^2 + {{h}}^2 = {{r*r}} + {{h*h}} = {{s*s}}$, also $s = \sqrt{ {{s*s}} } = {{s}}\,\text{cm}$.
+```
+
+::: {.hint}
+Radius und Höhe sind die Katheten, die Mantellinie ist die Hypotenuse.
+:::
+
+**Aufgabe 2** ★ Höhe aus Radius und Mantellinie
+
+```{math-exercise}
+#| label: k10-kk-man-2
+#| zufall: |
+#|   t = {1, 2, 3, 4, 5, 6, 7, 8}
+#|   r = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or (t == 4 and 9 or (t == 5 and 8 or (t == 6 and 12 or (t == 7 and 4 or 12))))))
+#|   h = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or (t == 4 and 12 or (t == 5 and 15 or (t == 6 and 16 or (t == 7 and 3 or 5))))))
+#|   s = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or (t == 4 and 15 or (t == 5 and 17 or (t == 6 and 20 or (t == 7 and 5 or 13))))))
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und die Mantellinie $s = {{s}}\,\text{cm}$. Wie hoch ist er?
+
+$h =$ _[{{h}}] cm
+#| loesung
+$h^2 = s^2 - r^2 = {{s*s}} - {{r*r}} = {{h*h}}$, also $h = \sqrt{ {{h*h}} } = {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Jetzt ist eine **Kathete** gesucht: Von $s^2$ musst du $r^2$ abziehen.
+:::
+
+**Aufgabe 3** ★★ Nicht alles geht glatt auf
+
+```{math-exercise}
+#| label: k10-kk-man-3
+#| mode: numeric
+#| tolerance: 1%
+#| zufall: |
+#|   r = 2..9
+#|   h = 3..12
+#|   s = sqrt(r*r + h*h)
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Berechne die Mantellinie auf eine Nachkommastelle.
+
+$s =$ _[{{round(s,1)}}] cm
+#| loesung
+$s = \sqrt{ {{r}}^2 + {{h}}^2 } = \sqrt{ {{r*r + h*h}} } \approx {{round(s,1)}}\,\text{cm}$.
+```
+
+::: {.hint}
+Die Wurzel aus $r^2 + h^2$ ist meist keine ganze Zahl. Runde erst am Ende.
+:::
+
+**Aufgabe 4** ★★ ⛺ Tipi
+
+Ein Tipi-Zelt hat einen kreisförmigen Boden mit dem Durchmesser $4\,\text{m}$. Es ist in der Mitte $3\,\text{m}$ hoch. Wie lang ist eine Zeltstange, die von der Spitze bis zum Rand des Bodens reicht (auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k10-kk-man-4
+#| mode: numeric
+#| tolerance: 1%
+Länge der Stange: _[3.6] m
+#| loesung
+$r = 4 : 2 = 2\,\text{m}$. $s = \sqrt{2^2 + 3^2} = \sqrt{13} \approx 3{,}6\,\text{m}$.
+```
+
+::: {.hint}
+Die Stange liegt auf der Mantellinie. Beachte: Angegeben ist der Durchmesser.
+:::
+
+**Aufgabe 5** ★★★ Erst die Höhe, dann das Volumen
+
+```{math-exercise}
+#| label: k10-kk-man-5
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Höhe, Volumen
+#| zufall: |
+#|   t = {1, 2, 3, 4, 5, 6, 7, 8}
+#|   r = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or (t == 4 and 9 or (t == 5 and 8 or (t == 6 and 12 or (t == 7 and 4 or 12))))))
+#|   h = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or (t == 4 and 12 or (t == 5 and 15 or (t == 6 and 16 or (t == 7 and 3 or 5))))))
+#|   s = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or (t == 4 and 15 or (t == 5 and 17 or (t == 6 and 20 or (t == 7 and 5 or 13))))))
+#|   V = pi*r*r*h/3
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und die Mantellinie $s = {{s}}\,\text{cm}$. Berechne zuerst die Höhe und dann das Volumen (auf eine Nachkommastelle).
+
+Höhe: _[{{h}}] cm
+Volumen: _[{{round(V,1)}}] cm³
+#| loesung
+$h = \sqrt{ {{s}}^2 - {{r}}^2 } = \sqrt{ {{h*h}} } = {{h}}\,\text{cm}$. Dann $V = \dfrac{1}{3} \cdot \pi \cdot {{r}}^2 \cdot {{h}} \approx {{round(V,1)}}\,\text{cm}^3$.
+```
+
+::: {.hint}
+Das Volumen braucht die **Höhe**, nicht die Mantellinie. Hol dir die Höhe mit Pythagoras.
+:::
+
+## 2 · Mantelfläche und Oberfläche
+
+{{< include _svg/kegel_netz.html >}}
+
+Schneidest du den Mantel entlang einer Mantellinie auf und klappst ihn flach, bekommst du einen **Kreisausschnitt** (Sektor) mit dem Radius $s$. Sein Bogen ist genauso lang wie der Umfang des Grundkreises, also $2\pi r$. Die Fläche eines Kreisausschnitts ist $\frac{1}{2} \cdot \text{Bogen} \cdot \text{Radius}$ – hier also $\frac{1}{2} \cdot 2\pi r \cdot s$.
+
+::: {.merke}
+- Mantelfläche: $M = \pi \cdot r \cdot s$
+- Oberfläche: $O = \pi r^2 + \pi r s = \pi r\,(r + s)$
+- Ist der Kegel oben offen (Tüte, Hut), zählt nur der Mantel.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Oberfläche eines Kegels"}
+Ein Kegel hat den Radius $r = 3\,\text{cm}$ und die Höhe $h = 4\,\text{cm}$. Wie groß ist seine Oberfläche (auf eine Nachkommastelle)?
+
+::: {.schritt frage="Was fehlt für den Mantel?"}
+Die Mantellinie: $s = \sqrt{3^2 + 4^2} = \sqrt{25} = 5\,\text{cm}$
+:::
+
+::: {.schritt}
+Mantel: $M = \pi \cdot r \cdot s = \pi \cdot 3 \cdot 5 = 15\pi \approx 47{,}1\,\text{cm}^2$
+:::
+
+::: {.schritt}
+Grundfläche: $G = \pi r^2 = \pi \cdot 9 = 9\pi \approx 28{,}3\,\text{cm}^2$
+:::
+
+::: {.schritt}
+$O = G + M = 9\pi + 15\pi = 24\pi \approx 75{,}4\,\text{cm}^2$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Radius und Mantellinie sind gegeben
+
+```{math-exercise}
+#| label: k10-kk-man-6
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Mantel, Oberfläche
+#| zufall: |
+#|   r = 2..9
+#|   s = 5..16
+#|   bedingung: s > r + 1
+#|   M = pi*r*s
+#|   O = pi*r*r + pi*r*s
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und die Mantellinie $s = {{s}}\,\text{cm}$. Berechne Mantelfläche und Oberfläche (auf eine Nachkommastelle).
+
+Mantel: _[{{round(M,1)}}] cm²
+Oberfläche: _[{{round(O,1)}}] cm²
+#| loesung
+$M = \pi \cdot {{r}} \cdot {{s}} \approx {{round(M,1)}}\,\text{cm}^2$, $G = \pi \cdot {{r}}^2 \approx {{round(pi*r*r,1)}}\,\text{cm}^2$, also $O = G + M \approx {{round(O,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Der Mantel ist $\pi \cdot r \cdot s$. Zur Oberfläche gehört noch der Grundkreis.
+:::
+
+**Aufgabe 7** ★ 🍦 Waffeltüte
+
+Eine Eiswaffel ist ein oben offener Kegel mit dem Durchmesser $7\,\text{cm}$ und der Mantellinie $12\,\text{cm}$. Wie viel Waffelfläche hat sie (auf eine Nachkommastelle)?
+
+```{math-exercise}
+#| label: k10-kk-man-7
+#| mode: numeric
+#| tolerance: 1%
+Waffel: _[131.9] cm²
+#| loesung
+$r = 3{,}5\,\text{cm}$. Oben offen heißt: nur der Mantel. $M = \pi \cdot 3{,}5 \cdot 12 \approx 131{,}9\,\text{cm}^2$.
+```
+
+::: {.hint}
+Oben offen: Es gibt keinen Grundkreis. Und der Durchmesser ist angegeben.
+:::
+
+**Aufgabe 8** ★★ Radius und Höhe sind gegeben
+
+```{math-exercise}
+#| label: k10-kk-man-8
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Mantellinie, Oberfläche
+#| zufall: |
+#|   t = {1, 2, 3, 4, 5, 6, 7, 8}
+#|   r = t == 1 and 3 or (t == 2 and 6 or (t == 3 and 5 or (t == 4 and 9 or (t == 5 and 8 or (t == 6 and 12 or (t == 7 and 4 or 12))))))
+#|   h = t == 1 and 4 or (t == 2 and 8 or (t == 3 and 12 or (t == 4 and 12 or (t == 5 and 15 or (t == 6 and 16 or (t == 7 and 3 or 5))))))
+#|   s = t == 1 and 5 or (t == 2 and 10 or (t == 3 and 13 or (t == 4 and 15 or (t == 5 and 17 or (t == 6 and 20 or (t == 7 and 5 or 13))))))
+#|   O = pi*r*r + pi*r*s
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und die Höhe $h = {{h}}\,\text{cm}$. Berechne die Oberfläche (auf eine Nachkommastelle).
+
+Mantellinie: _[{{s}}] cm
+Oberfläche: _[{{round(O,1)}}] cm²
+#| loesung
+$s = \sqrt{ {{r}}^2 + {{h}}^2 } = {{s}}\,\text{cm}$. $O = \pi \cdot {{r}}^2 + \pi \cdot {{r}} \cdot {{s}} = {{r*r}}\pi + {{r*s}}\pi = {{r*r + r*s}}\pi \approx {{round(O,1)}}\,\text{cm}^2$.
+```
+
+::: {.hint}
+Zuerst die Mantellinie mit Pythagoras, dann Mantel plus Grundkreis.
+:::
+
+**Aufgabe 9** ★★ 🏰 Turmdach
+
+Ein Burgturm hat ein kegelförmiges Dach. Der Turm hat den Durchmesser $6\,\text{m}$, das Dach ist $4\,\text{m}$ hoch. Das Dach wird mit Schiefer gedeckt (nur der Mantel). Wie groß ist die Dachfläche? Wie viele ganze Eimer Dachfarbe braucht man, wenn ein Eimer für $8\,\text{m}^2$ reicht?
+
+```{math-exercise}
+#| label: k10-kk-man-9
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: Dachfläche, Eimer
+Dachfläche: _[47.1] m²
+Eimer: _[6]
+#| loesung
+$r = 3\,\text{m}$, $s = \sqrt{3^2 + 4^2} = 5\,\text{m}$. $M = \pi \cdot 3 \cdot 5 = 15\pi \approx 47{,}1\,\text{m}^2$. Es ist $47{,}1 : 8 \approx 5{,}9$, also braucht man $6$ Eimer.
+```
+
+::: {.hint}
+Dachfläche ist hier nur der Mantel. Für die Eimer wird aufgerundet.
+:::
+
+**Aufgabe 10** ★★★ Mantellinie aus der Mantelfläche
+
+```{math-exercise}
+#| label: k10-kk-man-10
+#| zufall: |
+#|   r = 2..9
+#|   s = 4..15
+#|   bedingung: s > r
+#|   k = r*s
+Ein Kegel hat den Radius $r = {{r}}\,\text{cm}$ und die Mantelfläche $M = {{k}}\pi\,\text{cm}^2$. Wie lang ist die Mantellinie?
+
+$s =$ _[{{s}}] cm
+#| loesung
+$M = \pi r s$ ergibt ${{k}}\pi = \pi \cdot {{r}} \cdot s$. Das $\pi$ kürzt sich, es bleibt ${{k}} = {{r}} \cdot s$, also $s = {{k}} : {{r}} = {{s}}\,\text{cm}$.
+```
+
+::: {.hint}
+Setze in $M = \pi r s$ ein und teile durch $\pi r$.
+:::
+
+**Aufgabe 11** ★★★ Radius aus der Oberfläche
+
+```{math-exercise}
+#| label: k10-kk-man-11
+#| zufall: |
+#|   r = 2..8
+#|   s = 3..12
+#|   k = r*(r+s)
+Ein Kegel hat die Mantellinie $s = {{s}}\,\text{cm}$ und die Oberfläche $O = {{k}}\pi\,\text{cm}^2$. Wie groß ist der Radius? (Tipp: Es kommt eine ganze Zahl heraus.)
+
+$r =$ _[{{r}}] cm
+#| loesung
+$O = \pi r\,(r + s)$ ergibt ${{k}} = r\,(r + {{s}})$, also $r^2 + {{s}}r - {{k}} = 0$. Mit der Lösungsformel (oder durch Probieren) erhält man $r = {{r}}\,\text{cm}$, denn ${{r}} \cdot {{r+s}} = {{k}}$.
+```
+
+::: {.hint}
+Nach dem Kürzen von $\pi$ bleibt $r\,(r + s) = $ Zahl. Das ist eine quadratische Gleichung – oder du probierst kleine Radien aus.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe: Wie weit ist der Hut aufgeklappt?
+
+Der Mantel eines Kegels mit dem Radius $r = 3\,\text{cm}$ und der Mantellinie $s = 5\,\text{cm}$ wird flach ausgebreitet. Er ist ein Kreisausschnitt mit dem Radius $5\,\text{cm}$. Wie groß ist der Mittelpunktswinkel $\alpha$ dieses Ausschnitts?
+
+```{math-exercise}
+#| label: k10-kk-man-12
+#| mode: numeric
+#| tolerance: 1%
+Winkel: _[216] °
+#| loesung
+Der Bogen des Ausschnitts hat die Länge $2\pi r = 6\pi\,\text{cm}$. Der ganze Kreis mit Radius $5\,\text{cm}$ hätte den Umfang $10\pi\,\text{cm}$. Anteil: $\dfrac{6\pi}{10\pi} = 0{,}6$, also $\alpha = 0{,}6 \cdot 360° = 216°$.
+```
+
+::: {.hint}
+Vergleiche den Bogen (Umfang des Grundkreises) mit dem Umfang des ganzen Kreises vom Radius $s$. Der Winkel ist derselbe Anteil von $360°$.
+:::
