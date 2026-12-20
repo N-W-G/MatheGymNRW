@@ -1,0 +1,369 @@
+---
+title: "Exponentialgleichungen ohne Logarithmus"
+description: "Die Hochzahl gesucht: durch Überlegen, mit gleicher Basis und durch gezieltes Probieren."
+engine: markdown
+---
+
+Bisher war $x$ gegeben und du hast $f(x)$ ausgerechnet. Jetzt dreht sich die Frage um: **Wann** (nach wie vielen Jahren, Tagen …) wird ein bestimmter Wert erreicht?
+Dann steht $x$ **in der Hochzahl**, und man nennt das eine **Exponentialgleichung**, zum Beispiel
+$$2^x = 32 \qquad\text{oder}\qquad 500 \cdot 1{,}04^x = 800.$$
+
+Die allgemeine Lösung mit dem Logarithmus lernst du in der nächsten Lektion. Hier siehst du, dass du **vieles schon ohne ihn** lösen kannst – und
+verstehst dadurch erst, was der Logarithmus eigentlich macht.
+
+## 1 · Die Hochzahl durch Überlegen finden
+
+::: {.merke}
+Bei $q^x = y$ ist die Frage: **„Welche Hochzahl $x$ muss ich bei $q$ einsetzen, damit $y$ herauskommt?“**
+
+- Schreibe die Potenzen von $q$ nacheinander auf ($q^1, q^2, q^3, \ldots$) und suche $y$.
+- Negative Hochzahlen bedeuten Kehrwerte: $q^{-1} = \frac{1}{q}$, $q^{-2} = \frac{1}{q^2}$.
+- Steht ein Faktor $a$ vor der Potenz ($a \cdot q^x = c$), teile zuerst durch $a$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="2ˣ = 32 und 3 · 2ˣ = 96"}
+Löse $2^x = 32$ und danach $3 \cdot 2^x = 96$.
+
+::: {.schritt frage="Wie findest du x bei 2ˣ = 32?"}
+Schreibe die Zweierpotenzen auf: $2^1 = 2$, $2^2 = 4$, $2^3 = 8$, $2^4 = 16$, $2^5 = 32$. Also $x = 5$.
+:::
+
+::: {.schritt frage="Und wenn ein Faktor davor steht?"}
+Bei $3 \cdot 2^x = 96$ teile beide Seiten durch $3$: $2^x = 32$. Das kennst du schon: $x = 5$.
+
+::: {.warum}
+Du darfst nicht „$3 \cdot 2$“ zusammenfassen, denn $3 \cdot 2^x$ heißt $3 \cdot (2^x)$. Erst durch $3$ teilen, dann die Potenz allein betrachten.
+:::
+:::
+
+::: {.schritt}
+Probe: $3 \cdot 2^5 = 3 \cdot 32 = 96$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Hochzahl suchen
+
+```{math-exercise}
+#| label: k10-exp-e-1
+#| mode: numeric
+#| zufall: |
+#|   q = {2, 3, 4, 5, 10}
+#|   x = 2..6
+#|   y = q^x
+Löse die Gleichung ${{q}}^x = {{y}}$.
+
+$x =$ _[{{x}}]
+#| loesung
+Potenzen von ${{q}}$ aufschreiben, bis ${{y}}$ erscheint: ${{q}}^{ {{x}} } = {{y}}$. Also $x = {{x}}$.
+```
+
+::: {.hint}
+Schreibe die Potenzen $q^1, q^2, q^3, \ldots$ nacheinander auf, bis die gesuchte Zahl erscheint.
+:::
+
+**Aufgabe 2** ★ Negative Hochzahl
+
+```{math-exercise}
+#| label: k10-exp-e-2
+#| mode: numeric
+#| zufall: |
+#|   q = {2, 3, 5, 10}
+#|   k = 1..4
+#|   y = q^k
+Löse die Gleichung ${{q}}^x = \frac{1}{ {{y}} }$.
+
+$x =$ _[{{-k}}]
+#| loesung
+${{q}}^{ {{k}} } = {{y}}$, und der Kehrwert gehört zur negativen Hochzahl: ${{q}}^{ -{{k}} } = \frac{1}{ {{y}} }$. Also $x = -{{k}}$.
+```
+
+::: {.hint}
+Ein Bruch $\frac{1}{\ldots}$ als Ergebnis verlangt eine negative Hochzahl. Finde zuerst die Hochzahl, die den Nenner ergibt.
+:::
+
+**Aufgabe 3** ★★ Mit Faktor davor
+
+```{math-exercise}
+#| label: k10-exp-e-3
+#| mode: numeric
+#| zufall: |
+#|   a = {2, 3, 5, 10}
+#|   q = {2, 3, 4, 5}
+#|   x = 2..5
+#|   c = a*q^x
+#|   y = q^x
+Löse die Gleichung ${{a}} \cdot {{q}}^x = {{c}}$.
+
+$x =$ _[{{x}}]
+#| loesung
+Beide Seiten durch ${{a}}$ teilen: ${{q}}^x = {{c}} : {{a}} = {{y}}$. Wegen ${{q}}^{ {{x}} } = {{y}}$ gilt $x = {{x}}$.
+```
+
+::: {.hint}
+Teile erst durch den Faktor vor der Potenz, dann suche die Hochzahl wie in Aufgabe 1.
+:::
+
+**Aufgabe 4** ★★ 🧪 Hefekultur
+
+```{math-exercise}
+#| label: k10-exp-e-4
+#| mode: numeric
+#| zufall: |
+#|   a = {50, 100, 200}
+#|   x = {4, 5, 6, 7}
+#|   c = a*2^x
+In einer Hefekultur verdoppelt sich die Zahl der Zellen jede Stunde. Zu Beginn sind es ${{a}}$ Zellen. Nach wie vielen Stunden sind es ${{c}}$ Zellen?
+
+_[{{x}}] Stunden
+#| loesung
+Gleichung: ${{a}} \cdot 2^x = {{c}}$. Durch ${{a}}$ teilen: $2^x = {{c // a}}$. Zweierpotenzen: $2^{ {{x}} } = {{c // a}}$, also $x = {{x}}$ Stunden.
+```
+
+::: {.hint}
+Stelle die Gleichung auf: Anfangswert mal Faktor hoch $x$ ergibt den Endwert.
+:::
+
+**Aufgabe 5** ★★★ Gleiche Basis
+
+Manche Gleichungen haben auf beiden Seiten verschiedene Basen, die sich aber auf **dieselbe Basis** zurückführen lassen.
+
+::: {.schrittweise titel="4^x = 32 lösen"}
+Löse $4^x = 32$.
+
+::: {.schritt frage="Welche kleine Zahl steckt in beiden Zahlen?"}
+$4 = 2 \cdot 2 = 2^2$ und $32 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 2^5$. Beide sind Potenzen von $2$.
+:::
+
+::: {.schritt frage="Wie sieht die Gleichung dann aus?"}
+$(2^2)^x = 2^5$.
+:::
+
+::: {.schritt frage="Wie vereinfachst du die Potenz einer Potenz?"}
+Hochzahlen werden multipliziert: $(2^2)^x = 2^{2 \cdot x} = 2^{2x}$. (Kleines Beispiel: $(2^2)^3 = 4^3 = 64 = 2^6$, und $2 \cdot 3 = 6$.) Es entsteht $2^{2x} = 2^5$.
+:::
+
+::: {.schritt frage="Wie kommst du zu x?"}
+Gleiche Basis, gleiche Potenz: Dann müssen auch die Hochzahlen gleich sein. $2x = 5$, also $x = 2{,}5$.
+:::
+
+::: {.schritt}
+Probe: $4^{2{,}5} = 4^2 \cdot 4^{0{,}5} = 16 \cdot 2 = 32$ ✓.
+:::
+:::
+
+```{math-exercise}
+#| label: k10-exp-e-5
+#| mode: numeric
+#| zufall: |
+#|   b = {2, 3}
+#|   r = {3, 4, 5, 6, 7}
+#|   L = b*b
+#|   R = b^r
+#|   x = r/2
+Löse die Gleichung ${{L}}^x = {{R}}$.
+
+$x =$ _[{{x}}]
+#| loesung
+${{L}} = {{b}}^2$ und ${{R}} = {{b}}^{ {{r}} }$. Also $({{b}}^2)^x = {{b}}^{2x} = {{b}}^{ {{r}} }$. Gleiche Basis, also gleiche Hochzahlen: $2x = {{r}}$, $x = {{x}}$.
+```
+
+::: {.hint}
+Schreibe beide Seiten als Potenz derselben kleinen Zahl. Potenz einer Potenz: $(b^2)^x = b^{2x}$.
+:::
+
+## 2 · Probieren und Annähern
+
+Nicht jede Gleichung hat eine „glatte“ Lösung. Bei $1{,}5^x = 10$ liegt $x$ zwischen zwei ganzen Zahlen. Dann hilft **Eingrenzen**:
+Erst die beiden ganzen Zahlen finden, zwischen denen $x$ liegt, dann auf Zehntel genauer probieren – wie beim Annähern an eine Wurzel.
+
+::: {.merke}
+**Eingrenzen mit dem Taschenrechner:**
+
+1. Ganze Hochzahlen probieren, bis der Wert einmal zu klein und einmal zu groß ist.
+2. Zwischen diesen beiden Zahlen in Zehnteln weiter probieren.
+3. Probe: Setze das Ergebnis in die Gleichung ein.
+
+Im Plotter ist die Lösung die $x$-Koordinate des **Schnittpunkts** der Kurve mit der waagerechten Linie $y = c$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wann sind 3 000 € erreicht?"}
+$2\,000\,€$ werden mit $4\,\%$ Zinsen pro Jahr angelegt. Nach wie vielen Jahren sind es $3\,000\,€$?
+
+::: {.schritt frage="Wie lautet die Gleichung?"}
+$2\,000 \cdot 1{,}04^x = 3\,000$. Durch $2\,000$ teilen: $1{,}04^x = 1{,}5$.
+:::
+
+::: {.schritt frage="Zwischen welchen ganzen Zahlen liegt x?"}
+$1{,}04^{10} \approx 1{,}480$ (zu wenig) und $1{,}04^{11} \approx 1{,}539$ (zu viel). Also liegt $x$ zwischen $10$ und $11$.
+:::
+
+::: {.schritt frage="Wie gibst du das in den Taschenrechner ein?"}
+Tippe die Basis $1{,}04$, dann die Potenztaste ($x^y$, $y^x$ oder $\wedge$), dann die Hochzahl $10{,}3$ (mit Komma) und $=$. Bei manchen Rechnern setzt du die Hochzahl in Klammern: $1{,}04\ \wedge\ (10{,}3)$.
+:::
+
+::: {.schritt frage="Wie entscheidest du, in welche Richtung das nächste Zehntel geht?"}
+Vergleiche jeden Wert mit dem Ziel $1{,}5$. Weil $1{,}04^x$ mit wachsendem $x$ **größer** wird, gilt: Ist der Wert **zu klein**, probierst du ein **größeres** $x$; ist er **zu groß**, ein **kleineres** $x$.
+
+| $x$ | $1{,}04^x$ | Urteil | nächster Schritt |
+|---|---|---|---|
+| $10$ | $1{,}480$ | zu klein | größeres $x$ |
+| $11$ | $1{,}539$ | zu groß | kleineres $x$ |
+| $10{,}5$ | $1{,}509$ | zu groß | zwischen $10$ und $10{,}5$ |
+| $10{,}3$ | $1{,}498$ | zu klein, aber sehr nah | $10{,}4$ prüfen |
+| $10{,}4$ | $1{,}504$ | zu groß | Lösung zwischen $10{,}3$ und $10{,}4$ |
+:::
+
+::: {.schritt frage="Wie gehst du in Zehnteln weiter?"}
+$1{,}04^{10{,}3} \approx 1{,}498$ (etwas zu klein) und $1{,}04^{10{,}4} \approx 1{,}504$ (etwas zu groß). Also liegt $x$ zwischen $10{,}3$ und $10{,}4$, näher an $10{,}3$. Also $x \approx 10{,}3$.
+
+::: {.warum}
+Im Plotter siehst du das als Schnittpunkt: Die Kurve $y = 1{,}04^x$ trifft die Linie $y = 1{,}5$ bei etwa $x \approx 10{,}3$.
+:::
+:::
+
+::: {.schritt}
+**Antwort:** Nach etwa $10{,}3$ Jahren. Weil Zinsen erst am Jahresende gutgeschrieben werden, sind $3\,000\,€$ **nach 11 Jahren** erreicht.
+:::
+:::
+
+```{plotter}
+#| bereich: -1, 14, 0.5, 2
+#| hoehe: 300
+#| werte: f
+f(x) = 1,04^x
+g(x) = 1,5
+```
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Zwischen welchen ganzen Zahlen?
+
+```{math-exercise}
+#| label: k10-exp-e-6
+#| mode: numeric
+#| field-labels: untere Zahl, obere Zahl
+#| zufall: |
+#|   q = {2, 3, 5}
+#|   k = {2, 3, 4, 5}
+#|   c = q^k + 1
+#|   k1 = k + 1
+Die Lösung von ${{q}}^x = {{c}}$ liegt zwischen zwei aufeinanderfolgenden ganzen Zahlen. Welche sind es?
+
+Die Lösung liegt zwischen _[{{k}}] und _[{{k1}}].
+#| loesung
+${{q}}^{ {{k}} } = {{q^k}}$ ist etwas kleiner als ${{c}}$ und ${{q}}^{ {{k1}} } = {{q^k1}}$ ist größer als ${{c}}$. Also liegt $x$ zwischen ${{k}}$ und ${{k1}}$.
+```
+
+::: {.hint}
+Bilde Potenzen mit ganzen Hochzahlen, bis du einmal unter und einmal über der gesuchten Zahl liegst.
+:::
+
+**Aufgabe 7** ★★ Auf Zehntel genau
+
+```{math-exercise}
+#| label: k10-exp-e-7
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   q = {1.5, 2, 3}
+#|   x = 2.5..5.5 schritt 1
+#|   c = round(q^x, 1)
+Löse ${{q}}^x = {{c}}$ durch Probieren auf eine Nachkommastelle genau.
+
+$x \approx$ _[{{x}}]
+#| loesung
+Eingrenzen: ${{q}}^{ {{floor(x)}} } = {{round(q^floor(x), 2)}}$ ist zu klein, ${{q}}^{ {{floor(x) + 1}} } = {{round(q^(floor(x) + 1), 2)}}$ zu groß. In Zehnteln: ${{q}}^{ {{x}} } \approx {{c}}$. Also $x \approx {{x}}$.
+```
+
+::: {.hint}
+Grenze zuerst zwischen zwei ganzen Zahlen ein und teste dann die Zehntel dazwischen. Die Lösung hat eine Nachkommastelle.
+:::
+
+**Aufgabe 8** ★★ 💶 Sparen für den Führerschein
+
+Mit $800\,€$ auf dem Sparkonto und $5\,\%$ Zinsen pro Jahr (Zinseszins) möchtest du mehr als $1\,000\,€$ haben. Nach wie vielen **vollen Jahren** ist das erstmals der Fall?
+
+```{math-exercise}
+#| label: k10-exp-e-8
+#| mode: numeric
+_[5] Jahre
+```
+
+::: {.hint}
+Stelle die Gleichung auf und teile durch den Anfangswert. Dann probiere ganze Hochzahlen und runde auf volle Jahre auf.
+:::
+
+::: {.solution}
+$800 \cdot 1{,}05^x = 1\,000$, also $1{,}05^x = 1{,}25$. $1{,}05^4 \approx 1{,}216$ (zu wenig), $1{,}05^5 \approx 1{,}276$ (mehr als $1{,}25$). Nach **5 Jahren** (Kontostand $\approx 1\,021{,}03\,€$).
+:::
+
+**Aufgabe 9** ★★ Aus dem Plotter lesen
+
+Eine Population wächst nach $f(x) = 20 \cdot 1{,}5^x$ ($x$ in Wochen). Wann erreicht sie $200$ Tiere? Lies im Plotter den Schnittpunkt mit der Linie $y = 200$ ab und prüfe mit dem Taschenrechner.
+
+```{plotter}
+#| bereich: -1, 10, -20, 400
+#| hoehe: 340
+#| werte: f
+f(x) = 20*1,5^x
+g(x) = 200
+```
+
+```{math-exercise}
+#| label: k10-exp-e-9
+#| mode: numeric
+#| tolerance: 0.1
+$x \approx$ _[5.7] Wochen
+```
+
+::: {.hint}
+Teile die Gleichung durch $20$ und probiere dann, wie bei der Aufgabe davor, mit ganzen Hochzahlen und Zehnteln.
+:::
+
+::: {.solution}
+$20 \cdot 1{,}5^x = 200 \Rightarrow 1{,}5^x = 10$. $1{,}5^5 \approx 7{,}6$ (zu klein), $1{,}5^6 \approx 11{,}4$ (zu groß). Zehntel: $1{,}5^{5{,}7} \approx 10{,}1$. Also $x \approx 5{,}7$ Wochen.
+:::
+
+**Aufgabe 10** ★★★ ☢️ Wie viele Halbwertszeiten?
+
+Von einer radioaktiven Probe sollen nur noch $10\,\%$ übrig sein. Nach wie vielen Halbwertszeiten ist das ungefähr der Fall? Löse $0{,}5^x = 0{,}1$ durch Probieren auf eine Nachkommastelle.
+
+```{math-exercise}
+#| label: k10-exp-e-10
+#| mode: numeric
+#| tolerance: 0.1
+$x \approx$ _[3.3] Halbwertszeiten
+```
+
+::: {.hint}
+Zwischen welchen ganzen Zahlen liegt $x$? Die Zahlen $0{,}5^3$ und $0{,}5^4$ helfen dir weiter.
+:::
+
+::: {.solution}
+$0{,}5^3 = 0{,}125$ (noch zu viel), $0{,}5^4 = 0{,}0625$ (zu wenig). Zehntel: $0{,}5^{3{,}3} \approx 0{,}1015$, $0{,}5^{3{,}4} \approx 0{,}0947$. Also $x \approx 3{,}3$ Halbwertszeiten.
+:::
+
+**Aufgabe 11** ★★★ Mit Faktor und Probieren
+
+```{math-exercise}
+#| label: k10-exp-e-11
+#| mode: numeric
+#| tolerance: 0.1
+Löse $5 \cdot 1{,}2^x = 40$ auf eine Nachkommastelle genau.
+
+$x \approx$ _[11.4]
+```
+
+::: {.hint}
+Erst durch den Faktor teilen, dann eingrenzen: Probiere ganze Hochzahlen im Bereich um 10.
+:::
+
+::: {.solution}
+$1{,}2^x = 8$. $1{,}2^{11} \approx 7{,}43$ (zu klein), $1{,}2^{12} \approx 8{,}92$ (zu groß). Zehntel: $1{,}2^{11{,}4} \approx 7{,}99 \approx 8$. Also $x \approx 11{,}4$.
+:::

@@ -1,0 +1,343 @@
+---
+title: "Graphen von f(x) = a · qˣ"
+description: "Verlauf, y-Achsenabschnitt und Asymptote; Funktionsterme aus Punkten bestimmen."
+engine: markdown
+---
+
+Der Graph einer Exponentialfunktion sieht aus wie eine Kurve, die entweder **immer steiler nach oben** geht oder
+**immer flacher nach unten ausläuft**. Sie schneidet die $y$-Achse bei $a$ und berührt die $x$-Achse nie.
+Probiere es aus: Verändere $a$ und $q$ und beobachte, was mit dem Graphen passiert.
+
+```{plotter}
+#| bereich: -5, 5, -2, 12
+#| hoehe: 380
+#| parameter: f
+f(x) = a*q^x | a = 1, q = 2
+```
+
+::: {.merke}
+$f(x) = a \cdot q^x$ mit $a > 0$, $q > 0$, $q \neq 1$:
+
+- Der Graph geht durch $(0 \mid a)$.
+- $q > 1$: der Graph **steigt** (Wachstum). $0 < q < 1$: der Graph **fällt** (Abnahme).
+- Alle Funktionswerte sind positiv. Nach links (bei Wachstum) bzw. nach rechts (bei Abnahme) nähert sich der Graph der
+  $x$-Achse beliebig dicht an, erreicht sie aber **nie**: Die $x$-Achse ist die **Asymptote**.
+- Negative Hochzahlen: $q^{-1} = \frac{1}{q}$. Also $f(-1) = a : q$ (einen Schritt zurück: durch $q$ teilen).
+:::
+
+## 1 · Verlauf, Wertetabelle und Asymptote
+
+Eine **Wertetabelle** zeigt dir den Graphen in Zahlen: Für jedes $x$ rechnest du $f(x) = a \cdot q^x$ aus.
+Nach rechts wird mit $q$ multipliziert, nach links durch $q$ geteilt.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wertetabelle von f(x) = 4 · 2ˣ"}
+Erstelle eine Wertetabelle für $f(x) = 4 \cdot 2^x$ von $x = -2$ bis $x = 2$ und beschreibe den Graphen.
+
+::: {.schritt frage="Womit startest du?"}
+Bei $x = 0$ ist $2^0 = 1$, also $f(0) = 4 \cdot 1 = 4$. Das ist der Anfangswert $a$.
+:::
+
+::: {.schritt frage="Wie kommst du nach rechts, wie nach links?"}
+Nach rechts mal $q = 2$: $f(1) = 4 \cdot 2 = 8$, $f(2) = 8 \cdot 2 = 16$.
+
+Nach links durch $q = 2$: $f(-1) = 4 : 2 = 2$, $f(-2) = 2 : 2 = 1$.
+
+::: {.warum}
+Das passt zur Potenz: $2^{-1} = \frac{1}{2}$, also $f(-1) = 4 \cdot \frac{1}{2} = 2$.
+:::
+:::
+
+::: {.schritt}
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| $f(x)$ | $1$ | $2$ | $4$ | $8$ | $16$ |
+
+Wegen $q = 2 > 1$ **steigt** der Graph. Er schneidet die $y$-Achse bei $(0 \mid 4)$. Nach links werden die Werte immer kleiner
+($1, \frac{1}{2}, \frac{1}{4}, \ldots$), aber nie null oder negativ.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Steigend oder fallend?
+
+```{math-exercise}
+#| label: k10-exp-g-1
+#| mode: string_ci
+#| field-labels: Verlauf, y-Achsenabschnitt
+#| zufall: |
+#|   a = {2, 3, 4, 5, 8}
+#|   q = {0.25, 0.5, 0.8, 1.2, 1.5, 2, 3}
+#|   v = q > 1 and "steigend" or "fallend"
+Gegeben ist $f(x) = {{a}} \cdot {{q}}^x$. Schreibe *steigend* oder *fallend* und gib den $y$-Wert an, bei dem der Graph die $y$-Achse schneidet.
+
+Der Graph ist __[{{v}}]
+
+Schnittpunkt $(0 \mid y)$ mit $y =$ _[{{a}}]
+#| loesung
+$q = {{q}}$ ist {{q > 1 and "größer" or "kleiner"}} als 1, also {{v}}. Wegen $q^0 = 1$ ist $f(0) = a = {{a}}$.
+```
+
+::: {.hint}
+Entscheidend ist, ob $q$ größer oder kleiner als 1 ist. Bei $x = 0$ ist die Potenz immer 1.
+:::
+
+**Aufgabe 2** ★ Wertetabelle mit negativem $x$
+
+```{math-exercise}
+#| label: k10-exp-g-2
+#| mode: numeric
+#| field-labels: f(-1), f(2)
+#| zufall: |
+#|   a = {12, 24, 36}
+#|   q = {2, 3, 4}
+#|   e = a/q
+#|   f = a*q*q
+Berechne für $f(x) = {{a}} \cdot {{q}}^x$ die Funktionswerte.
+
+$f(-1) =$ _[{{e}}]
+
+$f(2) =$ _[{{f}}]
+#| loesung
+$f(-1) = {{a}} \cdot {{q}}^{-1} = {{a}} : {{q}} = {{e}}$ und $f(2) = {{a}} \cdot {{q}}^2 = {{a}} \cdot {{q*q}} = {{f}}$.
+```
+
+::: {.hint}
+Eine Hochzahl $-1$ bedeutet: durch $q$ teilen statt mit $q$ multiplizieren.
+:::
+
+**Aufgabe 3** ★★ Punktprobe
+
+```{math-exercise}
+#| label: k10-exp-g-3
+#| mode: string_ci
+#| field-labels: Liegt P auf dem Graphen?
+#| zufall: |
+#|   a = {2, 3, 5}
+#|   q = {2, 3, 0.5}
+#|   n = {2, 3, 4}
+#|   fl = {0, 1}
+#|   w = a*q^n
+#|   y = fl == 0 and w or w + 2
+#|   ant = fl == 0 and "ja" or "nein"
+Liegt der Punkt $P({{n}} \mid {{y}})$ auf dem Graphen von $f(x) = {{a}} \cdot {{q}}^x$? Schreibe *ja* oder *nein*.
+
+__[{{ant}}]
+#| loesung
+Setze $x = {{n}}$ ein: $f({{n}}) = {{a}} \cdot {{q}}^{ {{n}} } = {{w}}$. {{fl == 0 and "Das ist genau die $y$-Koordinate von $P$: Der Punkt liegt auf dem Graphen." or "Die $y$-Koordinate von $P$ ist aber eine andere: Der Punkt liegt nicht auf dem Graphen."}}
+```
+
+::: {.hint}
+Setze die $x$-Koordinate des Punktes in den Term ein und vergleiche das Ergebnis mit der $y$-Koordinate.
+:::
+
+**Aufgabe 4** ★★ 📊 Ein Blick zurück
+
+```{math-exercise}
+#| label: k10-exp-g-4
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {2000, 3000, 4000, 5000}
+#|   q = {1.1, 1.2, 1.25}
+#|   n = {2, 3, 4}
+#|   e = round(a/q^n, 0)
+Die Nutzerzahl einer Lern-App wird durch $N(x) = {{a}} \cdot {{q}}^x$ beschrieben ($x$ in Monaten seit heute; $x < 0$ liegt in der Vergangenheit). Wie viele Nutzer hatte die App vor {{n}} Monaten (auf ganze Nutzer gerundet)?
+
+_[{{e}}] Nutzer
+#| loesung
+„Vor {{n}} Monaten“ heißt $x = -{{n}}$: $N(-{{n}}) = {{a}} \cdot {{q}}^{ -{{n}} } = {{a}} : {{q}}^{ {{n}} } \approx {{e}}$.
+```
+
+::: {.hint}
+Vergangenheit bedeutet negatives $x$. Eine negative Hochzahl heißt teilen.
+:::
+
+**Aufgabe 5** ★★★ Wer ist größer? Exponentiell gegen linear
+
+Die Funktion $f(x) = 2^x$ wächst exponentiell, $g(x) = 5x + 20$ linear. Am Anfang liegt $g$ weit vorn. Ab welchem ganzzahligen $x$ ist $f(x) > g(x)$ – und bleibt es für alle größeren $x$? Zeichne beide Graphen im Plotter und prüfe dann mit einer Wertetabelle.
+
+```{plotter}
+#| bereich: -1, 10, -5, 100
+#| hoehe: 340
+#| werte: f
+f(x) = 2^x
+g(x) = 5x + 20
+```
+
+```{math-exercise}
+#| label: k10-exp-g-5
+#| mode: numeric
+$x =$ _[6]
+```
+
+::: {.hint}
+Lies im Plotter ab, wo sich die Graphen schneiden, und prüfe die ganzen Zahlen davor und danach in einer Wertetabelle.
+:::
+
+::: {.solution}
+Tabelle: $x = 5$: $2^5 = 32 < 45$; $x = 6$: $2^6 = 64 > 50$; $x = 7$: $128 > 55$ – und danach wird der Abstand nur noch größer. Ab $x = 6$ liegt der exponentielle Graph oberhalb der Geraden.
+:::
+
+## 2 · Funktionsterm aus zwei Punkten
+
+Oft kennst du nicht $a$ und $q$, sondern zwei **Punkte** auf dem Graphen. Dann gehst du in zwei Schritten vor:
+Erst den Faktor $q$ aus dem Quotienten der $y$-Werte bestimmen, dann $a$.
+
+::: {.merke}
+Gegeben $P(x_1 \mid y_1)$ und $Q(x_2 \mid y_2)$ mit $x_1 < x_2$:
+
+1. $q^{\,x_2 - x_1} = \dfrac{y_2}{y_1}$ (so oft wurde mit $q$ multipliziert), daraus $q$ (Wurzel ziehen).
+2. $a = \dfrac{y_1}{q^{x_1}}$ (zurück zu $x = 0$).
+:::
+
+Ist der Abstand $x_2 - x_1 = 1$, ist $q$ einfach der Quotient $y_2 : y_1$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term aus P(1 | 6) und Q(3 | 54)"}
+Der Graph von $f(x) = a \cdot q^x$ geht durch $P(1 \mid 6)$ und $Q(3 \mid 54)$. Bestimme den Term.
+
+::: {.schritt frage="Wie oft wurde zwischen P und Q mit q multipliziert?"}
+Von $x = 1$ nach $x = 3$ sind es zwei Schritte: $q \cdot q = q^2$. Die $y$-Werte verhalten sich wie $54 : 6 = 9$. Also $q^2 = 9$.
+:::
+
+::: {.schritt frage="Welches q passt?"}
+$q = \sqrt{9} = 3$. (Die andere Lösung $-3$ ist nicht erlaubt, weil $q > 0$ sein muss.)
+:::
+
+::: {.schritt frage="Wie kommst du zu a?"}
+Gehe von $P$ einen Schritt zurück nach $x = 0$ (also durch $q$ teilen): $a = 6 : 3 = 2$.
+
+Probe mit $Q$: $f(3) = 2 \cdot 3^3 = 2 \cdot 27 = 54$ ✓.
+:::
+
+::: {.schritt}
+$f(x) = 2 \cdot 3^x$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Zwei benachbarte Punkte
+
+```{math-exercise}
+#| label: k10-exp-g-6
+#| mode: numeric
+#| field-labels: q, a
+#| zufall: |
+#|   a = {2, 3, 4, 5}
+#|   q = {2, 3, 4}
+#|   y1 = a*q
+#|   y2 = a*q*q
+Der Graph von $f(x) = a \cdot q^x$ geht durch $P(1 \mid {{y1}})$ und $Q(2 \mid {{y2}})$. Bestimme $a$ und $q$.
+
+$q =$ _[{{q}}]
+
+$a =$ _[{{a}}]
+#| loesung
+Zwischen $x = 1$ und $x = 2$ liegt ein Schritt: $q = {{y2}} : {{y1}} = {{q}}$. Von $P$ einen Schritt zurück: $a = {{y1}} : {{q}} = {{a}}$.
+```
+
+::: {.hint}
+Wie viele Schritte liegen zwischen den $x$-Werten der beiden Punkte?
+:::
+
+**Aufgabe 7** ★★ Zwei Schritte Abstand
+
+```{math-exercise}
+#| label: k10-exp-g-7
+#| mode: numeric
+#| field-labels: q, a
+#| zufall: |
+#|   a = {4, 8, 12}
+#|   q = {2, 3, 0.5}
+#|   y1 = a*q*q
+#|   y2 = a*q*q*q*q
+#|   r = q*q
+Der Graph von $f(x) = a \cdot q^x$ mit $q > 0$ geht durch $P(2 \mid {{y1}})$ und $Q(4 \mid {{y2}})$. Bestimme $a$ und $q$.
+
+$q =$ _[{{q}}]
+
+$a =$ _[{{a}}]
+#| loesung
+Zwischen $x = 2$ und $x = 4$ liegen zwei Schritte: $q^2 = {{y2}} : {{y1}} = {{r}}$, also $q = \sqrt{ {{r}} } = {{q}}$. Zwei Schritte zurück von $P$: $a = {{y1}} : {{q}}^2 = {{y1}} : {{r}} = {{a}}$.
+```
+
+::: {.hint}
+Zwei Schritte bedeuten $q^2$. Aus $q^2$ bekommst du $q$ durch Wurzelziehen.
+:::
+
+**Aufgabe 8** ★★★ Ein Punkt links der $y$-Achse
+
+```{math-exercise}
+#| label: k10-exp-g-8
+#| mode: numeric
+#| field-labels: q, a
+#| zufall: |
+#|   a = {6, 12, 18}
+#|   q = {2, 3, 0.5}
+#|   y1 = a/q
+#|   y2 = a*q*q
+#|   r = q*q*q
+Der Graph von $f(x) = a \cdot q^x$ geht durch $P(-1 \mid {{y1}})$ und $Q(2 \mid {{y2}})$. Bestimme $a$ und $q$.
+
+$q =$ _[{{q}}]
+
+$a =$ _[{{a}}]
+#| loesung
+Von $x = -1$ bis $x = 2$ sind es **drei** Schritte: $q^3 = {{y2}} : {{y1}} = {{r}}$, also $q = {{q}}$ (denn ${{q}}^3 = {{r}}$). Der Punkt $P$ liegt einen Schritt vor $x = 0$, also ist $a = {{y1}} \cdot {{q}} = {{a}}$.
+```
+
+::: {.hint}
+Zähle die Schritte von $x_1$ bis $x_2$ genau: Von $-1$ nach $2$ sind es mehr als zwei. Und von $x = -1$ zu $x = 0$ wird mit $q$ multipliziert.
+:::
+
+**Aufgabe 9** ★★ 🍵 Abkühlung
+
+Ein heißer Tee ist wärmer als der Raum. Die **Temperaturdifferenz** zur Raumluft nimmt exponentiell ab: um 12:00 Uhr sind es $60\,°\text{C}$, um 12:10 Uhr $48\,°\text{C}$. Das Modell ist $D(x) = a \cdot q^x$ mit $x$ = Anzahl der 10-Minuten-Schritte seit 12:00 Uhr. Bestimme $q$ und berechne die Differenz um 12:40 Uhr.
+
+```{math-exercise}
+#| label: k10-exp-g-9
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: q, Differenz um 12:40 Uhr
+$q =$ _[0.8]
+
+Differenz um 12:40 Uhr: _[24.58] °C
+```
+
+::: {.hint}
+$a$ ist der Wert bei $x = 0$. 12:40 Uhr sind wie viele 10-Minuten-Schritte nach 12:00 Uhr?
+:::
+
+::: {.solution}
+$a = 60$, $q = 48 : 60 = 0{,}8$. 12:40 Uhr ist $x = 4$: $D(4) = 60 \cdot 0{,}8^4 = 60 \cdot 0{,}4096 = 24{,}576 \approx 24{,}58\,°\text{C}$.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe: Spiegelung
+
+Der Graph von $g$ entsteht, indem man den Graphen von $f(x) = 4 \cdot 3^x$ an der $y$-Achse spiegelt. Gib einen Term von $g$ in der Form $a \cdot q^x$ an. Probiere im Plotter aus, wie $f(-x)$ aussieht.
+
+```{plotter}
+#| bereich: -4, 4, -2, 20
+#| hoehe: 320
+f(x) = 4*3^x
+g(x) = 4*3^(-x)
+```
+
+```{math-exercise}
+#| label: k10-exp-g-10
+#| vars: x
+$g(x) =$ __[4*(1/3)^x]
+```
+
+::: {.hint}
+Spiegeln an der $y$-Achse heißt: $x$ wird durch $-x$ ersetzt. Und $3^{-x} = \left(\frac{1}{3}\right)^x$.
+:::
+
+::: {.solution}
+$g(x) = f(-x) = 4 \cdot 3^{-x} = 4 \cdot \left(\frac{1}{3}\right)^x$. Der Anfangswert bleibt 4, der Faktor wird zum Kehrwert: aus Wachstum wird Abnahme.
+:::

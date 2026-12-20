@@ -1,0 +1,493 @@
+---
+title: "Der Logarithmus"
+description: "Der Logarithmus als gesuchte Hochzahl, Taschenrechner (lg, ln) und Exponentialgleichungen lösen."
+engine: markdown
+---
+
+In der letzten Lektion hast du Hochzahlen gesucht: durch Überlegen, durch Probieren. Das ist mühsam, wenn die Lösung keine glatte Zahl ist.
+Die Mathematik hat dafür eine eigene Rechenart erfunden, den **Logarithmus**. Er ist nichts Geheimnisvolles: Er ist einfach die
+**Umkehrung des Potenzierens** – so wie die Wurzel die Umkehrung des Quadrierens ist.
+
+| Gegeben | Gesucht | Rechenart |
+|:--|:--|:--|
+| $x^3 = 8$ | die Basis $x$ | Wurzel: $x = \sqrt[3]{8} = 2$ |
+| $2^x = 8$ | die **Hochzahl** $x$ | **Logarithmus**: $x = \log_2 8 = 3$ |
+
+## 1 · Der Logarithmus als gesuchte Hochzahl
+
+::: {.merke}
+$\log_q(y)$ (gesprochen „Logarithmus von $y$ zur Basis $q$“) ist die **Hochzahl, mit der man $q$ potenzieren muss, um $y$ zu erhalten**.
+
+$$q^x = y \quad\Longleftrightarrow\quad x = \log_q(y)$$
+
+- Immer $q > 0$, $q \neq 1$ und $y > 0$.
+- $\log_q(1) = 0$ (denn $q^0 = 1$), $\log_q(q) = 1$, $\log_q(q^k) = k$.
+- $\lg(y)$ ist die Kurzschreibweise für $\log_{10}(y)$ (Zehnerlogarithmus).
+:::
+
+Lies $\log_2(8)$ als Frage: **„2 hoch wie viel ergibt 8?“** Antwort: $3$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Logarithmen ohne Taschenrechner"}
+Berechne a) $\log_3(81)$, b) $\log_{10}(1000)$, c) $\log_2\!\left(\tfrac{1}{8}\right)$.
+
+::: {.schritt frage="Wie übersetzt du a) in eine Frage?"}
+„3 hoch wie viel ergibt 81?“ Potenzen von 3: $3^1 = 3$, $3^2 = 9$, $3^3 = 27$, $3^4 = 81$. Also $\log_3(81) = 4$.
+:::
+
+::: {.schritt frage="Und b)?"}
+„10 hoch wie viel ergibt 1000?“ $10^3 = 1000$, also $\log_{10}(1000) = \lg(1000) = 3$ – das ist die Anzahl der Nullen.
+:::
+
+::: {.schritt frage="Was ist bei c) anders?"}
+„2 hoch wie viel ergibt $\frac{1}{8}$?“ Ein Bruch $\frac{1}{8}$ bedeutet eine **negative** Hochzahl: $2^3 = 8$, also $2^{-3} = \frac{1}{8}$. Daher $\log_2\!\left(\frac{1}{8}\right) = -3$.
+
+::: {.warum}
+Der Logarithmus kann negativ sein, wenn das Argument kleiner als 1 ist. Er ist aber nur für positive Argumente definiert: Es gibt keine Hochzahl, mit der $2^x$ negativ oder null wird.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Logarithmus berechnen
+
+```{math-exercise}
+#| label: k10-exp-l-1
+#| mode: numeric
+#| zufall: |
+#|   q = {2, 3, 4, 5, 10}
+#|   x = 2..6
+#|   y = q^x
+Berechne ohne Taschenrechner $\log_{ {{q}} }({{y}})$.
+
+$\log_{ {{q}} }({{y}}) =$ _[{{x}}]
+#| loesung
+Frage: „${{q}}$ hoch wie viel ergibt ${{y}}$?“ Es ist ${{q}}^{ {{x}} } = {{y}}$, also $\log_{ {{q}} }({{y}}) = {{x}}$.
+```
+
+::: {.hint}
+Übersetze in die Frage „Basis hoch wie viel ergibt …?“ und schreibe die Potenzen der Basis auf.
+:::
+
+**Aufgabe 2** ★ Der Zehnerlogarithmus
+
+```{math-exercise}
+#| label: k10-exp-l-2
+#| mode: numeric
+#| zufall: |
+#|   k = -3..4
+#|   y = 10^k
+Berechne ohne Taschenrechner $\lg({{y}})$.
+
+$\lg({{y}}) =$ _[{{k}}]
+#| loesung
+$\lg$ ist $\log_{10}$: „10 hoch wie viel ergibt ${{y}}$?“ Es gilt $10^{ {{k}} } = {{y}}$. Also $\lg({{y}}) = {{k}}$.
+```
+
+::: {.hint}
+Zähle die Nullen (oder Stellen hinter dem Komma). Zahlen kleiner als 1 haben einen negativen Logarithmus.
+:::
+
+**Aufgabe 3** ★★ Sonderfälle
+
+```{math-exercise}
+#| label: k10-exp-l-3
+#| mode: numeric
+#| field-labels: a, b, c
+#| zufall: |
+#|   q = {2, 3, 5, 10}
+#|   k = {2, 3, 4}
+#|   y = q^k
+Berechne ohne Taschenrechner.
+
+a) $\log_{ {{q}} }(1) =$ _[0]
+
+b) $\log_{ {{q}} }({{q}}) =$ _[1]
+
+c) $\log_{ {{q}} }\!\left(\frac{1}{ {{y}} }\right) =$ _[{{-k}}]
+#| loesung
+a) ${{q}}^0 = 1$, also $0$. b) ${{q}}^1 = {{q}}$, also $1$. c) ${{q}}^{ {{k}} } = {{y}}$, also ${{q}}^{ -{{k}} } = \frac{1}{ {{y}} }$ und der Logarithmus ist $-{{k}}$.
+```
+
+::: {.hint}
+Jede Zahl hoch 0 ergibt 1. Für den Bruch: erst die Hochzahl für den Nenner suchen, dann das Vorzeichen bedenken.
+:::
+
+**Aufgabe 4** ★★ Basis gesucht
+
+```{math-exercise}
+#| label: k10-exp-l-4
+#| mode: numeric
+#| zufall: |
+#|   b = {2, 3, 4, 5, 10}
+#|   k = {2, 3, 4}
+#|   y = b^k
+Welche Basis $b$ gehört dazu? $\log_b({{y}}) = {{k}}$
+
+$b =$ _[{{b}}]
+#| loesung
+$\log_b({{y}}) = {{k}}$ heißt: $b^{ {{k}} } = {{y}}$. Welche Zahl ergibt hoch ${{k}}$ genommen ${{y}}$? ${{b}}^{ {{k}} } = {{y}}$, also $b = {{b}}$.
+```
+
+::: {.hint}
+Schreibe die Aufgabe als Potenzgleichung $b^{\text{Hochzahl}} = \text{Zahl}$ und überlege, welche Zahl passt.
+:::
+
+**Aufgabe 5** ★ 🧪 pH-Wert
+
+Chemiker beschreiben, wie sauer oder basisch eine Flüssigkeit ist, mit dem pH-Wert: $\text{pH} = -\lg(c)$, wobei $c$ die Konzentration der Wasserstoff-Ionen in mol pro Liter ist. Werte unter $7$ sind sauer, über $7$ basisch.
+
+```{math-exercise}
+#| label: k10-exp-l-5
+#| mode: numeric
+#| zufall: |
+#|   k = {2, 3, 4, 5, 7, 9, 12}
+In einer Probe ist $c = 10^{ -{{k}} }\,\text{mol/l}$. Berechne den pH-Wert.
+
+$\text{pH} =$ _[{{k}}]
+#| loesung
+$\text{pH} = -\lg\!\left(10^{ -{{k}} }\right) = -(-{{k}}) = {{k}}$.
+```
+
+::: {.hint}
+$\lg(10^k) = k$. Beachte das Minuszeichen vor dem Logarithmus in der Formel.
+:::
+
+**Aufgabe 6** ★★ Fehler finden
+
+```{math-exercise}
+#| label: k10-exp-l-6
+#| mode: numeric
+#| zufall: |
+#|   q = {2, 3, 5}
+#|   k = {2, 3, 4}
+#|   y = q^k
+#|   b = q^(k-1)
+#|   bedingung: b != k
+Ben berechnet $\log_{ {{q}} }({{y}})$ so: „${{y}} : {{q}} = {{b}}$, also ist der Logarithmus ${{b}}$.“ Das ist falsch. Wie lautet der richtige Wert?
+
+richtiger Wert: _[{{k}}]
+#| loesung
+Ben hat geteilt. Der Logarithmus fragt aber nach der **Hochzahl**: ${{q}}^{ {{k}} } = {{y}}$, also $\log_{ {{q}} }({{y}}) = {{k}}$. Bens Ergebnis ${{b}}$ ist ${{y}} : {{q}}$.
+```
+
+::: {.hint}
+Frage dich: „Basis hoch wie viel ergibt die Zahl?“ – nicht „Zahl geteilt durch Basis“.
+:::
+
+## 2 · Logarithmen mit dem Taschenrechner
+
+Nur wenige Logarithmen sind „glatt“. Was ist $\log_2(10)$? Gesucht ist $x$ mit $2^x = 10$ – das liegt zwischen $3$ und $4$ ($2^3 = 8$, $2^4 = 16$).
+Dein Taschenrechner kann zwei Logarithmen: **$\log$** oder **$\lg$** (Basis $10$) und **$\ln$** (Basis $e \approx 2{,}718$, „natürlicher Logarithmus“). Alle anderen Basen führst du darauf zurück.
+
+::: {.merke}
+**Basiswechsel:** $\log_q(y) = \dfrac{\lg(y)}{\lg(q)} = \dfrac{\ln(y)}{\ln(q)}$
+
+**Warum?** Aus $q^x = y$ folgt (Logarithmus auf beiden Seiten) $\lg(q^x) = \lg(y)$. Nach der Regel „**Hochzahl nach vorn**“, $\lg(q^x) = x \cdot \lg(q)$, ist $x \cdot \lg(q) = \lg(y)$, also $x = \frac{\lg(y)}{\lg(q)}$.
+:::
+
+::: {.warum}
+**Warum gilt „Hochzahl nach vorn“?** Jede positive Zahl $q$ lässt sich als Potenz von $10$ schreiben: $q = 10^m$, und die Hochzahl $m$ ist genau $\lg(q)$. Dann ist $q^x = (10^m)^x = 10^{m \cdot x}$ (Potenzgesetz: Hochzahlen multiplizieren). Der $\lg$ von $10^{m \cdot x}$ ist die Hochzahl $m \cdot x$, also $\lg(q^x) = x \cdot m = x \cdot \lg(q)$.
+
+Kleines Zahlenbeispiel: $q = 100 = 10^2$, also $m = 2$. Dann ist $100^3 = (10^2)^3 = 10^6$, also $\lg(100^3) = 6$, und tatsächlich $3 \cdot \lg(100) = 3 \cdot 2 = 6$ ✓.
+:::
+
+Noch ein Beispiel zur Probe: $\lg(10^3) = 3$, und $3 \cdot \lg(10) = 3 \cdot 1 = 3$ ✓.
+
+::: {.merke}
+**Nicht zwischendurch runden:** Rechne $\frac{\lg(c)}{\lg(q)}$ am besten in **einer Zeile** mit dem Taschenrechner (Zähler und Nenner in Klammern) und runde erst das Endergebnis. Wer $\lg(q)$ vorher auf drei Stellen rundet, kann im Ergebnis schon in der ersten Nachkommastelle danebenliegen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="log₃(50) mit dem Taschenrechner"}
+Berechne $\log_3(50)$.
+
+::: {.schritt frage="Zwischen welchen ganzen Zahlen liegt das Ergebnis?"}
+$3^3 = 27$ und $3^4 = 81$. Also liegt $\log_3(50)$ zwischen $3$ und $4$. Damit hast du eine Kontrolle für später.
+:::
+
+::: {.schritt frage="Wie rechnest du mit dem Basiswechsel?"}
+$\log_3(50) = \dfrac{\lg(50)}{\lg(3)} = \dfrac{1{,}6990}{0{,}4771} \approx 3{,}561$.
+
+Tipp zur Eingabe: Rechne Zähler und Nenner in einer Zeile mit Klammern: $\lg(50) \div \lg(3)$ – oder speichere das Ergebnis eines Teils.
+:::
+
+::: {.schritt}
+Kontrolle: $3{,}561$ liegt zwischen $3$ und $4$ ✓. Probe: $3^{3{,}561} \approx 50$ ✓.
+
+::: {.warum}
+Mit $\ln$ kommt dasselbe heraus: $\frac{\ln 50}{\ln 3} = \frac{3{,}912}{1{,}099} \approx 3{,}561$. Das Verhältnis ändert sich nicht, wenn beide Logarithmen zur selben Basis genommen werden.
+:::
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ $\lg$ und $\ln$ bedienen
+
+```{math-exercise}
+#| label: k10-exp-l-7
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: lg, ln
+Berechne mit dem Taschenrechner (auf zwei Nachkommastellen).
+
+$\lg(250) \approx$ _[2.3979]
+
+$\ln(250) \approx$ _[5.5215]
+```
+
+::: {.hint}
+Achte auf die Tasten: $\log$ (oder $\lg$) ist die Basis 10, $\ln$ die Basis $e$. Nicht verwechseln.
+:::
+
+::: {.solution}
+$\lg(250) \approx 2{,}398$ (denn $10^{2{,}398} \approx 250$), $\ln(250) \approx 5{,}521$. Der natürliche Logarithmus ist hier größer, weil seine Basis $e \approx 2{,}718$ kleiner als $10$ ist: Man braucht eine größere Hochzahl.
+:::
+
+**Aufgabe 8** ★★ Basiswechsel
+
+```{math-exercise}
+#| label: k10-exp-l-8
+#| mode: numeric
+#| tolerance: 0.02
+#| zufall: |
+#|   q = {2, 3, 5}
+#|   x = {1.3, 1.7, 2.2, 2.8, 3.4, 3.9, 4.6}
+#|   y = round(q^x, 2)
+Berechne $\log_{ {{q}} }({{y}})$ auf zwei Nachkommastellen.
+
+$\log_{ {{q}} }({{y}}) \approx$ _[{{x}}]
+#| loesung
+$\log_{ {{q}} }({{y}}) = \frac{\lg({{y}})}{\lg({{q}})} \approx {{x}}$. Probe: ${{q}}^{ {{x}} } \approx {{y}}$.
+```
+
+::: {.hint}
+Teile den Logarithmus der Zahl durch den Logarithmus der Basis. Die Probe mit der Potenztaste zeigt, ob du richtig liegst.
+:::
+
+**Aufgabe 9** ★★ Egal ob $\lg$ oder $\ln$
+
+```{math-exercise}
+#| label: k10-exp-l-9
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: mit lg, mit ln
+Berechne $\log_5(80)$ auf zwei Nachkommastellen, einmal mit $\lg$ und einmal mit $\ln$.
+
+mit $\lg$: $\dfrac{\lg(80)}{\lg(5)} \approx$ _[2.7227]
+
+mit $\ln$: $\dfrac{\ln(80)}{\ln(5)} \approx$ _[2.7227]
+```
+
+::: {.hint}
+Die Zähler und Nenner sind je nach Taste verschieden, der Quotient nicht.
+:::
+
+::: {.solution}
+$\frac{1{,}9031}{0{,}6990} \approx 2{,}7227$ und $\frac{4{,}3820}{1{,}6094} \approx 2{,}7227$: Beide Wege liefern dasselbe, weil sich der Umrechnungsfaktor zwischen $\lg$ und $\ln$ im Bruch herauskürzt.
+:::
+
+**Aufgabe 10** ★★★ Fehler beim Basiswechsel
+
+```{math-exercise}
+#| label: k10-exp-l-10
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: richtig, Mias Ergebnis
+Mia will $\log_2(32)$ mit dem Taschenrechner berechnen und rechnet $\dfrac{\lg(32)}{\lg(2)} = \lg(32 : 2) = \lg(16)$. Berechne den richtigen Wert von $\log_2(32)$ und Mias Ergebnis $\lg(16)$ (auf zwei Nachkommastellen).
+
+richtiger Wert $\log_2(32)$: _[5]
+
+Mias Ergebnis $\lg(16)$: _[1.2041]
+```
+
+::: {.hint}
+Ein Bruch aus zwei Logarithmen ist **nicht** der Logarithmus eines Bruchs. Rechne beide Logarithmen einzeln aus und teile dann.
+:::
+
+::: {.solution}
+Richtig: $\frac{\lg(32)}{\lg(2)} = \frac{1{,}5051}{0{,}3010} = 5$ (denn $2^5 = 32$). Mias Umformung ist falsch: Der Quotient zweier Logarithmen ist nicht der Logarithmus des Quotienten. Ihr Ergebnis $\lg(16) \approx 1{,}2041$ ist weit vom richtigen Wert $5$ entfernt.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe: Wie viele Ziffern hat $2^{100}$?
+
+Mit der Regel „Hochzahl nach vorn“ kannst du abschätzen, wie viele Ziffern $2^{100}$ hat, ohne die Zahl auszurechnen. Tipp: Eine Zahl $z$ hat $\lfloor \lg(z) \rfloor + 1$ Ziffern ($\lfloor\ \rfloor$ = abrunden). Bestimme $\lg(2^{100})$ mit der Regel $\lg(q^x) = x \cdot \lg(q)$.
+
+```{math-exercise}
+#| label: k10-exp-l-11
+#| mode: numeric
+_[31] Ziffern
+```
+
+::: {.hint}
+$\lg(2^{100}) = 100 \cdot \lg(2)$. Abrunden und $1$ addieren nicht vergessen.
+:::
+
+::: {.solution}
+$\lg(2^{100}) = 100 \cdot \lg(2) \approx 100 \cdot 0{,}30103 = 30{,}103$. Abgerundet $30$, plus $1$ ergibt **31 Ziffern**. ($2^{100} \approx 1{,}27 \cdot 10^{30}$.)
+:::
+
+## 3 · Exponentialgleichungen mit dem Logarithmus lösen
+
+Jetzt kannst du jede Gleichung der Form $q^x = c$ lösen: Die Lösung ist per Definition $x = \log_q(c)$, und mit dem Taschenrechner ist das $\frac{\lg(c)}{\lg(q)}$.
+
+::: {.merke}
+**Vorgehen bei $a \cdot q^x = c$:**
+
+1. **Potenz allein stellen:** durch $a$ teilen: $q^x = \dfrac{c}{a}$.
+2. **Logarithmus bilden** („Hochzahl gesucht“): $x = \log_q\!\left(\dfrac{c}{a}\right) = \dfrac{\lg(c/a)}{\lg(q)}$.
+3. **Probe** und Antwortsatz (bei Jahren, Tagen … sinnvoll runden).
+
+Ist $q < 1$ (Abnahme) und der Zielwert $c$ kleiner als der Startwert $a$ (also $c/a < 1$), sind $\lg(q)$ und $\lg(c/a)$ beide negativ – der Quotient und damit das Ergebnis $x$ wird trotzdem positiv.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wann sind aus 500 € mindestens 800 € geworden?"}
+$500\,€$ werden mit $4\,\%$ pro Jahr verzinst. Nach wie vielen Jahren sind es $800\,€$?
+
+::: {.schritt frage="Wie lautet die Gleichung, und wie isolierst du die Potenz?"}
+$500 \cdot 1{,}04^x = 800$. Durch $500$ teilen: $1{,}04^x = 1{,}6$.
+:::
+
+::: {.schritt frage="Was fragt diese Gleichung?"}
+„$1{,}04$ hoch wie viel ergibt $1{,}6$?“ Das ist genau der Logarithmus: $x = \log_{1{,}04}(1{,}6)$.
+:::
+
+::: {.schritt}
+Mit Basiswechsel: $x = \dfrac{\lg(1{,}6)}{\lg(1{,}04)} = \dfrac{0{,}2041}{0{,}01703} \approx 11{,}98$.
+:::
+
+::: {.schritt frage="Wie überprüfst du das, und was ist die Antwort?"}
+Probe: $500 \cdot 1{,}04^{11{,}98} \approx 800$ ✓. Weil Zinsen jährlich gutgeschrieben werden, ist das Ziel **nach 12 Jahren** erreicht ($500 \cdot 1{,}04^{12} \approx 800{,}52$).
+:::
+:::
+
+::: {.schrittweise titel="Abnahme: Wann nur noch 40 % übrig?"}
+Ein Gerät verliert jedes Jahr $15\,\%$ an Wert. Nach wie vielen Jahren ist es nur noch $40\,\%$ des Neupreises wert?
+
+::: {.schritt frage="Welche Gleichung entsteht?"}
+$q = 0{,}85$, Anfangswert $1$ (also $100\,\%$): $0{,}85^x = 0{,}4$.
+:::
+
+::: {.schritt frage="Was passiert mit den Vorzeichen?"}
+$x = \dfrac{\lg(0{,}4)}{\lg(0{,}85)} = \dfrac{-0{,}3979}{-0{,}0706} \approx 5{,}64$. Beide Logarithmen sind negativ, weil $0{,}4$ und $0{,}85$ kleiner als $1$ sind; der Quotient ist positiv.
+:::
+
+::: {.schritt}
+Nach etwa **5,6 Jahren** (also im 6. Jahr). Probe: $0{,}85^{5{,}64} \approx 0{,}40$ ✓.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Nur die Hochzahl
+
+```{math-exercise}
+#| label: k10-exp-l-12
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   q = {2, 3, 5, 1.5, 1.2}
+#|   x = {1.4, 2.6, 3.7, 4.3, 5.8, 7.2, 8.4}
+#|   c = round(q^x, 2)
+Löse die Gleichung ${{q}}^x = {{c}}$ auf zwei Nachkommastellen genau.
+
+$x \approx$ _[{{x}}]
+#| loesung
+$x = \log_{ {{q}} }({{c}}) = \dfrac{\lg({{c}})}{\lg({{q}})} \approx {{x}}$. Probe: ${{q}}^{ {{x}} } \approx {{c}}$.
+```
+
+::: {.hint}
+Die Gleichung fragt: „Basis hoch wie viel ergibt die Zahl?“ Das ist ein Logarithmus.
+:::
+
+**Aufgabe 13** ★★ Mit Faktor davor
+
+```{math-exercise}
+#| label: k10-exp-l-13
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   a = {2, 3, 5, 10, 50}
+#|   q = {1.5, 2, 3, 5}
+#|   x = {1.4, 2.6, 3.7, 4.3, 5.8}
+#|   c = round(a*q^x, 2)
+#|   d = round(c/a, 3)
+Löse die Gleichung ${{a}} \cdot {{q}}^x = {{c}}$ auf zwei Nachkommastellen.
+
+$x \approx$ _[{{x}}]
+#| loesung
+Durch ${{a}}$ teilen: ${{q}}^x = {{c}} : {{a}} \approx {{d}}$. Dann $x = \dfrac{\lg({{d}})}{\lg({{q}})} \approx {{x}}$.
+```
+
+::: {.hint}
+Erst die Potenz allein stellen (durch den Faktor teilen), dann den Logarithmus.
+:::
+
+**Aufgabe 14** ★★ 🎟️ Sparen für ein Konzert
+
+```{math-exercise}
+#| label: k10-exp-l-14
+#| mode: numeric
+#| zufall: |
+#|   a = {1000, 2000, 5000}
+#|   p = {3, 4, 5}
+#|   x = {6.3, 8.6, 10.4, 12.7, 14.2, 17.5}
+#|   q = round(1 + p/100, 2)
+#|   c = round(a*q^x, 0)
+Du legst ${{a}}\,€$ mit ${{p}}\,\%$ Zinsen pro Jahr an (Zinseszins, Gutschrift am Jahresende). Nach wie vielen **vollen Jahren** hast du erstmals mehr als ${{c}}\,€$?
+
+_[{{ceil(x)}}] Jahre
+#| loesung
+${{a}} \cdot {{q}}^x = {{c}}$, also ${{q}}^x = {{c}} : {{a}}$ und $x = \dfrac{\lg({{c}} : {{a}})}{\lg({{q}})} \approx {{x}}$. Gutschrift nur am Jahresende, also aufrunden: **{{ceil(x)}} Jahre**.
+```
+
+::: {.hint}
+Löse die Gleichung wie gewohnt. Das Ergebnis ist keine ganze Zahl – wähle das nächste volle Jahr, in dem das Ziel schon erreicht ist.
+:::
+
+**Aufgabe 15** ★★★ Abnahme
+
+```{math-exercise}
+#| label: k10-exp-l-15
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   q = {0.95, 0.9, 0.85, 0.8, 0.7}
+#|   x = {3.4, 4.6, 5.5, 7.3, 9.2}
+#|   p = round(100 - 100*q, 0)
+#|   r = round(100*q^x, 2)
+Ein Gerät verliert jedes Jahr ${{p}}\,\%$ seines Werts. Nach wie vielen Jahren ist es nur noch ${{r}}\,\%$ des Neupreises wert? (Auf zwei Nachkommastellen, als Dezimalzahl von Jahren.)
+
+_[{{x}}] Jahre
+#| loesung
+$q = {{q}}$ und ${{q}}^x = {{r}}\,\% = {{round(r/100, 4)}}$. Also $x = \dfrac{\lg({{round(r/100, 4)}})}{\lg({{q}})} \approx {{x}}$. Beide Logarithmen sind negativ, der Quotient positiv.
+```
+
+::: {.hint}
+Zuerst den Faktor $q$ bestimmen und den Anteil als Dezimalzahl schreiben (z. B. $40\,\% = 0{,}4$).
+:::
+
+**Aufgabe 16** ★★★ 🎬 Wann zieht der kleine Kanal vorbei?
+
+Kanal A hat $1\,000$ Abonnenten und wächst jede Woche um $10\,\%$. Kanal B hat nur $400$ Abonnenten, wächst aber um $25\,\%$ pro Woche. Nach wie vielen Wochen sind beide gleich groß? (Auf zwei Nachkommastellen.)
+
+```{math-exercise}
+#| label: k10-exp-l-16
+#| mode: numeric
+#| tolerance: 0.05
+$x \approx$ _[7.17] Wochen
+```
+
+::: {.hint}
+Setze die beiden Terme gleich: $1000 \cdot 1{,}1^x = 400 \cdot 1{,}25^x$. Bringe alle Potenzen auf eine Seite und alle Zahlen auf die andere: Teile durch $400$ und durch $1{,}1^x$.
+:::
+
+::: {.solution}
+$1000 \cdot 1{,}1^x = 400 \cdot 1{,}25^x$. Durch $400$ und durch $1{,}1^x$ teilen: $2{,}5 = \left(\frac{1{,}25}{1{,}1}\right)^x \approx 1{,}1364^x$. Dann $x = \frac{\lg(2{,}5)}{\lg(1{,}1364)} \approx \frac{0{,}3979}{0{,}05551} \approx 7{,}17$. Nach etwa $7{,}2$ Wochen sind beide gleich groß (je etwa $1\,980$ Abonnenten); danach liegt B vorn.
+:::
