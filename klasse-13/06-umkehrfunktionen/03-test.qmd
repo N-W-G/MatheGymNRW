@@ -30,7 +30,7 @@ $f'(x) = 3x^2 - 12x = 0$ bei $0$ und $4$, dazwischen ist $f' \lt 0$.
 #| thema: klasse-13/06-umkehrfunktionen/01-ln
 #| vars: x
 #| field-labels: erste, zweite
-$f(x) = 4x - 12$ und $g(x) = e^{3x}$. Gib die Umkehrterme ein.
+$f(x) = 4x - 12$ und $g(x) = e^{3x}$. Gib die Umkehrterme ein. Eingabe: natürlicher Logarithmus als ln(…).
 
 $\bar f(x) =$ __[x/4 + 3], $\;\bar g(x) =$ __[ln(x)/3]
 ```
@@ -46,13 +46,13 @@ $\bar f(x) = \frac x4 + 3$; $\bar g(x) = \frac13 \ln x$.
 #| thema: klasse-13/06-umkehrfunktionen/01-ln
 #| vars: x
 #| field-labels: Term, Grenze
-$f(x) = (x + 1)^2 - 4$ für $x \ge -1$. Gib den Umkehrterm an und die kleinste Zahl seiner Definitionsmenge.
+$f(x) = (x + 1)^2 - 4$ für $x \ge 1$. Gib den Umkehrterm an und die kleinste Zahl seiner Definitionsmenge. Eingabe: Wurzel als sqrt(…).
 
-$\bar f(x) =$ __[sqrt(x + 4) - 1], $\;$ ab $x =$ _[-4]
+$\bar f(x) =$ __[sqrt(x + 4) - 1], $\;$ ab $x =$ _[0]
 ```
 
 ::: {.solution}
-$\bar f(x) = \sqrt{x + 4} - 1$ mit $D_{\bar f} = [-4; \infty)$.
+$\bar f(x) = \sqrt{x + 4} - 1$ mit $D_{\bar f} = [0; \infty)$.
 :::
 
 **Aufgabe 4 – Ableitung der Umkehrfunktion (2 P.)**

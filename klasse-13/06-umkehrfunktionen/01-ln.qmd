@@ -182,7 +182,7 @@ Prüfe B mit einer bekannten Potenzfunktion. Zeichne für D zwei steigende Stüc
 :::
 
 ::: {.solution}
-A wahr. B falsch: $x^3$ ist umkehrbar, obwohl $f'(0) = 0$. C wahr: Werte knapp unter dem Hochpunkt kommen links und rechts vor. D falsch: Das zweite Stück kann Werte des ersten wiederholen, z. B. bei $-\frac1x$.
+A wahr. B falsch: $x^3$ ist umkehrbar, obwohl $f'(0) = 0$. C wahr: Werte knapp unter dem Hochpunkt kommen links und rechts vor. D falsch: Das zweite Stück kann Werte des ersten wiederholen, z. B. $f(x) = x$ auf $[0; 1]$ und $f(x) = x - 2$ auf $[2; 3]$: Beide steigen, beide liefern die Werte von 0 bis 1.
 :::
 
 ## 2 · Den Umkehrterm bestimmen
@@ -491,17 +491,17 @@ Spiegeln an der Winkelhalbierenden.
 ```{math-exercise}
 #| label: k13-umk-dw-2
 #| zufall: |
-#|   c = -9..9
-#|   bedingung: c != 0
-$f(x) = e^x + {{c}}$ mit $D_f = \mathbb{R}$. $\bar f$ ist definiert für alle $x$, die größer sind als
+#|   c = 1..9
+#|   d = c+1
+$f(x) = e^x + {{c}}$ mit $D_f = [0; \infty)$. $\bar f$ ist definiert für alle $x$ ab
 
-_[{{c}}]
+_[{{d}}]
 #| loesung
-$W_f = ({{c}}; \infty)$, und $D_{\bar f} = W_f$.
+$f$ steigt und $f(0) = 1 + {{c}} = {{d}}$, also $W_f = [{{d}}; \infty)$, und $D_{\bar f} = W_f$.
 ```
 
 ::: {.hint}
-Welche Werte kann die e-Funktion mit Verschiebung annehmen?
+Welchen kleinsten Wert nimmt $f$ auf $D_f$ an?
 :::
 
 **Aufgabe 14 ★★ Linker Ast**

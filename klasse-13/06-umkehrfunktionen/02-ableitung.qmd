@@ -127,7 +127,7 @@ $\frac14 = 0{,}25$.
 #| field-labels: a, Ableitung
 #| zufall: |
 #|   a = 1..4
-#|   c = 1..6
+#|   c = 2..7
 #|   b = a*a*a + c*a
 #|   m = 3*a*a + c
 $f(x) = x^3 + {{c}}x$. Bestimme $\bar f\,'({{b}})$.
@@ -163,11 +163,10 @@ $g'(x) = \frac{2x}{x^2 + 1}$, also $g'(1) = \frac22 = 1$.
 ```{math-exercise}
 #| label: k13-umk-abl-3
 #| zufall: |
-#|   k = {1, 2, 3}
-#|   t = 2..6
-#|   w = k*t*t
-#|   m = 2*k*t
-Ein Skateboard rollt eine Rampe hinab: $s(t) = {{k}}t^2$ (in m, $t \ge 0$ in s). Die Umkehrfunktion $t(s)$ gibt die Zeit zum Weg an.
+#|   t = {2, 4, 6, 8}
+#|   w = t*t//2
+#|   m = t
+Ein Skateboard rollt eine Rampe hinab: $s(t) = 0{,}5t^2$ (in m, $t \ge 0$ in s). Die Umkehrfunktion $t(s)$ gibt die Zeit zum Weg an.
 
 Berechne $t'({{w}})$ und deute: Um etwa so viele Sekunden pro zusätzlichem Meter wächst die Zeit.
 
