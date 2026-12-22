@@ -1,0 +1,147 @@
+---
+title: "Test: Modellieren"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Modelle erkennen** (3 P.)
+
+```{math-exercise}
+#| label: k13-mod-test-1
+#| thema: klasse-13/07-modellieren/01-begrenztes-wachstum
+#| mode: string_ci
+#| field-labels: 1, 2, 3
+Messwerte bei $t = 0, 1, 2, 3$. **L** linear, **E** exponentiell, **B** begrenzt.
+
+1: $40;\; 120;\; 160;\; 180$ → _[B]
+
+2: $7;\; 13;\; 19;\; 25$ → _[L]
+
+3: $16;\; 24;\; 36;\; 54$ → _[E]
+```
+
+::: {.solution}
+1 begrenzt (Zuwächse halbieren sich), 2 linear (Zuwachs $6$), 3 exponentiell (Faktor $1{,}5$).
+:::
+
+**Aufgabe 2 – Parameter anpassen** (2 P.)
+
+```{math-exercise}
+#| label: k13-mod-test-2
+#| thema: klasse-13/07-modellieren/01-begrenztes-wachstum
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: k, a
+$c(t) = a t e^{-kt}$ hat den Höchstwert $9$ bei $t = 3$. Bestimme $k$ und $a$ (2 Nachkommastellen).
+
+$k \approx$ _[0.333], $\;a \approx$ _[8.155]
+```
+
+::: {.solution}
+$k = \frac13$; $3a e^{-1} = 9 \Rightarrow a = 3e \approx 8{,}15$.
+:::
+
+**Aufgabe 3 – Deuten** (2 P.)
+
+```{math-exercise}
+#| label: k13-mod-test-3
+#| thema: klasse-13/07-modellieren/01-begrenztes-wachstum
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: im Mittel, momentan
+Für $B(t) = 500 - 300e^{-0{,}1t}$ (Tage): mittlere Änderungsrate in den ersten $10$ Tagen und momentane Rate am Tag $10$ (2 Nachkommastellen).
+
+_[18.96], _[11.04]
+```
+
+::: {.solution}
+$\frac{B(10) - B(0)}{10} = 30(1 - e^{-1}) \approx 18{,}96$; $B'(10) = 30e^{-1} \approx 11{,}04$.
+:::
+
+**Aufgabe 4 – Nullstellen und Verhalten** (3 P.)
+
+```{math-exercise}
+#| label: k13-mod-test-4
+#| thema: klasse-13/07-modellieren/02-untersuchen
+#| field-labels: kleinere, größere, Grenzwert
+Gegeben: $f(x) = (x^2 - 3x - 10)e^{-x}$. Bestimme beide Nullstellen und $\lim\limits_{x \to \infty} f(x)$.
+
+_[-2] und _[5], Grenzwert _[0]
+```
+
+::: {.solution}
+$x^2 - 3x - 10 = 0$ bei $-2$ und $5$; $e^{-x}$ gewinnt, Grenzwert $0$.
+:::
+
+**Aufgabe 5 – Extrempunkt** (2 P.)
+
+```{math-exercise}
+#| label: k13-mod-test-5
+#| thema: klasse-13/07-modellieren/02-untersuchen
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: x, y
+Bestimme den Tiefpunkt von $f(x) = (2x - 1)e^{x}$ (3 Nachkommastellen).
+
+$x =$ _[-0.5], $\;y \approx$ _[-1.213]
+```
+
+::: {.solution}
+$f'(x) = (2x + 1)e^x = 0$ bei $x = -0{,}5$; $y = -2e^{-0{,}5} \approx -1{,}213$.
+:::
+
+**Aufgabe 6 – Wendestelle** (2 P.)
+
+```{math-exercise}
+#| label: k13-mod-test-6
+#| thema: klasse-13/07-modellieren/02-untersuchen
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: x, Steigung
+$f(x) = (x + 1)e^{-x}$: Wendestelle und Steigung dort.
+
+$x =$ _[1], Steigung $\approx$ _[-0.368]
+```
+
+::: {.solution}
+$f'(x) = -xe^{-x}$, $f''(x) = (x - 1)e^{-x}$: $x = 1$, $f'(1) = -e^{-1} \approx -0{,}368$.
+:::
+
+**Aufgabe 7 – Werbeaktion** 📣 (3 P.)
+
+```{math-exercise}
+#| label: k13-mod-test-7
+#| thema: klasse-13/07-modellieren/02-untersuchen
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Tag, Höchstwert, stärkster Rückgang am Tag
+Die Zahl der Seitenaufrufe pro Tag ist $a(t) = 500te^{-0{,}2t}$. Wann ist sie am höchsten, wie hoch ist sie dann, und an welchem Tag geht sie am stärksten zurück?
+
+Tag _[5], _[919.7] Aufrufe, stärkster Rückgang am Tag _[10]
+```
+
+::: {.solution}
+Maximum bei $t = \frac{1}{0{,}2} = 5$, $a(5) = 2500e^{-1} \approx 919{,}7$; Wendestelle $t = \frac{2}{0{,}2} = 10$.
+:::
+
+**Aufgabe 8 – Rate und Bestand** 🛢️ (1 P.)
+
+```{math-exercise}
+#| label: k13-mod-test-8
+#| thema: klasse-13/07-modellieren/01-begrenztes-wachstum
+#| mode: numeric
+#| tolerance: 0.1
+Ein Becken enthält $200$ l. Danach fließt Wasser mit $r(t) = 30e^{-0{,}1t}$ (l/min) zu. Wie viel ist nach $20$ Minuten im Becken (1 Nachkommastelle)?
+
+_[459.4] l
+```
+
+::: {.solution}
+$200 + 300(1 - e^{-2}) \approx 459{,}4$.
+:::
+
+:::

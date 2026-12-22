@@ -1,0 +1,716 @@
+---
+title: "Zusammengesetzte Funktionen untersuchen"
+description: "Nullstellen, Grenzverhalten, Extrem- und Wendepunkte von Produkten und Summen mit e-Funktionen – und was sie im Alltag bedeuten."
+engine: markdown
+---
+
+Jetzt untersuchst du Funktionen, die aus Bausteinen **zusammengesetzt** sind: Produkte wie $(x - 2)e^{x}$ und Summen wie $e^x - 3x$. Die Ableitungen brauchen Produkt- und Kettenregel (Themenfeld 5); CAS und Python übernehmen das Rechnen.
+
+## 4 · Nullstellen und Verhalten im Unendlichen
+
+::: {.merke}
+- Produkt: Ein Faktor muss $0$ sein. $e^{\dots}$ ist nie $0$.
+- $x^n e^{-x} \to 0$ für $x \to \infty$: Die $e$-Funktion **gewinnt** gegen jede Potenz.
+:::
+
+### Vorgemacht
+
+Untersuche $f(x) = (x^2 - 4)e^{-x}$: Nullstellen und Verhalten für $x \to \pm\infty$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Faktor für Faktor"}
+::: {.schritt frage="Welcher Faktor kann null werden?"}
+Nur $x^2 - 4 = 0$, also $x = \pm 2$.
+:::
+
+::: {.schritt frage="Was passiert für große x?"}
+$e^{-x} \to 0$ und gewinnt gegen $x^2$: $f(x) \to 0$.
+:::
+
+::: {.schritt frage="Und für sehr kleine x?"}
+$x^2 - 4 \to \infty$ und $e^{-x} \to \infty$: $f(x) \to \infty$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr zeros "(x^2-4)*e^(-x)" x >}}
+2. Verlauf am Graphen: {{< tr graph "(x^2-4)*e^(-x)" >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Die **Bisektion** halbiert ein Intervall mit Vorzeichenwechsel immer wieder. Ergänze die Entscheidung, welche Hälfte bleibt.
+
+```{py-exercise}
+#| label: k13-mod-py-bisekt
+from math import exp
+
+def nullstelle(f, a, b):
+    for i in range(50):
+        m = (a + b) / 2
+        # setze a oder b auf m, sodass der Vorzeichenwechsel erhalten bleibt
+        pass
+    return (a + b) / 2
+
+f = lambda x: (x*x - 4) * exp(-x)
+print(nullstelle(f, 0, 5))
+
+## TESTS ##
+assert abs(nullstelle(f, 0, 5) - 2) < 1e-6, "rechte Nullstelle"
+assert abs(nullstelle(f, -5, 0) + 2) < 1e-6, "linke Nullstelle"
+assert abs(nullstelle(lambda x: exp(x) - 3, 0, 2) - 1.0986123) < 1e-5, "andere Funktion"
+```
+::::
+
+:::: {.py-frei}
+Wie schnell gewinnt die $e$-Funktion gegen eine Potenz?
+
+```{pyodide-python}
+from math import exp
+for x in [1, 5, 10, 20, 40]:
+    print(x, x**3, x**3 * exp(-x))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Produkt
+
+```{math-exercise}
+#| label: k13-mod-nst-1
+#| field-labels: kleinere, größere
+#| zufall: |
+#|   a = 1..6
+#|   b = 1..6
+#|   k = {2, 3}
+Bestimme die Nullstellen von $f(x) = (x - {{a}})(x + {{b}})e^{ {{k}}x}$.
+
+_[-{{b}}] und _[{{a}}]
+#| loesung
+$e^{ {{k}}x} \gt 0$, also $x = -{{b}}$ oder $x = {{a}}$.
+```
+
+**Aufgabe 2** ★ Schnittpunkte mit den Achsen
+
+```{math-exercise}
+#| label: k13-mod-nst-2
+#| field-labels: Nullstelle, f(0)
+#| zufall: |
+#|   m = 2..5
+#|   z = 1..6
+#|   n = m*z
+$f(x) = ({{m}}x - {{n}})e^{-x}$
+
+Nullstelle: $x =$ _[{{z}}], $\;f(0) =$ _[-{{n}}]
+#| loesung
+${{m}}x - {{n}} = 0 \Rightarrow x = {{z}}$; $f(0) = -{{n}} \cdot e^0 = -{{n}}$.
+```
+
+**Aufgabe 3** ★★ Grenzwerte
+
+```{math-exercise}
+#| label: k13-mod-nst-3
+#| field-labels: a, b, c
+a) $\lim\limits_{x \to \infty} x^2 e^{-x} =$ _[0]
+
+b) $\lim\limits_{x \to \infty} (5 - 2e^{-x}) =$ _[5]
+
+c) $\lim\limits_{x \to -\infty} (x e^{x} + 3) =$ _[3]
+```
+
+::: {.hint}
+Welcher Summand oder Faktor verschwindet im Grenzwert?
+:::
+
+::: {.solution}
+a) $0$, weil $e^{-x}$ gewinnt. b) $5$. c) $x e^x \to 0$, also $3$.
+:::
+
+**Aufgabe 4** ★★ Summe aus zwei e-Termen
+
+```{math-exercise}
+#| label: k13-mod-nst-4
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   k = {2, 3, 4, 5, 6, 7, 8, 9}
+Bestimme die Nullstelle von $f(x) = e^{2x} - {{k}}e^{x}$ (3 Nachkommastellen).
+
+$x \approx$ _[ln({{k}})]
+#| loesung
+$e^x(e^x - {{k}}) = 0$, also $e^x = {{k}}$ und $x = \ln {{k}}$.
+```
+
+::: {.hint}
+Klammere den gemeinsamen Faktor aus.
+:::
+
+**Aufgabe 5** ★★★ Versteckte quadratische Gleichung
+
+```{math-exercise}
+#| label: k13-mod-nst-5
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: kleinere, größere
+#| zufall: |
+#|   p = 2..4
+#|   q = 5..9
+#|   s = p + q
+#|   t = p*q
+Bestimme beide Nullstellen von $f(x) = e^{2x} - {{s}}e^{x} + {{t}}$ (3 Nachkommastellen).
+
+_[ln({{p}})] und _[ln({{q}})]
+#| loesung
+Mit $u = e^x$: $u^2 - {{s}}u + {{t}} = 0$, also $u = {{p}}$ oder $u = {{q}}$, damit $x = \ln {{p}}$ oder $x = \ln {{q}}$.
+```
+
+::: {.hint}
+Setze $u = e^x$.
+:::
+
+## 5 · Extrempunkte
+
+::: {.merke}
+$f'(x) = 0$ lösen, Vorzeichenwechsel von $f'$ prüfen, $y$-Wert mit $f$. Da $e^{\dots} \gt 0$, zählt beim Vorzeichen nur der andere Faktor.
+:::
+
+### Vorgemacht
+
+Bestimme die Extrempunkte von $f(x) = x^2 e^{-x}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Produkt ableiten und ausklammern"}
+::: {.schritt frage="Wie leitest du das Produkt ab?"}
+$f'(x) = 2x e^{-x} - x^2 e^{-x} = x(2 - x)e^{-x}$
+:::
+
+::: {.schritt}
+$f'(x) = 0$ bei $x = 0$ und $x = 2$.
+:::
+
+::: {.schritt frage="Welches Vorzeichen hat f' dazwischen?"}
+$f'$ ist links von $0$ negativ, zwischen $0$ und $2$ positiv, rechts negativ: TP$(0 \mid 0)$ und HP$(2 \mid 4e^{-2} \approx 0{,}54)$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr ableitung "x^2*e^(-x)" x >}}
+2. {{< tr solve "x*(2-x)*e^(-x)=0" x >}}
+3. Höhe des Hochpunkts direkt: {{< tr fmax "x^2*e^(-x)" x 0.5 5 menue=true >}}
+:::
+
+::::: {.weg-python}
+Ein Computer sucht Hochpunkte auch ohne Gleichung: Beim **Gradientenaufstieg** geht er immer ein Stück in Richtung der Steigung, $x_{neu} = x + s \cdot f'(x)$. Mit Minus statt Plus (Gradientenabstieg) findet er Tiefpunkte – so lernen auch neuronale Netze.
+
+:::: {.py-aufgabe}
+Ergänze die Schrittzeile.
+
+```{py-exercise}
+#| label: k13-mod-py-grad
+from math import exp
+
+def df(x):
+    return x * (2 - x) * exp(-x)
+
+def aufstieg(df, x, s, schritte):
+    for i in range(schritte):
+        # neues x berechnen
+        pass
+    return x
+
+print(aufstieg(df, 1, 1.0, 100))
+
+## TESTS ##
+assert abs(aufstieg(df, 1, 1.0, 100) - 2) < 1e-4, "Hochpunkt bei 2"
+assert abs(aufstieg(lambda x: -2*(x - 3), 0, 0.2, 100) - 3) < 1e-6, "Parabel"
+```
+::::
+
+:::: {.py-frei}
+Ein erster Überblick ohne Ableitung: Wertetabelle durchsuchen. Mach die Schritte feiner.
+
+```{pyodide-python}
+from math import exp
+f = lambda x: x*x * exp(-x)
+xs = [i * 0.5 for i in range(1, 13)]
+beste = max(xs, key=f)
+print(beste, f(beste))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Tiefpunkt eines Produkts
+
+```{math-exercise}
+#| label: k13-mod-ext-1
+#| field-labels: x, y
+#| zufall: |
+#|   a = 0..4
+#|   x = -a - 1
+$f(x) = (x + {{a}})e^{x}$ hat einen Tiefpunkt. Bestimme ihn ($y$ exakt mit $e$).
+
+$x =$ _[{{x}}], $\;y =$ _[-e^({{x}})]
+#| loesung
+$f'(x) = (x + {{a}} + 1)e^x = 0 \Rightarrow x = {{x}}$; $y = -e^{ {{x}} }$.
+```
+
+::: {.hint}
+Produktregel, dann den $e$-Faktor ausklammern.
+:::
+
+**Aufgabe 7** ★ Hochpunkt
+
+```{math-exercise}
+#| label: k13-mod-ext-2
+#| field-labels: x, y
+#| zufall: |
+#|   a = 0..5
+#|   x = a + 1
+$f(x) = (x - {{a}})e^{-x}$ hat einen Hochpunkt. Bestimme ihn ($y$ exakt mit $e$).
+
+$x =$ _[{{x}}], $\;y =$ _[e^(-{{x}})]
+#| loesung
+$f'(x) = (1 + {{a}} - x)e^{-x} = 0 \Rightarrow x = {{x}}$; $y = e^{-{{x}} }$.
+```
+
+::: {.lk-blick}
+**Aufgabe 7 (LK-Fassung):** Gegeben ist die Schar $f_a(x) = (x - a)e^{x}$. Auf welcher Kurve $y = g(x)$ liegen alle Tiefpunkte (Ortskurve)?
+
+*Unterschied zum GK:* Der Parameter bleibt stehen und wird am Ende eliminiert.
+
+```{math-exercise}
+#| label: k13-mod-ext-2-lk
+#| vars: x
+$g(x) =$ __[-e^x]
+```
+
+::: {.hint}
+Bestimme Stelle und Wert des Tiefpunkts in Abhängigkeit von $a$ und löse die Stelle nach $a$ auf.
+:::
+
+::: {.solution}
+$f_a'(x) = (x - a + 1)e^x = 0$ bei $x = a - 1$, $y = -e^{a - 1}$. Mit $x = a - 1$ folgt $g(x) = -e^{x}$.
+:::
+:::
+
+**Aufgabe 8** ★★ Zwei Extremstellen
+
+```{math-exercise}
+#| label: k13-mod-ext-3
+#| field-labels: HP bei, TP bei
+#| zufall: |
+#|   p = 1..5
+#|   c = p*(p + 2)
+#|   h = -p - 2
+An welchen Stellen hat $f(x) = (x^2 - {{c}})e^{x}$ den Hoch- und den Tiefpunkt?
+
+HP bei $x =$ _[{{h}}], TP bei $x =$ _[{{p}}]
+#| loesung
+$f'(x) = (x^2 + 2x - {{c}})e^x = 0$ bei $x = {{h}}$ und $x = {{p}}$. $f'$ wechselt bei ${{h}}$ von $+$ nach $-$, bei ${{p}}$ von $-$ nach $+$.
+```
+
+::: {.hint}
+Nach dem Ausklammern bleibt eine quadratische Gleichung.
+:::
+
+**Aufgabe 9** ★★ Summe: e-Funktion minus Gerade
+
+```{math-exercise}
+#| label: k13-mod-ext-4
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: x, y
+#| zufall: |
+#|   m = 2..9
+$f(x) = e^x - {{m}}x$ hat einen Tiefpunkt (3 Nachkommastellen).
+
+$x \approx$ _[ln({{m}})], $\;y \approx$ _[{{m}}-{{m}}*ln({{m}})]
+#| loesung
+$f'(x) = e^x - {{m}} = 0 \Rightarrow x = \ln {{m}}$; $y = {{m}} - {{m}}\ln {{m}}$.
+```
+
+::: {.hint}
+Ableiten und logarithmieren.
+:::
+
+**Aufgabe 10** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k13-mod-ext-5
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..6
+#|   x = 2..4
+#|   b = a*(1 - x)
+$f(x) = (ax + b)e^{-x}$ hat den Hochpunkt $H\left({{x}} \,\middle|\, \dfrac{ {{a}} }{e^{ {{x}} } }\right)$. Bestimme $a$ und $b$.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}]
+#| loesung
+$f'(x) = (a - ax - b)e^{-x}$, also $a(1 - {{x}}) = b$. Damit ist $f({{x}}) = ({{x}}a + b)e^{-{{x}} } = a e^{-{{x}} }$, also $a = {{a}}$ und $b = {{b}}$.
+```
+
+::: {.hint}
+Nutze beides: waagerechte Tangente und den Punkt.
+:::
+
+## 6 · Wendepunkte und stärkste Änderung
+
+::: {.merke}
+- Wendestelle: $f''(x) = 0$ mit Vorzeichenwechsel.
+- Dort ist die **Änderungsrate** $f'$ extrem: stärkster Zuwachs oder stärkste Abnahme.
+:::
+
+### Vorgemacht
+
+Wo nimmt $f(x) = x e^{-x}$ am stärksten ab?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Wendestelle suchen"}
+::: {.schritt frage="Welche Ableitung brauchst du?"}
+$f'(x) = (1 - x)e^{-x}$, $\;f''(x) = (x - 2)e^{-x}$
+:::
+
+::: {.schritt}
+$f''(x) = 0$ bei $x = 2$, Vorzeichenwechsel von $-$ nach $+$.
+:::
+
+::: {.schritt frage="Wie groß ist die Rate dort?"}
+$f'(2) = -e^{-2} \approx -0{,}135$: stärkste Abnahme.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr zweite-ableitung "x*e^(-x)" x >}}
+2. {{< tr solve "(x-2)*e^(-x)=0" x >}}
+3. {{< tr ableitung-stelle "x*e^(-x)" x 2 >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `steilste_abnahme`: Suche unter den Stellen $a, a + h, \dots, b$ diejenige mit der kleinsten Änderungsrate.
+
+```{py-exercise}
+#| label: k13-mod-py-wende
+from math import exp
+
+def rate(f, x):
+    h = 0.0001
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+def steilste_abnahme(f, a, b, h):
+    beste = a
+    x = a
+    while x <= b:
+        # merke dir x, wenn die Rate dort kleiner ist
+        x += h
+    return beste
+
+f = lambda x: x * exp(-x)
+print(steilste_abnahme(f, 0, 6, 0.01))
+
+## TESTS ##
+assert abs(steilste_abnahme(f, 0, 6, 0.01) - 2) < 0.02, "Wendestelle bei 2"
+assert abs(steilste_abnahme(lambda x: x**3 - 6*x**2, 0, 5, 0.01) - 2) < 0.02, "Kubisch"
+```
+::::
+
+:::: {.py-frei}
+Beobachte, wie sich die Änderung von Stunde zu Stunde verhält.
+
+```{pyodide-python}
+from math import exp
+f = lambda x: x * exp(-x)
+for x in range(0, 6):
+    print(x, round(f(x + 1) - f(x), 3))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Wendestelle
+
+```{math-exercise}
+#| label: k13-mod-wp-1
+#| zufall: |
+#|   a = 0..7
+#|   x = -a - 2
+Bestimme die Wendestelle von $f(x) = (x + {{a}})e^{x}$.
+
+$x =$ _[{{x}}]
+#| loesung
+$f''(x) = (x + {{a}} + 2)e^x = 0 \Rightarrow x = {{x}}$.
+```
+
+**Aufgabe 12** ★ Stelle und Steigung
+
+```{math-exercise}
+#| label: k13-mod-wp-2
+#| field-labels: x, Steigung
+#| zufall: |
+#|   a = 0..4
+#|   x = a + 2
+$f(x) = (x - {{a}})e^{-x}$: Bestimme die Wendestelle und die Steigung dort (exakt mit $e$, Eingabe z. B. `3*e^(-2)`).
+
+$x =$ _[{{x}}], $\;f'(x) =$ _[-e^(-{{x}})]
+#| loesung
+$f''(x) = (x - {{x}})e^{-x}$, Wendestelle ${{x}}$; $f'({{x}}) = -e^{-{{x}} }$.
+```
+
+**Aufgabe 13** ★★ 📉 Schnellster Abbau
+
+```{math-exercise}
+#| label: k13-mod-wp-3
+#| field-labels: t, Rate
+#| zufall: |
+#|   a = {4, 8, 10, 20}
+#|   k = {0.2, 0.25, 0.4, 0.5}
+#|   t = 2/k
+Die Konzentration eines Wirkstoffs ist $c(t) = {{a}}te^{-{{k}}t}$. Wann sinkt sie am schnellsten, und wie groß ist die Änderungsrate dann (exakt mit $e$, Eingabe z. B. `-3*e^(-2)`)?
+
+$t =$ _[{{t}}] h, Rate $=$ _[-{{a}}*e^(-2)] mg/l pro h
+#| loesung
+$c''(t) = 0$ bei $t = \frac{2}{k} = {{t}}$, $c'({{t}}) = -{{a}}e^{-2}$.
+```
+
+::: {.hint}
+Gesucht ist die Wendestelle.
+:::
+
+**Aufgabe 14** ★★ 📈 Stärkster Zuwachs
+
+```{math-exercise}
+#| label: k13-mod-wp-4
+#| field-labels: Tag, Rate
+#| zufall: |
+#|   a = 2..9
+#|   b = 3*a
+#|   r = 3*a*a
+Die Zahl der Anmeldungen wächst in den ersten Tagen wie $N(t) = -t^3 + {{b}}t^2$. Wann wächst sie am stärksten, und um wie viele Anmeldungen pro Tag?
+
+Tag _[{{a}}], Rate _[{{r}}]
+#| loesung
+$N''(t) = -6t + {{2*b}} = 0 \Rightarrow t = {{a}}$; $N'({{a}}) = {{r}}$.
+```
+
+**Aufgabe 15** ★★★ Wahr oder falsch?
+
+```{math-exercise}
+#| label: k13-mod-wp-5
+#| mode: string_ci
+#| field-labels: 1, 2, 3, 4
+Trage **w** oder **f** ein.
+
+1: An einer Wendestelle von $f$ hat $f'$ eine Extremstelle. _[w]
+
+2: Aus $f''(x_0) = 0$ folgt immer eine Wendestelle. _[f]
+
+3: $f(x) = x e^{-x}$ hat genau eine Wendestelle. _[w]
+
+4: Am Wendepunkt ist der Bestand am größten. _[f]
+```
+
+::: {.solution}
+1 wahr. 2 falsch ($x^4$ bei $0$). 3 wahr ($f'' = 0$ nur bei $x = 2$). 4 falsch: Dort ist die Änderungsrate extrem, nicht der Bestand.
+:::
+
+## 7 · Anwendungen: entscheide selbst
+
+Hier entscheidest du, was gesucht ist: Wert, Extremum, Schnittpunkt oder Integral. Nenne dir vor dem Rechnen die mathematische Frage.
+
+### Vorgemacht
+
+Ein Artikel verkauft sich mit $v(t) = 200te^{-0{,}25t}$ Stück pro Woche. Wann ist der Höhepunkt, und ab wann sind es wieder weniger als $100$ Stück?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Übersetzen, dann rechnen"}
+::: {.schritt frage="Was ist mathematisch gesucht?"}
+Das Maximum von $v$ und die rechte Lösung von $v(t) = 100$.
+:::
+
+::: {.schritt}
+$v'(t) = 200(1 - 0{,}25t)e^{-0{,}25t} = 0 \Rightarrow t = 4$, $v(4) \approx 294$
+:::
+
+::: {.schritt frage="Lässt sich v(t) = 100 nach t auflösen?"}
+Nein, $t$ steht im Faktor und im Exponenten. Einschachteln: $v(13) \approx 100{,}8$, $v(13{,}1) \approx 99{,}1$, also nach etwa $13$ Wochen.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr graph "200x*e^(-0.25x)" >}}
+2. {{< tr fmax "200x*e^(-0.25x)" x 0 20 >}}
+3. Beide Lösungen: {{< tr solve "200x*e^(-0.25x)=100" x >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `erste_woche_unter`: die erste **ganze** Woche nach dem Höhepunkt (Woche $4$), in der der Wert unter der Grenze liegt.
+
+```{py-exercise}
+#| label: k13-mod-py-woche
+from math import exp
+
+def v(t):
+    return 200 * t * exp(-0.25 * t)
+
+def erste_woche_unter(grenze):
+    t = 4
+    # erhöhe t, solange der Wert noch nicht unter der Grenze ist
+    return t
+
+print(erste_woche_unter(100))
+
+## TESTS ##
+assert erste_woche_unter(100) == 14, "Grenze 100"
+assert erste_woche_unter(200) == 9, "Grenze 200"
+assert erste_woche_unter(50) == 17, "Grenze 50"
+```
+::::
+
+:::: {.py-frei}
+Die Verkäufe Woche für Woche:
+
+```{pyodide-python}
+from math import exp
+for t in range(1, 17):
+    print(t, round(200 * t * exp(-0.25 * t)))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ 🌡️ Gewächshaus
+
+```{math-exercise}
+#| label: k13-mod-anw-1
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: Zeit, Temperatur
+Im Gewächshaus gilt $T(t) = 18 + 3te^{-0{,}25t}$ (°C, $t$ in Stunden ab 8 Uhr). Nach wie vielen Stunden ist es am wärmsten, und wie warm (2 Nachkommastellen)?
+
+_[4] h, _[22.41] °C
+```
+
+::: {.hint}
+Der konstante Summand ändert die Stelle nicht.
+:::
+
+::: {.solution}
+$T'(t) = 3(1 - 0{,}25t)e^{-0{,}25t} = 0$ bei $t = 4$; $T(4) = 18 + 12e^{-1} \approx 22{,}41$.
+:::
+
+**Aufgabe 17** ★★ 📦 Stückkosten
+
+```{math-exercise}
+#| label: k13-mod-anw-2
+#| field-labels: Menge, Stückkosten
+#| zufall: |
+#|   r = {10, 15, 20, 30}
+#|   c = 3..12
+#|   m = r*r
+#|   K = 2*r + c
+Die Stückkosten in Euro sind $k(x) = x + \dfrac{ {{m}} }{x} + {{c}}$ ($x$ Stück, $x \gt 0$). Bei welcher Stückzahl sind sie am kleinsten, und wie hoch sind sie dann?
+
+$x =$ _[{{r}}], $\;k =$ _[{{K}}] €
+#| loesung
+$k'(x) = 1 - \frac{ {{m}} }{x^2} = 0 \Rightarrow x = {{r}}$, $k({{r}}) = {{K}}$.
+```
+
+::: {.hint}
+Schreibe den Bruch als Potenz von $x$ und leite ab.
+:::
+
+**Aufgabe 18** ★★ 🌉 Durchhängendes Seil
+
+```{math-exercise}
+#| label: k13-mod-anw-3
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Durchhang, Steigung
+Ein Seil wird durch $f(x) = 10\left(e^{\frac{x}{20}} + e^{-\frac{x}{20}}\right)$ für $-20 \le x \le 20$ beschrieben (m). Die Masten stehen bei $x = \pm 20$. Wie groß ist der Durchhang, und welche Steigung hat das Seil am rechten Mast (2 Nachkommastellen)?
+
+_[10.86] m, Steigung _[1.18]
+```
+
+::: {.hint}
+Durchhang ist Höhe am Mast minus tiefste Höhe.
+:::
+
+::: {.solution}
+$f(20) = 10(e + e^{-1}) \approx 30{,}86$, $f(0) = 20$, Durchhang $\approx 10{,}86$ m. $f'(20) = \frac12(e - e^{-1}) \approx 1{,}18$.
+:::
+
+**Aufgabe 19** ★★★ 🩺 Grippewelle
+
+```{math-exercise}
+#| label: k13-mod-anw-4
+#| mode: numeric
+#| tolerance: 0.5
+#| field-labels: Tag, Höchstwert, Summe
+Die Zahl der Neuerkrankungen pro Tag ist $n(t) = 50t^2 e^{-0{,}5t}$. An welchem Tag ist sie am höchsten, wie hoch ist sie dann, und wie viele erkranken insgesamt in den ersten $14$ Tagen?
+
+Tag _[4], _[108.3] pro Tag, insgesamt _[776]
+```
+
+::: {.hint}
+Drei verschiedene Fragen: Maximum, Funktionswert und Integral.
+:::
+
+::: {.solution}
+$n'(t) = 0$ bei $t = 4$, $n(4) = 800e^{-2} \approx 108{,}3$, $\int_0^{14} n(t)\,dt \approx 776$ (CAS).
+:::
+
+**Aufgabe 20** ★★★ 🏁 Wer überholt?
+
+```{math-exercise}
+#| label: k13-mod-anw-5
+#| mode: numeric
+#| tolerance: 0.02
+Zwei Modelle für Nutzerzahlen: $A(t) = 200e^{0{,}2t}$ und $B(t) = 1000 - 800e^{-0{,}3t}$ ($t$ in Monaten). Beide starten gleich, zuerst liegt B vorn. Ab wann liegt A wieder vorn (2 Nachkommastellen)?
+
+$t \approx$ _[7.62]
+```
+
+::: {.hint}
+Die Gleichung lässt sich nicht nach $t$ auflösen. Nutze ein Werkzeug.
+:::
+
+::: {.solution}
+$A(t) = B(t)$ hat neben $t = 0$ die Lösung $t \approx 7{,}62$ (CAS oder Bisektion).
+:::
+
+**Aufgabe 21** ⭐ Größtes Rechteck
+
+```{plotter}
+#| bereich: -0.5, 8, -0.5, 4.5
+#| hoehe: 300
+#| skizze: false
+f(x) = 4e^(-0,5x)
+```
+
+```{math-exercise}
+#| label: k13-mod-knobel-2
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Breite, Fläche
+Ein Rechteck hat eine Ecke im Ursprung, zwei Seiten auf den Achsen und die gegenüberliegende Ecke auf dem Graphen von $f(x) = 4e^{-0{,}5x}$. Bei welcher Breite ist seine Fläche am größten (2 Nachkommastellen)?
+
+Breite _[2], Fläche _[2.94]
+```
+
+::: {.hint}
+Stelle zuerst die Fläche als Funktion der Breite auf.
+:::
+
+::: {.solution}
+$A(x) = x \cdot 4e^{-0{,}5x}$, $A'(x) = 4(1 - 0{,}5x)e^{-0{,}5x} = 0$ bei $x = 2$, $A(2) = 8e^{-1} \approx 2{,}94$.
+:::
