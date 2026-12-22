@@ -204,7 +204,7 @@ Die Bestandsänderung insgesamt muss null sein. Vergiss die Zuflusszeit nicht.
 Der Graph zeigt, wie viele Personen pro Stunde ins Bad kommen (positiv) oder es verlassen (negativ). Zu Beginn ($t = 0$) sind $50$ Personen da.
 
 ```{=html}
-<svg viewBox="0 0 420 230" width="100%" style="max-width:420px" role="img" aria-label="Änderungsrate: 100 bis t=2, fällt linear auf 0 bei t=4, weiter auf -60 bei t=6, bleibt bis t=8" fill="none" stroke="currentColor" font-size="12"><line x1="48" y1="206" x2="396" y2="206" stroke-opacity="0.2"/><text x="42" y="210" text-anchor="end" fill="currentColor" stroke="none">-100</text><line x1="48" y1="168" x2="396" y2="168" stroke-opacity="0.2"/><text x="42" y="172" text-anchor="end" fill="currentColor" stroke="none">-50</text><line x1="48" y1="129" x2="396" y2="129" stroke-opacity="0.2"/><text x="42" y="133" text-anchor="end" fill="currentColor" stroke="none">0</text><line x1="48" y1="91" x2="396" y2="91" stroke-opacity="0.2"/><text x="42" y="95" text-anchor="end" fill="currentColor" stroke="none">50</text><line x1="48" y1="52" x2="396" y2="52" stroke-opacity="0.2"/><text x="42" y="56" text-anchor="end" fill="currentColor" stroke="none">100</text><line x1="48" y1="14" x2="396" y2="14" stroke-opacity="0.2"/><text x="42" y="18" text-anchor="end" fill="currentColor" stroke="none">150</text><line x1="48" y1="14" x2="48" y2="206" stroke-opacity="0.2"/><text x="48" y="222" text-anchor="middle" fill="currentColor" stroke="none">0</text><line x1="92" y1="14" x2="92" y2="206" stroke-opacity="0.2"/><text x="92" y="222" text-anchor="middle" fill="currentColor" stroke="none">1</text><line x1="135" y1="14" x2="135" y2="206" stroke-opacity="0.2"/><text x="135" y="222" text-anchor="middle" fill="currentColor" stroke="none">2</text><line x1="178" y1="14" x2="178" y2="206" stroke-opacity="0.2"/><text x="178" y="222" text-anchor="middle" fill="currentColor" stroke="none">3</text><line x1="222" y1="14" x2="222" y2="206" stroke-opacity="0.2"/><text x="222" y="222" text-anchor="middle" fill="currentColor" stroke="none">4</text><line x1="266" y1="14" x2="266" y2="206" stroke-opacity="0.2"/><text x="266" y="222" text-anchor="middle" fill="currentColor" stroke="none">5</text><line x1="309" y1="14" x2="309" y2="206" stroke-opacity="0.2"/><text x="309" y="222" text-anchor="middle" fill="currentColor" stroke="none">6</text><line x1="352" y1="14" x2="352" y2="206" stroke-opacity="0.2"/><text x="352" y="222" text-anchor="middle" fill="currentColor" stroke="none">7</text><line x1="396" y1="14" x2="396" y2="206" stroke-opacity="0.2"/><text x="396" y="222" text-anchor="middle" fill="currentColor" stroke="none">8</text><line x1="48" y1="129" x2="404" y2="129"/><line x1="48" y1="6" x2="48" y2="206"/><polyline stroke="#d9480f" stroke-width="3" points="48,52 135,52 222,129 309,175 396,175"/><text x="406" y="133" fill="currentColor" stroke="none">t</text><text x="54" y="14" fill="currentColor" stroke="none">r(t) in Personen/h</text></svg>
+<svg viewBox="0 0 420 230" width="100%" style="max-width:420px" role="img" aria-label="Änderungsrate: 100 bis t=2, fällt linear auf 0 bei t=4, weiter auf -50 bei t=6, bleibt bis t=8" fill="none" stroke="currentColor" font-size="12"><line x1="48" y1="206" x2="396" y2="206" stroke-opacity="0.2"/><text x="42" y="210" text-anchor="end" fill="currentColor" stroke="none">-100</text><line x1="48" y1="168" x2="396" y2="168" stroke-opacity="0.2"/><text x="42" y="172" text-anchor="end" fill="currentColor" stroke="none">-50</text><line x1="48" y1="129" x2="396" y2="129" stroke-opacity="0.2"/><text x="42" y="133" text-anchor="end" fill="currentColor" stroke="none">0</text><line x1="48" y1="91" x2="396" y2="91" stroke-opacity="0.2"/><text x="42" y="95" text-anchor="end" fill="currentColor" stroke="none">50</text><line x1="48" y1="52" x2="396" y2="52" stroke-opacity="0.2"/><text x="42" y="56" text-anchor="end" fill="currentColor" stroke="none">100</text><line x1="48" y1="14" x2="396" y2="14" stroke-opacity="0.2"/><text x="42" y="18" text-anchor="end" fill="currentColor" stroke="none">150</text><line x1="48" y1="14" x2="48" y2="206" stroke-opacity="0.2"/><text x="48" y="222" text-anchor="middle" fill="currentColor" stroke="none">0</text><line x1="92" y1="14" x2="92" y2="206" stroke-opacity="0.2"/><text x="92" y="222" text-anchor="middle" fill="currentColor" stroke="none">1</text><line x1="135" y1="14" x2="135" y2="206" stroke-opacity="0.2"/><text x="135" y="222" text-anchor="middle" fill="currentColor" stroke="none">2</text><line x1="178" y1="14" x2="178" y2="206" stroke-opacity="0.2"/><text x="178" y="222" text-anchor="middle" fill="currentColor" stroke="none">3</text><line x1="222" y1="14" x2="222" y2="206" stroke-opacity="0.2"/><text x="222" y="222" text-anchor="middle" fill="currentColor" stroke="none">4</text><line x1="266" y1="14" x2="266" y2="206" stroke-opacity="0.2"/><text x="266" y="222" text-anchor="middle" fill="currentColor" stroke="none">5</text><line x1="309" y1="14" x2="309" y2="206" stroke-opacity="0.2"/><text x="309" y="222" text-anchor="middle" fill="currentColor" stroke="none">6</text><line x1="352" y1="14" x2="352" y2="206" stroke-opacity="0.2"/><text x="352" y="222" text-anchor="middle" fill="currentColor" stroke="none">7</text><line x1="396" y1="14" x2="396" y2="206" stroke-opacity="0.2"/><text x="396" y="222" text-anchor="middle" fill="currentColor" stroke="none">8</text><line x1="48" y1="129" x2="404" y2="129"/><line x1="48" y1="6" x2="48" y2="206"/><polyline stroke="#d9480f" stroke-width="3" points="48,52 135,52 222,129 309,168 396,168"/><text x="406" y="133" fill="currentColor" stroke="none">t</text><text x="54" y="14" fill="currentColor" stroke="none">r(t) in Personen/h</text></svg>
 ```
 
 ```{math-exercise}
@@ -214,7 +214,7 @@ Wann sind die meisten Personen da? Nach _[4] Stunden
 
 Höchster Bestand: _[350] Personen
 
-Bestand nach $8$ Stunden: _[170] Personen
+Bestand nach $8$ Stunden: _[200] Personen
 ```
 
 ::: {.hint}
@@ -222,7 +222,7 @@ Der Bestand wächst, solange die Rate positiv ist.
 :::
 
 ::: {.solution}
-Bis $t = 4$ kommen $200 + 100 = 300$ dazu: $350$. Danach gehen $60 + 120 = 180$: $170$ Personen.
+Bis $t = 4$ kommen $200 + 100 = 300$ dazu: $350$. Danach gehen $50 + 100 = 150$: $200$ Personen.
 :::
 
 ## 2 · Orientierte Flächen
@@ -350,17 +350,17 @@ Beim Integral zählt das Vorzeichen.
 
 ```{math-exercise}
 #| label: k12-bestand-5
-Für $r(t) = 4 - t$ (in m³/h): Wie groß ist die Bestandsänderung auf $[0; 6]$ in m³? Rechne die Teilflächen einzeln.
+Für $r(t) = 3 - t$ (in m³/h): Wie groß ist die Bestandsänderung auf $[0; 8]$ in m³? Rechne die Teilflächen einzeln.
 
-_[6] m³
+_[-8] m³
 ```
 
 ::: {.hint}
-Ab $t = 4$ ist die Rate negativ.
+Ab $t = 3$ ist die Rate negativ.
 :::
 
 ::: {.solution}
-$8 - 2 = 6$ m³.
+$4{,}5 - 12{,}5 = -8$ m³.
 :::
 
 **Aufgabe 10** ★★ 🎈 Heißluftballon
