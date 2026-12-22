@@ -194,3 +194,21 @@ Für **jede** Aufgabe (bei Zufall: Regel + 3 konkrete Varianten aus dem Pool):
 8. **Didaktik:** Musterlösung zeigt genau den geübten Typ; Erklärung knapp und verständlich.
 
 Befunde als Liste: `Datei:Label – Problem – Vorschlag`, sortiert nach Schwere (falsch/unlösbar zuerst).
+
+## 9. Oberstufe (Klasse 12/13) – Muster aus dem Pilot `klasse-11/05-kurvendiskussion`
+
+Vorgabe Noah (22.12.2026): Grundlagen sitzen; es geht um algorithmisches Denken – wissen, was ein Verfahren tut und
+warum, und es mit CAS-Taschenrechner oder Python umsetzen, statt stupide zu rechnen.
+
+- Vorbild: die Pilot-Lektionen (eine davon überfliegen reicht); Syntax in `CLAUDE.md` (Lösungsweg-Umschalter).
+- Jedes Vorgemacht hat `.weg-hand`, `.weg-tr` (Befehle **nur** per `{{< tr … >}}`, nie fest im Text; `tr` wirkt nicht in
+  `#| loesung`) und `.weg-python` (`.py-frei` + `.py-aufgabe` mit Tests; freiwillig). Sätze, die sich auf Code oder
+  Ausgabe beziehen, gehören **in** den jeweiligen Block. `.py-frei`-Startcode muss ohne Änderung eine sinnvolle Ausgabe liefern.
+- Praktische Erklärungen direkt am Thema; wo es passt, ein angewandtes Verfahren (Suche, Näherung, Simulation).
+- Neben Rechenaufgaben: Schritte ordnen, Fehler finden, begründen, Ausgabe deuten, Werkzeug-Aufgaben (CAS, z. B.
+  kumulierte Binomialverteilung – immer vorhanden, egal welcher Weg).
+- Eindeutigkeit: Parameter eines Verfahrens nennen (Startwert, Schrittweite, Abbruch, Rundung); akzeptierte Schreibweise
+  nennen (HP/TP); Auswahl-/Ordnen-Aufgaben nicht erratbar. Abtippen der Angabe darf nie als richtig zählen.
+- GK/LK beachten (`CLAUDE.md`: `niveau: lk`, `.lk-blick`), Inhalte laut `PLANUNG.md` §3.
+- Umfang: höchstens ~55 Aufgaben je Themenfeld, mit Test-Seite.
+- Prüfen: rendern, nativ 0 Fehler; jede `.py-aufgabe` mit Musterlösung nachweisen (einmal Browser je Seite mit Python).
