@@ -1,0 +1,572 @@
+---
+title: "Normalenvektor und Koordinatenform"
+description: "Normalenvektor bestimmen, Koordinatenform aufstellen und Spurpunkte berechnen."
+engine: markdown
+---
+
+Ob ein Punkt in einer Ebene liegt, prüfst du in der **Koordinatenform** durch einmaliges Einsetzen. Dafür brauchst du den Vektor, der senkrecht auf der Ebene steht.
+
+## 1 · Normalenvektor
+
+::: {.merke}
+Ein **Normalenvektor** $\vec n$ steht senkrecht auf beiden Spannvektoren:
+$$\vec n \cdot \vec u = 0 \quad\text{und}\quad \vec n \cdot \vec v = 0$$
+Zwei Gleichungen, drei Unbekannte: Eine Komponente wählst du frei. Alle Vielfachen ($\ne 0$) sind wieder Normalenvektoren.
+
+Abkürzung **Kreuzprodukt**:
+$\vec u \times \vec v = \begin{pmatrix}u_2v_3 - u_3v_2\\u_3v_1 - u_1v_3\\u_1v_2 - u_2v_1\end{pmatrix}$
+:::
+
+### Vorgemacht
+
+$\vec u = (2 \mid 1 \mid 0)$, $\vec v = (0 \mid 4 \mid 3)$, gesucht ist der Normalenvektor mit $n_1 = 3$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Normalenvektor"}
+I: $2n_1 + n_2 = 0$, II: $4n_2 + 3n_3 = 0$
+
+::: {.schritt frage="Was folgt mit der freien Wahl n1 = 3?"}
+I: $n_2 = -6$. II: $-24 + 3n_3 = 0$, also $n_3 = 8$.
+:::
+
+::: {.schritt}
+$\vec n = (3 \mid -6 \mid 8)$. Probe: $2 \cdot 3 - 6 = 0$ ✓ und $4 \cdot (-6) + 3 \cdot 8 = 0$ ✓
+:::
+:::
+:::
+
+::: {.weg-tr}
+Die freie Wahl wird als dritte Gleichung mitgegeben:
+
+{{< tr lgs "2n1+n2=0,4n2+3n3=0,n1=3" "n1,n2,n3" menue=true >}}
+
+Zur Probe: {{< tr skalarprodukt "3,-6,8" "2,1,0" >}} muss $0$ ergeben.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze das Kreuzprodukt nach der Formel aus dem Merkkasten (Achtung: Python zählt ab 0).
+
+```{py-exercise}
+#| label: k12-eb-py-kreuz
+def kreuz(u, v):
+    return [u[1] * v[2] - u[2] * v[1],
+            0,     # zweite Komponente
+            0]     # dritte Komponente
+
+print(kreuz([2, 1, 0], [0, 4, 3]))
+
+## TESTS ##
+assert kreuz([2, 1, 0], [0, 4, 3]) == [3, -6, 8], "Beispiel aus dem Vorgemacht"
+assert kreuz([1, 0, 0], [0, 1, 0]) == [0, 0, 1], "x-Achse und y-Achse"
+assert kreuz([1, 2, 3], [4, 5, 6]) == [-3, 6, -3], "Drittes Beispiel"
+```
+::::
+
+:::: {.py-frei}
+Eine **Suche** probiert kleine ganze Zahlen durch und behält alle Vektoren, die zu beiden Spannvektoren senkrecht sind. Was fällt dir an den Treffern auf?
+
+```{pyodide-python}
+u, v = [1, 0, 2], [0, 1, 1]
+
+def skalar(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+zahlen = range(-4, 5)
+for n in [(a, b, c) for a in zahlen for b in zahlen for c in zahlen]:
+    if n != (0, 0, 0) and skalar(n, u) == 0 and skalar(n, v) == 0:
+        print(n)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Probe machen
+
+```{math-exercise}
+#| label: k12-eb-normal-1
+#| field-labels: n·u, n·v, Normalenvektor (1 ja / 0 nein)
+#| zufall: |
+#|   j = {0, 1}
+#|   a = 1..4
+#|   c = 1..5
+#|   d = 1..5
+#|   s = {-3, -2, -1, 0, 1, 2, 3}
+#|   t = {-3, -2, -1, 0, 1, 2, 3}
+#|   p = (1 - j)*s
+#|   q = (1 - j)*t
+#|   b = 2*a - p
+#|   e = d - 2*c + q
+#|   bedingung: b > 0 and e != 0
+#|   bedingung: j == 1 or p != 0 or q != 0
+Ist $\vec n = (2 \mid -1 \mid 1)$ ein Normalenvektor der Ebene mit $\vec u = ({{a}} \mid {{b}} \mid 0)$ und $\vec v = ({{c}} \mid {{d}} \mid {{e}})$? Berechne beide Skalarprodukte und entscheide (1 = ja, 0 = nein).
+
+$\vec n \cdot \vec u =$ _[{{p}}]
+
+$\vec n \cdot \vec v =$ _[{{q}}]
+
+Normalenvektor? _[{{j}}]
+#| loesung
+$\vec n \cdot \vec u = 2 \cdot {{a}} - {{b}} = {{p}}$, $\vec n \cdot \vec v = 2 \cdot {{c}} - {{d}} + ({{e}}) = {{q}}$. Nur wenn beide $0$ sind, ist $\vec n$ ein Normalenvektor: Antwort ${{j}}$.
+```
+
+::: {.hint}
+Komponentenweise multiplizieren, dann addieren.
+:::
+
+**Aufgabe 2** ★ Einfache Spannvektoren
+
+```{math-exercise}
+#| label: k12-eb-normal-2
+#| field-labels: n1, n2
+#| zufall: |
+#|   a = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   b = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   p = -a
+#|   q = -b
+$\vec u = (1 \mid 0 \mid {{a}})$, $\vec v = (0 \mid 1 \mid {{b}})$. Bestimme den Normalenvektor mit $n_3 = 1$.
+
+$\vec n = ($ _[{{p}}] $\mid$ _[{{q}}] $\mid 1)$
+#| loesung
+$n_1 + ({{a}}) = 0$ und $n_2 + ({{b}}) = 0$: $\vec n = ({{p}} \mid {{q}} \mid 1)$.
+```
+
+::: {.hint}
+Jede der beiden Gleichungen enthält nur eine Unbekannte.
+:::
+
+**Aufgabe 3** ★★ Allgemeiner Fall
+
+```{math-exercise}
+#| label: k12-eb-normal-3
+#| field-labels: n2, n3
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..4
+#|   c = 1..4
+#|   d = 1..4
+#|   n1 = c*b
+#|   n2 = 0 - c*a
+#|   n3 = 0 - d*b
+#|   bedingung: ggT(ggT(c*b, c*a), d*b) == 1
+$\vec u = ({{a}} \mid {{b}} \mid 0)$, $\vec v = ({{d}} \mid 0 \mid {{c}})$. Bestimme den Normalenvektor mit $n_1 = {{n1}}$.
+
+$\vec n = ({{n1}} \mid$ _[{{n2}}] $\mid$ _[{{n3}}] $)$
+#| loesung
+${{a}}n_1 + {{b}}n_2 = 0$ mit $n_1 = {{n1}}$ gibt $n_2 = {{n2}}$; ${{d}}n_1 + {{c}}n_3 = 0$ gibt $n_3 = {{n3}}$.
+```
+
+::: {.hint}
+Setze $n_1$ in beide Gleichungen ein.
+:::
+
+**Aufgabe 4** ★★ 🧮 Kreuzprodukt
+
+```{math-exercise}
+#| label: k12-eb-normal-4
+#| field-labels: n1, n2, n3
+#| zufall: |
+#|   a = -4..4
+#|   b = -4..4
+#|   c = -4..4
+#|   d = -4..4
+#|   e = -4..4
+#|   f = -4..4
+#|   x = b*f - c*e
+#|   y = c*d - a*f
+#|   z = a*e - b*d
+#|   bedingung: x != 0 and y != 0 and z != 0
+Berechne $\vec u \times \vec v$ für $\vec u = ({{a}} \mid {{b}} \mid {{c}})$ und $\vec v = ({{d}} \mid {{e}} \mid {{f}})$.
+
+$($ _[{{x}}] $\mid$ _[{{y}}] $\mid$ _[{{z}}] $)$
+#| loesung
+Nach der Formel: $({{x}} \mid {{y}} \mid {{z}})$. Probe: Das Skalarprodukt mit $\vec u$ und mit $\vec v$ ist $0$.
+```
+
+::: {.hint}
+Die Reihenfolge ist wichtig: $\vec v \times \vec u$ hätte überall das andere Vorzeichen.
+:::
+
+**Aufgabe 5** ★★★ Parameter gesucht
+
+Für welche $k$ und $m$ ist $\vec n = (2 \mid k \mid m)$ Normalenvektor der Ebene mit $\vec u = (1 \mid 2 \mid 0)$ und $\vec v = (3 \mid 0 \mid 1)$?
+
+```{math-exercise}
+#| label: k12-eb-normal-5
+#| field-labels: k, m
+$k =$ _[-1], $\;m =$ _[-6]
+```
+
+::: {.hint}
+Beide Skalarprodukte müssen $0$ sein.
+:::
+
+::: {.solution}
+$2 + 2k = 0$ gibt $k = -1$; $6 + m = 0$ gibt $m = -6$.
+:::
+
+## 2 · Koordinatenform
+
+::: {.merke}
+$E: n_1x + n_2y + n_3z = d$. Die Koeffizienten sind ein Normalenvektor, $d$ findest du durch **Einsetzen eines Punktes** der Ebene: $d = \vec n \cdot \vec p$.
+
+Die Gleichung ist nur bis auf Vielfache eindeutig: $x + y = 1$ und $2x + 2y = 2$ sind dieselbe Ebene.
+:::
+
+### Vorgemacht
+
+Ebene durch $A(1 \mid 0 \mid 2)$ mit $\vec n = (3 \mid -6 \mid 8)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Koordinatenform"}
+Ansatz: $3x - 6y + 8z = d$
+
+::: {.schritt frage="Wie bekommst du d?"}
+$A$ einsetzen: $d = 3 \cdot 1 - 6 \cdot 0 + 8 \cdot 2 = 19$.
+:::
+
+::: {.schritt}
+$E: 3x - 6y + 8z = 19$
+:::
+:::
+:::
+
+::: {.weg-tr}
+$d$ ist ein Skalarprodukt: {{< tr skalarprodukt "3,-6,8" "1,0,2" >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Aus drei Punkten zur Koordinatenform: `kreuz` ist fertig. Berechne die Spannvektoren und $d$.
+
+```{py-exercise}
+#| label: k12-eb-py-koord
+def kreuz(u, v):
+    return [u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]]
+
+def koordinatenform(A, B, C):
+    u = [0, 0, 0]   # ergänzen
+    v = [0, 0, 0]   # ergänzen
+    n = kreuz(u, v)
+    d = 0           # ergänzen
+    return n + [d]
+
+print(koordinatenform([1, 0, 2], [3, 1, 2], [1, 4, 5]))
+
+## TESTS ##
+assert koordinatenform([1, 0, 2], [3, 1, 2], [1, 4, 5]) == [3, -6, 8, 19], "Beispiel aus dem Vorgemacht"
+assert koordinatenform([1, 0, 0], [0, 1, 0], [0, 0, 1]) == [1, 1, 1, 1], "Spurpunkte 1, 1, 1"
+```
+::::
+
+:::: {.py-frei}
+Die Koordinatenform kann mehr als ja/nein: Das Vorzeichen von $ax+by+cz-d$ sagt, auf welcher **Seite** der Ebene ein Punkt liegt. Spiele zum Beispiel eine Kollisionsabfrage durch.
+
+```{pyodide-python}
+def seite(P):
+    wert = P[0] + 2 * P[1] + 2 * P[2] - 10
+    return "darunter" if wert < 0 else "darueber" if wert > 0 else "in der Ebene"
+
+for t in range(6):
+    P = [t, 1, t]
+    print(P, seite(P))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Normalenvektor ablesen: $E: x - 4y + 2z = 7$
+
+```{math-exercise}
+#| label: k12-ebene-3
+#| field-labels: n1, n2, n3
+_[1], _[-4], _[2]
+```
+
+::: {.hint}
+Koeffizienten ablesen.
+:::
+
+::: {.solution}
+$(1, -4, 2)$.
+:::
+
+**Aufgabe 7** ★ Bestimme $d$, sodass $A(2 \mid 0 \mid 1)$ in $E: 3x + y + z = d$ liegt.
+
+```{math-exercise}
+#| label: k12-ebene-4
+$d =$ _[7]
+```
+
+::: {.hint}
+Einsetzen.
+:::
+
+::: {.solution}
+$6 + 0 + 1 = 7$.
+:::
+
+**Aufgabe 8** ★ Die Ebene $E: 2x + y - z = 4$. Liegt $P(1 \mid 3 \mid 1)$ in $E$? Berechne die linke Seite.
+
+```{math-exercise}
+#| label: k12-ebene-1
+_[4]
+```
+
+::: {.hint}
+Alle drei Koordinaten einsetzen.
+:::
+
+::: {.solution}
+$2 + 3 - 1 = 4$: $P$ liegt in $E$.
+:::
+
+::: {.lk-blick}
+**Aufgabe 8 (LK-Fassung):** Für welches $a$ liegt der Punkt $P(1 \mid 3 \mid 1)$ in der Ebene $E_a: ax + y - z = 4$? Für wie viele Werte von $a$ ist $E_a$ parallel zur z-Achse?
+
+*Unterschied zum GK:* Ebenenschar mit Parameter – Lage in Abhängigkeit von $a$ untersuchen.
+
+```{math-exercise}
+#| label: k12-ebene-1-lk
+#| field-labels: a, Anzahl
+$P \in E_a$ für $a =$ _[2]
+
+Anzahl der $a$ mit $E_a \parallel$ z-Achse: _[0]
+```
+
+::: {.hint}
+Parallel zur z-Achse heißt: $\vec n \cdot (0 \mid 0 \mid 1) = 0$.
+:::
+
+::: {.solution}
+$a + 3 - 1 = 4$ gibt $a = 2$. $\vec n \cdot (0 \mid 0 \mid 1) = -1 \ne 0$ für jedes $a$, also keines.
+:::
+:::
+
+**Aufgabe 9** ★★ Aus drei Punkten
+
+```{math-exercise}
+#| label: k12-eb-koord-1
+#| field-labels: a, b, c
+#| zufall: |
+#|   p = {2, 3, 4, 5}
+#|   q = {2, 3, 4, 5}
+#|   w = {2, 3, 4, 5}
+#|   bedingung: ggT(p, q) == 1 and ggT(p, w) == 1 and ggT(q, w) == 1
+#|   a = q*w
+#|   b = p*w
+#|   c = p*q
+#|   d = p*q*w
+Bestimme die Koordinatenform der Ebene durch $A({{p}} \mid 0 \mid 0)$, $B(0 \mid {{q}} \mid 0)$, $C(0 \mid 0 \mid {{w}})$ mit $d = {{d}}$.
+
+$ax + by + cz = {{d}}$: $\;a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}]
+#| loesung
+$A$: $a \cdot {{p}} = {{d}}$, $B$: $b \cdot {{q}} = {{d}}$, $C$: $c \cdot {{w}} = {{d}}$. Also ${{a}}x + {{b}}y + {{c}}z = {{d}}$.
+```
+
+::: {.hint}
+Setze jeden Punkt ein: Jeder liefert direkt einen Koeffizienten.
+:::
+
+**Aufgabe 10** ★★ 📡 Antenne auf dem Dach
+
+Die Dachfläche liegt in $E: x + 2y + 4z = d$ (Maße in m). Eine Ecke des Dachs ist bekannt.
+
+```{math-exercise}
+#| label: k12-eb-koord-2
+#| field-labels: d, z
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..3
+#|   w = 4..7
+#|   z = 3..6
+#|   c = 1..6
+#|   d = a + 2*b + 4*w
+#|   x = d - 2*c - 4*z
+#|   bedingung: x >= 1 and x <= 15 and z != w
+Die Ecke $({{a}} \mid {{b}} \mid {{w}})$ liegt in $E$. In welcher Höhe $z$ liegt der Antennenfuß bei $x = {{x}}$, $y = {{c}}$?
+
+$d =$ _[{{d}}], $\;z =$ _[{{z}}]
+#| loesung
+$d = {{a}} + 2 \cdot {{b}} + 4 \cdot {{w}} = {{d}}$. Dann ${{x}} + 2 \cdot {{c}} + 4z = {{d}}$, also $z = {{z}}$.
+```
+
+::: {.hint}
+Zuerst $d$ mit der Ecke, dann nach $z$ auflösen.
+:::
+
+**Aufgabe 11** ★★★ Verfahren ordnen
+
+Von der Parameterform zur Koordinatenform: Bringe die Schritte in die richtige Reihenfolge.
+
+- **A:** Stützpunkt in $n_1x + n_2y + n_3z$ einsetzen und so $d$ bestimmen
+- **B:** eine Komponente von $\vec n$ frei wählen und die anderen ausrechnen
+- **C:** Probe: einen weiteren Punkt der Ebene in die fertige Gleichung einsetzen
+- **D:** die Gleichungen $\vec n \cdot \vec u = 0$ und $\vec n \cdot \vec v = 0$ aufstellen
+
+```{math-exercise}
+#| label: k12-eb-koord-3
+#| mode: string_ci
+Reihenfolge (z. B. ABCD): _[DBAC]
+```
+
+::: {.hint}
+Überlege, was du für $d$ schon wissen musst.
+:::
+
+::: {.solution}
+D, B, A, C.
+:::
+
+## 3 · Spurpunkte
+
+Spurpunkte zeigen, wie eine Ebene im Koordinatensystem liegt. Mit ihnen skizzierst du sie.
+
+::: {.merke}
+**Spurpunkte** sind die Schnittpunkte mit den Achsen: Für $S_x$ setzt du $y = z = 0$, entsprechend für $S_y$, $S_z$. Fehlt eine Variable in der Gleichung, ist $E$ parallel zu dieser Achse (bei $d \ne 0$ gibt es dort keinen Spurpunkt).
+:::
+
+### Vorgemacht
+
+$E: 4x - 2y + z = 8$
+
+::: {.weg-hand}
+::: {.schrittweise titel="Spurpunkte"}
+$S_x$: $y = z = 0$, $4x = 8$, $x = 2$.
+
+::: {.schritt frage="Und die beiden anderen?"}
+$S_y$: $-2y = 8$, $y = -4$. $S_z$: $z = 8$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Je Achse eine Gleichung, die anderen Variablen auf null setzen: {{< tr solve "4*x-2*0+0=8" x menue=true >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Gib die drei Achsenabschnitte als Liste zurück, bei Koeffizient $0$ den Wert `None`.
+
+```{py-exercise}
+#| label: k12-eb-py-spur
+def abschnitte(a, b, c, d):
+    ergebnis = []
+    for koeff in [a, b, c]:
+        ergebnis.append(None)   # Achsenabschnitt, falls koeff nicht 0 ist
+    return ergebnis
+
+print(abschnitte(4, -2, 1, 8))
+
+## TESTS ##
+assert abschnitte(4, -2, 1, 8) == [2, -4, 8], "Beispiel aus dem Vorgemacht"
+assert abschnitte(2, 5, 0, 10) == [5, 2, None], "Parallel zur z-Achse"
+```
+::::
+
+:::: {.py-frei}
+Ein Programm zeichnet eine Ebene, indem es zu vielen Punkten $(x \mid y)$ die Höhe $z$ ausrechnet. Hier die Höhentabelle für $x + 2y + 2z = 8$:
+
+```{pyodide-python}
+for y in range(0, 5):
+    print("y =", y, [(8 - x - 2 * y) / 2 for x in range(0, 9, 2)])
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Spurpunkte von $E: 2x + 3y + 6z = 12$ (gib die Achsenabschnitte an)
+
+```{math-exercise}
+#| label: k12-ebene-2
+#| field-labels: x, y, z
+x: _[6]
+y: _[4]
+z: _[2]
+```
+
+::: {.hint}
+Je Achse sind die beiden anderen Variablen $0$.
+:::
+
+::: {.solution}
+$S_x(6|0|0)$, $S_y(0|4|0)$, $S_z(0|0|2)$.
+:::
+
+**Aufgabe 13** ★ Mit Vorzeichen
+
+```{math-exercise}
+#| label: k12-eb-spur-1
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   b = {2, 3, 5}
+#|   k = {1, 2}
+#|   d = a*b*k*2
+#|   x = d // a
+#|   y = 0 - d // b
+#|   z = d // 2
+$E: {{a}}x - {{b}}y + 2z = {{d}}$. Gib die Achsenabschnitte an.
+
+x: _[{{x}}] $\quad$ y: _[{{y}}] $\quad$ z: _[{{z}}]
+#| loesung
+${{a}}x = {{d}}$, $-{{b}}y = {{d}}$, $2z = {{d}}$: $x = {{x}}$, $y = {{y}}$, $z = {{z}}$.
+```
+
+::: {.hint}
+Achte auf das Minus vor dem $y$-Term.
+:::
+
+**Aufgabe 14** ★★ Rückwärts
+
+```{math-exercise}
+#| label: k12-eb-spur-2
+#| field-labels: a, b, c
+#| zufall: |
+#|   p = {2, 3, 4, 6}
+#|   q = {-6, -4, -3, -2, 2}
+#|   w = {2, 3, 4, 6}
+#|   a = 12 // p
+#|   b = 12 // q
+#|   c = 12 // w
+Eine Ebene hat die Spurpunkte $S_x({{p}} \mid 0 \mid 0)$, $S_y(0 \mid {{q}} \mid 0)$, $S_z(0 \mid 0 \mid {{w}})$. Gib sie in der Form $ax + by + cz = 12$ an.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}]
+#| loesung
+$a \cdot {{p}} = 12$, $b \cdot ({{q}}) = 12$, $c \cdot {{w}} = 12$, also $a = {{a}}$, $b = {{b}}$, $c = {{c}}$.
+```
+
+::: {.hint}
+Jeder Spurpunkt liefert eine Gleichung mit nur einer Unbekannten.
+:::
+
+**Aufgabe 15** ★★★ ⛺ Zeltecke
+
+In einer Zimmerecke (die drei Koordinatenebenen) wird ein Tuch gespannt. Es liegt in $E$, der Raum dahinter ist eine dreiseitige Pyramide mit $V = \frac16 \cdot x_S \cdot y_S \cdot z_S$.
+
+```{math-exercise}
+#| label: k12-eb-spur-3
+#| field-labels: V
+#| zufall: |
+#|   p = {2, 3, 4}
+#|   q = {2, 3, 4}
+#|   w = {2, 3}
+#|   bedingung: (p*q*w) % 6 == 0
+#|   a = q*w
+#|   b = p*w
+#|   c = p*q
+#|   d = p*q*w
+#|   v = d // 6
+Das Tuch liegt in $E: {{a}}x + {{b}}y + {{c}}z = {{d}}$ (Maße in m). Wie groß ist das Volumen in m³?
+
+$V =$ _[{{v}}]
+#| loesung
+Spurpunkte: $x_S = {{p}}$, $y_S = {{q}}$, $z_S = {{w}}$, also $V = \frac16 \cdot {{p}} \cdot {{q}} \cdot {{w}} = {{v}}$ m³.
+```
+
+::: {.hint}
+Zuerst die drei Spurpunkte.
+:::

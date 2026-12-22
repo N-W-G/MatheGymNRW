@@ -1,114 +1,446 @@
 ---
-title: "Ebenen im Raum"
-description: "Parameter- und Koordinatenform einer Ebene, Spurpunkte."
+title: "Ebenen in Parameterform"
+description: "Eine Ebene aus drei Punkten aufstellen und prüfen, ob ein Punkt darauf liegt."
 engine: markdown
 ---
 
+Eine Gerade entsteht aus einem Punkt und **einer** Richtung. Für eine Ebene brauchst du einen Punkt und **zwei** Richtungen: So beschreiben Grafikprogramme jede Fläche eines 3D-Modells.
+
+## 1 · Parameterform aufstellen
+
 ::: {.merke}
-- **Parameterform**: $E: \vec x = \vec p + r\vec u + s\vec v$ (Stützvektor, zwei Spannvektoren).
-- **Koordinatenform**: $E: ax + by + cz = d$; der **Normalenvektor** $\vec n = (a, b, c)$ steht senkrecht auf $E$.
-- **Spurpunkte**: Schnittpunkte mit den Achsen, z. B. x-Achse: $y = z = 0$ setzen.
+$E: \vec x = \vec p + r\,\vec u + s\,\vec v$ mit **Stützvektor** $\vec p$ und zwei **Spannvektoren** $\vec u, \vec v$, die nicht parallel sind.
+
+Aus drei Punkten $A, B, C$, die nicht auf einer Geraden liegen: $\vec p = \overrightarrow{OA}$, $\vec u = \overrightarrow{AB}$, $\vec v = \overrightarrow{AC}$.
 :::
 
-## Deine Aufgaben
+Die Parameterform ist nicht eindeutig: Jeder Punkt der Ebene kann Stützpunkt sein. In den Aufgaben ist deshalb immer festgelegt, **welche** Vektoren gemeint sind.
 
-**Aufgabe 1:** Die Ebene $E: 2x + y - z = 4$. Liegt $P(1 \mid 3 \mid 1)$ in $E$? Berechne die linke Seite.
+### Vorgemacht
+
+Ebene durch $A(1 \mid 0 \mid 2)$, $B(3 \mid 1 \mid 2)$ und $C(1 \mid 4 \mid 5)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Aus drei Punkten"}
+Stützvektor: $\vec p = (1 \mid 0 \mid 2)$.
+
+::: {.schritt frage="Wie kommst du von A nach B und von A nach C?"}
+$\vec u = B - A = (2 \mid 1 \mid 0)$, $\vec v = C - A = (0 \mid 4 \mid 3)$
+:::
+
+::: {.schritt frage="Sind die beiden Richtungen parallel?"}
+Nein, $\vec v$ ist kein Vielfaches von $\vec u$. Also $E: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r\begin{pmatrix}2\\1\\0\end{pmatrix} + s\begin{pmatrix}0\\4\\3\end{pmatrix}$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Die Differenzen rechnet der {{< tr modell >}} direkt: Tippe die Vektoren in eckigen Klammern ein und subtrahiere, zum Beispiel `[3,1,2]-[1,0,2]`.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze die Funktion: Sie gibt Stützvektor und Spannvektoren (in der Reihenfolge $\overrightarrow{AB}$, $\overrightarrow{AC}$) als Listen zurück.
+
+```{py-exercise}
+#| label: k12-eb-py-param
+def parameterform(A, B, C):
+    p = A
+    u = [0, 0, 0]   # Richtung von A nach B
+    v = [0, 0, 0]   # Richtung von A nach C
+    return p, u, v
+
+print(parameterform([1, 0, 2], [3, 1, 2], [1, 4, 5]))
+
+## TESTS ##
+assert parameterform([1, 0, 2], [3, 1, 2], [1, 4, 5]) == ([1, 0, 2], [2, 1, 0], [0, 4, 3]), "Beispiel aus dem Vorgemacht"
+assert parameterform([2, 2, 2], [0, 5, 1], [7, 2, -1]) == ([2, 2, 2], [-2, 3, -1], [5, 0, -3]), "Zweites Beispiel"
+```
+::::
+
+:::: {.py-frei}
+So erzeugt ein Programm eine Fläche: Es setzt viele Werte für $r$ und $s$ ein. Führe den Code aus und ändere die Bereiche.
+
+```{pyodide-python}
+p, u, v = [0, 0, 1], [1, 0, 1], [0, 2, 0]
+for r in [0, 1, 2]:
+    for s in [0, 1, 2]:
+        punkt = [p[i] + r * u[i] + s * v[i] for i in range(3)]
+        print("r =", r, " s =", s, " Punkt", punkt)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Spannvektoren
 
 ```{math-exercise}
-#| label: k12-ebene-1
-_[4]
+#| label: k12-eb-param-1
+#| field-labels: u1, u2, u3, v1, v2, v3
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..5
+#|   c = 1..5
+#|   d = -4..8
+#|   e = -4..8
+#|   f = -4..8
+#|   g = -4..8
+#|   h = -4..8
+#|   k = -4..8
+#|   bedingung: (e-b)*(k-c) - (f-c)*(h-b) != 0 or (f-c)*(g-a) - (d-a)*(k-c) != 0 or (d-a)*(h-b) - (e-b)*(g-a) != 0
+#|   u1 = d - a
+#|   u2 = e - b
+#|   u3 = f - c
+#|   v1 = g - a
+#|   v2 = h - b
+#|   v3 = k - c
+$A({{a}} \mid {{b}} \mid {{c}})$, $B({{d}} \mid {{e}} \mid {{f}})$, $C({{g}} \mid {{h}} \mid {{k}})$. Bestimme $\vec u = \overrightarrow{AB}$ und $\vec v = \overrightarrow{AC}$.
+
+$\vec u$: _[{{u1}}] _[{{u2}}] _[{{u3}}]
+
+$\vec v$: _[{{v1}}] _[{{v2}}] _[{{v3}}]
+#| loesung
+$\vec u = B - A = ({{u1}} \mid {{u2}} \mid {{u3}})$, $\vec v = C - A = ({{v1}} \mid {{v2}} \mid {{v3}})$.
 ```
 
 ::: {.hint}
-$2 + 3 - 1$.
+Spitze minus Fuß.
 :::
 
-::: {.solution}
-$4 = 4$: $P$ liegt in $E$.
-:::
-
-::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Für welches $a$ liegt der Punkt $P(1 \mid 3 \mid 1)$ in der Ebene $E_a: ax + y - z = 4$? Für welches $a$ ist $E_a$ parallel zur z-Achse? (Gib für die zweite Frage $0$ ein, wenn kein $a$ passt.)
-
-*Unterschied zum GK:* Ebenenschar mit Parameter – Lage in Abhängigkeit von $a$ untersuchen.
+**Aufgabe 2** ★ Punkte erzeugen
 
 ```{math-exercise}
-#| label: k12-ebene-1-lk
-#| field-labels: P, parallel
-$P \in E_a$ für $a =$ _[2]
-parallel zur z-Achse für $a =$ _[0]
-```
-
-::: {.hint}
-Parallel zur z-Achse heißt: $\vec n \cdot (0, 0, 1) = 0$.
-:::
-
-::: {.solution}
-$a + 3 - 1 = 4 \Rightarrow a = 2$. $\vec n \cdot \vec e_3 = -1 \ne 0$ für jedes $a$: kein $a$ passt (Eingabe 0).
-:::
-:::
-
-**Aufgabe 2:** Spurpunkte von $E: 2x + 3y + 6z = 12$ (gib die Achsenabschnitte an).
-
-```{math-exercise}
-#| label: k12-ebene-2
+#| label: k12-eb-param-2
 #| field-labels: x, y, z
-x: _[6]
-y: _[4]
-z: _[2]
+#| zufall: |
+#|   p = 1..6
+#|   q = 1..6
+#|   w = 1..6
+#|   a = 1..4
+#|   b = 1..4
+#|   c = 1..4
+#|   r = {2, 3}
+#|   s = {-2, -1, 2}
+#|   x = p + r*a
+#|   y = q + s*b
+#|   z = w + r*c + s*a
+$E: \vec x = \begin{pmatrix} {{p}} \\ {{q}} \\ {{w}} \end{pmatrix} + r \begin{pmatrix} {{a}} \\ 0 \\ {{c}} \end{pmatrix} + s \begin{pmatrix} 0 \\ {{b}} \\ {{a}} \end{pmatrix}$
+
+Welcher Punkt gehört zu $r = {{r}}$ und $s = {{s}}$?
+
+$($ _[{{x}}] $\mid$ _[{{y}}] $\mid$ _[{{z}}] $)$
+#| loesung
+Zeilenweise einsetzen: $({{x}} \mid {{y}} \mid {{z}})$.
 ```
 
 ::: {.hint}
-x-Achse: $2x = 12$.
+Rechne jede Koordinate einzeln.
 :::
 
-::: {.solution}
-$S_x(6|0|0)$, $S_y(0|4|0)$, $S_z(0|0|2)$.
-:::
-
-**Aufgabe 3:** Normalenvektor von $E: x - 4y + 2z = 7$?
+**Aufgabe 3** ★★ Keine Ebene
 
 ```{math-exercise}
-#| label: k12-ebene-3
-#| field-labels: n1, n2, n3
-_[1], _[-4], _[2]
+#| label: k12-eb-param-3
+#| field-labels: y, z
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..5
+#|   c = 1..5
+#|   i = 1..3
+#|   j = {-3, -2, -1, 1, 2, 3}
+#|   l = {-3, -2, -1, 1, 2, 3}
+#|   k = {2, 3, 4}
+#|   d = a + i
+#|   e = b + j
+#|   f = c + l
+#|   g = a + k*i
+#|   y = b + k*j
+#|   z = c + k*l
+$A({{a}} \mid {{b}} \mid {{c}})$, $B({{d}} \mid {{e}} \mid {{f}})$, $C({{g}} \mid y \mid z)$
+
+Bestimme $y$ und $z$ so, dass die drei Punkte auf **einer Geraden** liegen (dann legen sie keine Ebene fest).
+
+$y =$ _[{{y}}], $\;z =$ _[{{z}}]
+#| loesung
+$\overrightarrow{AB} = ({{i}} \mid {{j}} \mid {{l}})$ und $\overrightarrow{AC}$ muss das ${{k}}$-Fache sein: $y = {{y}}$, $z = {{z}}$.
 ```
 
 ::: {.hint}
-Koeffizienten ablesen.
+Dann ist $\overrightarrow{AC}$ ein Vielfaches von $\overrightarrow{AB}$. Den Faktor liefert die x-Koordinate.
 :::
 
-::: {.solution}
-$(1, -4, 2)$.
-:::
+**Aufgabe 4** ★★ Gerade und Punkt
 
-**Aufgabe 4:** Bestimme $d$, sodass $A(2 \mid 0 \mid 1)$ in $E: 3x + y + z = d$ liegt.
+Die Ebene $E$ enthält die Gerade $g: \vec x = \begin{pmatrix}2\\-1\\3\end{pmatrix} + t\begin{pmatrix}1\\2\\2\end{pmatrix}$ und den Punkt $P(6 \mid 1 \mid 2)$. Stütze $E$ im Stützpunkt von $g$. Der erste Spannvektor ist der Richtungsvektor von $g$. Wie heißt der zweite, der zu $P$ zeigt?
 
 ```{math-exercise}
-#| label: k12-ebene-4
-$d =$ _[7]
+#| label: k12-eb-param-4
+#| field-labels: v1, v2, v3
+_[4] _[2] _[-1]
 ```
 
 ::: {.hint}
-Einsetzen.
+Der zweite Spannvektor verbindet den Stützpunkt mit $P$.
 :::
 
 ::: {.solution}
-$6 + 0 + 1 = 7$.
+$\vec v = P - (2 \mid -1 \mid 3) = (4 \mid 2 \mid -1)$. Er ist kein Vielfaches von $(1 \mid 2 \mid 2)$.
 :::
 
-**Aufgabe 5:** ⭐ Wo schneidet die Gerade $\vec x = (0,0,0) + t(1,1,1)$ die Ebene $x + y + z = 6$?
+**Aufgabe 5** ★★ 🔆 Solarmodul
+
+Ein Solarmodul hat die Form eines Parallelogramms $ABDC$: Die Seiten $\overline{AB}$ und $\overline{AC}$ gehen von $A$ aus, $D$ liegt gegenüber von $A$.
 
 ```{math-exercise}
-#| label: k12-ebene-5
+#| label: k12-eb-param-5
 #| field-labels: x, y, z
-$($_[2]$\mid$_[2]$\mid$_[2]$)$
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..4
+#|   w = 3..6
+#|   l = 4..9
+#|   t = 2..5
+#|   h = {1, 2}
+#|   m = {1, 2}
+#|   n = {1, 2}
+#|   o = {1, 2}
+#|   d = a + l
+#|   y = b + n
+#|   z = w + m
+#|   c = a + o
+#|   g = b + t
+#|   f = w + h
+#|   dx = d + o
+#|   dy = g + n
+#|   dz = f + m
+$A({{a}} \mid {{b}} \mid {{w}})$, $B({{d}} \mid {{y}} \mid {{z}})$, $C({{c}} \mid {{g}} \mid {{f}})$. Bestimme die vierte Ecke $D$.
+
+$D($ _[{{dx}}] $\mid$ _[{{dy}}] $\mid$ _[{{dz}}] $)$
+#| loesung
+$D = B + \overrightarrow{AC} = ({{d}} \mid {{y}} \mid {{z}}) + ({{o}} \mid {{t}} \mid {{h}}) = ({{dx}} \mid {{dy}} \mid {{dz}})$, das ist der Punkt mit $r = s = 1$.
 ```
 
 ::: {.hint}
-$t + t + t = 6$.
+$D$ gehört zu $r = 1$ und $s = 1$.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+Ebene durch $A(2 \mid 1 \mid 0)$, $B(5 \mid 3 \mid 1)$, $C(2 \mid 4 \mid 4)$:
+
+1. $\vec p = (2 \mid 1 \mid 0)$
+2. $\vec u = B - A = (3 \mid 2 \mid 1)$
+3. $\vec v = (2 \mid 4 \mid 4)$
+4. $E: \vec x = \vec p + r\vec u + s\vec v$
+
+```{math-exercise}
+#| label: k12-eb-param-6
+#| field-labels: Zeile, v1, v2, v3
+Fehlerhafte Zeile (Nummer): _[3]
+
+Richtig: $\vec v = ($ _[0] $\mid$ _[3] $\mid$ _[4] $)$ (von $A$ aus)
+```
+
+::: {.hint}
+Ein Spannvektor ist eine Richtung **in** der Ebene, kein Ortsvektor.
 :::
 
 ::: {.solution}
-$t = 2$.
+Zeile 3 benutzt den Ortsvektor von $C$. Richtig: $\vec v = C - A = (0 \mid 3 \mid 4)$.
+:::
+
+## 2 · Punktprobe
+
+::: {.merke}
+$P$ liegt in $E$, wenn es $r$ und $s$ gibt, die **alle drei** Gleichungen erfüllen. Löse zwei Gleichungen nach $r$ und $s$ auf und **prüfe mit der dritten**.
+:::
+
+### Vorgemacht
+
+$E: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r\begin{pmatrix}2\\1\\0\end{pmatrix} + s\begin{pmatrix}0\\4\\3\end{pmatrix}$, liegen $P(5 \mid 10 \mid 8)$ und $Q(3 \mid 5 \mid 7)$ darin?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Punktprobe"}
+$P$: $1 + 2r = 5$, $r + 4s = 10$, $2 + 3s = 8$
+
+::: {.schritt frage="Welche Gleichungen liefern r und s am schnellsten?"}
+$r = 2$, dann $s = 2$.
+:::
+
+::: {.schritt frage="Und die dritte?"}
+$2 + 3 \cdot 2 = 8$ ✓, also liegt $P$ in $E$. Bei $Q$ folgt $r = 1$, $s = 1$, aber $2 + 3 = 5 \ne 7$: $Q$ liegt nicht in $E$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Alle drei Gleichungen zusammen eingeben:
+
+{{< tr lgs "1+2r=5,r+4s=10,2+3s=8" "r,s" menue=true >}}
+
+Gibt es keine Lösung, meldet der Rechner das: Dann liegt der Punkt nicht in der Ebene.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Die ersten beiden Zeilen löst die Funktion schon (Cramersche Regel). Ergänze die **Probe** mit der dritten Zeile: Gib `[r, s]` zurück, wenn sie stimmt, sonst `None`.
+
+```{py-exercise}
+#| label: k12-eb-py-probe
+def punktprobe(p, u, v, x):
+    a, b = x[0] - p[0], x[1] - p[1]
+    det = u[0] * v[1] - v[0] * u[1]      # hier nicht 0
+    r = (a * v[1] - v[0] * b) / det
+    s = (u[0] * b - a * u[1]) / det
+    return [r, s]     # erst die dritte Zeile prüfen!
+
+print(punktprobe([1, 0, 2], [2, 1, 0], [0, 4, 3], [5, 10, 8]))
+
+## TESTS ##
+assert punktprobe([1, 0, 2], [2, 1, 0], [0, 4, 3], [5, 10, 8]) == [2, 2], "P liegt in E"
+assert punktprobe([1, 0, 2], [2, 1, 0], [0, 4, 3], [3, 5, 7]) is None, "Q liegt nicht in E"
+```
+::::
+
+:::: {.py-frei}
+Ohne Gleichungen geht auch eine **Suche**: alle ganzzahligen Paare durchprobieren. Das findet nur ganzzahlige $r, s$. Teste andere Punkte.
+
+```{pyodide-python}
+p, u, v = [0, 1, 0], [1, 1, 0], [0, 1, 2]
+P = [3, 2, -4]
+treffer = [(r, s) for r in range(-10, 11) for s in range(-10, 11)
+           if all(p[i] + r * u[i] + s * v[i] == P[i] for i in range(3))]
+print(treffer)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Parameter finden
+
+```{math-exercise}
+#| label: k12-eb-probe-1
+#| field-labels: r, s
+#| zufall: |
+#|   r = -3..4
+#|   s = -3..4
+#|   a = 2..5
+#|   b = 2..5
+#|   c = 1..4
+#|   x = 1 + a*r
+#|   y = 2 + b*s
+#|   z = c*r + s
+$E: \vec x = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + r \begin{pmatrix} {{a}} \\ 0 \\ {{c}} \end{pmatrix} + s \begin{pmatrix} 0 \\ {{b}} \\ 1 \end{pmatrix}$
+
+$P({{x}} \mid {{y}} \mid {{z}})$ liegt in $E$. Zu welchen Parametern gehört $P$?
+
+$r =$ _[{{r}}], $\;s =$ _[{{s}}]
+#| loesung
+Erste Zeile: $r = {{r}}$, zweite: $s = {{s}}$. Die dritte Zeile ergibt ${{z}}$ ✓.
+```
+
+::: {.hint}
+Zwei der Gleichungen enthalten nur eine Unbekannte.
+:::
+
+**Aufgabe 8** ★ Welche Höhe?
+
+```{math-exercise}
+#| label: k12-eb-probe-2
+#| zufall: |
+#|   r = 1..4
+#|   s = 1..4
+#|   m = 2..5
+#|   n = 2..5
+#|   x = r + 1
+#|   y = s + 3
+#|   z = 2 + m*r + n*s
+$E: \vec x = \begin{pmatrix} 1 \\ 3 \\ 2 \end{pmatrix} + r \begin{pmatrix} 1 \\ 0 \\ {{m}} \end{pmatrix} + s \begin{pmatrix} 0 \\ 1 \\ {{n}} \end{pmatrix}$
+
+Für welches $z$ liegt $P({{x}} \mid {{y}} \mid z)$ in $E$?
+
+$z =$ _[{{z}}]
+#| loesung
+$r = {{r}}$, $s = {{s}}$, also $z = 2 + {{m}} \cdot {{r}} + {{n}} \cdot {{s}} = {{z}}$.
+```
+
+::: {.hint}
+Bestimme zuerst $r$ und $s$ aus den beiden ersten Zeilen.
+:::
+
+**Aufgabe 9** ★★ 🧮 Welcher Punkt liegt in der Ebene?
+
+```{math-exercise}
+#| label: k12-eb-probe-3
+#| mode: string_ci
+#| zufall: |
+#|   k = {1, 2, 3}
+#|   r = 1..3
+#|   s = -3..-1
+#|   x = 2*r + s
+#|   y = r + 3*s
+#|   z = 1 + r - s
+#|   a = z + (k != 1 and 2 or 0)
+#|   b = z + (k != 2 and -1 or 0)
+#|   c = z + (k != 3 and 1 or 0)
+#|   h = k == 1 and "A" or (k == 2 and "B" or "C")
+$E: \vec x = \begin{pmatrix}0\\0\\1\end{pmatrix} + r\begin{pmatrix}2\\1\\1\end{pmatrix} + s\begin{pmatrix}1\\3\\-1\end{pmatrix}$
+
+A$({{x}} \mid {{y}} \mid {{a}})$ $\quad$ B$({{x}} \mid {{y}} \mid {{b}})$ $\quad$ C$({{x}} \mid {{y}} \mid {{c}})$
+
+Welcher Punkt liegt in $E$? _[{{h}}]
+#| loesung
+Aus den ersten beiden Zeilen: $r = {{r}}$, $s = {{s}}$. Dritte Zeile: $z = {{z}}$, also Punkt {{h}}.
+```
+
+::: {.hint}
+Die drei Punkte haben dieselben ersten zwei Koordinaten: Du löst das System nur einmal.
+:::
+
+**Aufgabe 10** ★★ 🔦 Laserpunkt auf der Werbetafel
+
+Eine Tafel ist das Parallelogramm mit $\vec x = \begin{pmatrix}0\\0\\2\end{pmatrix} + r\begin{pmatrix}8\\0\\0\end{pmatrix} + s\begin{pmatrix}0\\1\\4\end{pmatrix}$ mit $0 \le r \le 1$ und $0 \le s \le 1$ (Maße in m).
+
+```{math-exercise}
+#| label: k12-eb-probe-4
+#| field-labels: r, s, Treffer
+#| zufall: |
+#|   i = {1, 2, 3, 5, 6, 7, 10}
+#|   j = {1, 3, 5}
+#|   x = i
+#|   y = j/4
+#|   z = 2 + j
+#|   r = i/8
+#|   s = j/4
+#|   h = (i <= 8 and j <= 4) and 1 or 0
+Ein Laserpunkt liegt bei $P({{x}} \mid {{y}} \mid {{z}})$ in der Ebene der Tafel.
+
+$r =$ _[{{r}}], $\;s =$ _[{{s}}]
+
+Liegt der Punkt **auf** der Tafel? (1 = ja, 0 = nein): _[{{h}}]
+#| loesung
+$r = {{x}} : 8 = {{r}}$, $s = {{s}}$. Beide müssen zwischen $0$ und $1$ liegen, also Eingabe {{h}}.
+```
+
+::: {.hint}
+Erst $r$ und $s$ bestimmen, dann die Grenzen prüfen.
+:::
+
+**Aufgabe 11** ⭐ Punktschar
+
+Für welches $a$ liegt $P_a(a \mid 2a \mid 8)$ in $E: \vec x = \begin{pmatrix}0\\0\\2\end{pmatrix} + r\begin{pmatrix}1\\0\\1\end{pmatrix} + s\begin{pmatrix}0\\1\\1\end{pmatrix}$?
+
+```{math-exercise}
+#| label: k12-eb-probe-5
+$a =$ _[2]
+```
+
+::: {.hint}
+Die beiden ersten Zeilen liefern $r$ und $s$ in Abhängigkeit von $a$.
+:::
+
+::: {.solution}
+$r = a$, $s = 2a$, dritte Zeile: $2 + 3a = 8$, also $a = 2$.
 :::
