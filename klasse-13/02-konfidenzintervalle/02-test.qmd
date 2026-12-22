@@ -1,0 +1,135 @@
+---
+title: "Test: Konfidenzintervalle"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+niveau: lk
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+Intervalle und Anteile auf 3 Nachkommastellen, Niveau 95 %, wenn nichts anderes steht.
+
+**Aufgabe 1 – Näherungsintervall** (2 P.)
+
+Von 400 Befragten lesen 164 täglich Nachrichten.
+
+```{math-exercise}
+#| label: k13-konf-test-1
+#| thema: klasse-13/02-konfidenzintervalle/01-sigma-regeln
+#| mode: numeric
+#| tolerance: 0.0015
+#| field-labels: links, rechts
+[_[0.362]; _[0.458]]
+```
+
+::: {.solution}
+$h = 0{,}41$, $0{,}41 \pm 0{,}048$.
+:::
+
+**Aufgabe 2 – Genaues Intervall** (2 P.)
+
+Bei 240 Versuchen gab es 84 Treffer. Bestimme das **genaue** Konfidenzintervall.
+
+```{math-exercise}
+#| label: k13-konf-test-2
+#| thema: klasse-13/02-konfidenzintervalle/01-sigma-regeln
+#| mode: numeric
+#| tolerance: 0.0012
+#| field-labels: links, rechts
+[_[0.292]; _[0.412]]
+```
+
+::: {.solution}
+$h = 0{,}35$; $|0{,}35 - p| = 1{,}96\sqrt{\frac{p(1-p)}{240}}$ liefert $0{,}292$ und $0{,}412$.
+:::
+
+**Aufgabe 3 – Verträglich?** (3 P.)
+
+$n = 900$, $h = 0{,}44$. Trage **j** oder **n** ein.
+
+```{math-exercise}
+#| label: k13-konf-test-3
+#| thema: klasse-13/02-konfidenzintervalle/01-sigma-regeln
+#| mode: string_ci
+#| field-labels: a, b, c
+a) $p = 0{,}42$: _[j] $\;$ b) $p = 0{,}50$: _[n] $\;$ c) $p = 0{,}40$: _[n]
+```
+
+::: {.solution}
+Das genaue Intervall ist etwa $[0{,}408;\ 0{,}473]$: nur a) liegt darin.
+:::
+
+**Aufgabe 4 – Stichprobenumfang** (2 P.)
+
+Die halbe Breite soll höchstens $0{,}03$ sein.
+
+```{math-exercise}
+#| label: k13-konf-test-4
+#| thema: klasse-13/02-konfidenzintervalle/01-sigma-regeln
+#| field-labels: ohne Vorwissen, mit h = 0.1
+$n$ ohne Vorwissen: _[1068], $\;n$ bei $h \approx 0{,}1$: _[385]
+```
+
+::: {.solution}
+$\left(\frac{1{,}96}{0{,}03}\right)^2 \cdot 0{,}25 \approx 1067{,}1 \to 1068$; mit $0{,}09$: $384{,}16 \to 385$.
+:::
+
+**Aufgabe 5 – Verfahren deuten** (3 P.)
+
+Trage **j** oder **n** ein.
+
+```{math-exercise}
+#| label: k13-konf-test-5
+#| thema: klasse-13/02-konfidenzintervalle/01-sigma-regeln
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Bei 100-facher Stichprobengröße ist das Intervall etwa 10-mal schmaler. _[j]
+
+b) Ein 99-%-Intervall ist schmaler als ein 90-%-Intervall. _[n]
+
+c) Das wahre $p$ liegt sicher im berechneten Intervall. _[n]
+```
+
+::: {.solution}
+a) ja, wegen $\sqrt{100} = 10$. b) nein. c) nein, das Verfahren verfehlt $p$ in manchen Fällen.
+:::
+
+**Aufgabe 6 – Behauptung prüfen** (2 P.)
+
+Laut Werbung keimen 90 % der Samen. In einem Test keimen 255 von 300. Bestimme die obere Grenze des Näherungsintervalls. Passt die Werbung dazu?
+
+```{math-exercise}
+#| label: k13-konf-test-6
+#| thema: klasse-13/02-konfidenzintervalle/01-sigma-regeln
+#| mode: numeric
+#| tolerance: 0.0015
+#| field-labels: obere Grenze, passt
+Obere Grenze: _[0.890]
+
+Liegt 90 % im Intervall? (1 = ja, 0 = nein) _[0]
+```
+
+::: {.solution}
+$h = 0{,}85$, obere Grenze $0{,}85 + 0{,}040 = 0{,}890 \lt 0{,}9$.
+:::
+
+**Aufgabe 7 – Rückwärts** (2 P.)
+
+Ein Näherungsintervall lautet $[0{,}18;\ 0{,}26]$.
+
+```{math-exercise}
+#| label: k13-konf-test-7
+#| thema: klasse-13/02-konfidenzintervalle/01-sigma-regeln
+#| mode: numeric
+#| tolerance: 0.0005
+#| field-labels: h, halbe Breite
+$h =$ _[0.22], halbe Breite: _[0.04]
+```
+
+::: {.solution}
+Mitte $0{,}22$, halbe Länge $0{,}04$.
+:::
+
+:::

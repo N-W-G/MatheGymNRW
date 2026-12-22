@@ -1,20 +1,28 @@
 ---
 title: "Die Normalverteilung"
 description: "Stetige Zufallsgrößen, Gaußsche Glockenkurve, Wahrscheinlichkeiten als Flächen."
+niveau: lk
 engine: markdown
 ---
 
+Die Trefferzahl einer Bernoulli-Kette springt in ganzen Schritten. Füllmengen, Körpergrößen oder Messfehler können dagegen **jeden** Wert annehmen: Sie sind **stetig**. Bei vielen solchen Größen hat die Verteilung die Form einer Glocke.
+
+## 1 · Die Glockenkurve
+
 ::: {.merke}
-Viele Messgrößen (Körpergröße, Füllmengen, Messfehler) sind **normalverteilt** mit Mittelwert $\mu$ und Standardabweichung $\sigma$. Die Dichte ist die **Glockenkurve**
+$X$ ist **normalverteilt** mit Erwartungswert $\mu$ und Standardabweichung $\sigma$, wenn die Dichte
 
 $$\varphi_{\mu,\sigma}(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
 
-- Wahrscheinlichkeiten sind **Flächen** unter der Kurve: $P(a \le X \le b) = \int_a^b \varphi(x)\,dx$ (Taschenrechner: normalcdf).
-- $P(X = a) = 0$ für jeden einzelnen Wert.
-- Sigma-Regeln wie bei der Binomialverteilung: $P(\mu - \sigma \le X \le \mu + \sigma) \approx 68{,}3\,\%$.
+ist. Wahrscheinlichkeiten sind **Flächen** unter der Kurve:
+$P(a \le X \le b) = \int_a^b \varphi(x)\,dx$, die Gesamtfläche ist 1, und $P(X = a) = 0$.
+
+$\mu$ verschiebt die Glocke, $\sigma$ macht sie breiter und flacher.
 :::
 
-Verändere $\mu$ (Lage) und $s$ ($\sigma$, Breite) unter **Parameter**. Die Fläche bleibt immer 1.
+### Vorgemacht
+
+Verändere unter **Parameter** $m$ ($\mu$) und $s$ ($\sigma$) und beobachte Lage, Breite und Höhe.
 
 ```{plotter}
 #| bereich: -5, 9, -0.05, 0.5
@@ -24,11 +32,70 @@ Verändere $\mu$ (Lage) und $s$ ($\sigma$, Breite) unter **Parameter**. Die Flä
 f(x) = 1/(s*sqrt(2*pi))*exp(-(x-m)^2/(2*s^2)) | m = 2, s = 1
 ```
 
-Ergebnisse auf 3 Nachkommastellen.
+Wie groß ist die Fläche zwischen $1$ und $3$ bei $\mu = 2$, $\sigma = 1$?
 
-## Deine Aufgaben
+::: {.weg-hand}
+::: {.schrittweise titel="Fläche einordnen"}
+Die Grenzen sind $\mu - \sigma$ und $\mu + \sigma$.
 
-**Aufgabe 1:** Füllmenge $X$ einer Flasche: $\mu = 500\,\text{ml}$, $\sigma = 4\,\text{ml}$. In welchem Intervall liegen etwa 68,3 % der Flaschen?
+::: {.schritt frage="Welche Regel passt?"}
+Die σ-Regel: Im Abstand einer Standardabweichung liegen etwa $68{,}3\,\%$. Bei der Normalverteilung gilt sie immer, ohne Laplace-Bedingung.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr normcdf 1 3 2 1 menue=true >}} liefert etwa $0{,}6827$.
+:::
+
+::::: {.weg-python}
+Eine Fläche kann man durch viele schmale Rechtecke annähern.
+
+:::: {.py-aufgabe}
+Schreibe `flaeche(a, b, mu, sigma, n)`: Summe von $n$ gleich breiten Rechtecken, Höhe jeweils an der **Mitte** des Streifens.
+
+```{py-exercise}
+#| label: k13-normal-py-flaeche
+from math import exp, pi, sqrt
+
+def phi(x, mu, sigma):
+    return exp(-(x - mu)**2 / (2 * sigma**2)) / (sigma * sqrt(2 * pi))
+
+def flaeche(a, b, mu, sigma, n):
+    breite = (b - a) / n
+    summe = 0
+    # Rechtecke addieren
+    return summe
+
+print(flaeche(1, 3, 2, 1, 100))
+
+## TESTS ##
+assert abs(flaeche(1, 3, 2, 1, 100) - 0.6827) < 0.0005, "1 Sigma um mu=2"
+assert abs(flaeche(495, 505, 500, 4, 200) - 0.7887) < 0.0005, "Flaschen"
+assert abs(flaeche(0, 1, 0, 1, 100) - 0.34134) < 0.0002, "Rechteckhöhe in der Mitte nehmen"
+```
+::::
+
+:::: {.py-frei}
+Wie hoch ist die Kurve an verschiedenen Stellen?
+
+```{pyodide-python}
+from math import exp, pi, sqrt
+mu, sigma = 2, 1
+for x in [0, 1, 2, 3, 4]:
+    wert = exp(-(x - mu)**2 / (2 * sigma**2)) / (sigma * sqrt(2 * pi))
+    print(x, round(wert, 4))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+Ergebnisse, wo nötig, auf 3 Nachkommastellen.
+
+**Aufgabe 1** ★ Füllmenge
+
+Füllmenge $X$ einer Flasche: $\mu = 500\,\text{ml}$, $\sigma = 4\,\text{ml}$. In welchem Intervall um $\mu$ liegen etwa 68,3 % der Flaschen?
 
 ```{math-exercise}
 #| label: k13-nv-1
@@ -37,14 +104,16 @@ Ergebnisse auf 3 Nachkommastellen.
 ```
 
 ::: {.hint}
-$\mu \pm \sigma$.
+Welcher σ-Bereich gehört zu 68,3 %?
 :::
 
 ::: {.solution}
-$[496; 504]$.
+$\mu \pm \sigma$: $[496;\ 504]$.
 :::
 
-**Aufgabe 2:** Wie groß ist $P(X \le 500)$?
+**Aufgabe 2** ★ Die Hälfte
+
+Mit den Angaben aus Aufgabe 1: Wie groß ist $P(X \le 500)$?
 
 ```{math-exercise}
 #| label: k13-nv-2
@@ -53,14 +122,186 @@ _[0.5]
 ```
 
 ::: {.hint}
-Die Glocke ist symmetrisch um $\mu$.
+Wie liegt die Glocke zu $\mu$?
 :::
 
 ::: {.solution}
-$0{,}5$.
+Symmetrie um $\mu$: $0{,}5$.
 :::
 
-**Aufgabe 3:** Wie groß ist $P(X > 508)$ ungefähr? (Tipp: $\mu + 2\sigma$; 95,4 % liegen innerhalb $\pm 2\sigma$.)
+**Aufgabe 3** ★★ Symmetrie nutzen
+
+$X$ ist normalverteilt mit $\mu = 20$. Es gilt $P(X \le 17) = 0{,}16$.
+
+```{math-exercise}
+#| label: k13-normal-sym
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: oben, Mitte
+$P(X \ge 23) =$ _[0.16], $\;P(17 \le X \le 23) =$ _[0.68]
+```
+
+::: {.hint}
+17 und 23 liegen gleich weit von $\mu$ entfernt.
+:::
+
+::: {.solution}
+Symmetrie: $P(X \ge 23) = 0{,}16$, die Mitte ist $1 - 2 \cdot 0{,}16 = 0{,}68$.
+:::
+
+**Aufgabe 4** ★★ Zwei Glocken
+
+Glocke A: $\mu = 10$, $\sigma = 2$. Glocke B: $\mu = 14$, $\sigma = 5$. Trage **A** oder **B** ein.
+
+```{math-exercise}
+#| label: k13-normal-glocken
+#| mode: string_ci
+#| field-labels: höher, breiter, weiter rechts
+Höheres Maximum: _[A] $\;$ breiter: _[B] $\;$ weiter rechts: _[B]
+```
+
+::: {.hint}
+Die Fläche ist bei beiden gleich 1.
+:::
+
+::: {.solution}
+Kleineres $\sigma$ heißt schmaler und höher (A). B ist breiter und liegt wegen $\mu = 14$ weiter rechts.
+:::
+
+**Aufgabe 5** ★★★ Gipfelhöhe und Sigma
+
+Bei $\mu = 0$ und $\sigma = 1$ ist das Maximum der Dichte etwa $0{,}399$. Eine andere Glocke hat ihr Maximum bei etwa $0{,}080$. Wie groß ist ihr $\sigma$ (gerundet auf eine ganze Zahl)? Und wie groß ist das Maximum für $\sigma = 0{,}5$?
+
+```{math-exercise}
+#| label: k13-normal-gipfel
+#| mode: numeric
+#| tolerance: 0.002
+#| field-labels: sigma, Maximum
+$\sigma =$ _[5], Maximum bei $\sigma = 0{,}5$: _[0.798]
+```
+
+::: {.hint}
+An der Stelle $\mu$ ist die e-Funktion gleich 1.
+:::
+
+::: {.solution}
+Maximum $= \frac{1}{\sigma\sqrt{2\pi}} \approx \frac{0{,}399}{\sigma}$: $\sigma = 0{,}399 / 0{,}080 \approx 5$; für $\sigma = 0{,}5$: $\approx 0{,}798$.
+:::
+
+## 2 · Wahrscheinlichkeiten berechnen
+
+Die Dichte hat keine elementare Stammfunktion. Deshalb rechnet man mit der fertigen Funktion **normCdf**(untere Grenze, obere Grenze, $\mu$, $\sigma$).
+
+::: {.merke}
+- $P(a \le X \le b)$: normCdf$(a, b, \mu, \sigma)$
+- $P(X \le b)$: untere Grenze $-\infty$
+- $P(X \ge a)$: obere Grenze $\infty$
+- $\lt$ und $\le$ liefern bei stetigen Größen dasselbe.
+:::
+
+### Vorgemacht
+
+Körpergrößen: $\mu = 178\,\text{cm}$, $\sigma = 7\,\text{cm}$. Wie groß ist der Anteil über $190\,\text{cm}$?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Grenzen festlegen"}
+
+::: {.schritt frage="Welche Grenzen braucht man?"}
+Untere Grenze $190$, obere $\infty$.
+:::
+
+::: {.schritt}
+normCdf$(190, \infty, 178, 7) \approx 0{,}0432$, also etwa $4{,}3\,\%$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr normcdf 190 "∞" 178 7 >}} liefert etwa $0{,}0432$.
+:::
+
+::::: {.weg-python}
+Python hat keine normCdf, aber die Fehlerfunktion `erf`: $P(X \le x) = \tfrac12\left(1 + \operatorname{erf}\tfrac{x - \mu}{\sigma\sqrt2}\right)$.
+
+:::: {.py-aufgabe}
+Schreibe `normcdf(a, b, mu, sigma)` mit Hilfe von `Phi`.
+
+```{py-exercise}
+#| label: k13-normal-py-cdf
+from math import erf, sqrt
+
+def Phi(x, mu, sigma):
+    return 0.5 * (1 + erf((x - mu) / (sigma * sqrt(2))))
+
+def normcdf(a, b, mu, sigma):
+    pass
+
+print(normcdf(190, 10**9, 178, 7))
+
+## TESTS ##
+assert abs(normcdf(190, 10**9, 178, 7) - 0.0432) < 0.0005, "über 190 cm"
+assert abs(normcdf(495, 505, 500, 4) - 0.7887) < 0.0005, "Flaschen"
+```
+::::
+
+:::: {.py-frei}
+Simulation: 100 000 zufällige Körpergrößen und der Anteil über 185 cm.
+
+```{pyodide-python}
+import random
+random.seed(2)
+werte = [random.gauss(178, 7) for _ in range(100000)]
+print("Anteil über 185 cm:", sum(w > 185 for w in werte) / len(werte))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Zwischen zwei Werten
+
+```{math-exercise}
+#| label: k13-nv-4
+#| mode: numeric
+#| tolerance: 0.002
+Füllmenge mit $\mu = 500$, $\sigma = 4$: $P(495 \le X \le 505) =$ _[0.789]
+```
+
+::: {.hint}
+Vier Angaben für normCdf.
+:::
+
+::: {.solution}
+normCdf$(495, 505, 500, 4) \approx 0{,}789$.
+:::
+
+**Aufgabe 7** ★ Rechner-Übung
+
+```{math-exercise}
+#| label: k13-normal-cdf
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   i = 1..7
+#|   a = ({170, 96, 20, 990, 60, 45, 3.9})[i]
+#|   b = ({185, 104, 30, 1015, 80, 55, 4.2})[i]
+#|   m = ({178, 100, 24, 1000, 72, 50, 4})[i]
+#|   s = ({7, 2.5, 4, 8, 9, 6, 0.1})[i]
+#|   w = ({0.7148, 0.8904, 0.7745, 0.864, 0.7218, 0.5953, 0.8186})[i]
+$X$ ist normalverteilt mit $\mu = {{m}}$ und $\sigma = {{s}}$. Berechne (3 Nachkommastellen) $P({{a}} \le X \le {{b}})$.
+
+_[{{w}}]
+#| loesung
+normCdf$({{a}};\ {{b}};\ {{m}};\ {{s}}) \approx {{w}}$.
+```
+
+::: {.hint}
+Reihenfolge: untere Grenze, obere Grenze, $\mu$, $\sigma$.
+:::
+
+**Aufgabe 8** ★★ Mit der σ-Regel
+
+Füllmenge mit $\mu = 500$, $\sigma = 4$. Wie groß ist $P(X \gt 508)$ ungefähr? Nutze, dass 95,4 % innerhalb von $\mu \pm 2\sigma$ liegen.
 
 ```{math-exercise}
 #| label: k13-nv-3
@@ -70,43 +311,240 @@ _[0.023]
 ```
 
 ::: {.hint}
-Außerhalb: $4{,}6\,\%$, davon die Hälfte oben.
+Was außerhalb liegt, verteilt sich auf beide Seiten.
 :::
 
 ::: {.solution}
-$\approx 0{,}023$.
+Außerhalb liegen $4{,}6\,\%$, oben davon die Hälfte: $\approx 0{,}023$.
 :::
 
-**Aufgabe 4:** Mit dem Taschenrechner: $P(495 \le X \le 505)$?
+**Aufgabe 9** ★★ 💡 Lebensdauer
+
+Die Lebensdauer einer Lampe (in Stunden) ist normalverteilt mit $\mu = 1000$, $\sigma = 150$. Wie viele von 5 000 Lampen halten voraussichtlich länger als 1 200 Stunden?
 
 ```{math-exercise}
-#| label: k13-nv-4
+#| label: k13-normal-lampe
 #| mode: numeric
-#| tolerance: 0.002
-_[0.789]
+#| tolerance: 1.5
+#| field-labels: Anzahl
+Etwa _[456] Lampen.
 ```
 
 ::: {.hint}
-normalcdf(495, 505, 500, 4).
+Erst die Wahrscheinlichkeit, dann mit der Anzahl multiplizieren.
 :::
 
 ::: {.solution}
-$\approx 0{,}789$.
+$P(X \gt 1200) \approx 0{,}0912$, $0{,}0912 \cdot 5000 \approx 456$.
 :::
 
-**Aufgabe 5:** ⭐ Welchen Wert hat die Dichte $\varphi$ im Maximum bei $\mu = 0$, $\sigma = 1$? (3 Nachkommastellen)
+**Aufgabe 10** ★★★ Binomial wird normal
+
+Für $n = 100$, $p = 0{,}5$ ist $\mu = 50$, $\sigma = 5$. Nähere $P(45 \le X \le 55)$ durch eine Normalverteilung an. Weil $X$ ganze Zahlen annimmt, gehört zu jedem Wert ein Streifen der Breite 1 (**Stetigkeitskorrektur**): Rechne von $44{,}5$ bis $55{,}5$. Gib auch den Wert ohne Korrektur an.
 
 ```{math-exercise}
-#| label: k13-nv-5
+#| label: k13-normal-stetig
 #| mode: numeric
 #| tolerance: 0.001
-_[0.399]
+#| field-labels: mit Korrektur, ohne Korrektur
+mit: _[0.729], ohne: _[0.683]
 ```
 
 ::: {.hint}
-$\frac{1}{\sqrt{2\pi}}$.
+Zweimal normCdf, nur die Grenzen unterscheiden sich.
 :::
 
 ::: {.solution}
-$\approx 0{,}399$.
+normCdf$(44{,}5;\ 55{,}5;\ 50;\ 5) \approx 0{,}729$ (exakt binomial: $0{,}7287$), ohne Korrektur nur $0{,}683$.
+:::
+
+## 3 · Rückwärts: die inverse Normalverteilung
+
+Oft ist die Wahrscheinlichkeit gegeben und die Grenze gesucht. **invNorm**(Fläche links, $\mu$, $\sigma$) liefert die Stelle $x$ mit $P(X \le x) = $ Fläche.
+
+::: {.merke}
+- $P(X \le x) = a$: invNorm$(a, \mu, \sigma)$
+- $P(X \ge x) = a$: invNorm$(1 - a, \mu, \sigma)$
+- Mittlerer Anteil $a$: links und rechts bleibt je $\frac{1-a}{2}$.
+:::
+
+### Vorgemacht
+
+Körpergrößen mit $\mu = 178$, $\sigma = 7$: Ab welcher Größe gehört man zu den größten $10\,\%$?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Fläche links bestimmen"}
+
+::: {.schritt frage="Wie viel Fläche liegt links von der Grenze?"}
+$1 - 0{,}1 = 0{,}9$
+:::
+
+::: {.schritt}
+invNorm$(0{,}9;\ 178;\ 7) \approx 187{,}0\,\text{cm}$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr invnorm 0.9 178 7 menue=true >}} liefert etwa $186{,}97$.
+:::
+
+::::: {.weg-python}
+invNorm ist ein **Suchverfahren**: Da $P(X \le x)$ mit $x$ wächst, kann man das Suchintervall immer wieder halbieren.
+
+:::: {.py-aufgabe}
+Schreibe `invnorm(flaeche, mu, sigma)` mit Intervallhalbierung zwischen $\mu - 10\sigma$ und $\mu + 10\sigma$. Brich ab, wenn das Intervall kürzer als $0{,}00001$ ist.
+
+```{py-exercise}
+#| label: k13-normal-py-inv
+from math import erf, sqrt
+
+def Phi(x, mu, sigma):
+    return 0.5 * (1 + erf((x - mu) / (sigma * sqrt(2))))
+
+def invnorm(flaeche, mu, sigma):
+    links, rechts = mu - 10 * sigma, mu + 10 * sigma
+    # halbieren, bis das Intervall kurz genug ist
+    return (links + rechts) / 2
+
+print(invnorm(0.9, 178, 7))
+
+## TESTS ##
+assert abs(invnorm(0.9, 178, 7) - 186.971) < 0.01, "obere 10 %"
+assert abs(invnorm(0.02, 0, 1) - (-2.0537)) < 0.001, "linker Rand"
+```
+::::
+
+:::: {.py-frei}
+Schau dem Probieren zu: Die Fläche links wächst mit $x$.
+
+```{pyodide-python}
+from math import erf, sqrt
+mu, sigma = 100, 15
+for x in range(110, 131, 5):
+    print(x, round(0.5 * (1 + erf((x - mu) / (sigma * sqrt(2)))), 4))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Grenze nach oben
+
+```{math-exercise}
+#| label: k13-normal-inv
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   i = 1..6
+#|   a = ({0.9, 0.95, 0.8, 0.99, 0.75, 0.98})[i]
+#|   m = ({100, 500, 70, 250, 1000, 36})[i]
+#|   s = ({15, 4, 8, 3, 20, 5})[i]
+#|   x = ({119.22, 506.58, 76.73, 256.98, 1013.49, 46.27})[i]
+$\mu = {{m}}$, $\sigma = {{s}}$. Für welches $x$ gilt $P(X \le x) = {{a}}$ (1 Nachkommastelle)?
+
+$x \approx$ _[{{x}}]
+#| loesung
+invNorm$({{a}};\ {{m}};\ {{s}}) \approx {{x}}$.
+```
+
+::: {.hint}
+Die gegebene Wahrscheinlichkeit liegt schon links von $x$.
+:::
+
+**Aufgabe 12** ★★ 🎓 Stipendium
+
+Die Punktzahl eines Tests ist normalverteilt mit $\mu = 100$, $\sigma = 15$. Ab welcher Punktzahl gehört man zu den besten 5 %?
+
+```{math-exercise}
+#| label: k13-normal-stip
+#| mode: numeric
+#| tolerance: 0.1
+Ab etwa _[124.7] Punkten.
+```
+
+::: {.hint}
+invNorm braucht die Fläche links.
+:::
+
+::: {.solution}
+invNorm$(0{,}95;\ 100;\ 15) \approx 124{,}7$.
+:::
+
+**Aufgabe 13** ★★ Die mittleren 90 %
+
+$\mu = 178$, $\sigma = 7$. Zwischen welchen Grenzen (symmetrisch um $\mu$) liegen 90 % der Größen?
+
+```{math-exercise}
+#| label: k13-normal-mitte
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: links, rechts
+[_[166.5]; _[189.5]]
+```
+
+::: {.hint}
+Wie viel bleibt auf jeder Seite übrig?
+:::
+
+::: {.solution}
+invNorm$(0{,}05;\ 178;\ 7) \approx 166{,}5$ und invNorm$(0{,}95;\ 178;\ 7) \approx 189{,}5$.
+:::
+
+**Aufgabe 14** ★★★ 🥤 Abfüllanlage einstellen
+
+Die Anlage arbeitet mit $\sigma = 4\,\text{ml}$. Höchstens 2 % der Flaschen sollen weniger als 500 ml enthalten. Auf welchen Mittelwert $\mu$ muss man sie mindestens einstellen (1 Nachkommastelle, aufrunden)?
+
+```{math-exercise}
+#| label: k13-normal-mu
+#| mode: numeric
+#| tolerance: 0.05
+$\mu \approx$ _[508.3] ml
+```
+
+::: {.hint}
+In der Standardnormalverteilung: Wie viele $\sigma$ liegt die 2-%-Grenze unter $\mu$?
+:::
+
+::: {.solution}
+invNorm$(0{,}02;\ 0;\ 1) \approx -2{,}054$, also $\mu - 2{,}054 \cdot 4 \ge 500$, $\mu \ge 508{,}22$, aufgerundet $508{,}3$.
+:::
+
+**Aufgabe 15** ★★★ Streuung gesucht
+
+Bei $\mu = 500$ sollen nur 5 % unter 495 liegen. Wie groß darf $\sigma$ höchstens sein (2 Nachkommastellen, abrunden)?
+
+```{math-exercise}
+#| label: k13-normal-sigma
+#| mode: numeric
+#| tolerance: 0.001
+$\sigma \approx$ _[3.03]
+```
+
+::: {.hint}
+$495$ liegt $z$ Standardabweichungen unter $\mu$, wobei $z$ aus der Standardnormalverteilung kommt.
+:::
+
+::: {.solution}
+invNorm$(0{,}05;\ 0;\ 1) \approx -1{,}645$, also $\sigma \le \frac{5}{1{,}645} \approx 3{,}0398$, abgerundet $3{,}03$. (Mit $3{,}04$ lägen schon etwas mehr als 5 % unter 495.)
+:::
+
+## Knobelaufgabe
+
+**Aufgabe 16** ⭐ Zwei Unbekannte
+
+Für ein normalverteiltes $X$ gilt $P(X \le 40) = 0{,}1587$ und $P(X \ge 70) = 0{,}0228$. Bestimme $\mu$ und $\sigma$ (ganze Zahlen).
+
+```{math-exercise}
+#| label: k13-normal-knobel
+#| field-labels: mu, sigma
+$\mu =$ _[50], $\sigma =$ _[10]
+```
+
+::: {.hint}
+Zu welchen Vielfachen von $\sigma$ gehören diese Wahrscheinlichkeiten? Denke an die σ-Regeln und die Symmetrie.
+:::
+
+::: {.solution}
+$0{,}1587 = \frac{1-0{,}683}{2}$, also $40 = \mu - \sigma$. $0{,}0228 = \frac{1-0{,}954}{2}$, also $70 = \mu + 2\sigma$. Daraus $\sigma = 10$, $\mu = 50$.
 :::

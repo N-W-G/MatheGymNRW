@@ -1,0 +1,135 @@
+---
+title: "Test: Normalverteilung"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+niveau: lk
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+Wahrscheinlichkeiten auf 3 Nachkommastellen.
+
+**Aufgabe 1 – Glockenkurve** (3 P.)
+
+Trage **j** oder **n** ein.
+
+```{math-exercise}
+#| label: k13-normal-test-1
+#| thema: klasse-13/03-normalverteilung/01-gauss-kurve
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Ein größeres $\sigma$ macht die Kurve flacher. _[j]
+
+b) $P(X = \mu)$ ist gleich dem Maximum der Dichte. _[n]
+
+c) $P(X \le \mu) = 0{,}5$. _[j]
+```
+
+::: {.solution}
+a) ja. b) nein, ein einzelner Wert hat die Wahrscheinlichkeit 0. c) ja, wegen der Symmetrie.
+:::
+
+**Aufgabe 2 – Zwischen zwei Werten** (1 P.)
+
+Die Masse von Äpfeln (in g) hat $\mu = 250$, $\sigma = 3$.
+
+```{math-exercise}
+#| label: k13-normal-test-2
+#| thema: klasse-13/03-normalverteilung/01-gauss-kurve
+#| mode: numeric
+#| tolerance: 0.001
+$P(246 \le X \le 254) \approx$ _[0.818]
+```
+
+::: {.solution}
+normCdf$(246;\ 254;\ 250;\ 3) \approx 0{,}818$.
+:::
+
+**Aufgabe 3 – Zu lange** (2 P.)
+
+Ein Schulweg dauert normalverteilt mit $\mu = 30$ min und $\sigma = 6$ min.
+
+```{math-exercise}
+#| label: k13-normal-test-3
+#| thema: klasse-13/03-normalverteilung/01-gauss-kurve
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: länger als 40 min, höchstens 30 min
+$P(X \gt 40) \approx$ _[0.048], $\;P(X \le 30) =$ _[0.5]
+```
+
+::: {.solution}
+normCdf$(40;\ \infty;\ 30;\ 6) \approx 0{,}048$; Symmetrie: $0{,}5$.
+:::
+
+**Aufgabe 4 – Zeitpuffer** (1 P.)
+
+Schulweg wie in Aufgabe 3: Welche Dauer wird in 85 % der Fälle nicht überschritten (1 Nachkommastelle)?
+
+```{math-exercise}
+#| label: k13-normal-test-4
+#| thema: klasse-13/03-normalverteilung/01-gauss-kurve
+#| mode: numeric
+#| tolerance: 0.1
+Etwa _[36.2] Minuten.
+```
+
+::: {.solution}
+invNorm$(0{,}85;\ 30;\ 6) \approx 36{,}2$.
+:::
+
+**Aufgabe 5 – Die mittleren 95 %** (2 P.)
+
+Äpfel wie in Aufgabe 2. In welchem symmetrischen Bereich liegen 95 % (1 Nachkommastelle)?
+
+```{math-exercise}
+#| label: k13-normal-test-5
+#| thema: klasse-13/03-normalverteilung/01-gauss-kurve
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: links, rechts
+[_[244.1]; _[255.9]]
+```
+
+::: {.solution}
+invNorm$(0{,}025;\ 250;\ 3) \approx 244{,}1$ und invNorm$(0{,}975;\ 250;\ 3) \approx 255{,}9$.
+:::
+
+**Aufgabe 6 – Ansatz wählen** (3 P.)
+
+Ordne zu: Welche Rechnung liefert das Gesuchte? 1 = normCdf, 2 = invNorm mit der Fläche $a$, 3 = invNorm mit $1-a$.
+
+```{math-exercise}
+#| label: k13-normal-test-6
+#| thema: klasse-13/03-normalverteilung/01-gauss-kurve
+#| field-labels: a, b, c
+a) Grenze, unter der der Anteil $a$ liegt: _[2]
+
+b) Anteil zwischen zwei Grenzen: _[1]
+
+c) Grenze, über der der Anteil $a$ liegt: _[3]
+```
+
+::: {.solution}
+a) 2, b) 1, c) 3.
+:::
+
+**Aufgabe 7 – Anlage einstellen** (1 P.)
+
+Mehlpackungen mit $\sigma = 3\,\text{g}$: Höchstens 1 % sollen weniger als 250 g wiegen. Welches $\mu$ ist mindestens nötig (1 Nachkommastelle, aufrunden)?
+
+```{math-exercise}
+#| label: k13-normal-test-7
+#| thema: klasse-13/03-normalverteilung/01-gauss-kurve
+#| mode: numeric
+#| tolerance: 0.05
+$\mu \approx$ _[257.0] g
+```
+
+::: {.solution}
+$\mu \ge 250 + 2{,}326 \cdot 3 \approx 256{,}98$, aufgerundet $257{,}0$.
+:::
+
+:::
