@@ -355,6 +355,7 @@ Code: **1** = $P_A(B)$ ist größer, **2** = $P_B(A)$ ist größer, **3** = beid
 #|   k = 10..30 schritt 10
 #|   bedingung: k < sa
 #|   bedingung: k < sb
+#|   bedingung: sa + sb - k <= 100
 #|   code = sa < sb and 1 or (sa > sb and 2 or 3)
 In einer Gruppe von 100 Personen gehören {{sa}} zu $A$, {{sb}} zu $B$ und {{k}} zu beiden. Welche Wahrscheinlichkeit ist größer, $P_A(B)$ oder $P_B(A)$?
 
@@ -470,7 +471,7 @@ _[0.33]
 ```
 
 ::: {.hint}
-$\frac{99}{99 + 198}$.
+Die Grundgesamtheit sind alle positiv Getesteten. Welcher Anteil davon hat $X$?
 :::
 
 ::: {.solution}
@@ -548,7 +549,7 @@ Wie wahrscheinlich hat die Person $X$? (Dezimalzahl auf 3 Stellen gerundet) _[{{
 
 Stimmt die Aussage „Mehr als die Hälfte der positiv Getesteten hat $X$“? Code: 1 = stimmt, 2 = stimmt nicht: _[{{ok}}]
 #| loesung
-Mit $X$: ${{b}}$ von 100 Personen, davon positiv ${{b*z/100}}$ (Anteil ${{z}}\,\%$). Ohne $X$: ${{100-b}}$ Personen, davon positiv ${{(100-b)*(100-z)/100}}$.
+Von 10 000 Personen haben ${{b*100}}$ das Merkmal $X$, davon werden ${{b*z}}$ positiv getestet (${{z}}\,\%$). Von den ${{(100-b)*100}}$ ohne $X$ werden ${{(100-b)*(100-z)}}$ positiv.
 $P_+(X) = \frac{ {{b*z}} }{ {{b*z+(100-b)*(100-z)}} } \approx {{round(b*z/(b*z+(100-b)*(100-z)),3)}}$. Mehr als $0{,}5$? Code ${{ok}}$.
 ```
 
@@ -568,7 +569,7 @@ _[10] %
 ```
 
 ::: {.hint}
-Bei der gesuchten Basisrate sind unter den Positiven gleich viele mit und ohne $X$: $0{,}9 \cdot b = 0{,}1 \cdot (1 - b)$.
+Vergleiche die Anzahl der Positiven mit und ohne $X$. Nenne die gesuchte Basisrate $b$.
 :::
 
 ::: {.solution}

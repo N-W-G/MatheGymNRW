@@ -92,6 +92,7 @@ Die Formel für $P_A(B)$ nach $P(A \cap B)$ umstellen.
 #|   k = pf * r // 100
 #|   bedingung: (pf * r) % 100 == 0
 #|   bedingung: k < pr
+#|   bedingung: pr - k <= 100 - pf
 In einer Stadt haben {{pf}} % der Jugendlichen einen Rollerführerschein (F). Von ihnen besitzen {{r}} % auch einen Roller (R). Insgesamt besitzen {{pr}} % aller Jugendlichen einen Roller.
 
 Wie viel Prozent aller Jugendlichen haben Führerschein **und** Roller? _[{{k}}] %
@@ -209,13 +210,14 @@ Schnitt $=$ Produkt, also **unabhängig** (Code 1). Probe: $P_M(J) = \frac{48}{1
 #|   r = pr - d
 #|   bedingung: r >= 1
 #|   code = d == 0 and 1 or 2
+#|   vergleich = d == 0 and "gleich, also unabhängig" or "verschieden, also abhängig"
 Es gilt $P(A) = {{p}}\,\%$, $P(B) = {{q}}\,\%$ und $P(A \cap B) = {{r}}\,\%$.
 
 $P(A) \cdot P(B) =$ _[{{pr}}] %
 
 Sind $A$ und $B$ unabhängig? Code (1 = unabhängig, 2 = abhängig): _[{{code}}]
 #| loesung
-$P(A) \cdot P(B) = {{p}}\,\% \cdot {{q}}\,\% = {{pr}}\,\%$. Der Schnitt ist ${{r}}\,\%$. Gleich? Code ${{code}}$.
+$P(A) \cdot P(B) = {{p}}\,\% \cdot {{q}}\,\% = {{pr}}\,\%$. Der Schnitt ist ${{r}}\,\%$. Beides ist {{vergleich}}. Code ${{code}}$.
 ```
 
 ::: {.hint}
@@ -240,6 +242,7 @@ Rechne $p\,\%$ von $q\,\%$ aus und vergleiche mit dem Schnitt.
 #|   bedingung: k < sb
 #|   bedingung: n - sa - sb + k > 0
 #|   code = d == 0 and 1 or 2
+#|   vergleich = d == 0 and "gleich, also unabhängig" or "verschieden, also abhängig"
 Eine Tafel mit {{n}} Personen:
 
 |  | $B$ | $\overline{B}$ | Summe |
@@ -255,7 +258,7 @@ $P(B) =$ _[{{round(sb/n,3)}}] (Dezimalzahl auf 3 Stellen gerundet)
 Code (1 = unabhängig, 2 = abhängig): _[{{code}}]
 #| loesung
 $P_A(B) = \frac{ {{k}} }{ {{sa}} } \approx {{round(k/sa,3)}}$ und $P(B) = \frac{ {{sb}} }{ {{n}} } \approx {{round(sb/n,3)}}$.
-Gleich? Dann unabhängig. Code ${{code}}$.
+Die Werte sind {{vergleich}}. Code ${{code}}$.
 ```
 
 ::: {.hint}
@@ -308,13 +311,14 @@ b) $0{,}4 \cdot 0{,}625 = 0{,}25$, aber $P(S \cap F) = \frac{120}{400} = 0{,}3$ 
 #|   bedingung: k >= 1
 #|   u = p + q - k
 #|   code = d == 0 and 1 or 2
+#|   vergleich = d == 0 and "gleich, also unabhängig" or "verschieden, also abhängig"
 Es gilt $P(A) = {{p}}\,\%$, $P(B) = {{q}}\,\%$ und $P(A \cup B) = {{u}}\,\%$.
 
 $P(A \cap B) =$ _[{{k}}] %
 
 Sind $A$ und $B$ unabhängig? Code (1 = unabhängig, 2 = abhängig): _[{{code}}]
 #| loesung
-$P(A \cap B) = {{p}} + {{q}} - {{u}} = {{k}}\,\%$. Produkt: ${{p}}\,\% \cdot {{q}}\,\% = {{pr}}\,\%$. Code ${{code}}$.
+$P(A \cap B) = {{p}} + {{q}} - {{u}} = {{k}}\,\%$. Produkt: ${{p}}\,\% \cdot {{q}}\,\% = {{pr}}\,\%$. Schnitt und Produkt sind {{vergleich}}. Code ${{code}}$.
 ```
 
 ::: {.hint}

@@ -364,8 +364,8 @@ Für zwei Ereignisse gilt $P(A) = {{p}}\,\%$, $P(B) = {{q}}\,\%$ und $P(A \cap B
 
 Code (1 = möglich, 2 = unmöglich): _[{{ok}}]
 #| loesung
-Es muss ${{max(0,p+q-100)}} \le {{r}} \le {{min(p,q)}}$ gelten (Prozent): $P(A \cap B)$ ist höchstens so groß wie jede Randwahrscheinlichkeit,
-und $P(A \cup B) = {{p+q-r}}\,\% \le 100\,\%$. Also Code ${{ok}}$.
+Möglich nur, wenn untere Grenze $\le P(A \cap B) \le$ obere Grenze. Untere Grenze: $\max(0;\,{{p}}+{{q}}-100) = {{max(0,p+q-100)}}\,\%$,
+obere Grenze: die kleinere Randwahrscheinlichkeit ${{min(p,q)}}\,\%$; gegeben ist ${{r}}\,\%$. Also Code ${{ok}}$.
 ```
 
 ::: {.hint}
@@ -415,7 +415,7 @@ _[0.9]
 ```
 
 ::: {.hint}
-$P_H(R) = \frac{90}{100}$.
+Die Grundgesamtheit sind nur die Helmträger. Wie viele davon sind Radfahrer?
 :::
 
 ::: {.solution}
@@ -431,7 +431,7 @@ _[0.125]
 ```
 
 ::: {.hint}
-$\frac{10}{80}$.
+Die Grundgesamtheit sind nur die Nicht-Radfahrer. Wie viele davon tragen einen Helm?
 :::
 
 ::: {.solution}
@@ -545,7 +545,7 @@ Zuerst das Feld $A \cap B$ aus dem Prozentsatz, dann die Spalte $B$ auffüllen.
 
 **Aufgabe 17** ⭐ Knobelaufgabe
 
-Von zwei Ereignissen weißt du nur $P(A) = 0{,}7$ und $P(B) = 0{,}8$. Wie klein kann $P_A(B)$ höchstens werden, wenn man $P(A \cap B)$ so klein wie möglich wählt? (Dezimalzahl, auf 3 Stellen gerundet)
+Von zwei Ereignissen weißt du nur $P(A) = 0{,}7$ und $P(B) = 0{,}8$. Wie groß ist $P_A(B)$ mindestens? (kleinstmöglicher Wert, Dezimalzahl auf 3 Stellen gerundet)
 
 ```{math-exercise}
 #| label: k10-vft-19
