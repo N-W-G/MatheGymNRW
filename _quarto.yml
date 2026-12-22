@@ -609,7 +609,9 @@ website:
         - section: "Grundlagen"
           href: klasse-12/00-grundlagen/index.qmd
           contents:
+            - klasse-12/00-grundlagen/00-eingangstest.qmd
             - klasse-12/00-grundlagen/01-ableiten-kurvendiskussion.qmd
+            - klasse-12/00-grundlagen/02-vektoren-geraden.qmd
         - section: "1 · Optimierungsprobleme"
           href: klasse-12/01-optimierung/index.qmd
           contents:
