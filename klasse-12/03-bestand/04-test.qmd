@@ -1,0 +1,129 @@
+---
+title: "Test: Von der Änderungsrate zum Bestand"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Bestand** (1 P.)
+
+```{math-exercise}
+#| label: k12-best-test-1
+#| thema: klasse-12/03-bestand/01-rekonstruktion
+In einem Silo sind $80$ t Getreide. $4$ Stunden lang kommen $12$ t/h dazu, dann werden $3$ Stunden lang $20$ t/h entnommen. Neuer Bestand?
+
+_[68] t
+```
+
+::: {.solution}
+$80 + 48 - 60 = 68$ t.
+:::
+
+**Aufgabe 2 – Orientierte Fläche** (2 P.)
+
+```{math-exercise}
+#| label: k12-best-test-2
+#| thema: klasse-12/03-bestand/01-rekonstruktion
+#| field-labels: Integral, Flächeninhalt
+$f(t) = 6 - 2t$ auf $[0; 5]$.
+
+Integral: _[5], Flächeninhalt: _[13]
+```
+
+::: {.solution}
+Dreiecke $9$ oben und $4$ unten: $5$ bzw. $13$.
+:::
+
+**Aufgabe 3 – Stausee** (2 P.)
+
+```{math-exercise}
+#| label: k12-best-test-3
+#| thema: klasse-12/03-bestand/01-rekonstruktion
+#| field-labels: Maximum (Tage), Anfangsstand (Tage)
+Änderungsrate des Wasservolumens: $r(t) = 8 - t$ (in 1000 m³/Tag). Nach wie vielen Tagen ist das Volumen am größten, und wann ist der Anfangsstand wieder erreicht?
+
+_[8] und _[16]
+```
+
+::: {.solution}
+Vorzeichenwechsel bei $8$; gleich große Fläche darunter bis $16$.
+:::
+
+**Aufgabe 4 – Rechtecksummen** (2 P.)
+
+```{math-exercise}
+#| label: k12-best-test-4
+#| thema: klasse-12/03-bestand/02-aufsummieren
+#| field-labels: Untersumme, Obersumme
+$f(x) = x^2 + 2$ auf $[1; 4]$ mit $n = 3$.
+
+Untersumme: _[20], Obersumme: _[35]
+```
+
+::: {.solution}
+Werte $3, 6, 11, 18$: $U = 20$, $O = 35$.
+:::
+
+**Aufgabe 5 – Trapeze** (1 P.)
+
+```{math-exercise}
+#| label: k12-best-test-5
+#| thema: klasse-12/03-bestand/02-aufsummieren
+Messwerte im Abstand von $5$ s (Geschwindigkeit in m/s): $4,\; 10,\; 14,\; 12$. Strecke mit Trapezen?
+
+_[160] m
+```
+
+::: {.solution}
+$5 \cdot (2 + 10 + 14 + 6) = 160$ m.
+:::
+
+**Aufgabe 6 – Verfahren deuten** (1 P.)
+
+```{math-exercise}
+#| label: k12-best-test-6
+#| thema: klasse-12/03-bestand/02-aufsummieren
+#| mode: string_ci
+Was passiert mit dem Abstand von Ober- und Untersumme einer monotonen Funktion, wenn man $n$ verdoppelt? **A:** er bleibt gleich, **B:** er halbiert sich, **C:** er viertelt sich, **D:** er verdoppelt sich.
+
+_[B]
+```
+
+::: {.solution}
+$O - U = h \cdot |f(b) - f(a)|$, und $h$ halbiert sich.
+:::
+
+**Aufgabe 7 – Integralfunktion** (2 P.)
+
+```{math-exercise}
+#| label: k12-best-test-7
+#| thema: klasse-12/03-bestand/03-integralfunktion
+#| field-labels: am Start, bei 6
+$f(t) = 3t$. Berechne $I_2(2)$ und $I_2(6)$.
+
+_[0] und _[48]
+```
+
+::: {.solution}
+$I_2(6)$ ist ein Trapez: $\frac{6 + 18}{2} \cdot 4 = 48$.
+:::
+
+**Aufgabe 8 – Extremstellen** (2 P.)
+
+```{math-exercise}
+#| label: k12-best-test-8
+#| thema: klasse-12/03-bestand/03-integralfunktion
+#| field-labels: Minimum, Maximum
+$f(t) = (t - 2)(7 - t)$. Wo hat $I_0$ ein lokales Minimum, wo ein Maximum?
+
+Minimum: _[2], Maximum: _[7]
+```
+
+::: {.solution}
+$f$ wechselt bei $2$ von $-$ nach $+$, bei $7$ von $+$ nach $-$.
+:::
+
+:::

@@ -1,0 +1,337 @@
+---
+title: "Numerisch aufsummieren"
+description: "Rechtecke und Trapeze: Flächen nähern, wenn keine einfache Formel passt."
+engine: markdown
+---
+
+Bei krummen Graphen oder Messwerten gibt es keine fertige Flächenformel. Ein Fahrradcomputer löst das so: Er schneidet die Zeit in kurze Stücke, tut in jedem so, als wäre die Rate einfach, und **summiert auf**.
+
+## 3 · Rechtecke und Trapeze
+
+::: {.merke}
+Zerlege $[a; b]$ in $n$ Streifen der Breite $h = \frac{b-a}{n}$.
+
+- **Linke Rechtecke:** $h \cdot$ (Werte ohne den letzten)
+- **Rechte Rechtecke:** $h \cdot$ (Werte ohne den ersten)
+- **Trapeze:** $h \cdot \left(\frac{\text{erster} + \text{letzter}}{2} + \text{alle dazwischen}\right)$
+
+Wächst $f$, ist die linke Summe die **Untersumme** und die rechte die **Obersumme**. Mehr Streifen → genauer.
+:::
+
+### Vorgemacht
+
+Nähere die Fläche unter $f(x) = x^2$ auf $[0; 4]$ mit $n = 4$ Streifen.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Von Hand"}
+Breite: $h = 1$. Werte: $f(0), \dots, f(4)$ sind $0, 1, 4, 9, 16$.
+
+::: {.schritt frage="Welche Werte nimmt die linke Summe?"}
+$1 \cdot (0 + 1 + 4 + 9) = 14$
+:::
+
+::: {.schritt frage="Und die rechte?"}
+$1 \cdot (1 + 4 + 9 + 16) = 30$
+:::
+
+::: {.schritt frage="Was liefern Trapeze?"}
+$1 \cdot \left(\frac{0 + 16}{2} + 1 + 4 + 9\right) = 22$, der Mittelwert aus $14$ und $30$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Funktion speichern: {{< tr graph "x^2" >}}
+2. Werte abrufen, zum Beispiel {{< tr funktion 3 >}}, und wie oben addieren.
+3. Vergleich mit dem Integral: {{< tr integral "x^2" x 0 4 >}} – das Gerät liefert $\frac{64}{3} \approx 21{,}33$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze die Schleife von `trapezsumme`.
+
+```{py-exercise}
+#| label: k12-best-py-trapez
+def trapezsumme(f, a, b, n):
+    h = (b - a) / n
+    s = (f(a) + f(b)) / 2
+    for i in range(1, n):
+        # inneren Wert addieren
+        pass
+    return h * s
+
+print(trapezsumme(lambda x: x**2, 0, 4, 4))
+
+## TESTS ##
+assert trapezsumme(lambda x: x**2, 0, 4, 4) == 22, "n = 4 ergibt 22"
+assert abs(trapezsumme(lambda x: x**2, 0, 4, 1000) - 64/3) < 0.001, "n = 1000 ist sehr genau"
+```
+::::
+
+:::: {.py-frei}
+Führe aus: Welche Spalte nähert sich am schnellsten dem Wert $21{,}333$?
+
+```{pyodide-python}
+def f(x):
+    return x**2
+
+a, b = 0, 4
+for n in [4, 8, 16, 100, 1000]:
+    h = (b - a) / n
+    links = h * sum(f(a + i*h) for i in range(n))
+    rechts = h * sum(f(a + i*h) for i in range(1, n + 1))
+    print(n, round(links, 3), round(rechts, 3), round((links + rechts) / 2, 3))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Linke Rechtecke
+
+```{math-exercise}
+#| label: k12-best-sum-1
+#| zufall: |
+#|   a = 2..9
+#|   b = 10..19
+#|   c = 20..29
+#|   d = 30..39
+#|   s = 2*(a+b+c)
+Zuflussrate, alle $2$ Minuten gemessen:
+
+$t$ in min: $0,\; 2,\; 4,\; 6$
+
+$r$ in l/min: ${{a}},\; {{b}},\; {{c}},\; {{d}}$
+
+Schätze die Wassermenge mit **linken** Rechtecken.
+
+_[{{s}}] Liter
+#| loesung
+$2 \cdot ({{a}} + {{b}} + {{c}}) = {{s}}$ Liter.
+```
+
+::: {.hint}
+Die Streifenbreite ist der Messabstand.
+:::
+
+**Aufgabe 2** ★ Rechte Rechtecke
+
+```{math-exercise}
+#| label: k12-best-sum-2
+#| zufall: |
+#|   a = 2..9
+#|   b = 10..19
+#|   c = 20..29
+#|   d = 30..39
+#|   s = 2*(b+c+d)
+Zuflussrate, alle $2$ Minuten gemessen:
+
+$t$ in min: $0,\; 2,\; 4,\; 6$
+
+$r$ in l/min: ${{a}},\; {{b}},\; {{c}},\; {{d}}$
+
+Schätze die Wassermenge mit **rechten** Rechtecken.
+
+_[{{s}}] Liter
+#| loesung
+$2 \cdot ({{b}} + {{c}} + {{d}}) = {{s}}$ Liter.
+```
+
+::: {.hint}
+Jetzt zählt jeweils der Wert am Ende des Streifens.
+:::
+
+**Aufgabe 3** ★★ Trapeze
+
+```{math-exercise}
+#| label: k12-best-sum-3
+#| zufall: |
+#|   a = 2..9
+#|   b = 10..19
+#|   c = 20..29
+#|   d = 30..39
+#|   s = a + d + 2*(b+c)
+Zuflussrate, alle $2$ Minuten gemessen:
+
+$t$ in min: $0,\; 2,\; 4,\; 6$
+
+$r$ in l/min: ${{a}},\; {{b}},\; {{c}},\; {{d}}$
+
+Schätze die Wassermenge mit **Trapezen**.
+
+_[{{s}}] Liter
+#| loesung
+$2 \cdot \left(\frac{ {{a}} + {{d}} }{2} + {{b}} + {{c}}\right) = {{s}}$ Liter.
+```
+
+::: {.hint}
+Randwerte zählen halb.
+:::
+
+**Aufgabe 4** ★★ Unter- und Obersumme
+
+```{math-exercise}
+#| label: k12-best-sum-4
+#| field-labels: Untersumme, Obersumme
+#| zufall: |
+#|   c = 1..20
+#|   v = c+1
+#|   w = c+4
+#|   z = c+9
+#|   u = 3*c+5
+#|   o = 3*c+14
+$f(x) = x^2 + {{c}}$ auf $[0; 3]$ mit $n = 3$.
+
+Untersumme: _[{{u}}], $\;$ Obersumme: _[{{o}}]
+#| loesung
+Werte: ${{c}}, {{v}}, {{w}}, {{z}}$. $U = {{u}}$, $O = {{o}}$.
+```
+
+::: {.hint}
+Die Funktion wächst: links unten, rechts oben.
+:::
+
+**Aufgabe 5** ★★ Algorithmus ordnen
+
+```{math-exercise}
+#| label: k12-best-sum-5
+#| mode: string_ci
+#| field-labels: Schritt 1, Schritt 2, Schritt 3, Schritt 4, Schritt 5
+Bringe die Schritte der linken Rechtecksumme in die richtige Reihenfolge.
+
+A: $f(x)\cdot h$ zur Summe addieren und $x$ um $h$ erhöhen
+
+B: $h = (b-a)/n$ berechnen
+
+C: Summe ausgeben
+
+D: Summe auf $0$ und $x$ auf $a$ setzen
+
+E: den Additionsschritt insgesamt $n$-mal ausführen lassen (Schleife beginnen)
+
+1: _[B], 2: _[D], 3: _[E], 4: _[A], 5: _[C]
+```
+
+::: {.solution}
+B, D, E, A, C.
+:::
+
+**Aufgabe 6** ★★ 🚴 Radtour
+
+```{math-exercise}
+#| label: k12-best-sum-6
+#| zufall: |
+#|   a = 12..28
+#|   b = 12..28
+#|   c = 10..24
+#|   s = (a+b+c)/2
+Geschwindigkeit, alle $30$ Minuten abgelesen:
+
+$0$ min: $0$ km/h, $30$ min: ${{a}}$ km/h, $60$ min: ${{b}}$ km/h, $90$ min: ${{c}}$ km/h, $120$ min: $0$ km/h
+
+Schätze die Strecke mit Trapezen.
+
+_[{{s}}] km
+#| loesung
+$h = 0{,}5$ h. Randwerte sind $0$: $0{,}5 \cdot ({{a}} + {{b}} + {{c}}) = {{s}}$ km.
+```
+
+::: {.hint}
+Rechne die Zeit in Stunden um, passend zur Einheit km/h.
+:::
+
+**Aufgabe 7** ★★ Werkzeug: Integral am Rechner
+
+```{math-exercise}
+#| label: k12-best-sum-7
+#| mode: numeric
+#| tolerance: 0.11
+#| zufall: |
+#|   k = 2..9
+#|   T = {5, 7, 8, 10, 12}
+#|   e = round(2*k*T*sqrt(T)/3 + 2*T, 1)
+Eine Quelle schüttet mit der Rate $r(t) = {{k}}\sqrt{t}+2$ (l/min). Wie viel Liter sind es in den ersten ${{T}}$ Minuten? Nutze dein Werkzeug (CAS oder Python) und runde auf eine Nachkommastelle.
+
+_[{{e}}] Liter
+#| loesung
+$\int_0^{ {{T}} } ({{k}}\sqrt{t}+2)\,dt \approx {{e}}$ Liter.
+```
+
+::: {.hint}
+Bestandsänderung = Integral der Rate. Am CAS gibt es dafür einen Befehl, in Python genügt eine Trapezsumme mit großem n.
+:::
+
+**Aufgabe 8** ★★★ Programmausgabe deuten
+
+Ein Programm gibt für eine wachsende Funktion aus:
+
+```text
+   n   Untersumme   Obersumme
+  10      8.56        9.64
+ 100      9.046       9.154
+```
+
+```{math-exercise}
+#| label: k12-best-sum-8
+#| field-labels: n = 100, n = 1000
+#| mode: numeric
+#| tolerance: 0.0001
+Wie groß ist bei $n = 100$ der Abstand der beiden Summen? Und bei $n = 1000$ (schließe aus dem Muster)?
+
+_[0.108] und _[0.0108]
+```
+
+::: {.hint}
+Vergleiche die Abstände der beiden Zeilen.
+:::
+
+::: {.solution}
+$9{,}154 - 9{,}046 = 0{,}108$. Zehnmal so viele Streifen machen den Abstand zehnmal kleiner: $0{,}0108$.
+:::
+**Aufgabe 9** ★★★ Fehler finden
+
+Dieses Programm soll die linke Rechtecksumme berechnen:
+
+```python
+h = (b - a) / n
+s = 0
+for i in range(n + 1):   # Zeile 3
+    s = s + f(a + i*h)   # Zeile 4
+print(s * h)             # Zeile 5
+```
+
+```{math-exercise}
+#| label: k12-best-sum-9
+#| field-labels: Zeile, Rechtecke
+In welcher Zeile steckt der Fehler? _[3]
+
+Wie viele Rechtecke werden bei $n = 8$ tatsächlich addiert? _[9]
+```
+
+::: {.hint}
+Zähle, wie oft die Schleife läuft.
+:::
+
+::: {.solution}
+`range(n + 1)` läuft $n+1$-mal, richtig ist `range(n)`.
+:::
+**Aufgabe 10** ⭐ Knobelaufgabe: Wie viele Streifen?
+
+```{math-exercise}
+#| label: k12-best-sum-10
+#| zufall: |
+#|   b = 2..6
+#|   d = {0.1, 0.05, 0.02, 0.01}
+#|   c = b*b*b
+#|   n = floor(c/d + 0.5)
+$f(x) = x^2$ auf $[0; {{b}}]$. Wie groß muss $n$ mindestens sein, damit sich Ober- und Untersumme um höchstens ${{d}}$ unterscheiden?
+
+$n =$ _[{{n}}]
+#| loesung
+$O - U = h \cdot (f({{b}}) - f(0)) = \frac{ {{c}} }{n} \le {{d}}$, also $n \ge {{n}}$.
+```
+
+::: {.hint}
+Fast alle Rechtecke der beiden Summen heben sich auf.
+:::
+
