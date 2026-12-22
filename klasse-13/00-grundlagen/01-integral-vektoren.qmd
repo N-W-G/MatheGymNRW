@@ -1,74 +1,822 @@
 ---
 title: "Integral, Vektoren und Stochastik aus Q1"
-description: "Wiederholung: Stammfunktionen, Ebenen, Erwartungswert."
+description: "Wiederholung: Integrale und Flächen, Ebenen und Geraden, Erwartungswert."
 engine: markdown
 ---
 
+Fünf Verfahren aus der Q1, die du in der Q2 ständig brauchst. Bei jedem zählt: Was tut es, und warum? Rechnen darfst du von Hand, mit dem CAS oder (freiwillig) mit Python. Brüche tippst du so: `8/3`.
+
+## 1 · Integrale berechnen
+
+Ein Integral über eine Änderungsrate liefert die gesamte Änderung des Bestands.
+
 ::: {.merke}
-- $\int_a^b f(x)\,dx = F(b) - F(a)$, $\;(x^n) \to \frac{1}{n+1}x^{n+1}$.
-- Ebene $ax + by + cz = d$, Normalenvektor $(a, b, c)$.
-- $E(X) = \sum x_i \cdot P(X = x_i)$.
+**Hauptsatz:** $\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$ mit $F' = f$.
+
+**Potenzregel:** zu $x^n$ gehört $\frac{1}{n+1}x^{n+1}$.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** $\displaystyle\int_0^2 3x^2\,dx =$ ?
+Berechne $\displaystyle\int_1^3 (3x^2 - 4x)\,dx$.
+
+::::: {.weg-hand}
+:::: {.schrittweise titel="Hauptsatz anwenden"}
+Drei Schritte.
+
+::: {.schritt frage="Welche Funktion hat diesen Term als Ableitung?"}
+$F(x) = x^3 - 2x^2$
+:::
+
+::: {.schritt frage="Was setzt man ein?"}
+$F(3) = 27 - 18 = 9$ und $F(1) = 1 - 2 = -1$
+:::
+
+::: {.schritt frage="Wie kombiniert man beides?"}
+Obere minus untere Grenze: $9 - (-1) = 10$
+:::
+
+::::
+:::::
+
+::::: {.weg-tr}
+{{< tr integral "3*x^2-4*x" x 1 3 menue=true >}}
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k13-grund-iv-1
+Berechne $\displaystyle\int_0^2 3x^2\,dx$.
+
 _[8]
 ```
 
 ::: {.hint}
-$F(x) = x^3$.
+Welche Funktion ergibt abgeleitet $3x^2$?
 :::
 
 ::: {.solution}
-$8$.
+$F(x) = x^3$, also $2^3 - 0 = 8$.
 :::
 
-**Aufgabe 2:** Liegt $(1 \mid 1 \mid 1)$ in $x + y + z = 3$? Linke Seite:
+**Aufgabe 2** ★
 
 ```{math-exercise}
-#| label: k13-grund-iv-2
-_[3]
+#| label: k13-grund-int-2
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..5
+#|   c = 1..9
+Berechne $\displaystyle\int_0^{ {{b}} } ({{2*a}}x + {{c}})\,dx$.
+
+_[{{a*b*b + c*b}}]
+#| loesung
+$F(x) = {{a}}x^2 + {{c}}x$, also $F({{b}}) - F(0) = {{a*b*b + c*b}}$.
 ```
 
 ::: {.hint}
-Einsetzen.
+Jeden Summanden einzeln aufleiten, dann die Grenzen einsetzen.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k13-grund-int-3
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..5
+#|   o = b*b*b - a*b*b
+#|   u = 1 - a
+#|   bedingung: o - u != 0
+Berechne $\displaystyle\int_1^{ {{b}} } (3x^2 - {{2*a}}x)\,dx$.
+
+_[{{o - u}}]
+#| loesung
+$F(x) = x^3 - {{a}}x^2$. $F({{b}}) = {{o}}$ und $F(1) = {{u}}$. Differenz: $F({{b}}) - F(1) = {{o - u}}$.
+```
+
+::: {.hint}
+Achte beim Abziehen von $F(1)$ auf die Vorzeichen: Klammer setzen.
+:::
+
+**Aufgabe 4** ★★ 💧 Sachaufgabe
+
+```{math-exercise}
+#| label: k13-grund-int-4
+#| field-labels: nach 8 Minuten, Maximum
+In einem Becken sind zu Beginn 200 Liter Wasser. Die Änderungsrate ist $r(t) = 30 - 6t$ (in Liter pro Minute, $0 \le t \le 8$).
+
+Wassermenge nach 8 Minuten: _[248] Liter
+
+Größte Wassermenge in diesem Zeitraum: _[275] Liter
+```
+
+::: {.hint}
+Bestand = Anfangsbestand + Integral über die Rate. Am größten ist er, wo die Rate das Vorzeichen wechselt.
 :::
 
 ::: {.solution}
-$3$ – ja.
+$R(t) = 30t - 3t^2$. Nach 8 Minuten: $200 + R(8) = 248$. Die Rate ist bei $t = 5$ null und wechselt von plus zu minus: $200 + R(5) = 275$.
 :::
 
-**Aufgabe 3:** Skalarprodukt von $(1, 2, 2)$ und $(2, 0, -1)$?
+**Aufgabe 5** ★★★
+
+```{math-exercise}
+#| label: k13-grund-int-5
+#| zufall: |
+#|   b = 2..8
+#|   k = 1..5
+#|   w = b*b + 2*k*b
+Für welches $b \gt 0$ gilt $\displaystyle\int_0^b (2x + {{2*k}})\,dx = {{w}}$?
+
+$b =$ _[{{b}}]
+#| loesung
+$b^2 + {{2*k}}b = {{w}}$ hat die Lösungen $b = {{b}}$ und $b = -{{b + 2*k}}$. Wegen $b \gt 0$ gilt $b = {{b}}$.
+```
+
+::: {.hint}
+Erst das Integral mit dem Buchstaben $b$ ausrechnen, dann die Gleichung lösen. Nur die positive Lösung zählt.
+:::
+
+## 2 · Flächen berechnen
+
+Das Integral zählt Flächen unter der x-Achse negativ. Für den Flächeninhalt brauchst du deshalb zuerst die Nullstellen (bzw. Schnittstellen).
+
+::: {.merke}
+**Fläche:** an den Nullstellen teilen, Teilintegrale einzeln, Beträge addieren.
+
+**Zwischen zwei Graphen:** über $f - g$ von Schnittstelle zu Schnittstelle integrieren.
+:::
+
+### Vorgemacht
+
+Wie groß ist die Fläche zwischen $f(x) = x^2 - 1$ und der x-Achse über $[0; 2]$?
+
+::::: {.weg-hand}
+:::: {.schrittweise titel="Erst teilen, dann integrieren"}
+Nicht sofort integrieren.
+
+::: {.schritt frage="Wo wechselt f das Vorzeichen?"}
+$x^2 - 1 = 0$ liefert im Intervall $x = 1$.
+:::
+
+::: {.schritt frage="Was ergeben die Teilintegrale?"}
+$\int_0^1 f = -\frac23$ und $\int_1^2 f = \frac43$
+:::
+
+::: {.schritt frage="Wie wird daraus eine Fläche?"}
+Beträge addieren: $\frac23 + \frac43 = 2$
+:::
+
+::::
+:::::
+
+::::: {.weg-tr}
+{{< tr zeros "x^2-1" x menue=true >}}
+
+Dann das Integral über den Betrag bilden:
+
+{{< tr integral "abs(x^2-1)" x 0 2 >}}
+:::::
+
+:::::: {.weg-python}
+::::: {.py-aufgabe}
+Ein Rechner kann die Nullstellen ignorieren, wenn er **in jedem schmalen Streifen** den Betrag nimmt. Ergänze die Zeile in der Schleife (Höhe in der Streifenmitte).
+
+```{py-exercise}
+#| label: k13-grund-py-flaeche
+def flaeche(f, a, b, n):
+    breite = (b - a) / n
+    summe = 0
+    for i in range(n):
+        mitte = a + (i + 0.5) * breite
+        summe += 0  # hier die Fläche eines Streifens addieren
+    return summe
+
+print(flaeche(lambda x: x**2 - 1, 0, 2, 1000))
+
+## TESTS ##
+assert abs(flaeche(lambda x: x**2 - 1, 0, 2, 1000) - 2) < 1e-4, "Beispiel: Fläche 2"
+assert abs(flaeche(lambda x: x, -1, 1, 1000) - 1) < 1e-4, "Gerade von -1 bis 1: Fläche 1"
+assert abs(flaeche(lambda x: -2, 0, 3, 10) - 6) < 1e-9, "Unter der Achse zählt positiv"
+```
+:::::
+
+::::: {.py-frei}
+Vorzeichenwechsel automatisch suchen, hier an einem anderen Beispiel. Ändere die Funktion oder die Schrittweite.
+
+```{pyodide-python}
+def f(x):
+    return x**2 - 2*x - 2
+
+x = -2.0
+while x < 4:
+    if f(x) * f(x + 0.25) < 0:
+        print("Vorzeichenwechsel zwischen", x, "und", x + 0.25)
+    x = x + 0.25
+```
+:::::
+::::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k13-grund-fl-1
+#| zufall: |
+#|   a = {1, 2, 3, 4, 5, 6}
+Wie groß ist die Fläche, die der Graph von $f(x) = x^2 - {{a*a}}$ mit der x-Achse einschließt?
+
+$A =$ _[{{4*a*a*a}}/3]
+#| loesung
+Nullstellen $\pm {{a}}$. Das Integral ist negativ, sein Betrag ist $A = \frac{ {{4*a*a*a}} }{3}$.
+```
+
+::: {.hint}
+Die Nullstellen sind die Grenzen. Der Graph liegt dazwischen unter der Achse.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k13-grund-fl-2
+Wie groß ist die Fläche zwischen $f(x) = 3x^2 - 6x$ und der x-Achse über $[0; 2]$?
+
+$A =$ _[4]
+```
+
+::: {.hint}
+Vorzeichen im Intervall prüfen.
+:::
+
+::: {.solution}
+$\int_0^2 f = 8 - 12 = -4$, also $A = 4$.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k13-grund-fl-3
+#| field-labels: Integral, Fläche
+$f(x) = x^3 - x$ über $[-1; 1]$. Bestimme das Integral und den Flächeninhalt.
+
+Integral: _[0]
+
+Fläche: _[1/2]
+```
+
+::: {.hint}
+Es gibt drei Nullstellen. Teile an der mittleren.
+:::
+
+::: {.solution}
+Die Teilintegrale sind $\frac14$ und $-\frac14$. Integral $0$, Fläche $\frac12$.
+:::
+
+**Aufgabe 9** ★★
+
+```{math-exercise}
+#| label: k13-grund-fl-4
+#| zufall: |
+#|   m = 2..8
+Wie groß ist die Fläche zwischen $f(x) = x^2$ und $g(x) = {{m}}x$?
+
+$A =$ _[{{m*m*m}}/6]
+#| loesung
+Schnittstellen $0$ und ${{m}}$. $\int_0^{ {{m}} } ({{m}}x - x^2)\,dx = \frac{ {{m*m*m}} }{6}$.
+```
+
+::: {.hint}
+Schnittstellen aus $f(x) = g(x)$, dann über die Differenz integrieren.
+:::
+
+**Aufgabe 10** ★★★
+
+```{math-exercise}
+#| label: k13-grund-fl-5
+**Fehler finden:** Lena soll die Fläche zwischen $f(x) = x^2 - 2x$ und der x-Achse über $[0; 3]$ bestimmen. Sie rechnet $\left|\int_0^3 f(x)\,dx\right| = 0$.
+
+Richtig ist $A =$ _[8/3]
+```
+
+::: {.hint}
+Warum kann eine sichtbare Fläche nicht null sein? Wo wechselt der Graph die Seite?
+:::
+
+::: {.solution}
+Bei $x = 2$ wechselt das Vorzeichen, die Teile heben sich auf. Richtig: $\left|-\frac43\right| + \frac43 = \frac83$.
+:::
+
+## 3 · Ebenen in Koordinatenform
+
+In $ax + by + cz = d$ stehen die Koeffizienten für einen Vektor, der senkrecht auf der Ebene steht.
+
+::: {.merke}
+**Ebene:** $ax + by + cz = d$ mit Normalenvektor $\vec n = (a; b; c)$.
+
+**Punktprobe:** Koordinaten einsetzen. **Orthogonal:** Skalarprodukt $0$.
+:::
+
+### Vorgemacht
+
+Stelle die Ebene durch $P(1 \mid 2 \mid 0)$ mit $\vec n = (3; -1; 2)$ auf. Liegt $Q(2 \mid 3 \mid -1)$ darin?
+
+::::: {.weg-hand}
+:::: {.schrittweise titel="Aufstellen und prüfen"}
+Erst die Gleichung, dann der Punkt.
+
+::: {.schritt frage="Was steht links?"}
+$3x - y + 2z = d$
+:::
+
+::: {.schritt frage="Wie findet man d?"}
+$P$ einsetzen: $d = 3 - 2 + 0 = 1$
+:::
+
+::: {.schritt frage="Liegt Q in der Ebene?"}
+$6 - 3 - 2 = 1$. Ja, die Gleichung ist erfüllt.
+:::
+
+::::
+:::::
+
+::::: {.weg-tr}
+Das Skalarprodukt aus Normalenvektor und Ortsvektor von $P$ liefert $d$, mit $Q$ machst du die Probe:
+
+{{< tr skalarprodukt "3,-1,2" "1,2,0" menue=true >}}
+
+{{< tr skalarprodukt "3,-1,2" "2,3,-1" >}}
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
 
 ```{math-exercise}
 #| label: k13-grund-iv-3
+Berechne das Skalarprodukt von $\vec a = (1; 2; 2)$ und $\vec b = (2; 0; -1)$.
+
 _[0]
 ```
 
 ::: {.hint}
-$2 + 0 - 2$.
+Zeilenweise multiplizieren, dann addieren.
 :::
 
 ::: {.solution}
-$0$ – orthogonal.
+$2 + 0 - 2 = 0$, die Vektoren sind orthogonal.
 :::
 
-**Aufgabe 4:** Erwartungswert: $X$ nimmt 0, 1, 2 mit $0{,}25$, $0{,}5$, $0{,}25$ an.
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k13-grund-iv-2
+Punktprobe für $P(1 \mid 1 \mid 1)$ und $E: x + y + z = 3$. Welchen Wert hat die linke Seite?
+
+_[3]
+```
+
+::: {.hint}
+Koordinaten für $x$, $y$, $z$ einsetzen.
+:::
+
+::: {.solution}
+$1 + 1 + 1 = 3$, also liegt $P$ in $E$.
+:::
+
+**Aufgabe 13** ★★
+
+```{math-exercise}
+#| label: k13-grund-eb-3
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..5
+#|   c = 2..5
+#|   p = 1..5
+#|   q = -4..4
+#|   r = 1..5
+#|   d = a*p + b*q + c*r
+#|   bedingung: d != 0
+Die Ebene $E$ geht durch $P({{p}} \mid {{q}} \mid {{r}})$ und hat den Normalenvektor $({{a}}; {{b}}; {{c}})$. Bestimme $d$.
+
+${{a}}x + {{b}}y + {{c}}z =$ _[{{d}}]
+#| loesung
+$P$ einsetzen: $d = {{a*p}} + ({{b*q}}) + {{c*r}} = {{d}}$.
+```
+
+::: {.hint}
+Der Punkt muss die Gleichung erfüllen.
+:::
+
+**Aufgabe 14** ★★
+
+```{math-exercise}
+#| label: k13-grund-eb-4
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = {2, 3, 4, 6}
+#|   b = {2, 3, 4, 6}
+#|   c = {2, 3, 4, 6}
+#|   d = {12, 24, 36}
+#|   bedingung: a != b
+Bestimme die Spurpunkte von $E: {{a}}x + {{b}}y + {{c}}z = {{d}}$.
+
+$x$-Achse bei $x =$ _[{{d//a}}]
+
+$y$-Achse bei $y =$ _[{{d//b}}]
+
+$z$-Achse bei $z =$ _[{{d//c}}]
+#| loesung
+Jeweils die anderen zwei Koordinaten null setzen: $x = {{d//a}}$, $y = {{d//b}}$, $z = {{d//c}}$.
+```
+
+::: {.hint}
+Auf einer Achse sind die beiden anderen Koordinaten null.
+:::
+
+**Aufgabe 15** ★★★ 🏠 Sachaufgabe
+
+```{math-exercise}
+#| label: k13-grund-eb-5
+#| field-labels: a, d, Höhe
+Eine ebene Dachfläche enthält $A(0 \mid 0 \mid 4)$, $B(6 \mid 0 \mid 4)$ und $C(0 \mid 4 \mid 6)$ (Angaben in m).
+
+Ergänze die Koordinatenform: $-y + a \cdot z = d$ mit $a =$ _[2] und $d =$ _[8]
+
+In welcher Höhe liegt der Dachpunkt über $(3 \mid 2 \mid 0)$? _[5] m
+```
+
+::: {.hint}
+Setze die Punkte in die Ansatzgleichung ein. Danach ist beim Dachpunkt nur noch $z$ unbekannt.
+:::
+
+::: {.solution}
+$A$: $4a = d$. $C$: $-4 + 6a = d$. Daraus $a = 2$, $d = 8$ ($B$ passt auch). Dachpunkt: $-2 + 2z = 8$, also $z = 5$.
+:::
+
+## 4 · Gerade trifft Ebene
+
+Ein Punkt der Geraden hängt nur vom Parameter $t$ ab. Setzt man ihn in die Ebene ein, bleibt eine Gleichung mit einer Unbekannten.
+
+::: {.merke}
+**Schnitt:** Geradenpunkt in die Ebenengleichung einsetzen, nach $t$ auflösen.
+
+$\vec n \cdot \vec u = 0$: Gerade parallel zu $E$ oder in $E$ (Punktprobe entscheidet).
+:::
+
+### Vorgemacht
+
+$g: \vec x = (2; 0; 1) + t \cdot (1; 2; -1)$ und $E: x + y + z = 9$. Wo schneiden sie sich?
+
+::::: {.weg-hand}
+:::: {.schrittweise titel="Einsetzen und auflösen"}
+Ein Punkt von g: $(2+t \mid 2t \mid 1-t)$.
+
+::: {.schritt frage="Was passiert beim Einsetzen?"}
+$(2+t) + 2t + (1-t) = 9$
+:::
+
+::: {.schritt frage="Welches t folgt?"}
+$3 + 2t = 9$, also $t = 3$
+:::
+
+::: {.schritt frage="Wo ist der Schnittpunkt?"}
+$S(5 \mid 6 \mid -2)$
+:::
+
+::::
+:::::
+
+::::: {.weg-tr}
+{{< tr solve "(2+t)+2*t+(1-t)=9" t menue=true >}}
+:::::
+
+:::::: {.weg-python}
+::::: {.py-aufgabe}
+Schreibe den Algorithmus allgemein: Stützpunkt `p`, Richtung `u`, Normalenvektor `n`, rechte Seite `d`. Gib den Schnittpunkt als Liste zurück, oder `None`, wenn $\vec n \cdot \vec u = 0$ ist.
+
+```{py-exercise}
+#| label: k13-grund-py-schnitt
+def skalar(a, b):
+    return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]
+
+def schnittpunkt(p, u, n, d):
+    nenner = skalar(n, u)
+    pass  # Sonderfall prüfen, t berechnen, Punkt zurückgeben
+
+print(schnittpunkt([2, 0, 1], [1, 2, -1], [1, 1, 1], 9))
+
+## TESTS ##
+assert schnittpunkt([2, 0, 1], [1, 2, -1], [1, 1, 1], 9) == [5, 6, -2], "Beispiel"
+assert schnittpunkt([0, 0, 0], [0, 0, 2], [0, 0, 1], 4) == [0, 0, 4], "z-Achse trifft z = 4"
+assert schnittpunkt([1, 1, 0], [1, -1, 0], [1, 1, 1], 5) is None, "parallel: None"
+```
+:::::
+
+::::: {.py-frei}
+Probiere Parameterwerte durch und beobachte, wann die linke Seite den Wert $12$ erreicht.
+
+```{pyodide-python}
+for t in range(6):
+    x, y, z = 1 + t, t, 2 + t
+    print("t =", t, " x + y + z =", x + y + z)
+```
+:::::
+::::::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★
+
+```{math-exercise}
+#| label: k13-grund-ge-1
+#| zufall: |
+#|   p = 1..5
+#|   q = 1..5
+#|   u = 1..4
+#|   t = 2..6
+#|   d = p + q + (u + 2)*t
+$g: \vec x = ({{p}}; {{q}}; 0) + t \cdot (1; {{u}}; 1)$ und $E: x + y + z = {{d}}$. Für welches $t$ schneidet $g$ die Ebene?
+
+$t =$ _[{{t}}]
+#| loesung
+${{p + q}} + {{u + 2}}t = {{d}}$, also $t = {{t}}$.
+```
+
+::: {.hint}
+Den allgemeinen Geradenpunkt in die Ebene einsetzen.
+:::
+
+**Aufgabe 17** ★★
+
+```{math-exercise}
+#| label: k13-grund-ge-2
+#| field-labels: x, y, z
+Bestimme den Schnittpunkt von $g: \vec x = (4; 1; 0) + t \cdot (-1; 2; 1)$ mit $E: 2x + y + z = 15$.
+
+$S($ _[-2] $\mid$ _[13] $\mid$ _[6] $)$
+```
+
+::: {.hint}
+Erst $t$, dann $t$ in die Gerade einsetzen.
+:::
+
+::: {.solution}
+$2(4-t) + (1+2t) + t = 15$ ergibt $9 + t = 15$, $t = 6$, also $S(-2 \mid 13 \mid 6)$.
+:::
+
+**Aufgabe 18** ★★
+
+```{math-exercise}
+#| label: k13-grund-ge-3
+#| mode: string_ci
+#| field-labels: Skalarprodukt, Lage
+$g: \vec x = (1; 1; 0) + t \cdot (1; -1; 0)$ und $E: x + y + z = 2$.
+
+$\vec n \cdot \vec u =$ _[0]
+
+A: ein Schnittpunkt, B: echt parallel, C: $g$ liegt in $E$. Antwort (Buchstabe): _[C]
+```
+
+::: {.hint}
+Ist das Skalarprodukt null, entscheidet die Punktprobe mit dem Stützpunkt.
+:::
+
+::: {.solution}
+$\vec n \cdot \vec u = 1 - 1 + 0 = 0$ und $1 + 1 + 0 = 2$: $g$ liegt in $E$ (C).
+:::
+
+**Aufgabe 19** ★★ 🚁 Sachaufgabe
+
+```{math-exercise}
+#| label: k13-grund-ge-4
+#| field-labels: Zeit, Strecke
+Eine Drohne fliegt geradlinig: $\vec x = (0; 0; 2) + t \cdot (3; 4; 0)$ ($t$ in Sekunden, Längen in m). Eine Hauswand liegt in der Ebene $3x + 4y = 100$.
+
+Zeit bis zur Wand: _[4] s
+
+Zurückgelegte Strecke: _[20] m
+```
+
+::: {.hint}
+Die Strecke ist Zeit mal Länge des Richtungsvektors.
+:::
+
+::: {.solution}
+$9t + 16t = 100$, $t = 4$. Der Richtungsvektor hat die Länge $5$, also $20$ m.
+:::
+
+**Aufgabe 20** ★★★
+
+```{math-exercise}
+#| label: k13-grund-ge-5
+#| field-labels: a, d
+$g: \vec x = (1; 1; 1) + t \cdot (2; a; 1)$ und $E: x + 3y + 4z = d$.
+
+Für welches $a$ ist $g$ parallel zu $E$ (oder in $E$)? $a =$ _[-2]
+
+Für welches $d$ liegt $g$ dann sogar in $E$? $d =$ _[8]
+```
+
+::: {.hint}
+Welche Bedingung muss der Richtungsvektor erfüllen? Welche der Stützpunkt?
+:::
+
+::: {.solution}
+$\vec n \cdot \vec u = 2 + 3a + 4 = 0$, also $a = -2$. Stützpunkt einsetzen: $d = 1 + 3 + 4 = 8$.
+:::
+
+## 5 · Erwartungswert
+
+Der Erwartungswert ist der Durchschnitt, der sich bei sehr vielen Wiederholungen einstellt. Er muss selbst kein möglicher Wert sein.
+
+::: {.merke}
+$E(X) = \sum x_i \cdot P(X = x_i)$
+
+**Fair:** Einsatz $=$ erwartete Auszahlung.
+:::
+
+### Vorgemacht
+
+Ein Glücksrad zahlt $5$ € mit Wahrscheinlichkeit $0{,}2$, $1$ € mit $0{,}3$ und sonst nichts. Der Einsatz ist $2$ €. Lohnt sich das Spiel?
+
+::::: {.weg-hand}
+:::: {.schrittweise titel="Auszahlung und Einsatz vergleichen"}
+Zuerst alle Werte mit ihren Wahrscheinlichkeiten sammeln.
+
+::: {.schritt frage="Was wird gewichtet addiert?"}
+$5 \cdot 0{,}2 + 1 \cdot 0{,}3 + 0 \cdot 0{,}5 = 1{,}30$ €
+:::
+
+::: {.schritt frage="Was bedeutet das im Vergleich zum Einsatz?"}
+Pro Spiel verliert man im Mittel $1{,}30 - 2 = -0{,}70$ €.
+:::
+
+::::
+:::::
+
+::::: {.weg-tr}
+Zwei Listen, Auszahlungen und Wahrscheinlichkeiten, als Skalarprodukt:
+
+{{< tr skalarprodukt "5,1,0" "0.2,0.3,0.5" menue=true >}}
+:::::
+
+:::::: {.weg-python}
+::::: {.py-aufgabe}
+Schreibe `gewinn(auszahlungen, probs, einsatz)`: erwarteter Gewinn pro Spiel.
+
+```{py-exercise}
+#| label: k13-grund-py-gewinn
+def gewinn(auszahlungen, probs, einsatz):
+    summe = 0
+    for x, p in zip(auszahlungen, probs):
+        pass  # gewichteten Wert addieren
+    return summe
+
+print(gewinn([5, 1, 0], [0.2, 0.3, 0.5], 2))
+
+## TESTS ##
+assert abs(gewinn([5, 1, 0], [0.2, 0.3, 0.5], 2) + 0.7) < 1e-9, "Glücksrad: -0,70"
+assert abs(gewinn([1, 2, 3, 4, 5, 6], [1/6]*6, 3.5)) < 1e-9, "Würfel mit Einsatz 3,50 ist fair"
+assert abs(gewinn([10, 0], [0.5, 0.5], 1) - 4) < 1e-9, "Münze: 4"
+```
+:::::
+
+::::: {.py-frei}
+**Simulation:** Der Durchschnitt vieler Würfe nähert sich dem Erwartungswert. Ändere `n`.
+
+```{pyodide-python}
+import random
+
+n = 10000
+summe = 0
+for i in range(n):
+    summe += random.randint(1, 6)
+print("Durchschnitt:", summe / n)
+```
+:::::
+::::::
+
+### Deine Aufgaben
+
+**Aufgabe 21** ★
 
 ```{math-exercise}
 #| label: k13-grund-iv-4
 #| mode: numeric
-_[1]
+$X$ nimmt die Werte $0$, $1$, $2$ mit den Wahrscheinlichkeiten $0{,}25$, $0{,}5$, $0{,}25$ an.
+
+$E(X) =$ _[1]
 ```
 
 ::: {.hint}
-$0 + 0{,}5 + 0{,}5$.
+Jeden Wert mit seiner Wahrscheinlichkeit multiplizieren.
 :::
 
 ::: {.solution}
-$1$.
+$0 + 0{,}5 + 0{,}5 = 1$
+:::
+
+**Aufgabe 22** ★
+
+```{math-exercise}
+#| label: k13-grund-ew-2
+#| mode: numeric
+#| zufall: |
+#|   p = {0.1, 0.2, 0.25, 0.5}
+#|   a = {4, 8, 12, 20, 40}
+#|   w = round(p*a, 2)
+Ein Los gewinnt mit Wahrscheinlichkeit ${{p}}$ genau {{a}} €, sonst nichts. Erwartete Auszahlung:
+
+_[{{w}}] €
+#| loesung
+${{a}} \cdot {{p}} = {{w}}$ €.
+```
+
+::: {.hint}
+Die Niete trägt nichts bei.
+:::
+
+**Aufgabe 23** ★★
+
+```{math-exercise}
+#| label: k13-grund-ew-3
+#| mode: numeric
+#| zufall: |
+#|   a = 2..6
+#|   b = 7..15
+#|   w = round(0.3*a + 0.2*b, 2)
+Ein Spiel zahlt {{a}} € mit Wahrscheinlichkeit $0{,}3$, {{b}} € mit $0{,}2$ und sonst nichts. Bei welchem Einsatz ist es fair?
+
+_[{{w}}] €
+#| loesung
+${{a}} \cdot 0{,}3 + {{b}} \cdot 0{,}2 = {{w}}$ €.
+```
+
+::: {.hint}
+Fair heißt: Einsatz gleich erwartete Auszahlung.
+:::
+
+**Aufgabe 24** ★★ 📱 Sachaufgabe
+
+```{math-exercise}
+#| label: k13-grund-ew-4
+#| mode: numeric
+#| field-labels: Zahlung, Überschuss
+Eine Handyversicherung kostet 30 € im Jahr. Mit Wahrscheinlichkeit $0{,}08$ entsteht ein Schaden, dann zahlt die Versicherung 250 €.
+
+Erwartete Zahlung pro Vertrag: _[20] €
+
+Erwarteter Überschuss der Versicherung pro Vertrag: _[10] €
+```
+
+::: {.hint}
+Überschuss: Beitrag minus erwartete Zahlung.
+:::
+
+::: {.solution}
+$0{,}08 \cdot 250 = 20$ €, Überschuss $30 - 20 = 10$ €.
+:::
+
+**Aufgabe 25** ★★★
+
+```{math-exercise}
+#| label: k13-grund-ew-5
+#| mode: numeric
+Ein Spiel zahlt $10$ € mit Wahrscheinlichkeit $p$, $2$ € mit $0{,}3$ und sonst nichts. Der Einsatz ist $3$ €. Für welches $p$ ist es fair?
+
+$p =$ _[0.24]
+```
+
+::: {.hint}
+Stelle die Gleichung für die erwartete Auszahlung auf.
+:::
+
+::: {.solution}
+$10p + 0{,}6 = 3$, also $p = 0{,}24$.
+:::
+
+**Aufgabe 26** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k13-grund-ew-knobel
+#| mode: numeric
+#| field-labels: ab Augenzahl, Erwartung
+Du würfelst einmal. Du darfst die Augenzahl als Euro nehmen **oder** verzichten und ein zweites Mal würfeln; dann gilt der zweite Wurf.
+
+Ab welcher Augenzahl solltest du den ersten Wurf behalten? _[4]
+
+Wie groß ist dann die erwartete Auszahlung? _[4.25] €
+```
+
+::: {.hint}
+Was ist ein neuer Wurf im Mittel wert? Vergleiche jede Augenzahl damit.
+:::
+
+::: {.solution}
+Ein neuer Wurf ist im Mittel $3{,}5$ wert, also ab $4$ behalten. $E = \frac{4+5+6}{6} + \frac12 \cdot 3{,}5 = 4{,}25$.
 :::
