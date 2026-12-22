@@ -7,6 +7,8 @@ engine: markdown
 
 Ein Blitzer misst, wie schnell du **jetzt** fährst, dein Navi zeigt, wie schnell du **im Durchschnitt** warst. Beides sind Änderungsraten. Zieh den Punkt über die Parabel (**Werte durchgehen**): Wo ist sie steil, wo flach?
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ```{plotter}
 #| bereich: -1, 5, -1, 10
 #| hoehe: 340
@@ -24,8 +26,11 @@ Mittlere Änderungsrate auf $[a; b]$: $\dfrac{f(b) - f(a)}{b - a}$ (Sekantenstei
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Mittlere Änderungsrate"}
 Berechne die mittlere Änderungsrate von $f(x) = x^2 + 1$ auf $[1; 4]$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Mittlere Änderungsrate"}
+Gesucht: die Steigung der Sekante.
 
 ::: {.schritt frage="Welche Funktionswerte brauchst du?"}
 $f(1) = 2$ und $f(4) = 17$.
@@ -39,6 +44,43 @@ $f(4) - f(1) = 15$ bei $4 - 1 = 3$ Einheiten in $x$-Richtung.
 $\dfrac{15}{3} = 5$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. Funktion speichern: {{< tr graph "x^2+1" menue=true >}}
+2. Werte holen: {{< tr funktion 4 >}} ergibt $17$, {{< tr funktion 1 >}} ergibt $2$.
+3. Den Quotienten $(17 - 2) : (4 - 1)$ ausrechnen: $5$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `mittlere_rate(f, a, b)` für die mittlere Änderungsrate von $f$ auf $[a; b]$.
+
+```{py-exercise}
+#| label: k11-abl-mitt-py-rate
+def mittlere_rate(f, a, b):
+    pass
+
+print(mittlere_rate(lambda x: x**2 + 1, 1, 4))
+
+## TESTS ##
+assert mittlere_rate(lambda x: x**2 + 1, 1, 4) == 5, "x^2 + 1 auf [1;4]: 5"
+assert mittlere_rate(lambda x: 3*x - 2, 0, 10) == 3, "bei einer Geraden ist es die Steigung 3"
+assert mittlere_rate(lambda x: -x**2, 1, 3) == -4, "-x^2 auf [1;3]: -4"
+```
+::::
+:::: {.py-frei}
+Eine Wertetabelle für eine andere Funktion. In welchem Abschnitt ändert sie sich am stärksten?
+
+```{pyodide-python}
+def f(x):
+    return x**3 - 2*x
+
+for x in range(0, 5):
+    print("x =", x, "  f(x) =", f(x))
+```
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -154,8 +196,11 @@ Wie steil ist der Graph **an einer einzigen Stelle** $x_0$? Du nimmst eine Sekan
 
 ### Vorgemacht
 
-::: {.schrittweise titel="h-Methode"}
 Bestimme die Ableitung von $f(x) = x^2$ an der Stelle $x_0 = 3$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="h-Methode"}
+Gesucht: der Grenzwert des Differenzenquotienten.
 
 ::: {.schritt frage="Wie sieht der Differenzenquotient aus?"}
 $\dfrac{(3 + h)^2 - 9}{h}$
@@ -173,6 +218,50 @@ $6 + h$
 $f'(3) = 6$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Das CAS bildet den Grenzwert selbst: {{< tr ableitung-stelle "x^2" x 3 menue=true >}} ergibt $6$.
+
+Als Annäherung kannst du auch kleine $h$ einsetzen: {{< tr graph "((3+x)^2-9)/x" >}}, dann {{< tr funktion 0.001 >}} ergibt $6{,}001$. Hier steht $x$ für $h$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `naeherung(f, x0)`: Beginne mit $h = 1$ und teile $h$ immer wieder durch $10$, bis sich zwei aufeinanderfolgende Quotienten um weniger als $0{,}0001$ unterscheiden. Gib den letzten Quotienten zurück.
+
+```{py-exercise}
+#| label: k11-abl-mitt-py-grenz
+def quotient(f, x0, h):
+    return (f(x0 + h) - f(x0)) / h
+
+def naeherung(f, x0):
+    h = 1
+    alt = quotient(f, x0, h)
+    # mache h kleiner, bis sich kaum noch etwas ändert
+    return alt
+
+print(naeherung(lambda x: x**2, 3))
+
+## TESTS ##
+assert abs(naeherung(lambda x: x**2, 3) - 6) < 0.001, "x^2 bei 3: Steigung 6"
+assert abs(naeherung(lambda x: x**3, 2) - 12) < 0.001, "x^3 bei 2: Steigung 12"
+assert abs(naeherung(lambda x: 5*x, 7) - 5) < 0.001, "bei 5x ist die Steigung überall 5"
+```
+::::
+:::: {.py-frei}
+Die Quotienten für immer kleinere $h$. Wohin laufen sie?
+
+```{pyodide-python}
+def f(x):
+    return x**2
+
+for h in [1, 0.1, 0.01, 0.001]:
+    print("h =", h, "  Quotient:", (f(3 + h) - f(3)) / h)
+```
+Teste auch negative $h$: Die Sekante kommt dann von links.
+::::
+::::::
 
 ### Deine Aufgaben
 

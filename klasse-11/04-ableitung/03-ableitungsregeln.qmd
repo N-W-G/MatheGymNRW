@@ -6,6 +6,8 @@ engine: markdown
 
 Die h-Methode ist mühsam. Zum Glück folgen die Ergebnisse einem Muster: Aus $x^2$ wird $2x$, aus $x^3$ wird $3x^2$. Daraus werden drei Regeln, mit denen du jede ganzrationale Funktion ableiten kannst.
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 Terme gibst du so ein: `3x^2 - 4x`. Fasse vollständig zusammen.
 
 ## 1 · Potenzregel
@@ -16,8 +18,11 @@ Terme gibst du so ein: `3x^2 - 4x`. Fasse vollständig zusammen.
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Potenzregel"}
 Leite $f(x) = x^6$ ab.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Potenzregel"}
+Gesucht: $f'(x)$ mit der Potenzregel.
 
 ::: {.schritt frage="Was wandert nach vorne?"}
 Der Exponent $6$.
@@ -27,6 +32,43 @@ Der Exponent $6$.
 Er sinkt um $1$: $f'(x) = 6x^5$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+{{< tr ableitung "x^6" x menue=true >}} ergibt $6x^5$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `potenzregel(n)` für $x^n$: Sie gibt Vorfaktor und Exponent der Ableitung zurück.
+
+```{py-exercise}
+#| label: k11-abl-reg-py-potenz
+def potenzregel(n):
+    faktor = None
+    exponent = None
+    return faktor, exponent
+
+print(potenzregel(6))
+
+## TESTS ##
+assert potenzregel(6) == (6, 5), "x^6 wird zu 6x^5"
+assert potenzregel(2) == (2, 1), "x^2 wird zu 2x"
+assert potenzregel(1) == (1, 0), "x wird zu 1 = 1x^0"
+```
+::::
+:::: {.py-frei}
+Lass Python mehrere Potenzen ableiten und suche das Muster.
+
+```{pyodide-python}
+import sympy
+x = sympy.symbols('x')
+
+for n in range(2, 8):
+    print("x^", n, "  ->  ", sympy.diff(x**n, x))
+```
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -140,8 +182,11 @@ Was ergibt jede Potenz von $1$?
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Summand für Summand"}
 Leite $f(x) = 4x^3 - 5x^2 + 7x - 2$ ab.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Summand für Summand"}
+Gesucht: die Ableitung, Summand für Summand.
 
 ::: {.schritt frage="Was wird aus 4x³?"}
 $4 \cdot 3x^2 = 12x^2$
@@ -155,6 +200,47 @@ $-10x$, dann $7$, und die $-2$ fällt weg.
 $f'(x) = 12x^2 - 10x + 7$
 :::
 :::
+:::
+
+::: {.weg-tr}
+{{< tr ableitung "4x^3-5x^2+7x-2" x menue=true >}} ergibt $12x^2 - 10x + 7$.
+
+Das CAS wendet Faktor- und Summenregel selbst an.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Eine ganzrationale Funktion ist hier als Liste ihrer Vorfaktoren gespeichert: `[a0, a1, a2, …]`, der Platz in der Liste ist der Exponent. Schreibe `ableiten(koeff)`, die die Liste der Ableitung zurückgibt.
+
+```{py-exercise}
+#| label: k11-abl-reg-py-summe
+def ableiten(koeff):
+    neu = []
+    # der Summand a0 fällt weg, beginne beim Exponenten 1
+    return neu
+
+print(ableiten([-2, 7, -5, 4]))
+
+## TESTS ##
+assert ableiten([-2, 7, -5, 4]) == [7, -10, 12], "4x^3 - 5x^2 + 7x - 2 wird zu 12x^2 - 10x + 7"
+assert ableiten([3, 0, 1]) == [0, 2], "x^2 + 3 wird zu 2x"
+assert ableiten([0, 0, 0, 0, 2]) == [0, 0, 0, 8], "2x^4 wird zu 8x^3"
+```
+::::
+:::: {.py-frei}
+Summenregel zum Zusehen: Python leitet jeden Summanden einzeln ab.
+
+```{pyodide-python}
+import sympy
+x = sympy.symbols('x')
+f = 2*x**4 + 3*x**2 - 8*x + 5
+
+for summand in f.as_ordered_terms():
+    print(summand, "  ->  ", sympy.diff(summand, x))
+print("zusammen:", sympy.diff(f, x))
+```
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -281,8 +367,11 @@ Ist $f$ eine Größe über der Zeit, so ist $f'(t)$ ihre momentane Änderungsrat
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Höhe und Geschwindigkeit"}
 Ein Ball hat nach $t$ Sekunden die Höhe $h(t) = -5t^2 + 20t + 2$ (in m). Wie schnell steigt er nach $1$ s?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Höhe und Geschwindigkeit"}
+Gesucht: die Geschwindigkeit, also $h'(1)$.
 
 ::: {.schritt frage="Was beschreibt die Ableitung?"}
 Die Geschwindigkeit: $h'(t) = -10t + 20$.
@@ -292,6 +381,49 @@ Die Geschwindigkeit: $h'(t) = -10t + 20$.
 $h'(1) = 10$, also $10$ m/s nach oben.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Im CAS heißt die Variable hier $x$ statt $t$:
+
+1. {{< tr ableitung "-5x^2+20x+2" x menue=true >}} ergibt $-10x + 20$.
+2. {{< tr ableitung-stelle "-5x^2+20x+2" x 1 >}} ergibt $10$, also $10$ m/s.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+**Simulation:** Ein Ball hat die Geschwindigkeit $v_0 - 10t$. Schreibe `gipfelzeit(v0)`: Beginne bei $t = 0$ und gehe in Schritten von $0{,}001$ s weiter, solange der Ball noch steigt.
+
+```{py-exercise}
+#| label: k11-abl-anw-py-gipfel
+def gipfelzeit(v0):
+    t = 0
+    # erhöhe t, solange die Geschwindigkeit positiv ist
+    return t
+
+print(gipfelzeit(20))
+
+## TESTS ##
+assert abs(gipfelzeit(20) - 2) < 0.005, "mit v0 = 20 steigt der Ball 2 s lang"
+assert abs(gipfelzeit(15) - 1.5) < 0.005, "mit v0 = 15 sind es 1,5 s"
+assert abs(gipfelzeit(30) - 3) < 0.005, "mit v0 = 30 sind es 3 s"
+```
+::::
+:::: {.py-frei}
+Höhe und Geschwindigkeit zu verschiedenen Zeiten. Was passiert, wenn $h'(t)$ das Vorzeichen wechselt?
+
+```{pyodide-python}
+def h(t):
+    return -5*t**2 + 20*t + 2
+
+def v(t):
+    return -10*t + 20
+
+for t in [0, 1, 2, 3, 4]:
+    print("t =", t, "  Höhe:", h(t), "m   Geschwindigkeit:", v(t), "m/s")
+```
+::::
+::::::
 
 ### Deine Aufgaben
 

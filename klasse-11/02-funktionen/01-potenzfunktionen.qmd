@@ -6,6 +6,8 @@ engine: markdown
 
 Die Leistung eines Windrads, die Helligkeit einer Lampe, das Volumen eines Würfels: Viele Zusammenhänge haben die Form **eine Zahl mal x hoch n**. Solche Funktionen heißen **Potenzfunktionen**.
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ## 1 · Potenzfunktionen mit natürlichen Exponenten
 
 Bei $f(x) = a \cdot x^n$ entscheidet der Exponent $n$ über die Form und das Vorzeichen von $a$ darüber, ob der Graph gespiegelt ist. Vergleiche die Graphen. Einzelne Graphen blendest du über den Punkt in der Liste aus.
@@ -30,8 +32,11 @@ Bei $a < 0$ wird der Graph an der x-Achse gespiegelt. Jeder Graph geht durch $(0
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Den Vorfaktor aus einem Punkt bestimmen"}
 Der Graph von $f(x) = a \cdot x^3$ verläuft durch $P(2 \mid 40)$. Bestimme $a$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Den Vorfaktor aus einem Punkt bestimmen"}
+Gesucht: der Vorfaktor $a$.
 
 ::: {.schritt frage="Was bedeutet „P liegt auf dem Graphen“?"}
 Es gilt $f(2) = 40$, also $a \cdot 2^3 = 40$.
@@ -41,6 +46,44 @@ Es gilt $f(2) = 40$, also $a \cdot 2^3 = 40$.
 $8a = 40$, also $a = 5$. Damit ist $f(x) = 5x^3$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Die Punktprobe ist eine Gleichung mit der Unbekannten $a$: {{< tr solve "a*2^3=40" a menue=true >}} liefert $a = 5$.
+
+Kontrolle: {{< tr graph "5x^3" >}}, dann {{< tr funktion 2 >}} ergibt $40$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `vorfaktor(x, y, n)`: Die Funktion gibt das $a$ zurück, für das der Graph von $a \cdot x^n$ durch den Punkt $(x \mid y)$ geht.
+
+```{py-exercise}
+#| label: k11-funk-pot-py-faktor
+def vorfaktor(x, y, n):
+    # es gilt y = a * x**n
+    pass
+
+print(vorfaktor(2, 40, 3))
+
+## TESTS ##
+assert vorfaktor(2, 40, 3) == 5, "Durch (2|40) mit n = 3: a = 5"
+assert vorfaktor(3, 18, 2) == 2, "Durch (3|18) mit n = 2: a = 2"
+assert vorfaktor(-2, 24, 3) == -3, "Durch (-2|24) mit n = 3: a = -3"
+assert vorfaktor(4, 2, -1) == 8, "Durch (4|2) mit n = -1: a = 8"
+```
+::::
+:::: {.py-frei}
+Hier probiert das Programm mehrere Vorfaktoren aus. Führe es aus: Welcher passt zum Punkt $P(2 \mid 40)$?
+
+```{pyodide-python}
+for a in [1, 2, 4, 5, 8]:
+    wert = a * 2**3
+    print("a =", a, "  f(2) =", wert, "  Treffer" if wert == 40 else "")
+```
+Ändere den Exponenten oder den Zielwert und suche neu.
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -217,8 +260,11 @@ $f(x) = x^{-n} = \frac{1}{x^n}$, $x \neq 0$:
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Ab wann wird der Wert klein?"}
 Für welche $x > 0$ ist $f(x) = \frac{3}{x}$ kleiner als $0{,}01$?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Ab wann wird der Wert klein?"}
+Gesucht: die Grenze, ab der der Wert klein genug ist.
 
 ::: {.schritt frage="Welche Gleichung liefert die Grenze?"}
 $\frac{3}{x} = 0{,}01$, also $3 = 0{,}01 \cdot x$.
@@ -228,6 +274,45 @@ $\frac{3}{x} = 0{,}01$, also $3 = 0{,}01 \cdot x$.
 $x = 300$. Weil $f$ für $x > 0$ fällt, ist $f(x) \lt 0{,}01$ für alle $x \gt 300$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. Die Ungleichung direkt lösen: {{< tr solve "3/x<0.01" x menue=true >}} liefert $x \lt 0$ oder $x \gt 300$.
+2. Weil nur $x \gt 0$ gefragt ist, bleibt $x \gt 300$.
+
+Kontrolle: {{< tr graph "3/x" >}}, dann {{< tr funktion 300 >}} ergibt $0{,}01$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `grenze(k, s)`: Sie gibt die Stelle $x > 0$ zurück, an der $\frac{k}{x}$ genau den Wert $s$ erreicht ($k, s > 0$).
+
+```{py-exercise}
+#| label: k11-funk-pot-py-grenze
+def grenze(k, s):
+    # löse k / x = s nach x auf
+    pass
+
+print(grenze(3, 0.01))
+
+## TESTS ##
+assert abs(grenze(3, 0.01) - 300) < 1e-6, "3/x = 0,01 bei x = 300"
+assert abs(grenze(5, 0.5) - 10) < 1e-6, "5/x = 0,5 bei x = 10"
+assert abs(grenze(1, 4) - 0.25) < 1e-6, "1/x = 4 bei x = 0,25"
+```
+::::
+:::: {.py-frei}
+Ein Suchverfahren ohne Umstellen: $x$ wird so lange verdoppelt, bis $\frac{5}{x}$ unter $0{,}001$ liegt.
+
+```{pyodide-python}
+x = 1
+while 5 / x >= 0.001:
+    x = 2 * x
+    print(x, 5 / x)
+```
+Das Programm findet **irgendeine** Stelle hinter der Grenze, nicht die Grenze selbst. Warum?
+::::
+::::::
 
 ### Deine Aufgaben
 

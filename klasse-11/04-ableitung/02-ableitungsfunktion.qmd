@@ -7,6 +7,8 @@ engine: markdown
 
 Bisher hast du die Ableitung an **einer** Stelle berechnet. Wenn du das für jede Stelle machst, entsteht eine neue Funktion: die **Ableitungsfunktion** $f'$. Sie gibt an jeder Stelle die Steigung von $f$ an.
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ```{plotter}
 #| bereich: -4, 4, -5, 5
 #| hoehe: 340
@@ -24,8 +26,11 @@ f(x) = 0,25x^2 - 2
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Ableitungsfunktion von x²"}
 Bestimme $f'(x)$ für $f(x) = x^2$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Ableitungsfunktion von x²"}
+Gesucht: die Steigung an jeder Stelle $x$.
 
 ::: {.schritt frage="Wie lautet der Differenzenquotient an der Stelle x?"}
 $\dfrac{(x + h)^2 - x^2}{h}$
@@ -39,6 +44,54 @@ $\dfrac{2xh + h^2}{h} = 2x + h$
 $f'(x) = 2x$. Zum Beispiel ist $f'(3) = 6$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. {{< tr ableitung "x^2" x menue=true >}} ergibt $2x$.
+2. Einen einzelnen Wert bekommst du so: {{< tr ableitung-stelle "x^2" x 3 >}} ergibt $6$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `steigungen(f, stellen)`: Sie gibt zu jeder Stelle die Steigung als Näherung mit $h = 0{,}000001$ zurück.
+
+```{py-exercise}
+#| label: k11-abl-fkt-py-liste
+def steigungen(f, stellen):
+    h = 0.000001
+    ergebnis = []
+    for x in stellen:
+        # berechne den Differenzenquotienten und hänge ihn an
+        pass
+    return ergebnis
+
+print(steigungen(lambda x: x**2, [-1, 0, 3]))
+
+## TESTS ##
+def nah(a, b):
+    return len(a) == len(b) and all(abs(u - v) < 0.001 for u, v in zip(a, b))
+
+assert nah(steigungen(lambda x: x**2, [-1, 0, 3]), [-2, 0, 6]), "x^2 hat die Steigung 2x"
+assert nah(steigungen(lambda x: 4*x + 1, [0, 5]), [4, 4]), "4x + 1 hat überall die Steigung 4"
+```
+::::
+:::: {.py-frei}
+Die h-Methode symbolisch: Python kürzt $h$ und setzt danach $h = 0$ ein. Hier für $x^3$.
+
+```{pyodide-python}
+import sympy
+x, h = sympy.symbols('x h')
+
+def f(t):
+    return t**3
+
+q = sympy.cancel((f(x + h) - f(x)) / h)
+print("Quotient nach dem Kürzen:", q)
+print("für h = 0:", q.subs(h, 0))
+```
+Ändere `f` und lies die neue Ableitungsfunktion ab.
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -163,12 +216,15 @@ Aus dem Graphen von $f$ kannst du $f'$ ablesen, auch ohne Funktionsterm.
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Graphisch ableiten"}
 Der Graph zeigt $f$. Was weißt du über $f'$?
 
 ```{=html}
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1em"><svg viewBox="0 0 292 258" width="292" style="max-width:100%;background:#fff;border-radius:8px" role="img" aria-label="Graph von f: nach oben geöffnete Parabel mit Scheitel bei x = 1"><line x1="10" y1="248" x2="10" y2="10" stroke="#d8dde6"/><line x1="44" y1="248" x2="44" y2="10" stroke="#d8dde6"/><line x1="78" y1="248" x2="78" y2="10" stroke="#d8dde6"/><line x1="112" y1="248" x2="112" y2="10" stroke="#d8dde6"/><line x1="146" y1="248" x2="146" y2="10" stroke="#d8dde6"/><line x1="180" y1="248" x2="180" y2="10" stroke="#d8dde6"/><line x1="214" y1="248" x2="214" y2="10" stroke="#d8dde6"/><line x1="248" y1="248" x2="248" y2="10" stroke="#d8dde6"/><line x1="282" y1="248" x2="282" y2="10" stroke="#d8dde6"/><line x1="10" y1="248" x2="282" y2="248" stroke="#d8dde6"/><line x1="10" y1="214" x2="282" y2="214" stroke="#d8dde6"/><line x1="10" y1="180" x2="282" y2="180" stroke="#d8dde6"/><line x1="10" y1="146" x2="282" y2="146" stroke="#d8dde6"/><line x1="10" y1="112" x2="282" y2="112" stroke="#d8dde6"/><line x1="10" y1="78" x2="282" y2="78" stroke="#d8dde6"/><line x1="10" y1="44" x2="282" y2="44" stroke="#d8dde6"/><line x1="10" y1="10" x2="282" y2="10" stroke="#d8dde6"/><line x1="10" y1="146" x2="282" y2="146" stroke="#2b3648" stroke-width="1.5"/><line x1="112" y1="248" x2="112" y2="10" stroke="#2b3648" stroke-width="1.5"/><text x="44" y="159" font-size="11" fill="#2b3648" text-anchor="middle">-2</text><text x="78" y="159" font-size="11" fill="#2b3648" text-anchor="middle">-1</text><text x="146" y="159" font-size="11" fill="#2b3648" text-anchor="middle">1</text><text x="180" y="159" font-size="11" fill="#2b3648" text-anchor="middle">2</text><text x="214" y="159" font-size="11" fill="#2b3648" text-anchor="middle">3</text><text x="248" y="159" font-size="11" fill="#2b3648" text-anchor="middle">4</text><text x="108" y="218" font-size="11" fill="#2b3648" text-anchor="end">-2</text><text x="108" y="184" font-size="11" fill="#2b3648" text-anchor="end">-1</text><text x="108" y="116" font-size="11" fill="#2b3648" text-anchor="end">1</text><text x="108" y="82" font-size="11" fill="#2b3648" text-anchor="end">2</text><text x="108" y="48" font-size="11" fill="#2b3648" text-anchor="end">3</text><polyline points="28.7,11.7 29.6,14.6 30.4,17.5 31.2,20.4 32.1,23.2 32.9,26.1 33.8,28.9 34.7,31.7 35.5,34.4 36.3,37.2 37.2,39.9 38.1,42.6 38.9,45.3 39.8,48.0 40.6,50.6 41.4,53.3 42.3,55.9 43.2,58.4 44.0,61.0 44.8,63.5 45.7,66.1 46.5,68.6 47.4,71.0 48.2,73.5 49.1,75.9 50.0,78.3 50.8,80.7 51.7,83.1 52.5,85.4 53.3,87.8 54.2,90.1 55.0,92.4 55.9,94.6 56.8,96.9 57.6,99.1 58.5,101.3 59.3,103.5 60.2,105.6 61.0,107.8 61.8,109.9 62.7,112.0 63.5,114.0 64.4,116.1 65.2,118.1 66.1,120.1 67.0,122.1 67.8,124.1 68.7,126.0 69.5,127.9 70.3,129.8 71.2,131.7 72.0,133.6 72.9,135.4 73.8,137.2 74.6,139.0 75.5,140.8 76.3,142.6 77.2,144.3 78.0,146.0 78.8,147.7 79.7,149.4 80.6,151.0 81.4,152.6 82.2,154.2 83.1,155.8 83.9,157.4 84.8,158.9 85.7,160.4 86.5,161.9 87.3,163.4 88.2,164.9 89.1,166.3 89.9,167.7 90.8,169.1 91.6,170.5 92.4,171.8 93.3,173.2 94.2,174.5 95.0,175.8 95.8,177.0 96.7,178.3 97.6,179.5 98.4,180.7 99.2,181.9 100.1,183.0 100.9,184.2 101.8,185.3 102.7,186.4 103.5,187.4 104.3,188.5 105.2,189.5 106.1,190.5 106.9,191.5 107.8,192.5 108.6,193.4 109.4,194.4 110.3,195.3 111.2,196.1 112.0,197.0 112.8,197.8 113.7,198.7 114.6,199.5 115.4,200.2 116.2,201.0 117.1,201.7 117.9,202.4 118.8,203.1 119.7,203.8 120.5,204.4 121.3,205.1 122.2,205.7 123.1,206.3 123.9,206.8 124.8,207.4 125.6,207.9 126.4,208.4 127.3,208.9 128.2,209.3 129.0,209.8 129.8,210.2 130.7,210.6 131.6,210.9 132.4,211.3 133.2,211.6 134.1,211.9 134.9,212.2 135.8,212.5 136.7,212.7 137.5,212.9 138.3,213.1 139.2,213.3 140.1,213.5 140.9,213.6 141.8,213.7 142.6,213.8 143.4,213.9 144.3,214.0 145.2,214.0 146.0,214.0 146.9,214.0 147.7,214.0 148.6,213.9 149.4,213.8 150.2,213.7 151.1,213.6 151.9,213.5 152.8,213.3 153.6,213.1 154.5,212.9 155.4,212.7 156.2,212.5 157.1,212.2 157.9,211.9 158.8,211.6 159.6,211.3 160.4,210.9 161.3,210.6 162.1,210.2 163.0,209.8 163.9,209.3 164.7,208.9 165.6,208.4 166.4,207.9 167.2,207.4 168.1,206.8 168.9,206.3 169.8,205.7 170.6,205.1 171.5,204.4 172.4,203.8 173.2,203.1 174.1,202.4 174.9,201.7 175.8,201.0 176.6,200.2 177.4,199.5 178.3,198.7 179.1,197.8 180.0,197.0 180.9,196.1 181.7,195.3 182.6,194.4 183.4,193.4 184.2,192.5 185.1,191.5 185.9,190.5 186.8,189.5 187.6,188.5 188.5,187.4 189.4,186.4 190.2,185.3 191.1,184.2 191.9,183.0 192.8,181.9 193.6,180.7 194.4,179.5 195.3,178.3 196.1,177.0 197.0,175.8 197.9,174.5 198.7,173.2 199.6,171.8 200.4,170.5 201.2,169.1 202.1,167.7 202.9,166.3 203.8,164.9 204.6,163.4 205.5,161.9 206.4,160.4 207.2,158.9 208.1,157.4 208.9,155.8 209.8,154.2 210.6,152.6 211.4,151.0 212.3,149.4 213.1,147.7 214.0,146.0 214.9,144.3 215.7,142.6 216.6,140.8 217.4,139.0 218.2,137.2 219.1,135.4 219.9,133.6 220.8,131.7 221.6,129.8 222.5,127.9 223.4,126.0 224.2,124.1 225.1,122.1 225.9,120.1 226.8,118.1 227.6,116.1 228.4,114.0 229.3,112.0 230.1,109.9 231.0,107.8 231.9,105.6 232.7,103.5 233.6,101.3 234.4,99.1 235.2,96.9 236.1,94.6 236.9,92.4 237.8,90.1 238.6,87.8 239.5,85.4 240.4,83.1 241.2,80.7 242.1,78.3 242.9,75.9 243.8,73.5 244.6,71.0 245.4,68.6 246.3,66.1 247.1,63.5 248.0,61.0 248.9,58.4 249.7,55.9 250.6,53.3 251.4,50.6 252.2,48.0 253.1,45.3 253.9,42.6 254.8,39.9 255.6,37.2 256.5,34.4 257.4,31.7 258.2,28.9 259.1,26.1 259.9,23.2 260.8,20.4 261.6,17.5 262.4,14.6 263.3,11.7" fill="none" stroke="#3b5bdb" stroke-width="2.5"/></svg></div>
 ```
+
+::: {.weg-hand}
+::: {.schrittweise titel="Graphisch ableiten"}
+Gesucht: Nullstellen, Vorzeichen und Verlauf von $f'$.
 
 ::: {.schritt frage="Wo ist die Tangente waagerecht?"}
 Am tiefsten Punkt bei $x = 1$. Also ist $f'(1) = 0$.
@@ -182,6 +238,46 @@ Links von $1$ fällt er ($f' \lt 0$), rechts davon steigt er ($f' \gt 0$).
 Sie wächst gleichmäßig. $f'$ ist eine steigende Gerade durch $(1 \mid 0)$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Der Graph gehört zu $f(x) = 0{,}5(x - 1)^2 - 2$. Damit kannst du dein Ablesen prüfen:
+
+1. {{< tr graph "0.5(x-1)^2-2" menue=true >}}
+2. {{< tr ableitung "0.5(x-1)^2-2" x >}} ergibt $x - 1$: eine steigende Gerade mit Nullstelle $1$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Aus einer Wertetabelle von $f$ lässt sich der Verlauf ablesen. Schreibe `verlauf(werte)`: für jeden Schritt von einem Wert zum nächsten `"steigt"` oder `"fällt"`.
+
+```{py-exercise}
+#| label: k11-abl-graf-py-verlauf
+def verlauf(werte):
+    ergebnis = []
+    # vergleiche jeden Wert mit seinem Nachfolger
+    return ergebnis
+
+print(verlauf([2.5, 0, -1.5, -2, -1.5, 0]))
+
+## TESTS ##
+assert verlauf([2.5, 0, -1.5, -2, -1.5]) == ["fällt", "fällt", "fällt", "steigt"], "erst dreimal fallend, dann steigend"
+assert verlauf([1, 4, 3]) == ["steigt", "fällt"], "1 -> 4 steigt, 4 -> 3 fällt"
+```
+::::
+:::: {.py-frei}
+Die Steigungen der abgebildeten Funktion an ganzen Stellen. Was fällt dir an den Abständen auf?
+
+```{pyodide-python}
+def f(x):
+    return 0.5*(x - 1)**2 - 2
+
+h = 0.000001
+for x in range(-2, 5):
+    print("x =", x, "  Steigung:", round((f(x + h) - f(x)) / h, 3))
+```
+::::
+::::::
 
 ### Deine Aufgaben
 
