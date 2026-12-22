@@ -1,0 +1,120 @@
+---
+title: "Test: Transformationen"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 30
+engine: markdown
+---
+
+Terme gibst du mit der Variablen $x$ ein, Potenzen mit ^. Brüche als $a/b$. Verschiebungen nach rechts und oben sind positiv, nach links und unten negativ.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Verschieben** (1 P.): Der Graph von $f(x) = x^4$ wird um 5 nach links und um 2 nach oben verschoben. Bestimme den Term.
+
+```{math-exercise}
+#| label: k11-trafo-t-1
+#| thema: klasse-11/03-transformationen/01-verschieben-strecken
+#| vars: x
+$g(x) =$ __[(x + 5)^4 + 2]
+```
+
+::: {.solution}
+$g(x) = (x + 5)^4 + 2$
+:::
+
+**Aufgabe 2 – Punkt abbilden** (2 P.): $P(2 \mid -3)$ liegt auf $f$. Welcher Punkt liegt dann auf $g(x) = -4 f(x + 1) + 2$?
+
+```{math-exercise}
+#| label: k11-trafo-t-2
+#| thema: klasse-11/03-transformationen/01-verschieben-strecken
+#| field-labels: x, y
+$($ _[1] $\mid$ _[14] $)$
+```
+
+::: {.solution}
+$x = 2 - 1 = 1$, $y = -4 \cdot (-3) + 2 = 14$.
+:::
+
+**Aufgabe 3 – Strecken und Spiegeln** (1 P.): Der Graph von $f(x) = x^2$ wird an der x-Achse gespiegelt, mit Faktor $\frac13$ in y-Richtung gestaucht und um 6 nach oben verschoben. Bestimme den Term.
+
+```{math-exercise}
+#| label: k11-trafo-t-3
+#| thema: klasse-11/03-transformationen/01-verschieben-strecken
+#| vars: x
+$g(x) =$ __[-x^2/3 + 6]
+```
+
+::: {.solution}
+$g(x) = -\frac13 x^2 + 6$
+:::
+
+**Aufgabe 4 – Parameter bestimmen** (1 P.): $g(x) = a(x - 2)^2 - 5$ geht durch $Q(5 \mid 13)$. Bestimme $a$.
+
+```{math-exercise}
+#| label: k11-trafo-t-4
+#| thema: klasse-11/03-transformationen/01-verschieben-strecken
+$a =$ _[2]
+```
+
+::: {.solution}
+$a \cdot 9 - 5 = 13$, also $a = 2$.
+:::
+
+**Aufgabe 5 – Periode und Verschiebung** (3 P.): Gegeben ist $g(x) = \sin(5x - 15)$. Schreibe in der Form $\sin(b(x - c))$ und gib die Periode als Zahl vor $\pi$ an.
+
+```{math-exercise}
+#| label: k11-trafo-t-5
+#| thema: klasse-11/03-transformationen/02-parameter-deuten
+#| field-labels: b, c, Periode
+$b =$ _[5]  $c =$ _[3]  Periode $=$ _[2/5] $\cdot \pi$
+```
+
+::: {.solution}
+$\sin(5(x - 3))$, Periode $\frac{2}{5}\pi$.
+:::
+
+**Aufgabe 6 – Graph lesen** (1 P.): Bestimme den Term der Parabel in der Form $a(x - c)^2 + d$.
+
+```{=html}
+<svg viewBox="-4 -4 264 328" style="max-width:256px;width:100%;height:auto;display:block;margin:0 auto" role="img" aria-label="nach unten geöffnete Parabel"><line x1="0" y1="0" x2="0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="32" y1="0" x2="32" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="64" y1="0" x2="64" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="96" y1="0" x2="96" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="128" y1="0" x2="128" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="160" y1="0" x2="160" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="192" y1="0" x2="192" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="224" y1="0" x2="224" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="256" y1="0" x2="256" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="320" x2="256" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="288" x2="256" y2="288" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="256" x2="256" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="224" x2="256" y2="224" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="192" x2="256" y2="192" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="160" x2="256" y2="160" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="128" x2="256" y2="128" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="96" x2="256" y2="96" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="64" x2="256" y2="64" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="32" x2="256" y2="32" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="0" x2="256" y2="0" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="160" x2="256" y2="160" stroke="currentColor" stroke-width="1.5"/><line x1="160" y1="0" x2="160" y2="320" stroke="currentColor" stroke-width="1.5"/><text x="32" y="173" font-size="11" fill="currentColor" text-anchor="middle">-4</text><text x="64" y="173" font-size="11" fill="currentColor" text-anchor="middle">-3</text><text x="96" y="173" font-size="11" fill="currentColor" text-anchor="middle">-2</text><text x="128" y="173" font-size="11" fill="currentColor" text-anchor="middle">-1</text><text x="192" y="173" font-size="11" fill="currentColor" text-anchor="middle">1</text><text x="224" y="173" font-size="11" fill="currentColor" text-anchor="middle">2</text><text x="155" y="292" font-size="11" fill="currentColor" text-anchor="end">-4</text><text x="155" y="260" font-size="11" fill="currentColor" text-anchor="end">-3</text><text x="155" y="228" font-size="11" fill="currentColor" text-anchor="end">-2</text><text x="155" y="196" font-size="11" fill="currentColor" text-anchor="end">-1</text><text x="155" y="132" font-size="11" fill="currentColor" text-anchor="end">1</text><text x="155" y="100" font-size="11" fill="currentColor" text-anchor="end">2</text><text x="155" y="68" font-size="11" fill="currentColor" text-anchor="end">3</text><text x="155" y="36" font-size="11" fill="currentColor" text-anchor="end">4</text><text x="252" y="154" font-size="12" fill="currentColor" text-anchor="end">x</text><text x="167" y="11" font-size="12" fill="currentColor">y</text><polyline points="37.5,319.7 38.0,317.3 38.4,314.9 38.8,312.5 39.3,310.1 39.7,307.8 40.1,305.4 40.5,303.1 41.0,300.7 41.4,298.4 41.8,296.1 42.2,293.8 42.7,291.6 43.1,289.3 43.5,287.0 43.9,284.8 44.4,282.5 44.8,280.3 45.2,278.1 45.7,275.9 46.1,273.7 46.5,271.5 46.9,269.4 47.4,267.2 47.8,265.1 48.2,262.9 48.6,260.8 49.1,258.7 49.5,256.6 49.9,254.5 50.3,252.4 50.8,250.4 51.2,248.3 51.6,246.3 52.1,244.2 52.5,242.2 52.9,240.2 53.3,238.2 53.8,236.2 54.2,234.3 54.6,232.3 55.0,230.3 55.5,228.4 55.9,226.5 56.3,224.6 56.7,222.7 57.2,220.8 57.6,218.9 58.0,217.0 58.5,215.1 58.9,213.3 59.3,211.5 59.7,209.6 60.2,207.8 60.6,206.0 61.0,204.2 61.4,202.4 61.9,200.7 62.3,198.9 62.7,197.2 63.1,195.4 63.6,193.7 64.0,192.0 64.4,190.3 64.9,188.6 65.3,186.9 65.7,185.3 66.1,183.6 66.6,182.0 67.0,180.3 67.4,178.7 67.8,177.1 68.3,175.5 68.7,173.9 69.1,172.3 69.5,170.8 70.0,169.2 70.4,167.7 70.8,166.1 71.3,164.6 71.7,163.1 72.1,161.6 72.5,160.1 73.0,158.7 73.4,157.2 73.8,155.8 74.2,154.3 74.7,152.9 75.1,151.5 75.5,150.1 75.9,148.7 76.4,147.3 76.8,145.9 77.2,144.6 77.7,143.2 78.1,141.9 78.5,140.5 78.9,139.2 79.4,137.9 79.8,136.6 80.2,135.4 80.6,134.1 81.1,132.8 81.5,131.6 81.9,130.4 82.3,129.1 82.8,127.9 83.2,126.7 83.6,125.5 84.1,124.4 84.5,123.2 84.9,122.0 85.3,120.9 85.8,119.8 86.2,118.6 86.6,117.5 87.0,116.4 87.5,115.3 87.9,114.3 88.3,113.2 88.7,112.2 89.2,111.1 89.6,110.1 90.0,109.1 90.5,108.1 90.9,107.1 91.3,106.1 91.7,105.1 92.2,104.1 92.6,103.2 93.0,102.3 93.4,101.3 93.9,100.4 94.3,99.5 94.7,98.6 95.1,97.7 95.6,96.9 96.0,96.0 96.4,95.2 96.9,94.3 97.3,93.5 97.7,92.7 98.1,91.9 98.6,91.1 99.0,90.3 99.4,89.5 99.8,88.8 100.3,88.0 100.7,87.3 101.1,86.6 101.5,85.9 102.0,85.2 102.4,84.5 102.8,83.8 103.3,83.1 103.7,82.5 104.1,81.8 104.5,81.2 105.0,80.6 105.4,80.0 105.8,79.4 106.2,78.8 106.7,78.2 107.1,77.7 107.5,77.1 107.9,76.6 108.4,76.0 108.8,75.5 109.2,75.0 109.7,74.5 110.1,74.0 110.5,73.6 110.9,73.1 111.4,72.7 111.8,72.2 112.2,71.8 112.6,71.4 113.1,71.0 113.5,70.6 113.9,70.2 114.3,69.8 114.8,69.5 115.2,69.1 115.6,68.8 116.1,68.5 116.5,68.1 116.9,67.8 117.3,67.6 117.8,67.3 118.2,67.0 118.6,66.8 119.0,66.5 119.5,66.3 119.9,66.1 120.3,65.8 120.7,65.6 121.2,65.5 121.6,65.3 122.0,65.1 122.5,65.0 122.9,64.8 123.3,64.7 123.7,64.6 124.2,64.5 124.6,64.4 125.0,64.3 125.4,64.2 125.9,64.1 126.3,64.1 126.7,64.1 127.1,64.0 127.6,64.0 128.0,64.0 128.4,64.0 128.9,64.0 129.3,64.1 129.7,64.1 130.1,64.1 130.6,64.2 131.0,64.3 131.4,64.4 131.8,64.5 132.3,64.6 132.7,64.7 133.1,64.8 133.5,65.0 134.0,65.1 134.4,65.3 134.8,65.5 135.3,65.6 135.7,65.8 136.1,66.1 136.5,66.3 137.0,66.5 137.4,66.8 137.8,67.0 138.2,67.3 138.7,67.6 139.1,67.8 139.5,68.1 139.9,68.5 140.4,68.8 140.8,69.1 141.2,69.5 141.7,69.8 142.1,70.2 142.5,70.6 142.9,71.0 143.4,71.4 143.8,71.8 144.2,72.2 144.6,72.7 145.1,73.1 145.5,73.6 145.9,74.0 146.3,74.5 146.8,75.0 147.2,75.5 147.6,76.0 148.1,76.6 148.5,77.1 148.9,77.7 149.3,78.2 149.8,78.8 150.2,79.4 150.6,80.0 151.0,80.6 151.5,81.2 151.9,81.8 152.3,82.5 152.7,83.1 153.2,83.8 153.6,84.5 154.0,85.2 154.5,85.9 154.9,86.6 155.3,87.3 155.7,88.0 156.2,88.8 156.6,89.5 157.0,90.3 157.4,91.1 157.9,91.9 158.3,92.7 158.7,93.5 159.1,94.3 159.6,95.2 160.0,96.0 160.4,96.9 160.9,97.7 161.3,98.6 161.7,99.5 162.1,100.4 162.6,101.3 163.0,102.3 163.4,103.2 163.8,104.1 164.3,105.1 164.7,106.1 165.1,107.1 165.5,108.1 166.0,109.1 166.4,110.1 166.8,111.1 167.3,112.2 167.7,113.2 168.1,114.3 168.5,115.3 169.0,116.4 169.4,117.5 169.8,118.6 170.2,119.8 170.7,120.9 171.1,122.0 171.5,123.2 171.9,124.4 172.4,125.5 172.8,126.7 173.2,127.9 173.7,129.1 174.1,130.4 174.5,131.6 174.9,132.8 175.4,134.1 175.8,135.4 176.2,136.6 176.6,137.9 177.1,139.2 177.5,140.5 177.9,141.9 178.3,143.2 178.8,144.6 179.2,145.9 179.6,147.3 180.1,148.7 180.5,150.1 180.9,151.5 181.3,152.9 181.8,154.3 182.2,155.8 182.6,157.2 183.0,158.7 183.5,160.1 183.9,161.6 184.3,163.1 184.7,164.6 185.2,166.1 185.6,167.7 186.0,169.2 186.5,170.8 186.9,172.3 187.3,173.9 187.7,175.5 188.2,177.1 188.6,178.7 189.0,180.3 189.4,182.0 189.9,183.6 190.3,185.3 190.7,186.9 191.1,188.6 191.6,190.3 192.0,192.0 192.4,193.7 192.9,195.4 193.3,197.2 193.7,198.9 194.1,200.7 194.6,202.4 195.0,204.2 195.4,206.0 195.8,207.8 196.3,209.6 196.7,211.5 197.1,213.3 197.5,215.1 198.0,217.0 198.4,218.9 198.8,220.8 199.3,222.7 199.7,224.6 200.1,226.5 200.5,228.4 201.0,230.3 201.4,232.3 201.8,234.3 202.2,236.2 202.7,238.2 203.1,240.2 203.5,242.2 203.9,244.2 204.4,246.3 204.8,248.3 205.2,250.4 205.7,252.4 206.1,254.5 206.5,256.6 206.9,258.7 207.4,260.8 207.8,262.9 208.2,265.1 208.6,267.2 209.1,269.4 209.5,271.5 209.9,273.7 210.3,275.9 210.8,278.1 211.2,280.3 211.6,282.5 212.1,284.8 212.5,287.0 212.9,289.3 213.3,291.6 213.8,293.8 214.2,296.1 214.6,298.4 215.0,300.7 215.5,303.1 215.9,305.4 216.3,307.8 216.7,310.1 217.2,312.5 217.6,314.9 218.0,317.3 218.5,319.7" fill="none" stroke="#d9480f" stroke-width="2.5"/></svg>
+```
+
+```{math-exercise}
+#| label: k11-trafo-t-6
+#| thema: klasse-11/03-transformationen/02-parameter-deuten
+#| vars: x
+$g(x) =$ __[-(x + 1)^2 + 3]
+```
+
+::: {.solution}
+Scheitelpunkt $(-1 \mid 3)$, nach unten geöffnet, nicht gestreckt: $g(x) = -(x + 1)^2 + 3$.
+:::
+
+**Aufgabe 7 – Sachaufgabe Wasserstand** (3 P.): Der Wasserstand (in Metern) in einem Hafen ist $w(t) = a \sin(b t) + d$ ($t$ in Stunden). Der höchste Stand ist 7 m, der niedrigste 3 m, eine volle Schwingung dauert 12 Stunden. Bestimme $a$, $d$ und $b$ (als Vielfaches von $\pi$).
+
+```{math-exercise}
+#| label: k11-trafo-t-7
+#| thema: klasse-11/03-transformationen/02-parameter-deuten
+#| field-labels: a, d, b
+$a =$ _[2]  $d =$ _[5]  $b =$ _[1/6] $\cdot \pi$
+```
+
+::: {.solution}
+$a = \frac{7 - 3}{2} = 2$, $d = \frac{7 + 3}{2} = 5$, $b = \frac{2\pi}{12} = \frac{\pi}{6}$.
+:::
+
+**Aufgabe 8 – Sachaufgabe Start** (2 P.): Eine Rakete aus dem Modellbau hat die Höhe $h(t) = -5t^2 + 30t$ (in Metern, $t$ in Sekunden). Eine zweite startet 4 Sekunden später von einer 2 m hohen Rampe mit sonst gleicher Bahn. Wann erreicht die zweite ihren höchsten Punkt, und wie hoch ist er?
+
+```{math-exercise}
+#| label: k11-trafo-t-8
+#| thema: klasse-11/03-transformationen/02-parameter-deuten
+#| field-labels: Zeit, Höhe
+$t =$ _[7] s  Höhe $=$ _[47] m
+```
+
+::: {.solution}
+$h$ ist bei $t = 3$ mit $45$ m am höchsten. Verschiebung: $t = 3 + 4 = 7$, Höhe $45 + 2 = 47$ m.
+:::
+
+:::

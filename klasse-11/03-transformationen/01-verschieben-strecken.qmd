@@ -1,19 +1,208 @@
 ---
 title: "Graphen verschieben, strecken, spiegeln"
-description: "Wie a, b, c, d den Graphen von a · f(b(x − c)) + d verändern."
+description: "Wie c, d und a den Graphen von a · f(x − c) + d verändern."
 engine: markdown
 ---
 
-::: {.merke}
-Aus dem Graphen von $f$ entsteht der Graph von $g(x) = a \cdot f(b(x - c)) + d$ durch:
+## 1 · Verschieben
 
-- $d$: Verschiebung in **y-Richtung**,
-- $c$: Verschiebung in **x-Richtung** (Achtung: $x - 2$ → nach **rechts**),
-- $a$: **Streckung** in y-Richtung (bei $a < 0$ zusätzlich Spiegelung an der x-Achse),
-- $b$: **Streckung** in x-Richtung mit Faktor $\frac{1}{b}$.
+Aus einem bekannten Graphen entsteht durch Verschieben ein neuer. Die Form bleibt, nur die Lage ändert sich.
+
+::: {.merke}
+$g(x) = f(x - c) + d$ verschiebt den Graphen von $f$
+
+- um $c$ in **x-Richtung** ($x - 2$: nach **rechts**, $x + 2$: nach **links**),
+- um $d$ in **y-Richtung** ($d \gt 0$: nach oben, $d \lt 0$: nach unten).
 :::
 
-Hier ist $g$ eine Transformation von $f(x) = x^3$. Verändere $a$, $c$ und $d$ unter **Parameter**.
+Verändere $c$ und $d$ unter **Parameter** und beobachte den Graphen.
+
+```{plotter}
+#| bereich: -5, 5, -6, 8
+#| hoehe: 360
+#| skizze: false
+#| parameter: g
+f(x) = x^2
+g(x) = (x - c)^2 + d | c = 1, d = 2
+```
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term nach einer Verschiebung"}
+Der Graph von $f(x) = x^2$ wird um 2 nach links und um 3 nach unten verschoben. Bestimme den Term.
+
+::: {.schritt frage="Was passiert im Argument?"}
+Nach links um 2: $x$ wird durch $x + 2$ ersetzt, also $(x + 2)^2$.
+:::
+
+::: {.schritt frage="Und nach unten?"}
+3 wird außen abgezogen: $g(x) = (x + 2)^2 - 3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Der Graph von $f(x) = x^2$ wird um 3 nach rechts und 1 nach unten verschoben. Bestimme den Funktionsterm.
+
+```{math-exercise}
+#| label: k11-trans-1
+#| vars: x
+$g(x) =$ __[(x - 3)^2 - 1]
+```
+
+::: {.hint}
+Rechts bedeutet: $x$ durch „$x$ minus …“ ersetzen.
+:::
+
+::: {.solution}
+$g(x) = (x - 3)^2 - 1$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k11-trafo-ver-1
+#| vars: x
+#| zufall: |
+#|   c = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   d = {-6, -4, -3, -2, 2, 3, 4, 6}
+#|   h = c > 0 and "rechts" or "links"
+#|   v = d > 0 and "oben" or "unten"
+#|   i = c > 0 and ("x - " .. c) or ("x + " .. -c)
+#|   a = d > 0 and ("+ " .. d) or ("- " .. -d)
+Der Graph von $f(x) = x^3$ wird um {{abs(c)}} nach {{h}} und um {{abs(d)}} nach {{v}} verschoben. Bestimme den Funktionsterm.
+
+$g(x) =$ __[({{i}})^3 {{a}}]
+#| loesung
+$g(x) = ({{i}})^3 {{a}}$
+```
+
+::: {.hint}
+Die Verschiebung in x-Richtung steht in der Klammer, die in y-Richtung dahinter.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k11-trafo-ver-2
+#| field-labels: x, y
+#| zufall: |
+#|   c = {-7, -5, -4, -3, -2, 2, 3, 4, 5, 7}
+#|   d = {-8, -6, -5, -3, -1, 1, 3, 5, 6, 8}
+#|   i = c > 0 and ("x - " .. c) or ("x + " .. -c)
+#|   a = d > 0 and ("+ " .. d) or ("- " .. -d)
+Gib den Scheitelpunkt $S$ des Graphen von $g(x) = ({{i}})^2 {{a}}$ an.
+
+$S($ _[{{c}}] $\mid$ _[{{d}}] $)$
+#| loesung
+Der Scheitelpunkt von $x^2$ liegt bei $(0 \mid 0)$ und wird mitverschoben: $S({{c}} \mid {{d}})$.
+```
+
+::: {.hint}
+Die x-Koordinate ist die Zahl, für die die Klammer null wird.
+:::
+
+**Aufgabe 4** ★★
+
+```{math-exercise}
+#| label: k11-trafo-ver-3
+#| field-labels: x, y
+#| zufall: |
+#|   p = -4..4
+#|   q = -5..5
+#|   c = {-6, -4, -3, -2, 2, 3, 4, 6}
+#|   d = {-7, -5, -3, -2, 2, 3, 5, 7}
+#|   i = c > 0 and ("x - " .. c) or ("x + " .. -c)
+#|   a = d > 0 and ("+ " .. d) or ("- " .. -d)
+Der Punkt $P({{p}} \mid {{q}})$ liegt auf dem Graphen von $f$. Welcher Punkt $P'$ liegt dann sicher auf dem Graphen von $g(x) = f({{i}}) {{a}}$?
+
+$P'($ _[{{p + c}}] $\mid$ _[{{q + d}}] $)$
+#| loesung
+Der Punkt wird mitverschoben: $x$: ${{p}} + ({{c}}) = {{p + c}}$, $y$: ${{q}} + ({{d}}) = {{q + d}}$.
+```
+
+::: {.hint}
+Wie bewegt sich der ganze Graph? Jeder einzelne Punkt bewegt sich genauso.
+:::
+
+**Aufgabe 5** ★★ ⛲ Sachaufgabe: Ein Wasserstrahl hat die Höhe $h(x) = -0{,}5x^2 + 2x$ (in Metern, $x$: waagerechter Abstand in Metern). Die Düse wird 3 m nach rechts versetzt und auf einen 1 m hohen Sockel gestellt, die Form des Strahls bleibt. Der neue Strahl heißt $k$.
+
+```{math-exercise}
+#| label: k11-trafo-ver-4
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   x = {4, 4.5, 5, 5.5, 6, 6.5}
+#|   t = x - 3
+#|   y = -0.5*t*t + 2*t + 1
+Wie hoch ist der neue Strahl an der Stelle $x = {{x}}$?
+
+$k({{x}}) =$ _[{{y}}] m
+#| loesung
+$k(x) = h(x - 3) + 1$, also $k({{x}}) = h({{t}}) + 1 = -0{,}5 \cdot {{t}}^2 + 2 \cdot {{t}} + 1 = {{y}}$.
+```
+
+::: {.hint}
+Stelle zuerst den neuen Term mit $h(x - \ldots) + \ldots$ auf.
+:::
+
+**Aufgabe 6** ★★★ Tom will den Graphen von $f(x) = x^2$ nach **rechts** verschieben und schreibt ein Plus in die Klammer. Finde den Fehler.
+
+```{math-exercise}
+#| label: k11-trafo-ver-5
+#| vars: x
+#| field-labels: Toms Scheitelstelle, richtiger Term
+#| zufall: |
+#|   c = 2..12
+Tom schreibt $g(x) = (x + {{c}})^2$, obwohl er um {{c}} nach rechts verschieben will.
+
+Bei welchem $x$ liegt der Scheitelpunkt von Toms Graph? _[-{{c}}]
+
+Richtiger Term: $g(x) =$ __[(x - {{c}})^2]
+#| loesung
+Bei Tom wird die Klammer für $x = -{{c}}$ null, sein Graph ist also nach links verschoben. Richtig ist $g(x) = (x - {{c}})^2$.
+```
+
+::: {.hint}
+Setze für Toms Term die Klammer gleich null.
+:::
+
+**Aufgabe 7** ★★★ Der Graph von $g$ entsteht durch Verschieben aus $f(x) = x^2$. Bestimme $c$ und $d$ in $g(x) = (x - c)^2 + d$.
+
+```{math-exercise}
+#| label: k11-trafo-ver-6
+#| field-labels: c, d
+#| zufall: |
+#|   c = {-6, -5, -4, -3, -2, 2, 3, 4, 5, 6}
+#|   d = -9..9
+#|   q = c*c + d
+#|   bedingung: q != 0
+#|   bedingung: d != 0
+#|   m = c > 0 and ("- " .. 2*c) or ("+ " .. -2*c)
+#|   a = q > 0 and ("+ " .. q) or ("- " .. -q)
+$g(x) = x^2 {{m}}x {{a}}$
+
+$c =$ _[{{c}}]  $d =$ _[{{d}}]
+#| loesung
+Quadratische Ergänzung: $x^2 {{m}}x {{a}} = (x - ({{c}}))^2 - {{c*c}} {{a}}$, also $c = {{c}}$ und $d = {{d}}$.
+```
+
+::: {.hint}
+Forme mit der quadratischen Ergänzung in die Scheitelpunktform um.
+:::
+
+## 2 · Strecken und Spiegeln in y-Richtung
+
+Ein Faktor $a$ vor der Funktion vervielfacht jeden y-Wert. Die Stellen auf der x-Achse bleiben, wo sie sind.
+
+::: {.merke}
+$g(x) = a \cdot f(x)$:
+
+- $|a| \gt 1$: **Streckung** in y-Richtung, $0 \lt |a| \lt 1$: **Stauchung**,
+- $a \lt 0$: zusätzlich **Spiegelung an der x-Achse**.
+
+In $g(x) = a \cdot f(x - c) + d$ wird zuerst gestreckt und gespiegelt, danach nach oben oder unten verschoben.
+:::
 
 ```{plotter}
 #| bereich: -4, 5, -6, 6
@@ -24,25 +213,45 @@ f(x) = x^3
 g(x) = a*(x - c)^3 + d | a = 0.5, c = 1, d = 2
 ```
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Der Graph von $f(x) = x^2$ wird um 3 nach rechts und 1 nach unten verschoben. Funktionsterm?
+::: {.schrittweise titel="Ein Punkt wandert mit"}
+$P(1 \mid 4)$ liegt auf $f$. Bestimme den entsprechenden Punkt auf $g(x) = -2 \cdot f(x - 3) + 5$.
+
+::: {.schritt frage="Was passiert mit der x-Koordinate?"}
+Verschiebung um 3 nach rechts: $1 + 3 = 4$.
+:::
+
+::: {.schritt frage="Und mit der y-Koordinate?"}
+Erst mal $-2$, dann $+5$: $-2 \cdot 4 + 5 = -3$. Also $P'(4 \mid -3)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★
 
 ```{math-exercise}
-#| label: k11-trans-1
-#| vars: x
-$g(x) =$ __[(x - 3)^2 - 1]
+#| label: k11-trafo-str-1
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   p = -5..5
+#|   q = {-8, -6, -4, -2, 2, 4, 6, 8}
+#|   a = {-3, -2, -1.5, -0.5, 0.5, 1.5, 2, 3}
+#|   r = a*q
+Der Punkt $P({{p}} \mid {{q}})$ liegt auf dem Graphen von $f$. Welche y-Koordinate hat der Punkt an derselben Stelle auf $g(x) = {{a}} \cdot f(x)$?
+
+$y =$ _[{{r}}]
+#| loesung
+Nur der y-Wert wird vervielfacht: ${{a}} \cdot ({{q}}) = {{r}}$.
 ```
 
 ::: {.hint}
-Rechts → $x - 3$.
+Der Faktor wirkt auf den Funktionswert, nicht auf die Stelle.
 :::
 
-::: {.solution}
-$g(x) = (x - 3)^2 - 1$.
-:::
-
-**Aufgabe 2:** Welche Transformation macht aus $f(x) = 2^x$ den Graphen $g(x) = -2^x$? Schreibe *x-Achse* oder *y-Achse* (Spiegelung an …).
+**Aufgabe 9** ★ Welche Transformation macht aus $f(x) = 2^x$ den Graphen von $g(x) = -2^x$? Schreibe *x-Achse* oder *y-Achse* (Spiegelung an …).
 
 ```{math-exercise}
 #| label: k11-trans-2
@@ -58,51 +267,107 @@ Jeder y-Wert wechselt das Vorzeichen.
 Spiegelung an der x-Achse.
 :::
 
-**Aufgabe 3:** $f(x) = \sin(x)$ hat die Periode $2\pi$. Welche Periode hat $g(x) = \sin(3x)$? (Vielfaches von $\pi$)
+**Aufgabe 10** ★★
 
 ```{math-exercise}
-#| label: k11-trans-3
-#| mode: numeric
-#| tolerance: 0.01
-_[0.6667] $\pi$
+#| label: k11-trafo-str-2
+#| vars: x
+#| zufall: |
+#|   a = {2, 3, 4, 5}
+#|   s = {1, -1}
+#|   d = {-7, -5, -4, -3, -2, 2, 3, 4, 5, 7}
+#|   t = s < 0 and "an der x-Achse gespiegelt, " or ""
+#|   v = d > 0 and "oben" or "unten"
+#|   e = d > 0 and ("+ " .. d) or ("- " .. -d)
+Der Graph von $f(x) = x^4$ wird {{t}}mit dem Faktor {{a}} in y-Richtung gestreckt und danach um {{abs(d)}} nach {{v}} verschoben. Bestimme den Term.
+
+$g(x) =$ __[{{s*a}}*x^4 {{e}}]
+#| loesung
+$g(x) = {{s*a}}x^4 {{e}}$
 ```
 
 ::: {.hint}
-Streckung in x-Richtung mit Faktor $\frac13$.
+Eine Spiegelung an der x-Achse ändert das Vorzeichen des Faktors.
 :::
 
-::: {.solution}
-$\frac{2\pi}{3}$.
-:::
-
-**Aufgabe 4:** Der Graph von $f(x) = x^3$ hat den Wendepunkt $(0 \mid 0)$. Wo liegt er bei $g(x) = 0{,}5(x - 1)^3 + 2$?
+**Aufgabe 11** ★★ Der Graph von $f(x) = x^3$ hat den Wendepunkt $(0 \mid 0)$. Wo liegt er bei $g(x) = 0{,}5(x - 1)^3 + 2$?
 
 ```{math-exercise}
 #| label: k11-trans-4
 #| field-labels: x, y
-$($_[1]$\mid$_[2]$)$
+$($ _[1] $\mid$ _[2] $)$
 ```
 
 ::: {.hint}
-Der Punkt wird mitverschoben.
+Überlege, welche Parameter einen Punkt mit $y = 0$ überhaupt bewegen.
 :::
 
 ::: {.solution}
-$(1 \mid 2)$.
+Die Stauchung ändert $(0 \mid 0)$ nicht, die Verschiebung bringt ihn nach $(1 \mid 2)$.
 :::
 
-**Aufgabe 5:** ⭐ $g(x) = f(-x)$. An welcher Achse wird der Graph von $f$ gespiegelt? (*x-Achse* oder *y-Achse*)
+**Aufgabe 12** ★★ 🛹 Sachaufgabe: Das Profil einer Skaterampe ist $h(x) = 0{,}2x^2$ (in Metern, $0 \le x \le 3$). Eine neue Rampe soll aus $h$ durch Strecken in y-Richtung entstehen: $k(x) = a \cdot h(x)$.
 
 ```{math-exercise}
-#| label: k11-trans-5
-#| mode: string_ci
-__[y-Achse]
+#| label: k11-trafo-str-3
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {0.5, 0.75, 1.25, 1.5, 1.75, 2}
+#|   H = round(1.8*a, 2)
+Bei $x = 3$ soll die neue Rampe {{H}} m hoch sein. Bestimme $a$.
+
+$a =$ _[{{a}}]
+#| loesung
+$h(3) = 1{,}8$, also $a \cdot 1{,}8 = {{H}}$ und damit $a = {{a}}$.
 ```
 
 ::: {.hint}
-Jeder x-Wert wechselt das Vorzeichen.
+Berechne zuerst die alte Höhe bei $x = 3$.
 :::
 
-::: {.solution}
-An der y-Achse.
+**Aufgabe 13** ★★★
+
+```{math-exercise}
+#| label: k11-trafo-str-4
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {-3, -2, -0.5, 0.5, 2, 3}
+#|   c = -4..4
+#|   d = -5..5
+#|   h = {-2, 2, 4}
+#|   x = c + h
+#|   y = a*h*h + d
+#|   i = c > 0 and ("(x - " .. c .. ")") or (c < 0 and ("(x + " .. -c .. ")") or "x")
+#|   e = d > 0 and ("+ " .. d) or (d < 0 and ("- " .. -d) or "")
+Der Graph von $g(x) = a \cdot {{i}}^2 {{e}}$ geht durch den Punkt $Q({{x}} \mid {{y}})$. Bestimme $a$.
+
+$a =$ _[{{a}}]
+#| loesung
+Einsetzen: $a \cdot ({{h}})^2 + ({{d}}) = {{y}}$, also $a \cdot {{h*h}} = {{y - d}}$ und $a = {{a}}$.
+```
+
+::: {.hint}
+Setze die Koordinaten des Punktes in den Term ein und löse nach $a$ auf.
+:::
+
+**Aufgabe 14** ⭐ Knobelaufgabe: Die Reihenfolge zählt.
+
+```{math-exercise}
+#| label: k11-trafo-kn-1
+#| field-labels: erst verschieben, erst spiegeln
+#| zufall: |
+#|   d = 2..15
+Der Graph von $f(x) = x^2$ wird um {{d}} nach oben verschoben und an der x-Achse gespiegelt. Welche y-Koordinate hat der Scheitelpunkt,
+
+erst verschoben, dann gespiegelt: _[-{{d}}]
+
+erst gespiegelt, dann verschoben: _[{{d}}]
+#| loesung
+Erst verschieben: $-(x^2 + {{d}}) = -x^2 - {{d}}$. Erst spiegeln: $-x^2 + {{d}}$.
+```
+
+::: {.hint}
+Schreibe für beide Reihenfolgen den Term auf.
 :::
