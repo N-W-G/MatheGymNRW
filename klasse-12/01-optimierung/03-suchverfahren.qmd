@@ -1,0 +1,413 @@
+---
+title: "Extremstellen suchen: Raster und Gradient"
+description: "Rastersuche und Gradientenverfahren – Maximum und Minimum finden, wenn man nicht auflösen will oder kann."
+engine: markdown
+---
+
+Nicht jede Gleichung $f'(x) = 0$ lässt sich bequem lösen. Computer **suchen** dann die Extremstelle: entweder durch Durchprobieren oder indem sie der Steigung folgen.
+
+## 1 · Rastersuche: probieren und verfeinern
+
+::: {.merke}
+**Rastersuche** auf $[a; b]$:
+
+1. $f$ an den Stellen $a, a+h, \dots, b$ berechnen
+2. besten Wert $x^*$ merken
+3. in $[x^* - h; x^* + h]$ mit kleinerem $h$ wiederholen
+:::
+
+### Vorgemacht
+
+Aus einem Blech ($20\,\text{cm} \times 10\,\text{cm}$) entsteht durch Eckquadrate der Seite $x$ eine Schachtel mit $V(x) = x(20 - 2x)(10 - 2x)$, $0 < x < 5$. Suche das Maximum.
+
+```{plotter}
+#| bereich: -0.5, 5.5, 0, 220
+#| hoehe: 300
+#| skizze: false
+f(x) = x*(20 - 2*x)*(10 - 2*x)
+```
+
+::: {.weg-hand}
+::: {.schrittweise titel="Raster mit h = 1"}
+$V(1) = 144$, $V(2) = 192$, $V(3) = 168$, $V(4) = 96$.
+
+::: {.schritt frage="In welchem Bereich suchst du weiter?"}
+Bester Wert bei $x^* = 2$, also weiter in $[1; 3]$.
+:::
+
+::: {.schritt}
+$h = 0{,}5$: $V(1{,}5) = 178{,}5$, $V(2{,}5) = 187{,}5$. $x^* = 2$ bleibt.
+:::
+
+::: {.schritt}
+Weiter in $[1{,}5; 2{,}5]$ mit $h = 0{,}1$ …
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Funktion speichern: {{< tr graph "x*(20-2*x)*(10-2*x)" >}}
+2. Stellen einzeln aufrufen, z. B. {{< tr funktion 2 >}}
+3. Kontrolle: {{< tr fmax "x*(20-2*x)*(10-2*x)" x 0 5 menue=true >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+`raster` gibt die beste Stelle eines Rasters zurück. Ergänze in `verfeinern` die neuen Grenzen und teile die Schrittweite durch 10.
+
+```{py-exercise}
+#| label: k12-opt-py-verfeinern
+def raster(f, a, b, h):
+    n = round((b - a) / h)
+    stellen = [a + i * h for i in range(n + 1)]
+    return max(stellen, key=f)
+
+def verfeinern(f, a, b, h, runden):
+    for r in range(runden):
+        x = raster(f, a, b, h)
+        print("h =", h, " x =", x)
+        # neue Grenzen um x herum und kleinere Schrittweite
+    return x
+
+def V(x):
+    return x * (20 - 2 * x) * (10 - 2 * x)
+
+print(verfeinern(V, 0, 5, 1, 4))
+
+## TESTS ##
+assert abs(verfeinern(V, 0, 5, 1, 4) - 2.113) < 0.002, "Schachtel: etwa 2,113"
+assert abs(verfeinern(lambda x: -(x - 7.342)**2, 0, 10, 1, 4) - 7.342) < 0.002, "Maximum bei 7,342"
+assert abs(verfeinern(lambda x: x * (10 - x), 0, 10, 1, 3) - 5) < 0.02, "Maximum bei 5"
+```
+::::
+
+:::: {.py-frei}
+Führe aus und beobachte, wie jede Runde eine Stelle mehr liefert.
+
+```{pyodide-python}
+def V(x):
+    return x * (20 - 2 * x) * (10 - 2 * x)
+
+a, b, h = 0, 5, 1
+for runde in range(4):
+    stellen = [a + i * h for i in range(round((b - a) / h) + 1)]
+    x = max(stellen, key=V)
+    print("h =", h, " x =", round(x, 4), " V =", round(V(x), 3))
+    a, b, h = x - h, x + h, h / 10
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Stellen zählen
+
+```{math-exercise}
+#| label: k12-opt-such-1
+#| zufall: |
+#|   b = {4, 5, 6, 8, 10, 12}
+#|   h = {0.5, 0.25, 0.1}
+#|   n = round(b / h) + 1
+Ein Raster läuft von $0$ bis ${{b}}$ mit der Schrittweite ${{h}}$ (beide Ränder zählen mit). Wie viele Funktionswerte werden berechnet?
+
+_[{{n}}]
+#| loesung
+$\frac{ {{b}} }{ {{h}} } = {{n - 1}}$ Schritte, also ${{n}}$ Stellen.
+```
+
+::: {.hint}
+Es gibt eine Stelle mehr als Schritte.
+:::
+
+**Aufgabe 2** ★ Neuer Suchbereich
+
+```{math-exercise}
+#| label: k12-opt-such-2
+#| field-labels: von, bis
+#| zufall: |
+#|   x = 3..17
+#|   h = {0.5, 1, 2}
+#|   u = x - h
+#|   o = x + h
+Ein Raster mit $h = {{h}}$ hat den besten Wert bei $x^* = {{x}}$. In welchem Intervall sucht die nächste Runde?
+
+von _[{{u}}] bis _[{{o}}]
+#| loesung
+$[x^* - h; x^* + h] = [{{u}}; {{o}}]$
+```
+
+::: {.hint}
+Das wahre Maximum kann links oder rechts von $x^*$ liegen.
+:::
+
+**Aufgabe 3** ★★ Ausgabe deuten
+
+```text
+x      f(x)
+2.0    41.0
+2.5    44.8
+3.0    46.0
+3.5    44.6
+```
+
+```{math-exercise}
+#| label: k12-opt-such-3
+#| field-labels: von, bis
+$f$ hat in $[2; 3{,}5]$ genau ein Maximum. Gib das Intervall an, in dem die nächste Runde sucht.
+
+von _[2.5] bis _[3.5]
+```
+
+::: {.hint}
+Suche die Nachbarn des größten Wertes.
+:::
+
+::: {.solution}
+Bestes $x^* = 3$, $h = 0{,}5$: $[2{,}5; 3{,}5]$.
+:::
+
+**Aufgabe 4** ★★ Programm ordnen
+
+A: Solange noch Runden übrig sind:
+B: Setze die Grenzen auf $x^* - h$ und $x^* + h$ und teile $h$ durch 10.
+C: Gib $x^*$ aus.
+D: Berechne alle Funktionswerte und merke dir die beste Stelle $x^*$.
+
+```{math-exercise}
+#| label: k12-opt-such-4
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4.
+Reihenfolge: _[A], _[D], _[B], _[C]
+```
+
+::: {.solution}
+A, D, B, C.
+:::
+
+**Aufgabe 5** ★★★ 📦 Selbst suchen
+
+```{math-exercise}
+#| label: k12-opt-such-5
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: x, V
+Für $V(x) = x(18 - 2x)(12 - 2x)$ mit $0 < x < 6$: Suche zuerst mit $h = 1$, dann um die beste Stelle mit $h = 0{,}1$. Welche Stelle liefert das feine Raster, und welchen Wert? (2 Nachkommastellen)
+
+$x =$ _[2.4], $\;V =$ _[228.1]
+```
+
+::: {.hint}
+Nutze die Wertetabelle deines Rechners. Das feine Raster geht von der besten Stelle einen groben Schritt nach links und rechts.
+:::
+
+::: {.solution}
+$h = 1$: beste Stelle $x = 2$ ($V = 224$), also weiter in $[1; 3]$. Mit $h = 0{,}1$ ist $x = 2{,}4$ am besten: $V(2{,}4) \approx 228{,}10$ (zum Vergleich $V(2{,}3) \approx 228{,}07$).
+:::
+
+## 2 · Gradientenverfahren auf Zielfunktionen
+
+Statt alles durchzuprobieren, fragt man an einer Stelle nach der Steigung und geht in die richtige Richtung.
+
+::: {.merke}
+**Minimum:** $x_{neu} = x - \eta \cdot f'(x)$
+**Maximum:** $x_{neu} = x + \eta \cdot f'(x)$
+$\eta$ ist die Schrittweite; Ende, wenn $f'(x)$ fast $0$ ist.
+:::
+
+### Vorgemacht
+
+Materialverbrauch der Kiste: $O(x) = x^2 + \frac{128}{x}$. Suche das Minimum mit $x_0 = 3$, $\eta = 0{,}1$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Gradientenverfahren"}
+$O'(x) = 2x - \frac{128}{x^2}$
+
+::: {.schritt frage="Welches Vorzeichen hat die Steigung am Start?"}
+$O'(3) \approx -8{,}22$, also $x_1 \approx 3 + 0{,}82 = 3{,}82$
+:::
+
+::: {.schritt}
+$O'(x_1) \approx -1{,}12$, $x_2 \approx 3{,}93$
+:::
+
+::: {.schritt}
+Die Werte nähern sich $4$, dem exakten Minimum.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Erst $3$ eingeben, dann mit der letzten Antwort weiterrechnen: {{< tr ans >}} $- 0{,}1 \cdot (2 \cdot$ {{< tr ans >}} $- 128 /$ {{< tr ans >}} $^2)$ und immer wieder enter. Dezimalwerte: {{< tr dezimal >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze den Schritt für das **Minimum**. Die Schleife soll enden, sobald $|f'(x)|$ kleiner als `genau` ist.
+
+```{py-exercise}
+#| label: k12-opt-py-gradient
+def minimum(df, x, eta, genau):
+    for i in range(1000):
+        if abs(df(x)) < genau:
+            return x
+        x = x  # hier der Gradientenschritt
+    return x
+
+def dO(x):
+    return 2 * x - 128 / x**2
+
+print(minimum(dO, 3, 0.1, 0.0001))
+
+## TESTS ##
+assert abs(minimum(dO, 3, 0.1, 0.0001) - 4) < 0.001, "Kiste: Minimum bei 4"
+assert abs(minimum(lambda x: 2 * x - 10, 0, 0.2, 0.0001) - 5) < 0.001, "Minimum bei 5"
+assert abs(minimum(lambda x: 4 * x - 8, 9, 0.1, 0.0001) - 2) < 0.001, "Von rechts aus: Minimum bei 2"
+```
+::::
+
+:::: {.py-frei}
+Führe aus und probiere andere Schrittweiten (`0.01`, `0.3`).
+
+```{pyodide-python}
+def dO(x):
+    return 2 * x - 128 / x**2
+
+x, eta = 3, 0.1
+for i in range(8):
+    x = x - eta * dO(x)
+    print(i + 1, round(x, 5), " O'(x) =", round(dO(x), 5))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Ein Schritt bergauf
+
+```{math-exercise}
+#| label: k12-opt-such-6
+#| field-labels: A'(x0), x1
+#| zufall: |
+#|   s = {10, 12, 16, 20, 30}
+#|   x = 1..4
+#|   e = {0.1, 0.2, 0.25}
+#|   d = s - 2*x
+#|   n = x + e*d
+Gesucht ist das **Maximum** von $A(x) = x({{s}} - x)$. Start $x_0 = {{x}}$, $\eta = {{e}}$.
+
+$A'(x_0) =$ _[{{d}}], $\;x_1 =$ _[{{n}}]
+#| loesung
+$A'(x) = {{s}} - 2x$, $A'({{x}}) = {{d}}$, $x_1 = {{x}} + {{e}} \cdot {{d}} = {{n}}$.
+```
+
+::: {.hint}
+Beim Maximum geht man in Richtung der Steigung.
+:::
+
+**Aufgabe 7** ★ Richtige Formel
+
+```{math-exercise}
+#| label: k12-opt-such-7
+#| mode: string_ci
+Ein Programm soll das **größte** Volumen suchen, rechnet aber `x = x - eta * dV(x)`. Was passiert bei kleiner Schrittweite?
+
+A: Es findet trotzdem das Maximum, nur langsamer.
+
+B: Es läuft bergab und entfernt sich vom Maximum.
+
+C: Es bricht mit einer Fehlermeldung ab.
+
+Antwort: _[B]
+```
+
+::: {.hint}
+Welches Vorzeichen hat der Schritt, wenn die Funktion an der Stelle steigt?
+:::
+
+::: {.solution}
+B: Mit Minus läuft das Verfahren immer bergab, also zum Minimum oder zum Rand.
+:::
+
+**Aufgabe 8** ★★ Zwei Schritte
+
+```{math-exercise}
+#| label: k12-opt-such-8
+#| field-labels: x1, x2
+#| zufall: |
+#|   h = {8, 12, 16, 20}
+#|   s = 2*h
+#|   e = {0.25, 0.125}
+#|   u = e*s
+#|   v = u + e*(s - 2*u)
+Maximiere $A(x) = x({{s}} - x)$ mit $x_0 = 0$ und $\eta = {{e}}$.
+
+$x_1 =$ _[{{u}}], $\;x_2 =$ _[{{v}}]
+#| loesung
+$x_1 = 0 + {{e}} \cdot {{s}} = {{u}}$, $x_2 = {{u}} + {{e}} \cdot ({{s}} - 2 \cdot {{u}}) = {{v}}$.
+```
+
+::: {.hint}
+Im zweiten Schritt brauchst du die Steigung an der neuen Stelle.
+:::
+
+**Aufgabe 9** ★★ 💶 Gewinn steigern
+
+```{math-exercise}
+#| label: k12-opt-such-9
+#| field-labels: x1, x2, Grenzwert
+Der Gewinn bei $x$ produzierten Einheiten ist $G(x) = -2x^2 + 40x - 50$. Führe von $x_0 = 5$ zwei Schritte mit $\eta = 0{,}2$ zum Maximum aus.
+
+$x_1 =$ _[9], $\;x_2 =$ _[9.8]
+
+Auf Dauer nähern sich die Werte: _[10]
+```
+
+::: {.hint}
+Bilde zuerst $G'$.
+:::
+
+::: {.solution}
+$G'(x) = -4x + 40$. $x_1 = 5 + 0{,}2 \cdot 20 = 9$, $x_2 = 9 + 0{,}2 \cdot 4 = 9{,}8$. $G'(x) = 0$ bei $x = 10$.
+:::
+
+**Aufgabe 10** ★★★ Zu große Schritte
+
+```{math-exercise}
+#| label: k12-opt-such-10
+#| field-labels: x1, x2, x3
+Maximiere $A(x) = x(20 - x)$ mit $x_0 = 4$ und $\eta = 1$.
+
+$x_1 =$ _[16], $\;x_2 =$ _[4], $\;x_3 =$ _[16]
+```
+
+::: {.hint}
+Berechne jedes Mal die Steigung neu.
+:::
+
+::: {.solution}
+$A'(4) = 12$, $x_1 = 16$; $A'(16) = -12$, $x_2 = 4$ usw. Das Verfahren springt für immer über das Maximum bei $10$ hinweg: Die Schrittweite ist zu groß.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k12-opt-such-11
+#| mode: string_ci
+Die Rastersuche auf $[0; 10]$ mit $h = 1$ meldet für $f$ das Maximum bei $x = 3$. Was ist damit sicher?
+
+A: Das wahre Maximum liegt zwischen $2$ und $4$.
+
+B: $f(3)$ ist mindestens so groß wie die Werte an allen anderen Rasterstellen.
+
+C: $f'(3) = 0$.
+
+Antwort: _[B]
+```
+
+::: {.hint}
+Denke an eine Funktion mit einer sehr schmalen Spitze zwischen zwei Rasterstellen.
+:::
+
+::: {.solution}
+Nur B. Zwischen den Rasterpunkten kann $f$ höher liegen (A ist ohne weiteres Wissen über $f$ nicht sicher); C folgt ebenfalls nicht.
+:::

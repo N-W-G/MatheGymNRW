@@ -1,32 +1,446 @@
 ---
 title: "Extremwertaufgaben mit Nebenbedingung"
-description: "Zielfunktion aufstellen, mit der Nebenbedingung auf eine Variable bringen und das Maximum bestimmen."
+description: "Zielfunktion aufstellen, mit der Nebenbedingung auf eine Variable bringen und das Maximum oder Minimum bestimmen."
 engine: markdown
 ---
 
-Bei einer **Extremwertaufgabe** soll eine Größe so groß (oder so klein) wie möglich werden: eine Fläche, ein Volumen, Kosten. Meist hängt diese Größe zunächst von **zwei** Variablen ab, die über eine **Nebenbedingung** zusammenhängen.
+Bei einer **Extremwertaufgabe** soll eine Größe so groß (oder so klein) wie möglich werden: eine Fläche, ein Volumen, Kosten. Meist hängt diese Größe zunächst von **zwei** Variablen ab, die über eine **Nebenbedingung** zusammenhängen. Das Vorgehen ist immer dasselbe – ein Algorithmus, den du per Hand, mit dem CAS oder mit Python ausführen kannst.
 
 ::: {.merke}
 **Lösungsschema**
 
-1. **Zielfunktion** aufstellen: Welche Größe soll extremal werden? (z. B. $A = a \cdot b$)
-2. **Nebenbedingung** aufstellen und nach einer Variablen auflösen (z. B. $2a + 2b = 40 \Rightarrow b = 20 - a$).
-3. Einsetzen: Zielfunktion hängt nur noch von **einer** Variablen ab, z. B. $A(a) = a(20-a)$.
-4. **Definitionsbereich** festlegen (hier $0 < a < 20$).
-5. Extremstelle mit $A'(a) = 0$ und $A''(a) < 0$ (Maximum) bestimmen, Randwerte prüfen.
-6. Ergebnis im Sachzusammenhang angeben.
+1. **Zielfunktion:** Was soll extremal werden? (z. B. $A = a \cdot b$)
+2. **Nebenbedingung** nach einer Variablen auflösen.
+3. Einsetzen: nur noch **eine** Variable.
+4. **Definitionsbereich** festlegen.
+5. $f'(x) = 0$, mit $f''$ prüfen, **Ränder** beachten.
+6. Antwort im Sachzusammenhang.
 :::
 
-::: {.beispiel}
-Ein Rechteck hat den Umfang $40\,\text{cm}$. Wie lang müssen die Seiten sein, damit der Flächeninhalt maximal wird?
+## 1 · Die Zielfunktion aufstellen
 
-$A(a) = a(20 - a) = 20a - a^2$, $\;A'(a) = 20 - 2a = 0 \Rightarrow a = 10$, $\;A''(a) = -2 < 0$ → Maximum.
-Dann $b = 20 - 10 = 10$: Das Rechteck ist ein **Quadrat** mit $A = 100\,\text{cm}^2$.
+Die Nebenbedingung ist die Information, mit der du eine Variable loswirst. Ohne diesen Schritt kannst du nicht ableiten, denn die Zielfunktion hätte zwei Unbekannte.
+
+### Vorgemacht
+
+Ein Rechteck hat den Umfang $40\,\text{cm}$. Stelle den Flächeninhalt als Funktion **einer** Seitenlänge $a$ auf.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Zielfunktion"}
+Gesucht ist eine Funktion $A(a)$.
+
+::: {.schritt frage="Was soll berechnet werden, und wovon hängt es ab?"}
+Zielfunktion: $A = a \cdot b$
 :::
 
-## Deine Aufgaben
+::: {.schritt frage="Welche Information verbindet a und b?"}
+Nebenbedingung: $2a + 2b = 40$, also $b = 20 - a$
+:::
 
-**Aufgabe 1:** Ein Bauer will mit $60\,\text{m}$ Zaun eine rechteckige Weide an einer langen Mauer abgrenzen. An der Mauer braucht er keinen Zaun. $x$ ist die Länge der beiden Seiten senkrecht zur Mauer.
+::: {.schritt}
+Einsetzen: $A(a) = a(20 - a)$ mit $0 \lt a \lt 20$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Nebenbedingung auflösen: {{< tr solve "2*a+2*b=40" b >}}
+2. Das Ergebnis für $b$ in $a \cdot b$ einsetzen.
+3. Als Funktion speichern: {{< tr graph "x*(20-x)" >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe die Zielfunktion als Python-Funktion: `flaeche(a)` gibt den Flächeninhalt bei Umfang 40 zurück.
+
+```{py-exercise}
+#| label: k12-opt-py-zielfunktion
+def flaeche(a):
+    b = 0  # aus der Nebenbedingung berechnen
+    return a * b
+
+print(flaeche(5))
+
+## TESTS ##
+assert flaeche(5) == 75, "a = 5: die andere Seite ist 15"
+assert flaeche(10) == 100, "a = 10 ergibt ein Quadrat"
+assert flaeche(18) == 36, "a = 18: die andere Seite ist 2"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus: Die Nebenbedingung steckt in der Zeile für `b`.
+
+```{pyodide-python}
+for a in [2, 5, 8, 10, 12, 15, 18]:
+    b = 20 - a
+    print("a =", a, " b =", b, " A =", a * b)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Nebenbedingung auflösen
+
+```{math-exercise}
+#| label: k12-opt-zf-1
+#| vars: a
+#| zufall: |
+#|   s = 9..45
+#|   U = 2*s
+Ein Rechteck hat den Umfang ${{U}}\,\text{cm}$. Drücke die zweite Seite $b$ durch $a$ aus.
+
+$b =$ __[{{s}} - a]
+#| loesung
+$2a + 2b = {{U}} \Rightarrow b = {{s}} - a$
+```
+
+::: {.hint}
+Schreibe den Umfang als Gleichung mit $a$ und $b$ und löse nach $b$ auf.
+:::
+
+**Aufgabe 2** ★ Produkt zweier Zahlen
+
+```{math-exercise}
+#| label: k12-opt-zf-2
+#| vars: x
+#| zufall: |
+#|   s = 12..60
+Zwei Zahlen haben die Summe ${{s}}$, die eine heißt $x$. Stelle ihr Produkt als Funktion von $x$ auf.
+
+$P(x) =$ __[x*({{s}} - x)]
+#| loesung
+Die zweite Zahl ist ${{s}} - x$, also $P(x) = x({{s}} - x)$.
+```
+
+::: {.hint}
+Wie heißt die zweite Zahl, wenn die erste $x$ ist?
+:::
+
+**Aufgabe 3** ★★ 🐑 Zwei Gehege
+
+```{math-exercise}
+#| label: k12-opt-zf-3
+#| vars: x
+#| field-labels: y, A(x)
+#| zufall: |
+#|   L = {60, 72, 84, 90, 96, 120}
+Mit ${{L}}\,\text{m}$ Zaun werden zwei gleich große rechteckige Gehege nebeneinander gebaut: **drei** Zaunstücke der Länge $x$ (zwei außen, eins als Trennwand) und **zwei** Zaunstücke der Länge $y$.
+
+$y =$ __[({{L}} - 3*x)/2]
+
+gesamte Fläche $A(x) =$ __[x*({{L}} - 3*x)/2]
+#| loesung
+$3x + 2y = {{L}} \Rightarrow y = \frac{ {{L}} - 3x}{2}$, also $A(x) = x \cdot \frac{ {{L}} - 3x}{2}$.
+```
+
+::: {.hint}
+Zähle die Zaunstücke: Ihre Gesamtlänge ist die Nebenbedingung.
+:::
+
+**Aufgabe 4** ★★ Definitionsbereich
+
+```{math-exercise}
+#| label: k12-opt-zf-4
+#| zufall: |
+#|   a = {10, 12, 14, 16, 18, 20, 24, 30}
+#|   b = a + 6
+#|   h = a // 2
+Aus einem rechteckigen Karton mit den Seiten ${{a}}\,\text{cm}$ und ${{b}}\,\text{cm}$ werden an den Ecken Quadrate der Seitenlänge $x$ ausgeschnitten und eine Schachtel gefaltet.
+
+Sinnvoll ist nur $0 < x <$ _[{{h}}]
+#| loesung
+Alle Kanten müssen positiv sein: ${{a}} - 2x \gt 0 \Rightarrow x \lt {{h}}$. Die längere Seite schränkt weniger ein.
+```
+
+::: {.hint}
+Welche Kante der Schachtel wird zuerst null, wenn $x$ wächst?
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+Gesucht ist die Fläche eines Rechtecks mit Umfang $30\,\text{cm}$ als Funktion von $a$.
+
+(1) Zielfunktion: $A = a \cdot b$
+(2) Nebenbedingung: $a + b = 30$
+(3) Einsetzen: $A(a) = a(30 - a)$
+
+```{math-exercise}
+#| label: k12-opt-zf-5
+#| vars: a
+#| field-labels: fehlerhafte Zeile, A(a)
+Die erste falsche Zeile ist Nummer _[2].
+
+Richtig: $A(a) =$ __[a*(15 - a)]
+```
+
+::: {.hint}
+Wie viele Seiten hat ein Rechteck?
+:::
+
+::: {.solution}
+Zeile (2): Der Umfang ist $2a + 2b = 30$, also $b = 15 - a$ und $A(a) = a(15 - a)$.
+:::
+
+## 2 · Maximum oder Minimum bestimmen
+
+Steht die Zielfunktion, suchst du ihre Extremstelle **im Definitionsbereich**. $f'(x) = 0$ liefert nur Kandidaten; erst $f''$ (oder ein Vorzeichenwechsel) und der Vergleich mit den Rändern entscheiden.
+
+::: {.merke}
+$f'(x_0) = 0$ und $f''(x_0) > 0$: **Minimum** · $f''(x_0) < 0$: **Maximum**.
+Ist der Bereich eingeschränkt, auch die **Randwerte** vergleichen.
+:::
+
+### Vorgemacht
+
+Zwei positive Zahlen haben das Produkt $36$. Wann ist ihre Summe am kleinsten?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Minimum"}
+$S = x + y$ mit $x \cdot y = 36$.
+
+::: {.schritt frage="Wie lautet die Zielfunktion mit nur einer Variablen?"}
+$y = \frac{36}{x}$, also $S(x) = x + \frac{36}{x}$ für $x > 0$
+:::
+
+::: {.schritt}
+$S'(x) = 1 - \frac{36}{x^2} = 0 \Rightarrow x = 6$ (nur die positive Lösung)
+:::
+
+::: {.schritt frage="Woran erkennst du, dass es ein Minimum ist?"}
+$S''(x) = \frac{72}{x^3} > 0$: Minimum. Beide Zahlen sind $6$, die Summe ist $12$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Ableiten und null setzen: {{< tr solve "derivative(x+36/x,x)=0" x >}}
+2. Zweite Ableitung an der Stelle prüfen: {{< tr ableitung-stelle "1-36/x^2" x 6 >}}
+3. Kontrolle mit der Minimumsuche: {{< tr fmin "x+36/x" x 0.1 36 menue=true >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze die **Rastersuche** `kleinstes(f, a, b, schritt)`: Sie probiert $a, a + \text{schritt}, \dots, b$ durch und gibt das $x$ mit dem kleinsten Funktionswert zurück.
+
+```{py-exercise}
+#| label: k12-opt-py-raster
+def kleinstes(f, a, b, schritt):
+    bestes = a
+    n = round((b - a) / schritt)
+    for i in range(n + 1):
+        x = a + i * schritt
+        # merke dir x, wenn es besser ist
+    return bestes
+
+print(kleinstes(lambda x: x + 36 / x, 1, 36, 0.5))
+
+## TESTS ##
+assert abs(kleinstes(lambda x: x + 36 / x, 1, 36, 0.5) - 6) < 1e-9, "Minimum bei 6"
+assert abs(kleinstes(lambda x: (x - 2.5) ** 2, 0, 5, 0.5) - 2.5) < 1e-9, "Minimum bei 2,5"
+assert abs(kleinstes(lambda x: -x, 0, 4, 1) - 4) < 1e-9, "Auch der rechte Rand zählt"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus: Es probiert viele Werte durch und merkt sich den besten.
+
+```{pyodide-python}
+def S(x):
+    return x + 36 / x
+
+bestes = 1
+for i in range(1, 361):
+    x = i / 10
+    if S(x) < S(bestes):
+        bestes = x
+print("Minimum etwa bei x =", bestes, "mit S =", S(bestes))
+```
+Ändere das Produkt `36` auf `50`.
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Maximales Produkt
+
+```{math-exercise}
+#| label: k12-opt-max-1
+#| field-labels: x, P_max
+#| zufall: |
+#|   h = 4..25
+#|   s = 2*h
+#|   m = h*h
+$P(x) = x({{s}} - x)$ soll maximal werden.
+
+$x =$ _[{{h}}], $\;P_{\max} =$ _[{{m}}]
+#| loesung
+$P'(x) = {{s}} - 2x = 0 \Rightarrow x = {{h}}$, $P''(x) = -2 < 0$, $P({{h}}) = {{m}}$.
+```
+
+::: {.hint}
+Erst ausmultiplizieren, dann ableiten.
+:::
+
+**Aufgabe 7** ★ Kleinste Summe
+
+```{math-exercise}
+#| label: k12-opt-max-2
+#| field-labels: x, S_min
+#| zufall: |
+#|   q = 2..15
+#|   p = q*q
+#|   m = 2*q
+Für $x > 0$ soll $S(x) = x + \frac{ {{p}} }{x}$ minimal werden.
+
+$x =$ _[{{q}}], $\;S_{\min} =$ _[{{m}}]
+#| loesung
+$S'(x) = 1 - \frac{ {{p}} }{x^2} = 0 \Rightarrow x = {{q}}$, $S''(x) > 0$, $S({{q}}) = {{m}}$.
+```
+
+::: {.hint}
+Schreibe den Bruch als Potenz mit negativem Exponenten.
+:::
+
+**Aufgabe 8** ★★ Schritte ordnen
+
+A: $f'(x) = 0$ lösen und mit $f''$ prüfen
+B: Nebenbedingung nach einer Variablen auflösen
+C: Ergebnis mit den Rändern vergleichen und im Sachzusammenhang antworten
+D: Zielfunktion mit zwei Variablen aufschreiben
+E: Einsetzen und Definitionsbereich angeben
+
+```{math-exercise}
+#| label: k12-opt-max-3
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4., 5.
+Reihenfolge: _[D], _[B], _[E], _[A], _[C]
+```
+
+::: {.solution}
+D, B, E, A, C.
+:::
+
+**Aufgabe 9** ★★ 📐 Randmaximum
+
+```{math-exercise}
+#| label: k12-opt-max-4
+#| field-labels: x, A_max
+#| zufall: |
+#|   h = 10..18
+#|   s = 2*h
+#|   g = 4..9
+#|   m = g*(s - g)
+Ein rechteckiges Beet hat die Seiten $x$ und ${{s}} - x$ (in m). Wegen eines Weges gilt $0 < x \le {{g}}$. Wann ist die Fläche am größten?
+
+$x =$ _[{{g}}], $\;A_{\max} =$ _[{{m}}]
+#| loesung
+$A'(x) = {{s}} - 2x > 0$ für $x \le {{g}}$: $A$ steigt im ganzen Bereich. Also liegt das Maximum am Rand, $x = {{g}}$, $A = {{m}}$.
+```
+
+::: {.hint}
+Wo läge die Extremstelle ohne die Einschränkung? Ist sie erlaubt?
+:::
+
+**Aufgabe 10** ★★★ Begründen
+
+```{math-exercise}
+#| label: k12-opt-max-5
+#| mode: string_ci
+Eine Zielfunktion $f$ auf $[0; 10]$ hat genau eine Stelle mit $f'(x_0) = 0$, und dort ist $f''(x_0) > 0$. Gesucht ist das **Maximum**. Was folgt?
+
+A: Das Maximum liegt bei $x_0$.
+
+B: Das Maximum liegt an einem der Ränder.
+
+C: $f$ hat auf $[0; 10]$ kein Maximum.
+
+Antwort: _[B]
+```
+
+::: {.hint}
+Was für eine Extremstelle ist $x_0$?
+:::
+
+::: {.solution}
+B: Bei $x_0$ liegt ein Minimum. Auf einem abgeschlossenen Intervall wird das Maximum dann am Rand angenommen.
+:::
+
+## 3 · Flächen, Volumen, Material
+
+Jetzt das ganze Schema am Stück. Skizze zuerst: An ihr liest du Zielfunktion und Nebenbedingung ab.
+
+### Vorgemacht
+
+Eine oben offene Kiste mit quadratischer Grundfläche soll $32\,\text{dm}^3$ fassen. Welche Maße brauchen am wenigsten Material?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Minimaler Materialverbrauch"}
+Grundkante $x$, Höhe $h$.
+
+::: {.schritt frage="Was ist Zielfunktion, was Nebenbedingung?"}
+Material: $O = x^2 + 4xh$. Nebenbedingung: $x^2 h = 32$, also $h = \frac{32}{x^2}$
+:::
+
+::: {.schritt}
+$O(x) = x^2 + \frac{128}{x}$ für $x > 0$
+:::
+
+::: {.schritt}
+$O'(x) = 2x - \frac{128}{x^2} = 0 \Rightarrow x^3 = 64 \Rightarrow x = 4$
+:::
+
+::: {.schritt}
+$O''(4) > 0$: Minimum. $h = 2$, $O(4) = 48\,\text{dm}^2$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Höhe aus dem Volumen: {{< tr solve "x^2*h=32" h >}}
+2. Minimum suchen: {{< tr fmin "x^2+128/x" x 0.1 20 menue=true >}}
+3. Kontrolle über die Ableitung: {{< tr solve "derivative(x^2+128/x,x)=0" x >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `material(x)` für das Volumen 32 und lies ab, wo der Wert am kleinsten ist.
+
+```{py-exercise}
+#| label: k12-opt-py-kiste
+def material(x):
+    h = 0  # aus dem Volumen 32 berechnen
+    return x**2 + 4 * x * h
+
+for x in [2, 3, 4, 5, 6]:
+    print(x, material(x))
+
+## TESTS ##
+assert abs(material(4) - 48) < 1e-9, "x = 4: Höhe 2"
+assert abs(material(2) - 68) < 1e-9, "x = 2: Höhe 8"
+assert abs(material(8) - 80) < 1e-9, "x = 8: Höhe 0,5"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus und grenze das Minimum ein.
+
+```{pyodide-python}
+def material(x):
+    return x**2 + 4 * x * (32 / x**2)
+
+for i in range(30, 51, 2):
+    x = i / 10
+    print(x, round(material(x), 3))
+```
+Ändere das Volumen auf `108`.
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ 🐄 Ein Bauer will mit $60\,\text{m}$ Zaun eine rechteckige Weide an einer langen Mauer abgrenzen. An der Mauer braucht er keinen Zaun. $x$ ist die Länge der beiden Seiten senkrecht zur Mauer.
 
 Stelle die Zielfunktion $A(x)$ für den Flächeninhalt auf und bestimme das Maximum.
 
@@ -40,11 +454,11 @@ größter Flächeninhalt: _[450] m²
 ```
 
 ::: {.hint}
-Der Zaun besteht aus zwei Seiten der Länge $x$ und einer Seite parallel zur Mauer. Diese ist also $60 - 2x$ lang.
+Der Zaun besteht aus zwei Seiten der Länge $x$ und einer Seite parallel zur Mauer.
 :::
 
 ::: {.hint}
-$A(x) = x(60-2x) = 60x - 2x^2$. Setze $A'(x) = 60 - 4x$ gleich null.
+Leite die Zielfunktion ab und setze die Ableitung gleich null.
 :::
 
 ::: {.solution}
@@ -53,9 +467,9 @@ Die Seite an der Mauer ist $60 - 30 = 30\,\text{m}$ lang, der Flächeninhalt $15
 :::
 
 ::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Ein Bauer will mit $z$ Metern Zaun ($z > 0$) eine rechteckige Weide an einer langen Mauer abgrenzen. An der Mauer braucht er keinen Zaun. $x$ ist die Länge der beiden Seiten senkrecht zur Mauer.
+**Aufgabe 11 (LK-Fassung):** Ein Bauer will mit $z$ Metern Zaun ($z > 0$) eine rechteckige Weide an einer langen Mauer abgrenzen. An der Mauer braucht er keinen Zaun. $x$ ist die Länge der beiden Seiten senkrecht zur Mauer.
 
-Stelle die Zielfunktion $A_z(x)$ für den Flächeninhalt auf und bestimme in Abhängigkeit von $z$, für welches $x$ die Fläche maximal wird und wie groß sie dann ist.
+Bestimme in Abhängigkeit von $z$, für welches $x$ die Fläche maximal wird und wie groß sie dann ist.
 
 *Unterschied zum GK:* Statt der festen Zaunlänge $60\,\text{m}$ wird allgemein mit dem Parameter $z$ gerechnet – das Ergebnis ist ein Term in $z$.
 
@@ -76,7 +490,7 @@ $A_z'(x) = z - 4x = 0 \Rightarrow x = \frac{z}{4}$; $A_z\!\left(\frac z4\right) 
 :::
 :::
 
-**Aufgabe 2:** Aus einem quadratischen Blech mit der Seitenlänge $12\,\text{cm}$ wird eine oben offene Schachtel gefaltet: An den Ecken werden Quadrate der Seitenlänge $x$ herausgeschnitten.
+**Aufgabe 12** ★★ 📦 Aus einem quadratischen Blech mit der Seitenlänge $12\,\text{cm}$ wird eine oben offene Schachtel gefaltet: An den Ecken werden Quadrate der Seitenlänge $x$ herausgeschnitten.
 
 Gib das Volumen $V(x)$, den sinnvollen Definitionsbereich und das maximale Volumen an.
 
@@ -91,14 +505,247 @@ maximales Volumen: _[128] cm³
 ```
 
 ::: {.hint}
-Die Grundfläche ist ein Quadrat mit Seitenlänge $12 - 2x$, die Höhe ist $x$.
+Die Grundfläche ist ein Quadrat, die Höhe ist $x$.
 :::
 
 ::: {.hint}
-$V(x) = x(12-2x)^2 = 4x^3 - 48x^2 + 144x$. Löse $V'(x) = 12x^2 - 96x + 144 = 0$, also $x^2 - 8x + 12 = 0$.
+Leite $V$ ab und löse die quadratische Gleichung. Prüfe, welche Lösung im Definitionsbereich liegt.
 :::
 
 ::: {.solution}
 $V'(x) = 12(x^2 - 8x + 12) = 12(x-2)(x-6) = 0 \Rightarrow x = 2$ oder $x = 6$. $x = 6$ liegt am Rand ($V = 0$).
 $V''(2) = 24 \cdot 2 - 96 < 0$ → Maximum, $V(2) = 2 \cdot 8^2 = 128\,\text{cm}^3$.
+:::
+
+**Aufgabe 13** ★★ Rechteck unter der Parabel
+
+```{math-exercise}
+#| label: k12-opt-geo-1
+#| field-labels: x, A_max
+#| zufall: |
+#|   k = 1..8
+#|   c = 3*k*k
+#|   m = 4*k*k*k
+Unter dem Graphen von $f(x) = {{c}} - x^2$ liegt ein Rechteck auf der x-Achse, symmetrisch zur y-Achse, mit den oberen Ecken auf dem Graphen. Die rechte untere Ecke ist bei $x > 0$.
+
+Maximale Fläche bei $x =$ _[{{k}}], $\;A_{\max} =$ _[{{m}}]
+#| loesung
+$A(x) = 2x({{c}} - x^2)$, $A'(x) = {{2*c}} - 6x^2 = 0 \Rightarrow x = {{k}}$, $A({{k}}) = {{m}}$.
+```
+
+::: {.hint}
+Wie breit ist das Rechteck, wenn die rechte Ecke bei $x$ liegt?
+:::
+
+**Aufgabe 14** ★★★ 📦 Kiste aus wenig Material
+
+```{math-exercise}
+#| label: k12-opt-geo-2
+#| field-labels: Grundkante, Höhe, Material
+#| zufall: |
+#|   h = 2..10
+#|   x = 2*h
+#|   V = x*x*h
+#|   O = 3*x*x
+Eine oben offene Kiste mit quadratischer Grundfläche soll ${{V}}\,\text{dm}^3$ fassen. Bestimme die Maße mit dem kleinsten Materialverbrauch.
+
+Grundkante: _[{{x}}] dm, Höhe: _[{{h}}] dm, Material: _[{{O}}] dm²
+#| loesung
+$O(x) = x^2 + \frac{ {{4*V}} }{x}$, $O'(x) = 0 \Rightarrow x^3 = {{2*V}} \Rightarrow x = {{x}}$, $h = {{h}}$, $O = {{O}}$.
+```
+
+::: {.hint}
+Die Höhe folgt aus dem Volumen.
+:::
+
+**Aufgabe 15** ★★★ 🥫 Die sparsamste Dose
+
+```{math-exercise}
+#| label: k12-opt-geo-3
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: r, h
+Eine zylindrische Dose mit Boden und Deckel soll $1000\,\text{cm}^3$ fassen. Bestimme Radius und Höhe mit dem kleinsten Blechverbrauch (auf 2 Nachkommastellen).
+
+$r \approx$ _[5.42] cm, $\;h \approx$ _[10.84] cm
+```
+
+::: {.hint}
+Oberfläche: zwei Kreise und der Mantel. Ersetze $h$ mit der Volumenformel.
+:::
+
+::: {.solution}
+$O(r) = 2\pi r^2 + \frac{2000}{r}$, $O'(r) = 4\pi r - \frac{2000}{r^2} = 0 \Rightarrow r^3 = \frac{500}{\pi}$, $r \approx 5{,}42$, $h = \frac{1000}{\pi r^2} \approx 10{,}84$ (also $h = 2r$).
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir niemand, ob ein Maximum oder ein Minimum gesucht ist und welche Größe du $x$ nennst.
+
+### Vorgemacht
+
+Ein Kinobetreiber verkauft bei $8$ € Eintritt $300$ Karten. Jeder Euro mehr kostet $20$ Besucher. Welcher Preis bringt den größten Umsatz?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Modellieren"}
+::: {.schritt frage="Was nennst du x?"}
+$x$: Preiserhöhung in Euro. Preis $8 + x$, Besucher $300 - 20x$.
+:::
+
+::: {.schritt}
+$E(x) = (8 + x)(300 - 20x) = 2400 + 140x - 20x^2$
+:::
+
+::: {.schritt}
+$E'(x) = 140 - 40x = 0 \Rightarrow x = 3{,}5$: Preis $11{,}50$ €, Umsatz $E(3{,}5) = 2645$ €.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr fmax "(8+x)*(300-20*x)" x 0 15 menue=true >}}
+
+Den Umsatz bekommst du durch Einsetzen der gefundenen Stelle in den Term.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `umsatz(x)` für eine Preiserhöhung um $x$ Euro.
+
+```{py-exercise}
+#| label: k12-opt-py-umsatz
+def umsatz(x):
+    return 0  # Preis mal Besucherzahl
+
+for x in range(8):
+    print(8 + x, "Euro:", umsatz(x))
+
+## TESTS ##
+assert umsatz(0) == 2400, "Ohne Erhöhung: 8 Euro mal 300"
+assert umsatz(2) == 2600, "10 Euro mal 260 Besucher"
+assert umsatz(3.5) == 2645, "11,50 Euro mal 230 Besucher"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus und lies ab, bei welchem Preis der Umsatz am größten ist.
+
+```{pyodide-python}
+for i in range(0, 15):
+    x = i / 2
+    preis, besucher = 8 + x, 300 - 20 * x
+    print(preis, "Euro:", besucher, "Besucher, Umsatz", preis * besucher)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ 🎫 Konzerttickets
+
+```{math-exercise}
+#| label: k12-opt-sach-1
+#| field-labels: Preis, Umsatz
+Bei $20$ € kommen $300$ Gäste. Jeder Euro Preiserhöhung kostet $10$ Gäste. Welcher Preis bringt den größten Umsatz?
+
+Preis: _[25] €, Umsatz: _[6250] €
+```
+
+::: {.hint}
+Nenne die Preiserhöhung $x$.
+:::
+
+::: {.solution}
+$E(x) = (20 + x)(300 - 10x)$, $E'(x) = 100 - 20x = 0 \Rightarrow x = 5$. Preis $25$ €, Umsatz $6250$ €.
+:::
+
+**Aufgabe 17** ★★ 🪟 Glasrest
+
+Aus einer Glasscheibe in Form eines rechtwinkligen Dreiecks mit den Katheten $80\,\text{cm}$ (waagerecht) und $60\,\text{cm}$ (senkrecht) wird ein Rechteck geschnitten, das im rechten Winkel anliegt.
+
+```{math-exercise}
+#| label: k12-opt-sach-2
+#| field-labels: Breite, Höhe, Fläche
+Größtes Rechteck: Breite _[40] cm, Höhe _[30] cm, Fläche _[1200] cm²
+```
+
+::: {.hint}
+Die freie Ecke des Rechtecks liegt auf der Hypotenuse. Beschreibe diese als Gerade.
+:::
+
+::: {.solution}
+Hypotenuse: $y = 60 - \frac34 x$. $A(x) = 60x - \frac34 x^2$, $A'(x) = 60 - \frac32 x = 0 \Rightarrow x = 40$, $y = 30$, $A = 1200$.
+:::
+
+**Aufgabe 18** ★★ 🚚 Die günstigste Geschwindigkeit
+
+```{math-exercise}
+#| label: k12-opt-sach-3
+#| field-labels: v, Kosten
+Eine Fahrt kostet bei der Durchschnittsgeschwindigkeit $v$ (in km/h) insgesamt $K(v) = \frac{1800}{v} + \frac{v}{2}$ Euro. Bei welcher Geschwindigkeit ist sie am günstigsten?
+
+$v =$ _[60] km/h, Kosten: _[60] €
+```
+
+::: {.hint}
+Schreibe den Bruch als Potenz und leite ab.
+:::
+
+::: {.solution}
+$K'(v) = -\frac{1800}{v^2} + \frac12 = 0 \Rightarrow v^2 = 3600 \Rightarrow v = 60$, $K(60) = 30 + 30 = 60$.
+:::
+
+**Aufgabe 19** ★★★ 📍 Kürzester Abstand
+
+```{math-exercise}
+#| label: k12-opt-sach-4
+#| field-labels: x, y
+Welcher Punkt der Geraden $y = 2x + 5$ liegt dem Ursprung am nächsten?
+
+$P($_[-2]$\mid$_[1]$)$
+```
+
+::: {.hint}
+Du darfst statt des Abstands sein Quadrat minimieren.
+:::
+
+::: {.solution}
+$d(x)^2 = x^2 + (2x + 5)^2 = 5x^2 + 20x + 25$, Ableitung $10x + 20 = 0 \Rightarrow x = -2$, $y = 1$.
+:::
+
+**Aufgabe 20** ★★ 📺 Streamingabo
+
+```{math-exercise}
+#| label: k12-opt-sach-5
+#| field-labels: Preis, Einnahmen
+Ein Streamingdienst hat bei $12$ € im Monat $5000$ Abos. Jeder Euro **Preissenkung** bringt $500$ Abos dazu. Welcher Preis bringt die größten monatlichen Einnahmen?
+
+Preis: _[11] €, Einnahmen: _[60500] €
+```
+
+::: {.hint}
+Nenne die Preissenkung $x$.
+:::
+
+::: {.solution}
+$E(x) = (12 - x)(5000 + 500x)$, $E'(x) = 1000 - 1000x = 0 \Rightarrow x = 1$. Preis $11$ €, Einnahmen $11 \cdot 5500 = 60\,500$ €.
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k12-opt-sach-6
+#| mode: numeric
+#| tolerance: 0.05
+Ein $100\,\text{cm}$ langer Draht wird zerschnitten: Aus einem Stück wird ein Quadrat gebogen, aus dem anderen ein Kreis. Wie lang muss das Stück für das **Quadrat** sein, damit beide Flächen zusammen **möglichst klein** sind? (2 Nachkommastellen)
+
+_[56.01] cm
+```
+
+::: {.hint}
+Stück $x$ für das Quadrat, Rest für den Umfang des Kreises.
+:::
+
+::: {.solution}
+$A(x) = \left(\frac x4\right)^2 + \frac{(100 - x)^2}{4\pi}$, $A'(x) = \frac x8 - \frac{100 - x}{2\pi} = 0 \Rightarrow x = \frac{400}{\pi + 4} \approx 56{,}01$.
 :::

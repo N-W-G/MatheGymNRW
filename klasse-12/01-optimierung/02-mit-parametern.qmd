@@ -5,15 +5,73 @@ engine: markdown
 niveau: lk
 ---
 
-Im Leistungskurs enthalten Optimierungsaufgaben oft einen **Parameter**, zum Beispiel eine allgemeine Länge $a$ statt einer festen Zahl. Man rechnet genauso wie sonst und behandelt den Parameter beim Ableiten wie eine Konstante. Das Ergebnis ist dann ein Term mit dem Parameter.
+Im Leistungskurs enthalten Optimierungsaufgaben oft einen **Parameter**, zum Beispiel eine allgemeine Länge $a$ statt einer festen Zahl. Man rechnet genauso wie sonst und behandelt den Parameter beim Ableiten wie eine Konstante. Das Ergebnis ist dann ein Term mit dem Parameter: eine Lösungsformel für **alle** Fälle auf einmal.
 
 ::: {.merke}
-Bei einer **Funktionenschar** $f_a$ wird nach $x$ abgeleitet; $a$ bleibt stehen. Am Ende prüfst du, für welche Werte von $a$ das Ergebnis sinnvoll ist (z. B. im Definitionsbereich liegt).
+Bei einer **Schar** wird nach $x$ abgeleitet; der Parameter bleibt stehen. Am Ende prüfen: Für welche Parameterwerte ist das Ergebnis sinnvoll?
 :::
 
-## Deine Aufgaben
+## 1 · Parameter in Sachsituationen
 
-**Aufgabe 1:** Einem gleichschenkligen Dreieck mit der Grundseite $2a$ und der Höhe $h$ wird ein Rechteck einbeschrieben, dessen eine Seite auf der Grundseite liegt. Die halbe Rechteckbreite sei $x$, dann ist die Rechteckhöhe $h\left(1 - \frac{x}{a}\right)$.
+### Vorgemacht
+
+Ein Rechteck hat den Umfang $u$. Wann ist seine Fläche maximal?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Rechnen mit Parameter"}
+$A = x \cdot y$ mit $2x + 2y = u$.
+
+::: {.schritt frage="Wie lautet die Zielfunktion?"}
+$A_u(x) = x\left(\frac u2 - x\right) = \frac u2 x - x^2$
+:::
+
+::: {.schritt frage="Was passiert beim Ableiten mit u?"}
+$A_u'(x) = \frac u2 - 2x = 0 \Rightarrow x = \frac u4$
+:::
+
+::: {.schritt}
+$A_u''(x) = -2 < 0$: Maximum $\frac{u^2}{16}$ – für jeden Umfang ein Quadrat.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr solve "derivative(x*(u/2-x),x)=0" x >}}
+2. Das Ergebnis in den Term einsetzen und vereinfachen. Achte darauf, dass $u$ vorher nicht mit einer Zahl belegt wurde.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe die Lösungsformel als Funktion: `bestes_x(u)` gibt die optimale Seitenlänge zum Umfang `u` zurück.
+
+```{py-exercise}
+#| label: k12-opt-py-parameter
+def bestes_x(u):
+    return 0
+
+print(bestes_x(40))
+
+## TESTS ##
+assert bestes_x(40) == 10, "Umfang 40: Seite 10"
+assert bestes_x(10) == 2.5, "Umfang 10: Seite 2,5"
+assert bestes_x(100) == 25, "Umfang 100: Seite 25"
+```
+::::
+
+:::: {.py-frei}
+Die Rastersuche braucht für jeden Parameterwert einen neuen Lauf. Vergleiche ihre Ergebnisse mit der Formel $\frac u4$.
+
+```{pyodide-python}
+for u in [20, 40, 60, 100]:
+    bestes = max(range(0, u * 5 + 1), key=lambda i: (i / 10) * (u / 2 - i / 10))
+    print("u =", u, " x =", bestes / 10, " u/4 =", u / 4)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ Einem gleichschenkligen Dreieck mit der Grundseite $2a$ und der Höhe $h$ wird ein Rechteck einbeschrieben, dessen eine Seite auf der Grundseite liegt. Die halbe Rechteckbreite sei $x$, dann ist die Rechteckhöhe $h\left(1 - \frac{x}{a}\right)$.
 
 Für welches $x$ wird der Flächeninhalt des Rechtecks maximal, und wie groß ist er?
 
@@ -26,14 +84,157 @@ größter Flächeninhalt: __[a*h/2]
 ```
 
 ::: {.hint}
-$A(x) = 2x \cdot h\left(1 - \frac xa\right) = 2hx - \frac{2h}{a}x^2$.
+Das Rechteck ist $2x$ breit.
 :::
 
 ::: {.solution}
-$A'(x) = 2h - \frac{4h}{a}x = 0 \Rightarrow x = \frac a2$. Dann $A = a \cdot h \cdot \frac12 = \frac{ah}{2}$ – genau die Hälfte der Dreiecksfläche.
+$A(x) = 2hx - \frac{2h}{a}x^2$, $A'(x) = 2h - \frac{4h}{a}x = 0 \Rightarrow x = \frac a2$. Dann $A = \frac{ah}{2}$ – genau die Hälfte der Dreiecksfläche.
 :::
 
-**Aufgabe 2:** Gegeben ist die Schar $f_a(x) = x^2 - 2ax + 3$ mit $a \in \mathbb{R}$. Bestimme die Extremstelle in Abhängigkeit von $a$ und den zugehörigen Funktionswert.
+**Aufgabe 2** ★ Weide an der Mauer
+
+```{math-exercise}
+#| label: k12-opt-param-3
+#| vars: A
+#| field-labels: x
+Eine rechteckige Weide an einer Mauer soll die Fläche $A$ haben ($x$: Seiten senkrecht zur Mauer). Die Zaunlänge ist $L(x) = 2x + \frac{A}{x}$. Für welches $x$ ist sie minimal?
+
+$x =$ __[sqrt(A/2)]
+```
+
+::: {.hint}
+$A$ ist hier eine Konstante.
+:::
+
+::: {.solution}
+$L'(x) = 2 - \frac{A}{x^2} = 0 \Rightarrow x = \sqrt{\frac A2}$ (positiv), $L''(x) > 0$.
+:::
+
+**Aufgabe 3** ★★ Schachtel aus beliebigem Blech
+
+```{math-exercise}
+#| label: k12-opt-param-4
+#| vars: a
+#| field-labels: x, V_max
+Aus einem quadratischen Blech der Seitenlänge $a$ wird durch Ausschneiden von Eckquadraten der Seitenlänge $x$ eine offene Schachtel gefaltet.
+
+Maximales Volumen bei $x =$ __[a/6]
+$V_{\max} =$ __[2*a**3/27]
+```
+
+::: {.hint}
+$V(x) = x(a - 2x)^2$. Die Ableitung hat zwei Nullstellen; nur eine liegt im Definitionsbereich.
+:::
+
+::: {.solution}
+$V'(x) = (a - 2x)(a - 6x) = 0$, sinnvoll ist $x = \frac a6$. $V = \frac a6 \cdot \left(\frac{2a}{3}\right)^2 = \frac{2a^3}{27}$. Für $a = 12$: $x = 2$, $V = 128$.
+:::
+
+**Aufgabe 4** ★★ Kiste mit beliebigem Volumen
+
+```{math-exercise}
+#| label: k12-opt-param-9
+#| mode: string_ci
+Für die offene Kiste mit quadratischer Grundfläche und Volumen $V$ ergibt sich minimaler Materialverbrauch bei der Grundkante $x = \sqrt[3]{2V}$. Wie verhält sich die Höhe $h = \frac{V}{x^2}$ zur Grundkante?
+
+A: $h = x$
+
+B: $h = \frac x2$
+
+C: Das hängt vom Volumen ab.
+
+Antwort: _[B]
+```
+
+::: {.hint}
+Drücke $V$ durch $x$ aus und setze ein.
+:::
+
+::: {.solution}
+Aus $x^3 = 2V$ folgt $V = \frac{x^3}{2}$, also $h = \frac{V}{x^2} = \frac x2$ – unabhängig vom Volumen.
+:::
+
+**Aufgabe 5** ★★★ Zielfläche vorgeben
+
+```{math-exercise}
+#| label: k12-opt-param-10
+#| field-labels: u
+#| zufall: |
+#|   k = 3..15
+#|   F = k*k
+#|   u = 4*k
+Wie groß muss der Umfang $u$ eines Rechtecks mindestens sein, damit die größtmögliche Fläche ${{F}}\,\text{m}^2$ erreicht?
+
+$u =$ _[{{u}}] m
+#| loesung
+Größte Fläche $\frac{u^2}{16} = {{F}} \Rightarrow u = {{u}}$.
+```
+
+::: {.hint}
+Nutze das Ergebnis aus dem Vorgemacht rückwärts.
+:::
+
+## 2 · Funktionenscharen
+
+### Vorgemacht
+
+Gegeben ist $f_a(x) = x^2 - 4ax$. Wo liegen die Tiefpunkte, und auf welcher Kurve?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Tiefpunkte einer Schar"}
+::: {.schritt}
+$f_a'(x) = 2x - 4a = 0 \Rightarrow x = 2a$, $f_a'' = 2 > 0$
+:::
+
+::: {.schritt}
+$f_a(2a) = -4a^2$, also $T_a(2a \mid -4a^2)$
+:::
+
+::: {.schritt frage="Wie wird man den Parameter los?"}
+**Ortskurve:** $x = 2a \Rightarrow a = \frac x2$, einsetzen: $y = -4 \cdot \frac{x^2}{4} = -x^2$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr solve "derivative(x^2-4*a*x,x)=0" x >}}
+2. Für die Ortskurve nach $a$ auflösen: {{< tr solve "x=2*a" a >}} und in den y-Wert einsetzen.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Gib den Tiefpunkt von $f_a$ als Paar `(x, y)` zurück.
+
+```{py-exercise}
+#| label: k12-opt-py-schar
+def tiefpunkt(a):
+    x = 0
+    y = 0
+    return (x, y)
+
+print(tiefpunkt(3))
+
+## TESTS ##
+assert tiefpunkt(1) == (2, -4), "a = 1"
+assert tiefpunkt(3) == (6, -36), "a = 3"
+assert tiefpunkt(-2) == (-4, -16), "a = -2"
+```
+::::
+
+:::: {.py-frei}
+Die Tiefpunkte verschiedener Scharkurven: Prüfe, ob sie alle $y = -x^2$ erfüllen.
+
+```{pyodide-python}
+for a in [-2, -1, 0, 1, 2, 3]:
+    x, y = 2 * a, -4 * a**2
+    print("a =", a, " T =", (x, y), " -x^2 =", -x**2)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Gegeben ist die Schar $f_a(x) = x^2 - 2ax + 3$ mit $a \in \mathbb{R}$. Bestimme die Extremstelle in Abhängigkeit von $a$ und den zugehörigen Funktionswert.
 
 ```{math-exercise}
 #| label: k12-opt-param-2
@@ -44,9 +245,85 @@ Funktionswert $f_a(x_E) =$ __[3 - a**2]
 ```
 
 ::: {.hint}
-$f_a'(x) = 2x - 2a$.
+Leite nach $x$ ab.
 :::
 
 ::: {.solution}
-$f_a'(x) = 2x - 2a = 0 \Rightarrow x = a$; $f_a''(x) = 2 > 0$ → Tiefpunkt. $f_a(a) = a^2 - 2a^2 + 3 = 3 - a^2$.
+$f_a'(x) = 2x - 2a = 0 \Rightarrow x = a$; $f_a''(x) = 2 > 0$ → Tiefpunkt. $f_a(a) = 3 - a^2$.
+:::
+
+**Aufgabe 7** ★★ Ortskurve
+
+```{math-exercise}
+#| label: k12-opt-param-7
+#| vars: x
+Die Tiefpunkte der Schar $f_a(x) = x^2 - 2ax + 3$ liegen bei $T_a(a \mid 3 - a^2)$. Gib die Gleichung der Ortskurve an.
+
+$y =$ __[3 - x**2]
+```
+
+::: {.hint}
+Löse die x-Koordinate nach $a$ auf und setze ein.
+:::
+
+::: {.solution}
+$x = a$, also $y = 3 - x^2$.
+:::
+
+**Aufgabe 8** ★★ Schar dritten Grades
+
+```{math-exercise}
+#| label: k12-opt-param-5
+#| vars: a
+#| field-labels: x_H, y_H
+Bestimme für $a > 0$ den Hochpunkt von $f_a(x) = x^3 - 3a^2x$.
+
+$H($__[-a]$\mid$__[2*a**3]$)$
+```
+
+::: {.hint}
+Es gibt zwei Stellen mit waagerechter Tangente. Prüfe mit der zweiten Ableitung.
+:::
+
+::: {.solution}
+$f_a'(x) = 3x^2 - 3a^2 = 0 \Rightarrow x = \pm a$. $f_a''(-a) = -6a < 0$: Hochpunkt, $f_a(-a) = 2a^3$.
+:::
+
+**Aufgabe 9** ★★★ Parameter gesucht
+
+```{math-exercise}
+#| label: k12-opt-param-6
+#| field-labels: a
+#| zufall: |
+#|   a = {2, 4, 6, 8, 10, 12}
+#|   M = a*a//4 + a
+Für welches $a > 0$ hat $f_a(x) = -x^2 + ax + a$ den größten Funktionswert ${{M}}$?
+
+$a =$ _[{{a}}]
+#| loesung
+Maximum bei $x = \frac a2$ mit $\frac{a^2}{4} + a = {{M}}$. Die positive Lösung ist $a = {{a}}$.
+```
+
+::: {.hint}
+Bestimme zuerst den Scheitelwert in Abhängigkeit von $a$.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k12-opt-param-8
+#| vars: a
+#| field-labels: x, Abstand
+Welcher Punkt der Parabel $y = x^2$ liegt dem Punkt $(0 \mid a)$ am nächsten? Es sei $a > \frac12$; gib die **positive** x-Koordinate und den Abstand an.
+
+$x =$ __[sqrt(a - 1/2)]
+Abstand: __[sqrt(a - 1/4)]
+```
+
+::: {.hint}
+Minimiere das Quadrat des Abstands. Mit der Substitution $u = x^2$ wird es leichter.
+:::
+
+::: {.solution}
+$d^2 = u + (u - a)^2$ mit $u = x^2$. Ableitung nach $u$: $1 + 2(u - a) = 0 \Rightarrow u = a - \frac12$. Also $x = \sqrt{a - \frac12}$ und $d^2 = a - \frac14$.
 :::
