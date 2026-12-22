@@ -1,15 +1,10 @@
 ---
-title: "Die natürliche Exponentialfunktion"
-description: "e^x – die Funktion, die ihre eigene Ableitung ist."
+title: "Die e-Funktion und ihre Ableitung"
+description: "Die Zahl e, Ableiten mit linearer innerer Funktion, Tangenten."
 engine: markdown
 ---
 
-::: {.merke}
-- $e \approx 2{,}71828$ ist die **Eulersche Zahl**. Für $f(x) = e^x$ gilt: $f'(x) = e^x$.
-- $(e^{kx})' = k \cdot e^{kx}$, $\;(a \cdot e^{kx})' = ak \cdot e^{kx}$.
-- $e^x > 0$ für alle $x$; der **natürliche Logarithmus** $\ln$ ist die Umkehrung: $e^{\ln a} = a$.
-- Gleichungen: $e^{2x} = 5 \Rightarrow 2x = \ln 5 \Rightarrow x = \frac{\ln 5}{2}$.
-:::
+Wachstum ist oft **proportional zum Bestand**: Je mehr da ist, desto schneller wird es mehr. Gesucht ist also eine Funktion, deren Steigung zu ihrem Wert passt. In dieser Lektion findest du sie und leitest sie ab.
 
 ```{plotter}
 #| bereich: -4, 3, -1, 8
@@ -19,107 +14,551 @@ engine: markdown
 f(x) = e^x
 ```
 
-## Deine Aufgaben
+## 1 · Die Zahl e
 
-**Aufgabe 1:** Leite ab: $f(x) = 3e^{2x}$.
+Die Steigung von $a^x$ an der Stelle $0$ näherst du mit dem Differenzenquotienten $\frac{a^h - 1}{h}$ für kleines $h$ an. Für $a = 2$ kommt etwa $0{,}693$ heraus, für $a = 3$ etwa $1{,}099$. Dazwischen liegt eine Basis mit Steigung genau $1$: die **Eulersche Zahl** $e \approx 2{,}71828$.
+
+::: {.merke}
+- $f(x) = e^x$ ist die **natürliche Exponentialfunktion**.
+- Sie ist ihre eigene Ableitung: $f'(x) = e^x$.
+- $e^0 = 1$ und $e^x \gt 0$ für alle $x$.
+:::
+
+### Vorgemacht
+
+Suche die Basis $a$ zwischen $2$ und $3$, bei der $a^x$ an der Stelle $0$ die Steigung $1$ hat.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Die Basis einschachteln"}
+Wir rechnen mit $h = 0{,}001$.
+
+::: {.schritt frage="Ist 2,5 zu klein oder zu groß?"}
+$\frac{2{,}5^{0{,}001} - 1}{0{,}001} \approx 0{,}917 \lt 1$: Die Basis muss **größer** sein.
+:::
+
+::: {.schritt}
+$a = 2{,}75$ liefert $\approx 1{,}012 \gt 1$. Also liegt $a$ zwischen $2{,}5$ und $2{,}75$.
+:::
+
+::: {.schritt}
+Weiter halbieren führt zu $a \approx 2{,}717$. Mit kleinerem $h$ nähert sich der Wert $e$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Steigung von $2^x$ bei $0$: {{< tr ableitung-stelle "2^x" x 0 >}}, als Dezimalzahl mit {{< tr dezimal >}}.
+2. Dasselbe mit anderen Basen probieren, bis fast $1$ herauskommt.
+3. Kontrolle: Beim Basiswert $e$ (eigene Taste) ist die Steigung genau $1$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `steigung`: Sie gibt den Differenzenquotienten von $a^x$ an der Stelle $0$ zurück.
+
+```{py-exercise}
+#| label: k13-efkt-py-steigung
+def steigung(a, h):
+    # gib den Differenzenquotienten zurück
+    return 0
+
+print(steigung(2, 0.001), steigung(3, 0.001))
+
+## TESTS ##
+assert abs(steigung(2, 0.001) - 0.693387) < 0.00001, "Basis 2, h = 0,001"
+assert abs(steigung(3, 0.001) - 1.099216) < 0.00001, "Basis 3, h = 0,001"
+assert abs(steigung(10, 0.1) - 2.589254) < 0.00001, "Basis 10, h = 0,1"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus. Welche Basis liegt am nächsten an Steigung $1$? Ändere danach die Liste.
+
+```{pyodide-python}
+h = 0.001
+for a in [2.5, 2.6, 2.7, 2.8]:
+    print(a, round((a**h - 1) / h, 4))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Differenzenquotient
+
+```{math-exercise}
+#| label: k13-efkt-abl-1
+#| varianten: 15
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {2, 3, 4, 5, 10}
+#|   h = {0.1, 0.01, 0.001}
+#|   m = round((a^h - 1) / h, 4)
+Berechne $\dfrac{ {{a}}^h - 1}{h}$ für $h = {{h}}$ (4 Nachkommastellen).
+
+_[{{m}}]
+#| loesung
+$\dfrac{ {{a}}^{ {{h}} } - 1}{ {{h}} } \approx {{m}}$.
+```
+
+::: {.hint}
+Erst die Potenz, dann $1$ abziehen, dann durch $h$ teilen.
+:::
+
+**Aufgabe 2** ★ Wert und Steigung
+
+```{math-exercise}
+#| label: k13-efkt-abl-2
+#| varianten: 6
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: f(a), Steigung
+#| zufall: |
+#|   a = {2, 3, -1, -2, 0.5, 1.5}
+#|   y = round(2.718281828459045^a, 3)
+$f(x) = e^x$. Gib Funktionswert und Steigung an der Stelle $x = {{a}}$ an (3 Nachkommastellen).
+
+$f({{a}}) \approx$ _[{{y}}], $\;f'({{a}}) \approx$ _[{{y}}]
+#| loesung
+Weil $f' = f$ gilt, sind beide Werte gleich: $e^{ {{a}} } \approx {{y}}$.
+```
+
+::: {.hint}
+Was ist die Ableitung von $e^x$?
+:::
+
+**Aufgabe 3** ★★ Summe ableiten
+
+```{math-exercise}
+#| label: k13-efkt-abl-3
+#| vars: x
+#| zufall: |
+#|   c = 2..9
+#|   d = 2..9
+$f(x) = {{c}}e^x + {{d}}x$
+
+$f'(x) =$ __[{{c}}*e^x + {{d}}]
+#| loesung
+Der Faktor ${{c}}$ bleibt stehen, $({{d}}x)' = {{d}}$. Also $f'(x) = {{c}}e^x + {{d}}$.
+```
+
+::: {.hint}
+Jeden Summanden einzeln ableiten.
+:::
+
+**Aufgabe 4** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k13-efkt-abl-4
+#| mode: string_ci
+Lea rechnet: $(e^x)' = x \cdot e^{x-1}$. Warum ist das falsch?
+
+A: Die Potenzregel gilt nur, wenn $x$ in der Basis steht, hier steht $x$ im Exponenten.
+
+B: Sie hat vergessen, mit $e$ zu multiplizieren; sonst stimmt die Potenzregel.
+
+C: Die Ableitung einer Potenz ist immer $0$.
+
+Antwort (A, B oder C): _[A]
+```
+
+::: {.hint}
+Vergleiche $x^3$ und $3^x$: Wo steht die Variable?
+:::
+
+::: {.solution}
+A: Die Potenzregel $(x^n)' = n x^{n-1}$ braucht die Variable unten. Bei $e^x$ gilt $(e^x)' = e^x$.
+:::
+
+**Aufgabe 5** ★★★ Ausgabe deuten
+
+```text
+a = 2.71   Steigung 0.9974
+a = 2.72   Steigung 1.0011
+```
+
+```{math-exercise}
+#| label: k13-efkt-abl-5
+#| mode: string_ci
+Die Steigungen bei $0$ wurden mit kleinem $h$ berechnet. Was folgt daraus?
+
+A: $e$ ist größer als $2{,}72$. B: $e$ liegt zwischen $2{,}71$ und $2{,}72$. C: $e$ ist genau $2{,}715$.
+
+Antwort (A, B oder C): _[B]
+```
+
+::: {.hint}
+Bei welcher Basis ist die Steigung genau $1$?
+:::
+
+::: {.solution}
+B: Die Steigung $1$ liegt zwischen den beiden Werten.
+:::
+
+## 2 · Ableiten mit linearer innerer Funktion
+
+Steht im Exponenten nicht nur $x$, sondern etwa $2x$ oder $-0{,}5x + 1$, wird zusätzlich mit der Ableitung dieses Ausdrucks multipliziert.
+
+::: {.merke}
+- $(e^{kx + c})' = k \cdot e^{kx + c}$
+- $(a \cdot e^{kx})' = a k \cdot e^{kx}$
+- Der Exponent bleibt unverändert.
+:::
+
+### Vorgemacht
+
+Leite ab: $f(x) = 4e^{0{,}5x} + e^{-2x}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Summand für Summand"}
+::: {.schritt frage="Wie lautet die innere Ableitung im ersten Summanden?"}
+$(0{,}5x)' = 0{,}5$, also $(4e^{0{,}5x})' = 4 \cdot 0{,}5 \cdot e^{0{,}5x} = 2e^{0{,}5x}$.
+:::
+
+::: {.schritt}
+$(e^{-2x})' = -2e^{-2x}$.
+:::
+
+::: {.schritt}
+$f'(x) = 2e^{0{,}5x} - 2e^{-2x}$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr ableitung "4*e^(0.5x)+e^(-2x)" x >}}
+
+Das Gerät schreibt die Summanden manchmal in anderer Reihenfolge oder klammert aus. Beides ist dasselbe.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Die Ableitung von $a \cdot e^{kx}$ hat wieder die Form $b \cdot e^{kx}$. Ergänze `ableiten`: Sie gibt das Paar `(b, k)` zurück.
+
+```{py-exercise}
+#| label: k13-efkt-py-ableiten
+def ableiten(a, k):
+    # gib (neuer Vorfaktor, k) zurück
+    return (a, k)
+
+print(ableiten(4, 0.5))
+
+## TESTS ##
+assert ableiten(4, 0.5) == (2.0, 0.5), "4·e^(0,5x)"
+assert ableiten(1, -2) == (-2, -2), "e^(-2x)"
+assert ableiten(5, -0.5) == (-2.5, -0.5), "5·e^(-0,5x)"
+assert ableiten(7, 0) == (0, 0), "Konstante Funktion"
+```
+::::
+
+:::: {.py-frei}
+So prüfst du eine Ableitung numerisch: links steht der Differenzenquotient, rechts deine Formel. Ändere beide für eine andere Funktion.
+
+```{pyodide-python}
+from math import exp
+
+def f(x):
+    return 3 * exp(2 * x)
+
+h = 0.000001
+for x in [0, 0.5, 1]:
+    quotient = (f(x + h) - f(x - h)) / (2 * h)
+    print(x, round(quotient, 3), round(6 * exp(2 * x), 3))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Nur der Exponent
+
+```{math-exercise}
+#| label: k13-efkt-abl-6
+#| varianten: 10
+#| vars: x
+#| zufall: |
+#|   k = {2, 3, 4, 5, 6, 7, -2, -3, -4, -5}
+$f(x) = e^{ {{k}}x}$
+
+$f'(x) =$ __[{{k}}*e^({{k}}*x)]
+#| loesung
+Innere Ableitung ${{k}}$, also $f'(x) = {{k}}e^{ {{k}}x}$.
+```
+
+::: {.hint}
+Der Faktor vor $x$ im Exponenten wandert nach vorne.
+:::
+
+**Aufgabe 7** ★ Mit Vorfaktor
 
 ```{math-exercise}
 #| label: k13-efkt-1
 #| vars: x
+$f(x) = 3e^{2x}$
+
 $f'(x) =$ __[6*e^(2*x)]
 ```
 
 ::: {.hint}
-Kettenregel: innere Ableitung 2.
+Vorfaktor mal innere Ableitung.
 :::
 
 ::: {.solution}
-$6e^{2x}$.
+$f'(x) = 3 \cdot 2 \cdot e^{2x} = 6e^{2x}$.
 :::
 
-::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Für $f_k(x) = x \cdot e^{kx}$ ($k \ne 0$): Bestimme die Extremstelle in Abhängigkeit von $k$.
-
-*Unterschied zum GK:* Funktionenschar mit Parameter $k$ und Produktregel.
-
-```{math-exercise}
-#| label: k13-efkt-1-lk
-#| vars: k
-$x_E =$ __[-1/k]
-```
-
-::: {.hint}
-$f_k'(x) = e^{kx}(1 + kx)$.
-:::
-
-::: {.solution}
-$1 + kx = 0 \Rightarrow x = -\frac1k$.
-:::
-:::
-
-**Aufgabe 2:** Löse: $e^x = 20$ (3 Nachkommastellen).
-
-```{math-exercise}
-#| label: k13-efkt-2
-#| mode: numeric
-#| tolerance: 0.002
-$x \approx$ _[2.996]
-```
-
-::: {.hint}
-$x = \ln 20$.
-:::
-
-::: {.solution}
-$\approx 2{,}996$.
-:::
-
-**Aufgabe 3:** Leite ab: $g(x) = 5e^{-0{,}5x}$.
+**Aufgabe 8** ★★ Negativer Exponent
 
 ```{math-exercise}
 #| label: k13-efkt-3
 #| vars: x
-__[-2.5*e^(-0.5*x)]
+$g(x) = 5e^{-0{,}5x}$
+
+$g'(x) =$ __[-2.5*e^(-0.5*x)]
 ```
 
 ::: {.hint}
-Faktor $-0{,}5$.
+Das Vorzeichen gehört zur inneren Ableitung.
 :::
 
 ::: {.solution}
-$-2{,}5e^{-0{,}5x}$.
+$g'(x) = 5 \cdot (-0{,}5) \cdot e^{-0{,}5x} = -2{,}5e^{-0{,}5x}$.
 :::
 
-**Aufgabe 4:** Ein Medikament wird abgebaut: $m(t) = 200e^{-0{,}1t}$ (mg, Stunden). Wie viel ist nach 10 h noch vorhanden (ganze mg)?
+**Aufgabe 9** ★★ Zwei Summanden
 
 ```{math-exercise}
-#| label: k13-efkt-4
+#| label: k13-efkt-abl-7
+#| vars: x
+#| zufall: |
+#|   a = 2..6
+#|   k = 2..5
+#|   c = 1..8
+#|   d = 2..7
+#|   p = a*k
+#|   q = 2*d
+$f(x) = {{a}}e^{ {{k}}x + {{c}}} + {{d}}x^2$
+
+$f'(x) =$ __[{{p}}*e^({{k}}*x + {{c}}) + {{q}}*x]
+#| loesung
+$({{a}}e^{ {{k}}x + {{c}}})' = {{p}}e^{ {{k}}x + {{c}}}$ und $({{d}}x^2)' = {{q}}x$.
+```
+
+::: {.hint}
+Der ganze Exponent bleibt stehen; abgeleitet wird er nur für den Faktor davor.
+:::
+
+**Aufgabe 10** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k13-efkt-abl-8
+#| field-labels: a, k
+#| zufall: |
+#|   a = 2..9
+#|   k = {2, 3, 4, 5, -2, -3}
+#|   m = a*k
+Von $f(x) = a \cdot e^{kx}$ weißt du: $f(0) = {{a}}$ und $f'(0) = {{m}}$. Bestimme $a$ und $k$.
+
+$a =$ _[{{a}}], $\;k =$ _[{{k}}]
+#| loesung
+$f(0) = a = {{a}}$ und $f'(0) = a \cdot k = {{m}}$, also $k = {{k}}$.
+```
+
+::: {.hint}
+Was ergibt $e^0$?
+:::
+
+## 3 · Steigung und Tangente
+
+Mit der Ableitung bekommst du die Steigung in jedem Punkt, und damit die Tangente.
+
+::: {.merke}
+**Tangente** an der Stelle $x_0$: $y = m x + n$ mit $m = f'(x_0)$ und $n = f(x_0) - m \cdot x_0$.
+:::
+
+### Vorgemacht
+
+Bestimme die Tangente an $f(x) = 2e^{0{,}5x}$ an der Stelle $x_0 = 1$ (3 Nachkommastellen).
+
+::: {.weg-hand}
+::: {.schrittweise titel="Tangente"}
+::: {.schritt frage="Welche zwei Werte brauchst du?"}
+$f(1) = 2e^{0{,}5} \approx 3{,}297$ und $f'(x) = e^{0{,}5x}$, also $m = f'(1) = e^{0{,}5} \approx 1{,}649$.
+:::
+
+::: {.schritt}
+$n = f(1) - m \cdot 1 \approx 3{,}297 - 1{,}649 = 1{,}649$
+:::
+
+::: {.schritt}
+$y \approx 1{,}649x + 1{,}649$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr tangente "2*e^(0.5x)" x 1 >}}
+
+Dezimalwerte bekommst du mit {{< tr dezimal >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `tangente`: Sie bekommt $f$, die Ableitung `df` und die Stelle und gibt `(m, n)` zurück.
+
+```{py-exercise}
+#| label: k13-efkt-py-tangente
+from math import exp
+
+def tangente(f, df, x0):
+    m = 0
+    n = 0
+    return (m, n)
+
+print(tangente(lambda x: 2 * exp(0.5 * x), lambda x: exp(0.5 * x), 1))
+
+## TESTS ##
+m, n = tangente(lambda x: 2 * exp(0.5 * x), lambda x: exp(0.5 * x), 1)
+assert abs(m - 1.648721) < 0.0001 and abs(n - 1.648721) < 0.0001, "Beispiel aus dem Vorgemacht"
+m, n = tangente(exp, exp, 0)
+assert m == 1 and n == 1, "e^x an der Stelle 0"
+m, n = tangente(lambda x: x**2, lambda x: 2 * x, 3)
+assert m == 6 and n == -9, "x^2 an der Stelle 3"
+```
+::::
+
+:::: {.py-frei}
+Wie gut passt eine Gerade zur Kurve? Hier die Tangente an $e^x$ bei $0$. Probiere größere Abstände.
+
+```{pyodide-python}
+from math import exp
+
+for x in [1, 0.5, 0.1, 0.01]:
+    print(x, "Kurve", round(exp(x), 5), "Tangente", 1 + x)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ An der Stelle 0
+
+```{math-exercise}
+#| label: k13-efkt-abl-9
+#| field-labels: f(0), Steigung
+#| zufall: |
+#|   a = 2..6
+#|   k = {2, 3, 4, -2, -3}
+#|   d = 1..9
+#|   y = a + d
+#|   m = a*k
+$f(x) = {{a}}e^{ {{k}}x} + {{d}}$
+
+$f(0) =$ _[{{y}}], $\;f'(0) =$ _[{{m}}]
+#| loesung
+$f(0) = {{a}} + {{d}} = {{y}}$, $f'(x) = {{m}}e^{ {{k}}x}$, also $f'(0) = {{m}}$.
+```
+
+::: {.hint}
+Denk an $e^0 = 1$.
+:::
+
+**Aufgabe 12** ★ Tangente am Start
+
+```{math-exercise}
+#| label: k13-efkt-abl-10
+#| varianten: 8
+#| field-labels: m, n
+#| zufall: |
+#|   k = {2, 3, 4, 5, 6, -2, -3, -4}
+Tangente an $f(x) = e^{ {{k}}x}$ an der Stelle $0$: $y = mx + n$.
+
+$m =$ _[{{k}}], $\;n =$ _[1]
+#| loesung
+$m = f'(0) = {{k}}$ und $n = f(0) = 1$.
+```
+
+::: {.hint}
+Die Stelle ist $0$, also ist $n$ der Funktionswert dort.
+:::
+
+**Aufgabe 13** ★★ Tangente an $e^x$
+
+```{math-exercise}
+#| label: k13-efkt-abl-11
+#| varianten: 5
 #| mode: numeric
-#| tolerance: 0.5
-_[74] mg
+#| tolerance: 0.005
+#| field-labels: m, n
+#| zufall: |
+#|   a = {1, 2, 3, -1, -2}
+#|   m = round(2.718281828459045^a, 3)
+#|   n = round(2.718281828459045^a * (1 - a), 3)
+Tangente an $f(x) = e^x$ an der Stelle $x_0 = {{a}}$ (3 Nachkommastellen).
+
+$y =$ _[{{m}}] $\cdot x + ($_[{{n}}]$)$
+#| loesung
+$m = e^{ {{a}} } \approx {{m}}$ und $n = f({{a}}) - m \cdot ({{a}}) \approx {{n}}$.
 ```
 
 ::: {.hint}
-$200e^{-1}$.
+Steigung und Funktionswert sind hier gleich groß.
 :::
 
-::: {.solution}
-$\approx 73{,}6 \approx 74\,\text{mg}$.
-:::
+**Aufgabe 14** ★★ Steigung im Sachzusammenhang
 
-**Aufgabe 5:** ⭐ Halbwertszeit von $m(t) = 200e^{-0{,}1t}$? (2 Nachkommastellen)
+Eine Bakterienkultur bedeckt $A(t) = 3e^{0{,}4t}$ cm² ($t$ in Stunden).
 
 ```{math-exercise}
-#| label: k13-efkt-5
+#| label: k13-efkt-abl-12
 #| mode: numeric
 #| tolerance: 0.01
-_[6.93] h
+Wie schnell wächst die Fläche nach $5$ Stunden (in cm² pro Stunde, 2 Nachkommastellen)?
+
+_[8.87] cm²/h
 ```
 
 ::: {.hint}
-$e^{-0{,}1t} = 0{,}5$.
+„Wie schnell“ fragt nach der Ableitung.
 :::
 
 ::: {.solution}
-$t = \frac{\ln 2}{0{,}1} \approx 6{,}93\,\text{h}$.
+$A'(t) = 1{,}2e^{0{,}4t}$, also $A'(5) = 1{,}2e^2 \approx 8{,}87$.
+:::
+
+**Aufgabe 15** ★★★ Tangente durch den Ursprung
+
+```{math-exercise}
+#| label: k13-efkt-abl-13
+#| varianten: 8
+#| zufall: |
+#|   k = 2..9
+Eine Tangente an $f(x) = e^{ {{k}}x}$ geht durch den Ursprung. An welcher Stelle $x_0$ berührt sie den Graphen?
+
+$x_0 =$ _[1/{{k}}]
+#| loesung
+Durch den Ursprung heißt $n = 0$, also $f(x_0) = f'(x_0) \cdot x_0$: $e^{ {{k}}x_0} = {{k}}x_0 \cdot e^{ {{k}}x_0}$. Da $e^{ {{k}}x_0} \gt 0$, folgt ${{k}}x_0 = 1$.
+```
+
+::: {.hint}
+Setze $n = 0$ in die Formel aus dem Merkkasten ein. Durch $e^{kx_0}$ darfst du teilen.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k13-efkt-abl-14
+#| varianten: 5
+#| zufall: |
+#|   k = {2, 4, 5, 8, 10}
+Die Tangenten an $f(x) = e^{ {{k}}x}$ und $g(x) = e^{-{{k}}x}$ an der Stelle $0$ bilden mit der $x$-Achse ein Dreieck. Wie groß ist sein Flächeninhalt?
+
+$A =$ _[1/{{k}}]
+#| loesung
+Die Tangenten sind $y = {{k}}x + 1$ und $y = -{{k}}x + 1$. Grundseite $\frac{2}{ {{k}} }$, Höhe $1$, also $A = \frac{1}{ {{k}} }$.
+```
+
+::: {.hint}
+Zeichne beide Geraden und bestimme ihre Nullstellen.
 :::

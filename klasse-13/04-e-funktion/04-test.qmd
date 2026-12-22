@@ -1,0 +1,148 @@
+---
+title: "Test: e-Funktion"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Ableiten** (2 P.)
+
+Leite ab: $f(x) = 4e^{3x}$ und $g(x) = e^{-x} + 5x$.
+
+```{math-exercise}
+#| label: k13-efkt-test-1
+#| thema: klasse-13/04-e-funktion/01-ableitung
+#| vars: x
+#| field-labels: f', g'
+$f'(x) =$ __[12*e^(3*x)]
+
+$g'(x) =$ __[-e^(-x) + 5]
+```
+
+::: {.solution}
+$f'(x) = 12e^{3x}$, $g'(x) = -e^{-x} + 5$.
+:::
+
+**Aufgabe 2 – Tangente** (2 P.)
+
+Bestimme die Tangente $y = mx + n$ an $f(x) = 3e^{2x}$ an der Stelle $0$.
+
+```{math-exercise}
+#| label: k13-efkt-test-2
+#| thema: klasse-13/04-e-funktion/01-ableitung
+#| field-labels: m, n
+$m =$ _[6], $\;n =$ _[3]
+```
+
+::: {.solution}
+$f'(0) = 6$, $f(0) = 3$.
+:::
+
+**Aufgabe 3 – Gleichungen** (2 P.)
+
+Löse auf 3 Nachkommastellen: $2e^{x} = 14$ und $e^{0{,}5x} - 1 = 8$.
+
+```{math-exercise}
+#| label: k13-efkt-test-3
+#| thema: klasse-13/04-e-funktion/02-ln
+#| mode: numeric
+#| tolerance: 0.002
+#| field-labels: erste, zweite
+$x \approx$ _[1.946], $\;x \approx$ _[4.394]
+```
+
+::: {.solution}
+$x = \ln 7$ und $x = 2\ln 9$.
+:::
+
+**Aufgabe 4 – Tiefpunkt** (2 P.)
+
+Bestimme den Tiefpunkt von $f(x) = e^x - 4x$ (2 Nachkommastellen).
+
+```{math-exercise}
+#| label: k13-efkt-test-4
+#| thema: klasse-13/04-e-funktion/02-ln
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: x, y
+$T($_[1.39]$\mid$_[-1.55]$)$
+```
+
+::: {.solution}
+$f'(x) = e^x - 4 = 0 \Rightarrow x = \ln 4$, $f(\ln 4) = 4 - 4\ln 4$.
+:::
+
+**Aufgabe 5 – Verfahren** (2 P.)
+
+Ein Gradientenabstieg für $f(x) = e^x - 3x$ startet bei $x_0 = 0$ mit $\eta = 0{,}2$.
+
+```{math-exercise}
+#| label: k13-efkt-test-5
+#| thema: klasse-13/04-e-funktion/02-ln
+#| field-labels: f'(0), x1
+$f'(0) =$ _[-2], $\;x_1 =$ _[0.4]
+```
+
+::: {.solution}
+$f'(x) = e^x - 3$, also $f'(0) = -2$ und $x_1 = 0 - 0{,}2 \cdot (-2) = 0{,}4$.
+:::
+
+**Aufgabe 6 – Zerfall** (2 P.)
+
+Eine Messgröße fällt nach $N(t) = 800e^{-0{,}05t}$ ($t$ in Tagen).
+
+```{math-exercise}
+#| label: k13-efkt-test-6
+#| thema: klasse-13/04-e-funktion/03-wachstum
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: N(8), Halbwertszeit
+Bestand nach $8$ Tagen (1 Nachkommastelle): _[536.3]
+
+Halbwertszeit (1 Nachkommastelle): _[13.9] Tage
+```
+
+::: {.solution}
+$N(8) = 800e^{-0{,}4} \approx 536{,}3$ und $T = \frac{\ln 2}{0{,}05} \approx 13{,}9$.
+:::
+
+**Aufgabe 7 – Begrenztes Wachstum** 🌱 (2 P.)
+
+Eine Pflanze ist $20$ cm hoch und kann höchstens $150$ cm erreichen. Sie wächst begrenzt mit $k = 0{,}1$ (pro Woche).
+
+```{math-exercise}
+#| label: k13-efkt-test-7
+#| thema: klasse-13/04-e-funktion/03-wachstum
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Höhe, Zuwachsrate
+Höhe nach $10$ Wochen (1 Nachkommastelle): _[102.2] cm
+
+Wachstumsgeschwindigkeit am Anfang: _[13] cm pro Woche
+```
+
+::: {.solution}
+$h(t) = 150 - 130e^{-0{,}1t}$, $h(10) \approx 102{,}2$, $h'(0) = 0{,}1 \cdot 130 = 13$.
+:::
+
+**Aufgabe 8 – Begründen** (1 P.)
+
+```{math-exercise}
+#| label: k13-efkt-test-8
+#| thema: klasse-13/04-e-funktion/02-ln
+#| mode: string_ci
+Warum hat $e^x = -2$ keine Lösung?
+
+A: Weil $e$ keine ganze Zahl ist. B: Weil $e^x$ für jedes $x$ positiv ist. C: Weil $x$ dann negativ wäre.
+
+Antwort (A, B oder C): _[B]
+```
+
+::: {.solution}
+B.
+:::
+
+:::
