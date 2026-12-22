@@ -1,0 +1,156 @@
+---
+title: "Eingangstest: Was bringst du aus der EF mit?"
+description: "Wiederholungstest zur Einführungsphase: Ableiten, Kurvendiskussion, Vektoren und Geraden."
+test: eingang
+zeit: 30
+engine: markdown
+---
+
+Hier testest du, was du aus der EF für die Q1 mitbringst. Nach der Abgabe siehst du, was du noch einmal wiederholen solltest, ganz ohne Note. Brüche tippst du so: `1/8`. Dezimalzahlen gehen mit Komma oder Punkt. Potenzen tippst du so: `x^3`. Du hast 30 Minuten, wenn du die Uhr startest.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Ableiten**
+
+```{math-exercise}
+#| label: k12-grund-ein-1
+#| vars: x
+#| field-labels: f', f''
+#| thema: klasse-11/04-ableitung/03-ableitungsregeln
+$f(x) = 3x^4 - 5x^2 + 7x - 2$
+
+$f'(x) =$ __[12*x^3 - 10*x + 7]
+
+$f''(x) =$ __[36*x^2 - 10]
+```
+
+::: {.solution}
+Summandenweise mit der Potenzregel: $f'(x) = 12x^3 - 10x + 7$, $\;f''(x) = 36x^2 - 10$.
+:::
+
+**Aufgabe 2 – Tangente**
+
+```{math-exercise}
+#| label: k12-grund-ein-2
+#| field-labels: m, b
+#| thema: klasse-11/04-ableitung/04-tangente-normale
+Bestimme die Tangente $t(x) = mx + b$ an $f(x) = x^2 - 3x$ an der Stelle $x = 4$.
+
+$m =$ _[5], $b =$ _[-16]
+```
+
+::: {.solution}
+$m = f'(4) = 5$, Berührpunkt $(4 \mid 4)$, also $4 = 5 \cdot 4 + b$.
+:::
+
+**Aufgabe 3 – Extrempunkte**
+
+```{math-exercise}
+#| label: k12-grund-ein-3
+#| field-labels: HP x, HP y, TP x, TP y
+#| thema: klasse-11/05-kurvendiskussion/01-extrempunkte
+Bestimme die Extrempunkte von $f(x) = x^3 - 3x^2 - 9x + 1$.
+
+Hochpunkt $($_[-1]$\mid$_[6]$)$
+
+Tiefpunkt $($_[3]$\mid$_[-26]$)$
+```
+
+::: {.solution}
+$f'(x) = 3(x - 3)(x + 1)$, $\;f''(x) = 6x - 6$.
+:::
+
+**Aufgabe 4 – Wendepunkt**
+
+```{math-exercise}
+#| label: k12-grund-ein-4
+#| field-labels: x, y
+#| thema: klasse-11/05-kurvendiskussion/02-wendepunkte
+Bestimme den Wendepunkt von $f(x) = x^3 + 3x^2 - 4$.
+
+$W($_[-1]$\mid$_[-2]$)$
+```
+
+::: {.solution}
+$f''(x) = 6x + 6 = 0$ bei $x = -1$, $\;f'''(x) = 6 \ne 0$, $\;f(-1) = -2$.
+:::
+
+**Aufgabe 5 – Monotonie**
+
+```{math-exercise}
+#| label: k12-grund-ein-5
+#| thema: klasse-11/05-kurvendiskussion/01-extrempunkte
+Für welche $x$ steigt $f(x) = -x^2 + 8x$?
+
+Für $x \lt$ _[4]
+```
+
+::: {.solution}
+$f'(x) = -2x + 8 \gt 0$ genau für $x \lt 4$.
+:::
+
+**Aufgabe 6 – Vektor, Länge, Mittelpunkt**
+
+```{math-exercise}
+#| label: k12-grund-ein-6
+#| field-labels: Länge, x, y, z
+#| thema: klasse-11/01-vektoren/03-laenge-mittelpunkt
+$A(2 \mid -1 \mid 3)$ und $B(4 \mid 1 \mid 4)$
+
+Länge von $\overrightarrow{AB}$: _[3]
+
+Mittelpunkt $M($_[3]$\mid$_[0]$\mid$_[3.5]$)$
+```
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix}2\\2\\1\end{pmatrix}$, Länge $\sqrt{9} = 3$; $M$ aus den Mittelwerten.
+:::
+
+**Aufgabe 7 – Kollineare Vektoren**
+
+```{math-exercise}
+#| label: k12-grund-ein-7
+#| thema: klasse-11/01-vektoren/04-kollinear
+Für welches $z$ sind $\begin{pmatrix}2\\-4\\6\end{pmatrix}$ und $\begin{pmatrix}-3\\6\\z\end{pmatrix}$ kollinear?
+
+$z =$ _[-9]
+```
+
+::: {.solution}
+Der zweite Vektor ist das $-1{,}5$-fache des ersten: $z = -1{,}5 \cdot 6$.
+:::
+
+**Aufgabe 8 – Punktprobe**
+
+```{math-exercise}
+#| label: k12-grund-ein-8
+#| thema: klasse-11/06-geraden/01-geradengleichung
+$g: \vec x = \begin{pmatrix}1\\2\\0\end{pmatrix} + r \cdot \begin{pmatrix}2\\-1\\3\end{pmatrix}$
+
+Der Punkt $P(7 \mid -1 \mid 9)$ liegt auf $g$. Für welches $r$?
+
+$r =$ _[3]
+```
+
+::: {.solution}
+$1 + 2r = 7$ ergibt $r = 3$; die beiden anderen Zeilen passen.
+:::
+
+**Aufgabe 9 – Lage von Geraden**
+
+```{math-exercise}
+#| label: k12-grund-ein-9
+#| mode: string_ci
+#| thema: klasse-11/06-geraden/02-lagebeziehungen
+$g: \vec x = r \cdot \begin{pmatrix}1\\1\\0\end{pmatrix}$, $\;h: \vec x = \begin{pmatrix}0\\0\\1\end{pmatrix} + s \cdot \begin{pmatrix}1\\-1\\0\end{pmatrix}$
+
+A: identisch, B: echt parallel, C: sie schneiden sich, D: windschief.
+
+Antwort (Buchstabe): _[D]
+```
+
+::: {.solution}
+Die Richtungsvektoren sind nicht kollinear, und die dritte Zeile $0 = 1$ ist falsch: windschief (D).
+:::
+
+:::
