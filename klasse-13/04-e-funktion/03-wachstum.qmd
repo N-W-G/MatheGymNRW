@@ -190,10 +190,10 @@ $B(t) = S - (S - B_0)e^{-kt}$ mit $k \gt 0$
 :::
 
 ```{plotter}
-#| bereich: -1, 25, 0, 1100
+#| bereich: -1, 25, 0, 650
 #| hoehe: 300
 #| skizze: false
-B(x) = 1000 - 800*e^(-0,2x)
+B(x) = 600 - 450*e^(-0,3x)
 ```
 
 ### Vorgemacht
@@ -256,6 +256,8 @@ for t in range(0, 7):
 ```
 ::::
 :::::
+
+**Wie schnell?** Die Zuwachsrate liest du am Abstand zur Schranke ab: $B'(t) = k \cdot (S - B(t))$. Am Anfang sind das $0{,}2 \cdot 9000 = 1800$ Haushalte pro Monat, nach $6$ Monaten nur noch $0{,}2 \cdot 9000e^{-1{,}2} \approx 542$.
 
 ### Deine Aufgaben
 
@@ -329,17 +331,17 @@ Abstände zur Schranke: am Anfang ${{d0}}$, später ${{d1}}$. Also ${{d0}}e^{-{{
 Rechne mit dem Abstand zur Schranke.
 :::
 
-**Aufgabe 9** ★★ 🏊 Freibad-Becken füllen
+**Aufgabe 9** ★★ 🔋 Akku laden
 
-Ein Becken wird von selbst langsamer voll: $V(t) = 600 - 600e^{-0{,}25t}$ (in m³, $t$ in Stunden).
+Ein Akku lädt umso langsamer, je voller er ist: $L(t) = 100 - 80e^{-0{,}8t}$ (Ladestand in Prozent, $t$ in Stunden).
 
 ```{math-exercise}
 #| label: k13-efkt-wt-7
 #| mode: numeric
 #| tolerance: 0.01
-Nach wie vielen Stunden sind $450$ m³ im Becken (2 Nachkommastellen)?
+Nach wie vielen Stunden ist der Akku zu $90\,\%$ geladen (2 Nachkommastellen)?
 
-_[5.55] h
+_[2.6] h
 ```
 
 ::: {.hint}
@@ -347,10 +349,36 @@ Stelle zuerst die $e$-Potenz alleine.
 :::
 
 ::: {.solution}
-$600e^{-0{,}25t} = 150 \Rightarrow e^{-0{,}25t} = 0{,}25 \Rightarrow t = \frac{\ln 4}{0{,}25} \approx 5{,}55$.
+$80e^{-0{,}8t} = 10 \Rightarrow e^{-0{,}8t} = 0{,}125 \Rightarrow t = \frac{\ln 8}{0{,}8} \approx 2{,}60$.
 :::
 
-**Aufgabe 10** ★★★ Welches Modell?
+**Aufgabe 10** ★★ 🌐 Wie schnell wächst es?
+
+```{math-exercise}
+#| label: k13-efkt-wt-10
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: am Anfang, später
+#| zufall: |
+#|   S = {4000, 5000, 6000, 8000}
+#|   B0 = {500, 1000, 1500}
+#|   k = {0.1, 0.2, 0.3}
+#|   t = 3..8
+#|   d = S - B0
+#|   r0 = round(k * d, 1)
+#|   rt = round(k * d * 2.718281828459045^(-k*t), 1)
+In einer Region mit ${{S}}$ Haushalten haben ${{B0}}$ einen Glasfaseranschluss. Die Anzahl wächst begrenzt: $B(t) = {{S}} - {{d}}e^{-{{k}}t}$ ($t$ in Jahren). Wie groß ist die Zuwachsrate $B'(t)$ am Anfang und nach ${{t}}$ Jahren (in Haushalten pro Jahr, 1 Nachkommastelle, ungerundet weiterrechnen)?
+
+$B'(0) =$ _[{{r0}}], $\;B'({{t}}) \approx$ _[{{rt}}]
+#| loesung
+$B'(t) = k \cdot (S - B(t)) = {{k}} \cdot {{d}}e^{-{{k}}t}$. Also $B'(0) = {{k}} \cdot {{d}} = {{r0}}$ und $B'({{t}}) = {{k}} \cdot {{d}}e^{-{{k}} \cdot {{t}} } \approx {{rt}}$.
+```
+
+::: {.hint}
+Die Zuwachsrate ist $k$-mal der Abstand zur Schranke.
+:::
+
+**Aufgabe 11** ★★★ Welches Modell?
 
 | $t$ | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
@@ -376,7 +404,7 @@ Schau dir die Zuwächse von Spalte zu Spalte an.
 B: Zuwächse $400, 200, 100$. Der Abstand zur Schranke $1000$ halbiert sich.
 :::
 
-**Aufgabe 11** ⭐ Die versteckte Schranke
+**Aufgabe 12** ⭐ Die versteckte Schranke
 
 ```{math-exercise}
 #| label: k13-efkt-wt-9

@@ -72,12 +72,11 @@ assert abs(steigung(10, 0.1) - 2.589254) < 0.00001, "Basis 10, h = 0,1"
 ::::
 
 :::: {.py-frei}
-Führe das Programm aus. Welche Basis liegt am nächsten an Steigung $1$? Ändere danach die Liste.
+Hier siehst du nur den **Zähler** des Differenzenquotienten für die Basis $2$. Vergleiche ihn mit $h$: Das Wievielfache von $h$ ist er ungefähr?
 
 ```{pyodide-python}
-h = 0.001
-for a in [2.5, 2.6, 2.7, 2.8]:
-    print(a, round((a**h - 1) / h, 4))
+for h in [0.1, 0.01, 0.001, 0.0001]:
+    print(h, 2**h - 1)
 ```
 ::::
 :::::
@@ -128,7 +127,7 @@ Weil $f' = f$ gilt, sind beide Werte gleich: $e^{ {{a}} } \approx {{y}}$.
 Was ist die Ableitung von $e^x$?
 :::
 
-**Aufgabe 3** ★★ Summe ableiten
+**Aufgabe 3** ★ Summe ableiten
 
 ```{math-exercise}
 #| label: k13-efkt-abl-3
@@ -147,7 +146,7 @@ Der Faktor ${{c}}$ bleibt stehen, $({{d}}x)' = {{d}}$. Also $f'(x) = {{c}}e^x + 
 Jeden Summanden einzeln ableiten.
 :::
 
-**Aufgabe 4** ★★★ Fehler finden
+**Aufgabe 4** ★★ Fehler finden
 
 ```{math-exercise}
 #| label: k13-efkt-abl-4
@@ -171,7 +170,7 @@ Vergleiche $x^3$ und $3^x$: Wo steht die Variable?
 A: Die Potenzregel $(x^n)' = n x^{n-1}$ braucht die Variable unten. Bei $e^x$ gilt $(e^x)' = e^x$.
 :::
 
-**Aufgabe 5** ★★★ Ausgabe deuten
+**Aufgabe 5** ★★ Ausgabe deuten
 
 ```text
 a = 2.71   Steigung 0.9974
@@ -349,7 +348,7 @@ $({{a}}e^{ {{k}}x + {{c}}})' = {{p}}e^{ {{k}}x + {{c}}}$ und $({{d}}x^2)' = {{q}
 Der ganze Exponent bleibt stehen; abgeleitet wird er nur für den Faktor davor.
 :::
 
-**Aufgabe 10** ★★★ Rückwärts
+**Aufgabe 10** ★★ Rückwärts
 
 ```{math-exercise}
 #| label: k13-efkt-abl-8
@@ -534,7 +533,7 @@ $A'(t) = 1{,}2e^{0{,}4t}$, also $A'(5) = 1{,}2e^2 \approx 8{,}87$.
 #| varianten: 8
 #| zufall: |
 #|   k = 2..9
-Eine Tangente an $f(x) = e^{ {{k}}x}$ geht durch den Ursprung. An welcher Stelle $x_0$ berührt sie den Graphen?
+Eine Tangente an $f(x) = e^{ {{k}}x}$ geht durch den Ursprung. An welcher Stelle $x_0$ berührt sie den Graphen? (als Bruch angeben)
 
 $x_0 =$ _[1/{{k}}]
 #| loesung
@@ -552,7 +551,7 @@ Setze $n = 0$ in die Formel aus dem Merkkasten ein. Durch $e^{kx_0}$ darfst du t
 #| varianten: 5
 #| zufall: |
 #|   k = {2, 4, 5, 8, 10}
-Die Tangenten an $f(x) = e^{ {{k}}x}$ und $g(x) = e^{-{{k}}x}$ an der Stelle $0$ bilden mit der $x$-Achse ein Dreieck. Wie groß ist sein Flächeninhalt?
+Die Tangenten an $f(x) = e^{ {{k}}x}$ und $g(x) = e^{-{{k}}x}$ an der Stelle $0$ bilden mit der $x$-Achse ein Dreieck. Wie groß ist sein Flächeninhalt? (als Bruch angeben)
 
 $A =$ _[1/{{k}}]
 #| loesung

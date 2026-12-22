@@ -117,15 +117,15 @@ $\ln(e^{ {{s}} }) = {{s}}$, $\ln(e^{ {{m}} }) = {{m}}$ und $\ln(e^{1/2}) = \frac
 Schreibe alles zuerst als eine Potenz von $e$.
 :::
 
-**Aufgabe 3** ★★ Gleichung $e^x = 20$
+**Aufgabe 3** ★★ Gleichung $e^x = 45$
 
 ```{math-exercise}
 #| label: k13-efkt-2
 #| mode: numeric
 #| tolerance: 0.002
-Löse $e^x = 20$ (3 Nachkommastellen).
+Löse $e^x = 45$ (3 Nachkommastellen).
 
-$x \approx$ _[2.996]
+$x \approx$ _[3.807]
 ```
 
 ::: {.hint}
@@ -133,7 +133,7 @@ Auf beiden Seiten den natürlichen Logarithmus anwenden.
 :::
 
 ::: {.solution}
-$x = \ln 20 \approx 2{,}996$.
+$x = \ln 45 \approx 3{,}807$.
 :::
 
 **Aufgabe 4** ★★ Umgekehrt
@@ -505,13 +505,13 @@ Erst die Steigung am Start, dann die Formel aus dem Merkkasten.
 #| label: k13-efkt-ln-13
 #| varianten: 24
 #| mode: numeric
-#| tolerance: 0.002
+#| tolerance: 0.02
 #| field-labels: x, y
 #| zufall: |
 #|   k = {2, 3, 4}
 #|   q = 2..9
 #|   m = k*q
-Bestimme den Tiefpunkt von $f(x) = e^{ {{k}}x} - {{m}}x$ (3 Nachkommastellen).
+Bestimme den Tiefpunkt von $f(x) = e^{ {{k}}x} - {{m}}x$ (3 Nachkommastellen; für $y$ mit dem ungerundeten $x$ weiterrechnen).
 
 $T($_[ln({{q}})/{{k}}]$\mid$_[{{q}} - {{m}}*ln({{q}})/{{k}}]$)$
 #| loesung
