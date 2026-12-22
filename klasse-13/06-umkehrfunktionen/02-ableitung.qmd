@@ -1,0 +1,227 @@
+---
+title: "Die Ableitung der Umkehrfunktion"
+description: "Steigungen spiegeln: (ln x)' und Ableitungen ohne Umkehrterm."
+engine: markdown
+---
+
+Spiegelt man eine Tangente an $y = x$, werden waagerechter und senkrechter Schritt vertauscht: Aus der Steigung $m$ wird $\frac1m$. So kann man $\bar f$ ableiten, ohne ihren Term zu kennen.
+
+## 1 · Steigung spiegeln
+
+::: {.merke}
+- Ist $f(a) = b$ und $f'(a) \neq 0$, dann gilt $\bar f\,'(b) = \dfrac{1}{f'(a)}$.
+- Damit folgt: $(\ln x)' = \dfrac1x$ für $x \gt 0$.
+:::
+
+### Vorgemacht
+
+$f(x) = x^3 + x$ ist umkehrbar. Bestimme $\bar f\,'(10)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Stelle suchen, Kehrwert bilden"}
+::: {.schritt frage="Für welches a ist f(a) = 10?"}
+Probieren: $f(2) = 8 + 2 = 10$, also $a = 2$.
+:::
+
+::: {.schritt}
+$f'(x) = 3x^2 + 1$, also $f'(2) = 13$.
+:::
+
+::: {.schritt}
+$\bar f\,'(10) = \frac{1}{13}$. Die $10$ wird **nicht** in $f'$ eingesetzt.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. $a$ finden: {{< tr solve "x^3+x=10" x >}}
+2. {{< tr ableitung-stelle "x^3+x" x 2 >}} liefert $13$, davon der Kehrwert.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Gegeben ist die Stelle $a$ mit $f(a) = y$ nicht. Die Funktion `finde` sucht sie schon. Ergänze die Ableitung der Umkehrfunktion: erst $f'(a)$ mit dem symmetrischen Differenzenquotienten, dann den Kehrwert.
+
+```{py-exercise}
+#| label: k13-umk-py-ableitung
+def finde(f, y, links, rechts):
+    for i in range(60):
+        m = (links + rechts) / 2
+        if f(m) < y:
+            links = m
+        else:
+            rechts = m
+    return (links + rechts) / 2
+
+def abl_umkehr(f, y, links, rechts, h=0.0001):
+    a = finde(f, y, links, rechts)
+    # berechne die Steigung von f bei a und gib den Kehrwert zurück
+    return 0
+
+print(abl_umkehr(lambda x: x**3 + x, 10, 0, 5))
+
+## TESTS ##
+assert abs(abl_umkehr(lambda x: x**3 + x, 10, 0, 5) - 1/13) < 0.0001, "x^3+x bei y=10"
+assert abs(abl_umkehr(lambda x: 2.718281828459045**x, 4, 0, 5) - 0.25) < 0.0001, "ln bei 4"
+assert abs(abl_umkehr(lambda x: x*x, 9, 0, 10) - 1/6) < 0.0001, "Wurzel bei 9"
+```
+::::
+
+:::: {.py-frei}
+Vergleiche die numerische Steigung von $\ln$ mit $\frac1x$.
+
+```{pyodide-python}
+from math import log
+
+h = 0.0001
+for x in [0.5, 1, 2, 5, 10]:
+    steigung = (log(x + h) - log(x - h)) / (2 * h)
+    print(x, round(steigung, 5), 1 / x)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1 ★ Kehrwert**
+
+```{math-exercise}
+#| label: k13-umk-abl-1
+#| zufall: |
+#|   a = 1..9
+#|   b = 10..30
+#|   m = 2..9
+Für eine umkehrbare Funktion gilt $f({{a}}) = {{b}}$ und $f'({{a}}) = {{m}}$.
+
+$\bar f\,'({{b}}) =$ _[1/{{m}}]
+#| loesung
+Die Stelle ${{b}}$ von $\bar f$ gehört zu $a = {{a}}$: $\bar f\,'({{b}}) = \frac{1}{ {{m}} }$.
+```
+
+::: {.hint}
+Nur eine der gegebenen Zahlen ist eine Steigung.
+:::
+
+**Aufgabe 2 ★ Logarithmus**
+
+```{math-exercise}
+#| label: k13-umk-4
+#| mode: numeric
+Ableitung von $\ln x$ bei $x = 4$?
+
+_[0.25]
+```
+
+::: {.hint}
+Nimm die Ableitungsregel aus dem Merkkasten.
+:::
+
+::: {.solution}
+$\frac14 = 0{,}25$.
+:::
+
+**Aufgabe 3 ★★ Stelle erst suchen**
+
+```{math-exercise}
+#| label: k13-umk-abl-2
+#| field-labels: a, Ableitung
+#| zufall: |
+#|   a = 1..4
+#|   c = 2..7
+#|   b = a*a*a + c*a
+#|   m = 3*a*a + c
+$f(x) = x^3 + {{c}}x$. Bestimme $\bar f\,'({{b}})$.
+
+Stelle $a$ mit $f(a) = {{b}}$: _[{{a}}], $\;\bar f\,'({{b}}) =$ _[1/{{m}}]
+#| loesung
+$f({{a}}) = {{b}}$ und $f'(x) = 3x^2 + {{c}}$, also $f'({{a}}) = {{m}}$. Kehrwert: $\frac{1}{ {{m}} }$.
+```
+
+::: {.hint}
+Probiere kleine ganze Zahlen aus.
+:::
+
+**Aufgabe 4 ★★ Verkettet**
+
+```{math-exercise}
+#| label: k13-umk-5
+$g(x) = \ln(x^2 + 1)$
+
+$g'(1) =$ _[1]
+```
+
+::: {.hint}
+Kettenregel: innere Ableitung nicht vergessen.
+:::
+
+::: {.solution}
+$g'(x) = \frac{2x}{x^2 + 1}$, also $g'(1) = \frac22 = 1$.
+:::
+
+**Aufgabe 5 ★★ 🛹 Sekunden pro Meter**
+
+```{math-exercise}
+#| label: k13-umk-abl-3
+#| zufall: |
+#|   t = {2, 4, 6, 8}
+#|   w = t*t//2
+#|   m = t
+Ein Skateboard rollt eine Rampe hinab: $s(t) = 0{,}5t^2$ (in m, $t \ge 0$ in s). Die Umkehrfunktion $t(s)$ gibt die Zeit zum Weg an.
+
+Berechne $t'({{w}})$ und deute: Um etwa so viele Sekunden pro zusätzlichem Meter wächst die Zeit.
+
+$t'({{w}}) =$ _[1/{{m}}] s/m
+#| loesung
+$s({{t}}) = {{w}}$ und $s'({{t}}) = {{m}}$ m/s, also $t'({{w}}) = \frac{1}{ {{m}} }$ s/m.
+```
+
+::: {.hint}
+Bestimme zuerst, nach welcher Zeit der Weg erreicht ist.
+:::
+
+**Aufgabe 6 ★★★ Herleitung ordnen**
+
+```{math-exercise}
+#| label: k13-umk-abl-4
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4.
+Warum ist $(\ln x)' = \frac1x$? Ordne die Schritte.
+
+A: $(\ln x)' = \dfrac{1}{e^{\ln x}}$
+
+B: Beide Seiten ableiten, links mit der Kettenregel: $e^{\ln x} \cdot (\ln x)' = 1$
+
+C: $(\ln x)' = \dfrac1x$
+
+D: Für $x \gt 0$ gilt $e^{\ln x} = x$.
+
+Reihenfolge: _[D], _[B], _[A], _[C]
+```
+
+::: {.hint}
+Beginne mit der Gleichung, die nur die Umkehreigenschaft benutzt.
+:::
+
+::: {.solution}
+D, B, A, C.
+:::
+
+**Aufgabe 7 ⭐ Knobelaufgabe: Tangente durch den Ursprung**
+
+```{math-exercise}
+#| label: k13-umk-abl-5
+#| mode: numeric
+#| tolerance: 0.002
+#| field-labels: Stelle, Steigung
+Genau eine Tangente an den Graphen von $\ln x$ geht durch den Ursprung. Bestimme Berührstelle und Steigung (3 Nachkommastellen).
+
+Berührstelle: _[2.718], $\;$ Steigung: _[0.368]
+```
+
+::: {.hint}
+Eine Gerade durch den Ursprung hat die Steigung y-Wert durch x-Wert. Setze das mit der Ableitung gleich.
+:::
+
+::: {.solution}
+$\frac{\ln u}{u} = \frac1u$, also $\ln u = 1$ und $u = e \approx 2{,}718$. Steigung $\frac1e \approx 0{,}368$.
+:::
