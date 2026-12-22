@@ -362,11 +362,11 @@ Skalarprodukt $= 0$ setzen und nach $t$ auflösen.
 
 **Aufgabe 10** ★★ 📐 Rechter Winkel im Dreieck
 
-Das Dreieck $A(0 \mid 0 \mid 0)$, $B(4 \mid 0 \mid 0)$, $C(0 \mid 3 \mid 0)$ soll bei $A$ rechtwinklig sein. Berechne $\overrightarrow{AB} \cdot \overrightarrow{AC}$.
+Das Dreieck $A(0 \mid 0 \mid 0)$, $B(4 \mid 0 \mid 0)$, $C(1 \mid 3 \mid 0)$ soll laut Bauplan bei $A$ rechtwinklig sein. Prüfe das: Berechne $\overrightarrow{AB} \cdot \overrightarrow{AC}$.
 
 ```{math-exercise}
 #| label: k12-skalar-4
-$\overrightarrow{AB} \cdot \overrightarrow{AC} =$ _[0]
+$\overrightarrow{AB} \cdot \overrightarrow{AC} =$ _[4]
 ```
 
 ::: {.hint}
@@ -374,7 +374,7 @@ Zuerst die beiden Verbindungsvektoren vom Punkt $A$ aus bilden.
 :::
 
 ::: {.solution}
-$\overrightarrow{AB} \cdot \overrightarrow{AC} = 4 \cdot 0 + 0 \cdot 3 + 0 = 0$: rechter Winkel bei $A$.
+$\overrightarrow{AB} \cdot \overrightarrow{AC} = 4 \cdot 1 + 0 \cdot 3 + 0 = 4 \neq 0$: kein rechter Winkel bei $A$, die Behauptung ist falsch.
 :::
 
 **Aufgabe 11** ★★★ Wo ist der rechte Winkel?
@@ -400,13 +400,13 @@ Bei $P$: $\overrightarrow{PQ} \cdot \overrightarrow{PR} = 2 \cdot 1 + 1 \cdot 0 
 
 **Aufgabe 12** ★★ 🏗️ Sachaufgabe
 
-In einem Messebau verläuft ein Träger von $A(0 \mid 0 \mid 3)$ nach $B(4 \mid 2 \mid 3)$. Eine Strebe beginnt in $B$ und endet in $C(3 \mid 4 \mid z)$. Sie soll senkrecht zum Träger montiert werden und in der Höhe $z = 5$ enden. Berechne $\overrightarrow{AB} \cdot \overrightarrow{BC}$ und entscheide, ob das passt (ja/nein).
+In einem Messebau verläuft ein Träger von $A(0 \mid 0 \mid 3)$ nach $B(4 \mid 2 \mid 4)$. Eine Strebe beginnt in $B$ und endet in $C(3 \mid 4 \mid 5)$. Sie soll senkrecht zum Träger montiert werden. Berechne $\overrightarrow{AB} \cdot \overrightarrow{BC}$ und entscheide, ob das passt (ja/nein).
 
 ```{math-exercise}
 #| label: k12-skp-orth-6
 #| mode: string_ci
 #| field-labels: Wert, senkrecht
-Skalarprodukt: __[0], senkrecht: __[ja]
+Skalarprodukt: __[1], senkrecht: __[nein]
 ```
 
 ::: {.hint}
@@ -414,7 +414,7 @@ Beide Vektoren als „Spitze minus Fuß“ bilden.
 :::
 
 ::: {.solution}
-$\overrightarrow{AB} = \begin{pmatrix}4\\2\\0\end{pmatrix}$, $\overrightarrow{BC} = \begin{pmatrix}-1\\2\\2\end{pmatrix}$, Produkt $-4 + 4 + 0 = 0$: ja.
+$\overrightarrow{AB} = \begin{pmatrix}4\\2\\1\end{pmatrix}$, $\overrightarrow{BC} = \begin{pmatrix}-1\\2\\1\end{pmatrix}$, Produkt $-4 + 4 + 1 = 1 \neq 0$: nein.
 :::
 
 **Aufgabe 13** ★★★ Wahr oder falsch?
