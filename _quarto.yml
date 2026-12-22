@@ -662,7 +662,11 @@ website:
         - section: "8 · Wahrscheinlichkeitsrechnung"
           href: klasse-12/08-wahrscheinlichkeit/index.qmd
           contents:
-            - klasse-12/08-wahrscheinlichkeit/01-erwartungswert.qmd
+            - klasse-12/08-wahrscheinlichkeit/01-mehrstufig.qmd
+            - klasse-12/08-wahrscheinlichkeit/02-vierfeldertafel.qmd
+            - klasse-12/08-wahrscheinlichkeit/03-erwartungswert.qmd
+            - klasse-12/08-wahrscheinlichkeit/04-streuung.qmd
+            - klasse-12/08-wahrscheinlichkeit/05-test.qmd
     - id: klasse-13
       title: "Klasse 13"
       style: docked
