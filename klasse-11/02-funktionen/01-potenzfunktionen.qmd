@@ -1,16 +1,14 @@
 ---
-title: "Potenzfunktionen und Symmetrie"
-description: "Graphen von f(x) = xⁿ, Symmetrie und Verhalten für große x."
+title: "Potenzfunktionen"
+description: "Graphen von f(x) = a·xⁿ mit positiven und negativen ganzen Exponenten."
 engine: markdown
 ---
 
-::: {.merke}
-- $f(x) = x^n$ mit **geradem** $n$: Graph **achsensymmetrisch** zur y-Achse ($f(-x) = f(x)$), wie eine Parabel.
-- **Ungerades** $n$: **punktsymmetrisch** zum Ursprung ($f(-x) = -f(x)$).
-- Bei ganzrationalen Funktionen bestimmt der Summand mit dem **höchsten Exponenten** das Verhalten für $x \to \pm\infty$.
-:::
+Die Leistung eines Windrads, die Helligkeit einer Lampe, das Volumen eines Würfels: Viele Zusammenhänge haben die Form **eine Zahl mal x hoch n**. Solche Funktionen heißen **Potenzfunktionen**.
 
-Vergleiche $x^2$, $x^3$ und $x^4$. Blende einzelne Graphen über den Punkt in der Liste aus.
+## 1 · Potenzfunktionen mit natürlichen Exponenten
+
+Bei $f(x) = a \cdot x^n$ entscheidet der Exponent $n$ über die Form und das Vorzeichen von $a$ darüber, ob der Graph gespiegelt ist. Vergleiche die Graphen. Einzelne Graphen blendest du über den Punkt in der Liste aus.
 
 ```{plotter}
 #| bereich: -2.5, 2.5, -4, 6
@@ -21,88 +19,340 @@ g(x) = x^3
 h(x) = x^4
 ```
 
-## Deine Aufgaben
+::: {.merke}
+$f(x) = a \cdot x^n$ mit $a > 0$:
 
-**Aufgabe 1:** Achsensymmetrisch (*achse*), punktsymmetrisch (*punkt*) oder keins (*keins*)?
+- $n$ **gerade**: Graph liegt im 1. und 2. Quadranten.
+- $n$ **ungerade**: Graph liegt im 1. und 3. Quadranten.
+
+Bei $a < 0$ wird der Graph an der x-Achse gespiegelt. Jeder Graph geht durch $(0 \mid 0)$ und $(1 \mid a)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Den Vorfaktor aus einem Punkt bestimmen"}
+Der Graph von $f(x) = a \cdot x^3$ verläuft durch $P(2 \mid 40)$. Bestimme $a$.
+
+::: {.schritt frage="Was bedeutet „P liegt auf dem Graphen“?"}
+Es gilt $f(2) = 40$, also $a \cdot 2^3 = 40$.
+:::
+
+::: {.schritt frage="Wie löst du nach a auf?"}
+$8a = 40$, also $a = 5$. Damit ist $f(x) = 5x^3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Funktionswerte
 
 ```{math-exercise}
-#| label: k11-fkt-pot-1
+#| label: k11-funk-pot-1
+#| field-labels: f(x0), f(-x0)
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   b = {2, 3}
+#|   v = floor(b^n)
+#|   w = n % 2 == 0 and v or -v
+Gegeben ist $f(x) = x^{ {{n}} }$. Berechne:
+
+$f({{b}}) =$ _[{{v}}] und $f(-{{b}}) =$ _[{{w}}]
+#| loesung
+$f({{b}}) = {{b}}^{ {{n}} } = {{v}}$ und $f(-{{b}}) = (-{{b}})^{ {{n}} } = {{w}}$.
+```
+
+::: {.hint}
+Eine negative Zahl hoch eine gerade Zahl ist positiv, hoch eine ungerade Zahl negativ.
+:::
+
+**Aufgabe 2** ★ Mit Vorfaktor
+
+```{math-exercise}
+#| label: k11-funk-pot-2
+#| field-labels: f(2), f(-1)
+#| zufall: |
+#|   a = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   n = {3, 4}
+#|   v = floor(a * 2^n)
+#|   w = n % 2 == 0 and a or -a
+Gegeben ist $f(x) = {{a}} \cdot x^{ {{n}} }$. Berechne:
+
+$f(2) =$ _[{{v}}] und $f(-1) =$ _[{{w}}]
+#| loesung
+$f(2) = {{a}} \cdot 2^{ {{n}} } = {{v}}$ und $f(-1) = {{a}} \cdot (-1)^{ {{n}} } = {{w}}$.
+```
+
+::: {.hint}
+Erst potenzieren, dann mit dem Vorfaktor multiplizieren.
+:::
+
+**Aufgabe 3** ★★ In welchen Quadranten?
+
+Die Quadranten zählst du gegen den Uhrzeigersinn, der 1. liegt rechts oben.
+
+```{math-exercise}
+#| label: k11-funk-pot-3
+#| field-labels: kleinere Nummer, größere Nummer
+#| zufall: |
+#|   a = {-6, -4, -3, -2, 2, 3, 4, 6}
+#|   n = 3..8
+#|   p = (a > 0) and 1 or (n % 2 == 0 and 3 or 2)
+#|   q = (a > 0) and (n % 2 == 0 and 2 or 3) or 4
+In welchen beiden Quadranten verläuft der Graph von $f(x) = {{a}}x^{ {{n}} }$?
+
+_[{{p}}] und _[{{q}}]
+#| loesung
+Setze eine positive und eine negative Zahl ein und prüfe das Vorzeichen von $f(x)$. Der Graph liegt im {{p}}. und im {{q}}. Quadranten.
+```
+
+::: {.hint}
+Überlege: Welches Vorzeichen hat $f(1)$, welches $f(-1)$?
+:::
+
+**Aufgabe 4** ★★ Bestimme den Vorfaktor
+
+```{math-exercise}
+#| label: k11-funk-pot-4
+#| zufall: |
+#|   a = {-4, -3, -2, 2, 3, 4, 5}
+#|   n = {3, 4}
+#|   b = {-3, -2, 2, 3}
+#|   v = floor(b^n)
+#|   y = a * v
+Der Graph von $f(x) = a \cdot x^{ {{n}} }$ verläuft durch $P({{b}} \mid {{y}})$. Bestimme $a$.
+
+$a =$ _[{{a}}]
+#| loesung
+$a \cdot ({{b}})^{ {{n}} } = {{y}}$, also $a \cdot ({{v}}) = {{y}}$ und damit $a = {{a}}$.
+```
+
+::: {.hint}
+Setze die Koordinaten des Punktes in die Gleichung ein.
+:::
+
+**Aufgabe 5** ★★★ Bestimme den Exponenten
+
+```{math-exercise}
+#| label: k11-funk-pot-5
+#| zufall: |
+#|   b = {2, 3, 5}
+#|   n = 3..6
+#|   y = floor(b^n)
+#|   bedingung: y <= 1000
+Der Graph von $f(x) = x^n$ verläuft durch $P({{b}} \mid {{y}})$. Bestimme $n$.
+
+$n =$ _[{{n}}]
+#| loesung
+Gesucht ist $n$ mit ${{b}}^n = {{y}}$. Durch wiederholtes Multiplizieren mit ${{b}}$ findest du $n = {{n}}$.
+```
+
+::: {.hint}
+Bilde nacheinander die Potenzen der x-Koordinate.
+:::
+
+**Aufgabe 6** ★★★ Zwei Punkte
+
+```{math-exercise}
+#| label: k11-funk-pot-6
+#| field-labels: a, n
+#| zufall: |
+#|   a = {3, 5, 6, 7}
+#|   n = 2..5
+#|   y = floor(a * 2^n)
+#|   z = floor(2^n)
+Der Graph von $f(x) = a \cdot x^n$ verläuft durch $P(1 \mid {{a}})$ und $Q(2 \mid {{y}})$. Bestimme $a$ und $n$.
+
+$a =$ _[{{a}}] und $n =$ _[{{n}}]
+#| loesung
+Aus $f(1) = a$ folgt $a = {{a}}$. Dann ist ${{a}} \cdot 2^n = {{y}}$, also $2^n = {{z}}$ und $n = {{n}}$.
+```
+
+::: {.hint}
+Welche der beiden Unbekannten verrät dir der Punkt mit $x = 1$ sofort?
+:::
+
+**Aufgabe 7** ★★ 🌬️ Windrad
+
+Die Leistung eines Windrads wächst mit der dritten Potenz der Windgeschwindigkeit: $P(v) = k \cdot v^3$ ($v$ in m/s, $P$ in kW).
+
+```{math-exercise}
+#| label: k11-funk-pot-7
+#| field-labels: k, neue Leistung, Faktor
+#| zufall: |
+#|   k = {1, 2, 3}
+#|   v = {4, 5, 6}
+#|   p = k*v*v*v
+#|   w = 2*v
+#|   r = 8*p
+Bei $v = {{v}}$ m/s liefert die Anlage ${{p}}$ kW. Bestimme $k$, berechne die Leistung bei ${{w}}$ m/s und gib an, um welchen Faktor die Leistung beim Verdoppeln der Windgeschwindigkeit steigt.
+
+$k =$ _[{{k}}], Leistung: _[{{r}}] kW, Faktor: _[8]
+#| loesung
+$k = \frac{ {{p}} }{ {{v}}^3 } = {{k}}$. $P({{w}}) = {{k}} \cdot {{w}}^3 = {{r}}$ kW. Das ist das $8$-Fache, denn $(2v)^3 = 8v^3$.
+```
+
+::: {.hint}
+Bestimme zuerst $k$ mit dem bekannten Wertepaar.
+:::
+
+## 2 · Negative Exponenten
+
+Für $x \neq 0$ ist $x^{-1} = \frac{1}{x}$ und $x^{-2} = \frac{1}{x^2}$. Die Graphen heißen **Hyperbeln**. Sie haben bei $x = 0$ eine Lücke.
+
+```{plotter}
+#| bereich: -5, 5, -5, 5
+#| hoehe: 360
+#| skizze: false
+f(x) = 1/x
+g(x) = 1/x^2
+```
+
+::: {.merke}
+$f(x) = x^{-n} = \frac{1}{x^n}$, $x \neq 0$:
+
+- Für $x \to \pm\infty$ gilt $f(x) \to 0$ (x-Achse ist **Asymptote**).
+- Nahe $x = 0$ wachsen die Beträge unbegrenzt (y-Achse ist Asymptote).
+- $n$ gerade: achsensymmetrisch. $n$ ungerade: punktsymmetrisch.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ab wann wird der Wert klein?"}
+Für welche $x > 0$ ist $f(x) = \frac{3}{x}$ kleiner als $0{,}01$?
+
+::: {.schritt frage="Welche Gleichung liefert die Grenze?"}
+$\frac{3}{x} = 0{,}01$, also $3 = 0{,}01 \cdot x$.
+:::
+
+::: {.schritt frage="Und was gilt jenseits der Grenze?"}
+$x = 300$. Weil $f$ für $x > 0$ fällt, ist $f(x) \lt 0{,}01$ für alle $x \gt 300$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ Werte einer Hyperbel
+
+```{math-exercise}
+#| label: k11-funk-neg-1
+#| field-labels: f(x0), f(-x0)
+#| zufall: |
+#|   a = {12, 24, 36, 48, 60}
+#|   b = {2, 3, 4, 6}
+#|   v = a // b
+#|   w = -v
+Gegeben ist $f(x) = \frac{ {{a}} }{x}$. Berechne:
+
+$f({{b}}) =$ _[{{v}}] und $f(-{{b}}) =$ _[{{w}}]
+#| loesung
+$f({{b}}) = {{a}} : {{b}} = {{v}}$ und $f(-{{b}}) = {{w}}$.
+```
+
+::: {.hint}
+Setze ein und achte auf das Vorzeichen.
+:::
+
+**Aufgabe 9** ★ Quadrat im Nenner
+
+```{math-exercise}
+#| label: k11-funk-neg-2
+#| field-labels: f(x0), f(-x0)
+#| zufall: |
+#|   b = {2, 3, 4, 5}
+#|   v = 2..9
+#|   a = v*b*b
+Gegeben ist $f(x) = \frac{ {{a}} }{x^2}$. Berechne:
+
+$f({{b}}) =$ _[{{v}}] und $f(-{{b}}) =$ _[{{v}}]
+#| loesung
+$f({{b}}) = {{a}} : {{b*b}} = {{v}}$. Wegen $(-{{b}})^2 = {{b*b}}$ ist auch $f(-{{b}}) = {{v}}$.
+```
+
+::: {.hint}
+Erst das Quadrat berechnen, dann teilen.
+:::
+
+**Aufgabe 10** ★★ Verhalten beschreiben
+
+Untersuche $f(x) = \frac{1}{x}$ und $g(x) = \frac{1}{x^2}$. Schreibe *plus* (gegen $+\infty$) oder *minus* (gegen $-\infty$).
+
+```{math-exercise}
+#| label: k11-funk-neg-3
 #| mode: string_ci
 #| field-labels: a, b, c
-a) $x^4 - 3x^2$: __[achse]
-b) $x^3 + 2x$: __[punkt]
-c) $x^2 + x$: __[keins]
+a) $f(x)$, wenn $x$ von rechts gegen $0$ geht: __[plus]
+
+b) $f(x)$, wenn $x$ von links gegen $0$ geht: __[minus]
+
+c) $g(x)$, wenn $x$ von links gegen $0$ geht: __[plus]
 ```
 
 ::: {.hint}
-Nur gerade Exponenten → Achse; nur ungerade → Punkt.
+Setze Werte dicht bei null ein, zum Beispiel $\pm 0{,}01$.
 :::
 
 ::: {.solution}
-a) achse b) punkt c) keins
+a) plus b) minus c) plus (das Quadrat macht den Nenner positiv).
 :::
 
-**Aufgabe 2:** Wie verhält sich $f(x) = -2x^3 + x$ für $x \to +\infty$? Schreibe *plus* (gegen $+\infty$) oder *minus*.
+**Aufgabe 11** ★★ Vorfaktor gesucht
 
 ```{math-exercise}
-#| label: k11-fkt-pot-2
-#| mode: string_ci
-__[minus]
+#| label: k11-funk-neg-4
+#| zufall: |
+#|   b = {2, 3, 4, 5}
+#|   y = {-6, -4, -2, 3, 5, 7}
+#|   a = y*b*b
+Der Graph von $f(x) = \frac{a}{x^2}$ verläuft durch $P({{b}} \mid {{y}})$. Bestimme $a$.
+
+$a =$ _[{{a}}]
+#| loesung
+$\frac{a}{ {{b*b}} } = {{y}}$, also $a = {{y}} \cdot {{b*b}} = {{a}}$.
 ```
 
 ::: {.hint}
-Der Term $-2x^3$ dominiert.
+Einsetzen und mit dem Nenner multiplizieren.
 :::
 
-::: {.solution}
-$f(x) \to -\infty$.
-:::
-
-**Aufgabe 3:** Berechne für $f(x) = x^3 - 4x$: $f(2)$, $f(-1)$ und alle Nullstellen (aufsteigend).
+**Aufgabe 12** ★★★ Grenzstelle
 
 ```{math-exercise}
-#| label: k11-fkt-pot-3
-#| field-labels: f(2), f(-1), x1, x2, x3
-$f(2) =$ _[0]
-$f(-1) =$ _[3]
-$x_1 =$ _[-2], $x_2 =$ _[0], $x_3 =$ _[2]
+#| label: k11-funk-neg-5
+#| zufall: |
+#|   a = 2..9
+#|   d = {10, 100}
+#|   e = 1/d
+#|   g = a*d
+Bestimme die kleinste Zahl $s$, sodass für alle $x \gt s$ gilt: $\frac{ {{a}} }{x} \lt {{e}}$.
+
+$s =$ _[{{g}}]
+#| loesung
+Grenze: $\frac{ {{a}} }{x} = {{e}}$, also $x = {{a}} : {{e}} = {{g}}$. Für $x \gt {{g}}$ ist der Wert kleiner.
 ```
 
 ::: {.hint}
-$x(x^2 - 4) = 0$.
+Löse zuerst die Gleichung, die genau die Grenze beschreibt.
 :::
 
-::: {.solution}
-$f(2) = 0$, $f(-1) = 3$; Nullstellen $-2, 0, 2$.
-:::
+**Aufgabe 13** ★★ 💡 Beleuchtung
 
-**Aufgabe 4:** In welchen Punkten schneiden sich $x^2$ und $x^4$? Gib die x-Werte aufsteigend an.
+Die Beleuchtungsstärke einer kleinen Lampe nimmt mit dem Abstand $r$ (in m) ab: $E(r) = \frac{c}{r^2}$ (in Lux).
 
 ```{math-exercise}
-#| label: k11-fkt-pot-4
-#| field-labels: x1, x2, x3
-_[-1], _[0], _[1]
+#| label: k11-funk-neg-6
+#| field-labels: c, neue Beleuchtungsstärke
+#| zufall: |
+#|   m = {5, 10, 15, 20, 25, 30}
+#|   c = 16*m
+#|   e = 4*m
+#|   n = m
+In $2$ m Abstand misst man ${{e}}$ Lux. Bestimme $c$ und berechne die Beleuchtungsstärke in $4$ m Abstand.
+
+$c =$ _[{{c}}], $E(4) =$ _[{{n}}] Lux
+#| loesung
+$c = {{e}} \cdot 2^2 = {{c}}$. $E(4) = {{c}} : 16 = {{n}}$ Lux: doppelter Abstand, ein Viertel der Helligkeit.
 ```
 
 ::: {.hint}
-$x^4 = x^2 \Rightarrow x^2(x^2 - 1) = 0$.
-:::
-
-::: {.solution}
-$x = -1, 0, 1$.
-:::
-
-**Aufgabe 5:** ⭐ Welchen Grad hat $f(x) = (x^2 + 1)(x^3 - 2)$?
-
-```{math-exercise}
-#| label: k11-fkt-pot-5
-_[5]
-```
-
-::: {.hint}
-Höchste Potenzen multiplizieren.
-:::
-
-::: {.solution}
-$x^2 \cdot x^3 = x^5$: Grad 5.
+Stelle $E(2)$ auf und löse nach $c$ auf.
 :::
