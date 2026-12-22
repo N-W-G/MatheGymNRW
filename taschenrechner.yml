@@ -71,6 +71,11 @@ befehle:
     befehl: '∫({1},{2},{3},{4})'
     menue: 'menu → Analysis → Integral'
     unsicher: 'Menüweg und getippte Form (am Gerät liefert das Menü eine Eingabevorlage)'
+  stammfunktion:
+    argumente: 'Term; Variable'
+    befehl: '∫({1},{2})'
+    menue: 'menu → Analysis → Integral (Grenzen leer lassen)'
+    unsicher: 'Menüweg und getippte Form (am Gerät liefert das Menü eine Eingabevorlage)'
   binompdf:
     argumente: 'n; p; k'
     befehl: 'binomPdf({1},{2},{3})'

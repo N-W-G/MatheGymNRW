@@ -1,47 +1,290 @@
 ---
 title: "Stammfunktionen und Hauptsatz"
-description: "Integrale mit Stammfunktionen berechnen."
+description: "Ableiten rückwärts: Stammfunktionen finden und mit dem Hauptsatz Integrale berechnen."
 engine: markdown
 ---
 
+Ein Integral könnte man mit sehr vielen schmalen Rechtecken annähern. Der **Hauptsatz** ist die Abkürzung: Wer weiß, welche Funktion abgeleitet $f$ ergibt, braucht nur zwei Werte.
+
+## 1 · Stammfunktionen: Ableiten rückwärts
+
 ::: {.merke}
-- $F$ ist **[Stammfunktion]{.begriff}** von $f$, wenn $F' = f$. Für $f(x) = x^n$: $F(x) = \frac{1}{n+1}x^{n+1}$ (+ beliebige Konstante).
-- **Hauptsatz**: $\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$.
-- Das Integral zählt Flächen unter der x-Achse **negativ**. Für die echte Fläche: zwischen den Nullstellen getrennt integrieren und Beträge addieren.
+$F$ heißt **Stammfunktion** von $f$, wenn $F' = f$.
+
+- $x^n$ hat die Stammfunktion $\frac{1}{n+1}x^{n+1}$ (für $n \neq -1$)
+- Summen und Zahlenfaktoren bleiben erhalten
+- Mit $F$ ist auch $F + c$ Stammfunktion. Eine Bedingung wie $F(0) = 2$ legt $c$ fest.
 :::
 
-## Vorgemacht
+### Vorgemacht
 
-::: {.schrittweise titel="Integral mit dem Hauptsatz"}
+Gesucht ist die Stammfunktion $F$ von $f(x) = 6x^2 - 4x$ mit $F(1) = 5$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Stammfunktion mit Bedingung"}
+Von Hand, Schritt für Schritt.
+
+::: {.schritt frage="Was wird beim Ableiten zu 6x²?"}
+$x^2$ kommt von $\frac13 x^3$, also $6x^2$ von $2x^3$. Ebenso $-4x$ von $-2x^2$.
+:::
+
+::: {.schritt frage="Warum fehlt noch etwas?"}
+$F(x) = 2x^3 - 2x^2 + c$, denn die Ableitung einer Konstante ist $0$.
+:::
+
+::: {.schritt frage="Wie bestimmt man c?"}
+$F(1) = 2 - 2 + c = 5$, also $c = 5$ und $F(x) = 2x^3 - 2x^2 + 5$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Stammfunktion: {{< tr stammfunktion "6*x^2-4*x" x >}} Die Konstante $c$ bestimmst du selbst. Probe: {{< tr ableitung "2*x^3-2*x^2+5" x >}} Es muss wieder $f$ herauskommen.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ein Polynom wird hier als Liste gespeichert: `[c0, c1, c2]` bedeutet $c_0 + c_1x + c_2x^2$. Ergänze `stammfunktion`: Sie liefert die Liste von $F$ mit $F(0) = c$.
+
+```{py-exercise}
+#| label: k12-int-py-stamm
+def stammfunktion(koeff, c):
+    F = [c]
+    for n, a in enumerate(koeff):
+        F.append(a)  # hier stimmt der Faktor noch nicht
+    return F
+
+print(stammfunktion([0, -4, 6], 3))
+
+## TESTS ##
+assert stammfunktion([0, -4, 6], 3) == [3, 0, -2, 2], "f = 6x² - 4x, F(0) = 3"
+assert stammfunktion([5], 0) == [0, 5], "f = 5"
+assert stammfunktion([1, 2, 3, 4], -1) == [-1, 1, 1, 1, 1], "f = 4x³ + 3x² + 2x + 1"
+```
+::::
+
+:::: {.py-frei}
+Probe ohne Rechenregeln: Der Differenzenquotient von $F$ muss fast $f$ ergeben. Ändere $F$ absichtlich falsch und beobachte.
+
+```{pyodide-python}
+def f(x):
+    return 3 * x**2 + 1
+
+def F(x):
+    return x**3 + x + 4
+
+h = 1e-6
+for x in [-1, 0, 2]:
+    print(x, round((F(x + h) - F(x)) / h, 3), f(x))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Eine Potenz
+
+```{math-exercise}
+#| label: k12-int-1a
+#| vars: x
+#| zufall: |
+#|   k = 1..6
+#|   n = 2..5
+#|   m = n + 1
+#|   a = k*m
+Gib die Stammfunktion von $f(x) = {{a}}x^{ {{n}} }$ mit $F(0) = 0$ an.
+
+$F(x) =$ __[{{k}}*x^{{m}}]
+#| loesung
+$F(x) = \frac{ {{a}} }{ {{m}} }x^{ {{m}} } = {{k}}x^{ {{m}} }$
+```
+
+::: {.hint}
+Exponent um 1 erhöhen und durch den neuen Exponenten teilen.
+:::
+
+**Aufgabe 2** ★ Summen
+
+```{math-exercise}
+#| label: k12-int-2
+#| vars: x
+#| field-labels: a, b
+Gib jeweils die Stammfunktion mit $F(0) = 0$ an.
+
+a) $f(x) = 4x^3$: __[x^4]
+
+b) $f(x) = 6x^2 - 2x$: __[2*x^3 - x^2]
+```
+
+::: {.hint}
+Jeden Summanden einzeln behandeln.
+:::
+
+::: {.solution}
+a) $x^4$  b) $2x^3 - x^2$
+:::
+
+**Aufgabe 3** ★★ Mit Bedingung
+
+```{math-exercise}
+#| label: k12-int-1b
+#| vars: x
+#| zufall: |
+#|   p = 1..4
+#|   q = 1..5
+#|   r = 2..9
+#|   c = 1..9
+#|   a = 3*p
+#|   b = 2*q
+#|   bedingung: c != r
+$f(x) = {{a}}x^2 + {{b}}x + {{r}}$. Bestimme die Stammfunktion mit $F(0) = {{c}}$.
+
+$F(x) =$ __[{{p}}*x^3 + {{q}}*x^2 + {{r}}*x + {{c}}]
+#| loesung
+$F(x) = {{p}}x^3 + {{q}}x^2 + {{r}}x + c$ und $F(0) = c = {{c}}$.
+```
+
+::: {.hint}
+Erst allgemein mit $+c$, dann die Bedingung einsetzen.
+:::
+
+**Aufgabe 4** ★★ Negativer Exponent
+
+```{math-exercise}
+#| label: k12-int-1c
+#| vars: x
+Für $x > 0$ ist $f(x) = 2x + \frac{1}{x^2}$. Bestimme die Stammfunktion mit $F(1) = 3$.
+
+$F(x) =$ __[x^2 - 1/x + 3]
+```
+
+::: {.hint}
+Schreibe $\frac{1}{x^2}$ als $x^{-2}$.
+:::
+
+::: {.solution}
+$F(x) = x^2 - \frac1x + c$, $F(1) = c = 3$.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k12-int-1d
+#| vars: x
+Tom behauptet: „$F(x) = \frac14 (2x+1)^4$ ist eine Stammfunktion von $f(x) = (2x+1)^3$.“ Leite zur Probe ab und gib die richtige Stammfunktion mit $F(-0{,}5) = 0$ an.
+
+$F(x) =$ __[(2*x+1)^4/8]
+```
+
+::: {.hint}
+Beim Ableiten von Toms Funktion entsteht durch die Kettenregel ein zusätzlicher Faktor.
+:::
+
+::: {.solution}
+Toms $F'(x) = 2(2x+1)^3$ ist doppelt so groß. Richtig: $F(x) = \frac18(2x+1)^4$.
+:::
+
+**Aufgabe 6** ★★★ Wahr oder falsch?
+
+```{math-exercise}
+#| label: k12-int-1e
+#| mode: string_ci
+#| field-labels: A, B, C, D
+Antworte je Aussage mit w oder f.
+
+A: Ist $F$ Stammfunktion von $f$, dann auch $F + 7$. _[w]
+
+B: Zwei verschiedene Stammfunktionen derselben Funktion auf einem Intervall schneiden sich nie. _[w]
+
+C: Eine Stammfunktion von $f \cdot g$ ist immer $F \cdot G$. _[f]
+
+D: Wo $f$ negativ ist, fällt $F$. _[w]
+```
+
+::: {.hint}
+Zwei Stammfunktionen unterscheiden sich nur um eine Konstante.
+:::
+
+::: {.solution}
+A wahr, B wahr (fester Abstand), C falsch (z. B. $f = g = 1$), D wahr, denn $F' = f$.
+:::
+
+## 2 · Hauptsatz: Integrale berechnen
+
+::: {.merke}
+**Hauptsatz:** $\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$
+
+Die Konstante $c$ hebt sich dabei weg.
+:::
+
+### Vorgemacht
+
 Berechne $\displaystyle\int_1^3 (x^2 - 2x + 3)\,dx$.
 
-::: {.schritt frage="Welche Funktion hat x² – 2x + 3 als Ableitung?"}
-**Stammfunktion** summandenweise: $\;F(x) = \frac{1}{3}x^3 - x^2 + 3x$
+::: {.weg-hand}
+::: {.schrittweise titel="Integral mit dem Hauptsatz"}
+Von Hand, Schritt für Schritt.
 
-::: {.warum}
-Probe durch Ableiten: $F'(x) = x^2 - 2x + 3$ ✓. Die Konstante $+c$ darf man weglassen – sie fällt bei $F(b) - F(a)$ sowieso weg.
-:::
-:::
-
-::: {.schritt}
-**Obere Grenze einsetzen:** $\;F(3) = 9 - 9 + 9 = 9$
+::: {.schritt frage="Welche Funktion hat diesen Term als Ableitung?"}
+$F(x) = \frac13 x^3 - x^2 + 3x$
 :::
 
-::: {.schritt}
-**Untere Grenze einsetzen:** $\;F(1) = \frac{1}{3} - 1 + 3 = \frac{7}{3}$
+::: {.schritt frage="Was setzt man zuerst ein?"}
+Die obere Grenze: $F(3) = 9 - 9 + 9 = 9$, dann die untere: $F(1) = \frac73$.
 :::
 
-::: {.schritt}
-**Hauptsatz:** $\;\displaystyle\int_1^3 (x^2 - 2x + 3)\,dx = F(3) - F(1) = 9 - \frac{7}{3} = \frac{20}{3} \approx 6{,}67$
+::: {.schritt frage="Wie kombiniert man beides?"}
+$F(3) - F(1) = 9 - \frac73 = \frac{20}{3} \approx 6{,}67$
+:::
 :::
 :::
 
-## Deine Aufgaben
+::: {.weg-tr}
+{{< tr integral "x^2-2*x+3" x 1 3 menue=true >}}
+:::
 
-**Aufgabe 1:** Berechne $\displaystyle\int_0^3 x^2\,dx$.
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Berechne die **Mittelpunktsumme** mit $n$ Streifen: Höhe jeweils in der Streifenmitte, mal Breite, alles addieren.
+
+```{py-exercise}
+#| label: k12-int-py-summe
+def mittelpunktsumme(f, a, b, n):
+    breite = (b - a) / n
+    summe = 0
+    for i in range(n):
+        summe += 0  # hier ein Rechteck addieren
+    return summe
+
+print(mittelpunktsumme(lambda x: x**2 - 2*x + 3, 1, 3, 100))
+
+## TESTS ##
+assert abs(mittelpunktsumme(lambda x: x**2 - 2*x + 3, 1, 3, 1000) - 20/3) < 1e-4, "Beispiel: 20/3"
+assert abs(mittelpunktsumme(lambda x: x, 0, 4, 2) - 8) < 1e-9, "Gerade, 2 Streifen: 8"
+assert abs(mittelpunktsumme(lambda x: x**3, -1, 1, 10)) < 1e-9, "x³ symmetrisch: 0"
+```
+::::
+
+:::: {.py-frei}
+Der Hauptsatz an einem anderen Beispiel: $\int_0^2 4x^3\,dx$.
+
+```{pyodide-python}
+def F(x):
+    return x**4
+
+print("F(2) - F(0) =", F(2) - F(0))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
 
 ```{math-exercise}
 #| label: k12-int-1
+Berechne $\displaystyle\int_0^3 x^2\,dx$.
+
 _[9]
 ```
 
@@ -50,13 +293,13 @@ Stammfunktion $\frac13 x^3$.
 :::
 
 ::: {.solution}
-$\frac13 \cdot 27 - 0 = 9$.
+$\frac13 \cdot 27 - 0 = 9$
 :::
 
 ::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Für welches $b > 0$ gilt $\displaystyle\int_0^b x^2\,dx = 72$?
+**Aufgabe 7 (LK-Fassung):** Für welches $b > 0$ gilt $\displaystyle\int_0^b x^2\,dx = 72$?
 
-*Unterschied zum GK:* Die Integrationsgrenze ist gesucht – rückwärts rechnen.
+*Unterschied zum GK:* Die Integrationsgrenze ist gesucht.
 
 ```{math-exercise}
 #| label: k12-int-1-lk
@@ -68,32 +311,16 @@ $\frac13 b^3 = 72$.
 :::
 
 ::: {.solution}
-$b^3 = 216$, $b = 6$.
+$b^3 = 216$, also $b = 6$.
 :::
 :::
 
-**Aufgabe 2:** Gib eine Stammfunktion an.
-
-```{math-exercise}
-#| label: k12-int-2
-#| vars: x
-#| field-labels: a, b
-a) $f(x) = 4x^3$: __[x^4]
-b) $f(x) = 6x^2 - 2x$: __[2*x^3 - x^2]
-```
-
-::: {.hint}
-Exponent +1, durch neuen Exponenten teilen.
-:::
-
-::: {.solution}
-a) $x^4$ b) $2x^3 - x^2$ (jeweils + C)
-:::
-
-**Aufgabe 3:** Berechne $\displaystyle\int_1^2 (2x + 1)\,dx$.
+**Aufgabe 8** ★ 
 
 ```{math-exercise}
 #| label: k12-int-3
+Berechne $\displaystyle\int_1^2 (2x + 1)\,dx$.
+
 _[4]
 ```
 
@@ -102,36 +329,81 @@ $F(x) = x^2 + x$.
 :::
 
 ::: {.solution}
-$6 - 2 = 4$.
+$6 - 2 = 4$
 :::
 
-**Aufgabe 4:** Berechne $\displaystyle\int_{-1}^1 x^3\,dx$ und begründe am Graphen.
+**Aufgabe 9** ★★ Symmetrie
 
 ```{math-exercise}
 #| label: k12-int-4
+Berechne $\displaystyle\int_{-1}^1 x^3\,dx$.
+
 _[0]
 ```
 
 ::: {.hint}
-Punktsymmetrie: Flächen heben sich auf.
+Punktsymmetrie: Vergleiche die Teile links und rechts.
 :::
 
 ::: {.solution}
-$0$.
+$\frac14 - \frac14 = 0$: Die orientierten Flächen heben sich auf.
 :::
 
-**Aufgabe 5:** ⭐ Wie groß ist die Fläche zwischen $f(x) = x^2 - 4$ und der x-Achse?
+**Aufgabe 10** ★★ Zwei Summanden
 
 ```{math-exercise}
-#| label: k12-int-5
-#| mode: exact
-_[32/3]
+#| label: k12-int-2a
+#| zufall: |
+#|   b = 2..4
+#|   p = 1..5
+#|   m = 2*p
+#|   w = b^3 - 1 + p*(b^2 - 1)
+Berechne $\displaystyle\int_1^{ {{b}} } (3x^2 + {{m}}x)\,dx$.
+
+_[{{w}}]
+#| loesung
+$F(x) = x^3 + {{p}}x^2$, $F({{b}}) - F(1) = {{w}}$.
 ```
 
 ::: {.hint}
-Nullstellen $\pm 2$; das Integral ist negativ, nimm den Betrag.
+Erst die Stammfunktion, dann obere minus untere Grenze.
 :::
 
-::: {.solution}
-$\left|\int_{-2}^2 (x^2 - 4)\,dx\right| = \left|\frac{16}{3} - 16\right| = \frac{32}{3}$.
+**Aufgabe 11** ★★ 🚲 Bremsweg
+
+```{math-exercise}
+#| label: k12-int-2b
+#| zufall: |
+#|   a = {1, 2}
+#|   T = {2, 4, 6}
+#|   v = a*T
+#|   s = a*T^2 // 2
+#|   bedingung: v <= 8
+Ein E-Bike bremst mit der Geschwindigkeit $v(t) = {{v}} - {{a == 1 and "" or a}}t$ (in m/s, $t$ in s) und steht nach ${{T}}$ s. Berechne den Bremsweg $\int_0^{ {{T}} } v(t)\,dt$.
+
+Bremsweg: _[{{s}}] m
+#| loesung
+$\left[{{v}}t - \frac{ {{a}} }{2}t^2\right]_0^{ {{T}} } = {{s}}$ (Meter)
+```
+
+::: {.hint}
+Der Weg ist die Fläche unter dem Geschwindigkeitsgraphen.
+:::
+
+**Aufgabe 12** ★★★ Grenze gesucht
+
+```{math-exercise}
+#| label: k12-int-2c
+#| zufall: |
+#|   k = 3..9
+#|   w = k^2 + 2*k - 3
+Für welches $k > 1$ gilt $\displaystyle\int_1^k (2x + 2)\,dx = {{w}}$?
+
+$k =$ _[{{k}}]
+#| loesung
+$k^2 + 2k - 3 = {{w}}$ hat die Lösung $k = {{k}}$ (die zweite ist negativ).
+```
+
+::: {.hint}
+Du erhältst eine quadratische Gleichung. Nur eine Lösung passt.
 :::
