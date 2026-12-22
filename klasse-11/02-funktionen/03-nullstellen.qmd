@@ -20,7 +20,7 @@ f(x) = 0,5x(x + 2)(x - 4)
 - Ein Produkt ist genau dann null, wenn ein **Faktor** null ist.
 - Fehlt das Absolutglied, klammere die höchste gemeinsame Potenz von $x$ aus.
 - Eine ganzrationale Funktion vom Grad $n$ hat höchstens $n$ Nullstellen.
-- Kommt ein Faktor doppelt vor ($x^2$), berührt der Graph dort die x-Achse.
+- **Vielfachheit** = wie oft ein Faktor vorkommt. Vielfachheit 2: Der Graph berührt die x-Achse; 1 oder 3: Er schneidet sie.
 :::
 
 ### Vorgemacht
@@ -496,7 +496,7 @@ a) $z = -1$ oder $z = -4$: keine. b) $x^2(x^2 - 4)$: $-2, 0, 2$. c) $x(x^2 + 1)$
 
 **Aufgabe 20** ★★★ 📦 Schachtel
 
-Eine Schachtel hat die Kantenlängen $x$, $x$ und $x + 3$ (in dm). Ihr Volumen ist genauso groß wie $10x$. Bestimme die sinnvolle Länge $x > 0$.
+Eine Schachtel hat die Kantenlängen $x$, $x$ und $x + 3$ (in dm). Ihr Volumen ist genauso groß wie das eines Quaders mit 10 dm² Grundfläche und der Höhe $x$. Bestimme die sinnvolle Länge $x > 0$.
 
 ```{math-exercise}
 #| label: k11-funk-mix-5

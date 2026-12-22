@@ -108,17 +108,17 @@ $x(x^2 - 2x - 15) = 0$: $x = -3, 0, 5$.
 
 **Aufgabe 7 – Substitution** (4 P.)
 
-Bestimme die Nullstellen von $f(x) = x^4 - 26x^2 + 25$ (aufsteigend).
+Bestimme die Nullstellen von $f(x) = x^4 - 21x^2 - 100$ (aufsteigend).
 
 ```{math-exercise}
 #| label: k11-funk-test-7
 #| thema: klasse-11/02-funktionen/03-nullstellen
-#| field-labels: x1, x2, x3, x4
-_[-5], _[-1], _[1], _[5]
+#| field-labels: x1, x2
+_[-5], _[5]
 ```
 
 ::: {.solution}
-$z = x^2$: $z = 1$ oder $z = 25$, also $x = -5, -1, 1, 5$.
+$z = x^2$: $z = 25$ oder $z = -4$. $x^2 = -4$ hat keine Lösung, also nur $x = -5$ und $x = 5$.
 :::
 
 **Aufgabe 8 – Sachaufgabe: Wasserspeicher** (3 P.)
