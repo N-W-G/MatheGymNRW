@@ -264,14 +264,13 @@ Offen (K9): Browser-Stichprobe K9 03-flaechen-quadrate nicht gefahren; Eingangst
 Ablauf je Thema: Autor → Prüfer (Sonnet, sparsam) → Nachbesserung → merge, `scripts/sidebar.py`; am Ende Gesamt-Render + `tools/native-pruefen.py` + Push.
 Noch offen neben K13: K11 (außer 05) um Lösungswege nachrüsten (mit Noah klären); `nachschlagen.qmd` hat keine Einträge zu Stammfunktion/Integral; Abtipp-Falle in älteren Potenz-Themen; Browser-/400-px-Sichtlauf K11–K13; CAS-Befehle mit „unsicher“ am Gerät prüfen.
 
-## Stand 22.12. abends (Sitzung bei 95 % Nutzungslimit beendet)
+Stand 22.12. abends (Sitzung bei 95 % Nutzungslimit beendet)
 
-- Gemergt: K12 komplett; K13 00 bis 06.
-- 07-modellieren ist gemergt. Offen: K13 08-koerper (Branch w12-k13-koerper).
-  K13 08-koerper (Branch w12-k13-koerper). Je nach Commit-Stand mergen
-  (`git merge --no-ff`, `python scripts/sidebar.py`, Seitenleiste committen). Befunde/Prüfung für 08 fehlen.
-- Danach: Abitur-Seiten (09) ansehen, kompletter `quarto render` + `python tools/native-pruefen.py`
-  (der letzte Gesamtlauf war beim Beenden noch nicht fertig).
+- Gemergt und gepusht: K12 und K13 (00 bis 08) komplett. Abitur-Seiten (09) sind ausgearbeitet,
+  Probeklausuren gibt es nur für den GK.
+- Offen: 08-koerper hat noch keinen Prüfer-Durchlauf. Kompletter `quarto render` +
+  `python tools/native-pruefen.py` mit ganz K13 (der letzte Gesamtlauf: 360 Seiten, 5023 Aufgaben,
+  0 Fehler, K13 darin nur teilweise).
 - Später: K11 (außer 05) mit Lösungswegen nachrüsten (mit Noah klären), Nachschlagen-Einträge
   Stammfunktion/Integral, Abtipp-Falle bei Potenzen (K9/K10, zentral im Prüfer),
   Sichtprüfung 400 px K11–K13, "unsicher"-Befehle am Taschenrechner prüfen,
