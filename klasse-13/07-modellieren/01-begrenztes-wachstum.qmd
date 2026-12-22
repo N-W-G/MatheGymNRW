@@ -1,28 +1,283 @@
 ---
-title: "Begrenztes Wachstum modellieren"
-description: "Mit e-Funktionen Wachstum mit Sättigungsgrenze beschreiben."
+title: "Modelle wählen, anpassen, deuten"
+description: "Den passenden Funktionstyp finden, Parameter aus Daten bestimmen und Ergebnisse im Sachzusammenhang deuten."
 engine: markdown
 ---
 
-::: {.merke}
-**Begrenztes Wachstum** mit Schranke $S$: $B(t) = S - (S - B_0)e^{-kt}$.
+Beim Modellieren sind drei Fragen wichtiger als das Rechnen: **Welcher Funktionstyp passt? Welche Bedingungen legen die Parameter fest? Was bedeutet das Ergebnis?** Rechnen dürfen CAS-Taschenrechner und Python. Wie begrenztes Wachstum funktioniert, steht in der Lektion zu den Wachstumsmodellen (Themenfeld 4).
 
-- Der Bestand nähert sich $S$, erreicht sie aber nie.
-- Die Wachstumsrate $B'(t) = k(S - B(t))$ ist proportional zum **Sättigungsmanko** $S - B(t)$.
-- Typisch: Abkühlen eines Getränks, Verbreitung eines Produkts.
+## 1 · Welches Modell passt?
+
+::: {.merke}
+| Muster in gleichen Zeitschritten | Modell |
+|---|---|
+| gleiche Zuwächse | linear |
+| gleiche Faktoren | exponentiell |
+| Abstand zur Schranke mit gleichem Faktor | begrenzt |
+| erst Anstieg, dann Abklingen | $a \cdot t \cdot e^{-kt}$ |
+| regelmäßiges Auf und Ab | Sinus |
 :::
 
-```{plotter}
-#| bereich: -1, 25, -50, 1100
-#| hoehe: 320
-#| skizze: false
-#| werte: B
-B(x) = 1000 - 800*e^(-0,2x)
+### Vorgemacht
+
+Messwerte zu $t = 0, 1, 2, 3$: $\;20,\; 60,\; 80,\; 90$. Welches Modell passt?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Muster suchen"}
+::: {.schritt frage="Sind die Zuwächse gleich?"}
+Zuwächse $40, 20, 10$: nein, also nicht linear.
+:::
+
+::: {.schritt frage="Sind die Faktoren gleich?"}
+$60:20 = 3$, aber $80:60 \approx 1{,}33$: nicht exponentiell.
+:::
+
+::: {.schritt frage="Was machen die Zuwächse?"}
+Sie halbieren sich. Der Bestand nähert sich der Schranke $100$: **begrenzt**.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Werte als Liste eingeben und die Differenzen und Quotienten benachbarter Werte vergleichen. Den passenden Term kontrollierst du am Graphen: {{< tr graph "100-80*0.5^x" >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `typ(werte)`: Sind alle Differenzen gleich, ist das Modell `"linear"`, sind alle Quotienten gleich, `"exponentiell"`, sonst `"anders"`.
+
+```{py-exercise}
+#| label: k13-mod-py-typ
+def typ(werte):
+    diffs = [b - a for a, b in zip(werte, werte[1:])]
+    quots = [b / a for a, b in zip(werte, werte[1:])]
+    # entscheide: "linear", "exponentiell" oder "anders"
+    pass
+
+print(typ([20, 60, 80, 90]))
+
+## TESTS ##
+assert typ([5, 8, 11, 14]) == "linear", "Gleiche Zuwächse"
+assert typ([3, 6, 12, 24]) == "exponentiell", "Gleiche Faktoren"
+assert typ([20, 60, 80, 90]) == "anders", "Weder noch"
+```
+::::
+
+:::: {.py-frei}
+Sieh dir Differenzen und Quotienten an. Ändere dann die Liste.
+
+```{pyodide-python}
+werte = [50, 60, 72, 86.4]
+for a, b in zip(werte, werte[1:]):
+    print("Differenz", round(b - a, 2), " Quotient", round(b / a, 2))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Drei Messreihen
+
+```{math-exercise}
+#| label: k13-mod-wahl-1
+#| mode: string_ci
+#| field-labels: Reihe 1, Reihe 2, Reihe 3
+#| zufall: |
+#|   p = {1, 2, 3}
+#|   a = 3..20
+#|   d = 4..9
+#|   b = 2..6
+#|   c = {2, 3, 4, 5}
+#|   S = {100, 200, 500}
+#|   x1 = p==1 and a or p==2 and b or S-16*c
+#|   x2 = p==1 and a+d or p==2 and 2*b or S-8*c
+#|   x3 = p==1 and a+2*d or p==2 and 4*b or S-4*c
+#|   x4 = p==1 and a+3*d or p==2 and 8*b or S-2*c
+#|   y1 = p==1 and b or p==2 and S-16*c or a
+#|   y2 = p==1 and 2*b or p==2 and S-8*c or a+d
+#|   y3 = p==1 and 4*b or p==2 and S-4*c or a+2*d
+#|   y4 = p==1 and 8*b or p==2 and S-2*c or a+3*d
+#|   z1 = p==1 and S-16*c or p==2 and a or b
+#|   z2 = p==1 and S-8*c or p==2 and a+d or 2*b
+#|   z3 = p==1 and S-4*c or p==2 and a+2*d or 4*b
+#|   z4 = p==1 and S-2*c or p==2 and a+3*d or 8*b
+#|   t1 = p==1 and "L" or p==2 and "E" or "B"
+#|   t2 = p==1 and "E" or p==2 and "B" or "L"
+#|   t3 = p==1 and "B" or p==2 and "L" or "E"
+Ordne jeder Reihe ($t = 0, 1, 2, 3$) ein Modell zu: **L** linear, **E** exponentiell, **B** begrenzt.
+
+Reihe 1: ${{x1}};\; {{x2}};\; {{x3}};\; {{x4}}$ → _[{{t1}}]
+
+Reihe 2: ${{y1}};\; {{y2}};\; {{y3}};\; {{y4}}$ → _[{{t2}}]
+
+Reihe 3: ${{z1}};\; {{z2}};\; {{z3}};\; {{z4}}$ → _[{{t3}}]
+#| loesung
+Gleiche Differenzen: linear. Gleiche Faktoren: exponentiell. Halbierte Zuwächse: begrenzt. Reihenfolge hier: {{t1}}, {{t2}}, {{t3}}.
 ```
 
-## Deine Aufgaben
+::: {.hint}
+Bilde zuerst Differenzen, dann Quotienten.
+:::
 
-**Aufgabe 1:** Eine Population wächst begrenzt: $B(t) = 1000 - 800e^{-0{,}2t}$. Anfangsbestand und Grenze?
+**Aufgabe 2** ★ Situationen zuordnen
+
+```{math-exercise}
+#| label: k13-mod-wahl-2
+#| mode: string_ci
+#| field-labels: 1, 2, 3, 4
+**A** linear · **B** exponentiell · **C** begrenzt · **D** $a \cdot t \cdot e^{-kt}$ · **E** Sinus
+
+1: Konzentration eines Schmerzmittels im Blut nach der Einnahme: _[D]
+
+2: Wasserstand an der Nordsee bei Ebbe und Flut: _[E]
+
+3: Temperatur einer Flasche aus dem Kühlschrank im warmen Zimmer: _[C]
+
+4: Bakterienzahl in den ersten Stunden bei viel Nährboden: _[B]
+```
+
+::: {.solution}
+1 D (steigt, dann klingt es ab), 2 E (periodisch), 3 C (strebt gegen die Zimmertemperatur), 4 B (Faktor je Zeitschritt).
+:::
+
+**Aufgabe 3** ★★ Gleiche Punkte, andere Zukunft
+
+```{math-exercise}
+#| label: k13-mod-wahl-3
+#| field-labels: linear, exponentiell
+#| zufall: |
+#|   a = {100, 200, 400, 800}
+#|   f = {1.5, 2, 3}
+#|   b = a*f
+#|   L = a + 4*(b - a)
+#|   E = a*f^4
+Zur Zeit $0$ sind es ${{a}}$ Nutzer, zur Zeit $1$ sind es ${{b}}$. Welchen Wert sagen das lineare und das exponentielle Modell für $t = 4$ voraus?
+
+linear: _[{{L}}], exponentiell: _[{{E}}]
+#| loesung
+Linear kommt je Schritt ${{b - a}}$ dazu: ${{L}}$. Exponentiell wird je Schritt mit ${{f}}$ multipliziert: ${{E}}$.
+```
+
+::: {.hint}
+Bestimme einmal den festen Zuwachs und einmal den festen Faktor.
+:::
+
+**Aufgabe 4** ★★ Welche Kurve liegt näher?
+
+Gemessen: $10, 16, 22, 34$ (bei $t = 0, 1, 2, 3$). Modell P: $p(t) = 8t + 9$. Modell Q: $q(t) = 10 \cdot 1{,}5^t$.
+
+```{math-exercise}
+#| label: k13-mod-wahl-4
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: P, Q
+Addiere für jedes Modell die **Quadrate der Abweichungen** von den vier Messwerten.
+
+P: _[12]
+
+Q: _[1.3125]
+```
+
+::: {.hint}
+Abweichung = Messwert minus Modellwert, dann quadrieren und addieren.
+:::
+
+::: {.solution}
+P liefert $9, 17, 25, 33$: $1 + 1 + 9 + 1 = 12$. Q liefert $10;\,15;\,22{,}5;\,33{,}75$: $0 + 1 + 0{,}25 + 0{,}0625 = 1{,}3125$. Q passt besser.
+:::
+
+**Aufgabe 5** ★★★ Wo das Modell versagt
+
+```{math-exercise}
+#| label: k13-mod-wahl-5
+Eine App hat in einer Stadt mit $40\,000$ Menschen zu Beginn $500$ Nutzer. Modell: $N(t) = 500 \cdot 1{,}4^t$ ($t$ in Monaten). Im wievielten ganzen Monat sagt es zum ersten Mal mehr Nutzer voraus, als die Stadt Menschen hat?
+
+$t =$ _[14]
+```
+
+::: {.hint}
+Löse die Gleichung Modellwert gleich Einwohnerzahl und runde passend.
+:::
+
+::: {.solution}
+$1{,}4^t = 80 \Rightarrow t = \frac{\ln 80}{\ln 1{,}4} \approx 13{,}02$, also ab Monat $14$. Exponentielles Wachstum gilt hier nur am Anfang.
+:::
+
+## 2 · Parameter anpassen
+
+::: {.merke}
+- So viele **Bedingungen** wie unbekannte Parameter.
+- Punkt: $f(t_0) = y_0$. Hochpunkt: zusätzlich $f'(t_0) = 0$.
+- $f(t) = a t e^{-kt}$ hat das Maximum bei $t = \frac{1}{k}$.
+:::
+
+### Vorgemacht
+
+Ein Wirkstoff erreicht nach $2$ h die höchste Konzentration $8$ mg/l. Modell: $c(t) = a t e^{-kt}$. Bestimme $a$ und $k$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Zwei Bedingungen, zwei Parameter"}
+::: {.schritt frage="Welche Bedingungen stecken im Text?"}
+$c'(2) = 0$ und $c(2) = 8$
+:::
+
+::: {.schritt}
+$c'(t) = a(1 - kt)e^{-kt}$, also $1 - 2k = 0$ und $k = 0{,}5$.
+:::
+
+::: {.schritt}
+$2a e^{-1} = 8 \Rightarrow a = 4e \approx 10{,}87$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Ableiten: {{< tr ableitung "a*t*e^(-k*t)" t >}}
+2. $k$ bestimmen: {{< tr solve "1-2k=0" k >}}
+3. $a$ bestimmen: {{< tr solve "a*2*e^(-1)=8" a >}} und mit {{< tr dezimal >}} anzeigen.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `anpassen(tmax, cmax)`: Gib `a` und `k` zurück.
+
+```{py-exercise}
+#| label: k13-mod-py-fit
+from math import e, exp
+
+def anpassen(tmax, cmax):
+    a, k = 0, 0
+    return a, k
+
+a, k = anpassen(2, 8)
+print(a, k)
+
+## TESTS ##
+a, k = anpassen(2, 8)
+assert abs(k - 0.5) < 1e-9 and abs(a - 4*e) < 1e-6, "Beispiel oben"
+a, k = anpassen(4, 12)
+assert abs(a*4*exp(-4*k) - 12) < 1e-6 and abs(k - 0.25) < 1e-9, "Anderes Maximum"
+```
+::::
+
+:::: {.py-frei}
+Probiere Werte für `a` und `k`, bis die größte Konzentration $8$ bei $t = 2$ liegt.
+
+```{pyodide-python}
+from math import exp
+a, k = 6, 1
+for i in range(9):
+    t = i / 2
+    print(t, round(a * t * exp(-k * t), 2))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Aus dem Term ablesen
+
+Eine Population wächst begrenzt: $B(t) = 1000 - 800e^{-0{,}2t}$.
 
 ```{math-exercise}
 #| label: k13-mod-1
@@ -32,17 +287,17 @@ Grenze: _[1000]
 ```
 
 ::: {.hint}
-$e^{-0{,}2t} \to 0$.
+Was passiert mit dem $e$-Term für $t = 0$ und für sehr große $t$?
 :::
 
 ::: {.solution}
-$200$ und $1\,000$.
+$B(0) = 1000 - 800 = 200$, die Grenze ist $1000$.
 :::
 
 ::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Für $B_k(t) = 1000 - 800e^{-kt}$: Für welches $k$ ist nach 5 Zeiteinheiten die Hälfte der Grenze (500) erreicht? (3 Nachkommastellen)
+**Aufgabe 6 (LK-Fassung):** Für $B_k(t) = 1000 - 800e^{-kt}$: Für welches $k$ ist nach $5$ Zeiteinheiten der Wert $500$ erreicht? (3 Nachkommastellen)
 
-*Unterschied zum GK:* Der Wachstumsparameter wird aus einer Bedingung bestimmt – Logarithmus mit Parameter.
+*Unterschied zum GK:* Der Parameter wird aus einer Bedingung bestimmt.
 
 ```{math-exercise}
 #| label: k13-mod-1-lk
@@ -52,7 +307,7 @@ $k \approx$ _[0.094]
 ```
 
 ::: {.hint}
-$800e^{-5k} = 500$.
+Löse $B_k(5) = 500$ nach $k$ auf.
 :::
 
 ::: {.solution}
@@ -60,66 +315,294 @@ $e^{-5k} = 0{,}625 \Rightarrow k = -\frac{\ln 0{,}625}{5} \approx 0{,}094$.
 :::
 :::
 
-**Aufgabe 2:** Wann erreicht $B(t) = 1000 - 800e^{-0{,}2t}$ den Wert 900? (2 Nachkommastellen)
+**Aufgabe 7** ★ Zwei Werte, zwei Unbekannte
+
+```{math-exercise}
+#| label: k13-mod-fit-1
+#| field-labels: a, b
+#| zufall: |
+#|   a = 2..6
+#|   b = 1..7
+#|   k = 2..3
+#|   c = k*b
+#|   s = a + k*b
+Für $f(x) = (ax + {{k}}b)e^{-x}$ gilt $f(0) = {{c}}$ und $f(1) = \dfrac{ {{s}} }{e}$.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}]
+#| loesung
+$f(0) = {{k}}b = {{c}}$, also $b = {{b}}$. Aus $f(1) = (a + {{k}}b)e^{-1}$ folgt $a + {{c}} = {{s}}$, also $a = {{a}}$.
+```
+
+::: {.hint}
+Setze nacheinander beide Stellen ein.
+:::
+
+**Aufgabe 8** ★★ 💊 Medikament anpassen
+
+```{math-exercise}
+#| label: k13-mod-fit-2
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: k, a
+#| zufall: |
+#|   T = {1, 2, 4, 5}
+#|   C = {4, 6, 8, 10, 12}
+#|   k = 1/T
+#|   a = round(C*2.718281828459045/T, 3)
+Die Konzentration $c(t) = a t e^{-kt}$ (mg/l) ist nach ${{T}}$ Stunden mit ${{C}}$ mg/l am höchsten. Bestimme $k$ und $a$ (2 Nachkommastellen).
+
+$k \approx$ _[{{k}}], $\;a \approx$ _[{{a}}]
+#| loesung
+Maximum bei $t = \frac{1}{k}$, also $k = \frac{1}{ {{T}} } = {{k}}$. Aus $a \cdot {{T}} \cdot e^{-1} = {{C}}$ folgt $a \approx {{a}}$.
+```
+
+::: {.hint}
+Nutze, wo das Maximum dieses Modells liegt, und setze dann den Hochpunkt ein.
+:::
+
+**Aufgabe 9** ★★ 🌊 Gezeiten
+
+```{math-exercise}
+#| label: k13-mod-fit-3
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: d, a, b
+#| zufall: |
+#|   d = {3, 4, 5}
+#|   a = {1.2, 1.5, 2, 2.4}
+#|   H = d + a
+#|   L = d - a
+Der Wasserstand $h(t) = d + a\sin(bt)$ ($t$ in Stunden, $h$ in m) schwankt zwischen ${{L}}$ m und ${{H}}$ m, die Periode ist $12$ h.
+
+$d =$ _[{{d}}], $\;a =$ _[{{a}}], $\;b \approx$ _[pi/6]
+#| loesung
+Mittellage $d = \frac{ {{H}} + {{L}} }{2} = {{d}}$, Amplitude $a = \frac{ {{H}} - {{L}} }{2} = {{a}}$ und $b = \frac{2\pi}{12} = \frac{\pi}{6} \approx 0{,}524$.
+```
+
+::: {.hint}
+Mittellage, Amplitude und Periode einzeln bestimmen.
+:::
+
+**Aufgabe 10** ★★★ Aus zwei Messungen
+
+```{math-exercise}
+#| label: k13-mod-fit-4
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: k, a
+#| zufall: |
+#|   p = {4, 5, 6, 8}
+#|   r = {1.2, 1.5, 2, 2.4}
+#|   q = p*r
+Für $c(t) = a t e^{-kt}$ wurden $c(1) = {{p}}$ und $c(3) = {{q}}$ gemessen. Bestimme $k$ und $a$ (3 Nachkommastellen).
+
+$k \approx$ _[ln(3/{{r}})/2], $\;a \approx$ _[{{p}}*sqrt(3/{{r}})]
+#| loesung
+Teile die Gleichungen: $\frac{c(3)}{c(1)} = 3e^{-2k} = {{r}}$, also $k = \frac12 \ln\frac{3}{ {{r}} }$. Dann $a = c(1) \cdot e^{k}$.
+```
+
+::: {.hint}
+Teile die eine Gleichung durch die andere, dann verschwindet $a$.
+:::
+
+## 3 · Ergebnisse deuten
+
+::: {.merke}
+| Ausdruck | Bedeutung |
+|---|---|
+| $f(t)$ | Bestand zur Zeit $t$ |
+| $f'(t)$ | momentane Änderungsrate |
+| $\frac{f(b) - f(a)}{b - a}$ | mittlere Änderungsrate |
+| $\int_a^b r(t)\,dt$ | Zuwachs, wenn $r$ die Rate ist |
+:::
+
+### Vorgemacht
+
+Für $c(t) = 4te^{-0{,}5t}$ (mg/l, Stunden): Wie ändert sich die Konzentration zwischen $t = 1$ und $t = 4$, und wie schnell bei $t = 4$?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Mittlere und momentane Rate"}
+::: {.schritt}
+$c(1) \approx 2{,}43$, $\;c(4) \approx 2{,}17$
+:::
+
+::: {.schritt frage="Wie groß ist die mittlere Änderungsrate?"}
+$\frac{c(4) - c(1)}{3} \approx -0{,}09$ mg/l pro Stunde
+:::
+
+::: {.schritt frage="Und momentan?"}
+$c'(t) = 4(1 - 0{,}5t)e^{-0{,}5t}$, also $c'(4) = -4e^{-2} \approx -0{,}54$: Dort sinkt sie viel schneller als im Mittel.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr graph "4x*e^(-0.5x)" >}}
+2. Wert aufrufen: {{< tr funktion 4 >}}
+3. Momentane Rate: {{< tr ableitung-stelle "4x*e^(-0.5x)" x 4 >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ein Computer nähert die momentane Rate mit einem sehr kleinen Schritt $h$. Ergänze `rate(f, t, h)`.
+
+```{py-exercise}
+#| label: k13-mod-py-rate
+from math import exp
+
+def c(t):
+    return 4 * t * exp(-0.5 * t)
+
+def rate(f, t, h):
+    # Änderung von f zwischen t-h und t+h, geteilt durch die Länge
+    pass
+
+print(rate(c, 4, 0.001))
+
+## TESTS ##
+assert abs(rate(c, 4, 0.001) + 0.541341) < 0.001, "c'(4)"
+assert abs(rate(lambda t: t*t, 3, 0.01) - 6) < 0.001, "Parabel"
+```
+::::
+
+:::: {.py-frei}
+Die mittlere Rate über immer kürzere Zeiträume ab $t = 1$:
+
+```{pyodide-python}
+from math import exp
+
+def c(t):
+    return 4 * t * exp(-0.5 * t)
+
+for d in [3, 1, 0.1, 0.01]:
+    print(d, (c(1 + d) - c(1)) / d)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Wann ist es so weit?
 
 ```{math-exercise}
 #| label: k13-mod-2
 #| mode: numeric
 #| tolerance: 0.01
-_[10.40]
+Wann erreicht der Bestand $B(t) = 1000 - 800e^{-0{,}2t}$ (in Tagen) den Wert $900$? (2 Nachkommastellen)
+
+_[10.40] Tage
 ```
 
 ::: {.hint}
-$800e^{-0{,}2t} = 100$.
+Stelle zuerst die $e$-Potenz allein.
 :::
 
 ::: {.solution}
-$t = \frac{\ln 8}{0{,}2} \approx 10{,}40$.
+$800e^{-0{,}2t} = 100 \Rightarrow t = \frac{\ln 8}{0{,}2} \approx 10{,}40$.
 :::
 
-**Aufgabe 3:** Wachstumsrate $B'(0)$?
+**Aufgabe 12** ★★ Momentan und im Mittel
 
 ```{math-exercise}
 #| label: k13-mod-3
-_[160]
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: momentan, im Mittel
+Wieder $B(t) = 1000 - 800e^{-0{,}2t}$. Wie groß sind die momentane Änderungsrate bei $t = 0$ und die mittlere Änderungsrate in den ersten $5$ Tagen (1 Nachkommastelle)?
+
+$B'(0) =$ _[160], mittlere Rate $\approx$ _[101.14]
 ```
 
 ::: {.hint}
-$B'(t) = 160e^{-0{,}2t}$.
+Momentan: Ableitung. Im Mittel: Differenzenquotient.
 :::
 
 ::: {.solution}
-$160$ pro Zeiteinheit.
+$B'(0) = 0{,}2 \cdot 800 = 160$; $\frac{B(5) - B(0)}{5} = \frac{800 - 800e^{-1}}{5} \approx 101{,}1$.
 :::
 
-**Aufgabe 4:** Ein Tee hat $90\,°\text{C}$, der Raum $20\,°\text{C}$. $T(t) = 20 + 70e^{-0{,}05t}$ ($t$ in min). Temperatur nach 20 min (1 Nachkommastelle)?
+**Aufgabe 13** ★★ Frage und Ausdruck
 
 ```{math-exercise}
-#| label: k13-mod-4
+#| label: k13-mod-deut-1
+#| mode: string_ci
+#| field-labels: 1, 2, 3, 4
+$f(t)$ ist die Besucherzahl eines Freibads ($t$ in Stunden seit Öffnung). Welcher Ausdruck beantwortet welche Frage?
+
+**A** $f(3)$ · **B** $f'(3)$ · **C** $\frac{f(3) - f(0)}{3}$ · **D** $f'(t) = 0$ · **E** $f(t) = 300$
+
+1: Wie viele kamen durchschnittlich pro Stunde in den ersten drei Stunden hinzu? _[C]
+
+2: Wann ist es am vollsten? _[D]
+
+3: Wie schnell ändert sich die Zahl nach drei Stunden? _[B]
+
+4: Wann sind 300 Menschen da? _[E]
+```
+
+::: {.solution}
+C (mittlere Rate), D (notwendige Bedingung für ein Maximum), B (momentane Rate), E (Gleichung für den Bestand).
+:::
+
+**Aufgabe 14** ★★ 🚰 Zufluss summieren
+
+```{math-exercise}
+#| label: k13-mod-deut-2
 #| mode: numeric
 #| tolerance: 0.1
-_[45.8] °C
+#| field-labels: Zufluss, Bestand
+#| zufall: |
+#|   a = {20, 30, 40, 50, 60}
+#|   V = {50, 80, 100, 150}
+#|   T = {5, 8, 10, 15}
+#|   Z = round(5*a*(1 - 2.718281828459045^(-0.2*T)), 1)
+#|   E = round(V + Z, 1)
+In einen Tank mit ${{V}}$ l läuft Wasser mit der Rate $r(t) = {{a}}e^{-0{,}2t}$ (l/min). Wie viel fließt in den ersten ${{T}}$ Minuten zu, und wie viel ist dann im Tank (1 Nachkommastelle)?
+
+Zufluss: _[{{Z}}] l, Bestand: _[{{E}}] l
+#| loesung
+$\int_0^{ {{T}} } {{a}}e^{-0{,}2t}\,dt = \left[-5 \cdot {{a}}e^{-0{,}2t}\right]_0^{ {{T}} } \approx {{Z|1}}$. Dazu kommt der Anfangsbestand: ${{E|1}}$ l.
 ```
 
 ::: {.hint}
-$70e^{-1}$.
+Der Zuwachs ist das Integral der Rate. Vergiss den Anfangsbestand nicht.
 :::
 
-::: {.solution}
-$20 + 25{,}75 \approx 45{,}8\,°\text{C}$.
-:::
-
-**Aufgabe 5:** ⭐ Gegen welche Temperatur strebt der Tee?
+**Aufgabe 15** ★★★ Gültigkeitsbereich
 
 ```{math-exercise}
-#| label: k13-mod-5
-_[20] °C
+#| label: k13-mod-deut-3
+#| mode: numeric
+#| tolerance: 0.01
+Die Verkaufszahlen eines Saisonartikels werden durch $v(t) = -0{,}5t^2 + 6t + 10$ ($t$ in Wochen) modelliert. Bis zu welchem Zeitpunkt kann das Modell höchstens sinnvoll sein (2 Nachkommastellen)?
+
+_[13.48] Wochen
 ```
 
 ::: {.hint}
-$e^{-0{,}05t} \to 0$.
+Verkaufszahlen können eine bestimmte Grenze nicht unterschreiten.
 :::
 
 ::: {.solution}
-Raumtemperatur $20\,°\text{C}$.
+$v(t) \ge 0$ nötig. $v(t) = 0$ liefert $t = 6 + \sqrt{56} \approx 13{,}48$.
+:::
+
+**Aufgabe 16** ⭐ Zweite Tablette
+
+```{math-exercise}
+#| label: k13-mod-knobel-1
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: t, Konzentration
+Die erste Tablette wirkt wie $c(t) = 4te^{-0{,}5t}$ (mg/l). Nach $4$ h folgt eine zweite gleiche: Für $t \ge 4$ gilt $g(t) = c(t) + c(t - 4)$. Wann ist $g$ danach am größten, und wie groß ist der Wert (2 Nachkommastellen)?
+
+$t \approx$ _[5.52] h, $\;g \approx$ _[4.24] mg/l
+```
+
+::: {.hint}
+Zeichne beide Anteile und ihre Summe, dann suche das Maximum mit dem Werkzeug deiner Wahl.
+:::
+
+::: {.solution}
+Maximum von $g$ auf $[4; 10]$ mit CAS oder Suche: $t \approx 5{,}52$, $g \approx 4{,}24$. Das ist höher als der erste Höchstwert $c(2) \approx 2{,}94$.
 :::
