@@ -1,24 +1,61 @@
 ---
 title: "Ableiten und Kurvendiskussion aus der EF"
-description: "Wiederholung: Ableitungsregeln, Extrem- und Wendepunkte, Vektoren."
+description: "Wiederholung: Ableitungsregeln, Extrem- und Wendepunkte."
 engine: markdown
 ---
 
+Diese zwei Verfahren brauchst du in der Q1 ständig. Wichtig ist, dass du weißt, **was** jeder Schritt liefert. Rechnen darf auch der CAS-Rechner oder ein Python-Programm – wähle oben deinen Lösungsweg. Python ist freiwillig.
+
+## 1 · Ableiten
+
+Die Ableitung $f'$ gibt für jede Stelle die Steigung des Graphen an, bei Bewegungen also die Geschwindigkeit. Ganzrationale Funktionen leitest du Summand für Summand ab.
+
 ::: {.merke}
-- $(x^n)' = nx^{n-1}$; Extremstellen: $f'(x) = 0$ und Vorzeichenwechsel bzw. $f''(x) \ne 0$.
-- Wendestellen: $f''(x) = 0$ und $f'''(x) \ne 0$.
-- Vektor $\overrightarrow{AB} = \vec b - \vec a$, Betrag $\sqrt{v_1^2 + v_2^2 + v_3^2}$.
+**Ableiten:** $(x^n)' = n x^{n-1}$. Faktoren bleiben stehen, Summen gliedweise, Konstanten fallen weg.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Leite zweimal ab: $f(x) = x^4 - 2x^3$.
+Leite $f(x) = 2x^4 - 3x^2 + 5x - 1$ zweimal ab.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Zweimal ableiten"}
+Jeder Summand wird einzeln abgeleitet.
+
+::: {.schritt frage="Was wird aus 2x⁴ und −3x²?"}
+$8x^3$ und $-6x$: Exponent nach vorn, dann um $1$ verkleinern.
+:::
+
+::: {.schritt frage="Und aus 5x − 1?"}
+$f'(x) = 8x^3 - 6x + 5$
+:::
+
+::: {.schritt}
+$f''(x) = 24x^2 - 6$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Erste Ableitung: {{< tr ableitung "2x^4-3x^2+5x-1" x menue=true >}}
+
+Zweite Ableitung: {{< tr zweite-ableitung "2x^4-3x^2+5x-1" x >}}
+
+Du erwartest $8x^3 - 6x + 5$ und $24x^2 - 6$.
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k12-grund-ak-1
 #| vars: x
 #| field-labels: f', f''
+$f(x) = x^4 - 2x^3$
+
 $f'(x) =$ __[4*x^3 - 6*x^2]
+
 $f''(x) =$ __[12*x^2 - 12*x]
 ```
 
@@ -27,51 +64,293 @@ Potenzregel zweimal.
 :::
 
 ::: {.solution}
-$f' = 4x^3 - 6x^2$, $f'' = 12x^2 - 12x$.
+$f'(x) = 4x^3 - 6x^2$, $\;f''(x) = 12x^2 - 12x$.
 :::
 
-**Aufgabe 2:** Wendestelle von $f(x) = x^3 - 6x^2 + 1$?
+**Aufgabe 2** ★
 
 ```{math-exercise}
-#| label: k12-grund-ak-2
-$x_W =$ _[2]
+#| label: k12-grund-abl-1
+#| vars: x
+#| zufall: |
+#|   a = 2..6
+#|   b = 2..9
+#|   c = 1..9
+$f(x) = {{a}}x^3 + {{b}}x^2 - {{c}}$
+
+$f'(x) =$ __[{{3*a}}*x^2 + {{2*b}}*x]
+#| loesung
+$f'(x) = {{3*a}}x^2 + {{2*b}}x$, die Konstante fällt weg.
 ```
 
 ::: {.hint}
-$f''(x) = 6x - 12$.
+Der Faktor bleibt stehen und wird mit dem Exponenten multipliziert.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k12-grund-abl-2
+#| zufall: |
+#|   s = 2..9
+#|   b = 1..8
+#|   m = 2*s + b
+An welcher Stelle hat $f(x) = x^2 + {{b}}x$ die Steigung ${{m}}$?
+
+$x =$ _[{{s}}]
+#| loesung
+$f'(x) = 2x + {{b}} = {{m}}$, also $x = {{s}}$.
+```
+
+::: {.hint}
+Gesucht ist die Stelle, nicht der Funktionswert: Setze die Ableitung gleich der Steigung.
+:::
+
+**Aufgabe 4** ★★ 🚁 Drohnenflug
+
+```{math-exercise}
+#| label: k12-grund-abl-3
+#| field-labels: Geschwindigkeit, Zeitpunkt, Höhe
+Eine Drohne hat für $0 \le t \le 10$ (Sekunden) die Höhe $h(t) = -0{,}5t^2 + 6t + 2$ (in Metern).
+
+Steiggeschwindigkeit bei $t = 2$: _[4] m/s
+
+Sie ist am höchsten bei $t =$ _[6] s
+
+Größte Höhe: _[20] m
+```
+
+::: {.hint}
+Die Steiggeschwindigkeit ist $h'(t)$. Am höchsten Punkt ist sie null.
 :::
 
 ::: {.solution}
-$x = 2$.
+$h'(t) = -t + 6$, also $h'(2) = 4$ und $h'(t) = 0$ bei $t = 6$, $h(6) = 20$.
 :::
 
-**Aufgabe 3:** Tiefpunkt von $f(x) = x^2 - 8x + 3$?
+**Aufgabe 5** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k12-grund-abl-4
+$f(x) = x^3 + a x^2$ hat an der Stelle $x = 2$ die Steigung $4$.
+
+$a =$ _[-2]
+```
+
+::: {.hint}
+Leite mit dem unbekannten Faktor ab und setze dann Stelle und Steigung ein.
+:::
+
+::: {.solution}
+$f'(x) = 3x^2 + 2ax$, also $f'(2) = 12 + 4a = 4$ und $a = -2$.
+:::
+
+## 2 · Extrem- und Wendepunkte
+
+$f'$ findet waagerechte Stellen, $f''$ sagt, wie sich der Graph krümmt. Beides zusammen ergibt die wichtigsten Punkte des Graphen.
+
+::: {.merke}
+- **Extremstelle:** $f'(x) = 0$ und Vorzeichenwechsel von $f'$ (oder $f''(x) \ne 0$: $\lt 0$ Hochpunkt, $\gt 0$ Tiefpunkt).
+- **Wendestelle:** $f''(x) = 0$ und $f'''(x) \ne 0$.
+- $y$-Werte immer mit $f$ berechnen.
+:::
+
+```{plotter}
+#| bereich: -1, 5, -2, 6
+#| hoehe: 320
+#| skizze: false
+f(x) = x^3 - 6x^2 + 9x
+```
+
+### Vorgemacht
+
+Bestimme Extrem- und Wendepunkte von $f(x) = x^3 - 6x^2 + 9x$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Extrem- und Wendepunkte"}
+Zuerst die Ableitungen: $f'(x) = 3x^2 - 12x + 9$, $\;f''(x) = 6x - 12$, $\;f'''(x) = 6$.
+
+::: {.schritt frage="Wo sind die Tangenten waagerecht?"}
+$3x^2 - 12x + 9 = 0$ ergibt $x = 1$ und $x = 3$.
+:::
+
+::: {.schritt frage="Welche Art von Punkt ist das?"}
+$f''(1) = -6 \lt 0$: $H(1 \mid 4)$. $\;f''(3) = 6 \gt 0$: $T(3 \mid 0)$.
+:::
+
+::: {.schritt frage="Wo ändert sich die Krümmung?"}
+$6x - 12 = 0$ bei $x = 2$, $f''' \ne 0$: $W(2 \mid 2)$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Waagerechte Stellen: {{< tr solve "3x^2-12x+9=0" x >}} liefert $1$ und $3$.
+2. Art prüfen: {{< tr zweite-ableitung "x^3-6x^2+9x" x >}} ergibt $6x - 12$; setze $1$ und $3$ ein.
+3. Wendestelle: {{< tr solve "6x-12=0" x >}}
+4. $y$-Werte: {{< tr graph "x^3-6x^2+9x" >}}, dann {{< tr funktion 2 >}} (ebenso für $1$ und $3$).
+:::
+
+::::: {.weg-python}
+Das Programm geht wie du vor: ableiten, Nullstellen suchen, mit der nächsten Ableitung prüfen.
+
+:::: {.py-aufgabe}
+Ergänze `art(wert)`: Die Funktion bekommt $f''(x_E)$ und gibt `"HP"`, `"TP"` oder `"offen"` zurück.
+
+```{py-exercise}
+#| label: k12-grund-py-kurve
+import sympy
+x = sympy.symbols('x', real=True)
+f = x**3 - 6*x**2 + 9*x
+f1 = sympy.diff(f, x)
+f2 = sympy.diff(f1, x)
+
+def art(wert):
+    # gib "HP", "TP" oder "offen" zurück
+    pass
+
+for s in sorted(sympy.solve(f1, x)):
+    print(s, f.subs(x, s), art(f2.subs(x, s)))
+
+## TESTS ##
+assert art(-6) == "HP", "Negative zweite Ableitung: Hochpunkt"
+assert art(6) == "TP", "Positive zweite Ableitung: Tiefpunkt"
+assert art(0) == "offen", "Bei 0 ist noch nichts entschieden"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus und ordne die Ausgabe den Punkten im Plotter zu.
+
+```{pyodide-python}
+import sympy
+x = sympy.symbols('x', real=True)
+f = x**3 - 6*x**2 + 9*x
+f1 = sympy.diff(f, x)
+f2 = sympy.diff(f1, x)
+
+for s in sorted(sympy.solve(f1, x)):
+    print("waagerecht:", s, f.subs(x, s), "  f'' =", f2.subs(x, s))
+for w in sympy.solve(f2, x):
+    print("Wendepunkt:", w, f.subs(x, w))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
 
 ```{math-exercise}
 #| label: k12-grund-ak-3
 #| field-labels: x, y
+Tiefpunkt von $f(x) = x^2 - 8x + 3$:
+
 $T($_[4]$\mid$_[-13]$)$
 ```
 
 ::: {.hint}
-$f'(x) = 2x - 8$.
+Am Tiefpunkt ist die Steigung null.
 :::
 
 ::: {.solution}
-$T(4 \mid -13)$.
+$f'(x) = 2x - 8 = 0$ bei $x = 4$, $f(4) = -13$.
 :::
 
-**Aufgabe 4:** $|\overrightarrow{AB}|$ für $A(1 \mid 1 \mid 1)$, $B(3 \mid 3 \mid 2)$?
+**Aufgabe 7** ★
 
 ```{math-exercise}
-#| label: k12-grund-ak-4
-_[3]
+#| label: k12-grund-ak-2
+Wendestelle von $f(x) = x^3 - 6x^2 + 1$:
+
+$x_W =$ _[2]
 ```
 
 ::: {.hint}
-$\sqrt{4 + 4 + 1}$.
+Welche Ableitung musst du gleich null setzen?
 :::
 
 ::: {.solution}
-$3$.
+$f''(x) = 6x - 12 = 0$ bei $x = 2$, $f'''(x) = 6 \ne 0$.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k12-grund-kurv-1
+#| field-labels: HP x, HP y, WP x, WP y
+#| varianten: 4
+#| zufall: |
+#|   k = {1, 2, 3, 4}
+#|   p = 3*k
+$f(x) = -x^3 + {{p}}x^2$
+
+Hochpunkt $($_[{{2*k}}]$\mid$_[{{4*k*k*k}}]$)$
+
+Wendepunkt $($_[{{k}}]$\mid$_[{{2*k*k*k}}]$)$
+#| loesung
+$f'(x) = -3x^2 + {{2*p}}x = 0$ bei $x = 0$ und $x = {{2*k}}$; $f''(x) = -6x + {{2*p}}$. Also $H({{2*k}} \mid {{4*k*k*k}})$ und $W({{k}} \mid {{2*k*k*k}})$.
+```
+
+::: {.hint}
+Klammere bei der ersten Ableitung aus. Prüfe mit der zweiten, welche Stelle der Hochpunkt ist.
+:::
+
+**Aufgabe 9** ★★ 🏊 Freibad
+
+```{math-exercise}
+#| label: k12-grund-kurv-2
+#| field-labels: Maximum bei t, Gäste, stärkster Zuwachs bei t
+Im Freibad sind $t$ Stunden nach der Öffnung $B(t) = -t^3 + 12t^2$ Gäste ($0 \le t \le 10$).
+
+Die meisten Gäste sind da bei $t =$ _[8]
+
+Anzahl dann: _[256]
+
+Am schnellsten wächst die Anzahl bei $t =$ _[4]
+```
+
+::: {.hint}
+Das Maximum gehört zu $B'$, der stärkste Zuwachs zu einer Wendestelle.
+:::
+
+::: {.solution}
+$B'(t) = -3t^2 + 24t = 0$ bei $t = 8$, $B(8) = 256$. $B''(t) = -6t + 24 = 0$ bei $t = 4$.
+:::
+
+**Aufgabe 10** ★★★ Nur die Ableitung
+
+```{math-exercise}
+#| label: k12-grund-kurv-3
+#| field-labels: Tiefpunkt, Sattelpunkt
+Von $f$ kennst du nur $f'(x) = (x + 1)(x - 2)^2$.
+
+Tiefpunkt bei $x =$ _[-1]
+
+Sattelpunkt bei $x =$ _[2]
+```
+
+::: {.hint}
+Untersuche an beiden Nullstellen, ob $f'$ das Vorzeichen wechselt.
+:::
+
+::: {.solution}
+Bei $-1$ wechselt $f'$ von $-$ nach $+$ (Tiefpunkt). Bei $2$ bleibt $f'$ positiv, weil das Quadrat nie negativ ist (Sattelpunkt).
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k12-grund-kurv-4
+Für welches positive $b$ hat $f(x) = x^3 + b x^2 + 3x$ genau eine waagerechte Tangente?
+
+$b =$ _[3]
+```
+
+::: {.hint}
+Wann hat eine quadratische Gleichung genau eine Lösung?
+:::
+
+::: {.solution}
+$3x^2 + 2bx + 3 = 0$ hat genau eine Lösung, wenn $4b^2 - 36 = 0$, also $b = 3$.
 :::

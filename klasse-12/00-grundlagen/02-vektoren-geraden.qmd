@@ -1,0 +1,287 @@
+---
+title: "Vektoren und Geraden aus der EF"
+description: "Wiederholung: Verbindungsvektoren, Länge, Mittelpunkt, Geraden im Raum."
+engine: markdown
+---
+
+Skalarprodukt, Ebenen und Abstände bauen in der Q1 auf Vektoren und Geraden auf.
+
+## 1 · Vektoren
+
+Ein Vektor beschreibt eine Verschiebung: wie weit in $x_1$-, $x_2$- und $x_3$-Richtung.
+
+::: {.merke}
+- $\overrightarrow{AB} = \vec b - \vec a$ („Spitze minus Fuß“)
+- Länge: $|\vec v| = \sqrt{v_1^2 + v_2^2 + v_3^2}$
+- Mittelpunkt: $\vec m = \frac12 (\vec a + \vec b)$
+- **Kollinear:** ein Vektor ist ein Vielfaches des anderen.
+:::
+
+### Vorgemacht
+
+Gegeben sind $A(1 \mid -2 \mid 3)$ und $B(5 \mid 2 \mid 1)$. Bestimme $\overrightarrow{AB}$, die Länge und den Mittelpunkt.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Von A nach B"}
+Alles wird zeilenweise gerechnet.
+
+::: {.schritt frage="Was ist der Verbindungsvektor?"}
+$\overrightarrow{AB} = \begin{pmatrix}4\\4\\-2\end{pmatrix}$
+:::
+
+::: {.schritt frage="Wie lang ist er?"}
+$\sqrt{16 + 16 + 4} = 6$
+:::
+
+::: {.schritt frage="Wo liegt die Mitte?"}
+$M(3 \mid 0 \mid 2)$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Berechne zuerst $\overrightarrow{AB} = \begin{pmatrix}4\\4\\-2\end{pmatrix}$, dann die Länge: {{< tr betrag "4,4,-2" menue=true >}} ergibt $6$.
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k12-grund-ak-4
+$A(1 \mid 1 \mid 1)$, $B(3 \mid 3 \mid 2)$
+
+$|\overrightarrow{AB}| =$ _[3]
+```
+
+::: {.hint}
+Erst den Verbindungsvektor, dann die Wurzel aus der Quadratsumme.
+:::
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix}2\\2\\1\end{pmatrix}$, Länge $\sqrt{4 + 4 + 1} = 3$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k12-grund-vek-1
+#| field-labels: erste, zweite, dritte
+#| zufall: |
+#|   a = 1..6
+#|   b = 1..6
+#|   c = 1..6
+#|   d = 7..12
+#|   e = -6..-1
+#|   f = 7..12
+$A({{a}} \mid {{b}} \mid {{c}})$, $B({{d}} \mid {{e}} \mid {{f}})$. Bestimme $\overrightarrow{AB}$.
+
+1. Koordinate: _[{{d-a}}]
+
+2. Koordinate: _[{{e-b}}]
+
+3. Koordinate: _[{{f-c}}]
+#| loesung
+Zeilenweise $B - A$: ${{d-a}}$, ${{e-b}}$, ${{f-c}}$.
+```
+
+::: {.hint}
+Ziel minus Start.
+:::
+
+**Aufgabe 3** ★★ Vom Mittelpunkt zurück
+
+```{math-exercise}
+#| label: k12-grund-vek-2
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..5
+#|   c = 1..5
+#|   m = 6..9
+#|   n = 6..9
+#|   o = 6..9
+$M({{m}} \mid {{n}} \mid {{o}})$ ist der Mittelpunkt von $A({{a}} \mid {{b}} \mid {{c}})$ und $B$. Bestimme $B$.
+
+$B($_[{{2*m-a}}]$\mid$_[{{2*n-b}}]$\mid$_[{{2*o-c}}]$)$
+#| loesung
+Von $A$ zweimal den Weg bis $M$ gehen: $B = 2M - A$, also $({{2*m-a}} \mid {{2*n-b}} \mid {{2*o-c}})$.
+```
+
+::: {.hint}
+Von der Mitte geht es genauso weit weiter, wie du von A bis dorthin gegangen bist.
+:::
+
+**Aufgabe 4** ★★ 🚁 Paketdrohne
+
+```{math-exercise}
+#| label: k12-grund-vek-3
+Eine Drohne fliegt geradlinig vom Start $S(0 \mid 0 \mid 0)$ nach $P(6 \mid 3 \mid 2)$ und weiter nach $Q(6 \mid 15 \mid 7)$ (Angaben in Metern).
+
+Gesamte Flugstrecke: _[20] m
+```
+
+::: {.hint}
+Berechne beide Teilstrecken einzeln.
+:::
+
+::: {.solution}
+$\sqrt{36 + 9 + 4} = 7$ und $\sqrt{0 + 144 + 25} = 13$, zusammen $20$ m.
+:::
+
+**Aufgabe 5** ★★★ Kollinear machen
+
+```{math-exercise}
+#| label: k12-grund-vek-4
+#| field-labels: a, b
+Für welche $a$ und $b$ sind $\begin{pmatrix}2\\-3\\a\end{pmatrix}$ und $\begin{pmatrix}-6\\b\\12\end{pmatrix}$ kollinear?
+
+$a =$ _[-4]
+
+$b =$ _[9]
+```
+
+::: {.hint}
+Bestimme den Faktor aus der Zeile, in der beide Zahlen bekannt sind.
+:::
+
+::: {.solution}
+Faktor $-3$: $b = -3 \cdot (-3) = 9$ und $-3a = 12$, also $a = -4$.
+:::
+
+## 2 · Geraden im Raum
+
+Eine Gerade ist ein Startpunkt und eine Richtung: Der Parameter sagt, wie weit du in diese Richtung gehst.
+
+::: {.merke}
+- $g: \vec x = \vec p + r \cdot \vec u$ (Stützvektor $\vec p$, Richtungsvektor $\vec u$)
+- **Punktprobe:** ein $r$ muss alle drei Zeilen erfüllen.
+- **Lage:** erst Richtungen auf Kollinearität prüfen, dann gemeinsame Punkte.
+:::
+
+### Vorgemacht
+
+$g$ geht durch $A(1 \mid 0 \mid 2)$ und $B(3 \mid 4 \mid 1)$. Liegt $P(7 \mid 12 \mid -1)$ auf $g$?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Gerade aufstellen und Punktprobe"}
+Startpunkt $A$, Richtung von $A$ nach $B$.
+
+::: {.schritt frage="Wie lautet die Gleichung?"}
+$g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\4\\-1\end{pmatrix}$
+:::
+
+::: {.schritt frage="Welches r liefert die erste Zeile?"}
+$1 + 2r = 7$, also $r = 3$.
+:::
+
+::: {.schritt frage="Passen die anderen Zeilen?"}
+$0 + 4 \cdot 3 = 12$ ✓ und $2 - 3 = -1$ ✓. $P$ liegt auf $g$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Alle drei Zeilen als Gleichungssystem: {{< tr lgs "1+2r=7, 4r=12, 2-r=-1" r menue=true >}} liefert $r = 3$. Gäbe es keine Lösung, läge $P$ nicht auf $g$.
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k12-grund-ger-1
+#| field-labels: x, y, z
+$g: \vec x = \begin{pmatrix}2\\1\\-1\end{pmatrix} + r \cdot \begin{pmatrix}1\\3\\2\end{pmatrix}$. Welcher Punkt gehört zu $r = 4$?
+
+$($_[6]$\mid$_[13]$\mid$_[7]$)$
+```
+
+::: {.hint}
+Parameter mit dem Richtungsvektor multiplizieren, dann den Stützvektor addieren.
+:::
+
+::: {.solution}
+$(2 + 4 \mid 1 + 12 \mid -1 + 8) = (6 \mid 13 \mid 7)$.
+:::
+
+**Aufgabe 7** ★★ Punktprobe
+
+```{math-exercise}
+#| label: k12-grund-ger-2
+#| zufall: |
+#|   a = 1..6
+#|   b = 1..6
+#|   c = 1..6
+#|   u = 2..5
+#|   v = 1..4
+#|   w = 1..4
+#|   t = {-3, -2, 2, 3, 4, 5}
+$g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$ geht durch $P({{a+t*u}} \mid {{b+t*v}} \mid {{c+t*w}})$. Für welches $r$?
+
+$r =$ _[{{t}}]
+#| loesung
+Erste Zeile: ${{a}} + r \cdot {{u}} = {{a+t*u}}$, also $r = {{t}}$. Die anderen Zeilen passen.
+```
+
+::: {.hint}
+Löse eine Zeile nach dem Parameter auf und prüfe die anderen.
+:::
+
+**Aufgabe 8** ★★ ✈️ Flugbahn
+
+```{math-exercise}
+#| label: k12-grund-ger-3
+#| field-labels: x, y, z, Geschwindigkeit
+Ein Kleinflugzeug ist $t$ Minuten nach Beobachtungsbeginn bei $\vec x = \begin{pmatrix}1\\2\\1\end{pmatrix} + t \cdot \begin{pmatrix}3\\4\\0\end{pmatrix}$ (in km).
+
+Position nach $5$ Minuten: $($_[16]$\mid$_[22]$\mid$_[1]$)$
+
+Geschwindigkeit: _[300] km/h
+```
+
+::: {.hint}
+Die Länge des Richtungsvektors ist die Strecke je Minute.
+:::
+
+::: {.solution}
+$t = 5$ einsetzen. Je Minute $\sqrt{9 + 16} = 5$ km, also $300$ km/h.
+:::
+
+**Aufgabe 9** ★★★ Lage begründen
+
+```{math-exercise}
+#| label: k12-grund-ger-4
+#| mode: string_ci
+$g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\1\\-1\end{pmatrix}$, $\;h: \vec x = \begin{pmatrix}3\\1\\1\end{pmatrix} + s \cdot \begin{pmatrix}-4\\-2\\2\end{pmatrix}$
+
+A: identisch, B: echt parallel, C: sie schneiden sich in genau einem Punkt, D: windschief.
+
+Antwort (Buchstabe): _[A]
+```
+
+::: {.hint}
+Unterschiedlich aussehende Gleichungen können dieselbe Gerade beschreiben. Prüfe Richtungen und einen Punkt.
+:::
+
+::: {.solution}
+Die Richtungen sind kollinear (Faktor $-2$), und $(3 \mid 1 \mid 1)$ liegt für $r = 1$ auf $g$: identisch.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k12-grund-ger-5
+#| field-labels: x, y, z
+Ein Laserstrahl verläuft entlang $g: \vec x = \begin{pmatrix}2\\-1\\6\end{pmatrix} + r \cdot \begin{pmatrix}1\\2\\-2\end{pmatrix}$. Wo trifft er den Boden (die $x_1x_2$-Ebene)?
+
+$($_[5]$\mid$_[5]$\mid$_[0]$)$
+```
+
+::: {.hint}
+Welche Koordinate hat jeder Punkt am Boden?
+:::
+
+::: {.solution}
+$6 - 2r = 0$, also $r = 3$ und der Punkt $(5 \mid 5 \mid 0)$.
+:::
