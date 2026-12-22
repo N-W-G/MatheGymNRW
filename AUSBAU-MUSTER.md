@@ -212,3 +212,4 @@ warum, und es mit CAS-Taschenrechner oder Python umsetzen, statt stupide zu rech
 - GK/LK beachten (`CLAUDE.md`: `niveau: lk`, `.lk-blick`), Inhalte laut `PLANUNG.md` §3.
 - Umfang: höchstens ~55 Aufgaben je Themenfeld, mit Test-Seite.
 - Prüfen: rendern, nativ 0 Fehler; jede `.py-aufgabe` mit Musterlösung nachweisen (einmal Browser je Seite mit Python).
+- `.py-frei` darf die Lösung der `.py-aufgabe` daneben **nicht** enthalten (anderes Beispiel oder nur Teilschritt). Näherungsverfahren an den Intervallrändern absichern.
