@@ -1,0 +1,141 @@
+---
+title: "Test: Eigenschaften von Funktionen"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Potenzfunktionen** (3 P.)
+
+Der Graph von $f(x) = a \cdot x^3$ verläuft durch $P(-2 \mid 48)$. Bestimme $a$ und berechne $f(1)$ und $f(3)$.
+
+```{math-exercise}
+#| label: k11-funk-test-1
+#| thema: klasse-11/02-funktionen/01-potenzfunktionen
+#| field-labels: a, f(1), f(3)
+$a =$ _[-6], $f(1) =$ _[-6], $f(3) =$ _[-162]
+```
+
+::: {.solution}
+$-8a = 48$, also $a = -6$. $f(1) = -6$, $f(3) = -162$.
+:::
+
+**Aufgabe 2 – Hyperbel** (2 P.)
+
+Der Graph von $f(x) = \frac{a}{x^2}$ verläuft durch $P(5 \mid 2)$. Bestimme $a$ und $f(-10)$. Gib Brüche als Bruch oder Dezimalzahl an.
+
+```{math-exercise}
+#| label: k11-funk-test-2
+#| thema: klasse-11/02-funktionen/01-potenzfunktionen
+#| field-labels: a, f(-10)
+$a =$ _[50], $f(-10) =$ _[0.5]
+```
+
+::: {.solution}
+$a = 2 \cdot 25 = 50$, $f(-10) = 50 : 100 = 0{,}5$.
+:::
+
+**Aufgabe 3 – Term lesen** (3 P.)
+
+Gib für $f(x) = 6 - x^2 - 4x^5$ an:
+
+```{math-exercise}
+#| label: k11-funk-test-3
+#| thema: klasse-11/02-funktionen/02-symmetrie-verhalten
+#| field-labels: Grad, Leitkoeffizient, Absolutglied
+Grad: _[5], Leitkoeffizient: _[-4], Absolutglied: _[6]
+```
+
+::: {.solution}
+Grad 5, Leitkoeffizient $-4$, Absolutglied $6$.
+:::
+
+**Aufgabe 4 – Symmetrie** (3 P.)
+
+Schreibe *achse*, *punkt* oder *keins*.
+
+```{math-exercise}
+#| label: k11-funk-test-4
+#| thema: klasse-11/02-funktionen/02-symmetrie-verhalten
+#| mode: string_ci
+#| field-labels: a, b, c
+a) $7x^6 - x^2 + 4$: __[achse]
+
+b) $x(x^4 + 3)$: __[punkt]
+
+c) $x^3 - x + 2$: __[keins]
+```
+
+::: {.solution}
+a) achse (nur gerade Exponenten) b) punkt ($x^5 + 3x$) c) keins (Absolutglied stört).
+:::
+
+**Aufgabe 5 – Verhalten im Unendlichen** (4 P.)
+
+Schreibe *plus* (gegen $+\infty$) oder *minus* (gegen $-\infty$).
+
+```{math-exercise}
+#| label: k11-funk-test-5
+#| thema: klasse-11/02-funktionen/02-symmetrie-verhalten
+#| mode: string_ci
+#| field-labels: f links, f rechts, g links, g rechts
+$f(x) = 8x^2 - 0{,}1x^5$: links __[plus], rechts __[minus]
+
+$g(x) = 3x^4 - 50x^3$: links __[plus], rechts __[plus]
+```
+
+::: {.solution}
+$f$ verhält sich wie $-0{,}1x^5$, $g$ wie $3x^4$.
+:::
+
+**Aufgabe 6 – Nullstellen durch Ausklammern** (3 P.)
+
+Bestimme die Nullstellen von $f(x) = x^3 - 2x^2 - 15x$ (aufsteigend).
+
+```{math-exercise}
+#| label: k11-funk-test-6
+#| thema: klasse-11/02-funktionen/03-nullstellen
+#| field-labels: x1, x2, x3
+_[-3], _[0], _[5]
+```
+
+::: {.solution}
+$x(x^2 - 2x - 15) = 0$: $x = -3, 0, 5$.
+:::
+
+**Aufgabe 7 – Substitution** (4 P.)
+
+Bestimme die Nullstellen von $f(x) = x^4 - 21x^2 - 100$ (aufsteigend).
+
+```{math-exercise}
+#| label: k11-funk-test-7
+#| thema: klasse-11/02-funktionen/03-nullstellen
+#| field-labels: x1, x2
+_[-5], _[5]
+```
+
+::: {.solution}
+$z = x^2$: $z = 25$ oder $z = -4$. $x^2 = -4$ hat keine Lösung, also nur $x = -5$ und $x = 5$.
+:::
+
+**Aufgabe 8 – Sachaufgabe: Wasserspeicher** (3 P.)
+
+Die Wassermenge in einem Speicher wird für $0 \le t \le 6$ durch $V(t) = -t^3 + 36t$ beschrieben ($t$ in Stunden, $V$ in m³).
+
+Berechne $V(2)$ und $V(4)$ und bestimme die positive Zeit, zu der der Speicher wieder leer ist.
+
+```{math-exercise}
+#| label: k11-funk-test-8
+#| thema: klasse-11/02-funktionen/03-nullstellen
+#| field-labels: V(2), V(4), leer nach
+$V(2) =$ _[64] m³, $V(4) =$ _[80] m³, leer nach _[6] h
+```
+
+::: {.solution}
+$V(2) = -8 + 72 = 64$, $V(4) = -64 + 144 = 80$. $-t(t^2 - 36) = 0$ liefert $t = 6$.
+:::
+
+:::

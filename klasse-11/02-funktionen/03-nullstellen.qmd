@@ -1,0 +1,530 @@
+---
+title: "Nullstellen: Ausklammern und Substitution"
+short-title: "Nullstellen"
+description: "Nullstellen ganzrationaler Funktionen exakt bestimmen."
+engine: markdown
+---
+
+Wann landet ein Ball, ab wann macht ein Betrieb Verlust? Solche Fragen führen auf **Nullstellen**: die Lösungen von $f(x) = 0$. Sie sind die Schnittstellen des Graphen mit der x-Achse.
+
+```{plotter}
+#| bereich: -3, 5, -7, 7
+#| hoehe: 340
+#| skizze: false
+f(x) = 0,5x(x + 2)(x - 4)
+```
+
+## 1 · Satz vom Nullprodukt und Ausklammern
+
+::: {.merke}
+- Ein Produkt ist genau dann null, wenn ein **Faktor** null ist.
+- Fehlt das Absolutglied, klammere die höchste gemeinsame Potenz von $x$ aus.
+- Eine ganzrationale Funktion vom Grad $n$ hat höchstens $n$ Nullstellen.
+- **Vielfachheit** = wie oft ein Faktor vorkommt. Vielfachheit 2: Der Graph berührt die x-Achse; 1 oder 3: Er schneidet sie.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ausklammern"}
+Bestimme die Nullstellen von $f(x) = x^3 - x^2 - 6x$.
+
+::: {.schritt frage="Was steckt in jedem Summanden?"}
+Der Faktor $x$: $x (x^2 - x - 6) = 0$.
+:::
+
+::: {.schritt frage="Wann ist das Produkt null?"}
+$x_1 = 0$ oder $x^2 - x - 6 = 0$.
+:::
+
+::: {.schritt frage="Wie löst du die quadratische Gleichung?"}
+pq-Formel: $x = 0{,}5 \pm \sqrt{0{,}25 + 6} = 0{,}5 \pm 2{,}5$, also $x_2 = -2$ und $x_3 = 3$.
+:::
+:::
+
+### Deine Aufgaben
+
+Gib Nullstellen immer **aufsteigend** an (kleinste zuerst).
+
+**Aufgabe 1** ★ Produktform
+
+```{math-exercise}
+#| label: k11-funk-null-1
+#| field-labels: x1, x2, x3
+#| zufall: |
+#|   a = 1..7
+#|   b = 1..7
+#|   u = -b
+Bestimme die Nullstellen von $f(x) = x (x - {{a}})(x + {{b}})$.
+
+_[{{u}}], _[0], _[{{a}}]
+#| loesung
+Jeder Faktor wird einzeln null: $x = 0$, $x = {{a}}$ und $x = {{u}}$.
+```
+
+::: {.hint}
+Ausmultiplizieren ist unnötig.
+:::
+
+**Aufgabe 2** ★ Ausklammern bei Grad 2
+
+```{math-exercise}
+#| label: k11-funk-null-2
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 2..6
+#|   r = 2..9
+#|   b = a*r
+Bestimme die Nullstellen von $f(x) = {{a}}x^2 - {{b}}x$.
+
+_[0], _[{{r}}]
+#| loesung
+${{a}}x (x - {{r}}) = 0$, also $x = 0$ oder $x = {{r}}$.
+```
+
+::: {.hint}
+Teile die Gleichung nicht durch $x$, sonst verlierst du eine Lösung.
+:::
+
+**Aufgabe 3** ★★ Berechne für $f(x) = x^3 - 4x$ die Werte $f(2)$, $f(-1)$ und alle Nullstellen.
+
+```{math-exercise}
+#| label: k11-fkt-pot-3
+#| field-labels: f(2), f(-1), x1, x2, x3
+$f(2) =$ _[0]
+
+$f(-1) =$ _[3]
+
+$x_1 =$ _[-2], $x_2 =$ _[0], $x_3 =$ _[2]
+```
+
+::: {.hint}
+Klammere aus und nutze dann den Satz vom Nullprodukt.
+:::
+
+::: {.solution}
+$f(2) = 0$, $f(-1) = 3$. $x(x^2 - 4) = 0$: Nullstellen $-2, 0, 2$.
+:::
+
+**Aufgabe 4** ★★ Ausklammern und pq-Formel
+
+```{math-exercise}
+#| label: k11-funk-null-3
+#| field-labels: x1, x2, x3
+#| zufall: |
+#|   r = -6..-1
+#|   s = 1..8
+#|   p = -(r + s)
+#|   q = r*s
+#|   bedingung: abs(p) > 1
+#|   bedingung: abs(q) > 1
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+#|   pm = abs(p)
+#|   qm = abs(q)
+Bestimme die Nullstellen von $f(x) = x^3 {{sp}} {{pm}}x^2 {{sq}} {{qm}}x$.
+
+_[{{r}}], _[0], _[{{s}}]
+#| loesung
+$x (x^2 {{sp}} {{pm}}x {{sq}} {{qm}}) = 0$. Also $x = 0$, oder die pq-Formel liefert $x = {{r}}$ und $x = {{s}}$.
+```
+
+::: {.hint}
+Nach dem Ausklammern bleibt eine quadratische Gleichung.
+:::
+
+**Aufgabe 5** ★★ An welchen Stellen schneiden sich die Graphen von $x^2$ und $x^4$?
+
+```{math-exercise}
+#| label: k11-fkt-pot-4
+#| field-labels: x1, x2, x3
+_[-1], _[0], _[1]
+```
+
+::: {.hint}
+Setze gleich und bringe alles auf eine Seite.
+:::
+
+::: {.solution}
+$x^4 - x^2 = 0 \Rightarrow x^2(x^2 - 1) = 0$: $x = -1, 0, 1$.
+:::
+
+**Aufgabe 6** ★★★ Mehrfache Nullstelle
+
+```{math-exercise}
+#| label: k11-funk-null-4
+#| field-labels: kleinere Nullstelle, wie oft, größere Nullstelle
+#| zufall: |
+#|   a = 2..5
+#|   r = 2..7
+#|   b = a*r
+Gegeben ist $f(x) = {{a}}x^4 - {{b}}x^3$. Bestimme die Nullstellen und gib an, wie oft die kleinere als Faktor vorkommt (Vielfachheit).
+
+$x_1 =$ _[0], Vielfachheit: _[3], $x_2 =$ _[{{r}}]
+#| loesung
+${{a}}x^3 (x - {{r}}) = 0$: $x = 0$ mit Vielfachheit $3$ und $x = {{r}}$.
+```
+
+::: {.hint}
+Klammere so viele Faktoren $x$ aus wie möglich.
+:::
+
+**Aufgabe 7** ★★★ Umkehraufgabe
+
+```{math-exercise}
+#| label: k11-funk-null-5
+#| field-labels: k, weitere Nullstelle
+#| zufall: |
+#|   r = 2..9
+#|   k = r*r
+#|   u = -r
+$f(x) = x^3 - kx$ hat bei $x = {{r}}$ eine Nullstelle. Bestimme $k$ und die negative Nullstelle.
+
+$k =$ _[{{k}}], $x =$ _[{{u}}]
+#| loesung
+$f({{r}}) = 0$ bedeutet ${{r}}^3 - k \cdot {{r}} = 0$, also $k = {{k}}$. Wegen der Punktsymmetrie ist auch $x = {{u}}$ Nullstelle.
+```
+
+::: {.hint}
+Setze die bekannte Nullstelle ein.
+:::
+
+**Aufgabe 8** ★★ ⚽ Abschlag
+
+Die Höhe eines Balls ist näherungsweise $h(t) = -5t^2 + vt$ ($t$ in s, $h$ in m).
+
+```{math-exercise}
+#| label: k11-funk-null-6
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Flugzeit, größte Höhe
+#| zufall: |
+#|   v = {10, 15, 20, 25, 30}
+#|   T = v/5
+#|   m = v/10
+#|   H = v*v/20
+Der Ball startet mit $v = {{v}}$. Berechne, nach welcher Zeit er wieder am Boden ist, und die Höhe zur halben Flugzeit.
+
+Flugzeit: _[{{T}}] s, größte Höhe: _[{{H}}] m
+#| loesung
+$t (-5t + {{v}}) = 0$, also $t = {{T}}$ s. Zur halben Zeit ($t = {{m}}$): $h = {{H}}$ m.
+```
+
+::: {.hint}
+Am Boden gilt $h(t) = 0$. Der höchste Punkt liegt wegen der Symmetrie in der Mitte.
+:::
+
+## 2 · Substitution
+
+Eine Gleichung wie $x^4 - 5x^2 + 4 = 0$ heißt **biquadratisch**. Mit $z = x^2$ wird daraus eine quadratische Gleichung.
+
+::: {.merke}
+1. Substituiere $z = x^2$ und löse die Gleichung für $z$.
+2. **Rücksubstitution:** $x^2 = z$ lösen. $z > 0$ gibt zwei Lösungen $\pm\sqrt{z}$, $z = 0$ eine, $z < 0$ keine.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Biquadratische Gleichung"}
+Löse $x^4 - 3x^2 - 4 = 0$.
+
+::: {.schritt frage="Wie lautet die Gleichung in z?"}
+$z = x^2$: $z^2 - 3z - 4 = 0$.
+:::
+
+::: {.schritt frage="Welche Werte hat z?"}
+pq-Formel: $z = 1{,}5 \pm 2{,}5$, also $z_1 = -1$ und $z_2 = 4$.
+:::
+
+::: {.schritt frage="Was folgt für x?"}
+$x^2 = -1$ hat keine Lösung. $x^2 = 4$ liefert $x = -2$ und $x = 2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 9** ★ Erst nur z
+
+```{math-exercise}
+#| label: k11-funk-sub-1
+#| field-labels: z1, z2
+#| zufall: |
+#|   u = {1, 2, 3, 4, 5}
+#|   v = 6..16
+#|   s = u + v
+#|   p = u*v
+Substituiere $z = x^2$ in $x^4 - {{s}}x^2 + {{p}} = 0$ und bestimme beide Werte für $z$ (aufsteigend).
+
+_[{{u}}], _[{{v}}]
+#| loesung
+$z^2 - {{s}}z + {{p}} = 0$ hat die Lösungen $z = {{u}}$ und $z = {{v}}$.
+```
+
+::: {.hint}
+Aus $x^4$ wird $z^2$.
+:::
+
+**Aufgabe 10** ★ Rücksubstitution
+
+Wie viele Lösungen für $x$ hat die Gleichung?
+
+```{math-exercise}
+#| label: k11-funk-sub-2
+#| field-labels: a, b, c
+a) $x^2 = 9$: _[2]
+
+b) $x^2 = 0$: _[1]
+
+c) $x^2 = -4$: _[0]
+```
+
+::: {.hint}
+Ein Quadrat ist nie negativ.
+:::
+
+::: {.solution}
+a) 2 ($\pm 3$) b) 1 c) 0
+:::
+
+**Aufgabe 11** ★★ Vier Nullstellen
+
+```{math-exercise}
+#| label: k11-funk-sub-3
+#| field-labels: x1, x2, x3, x4
+#| zufall: |
+#|   a = 1..4
+#|   b = 2..7
+#|   bedingung: a < b
+#|   s = a*a + b*b
+#|   p = a*a*b*b
+#|   u = -a
+#|   w = -b
+Bestimme die Nullstellen von $f(x) = x^4 - {{s}}x^2 + {{p}}$.
+
+_[{{w}}], _[{{u}}], _[{{a}}], _[{{b}}]
+#| loesung
+$z = x^2$: $z = {{a*a}}$ oder $z = {{b*b}}$. Also $x = {{w}}, {{u}}, {{a}}, {{b}}$.
+```
+
+::: {.hint}
+Jeder positive Wert für $z$ liefert zwei Lösungen.
+:::
+
+**Aufgabe 12** ★★ Nicht jedes z zählt
+
+```{math-exercise}
+#| label: k11-funk-sub-4
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 2..6
+#|   c = 1..8
+#|   p = c - a*a
+#|   q = a*a*c
+#|   bedingung: abs(p) > 1
+#|   s = p < 0 and "-" or "+"
+#|   m = abs(p)
+#|   u = -a
+#|   n = -c
+Bestimme die Nullstellen von $f(x) = x^4 {{s}} {{m}}x^2 - {{q}}$.
+
+_[{{u}}], _[{{a}}]
+#| loesung
+$z^2 {{s}} {{m}}z - {{q}} = 0$ liefert $z = {{a*a}}$ oder $z = {{n}}$. Aus $x^2 = {{n}}$ folgt nichts, aus $x^2 = {{a*a}}$ folgt $x = {{u}}$ oder $x = {{a}}$.
+```
+
+::: {.hint}
+Prüfe bei jedem Wert von $z$, ob $x^2 = z$ lösbar ist.
+:::
+
+**Aufgabe 13** ★★★ Erst ausklammern
+
+```{math-exercise}
+#| label: k11-funk-sub-5
+#| field-labels: x1, x2, x3, x4, x5
+#| zufall: |
+#|   a = 1..3
+#|   b = 2..6
+#|   bedingung: a < b
+#|   s = a*a + b*b
+#|   p = a*a*b*b
+#|   u = -a
+#|   w = -b
+Bestimme alle Nullstellen von $f(x) = x^5 - {{s}}x^3 + {{p}}x$.
+
+_[{{w}}], _[{{u}}], _[0], _[{{a}}], _[{{b}}]
+#| loesung
+$x (x^4 - {{s}}x^2 + {{p}}) = 0$. $x = 0$, oder mit $z = x^2$: $z = {{a*a}}$ oder $z = {{b*b}}$. Also $x = {{w}}, {{u}}, 0, {{a}}, {{b}}$.
+```
+
+::: {.hint}
+Kombiniere beide Verfahren.
+:::
+
+**Aufgabe 14** ★★★ Fehler finden
+
+Jemand löst $2x^4 - 4x^2 - 16 = 0$ so: „$z = x^2$, $z_1 = -2$, $z_2 = 4$, also $x_1 = -2$, $x_2 = 4$.“ Bestimme die richtigen Lösungen für $x$.
+
+```{math-exercise}
+#| label: k11-funk-sub-6
+#| field-labels: x1, x2
+_[-2], _[2]
+```
+
+::: {.hint}
+Was wurde im letzten Schritt vergessen?
+:::
+
+::: {.solution}
+Die Rücksubstitution fehlt. $x^2 = -2$ hat keine Lösung, $x^2 = 4$ liefert $x = -2$ und $x = 2$.
+:::
+
+**Aufgabe 15** ★★★ 📐 Bildschirm
+
+Ein Rechteck hat einen bekannten Flächeninhalt $A$ und eine bekannte Diagonale $d$. Für eine Seite $x$ gilt dann $x^4 - d^2 x^2 + A^2 = 0$.
+
+```{math-exercise}
+#| label: k11-funk-sub-7
+#| field-labels: kürzere Seite, längere Seite
+#| zufall: |
+#|   i = 1..6
+#|   a = ({3, 6, 5, 8, 9, 7})[i]
+#|   b = ({4, 8, 12, 15, 12, 24})[i]
+#|   d = ({5, 10, 13, 17, 15, 25})[i]
+#|   A = a*b
+#|   D = d*d
+#|   Q = a*b*a*b
+Es ist $A = {{A}}$ dm² und $d = {{d}}$ dm. Berechne die Seitenlängen.
+
+_[{{a}}] dm und _[{{b}}] dm
+#| loesung
+$z^2 - {{D}}z + {{Q}} = 0$ liefert $z = {{a*a}}$ oder $z = {{b*b}}$. Seitenlängen sind positiv: ${{a}}$ dm und ${{b}}$ dm.
+```
+
+::: {.hint}
+Substituiere und verwirf negative Werte für $x$.
+:::
+
+## 3 · Gemischt: entscheide selbst
+
+Wähle jeweils das passende Verfahren: Nullprodukt, Ausklammern, Substitution oder Wurzel ziehen.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Das Verfahren wählen"}
+Löse $2x^3 = 54$.
+
+::: {.schritt frage="Kommt x mehrfach vor?"}
+Nein. Also direkt nach $x^3$ auflösen: $x^3 = 27$.
+:::
+
+::: {.schritt frage="Wie viele Lösungen hat das?"}
+Bei ungeradem Exponenten genau eine: $x = 3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ Löse die Gleichung.
+
+```{math-exercise}
+#| label: k11-funk-mix-1
+#| zufall: |
+#|   r = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   a = 2..5
+#|   c = a*r*r*r
+${{a}}x^3 = {{c}}$
+
+$x =$ _[{{r}}]
+#| loesung
+$x^3 = {{r*r*r}}$, also $x = {{r}}$.
+```
+
+::: {.hint}
+Erst durch den Vorfaktor teilen.
+:::
+
+**Aufgabe 17** ★★ Löse $(x^2 - 4)(x + 5) = 0$.
+
+```{math-exercise}
+#| label: k11-funk-mix-2
+#| field-labels: x1, x2, x3
+_[-5], _[-2], _[2]
+```
+
+::: {.hint}
+Die Gleichung ist schon ein Produkt.
+:::
+
+::: {.solution}
+$x^2 = 4$ oder $x = -5$: Lösungen $-5, -2, 2$.
+:::
+
+**Aufgabe 18** ★★ Bestimme die Schnittstellen von $f(x) = x^3$ und $g(x) = 9x$.
+
+```{math-exercise}
+#| label: k11-funk-mix-3
+#| field-labels: x1, x2, x3
+_[-3], _[0], _[3]
+```
+
+::: {.hint}
+Gleichsetzen, alles auf eine Seite bringen.
+:::
+
+::: {.solution}
+$x(x^2 - 9) = 0$: $x = -3, 0, 3$.
+:::
+
+**Aufgabe 19** ★★★ Wie viele Nullstellen haben die Funktionen?
+
+```{math-exercise}
+#| label: k11-funk-mix-4
+#| field-labels: a, b, c
+a) $f(x) = x^4 + 5x^2 + 4$: _[0]
+
+b) $g(x) = x^4 - 4x^2$: _[3]
+
+c) $h(x) = x^3 + x$: _[1]
+```
+
+::: {.hint}
+Überlege bei jedem Faktor oder Wert von $z$, ob es eine reelle Lösung gibt.
+:::
+
+::: {.solution}
+a) $z = -1$ oder $z = -4$: keine. b) $x^2(x^2 - 4)$: $-2, 0, 2$. c) $x(x^2 + 1)$: nur $0$.
+:::
+
+**Aufgabe 20** ★★★ 📦 Schachtel
+
+Eine Schachtel hat die Kantenlängen $x$, $x$ und $x + 3$ (in dm). Ihr Volumen ist genauso groß wie das eines Quaders mit 10 dm² Grundfläche und der Höhe $x$. Bestimme die sinnvolle Länge $x > 0$.
+
+```{math-exercise}
+#| label: k11-funk-mix-5
+$x =$ _[2] dm
+```
+
+::: {.hint}
+Stelle $x^2(x+3) = 10x$ auf und klammere aus.
+:::
+
+::: {.solution}
+$x^3 + 3x^2 - 10x = 0 \Rightarrow x(x^2 + 3x - 10) = 0$: $x = 0$, $x = -5$ oder $x = 2$. Sinnvoll ist $x = 2$ dm.
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe
+
+Eine Funktion dritten Grades hat die Nullstellen $-2$, $0$ und $3$ und es gilt $f(1) = -12$. Ihre Form ist $f(x) = a \cdot x (x + 2)(x - 3)$. Bestimme $a$ und $f(-1)$.
+
+```{math-exercise}
+#| label: k11-funk-mix-6
+#| field-labels: a, f(-1)
+$a =$ _[2], $f(-1) =$ _[8]
+```
+
+::: {.hint}
+Der gegebene Funktionswert legt den Vorfaktor fest.
+:::
+
+::: {.solution}
+$f(1) = a \cdot 1 \cdot 3 \cdot (-2) = -6a = -12$, also $a = 2$. $f(-1) = 2 \cdot (-1) \cdot 1 \cdot (-4) = 8$.
+:::
