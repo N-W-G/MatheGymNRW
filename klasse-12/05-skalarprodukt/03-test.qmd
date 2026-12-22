@@ -1,0 +1,130 @@
+---
+title: "Test: Skalarprodukt"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 35
+engine: markdown
+---
+
+Winkel gibst du in Grad auf eine Nachkommastelle an.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Skalarprodukt** (2 P.)
+
+Berechne für $\vec a = \begin{pmatrix}3\\-2\\5\end{pmatrix}$, $\vec b = \begin{pmatrix}4\\7\\1\end{pmatrix}$, $\vec c = \begin{pmatrix}-1\\2\\3\end{pmatrix}$.
+
+```{math-exercise}
+#| label: k12-skp-test-1
+#| thema: klasse-12/05-skalarprodukt/01-orthogonalitaet
+#| field-labels: a·b, a·c
+$\vec a \cdot \vec b =$ _[3], $\;\vec a \cdot \vec c =$ _[8]
+```
+
+::: {.solution}
+$12 - 14 + 5 = 3$; $-3 - 4 + 15 = 8$.
+:::
+
+**Aufgabe 2 – Parameter** (1 P.)
+
+Bestimme $t$ so, dass $\begin{pmatrix}t\\3\\-2\end{pmatrix}$ und $\begin{pmatrix}4\\2\\7\end{pmatrix}$ orthogonal sind.
+
+```{math-exercise}
+#| label: k12-skp-test-2
+#| thema: klasse-12/05-skalarprodukt/01-orthogonalitaet
+$t =$ _[2]
+```
+
+::: {.solution}
+$4t + 6 - 14 = 0$, also $t = 2$.
+:::
+
+**Aufgabe 3 – Rechtwinklig?** (2 P.)
+
+Dreieck $A(2 \mid 1 \mid 0)$, $B(5 \mid 3 \mid 1)$, $C(3 \mid 0 \mid -1)$: Berechne das Skalarprodukt der Seitenvektoren bei $A$ und entscheide, ob dort ein rechter Winkel liegt (ja/nein).
+
+```{math-exercise}
+#| label: k12-skp-test-3
+#| thema: klasse-12/05-skalarprodukt/01-orthogonalitaet
+#| mode: string_ci
+#| field-labels: Wert, rechtwinklig
+Wert: __[0], rechtwinklig: __[ja]
+```
+
+::: {.solution}
+$\overrightarrow{AB} \cdot \overrightarrow{AC} = 3 - 2 - 1 = 0$: ja.
+:::
+
+**Aufgabe 4 – Länge** (2 P.)
+
+Berechne die Längen von $\vec u = \begin{pmatrix}6\\-2\\3\end{pmatrix}$ und $\vec v = \begin{pmatrix}4\\4\\-7\end{pmatrix}$.
+
+```{math-exercise}
+#| label: k12-skp-test-4
+#| thema: klasse-12/05-skalarprodukt/02-winkel
+#| field-labels: u, v
+$|\vec u| =$ _[7], $\;|\vec v| =$ _[9]
+```
+
+::: {.solution}
+$\sqrt{49} = 7$, $\sqrt{81} = 9$.
+:::
+
+**Aufgabe 5 – Winkel** (2 P.)
+
+Bestimme den Winkel zwischen $\begin{pmatrix}1\\2\\2\end{pmatrix}$ und $\begin{pmatrix}4\\0\\-3\end{pmatrix}$.
+
+```{math-exercise}
+#| label: k12-skp-test-5
+#| thema: klasse-12/05-skalarprodukt/02-winkel
+#| mode: numeric
+#| tolerance: 0.1
+$\varphi \approx$ _[97.7]°
+```
+
+::: {.solution}
+$\cos\varphi = \frac{-2}{3 \cdot 5}$, $\varphi \approx 97{,}7°$.
+:::
+
+**Aufgabe 6 – Verfahren ordnen** (4 P.)
+
+Bringe die Schritte zur Winkelberechnung in eine sinnvolle Reihenfolge (Buchstaben eintragen).
+
+A: Quotient aus Skalarprodukt und Längenprodukt bilden.
+
+B: Beide Längen einzeln berechnen (das Skalarprodukt ist schon bekannt).
+
+C: Umkehrfunktion des Kosinus anwenden.
+
+D: Die beiden Längen multiplizieren.
+
+```{math-exercise}
+#| label: k12-skp-test-6
+#| thema: klasse-12/05-skalarprodukt/02-winkel
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4.
+__[B], __[D], __[A], __[C]
+```
+
+::: {.solution}
+Erst die Längen, dann ihr Produkt, dann der Quotient, zuletzt die Umkehrfunktion.
+:::
+
+**Aufgabe 7 – Sachaufgabe Arbeit** (2 P.)
+
+Eine Kraft $\vec F = \begin{pmatrix}24\\0\\7\end{pmatrix}$ (N) zieht einen Schlitten entlang $\vec s = \begin{pmatrix}20\\0\\0\end{pmatrix}$ (m). Berechne die Arbeit und den Winkel zwischen Kraft und Weg.
+
+```{math-exercise}
+#| label: k12-skp-test-7
+#| thema: klasse-12/05-skalarprodukt/02-winkel
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: W, φ
+$W =$ _[480] Nm, $\varphi \approx$ _[16.3]°
+```
+
+::: {.solution}
+$W = 480$ Nm, $\cos\varphi = \frac{480}{25 \cdot 20} = 0{,}96$, $\varphi \approx 16{,}3°$.
+:::
+
+:::

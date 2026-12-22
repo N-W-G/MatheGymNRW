@@ -1,18 +1,62 @@
 ---
 title: "Skalarprodukt und Orthogonalität"
-description: "Senkrechte Vektoren erkennen und Winkel zwischen Vektoren berechnen."
+description: "Senkrechte Vektoren erkennen: Skalarprodukt berechnen, deuten und als Test programmieren."
 engine: markdown
 ---
 
+Ob zwei Stützen, Kanten oder Flugrichtungen senkrecht zueinander stehen, sieht man im Raum schlecht. Mit dem Skalarprodukt prüft man es durch reines Rechnen.
+
+## 1 · Das Skalarprodukt berechnen
+
 ::: {.merke}
-- **Skalarprodukt**: $\vec a \cdot \vec b = a_1b_1 + a_2b_2 + a_3b_3$ – das Ergebnis ist eine **Zahl**.
-- $\vec a \perp \vec b \iff \vec a \cdot \vec b = 0$.
-- **Winkel**: $\cos\varphi = \dfrac{\vec a \cdot \vec b}{|\vec a| \cdot |\vec b|}$.
+**Skalarprodukt**: $\vec a \cdot \vec b = a_1b_1 + a_2b_2 + a_3b_3$
+
+Zeilenweise multiplizieren, dann addieren. Das Ergebnis ist eine **Zahl**, kein Vektor.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Berechne $\vec a \cdot \vec b$ für $\vec a = \begin{pmatrix}1\\2\\3\end{pmatrix}$, $\vec b = \begin{pmatrix}4\\-1\\2\end{pmatrix}$.
+Berechne $\vec a \cdot \vec b$ für $\vec a = \begin{pmatrix}2\\-3\\4\end{pmatrix}$ und $\vec b = \begin{pmatrix}5\\1\\-2\end{pmatrix}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Zeile mal Zeile"}
+Gesucht ist eine Zahl.
+
+::: {.schritt frage="Welche drei Produkte entstehen?"}
+$2 \cdot 5 = 10$, $\;(-3) \cdot 1 = -3$, $\;4 \cdot (-2) = -8$
+:::
+
+::: {.schritt frage="Und was macht man damit?"}
+Addieren: $10 - 3 - 8 = -1$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr skalarprodukt "2,-3,4" "5,1,-2" menue=true >}}
+
+Die Ausgabe ist eine einzelne Zahl, hier $-1$. Negative Komponenten tippst du mit der Taste $(-)$ ein.
+:::
+
+::::: {.weg-python}
+:::: {.py-frei}
+`zip` legt die Listen wie einen Reißverschluss zusammen: Jedes Paar ist eine Zeile der Vektoren.
+
+```{pyodide-python}
+a = [2, -3, 4]
+b = [5, 1, -2]
+
+for x, y in zip(a, b):
+    print(x, "*", y, "=", x * y)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 
+
+Berechne $\vec a \cdot \vec b$ für $\vec a = \begin{pmatrix}1\\2\\3\end{pmatrix}$, $\vec b = \begin{pmatrix}4\\-1\\2\end{pmatrix}$.
 
 ```{math-exercise}
 #| label: k12-skalar-1
@@ -28,7 +72,7 @@ $4 - 2 + 6 = 8$.
 :::
 
 ::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Für welchen Wert von $t$ ist $\vec a = \begin{pmatrix}1\\2\\3\end{pmatrix}$ orthogonal zu $\vec b_t = \begin{pmatrix}t\\-1\\2\end{pmatrix}$?
+**Aufgabe 1 (LK-Fassung):** Für welchen Wert von $t$ ist $\vec a = \begin{pmatrix}1\\2\\3\end{pmatrix}$ orthogonal (senkrecht) zu $\vec b_t = \begin{pmatrix}t\\-1\\2\end{pmatrix}$? Orthogonal heißt: Das Skalarprodukt ist $0$.
 
 *Unterschied zum GK:* Ein Parameter wird so bestimmt, dass eine Bedingung erfüllt ist.
 
@@ -38,63 +82,242 @@ $t =$ _[-4]
 ```
 
 ::: {.hint}
-$\vec a \cdot \vec b_t = t - 2 + 6 = 0$.
+$\vec a \cdot \vec b_t$ aufstellen und null setzen.
 :::
 
 ::: {.solution}
-$t = -4$.
+$t - 2 + 6 = 0$, also $t = -4$.
 :::
 :::
 
-**Aufgabe 2:** Sind $\begin{pmatrix}2\\1\\-2\end{pmatrix}$ und $\begin{pmatrix}1\\2\\2\end{pmatrix}$ orthogonal? (*ja*/*nein*)
+**Aufgabe 2** ★ 
+
+```{math-exercise}
+#| label: k12-skp-sp-2
+#| zufall: |
+#|   a1 = 1..6
+#|   a2 = -6..-1
+#|   a3 = 1..5
+#|   b1 = 1..6
+#|   b2 = 1..5
+#|   b3 = -5..-1
+#|   p = a1*b1
+#|   q = a2*b2
+#|   r = a3*b3
+#|   s = p + q + r
+Berechne $\vec a \cdot \vec b$ für $\vec a = \begin{pmatrix}{{a1}}\\{{a2}}\\{{a3}}\end{pmatrix}$, $\;\vec b = \begin{pmatrix}{{b1}}\\{{b2}}\\{{b3}}\end{pmatrix}$.
+
+_[{{s}}]
+#| loesung
+$\vec a \cdot \vec b = {{a1}} \cdot {{b1}} + ({{a2}}) \cdot {{b2}} + {{a3}} \cdot ({{b3}}) = {{s}}$
+```
+
+::: {.hint}
+Achte auf die Vorzeichen: Plus mal Minus ergibt Minus.
+:::
+
+**Aufgabe 3** ★★ Ausgabe deuten
+
+Ein Programm rechnet ein Skalarprodukt und gibt die Zwischenschritte aus. Eine Zeile wurde abgeschnitten:
+
+```text
+Zeile 1:  3 *  4 =  12   Summe:  12
+Zeile 2: -2 *  5 = -10   Summe:   2
+Zeile 3:  6 * -1 =  ??   Summe:  ??
+```
+
+```{math-exercise}
+#| label: k12-skp-sp-3
+#| field-labels: Produkt, Skalarprodukt
+Produkt in Zeile 3: _[-6]
+
+$\vec a \cdot \vec b =$ _[-4]
+```
+
+::: {.hint}
+Die Summe läuft von Zeile zu Zeile weiter.
+:::
+
+::: {.solution}
+$6 \cdot (-1) = -6$ und $2 + (-6) = -4$.
+:::
+
+**Aufgabe 4** ★★ Fehler finden
+
+Tom rechnet für $\vec a = \begin{pmatrix}2\\-1\\3\end{pmatrix}$ und $\vec b = \begin{pmatrix}4\\5\\-2\end{pmatrix}$:
+
+```text
+Zeile 1:   2 *  4   =  8
+Zeile 2:  (-1) * 5  = -5
+Zeile 3:   3 * (-2) =  6
+Zeile 4:   8 - 5 + 6 = 9
+```
+
+```{math-exercise}
+#| label: k12-skp-sp-4
+#| field-labels: Fehlerzeile, Ergebnis
+Der erste Fehler steht in Zeile _[3]. Richtig ist $\vec a \cdot \vec b =$ _[-3].
+```
+
+::: {.hint}
+Prüfe jedes Produkt einzeln.
+:::
+
+::: {.solution}
+Zeile 3: $3 \cdot (-2) = -6$. Damit $8 - 5 - 6 = -3$.
+:::
+
+**Aufgabe 5** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k12-skp-sp-5
+#| zufall: |
+#|   a1 = 2..5
+#|   a2 = 2..5
+#|   a3 = {2, 3, 4}
+#|   b1 = 1..5
+#|   b2 = -5..-1
+#|   z = -5..6
+#|   bedingung: z != 0
+#|   p = a1*b1 + a2*b2
+#|   s = p + a3*z
+Für $\vec a = \begin{pmatrix}{{a1}}\\{{a2}}\\{{a3}}\end{pmatrix}$ und $\vec b = \begin{pmatrix}{{b1}}\\{{b2}}\\z\end{pmatrix}$ gilt $\vec a \cdot \vec b = {{s}}$. Bestimme $z$.
+
+$z =$ _[{{z}}]
+#| loesung
+${{a1}} \cdot {{b1}} + {{a2}} \cdot ({{b2}}) + {{a3}} z = {{s}}$, also ${{a3}} z = {{a3*z}}$ und $z = {{z}}$.
+```
+
+::: {.hint}
+Stelle das Skalarprodukt mit $z$ auf und löse die lineare Gleichung.
+:::
+
+**Aufgabe 6** ★★ 🧾 Sachaufgabe
+
+```{math-exercise}
+#| label: k12-skp-sp-6
+#| zufall: |
+#|   m1 = 2..9
+#|   m2 = 2..6
+#|   m3 = 2..5
+#|   p1 = {3, 4, 5}
+#|   p2 = {6, 7, 8}
+#|   p3 = {11, 12, 15}
+#|   s = m1*p1 + m2*p2 + m3*p3
+Ein Schulcafé bestellt Kisten mit Saft, Obst und Müsli. Der Mengenvektor ist $\vec m = \begin{pmatrix}{{m1}}\\{{m2}}\\{{m3}}\end{pmatrix}$, der Preisvektor (Euro je Kiste) $\vec p = \begin{pmatrix}{{p1}}\\{{p2}}\\{{p3}}\end{pmatrix}$. Berechne $\vec m \cdot \vec p$, den Gesamtpreis in Euro.
+
+_[{{s}}] €
+#| loesung
+$\vec m \cdot \vec p = {{m1}} \cdot {{p1}} + {{m2}} \cdot {{p2}} + {{m3}} \cdot {{p3}} = {{s}}$ (Euro).
+```
+
+::: {.hint}
+Menge mal Preis für jede Sorte, dann addieren.
+:::
+
+## 2 · Orthogonalität prüfen
+
+Stehen zwei Vektoren senkrecht, dann liefert der Satz des Pythagoras $|\vec a - \vec b|^2 = |\vec a|^2 + |\vec b|^2$. Rechnet man links aus, bleibt genau $-2\,\vec a \cdot \vec b = 0$ übrig. Deshalb genügt **eine** Zahl als Test.
+
+::: {.merke}
+Für $\vec a, \vec b \neq \vec 0$: $\;\vec a \perp \vec b \iff \vec a \cdot \vec b = 0$
+
+**Parameter gesucht:** Skalarprodukt aufstellen, $= 0$ setzen, Gleichung lösen.
+:::
+
+### Vorgemacht
+
+Für welches $t$ sind $\vec a = \begin{pmatrix}2\\t\\-1\end{pmatrix}$ und $\vec b = \begin{pmatrix}3\\4\\2\end{pmatrix}$ orthogonal?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Bedingung aufstellen"}
+::: {.schritt frage="Welche Gleichung muss gelten?"}
+$\vec a \cdot \vec b = 0$
+:::
+
+::: {.schritt frage="Wie sieht sie mit den Komponenten aus?"}
+$6 + 4t - 2 = 0$
+:::
+
+::: {.schritt}
+$4t = -4$, also $t = -1$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Stelle das Skalarprodukt auf, $6 + 4t - 2$, und löse: {{< tr solve "6+4*t-2=0" t menue=true >}}
+
+Ausgabe: $t = -1$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `orthogonal`: Die Funktion gibt `True` zurück, wenn das Skalarprodukt $0$ ist. Kommazahlen haben Rundungsfehler, prüfe deshalb auf „Betrag kleiner als $10^{-9}$“ statt auf `== 0`.
+
+```{py-exercise}
+#| label: k12-skp-py-orthogonal
+def skalar(a, b):
+    summe = 0
+    # zeilenweise multiplizieren und aufaddieren
+    return summe
+
+def orthogonal(a, b):
+    return False  # ersetze diese Zeile
+
+print(skalar([2, -3, 4], [5, 1, -2]))
+
+## TESTS ##
+assert skalar([2, -3, 4], [5, 1, -2]) == -1, "Skalarprodukt ergibt -1"
+assert skalar([1, 2], [3, 4]) == 11, "auch in der Ebene: 11"
+assert orthogonal([2, 1, -2], [1, 2, 2]) is True, "diese beiden stehen senkrecht"
+assert orthogonal([1, 0, 0], [1, 1, 0]) is False, "diese nicht"
+assert orthogonal([0.1, 0.2, -0.3], [1, 1, 1]) is True, "Rundungsfehler abfangen"
+```
+::::
+
+:::: {.py-frei}
+Ein Computer kann $t$ auch **suchen**: Er probiert Werte durch. Führe aus und ändere die Schrittweite.
+
+```{pyodide-python}
+# Vektoren (4, 1, -2) und (t, 2, 5)
+t = 0.0
+while t <= 4:
+    wert = 4 * t + 2 - 10
+    print("t =", t, "  Skalarprodukt =", wert)
+    t = t + 0.5
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ 
+
+Berechne jeweils das Skalarprodukt und entscheide, ob die Vektoren orthogonal sind (ja/nein).
+
+a) $\begin{pmatrix}2\\1\\-2\end{pmatrix}$ und $\begin{pmatrix}1\\2\\2\end{pmatrix}$ $\qquad$ b) $\begin{pmatrix}3\\-1\\2\end{pmatrix}$ und $\begin{pmatrix}1\\5\\2\end{pmatrix}$
 
 ```{math-exercise}
 #| label: k12-skalar-2
 #| mode: string_ci
-__[ja]
+#| field-labels: a Wert, a orthogonal, b Wert, b orthogonal
+a) Skalarprodukt: __[0], orthogonal: __[ja]
+
+b) Skalarprodukt: __[2], orthogonal: __[nein]
 ```
 
 ::: {.hint}
-$2 + 2 - 4$.
+Orthogonal genau dann, wenn der Wert null ist.
 :::
 
 ::: {.solution}
-Skalarprodukt 0: ja.
+a) $2 + 2 - 4 = 0$: ja. b) $3 - 5 + 4 = 2$: nein.
 :::
 
-**Aufgabe 3:** Winkel zwischen $\begin{pmatrix}1\\0\\0\end{pmatrix}$ und $\begin{pmatrix}1\\1\\0\end{pmatrix}$?
+**Aufgabe 8** ★ 
 
-```{math-exercise}
-#| label: k12-skalar-3
-#| mode: numeric
-#| tolerance: 0.1
-_[45]°
-```
-
-::: {.hint}
-$\cos\varphi = \frac{1}{1 \cdot \sqrt2}$.
-:::
-
-::: {.solution}
-$45°$.
-:::
-
-**Aufgabe 4:** Prüfe, ob das Dreieck $A(0 \mid 0 \mid 0)$, $B(4 \mid 0 \mid 0)$, $C(0 \mid 3 \mid 0)$ bei $A$ rechtwinklig ist: $\overrightarrow{AB} \cdot \overrightarrow{AC} =$ ?
-
-```{math-exercise}
-#| label: k12-skalar-4
-_[0]
-```
-
-::: {.hint}
-$(4,0,0) \cdot (0,3,0)$.
-:::
-
-::: {.solution}
-$0$: rechter Winkel bei $A$.
-:::
-
-**Aufgabe 5:** ⭐ Gib einen Vektor $\begin{pmatrix}1\\y\\0\end{pmatrix}$ an, der senkrecht auf $\begin{pmatrix}3\\6\\5\end{pmatrix}$ steht.
+Gib den Wert $y$ an, für den $\begin{pmatrix}1\\y\\0\end{pmatrix}$ senkrecht auf $\begin{pmatrix}3\\6\\5\end{pmatrix}$ steht.
 
 ```{math-exercise}
 #| label: k12-skalar-5
@@ -103,9 +326,138 @@ $y =$ _[-0.5]
 ```
 
 ::: {.hint}
-$3 + 6y = 0$.
+Skalarprodukt aufstellen und null setzen.
 :::
 
 ::: {.solution}
-$y = -0{,}5$.
+$3 + 6y = 0$, also $y = -0{,}5$.
+:::
+
+**Aufgabe 9** ★★ 
+
+```{math-exercise}
+#| label: k12-skp-orth-3
+#| zufall: |
+#|   a1 = 2..6
+#|   a3 = 2..5
+#|   b1 = 1..5
+#|   b2 = {2, 3, 4, 5}
+#|   t = -6..6
+#|   bedingung: t != 0
+#|   c = -(a1*b1 + b2*t)
+#|   bedingung: c % a3 == 0
+#|   b3 = c // a3
+#|   bedingung: b3 != 0
+#|   bedingung: abs(b3) <= 12
+Für welches $t$ sind $\vec a = \begin{pmatrix}{{a1}}\\t\\{{a3}}\end{pmatrix}$ und $\vec b = \begin{pmatrix}{{b1}}\\{{b2}}\\{{b3}}\end{pmatrix}$ orthogonal?
+
+$t =$ _[{{t}}]
+#| loesung
+$\vec a \cdot \vec b = {{a1*b1}} + {{b2}} t + ({{a3*b3}}) = 0$, also $t = {{t}}$.
+```
+
+::: {.hint}
+Skalarprodukt $= 0$ setzen und nach $t$ auflösen.
+:::
+
+**Aufgabe 10** ★★ 📐 Rechter Winkel im Dreieck
+
+Das Dreieck $A(0 \mid 0 \mid 0)$, $B(4 \mid 0 \mid 0)$, $C(1 \mid 3 \mid 0)$ soll laut Bauplan bei $A$ rechtwinklig sein. Prüfe das: Berechne $\overrightarrow{AB} \cdot \overrightarrow{AC}$.
+
+```{math-exercise}
+#| label: k12-skalar-4
+$\overrightarrow{AB} \cdot \overrightarrow{AC} =$ _[4]
+```
+
+::: {.hint}
+Zuerst die beiden Verbindungsvektoren vom Punkt $A$ aus bilden.
+:::
+
+::: {.solution}
+$\overrightarrow{AB} \cdot \overrightarrow{AC} = 4 \cdot 1 + 0 \cdot 3 + 0 = 4 \neq 0$: kein rechter Winkel bei $A$, die Behauptung ist falsch.
+:::
+
+**Aufgabe 11** ★★★ Wo ist der rechte Winkel?
+
+Gegeben sind $P(1 \mid 2 \mid 0)$, $Q(3 \mid 3 \mid 2)$ und $R(2 \mid 2 \mid -1)$. An genau einer Ecke ist das Dreieck rechtwinklig. Welche ist es, und welchen Wert hat das Skalarprodukt der beiden Seitenvektoren bei $Q$ (beide von $Q$ weg)?
+
+```{math-exercise}
+#| label: k12-skp-orth-5
+#| mode: string_ci
+#| field-labels: Ecke, Wert bei Q
+rechter Winkel bei Ecke __[P]
+
+Skalarprodukt bei $Q$: __[9]
+```
+
+::: {.hint}
+An jeder Ecke beide Vektoren von dieser Ecke aus bilden.
+:::
+
+::: {.solution}
+Bei $P$: $\overrightarrow{PQ} \cdot \overrightarrow{PR} = 2 \cdot 1 + 1 \cdot 0 + 2 \cdot (-1) = 0$. Bei $Q$: $\overrightarrow{QP} \cdot \overrightarrow{QR} = (-2)(-1) + (-1)(-1) + (-2)(-3) = 9$.
+:::
+
+**Aufgabe 12** ★★ 🏗️ Sachaufgabe
+
+In einem Messebau verläuft ein Träger von $A(0 \mid 0 \mid 3)$ nach $B(4 \mid 2 \mid 4)$. Eine Strebe beginnt in $B$ und endet in $C(3 \mid 4 \mid 5)$. Sie soll senkrecht zum Träger montiert werden. Berechne $\overrightarrow{AB} \cdot \overrightarrow{BC}$ und entscheide, ob das passt (ja/nein).
+
+```{math-exercise}
+#| label: k12-skp-orth-6
+#| mode: string_ci
+#| field-labels: Wert, senkrecht
+Skalarprodukt: __[1], senkrecht: __[nein]
+```
+
+::: {.hint}
+Beide Vektoren als „Spitze minus Fuß“ bilden.
+:::
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix}4\\2\\1\end{pmatrix}$, $\overrightarrow{BC} = \begin{pmatrix}-1\\2\\1\end{pmatrix}$, Produkt $-4 + 4 + 1 = 1 \neq 0$: nein.
+:::
+
+**Aufgabe 13** ★★★ Wahr oder falsch?
+
+A: Ist $\vec a \cdot \vec b = 0$ und keiner der Vektoren der Nullvektor, dann stehen sie senkrecht.
+
+B: Aus $\vec a \perp \vec b$ und $\vec b \perp \vec c$ folgt im Raum immer $\vec a \perp \vec c$.
+
+C: Ist $\vec a \perp \vec b$, dann ist auch $3\vec a \perp -2\vec b$.
+
+D: $\vec a \cdot \vec a$ kann negativ sein.
+
+Antworte mit `w` (wahr) oder `f` (falsch).
+
+```{math-exercise}
+#| label: k12-skp-orth-7
+#| mode: string_ci
+#| field-labels: A, B, C, D
+A: __[w] B: __[f] C: __[w] D: __[f]
+```
+
+::: {.hint}
+Suche Gegenbeispiele mit den Richtungen der Koordinatenachsen.
+:::
+
+::: {.solution}
+B ist falsch: $\vec a = \vec c$ erfüllt die Voraussetzung. C: $(3\vec a) \cdot (-2\vec b) = -6\, \vec a \cdot \vec b = 0$. D: $\vec a \cdot \vec a = |\vec a|^2 \geq 0$.
+:::
+
+**Aufgabe 14** ⭐ Knobelaufgabe
+
+Gesucht ist ein Vektor $\vec n = \begin{pmatrix}2\\y\\z\end{pmatrix}$, der auf $\vec u = \begin{pmatrix}1\\2\\0\end{pmatrix}$ **und** auf $\vec v = \begin{pmatrix}0\\1\\1\end{pmatrix}$ senkrecht steht.
+
+```{math-exercise}
+#| label: k12-skp-orth-8
+#| field-labels: y, z
+$y =$ _[-1], $z =$ _[1]
+```
+
+::: {.hint}
+Zwei Bedingungen ergeben zwei Gleichungen.
+:::
+
+::: {.solution}
+$2 + 2y = 0$ ergibt $y = -1$; $y + z = 0$ ergibt $z = 1$.
 :::

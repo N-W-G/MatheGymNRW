@@ -1,0 +1,401 @@
+---
+title: "Winkel zwischen Vektoren"
+description: "Länge und Winkel berechnen, Rechnungen mit Taschenrechner oder Python umsetzen."
+engine: markdown
+---
+
+Das Skalarprodukt verrät nicht nur „senkrecht oder nicht“, sondern den ganzen Winkel – man braucht dazu nur noch die Längen.
+
+## 3 · Winkel berechnen
+
+::: {.merke}
+- Länge: $|\vec a| = \sqrt{a_1^2 + a_2^2 + a_3^2} = \sqrt{\vec a \cdot \vec a}$
+- Winkel ($0° \leq \varphi \leq 180°$): $\cos\varphi = \dfrac{\vec a \cdot \vec b}{|\vec a| \cdot |\vec b|}$, also $\varphi = \cos^{-1}(\dots)$
+- $\vec a \cdot \vec b \gt 0$: spitz, $= 0$: rechter Winkel, $\lt 0$: stumpf
+:::
+
+### Vorgemacht
+
+Bestimme den Winkel zwischen $\vec a = \begin{pmatrix}2\\2\\1\end{pmatrix}$ und $\vec b = \begin{pmatrix}3\\0\\4\end{pmatrix}$ (auf eine Nachkommastelle).
+
+::: {.weg-hand}
+::: {.schrittweise titel="Vier Schritte"}
+::: {.schritt frage="Was ist das Skalarprodukt?"}
+$6 + 0 + 4 = 10$
+:::
+
+::: {.schritt frage="Wie lang sind die Vektoren?"}
+$|\vec a| = \sqrt9 = 3$, $\;|\vec b| = \sqrt{25} = 5$
+:::
+
+::: {.schritt}
+$\cos\varphi = \dfrac{10}{15} = \dfrac23$
+:::
+
+::: {.schritt frage="Wie kommst du vom Kosinus zum Winkel?"}
+$\varphi = \cos^{-1}\left(\frac23\right) \approx 48{,}2°$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Zähler: {{< tr skalarprodukt "2,2,1" "3,0,4" >}}
+2. Längen: {{< tr betrag "2,2,1" menue=true >}}, ebenso für $\vec b$.
+3. Quotient bilden und darauf die Taste $\cos^{-1}$ anwenden. Der Rechner muss auf **Gradmaß** stehen.
+
+Ausgaben: $10$, $3$, $5$ und schließlich $48{,}2°$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `winkel` (Ergebnis in Grad). `math.acos` liefert Bogenmaß, `math.degrees` rechnet um. Sichere die Ränder ab: Durch Rundung kann der Quotient knapp über $1$ oder unter $-1$ liegen.
+
+```{py-exercise}
+#| label: k12-skp-py-winkel
+import math
+
+def skalar(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+def winkel(a, b):
+    c = 0  # Kosinus aus Skalarprodukt und Längen
+    return c
+
+print(winkel([2, 2, 1], [3, 0, 4]))
+
+## TESTS ##
+assert abs(winkel([2, 2, 1], [3, 0, 4]) - 48.19) < 0.01, "etwa 48,19 Grad"
+assert abs(winkel([1, 0, 0], [0, 1, 0]) - 90) < 1e-9, "rechter Winkel"
+assert abs(winkel([1, 1, 1], [-1, -1, -1]) - 180) < 1e-4, "entgegengesetzt: Ränder absichern"
+assert abs(winkel([0.1, 0.1, 0.1], [0.1, 0.1, 0.1])) < 1e-4, "gleiche Richtung: 0 Grad"
+```
+::::
+
+:::: {.py-frei}
+Beobachte, welcher Winkel zu welchem Kosinuswert gehört.
+
+```{pyodide-python}
+import math
+
+for c in [1, 0.5, 0, -0.5, -1]:
+    print("cos =", c, "  Winkel =", round(math.degrees(math.acos(c)), 1))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+Gerundete Winkel gibst du in Grad auf eine Nachkommastelle an.
+
+**Aufgabe 1** ★ 
+
+```{math-exercise}
+#| label: k12-skp-w-1
+#| zufall: |
+#|   k = 1..5
+#|   s = {-1, 1}
+#|   u = {-1, 1}
+#|   x = 2*k*s
+#|   y = 3*k*u
+#|   z = 6*k
+#|   l = 7*k
+Berechne die Länge von $\vec a = \begin{pmatrix}{{x}}\\{{y}}\\{{z}}\end{pmatrix}$.
+
+$|\vec a| =$ _[{{l}}]
+#| loesung
+$|\vec a| = \sqrt{({{x}})^2 + ({{y}})^2 + {{z}}^2} = \sqrt{ {{l*l}} } = {{l}}$
+```
+
+::: {.hint}
+Quadrieren, addieren, Wurzel ziehen.
+:::
+
+**Aufgabe 2** ★★ Kosinuswert
+
+```{math-exercise}
+#| label: k12-skp-w-2
+#| zufall: |
+#|   s = {-1, 1}
+#|   u = {-1, 1}
+#|   a = s
+#|   b = 2*u
+#|   p = 2*a + 3*b + 12
+#|   g = ggT(p, 21)
+Berechne $\cos\varphi$ als Bruch für $\vec a = \begin{pmatrix}{{a}}\\{{b}}\\2\end{pmatrix}$ und $\vec b = \begin{pmatrix}2\\3\\6\end{pmatrix}$.
+
+$\cos\varphi =$ _[{{p//g}}/{{21//g}}]
+#| loesung
+$\vec a \cdot \vec b = {{p}}$, $|\vec a| = 3$, $|\vec b| = 7$, also $\cos\varphi = \frac{ {{p}} }{21}$.
+```
+
+::: {.hint}
+Skalarprodukt durch das Produkt der beiden Längen.
+:::
+
+**Aufgabe 3** ★★ 
+
+Bestimme den Winkel zwischen $\begin{pmatrix}1\\0\\0\end{pmatrix}$ und $\begin{pmatrix}1\\1\\0\end{pmatrix}$.
+
+```{math-exercise}
+#| label: k12-skalar-3
+#| mode: numeric
+#| tolerance: 0.1
+$\varphi =$ _[45]°
+```
+
+::: {.hint}
+Skalarprodukt und beide Längen, dann die Umkehrtaste des Kosinus.
+:::
+
+::: {.solution}
+$\cos\varphi = \frac{1}{1 \cdot \sqrt2}$, also $\varphi = 45°$.
+:::
+
+**Aufgabe 4** ★★ 
+
+Bestimme den Winkel zwischen $\vec a = \begin{pmatrix}2\\1\\2\end{pmatrix}$ und $\vec b = \begin{pmatrix}1\\-2\\2\end{pmatrix}$.
+
+```{math-exercise}
+#| label: k12-skp-w-4
+#| mode: numeric
+#| tolerance: 0.1
+$\varphi \approx$ _[63.6]°
+```
+
+::: {.hint}
+Beide Vektoren haben eine ganzzahlige Länge.
+:::
+
+::: {.solution}
+$\cos\varphi = \frac{4}{3 \cdot 3} = \frac49$, $\varphi \approx 63{,}6°$.
+:::
+
+**Aufgabe 5** ★★ Spitz oder stumpf – ohne Winkelrechnung
+
+Setze das passende Zeichen zwischen Skalarprodukt und $0$. Du erkennst daran: $\gt$ spitz, $=$ rechtwinklig, $\lt$ stumpf.
+
+a) $\vec a = \begin{pmatrix}3\\-2\\1\end{pmatrix}$, $\vec b = \begin{pmatrix}1\\4\\2\end{pmatrix}$
+
+b) $\vec c = \begin{pmatrix}5\\1\\-1\end{pmatrix}$, $\vec d = \begin{pmatrix}2\\-3\\2\end{pmatrix}$
+
+c) $\vec e = \begin{pmatrix}2\\6\\-3\end{pmatrix}$, $\vec f = \begin{pmatrix}3\\1\\4\end{pmatrix}$
+
+```{math-exercise}
+#| label: k12-skp-w-5
+#| mode: string
+#| field-labels: a, b, c
+a) $\vec a \cdot \vec b$ _[<] $0$
+
+b) $\vec c \cdot \vec d$ _[>] $0$
+
+c) $\vec e \cdot \vec f$ _[=] $0$
+```
+
+::: {.hint}
+Nur das Vorzeichen zählt.
+:::
+
+::: {.solution}
+a) $3 - 8 + 2 = -3$: stumpf. b) $10 - 3 - 2 = 5$: spitz. c) $6 + 6 - 12 = 0$: rechtwinklig.
+:::
+
+**Aufgabe 6** ★★★ Alle Innenwinkel
+
+Berechne die Innenwinkel $\alpha$ (bei $A$) und $\beta$ (bei $B$) des Dreiecks $A(1 \mid 0 \mid 2)$, $B(4 \mid 4 \mid 2)$, $C(1 \mid 5 \mid 2)$.
+
+```{math-exercise}
+#| label: k12-skp-w-6
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: α, β
+$\alpha \approx$ _[36.9]°, $\beta \approx$ _[71.6]°
+```
+
+::: {.hint}
+An jeder Ecke beide Vektoren von dieser Ecke weg bilden.
+:::
+
+::: {.solution}
+$\cos\alpha = \frac{20}{5 \cdot 5} = 0{,}8$, $\alpha \approx 36{,}9°$. Bei $B$: $\cos\beta = \frac{5}{5 \cdot \sqrt{10}}$, $\beta \approx 71{,}6°$.
+:::
+
+**Aufgabe 7** ★★★ Umkehraufgabe
+
+Für welches $t \gt 0$ schließen $\begin{pmatrix}1\\1\\0\end{pmatrix}$ und $\begin{pmatrix}0\\t\\3\end{pmatrix}$ einen Winkel von $60°$ ein?
+
+```{math-exercise}
+#| label: k12-skp-w-7
+$t =$ _[3]
+```
+
+::: {.hint}
+Setze in die Winkelformel ein, verwende $\cos 60° = \frac12$ und quadriere.
+:::
+
+::: {.solution}
+$\frac{t}{\sqrt2 \cdot \sqrt{t^2 + 9}} = \frac12 \Rightarrow 4t^2 = 2t^2 + 18 \Rightarrow t = 3$.
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt wählst du: Reicht das Skalarprodukt, brauchst du Längen, oder den ganzen Winkel? Winkel wieder auf eine Nachkommastelle.
+
+::: {.merke}
+**Arbeit** bei konstanter Kraft: $W = \vec F \cdot \vec s$ (Kraft in N, Weg in m, Arbeit in Nm).
+:::
+
+### Vorgemacht
+
+Ein Seil zieht mit $\vec F = \begin{pmatrix}8\\0\\6\end{pmatrix}$ (in N) an einem Wagen, der den Weg $\vec s = \begin{pmatrix}5\\0\\0\end{pmatrix}$ (in m) rollt. Wie groß sind Arbeit und Winkel zwischen Seil und Boden?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Erst fragen, was gesucht ist"}
+::: {.schritt frage="Welches Werkzeug braucht die Arbeit?"}
+Nur das Skalarprodukt: $W = 8 \cdot 5 = 40$ Nm.
+:::
+
+::: {.schritt frage="Was fehlt noch für den Winkel?"}
+Die Längen $|\vec F| = 10$ und $|\vec s| = 5$: $\cos\varphi = \frac{40}{50} = 0{,}8$, $\varphi \approx 36{,}9°$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr skalarprodukt "8,0,6" "5,0,0" menue=true >}} liefert die Arbeit $40$. Für den Winkel teilst du durch die beiden Beträge, z. B. {{< tr betrag "8,0,6" >}}, und nimmst $\cos^{-1}$ im Gradmaß.
+:::
+
+::::: {.weg-python}
+:::: {.py-frei}
+Ändere den Zugwinkel: Wie viel der Kraft von $10$ N leistet Arbeit?
+
+```{pyodide-python}
+import math
+
+for grad in [0, 30, 60, 90]:
+    Fx = 10 * math.cos(math.radians(grad))
+    print(grad, "Grad: Arbeit auf 5 m =", round(Fx * 5, 1), "Nm")
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★★ 🧳 Rollkoffer
+
+Beim Ziehen eines Koffers wirkt $\vec F = \begin{pmatrix}40\\0\\30\end{pmatrix}$ (N), der Weg ist $\vec s = \begin{pmatrix}12\\0\\0\end{pmatrix}$ (m). Bestimme die Arbeit und den Winkel zwischen Griff und Boden.
+
+```{math-exercise}
+#| label: k12-skp-w-8
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: W, φ
+$W =$ _[480] Nm, $\varphi \approx$ _[36.9]°
+```
+
+::: {.hint}
+Erst das Skalarprodukt, dann die Längen.
+:::
+
+::: {.solution}
+$W = 480$ Nm; $\cos\varphi = \frac{480}{50 \cdot 12} = 0{,}8$, $\varphi \approx 36{,}9°$.
+:::
+
+**Aufgabe 9** ★★ ☀️ Solarmodul
+
+Ein Modul hat die Senkrechte $\vec n = \begin{pmatrix}0\\3\\4\end{pmatrix}$. Die Sonne steht mittags in Richtung $\vec l = \begin{pmatrix}0\\0\\1\end{pmatrix}$. Wie groß ist der Winkel zwischen beiden Richtungen?
+
+```{math-exercise}
+#| label: k12-skp-w-9
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: φ
+$\varphi \approx$ _[36.9]°
+```
+
+::: {.hint}
+Winkel zwischen den beiden Richtungsvektoren.
+:::
+
+::: {.solution}
+$\cos\varphi = \frac{4}{5 \cdot 1}$, $\varphi \approx 36{,}9°$.
+:::
+
+**Aufgabe 10** ★★ 🚁 Kurskorrektur
+
+Eine Drohne fliegt zuerst in Richtung $\begin{pmatrix}3\\4\\0\end{pmatrix}$, dann in Richtung $\begin{pmatrix}4\\3\\0\end{pmatrix}$. Um welchen Winkel hat sie den Kurs geändert?
+
+```{math-exercise}
+#| label: k12-skp-w-10
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: φ
+$\varphi \approx$ _[16.3]°
+```
+
+::: {.hint}
+Beide Richtungen haben dieselbe Länge.
+:::
+
+::: {.solution}
+$\cos\varphi = \frac{24}{25}$, $\varphi \approx 16{,}3°$.
+:::
+
+**Aufgabe 11** ★★★ 🏠 Dachfirst
+
+Zwei Dachsparren treffen sich im First $R(4 \mid 0 \mid 6)$. Sie enden unten in $T(0 \mid 0 \mid 3)$ und $U(8 \mid 0 \mid 3)$. Berechne den Winkel zwischen den Sparren am First.
+
+```{math-exercise}
+#| label: k12-skp-w-11
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: φ
+$\varphi \approx$ _[106.3]°
+```
+
+::: {.hint}
+Beide Vektoren beginnen im First.
+:::
+
+::: {.solution}
+$\overrightarrow{RT} = \begin{pmatrix}-4\\0\\-3\end{pmatrix}$, $\overrightarrow{RU} = \begin{pmatrix}4\\0\\-3\end{pmatrix}$, $\cos\varphi = \frac{-7}{25}$, $\varphi \approx 106{,}3°$.
+:::
+
+**Aufgabe 12** ★★★ 🪟 Fensterrahmen
+
+Ein Rahmen hat die Ecken $A(1 \mid 1 \mid 1)$, $B(3 \mid 3 \mid 2)$ und $D(2 \mid -1 \mid 3)$. Die Werkstatt behauptet: „$AB$ und $AD$ bilden die Ecke eines Quadrats.“ Prüfe das und gib die nötigen Werte an.
+
+```{math-exercise}
+#| label: k12-skp-w-12
+#| field-labels: Skalarprodukt, Länge AB, Länge AD
+$\overrightarrow{AB} \cdot \overrightarrow{AD} =$ _[0]
+
+$|\overrightarrow{AB}| =$ _[3], $|\overrightarrow{AD}| =$ _[3]
+```
+
+::: {.hint}
+Zu einem Quadrat gehören ein rechter Winkel und gleich lange Seiten.
+:::
+
+::: {.solution}
+Das Skalarprodukt ist $2 - 4 + 2 = 0$ und beide Längen sind $3$: Die Behauptung stimmt.
+:::
+
+**Aufgabe 13** ⭐ 🎲 Knobelaufgabe: Raumdiagonalen
+
+Ein Würfel hat die Ecken $(0 \mid 0 \mid 0)$ und $(2 \mid 2 \mid 2)$, die Kanten liegen parallel zu den Achsen. Unter welchem spitzen Winkel schneiden sich zwei seiner Raumdiagonalen?
+
+```{math-exercise}
+#| label: k12-skp-w-13
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: φ
+$\varphi \approx$ _[70.5]°
+```
+
+::: {.hint}
+Gib zwei Diagonalen als Vektoren von Ecke zu gegenüberliegender Ecke an.
+:::
+
+::: {.solution}
+$\begin{pmatrix}2\\2\\2\end{pmatrix}$ und $\begin{pmatrix}-2\\2\\2\end{pmatrix}$: $\cos\varphi = \frac{4}{12} = \frac13$, $\varphi \approx 70{,}5°$.
+:::
