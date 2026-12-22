@@ -1,0 +1,127 @@
+---
+title: "Test: Geometrische Körper"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+Gib Brüche als Dezimalzahl oder Bruch an. Gerundet wird auf zwei Nachkommastellen, Winkel auf eine.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Ecken** (4 P.)
+
+Im Parallelogramm $ABCD$ ist $A(2|0|1)$, $B(7|1|1)$, $C(8|5|3)$. Bestimme $D$ und gib vom Mittelpunkt $M$ der Diagonale $AC$ die $x$-Koordinate an.
+
+```{math-exercise}
+#| label: k13-koerper-test-1
+#| thema: klasse-13/08-koerper/01-koordinaten
+#| mode: numeric
+#| field-labels: D x, D y, D z, M x
+$D($_[3]$\mid$_[4]$\mid$_[3]$)$, $\;M$ hat $x =$ _[5]
+```
+
+::: {.solution}
+$D = A + \overrightarrow{BC} = (3|4|3)$; $M(5|2{,}5|2)$.
+:::
+
+**Aufgabe 2 – Kante und Winkel** (2 P.)
+
+Gegeben sind $A(1|1|0)$, $B(4|5|0)$ und $S(1|1|12)$. Berechne die Länge der Kante $BS$ und den Winkel bei $B$ zwischen $\overrightarrow{BA}$ und $\overrightarrow{BS}$.
+
+```{math-exercise}
+#| label: k13-koerper-test-2
+#| thema: klasse-13/08-koerper/01-koordinaten
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: Länge, Winkel
+$|BS| =$ _[13], $\;$ Winkel _[67.4]°
+```
+
+::: {.solution}
+$\overrightarrow{BS} = (-3|-4|12)$, Länge $13$. $\cos\beta = \dfrac{25}{5 \cdot 13} = \dfrac{5}{13}$, $\beta \approx 67{,}4°$.
+:::
+
+**Aufgabe 3 – Volumen** (2 P.)
+
+Eine Pyramide hat die Grundfläche $A(0|0|1)$, $B(6|0|1)$, $C(0|5|1)$ und die Spitze $S(2|2|8)$.
+
+```{math-exercise}
+#| label: k13-koerper-test-3
+#| thema: klasse-13/08-koerper/01-koordinaten
+#| mode: numeric
+#| field-labels: G, V
+$G =$ _[15], $\;V =$ _[35]
+```
+
+::: {.solution}
+Rechter Winkel bei $A$: $G = \tfrac12 \cdot 6 \cdot 5 = 15$; $h = 7$; $V = \tfrac13 \cdot 15 \cdot 7 = 35$.
+:::
+
+**Aufgabe 4 – Turm mit Dach** (2 P.)
+
+Ein Turm besteht aus einem Quader (Grundfläche $3$ m mal $3$ m, Höhe $8$ m) und einer aufgesetzten Pyramide, deren Spitze $12$ m über dem Boden liegt. Berechne das Dachvolumen und das Gesamtvolumen.
+
+```{math-exercise}
+#| label: k13-koerper-test-4
+#| thema: klasse-13/08-koerper/01-koordinaten
+#| mode: numeric
+#| field-labels: Dach, gesamt
+Dach _[12] m³, gesamt _[84] m³
+```
+
+::: {.solution}
+Dachhöhe $4$: $\tfrac13 \cdot 9 \cdot 4 = 12$. Quader $72$, zusammen $84$.
+:::
+
+**Aufgabe 5 – Lot und Höhe** (4 P.)
+
+Die Grundfläche einer Pyramide liegt in $E: 2x - y + 2z = 3$, die Spitze ist $S(6|-1|4)$. Bestimme den Lotfußpunkt und die Höhe.
+
+```{math-exercise}
+#| label: k13-koerper-test-5
+#| thema: klasse-13/08-koerper/02-spiegelung
+#| mode: numeric
+#| field-labels: F x, F y, F z, h
+$F($_[2]$\mid$_[1]$\mid$_[0]$)$, $\;h =$ _[6]
+```
+
+::: {.solution}
+$2(6+2t) - (-1-t) + 2(4+2t) = 3$ ergibt $21 + 9t = 3$, also $t = -2$; $F(2|1|0)$ und $h = 2 \cdot 3 = 6$.
+:::
+
+**Aufgabe 6 – Spiegelpunkt** (3 P.)
+
+Spiegle $P(5|4|7)$ an $E: x + y + z = 10$.
+
+```{math-exercise}
+#| label: k13-koerper-test-6
+#| thema: klasse-13/08-koerper/02-spiegelung
+#| mode: numeric
+#| field-labels: x, y, z
+$P'($_[1]$\mid$_[0]$\mid$_[3]$)$
+```
+
+::: {.solution}
+$16 + 3t = 10$, $t = -2$; $P' = P + 2t\,(1|1|1) = (1|0|3)$.
+:::
+
+**Aufgabe 7 – Spiegelung im Teich** (2 P.)
+
+Die Wasserfläche liegt in der Ebene $z = 0$. Eine Person mit den Augen in $A(10|0|2)$ sieht die Turmspitze $T(0|0|8)$ im Wasser gespiegelt.
+Bestimme den Punkt $R(x|0|0)$ der Wasserfläche, an dem sie das Spiegelbild sieht, und die $z$-Koordinate des Spiegelbilds $T'$.
+
+```{math-exercise}
+#| label: k13-koerper-test-7
+#| thema: klasse-13/08-koerper/02-spiegelung
+#| mode: numeric
+#| field-labels: R x, T' z
+$x =$ _[8], $\;T'$ hat $z =$ _[-8]
+```
+
+::: {.solution}
+$T'(0|0|-8)$. Gerade $AT'$: $z = 2 - 10s = 0$ bei $s = 0{,}2$, dort $x = 10 - 2 = 8$.
+:::
+
+:::

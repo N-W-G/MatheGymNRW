@@ -1,54 +1,126 @@
 ---
 title: "Körper im Koordinatensystem"
-description: "Pyramiden und Quader mit Vektoren untersuchen: Kanten, Winkel, Volumen."
+description: "Pyramiden, Quader und Prismen mit Vektoren untersuchen: Ecken, Kanten, Winkel, Volumen."
 engine: markdown
 ---
 
-::: {.merke}
-- Kantenlängen: Betrag des Verbindungsvektors.
-- Winkel zwischen Kanten: Skalarprodukt.
-- Volumen einer Pyramide: $V = \frac13 G h$; die Höhe ist der Abstand der Spitze von der Grundflächen-Ebene.
-:::
+Ein Dachstuhl, ein Zelt oder ein 3D-Modell im Spiel besteht für den Rechner nur aus Eckpunkten mit drei Koordinaten.
+Alles andere (Längen, Winkel, Rauminhalt) wird daraus berechnet.
+
+```{=html}
+<svg viewBox="0 0 300 200" width="100%" style="max-width:300px" role="img" aria-label="Schrägbild einer quadratischen Pyramide mit den Ecken A, B, C, D und der Spitze S">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M40 165 L200 165 L260 120 M40 165 L150 20 L200 165 M150 20 L260 120"/>
+<path d="M40 165 L100 120 L260 120 M100 120 L150 20" stroke-dasharray="5 5"/>
+</g>
+<g fill="currentColor" font-size="14">
+<text x="25" y="182">A</text><text x="200" y="182">B</text><text x="266" y="122">C</text><text x="88" y="114">D</text><text x="155" y="18">S</text>
+</g>
+</svg>
+```
 
 ::: {.beispiel}
-Pyramide mit Grundfläche $A(0|0|0)$, $B(4|0|0)$, $C(4|4|0)$, $D(0|4|0)$ und Spitze $S(2|2|6)$.
+**Die Beispielpyramide:** Grundfläche $A(0|0|0)$, $B(4|0|0)$, $C(4|4|0)$, $D(0|4|0)$ und Spitze $S(2|2|6)$.
 :::
 
-## Deine Aufgaben
+## 1 · Ecken, Kanten und Winkel
 
-**Aufgabe 1:** Grundfläche und Höhe der Beispielpyramide?
+Kennt man drei Ecken eines Parallelogramms, liegt die vierte fest: Gegenüberliegende Seiten sind derselbe Vektor.
+
+::: {.merke}
+- Vierte Ecke im Parallelogramm $ABCD$: $\vec d = \vec a + \overrightarrow{BC}$
+- Mittelpunkt von $PQ$: $\vec m = \tfrac12(\vec p + \vec q)$
+- Kantenlänge: $|\overrightarrow{PQ}|$
+- Winkel an der Ecke $A$: $\cos\varphi = \dfrac{\vec u \cdot \vec v}{|\vec u| \cdot |\vec v|}$, beide Vektoren starten in $A$.
+:::
+
+### Vorgemacht
+
+Von einem Parallelogramm $ABCD$ sind $A(1|1|0)$, $B(5|2|0)$ und $C(6|6|1)$ bekannt. Bestimme $D$ und den Winkel bei $A$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Vierte Ecke und Winkel"}
+Gesucht sind $D$ und $\varphi$.
+
+::: {.schritt frage="Welcher bekannte Vektor führt von A nach D?"}
+$\overrightarrow{AD} = \overrightarrow{BC} = (1|4|1)$, also $D(2|5|1)$.
+:::
+
+::: {.schritt frage="Welche zwei Vektoren bilden den Winkel bei A?"}
+$\overrightarrow{AB} = (4|1|0)$ und $\overrightarrow{AD} = (1|4|1)$
+:::
+
+::: {.schritt}
+$\cos\varphi = \dfrac{4 + 4 + 0}{\sqrt{17} \cdot \sqrt{18}} \approx 0{,}457$, also $\varphi \approx 62{,}8°$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+$\overrightarrow{AB} = (4|1|0)$ und $\overrightarrow{AD} = \overrightarrow{BC} = (1|4|1)$. Das Skalarprodukt liefert {{< tr skalarprodukt "4,1,0" "1,4,1" menue=true >}} (Ausgabe $8$),
+die Längen {{< tr betrag "4,1,0" menue=true >}} (Ausgabe $\sqrt{17}$) und {{< tr betrag "1,4,1" >}} (Ausgabe $3\sqrt2$).
+Stelle den Rechner auf Grad und tippe $\cos^{-1}\big(8/(\sqrt{17}\cdot 3\sqrt2)\big)$: etwa $62{,}8°$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `vierte_ecke(a, b, c)`, die die Ecke $D$ des Parallelogramms $ABCD$ als Liste zurückgibt.
+
+```{py-exercise}
+#| label: k13-koerper-py-ecke
+def vierte_ecke(a, b, c):
+    # komponentenweise: a + (c - b)
+    return a
+
+print(vierte_ecke([1, 1, 0], [5, 2, 0], [6, 6, 1]))
+
+## TESTS ##
+assert vierte_ecke([1, 1, 0], [5, 2, 0], [6, 6, 1]) == [2, 5, 1], "D(2|5|1)"
+assert vierte_ecke([0, 0, 0], [3, 0, 0], [3, 2, 4]) == [0, 2, 4], "D(0|2|4)"
+assert vierte_ecke([2, -1, 5], [0, 0, 0], [1, 1, 1]) == [3, 0, 6], "auch mit negativen Zahlen"
+```
+::::
+
+:::: {.py-frei}
+Alle Kanten eines Körpers auf einmal: Man speichert die Ecken und eine Liste der Kanten. Führe aus und ändere die Spitze.
+
+```{pyodide-python}
+from math import dist
+ecken = {"A": (0, 0, 0), "B": (6, 0, 0), "C": (0, 4, 0), "S": (1, 1, 5)}
+kanten = ["AB", "BC", "CA", "AS", "BS", "CS"]
+summe = 0
+for k in kanten:
+    laenge = dist(ecken[k[0]], ecken[k[1]])
+    summe += laenge
+    print(k, round(laenge, 2))
+print("alle Kanten zusammen:", round(summe, 2))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Mittelpunkt
+
+Bestimme den Mittelpunkt der Kante $BS$ der Beispielpyramide.
 
 ```{math-exercise}
-#| label: k13-koerper-1
-#| field-labels: G, h
-$G =$ _[16]
-$h =$ _[6]
+#| label: k13-koerper-4
+#| field-labels: x, y, z
+$($_[3]$\mid$_[1]$\mid$_[3]$)$
 ```
 
 ::: {.hint}
-Quadrat mit Kante 4; Spitze über der xy-Ebene.
+Koordinaten von $B$ und $S$ einzeln mitteln.
 :::
 
 ::: {.solution}
-$16$ und $6$.
+$\tfrac12\big((4|0|0) + (2|2|6)\big) = (3|1|3)$.
 :::
 
-**Aufgabe 2:** Volumen der Beispielpyramide?
+**Aufgabe 2** ★ Seitenkante
 
-```{math-exercise}
-#| label: k13-koerper-2
-_[32]
-```
-
-::: {.hint}
-$\frac13 \cdot 16 \cdot 6$.
-:::
-
-::: {.solution}
-$32$.
-:::
-
-**Aufgabe 3:** Länge der Seitenkante $AS$? (2 Nachkommastellen)
+Berechne die Länge der Seitenkante $AS$ der Beispielpyramide (2 Nachkommastellen).
 
 ```{math-exercise}
 #| label: k13-koerper-3
@@ -58,30 +130,48 @@ _[6.63]
 ```
 
 ::: {.hint}
-$\overrightarrow{AS} = (2, 2, 6)$.
+Betrag des Vektors von $A$ nach $S$.
 :::
 
 ::: {.solution}
-$\sqrt{44} \approx 6{,}63$.
+$\overrightarrow{AS} = (2|2|6)$, $|\overrightarrow{AS}| = \sqrt{44} \approx 6{,}63$.
 :::
 
-**Aufgabe 4:** Mittelpunkt der Kante $BS$?
+**Aufgabe 3** ★★ Vierte Ecke
 
 ```{math-exercise}
-#| label: k13-koerper-4
-#| field-labels: x, y, z
-$($_[3]$\mid$_[1]$\mid$_[3]$)$
+#| label: k13-koerper-k-3
+#| field-labels: D x, D y, D z
+#| zufall: |
+#|   a1 = 1..5
+#|   a2 = 1..5
+#|   u1 = 2..6
+#|   u2 = 1..4
+#|   u3 = 1..3
+#|   v1 = 1..3
+#|   v2 = 3..7
+#|   v3 = 1..4
+#|   b1 = a1 + u1
+#|   b2 = a2 + u2
+#|   c1 = b1 + v1
+#|   c2 = b2 + v2
+#|   c3 = u3 + v3
+#|   d1 = a1 + v1
+#|   d2 = a2 + v2
+Ergänze das Parallelogramm $ABCD$ mit $A({{a1}}|{{a2}}|0)$, $B({{b1}}|{{b2}}|{{u3}})$ und $C({{c1}}|{{c2}}|{{c3}})$.
+
+$D($_[{{d1}}]$\mid$_[{{d2}}]$\mid$_[{{v3}}]$)$
+#| loesung
+$\overrightarrow{BC} = ({{v1}}|{{v2}}|{{v3}})$ ist auch $\overrightarrow{AD}$. Also $D = A + \overrightarrow{BC} = ({{d1}}|{{d2}}|{{v3}})$.
 ```
 
 ::: {.hint}
-Koordinaten mitteln.
+Welcher Vektor zwischen bekannten Ecken ist gleich dem Vektor von $A$ nach $D$?
 :::
 
-::: {.solution}
-$(3 \mid 1 \mid 3)$.
-:::
+**Aufgabe 4** ★★ Winkel
 
-**Aufgabe 5:** ⭐ Winkel zwischen $\overrightarrow{AB}$ und $\overrightarrow{AS}$? (1 Nachkommastelle)
+Berechne in der Beispielpyramide den Winkel zwischen $\overrightarrow{AB}$ und $\overrightarrow{AS}$ (in Grad, 1 Nachkommastelle).
 
 ```{math-exercise}
 #| label: k13-koerper-5
@@ -91,9 +181,273 @@ _[72.5]°
 ```
 
 ::: {.hint}
-$\cos\varphi = \frac{8}{4 \cdot \sqrt{44}}$.
+Skalarprodukt geteilt durch das Produkt der beiden Längen ergibt den Kosinus.
 :::
 
 ::: {.solution}
-$\cos\varphi \approx 0{,}3015$, $\varphi \approx 72{,}5°$.
+$\cos\varphi = \dfrac{8}{4 \cdot \sqrt{44}} \approx 0{,}3015$, also $\varphi \approx 72{,}5°$.
+:::
+
+**Aufgabe 5** ★★★ Rückwärts
+
+Eine Pyramide hat die Grundfläche $A(0|0|0)$, $B(8|0|0)$, $C(8|8|0)$, $D(0|8|0)$. Die Spitze $S$ liegt senkrecht über der
+Mitte der Grundfläche, und jede Seitenkante ist $9$ lang. Bestimme die Höhe $h$.
+
+```{math-exercise}
+#| label: k13-koerper-k-5
+$h =$ _[7]
+```
+
+::: {.hint}
+Schreibe $S$ mit der unbekannten Höhe auf und setze die Länge von $AS$ gleich der gegebenen Länge.
+:::
+
+::: {.solution}
+$S(4|4|h)$ und $|\overrightarrow{AS}|^2 = 16 + 16 + h^2 = 81$, also $h^2 = 49$ und $h = 7$ (nur positiv sinnvoll).
+:::
+
+**Aufgabe 6** ★★ 🔌 Sachaufgabe
+
+```{math-exercise}
+#| label: k13-koerper-k-6
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: gerade, Ersparnis
+#| zufall: |
+#|   a = 5..9
+#|   b = 3..6
+#|   c = {2.5, 3, 3.5}
+#|   l = round(sqrt(a*a + b*b + c*c), 2)
+#|   e = round(a + b + c - l, 2)
+In einer Werkstatt (Quader, ${{a}}$ m lang, ${{b}}$ m breit, ${{c}}$ m hoch) soll ein Seil von einer Ecke am Boden zur schräg gegenüberliegenden Ecke an der Decke gespannt werden.
+Ein Kabel läuft dagegen zwischen denselben Ecken an drei Kanten entlang.
+
+Länge des Seils (2 Nachkommastellen): _[{{l}}] m
+
+So viel kürzer als das Kabel ist es: _[{{e}}] m
+#| loesung
+Mit der Ecke im Ursprung ist das Ziel $({{a}}|{{b}}|{{c}})$. Seil: $\sqrt{ {{a}}^2 + {{b}}^2 + {{c}}^2} \approx {{l}}$. Kabel: ${{a}} + {{b}} + {{c}}$, Unterschied etwa ${{e}}$ (Meter).
+```
+
+::: {.hint}
+Lege eine Ecke in den Ursprung. Wo liegt dann die gegenüberliegende?
+:::
+
+## 2 · Volumen
+
+::: {.merke}
+- Quader und Prisma: $V = G \cdot h$
+- Pyramide: $V = \tfrac13 \cdot G \cdot h$
+- Liegt die Grundfläche in der Ebene $z = c$, ist $h = |z_S - c|$.
+- Rechtwinkliges Dreieck ($\overrightarrow{AB} \cdot \overrightarrow{AC} = 0$): $G = \tfrac12 \cdot |\overrightarrow{AB}| \cdot |\overrightarrow{AC}|$
+:::
+
+Steht die Grundfläche schief, musst du die Höhe erst mit einem Lot bestimmen. Das kommt in der nächsten Lektion.
+
+### Vorgemacht
+
+Pyramide mit $A(1|1|2)$, $B(5|4|2)$, $C(-2|5|2)$ und $S(2|3|11)$. Berechne das Volumen.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Grundfläche, Höhe, Volumen"}
+Gesucht ist $V$.
+
+::: {.schritt frage="Ist das Grunddreieck rechtwinklig?"}
+$\overrightarrow{AB} = (4|3|0)$, $\overrightarrow{AC} = (-3|4|0)$, Skalarprodukt $-12 + 12 = 0$: rechter Winkel bei $A$.
+:::
+
+::: {.schritt frage="Wie groß ist G?"}
+$G = \tfrac12 \cdot 5 \cdot 5 = 12{,}5$
+:::
+
+::: {.schritt frage="Wie hoch liegt S über der Grundfläche?"}
+$h = 11 - 2 = 9$, also $V = \tfrac13 \cdot 12{,}5 \cdot 9 = 37{,}5$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+$\overrightarrow{AB} = (4|3|0)$ und $\overrightarrow{AC} = (-3|4|0)$. Rechten Winkel prüfen mit {{< tr skalarprodukt "4,3,0" "-3,4,0" menue=true >}} (Ausgabe $0$).
+Die Längen liefert {{< tr betrag "4,3,0" menue=true >}} (beide $5$). Mit $h = 11 - 2 = 9$ tippst du $\tfrac13 \cdot \tfrac12 \cdot 5 \cdot 5 \cdot 9 = 37{,}5$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Die Grundfläche ist ein Rechteck $ABCD$ parallel zur $xy$-Ebene. Schreibe `volumen(a, b, d, s)` für die Pyramide mit Spitze `s`.
+
+```{py-exercise}
+#| label: k13-koerper-py-volumen
+from math import dist
+
+def volumen(a, b, d, s):
+    # Grundfläche aus den Seiten AB und AD, Höhe aus den z-Koordinaten
+    return 0
+
+print(volumen([0, 0, 0], [4, 0, 0], [0, 4, 0], [2, 2, 6]))
+
+## TESTS ##
+assert abs(volumen([0, 0, 0], [4, 0, 0], [0, 4, 0], [2, 2, 6]) - 32) < 1e-9, "Beispielpyramide: 32"
+assert abs(volumen([1, 1, 2], [4, 5, 2], [-3, 4, 2], [0, 0, 8]) - 50) < 1e-9, "schräg liegendes Quadrat: 50"
+assert abs(volumen([0, 0, 5], [6, 0, 5], [0, 2, 5], [9, 9, 2]) - 12) < 1e-9, "Spitze unterhalb: Betrag"
+```
+::::
+
+:::: {.py-frei}
+Warum ein Drittel? Ein Verfahren zum Nachprüfen: Zerlege eine Pyramide in dünne Quader-Scheiben und addiere. Probiere größere `n`.
+
+```{pyodide-python}
+a, h = 6, 5            # quadratische Grundfläche 6 x 6, Höhe 5
+n = 10                 # Anzahl der Scheiben
+dicke = h / n
+summe = 0
+for i in range(n):
+    seite = a * (1 - (i + 0.5) / n)   # Seitenlänge in der Mitte der Scheibe
+    summe += seite**2 * dicke
+print(n, "Scheiben:", round(summe, 3))
+print("ein Drittel vom Quader:", a * a * h / 3)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Ablesen
+
+Gib Grundfläche und Höhe der Beispielpyramide an.
+
+```{math-exercise}
+#| label: k13-koerper-1
+#| field-labels: G, h
+$G =$ _[16]
+
+$h =$ _[6]
+```
+
+::: {.hint}
+Die Grundfläche ist ein Quadrat in der $xy$-Ebene.
+:::
+
+::: {.solution}
+Kante $4$, also $G = 16$; die Spitze liegt $6$ über der $xy$-Ebene.
+:::
+
+**Aufgabe 8** ★ Volumen
+
+Berechne das Volumen der Beispielpyramide.
+
+```{math-exercise}
+#| label: k13-koerper-2
+_[32]
+```
+
+::: {.hint}
+Vergiss den Faktor der Pyramide nicht.
+:::
+
+::: {.solution}
+$\tfrac13 \cdot 16 \cdot 6 = 32$.
+:::
+
+**Aufgabe 9** ★★ Dreieckspyramide
+
+```{math-exercise}
+#| label: k13-koerper-k-9
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: G, V
+#| zufall: |
+#|   k = 1..3
+#|   m = 1..2
+#|   a1 = 8..10
+#|   a2 = 1..4
+#|   c = 1..3
+#|   h = {3, 6, 9, 12}
+#|   b1 = a1 + 3*k
+#|   b2 = a2 + 4*k
+#|   c1 = a1 - 4*m
+#|   c2 = a2 + 3*m
+#|   z = c + h
+#|   g = 25*k*m/2
+#|   v = round(g*h/3, 2)
+Eine Pyramide hat die Grundfläche $A({{a1}}|{{a2}}|{{c}})$, $B({{b1}}|{{b2}}|{{c}})$, $C({{c1}}|{{c2}}|{{c}})$ und die Spitze $S(3|2|{{z}})$.
+
+Grundfläche $G =$ _[{{g}}]
+
+Volumen $V =$ _[{{v}}]
+#| loesung
+$\overrightarrow{AB}$ hat die Länge $5 \cdot {{k}}$, $\overrightarrow{AC}$ die Länge $5 \cdot {{m}}$, sie stehen senkrecht: $G = {{g}}$. Höhe $h = {{z}} - {{c}} = {{h}}$, also $V = \tfrac13 \cdot {{g}} \cdot {{h}} = {{v}}$.
+```
+
+::: {.hint}
+Prüfe zuerst mit dem Skalarprodukt, ob bei $A$ ein rechter Winkel liegt.
+:::
+
+**Aufgabe 10** ★★ 🏠 Sachaufgabe
+
+```{math-exercise}
+#| label: k13-koerper-k-10
+#| zufall: |
+#|   a = {6, 9, 12}
+#|   b = 7..10
+#|   w = 3..5
+#|   d = 2..4
+#|   t = w + d
+#|   q = a*b*w
+#|   p = a*b*d//3
+#|   v = q + p
+#| field-labels: Quader, Dachraum, gesamt
+Ein Haus (Einheit Meter) hat als Unterbau einen Quader mit den Bodenecken $(0|0|0)$ und $({{a}}|{{b}}|0)$ und der Höhe ${{w}}$.
+Darauf sitzt ein pyramidenförmiges Dach über der ganzen Deckfläche, seine Spitze liegt bei $z = {{t}}$. Wie viel Raum umschließt das Haus?
+
+Quader: _[{{q}}] m³
+
+Dachraum: _[{{p}}] m³
+
+zusammen: _[{{v}}] m³
+#| loesung
+Quader: ${{a}} \cdot {{b}} \cdot {{w}} = {{q}}$. Das Dach hat die Höhe ${{t}} - {{w}} = {{d}}$: $\tfrac13 \cdot {{a}} \cdot {{b}} \cdot {{d}} = {{p}}$. Zusammen ${{v}}$ (Kubikmeter).
+```
+
+::: {.hint}
+Die Dachhöhe wird von der Decke aus gemessen, nicht vom Boden.
+:::
+
+**Aufgabe 11** ★★★ Gesuchte Spitze
+
+```{math-exercise}
+#| label: k13-koerper-k-11
+#| zufall: |
+#|   s = {3, 6, 9}
+#|   h = 2..8
+#|   c = 1..5
+#|   v = s*s*h//3
+#|   z = c + h
+Eine Pyramide hat als Grundfläche ein Quadrat mit der Seitenlänge ${{s}}$ in der Ebene $z = {{c}}$. Ihr Volumen ist ${{v}}$, die Spitze $S(1|1|z)$ liegt **oberhalb** der Grundfläche. Bestimme $z$.
+
+$z =$ _[{{z}}]
+#| loesung
+$\tfrac13 \cdot {{s}}^2 \cdot h = {{v}}$ ergibt $h = {{h}}$. Also $z = {{c}} + {{h}} = {{z}}$.
+```
+
+::: {.hint}
+Löse erst die Volumenformel nach der Höhe auf.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe
+
+Die vier Punkte $P(0|0|0)$, $Q(6|6|0)$, $R(6|0|6)$ und $T(0|6|6)$ sind Ecken eines Würfels mit der Kantenlänge $6$ und bilden
+einen Körper aus vier gleichseitigen Dreiecken. Welches Volumen hat er?
+
+```{math-exercise}
+#| label: k13-koerper-k-12
+$V =$ _[72]
+```
+
+::: {.hint}
+Überlege, was vom Würfel übrig bleibt, wenn du diesen Körper herausnimmst.
+:::
+
+::: {.solution}
+Vom Würfel ($216$) bleiben vier gleiche Eckpyramiden. Jede hat ein rechtwinkliges Dreieck als Grundfläche ($G = 18$) und die Höhe $6$,
+also das Volumen $36$. Damit $V = 216 - 4 \cdot 36 = 72$.
 :::
