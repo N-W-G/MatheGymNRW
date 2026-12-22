@@ -1,0 +1,244 @@
+---
+title: "Zufallsgrößen und Erwartungswert"
+description: "Wahrscheinlichkeitsverteilungen, Erwartungswert und faire Spiele."
+engine: markdown
+---
+
+::: {.merke}
+- Eine **Zufallsgröße** $X$ ordnet jedem Ergebnis eine Zahl zu (z. B. den Gewinn).
+- **Erwartungswert**: $E(X) = x_1 \cdot P(X = x_1) + x_2 \cdot P(X = x_2) + \ldots$ – der Mittelwert auf lange Sicht.
+- Ein Spiel ist **fair**, wenn der Erwartungswert des Gewinns $0$ ist.
+:::
+
+## Erwartungswert: der Durchschnitt auf lange Sicht
+
+Spielt man sehr oft, pendelt sich der durchschnittliche Wert pro Spiel beim **Erwartungswert** ein. Er muss selbst kein möglicher Wert sein.
+
+### Vorgemacht
+
+Beim Drehen eines Glücksrads gibt es $6\,€$ mit $P = 0{,}1$, $1\,€$ mit $P = 0{,}5$ und sonst nichts. Der Einsatz ist $2\,€$. Lohnt sich das?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Verteilung, dann gewichtete Summe"}
+$X$ = Gewinn: $4\,€$ (0,1), $-1\,€$ (0,5), $-2\,€$ (0,4).
+
+::: {.schritt frage="Wie gewichtet man die Werte?"}
+$E(X) = 4 \cdot 0{,}1 + (-1) \cdot 0{,}5 + (-2) \cdot 0{,}4$
+:::
+
+::: {.schritt}
+$E(X) = 0{,}4 - 0{,}5 - 0{,}8 = -0{,}9$: Auf Dauer verliert man $90$ ct pro Spiel.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Tippe die Summe als einen Ausdruck: `4*0.1+(-1)*0.5+(-2)*0.4`. Für einen fairen Einsatz $e$ stellst du $E(X) = 0$ auf und löst mit {{< tr solve "6*0.1+1*0.5-e=0" e >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe die Funktion `erwartungswert`: Sie bekommt die Werte und ihre Wahrscheinlichkeiten als zwei Listen.
+
+```{py-exercise}
+#| label: k12-wahr-py-ew
+def erwartungswert(werte, probs):
+    summe = 0
+    for x, p in zip(werte, probs):
+        pass  # addiere den gewichteten Wert
+    return summe
+
+print(erwartungswert([4, -1, -2], [0.1, 0.5, 0.4]))
+
+## TESTS ##
+assert abs(erwartungswert([4, -1, -2], [0.1, 0.5, 0.4]) + 0.9) < 1e-9, "Glücksrad: -0,9"
+assert abs(erwartungswert([1, 2, 3, 4, 5, 6], [1/6]*6) - 3.5) < 1e-9, "Würfel: 3,5"
+assert abs(erwartungswert([10], [1]) - 10) < 1e-9, "Nur ein Wert"
+```
+::::
+
+:::: {.py-frei}
+**Simulation:** Der Durchschnitt vieler Würfe nähert sich dem Erwartungswert. Ändere `n`.
+
+```{pyodide-python}
+import random
+
+n = 100
+summe = 0
+for i in range(n):
+    summe += random.randint(1, 6)
+print("Durchschnitt:", summe / n)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 2** ★ Ein fairer Würfel: Erwartungswert der Augenzahl?
+
+```{math-exercise}
+#| label: k12-wkt-2
+#| mode: numeric
+_[3.5]
+```
+
+::: {.hint}
+$\frac{1 + 2 + \ldots + 6}{6}$.
+:::
+
+::: {.solution}
+$3{,}5$.
+:::
+
+**Aufgabe 1** ★★ Bei einem Glücksspiel gewinnt man mit Wahrscheinlichkeit $0{,}2$ genau $10\,€$, mit $0{,}3$ genau $2\,€$, sonst nichts. Der Einsatz ist $3\,€$. Erwartungswert des **Gewinns** (Auszahlung minus Einsatz)?
+
+```{math-exercise}
+#| label: k12-wkt-1
+#| mode: numeric
+_[-0.4] €
+```
+
+::: {.hint}
+$E(\text{Auszahlung}) = 0{,}2 \cdot 10 + 0{,}3 \cdot 2$.
+:::
+
+::: {.solution}
+$2{,}6 - 3 = -0{,}40\,€$: Auf Dauer verliert man 40 ct pro Spiel.
+:::
+
+::: {.lk-blick}
+**Aufgabe 1 (LK-Fassung):** Beim selben Spiel (0,2 → $10\,€$, 0,3 → $2\,€$) ist der Einsatz $e$. Für welchen Einsatz ist das Spiel fair? Berechne außerdem die Standardabweichung der Auszahlung (2 Nachkommastellen).
+
+*Unterschied zum GK:* Zusätzlich zum Erwartungswert wird die Streuung (Varianz/Standardabweichung) betrachtet, die im LK verbindlich ist.
+
+```{math-exercise}
+#| label: k12-wkt-1-lk
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Einsatz, sigma
+fairer Einsatz: _[2.6] €
+$\sigma \approx$ _[3.8] €
+```
+
+::: {.hint}
+$V = (10 - 2{,}6)^2 \cdot 0{,}2 + (2 - 2{,}6)^2 \cdot 0{,}3 + (0 - 2{,}6)^2 \cdot 0{,}5$.
+:::
+
+::: {.solution}
+Fair bei $e = 2{,}60\,€$. $V = 10{,}952 + 0{,}108 + 3{,}38 = 14{,}44$, $\sigma = \sqrt{14{,}44} = 3{,}80\,€$.
+:::
+:::
+
+**Aufgabe 3** ★★ 🎟️ Bei einer Tombola gibt es 100 Lose: 1 Hauptgewinn ($50\,€$), 4 Gewinne zu $10\,€$, der Rest Nieten. Ein Los kostet $1\,€$. Erwartungswert des Gewinns pro Los?
+
+```{math-exercise}
+#| label: k12-wkt-3
+#| mode: numeric
+_[-0.1] €
+```
+
+::: {.hint}
+$E(\text{Auszahlung}) = \frac{50 + 40}{100}$.
+:::
+
+::: {.solution}
+$0{,}90 - 1 = -0{,}10\,€$.
+:::
+
+**Aufgabe 4** ★★ Zweimal Münzwurf, $X$ = Anzahl Kopf. Gib $P(X = 1)$ und $E(X)$ an.
+
+```{math-exercise}
+#| label: k12-wkt-4
+#| mode: numeric
+#| field-labels: P, E
+$P(X = 1) =$ _[0.5]
+$E(X) =$ _[1]
+```
+
+::: {.hint}
+Ergebnisse KK, KZ, ZK, ZZ.
+:::
+
+::: {.solution}
+$0{,}5$ und $0 \cdot 0{,}25 + 1 \cdot 0{,}5 + 2 \cdot 0{,}25 = 1$.
+:::
+
+**Aufgabe 5** ★ Aus der Verteilung
+
+```{math-exercise}
+#| label: k12-wahr-ew-1
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = 1..5
+#|   b = 6..12
+#|   p = {10, 20, 30, 40}
+#|   q = {20, 30, 40, 50}
+#|   r = 100 - p - q
+#|   y = (a*q + b*r)/100
+$X$ nimmt die Werte $0$, ${{a}}$ und ${{b}}$ an, mit $P(X = 0) = {{p/100}}$, $P(X = {{a}}) = {{q/100}}$; der Rest entfällt auf ${{b}}$.
+
+$E(X) =$ _[{{y}}]
+#| loesung
+$P(X = {{b}}) = {{r/100}}$, $E(X) = {{a}} \cdot {{q/100}} + {{b}} \cdot {{r/100}} = {{y}}$
+```
+
+::: {.hint}
+Die Wahrscheinlichkeiten ergeben zusammen 1.
+:::
+
+**Aufgabe 6** ★★ Fairer Einsatz
+
+```{math-exercise}
+#| label: k12-wahr-ew-2
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   g = {5, 10, 20}
+#|   h = {1, 2, 4}
+#|   p = {10, 15, 20}
+#|   q = {20, 30, 40}
+#|   y = (g*p + h*q)/100
+Ein Los bringt ${{g}}\,€$ mit Wahrscheinlichkeit ${{p/100}}$, ${{h}}\,€$ mit ${{q/100}}$, sonst nichts.
+
+Bei welchem Einsatz ist das Spiel fair? _[{{y}}] €
+#| loesung
+$E = {{g}} \cdot {{p/100}} + {{h}} \cdot {{q/100}} = {{y}}$
+```
+
+::: {.hint}
+Fair heißt: Einsatz = erwartete Auszahlung.
+:::
+
+**Aufgabe 7** ★★★ Unbekannte Wahrscheinlichkeit
+
+$X$ nimmt die Werte $0$, $2$ und $5$ an. Es gilt $P(X = 0) = 0{,}3$ und $E(X) = 2{,}3$.
+
+```{math-exercise}
+#| label: k12-wahr-ew-3
+#| field-labels: P(X=2), P(X=5)
+$P(X = 2) =$ _[0.4], $\;P(X = 5) =$ _[0.3]
+```
+
+::: {.hint}
+Zwei Unbekannte, zwei Gleichungen: Summe der Wahrscheinlichkeiten und Erwartungswert.
+:::
+
+::: {.solution}
+$a + b = 0{,}7$ und $2a + 5b = 2{,}3$ ergeben $b = 0{,}3$, $a = 0{,}4$.
+:::
+
+**Aufgabe 8** ⭐ Ein Spiel: Würfeln, bei einer 6 gewinnt man $a$ Euro, sonst verliert man $1\,€$. Für welches $a$ ist das Spiel fair?
+
+```{math-exercise}
+#| label: k12-wkt-5
+$a =$ _[5] €
+```
+
+::: {.hint}
+$\frac16 a - \frac56 = 0$.
+:::
+
+::: {.solution}
+$a = 5\,€$.
+:::

@@ -1,0 +1,200 @@
+---
+title: "Varianz und Standardabweichung"
+description: "Wie stark streuen die Werte um den Erwartungswert?"
+engine: markdown
+---
+
+Zwei Spiele können denselben Erwartungswert haben und sich trotzdem ganz verschieden anfühlen: Bei dem einen schwankt der Gewinn kaum, bei dem anderen stark. Diese **Streuung** misst die Standardabweichung.
+
+## Streuung um den Erwartungswert
+
+::: {.merke}
+- **Varianz:** $V(X) = \sum (x_i - E(X))^2 \cdot P(X = x_i)$
+- **Standardabweichung:** $\sigma = \sqrt{V(X)}$ (gleiche Einheit wie $X$)
+- Große $\sigma$: Werte liegen weit um $E(X)$ verstreut.
+:::
+
+### Vorgemacht
+
+$X$ nimmt $1, 2, 6$ mit den Wahrscheinlichkeiten $0{,}5$, $0{,}3$, $0{,}2$ an.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Varianz in drei Schritten"}
+Zuerst $E(X) = 1 \cdot 0{,}5 + 2 \cdot 0{,}3 + 6 \cdot 0{,}2 = 2{,}3$.
+
+::: {.schritt frage="Warum quadriert man die Abstände?"}
+Sonst heben sich Abweichungen nach oben und unten auf. $(1-2{,}3)^2 = 1{,}69$, $(2-2{,}3)^2 = 0{,}09$, $(6-2{,}3)^2 = 13{,}69$
+:::
+
+::: {.schritt}
+$V(X) = 1{,}69 \cdot 0{,}5 + 0{,}09 \cdot 0{,}3 + 13{,}69 \cdot 0{,}2 = 3{,}61$
+:::
+
+::: {.schritt}
+$\sigma = \sqrt{3{,}61} = 1{,}9$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Tippe zuerst den Erwartungswert, dann die Varianz mit diesem Wert ein: `(1-2.3)^2*0.5+(2-2.3)^2*0.3+(6-2.3)^2*0.2`. Danach die Wurzel aus der letzten Antwort: `√(`{{< tr ans >}}`)`.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe die Funktion `sigma`, die aus Werten und Wahrscheinlichkeiten die Standardabweichung berechnet.
+
+```{py-exercise}
+#| label: k12-wahr-py-sigma
+def sigma(werte, probs):
+    mu = sum(x * p for x, p in zip(werte, probs))
+    # berechne die Varianz und gib die Wurzel zurück
+    return mu
+
+print(sigma([1, 2, 6], [0.5, 0.3, 0.2]))
+
+## TESTS ##
+assert abs(sigma([1, 2, 6], [0.5, 0.3, 0.2]) - 1.9) < 1e-9, "Beispiel: 1,9"
+assert abs(sigma([0, 2], [0.5, 0.5]) - 1) < 1e-9, "Werte 0 und 2: sigma = 1"
+assert abs(sigma([7], [1]) - 0) < 1e-9, "Ein fester Wert streut nicht"
+```
+::::
+
+:::: {.py-frei}
+Zwei Spiele mit gleichem Mittelwert: Vergleiche, wie weit die simulierten Werte vom Mittel entfernt sind.
+
+```{pyodide-python}
+import random
+
+for werte in [[4, 6], [0, 10]]:
+    probe = [random.choice(werte) for i in range(1000)]
+    mittel = sum(probe) / len(probe)
+    abstand = sum(abs(x - mittel) for x in probe) / len(probe)
+    print(werte, "Mittel", round(mittel, 2), "mittlerer Abstand", round(abstand, 2))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zwei Werte
+
+```{math-exercise}
+#| label: k12-wahr-var-1
+#| field-labels: E(X), V(X), sigma
+#| zufall: |
+#|   m = 4..12
+#|   d = 1..5
+#|   a = m - d
+#|   b = m + d
+#|   bedingung: a >= 0
+$X$ nimmt die Werte ${{a}}$ und ${{b}}$ jeweils mit Wahrscheinlichkeit $0{,}5$ an.
+
+$E(X) =$ _[{{m}}], $\;V(X) =$ _[{{d*d}}], $\;\sigma =$ _[{{d}}]
+#| loesung
+$E(X) = {{m}}$, beide Werte haben den Abstand ${{d}}$: $V(X) = {{d}}^2 = {{d*d}}$, $\sigma = {{d}}$.
+```
+
+::: {.hint}
+Wie weit liegen die Werte vom Mittel entfernt?
+:::
+
+**Aufgabe 2** ★★ Drei Werte
+
+```{math-exercise}
+#| label: k12-wahr-var-2
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: E(X), V(X), sigma
+#| zufall: |
+#|   a = 2..10
+#|   p = {10, 20, 25, 30, 40}
+#|   q = 100 - 2*p
+#|   v = 2*p*a*a/100
+#|   s = sqrt(v)
+$X$ nimmt $0$, ${{a}}$, ${{2*a}}$ an mit $P(X=0) = P(X={{2*a}}) = {{p/100}}$ und $P(X={{a}}) = {{q/100}}$.
+
+$E(X) =$ _[{{a}}], $\;V(X) =$ _[{{v}}], $\;\sigma \approx$ _[{{round(s,4)}}] (2 Nachkommastellen)
+#| loesung
+Symmetrisch, also $E(X) = {{a}}$. $V(X) = 2 \cdot {{a}}^2 \cdot {{p/100}} = {{v}}$, $\sigma \approx {{round(s,4)}}$
+```
+
+::: {.hint}
+Die Verteilung ist symmetrisch um den mittleren Wert.
+:::
+
+**Aufgabe 3** ★★ Vergleichen
+
+```{math-exercise}
+#| label: k12-wahr-var-3
+#| mode: string_ci
+#| field-labels: gleicher Erwartungswert, größere Streuung
+Spiel A zahlt $4\,€$ oder $6\,€$, Spiel B zahlt $0\,€$ oder $10\,€$, jeweils mit Wahrscheinlichkeit $0{,}5$.
+
+Haben beide denselben Erwartungswert? (**ja** / **nein**) _[ja]
+
+Welches Spiel hat die größere Standardabweichung? (**A** / **B**) _[B]
+```
+
+::: {.hint}
+Vergleiche die Abstände zum Mittel.
+:::
+
+::: {.solution}
+Beide haben $E = 5$. Abstände: 1 bei A, 5 bei B.
+:::
+
+**Aufgabe 4** ★★ 📈 Geldanlage
+
+```{math-exercise}
+#| label: k12-wahr-var-4
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: E, sigma
+Eine Anlage bringt nach einem Jahr $-10\,\%$ (Wahrscheinlichkeit 0,2), $4\,\%$ (0,5) oder $12\,\%$ (0,3).
+
+$E(\text{Rendite}) =$ _[3.6] %, $\;\sigma \approx$ _[7.63] % (2 Nachkommastellen)
+```
+
+::: {.hint}
+Rechne mit den Prozentzahlen wie mit gewöhnlichen Zahlen.
+:::
+
+::: {.solution}
+$E = -2 + 2 + 3{,}6 = 3{,}6$. $V = 13{,}6^2 \cdot 0{,}2 + 0{,}4^2 \cdot 0{,}5 + 8{,}4^2 \cdot 0{,}3 = 58{,}24$, $\sigma \approx 7{,}63$.
+:::
+
+**Aufgabe 5** ★★★ Umkehrung
+
+```{math-exercise}
+#| label: k12-wahr-var-5
+#| zufall: |
+#|   s = 2..9
+$X$ nimmt die Werte $-a$, $0$ und $a$ an, mit $P(X = -a) = P(X = a) = 0{,}125$ und $P(X = 0) = 0{,}75$. Die Standardabweichung ist ${{s}}$.
+
+$a =$ _[{{2*s}}] (mit $a \gt 0$)
+#| loesung
+$E(X) = 0$ und $V(X) = 0{,}25a^2 = {{s*s}}$, also $a = {{2*s}}$.
+```
+
+::: {.hint}
+Schreibe die Varianz als Term mit $a$ auf.
+:::
+
+**Aufgabe 6** ⭐ Knobelaufgabe: Größte Streuung
+
+$X$ ist 1 mit Wahrscheinlichkeit $p$ und sonst 0.
+
+```{math-exercise}
+#| label: k12-wahr-var-6
+#| field-labels: p, größte Varianz
+Die Varianz ist am größten für $p =$ _[0.5] und beträgt dann _[0.25].
+```
+
+::: {.hint}
+Stelle $V$ als Funktion von $p$ auf und suche das Maximum.
+:::
+
+::: {.solution}
+$E(X) = p$, $V = (1-p)^2 p + p^2 (1-p) = p(1-p)$. Scheitel bei $p = 0{,}5$ mit $V = 0{,}25$.
+:::

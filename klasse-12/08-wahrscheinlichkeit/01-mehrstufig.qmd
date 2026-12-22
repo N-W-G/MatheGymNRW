@@ -1,0 +1,463 @@
+---
+title: "Mehrstufige Zufallsexperimente"
+description: "Baumdiagramme, Pfadregeln, Urnenmodelle und Simulation."
+engine: markdown
+---
+
+Zweimal ziehen, dreimal würfeln, erst testen und dann nachtesten: Solche Experimente haben mehrere Stufen. Das **Urnenmodell** (Kugeln aus einem Gefäß ziehen) beschreibt viele davon, ein **Baumdiagramm** ordnet alle Wege.
+
+## 1 · Pfadregeln: Ziehen mit Zurücklegen
+
+Wird die gezogene Kugel zurückgelegt, sind die Wahrscheinlichkeiten auf jeder Stufe gleich.
+
+::: {.merke}
+- **Produktregel:** Entlang eines Pfades werden die Wahrscheinlichkeiten multipliziert.
+- **Summenregel:** Gehören mehrere Pfade zum Ereignis, werden sie addiert.
+- **Mindestens einmal:** $P = 1 - P(\text{keinmal})$
+:::
+
+### Vorgemacht
+
+In einer Urne liegen 3 rote und 2 blaue Kugeln. Zweimal wird mit Zurücklegen gezogen. Wie wahrscheinlich ist genau eine rote Kugel?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Pfade sammeln"}
+Auf jeder Stufe: $P(r) = \frac35$, $P(b) = \frac25$.
+
+::: {.schritt frage="Welche Pfade enthalten genau eine rote Kugel?"}
+$rb$ und $br$
+:::
+
+::: {.schritt}
+$P(rb) = \frac35 \cdot \frac25 = \frac{6}{25}$, $P(br) = \frac25 \cdot \frac35 = \frac{6}{25}$
+:::
+
+::: {.schritt}
+$P = \frac{6}{25} + \frac{6}{25} = \frac{12}{25}$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Rechne die Pfade als **einen** Ausdruck: `3/5*2/5 + 2/5*3/5`. Der CAS liefert den exakten Bruch $\frac{12}{25}$, den Dezimalwert bekommst du mit {{< tr dezimal >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-frei}
+Python kann alle Pfade selbst aufzählen. Führe das Programm aus und lies ab, welche Pfade zum Ereignis gehören.
+
+```{pyodide-python}
+from itertools import product
+
+urne = {"r": 3, "g": 1}
+n = sum(urne.values())
+for pfad in product(urne, repeat=2):
+    p = 1
+    for farbe in pfad:
+        p *= urne[farbe] / n
+    print(pfad, p)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zweimal Rot
+
+```{math-exercise}
+#| label: k12-wahr-mz-1
+#| zufall: |
+#|   r = 2..7
+#|   b = 2..7
+#|   n = r + b
+In einer Urne liegen {{r}} rote und {{b}} blaue Kugeln. Zweimal wird **mit** Zurücklegen gezogen.
+
+$P(\text{zweimal rot}) =$ _[{{r*r}}/{{n*n}}]
+#| loesung
+$\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r}} }{ {{n}} } = \frac{ {{r*r}} }{ {{n*n}} }$
+```
+
+::: {.hint}
+Ein Pfad: auf beiden Stufen rot.
+:::
+
+**Aufgabe 2** ★ Gleiche Farbe
+
+```{math-exercise}
+#| label: k12-wahr-mz-2
+#| zufall: |
+#|   r = 2..7
+#|   b = 2..7
+#|   n = r + b
+In einer Urne liegen {{r}} rote und {{b}} grüne Kugeln. Zweimal wird **mit** Zurücklegen gezogen.
+
+$P(\text{beide Kugeln haben dieselbe Farbe}) =$ _[{{r*r+b*b}}/{{n*n}}]
+#| loesung
+$P(rr) + P(gg) = \frac{ {{r*r}} }{ {{n*n}} } + \frac{ {{b*b}} }{ {{n*n}} } = \frac{ {{r*r+b*b}} }{ {{n*n}} }$
+```
+
+::: {.hint}
+Zwei Pfade gehören zum Ereignis.
+:::
+
+**Aufgabe 3** ★★ Mindestens ein Treffer
+
+```{math-exercise}
+#| label: k12-wahr-mz-3
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   p = {10, 20, 25, 30, 40}
+#|   k = 3..5
+#|   q = (100 - p) / 100
+#|   y = 1 - q^k
+Ein Glücksrad zeigt in {{p}} % der Fälle „Gewinn“. Es wird {{k}}-mal gedreht.
+
+$P(\text{mindestens ein Gewinn}) \approx$ _[{{round(y,4)}}] (auf 3 Nachkommastellen)
+#| loesung
+Gegenereignis „kein Gewinn“: $P = 1 - {{q}}^{ {{k}} } \approx {{round(y,4)}}$
+```
+
+::: {.hint}
+Rechne über das Gegenereignis.
+:::
+
+**Aufgabe 4** ★★ 🔍 Zwei Kontrollen
+
+```{math-exercise}
+#| label: k12-wahr-mz-4
+#| mode: numeric
+#| tolerance: 0.0001
+#| zufall: |
+#|   a = {80, 85, 90, 95}
+#|   b = {70, 75, 80, 90}
+#|   y = (100-a)*(100-b)/10000
+#|   z = 1 - y
+In einer Fabrik prüfen zwei Kontrollen unabhängig voneinander. Ein fehlerhaftes Teil erkennt die erste mit {{a}} %, die zweite mit {{b}} % Wahrscheinlichkeit.
+
+Mit welcher Wahrscheinlichkeit (als Dezimalzahl) wird ein fehlerhaftes Teil von **mindestens einer** Kontrolle erkannt? _[{{z}}]
+#| loesung
+Beide übersehen es mit $(1 - {{a/100}}) \cdot (1 - {{b/100}}) = {{y}}$, also $P = 1 - {{y}} = {{z}}$.
+```
+
+::: {.hint}
+Wann wird das Teil von keiner Kontrolle erkannt?
+:::
+
+**Aufgabe 5** ★★★ Wie oft würfeln?
+
+Wie oft muss man einen fairen Würfel **mindestens** werfen, damit $P(\text{mindestens eine Sechs})$ größer als die angegebene Schwelle ist?
+
+```{math-exercise}
+#| label: k12-wahr-mz-5
+#| field-labels: über 50 %, über 90 %, über 99 %
+über 50 %: _[4] Würfe
+
+über 90 %: _[13] Würfe
+
+über 99 %: _[26] Würfe
+```
+
+::: {.hint}
+Stelle $1 - \left(\frac56\right)^n$ auf und probiere Werte für $n$ (Tabelle) oder löse mit dem CAS.
+:::
+
+::: {.solution}
+Gesucht ist das kleinste $n$ mit $\left(\frac56\right)^n \lt 1 - \text{Schwelle}$: $n = 4$, $13$ und $26$.
+:::
+
+## 2 · Ziehen ohne Zurücklegen
+
+Bleibt die Kugel draußen, ändern sich Zähler und Nenner auf der nächsten Stufe: Die Wahrscheinlichkeiten hängen davon ab, was vorher passiert ist.
+
+::: {.merke}
+**Ohne Zurücklegen:** Nach jedem Zug ist eine Kugel weniger da – im Nenner immer, im Zähler nur bei der gezogenen Farbe. Die Pfadregeln gelten weiter.
+:::
+
+### Vorgemacht
+
+4 rote und 2 blaue Kugeln, zweimal ohne Zurücklegen. Wie wahrscheinlich sind zwei rote?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Pfad ohne Zurücklegen"}
+Erster Zug: $\frac46$.
+
+::: {.schritt frage="Wie viele Kugeln und wie viele rote liegen dann noch in der Urne?"}
+5 Kugeln, davon 3 rote.
+:::
+
+::: {.schritt}
+$P(rr) = \frac46 \cdot \frac35 = \frac{12}{30} = \frac25$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Tippe `4/6*3/5` ein; der CAS kürzt selbst auf $\frac25$. Dezimalwert: {{< tr dezimal >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-frei}
+`Fraction` rechnet mit exakten Brüchen. Führe das Programm aus und verändere die Zahlen.
+
+```{pyodide-python}
+from fractions import Fraction
+
+rot, blau = 5, 3
+n = rot + blau
+p_bb = Fraction(blau, n) * Fraction(blau - 1, n - 1)
+print("P(zweimal blau) =", p_bb)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Zweimal Rot
+
+```{math-exercise}
+#| label: k12-wahr-oz-1
+#| zufall: |
+#|   r = 3..7
+#|   b = 2..6
+#|   n = r + b
+In einer Urne liegen {{r}} rote und {{b}} weiße Kugeln. Zweimal wird **ohne** Zurücklegen gezogen.
+
+$P(\text{zweimal rot}) =$ _[{{r*(r-1)}}/{{n*(n-1)}}]
+#| loesung
+$\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r-1}} }{ {{n-1}} } = \frac{ {{r*(r-1)}} }{ {{n*(n-1)}} }$
+```
+
+::: {.hint}
+Beim zweiten Zug fehlt eine rote Kugel.
+:::
+
+**Aufgabe 7** ★ Zwei Farben
+
+```{math-exercise}
+#| label: k12-wahr-oz-2
+#| zufall: |
+#|   r = 2..7
+#|   b = 2..7
+#|   n = r + b
+In einer Schublade liegen {{r}} schwarze und {{b}} blaue Socken. Du greifst im Dunkeln zwei heraus.
+
+$P(\text{die Socken haben verschiedene Farben}) =$ _[{{2*r*b}}/{{n*(n-1)}}]
+#| loesung
+$\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{n-1}} } + \frac{ {{b}} }{ {{n}} } \cdot \frac{ {{r}} }{ {{n-1}} } = \frac{ {{2*r*b}} }{ {{n*(n-1)}} }$
+```
+
+::: {.hint}
+Es gibt zwei Reihenfolgen.
+:::
+
+**Aufgabe 8** ★★ Drei Züge
+
+```{math-exercise}
+#| label: k12-wahr-oz-3
+#| zufall: |
+#|   r = 4..8
+#|   b = 2..6
+#|   n = r + b
+Aus {{r}} gelben und {{b}} grünen Kugeln wird dreimal **ohne** Zurücklegen gezogen.
+
+$P(\text{dreimal gelb}) =$ _[{{r*(r-1)*(r-2)}}/{{n*(n-1)*(n-2)}}]
+#| loesung
+$\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{r-1}} }{ {{n-1}} } \cdot \frac{ {{r-2}} }{ {{n-2}} } = \frac{ {{r*(r-1)*(r-2)}} }{ {{n*(n-1)*(n-2)}} }$
+```
+
+::: {.hint}
+Der Baum hat drei Stufen, du brauchst nur einen Pfad.
+:::
+
+**Aufgabe 9** ★★ 🎤 Auslosung
+
+```{math-exercise}
+#| label: k12-wahr-oz-4
+#| zufall: |
+#|   n = 8..14
+#|   a = 3..6
+#|   c = n - a
+#|   y = n*(n-1) - c*(c-1)
+Ein Kurs hat {{n}} Personen, {{a}} davon spielen ein Instrument. Zwei Personen werden ausgelost.
+
+$P(\text{mindestens eine der beiden spielt ein Instrument}) =$ _[{{y}}/{{n*(n-1)}}]
+#| loesung
+Gegenereignis „keine der beiden“: $1 - \frac{ {{c}} }{ {{n}} } \cdot \frac{ {{c-1}} }{ {{n-1}} } = \frac{ {{y}} }{ {{n*(n-1)}} }$
+```
+
+::: {.hint}
+Das Gegenereignis hat nur einen Pfad.
+:::
+
+**Aufgabe 10** ★★★ Fehler finden
+
+Aus 5 Losen mit 2 Gewinnen werden zwei **ohne** Zurücklegen gezogen. Gesucht ist $P(\text{genau ein Gewinn})$. Eine Rechnung lautet:
+
+A: $P(\text{Gewinn, Niete}) = \frac25 \cdot \frac34$
+
+B: $P(\text{Niete, Gewinn}) = \frac35 \cdot \frac25$
+
+C: $P = P(\text{Gewinn, Niete}) + P(\text{Niete, Gewinn})$
+
+```{math-exercise}
+#| label: k12-wahr-oz-5
+#| mode: string_ci
+#| field-labels: falsche Zeile, Faktor Zähler, Faktor Nenner, Ergebnis Zähler, Ergebnis Nenner
+Falsch ist Zeile _[B] (Buchstabe).
+
+Ihr zweiter Faktor muss richtig heißen (ungekürzt): Zähler _[2], Nenner _[4]
+
+Richtiges Gesamtergebnis, vollständig gekürzt: Zähler _[3], Nenner _[5]
+```
+
+::: {.hint}
+Wie viele Lose sind beim zweiten Zug noch da?
+:::
+
+::: {.solution}
+Nach einer Niete liegen 4 Lose da, davon 2 Gewinne: $\frac35 \cdot \frac24 = \frac{3}{10}$. Zusammen $\frac{3}{10} + \frac{3}{10} = \frac35$.
+:::
+
+## 3 · Simulation: ausprobieren statt rechnen
+
+Ein Computer kann ein Experiment tausende Male nachspielen. Der Anteil der Treffer (**relative Häufigkeit**) liegt dann nahe bei der Wahrscheinlichkeit (Gesetz der großen Zahlen). Das hilft, Rechnungen zu prüfen oder Aufgaben zu untersuchen, die schwer zu rechnen sind.
+
+::: {.merke}
+**Simulation:** Urne nachbauen → Zug zufällig ausführen → Treffer zählen → nach vielen Durchläufen: $P \approx \frac{\text{Treffer}}{\text{Durchläufe}}$
+:::
+
+### Vorgemacht
+
+4 rote und 2 blaue Kugeln, zwei Züge ohne Zurücklegen: Wie oft kommt „zweimal rot“ (Rechnung: $\frac25 = 0{,}4$)?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Simulation mit Zetteln"}
+Schreibe sechs Zettel: vier mit r, zwei mit b.
+
+::: {.schritt frage="Wie spielst du einen Durchlauf?"}
+Mischen, zwei Zettel ziehen, notieren, ob beide r sind, alles zurücklegen.
+:::
+
+::: {.schritt}
+Nach vielen Durchläufen den Anteil bilden. Bei 20 Versuchen schwankt er stark, bei sehr vielen liegt er nahe $0{,}4$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Mit dem {{< tr modell >}} simulierst du einen Zug über Zufallszahlen: Nummeriere die Kugeln von 1 bis 6 (1–4 rot) und erzeuge zwei **verschiedene** Zufallszahlen. Kommt dieselbe Nummer zweimal, wiederholst du den zweiten Zug. Kontrolliere die Rechnung mit `4/6*3/5` und {{< tr dezimal >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze die Funktion `simuliere`: Sie zieht `versuche`-mal **zwei** Kugeln ohne Zurücklegen aus einer Urne mit `rot` roten und `blau` blauen Kugeln und gibt den Anteil „zweimal rot“ zurück. Tipp: `random.sample(urne, 2)`.
+
+```{py-exercise}
+#| label: k12-wahr-py-urne
+import random
+
+def simuliere(rot, blau, versuche):
+    urne = ["r"] * rot + ["b"] * blau
+    treffer = 0
+    for i in range(versuche):
+        zug = random.sample(urne, 2)
+        # zähle den Treffer, wenn beide Kugeln rot sind
+    return treffer / versuche
+
+print(simuliere(4, 2, 20000))
+
+## TESTS ##
+random.seed(1)
+assert abs(simuliere(4, 2, 20000) - 0.4) < 0.02, "4 rote, 2 blaue: etwa 0,4"
+assert abs(simuliere(3, 3, 20000) - 0.2) < 0.02, "3 rote, 3 blaue: etwa 0,2"
+assert simuliere(2, 0, 100) == 1, "Nur rote Kugeln: immer Treffer"
+```
+::::
+
+:::: {.py-frei}
+Eine andere Frage, selbes Prinzip: Wie oft zeigt die Summe zweier Würfel eine 7? Erhöhe `versuche` und beobachte die Schwankung.
+
+```{pyodide-python}
+import random
+
+versuche = 1000
+treffer = 0
+for i in range(versuche):
+    if random.randint(1, 6) + random.randint(1, 6) == 7:
+        treffer += 1
+print(treffer / versuche, "- gerechnet:", 1/6)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Programm ordnen
+
+```{math-exercise}
+#| label: k12-wahr-sim-1
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4.
+Bringe die Schritte einer Simulation in die richtige Reihenfolge.
+
+A: Teile die Trefferzahl durch die Zahl der Durchläufe.
+
+B: Prüfe, ob das Ereignis eingetreten ist, und erhöhe dann den Zähler.
+
+C: Setze den Trefferzähler auf 0.
+
+D: Führe das Zufallsexperiment einmal aus.
+
+Reihenfolge (B und D liegen in der Schleife): _[C], _[D], _[B], _[A]
+```
+
+::: {.hint}
+Was muss vor der Schleife feststehen, was geschieht erst danach?
+:::
+
+::: {.solution}
+C, dann in der Schleife D und B, danach A.
+:::
+
+**Aufgabe 12** ★★ Ausgabe deuten
+
+```{math-exercise}
+#| label: k12-wahr-sim-2
+#| mode: numeric
+#| tolerance: 0.0001
+#| field-labels: relative Häufigkeit, Wahrscheinlichkeit
+#| zufall: |
+#|   s = {2000, 4000, 5000}
+#|   t = 12..19
+#|   h = s*t/100
+#|   y = t/100
+Eine Simulation mit {{s}} Durchläufen meldet {{h}} Treffer für das Ereignis „beide Kugeln blau“. In der Urne liegen 5 Kugeln, 2 davon blau; gezogen wird zweimal **mit** Zurücklegen.
+
+Relative Häufigkeit: _[{{y}}]
+
+Berechnete Wahrscheinlichkeit: _[0.16]
+#| loesung
+$\frac{ {{h}} }{ {{s}} } = {{y}}$; gerechnet $\left(\frac25\right)^2 = 0{,}16$. Kleine Abweichungen sind bei Simulationen normal.
+```
+
+::: {.hint}
+Anteil = Treffer durch Durchläufe.
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Gesuchte Kugeln
+
+In einer Urne liegen 4 blaue und einige rote Kugeln. Zieht man zwei ohne Zurücklegen, ist $P(\text{beide rot}) = \frac13$.
+
+```{math-exercise}
+#| label: k12-wahr-sim-3
+Anzahl der roten Kugeln: _[6]
+```
+
+::: {.hint}
+Setze $r$ für die roten Kugeln an und stelle eine Gleichung auf – oder probiere mit einer Simulation.
+:::
+
+::: {.solution}
+$\frac{r}{r+4} \cdot \frac{r-1}{r+3} = \frac13$ führt auf $r^2 - 5r - 6 = 0$, also $r = 6$.
+:::
