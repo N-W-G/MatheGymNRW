@@ -1,58 +1,330 @@
 ---
-title: "Produkt- und Kettenregel"
-description: "Zusammengesetzte Funktionen ableiten."
+title: "Ketten- und Produktregel"
+description: "Zusammengesetzte Funktionen ableiten, auch mit der e-Funktion."
 engine: markdown
 ---
 
+Viele Funktionen sind **zusammengebaut**: ineinander geschachtelt wie $e^{x^2}$ oder miteinander multipliziert wie $x \cdot e^x$. Für jede Bauart gibt es eine Regel. Entscheidend ist, zuerst die **Bauart** zu erkennen – das Ableiten selbst kann dann auch ein Rechner übernehmen.
+
+## 1 · Kettenregel
+
+Bei einer Verkettung $f(x) = u(v(x))$ wirkt zuerst die **innere** Funktion $v$, dann die **äußere** $u$. Ändert sich $x$ ein wenig, ändert sich $v$ um den Faktor $v'$, und darauf reagiert $u$ um den Faktor $u'$. Beide Faktoren werden multipliziert.
+
 ::: {.merke}
-- **Produktregel**: $(u \cdot v)' = u' \cdot v + u \cdot v'$
-- **Kettenregel**: $\big(f(g(x))\big)' = f'(g(x)) \cdot g'(x)$ – „äußere Ableitung mal innere Ableitung“.
+**Kettenregel**: $\big(u(v(x))\big)' = u'(v(x)) \cdot v'(x)$ – „äußere Ableitung mal innere Ableitung“.
 :::
 
-::: {.beispiel}
-$\big((3x + 1)^4\big)' = 4(3x + 1)^3 \cdot 3 = 12(3x + 1)^3$
-:::
+### Vorgemacht
 
-## Vorgemacht
+Leite ab: $f(x) = (x^2 + 3x)^4$.
 
-::: {.schrittweise titel="Produkt- und Kettenregel zusammen"}
-Leite ab: $\;f(x) = (2x - 1) \cdot e^{-x}$
-
-::: {.schritt frage="Welche Regel brauchst du zuerst – und was sind die Faktoren?"}
-**Produkt erkennen:** $\;u = 2x - 1$, $\;v = e^{-x}$
+::: {.weg-hand}
+::: {.schrittweise titel="Außen und innen trennen"}
+::: {.schritt frage="Was wird zuletzt gerechnet?"}
+Zuletzt wird potenziert: außen $u(z) = z^4$, innen $v(x) = x^2 + 3x$.
 :::
 
 ::: {.schritt}
-**Faktoren ableiten:** $\;u' = 2$, $\;v' = -e^{-x}$
-
-::: {.warum}
-Für $v'$ brauchst du die **Kettenregel**: äußere Ableitung $e^{-x}$ mal innere Ableitung $(-x)' = -1$.
-:::
+$u'(z) = 4z^3$ und $v'(x) = 2x + 3$.
 :::
 
 ::: {.schritt}
-**Produktregel** $u'v + uv'$:
-$$\begin{aligned} f'(x) &= 2 \cdot e^{-x} \\ &\quad + (2x - 1) \cdot (-e^{-x}) \end{aligned}$$
+$f'(x) = 4(x^2 + 3x)^3 \cdot (2x + 3)$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr ableitung "(x^2+3x)^4" x >}}
+
+Das Gerät klammert oft anders aus. Zum Vergleich mit deiner Lösung setzt du in beide eine Zahl ein.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `kette`: Sie bekommt die äußere Ableitung `du`, die innere Funktion `v`, ihre Ableitung `dv` und die Stelle `x` und gibt $f'(x)$ zurück.
+
+```{py-exercise}
+#| label: k13-regel-py-kette
+def kette(du, v, dv, x):
+    # äußere Ableitung an der inneren Stelle, mal innere Ableitung
+    return 0
+
+print(kette(lambda z: 4 * z**3, lambda x: x**2 + 3 * x, lambda x: 2 * x + 3, 1))
+
+## TESTS ##
+assert kette(lambda z: 4 * z**3, lambda x: x**2 + 3 * x, lambda x: 2 * x + 3, 1) == 1280, "Beispiel aus dem Vorgemacht an der Stelle 1"
+assert kette(lambda z: 2 * z, lambda x: 3 * x - 5, lambda x: 3, 4) == 42, "(3x - 5)^2 an der Stelle 4"
+assert kette(lambda z: 3 * z**2, lambda x: x**2, lambda x: 2 * x, 2) == 192, "(x^2)^3 an der Stelle 2"
+```
+::::
+
+:::: {.py-frei}
+Die Kettenregel lässt sich numerisch nachprüfen: links der Differenzenquotient, rechts die Formel für $(2x+1)^3$. Baue dir eine andere Verkettung.
+
+```{pyodide-python}
+def f(x):
+    return (2 * x + 1)**3
+
+h = 0.000001
+for x in [0, 1, 2]:
+    quotient = (f(x + h) - f(x - h)) / (2 * h)
+    print(x, round(quotient, 3), 6 * (2 * x + 1)**2)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Potenz einer Klammer
+
+```{math-exercise}
+#| label: k13-regeln-2
+#| vars: x
+$f(x) = (2x - 5)^3$
+
+$f'(x) =$ __[6*(2*x - 5)^2]
+```
+
+::: {.hint}
+Außen die dritte Potenz, innen ein linearer Term.
+:::
+
+::: {.solution}
+$f'(x) = 3(2x - 5)^2 \cdot 2 = 6(2x - 5)^2$.
+:::
+
+**Aufgabe 2** ★ Lineares Inneres
+
+```{math-exercise}
+#| label: k13-regel-kette-1
+#| vars: x
+#| zufall: |
+#|   a = 2..6
+#|   b = 1..9
+#|   n = 4..7
+#|   p = a*n
+#|   m = n - 1
+$f(x) = ({{a}}x + {{b}})^{ {{n}} }$
+
+$f'(x) =$ __[{{p}}*({{a}}*x + {{b}})^{{m}}]
+#| loesung
+Äußere Ableitung ${{n}}({{a}}x + {{b}})^{ {{m}} }$, innere ${{a}}$, also $f'(x) = {{p}}({{a}}x + {{b}})^{ {{m}} }$.
+```
+
+::: {.hint}
+Vergiss die innere Ableitung nicht.
+:::
+
+**Aufgabe 3** ★★ e-Funktion mit quadratischem Exponenten
+
+```{math-exercise}
+#| label: k13-regel-kette-2
+#| vars: x
+#| zufall: |
+#|   a = {2, 3, 4, -1, -2, -3}
+#|   c = 1..9
+#|   p = 2*a
+$f(x) = e^{ {{a}}x^2 + {{c}} }$
+
+$f'(x) =$ __[{{p}}*x*e^({{a}}*x^2 + {{c}})]
+#| loesung
+Die e-Funktion bleibt, innere Ableitung ${{p}}x$: $f'(x) = {{p}}x \cdot e^{ {{a}}x^2 + {{c}} }$.
+```
+
+::: {.hint}
+Die äußere Funktion ist $e^z$. Ihre Ableitung ist wieder $e^z$.
+:::
+
+**Aufgabe 4** ★★ Steigung an einer Stelle
+
+```{math-exercise}
+#| label: k13-regeln-5
+#| mode: numeric
+#| tolerance: 0.01
+Bestimme $f'(1)$ für $f(x) = e^{x^2}$ (2 Nachkommastellen).
+
+_[5.44]
+```
+
+::: {.hint}
+Erst allgemein ableiten, dann einsetzen.
+:::
+
+::: {.solution}
+$f'(x) = 2x e^{x^2}$, also $f'(1) = 2e \approx 5{,}44$.
+:::
+
+**Aufgabe 5** ★★ Wurzel
+
+```{math-exercise}
+#| label: k13-regel-kette-3
+#| zufall: |
+#|   t = {3, 4, 6, 8, 12}
+#|   c = {5, 9, 16, 25, 36, 64, 81}
+#|   w = floor(sqrt(t*t + c) + 0.5)
+#|   bedingung: w*w == t*t + c
+#|   g = ggT(t, w)
+#|   z = t // g
+#|   n = w // g
+$f(x) = \sqrt{x^2 + {{c}} }$
+
+$f'({{t}}) =$ _[{{z}}/{{n}}]
+#| loesung
+$f'(x) = \dfrac{2x}{2\sqrt{x^2 + {{c}} } } = \dfrac{x}{\sqrt{x^2 + {{c}} } }$, also $f'({{t}}) = \dfrac{ {{t}} }{ {{w}} }$.
+```
+
+::: {.hint}
+Schreibe die Wurzel als Potenz mit dem Exponenten $\frac12$.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k13-regel-kette-4
+#| mode: string_ci
+Tom rechnet: $\big((x^3 + 1)^5\big)' = 5(3x^2)^4$. Welcher Fehler steckt darin?
+
+A: Die innere Funktion muss in der äußeren Ableitung unverändert bleiben und $3x^2$ wird als Faktor angehängt.
+
+B: Die Potenz $5$ darf nicht nach vorne gezogen werden.
+
+C: Die innere Ableitung ist $3x^3$.
+
+Antwort (A, B oder C): _[A]
+```
+
+::: {.hint}
+Schau dir im Merkkasten an, welche Funktion **in** $u'$ eingesetzt wird.
+:::
+
+::: {.solution}
+A: Richtig ist $5(x^3 + 1)^4 \cdot 3x^2$.
+:::
+
+**Aufgabe 7** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k13-regel-kette-5
+#| zufall: |
+#|   a = 2..9
+#|   b = 1..5
+#|   m = 3*a*b^2
+Für $f(x) = (ax + {{b}})^3$ gilt $f'(0) = {{m}}$. Bestimme $a$.
+
+$a =$ _[{{a}}]
+#| loesung
+$f'(x) = 3a(ax + {{b}})^2$, also $f'(0) = 3a \cdot {{b}}^2 = {{m}}$ und damit $a = {{a}}$.
+```
+
+::: {.hint}
+Leite mit dem Buchstaben $a$ ab und setze dann ein.
+:::
+
+**Aufgabe 8** ★★ 🛢️ Sachaufgabe: Ölfleck
+
+Ein Ölfleck ist kreisförmig. Sein Radius in Metern ist $r(t) = 5 - 4e^{-0{,}2t}$ ($t$ in Stunden).
+
+```{math-exercise}
+#| label: k13-regel-kette-6
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: r'(0), A'(0)
+Wie schnell wachsen Radius und Fläche $A(t) = \pi \cdot r(t)^2$ zu Beginn? (2 Nachkommastellen)
+
+$r'(0) =$ _[0.8] m/h, $\;A'(0) \approx$ _[5.03] m²/h
+```
+
+::: {.hint}
+$A$ ist eine Verkettung: außen „mal $\pi$ und quadrieren“, innen $r(t)$.
+:::
+
+::: {.solution}
+$r'(t) = 0{,}8e^{-0{,}2t}$, $r'(0) = 0{,}8$ und $r(0) = 1$. $A'(t) = 2\pi r(t) r'(t)$, also $A'(0) = 1{,}6\pi \approx 5{,}03$.
+:::
+
+## 2 · Produktregel
+
+Bei einem Produkt $u(x) \cdot v(x)$ ändern sich **beide** Faktoren. Deshalb gibt es zwei Summanden: Einmal wird $u$ abgeleitet und $v$ bleibt, einmal umgekehrt. Die Ableitungen einfach zu multiplizieren ist falsch.
+
+::: {.merke}
+**Produktregel**: $(u \cdot v)' = u' \cdot v + u \cdot v'$
+:::
+
+### Vorgemacht
+
+Leite ab: $f(x) = (x^2 + 1) \cdot e^x$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Zwei Summanden"}
+::: {.schritt frage="Wie heißen die beiden Faktoren und ihre Ableitungen?"}
+$u = x^2 + 1$, $u' = 2x$ und $v = e^x$, $v' = e^x$.
 :::
 
 ::: {.schritt}
-**Zusammenfassen** ($e^{-x}$ ausklammern):
-$$\begin{aligned} f'(x) &= (2 - 2x + 1)\,e^{-x} \\ &= (3 - 2x)\,e^{-x} \end{aligned}$$
+$f'(x) = 2x \cdot e^x + (x^2 + 1) \cdot e^x$
+:::
+
+::: {.schritt}
+$e^x$ ausklammern: $f'(x) = (x^2 + 2x + 1)e^x$
+:::
 :::
 :::
 
-## Deine Aufgaben
+::: {.weg-tr}
+{{< tr ableitung "(x^2+1)*e^x" x >}}
 
-**Aufgabe 1:** Leite mit der Produktregel ab: $f(x) = x^2 \cdot e^x$.
+Das Gerät fasst zusammen. Das Ergebnis ist dasselbe wie mit der Produktregel.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `produkt`: Sie bekommt $u$, $u'$, $v$, $v'$ und die Stelle und gibt die Ableitung von $u \cdot v$ zurück.
+
+```{py-exercise}
+#| label: k13-regel-py-produkt
+def produkt(u, du, v, dv, x):
+    # zwei Summanden
+    return 0
+
+print(produkt(lambda x: x**2, lambda x: 2 * x, lambda x: x + 3, lambda x: 1, 2))
+
+## TESTS ##
+assert produkt(lambda x: x**2, lambda x: 2 * x, lambda x: x + 3, lambda x: 1, 2) == 24, "x^2·(x+3) an der Stelle 2"
+assert produkt(lambda x: x, lambda x: 1, lambda x: x, lambda x: 1, 5) == 10, "x·x an der Stelle 5"
+assert produkt(lambda x: 3 * x + 1, lambda x: 3, lambda x: 2 * x - 4, lambda x: 2, 1) == 2, "(3x+1)(2x-4) an der Stelle 1"
+```
+::::
+
+:::: {.py-frei}
+Warum nicht einfach $u' \cdot v'$? Vergleiche für $x^2 \cdot x^3$ den Differenzenquotienten mit dieser falschen Regel.
+
+```{pyodide-python}
+def f(x):
+    return x**2 * x**3
+
+h = 0.000001
+x = 2
+print("Quotient", round((f(x + h) - f(x - h)) / (2 * h), 3))
+print("u' * v' ", 2 * x * 3 * x**2)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 9** ★ Potenz mal e-Funktion
 
 ```{math-exercise}
 #| label: k13-regeln-1
 #| vars: x
-__[(2*x + x^2)*e^x]
+$f(x) = x^2 \cdot e^x$
+
+$f'(x) =$ __[(2*x + x^2)*e^x]
 ```
 
 ::: {.hint}
-$(uv)' = u'v + uv'$.
+Schreibe zuerst $u$, $u'$, $v$, $v'$ auf.
 :::
 
 ::: {.solution}
@@ -60,9 +332,9 @@ $2x e^x + x^2 e^x = (x^2 + 2x)e^x$.
 :::
 
 ::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Leite $f(x) = x^2 \cdot e^x$ zweimal ab und bestimme die Wendestellen (kleinere zuerst, auf 2 Nachkommastellen).
+**Aufgabe 9 (LK-Fassung):** Leite $f(x) = x^2 \cdot e^x$ zweimal ab und bestimme die Wendestellen (kleinere zuerst, auf 2 Nachkommastellen).
 
-*Unterschied zum GK:* Zweite Ableitung und Wendestellen einer zusammengesetzten Funktion – mehr Rechenschritte.
+*Unterschied zum GK:* Zweite Ableitung und Wendestellen einer zusammengesetzten Funktion.
 
 ```{math-exercise}
 #| label: k13-regeln-1-lk
@@ -74,74 +346,336 @@ $x_2 \approx$ _[-0.59]
 ```
 
 ::: {.hint}
-$f''(x) = (x^2 + 4x + 2)e^x$.
+Die erste Ableitung ist wieder ein Produkt.
 :::
 
 ::: {.solution}
-$x^2 + 4x + 2 = 0 \Rightarrow x = -2 \pm \sqrt2$: $-3{,}41$ und $-0{,}59$.
+$f''(x) = (x^2 + 4x + 2)e^x = 0 \Rightarrow x = -2 \pm \sqrt2$: $-3{,}41$ und $-0{,}59$.
 :::
 :::
 
-**Aufgabe 2:** Kettenregel: $\big((2x - 5)^3\big)' =$ ?
-
-```{math-exercise}
-#| label: k13-regeln-2
-#| vars: x
-__[6*(2*x - 5)^2]
-```
-
-::: {.hint}
-Innere Ableitung 2.
-:::
-
-::: {.solution}
-$6(2x - 5)^2$.
-:::
-
-**Aufgabe 3:** Produktregel: $(x \cdot \sin x)' =$ ?
+**Aufgabe 10** ★ Mit Sinus
 
 ```{math-exercise}
 #| label: k13-regeln-3
 #| vars: x
-__[sin(x) + x*cos(x)]
+$f(x) = x \cdot \sin(x)$
+
+$f'(x) =$ __[sin(x) + x*cos(x)]
 ```
 
 ::: {.hint}
-$u = x$, $v = \sin x$.
+$(\sin x)' = \cos x$.
 :::
 
 ::: {.solution}
-$\sin x + x\cos x$.
+$f'(x) = 1 \cdot \sin x + x \cdot \cos x$.
 :::
 
-**Aufgabe 4:** $(\sqrt{x^2 + 1})'$ an der Stelle $x = 0$?
+**Aufgabe 11** ★ Linearer Faktor
 
 ```{math-exercise}
-#| label: k13-regeln-4
-_[0]
+#| label: k13-regel-prod-1
+#| vars: x
+#| zufall: |
+#|   a = 2..6
+#|   b = 1..9
+#|   c = a + b
+$f(x) = ({{a}}x + {{b}}) \cdot e^x$
+
+$f'(x) =$ __[({{a}}*x + {{c}})*e^x]
+#| loesung
+$f'(x) = {{a}}e^x + ({{a}}x + {{b}})e^x = ({{a}}x + {{c}})e^x$.
 ```
 
 ::: {.hint}
-$\frac{2x}{2\sqrt{x^2 + 1}}$.
+Ein Faktor ist linear, der andere bleibt beim Ableiten gleich.
+:::
+
+**Aufgabe 12** ★★ Schritte ordnen
+
+```{math-exercise}
+#| label: k13-regel-prod-2
+#| mode: string_ci
+Bringe die Schritte zum Ableiten eines Produkts in eine sinnvolle Reihenfolge.
+
+P: in die Formel $u'v + uv'$ einsetzen
+
+Q: gemeinsame Faktoren ausklammern
+
+R: die Faktoren $u$ und $v$ benennen
+
+S: $u'$ und $v'$ bestimmen
+
+Reihenfolge (vier Buchstaben, z. B. PQRS): _[RSPQ]
+```
+
+::: {.hint}
+Was brauchst du, bevor du einsetzen kannst?
 :::
 
 ::: {.solution}
-$0$.
+R, S, P, Q.
 :::
 
-**Aufgabe 5:** ⭐ $(e^{x^2})'$ an der Stelle $x = 1$ (2 Nachkommastellen)?
+**Aufgabe 13** ★★★ Nur Werte bekannt
 
 ```{math-exercise}
-#| label: k13-regeln-5
+#| label: k13-regel-prod-3
+#| zufall: |
+#|   a = 2..6
+#|   b = -5..-2
+#|   c = 2..7
+#|   d = 2..6
+#|   r = b*c + a*d
+An der Stelle $2$ sind nur diese Werte bekannt: $u(2) = {{a}}$, $u'(2) = {{b}}$, $v(2) = {{c}}$, $v'(2) = {{d}}$.
+
+Bestimme $(u \cdot v)'(2) =$ _[{{r}}]
+#| loesung
+$u'(2)v(2) + u(2)v'(2) = ({{b}}) \cdot {{c}} + {{a}} \cdot {{d}} = {{r}}$.
+```
+
+::: {.hint}
+Du brauchst keine Funktionsterme, nur die Regel.
+:::
+
+**Aufgabe 14** ★★ 🎫 Sachaufgabe: Ticketpreis
+
+Bei einem Ticketpreis von $p$ Euro kommen erfahrungsgemäß $n(p) = 2000 e^{-0{,}05p}$ Personen. Der Umsatz ist $U(p) = p \cdot n(p)$.
+
+```{math-exercise}
+#| label: k13-regel-prod-4
+#| field-labels: U'(10), bester Preis
+Berechne die Änderungsrate des Umsatzes beim Preis $10$ € (ganze Zahl) und den Preis mit dem größten Umsatz.
+
+$U'(10) \approx$ _[607] € pro € Preisänderung
+
+bester Preis: _[20] €
+```
+
+::: {.hint}
+Zwei Faktoren: $p$ und $n(p)$. Beim zweiten brauchst du zusätzlich die Kettenregel.
+:::
+
+::: {.solution}
+$U'(p) = (2000 - 100p)e^{-0{,}05p}$. $U'(10) = 1000e^{-0{,}5} \approx 607$ und $U'(p) = 0$ liefert $p = 20$.
+:::
+
+## 3 · Beide Regeln kombinieren
+
+Oft ist ein Faktor selbst verkettet. Dann arbeitest du **von außen nach innen**: zuerst die Gesamtbauart erkennen (Produkt), dann für jeden Faktor die passende Regel. Zum Schluss $e^{kx}$ ausklammern – so findest du Nullstellen von $f'$ sofort, denn $e^{kx}$ wird nie $0$.
+
+::: {.merke}
+- $f(x) = (ax + b)\,e^{kx}$
+- $f'(x) = \big(a + k(ax + b)\big)e^{kx}$
+- $f'(x) = 0$ genau dann, wenn die Klammer $0$ ist.
+:::
+
+### Vorgemacht
+
+Suche die Extremstelle von $f(x) = (2x - 1) \cdot e^{-x}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Ableiten, ausklammern, Nullstelle"}
+::: {.schritt frage="Welche Regel brauchst du für den zweiten Faktor?"}
+$u = 2x - 1$, $u' = 2$, $v = e^{-x}$, $v' = -e^{-x}$ (Kettenregel).
+:::
+
+::: {.schritt}
+$f'(x) = 2e^{-x} - (2x - 1)e^{-x} = (3 - 2x)e^{-x}$
+:::
+
+::: {.schritt}
+$3 - 2x = 0$, also $x = 1{,}5$. Das Vorzeichen wechselt von $+$ nach $-$: Hochpunkt.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Ableitung: {{< tr ableitung "(2x-1)*e^(-x)" x >}}
+2. Nullstelle der Ableitung: {{< tr solve "(3-2x)*e^(-x)=0" x >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Eine Nullstelle von $f'$ findet man durch **Halbieren**. Ergänze `halbieren`: Gegeben sind `df` und ein Intervall. Haben die Randwerte dasselbe Vorzeichen, gib `None` zurück, sonst die Nullstelle (Genauigkeit $10^{-6}$). Ist ein Rand schon Nullstelle, gib ihn zurück.
+
+```{py-exercise}
+#| label: k13-regel-py-halbieren
+def halbieren(df, a, b):
+    # Randfälle zuerst, dann Intervall halbieren
+    return None
+
+from math import exp
+print(halbieren(lambda x: (3 - 2 * x) * exp(-x), 0, 4))
+
+## TESTS ##
+from math import exp
+df = lambda x: (3 - 2 * x) * exp(-x)
+r = halbieren(df, 0, 4)
+assert r is not None and abs(r - 1.5) < 0.00001, "Beispiel aus dem Vorgemacht"
+assert halbieren(df, 2, 4) is None, "kein Vorzeichenwechsel"
+assert halbieren(df, 1.5, 4) == 1.5, "linker Rand ist Nullstelle"
+assert halbieren(df, 0, 1.5) == 1.5, "rechter Rand ist Nullstelle"
+r = halbieren(lambda x: x**3 - 8, 0, 5)
+assert r is not None and abs(r - 2) < 0.00001, "x^3 - 8"
+```
+::::
+
+:::: {.py-frei}
+Wo wechselt die Ableitung ihr Vorzeichen? Eine Wertetabelle von $f'(x) = (1 - x)e^{-x}$ verrät es. Ändere die Schrittweite.
+
+```{pyodide-python}
+from math import exp
+
+for i in range(9):
+    x = i * 0.25
+    print(x, round((1 - x) * exp(-x), 4))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 15** ★ Klammer bestimmen
+
+```{math-exercise}
+#| label: k13-regel-komb-1
+#| field-labels: c, d
+#| zufall: |
+#|   a = 2..6
+#|   b = 1..8
+#|   k = {2, 3, -2, -3}
+#|   c = a*k
+#|   d = a + k*b
+$f(x) = ({{a}}x + {{b}}) \cdot e^{ {{k}}x }$ hat die Ableitung $f'(x) = (cx + d) \cdot e^{ {{k}}x }$.
+
+$c =$ _[{{c}}], $\;d =$ _[{{d}}]
+#| loesung
+$f'(x) = {{a}}e^{ {{k}}x } + ({{a}}x + {{b}}) \cdot ({{k}}) e^{ {{k}}x }$, also $c = {{c}}$ und $d = {{d}}$.
+```
+
+::: {.hint}
+Produktregel, beim zweiten Faktor die innere Ableitung beachten.
+:::
+
+**Aufgabe 16** ★★ Potenz mal fallende e-Funktion
+
+```{math-exercise}
+#| label: k13-regel-komb-2
+#| vars: x
+#| zufall: |
+#|   n = 3..5
+#|   k = 2..5
+#|   m = n - 1
+$f(x) = x^{ {{n}} } \cdot e^{-{{k}}x}$
+
+$f'(x) =$ __[({{n}}*x^{{m}} - {{k}}*x^{{n}})*e^(-{{k}}*x)]
+#| loesung
+$f'(x) = {{n}}x^{ {{m}} } e^{-{{k}}x} - {{k}}x^{ {{n}} } e^{-{{k}}x}$.
+```
+
+::: {.hint}
+Die innere Ableitung des Exponenten ist negativ.
+:::
+
+**Aufgabe 17** ★★ Extremstelle
+
+```{math-exercise}
+#| label: k13-regel-komb-3
+#| zufall: |
+#|   a = 2..9
+#|   r = a + 1
+Bestimme die Extremstelle von $f(x) = (x - {{a}}) \cdot e^{-x}$.
+
+$x_E =$ _[{{r}}]
+#| loesung
+$f'(x) = (1 - x + {{a}})e^{-x} = ({{r}} - x)e^{-x}$, also $x_E = {{r}}$.
+```
+
+::: {.hint}
+Leite ab, klammere aus und setze die Klammer gleich $0$.
+:::
+
+**Aufgabe 18** ★★ Produkt mit Klammerpotenz
+
+```{math-exercise}
+#| label: k13-regel-komb-4
+#| zufall: |
+#|   b = 2..6
+#|   r = (1 - b)^3 + 3*(1 - b)^2
+$f(x) = x \cdot (x - {{b}})^3$
+
+Berechne $f'(1) =$ _[{{r}}]
+#| loesung
+$f'(x) = (x - {{b}})^3 + 3x(x - {{b}})^2$, also $f'(1) = (1 - {{b}})^3 + 3 \cdot (1 - {{b}})^2 = {{r}}$.
+```
+
+::: {.hint}
+Produktregel außen, Kettenregel für die Klammer.
+:::
+
+**Aufgabe 19** ★★ 💊 Sachaufgabe: Wirkstoff
+
+Die Konzentration eines Medikaments im Blut ist $c(t) = 8t \cdot e^{-0{,}5t}$ (mg/l, $t$ in Stunden).
+
+```{math-exercise}
+#| label: k13-regel-komb-5
 #| mode: numeric
 #| tolerance: 0.01
-_[5.44]
+#| field-labels: Zeitpunkt, Konzentration
+Wann ist die Konzentration am höchsten, und wie hoch ist sie dann? (2 Nachkommastellen)
+
+$t =$ _[2] h, $\;c \approx$ _[5.89] mg/l
 ```
 
 ::: {.hint}
-$2x e^{x^2}$.
+Ableiten, $e^{-0{,}5t}$ ausklammern, Klammer gleich $0$.
 :::
 
 ::: {.solution}
-$2e \approx 5{,}44$.
+$c'(t) = (8 - 4t)e^{-0{,}5t} = 0 \Rightarrow t = 2$, $c(2) = 16e^{-1} \approx 5{,}89$.
+:::
+
+**Aufgabe 20** ★★★ Mit dem Werkzeug
+
+```{math-exercise}
+#| label: k13-regel-komb-6
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: x, y
+Bestimme mit Taschenrechner oder Python den Hochpunkt von $f(x) = \sqrt{x} \cdot e^{-x^2}$ für $x \gt 0$ (2 Nachkommastellen).
+
+HP$($_[0.5]$\mid$_[0.55]$)$
+```
+
+::: {.hint}
+Die Nullstelle von $f'$ kannst du zur Kontrolle auch von Hand bestimmen.
+:::
+
+::: {.solution}
+$f'(x) = \left(\dfrac{1}{2\sqrt x} - 2x\sqrt x\right)e^{-x^2} = 0 \Rightarrow 1 = 4x^2 \Rightarrow x = 0{,}5$, $f(0{,}5) \approx 0{,}55$.
+
+::: {.weg-tr}
+{{< tr fmax "sqrt(x)*e^(-x^2)" x 0 3 >}}
+:::
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k13-regel-komb-7
+#| field-labels: Wert bei 0, Nullstelle
+#| zufall: |
+#|   n = {10, 25, 50, 77, 100, 123}
+#|   m = -n
+Leite $f(x) = x \cdot e^x$ immer wieder ab und erkenne das Muster. Gib für die ${{n}}$. Ableitung den Wert bei $0$ und ihre Nullstelle an.
+
+Wert: _[{{n}}], $\;$ Nullstelle: _[{{m}}]
+#| loesung
+$f'(x) = (x+1)e^x$, $f''(x) = (x+2)e^x$, allgemein $(x + n)e^x$. Für $n = {{n}}$: Wert ${{n}}$, Nullstelle ${{m}}$.
+```
+
+::: {.hint}
+Berechne die ersten drei Ableitungen und vergleiche die Klammern.
 :::

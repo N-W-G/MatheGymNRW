@@ -1,0 +1,430 @@
+---
+title: "ln-Funktion und rationale Exponenten"
+description: "LK: ln ableiten, Potenzen mit Brüchen als Exponent."
+engine: markdown
+niveau: lk
+---
+
+Die Kettenregel schließt zwei Lücken: die Ableitung der Umkehrfunktion $\ln$ und Potenzen mit Brüchen als Exponent, also Wurzeln.
+
+## 4 · Die ln-Funktion ableiten
+
+Weil $e^{\ln x} = x$ gilt, kannst du beide Seiten ableiten: links mit der Kettenregel $e^{\ln x} \cdot (\ln x)' = x \cdot (\ln x)'$, rechts $1$. Also ist $(\ln x)' = \frac1x$.
+
+::: {.merke}
+- $(\ln x)' = \dfrac{1}{x}$ für $x \gt 0$
+- $\big(\ln v(x)\big)' = \dfrac{v'(x)}{v(x)}$ für $v(x) \gt 0$
+:::
+
+### Vorgemacht
+
+Leite ab: $f(x) = \ln(x^2 + 1)$ und bestimme $f'(2)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Innen durch innen abgeleitet"}
+::: {.schritt frage="Was ist die innere Funktion?"}
+$v(x) = x^2 + 1$ mit $v'(x) = 2x$. Sie ist immer positiv.
+:::
+
+::: {.schritt}
+$f'(x) = \dfrac{2x}{x^2 + 1}$
+:::
+
+::: {.schritt}
+$f'(2) = \dfrac45$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Ableitung: {{< tr ableitung "ln(x^2+1)" x >}}
+2. An der Stelle: {{< tr ableitung-stelle "ln(x^2+1)" x 2 >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `ln_ableitung`: Sie gibt $\dfrac{v'(x)}{v(x)}$ zurück, aber `None`, wenn $v(x) \le 0$ ist (dort gibt es $\ln v$ nicht).
+
+```{py-exercise}
+#| label: k13-regel-py-ln
+def ln_ableitung(v, dv, x):
+    # zuerst den Definitionsbereich prüfen
+    return 0
+
+print(ln_ableitung(lambda x: x**2 + 1, lambda x: 2 * x, 2))
+
+## TESTS ##
+assert ln_ableitung(lambda x: x**2 + 1, lambda x: 2 * x, 2) == 0.8, "Beispiel aus dem Vorgemacht"
+assert ln_ableitung(lambda x: 2 * x - 4, lambda x: 2, 4) == 0.5, "ln(2x - 4) an der Stelle 4"
+assert ln_ableitung(lambda x: 2 * x - 4, lambda x: 2, 2) is None, "v(x) = 0"
+assert ln_ableitung(lambda x: 2 * x - 4, lambda x: 2, 0) is None, "v(x) negativ"
+```
+::::
+
+:::: {.py-frei}
+Prüfe $(\ln x)' = \frac1x$ numerisch. Was passiert bei $x$ nahe $0$?
+
+```{pyodide-python}
+from math import log
+
+h = 0.000001
+for x in [0.5, 1, 4, 10]:
+    print(x, round((log(x + h) - log(x - h)) / (2 * h), 5))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 22** ★ Lineares Inneres
+
+```{math-exercise}
+#| label: k13-regel-ln-1
+#| vars: x
+#| zufall: |
+#|   a = 2..7
+#|   b = 1..9
+#|   bedingung: ggT(a, b) == 1
+$f(x) = \ln({{a}}x + {{b}})$
+
+$f'(x) =$ __[{{a}}/({{a}}*x + {{b}})]
+#| loesung
+$f'(x) = \dfrac{ {{a}} }{ {{a}}x + {{b}} }$.
+```
+
+::: {.hint}
+Innere Ableitung in den Zähler.
+:::
+
+**Aufgabe 23** ★ Summe
+
+```{math-exercise}
+#| label: k13-regel-ln-2
+#| zufall: |
+#|   a = {4, 6, 8, 10, 12}
+#|   b = 2..9
+#|   r = a//2 + b
+$f(x) = {{a}}\ln(x) + {{b}}x$
+
+$f'(2) =$ _[{{r}}]
+#| loesung
+$f'(x) = \dfrac{ {{a}} }{x} + {{b}}$, also $f'(2) = {{r}}$.
+```
+
+::: {.hint}
+Jeden Summanden einzeln ableiten.
+:::
+
+**Aufgabe 24** ★★ Quadratisches Inneres
+
+```{math-exercise}
+#| label: k13-regel-ln-3
+#| vars: x
+#| zufall: |
+#|   a = 2..5
+#|   c = 1..9
+#|   p = 2*a
+$f(x) = \ln({{a}}x^2 + {{c}})$
+
+$f'(x) =$ __[{{p}}*x/({{a}}*x^2 + {{c}})]
+#| loesung
+$f'(x) = \dfrac{ {{p}}x}{ {{a}}x^2 + {{c}} }$.
+```
+
+::: {.hint}
+Zähler ist die Ableitung des Inneren.
+:::
+
+**Aufgabe 25** ★★ Mit Produktregel
+
+```{math-exercise}
+#| label: k13-regel-ln-4
+#| vars: x
+$f(x) = x \cdot \ln(x)$
+
+$f'(x) =$ __[ln(x) + 1]
+```
+
+::: {.hint}
+Zwei Faktoren: $x$ und $\ln x$.
+:::
+
+::: {.solution}
+$f'(x) = 1 \cdot \ln x + x \cdot \frac1x = \ln x + 1$.
+:::
+
+**Aufgabe 26** ★★ Überraschung erklären
+
+```{math-exercise}
+#| label: k13-regel-ln-5
+#| mode: string_ci
+$\ln(3x)$ und $\ln(x)$ haben dieselbe Ableitung $\frac1x$. Warum?
+
+A: Weil $\ln(3x) = \ln 3 + \ln x$ ist und die Konstante beim Ableiten wegfällt.
+
+B: Weil die innere Ableitung $3$ in der Kettenregel nicht vorkommt.
+
+C: Weil $3x$ und $x$ für große $x$ fast gleich sind.
+
+Antwort (A, B oder C): _[A]
+```
+
+::: {.hint}
+Denk an die Logarithmengesetze.
+:::
+
+::: {.solution}
+A. Mit der Kettenregel: $\frac{3}{3x} = \frac1x$.
+:::
+
+**Aufgabe 27** ★★ 🎹 Sachaufgabe: Lernkurve
+
+Beim Üben eines Stücks sind nach $t$ Stunden etwa $T(t) = 30\ln(t + 1) + 10$ Takte sicher.
+
+```{math-exercise}
+#| label: k13-regel-ln-6
+#| field-labels: T'(4), Zeitpunkt
+Wie schnell lernt man nach $4$ Stunden (Takte pro Stunde)? Nach wie vielen Stunden beträgt die Lerngeschwindigkeit nur noch $2$ Takte pro Stunde?
+
+$T'(4) =$ _[6], $\;t =$ _[14] h
+```
+
+::: {.hint}
+Die Lerngeschwindigkeit ist die Ableitung.
+:::
+
+::: {.solution}
+$T'(t) = \dfrac{30}{t + 1}$, $T'(4) = 6$. $\dfrac{30}{t+1} = 2 \Rightarrow t = 14$.
+:::
+
+**Aufgabe 28** ★★★ Hochpunkt
+
+```{math-exercise}
+#| label: k13-regel-ln-7
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: x, y
+Bestimme den Hochpunkt von $f(x) = \dfrac{\ln x}{x}$ für $x \gt 0$ (2 Nachkommastellen). Tipp zur Bauart: $f(x) = \ln x \cdot x^{-1}$.
+
+HP$($_[2.72]$\mid$_[0.37]$)$
+```
+
+::: {.hint}
+Produktregel, dann auf einen Nenner bringen.
+:::
+
+::: {.solution}
+$f'(x) = \dfrac{1 - \ln x}{x^2} = 0 \Rightarrow x = e$, $f(e) = \dfrac1e \approx 0{,}37$.
+:::
+
+## 5 · Rationale Exponenten
+
+Wurzeln sind Potenzen mit Brüchen: $\sqrt[n]{x^m} = x^{\frac mn}$. Die Potenzregel gilt auch dafür (für $x \gt 0$), also musst du Wurzeln nur umschreiben.
+
+::: {.merke}
+- $\sqrt[n]{x^m} = x^{\frac mn}$
+- $\dfrac{1}{x^r} = x^{-r}$
+- $(x^r)' = r \cdot x^{r-1}$
+:::
+
+### Vorgemacht
+
+Leite ab: $f(x) = \sqrt[3]{x^2}$ und bestimme $f'(8)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Umschreiben, dann Potenzregel"}
+::: {.schritt frage="Wie sieht die Wurzel als Potenz aus?"}
+$f(x) = x^{\frac23}$
+:::
+
+::: {.schritt}
+$f'(x) = \dfrac23 x^{\frac23 - 1} = \dfrac23 x^{-\frac13}$
+:::
+
+::: {.schritt}
+$f'(8) = \dfrac23 \cdot \dfrac12 = \dfrac13$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Ableitung: {{< tr ableitung "x^(2/3)" x >}}
+2. An der Stelle: {{< tr ableitung-stelle "x^(2/3)" x 8 >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `potenz`: Für $f(x) = a \cdot x^{p/q}$ gibt sie Vorfaktor und Exponent der Ableitung als exakte Brüche zurück.
+
+```{py-exercise}
+#| label: k13-regel-py-potenz
+from fractions import Fraction
+
+def potenz(a, p, q):
+    r = Fraction(p, q)
+    # gib (neuer Vorfaktor, neuer Exponent) zurück
+    return (a, r)
+
+print(potenz(1, 2, 3))
+
+## TESTS ##
+assert potenz(1, 2, 3) == (Fraction(2, 3), Fraction(-1, 3)), "x^(2/3)"
+assert potenz(6, 1, 2) == (3, Fraction(-1, 2)), "6·x^(1/2)"
+assert potenz(2, -3, 4) == (Fraction(-3, 2), Fraction(-7, 4)), "2·x^(-3/4)"
+assert potenz(5, 4, 1) == (20, 3), "ganzzahliger Exponent"
+```
+::::
+
+:::: {.py-frei}
+Wie steil ist die Wurzelfunktion nahe $0$? Berechne die Steigung numerisch.
+
+```{pyodide-python}
+from math import sqrt
+
+h = 0.00000001
+for x in [1, 0.1, 0.01, 0.001]:
+    print(x, round((sqrt(x + h) - sqrt(x - h)) / (2 * h), 3))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 29** ★ Als Potenz schreiben
+
+```{math-exercise}
+#| label: k13-regel-rat-1
+#| zufall: |
+#|   m = 1..7
+#|   n = 3..9
+#|   bedingung: ggT(m, n) == 1
+Schreibe als $x^r$: $\;\sqrt[ {{n}} ]{x^{ {{m}} } }$
+
+$r =$ _[{{m}}/{{n}}]
+#| loesung
+$\sqrt[ {{n}} ]{x^{ {{m}} } } = x^{ \frac{ {{m}} }{ {{n}} } }$.
+```
+
+::: {.hint}
+Der Wurzelexponent steht im Nenner.
+:::
+
+**Aufgabe 30** ★ Potenzregel
+
+```{math-exercise}
+#| label: k13-regel-rat-2
+#| vars: x
+#| zufall: |
+#|   p = {3, 5, 7}
+#|   q = {2, 4}
+#|   s = p - q
+$f(x) = x^{ \frac{ {{p}} }{ {{q}} } }$
+
+$f'(x) =$ __[{{p}}/{{q}}*x^(({{s}})/{{q}})]
+#| loesung
+$f'(x) = \dfrac{ {{p}} }{ {{q}} } x^{\frac{ {{p}} }{ {{q}} } - 1}$.
+```
+
+::: {.hint}
+Exponent nach vorne, Exponent um $1$ verkleinern.
+:::
+
+**Aufgabe 31** ★★ Wurzel im Nenner
+
+```{math-exercise}
+#| label: k13-regel-rat-3
+#| zufall: |
+#|   a = {16, 32, 48, 64, 80}
+#|   r = a // 16
+$f(x) = \dfrac{ {{a}} }{\sqrt{x} }$
+
+$f'(4) =$ _[-{{r}}]
+#| loesung
+$f(x) = {{a}}x^{-\frac12}$, $f'(x) = -\dfrac{ {{a}} }{2} x^{-\frac32}$. Mit $4^{-\frac32} = \dfrac18$ folgt $f'(4) = -{{r}}$.
+```
+
+::: {.hint}
+Schreibe zuerst mit negativem Exponenten.
+:::
+
+**Aufgabe 32** ★★ Verkettet
+
+```{math-exercise}
+#| label: k13-regel-rat-4
+#| zufall: |
+#|   a = {2, 4, 6, 8}
+#|   t = 1..6
+#|   b = 27 - a*t
+#|   bedingung: b > 0
+#|   g = ggT(a, 27)
+#|   z = a // g
+#|   n = 27 // g
+$f(x) = ({{a}}x + {{b}})^{\frac13}$
+
+$f'({{t}}) =$ _[{{z}}/{{n}}]
+#| loesung
+$f'(x) = \dfrac13 ({{a}}x + {{b}})^{-\frac23} \cdot {{a}}$. An der Stelle ist ${{a}}x + {{b}} = 27$ und $27^{-\frac23} = \dfrac19$, also $f'({{t}}) = \dfrac{ {{a}} }{27}$.
+```
+
+::: {.hint}
+Kettenregel. Berechne zuerst den Wert der Klammer.
+:::
+
+**Aufgabe 33** ★★ 🐘 Sachaufgabe: Grundumsatz
+
+Eine Faustformel für den Energiebedarf eines Säugetiers mit der Masse $m$ (kg) ist $B(m) = 70 \cdot m^{\frac34}$ (kcal pro Tag).
+
+```{math-exercise}
+#| label: k13-regel-rat-5
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: B'(16), B'(81)
+Um wie viel steigt der Bedarf je zusätzlichem Kilogramm ungefähr bei $16$ kg und bei $81$ kg? (2 Nachkommastellen)
+
+$B'(16) =$ _[26.25], $\;B'(81) =$ _[17.5]
+```
+
+::: {.hint}
+$16 = 2^4$ und $81 = 3^4$.
+:::
+
+::: {.solution}
+$B'(m) = 52{,}5\,m^{-\frac14}$, also $B'(16) = 26{,}25$ und $B'(81) = 17{,}5$. Je schwerer das Tier, desto weniger zusätzliche Energie braucht ein Kilogramm.
+:::
+
+**Aufgabe 34** ★★★ Stelle gesucht
+
+```{math-exercise}
+#| label: k13-regel-rat-6
+#| zufall: |
+#|   k = 2..9
+#|   s = 3*k
+#|   t = 4*k*k
+An welcher Stelle hat $f(x) = x^{\frac32}$ die Steigung ${{s}}$?
+
+$x =$ _[{{t}}]
+#| loesung
+$\dfrac32 \sqrt{x} = {{s}}$, also $\sqrt x = 2 \cdot {{k}}$ und $x = {{t}}$.
+```
+
+::: {.hint}
+Stelle $f'(x) = m$ auf und löse nach der Wurzel.
+:::
+
+**Aufgabe 35** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k13-regel-rat-7
+#| zufall: |
+#|   t = {4, 9, 16, 25, 36, 49}
+#|   n = -t
+Die Tangente an $f(x) = \sqrt{x}$ an der Stelle ${{t}}$ schneidet die $x$-Achse. Wo?
+
+$x =$ _[{{n}}]
+#| loesung
+$f'({{t}}) = \dfrac{1}{2\sqrt{ {{t}} } }$. Die Tangente ist $y = \sqrt{ {{t}} } + \dfrac{x - {{t}}}{2\sqrt{ {{t}} } }$. Aus $y = 0$ folgt $2 \cdot {{t}} + x - {{t}} = 0$, also $x = {{n}}$.
+```
+
+::: {.hint}
+Stelle die Tangentengleichung auf und setze $y = 0$. Vergleiche das Ergebnis mit der Berührstelle.
+:::
