@@ -479,35 +479,65 @@ website:
         - section: "Grundlagen"
           href: klasse-10/00-grundlagen/index.qmd
           contents:
+            - klasse-10/00-grundlagen/00-eingangstest.qmd
             - klasse-10/00-grundlagen/01-quadratisch-pythagoras.qmd
+            - klasse-10/00-grundlagen/02-potenzen.qmd
+            - klasse-10/00-grundlagen/03-aehnlichkeit.qmd
         - section: "1 · Kegel und Kugel"
           href: klasse-10/01-kegel-kugel/index.qmd
           contents:
             - klasse-10/01-kegel-kugel/01-volumen.qmd
+            - klasse-10/01-kegel-kugel/02-mantel.qmd
+            - klasse-10/01-kegel-kugel/03-kugel.qmd
+            - klasse-10/01-kegel-kugel/04-zusammengesetzt.qmd
+            - klasse-10/01-kegel-kugel/05-test.qmd
         - section: "2 · Exponentialfunktionen"
           href: klasse-10/02-exponentialfunktionen/index.qmd
           contents:
             - klasse-10/02-exponentialfunktionen/01-wachstum.qmd
+            - klasse-10/02-exponentialfunktionen/02-graphen.qmd
+            - klasse-10/02-exponentialfunktionen/03-halbwertszeit.qmd
+            - klasse-10/02-exponentialfunktionen/04-gleichungen-ohne-log.qmd
+            - klasse-10/02-exponentialfunktionen/05-logarithmus.qmd
+            - klasse-10/02-exponentialfunktionen/06-anwendungen.qmd
+            - klasse-10/02-exponentialfunktionen/07-test.qmd
         - section: "3 · Trigonometrie"
           href: klasse-10/03-trigonometrie/index.qmd
           contents:
             - klasse-10/03-trigonometrie/01-sin-cos-tan.qmd
+            - klasse-10/03-trigonometrie/02-seiten-berechnen.qmd
+            - klasse-10/03-trigonometrie/03-winkel-berechnen.qmd
+            - klasse-10/03-trigonometrie/04-anwendungen.qmd
+            - klasse-10/03-trigonometrie/05-test.qmd
         - section: "4 · Kosinussatz"
           href: klasse-10/04-kosinussatz/index.qmd
           contents:
-            - klasse-10/04-kosinussatz/01-sinus-kosinussatz.qmd
+            - klasse-10/04-kosinussatz/01-kosinussatz.qmd
+            - klasse-10/04-kosinussatz/02-winkel-berechnen.qmd
+            - klasse-10/04-kosinussatz/03-anwendungen.qmd
+            - klasse-10/04-kosinussatz/04-test.qmd
         - section: "5 · Bedingte Wahrscheinlichkeit"
           href: klasse-10/05-bedingte-wahrscheinlichkeit/index.qmd
           contents:
             - klasse-10/05-bedingte-wahrscheinlichkeit/01-vierfeldertafel.qmd
+            - klasse-10/05-bedingte-wahrscheinlichkeit/02-baum-und-tafel.qmd
+            - klasse-10/05-bedingte-wahrscheinlichkeit/03-formel-unabhaengigkeit.qmd
+            - klasse-10/05-bedingte-wahrscheinlichkeit/04-kombinatorik.qmd
+            - klasse-10/05-bedingte-wahrscheinlichkeit/05-test.qmd
         - section: "6 · Sinusfunktionen"
           href: klasse-10/06-sinusfunktionen/index.qmd
           contents:
             - klasse-10/06-sinusfunktionen/01-sinuskurve.qmd
+            - klasse-10/06-sinusfunktionen/02-amplitude-periode.qmd
+            - klasse-10/06-sinusfunktionen/03-periodische-vorgaenge.qmd
+            - klasse-10/06-sinusfunktionen/04-test.qmd
         - section: "7 · Modellieren mit Funktionen"
           href: klasse-10/07-modellieren/index.qmd
           contents:
             - klasse-10/07-modellieren/01-funktionen-vergleichen.qmd
+            - klasse-10/07-modellieren/02-modell-aufstellen.qmd
+            - klasse-10/07-modellieren/03-modelle-anwenden.qmd
+            - klasse-10/07-modellieren/04-test.qmd
         - section: "9 · Prüfungsvorbereitung ZP10"
           href: klasse-10/09-zp10/index.qmd
           contents:
@@ -527,14 +557,23 @@ website:
           href: klasse-11/01-vektoren/index.qmd
           contents:
             - klasse-11/01-vektoren/01-punkte-vektoren.qmd
+            - klasse-11/01-vektoren/02-rechnen.qmd
+            - klasse-11/01-vektoren/03-laenge-mittelpunkt.qmd
+            - klasse-11/01-vektoren/04-kollinear.qmd
+            - klasse-11/01-vektoren/05-test.qmd
         - section: "2 · Eigenschaften von Funktionen"
           href: klasse-11/02-funktionen/index.qmd
           contents:
             - klasse-11/02-funktionen/01-potenzfunktionen.qmd
+            - klasse-11/02-funktionen/02-symmetrie-verhalten.qmd
+            - klasse-11/02-funktionen/03-nullstellen.qmd
+            - klasse-11/02-funktionen/04-test.qmd
         - section: "3 · Transformationen"
           href: klasse-11/03-transformationen/index.qmd
           contents:
             - klasse-11/03-transformationen/01-verschieben-strecken.qmd
+            - klasse-11/03-transformationen/02-parameter-deuten.qmd
+            - klasse-11/03-transformationen/03-test.qmd
         - section: "4 · Änderungsraten und Ableitung"
           href: klasse-11/04-ableitung/index.qmd
           contents:
