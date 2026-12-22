@@ -1,0 +1,134 @@
+---
+title: "Test: Ebenen"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Spannvektoren** (6 P.)
+
+$A(2 \mid 1 \mid 3)$, $B(4 \mid 0 \mid 3)$, $C(1 \mid 5 \mid 6)$. Bestimme $\vec u = \overrightarrow{AB}$ und $\vec v = \overrightarrow{AC}$.
+
+```{math-exercise}
+#| label: k12-eb-test-1
+#| thema: klasse-12/06-ebenen/01-ebenengleichungen
+#| field-labels: u1, u2, u3, v1, v2, v3
+$\vec u$: _[2] _[-1] _[0]
+
+$\vec v$: _[-1] _[4] _[3]
+```
+
+::: {.solution}
+$\vec u = (2 \mid -1 \mid 0)$, $\vec v = (-1 \mid 4 \mid 3)$.
+:::
+
+**Aufgabe 2 – Punktprobe** (3 P.)
+
+$E: \vec x = (0 \mid 1 \mid 2) + r(1 \mid 1 \mid 0) + s(0 \mid 2 \mid 1)$. $P(3 \mid 8 \mid z)$ liegt in $E$.
+
+```{math-exercise}
+#| label: k12-eb-test-2
+#| thema: klasse-12/06-ebenen/01-ebenengleichungen
+#| field-labels: r, s, z
+$r =$ _[3], $\;s =$ _[2], $\;z =$ _[4]
+```
+
+::: {.solution}
+$r = 3$, $1 + 3 + 2s = 8$ gibt $s = 2$, $z = 2 + 2 = 4$.
+:::
+
+**Aufgabe 3 – Koordinatenform** (4 P.)
+
+$E$ enthält $A(1 \mid 2 \mid 0)$ und hat die Spannvektoren $\vec u = (1 \mid 0 \mid -2)$, $\vec v = (0 \mid 1 \mid 3)$. Gib $ax + by + cz = d$ mit $c = 1$ an.
+
+```{math-exercise}
+#| label: k12-eb-test-3
+#| thema: klasse-12/06-ebenen/02-koordinatenform
+#| field-labels: a, b, c, d
+$a =$ _[2], $\;b =$ _[-3], $\;c =$ _[1], $\;d =$ _[-4]
+```
+
+::: {.solution}
+$a - 2 = 0$, $b + 3 = 0$: $2x - 3y + z = d$, mit $A$: $d = -4$.
+:::
+
+**Aufgabe 4 – Spurpunkte** (3 P.)
+
+Achsenabschnitte von $E: 5x - 2y + 4z = 20$.
+
+```{math-exercise}
+#| label: k12-eb-test-4
+#| thema: klasse-12/06-ebenen/02-koordinatenform
+#| field-labels: x, y, z
+x: _[4] $\quad$ y: _[-10] $\quad$ z: _[5]
+```
+
+::: {.solution}
+$4$, $-10$, $5$.
+:::
+
+**Aufgabe 5 – Schnittpunkt** (4 P.)
+
+$g: \vec x = (2 \mid -1 \mid 0) + t(1 \mid 2 \mid 1)$, $E: 3x - y + 2z = 16$
+
+```{math-exercise}
+#| label: k12-eb-test-5
+#| thema: klasse-12/06-ebenen/03-schnitt
+#| field-labels: t, x, y, z
+$t =$ _[3], $\;S($ _[5] $\mid$ _[5] $\mid$ _[3] $)$
+```
+
+::: {.solution}
+$7 + 3t = 16$, $t = 3$: $S(5 \mid 5 \mid 3)$.
+:::
+
+**Aufgabe 6 – Lage** (1 P.)
+
+$g: \vec x = (1 \mid 1 \mid 1) + t(1 \mid -1 \mid 0)$ und $E: x + y + 2z = 7$. A: ein Schnittpunkt, B: parallel, C: $g$ liegt in $E$.
+
+```{math-exercise}
+#| label: k12-eb-test-6
+#| thema: klasse-12/06-ebenen/03-schnitt
+#| mode: string_ci
+Antwort: _[B]
+```
+
+::: {.solution}
+$4 + 0 \cdot t = 7$ ist falsch: parallel.
+:::
+
+**Aufgabe 7 – Schnittwinkel** (2 P.)
+
+$g$ hat $\vec v = (2 \mid -1 \mid 2)$, $E: 2x + 3y + 6z = 5$. Berechne $\alpha$ auf eine Nachkommastelle.
+
+```{math-exercise}
+#| label: k12-eb-test-7
+#| thema: klasse-12/06-ebenen/03-schnitt
+#| mode: numeric
+#| tolerance: 0.1
+$\alpha =$ _[38.2]°
+```
+
+::: {.solution}
+$\sin\alpha = \frac{13}{3 \cdot 7} = \frac{13}{21}$, $\alpha \approx 38{,}2°$.
+:::
+
+**Aufgabe 8 – 🛩️ Landeanflug** (4 P.)
+
+Ein Flugzeug fliegt von $(10 \mid 4 \mid 6)$ aus in Richtung $(-4 \mid -1 \mid -2)$. Die Landebahn liegt in $z = 0$ (Einheit 100 m). Wo setzt es auf?
+
+```{math-exercise}
+#| label: k12-eb-test-8
+#| thema: klasse-12/06-ebenen/03-schnitt
+#| field-labels: t, x, y, z
+$t =$ _[3], $\;$ Punkt $($ _[-2] $\mid$ _[1] $\mid$ _[0] $)$
+```
+
+::: {.solution}
+$6 - 2t = 0$, $t = 3$: $(-2 \mid 1 \mid 0)$.
+:::
+
+:::

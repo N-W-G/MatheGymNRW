@@ -1,0 +1,453 @@
+---
+title: "Schnittpunkt und Schnittwinkel"
+description: "Gerade und Ebene: Schnittpunkt berechnen, Lagefälle erkennen, Schnittwinkel bestimmen."
+engine: markdown
+---
+
+Trifft der Sonnenstrahl das Dach? Wo schlägt der Sehstrahl eines Computerspiels auf eine Wand? Beides ist dieselbe Rechnung: Gerade trifft Ebene.
+
+## 1 · Schnittpunkt Gerade–Ebene
+
+::: {.merke}
+Die Zeilen der Geraden in die Koordinatenform **einsetzen** und nach $t$ auflösen:
+
+- genau ein $t$: **Schnittpunkt**
+- Widerspruch (z. B. $3 = 7$): $g$ ist **parallel** zu $E$
+- immer wahr (z. B. $7 = 7$): $g$ **liegt in** $E$
+:::
+
+### Vorgemacht
+
+$g: \vec x = \begin{pmatrix}1\\2\\0\end{pmatrix} + t\begin{pmatrix}1\\0\\2\end{pmatrix}$, $E: 2x + y + z = 12$
+
+::: {.weg-hand}
+::: {.schrittweise titel="Einsetzen"}
+Zeilen der Geraden: $x = 1 + t$, $y = 2$, $z = 2t$
+
+::: {.schritt frage="Was ergibt sich, wenn du das in E einsetzt?"}
+$2(1 + t) + 2 + 2t = 12$, also $4 + 4t = 12$ und $t = 2$.
+:::
+
+::: {.schritt}
+$t$ in die Gerade: $S(3 \mid 2 \mid 4)$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "2*(1+t)+2+2*t=12" t menue=true >}}
+
+Danach $t$ in die Gerade einsetzen. Kommt statt einer Zahl `false` oder `true`, liegt einer der beiden Sonderfälle vor.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Setzt man die Gerade ein, entsteht $a + t \cdot b = d$ mit $a = \vec n \cdot \vec p$ und $b = \vec n \cdot \vec v$. Ergänze den Fall mit Schnittpunkt.
+
+```{py-exercise}
+#| label: k12-eb-py-schnitt
+def skalar(x, y):
+    return sum(i * j for i, j in zip(x, y))
+
+def schnitt(p, v, n, d):
+    a, b = skalar(n, p), skalar(n, v)
+    if b == 0:
+        return "liegt in E" if a == d else "parallel"
+    t = 0                  # aus a + t*b = d berechnen
+    return [0, 0, 0]       # Punkt auf der Geraden zu t
+
+print(schnitt([1, 2, 0], [1, 0, 2], [2, 1, 1], 12))
+
+## TESTS ##
+assert schnitt([1, 2, 0], [1, 0, 2], [2, 1, 1], 12) == [3, 2, 4], "Beispiel aus dem Vorgemacht"
+assert schnitt([0, 0, 0], [1, 2, 0], [2, -1, 0], 3) == "parallel", "Parallele"
+assert schnitt([1, 1, 1], [0, 0, 1], [1, 2, 0], 3) == "liegt in E", "Gerade in der Ebene"
+assert schnitt([0, 0, 0], [1, 1, 1], [1, 1, 1], 6) == [2, 2, 2], "Raumdiagonale"
+```
+::::
+
+:::: {.py-frei}
+Ohne Auflösen: Ein Computer kann $t$ auch **suchen**. $f(t)$ misst, auf welcher Seite der Ebene der Geradenpunkt liegt. Wechselt das Vorzeichen, wird halbiert (Bisektion). Das Programm prüft vorher, ob im Intervall überhaupt ein Wechsel liegt.
+
+```{pyodide-python}
+def f(t):                       # g: (0|0|9) + t(1|1|-4), E: x + y + z = 4
+    x, y, z = t, t, 9 - 4 * t
+    return x + y + z - 4
+
+a, b = 0, 8
+if f(a) * f(b) > 0:
+    print("Kein Vorzeichenwechsel zwischen", a, "und", b)
+else:
+    for schritt in range(20):
+        m = (a + b) / 2
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+    print("t ist ungefähr", round((a + b) / 2, 4))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Wo schneidet die Gerade $\vec x = t\begin{pmatrix}1\\1\\1\end{pmatrix}$ die Ebene $x + y + z = 6$?
+
+```{math-exercise}
+#| label: k12-ebene-5
+#| field-labels: x, y, z
+$($_[2]$\mid$_[2]$\mid$_[2]$)$
+```
+
+::: {.hint}
+Setze $x = y = z = t$ ein.
+:::
+
+::: {.solution}
+$3t = 6$, $t = 2$: $S(2 \mid 2 \mid 2)$.
+:::
+
+**Aufgabe 2** ★ Einsetzen
+
+```{math-exercise}
+#| label: k12-eb-schnitt-1
+#| field-labels: t, x, y, z
+#| zufall: |
+#|   p = 1..4
+#|   q = 1..4
+#|   a = 1..3
+#|   b = 1..3
+#|   t = {-2, -1, 2, 3, 4}
+#|   x = p + a*t
+#|   y = q + b*t
+#|   z = t
+#|   d = x + 2*y + 3*z
+$g: \vec x = \begin{pmatrix} {{p}} \\ {{q}} \\ 0 \end{pmatrix} + t \begin{pmatrix} {{a}} \\ {{b}} \\ 1 \end{pmatrix}$, $E: x + 2y + 3z = {{d}}$
+
+$t =$ _[{{t}}], $\;S($ _[{{x}}] $\mid$ _[{{y}}] $\mid$ _[{{z}}] $)$
+#| loesung
+$({{p}} + {{a}}t) + 2({{q}} + {{b}}t) + 3t = {{d}}$ gibt $t = {{t}}$, also $S({{x}} \mid {{y}} \mid {{z}})$.
+```
+
+::: {.hint}
+Jede Koordinate der Geraden steht an der Stelle ihrer Variablen.
+:::
+
+**Aufgabe 3** ★★ 🧮 Ebene in Parameterform
+
+Hier lohnt sich der Rechner ({{< tr lgs >}}).
+
+```{math-exercise}
+#| label: k12-eb-schnitt-2
+#| field-labels: r, s, t
+#| zufall: |
+#|   r = -3..3
+#|   s = -3..3
+#|   t = {-2, -1, 1, 2, 3}
+#|   x = r + s - t
+#|   y = r - s
+#|   z = r + 2*t
+$E: \vec x = r\begin{pmatrix}1\\1\\1\end{pmatrix} + s\begin{pmatrix}1\\-1\\0\end{pmatrix}$, $\;g: \vec x = \begin{pmatrix} {{x}} \\ {{y}} \\ {{z}} \end{pmatrix} + t\begin{pmatrix}1\\0\\-2\end{pmatrix}$
+
+Setze beide gleich und löse das System.
+
+$r =$ _[{{r}}], $\;s =$ _[{{s}}], $\;t =$ _[{{t}}]
+#| loesung
+$r + s - t = {{x}}$, $r - s = {{y}}$, $r + 2t = {{z}}$ hat die Lösung $r = {{r}}$, $s = {{s}}$, $t = {{t}}$.
+```
+
+::: {.hint}
+Drei Zeilen, drei Unbekannte. Bringe alle Parameter auf eine Seite.
+:::
+
+**Aufgabe 4** ★★ Welcher Fall?
+
+```{math-exercise}
+#| label: k12-eb-schnitt-3
+#| mode: string_ci
+#| zufall: |
+#|   k = {1, 2, 3}
+#|   a = 1..4
+#|   b = 1..4
+#|   w = k == 1 and 1 or 0
+#|   c = a + b
+#|   v3 = w - c
+#|   pz = 1..5
+#|   d = a + b + pz + (k == 2 and 3 or 0)
+#|   h = k == 1 and "A" or (k == 2 and "B" or "C")
+$g: \vec x = \begin{pmatrix} {{a}} \\ {{b}} \\ {{pz}} \end{pmatrix} + t \begin{pmatrix} {{a}} \\ {{b}} \\ {{v3}} \end{pmatrix}$, $E: x + y + z = {{d}}$
+
+A: ein Schnittpunkt $\quad$ B: parallel $\quad$ C: $g$ liegt in $E$
+
+Antwort: _[{{h}}]
+#| loesung
+Einsetzen: ${{a+b+pz}} + {{w}}t = {{d}}$. Das ergibt Antwort {{h}}.
+```
+
+::: {.hint}
+Schau, ob $t$ nach dem Einsetzen wegfällt.
+:::
+
+**Aufgabe 5** ★★ ☀️ Schatten am Hang
+
+Ein Hang ist eine Ebene. Die Spitze eines Mastes ist $P$, die Sonnenstrahlen haben die Richtung $\vec v = (1 \mid 0 \mid -2)$.
+
+```{math-exercise}
+#| label: k12-eb-schnitt-4
+#| field-labels: x, y, z
+#| zufall: |
+#|   t = 2..5
+#|   y = 1..6
+#|   x = 6..12
+#|   z = 1..3
+#|   p = x - t
+#|   q = z + 2*t
+#|   d = x + 4*z
+#|   bedingung: p >= 1
+$E: x + 4z = {{d}}$, $P({{p}} \mid {{y}} \mid {{q}})$. Wo liegt der Schatten der Mastspitze?
+
+$S($ _[{{x}}] $\mid$ _[{{y}}] $\mid$ _[{{z}}] $)$
+#| loesung
+$({{p}} + t) + 4({{q}} - 2t) = {{d}}$ gibt $t = {{t}}$: $S({{x}} \mid {{y}} \mid {{z}})$.
+```
+
+::: {.hint}
+Der Strahl durch $P$ ist eine Gerade mit Richtung $\vec v$.
+:::
+
+**Aufgabe 6** ★★★ Kein Schnittpunkt
+
+$g_a: \vec x = \begin{pmatrix}0\\0\\1\end{pmatrix} + t\begin{pmatrix}2\\a\\1\end{pmatrix}$, $E: x - y + 3z = 5$. Für welches $a$ haben $g_a$ und $E$ **keinen** Schnittpunkt?
+
+```{math-exercise}
+#| label: k12-eb-schnitt-5
+$a =$ _[5]
+```
+
+::: {.hint}
+Dann fällt $t$ beim Einsetzen heraus. Prüfe auch, ob ein Widerspruch bleibt.
+:::
+
+::: {.solution}
+$2t - at + 3 + 3t = 5$, also $(5 - a)t = 2$. Für $a = 5$: $0 = 2$, Widerspruch.
+:::
+
+## 2 · Schnittwinkel Gerade–Ebene
+
+Der Winkel zwischen Gerade und Ebene ist der **kleinste** Winkel zwischen $g$ und den Richtungen in $E$. Den Normalenvektor kennst du; der Winkel zu ihm ergänzt den gesuchten zu $90°$. Deshalb steht in der Formel der **Sinus**.
+
+::: {.merke}
+$$\sin\alpha = \frac{|\vec v \cdot \vec n|}{|\vec v| \cdot |\vec n|}$$
+$\vec v$ Richtungsvektor, $\vec n$ Normalenvektor. Winkel im Modus **Grad**, $0° \le \alpha \le 90°$.
+:::
+
+### Vorgemacht
+
+$\vec v = (1 \mid 2 \mid 2)$, $\vec n = (2 \mid 2 \mid 1)$
+
+::: {.weg-hand}
+::: {.schrittweise titel="Schnittwinkel"}
+$\vec v \cdot \vec n = 2 + 4 + 2 = 8$
+
+::: {.schritt frage="Wie lang sind die Vektoren?"}
+$|\vec v| = 3$, $|\vec n| = 3$
+:::
+
+::: {.schritt}
+$\sin\alpha = \frac89$, also $\alpha = \sin^{-1}\left(\frac89\right) \approx 62{,}7°$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr skalarprodukt "1,2,2" "2,2,1" >}}
+2. {{< tr betrag "1,2,2" >}} und {{< tr betrag "2,2,1" >}}
+3. {{< tr solve "sin(w)=8/9|0<w<90" w >}} (Rechner auf Grad stellen), Dezimalwert: {{< tr dezimal >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `winkel`: Ergebnis in Grad. `math.asin` liefert Bogenmaß, `math.degrees` rechnet um.
+
+```{py-exercise}
+#| label: k12-eb-py-winkel
+import math
+
+def winkel(v, n):
+    skalar = sum(a * b for a, b in zip(v, n))
+    lv = math.sqrt(sum(a * a for a in v))
+    ln = math.sqrt(sum(a * a for a in n))
+    return 0      # Schnittwinkel Gerade-Ebene in Grad
+
+print(winkel([1, 2, 2], [2, 2, 1]))
+
+## TESTS ##
+assert abs(winkel([1, 2, 2], [2, 2, 1]) - 62.734) < 0.01, "Beispiel aus dem Vorgemacht"
+assert abs(winkel([0, 0, -3], [0, 0, 1]) - 90) < 0.01, "Senkrecht, Betrag nicht vergessen"
+assert abs(winkel([1, 0, 0], [0, 0, 1])) < 0.01, "Parallel"
+```
+::::
+
+:::: {.py-frei}
+Prüfe die Definition durch Ausprobieren: Das Programm misst den Winkel zwischen $\vec v$ und 360 Richtungen der Ebene $z = 0$ und merkt sich den kleinsten.
+
+```{pyodide-python}
+import math
+v = [3, 4, 5]
+kleinster = 180
+for k in range(360):
+    u = [math.cos(math.radians(k)), math.sin(math.radians(k)), 0]
+    c = sum(a * b for a, b in zip(u, v)) / math.sqrt(sum(a * a for a in v))
+    kleinster = min(kleinster, math.degrees(math.acos(c)))
+print(round(kleinster, 2))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Sinuswert
+
+```{math-exercise}
+#| label: k12-eb-winkel-1
+#| zufall: |
+#|   k = {1, 2, 3}
+#|   i = {1, 2, 3, 4}
+#|   a = i == 1 and 2 or (i == 2 and 0 or (i == 3 and 3 or 0))
+#|   b = i == 1 and 3 or (i == 2 and 3 or 0)
+#|   c = i == 1 and 6 or (i == 4 and 5 or 4)
+#|   l = i == 1 and 7 or 5
+#|   s = k*(a + 2*b + 2*c)
+#|   m = 3*k*l
+#|   g = ggT(s, m)
+#|   z = s // g
+#|   n = m // g
+$\vec v = ({{k}} \mid {{2*k}} \mid {{2*k}})$, $\vec n = ({{a}} \mid {{b}} \mid {{c}})$. Gib $\sin\alpha$ als gekürzten Bruch an.
+
+$\sin\alpha =$ _[{{z}}/{{n}}]
+#| loesung
+$\vec v \cdot \vec n = {{s}}$, $|\vec v| = {{3*k}}$, $|\vec n| = {{l}}$, also $\sin\alpha = \frac{ {{z}} }{ {{n}} }$.
+```
+
+::: {.hint}
+Skalarprodukt und beide Längen.
+:::
+
+**Aufgabe 8** ★ 📐 Winkel zum Boden
+
+```{math-exercise}
+#| label: k12-eb-winkel-2
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   s = {1, 2, 3, 4, 5, 6, 7}
+#|   c = {2, 3}
+#|   x = s
+#|   t0 = c / x
+#|   t1 = t0 / (1 + sqrt(1 + t0*t0))
+#|   t2 = t1 / (1 + sqrt(1 + t1*t1))
+#|   t3 = t2 / (1 + sqrt(1 + t2*t2))
+#|   w = round(8 * 180 / pi * (t3 - t3*t3*t3/3 + t3*t3*t3*t3*t3/5 - t3*t3*t3*t3*t3*t3*t3/7), 1)
+Eine Gerade hat den Richtungsvektor $\vec v = ({{x}} \mid 0 \mid {{c}})$. Welchen Winkel bildet sie mit der Ebene $z = 0$? Runde auf eine Nachkommastelle.
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+$\sin\alpha = \frac{ {{c}} }{\sqrt{ {{x*x + c*c}} } }$, also $\alpha \approx {{w}}°$.
+```
+
+::: {.hint}
+Der Normalenvektor von $z = 0$ ist $(0 \mid 0 \mid 1)$.
+:::
+
+**Aufgabe 9** ★★ 🧮 Allgemeine Lage
+
+```{math-exercise}
+#| label: k12-eb-winkel-3
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = {1, 2, 3}
+#|   b = {-3, -2, -1, 1, 2, 3}
+#|   c = {1, 4, 5}
+#|   s = a*2 + b*(-1) + c*2
+#|   l = a*a + b*b + c*c
+#|   bedingung: s != 0
+#|   t0 = abs(s) / sqrt(9*l - s*s)
+#|   t1 = t0 / (1 + sqrt(1 + t0*t0))
+#|   t2 = t1 / (1 + sqrt(1 + t1*t1))
+#|   t3 = t2 / (1 + sqrt(1 + t2*t2))
+#|   w = round(8 * 180 / pi * (t3 - t3*t3*t3/3 + t3*t3*t3*t3*t3/5 - t3*t3*t3*t3*t3*t3*t3/7), 1)
+$g$ hat $\vec v = ({{a}} \mid {{b}} \mid {{c}})$, $E: 2x - y + 2z = 7$. Berechne den Schnittwinkel, auf eine Nachkommastelle gerundet.
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+$\vec v \cdot \vec n = {{s}}$, $|\vec v| = \sqrt{ {{l}} }$, $|\vec n| = 3$, also $\sin\alpha = \frac{ {{abs(s)}} }{3\sqrt{ {{l}} } }$ und $\alpha \approx {{w}}°$.
+```
+
+::: {.hint}
+Den Normalenvektor liest du aus der Ebenengleichung ab.
+:::
+
+**Aufgabe 10** ★★ 🛫 Steigflug
+
+```{math-exercise}
+#| label: k12-eb-winkel-4
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = {6, 8, 9, 12}
+#|   b = {2, 3, 4, 5}
+#|   h = {1, 2, 3}
+#|   l = a*a + b*b + h*h
+#|   t0 = h / sqrt(a*a + b*b)
+#|   t1 = t0 / (1 + sqrt(1 + t0*t0))
+#|   t2 = t1 / (1 + sqrt(1 + t1*t1))
+#|   t3 = t2 / (1 + sqrt(1 + t2*t2))
+#|   w = round(8 * 180 / pi * (t3 - t3*t3*t3/3 + t3*t3*t3*t3*t3/5 - t3*t3*t3*t3*t3*t3*t3/7), 1)
+Ein Flugzeug hebt ab und fliegt je Sekunde um den Vektor $({{a}} \mid {{b}} \mid {{h}})$ (in 10 m) weiter. Der Boden ist die Ebene $z = 0$. Wie groß ist der Steigwinkel? Runde auf eine Nachkommastelle.
+
+$\alpha =$ _[{{w}}]°
+#| loesung
+$\sin\alpha = \frac{ {{h}} }{\sqrt{ {{l}} } }$, $\alpha \approx {{w}}°$.
+```
+
+::: {.hint}
+Zum Boden gehört der Normalenvektor in z-Richtung.
+:::
+
+**Aufgabe 11** ★★★ Fehler finden
+
+Für $\vec v \cdot \vec n = 3$, $|\vec v| = 2$, $|\vec n| = 3$ rechnet jemand $\cos\alpha = \frac12$ und erhält $\alpha = 60°$ als Winkel zwischen Gerade und Ebene.
+
+```{math-exercise}
+#| label: k12-eb-winkel-5
+#| field-labels: Winkel zur Normalen, Schnittwinkel
+Die $60°$ sind der Winkel zwischen $\vec v$ und $\vec n$: richtig sind das _[60]°.
+
+Der Schnittwinkel mit der Ebene ist $\alpha =$ _[30]°.
+```
+
+::: {.hint}
+Zeichne Ebene, Normale und Gerade im Querschnitt.
+:::
+
+::: {.solution}
+$\cos$ liefert den Winkel zur Normalen ($60°$). Zur Ebene fehlen $90° - 60° = 30°$; oder direkt $\sin\alpha = \frac12$.
+:::
+
+**Aufgabe 12** ⭐ Rückwärts
+
+$g$ hat $\vec v = (3 \mid 4 \mid k)$ mit $k \gt 0$ und bildet mit der Ebene $z = 0$ den Winkel $45°$.
+
+```{math-exercise}
+#| label: k12-eb-winkel-6
+$k =$ _[5]
+```
+
+::: {.hint}
+Bei $45°$ sind „Höhe“ und „Länge am Boden“ gleich groß.
+:::
+
+::: {.solution}
+$\sin 45° = \frac{k}{\sqrt{25 + k^2}}$ gibt $2k^2 = 25 + k^2$, also $k = 5$.
+:::

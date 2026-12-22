@@ -1,0 +1,336 @@
+---
+title: "Normalenform und Lage zweier Ebenen"
+description: "Normalenform, Lagebeziehungen von Ebenen, Schnittgerade und Winkel zwischen Ebenen."
+niveau: lk
+engine: markdown
+---
+
+Zwei Wände treffen sich in einer Kante, Boden und Decke nie. Hier untersuchst du, wie zwei Ebenen zueinander liegen.
+
+## 1 · Normalenform
+
+::: {.merke}
+$E: (\vec x - \vec p) \cdot \vec n = 0$. Sie sagt: Die Verbindung vom Stützpunkt zu jedem Punkt der Ebene steht senkrecht auf $\vec n$. Ausmultipliziert entsteht die Koordinatenform $\vec n \cdot \vec x = \vec n \cdot \vec p$.
+:::
+
+### Vorgemacht
+
+$E: \left(\vec x - \begin{pmatrix}2\\1\\3\end{pmatrix}\right) \cdot \begin{pmatrix}1\\-2\\2\end{pmatrix} = 0$. Gib die Koordinatenform an und prüfe $P(4 \mid 3 \mid 4)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Normalenform"}
+$\vec n \cdot \vec p = 2 - 2 + 6 = 6$, also $E: x - 2y + 2z = 6$.
+
+::: {.schritt frage="Liegt P in E?"}
+$(P - \vec p) \cdot \vec n = (2 \mid 2 \mid 1) \cdot (1 \mid -2 \mid 2) = 0$. Ja.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr skalarprodukt "1,-2,2" "2,1,3" >}} liefert die rechte Seite, {{< tr skalarprodukt "4-2,3-1,4-3" "1,-2,2" >}} die Punktprobe.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `wert`: Er gibt $(\vec x - \vec p) \cdot \vec n$ zurück.
+
+```{py-exercise}
+#| label: k12-eb-py-normalenform
+def wert(x, p, n):
+    return 1     # (x - p) mal n als Skalarprodukt
+
+print(wert([4, 3, 4], [2, 1, 3], [1, -2, 2]))
+
+## TESTS ##
+assert wert([4, 3, 4], [2, 1, 3], [1, -2, 2]) == 0, "P liegt in E"
+assert wert([3, 1, 3], [2, 1, 3], [1, -2, 2]) == 1, "daneben"
+assert wert([0, 0, 0], [2, 1, 3], [1, -2, 2]) == -6, "Ursprung"
+```
+::::
+
+:::: {.py-frei}
+Zufallssimulation: Wie viele zufällige Punkte liegen auf welcher Seite der Ebene $x + y + z = 15$ im Würfel von $0$ bis $10$?
+
+```{pyodide-python}
+import random
+random.seed(1)
+unter = 0
+for i in range(10000):
+    x, y, z = [random.uniform(0, 10) for k in range(3)]
+    if x + y + z < 15:
+        unter += 1
+print("Anteil unterhalb:", unter / 10000)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Ausmultiplizieren
+
+```{math-exercise}
+#| label: k12-eb-nform-1
+#| zufall: |
+#|   a = 1..5
+#|   b = 1..5
+#|   c = 1..5
+#|   u = {2, 3, 4}
+#|   v = {2, 3, 5}
+#|   d = a*u - b*v + c
+$E: \left(\vec x - \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix}\right) \cdot \begin{pmatrix} {{u}} \\ -{{v}} \\ 1 \end{pmatrix} = 0$ hat die Koordinatenform ${{u}}x - {{v}}y + z = d$.
+
+$d =$ _[{{d}}]
+#| loesung
+$d = \vec n \cdot \vec p = {{u}} \cdot {{a}} - {{v}} \cdot {{b}} + {{c}} = {{d}}$.
+```
+
+::: {.hint}
+$d$ ist ein Skalarprodukt.
+:::
+
+**Aufgabe 2** ★★ 🛰️ Gleiche Seite?
+
+Eine Ebene $E: (\vec x - \vec p) \cdot \vec n = 0$ mit $\vec p = (1 \mid 1 \mid 1)$ und $\vec n = (2 \mid 1 \mid -1)$ trennt zwei Messpunkte $P$ und $Q$, falls die Werte verschiedene Vorzeichen haben.
+
+```{math-exercise}
+#| label: k12-eb-nform-2
+#| field-labels: Wert P, Wert Q, getrennt
+#| zufall: |
+#|   a = -4..6
+#|   b = -4..6
+#|   c = -4..6
+#|   d = -4..6
+#|   e = -4..6
+#|   f = -4..6
+#|   u = 2*(a-1) + (b-1) - (c-1)
+#|   v = 2*(d-1) + (e-1) - (f-1)
+#|   bedingung: u != 0 and v != 0
+#|   h = u*v < 0 and 1 or 0
+$P({{a}} \mid {{b}} \mid {{c}})$, $Q({{d}} \mid {{e}} \mid {{f}})$
+
+Wert für $P$: _[{{u}}] $\quad$ Wert für $Q$: _[{{v}}]
+
+Liegen sie auf **verschiedenen** Seiten? (1 = ja, 0 = nein): _[{{h}}]
+#| loesung
+$(P - \vec p) \cdot \vec n = {{u}}$, $(Q - \vec p) \cdot \vec n = {{v}}$, also Eingabe {{h}}.
+```
+
+::: {.hint}
+Erst $P - \vec p$ bilden, dann das Skalarprodukt.
+:::
+
+**Aufgabe 3** ★★★ Parallele Ebene
+
+$F$ ist parallel zu $E: (\vec x - (1 \mid 0 \mid 2)) \cdot (2 \mid -1 \mid 2) = 0$ und geht durch $Q(3 \mid 4 \mid 5)$. Gib die Koordinatenform $2x - y + 2z = d$ von $F$ und $d_E$ von $E$ an.
+
+```{math-exercise}
+#| label: k12-eb-nform-3
+#| field-labels: d von F, d von E
+$F$: $d =$ _[12] $\quad$ $E$: $d =$ _[6]
+```
+
+::: {.hint}
+Parallele Ebenen haben denselben Normalenvektor.
+:::
+
+::: {.solution}
+$F$: $6 - 4 + 10 = 12$. $E$: $2 + 0 + 4 = 6$.
+:::
+
+## 2 · Lagebeziehungen zweier Ebenen
+
+::: {.merke}
+1. Normalenvektoren **Vielfache**: Die Ebenen sind **identisch** (dann ist die ganze Gleichung ein Vielfaches) oder **parallel**.
+2. Sonst **schneiden** sie sich in einer Geraden. Deren Richtung steht senkrecht auf beiden Normalen: $\vec n_1 \times \vec n_2$.
+
+**Winkel zwischen Ebenen:** $\cos\varphi = \dfrac{|\vec n_1 \cdot \vec n_2|}{|\vec n_1| \cdot |\vec n_2|}$
+:::
+
+### Vorgemacht
+
+Schnittgerade von $E: x + 2y - z = 4$ und $F: x - y + z = 1$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Schnittgerade"}
+Die Normalen $(1 \mid 2 \mid -1)$ und $(1 \mid -1 \mid 1)$ sind keine Vielfachen: Es gibt eine Schnittgerade.
+
+::: {.schritt frage="Zwei Gleichungen, drei Unbekannte: Was wählst du als Parameter?"}
+$z = t$. Dann $x + 2y = 4 + t$ und $x - y = 1 - t$.
+:::
+
+::: {.schritt}
+Subtrahieren: $3y = 3 + 2t$, also $y = 1 + \frac23 t$ und $x = 2 - \frac13 t$.
+:::
+
+::: {.schritt}
+$g: \vec x = \begin{pmatrix}2\\1\\0\end{pmatrix} + t\begin{pmatrix}-1\\2\\3\end{pmatrix}$ (Richtung mit $3$ multipliziert)
+:::
+:::
+:::
+
+::: {.weg-tr}
+$z$ als Parameter `t` mitgeben:
+
+{{< tr lgs "x+2y-t=4,x-y+t=1" "x,y" menue=true >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Eine Ebene ist `[a, b, c, d]`. Gib `"identisch"`, `"parallel"` oder `"schneiden"` zurück. `kreuz` ist fertig.
+
+```{py-exercise}
+#| label: k12-eb-py-lage
+def kreuz(u, v):
+    return [u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]]
+
+def lage(E, F):
+    if kreuz(E[:3], F[:3]) != [0, 0, 0]:
+        return "schneiden"
+    # Vergleiche nun auch die rechten Seiten
+    return "parallel"
+
+print(lage([1, 2, -1, 4], [2, 4, -2, 8]))
+
+## TESTS ##
+assert lage([1, 2, -1, 4], [2, 4, -2, 8]) == "identisch", "Vielfaches"
+assert lage([1, 2, -1, 4], [2, 4, -2, 10]) == "parallel", "rechte Seite passt nicht"
+assert lage([1, 2, -1, 4], [1, -1, 1, 1]) == "schneiden", "Vorgemacht"
+assert lage([0, 0, 1, 3], [0, 0, -2, -6]) == "identisch", "negativer Faktor"
+```
+::::
+
+:::: {.py-frei}
+Prüfe eine Schnittgerade durch Einsetzen: Für jedes $t$ müssen beide Gleichungen stimmen. Hier für $x + y + z = 6$ und $x - y = 2$.
+
+```{pyodide-python}
+for t in [-2, 0, 1, 5]:
+    x, y, z = 4 - t, 2 - t, 2 * t
+    print(t, x + y + z, x - y)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 4** ★ Welche Lage?
+
+```{math-exercise}
+#| label: k12-eb-lage-1
+#| mode: string_ci
+#| zufall: |
+#|   k = {1, 2, 3}
+#|   a = 1..4
+#|   b = 2..5
+#|   c = 2..5
+#|   d = 2..9
+#|   f = {2, 3}
+#|   p = f*a + (k == 3 and 1 or 0)
+#|   q = f*d + (k == 2 and 1 or 0)
+#|   h = k == 1 and "A" or (k == 2 and "B" or "C")
+$E: {{a}}x + {{b}}y - {{c}}z = {{d}}$, $\;F: {{p}}x + {{f*b}}y - {{f*c}}z = {{q}}$
+
+A: identisch $\quad$ B: parallel, verschieden $\quad$ C: schneiden sich
+
+Antwort: _[{{h}}]
+#| loesung
+Vergleich der Koeffizienten mit dem Faktor ${{f}}$ ergibt Antwort {{h}}.
+```
+
+::: {.hint}
+Erst die Normalenvektoren vergleichen, dann die rechten Seiten.
+:::
+
+**Aufgabe 5** ★★ Schnittgerade
+
+```{math-exercise}
+#| label: k12-eb-lage-2
+#| field-labels: x0, y0, r1, r2
+#| zufall: |
+#|   x = -4..6
+#|   y = -4..6
+#|   m = {-3, -2, -1, 1, 2, 3}
+#|   n = {-3, -2, -1, 1, 2, 3}
+#|   s = x + y
+#|   w = x - y
+#|   a = -(m + n)
+#|   b = -(m - n)
+#|   sa = a < 0 and "-" or "+"
+#|   sb = b < 0 and "-" or "+"
+#|   bedingung: a != 0 and b != 0
+$E: x + y {{sa}} {{abs(a)}}z = {{s}}$, $\;F: x - y {{sb}} {{abs(b)}}z = {{w}}$
+
+Gib die Schnittgerade an mit dem Stützpunkt bei $z = 0$ und dem Richtungsvektor mit $r_3 = 1$.
+
+Stützpunkt $($ _[{{x}}] $\mid$ _[{{y}}] $\mid 0)$, Richtung $($ _[{{m}}] $\mid$ _[{{n}}] $\mid 1)$
+#| loesung
+Setze $z = t$: Aus $x + y = {{s}} - ({{a}})t$ und $x - y = {{w}} - ({{b}})t$ folgt $x = {{x}} + ({{m}})t$, $y = {{y}} + ({{n}})t$.
+```
+
+::: {.hint}
+Setze $z = t$ und löse das System mit zwei Unbekannten.
+:::
+
+**Aufgabe 6** ★★ 🏠 Dachflächen
+
+```{math-exercise}
+#| label: k12-eb-lage-3
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = {1, 2, 3, 4}
+#|   b = {2, 3, 4, 5}
+#|   bedingung: a < b
+#|   t0 = 2*a*b / (b*b - a*a)
+#|   t1 = t0 / (1 + sqrt(1 + t0*t0))
+#|   t2 = t1 / (1 + sqrt(1 + t1*t1))
+#|   t3 = t2 / (1 + sqrt(1 + t2*t2))
+#|   w = round(8 * 180 / pi * (t3 - t3*t3*t3/3 + t3*t3*t3*t3*t3/5 - t3*t3*t3*t3*t3*t3*t3/7), 1)
+Zwei Dachflächen liegen in $E: {{a}}x + {{b}}z = 20$ und $F: -{{a}}x + {{b}}z = 20$. Bestimme den Winkel $\varphi$ zwischen den Ebenen, auf eine Nachkommastelle gerundet.
+
+$\varphi =$ _[{{w}}]°
+#| loesung
+$\vec n_1 \cdot \vec n_2 = {{b*b - a*a}}$, $|\vec n_1| = |\vec n_2| = \sqrt{ {{a*a + b*b}} }$, also $\cos\varphi = \frac{ {{b*b - a*a}} }{ {{a*a + b*b}} }$ und $\varphi \approx {{w}}°$.
+```
+
+::: {.hint}
+Die Normalenvektoren liest du aus den Gleichungen ab.
+:::
+
+**Aufgabe 7** ★★★ Schar
+
+$F_{a,b}: 3x + 6y + az = b$ und $E: x + 2y - 4z = 5$. Für welche $a$ und $b$ sind die Ebenen identisch? Und wie viele Werte von $a$ machen sie parallel?
+
+```{math-exercise}
+#| label: k12-eb-lage-4
+#| field-labels: a, b, Anzahl
+identisch für $a =$ _[-12], $\;b =$ _[15]
+
+Anzahl der $a$, für die $F_{a,b}$ parallel oder identisch zu $E$ ist: _[1]
+```
+
+::: {.hint}
+Die linke Seite von $F$ muss ein Vielfaches der linken Seite von $E$ sein.
+:::
+
+::: {.solution}
+Faktor $3$: $a = -12$, $b = 15$. Nur $a = -12$ macht die Normalen parallel.
+:::
+
+**Aufgabe 8** ⭐ Dachspitze
+
+Drei Ebenen $x + y + z = 9$, $x - y + z = 3$ und $2x + y - z = 3$ haben genau einen gemeinsamen Punkt.
+
+```{math-exercise}
+#| label: k12-eb-lage-5
+#| field-labels: x, y, z
+$($ _[2] $\mid$ _[3] $\mid$ _[4] $)$
+```
+
+::: {.hint}
+Alle drei Gleichungen zusammen lösen.
+:::
+
+::: {.solution}
+I $-$ II: $y = 3$. I $+$ III: $3x + 2y = 12$, $x = 2$, dann $z = 4$.
+:::
