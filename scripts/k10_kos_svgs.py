@@ -95,11 +95,16 @@ tri('herleitung', 'Dreieck ABC mit Höhe h von A auf die Seite a, Höhenfußpunk
 tri('beet', 'Dreieckiges Beet mit zwei Kanten p und q und dem eingeschlossenen Winkel, dritte Kante r gesucht',
     ((50, 175), (290, 175), (115, 55)), ('P', 'Q', 'R'), ('p', 'q', 'r = ?'), (GR, GR, RD),
     (None, None, 'ρ'), (OR, OR, OR), dashed=(2,))
-# Wanderer
-Pw = ((150, 175), (150, 40), (290, 125))
-tri('wanderer', 'Zwei Wanderer starten bei S, einer geht nach Norden zu P, der andere nach Südosten zu Q; PQ gesucht',
-    Pw, ('S', 'P', 'Q'), ('PQ = ?', 'SQ', 'SP'), (RD, GR, GR), ('S', None, None), (OR, OR, OR), dashed=(0,),
-    extra=[text((176, 26), 'N ↑', 14, GY, bold=True)])
+# Wanderer: P liegt 3 km nördlich von S, Q 4 km in Richtung 120° zu SP
+Sw = (110, 95)
+Pw = (Sw, (110, 20), (110 + 100 * math.sin(math.radians(120)), 95 - 100 * math.cos(math.radians(120))))
+tri('wanderer', 'Zwei Wanderer starten bei S, einer geht nach Norden zu P, der andere zu Q; die beiden Wege schließen 120 Grad ein, PQ gesucht',
+    Pw, ('S', 'P', 'Q'), ('PQ = ?', '4 km', '3 km'), (RD, GR, GR), ('120°', None, None), (OR, OR, OR), dashed=(0,),
+    extra=[text((135, 14), 'N ↑', 14, GY, bold=True)])
+# Beet 2 (andere Lage, R rechts oben)
+tri('beet2', 'Dreieckiges Beet mit Ecken P, Q, R, Kanten p und q an der Ecke R und dem eingeschlossenen Winkel',
+    ((50, 175), (290, 175), (235, 50)), ('P', 'Q', 'R'), ('p', 'q', 'r = ?'), (GR, GR, RD),
+    (None, None, 'ρ'), (OR, OR, OR), dashed=(2,))
 # See
 tri('see', 'Messpunkt P am Ufer, zwei Bojen A und B im See; Entfernung AB gesucht', ((70, 60), (275, 100), (150, 190)),
     ('A', 'B', 'P'), ('PA', 'PB', 'AB = ?'), (GR, GR, RD), (None, None, 'φ'), (OR, OR, OR), dashed=(2,))
@@ -116,7 +121,7 @@ tri('regatta', 'Regattadreieck mit den Bojen A, B und C; Winkel bei B gesucht', 
     ('A', 'B', 'C'), ('BC', 'AC', 'AB'), (GR, GR, GR), (None, 'β', None), (OR, RD, OR))
 # Dachgiebel gleichschenklig
 tri('giebel', 'Gleichschenkliges Dreieck S U V (Giebel) mit Spitze S, Schenkeln s und Öffnungswinkel',
-    ((50, 175), (290, 175), (170, 45)), ('U', 'V', 'S'), ('s', 's', 'g'), (GR, GR, RD), (None, None, 'σ'), (OR, OR, OR), dashed=(2,))
+    ((50, 175), (290, 175), (170, 45)), ('U', 'V', 'S'), ('s', 's', 'w'), (GR, GR, RD), (None, None, 'σ'), (OR, OR, OR), dashed=(2,))
 # Parallelogramm
 Pa = [(40, 170), (230, 170), (310, 60), (120, 60)]
 cp = centroid(Pa)

@@ -164,7 +164,7 @@ $\sigma$ liegt $g$ gegenüber: $\cos\sigma = \dfrac{ {{s}}^2 + {{s}}^2 - {{g}}^2
 Die beiden Sparren sind gleich lang: Zwei der drei Seiten sind $s$.
 :::
 
-**Aufgabe 6** ★★★ Alle drei Winkel
+**Aufgabe 6** ★★ Alle drei Winkel
 
 ```{math-exercise}
 #| label: k10-kos-win-6
@@ -193,27 +193,31 @@ $\cos\alpha \approx {{ca}}$, $\cos\beta \approx {{cb}}$, $\cos\gamma \approx {{c
 Jeder Winkel hat seine eigene Formel. Zur Kontrolle: Die Winkelsumme im Dreieck beträgt $180°$.
 :::
 
-**Aufgabe 7** ★★★ Gibt es dieses Dreieck?
+**Aufgabe 7** ★★ Gibt es dieses Dreieck?
 
 ```{math-exercise}
 #| label: k10-kos-win-7
 #| mode: numeric
 #| tolerance: 0.005
+#| field-labels: cos γ, Dreieck? (1 = ja, 2 = nein)
 #| zufall: |
-#|   i = 1..8
-#|   a = ({3, 2, 5, 4, 2, 3, 5, 4})[i]
-#|   b = ({4, 3, 6, 4, 5, 3, 5, 7})[i]
-#|   c = ({8, 6, 12, 9, 9, 7, 11, 12})[i]
-#|   cg = ({-1.625, -1.917, -1.383, -1.531, -2.6, -1.722, -1.42, -1.411})[i]
-Jemand behauptet, es gäbe ein Dreieck mit den Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne dazu den Bruch für $\cos\gamma$ (auf drei Nachkommastellen) und prüfe, ob er als Kosinus eines Winkels möglich ist.
+#|   i = 1..10
+#|   a = ({3, 2, 5, 4, 2, 3, 5, 4, 4, 5})[i]
+#|   b = ({4, 3, 6, 4, 5, 3, 5, 7, 5, 6})[i]
+#|   c = ({8, 6, 12, 9, 9, 7, 11, 12, 6, 7})[i]
+#|   cg = ({-1.625, -1.917, -1.383, -1.531, -2.6, -1.722, -1.42, -1.411, 0.125, 0.2})[i]
+#|   e = ({2, 2, 2, 2, 2, 2, 2, 2, 1, 1})[i]
+Jemand behauptet, es gäbe ein Dreieck mit den Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne dazu den Bruch für $\cos\gamma$ (auf drei Nachkommastellen) und prüfe, ob er als Kosinus eines Winkels möglich ist. Gibt es das Dreieck?
 
 $\cos\gamma \approx$ _[{{cg}}]
+
+Dreieck vorhanden (1 = ja, 2 = nein): _[{{e}}]
 #| loesung
-$\cos\gamma = \dfrac{ {{a}}^2 + {{b}}^2 - {{c}}^2 }{ 2 \cdot {{a}} \cdot {{b}} } \approx {{cg}}$. Ein Kosinus liegt immer zwischen $-1$ und $1$; dieser Wert nicht. Das Dreieck gibt es nicht: $c$ ist größer als $a + b$.
+$\cos\gamma = \dfrac{ {{a}}^2 + {{b}}^2 - {{c}}^2 }{ 2 \cdot {{a}} \cdot {{b}} } \approx {{cg}}$. Ein Kosinus liegt immer zwischen $-1$ und $1$. Gibt es kein solches $\gamma$, gibt es das Dreieck nicht (dann ist $c$ größer als $a + b$). Liegt der Kosinus zwischen $-1$ und $1$, gibt es das Dreieck.
 ```
 
 ::: {.hint}
-Welche Werte kann ein Kosinus überhaupt annehmen? Vergleiche mit deinem Ergebnis.
+Welche Werte kann ein Kosinus überhaupt annehmen? Vergleiche mit deinem Ergebnis. Bei einem möglichen Wert gibt es das Dreieck.
 :::
 
 ## 4 · Dreiecke vollständig berechnen
@@ -226,6 +230,8 @@ Oft sind **alle** Seiten und Winkel gefragt. Mit dem Kosinussatz kommst du Schri
 **SSS** (drei Seiten): zwei Winkel mit dem Kosinussatz, der dritte mit der Winkelsumme.
 
 Rechne mit den **ungerundeten** Zwischenergebnissen und runde erst am Ende.
+
+Mit SWS und SSS lässt sich jedes Dreieck lösen, das hier vorkommt. Der **Sinussatz** wird hier nicht behandelt. Andere Angaben (z. B. zwei Winkel und eine Seite) brauchst du für diese Aufgaben nicht.
 :::
 
 ### Vorgemacht
@@ -236,7 +242,7 @@ Rechne mit den **ungerundeten** Zwischenergebnissen und runde erst am Ende.
 Im Dreieck $ABC$ ist $a = 8\,\text{cm}$, $b = 11\,\text{cm}$ und $\gamma = 40°$. Berechne $c$, $\alpha$ und $\beta$.
 
 ::: {.schritt frage="Zuerst die Seite $c$"}
-$c^2 = 8^2 + 11^2 - 2 \cdot 8 \cdot 11 \cdot \cos 40° \approx 50{,}18$, also $c \approx 7{,}1\,\text{cm}$.
+$c^2 = 8^2 + 11^2 - 2 \cdot 8 \cdot 11 \cdot \cos 40° \approx 50{,}18$, also $c \approx 7{,}1\,\text{cm}$ (angezeigt gerundet). Rechne danach mit dem **ungerundeten** Wert $c = \sqrt{50{,}18} \approx 7{,}084$ weiter, am besten im Taschenrechner-Speicher.
 :::
 
 ::: {.schritt frage="Dann $\alpha$ mit dem Kosinussatz"}
@@ -276,7 +282,7 @@ $c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot \cos {{g}}° \approx 
 ```
 
 ::: {.hint}
-Erst $c$ mit dem Kosinussatz, dann $\alpha$ mit der umgestellten Form. Die Seite $a$ liegt $\alpha$ gegenüber.
+Erst $c$ mit dem Kosinussatz, dann $\alpha$ mit der umgestellten Form. Die Seite $a$ liegt $\alpha$ gegenüber. Rechne mit dem ungerundeten $c$ weiter (Taschenrechner-Speicher), sonst weicht $\alpha$ leicht ab.
 :::
 
 **Aufgabe 2** ★★ Alle Größen
@@ -304,7 +310,7 @@ $c \approx {{c}}\,\text{cm}$ (Kosinussatz), $\alpha \approx {{al}}°$ (umgestell
 ```
 
 ::: {.hint}
-Den letzten Winkel brauchst du nicht noch einmal mit dem Kosinussatz zu rechnen: Winkelsumme.
+Den letzten Winkel brauchst du nicht noch einmal mit dem Kosinussatz zu rechnen: Winkelsumme. Rechne auch hier mit dem ungerundeten $c$ weiter (Taschenrechner-Speicher).
 :::
 
 **Aufgabe 3** ★★ Andere Ausgangswerte
@@ -333,7 +339,7 @@ $a^2 = b^2 + c^2 - 2bc\cos\alpha \approx {{a2}}$, $a \approx {{a}}\,\text{cm}$. 
 ```
 
 ::: {.hint}
-Der gegebene Winkel liegt der gesuchten Seite $a$ gegenüber. Danach fehlt noch ein Winkel mit dem Kosinussatz und einer mit der Winkelsumme.
+Der gegebene Winkel liegt der gesuchten Seite $a$ gegenüber. Danach fehlt noch ein Winkel mit dem Kosinussatz und einer mit der Winkelsumme. Zwischenergebnisse **nicht runden**, sondern ungerundet weiterrechnen.
 :::
 
 **Aufgabe 4** ★★ ⛵ Dreieckssegel

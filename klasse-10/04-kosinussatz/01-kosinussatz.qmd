@@ -18,29 +18,37 @@ Für $\gamma = 90°$ ist $\cos\gamma = 0$: Es bleibt der Satz des Pythagoras.
 
 ## 1 · Von Pythagoras zum Kosinussatz
 
-Warum gilt der Satz? Du ziehst im Dreieck die Höhe $h$ von $A$ auf die Seite $a$. Der Fußpunkt $D$ teilt $a$ in die Stücke $q$ und $a-q$. Mit dem Satz des Pythagoras in zwei rechtwinkligen Teildreiecken kommst du genau auf den Kosinussatz.
+Warum gilt der Satz? Du ziehst im Dreieck die Höhe $h$ von $A$ auf die Seite $a$ (also eine Linie von $A$, die die Seite $a$ im rechten Winkel trifft). Der Fußpunkt heißt $D$. Er teilt $a$ in zwei Stücke: Das Stück von $C$ bis $D$ nennen wir $q$, der Rest bis $B$ ist dann $a-q$. So entstehen **zwei rechtwinklige Dreiecke**, in denen du Pythagoras benutzen kannst. Das Ergebnis ist genau der Kosinussatz.
 
 ### Vorgemacht
 
 ::: {.schrittweise titel="Herleitung aus Pythagoras"}
 {{< include _svg/herleitung.html >}}
 
-Wir wollen $c^2$ aus $a$, $b$ und $\gamma$ ausdrücken.
+Wir wollen $c^2$ aus $a$, $b$ und $\gamma$ ausdrücken. Dazu brauchen wir $h$ und $q$ nur als Hilfsgrößen. Am Ende kommen sie nicht mehr vor.
 
 ::: {.schritt frage="Pythagoras im Dreieck ABD?"}
-Das Dreieck $ABD$ hat bei $D$ einen rechten Winkel: $c^2 = h^2 + (a-q)^2 = h^2 + a^2 - 2aq + q^2$.
+Das Dreieck $ABD$ hat bei $D$ einen rechten Winkel. Die Seite $c$ ist die Hypotenuse, die Katheten sind $h$ und $a-q$: $c^2 = h^2 + (a-q)^2$.
+
+::: {.warum}
+Die Klammer $(a-q)^2$ löst du mit der **zweiten binomischen Formel** auf: $(a-q)^2 = a^2 - 2aq + q^2$. Das Mittelglied ist doppelt das Produkt beider Zahlen, mit Minus. Also ist $c^2 = h^2 + a^2 - 2aq + q^2$.
+:::
 :::
 
 ::: {.schritt frage="Pythagoras im Dreieck ADC?"}
-Auch dort ist bei $D$ ein rechter Winkel: $b^2 = h^2 + q^2$.
+Auch dort ist bei $D$ ein rechter Winkel. Hypotenuse ist $b$, die Katheten sind $h$ und $q$: $b^2 = h^2 + q^2$.
 :::
 
 ::: {.schritt frage="Was passiert, wenn du beides zusammensetzt?"}
-Aus dem ersten Schritt wird $c^2 = a^2 - 2aq + (h^2 + q^2) = a^2 + b^2 - 2aq$.
+In $c^2 = h^2 + a^2 - 2aq + q^2$ steht die Summe $h^2 + q^2$. Die ist nach dem zweiten Schritt gleich $b^2$. Also: $c^2 = a^2 + b^2 - 2aq$. Die Höhe $h$ ist damit verschwunden.
 :::
 
 ::: {.schritt frage="Wie kommt der Winkel $\gamma$ hinein?"}
-Im Dreieck $ADC$ ist $q$ die Ankathete von $\gamma$: $q = b\cos\gamma$. Eingesetzt: $c^2 = a^2 + b^2 - 2ab\cos\gamma$. Bei $\gamma = 90°$ liegt $D$ auf $C$, es ist $q = 0$ und $c^2 = a^2 + b^2$.
+Im Dreieck $ADC$ ist $q$ die **Ankathete** von $\gamma$ und $b$ die Hypotenuse. Aus $\cos\gamma = \frac{q}{b}$ folgt $q = b\cos\gamma$. Das setzt du für $q$ ein: $c^2 = a^2 + b^2 - 2a \cdot b\cos\gamma = a^2 + b^2 - 2ab\cos\gamma$. Bei $\gamma = 90°$ liegt $D$ auf $C$, es ist $q = 0$ und $c^2 = a^2 + b^2$.
+
+::: {.warum}
+**Und bei stumpfem $\gamma$?** Dann liegt $D$ nicht mehr auf der Seite $a$, sondern **außerhalb**, auf der Verlängerung von $a$ über $C$ hinaus. Die Rechnung läuft genauso, nur ist das Stück $CD$ jetzt $q = -b\cos\gamma$ und $c^2 = h^2 + (a+q)^2$. Weil der Kosinus eines stumpfen Winkels negativ ist, ist $-b\cos\gamma$ eine positive Länge. Am Ende steht wieder dieselbe Formel $c^2 = a^2 + b^2 - 2ab\cos\gamma$. Das Minus vor $2ab\cos\gamma$ bleibt, und der negative Kosinus macht den Term insgesamt positiv.
+:::
 :::
 
 :::
@@ -73,16 +81,19 @@ Der Term $-2ab\cos\gamma$ fällt bei $\gamma = 90°$ weg.
 
 **Aufgabe 2** ★ Der Kosinussatz ohne Zahlen
 
-Fehlt im Kosinussatz der Term $-2ab\cos\gamma$, gilt der Satz des … ?
+Fehlt im Kosinussatz der Term $-2ab\cos\gamma$, gilt ein bekannter Satz. Welcher? Gib die Nummer ein:
+
+1 = Satz des Thales, 2 = Satz des Pythagoras, 3 = Höhensatz
 
 ```{math-exercise}
 #| label: k10-kos-5
-#| mode: string_ci
-__[Pythagoras]
+#| mode: numeric
+#| tolerance: 0.01
+Nummer: _[2]
 ```
 
 ::: {.hint}
-Bei welchem Winkel ist $\cos\gamma = 0$?
+Bei welchem Winkel ist $\cos\gamma = 0$? Dann hast du ein rechtwinkliges Dreieck und die Summe der Kathetenquadrate.
 :::
 
 ::: {.solution}
@@ -136,7 +147,7 @@ $c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot (-0{,}5) = {{a*a}} + 
 Der Kosinus ist negativ, also wird aus dem Minus vor $2ab\cos\gamma$ ein Plus.
 :::
 
-**Aufgabe 5** ★★ Andere Buchstaben
+**Aufgabe 5** ★ Andere Buchstaben
 
 {{< include _svg/beet.html >}}
 
@@ -186,14 +197,15 @@ $a^2 + b^2 = {{a*a+b*b}}$ und $c^2 = {{c*c}}$. Nach dem Kosinussatz ist $a^2 + b
 Stelle den Kosinussatz nach $a^2 + b^2 - c^2$ um. Bei $\gamma = 90°$ ist $c^2 = a^2 + b^2$.
 :::
 
-**Aufgabe 7** ★★ 🌷 Dreieckiges Beet
+**Aufgabe 7** ★★ 🌷 Dreieckiges Beet: Welche Kante ist am längsten?
 
-{{< include _svg/beet.html >}}
+{{< include _svg/beet2.html >}}
 
 ```{math-exercise}
 #| label: k10-kos-idee-6
 #| mode: numeric
 #| tolerance: 0.01
+#| field-labels: Länge r, längste Kante (1 = p, 2 = q, 3 = r)
 #| zufall: |
 #|   i = 1..8
 #|   p = ({3, 5, 6, 3, 8, 5, 6, 10})[i]
@@ -201,15 +213,18 @@ Stelle den Kosinussatz nach $a^2 + b^2 - c^2$ um. Bei $\gamma = 90°$ ist $c^2 =
 #|   g = ({120, 120, 120, 60, 60, 60, 60, 120})[i]
 #|   cg = ({-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5})[i]
 #|   r = ({7, 7, 14, 7, 7, 7, 14, 14})[i]
-Ein dreieckiges Beet hat zwei Kanten von $p = {{p}}\,\text{m}$ und $q = {{q}}\,\text{m}$. Sie schließen an der Ecke $R$ einen Winkel von ${{g}}°$ ein. Wie lang ist die dritte Kante $r$? Es gilt $\cos {{g}}° = {{cg}}$.
+#|   l = ({3, 3, 3, 2, 1, 2, 2, 3})[i]
+Ein dreieckiges Beet hat zwei Kanten von $p = {{p}}\,\text{m}$ und $q = {{q}}\,\text{m}$. Sie schließen an der Ecke $R$ einen Winkel von ${{g}}°$ ein. Es gilt $\cos {{g}}° = {{cg}}$. Berechne die dritte Kante $r$ und entscheide, welche der drei Kanten am längsten ist.
 
 $r =$ _[{{r}}] m
+
+Längste Kante (1 = $p$, 2 = $q$, 3 = $r$): _[{{l}}]
 #| loesung
-$r^2 = {{p}}^2 + {{q}}^2 - 2 \cdot {{p}} \cdot {{q}} \cdot ({{cg}}) = {{r*r}}$, also $r = {{r}}\,\text{m}$.
+$r^2 = {{p}}^2 + {{q}}^2 - 2 \cdot {{p}} \cdot {{q}} \cdot ({{cg}}) = {{r*r}}$, also $r = {{r}}\,\text{m}$. Die längste Kante hat die Nummer {{l}}. Sie liegt dem größten Winkel gegenüber.
 ```
 
 ::: {.hint}
-Welcher Winkel liegt der gesuchten Kante gegenüber? Das ist der eingeschlossene Winkel.
+Welcher Winkel liegt der gesuchten Kante gegenüber? Das ist der eingeschlossene Winkel. Vergleiche am Ende die drei Längen.
 :::
 
 ## 2 · Die dritte Seite berechnen (zwei Seiten und der Winkel dazwischen)
@@ -221,6 +236,10 @@ Kennst du **zwei Seiten und den eingeschlossenen Winkel** (SWS), liegt das Dreie
 2. Einsetzen: $c^2 = a^2 + b^2 - 2ab\cos\gamma$.
 3. $c^2$ ausrechnen (Produkt $2ab\cos\gamma$ zuerst, dann subtrahieren).
 4. **Wurzel ziehen** und runden.
+
+**Stumpfe Winkel (zwischen 90° und 180°):** Ihr Kosinus ist **negativ**. Das gibt der Taschenrechner von selbst aus, z. B. $\cos 120° = -0{,}5$ und $\cos 130° \approx -0{,}6428$. (Auf dem Einheitskreis liegt der Punkt zu einem stumpfen Winkel links von der senkrechten Achse, deshalb ist seine $x$-Koordinate, der Kosinus, negativ.) Dadurch wird $-2ab\cos\gamma$ **positiv**, und $c$ ist größer als $\sqrt{a^2+b^2}$. Setze den negativen Kosinus immer in Klammern ein.
+
+**Welche Angaben?** Hier rechnest du nur mit **SWS** (zwei Seiten und der eingeschlossene Winkel) und **SSS** (alle drei Seiten, nächste Lektion). Der **Sinussatz** wird hier nicht behandelt. Andere Angaben (z. B. zwei Winkel und eine Seite) brauchst du für diese Aufgaben nicht.
 :::
 
 ### Vorgemacht
@@ -240,6 +259,25 @@ $c^2 = 6^2 + 9^2 - 2 \cdot 6 \cdot 9 \cdot \cos 50° \approx 36 + 81 - 69{,}42 =
 
 ::: {.schritt frage="Wurzel ziehen"}
 $c = \sqrt{47{,}58} \approx 6{,}9\,\text{cm}$. Runde erst am Ende.
+:::
+
+:::
+
+::: {.schrittweise titel="Mit stumpfem Winkel"}
+{{< include _svg/stumpf.html >}}
+
+Im Dreieck $ABC$ ist $a = 6\,\text{cm}$, $b = 9\,\text{cm}$ und $\gamma = 130°$. Berechne $c$.
+
+::: {.schritt frage="Was gibt der Taschenrechner für $\cos 130°$?"}
+$\cos 130° \approx -0{,}6428$. Der Kosinus ist **negativ**, weil $130°$ größer als $90°$ ist. Tippe den Winkel im Modus DEG ein und lies das Minuszeichen mit.
+:::
+
+::: {.schritt frage="Einsetzen: was passiert mit dem Minus?"}
+$c^2 = 6^2 + 9^2 - 2 \cdot 6 \cdot 9 \cdot (-0{,}6428) = 36 + 81 + 69{,}42 = 186{,}42$. Minus mal minus ergibt plus: Der Term wird hier **addiert**.
+:::
+
+::: {.schritt frage="Wurzel ziehen"}
+$c = \sqrt{186{,}42} \approx 13{,}7\,\text{cm}$. Das ist mehr als $\sqrt{6^2+9^2} \approx 10{,}8$, wie bei einem stumpfen Winkel zu erwarten.
 :::
 
 :::
@@ -385,7 +423,7 @@ a) $c \approx 3{,}2$; b) $c \approx 5{,}7$; c) $c \approx 8{,}2$; d) $c \approx 
 
 {{< include _svg/wanderer.html >}}
 
-Zwei Wanderer starten am selben Punkt $S$. Einer geht $3\,\text{km}$ nach Norden, der andere $4\,\text{km}$ in eine Richtung, die mit der ersten Richtung einen Winkel von $120°$ einschließt. Wie weit sind sie dann voneinander entfernt?
+Zwei Wanderer starten am selben Punkt $S$. Einer geht $3\,\text{km}$ nach Norden, der andere $4\,\text{km}$ in eine Richtung, die mit der ersten Richtung einen Winkel von $120°$ einschließt (stumpfer Winkel, siehe Skizze). Wie weit sind sie dann voneinander entfernt?
 
 ```{math-exercise}
 #| label: k10-kos-4

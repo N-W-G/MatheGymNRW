@@ -63,16 +63,16 @@ a) $c^2 = 64 + 121 - 2 \cdot 8 \cdot 11 \cdot \cos 40° \approx 50{,}18$. b) $c 
 #| thema: klasse-10/04-kosinussatz/01-kosinussatz
 #| mode: numeric
 #| tolerance: 0.15
-#| field-labels: cos 125°, c
+#| field-labels: c², c
 Im Dreieck $ABC$ ist $a = 6\,\text{cm}$, $b = 9\,\text{cm}$ und $\gamma = 125°$.
 
-a) $\cos 125° \approx$ _[-0.5736] (auf vier Nachkommastellen)
+a) $c^2 \approx$ _[178.9] cm² (auf eine Nachkommastelle)
 
 b) $c \approx$ _[13.4] cm
 ```
 
 ::: {.solution}
-a) $\cos 125° \approx -0{,}5736$. b) $c^2 = 36 + 81 + 2 \cdot 6 \cdot 9 \cdot 0{,}5736 \approx 178{,}9$, $c \approx 13{,}4\,\text{cm}$.
+a) $\cos 125° \approx -0{,}5736$, also $c^2 = 36 + 81 + 2 \cdot 6 \cdot 9 \cdot 0{,}5736 \approx 178{,}9$. b) $c \approx 13{,}4\,\text{cm}$.
 :::
 
 **Aufgabe 4 – Spitz, rechtwinklig oder stumpf?** (2 P.)
@@ -102,16 +102,16 @@ Dreieck 1: $a^2 + b^2 = 25 < 36 = c^2$, also stumpf, $\gamma > 90°$. Dreieck 2:
 #| thema: klasse-10/04-kosinussatz/02-winkel-berechnen
 #| mode: numeric
 #| tolerance: 0.15
-#| field-labels: cos γ, γ
+#| field-labels: γ, α
 Ein Dreieck hat die Seiten $a = 7\,\text{cm}$, $b = 9\,\text{cm}$ und $c = 12\,\text{cm}$.
 
-a) $\cos\gamma \approx$ _[-0.1111] (auf vier Nachkommastellen)
+a) $\gamma \approx$ _[96.4]° (gegenüber von $c$)
 
-b) $\gamma \approx$ _[96.4]°
+b) $\alpha \approx$ _[35.4]° (gegenüber von $a$)
 ```
 
 ::: {.solution}
-a) $\cos\gamma = \dfrac{49 + 81 - 144}{2 \cdot 7 \cdot 9} = \dfrac{-14}{126} \approx -0{,}1111$. b) $\gamma = \cos^{-1}(-0{,}1111) \approx 96{,}4°$.
+a) $\cos\gamma = \dfrac{49 + 81 - 144}{2 \cdot 7 \cdot 9} \approx -0{,}1111$, also $\gamma \approx 96{,}4°$. b) $\cos\alpha = \dfrac{81 + 144 - 49}{2 \cdot 9 \cdot 12} \approx 0{,}8148$, also $\alpha \approx 35{,}4°$.
 :::
 
 **Aufgabe 6 – Dreieck vollständig berechnen** (3 P.)

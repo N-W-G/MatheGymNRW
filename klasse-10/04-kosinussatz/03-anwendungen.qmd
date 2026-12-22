@@ -141,7 +141,7 @@ $\beta$ liegt $AC = {{d}}$ gegenüber: $\cos\beta = \dfrac{ {{s2}}^2 + {{s1}}^2 
 ```
 
 ::: {.hint}
-Erst den Innenwinkel $\beta$ berechnen, dann die Kursänderung als Ergänzung zu $180°$ bestimmen.
+Erst den Innenwinkel $\beta$ berechnen, dann die Kursänderung als Ergänzung zu $180°$ bestimmen. Rechne mit dem ungerundeten $\beta$ weiter (Taschenrechner-Speicher), sonst weicht das Ergebnis leicht ab.
 :::
 
 ## 6 · Gemischte Sachaufgaben – entscheide selbst
@@ -194,7 +194,7 @@ Rechter Winkel zwischen Boden und Wand: $h^2 = {{l}}^2 - {{x}}^2$, also $h = {{h
 ```
 
 ::: {.hint}
-Gibt es einen rechten Winkel? Dann genügt ein einfacheres Verfahren.
+Zeichne eine Skizze und trage die gegebenen Größen ein.
 :::
 
 **Aufgabe 2** ★★ 🥾 Zwei Wanderwege
@@ -218,7 +218,7 @@ Kein rechter Winkel, zwei Seiten und der eingeschlossene Winkel: $c^2 = {{a}}^2 
 ```
 
 ::: {.hint}
-Skizze machen: Welche Größen sind gegeben, und liegt ein rechter Winkel vor?
+Zeichne eine Skizze und trage alle gegebenen Größen ein. Überlege, was gegeben und was gesucht ist.
 :::
 
 **Aufgabe 3** ★★ 🚩 Wimpel
@@ -242,7 +242,7 @@ Alle drei Seiten sind bekannt (SSS): $\cos\gamma = \dfrac{ {{a}}^2 + {{b}}^2 - {
 ```
 
 ::: {.hint}
-Der gesuchte Winkel liegt der dritten Seite gegenüber.
+Zeichne eine Skizze und markiere, was gegeben und was gesucht ist.
 :::
 
 **Aufgabe 4** ★★ ♿ Rampe
@@ -250,13 +250,13 @@ Der gesuchte Winkel liegt der dritten Seite gegenüber.
 ```{math-exercise}
 #| label: k10-kos-gem-4
 #| mode: numeric
-#| tolerance: 0.02
+#| tolerance: 0.01
 #| zufall: |
 #|   i = 1..10
-#|   l = ({8, 4, 6, 3, 5, 4, 5, 3, 5, 5})[i]
-#|   w = ({8, 12, 8, 10, 12, 6, 6, 6, 10, 8})[i]
-#|   h = ({1.11, 0.83, 0.84, 0.52, 1.04, 0.42, 0.52, 0.31, 0.87, 0.7})[i]
-Eine Rampe ist ${{l}}\,\text{m}$ lang und steigt unter ${{w}}°$ an. Welchen Höhenunterschied überwindet sie (auf $0{,}01\,\text{m}$)?
+#|   l = ({6, 8, 10, 5, 12, 7, 9, 6, 10, 8})[i]
+#|   w = ({2, 3, 2.5, 3, 2, 3, 2.5, 2, 3, 3.4})[i]
+#|   h = ({0.21, 0.42, 0.44, 0.26, 0.42, 0.37, 0.39, 0.21, 0.52, 0.47})[i]
+Eine Rampe ist ${{l}}\,\text{m}$ lang und steigt unter ${{w}}°$ an (barrierefrei sind höchstens $6\,\%$ Steigung erlaubt, das sind etwa $3{,}4°$). Welchen Höhenunterschied überwindet sie (auf $0{,}01\,\text{m}$)?
 
 $h \approx$ _[{{h}}] m
 #| loesung
@@ -264,7 +264,7 @@ Rechtwinkliges Dreieck mit Hypotenuse ${{l}}\,\text{m}$ und Gegenkathete $h$: $h
 ```
 
 ::: {.hint}
-Der Winkel zur Waagerechten und eine Seite im rechtwinkligen Dreieck: Welche Funktion verbindet Gegenkathete und Hypotenuse?
+Zeichne eine Skizze der Rampe und trage die gegebenen Größen ein.
 :::
 
 **Aufgabe 5** ★★ 🪜 Treppe
@@ -287,7 +287,7 @@ Rechtwinkliges Dreieck mit den Katheten ${{h}}\,\text{m}$ und ${{l}}\,\text{m}$:
 ```
 
 ::: {.hint}
-Beide Katheten sind bekannt, ein Winkel ist gesucht.
+Zeichne eine Skizze der Treppe und markiere, was gegeben und was gesucht ist.
 :::
 
 **Aufgabe 6** ★★★ ⛺ Zeltgiebel (zwei Schritte)
@@ -310,11 +310,11 @@ Ein Zeltdach ist im Querschnitt ein gleichschenkliges Dreieck mit zwei Schenkeln
 
 Breite $\approx$ _[{{base}}] m  Höhe $\approx$ _[{{hh}}] m
 #| loesung
-Breite mit dem Kosinussatz: $g^2 = {{s}}^2 + {{s}}^2 - 2 \cdot {{s}} \cdot {{s}} \cdot \cos {{g}}°$, also $g \approx {{base}}\,\text{m}$. Die Höhe teilt das Dreieck in zwei rechtwinklige Dreiecke: $h = {{s}} \cdot \cos {{gh}}° \approx {{hh}}\,\text{m}$.
+Breite mit dem Kosinussatz: $w^2 = {{s}}^2 + {{s}}^2 - 2 \cdot {{s}} \cdot {{s}} \cdot \cos {{g}}°$, also $w \approx {{base}}\,\text{m}$ (Grundseite $w$). Die Höhe teilt das Dreieck in zwei rechtwinklige Dreiecke: $h = {{s}} \cdot \cos {{gh}}° \approx {{hh}}\,\text{m}$.
 ```
 
 ::: {.hint}
-Die Höhe halbiert die Grundseite und den Öffnungswinkel. Zwei Wege führen zur Breite: Kosinussatz oder das halbe rechtwinklige Dreieck.
+Zeichne eine Skizze des Querschnitts. Die Aufgabe hat zwei Teile: Breite und Höhe. Überlege für jeden Teil, welches Dreieck du nutzt.
 :::
 
 **Aufgabe 7** ⭐ Knobelaufgabe: Wie groß, wie klein?
