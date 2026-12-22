@@ -1,13 +1,264 @@
 ---
 title: "Monotonie und Extrempunkte"
-description: "Hoch- und Tiefpunkte mit der Ableitung finden."
+description: "Wo steigt eine Funktion, wo liegen Hoch- und Tiefpunkte? Von Hand, mit CAS oder mit Python."
 engine: markdown
 ---
 
+Du untersuchst Funktionen nach festen **Verfahren**. Wichtiger als schnelles Rechnen ist: Du weißt, was jeder Schritt tut und warum. Das Rechnen kann auch der Taschenrechner (CAS) oder ein Python-Programm übernehmen – wähle oben deinen Lösungsweg. Python ist freiwillig.
+
+## 1 · Monotonie
+
+Stell dir den Graphen als Wanderweg vor, den du von links nach rechts gehst. Geht es bergauf, ist die Steigung $f'(x)$ positiv, bergab ist sie negativ. Die Steigung kann ihr Vorzeichen nur dort ändern, wo $f'$ eine Nullstelle hat (bei ganzrationalen Funktionen). Deshalb genügt **ein Testwert je Abschnitt**.
+
 ::: {.merke}
-- $f'(x) > 0$: $f$ steigt; $\;f'(x) < 0$: $f$ fällt.
-- **Notwendige Bedingung** für einen Extrempunkt: $f'(x_E) = 0$.
-- **Hinreichend**: $f'$ wechselt das Vorzeichen (von $+$ nach $-$: **Hochpunkt**, von $-$ nach $+$: **Tiefpunkt**) – oder: $f''(x_E) < 0$ → Hochpunkt, $f''(x_E) > 0$ → Tiefpunkt.
+**Monotonie-Verfahren:** $f'$ bilden → $f'(x) = 0$ lösen → je Intervall dazwischen einen Testwert in $f'$ einsetzen.
+
+$f'(x) \gt 0$: $f$ steigt. $\;f'(x) \lt 0$: $f$ fällt.
+:::
+
+### Vorgemacht
+
+In welchen Intervallen steigt $f(x) = x^3 - 3x^2$, wo fällt die Funktion?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Monotonie von Hand"}
+Gesucht: Vorzeichen von $f'$.
+
+::: {.schritt frage="Welche Funktion gibt die Steigung an?"}
+$f'(x) = 3x^2 - 6x = 3x(x - 2)$
+:::
+
+::: {.schritt frage="Wo kann sich das Vorzeichen ändern?"}
+$f'(x) = 0$ bei $x = 0$ und $x = 2$. Das ergibt drei Intervalle.
+:::
+
+::: {.schritt frage="Welche Testwerte bieten sich an?"}
+$f'(-1) = 9 \gt 0$, $\;f'(1) = -3 \lt 0$, $\;f'(3) = 9 \gt 0$
+:::
+
+::: {.schritt}
+$f$ **steigt** für $x \lt 0$, **fällt** für $0 \lt x \lt 2$ und **steigt** für $x \gt 2$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Ableiten: {{< tr ableitung "x^3-3x^2" x menue=true >}}
+2. Nullstellen der Ableitung: {{< tr zeros "3x^2-6x" x >}} liefert $0$ und $2$.
+3. Wo ist die Steigung positiv? {{< tr solve "3x^2-6x>0" x >}} liefert $x \lt 0$ oder $x \gt 2$.
+
+Kontrolle mit dem Graphen: {{< tr graph "x^3-3x^2" >}}
+:::
+
+::::: {.weg-python}
+Das Programm macht genau dasselbe wie du von Hand: ableiten, Nullstellen suchen, je Intervall einen Testwert einsetzen. Führe es aus und vergleiche die Ausgabe mit deiner Rechnung.
+
+:::: {.py-aufgabe}
+Schreibe die Funktion `verhalten` fertig: Sie bekommt die Steigung an einem Testwert und gibt `"steigt"` oder `"fällt"` zurück. Mit „Prüfen“ läuft das Programm samt Tests.
+
+```{py-exercise}
+#| label: k11-kurv-py-mon
+import sympy
+x = sympy.symbols('x', real=True)
+f = x**3 - 3*x**2
+f1 = sympy.diff(f, x)
+stellen = sorted(sympy.solve(f1, x))
+print("f'(x) =", f1, "   Nullstellen:", stellen)
+
+def verhalten(steigung):
+    # gib "steigt" oder "fällt" zurück
+    pass
+
+testwerte = [stellen[0] - 1, (stellen[0] + stellen[1]) / 2, stellen[1] + 1]
+for t in testwerte:
+    print("Testwert", t, ":", f1.subs(x, t), verhalten(f1.subs(x, t)))
+
+## TESTS ##
+assert verhalten(9) == "steigt", "Bei positiver Steigung steigt f"
+assert verhalten(-3) == "fällt", "Bei negativer Steigung fällt f"
+```
+::::
+
+:::: {.py-frei}
+```{pyodide-python}
+import sympy
+x = sympy.symbols('x', real=True)
+f = x**3 - 3*x**2
+f1 = sympy.diff(f, x)
+stellen = sorted(sympy.solve(f1, x))
+print("f'(x) =", f1, "   Nullstellen:", stellen)
+
+testwerte = [stellen[0] - 1, (stellen[0] + stellen[1]) / 2, stellen[1] + 1]
+for t in testwerte:
+    s = f1.subs(x, t)
+    print("Testwert", t, ": Steigung", s, "steigt" if s > 0 else "fällt")
+```
+Ändere danach `f` in eine eigene Funktion dritten Grades und lies die Ausgabe neu.
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k11-kd-ext-4
+Für welche $x$ steigt $f(x) = x^2 - 4x$?
+
+Für $x \gt$ _[2]
+```
+
+::: {.hint}
+Bilde $f'$ und frage, ab wann die Steigung positiv ist.
+:::
+
+::: {.solution}
+$f'(x) = 2x - 4 \gt 0$ genau für $x \gt 2$.
+:::
+
+**Aufgabe 2** ★ Die Parabel nach unten
+
+```{math-exercise}
+#| label: k11-kurv-mon-1
+#| zufall: |
+#|   a = 2..9
+#|   b = 2*a
+#|   c = 1..9
+Für welche $x$ steigt $f(x) = -x^2 + {{b}}x + {{c}}$?
+
+Für $x \lt$ _[{{a}}]
+#| loesung
+$f'(x) = -2x + {{b}} \gt 0$ genau für $x \lt {{a}}$.
+```
+
+**Aufgabe 3** ★★ Testwerte ablesen
+
+```{math-exercise}
+#| label: k11-kurv-mon-2
+#| mode: string_ci
+#| field-labels: links, Mitte, rechts
+#| zufall: |
+#|   p = 1..4
+#|   q = 5..9
+#|   v = {1, -1}
+#|   vz = v > 0 and "" or "-"
+#|   l = v > 0 and "s" or "f"
+#|   m = v > 0 and "f" or "s"
+Gegeben ist die Ableitung $f'(x) = {{vz}}(x - {{p}})(x - {{q}})$. Trage je Intervall **s** (f steigt) oder **f** (f fällt) ein.
+
+$x \lt {{p}}$: _[{{l}}], $\;{{p}} \lt x \lt {{q}}$: _[{{m}}], $\;x \gt {{q}}$: _[{{l}}]
+#| loesung
+Setze je Intervall einen Testwert in $f'$ ein. Ergebnis: links {{l}}, in der Mitte {{m}}, rechts {{l}} (s = steigt, f = fällt).
+```
+
+::: {.hint}
+Wähle in jedem Intervall eine Zahl und bestimme nur das Vorzeichen jeder Klammer. Achte auf ein Minus vor dem Produkt.
+:::
+
+**Aufgabe 4** ★★ Das fallende Intervall
+
+```{math-exercise}
+#| label: k11-kurv-mon-3
+#| field-labels: Anfang, Ende
+#| zufall: |
+#|   p = 1..3
+#|   q = {5, 7}
+#|   bedingung: (p + q) % 2 == 0
+#|   k = 3*(p+q)//2
+#|   m = 3*p*q
+Die Funktion $f(x) = x^3 - {{k}}x^2 + {{m}}x$ fällt genau in einem Intervall. Gib seine Grenzen an.
+
+von _[{{p}}] bis _[{{q}}]
+#| loesung
+$f'(x) = 3x^2 - {{2*k}}x + {{m}} = 0$ bei $x = {{p}}$ und $x = {{q}}$. Dazwischen ist $f'$ negativ.
+```
+
+::: {.hint}
+Die Grenzen sind die Nullstellen der Ableitung (pq-Formel oder CAS).
+:::
+
+**Aufgabe 5** ★★ Verfahren ordnen
+
+Bringe die Schritte des Monotonie-Verfahrens in die richtige Reihenfolge (Buchstaben eintragen).
+
+```{math-exercise}
+#| label: k11-kurv-mon-4
+#| mode: string_ci
+#| field-labels: 1. Schritt, 2. Schritt, 3. Schritt, 4. Schritt
+A: In jedem Intervall einen Testwert in $f'$ einsetzen.
+
+B: Die Gleichung $f'(x) = 0$ lösen.
+
+C: Aus den Vorzeichen „steigt“ oder „fällt“ ablesen.
+
+D: Die Ableitung $f'$ bilden.
+
+Reihenfolge: _[D], _[B], _[A], _[C]
+```
+
+::: {.solution}
+D, B, A, C: ableiten, Nullstellen suchen, testen, ablesen.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+Tom untersucht $f(x) = x^3 - 12x$:
+
+1. $f'(x) = 3x^2 - 12$
+2. $f'(x) = 0$ bei $x = -2$ und $x = 2$
+3. Testwert $0$: $f(0) = 0$, also weder steigend noch fallend
+4. Testwerte außen: $f'(\pm 3) = 15 \gt 0$, also steigt $f$ außen
+
+```{math-exercise}
+#| label: k11-kurv-mon-5
+#| field-labels: Zeile, richtiger Wert
+In welcher Zeile steckt der Fehler? _[3]
+
+Welchen Wert hätte Tom dort berechnen müssen? _[-12]
+```
+
+::: {.hint}
+Welche Funktion liefert die Steigung?
+:::
+
+::: {.solution}
+Zeile 3: Testwerte gehören in $f'$, nicht in $f$. $f'(0) = -12 \lt 0$, also fällt $f$ zwischen $-2$ und $2$.
+:::
+
+**Aufgabe 7** ★★★ 🌡️ Gewächshaus
+
+Die Temperatur im Gewächshaus (in °C) wird für $0 \le t \le 12$ (Stunden seit 6 Uhr) durch $T(t) = -0{,}1t^3 + 1{,}8t^2 - 6t + 20$ beschrieben.
+
+```{math-exercise}
+#| label: k11-kurv-mon-6
+#| field-labels: von t, bis t, Anstieg in °C
+In welchem Zeitraum steigt die Temperatur? von $t =$ _[2] bis $t =$ _[10]
+
+Um wie viel Grad steigt sie in diesem Zeitraum? _[25.6]
+```
+
+::: {.hint}
+Löse $T'(t) = 0$. Für den Anstieg vergleichst du zwei Funktionswerte von $T$.
+:::
+
+::: {.solution}
+::: {.weg-hand}
+$T'(t) = -0{,}3t^2 + 3{,}6t - 6 = 0 \Rightarrow t^2 - 12t + 20 = 0$, also $t = 2$ oder $t = 10$. $T(10) - T(2) = 40 - 14{,}4 = 25{,}6$.
+:::
+::: {.weg-tr}
+{{< tr solve "-0.3t^2+3.6t-6=0" t >}} liefert $2$ und $10$. Danach $T$ als Funktion eingeben und $T(10) - T(2)$ ausrechnen: $25{,}6$.
+:::
+:::
+
+## 2 · Extrempunkte
+
+Am Gipfel und in der Talsohle ist der Weg für einen Moment waagerecht. Das Suchverfahren hat deshalb zwei Stufen: erst **Kandidaten** sammeln, dann jeden Kandidaten **prüfen**.
+
+::: {.merke}
+- **Notwendig:** $f'(x_E) = 0$ (liefert nur Kandidaten).
+- **Hinreichend:** $f'$ wechselt das Vorzeichen (von $+$ nach $-$: **Hochpunkt**, von $-$ nach $+$: **Tiefpunkt**).
+- Oder: $f''(x_E) \lt 0$ → Hochpunkt, $f''(x_E) \gt 0$ → Tiefpunkt. Bei $f''(x_E) = 0$: Vorzeichenwechsel prüfen.
+- $y$-Wert: in $f$ einsetzen.
 :::
 
 ```{plotter}
@@ -17,118 +268,252 @@ engine: markdown
 f(x) = x^3 - 3x^2 + 2
 ```
 
-## Vorgemacht
+### Vorgemacht
 
-::: {.schrittweise titel="Extrempunkte bestimmen"}
 Bestimme die Extrempunkte von $f(x) = x^3 - 12x$.
 
+::: {.weg-hand}
+::: {.schrittweise titel="Extrempunkte bestimmen"}
+Ziel: alle Hoch- und Tiefpunkte.
+
 ::: {.schritt frage="Was brauchst du, um waagerechte Tangenten zu finden?"}
-**Ableitungen bilden:** $\;f'(x) = 3x^2 - 12,\quad f''(x) = 6x$
+$f'(x) = 3x^2 - 12,\quad f''(x) = 6x$
 :::
 
 ::: {.schritt}
-**Notwendige Bedingung** $f'(x) = 0$: $\;3x^2 - 12 = 0 \;\Rightarrow\; x^2 = 4$, also $x = -2$ oder $x = 2$.
+$3x^2 - 12 = 0$, also $x = -2$ oder $x = 2$.
 
 ::: {.warum}
-An einem Hoch- oder Tiefpunkt ist die Tangente waagerecht, also die Steigung $0$. Das sind nur **Kandidaten** – auch ein Sattelpunkt hat Steigung $0$.
+Die Tangente ist dort waagerecht. Das sind nur **Kandidaten** – auch ein Sattelpunkt hat Steigung $0$.
 :::
 :::
 
 ::: {.schritt frage="Woran erkennst du, ob es ein Hoch- oder Tiefpunkt ist?"}
-**Hinreichende Bedingung** mit $f''$:
-$f''(-2) = -12 < 0$ → **Hochpunkt**, $\;f''(2) = 12 > 0$ → **Tiefpunkt**
-
-::: {.warum}
-$f'' < 0$ heißt: Der Graph ist dort rechtsgekrümmt (wie ein Hügel) – also ein Hochpunkt.
-:::
+$f''(-2) = -12 \lt 0$ → Hochpunkt, $\;f''(2) = 12 \gt 0$ → Tiefpunkt
 :::
 
 ::: {.schritt}
-**y-Werte** durch Einsetzen in $f$ (nicht in $f'$!):
-$f(-2) = -8 + 24 = 16$, $\;f(2) = 8 - 24 = -16$
-
-**Ergebnis:** $H(-2 \mid 16)$, $\;T(2 \mid -16)$
+$f(-2) = 16$, $\;f(2) = -16$. **Ergebnis:** $H(-2 \mid 16)$, $\;T(2 \mid -16)$
+:::
 :::
 :::
 
-## Deine Aufgaben
+::: {.weg-tr}
+1. Kandidaten: {{< tr solve "3x^2-12=0" x >}}
+2. Prüfen mit der Steigung der Ableitung, also $f''$: {{< tr ableitung-stelle "3x^2-12" x -2 menue=true >}} ergibt $-12$ → Hochpunkt.
+3. $y$-Werte: {{< tr graph "x^3-12x" >}}, dann $f1(-2)$ und $f1(2)$ aufrufen.
+4. Direkt auf einem Abschnitt suchen: {{< tr fmin "x^3-12x" x 0 4 >}} liefert die Stelle des Minimums.
 
-**Aufgabe 1:** Bestimme die Extremstellen von $f(x) = x^3 - 3x^2 + 2$ (siehe Plotter).
+Ohne die Grenzen sucht das CAS das kleinste Ergebnis überhaupt – bei Funktionen dritten Grades gibt es das nicht.
+:::
+
+::::: {.weg-python}
+Erst ausführen, dann die Ausgabe deuten: Welche Zeile ist der Hochpunkt, welche der Tiefpunkt?
+
+:::: {.py-aufgabe}
+Ergänze `extremstellen(f)`: Die Funktion gibt zwei Listen zurück, erst die Hochstellen, dann die Tiefstellen. Die erste Hälfte ist schon fertig.
+
+```{py-exercise}
+#| label: k11-kurv-py-ext
+import sympy
+x = sympy.symbols('x', real=True)
+
+def extremstellen(f):
+    f1 = sympy.diff(f, x)
+    f2 = sympy.diff(f1, x)
+    hoch, tief = [], []
+    for s in sorted(sympy.solve(f1, x)):
+        print("Kandidat", s, " f'' =", f2.subs(x, s))
+        # sortiere s in hoch oder tief ein
+    return hoch, tief
+
+print(extremstellen(x**3 - 12*x))
+
+## TESTS ##
+assert extremstellen(x**3 - 12*x) == ([-2], [2]), "x^3-12x: Hochstelle -2, Tiefstelle 2"
+assert extremstellen(x**2 - 4*x) == ([], [2]), "x^2-4x hat nur eine Tiefstelle bei 2"
+assert extremstellen(-x**2 + 6*x) == ([3], []), "-x^2+6x hat nur eine Hochstelle bei 3"
+assert extremstellen(x**3 + 3*x) == ([], []), "x^3+3x hat keine Extremstellen"
+```
+::::
+
+:::: {.py-frei}
+```{pyodide-python}
+import sympy
+x = sympy.symbols('x', real=True)
+f = x**3 - 12*x
+f1 = sympy.diff(f, x)
+f2 = sympy.diff(f1, x)
+
+for s in sorted(sympy.solve(f1, x)):
+    art = "Tiefpunkt" if f2.subs(x, s) > 0 else "Hochpunkt" if f2.subs(x, s) < 0 else "prüfen!"
+    print(s, f.subs(x, s), art)
+```
+Probiere `f = x**4`. Was meldet das Programm – und was stimmt wirklich?
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★
 
 ```{math-exercise}
 #| label: k11-kd-ext-1
 #| field-labels: HP, TP
+Bestimme die Extremstellen von $f(x) = x^3 - 3x^2 + 2$ (siehe Plotter).
+
 Hochpunkt bei $x =$ _[0]
+
 Tiefpunkt bei $x =$ _[2]
 ```
 
 ::: {.hint}
-$f'(x) = 3x^2 - 6x = 3x(x - 2)$.
+Klammere in $f'(x)$ aus.
 :::
 
 ::: {.solution}
-$x = 0$ (HP), $x = 2$ (TP).
+$f'(x) = 3x(x - 2)$: Hochpunkt bei $x = 0$, Tiefpunkt bei $x = 2$.
 :::
 
-**Aufgabe 2:** Berechne die y-Werte der Extrempunkte aus Aufgabe 1.
+**Aufgabe 9** ★
 
 ```{math-exercise}
 #| label: k11-kd-ext-2
 #| field-labels: HP, TP
+Berechne die $y$-Werte der Extrempunkte aus Aufgabe 8.
+
 HP: $y =$ _[2]
+
 TP: $y =$ _[-2]
 ```
 
 ::: {.hint}
-Einsetzen in $f$.
+Setze die Stellen in $f$ ein, nicht in $f'$.
 :::
 
 ::: {.solution}
 $H(0 \mid 2)$, $T(2 \mid -2)$.
 :::
 
-**Aufgabe 3:** Scheitelpunkt von $f(x) = -x^2 + 6x - 5$ mit Ableitung?
+**Aufgabe 10** ★
 
 ```{math-exercise}
 #| label: k11-kd-ext-3
 #| field-labels: x, y
+Bestimme den Scheitelpunkt von $f(x) = -x^2 + 6x - 5$ mit der Ableitung.
+
 $($_[3]$\mid$_[4]$)$
 ```
 
 ::: {.hint}
-$f'(x) = -2x + 6 = 0$.
+Am Scheitel ist die Steigung null.
 :::
 
 ::: {.solution}
-$x = 3$, $f(3) = 4$.
+$f'(x) = -2x + 6 = 0$ bei $x = 3$, $f(3) = 4$.
 :::
 
-**Aufgabe 4:** Wo steigt $f(x) = x^2 - 4x$? Für $x >$ ?
+**Aufgabe 11** ★★ Beide Punkte
 
 ```{math-exercise}
-#| label: k11-kd-ext-4
-$x >$ _[2]
+#| label: k11-kurv-ext-1
+#| field-labels: HP x, HP y, TP x, TP y
+#| zufall: |
+#|   a = 2..5
+#|   c = 1..20
+#|   m = 3*a*a
+#|   h = 2*a*a*a + c
+#|   t = c - 2*a*a*a
+Bestimme die Extrempunkte von $f(x) = x^3 - {{m}}x + {{c}}$.
+
+$H($_[{{-a}}]$\mid$_[{{h}}]$)$, $\;T($_[{{a}}]$\mid$_[{{t}}]$)$
+#| loesung
+$f'(x) = 3x^2 - {{m}} = 0$ bei $x = \pm {{a}}$. $f''(x) = 6x$: bei ${{-a}}$ Hochpunkt, bei ${{a}}$ Tiefpunkt. Werte: $f({{-a}}) = {{h}}$, $f({{a}}) = {{t}}$.
 ```
 
 ::: {.hint}
-$f'(x) = 2x - 4 > 0$.
+Erst die Kandidaten, dann die Art mit $f''$, zuletzt die Werte mit $f$.
+:::
+
+**Aufgabe 12** ★★ Begründen
+
+Bei einer Funktion gilt $f'(1) = 0$ und $f''(1) = 0$.
+
+```{math-exercise}
+#| label: k11-kurv-ext-2
+#| mode: string_ci
+Welche Aussage ist richtig?
+
+A: Bei $x = 1$ liegt sicher ein Sattelpunkt.
+
+B: Bei $x = 1$ liegt sicher kein Extrempunkt.
+
+C: Man weiß es noch nicht und prüft den Vorzeichenwechsel von $f'$.
+
+Antwort (A, B oder C): _[C]
+```
+
+::: {.hint}
+Denk an $x^3$ und $x^4$ an der Stelle $0$.
 :::
 
 ::: {.solution}
-Für $x > 2$.
+C. Für $x^3$ liegt bei $0$ ein Sattelpunkt, für $x^4$ ein Tiefpunkt – obwohl beide Male $f'(0) = f''(0) = 0$ ist.
 :::
 
-**Aufgabe 5:** ⭐ $f(x) = x^3 + 3x$. Wie viele Extrempunkte hat $f$?
+**Aufgabe 13** ★★ 🏭 Gewinn
+
+Der Gewinn einer Werkstatt (in Euro) bei $x$ Hundert verkauften Teilen ist $G(x) = -x^3 + 9x^2 + 48x - 100$ mit $0 \le x \le 12$.
+
+```{math-exercise}
+#| label: k11-kurv-ext-3
+#| field-labels: x, Gewinn
+Bei welchem $x$ ist der Gewinn am größten? _[8]
+
+Wie hoch ist er dann? _[348]
+```
+
+::: {.hint}
+Löse $G'(x) = 0$ und prüfe, welche Lösung im erlaubten Bereich liegt.
+:::
+
+::: {.solution}
+$G'(x) = -3x^2 + 18x + 48 = 0$ bei $x = 8$ oder $x = -2$. Nur $8$ liegt im Bereich, $G''(8) = -30 \lt 0$. $G(8) = 348$.
+:::
+
+**Aufgabe 14** ★★★ Sattelpunkt oder Extrempunkt?
+
+```{math-exercise}
+#| label: k11-kurv-ext-4
+#| field-labels: Extremstelle, y-Wert, Sattelstelle
+Untersuche $f(x) = x^4 - 4x^3$.
+
+Einzige Extremstelle: $x =$ _[3] mit $y =$ _[-27]
+
+Sattelstelle: $x =$ _[0]
+```
+
+::: {.hint}
+Wo ist $f'(x) = 0$? Prüfe jeweils das Vorzeichen von $f'$ links und rechts.
+:::
+
+::: {.solution}
+$f'(x) = 4x^2(x - 3)$. Bei $3$ Wechsel von $-$ nach $+$: Tiefpunkt $(3 \mid -27)$. Bei $0$ bleibt $f'$ negativ: Sattelpunkt.
+:::
+
+**Aufgabe 15** ⭐ Knobelaufgabe
 
 ```{math-exercise}
 #| label: k11-kd-ext-5
+Wie viele Extrempunkte hat $f(x) = x^3 + 3x$?
+
 _[0]
 ```
 
 ::: {.hint}
-$f'(x) = 3x^2 + 3$ – kann das 0 werden?
+Kann die Ableitung null werden?
 :::
 
 ::: {.solution}
-$3x^2 + 3 > 0$ immer: keine Extrempunkte, $f$ steigt überall.
+$f'(x) = 3x^2 + 3 \gt 0$ für alle $x$: keine Extrempunkte, $f$ steigt überall.
 :::

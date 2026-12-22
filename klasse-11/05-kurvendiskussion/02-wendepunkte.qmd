@@ -1,0 +1,295 @@
+---
+title: "Krümmung und Wendepunkte"
+description: "Links- und Rechtskurve, Wendepunkte und was sie im Alltag bedeuten."
+engine: markdown
+---
+
+Fährst du auf dem Graphen von links nach rechts Fahrrad, lenkst du entweder nach links oder nach rechts. Am **Wendepunkt** steht der Lenker kurz gerade, danach lenkst du in die andere Richtung. Dort ist die Steigung am größten oder am kleinsten – im Alltag: die Stelle des schnellsten Wachstums oder des stärksten Rückgangs.
+
+## 3 · Krümmung und Wendepunkte
+
+::: {.merke}
+- $f''(x) \gt 0$: **Linkskurve**. $\;f''(x) \lt 0$: **Rechtskurve**.
+- **Wendestelle:** $f''(x_W) = 0$ **und** $f''$ wechselt das Vorzeichen (oder $f'''(x_W) \ne 0$).
+- $y$-Wert aus $f$, Steigung der Wendetangente aus $f'$.
+:::
+
+```{plotter}
+#| bereich: -2, 4, -6, 4
+#| hoehe: 340
+#| skizze: false
+f(x) = x^3 - 3x^2
+t(x) = -3x + 1
+```
+
+### Vorgemacht
+
+Bestimme den Wendepunkt von $f(x) = x^3 - 3x^2$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Wendepunkt bestimmen"}
+Gesucht: Wo wechselt die Krümmung?
+
+::: {.schritt frage="Welche Ableitung beschreibt die Krümmung?"}
+$f'(x) = 3x^2 - 6x,\quad f''(x) = 6x - 6,\quad f'''(x) = 6$
+:::
+
+::: {.schritt}
+$6x - 6 = 0$, also $x = 1$.
+:::
+
+::: {.schritt frage="Reicht das schon?"}
+$f'''(1) = 6 \ne 0$: Die Krümmung wechselt wirklich (von rechts nach links).
+:::
+
+::: {.schritt}
+$f(1) = -2$, also $W(1 \mid -2)$. Die Steigung dort ist $f'(1) = -3$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Erste Ableitung: {{< tr ableitung "x^3-3x^2" x >}}
+2. Diese noch einmal ableiten: {{< tr ableitung "3x^2-6x" x >}}
+3. Nullstelle: {{< tr solve "6x-6=0" x >}}
+4. Wendetangente in einem Schritt: {{< tr tangente "x^3-3x^2" x 1 menue=true >}}
+:::
+
+::::: {.weg-python}
+Das Programm prüft den Vorzeichenwechsel von $f''$, indem es knapp links und knapp rechts einsetzt. Führe es aus: Was zeigen die beiden Vorzeichen?
+
+:::: {.py-aufgabe}
+Ergänze `wendestellen(f)`: Gib die Liste aller Stellen zurück, an denen $f''$ wirklich das Vorzeichen wechselt.
+
+```{py-exercise}
+#| label: k11-kurv-py-wende
+import sympy
+x = sympy.symbols('x', real=True)
+
+def wendestellen(f):
+    f2 = sympy.diff(f, x, 2)
+    ergebnis = []
+    for s in sorted(sympy.solve(f2, x)):
+        links = f2.subs(x, s - sympy.Rational(1, 100))
+        rechts = f2.subs(x, s + sympy.Rational(1, 100))
+        print(s, "links:", links, "rechts:", rechts)
+        # nimm s nur auf, wenn links und rechts verschiedene Vorzeichen haben
+    return ergebnis
+
+print(wendestellen(x**3 - 3*x**2))
+
+## TESTS ##
+assert wendestellen(x**3 - 3*x**2) == [1], "x^3-3x^2 hat die Wendestelle 1"
+assert wendestellen(x**4 - 6*x**2) == [-1, 1], "x^4-6x^2 hat die Wendestellen -1 und 1"
+assert wendestellen(x**4) == [], "x^4 hat keine Wendestelle: f'' wechselt das Vorzeichen nicht"
+```
+::::
+
+:::: {.py-frei}
+```{pyodide-python}
+import sympy
+x = sympy.symbols('x', real=True)
+f = x**3 - 3*x**2
+f2 = sympy.diff(f, x, 2)
+
+for s in sorted(sympy.solve(f2, x)):
+    print("Stelle", s)
+    print("  links: ", f2.subs(x, s - 0.01))
+    print("  rechts:", f2.subs(x, s + 0.01))
+```
+Setze `f = x**4` ein und erkläre, warum dort trotz Nullstelle kein Wendepunkt liegt.
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Zweite Ableitung
+
+```{math-exercise}
+#| label: k11-kurv-wp-1
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 2..5
+#|   b = 2..9
+#|   c = 1..9
+#|   p = 6*a
+#|   q = 2*b
+Bestimme $f''(x)$ für $f(x) = {{a}}x^3 - {{b}}x^2 + {{c}}x$.
+
+$f''(x) =$ __[{{p}}*x - {{q}}]
+#| loesung
+$f'(x) = {{3*a}}x^2 - {{q}}x + {{c}}$ und $f''(x) = {{p}}x - {{q}}$.
+```
+
+**Aufgabe 2** ★ Wendepunkt
+
+```{math-exercise}
+#| label: k11-kurv-wp-2
+#| field-labels: x, y
+#| zufall: |
+#|   k = 2..5
+#|   c = 1..9
+#|   m = 3*k
+#|   y = c - 2*k*k*k
+Bestimme den Wendepunkt von $f(x) = x^3 - {{m}}x^2 + {{c}}$.
+
+$W($_[{{k}}]$\mid$_[{{y}}]$)$
+#| loesung
+$f''(x) = 6x - {{6*k}} = 0$ bei $x = {{k}}$, $f'''(x) = 6 \ne 0$, $f({{k}}) = {{y}}$.
+```
+
+::: {.hint}
+Die Krümmung beschreibt die zweite Ableitung.
+:::
+
+**Aufgabe 3** ★ Links oder rechts?
+
+```{math-exercise}
+#| label: k11-kurv-wp-3
+#| mode: string_ci
+#| field-labels: vorher, nachher
+#| zufall: |
+#|   w = 2..9
+#|   v = {1, -1}
+#|   vz = v > 0 and "" or "-"
+#|   l = v > 0 and "r" or "l"
+#|   r = v > 0 and "l" or "r"
+Es gilt $f''(x) = {{vz}}6(x - {{w}})$. Trage **l** (Linkskurve) oder **r** (Rechtskurve) ein.
+
+für $x \lt {{w}}$: _[{{l}}], $\;$ für $x \gt {{w}}$: _[{{r}}]
+#| loesung
+Vorzeichen von $f''$ mit je einem Testwert: vorher {{l}}, nachher {{r}}.
+```
+
+::: {.hint}
+Positive zweite Ableitung bedeutet Linkskurve.
+:::
+
+**Aufgabe 4** ★★ Wendetangente
+
+```{math-exercise}
+#| label: k11-kurv-wp-4
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   k = 2..4
+#|   c = 1..6
+#|   m = 3*k
+#|   s = 3*k*k - c
+#|   b = k*k*k
+#|   bedingung: s > 1
+Stelle die Gleichung der Wendetangente von $f(x) = -x^3 + {{m}}x^2 - {{c}}x$ auf.
+
+$t(x) =$ __[{{s}}*x - {{b}}]
+#| loesung
+Wendestelle $x = {{k}}$, Steigung $f'({{k}}) = {{s}}$, Punkt $f({{k}}) = {{2*k*k*k - c*k}}$. Daraus $t(x) = {{s}}x - {{b}}$.
+```
+
+::: {.hint}
+Drei Zutaten: Wendestelle, Steigung dort, Punkt dort.
+:::
+
+**Aufgabe 5** ★★ Zwei Wendestellen
+
+```{math-exercise}
+#| label: k11-kurv-wp-5
+#| field-labels: kleinere, größere
+#| zufall: |
+#|   a = 2..7
+#|   m = 6*a*a
+Bestimme die Wendestellen von $f(x) = x^4 - {{m}}x^2$.
+
+$x_1 =$ _[{{-a}}], $\;x_2 =$ _[{{a}}]
+#| loesung
+$f''(x) = 12x^2 - {{12*a*a}} = 0$ bei $x = {{-a}}$ und $x = {{a}}$, jeweils mit Vorzeichenwechsel.
+```
+
+::: {.hint}
+Eine quadratische Gleichung hat oft zwei Lösungen.
+:::
+
+**Aufgabe 6** ★★ Verfahren ordnen
+
+```{math-exercise}
+#| label: k11-kurv-wp-6
+#| mode: string_ci
+#| field-labels: 1. Schritt, 2. Schritt, 3. Schritt, 4. Schritt
+Ordne die Schritte zur Wendepunktsuche.
+
+A: Prüfen, ob $f''$ an der Stelle das Vorzeichen wechselt.
+
+B: Die Stelle in $f$ einsetzen.
+
+C: $f'$ und daraus $f''$ bilden.
+
+D: $f''(x) = 0$ lösen.
+
+Reihenfolge: _[C], _[D], _[A], _[B]
+```
+
+::: {.solution}
+C, D, A, B. Den $y$-Wert braucht man erst, wenn die Stelle wirklich eine Wendestelle ist.
+:::
+
+**Aufgabe 7** ★★★ Fehler finden
+
+Lea untersucht $f(x) = x^4$:
+
+1. $f''(x) = 12x^2$
+2. $f''(0) = 0$
+3. Also hat $f$ bei $0$ einen Wendepunkt.
+
+```{math-exercise}
+#| label: k11-kurv-wp-7
+#| mode: string_ci
+#| field-labels: Zeile, Begründung
+In welcher Zeile steckt der Fehler? _[3]
+
+Warum? A: $f''(0)$ ist falsch berechnet. B: $f''$ ist links und rechts von $0$ positiv, die Krümmung wechselt nicht. C: Wendepunkte gibt es nur bei ungeraden Hochzahlen.
+
+Antwort (A, B oder C): _[B]
+```
+
+::: {.solution}
+Zeile 3, Begründung B: $12x^2$ ist auf beiden Seiten positiv.
+:::
+
+**Aufgabe 8** ★★ 📈 Klickzahlen
+
+Ein Video hat nach $t$ Tagen $V(t) = -t^3 + 12t^2$ Tausend Aufrufe ($0 \le t \le 8$).
+
+```{math-exercise}
+#| label: k11-kurv-wp-8
+#| field-labels: Tag, Zuwachs
+Nach wie vielen Tagen wachsen die Aufrufe am schnellsten? _[4]
+
+Wie groß ist der Zuwachs dann (in Tausend Aufrufen pro Tag)? _[48]
+```
+
+::: {.hint}
+Schnellstes Wachstum heißt: größte Steigung.
+:::
+
+::: {.solution}
+$V''(t) = -6t + 24 = 0$ bei $t = 4$, $V'(4) = -48 + 96 = 48$.
+:::
+
+**Aufgabe 9** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k11-kurv-wp-9
+#| zufall: |
+#|   w = 2..9
+#|   c = 2..9
+#|   b = -3*w
+Für welches $b$ hat $f(x) = x^3 + bx^2 + {{c}}x$ die Wendestelle $x = {{w}}$?
+
+$b =$ _[{{b}}]
+#| loesung
+$f''(x) = 6x + 2b$. Aus $6 \cdot {{w}} + 2b = 0$ folgt $b = {{b}}$.
+```
+
+::: {.hint}
+Rechne rückwärts: Was muss an der Wendestelle gelten?
+:::
