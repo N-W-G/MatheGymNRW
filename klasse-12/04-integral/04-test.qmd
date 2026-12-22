@@ -1,0 +1,142 @@
+---
+title: "Test: Integralrechnung"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Stammfunktionen** (2 P.)
+
+Bestimme die Stammfunktion mit der angegebenen Bedingung.
+
+```{math-exercise}
+#| label: k12-int-test-1
+#| thema: klasse-12/04-integral/01-stammfunktion
+#| vars: x
+#| field-labels: F, G
+a) $f(x) = 8x^3 - 3x^2$, $F(0) = 0$: __[2*x^4 - x^3]
+
+b) $g(x) = 6x + 5$, $G(1) = 10$: __[3*x^2 + 5*x + 2]
+```
+
+::: {.solution}
+a) $2x^4 - x^3$  b) $3x^2 + 5x + 2$
+:::
+
+**Aufgabe 2 – Hauptsatz** (2 P.)
+
+Berechne die Integrale.
+
+```{math-exercise}
+#| label: k12-int-test-2
+#| thema: klasse-12/04-integral/01-stammfunktion
+#| field-labels: a, b
+a) $\int_1^3 (3x^2 - 2x)\,dx =$ _[18]
+
+b) $\int_0^4 (0{,}5x + 1)\,dx =$ _[8]
+```
+
+::: {.solution}
+a) $18 - 0 = 18$  b) $4 + 4 = 8$
+:::
+
+**Aufgabe 3 – Grenze** (1 P.)
+
+Bestimme $k > 0$.
+
+```{math-exercise}
+#| label: k12-int-test-3
+#| thema: klasse-12/04-integral/01-stammfunktion
+$\int_0^k 4x\,dx = 72$, also $k =$ _[6]
+```
+
+::: {.solution}
+$2k^2 = 72$, $k = 6$
+:::
+
+**Aufgabe 4 – Fläche unter der Achse** (2 P.)
+
+Betrachte $f(x) = x^2 - 9$. Gib das Integral zwischen den Nullstellen und den Flächeninhalt an.
+
+```{math-exercise}
+#| label: k12-int-test-4
+#| thema: klasse-12/04-integral/02-flaechen
+#| field-labels: Integral, Fläche
+Integral: _[-36]  Fläche: _[36]
+```
+
+::: {.solution}
+Nullstellen $\pm3$, Integral $-36$.
+:::
+
+**Aufgabe 5 – Vorzeichenwechsel** (2 P.)
+
+Betrachte $f(x) = x^2 - 2x$ auf $[0; 4]$. Berechne Integral und Flächeninhalt (als Bruch).
+
+```{math-exercise}
+#| label: k12-int-test-5
+#| thema: klasse-12/04-integral/02-flaechen
+#| field-labels: Integral, Fläche
+Integral: _[16/3]  Fläche: _[8]
+```
+
+::: {.solution}
+Teilintegrale $-\frac43$ und $\frac{20}{3}$.
+:::
+
+**Aufgabe 6 – Zwischen Graphen** (3 P.)
+
+$f(x) = x^2$ und $g(x) = 4x$ schließen eine Fläche ein. Gib die Schnittstellen und den Flächeninhalt (als Bruch) an.
+
+```{math-exercise}
+#| label: k12-int-test-6
+#| thema: klasse-12/04-integral/02-flaechen
+#| field-labels: links, rechts, Fläche
+links: _[0]  rechts: _[4]  Fläche: _[32/3]
+```
+
+::: {.solution}
+$\int_0^4 (4x - x^2)\,dx = \frac{32}{3}$
+:::
+
+**Aufgabe 7 – Tunnel** (2 P.)
+
+Ein Tunnelquerschnitt liegt zwischen $h(x) = 6 - \frac23 x^2$ und dem Boden ($y = 0$, Angaben in m). Der Tunnel ist $50$ m lang. Berechne Querschnittsfläche und Aushubvolumen.
+
+```{math-exercise}
+#| label: k12-int-test-7
+#| thema: klasse-12/04-integral/02-flaechen
+#| field-labels: Fläche, Volumen
+Fläche: _[24] m²  Volumen: _[1200] m³
+```
+
+::: {.solution}
+Nullstellen $\pm3$, Fläche $24$, Volumen $24 \cdot 50 = 1200$.
+:::
+
+**Aufgabe 8 – Begründen** (4 P.)
+
+Antworte mit w (wahr) oder f (falsch).
+
+```{math-exercise}
+#| label: k12-int-test-8
+#| thema: klasse-12/04-integral/02-flaechen
+#| mode: string_ci
+#| field-labels: A, B, C, D
+A: $\int_a^b f = 0$ bedeutet, dass $f$ auf $[a; b]$ überall $0$ ist. _[f]
+
+B: Bei der Fläche zwischen zwei Graphen ist es egal, ob sie unter der x-Achse liegt. _[w]
+
+C: Jede stetige Funktion hat auf einem Intervall genau eine Stammfunktion. _[f]
+
+D: Ist $f(x) \ge 0$ auf $[a; b]$, dann ist das Integral gleich dem Flächeninhalt. _[w]
+```
+
+::: {.solution}
+A falsch (Flächen heben sich auf), B wahr, C falsch (Konstante), D wahr.
+:::
+
+:::

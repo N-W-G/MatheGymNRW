@@ -1,0 +1,386 @@
+---
+title: "Flächen berechnen"
+description: "Flächen zwischen Graph und x-Achse und zwischen zwei Graphen."
+engine: markdown
+---
+
+Ein Integral zählt Flächen unter der x-Achse **negativ**. Für echte Flächeninhalte muss man wissen, wo die Funktion das Vorzeichen wechselt.
+
+## 1 · Fläche zwischen Graph und x-Achse
+
+::: {.merke}
+1. Nullstellen im Intervall bestimmen
+2. zwischen je zwei Grenzen einzeln integrieren
+3. Beträge addieren
+:::
+
+### Vorgemacht
+
+Wie groß ist die Fläche zwischen $f(x) = x^2 - 2x$ und der x-Achse auf $[0; 3]$?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Fläche mit Vorzeichenwechsel"}
+Von Hand, Schritt für Schritt.
+
+::: {.schritt frage="Wo wechselt f das Vorzeichen?"}
+$x(x - 2) = 0$: Nullstellen $0$ und $2$.
+:::
+
+::: {.schritt frage="Was ergeben die Teilintegrale?"}
+$\int_0^2 f = -\frac43$, $\int_2^3 f = \frac43$
+:::
+
+::: {.schritt frage="Warum nicht einfach von 0 bis 3 integrieren?"}
+Das gäbe $0$. Richtig ist $\left|-\frac43\right| + \frac43 = \frac83$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Nullstellen: {{< tr zeros "x^2-2*x" x >}} Fläche in einem Schritt mit Betrag: {{< tr integral "abs(x^2-2*x)" x 0 3 >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Gegeben sind eine Stammfunktion `F` und eine sortierte Liste `grenzen` (linke Grenze, Nullstellen, rechte Grenze). Berechne den Flächeninhalt.
+
+```{py-exercise}
+#| label: k12-int-py-flaeche
+def flaeche(F, grenzen):
+    A = 0
+    for links, rechts in zip(grenzen, grenzen[1:]):
+        A += F(rechts) - F(links)  # das ist noch nicht die Fläche
+    return A
+
+print(flaeche(lambda x: x**3 / 3 - x**2, [0, 2, 3]))
+
+## TESTS ##
+assert abs(flaeche(lambda x: x**3/3 - x**2, [0, 2, 3]) - 8/3) < 1e-9, "Beispiel: 8/3"
+assert abs(flaeche(lambda x: x**2/2, [-2, 0, 2]) - 4) < 1e-9, "f = x: 4"
+assert abs(flaeche(lambda x: x**2/2, [1, 3]) - 4) < 1e-9, "ohne Nullstelle: 4"
+```
+::::
+
+:::: {.py-frei}
+Nullstellen eines anderen Beispiels aufspüren: Wo wechselt das Vorzeichen? Verschiebe das Raster und beobachte.
+
+```{pyodide-python}
+def f(x):
+    return x**3 - 3 * x - 1
+
+a, h = -2.05, 0.1
+for i in range(41):
+    x = a + i * h
+    if f(x) * f(x + h) < 0:
+        print("Nullstelle zwischen", round(x, 2), "und", round(x + h, 2))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Ganz oberhalb
+
+```{math-exercise}
+#| label: k12-int-3a
+#| zufall: |
+#|   a = 1..5
+#|   d = {3, 6}
+#|   A = a*d^3/6
+Wie groß ist die Fläche zwischen $f(x) = {{a}}x({{d}} - x)$ und der x-Achse?
+
+_[{{A}}]
+#| loesung
+Nullstellen $0$ und ${{d}}$, $\int_0^{ {{d}} } {{a}}x({{d}} - x)\,dx = {{A}}$.
+```
+
+::: {.hint}
+Die Nullstellen sind die Integrationsgrenzen.
+:::
+
+**Aufgabe 2** ★ Unterhalb
+
+```{math-exercise}
+#| label: k12-int-5
+#| mode: exact
+Wie groß ist die Fläche zwischen $f(x) = x^2 - 4$ und der x-Achse? (als Bruch)
+
+_[32/3]
+```
+
+::: {.hint}
+Nullstellen bestimmen; das Integral ist negativ, nimm den Betrag.
+:::
+
+::: {.solution}
+$\left|\int_{-2}^2 (x^2 - 4)\,dx\right| = \frac{32}{3}$
+:::
+
+**Aufgabe 3** ★★ Zwei Teile
+
+```{math-exercise}
+#| label: k12-int-3b
+#| zufall: |
+#|   k = {2, 4, 6}
+#|   q = k^2
+#|   A = k^4//2
+Wie groß ist die Fläche, die $f(x) = x^3 - {{q}}x$ mit der x-Achse einschließt?
+
+_[{{A}}]
+#| loesung
+Nullstellen $-{{k}}, 0, {{k}}$. Beide Teile sind wegen der Symmetrie gleich groß, zusammen ${{A}}$.
+```
+
+::: {.hint}
+Drei Nullstellen, also zwei Teilflächen.
+:::
+
+**Aufgabe 4** ★★ Integral und Fläche
+
+```{math-exercise}
+#| label: k12-int-3c
+#| field-labels: Integral, Fläche
+#| zufall: |
+#|   d = 1..4
+#|   e = 1..5
+#|   m = 2*d
+#|   b = d + e
+#|   I = e^2 - d^2
+#|   A = e^2 + d^2
+#|   bedingung: d != e
+$f(x) = 2x - {{m}}$ auf $[0; {{b}}]$. Gib das Integral und den Flächeninhalt an.
+
+Integral: _[{{I}}]  Fläche: _[{{A}}]
+#| loesung
+Nullstelle ${{d}}$: Teilintegrale $-{{d}}^2$ und ${{e}}^2$. Integral ${{I}}$, Fläche ${{A}}$.
+```
+
+::: {.hint}
+Trenne an der Nullstelle.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k12-int-3d
+Lea rechnet für die Fläche zwischen $f(x) = x^2 - 1$ und der x-Achse auf $[0; 3]$: $\left|\int_0^3 f(x)\,dx\right| = 6$. Berechne den richtigen Flächeninhalt (als Bruch).
+
+_[22/3]
+```
+
+::: {.hint}
+Prüfe, ob $f$ im Intervall das Vorzeichen wechselt.
+:::
+
+::: {.solution}
+Nullstelle $1$: $\left|-\frac23\right| + \frac{20}{3} = \frac{22}{3}$. Lea hat den Betrag zu spät genommen.
+:::
+
+**Aufgabe 6** ★★★ 💧 Regengraben
+
+```{math-exercise}
+#| label: k12-int-3e
+Der Querschnitt eines Grabens liegt zwischen $f(x) = 0{,}5x^2 - 2$ und der x-Achse ($x$ in m). Der Graben ist $30$ m lang. Wie viel Wasser fasst er randvoll?
+
+_[160] m³
+```
+
+::: {.hint}
+Erst die Querschnittsfläche, dann mal Länge.
+:::
+
+::: {.solution}
+Nullstellen $\pm2$, Fläche $\frac{16}{3}$ m², Volumen $\frac{16}{3} \cdot 30 = 160$ m³.
+:::
+
+## 2 · Fläche zwischen zwei Graphen
+
+::: {.merke}
+1. Schnittstellen: $f(x) = g(x)$
+2. Differenz $d = f - g$ zwischen je zwei Schnittstellen integrieren
+3. Beträge addieren
+
+Die Lage zur x-Achse spielt keine Rolle.
+:::
+
+### Vorgemacht
+
+Welche Fläche schließen $f(x) = x^2$ und $g(x) = 2x + 3$ ein?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Zwischen Parabel und Gerade"}
+Von Hand, Schritt für Schritt.
+
+::: {.schritt frage="Wo schneiden sich die Graphen?"}
+$x^2 - 2x - 3 = 0$, also $x = -1$ und $x = 3$.
+:::
+
+::: {.schritt frage="Welche Funktion integrierst du?"}
+Die Differenz oben minus unten: $d(x) = 2x + 3 - x^2$.
+:::
+
+::: {.schritt frage="Was ergibt das Integral?"}
+$\left[x^2 + 3x - \frac13 x^3\right]_{-1}^{3} = 9 - (-\frac53) = \frac{32}{3}$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Schnittstellen: {{< tr solve "x^2=2*x+3" x >}} Fläche: {{< tr integral "abs(x^2-2*x-3)" x -1 3 >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schnittstellen findet ein Computer durch **Halbieren** (Bisektion) der Differenz `d`: Die Hälfte mit dem Vorzeichenwechsel bleibt. Ergänze die Funktion. An den Rändern ist `d(links)` oder `d(rechts)` vielleicht schon $0$.
+
+```{py-exercise}
+#| label: k12-int-py-schnitt
+def schnittstelle(d, links, rechts):
+    if d(links) == 0:
+        return links
+    if d(rechts) == 0:
+        return rechts
+    for i in range(60):
+        mitte = (links + rechts) / 2
+        # wähle die Hälfte mit Vorzeichenwechsel
+    return (links + rechts) / 2
+
+print(schnittstelle(lambda x: x**2 - 2*x - 3, 0, 5))
+
+## TESTS ##
+assert abs(schnittstelle(lambda x: x**2 - 2*x - 3, 0, 5) - 3) < 1e-6, "rechte Schnittstelle 3"
+assert abs(schnittstelle(lambda x: x**2 - 2*x - 3, -4, 1) + 1) < 1e-6, "linke Schnittstelle -1"
+assert abs(schnittstelle(lambda x: 2 - x, 0, 10) - 2) < 1e-6, "fallende Differenz"
+assert schnittstelle(lambda x: x - 4, 4, 9) == 4, "Nullstelle am Rand"
+```
+::::
+
+:::: {.py-frei}
+Näherung der Fläche zwischen zwei anderen Graphen mit Streifen: Erhöhe `n`.
+
+```{pyodide-python}
+def f(x):
+    return 4 - x
+
+def g(x):
+    return x / 2
+
+a, b, n = 0, 4, 8
+h = (b - a) / n
+print(sum(abs(f(a + (i + 0.5) * h) - g(a + (i + 0.5) * h)) * h for i in range(n)))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Ursprungsgerade
+
+```{math-exercise}
+#| label: k12-int-4a
+#| field-labels: Schnittstelle, Fläche
+#| zufall: |
+#|   k = {3, 6, 9, 12}
+#|   A = k^3/6
+$f(x) = x^2$ und $g(x) = {{k}}x$ schließen eine Fläche ein. Gib die rechte Schnittstelle und den Flächeninhalt an.
+
+Schnittstelle: _[{{k}}]  Fläche: _[{{A}}]
+#| loesung
+$x^2 = {{k}}x$ bei $0$ und ${{k}}$; $\int_0^{ {{k}} }({{k}}x - x^2)\,dx = {{A}}$.
+```
+
+::: {.hint}
+Setze die Funktionsterme gleich und klammere aus.
+:::
+
+**Aufgabe 8** ★★ 
+
+```{math-exercise}
+#| label: k12-int-4b
+#| field-labels: links, rechts, Fläche
+Bestimme Schnittstellen und eingeschlossene Fläche von $f(x) = x^2$ und $g(x) = x + 2$.
+
+links: _[-1]  rechts: _[2]  Fläche: _[4.5]
+```
+
+::: {.hint}
+Die Gerade liegt zwischen den Schnittstellen oben.
+:::
+
+::: {.solution}
+$x^2 - x - 2 = 0$: $-1$ und $2$. $\int_{-1}^2 (x + 2 - x^2)\,dx = 4{,}5$
+:::
+
+**Aufgabe 9** ★★ Zwei Parabeln
+
+```{math-exercise}
+#| label: k12-int-4c
+#| zufall: |
+#|   k = {3, 6, 9}
+#|   c = 2*k^2
+#|   A = 8*k^3//3
+Welche Fläche schließen $f(x) = x^2$ und $g(x) = {{c}} - x^2$ ein?
+
+_[{{A}}]
+#| loesung
+Schnittstellen $\pm {{k}}$; $\int_{-{{k}}}^{ {{k}} } ({{c}} - 2x^2)\,dx = {{A}}$.
+```
+
+::: {.hint}
+Differenz bilden: oben minus unten.
+:::
+
+**Aufgabe 10** ★★ 🪟 Fensterscheibe
+
+```{math-exercise}
+#| label: k12-int-4d
+#| field-labels: Fläche, Preis
+Eine Scheibe wird oben von $f(x) = -x^2 + 4x$ und unten von $g(x) = x$ begrenzt ($x$ in m). $1$ m² Glas kostet $80$ €. Berechne Fläche und Preis.
+
+Fläche: _[4.5] m²  Preis: _[360] €
+```
+
+::: {.hint}
+Erst die Schnittstellen der beiden Ränder.
+:::
+
+::: {.solution}
+Schnittstellen $0$ und $3$, $\int_0^3 (3x - x^2)\,dx = 4{,}5$; $4{,}5 \cdot 80 = 360$
+:::
+
+**Aufgabe 11** ★★★ Mehrere Teile
+
+```{math-exercise}
+#| label: k12-int-4e
+#| field-labels: Integral, Fläche
+$f(x) = x^3$ und $g(x) = x$. Berechne $\int_{-1}^{1} (f - g)\,dx$ und die gesamte eingeschlossene Fläche.
+
+Integral: _[0]  Fläche: _[1/2]
+```
+
+::: {.hint}
+Wie viele Schnittstellen gibt es?
+:::
+
+::: {.solution}
+Schnittstellen $-1, 0, 1$. Beide Teile haben den Inhalt $\frac14$, mit verschiedenem Vorzeichen.
+:::
+
+**Aufgabe 12** ⭐ Knobelaufgabe: halbieren
+
+```{math-exercise}
+#| label: k12-int-4f
+#| mode: numeric
+#| tolerance: 0.01
+Die Parabel $y = x^2$ und die Gerade $y = 4$ schließen eine Fläche ein. Welche waagerechte Gerade $y = c$ halbiert diese Fläche? (auf 2 Nachkommastellen)
+
+$c =$ _[2.52]
+```
+
+::: {.hint}
+Berechne die Fläche unter $y = c$ allgemein in Abhängigkeit von $c$.
+:::
+
+::: {.solution}
+Fläche bis $y = c$: $\frac43 c^{3/2}$. Halb so groß wie bei $c = 4$: $c^{3/2} = 4$, $c = 4^{2/3} \approx 2{,}52$.
+:::
