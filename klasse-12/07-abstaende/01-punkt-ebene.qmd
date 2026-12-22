@@ -1,18 +1,92 @@
 ---
 title: "Abstand Punkt–Ebene"
-description: "Abstände mit der Hesseschen Normalform berechnen."
+description: "Abstände mit der Hesseschen Normalform und dem Lotfußpunkt bestimmen."
 engine: markdown
 ---
 
+Wie weit ist eine Drohne von einer Dachfläche entfernt? Gemeint ist immer der **kürzeste** Weg, und der steht senkrecht auf der Ebene.
+
+## 1 · Die Hessesche Normalform
+
+Die linke Seite $ax + by + cz - d$ ist für Punkte auf der Ebene null. Für andere Punkte wächst sie gleichmäßig mit dem Abstand, aber um den Faktor $|\vec n|$ zu schnell. Deshalb teilt man durch $|\vec n|$.
+
 ::: {.merke}
-**Hessesche Normalform**: Teile die Koordinatenform durch $|\vec n|$. Der Abstand eines Punktes $P$ von $E: ax + by + cz = d$ ist
+**Hessesche Normalform**: Abstand von $P(p_1 \mid p_2 \mid p_3)$ zu $E: ax + by + cz = d$
 
 $$d(P, E) = \frac{|a p_1 + b p_2 + c p_3 - d|}{\sqrt{a^2 + b^2 + c^2}}$$
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Abstand von $P(3 \mid 1 \mid 3)$ zu $E: 2x + y + 2z = 1$.
+Berechne den Abstand von $P(5 \mid 4 \mid 2)$ zu $E: 2x - y + 2z = 1$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Einsetzen und teilen"}
+Gesucht ist $d(P, E)$.
+
+::: {.schritt frage="Wie lang ist der Normalenvektor?"}
+$|\vec n| = \sqrt{4 + 1 + 4} = 3$
+:::
+
+::: {.schritt frage="Was liefert die linke Seite minus die rechte für P?"}
+$2 \cdot 5 - 4 + 2 \cdot 2 - 1 = 9$
+:::
+
+::: {.schritt}
+$d = \frac{|9|}{3} = 3$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Länge des Normalenvektors: {{< tr betrag "2,-1,2" menue=true >}} ergibt $3$. Den Zähler tippst du als normale Rechnung in den Betrag ein: {{< tr betrag "2*5-4+2*2-1" >}} ergibt $9$. Geteilt durch die Länge $3$ ist $d = 3$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `abstand(n, d, p)` für die Ebene $\vec n \cdot \vec x = d$. `n` und `p` sind Listen mit drei Zahlen.
+
+```{py-exercise}
+#| label: k12-abst-py-ebene
+from math import sqrt
+
+def abstand(n, d, p):
+    # 1. Zähler: n·p - d (Betrag)   2. Länge von n
+    return 0
+
+print(abstand([1, 2, 2], 9, [0, 0, 0]))
+
+## TESTS ##
+assert abs(abstand([1, 2, 2], 9, [0, 0, 0]) - 3) < 1e-9, "Ursprung: Abstand 3"
+assert abs(abstand([2, 1, 2], 1, [3, 1, 3]) - 4) < 1e-9, "Abstand 4"
+assert abs(abstand([0, 0, 1], 5, [1, 2, -1]) - 6) < 1e-9, "Betrag nicht vergessen"
+assert abs(abstand([3, 0, 4], 0, [1, 7, 3]) - 3) < 1e-9, "durch die Länge teilen"
+```
+::::
+
+:::: {.py-frei}
+Das Vorzeichen **ohne** Betrag verrät die Seite der Ebene. Führe aus und probiere eigene Punkte.
+
+```{pyodide-python}
+# Ebene 2x - y + 2z = 1
+for p in [(5, 4, 2), (0, 0, 0), (1, 1, 0), (-2, 3, 1)]:
+    wert = 2 * p[0] - p[1] + 2 * p[2] - 1
+    if wert > 0:
+        seite = "Seite, in die n zeigt"
+    elif wert < 0:
+        seite = "Gegenseite"
+    else:
+        seite = "in der Ebene"
+    print(p, wert, seite)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Berechne den Abstand von $P(3 \mid 1 \mid 3)$ zu $E: 2x + y + 2z = 1$.
 
 ```{math-exercise}
 #| label: k12-abst-1
@@ -20,14 +94,16 @@ _[4]
 ```
 
 ::: {.hint}
-$|\vec n| = \sqrt{4 + 1 + 4} = 3$.
+Zuerst $|\vec n|$ bestimmen, dann den Punkt in $ax+by+cz-d$ einsetzen.
 :::
 
 ::: {.solution}
 $\frac{|6 + 1 + 6 - 1|}{3} = \frac{12}{3} = 4$.
 :::
 
-**Aufgabe 2:** Abstand des Ursprungs von $E: x + 2y + 2z = 9$.
+**Aufgabe 2** ★
+
+Berechne den Abstand des Ursprungs von $E: x + 2y + 2z = 9$.
 
 ```{math-exercise}
 #| label: k12-abst-2
@@ -35,14 +111,16 @@ _[3]
 ```
 
 ::: {.hint}
-$P = O$: nur $|-d|$ bleibt im Zähler.
+Beim Ursprung bleibt im Zähler nur $|-d|$ übrig.
 :::
 
 ::: {.solution}
 $\frac{9}{3} = 3$.
 :::
 
-**Aufgabe 3:** Abstand von $P(1 \mid 2 \mid -1)$ zur Ebene $z = 5$.
+**Aufgabe 3** ★
+
+Berechne den Abstand von $P(1 \mid 2 \mid -1)$ zur Ebene $E: z = 5$.
 
 ```{math-exercise}
 #| label: k12-abst-3
@@ -50,29 +128,60 @@ _[6]
 ```
 
 ::: {.hint}
-Die Ebene ist parallel zur xy-Ebene.
+Die Ebene liegt parallel zur $xy$-Ebene, $\vec n$ hat die Länge 1.
 :::
 
 ::: {.solution}
 $|-1 - 5| = 6$.
 :::
 
-**Aufgabe 4:** Abstand der parallelen Ebenen $2x - y + 2z = 3$ und $2x - y + 2z = 12$.
+**Aufgabe 4** ★★
 
 ```{math-exercise}
-#| label: k12-abst-4
-_[3]
+#| label: k12-abst-pe-4
+#| zufall: |
+#|   p1 = 1..6
+#|   p2 = 1..6
+#|   p3 = 1..6
+#|   k = 1..5
+#|   s = {-1, 1}
+#|   d = 2*p1 + 3*p2 + 6*p3 - s*7*k
+Berechne den Abstand von $P({{p1}} \mid {{p2}} \mid {{p3}})$ zu $E: 2x + 3y + 6z = {{d}}$.
+
+_[{{k}}]
+#| loesung
+$|\vec n| = \sqrt{4+9+36} = 7$ und $2 \cdot {{p1}} + 3 \cdot {{p2}} + 6 \cdot {{p3}} - ({{d}}) = {{s*7*k}}$. Der Betrag geteilt durch $7$ ergibt ${{k}}$.
 ```
 
 ::: {.hint}
-Nimm einen Punkt der ersten Ebene, z. B. $(1{,}5 \mid 0 \mid 0)$, oder rechne $\frac{|12 - 3|}{|\vec n|}$.
+Achte auf das Vorzeichen der rechten Seite und nimm am Ende den Betrag.
 :::
 
-::: {.solution}
-$\frac{9}{3} = 3$.
+**Aufgabe 5** ★★ 🚁 Sachaufgabe
+
+```{math-exercise}
+#| label: k12-abst-pe-5
+#| zufall: |
+#|   x = 2..9
+#|   y = 1..8
+#|   z = 6..12
+#|   k = 2..6
+#|   d = 3*x + 4*z - 5*k
+#|   bedingung: d > 0
+Ein schräges Hallendach liegt in der Ebene $E: 3x + 4z = {{d}}$ (Einheit Meter). Eine Drohne schwebt im Punkt $D({{x}} \mid {{y}} \mid {{z}})$. Wie groß ist ihr Abstand zur Dachebene?
+
+_[{{k}}] m
+#| loesung
+$|\vec n| = 5$, also $d = \frac{|3 \cdot {{x}} + 4 \cdot {{z}} - {{d}}|}{5} = \frac{ {{5*k}} }{5} = {{k}}$ (Meter).
+```
+
+::: {.hint}
+Die Variable $y$ fehlt in der Ebene: Ihr Koeffizient ist null.
 :::
 
-**Aufgabe 5:** ⭐ Für welches $d > 0$ hat $E: x + 2y + 2z = d$ vom Ursprung den Abstand 2?
+**Aufgabe 6** ★★★ Rückwärts
+
+Für welches $d > 0$ hat $E: x + 2y + 2z = d$ vom Ursprung den Abstand $2$?
 
 ```{math-exercise}
 #| label: k12-abst-5
@@ -80,9 +189,196 @@ $d =$ _[6]
 ```
 
 ::: {.hint}
-$\frac{d}{3} = 2$.
+Stelle die Abstandsformel mit unbekanntem $d$ auf.
 :::
 
 ::: {.solution}
-$d = 6$.
+$\frac{|0 - d|}{3} = 2$, wegen $d > 0$ also $d = 6$.
+:::
+
+## 2 · Lotfußpunkt und parallele Ebenen
+
+Die Formel liefert nur die Länge. Will man wissen, **wo** das Lot auftrifft, geht man vom Punkt aus in Richtung des Normalenvektors, bis man die Ebene erreicht.
+
+::: {.merke}
+**Lotfußpunkt** $F$: Lotgerade $\vec x = \vec p + t\,\vec n$ in $E$ einsetzen, $t$ lösen, $t$ wieder einsetzen. Dann ist $d(P, E) = |\overrightarrow{PF}| = |t| \cdot |\vec n|$.
+
+**Parallele Ebenen:** Ein beliebiger Punkt der einen Ebene, Abstand zur anderen.
+:::
+
+### Vorgemacht
+
+Bestimme den Lotfußpunkt von $P(5 \mid 4 \mid 2)$ auf $E: 2x - y + 2z = 1$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Auf dem Lot zur Ebene"}
+::: {.schritt frage="Wie lautet die Lotgerade?"}
+$\vec x = \begin{pmatrix}5\\4\\2\end{pmatrix} + t \begin{pmatrix}2\\-1\\2\end{pmatrix}$
+:::
+
+::: {.schritt frage="Für welches t liegt der Punkt in E?"}
+$2(5+2t) - (4-t) + 2(2+2t) = 1$, also $10 + 9t = 1$ und $t = -1$.
+:::
+
+::: {.schritt}
+$F(3 \mid 5 \mid 0)$ und $d = |-1| \cdot 3 = 3$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Die eingesetzte Gleichung löst du mit {{< tr solve "2*(5+2*t)-(4-t)+2*(2+2*t)=1" t menue=true >}}
+
+Ausgabe: $t = -1$. Dieses $t$ setzt du in die Lotgerade ein und erhältst $F(3 \mid 5 \mid 0)$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `lotfuss(n, d, p)`, die den Lotfußpunkt als Liste zurückgibt. Tipp: $t = \frac{d - \vec n \cdot \vec p}{\vec n \cdot \vec n}$.
+
+```{py-exercise}
+#| label: k12-abst-py-lotfuss
+def skalar(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+def lotfuss(n, d, p):
+    t = 0  # ersetze diese Zeile
+    return [pi + t * ni for pi, ni in zip(p, n)]
+
+print(lotfuss([1, 2, 2], 9, [0, 0, 0]))
+
+## TESTS ##
+assert [round(x, 6) for x in lotfuss([1, 2, 2], 9, [0, 0, 0])] == [1, 2, 2], "F(1|2|2)"
+assert [round(x, 6) for x in lotfuss([0, 0, 1], 5, [1, 2, -1])] == [1, 2, 5], "nur z ändert sich"
+assert [round(x, 6) for x in lotfuss([2, 1, 2], 1, [3, 1, 3])] == [round(1/3, 6), round(-1/3, 6), round(1/3, 6)], "auch Brüche"
+```
+::::
+
+:::: {.py-frei}
+Ohne Formel: Man läuft in kleinen Schritten auf der Lotgeraden und merkt sich, wo $|2x - y + 2z - 1|$ am kleinsten ist. Gesucht wird nur für $t$ zwischen $-3$ und $3$. Liegt das beste $t$ am Rand, muss der Bereich größer werden.
+
+```{pyodide-python}
+bestes_t = -3.0
+bester_wert = 1000
+for i in range(61):
+    t = -3 + i * 0.1
+    x, y, z = 5 + 2 * t, 4 - t, 2 + 2 * t
+    wert = abs(2 * x - y + 2 * z - 1)
+    if wert < bester_wert:
+        bestes_t, bester_wert = t, wert
+print("t =", round(bestes_t, 2), " Rest:", round(bester_wert, 3))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★
+
+Berechne den Abstand der parallelen Ebenen $2x - y + 2z = 3$ und $2x - y + 2z = 12$.
+
+```{math-exercise}
+#| label: k12-abst-4
+_[3]
+```
+
+::: {.hint}
+Wähle einen Punkt der ersten Ebene und setze ihn in die Formel für die zweite ein.
+:::
+
+::: {.solution}
+Zum Beispiel $Q(0 \mid -3 \mid 0)$: $\frac{|0 + 3 + 0 - 12|}{3} = 3$.
+:::
+
+**Aufgabe 8** ★★ 🔦 Sachaufgabe
+
+```{math-exercise}
+#| label: k12-abst-pe-8
+#| zufall: |
+#|   f1 = 1..4
+#|   f2 = 1..4
+#|   f3 = 1..4
+#|   t = {-2, -1, 1, 2}
+#|   p1 = f1 + t
+#|   p2 = f2 + 2*t
+#|   p3 = f3 + 2*t
+#|   d = f1 + 2*f2 + 2*f3
+#|   a = 3*abs(t)
+#|   mt = -t
+#| field-labels: F x, F y, F z, Abstand
+Ein Laser an der Stelle $P({{p1}} \mid {{p2}} \mid {{p3}})$ soll senkrecht auf eine Wand $E: x + 2y + 2z = {{d}}$ treffen (Einheit Meter). Wo trifft der Strahl auf, und wie lang ist er?
+
+$F($ _[{{f1}}] $\mid$ _[{{f2}}] $\mid$ _[{{f3}}] $)$, Länge _[{{a}}] m
+#| loesung
+$\vec x = ({{p1}} \mid {{p2}} \mid {{p3}}) + s(1 \mid 2 \mid 2)$ eingesetzt ergibt $s = {{mt}}$. Damit $F({{f1}} \mid {{f2}} \mid {{f3}})$ und Länge $|{{mt}}| \cdot 3 = {{a}}$ (Meter).
+```
+
+::: {.hint}
+Lotgerade durch $P$ mit dem Normalenvektor als Richtung, dann in die Ebene einsetzen.
+:::
+
+**Aufgabe 9** ★★ Schritte ordnen
+
+Du sollst den Abstand über den Lotfußpunkt bestimmen. Bringe die Schritte in die richtige Reihenfolge.
+
+- **A** Die Gleichung nach $t$ auflösen
+- **B** Die Länge von $\overrightarrow{PF}$ berechnen
+- **C** Die Lotgerade $\vec p + t\,\vec n$ aufstellen
+- **D** $t$ in die Lotgerade einsetzen und $F$ erhalten
+- **E** Die Lotgerade in die Ebenengleichung einsetzen
+
+```{math-exercise}
+#| label: k12-abst-pe-9
+#| mode: string_ci
+Reihenfolge (fünf Buchstaben ohne Leerzeichen): __[CEADB]
+```
+
+::: {.hint}
+Ohne Gerade kein Einsetzen, ohne $t$ kein Punkt.
+:::
+
+::: {.solution}
+C, E, A, D, B.
+:::
+
+**Aufgabe 10** ★★★ Fehler finden
+
+Lina berechnet den Abstand von $P(4 \mid 0 \mid 1)$ zu $E: 2x + 2y + z = 3$:
+
+```text
+Zeile 1:  Zähler   |2*4 + 2*0 + 1 - 3| = 6
+Zeile 2:  Nenner   2^2 + 2^2 + 1^2     = 9
+Zeile 3:  Abstand  6 : 9               = 2/3
+```
+
+```{math-exercise}
+#| label: k12-abst-pe-10
+#| field-labels: Fehlerzeile, Abstand
+Der Fehler steht in Zeile _[2]. Richtig ist der Abstand _[2].
+```
+
+::: {.hint}
+Vergleiche jede Zeile mit der Formel.
+:::
+
+::: {.solution}
+In Zeile 2 fehlt die Wurzel: $|\vec n| = \sqrt 9 = 3$, also $\frac{6}{3} = 2$.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+Welche Ebenen $x + 2y + 2z = d$ haben vom Punkt $P(1 \mid 1 \mid 1)$ den Abstand $2$? Es gibt zwei Werte für $d$.
+
+```{math-exercise}
+#| label: k12-abst-pe-11
+#| field-labels: kleineres d, größeres d
+kleineres $d =$ _[-1], größeres $d =$ _[11]
+```
+
+::: {.hint}
+Ein Betrag kann auf zwei Arten dieselbe Zahl ergeben.
+:::
+
+::: {.solution}
+$\frac{|5 - d|}{3} = 2$, also $|5 - d| = 6$: $d = -1$ oder $d = 11$. Die Ebenen liegen auf beiden Seiten von $P$.
 :::
