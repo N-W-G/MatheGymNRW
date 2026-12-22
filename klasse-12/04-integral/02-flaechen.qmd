@@ -84,7 +84,7 @@ for i in range(41):
 ```{math-exercise}
 #| label: k12-int-3a
 #| zufall: |
-#|   a = 1..5
+#|   a = 2..5
 #|   d = {3, 6}
 #|   A = a*d^3/6
 Wie groß ist die Fläche zwischen $f(x) = {{a}}x({{d}} - x)$ und der x-Achse?
@@ -98,22 +98,31 @@ Nullstellen $0$ und ${{d}}$, $\int_0^{ {{d}} } {{a}}x({{d}} - x)\,dx = {{A}}$.
 Die Nullstellen sind die Integrationsgrenzen.
 :::
 
-**Aufgabe 2** ★ Unterhalb
+**Aufgabe 2** ★ Schritte ordnen
+
+Bringe die Schritte zur Flächenberechnung zwischen Graph und x-Achse in die richtige Reihenfolge (Buchstaben eintragen).
 
 ```{math-exercise}
-#| label: k12-int-5
-#| mode: exact
-Wie groß ist die Fläche zwischen $f(x) = x^2 - 4$ und der x-Achse? (als Bruch)
+#| label: k12-int-3f
+#| mode: string_ci
+#| field-labels: 1. Schritt, 2. Schritt, 3. Schritt, 4. Schritt
+A: Über jedes Teilintervall einzeln integrieren.
 
-_[32/3]
+B: Die Gleichung $f(x) = 0$ lösen.
+
+C: Die Beträge der Teilintegrale addieren.
+
+D: Das Intervall an den Nullstellen zerlegen, die darin liegen.
+
+Reihenfolge: _[B], _[D], _[A], _[C]
 ```
 
 ::: {.hint}
-Nullstellen bestimmen; das Integral ist negativ, nimm den Betrag.
+Überlege, was du wissen musst, bevor du die Integrationsgrenzen festlegen kannst.
 :::
 
 ::: {.solution}
-$\left|\int_{-2}^2 (x^2 - 4)\,dx\right| = \frac{32}{3}$
+B, D, A, C: Nullstellen bestimmen, zerlegen, einzeln integrieren, Beträge addieren.
 :::
 
 **Aufgabe 3** ★★ Zwei Teile
@@ -135,28 +144,30 @@ Nullstellen $-{{k}}, 0, {{k}}$. Beide Teile sind wegen der Symmetrie gleich gro�
 Drei Nullstellen, also zwei Teilflächen.
 :::
 
-**Aufgabe 4** ★★ Integral und Fläche
+**Aufgabe 4** ★★ Ausgabe deuten
 
 ```{math-exercise}
-#| label: k12-int-3c
+#| label: k12-int-3g
+#| mode: numeric
+#| tolerance: 0.001
 #| field-labels: Integral, Fläche
-#| zufall: |
-#|   d = 1..4
-#|   e = 1..5
-#|   m = 2*d
-#|   b = d + e
-#|   I = e^2 - d^2
-#|   A = e^2 + d^2
-#|   bedingung: d != e
-$f(x) = 2x - {{m}}$ auf $[0; {{b}}]$. Gib das Integral und den Flächeninhalt an.
+Für $f(x) = x^2 - 4$ liefert die Funktion `integral(f, a, b)` eines Programms den Wert $\int_a^b f(x)\,dx$ (gerundet):
 
-Integral: _[{{I}}]  Fläche: _[{{A}}]
-#| loesung
-Nullstelle ${{d}}$: Teilintegrale $-{{d}}^2$ und ${{e}}^2$. Integral ${{I}}$, Fläche ${{A}}$.
+`integral(f, 0, 2)` ergibt `-5.3333`
+
+`integral(f, 2, 3)` ergibt `2.3333`
+
+Gib für das Intervall $[0; 3]$ das Integral und den Flächeninhalt an (auf 4 Nachkommastellen oder exakt).
+
+Integral: _[-3]  Fläche: _[23/3]
 ```
 
 ::: {.hint}
-Trenne an der Nullstelle.
+Überlege, bei welchem der beiden Werte das Vorzeichen für den Flächeninhalt stört.
+:::
+
+::: {.solution}
+Integral: $-\frac{16}{3} + \frac73 = -3$. Fläche: $\frac{16}{3} + \frac73 = \frac{23}{3} \approx 7{,}6667$.
 :::
 
 **Aufgabe 5** ★★★ Fehler finden
@@ -293,22 +304,23 @@ $x^2 = {{k}}x$ bei $0$ und ${{k}}$; $\int_0^{ {{k}} }({{k}}x - x^2)\,dx = {{A}}$
 Setze die Funktionsterme gleich und klammere aus.
 :::
 
-**Aufgabe 8** ★★ 
+**Aufgabe 8** ★★ Mit dem Taschenrechner
 
 ```{math-exercise}
-#| label: k12-int-4b
-#| field-labels: links, rechts, Fläche
-Bestimme Schnittstellen und eingeschlossene Fläche von $f(x) = x^2$ und $g(x) = x + 2$.
+#| label: k12-int-4g
+#| mode: numeric
+#| tolerance: 0.006
+Die Graphen von $f(x) = x^3$ und $g(x) = 3x + 1$ schließen zwei Flächenstücke ein. Die Schnittstellen sind keine „schönen“ Zahlen. Bestimme mit dem CAS-Rechner den gesamten Flächeninhalt (auf 2 Nachkommastellen).
 
-links: _[-1]  rechts: _[2]  Fläche: _[4.5]
+$A \approx$ _[5.01]
 ```
 
 ::: {.hint}
-Die Gerade liegt zwischen den Schnittstellen oben.
+Schnittstellen: {{< tr solve "x^3=3*x+1" x >}} Dann den Betrag der Differenz von der kleinsten bis zur größten Schnittstelle integrieren: {{< tr integral "abs(x^3-3*x-1)" x a b >}}
 :::
 
 ::: {.solution}
-$x^2 - x - 2 = 0$: $-1$ und $2$. $\int_{-1}^2 (x + 2 - x^2)\,dx = 4{,}5$
+Schnittstellen $x \approx -1{,}532;\ -0{,}347;\ 1{,}879$. Die Teilflächen sind etwa $0{,}781$ und $4{,}229$, zusammen $A \approx 5{,}01$.
 :::
 
 **Aufgabe 9** ★★ Zwei Parabeln

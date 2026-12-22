@@ -39,7 +39,7 @@ $F(1) = 2 - 2 + c = 5$, also $c = 5$ und $F(x) = 2x^3 - 2x^2 + 5$.
 :::
 
 ::: {.weg-tr}
-Stammfunktion ohne Konstante (Integral ohne Grenzen, Vorlage im Menü): {{< tr ableitung "2*x^3-2*x^2+5" x >}} prüft das Ergebnis: Es muss wieder $f$ herauskommen.
+Stammfunktion: {{< tr stammfunktion "6*x^2-4*x" x >}} Die Konstante $c$ bestimmst du selbst. Probe: {{< tr ableitung "2*x^3-2*x^2+5" x >}} Es muss wieder $f$ herauskommen.
 :::
 
 ::::: {.weg-python}
@@ -379,7 +379,7 @@ Erst die Stammfunktion, dann obere minus untere Grenze.
 #|   v = a*T
 #|   s = a*T^2 // 2
 #|   bedingung: v <= 8
-Ein E-Bike bremst mit der Geschwindigkeit $v(t) = {{v}} - {{a}}t$ (in m/s, $t$ in s) und steht nach ${{T}}$ s. Berechne den Bremsweg $\int_0^{ {{T}} } v(t)\,dt$.
+Ein E-Bike bremst mit der Geschwindigkeit $v(t) = {{v}} - {{a == 1 and "" or a}}t$ (in m/s, $t$ in s) und steht nach ${{T}}$ s. Berechne den Bremsweg $\int_0^{ {{T}} } v(t)\,dt$.
 
 Bremsweg: _[{{s}}] m
 #| loesung
