@@ -1,0 +1,427 @@
+---
+title: "Wachstumsmodelle: unbegrenzt und begrenzt"
+description: "Mit e-Funktionen wachsen, zerfallen und gegen eine Schranke streben."
+engine: markdown
+---
+
+Ob Zinsen, Medikamente oder ein abkühlender Tee: Die $e$-Funktion beschreibt, wie sich Bestände ändern.
+
+## 1 · Unbegrenztes Wachstum und Zerfall
+
+::: {.merke}
+$B(t) = B_0 \cdot e^{kt}$ mit $B'(t) = k \cdot B(t)$.
+
+- $k \gt 0$: Wachstum, $k \lt 0$: Zerfall
+- Aus dem Faktor $q$ je Zeiteinheit: $k = \ln q$
+- Verdopplungszeit $T = \dfrac{\ln 2}{k}$, Halbwertszeit $T = \dfrac{\ln 2}{|k|}$
+:::
+
+### Vorgemacht
+
+Eine Kultur hat $500$ Zellen, nach $3$ Stunden sind es $2000$. Bestimme $k$ und den Bestand nach $5$ Stunden.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Modell aufstellen"}
+::: {.schritt frage="Was ist der Anfangsbestand?"}
+$B_0 = 500$, also $B(t) = 500e^{kt}$
+:::
+
+::: {.schritt}
+$B(3) = 2000 \Rightarrow e^{3k} = 4 \Rightarrow k = \frac{\ln 4}{3} \approx 0{,}4621$
+:::
+
+::: {.schritt}
+$B(5) = 500e^{5k} \approx 5040$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "500*e^(3k)=2000" k >}}
+
+Den Wert mit {{< tr dezimal >}} anzeigen und dann in den Term einsetzen.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `modell`: Aus $B_0$ und dem Wert $B_1$ zur Zeit $t_1$ berechnet sie $k$.
+
+```{py-exercise}
+#| label: k13-efkt-py-k
+from math import log
+
+def modell(B0, t1, B1):
+    k = 0
+    return k
+
+print(modell(500, 3, 2000))
+
+## TESTS ##
+assert abs(modell(500, 3, 2000) - 0.462098) < 0.0001, "Zellkultur"
+assert abs(modell(200, 10, 100) + 0.069315) < 0.0001, "Zerfall: k ist negativ"
+assert abs(modell(80, 4, 80)) < 0.000001, "Konstanter Bestand"
+```
+::::
+
+:::: {.py-frei}
+Eine Wertetabelle für $B(t) = 500e^{0{,}4621t}$. Ab wann sind es mehr als $10\,000$ Zellen? Verlängere die Schleife.
+
+```{pyodide-python}
+from math import exp
+
+for t in range(0, 6):
+    print(t, round(500 * exp(0.4621 * t)))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Bestand berechnen
+
+```{math-exercise}
+#| label: k13-efkt-wt-1
+#| mode: numeric
+#| tolerance: 0.5
+#| zufall: |
+#|   a = {200, 300, 400, 500, 800}
+#|   k = {0.1, 0.15, 0.2, 0.3}
+#|   t = 2..8
+#|   y = round(a * 2.718281828459045^(k*t), 0)
+$B(t) = {{a}}e^{ {{k}}t}$. Berechne den Bestand nach ${{t}}$ Tagen (auf ganze Stück).
+
+$B({{t}}) \approx$ _[{{y}}]
+#| loesung
+$B({{t}}) = {{a}}e^{ {{k}} \cdot {{t}} } \approx {{y}}$.
+```
+
+::: {.hint}
+Zeit einsetzen und erst den Exponenten ausrechnen.
+:::
+
+**Aufgabe 2** ★ 💊 Medikament
+
+```{math-exercise}
+#| label: k13-efkt-4
+#| mode: numeric
+#| tolerance: 0.5
+Ein Wirkstoff wird abgebaut: $m(t) = 200e^{-0{,}1t}$ (mg, Stunden). Wie viel ist nach $10$ h noch vorhanden (ganze mg)?
+
+_[74] mg
+```
+
+::: {.hint}
+Setze $t = 10$ ein.
+:::
+
+::: {.solution}
+$m(10) = 200e^{-1} \approx 73{,}6 \approx 74\,\text{mg}$.
+:::
+
+**Aufgabe 3** ★★ Halbwertszeit
+
+```{math-exercise}
+#| label: k13-efkt-5
+#| mode: numeric
+#| tolerance: 0.01
+Wie groß ist die Halbwertszeit von $m(t) = 200e^{-0{,}1t}$ (2 Nachkommastellen)?
+
+_[6.93] h
+```
+
+::: {.hint}
+Nach der Halbwertszeit ist nur noch die Hälfte der Anfangsmenge da.
+:::
+
+::: {.solution}
+$e^{-0{,}1t} = 0{,}5 \Rightarrow t = \frac{\ln 2}{0{,}1} \approx 6{,}93\,\text{h}$.
+:::
+
+**Aufgabe 4** ★★ Aus zwei Messungen 📈
+
+```{math-exercise}
+#| label: k13-efkt-wt-2
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {200, 400, 500, 1000, 1500}
+#|   f = {2, 3, 5, 6}
+#|   n = 3..9
+#|   b = a*f
+Die Abrufe eines Videos wachsen exponentiell: am Start ${{a}}$, nach ${{n}}$ Tagen ${{b}}$. Bestimme $k$ (4 Nachkommastellen).
+
+$k \approx$ _[ln({{f}})/{{n}}]
+#| loesung
+${{a}}e^{ {{n}}k} = {{b}} \Rightarrow e^{ {{n}}k} = {{f}} \Rightarrow k = \dfrac{\ln {{f}}}{ {{n}} }$.
+```
+
+::: {.hint}
+Teile durch den Anfangsbestand, dann logarithmiere.
+:::
+
+**Aufgabe 5** ★★★ Prozent ist nicht k
+
+```{math-exercise}
+#| label: k13-efkt-wt-3
+#| mode: numeric
+#| tolerance: 0.0002
+#| zufall: |
+#|   p = 8..40
+Ein Guthaben in einem Spiel wächst jede Woche um ${{p}}\,\%$. Schreibe es als $B(t) = B_0 e^{kt}$ und gib $k$ an (4 Nachkommastellen).
+
+$k \approx$ _[ln(1+{{p}}/100)]
+#| loesung
+Der Wochenfaktor ist $q = 1 + \frac{ {{p}} }{100}$ und $k = \ln q$. Achtung: $k$ ist kleiner als $\frac{ {{p}} }{100}$.
+```
+
+::: {.hint}
+Bestimme zuerst den Wachstumsfaktor $q$.
+:::
+
+## 2 · Begrenztes Wachstum
+
+Viele Bestände haben eine **Schranke** $S$: Ein Tee kühlt nur bis zur Raumtemperatur ab, ein Produkt kann nur so viele Menschen erreichen, wie es gibt. Der Abstand zur Schranke zerfällt exponentiell.
+
+::: {.merke}
+$B(t) = S - (S - B_0)e^{-kt}$ mit $k \gt 0$
+
+- $B(0) = B_0$, und $B(t) \to S$
+- $B'(t) = k \cdot (S - B(t))$
+:::
+
+```{plotter}
+#| bereich: -1, 25, 0, 650
+#| hoehe: 300
+#| skizze: false
+B(x) = 600 - 450*e^(-0,3x)
+```
+
+### Vorgemacht
+
+In einer Stadt mit $10\,000$ Haushalten haben $1000$ eine neue App. Es gilt $k = 0{,}2$ (pro Monat). Wie viele sind es nach $6$ Monaten?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Begrenztes Wachstum"}
+::: {.schritt frage="Wie groß sind S und B0?"}
+$S = 10\,000$, $B_0 = 1000$, Abstand $9000$
+:::
+
+::: {.schritt}
+$B(t) = 10\,000 - 9000e^{-0{,}2t}$
+:::
+
+::: {.schritt}
+$B(6) = 10\,000 - 9000e^{-1{,}2} \approx 7289$
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr graph "10000-9000*e^(-0.2x)" >}}
+2. Wert aufrufen: {{< tr funktion 6 >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ein Computer braucht die Formel nicht: Er rechnet in kleinen Schritten $B_{neu} = B + k \cdot (S - B) \cdot dt$. Ergänze diese Zeile.
+
+```{py-exercise}
+#| label: k13-efkt-py-euler
+def simuliere(S, B0, k, T, n):
+    B = B0
+    dt = T / n
+    for i in range(n):
+        # berechne hier den neuen Bestand
+        pass
+    return B
+
+print(simuliere(10000, 1000, 0.2, 6, 10000))
+
+## TESTS ##
+assert abs(simuliere(10000, 1000, 0.2, 6, 1) - 11800) < 0.001, "Ein einziger großer Schritt"
+assert abs(simuliere(10000, 1000, 0.2, 6, 10000) - 7289.25) < 1, "Viele kleine Schritte"
+assert abs(simuliere(20, 90, 0.05, 20, 10000) - 45.75) < 0.1, "Abkühlen"
+```
+::::
+
+:::: {.py-frei}
+Der Abstand zur Schranke schrumpft in jedem Monat um denselben Faktor. Beobachte das.
+
+```{pyodide-python}
+from math import exp
+
+for t in range(0, 7):
+    B = 10000 - 9000 * exp(-0.2 * t)
+    print(t, round(B), round(10000 - B))
+```
+::::
+:::::
+
+**Wie schnell?** Die Zuwachsrate liest du am Abstand zur Schranke ab: $B'(t) = k \cdot (S - B(t))$. Am Anfang sind das $0{,}2 \cdot 9000 = 1800$ Haushalte pro Monat, nach $6$ Monaten nur noch $0{,}2 \cdot 9000e^{-1{,}2} \approx 542$.
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Term lesen
+
+```{math-exercise}
+#| label: k13-efkt-wt-4
+#| field-labels: Schranke, Anfangsbestand
+#| zufall: |
+#|   S = {200, 500, 800, 1000, 1200}
+#|   a = {40, 60, 90, 120, 150}
+#|   k = {0.1, 0.2, 0.3}
+#|   b = S - a
+$B(t) = {{S}} - {{a}}e^{-{{k}}t}$
+
+$S =$ _[{{S}}], $\;B(0) =$ _[{{b}}]
+#| loesung
+Der $e$-Term verschwindet für große $t$, also $S = {{S}}$. $B(0) = {{S}} - {{a}} = {{b}}$.
+```
+
+::: {.hint}
+Was passiert mit dem $e$-Term am Anfang und was nach langer Zeit?
+:::
+
+**Aufgabe 7** ★ ☕ Kakao kühlt ab
+
+```{math-exercise}
+#| label: k13-efkt-wt-5
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   R = 18..23
+#|   T0 = {70, 75, 80, 85}
+#|   k = {0.04, 0.05, 0.08}
+#|   t = {5, 10, 15, 20}
+#|   d = T0 - R
+#|   y = round(R + d * 2.718281828459045^(-k*t), 1)
+Ein Kakao hat ${{T0}}\,°\text{C}$, die Küche ${{R}}\,°\text{C}$: $T(t) = {{R}} + {{d}}e^{-{{k}}t}$ ($t$ in min). Temperatur nach ${{t}}$ Minuten (1 Nachkommastelle)?
+
+_[{{y}}] °C
+#| loesung
+$T({{t}}) = {{R}} + {{d}}e^{-{{k}} \cdot {{t}} } \approx {{y}}\,°\text{C}$.
+```
+
+::: {.hint}
+Zeit einsetzen.
+:::
+
+**Aufgabe 8** ★★ k bestimmen
+
+```{math-exercise}
+#| label: k13-efkt-wt-6
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   S = {500, 800, 1000}
+#|   B0 = {100, 200}
+#|   q = {0.25, 0.4, 0.5, 0.75}
+#|   t = 3..8
+#|   B1 = S - (S - B0)*q
+#|   d0 = S - B0
+#|   d1 = S - B1
+Begrenztes Wachstum mit $S = {{S}}$ und $B(0) = {{B0}}$. Es ist $B({{t}}) = {{B1}}$. Bestimme $k$ (3 Nachkommastellen).
+
+$k \approx$ _[-ln({{d1}}/{{d0}})/{{t}}]
+#| loesung
+Abstände zur Schranke: am Anfang ${{d0}}$, später ${{d1}}$. Also ${{d0}}e^{-{{t}}k} = {{d1}}$ und $k = -\dfrac{1}{ {{t}} }\ln\dfrac{ {{d1}} }{ {{d0}} }$.
+```
+
+::: {.hint}
+Rechne mit dem Abstand zur Schranke.
+:::
+
+**Aufgabe 9** ★★ 🔋 Akku laden
+
+Ein Akku lädt umso langsamer, je voller er ist: $L(t) = 100 - 80e^{-0{,}8t}$ (Ladestand in Prozent, $t$ in Stunden).
+
+```{math-exercise}
+#| label: k13-efkt-wt-7
+#| mode: numeric
+#| tolerance: 0.01
+Nach wie vielen Stunden ist der Akku zu $90\,\%$ geladen (2 Nachkommastellen)?
+
+_[2.6] h
+```
+
+::: {.hint}
+Stelle zuerst die $e$-Potenz alleine.
+:::
+
+::: {.solution}
+$80e^{-0{,}8t} = 10 \Rightarrow e^{-0{,}8t} = 0{,}125 \Rightarrow t = \frac{\ln 8}{0{,}8} \approx 2{,}60$.
+:::
+
+**Aufgabe 10** ★★ 🌐 Wie schnell wächst es?
+
+```{math-exercise}
+#| label: k13-efkt-wt-10
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: am Anfang, später
+#| zufall: |
+#|   S = {4000, 5000, 6000, 8000}
+#|   B0 = {500, 1000, 1500}
+#|   k = {0.1, 0.2, 0.3}
+#|   t = 3..8
+#|   d = S - B0
+#|   r0 = round(k * d, 1)
+#|   rt = round(k * d * 2.718281828459045^(-k*t), 1)
+In einer Region mit ${{S}}$ Haushalten haben ${{B0}}$ einen Glasfaseranschluss. Die Anzahl wächst begrenzt: $B(t) = {{S}} - {{d}}e^{-{{k}}t}$ ($t$ in Jahren). Wie groß ist die Zuwachsrate $B'(t)$ am Anfang und nach ${{t}}$ Jahren (in Haushalten pro Jahr, 1 Nachkommastelle, ungerundet weiterrechnen)?
+
+$B'(0) =$ _[{{r0}}], $\;B'({{t}}) \approx$ _[{{rt}}]
+#| loesung
+$B'(t) = k \cdot (S - B(t)) = {{k}} \cdot {{d}}e^{-{{k}}t}$. Also $B'(0) = {{k}} \cdot {{d}} = {{r0}}$ und $B'({{t}}) = {{k}} \cdot {{d}}e^{-{{k}} \cdot {{t}} } \approx {{rt}}$.
+```
+
+::: {.hint}
+Die Zuwachsrate ist $k$-mal der Abstand zur Schranke.
+:::
+
+**Aufgabe 11** ★★★ Welches Modell?
+
+| $t$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Bestand | 200 | 600 | 800 | 900 |
+
+```{math-exercise}
+#| label: k13-efkt-wt-8
+#| mode: string_ci
+A: unbegrenztes exponentielles Wachstum, weil der Bestand wächst.
+
+B: begrenztes Wachstum, weil sich die Zuwächse halbieren.
+
+C: lineares Wachstum, weil gleich viel dazukommt.
+
+Antwort (A, B oder C): _[B]
+```
+
+::: {.hint}
+Schau dir die Zuwächse von Spalte zu Spalte an.
+:::
+
+::: {.solution}
+B: Zuwächse $400, 200, 100$. Der Abstand zur Schranke $1000$ halbiert sich.
+:::
+
+**Aufgabe 12** ⭐ Die versteckte Schranke
+
+```{math-exercise}
+#| label: k13-efkt-wt-9
+#| zufall: |
+#|   a = {100, 200, 300}
+#|   d = {160, 200, 250, 400}
+#|   q = {0.5, 0.6, 0.8}
+#|   b = a + d
+#|   c = b + d*q
+#|   S = a + d/(1 - q)
+Begrenztes Wachstum mit Messwerten $B(0) = {{a}}$, $B(1) = {{b}}$, $B(2) = {{c}}$. Welche Schranke $S$ hat der Bestand?
+
+$S =$ _[{{S}}]
+#| loesung
+Die Zuwächse sind ${{d}}$ und ${{c - b}}$, sie schrumpfen mit dem Faktor ${{q}}$. Also gilt $S - {{b}} = {{q}} \cdot (S - {{a}})$ und damit $S = {{S}}$.
+```
+
+::: {.hint}
+Der Abstand zur Schranke wird in jeder Zeiteinheit mit demselben Faktor multipliziert. Die Zuwächse auch.
+:::

@@ -1,0 +1,611 @@
+---
+title: "Der natürliche Logarithmus"
+description: "Exponentialgleichungen mit ln lösen und Tiefpunkte finden."
+engine: markdown
+---
+
+$e^x = 20$: Welche Hochzahl ist das? Diese Frage beantwortet der **natürliche Logarithmus**.
+
+## 1 · ln als Umkehrung
+
+::: {.merke}
+- $\ln b$ ist die Hochzahl, mit der $e$ den Wert $b$ ergibt ($b \gt 0$).
+- $\ln(e^x) = x$ und $e^{\ln b} = b$
+- $\ln 1 = 0$, $\;\ln e = 1$, $\;\ln(a^r) = r \ln a$
+:::
+
+### Vorgemacht
+
+Berechne $\ln 20$ auf drei Nachkommastellen.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Einschachteln"}
+::: {.schritt frage="Zwischen welchen ganzen Zahlen liegt die Hochzahl?"}
+$e^2 \approx 7{,}39$ und $e^3 \approx 20{,}09$: knapp unter $3$.
+:::
+
+::: {.schritt}
+$e^{2{,}99} \approx 19{,}89$, $e^{3} \approx 20{,}09$, also zwischen $2{,}99$ und $3$.
+:::
+
+::: {.schritt}
+Weiter eingrenzen liefert $\ln 20 \approx 2{,}996$. Die Taste $\ln$ macht das direkt.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "e^x=20" x >}} liefert $\ln(20)$, die Dezimalzahl bekommst du mit {{< tr dezimal >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+So könnte ein Rechner $\ln b$ finden: **Bisektion** zwischen $0$ und $10$ (für $1 \lt b \lt 1000$). Ergänze das Halbieren.
+
+```{py-exercise}
+#| label: k13-efkt-py-ln
+from math import exp
+
+def ln_suche(b, genau):
+    links, rechts = 0, 10
+    while rechts - links > genau:
+        mitte = (links + rechts) / 2
+        # ersetze links oder rechts durch mitte - und entferne das break
+        break
+    return (links + rechts) / 2
+
+print(ln_suche(20, 0.0001))
+
+## TESTS ##
+assert abs(ln_suche(20, 0.0001) - 2.995732) < 0.001, "ln 20"
+assert abs(ln_suche(2, 0.0001) - 0.693147) < 0.001, "ln 2"
+assert abs(ln_suche(500, 0.0001) - 6.214608) < 0.001, "ln 500"
+```
+::::
+
+:::: {.py-frei}
+In Python heißt der natürliche Logarithmus `log`. Prüfe die Umkehrregeln mit eigenen Zahlen.
+
+```{pyodide-python}
+from math import exp, log
+
+print(log(20))
+print(exp(log(7)))
+print(log(exp(3)))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Hebt sich auf
+
+```{math-exercise}
+#| label: k13-efkt-ln-1
+#| field-labels: erster, zweiter
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..15
+#|   p = 2*a
+#|   q = b*b
+$\ln\big((e^{ {{a}} })^2\big) =$ _[{{p}}], $\;e^{2\ln {{b}}} =$ _[{{q}}]
+#| loesung
+$(e^{ {{a}} })^2 = e^{ {{p}} }$, also ${{p}}$. Und $e^{2\ln {{b}}} = (e^{\ln {{b}}})^2 = {{q}}$.
+```
+
+::: {.hint}
+Lies $\ln b$ als „die Hochzahl für $b$“.
+:::
+
+**Aufgabe 2** ★★ Als Potenz von e
+
+```{math-exercise}
+#| label: k13-efkt-ln-2
+#| field-labels: erster, zweiter, dritter
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 2..9
+#|   s = a + b
+#|   m = -c
+$\ln(e^{ {{a}} } \cdot e^{ {{b}} }) =$ _[{{s}}], $\;\ln\dfrac{1}{e^{ {{c}} } } =$ _[{{m}}], $\;\ln\sqrt{e} =$ _[1/2]
+#| loesung
+$\ln(e^{ {{s}} }) = {{s}}$, $\ln(e^{ {{m}} }) = {{m}}$ und $\ln(e^{1/2}) = \frac12$.
+```
+
+::: {.hint}
+Schreibe alles zuerst als eine Potenz von $e$.
+:::
+
+**Aufgabe 3** ★★ Gleichung $e^x = 45$
+
+```{math-exercise}
+#| label: k13-efkt-2
+#| mode: numeric
+#| tolerance: 0.002
+Löse $e^x = 45$ (3 Nachkommastellen).
+
+$x \approx$ _[3.807]
+```
+
+::: {.hint}
+Auf beiden Seiten den natürlichen Logarithmus anwenden.
+:::
+
+::: {.solution}
+$x = \ln 45 \approx 3{,}807$.
+:::
+
+**Aufgabe 4** ★★ Umgekehrt
+
+```{math-exercise}
+#| label: k13-efkt-ln-3
+#| varianten: 6
+#| mode: numeric
+#| tolerance: 0.005
+#| zufall: |
+#|   c = {2, 3, -1, -2, 0.5, 2.5}
+#|   x = round(2.718281828459045^c, 3)
+Löse $\ln x = {{c}}$ (3 Nachkommastellen).
+
+$x \approx$ _[{{x}}]
+#| loesung
+$x = e^{ {{c}} } \approx {{x}}$.
+```
+
+::: {.hint}
+Wende auf beiden Seiten die $e$-Funktion an.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k13-efkt-ln-4
+#| mode: string_ci
+Ben löst $5e^x = 40$ so: (1) $\ln(5e^x) = \ln 40$, (2) $5x = \ln 40$, (3) $x = \frac{\ln 40}{5}$.
+
+A: Schritt 1 ist verboten. B: In Schritt 2 ist $\ln(5e^x) = \ln 5 + x$, nicht $5x$. C: In Schritt 3 muss man $5$ abziehen.
+
+Antwort (A, B oder C): _[B]
+```
+
+::: {.hint}
+Wie behandelt $\ln$ ein Produkt?
+:::
+
+::: {.solution}
+B: Richtig ist $x = \ln 40 - \ln 5 = \ln 8$. Einfacher: erst durch $5$ teilen.
+:::
+
+## 2 · Exponentialgleichungen lösen
+
+::: {.merke}
+1. Die $e$-Potenz **alleine** stellen.
+2. Auf beiden Seiten $\ln$ anwenden.
+3. Nach $x$ auflösen. Ist die rechte Seite $\le 0$, gibt es keine Lösung.
+:::
+
+### Vorgemacht
+
+Löse $3e^{2x} - 6 = 9$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="In drei Schritten"}
+::: {.schritt frage="Was stört neben der e-Potenz?"}
+$3e^{2x} = 15$, also $e^{2x} = 5$
+:::
+
+::: {.schritt}
+$2x = \ln 5$
+:::
+
+::: {.schritt}
+$x = \frac{\ln 5}{2} \approx 0{,}805$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "3*e^(2x)-6=9" x >}}
+
+Für die Dezimalzahl: {{< tr dezimal >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `loese` für $a \cdot e^{kx} + d = c$. Gibt es keine Lösung, soll `None` herauskommen.
+
+```{py-exercise}
+#| label: k13-efkt-py-gleichung
+from math import log
+
+def loese(a, k, d, c):
+    rechts = (c - d) / a
+    # keine Lösung? sonst x berechnen
+    return 0
+
+print(loese(3, 2, -6, 9))
+
+## TESTS ##
+assert abs(loese(3, 2, -6, 9) - 0.804719) < 0.0001, "Beispiel"
+assert abs(loese(1, -1, 0, 4) + 1.386294) < 0.0001, "e^(-x) = 4"
+assert loese(2, 1, 5, 1) is None, "Rechte Seite negativ"
+assert loese(1, 3, 2, 2) is None, "Rechte Seite null"
+```
+::::
+
+:::: {.py-frei}
+Setze eine Lösung zur Probe ein. Hier für $e^{3x} = 10$:
+
+```{pyodide-python}
+from math import exp, log
+
+x = log(10) / 3
+print(x, exp(3 * x))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Direkt logarithmieren
+
+```{math-exercise}
+#| label: k13-efkt-ln-5
+#| varianten: 28
+#| mode: numeric
+#| tolerance: 0.002
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+#|   b = {3, 5, 6, 7, 10, 12, 15}
+Löse $e^{ {{k}}x} = {{b}}$ (3 Nachkommastellen).
+
+$x \approx$ _[ln({{b}})/{{k}}]
+#| loesung
+${{k}}x = \ln {{b}}$, also $x = \dfrac{\ln {{b}}}{ {{k}} }$.
+```
+
+::: {.hint}
+Erst $\ln$, dann durch den Faktor vor $x$ teilen.
+:::
+
+**Aufgabe 7** ★ Mit Vorfaktor
+
+```{math-exercise}
+#| label: k13-efkt-ln-6
+#| mode: numeric
+#| tolerance: 0.002
+#| zufall: |
+#|   a = 2..6
+#|   q = 2..12
+#|   b = a*q
+Löse ${{a}}e^{x} = {{b}}$ (3 Nachkommastellen).
+
+$x \approx$ _[ln({{q}})]
+#| loesung
+Durch ${{a}}$ teilen: $e^x = {{q}}$, also $x = \ln {{q}}$.
+```
+
+::: {.hint}
+Zuerst die $e$-Potenz alleine stellen.
+:::
+
+**Aufgabe 8** ★★ Zwei Schritte vor dem ln
+
+```{math-exercise}
+#| label: k13-efkt-ln-7
+#| mode: numeric
+#| tolerance: 0.002
+#| zufall: |
+#|   a = 2..5
+#|   q = 2..9
+#|   d = 1..20
+#|   k = {-1, -2, -3}
+#|   c = a*q + d
+Löse ${{a}}e^{ {{k}}x} + {{d}} = {{c}}$ (3 Nachkommastellen).
+
+$x \approx$ _[ln({{q}})/({{k}})]
+#| loesung
+$e^{ {{k}}x} = {{q}}$, also ${{k}}x = \ln {{q}}$ und $x = \dfrac{\ln {{q}}}{ {{k}} }$.
+```
+
+::: {.hint}
+Die Lösung darf negativ sein.
+:::
+
+**Aufgabe 9** ★★ Schritte ordnen
+
+```{math-exercise}
+#| label: k13-efkt-ln-8
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4.
+Ordne die Lösung von $4e^{3x} + 1 = 29$.
+
+A: $3x = \ln 7$ $\quad$ B: $4e^{3x} = 28$
+
+C: $x = \frac{\ln 7}{3}$ $\quad$ D: $e^{3x} = 7$
+
+Reihenfolge: _[B], _[D], _[A], _[C]
+```
+
+::: {.solution}
+B, D, A, C.
+:::
+
+**Aufgabe 10** ★★★ Ausklammern
+
+```{math-exercise}
+#| label: k13-efkt-ln-9
+#| varianten: 18
+#| mode: numeric
+#| tolerance: 0.002
+#| zufall: |
+#|   c = 2..19
+Löse $e^{2x} - {{c}}e^{x} = 0$ (3 Nachkommastellen).
+
+$x \approx$ _[ln({{c}})]
+#| loesung
+$e^x(e^x - {{c}}) = 0$. Da $e^x \gt 0$, muss $e^x = {{c}}$ sein: $x = \ln {{c}}$.
+```
+
+::: {.hint}
+Klammere eine $e$-Potenz aus und nutze den Satz vom Nullprodukt.
+:::
+
+**Aufgabe 11** ★★★ Ersetzen
+
+```{math-exercise}
+#| label: k13-efkt-ln-10
+#| varianten: 25
+#| mode: numeric
+#| tolerance: 0.002
+#| field-labels: kleinere Lösung, größere Lösung
+#| zufall: |
+#|   p = 2..6
+#|   q = 3..9
+#|   bedingung: p < q
+#|   s = p + q
+#|   r = p*q
+Löse $e^{2x} - {{s}}e^{x} + {{r}} = 0$ (3 Nachkommastellen).
+
+$x_1 \approx$ _[ln({{p}})], $\;x_2 \approx$ _[ln({{q}})]
+#| loesung
+Mit $u = e^x$: $u^2 - {{s}}u + {{r}} = 0$ hat die Lösungen ${{p}}$ und ${{q}}$. Also $x = \ln {{p}}$ oder $x = \ln {{q}}$.
+```
+
+::: {.hint}
+Setze $u = e^x$, dann ist es eine quadratische Gleichung.
+:::
+
+## 3 · Tiefpunkte von e-Funktionen
+
+Bei $f(x) = e^x - mx$ liefert $f'(x) = 0$ eine Exponentialgleichung. Ein Computer kann den Tiefpunkt auch **suchen**: Beim **Gradientenabstieg** geht er immer ein Stück bergab.
+
+::: {.merke}
+- Kandidaten: $f'(x) = 0$; dann mit $f''$ prüfen.
+- Gradientenabstieg: $x_{neu} = x - \eta \cdot f'(x)$ mit Schrittweite $\eta$.
+:::
+
+```{plotter}
+#| bereich: -3, 3, -1, 8
+#| hoehe: 300
+#| skizze: false
+f(x) = e^x - 2x
+```
+
+### Vorgemacht
+
+Bestimme den Tiefpunkt von $f(x) = e^x - 2x$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Tiefpunkt"}
+::: {.schritt frage="Welche Gleichung liefert die Kandidaten?"}
+$f'(x) = e^x - 2 = 0$, also $x = \ln 2 \approx 0{,}693$
+:::
+
+::: {.schritt}
+$f''(x) = e^x \gt 0$: Tiefpunkt.
+:::
+
+::: {.schritt}
+$f(\ln 2) = 2 - 2\ln 2 \approx 0{,}614$, also $T(0{,}693 \mid 0{,}614)$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "derivative(e^x-2x,x)=0" x >}}
+
+Kontrolle mit der Minimumsuche: {{< tr fmin "e^x-2x" x -3 3 >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `abstieg`: Sie führt `schritte` Schritte aus und gibt das letzte $x$ zurück. `df` ist die Ableitung.
+
+```{py-exercise}
+#| label: k13-efkt-py-abstieg
+from math import exp
+
+def abstieg(df, x, eta, schritte):
+    for i in range(schritte):
+        # berechne hier das neue x
+        pass
+    return x
+
+print(abstieg(lambda x: exp(x) - 2, 0, 0.2, 100))
+
+## TESTS ##
+assert abs(abstieg(lambda x: exp(x) - 2, 0, 0.2, 1) - 0.2) < 1e-9, "Ein Schritt von 0 aus"
+assert abs(abstieg(lambda x: exp(x) - 2, 0, 0.2, 100) - 0.693147) < 0.001, "Minimum bei ln 2"
+assert abs(abstieg(lambda x: exp(x) - 5, 3, 0.05, 200) - 1.609438) < 0.001, "Minimum bei ln 5"
+```
+::::
+
+:::: {.py-frei}
+Ohne Ableitung: eine Wertetabelle mit immer kleinerer Schrittweite grenzt den Tiefpunkt ein. Verkleinere den Bereich selbst weiter.
+
+```{pyodide-python}
+from math import exp
+
+for i in range(5, 10):
+    x = i / 10
+    print(x, round(exp(x) - 2 * x, 5))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Extremstelle
+
+```{math-exercise}
+#| label: k13-efkt-ln-11
+#| varianten: 23
+#| mode: numeric
+#| tolerance: 0.002
+#| zufall: |
+#|   m = 3..25
+Wo liegt der Tiefpunkt von $f(x) = e^x - {{m}}x$ (3 Nachkommastellen)?
+
+$x \approx$ _[ln({{m}})]
+#| loesung
+$f'(x) = e^x - {{m}} = 0$, also $x = \ln {{m}}$.
+```
+
+::: {.hint}
+Leite ab und setze die Ableitung null.
+:::
+
+**Aufgabe 13** ★ Ein Schritt bergab
+
+```{math-exercise}
+#| label: k13-efkt-ln-12
+#| varianten: 21
+#| field-labels: f'(0), x1
+#| zufall: |
+#|   m = 3..9
+#|   e = {0.1, 0.2, 0.05}
+#|   d = 1 - m
+#|   z = -e*d
+$f(x) = e^x - {{m}}x$, Start $x_0 = 0$, $\eta = {{e}}$.
+
+$f'(0) =$ _[{{d}}], $\;x_1 =$ _[{{z}}]
+#| loesung
+$f'(0) = 1 - {{m}} = {{d}}$ und $x_1 = 0 - {{e}} \cdot ({{d}}) = {{z}}$.
+```
+
+::: {.hint}
+Erst die Steigung am Start, dann die Formel aus dem Merkkasten.
+:::
+
+**Aufgabe 14** ★★ Tiefpunkt mit innerer Funktion
+
+```{math-exercise}
+#| label: k13-efkt-ln-13
+#| varianten: 24
+#| mode: numeric
+#| tolerance: 0.02
+#| field-labels: x, y
+#| zufall: |
+#|   k = {2, 3, 4}
+#|   q = 2..9
+#|   m = k*q
+Bestimme den Tiefpunkt von $f(x) = e^{ {{k}}x} - {{m}}x$ (3 Nachkommastellen; für $y$ mit dem ungerundeten $x$ weiterrechnen).
+
+$T($_[ln({{q}})/{{k}}]$\mid$_[{{q}} - {{m}}*ln({{q}})/{{k}}]$)$
+#| loesung
+$f'(x) = {{k}}e^{ {{k}}x} - {{m}} = 0$, also $e^{ {{k}}x} = {{q}}$ und $x = \dfrac{\ln {{q}}}{ {{k}} }$. Dann $f(x) = {{q}} - {{m}} \cdot \dfrac{\ln {{q}}}{ {{k}} }$.
+```
+
+::: {.hint}
+An der Extremstelle kennst du den Wert der $e$-Potenz schon.
+:::
+
+::: {.lk-blick}
+**LK:** Für $f_k(x) = e^{kx} - 4x$ mit $k \gt 0$: Bestimme die Extremstelle in Abhängigkeit von $k$.
+
+```{math-exercise}
+#| label: k13-efkt-ln-lk
+#| vars: k
+$x_E =$ __[ln(4/k)/k]
+```
+
+::: {.hint}
+$f_k'(x) = k e^{kx} - 4$.
+:::
+
+::: {.solution}
+$k e^{kx} = 4 \Rightarrow x = \frac{1}{k}\ln\frac{4}{k}$.
+:::
+:::
+
+**Aufgabe 15** ★★ Ausgabe deuten
+
+```text
+Schritt   x        f'(x)
+1         0.0000   -1.0000
+2         2.5000    10.1825
+3       -22.9562    -2.0000
+```
+
+```{math-exercise}
+#| label: k13-efkt-ln-14
+#| mode: string_ci
+Ein Gradientenabstieg für $f(x) = e^x - 2x$ mit $\eta = 2{,}5$ liefert diese Werte. Was passiert?
+
+A: Das Minimum ist erreicht. B: Die Schrittweite ist zu groß, das Verfahren springt über das Tal hinweg. C: Die Ableitung ist falsch.
+
+Antwort (A, B oder C): _[B]
+```
+
+::: {.hint}
+Das Minimum liegt bei $\ln 2$. Vergleiche, wo die Werte landen.
+:::
+
+::: {.solution}
+B: Der Schritt ist so groß, dass $x$ weit am Minimum vorbeispringt. Eine kleinere Schrittweite hilft.
+:::
+
+**Aufgabe 16** ★★★ Begründen
+
+```{math-exercise}
+#| label: k13-efkt-ln-15
+#| mode: string_ci
+Warum hat $f(x) = e^x - mx$ (mit $m \gt 0$) **genau eine** Extremstelle?
+
+A: Weil $f'(x) = e^x - m$ streng steigt und den Wert $0$ genau einmal annimmt.
+
+B: Weil $e^x$ immer positiv ist, hat $f'$ keine Nullstelle.
+
+C: Weil jede Funktion genau ein Minimum hat.
+
+Antwort (A, B oder C): _[A]
+```
+
+::: {.hint}
+Wie verläuft der Graph von $f'$?
+:::
+
+::: {.solution}
+A: $f'$ steigt von $-m$ aus ohne Ende und kreuzt die $x$-Achse genau einmal.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k13-efkt-ln-16
+#| mode: numeric
+#| tolerance: 0.002
+Für welches $m \gt 0$ liegt der Tiefpunkt von $f(x) = e^x - mx$ genau auf der $x$-Achse (3 Nachkommastellen)?
+
+$m \approx$ _[2.718]
+```
+
+::: {.hint}
+Der Funktionswert an der Extremstelle $\ln m$ muss null sein.
+:::
+
+::: {.solution}
+$f(\ln m) = m - m \ln m = 0 \Rightarrow \ln m = 1 \Rightarrow m = e$.
+:::
