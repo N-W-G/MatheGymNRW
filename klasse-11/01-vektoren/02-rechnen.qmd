@@ -1,0 +1,580 @@
+---
+title: "Mit Vektoren rechnen"
+description: "Vektoren addieren, subtrahieren, vervielfachen und als Linearkombination darstellen."
+engine: markdown
+---
+
+## 1 · Vektoren addieren
+
+Zwei Verschiebungen nacheinander ergeben wieder eine Verschiebung: Man setzt die Pfeile aneinander und rechnet **koordinatenweise**.
+
+::: {.merke}
+$\vec a + \vec b = \begin{pmatrix} a_1 + b_1 \\ a_2 + b_2 \\ a_3 + b_3 \end{pmatrix}$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Zwei Vektoren addieren"}
+Berechne $\begin{pmatrix} 2 \\ -5 \\ 1 \end{pmatrix} + \begin{pmatrix} 4 \\ 3 \\ -6 \end{pmatrix}$.
+
+::: {.schritt frage="Was gehört zusammen?"}
+Gleiche Zeilen: $2 + 4$, $\;-5 + 3$, $\;1 + (-6)$.
+:::
+
+::: {.schritt frage="Ergebnis?"}
+$\begin{pmatrix} 6 \\ -2 \\ -5 \end{pmatrix}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k11-vek-re-1
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+#|   c = 1..9
+#|   d = 1..9
+#|   e = 1..9
+#|   f = 1..9
+#|   u = a + d
+#|   v = b + e
+#|   w = c + f
+Berechne $\vec s = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix} + \begin{pmatrix} {{d}} \\ {{e}} \\ {{f}} \end{pmatrix}$.
+
+$s_1 =$ _[{{u}}]
+$s_2 =$ _[{{v}}]
+$s_3 =$ _[{{w}}]
+#| loesung
+$\vec s = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$
+```
+
+::: {.hint}
+Addiere zeilenweise.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k11-vek-re-2
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = -9..9
+#|   b = -9..9
+#|   c = -9..9
+#|   d = -9..9
+#|   e = -9..9
+#|   f = -9..9
+#|   u = a + d
+#|   v = b + e
+#|   w = c + f
+#|   bedingung: d < 0 and b < 0
+Berechne $\vec s = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix} + \begin{pmatrix} {{d}} \\ {{e}} \\ {{f}} \end{pmatrix}$.
+
+$s_1 =$ _[{{u}}]
+$s_2 =$ _[{{v}}]
+$s_3 =$ _[{{w}}]
+#| loesung
+$\vec s = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$
+```
+
+::: {.hint}
+Eine negative Zahl addieren heißt: abziehen.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k11-vek-re-3
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = -8..8
+#|   b = -8..8
+#|   c = -8..8
+#|   d = -8..8
+#|   e = -8..8
+#|   f = -8..8
+#|   g = -8..8
+#|   h = -8..8
+#|   i = -8..8
+#|   u = a + d + g
+#|   v = b + e + h
+#|   w = c + f + i
+Berechne $\vec s = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix} + \begin{pmatrix} {{d}} \\ {{e}} \\ {{f}} \end{pmatrix} + \begin{pmatrix} {{g}} \\ {{h}} \\ {{i}} \end{pmatrix}$.
+
+$s_1 =$ _[{{u}}]
+$s_2 =$ _[{{v}}]
+$s_3 =$ _[{{w}}]
+#| loesung
+$\vec s = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$
+```
+
+::: {.hint}
+Rechne jede Zeile von links nach rechts.
+:::
+
+**Aufgabe 4** ★★ 🗺️ Schatzsuche
+
+```{math-exercise}
+#| label: k11-vek-re-4
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = 2..12
+#|   b = 2..12
+#|   c = -12..-2
+#|   d = 2..12
+#|   e = 1..5
+#|   u = a + c
+#|   v = b + d
+#|   w = -e
+In einem Computerspiel läuft deine Figur erst um $\begin{pmatrix} {{a}} \\ {{b}} \\ 0 \end{pmatrix}$, dann um $\begin{pmatrix} {{c}} \\ {{d}} \\ 0 \end{pmatrix}$ und klettert zum Schluss um ${{e}}$ Blöcke nach unten ($z$-Richtung ist oben). Bestimme den Vektor, um den sie insgesamt verschoben wurde.
+
+$s_1 =$ _[{{u}}]
+$s_2 =$ _[{{v}}]
+$s_3 =$ _[{{w}}]
+#| loesung
+Der Abstieg ist $\begin{pmatrix} 0 \\ 0 \\ {{w}} \end{pmatrix}$. Summe aller drei: $\begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$.
+```
+
+::: {.hint}
+Schreibe auch den Abstieg als Vektor.
+:::
+
+**Aufgabe 5** ★★★ Fehlender Summand
+
+```{math-exercise}
+#| label: k11-vek-re-5
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = -9..9
+#|   b = -9..9
+#|   c = -9..9
+#|   x = -9..9
+#|   y = -9..9
+#|   z = -9..9
+#|   u = a + x
+#|   v = b + y
+#|   w = c + z
+#|   bedingung: x != 0 and y != 0 and z != 0
+Bestimme $\vec x$ so, dass $\begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix} + \vec x = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$ gilt.
+
+$x_1 =$ _[{{x}}]
+$x_2 =$ _[{{y}}]
+$x_3 =$ _[{{z}}]
+#| loesung
+Vom Ergebnis den ersten Summanden abziehen: $\vec x = \begin{pmatrix} {{x}} \\ {{y}} \\ {{z}} \end{pmatrix}$.
+```
+
+::: {.hint}
+Löse zeilenweise wie eine Gleichung mit einer Zahl.
+:::
+
+## 2 · Vektoren subtrahieren
+
+Auch die Subtraktion geht zeilenweise. $\vec a - \vec b$ ist dasselbe wie $\vec a$ plus der Gegenvektor von $\vec b$.
+
+::: {.merke}
+$\vec a - \vec b = \begin{pmatrix} a_1 - b_1 \\ a_2 - b_2 \\ a_3 - b_3 \end{pmatrix}$, und $\overrightarrow{AB} = \vec b - \vec a$ (Ortsvektoren).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Vektoren subtrahieren"}
+Berechne $\begin{pmatrix} 3 \\ -2 \\ 7 \end{pmatrix} - \begin{pmatrix} 5 \\ -6 \\ 1 \end{pmatrix}$.
+
+::: {.schritt frage="Was passiert bei der mittleren Zeile?"}
+$-2 - (-6) = -2 + 6 = 4$.
+:::
+
+::: {.schritt frage="Alle Zeilen?"}
+$\begin{pmatrix} -2 \\ 4 \\ 6 \end{pmatrix}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k11-vek-re-6
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = 8..15
+#|   b = 8..15
+#|   c = 8..15
+#|   d = 1..7
+#|   e = 1..7
+#|   f = 1..7
+#|   u = a - d
+#|   v = b - e
+#|   w = c - f
+Berechne $\vec d = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix} - \begin{pmatrix} {{d}} \\ {{e}} \\ {{f}} \end{pmatrix}$.
+
+$d_1 =$ _[{{u}}]
+$d_2 =$ _[{{v}}]
+$d_3 =$ _[{{w}}]
+#| loesung
+$\vec d = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$
+```
+
+::: {.hint}
+Zeilenweise abziehen.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k11-vek-re-7
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = -9..9
+#|   b = -9..9
+#|   c = -9..9
+#|   d = -9..-1
+#|   e = -9..9
+#|   f = -9..-1
+#|   u = a - d
+#|   v = b - e
+#|   w = c - f
+Berechne $\vec d = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix} - \begin{pmatrix} {{d}} \\ {{e}} \\ {{f}} \end{pmatrix}$.
+
+$d_1 =$ _[{{u}}]
+$d_2 =$ _[{{v}}]
+$d_3 =$ _[{{w}}]
+#| loesung
+$\vec d = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$
+```
+
+::: {.hint}
+Minus eine negative Zahl wird zu Plus.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k11-vek-re-8
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = -9..9
+#|   b = -9..9
+#|   c = -9..9
+#|   d = -9..9
+#|   e = -9..9
+#|   f = -9..9
+#|   g = -9..9
+#|   h = -9..9
+#|   i = -9..9
+#|   u = a - d - g
+#|   v = b - e - h
+#|   w = c - f - i
+Berechne $\vec d = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix} - \begin{pmatrix} {{d}} \\ {{e}} \\ {{f}} \end{pmatrix} - \begin{pmatrix} {{g}} \\ {{h}} \\ {{i}} \end{pmatrix}$.
+
+$d_1 =$ _[{{u}}]
+$d_2 =$ _[{{v}}]
+$d_3 =$ _[{{w}}]
+#| loesung
+$\vec d = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$
+```
+
+::: {.hint}
+Rechne jede Zeile von links nach rechts und achte auf die Vorzeichen.
+:::
+
+**Aufgabe 9** ★★ ✈️ Sachaufgabe
+
+```{math-exercise}
+#| label: k11-vek-re-9
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = 120..220 schritt 5
+#|   b = 40..90 schritt 5
+#|   p = -30..30 schritt 5
+#|   q = -30..30 schritt 5
+#|   u = a - p
+#|   v = b - q
+#|   bedingung: p != 0 and q != 0
+Ein Flugzeug bewegt sich über Grund pro Stunde um $\begin{pmatrix} {{a}} \\ {{b}} \\ 0 \end{pmatrix}$ (in km). Dieser Vektor ist die Summe aus der Eigenbewegung und dem Wind $\begin{pmatrix} {{p}} \\ {{q}} \\ 0 \end{pmatrix}$. Bestimme die Eigenbewegung.
+
+$e_1 =$ _[{{u}}]
+$e_2 =$ _[{{v}}]
+$e_3 =$ _[0]
+#| loesung
+Eigenbewegung = Bewegung über Grund minus Wind $= \begin{pmatrix} {{u}} \\ {{v}} \\ 0 \end{pmatrix}$.
+```
+
+::: {.hint}
+Eigenbewegung plus Wind ergibt die Bewegung über Grund. Stelle um.
+:::
+
+**Aufgabe 10** ★★★ Gleichung
+
+```{math-exercise}
+#| label: k11-vek-re-10
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = -9..9
+#|   b = -9..9
+#|   c = -9..9
+#|   x = -9..9
+#|   y = -9..9
+#|   z = -9..9
+#|   u = a - x
+#|   v = b - y
+#|   w = c - z
+#|   bedingung: x != 0 and y != 0 and z != 0
+Bestimme $\vec x$ so, dass $\begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix} - \vec x = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$ gilt.
+
+$x_1 =$ _[{{x}}]
+$x_2 =$ _[{{y}}]
+$x_3 =$ _[{{z}}]
+#| loesung
+Es ist $\vec x$ = erster Vektor minus Ergebnis: $\vec x = \begin{pmatrix} {{x}} \\ {{y}} \\ {{z}} \end{pmatrix}$.
+```
+
+::: {.hint}
+Vorsicht: Hier wird $\vec x$ abgezogen, nicht addiert. Prüfe mit einer Probe.
+:::
+
+## 3 · Vektoren vervielfachen
+
+$3 \cdot \vec a$ heißt: dreimal dieselbe Verschiebung. Eine Zahl vor einem Vektor (**Skalar**) multipliziert jede Zeile.
+
+::: {.merke}
+$r \cdot \vec a = \begin{pmatrix} r \cdot a_1 \\ r \cdot a_2 \\ r \cdot a_3 \end{pmatrix}$. Ist $r \lt 0$, zeigt der Pfeil in die Gegenrichtung.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Mit einer Zahl multiplizieren"}
+Berechne $-2 \cdot \begin{pmatrix} 4 \\ -1 \\ 3 \end{pmatrix}$.
+
+::: {.schritt frage="Welche Zahlen werden multipliziert?"}
+Jede Zeile mit $-2$.
+:::
+
+::: {.schritt frage="Ergebnis?"}
+$\begin{pmatrix} -8 \\ 2 \\ -6 \end{pmatrix}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k11-vek-re-11
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   r = 2..6
+#|   a = -8..8
+#|   b = -8..8
+#|   c = -8..8
+#|   u = r*a
+#|   v = r*b
+#|   w = r*c
+Berechne ${{r}} \cdot \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix}$.
+
+$v_1 =$ _[{{u}}]
+$v_2 =$ _[{{v}}]
+$v_3 =$ _[{{w}}]
+#| loesung
+$\begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$
+```
+
+::: {.hint}
+Jede Zeile mit der Zahl multiplizieren.
+:::
+
+**Aufgabe 12** ★
+
+```{math-exercise}
+#| label: k11-vek-re-12
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   r = -6..-2
+#|   a = -8..8
+#|   b = -8..8
+#|   c = -8..8
+#|   u = r*a
+#|   v = r*b
+#|   w = r*c
+#|   bedingung: a < 0 or b < 0
+Berechne ${{r}} \cdot \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix}$.
+
+$v_1 =$ _[{{u}}]
+$v_2 =$ _[{{v}}]
+$v_3 =$ _[{{w}}]
+#| loesung
+$\begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$
+```
+
+::: {.hint}
+Minus mal Minus ergibt Plus.
+:::
+
+**Aufgabe 13** ★★ 🛰️ Sachaufgabe
+
+```{math-exercise}
+#| label: k11-vek-re-13
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = 2..9
+#|   b = 2..9
+#|   c = 1..4
+#|   t = 6..15
+#|   u = t*a
+#|   v = t*b
+#|   w = t*c
+Ein Boot fährt geradlinig und gleichmäßig. Pro Minute legt es die Verschiebung $\begin{pmatrix} {{a}}0 \\ {{b}}0 \\ 0 \end{pmatrix}$ (in Metern) zurück. Bestimme die Verschiebung nach ${{t}}$ Minuten.
+
+$s_1 =$ _[{{u}}0]
+$s_2 =$ _[{{v}}0]
+$s_3 =$ _[0]
+#| loesung
+${{t}} \cdot \begin{pmatrix} {{a}}0 \\ {{b}}0 \\ 0 \end{pmatrix} = \begin{pmatrix} {{u}}0 \\ {{v}}0 \\ 0 \end{pmatrix}$
+```
+
+::: {.hint}
+Jede Minute kommt derselbe Vektor dazu.
+:::
+
+**Aufgabe 14** ★★ Bruchteile
+
+```{math-exercise}
+#| label: k11-vek-re-14
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   n = {2, 3, 4}
+#|   m = {1, 3}
+#|   a = -5..5
+#|   b = -5..5
+#|   c = -5..5
+#|   bedingung: ggT(m, n) == 1
+#|   bedingung: a != 0 and b != 0 and c != 0
+#|   x = n*a
+#|   y = n*b
+#|   z = n*c
+#|   u = m*a
+#|   v = m*b
+#|   w = m*c
+Berechne $\frac{ {{m}} }{ {{n}} } \cdot \begin{pmatrix} {{x}} \\ {{y}} \\ {{z}} \end{pmatrix}$.
+
+$v_1 =$ _[{{u}}]
+$v_2 =$ _[{{v}}]
+$v_3 =$ _[{{w}}]
+#| loesung
+Erst durch ${{n}}$ teilen, dann mit ${{m}}$ multiplizieren: $\begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$.
+```
+
+::: {.hint}
+Teile jede Zeile durch den Nenner und multipliziere dann mit dem Zähler.
+:::
+
+**Aufgabe 15** ★★★ Zahl gesucht
+
+```{math-exercise}
+#| label: k11-vek-re-15
+#| field-labels: r, b
+#| zufall: |
+#|   r = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   a = 2..7
+#|   b = -7..7
+#|   c = -7..-2
+#|   u = r*a
+#|   v = r*b
+#|   w = r*c
+#|   bedingung: b != 0
+Es gilt $r \cdot \begin{pmatrix} {{a}} \\ b \\ {{c}} \end{pmatrix} = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$. Bestimme $r$ und $b$.
+
+$r =$ _[{{r}}]
+$b =$ _[{{b}}]
+#| loesung
+Aus der ersten Zeile: $r = {{u}} : {{a}} = {{r}}$. Aus der zweiten: $b = {{b}}$, denn ${{r}} \cdot b = {{v}}$.
+```
+
+::: {.hint}
+Suche zuerst die Zeile, in der nur $r$ unbekannt ist.
+:::
+
+## 4 · Päckchen: alles gemischt
+
+Hier kommen alle drei Rechenarten zusammen. Rechne „Punkt vor Strich“: erst die Vielfachen, dann plus und minus.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Vielfache zuerst"}
+Berechne $2\vec a - \vec b$ mit $\vec a = \begin{pmatrix} 1 \\ 3 \\ -2 \end{pmatrix}$ und $\vec b = \begin{pmatrix} 4 \\ -1 \\ 5 \end{pmatrix}$.
+
+::: {.schritt frage="Was zuerst?"}
+$2\vec a = \begin{pmatrix} 2 \\ 6 \\ -4 \end{pmatrix}$
+:::
+
+::: {.schritt frage="Und dann?"}
+$2\vec a - \vec b = \begin{pmatrix} -2 \\ 7 \\ -9 \end{pmatrix}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★★
+
+```{math-exercise}
+#| label: k11-vek-re-16
+#| field-labels: a1, a2, a3, b1, b2, b3, c1, c2, c3, d1, d2, d3
+#| zufall: |
+#|   a = -6..6
+#|   b = -6..6
+#|   c = -6..6
+#|   d = -6..6
+#|   e = -6..6
+#|   f = -6..6
+#|   s1 = a + d
+#|   s2 = b + e
+#|   s3 = c + f
+#|   t1 = a - d
+#|   t2 = b - e
+#|   t3 = c - f
+#|   u1 = 3*a
+#|   u2 = 3*b
+#|   u3 = 3*c
+#|   w1 = 2*a - d
+#|   w2 = 2*b - e
+#|   w3 = 2*c - f
+$\vec p = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix}$, $\vec q = \begin{pmatrix} {{d}} \\ {{e}} \\ {{f}} \end{pmatrix}$. Berechne.
+
+a) $\vec p + \vec q$: _[{{s1}}] _[{{s2}}] _[{{s3}}]
+
+b) $\vec p - \vec q$: _[{{t1}}] _[{{t2}}] _[{{t3}}]
+
+c) $3\vec p$: _[{{u1}}] _[{{u2}}] _[{{u3}}]
+
+d) $2\vec p - \vec q$: _[{{w1}}] _[{{w2}}] _[{{w3}}]
+#| loesung
+a) $\begin{pmatrix} {{s1}} \\ {{s2}} \\ {{s3}} \end{pmatrix}$, b) $\begin{pmatrix} {{t1}} \\ {{t2}} \\ {{t3}} \end{pmatrix}$, c) $\begin{pmatrix} {{u1}} \\ {{u2}} \\ {{u3}} \end{pmatrix}$, d) $\begin{pmatrix} {{w1}} \\ {{w2}} \\ {{w3}} \end{pmatrix}$
+```
+
+::: {.hint}
+Die Felder stehen von oben nach unten: erste, zweite, dritte Zeile.
+:::
+
+**Aufgabe 17** ⭐ Linearkombination
+
+Stelle $\vec c$ als **Linearkombination** $r \cdot \vec a + s \cdot \vec b$ dar: $\vec a = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix}$, $\vec b = \begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix}$, $\vec c = \begin{pmatrix} 2 \\ 1 \\ -9 \end{pmatrix}$. Bestimme $r$ und $s$.
+
+```{math-exercise}
+#| label: k11-vek-re-17
+#| field-labels: r, s
+$r =$ _[2]
+$s =$ _[-3]
+```
+
+::: {.hint}
+Jede Zeile ist eine Gleichung. Beginne mit den Zeilen, in denen eine Null steht.
+:::
+
+::: {.solution}
+Zeile 1: $r = 2$. Zeile 3: $3s = -9$, also $s = -3$. Probe in Zeile 2: $2 \cdot 2 + (-3) = 1$. ✓
+:::

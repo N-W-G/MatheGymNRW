@@ -1,0 +1,132 @@
+---
+title: "Test: Vektoren im Raum"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+Trage jede Koordinate in ein eigenes Feld ein. Runde nur, wo es in der Aufgabe steht. Brüche gibst du als $a/b$ ein. „(ja/nein)“-Fragen beantwortest du mit ja oder nein.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Spiegeln** (3 P.): Bestimme den Bildpunkt von $P(3 \mid -5 \mid 2)$ bei Spiegelung an der $xz$-Ebene.
+
+```{math-exercise}
+#| label: k11-vek-t-1
+#| thema: klasse-11/01-vektoren/01-punkte-vektoren
+#| field-labels: x, y, z
+$x =$ _[3]
+$y =$ _[5]
+$z =$ _[2]
+```
+
+::: {.solution}
+An der $xz$-Ebene wechselt nur $y$ das Vorzeichen: $P'(3 \mid 5 \mid 2)$.
+:::
+
+**Aufgabe 2 – Verbindungsvektor** (3 P.): Berechne $\overrightarrow{AB}$ für $A(-2 \mid 4 \mid 7)$ und $B(5 \mid 1 \mid -3)$.
+
+```{math-exercise}
+#| label: k11-vek-t-2
+#| thema: klasse-11/01-vektoren/01-punkte-vektoren
+#| field-labels: v1, v2, v3
+$v_1 =$ _[7]
+$v_2 =$ _[-3]
+$v_3 =$ _[-10]
+```
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix} 5 - (-2) \\ 1 - 4 \\ -3 - 7 \end{pmatrix} = \begin{pmatrix} 7 \\ -3 \\ -10 \end{pmatrix}$
+:::
+
+**Aufgabe 3 – Linearkombination** (3 P.): Berechne $3\vec a - 2\vec b$ mit $\vec a = \begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix}$ und $\vec b = \begin{pmatrix} 5 \\ -3 \\ 1 \end{pmatrix}$.
+
+```{math-exercise}
+#| label: k11-vek-t-3
+#| thema: klasse-11/01-vektoren/02-rechnen
+#| field-labels: v1, v2, v3
+$v_1 =$ _[-4]
+$v_2 =$ _[3]
+$v_3 =$ _[10]
+```
+
+::: {.solution}
+$\begin{pmatrix} 6 \\ -3 \\ 12 \end{pmatrix} - \begin{pmatrix} 10 \\ -6 \\ 2 \end{pmatrix} = \begin{pmatrix} -4 \\ 3 \\ 10 \end{pmatrix}$
+:::
+
+**Aufgabe 4 – Abstand** (2 P.): Berechne den Abstand von $P(1 \mid 3 \mid -2)$ und $Q(5 \mid 10 \mid 2)$ und den Betrag von $\vec v = \begin{pmatrix} 3 \\ -4 \\ 12 \end{pmatrix}$.
+
+```{math-exercise}
+#| label: k11-vek-t-4
+#| thema: klasse-11/01-vektoren/03-laenge-mittelpunkt
+#| field-labels: Abstand, Betrag
+Abstand: _[9]
+Betrag: _[13]
+```
+
+::: {.solution}
+$\overrightarrow{PQ} = \begin{pmatrix}4\\7\\4\end{pmatrix}$, $\sqrt{16 + 49 + 16} = 9$; $\left|\vec v\right| = \sqrt{9 + 16 + 144} = 13$.
+:::
+
+**Aufgabe 5 – Mittelpunkt** (3 P.): $M(2 \mid -1 \mid 4)$ ist der Mittelpunkt von $AB$ mit $A(6 \mid 3 \mid -2)$. Bestimme $B$.
+
+```{math-exercise}
+#| label: k11-vek-t-5
+#| thema: klasse-11/01-vektoren/03-laenge-mittelpunkt
+#| field-labels: x, y, z
+$x =$ _[-2]
+$y =$ _[-5]
+$z =$ _[10]
+```
+
+::: {.solution}
+$B = (2\cdot 2 - 6 \mid 2 \cdot (-1) - 3 \mid 2 \cdot 4 - (-2)) = (-2 \mid -5 \mid 10)$
+:::
+
+**Aufgabe 6 – Kollinear** (2 P.): Entscheide, ob die Vektoren kollinear sind. a) $\begin{pmatrix} 2 \\ -4 \\ 6 \end{pmatrix}$ und $\begin{pmatrix} -3 \\ 6 \\ -9 \end{pmatrix}$ b) $\begin{pmatrix} 1 \\ 3 \\ 2 \end{pmatrix}$ und $\begin{pmatrix} 4 \\ 12 \\ 6 \end{pmatrix}$
+
+```{math-exercise}
+#| label: k11-vek-t-6
+#| thema: klasse-11/01-vektoren/04-kollinear
+#| mode: string
+#| field-labels: a, b
+a) _[ja]
+b) _[nein]
+```
+
+::: {.solution}
+a) Faktor $-1{,}5$ in allen Zeilen: ja. b) Zeile 1 und 2 liefern $r = 4$, Zeile 3 ergäbe $8 \ne 6$: nein.
+:::
+
+**Aufgabe 7 – Gerade** (2 P.): $A(2 \mid 0 \mid 1)$, $B(4 \mid 3 \mid 0)$. Der Punkt $C(8 \mid y \mid z)$ liegt auf der Geraden durch $A$ und $B$. Bestimme $y$ und $z$.
+
+```{math-exercise}
+#| label: k11-vek-t-7
+#| thema: klasse-11/01-vektoren/04-kollinear
+#| field-labels: y, z
+$y =$ _[9]
+$z =$ _[-2]
+```
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix}2\\3\\-1\end{pmatrix}$, $\overrightarrow{AC} = \begin{pmatrix}6\\y\\z-1\end{pmatrix} = 3 \cdot \overrightarrow{AB}$, also $y = 9$ und $z = -2$.
+:::
+
+**Aufgabe 8 – Sachaufgabe 🛩️** (4 P.): Ein Modellflugzeug startet bei $S(10 \mid 20 \mid 0)$ und fliegt pro Sekunde um $\begin{pmatrix} 6 \\ 2 \\ 3 \end{pmatrix}$ (Meter). Bestimme seine Position nach $12$ Sekunden und die Länge der zurückgelegten Strecke in Metern.
+
+```{math-exercise}
+#| label: k11-vek-t-8
+#| thema: klasse-11/01-vektoren/02-rechnen
+#| field-labels: x, y, z, Strecke
+$x =$ _[82]
+$y =$ _[44]
+$z =$ _[36]
+Strecke: _[84] m
+```
+
+::: {.solution}
+$S + 12 \cdot \begin{pmatrix}6\\2\\3\end{pmatrix} = (82 \mid 44 \mid 36)$. Pro Sekunde $\sqrt{36 + 4 + 9} = 7$ m, also $84$ m.
+:::
+
+:::

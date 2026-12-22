@@ -1,0 +1,449 @@
+---
+title: "Kollinearität"
+description: "Parallele Vektoren erkennen und prüfen, ob Punkte auf einer Geraden liegen."
+engine: markdown
+---
+
+## 1 · Kollineare Vektoren
+
+Zwei Vektoren heißen **kollinear** (parallel), wenn der eine ein Vielfaches des anderen ist. Dann zeigen sie in dieselbe oder in die genau entgegengesetzte Richtung.
+
+::: {.merke}
+$\vec a, \vec b$ kollinear $\;\Leftrightarrow\;$ es gibt eine Zahl $r$ mit $\vec b = r \cdot \vec a$ ($r$ in **allen drei** Zeilen gleich).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kollinear oder nicht?"}
+Prüfe, ob $\vec a = \begin{pmatrix} 2 \\ -3 \\ 4 \end{pmatrix}$ und $\vec b = \begin{pmatrix} -6 \\ 9 \\ -10 \end{pmatrix}$ kollinear sind.
+
+::: {.schritt frage="Welches r folgt aus Zeile 1?"}
+$-6 = r \cdot 2$, also $r = -3$.
+:::
+
+::: {.schritt frage="Passt r auch zu Zeile 2 und 3?"}
+Zeile 2: $-3 \cdot (-3) = 9$ ✓. Zeile 3: $-3 \cdot 4 = -12 \ne -10$. Nicht kollinear.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k11-vek-ko-1
+#| zufall: |
+#|   r = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   a = 1..6
+#|   b = -6..6
+#|   c = -6..-1
+#|   u = r*a
+#|   v = r*b
+#|   w = r*c
+#|   bedingung: b != 0
+Die Vektoren $\vec a = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix}$ und $\vec b = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$ sind kollinear. Bestimme $r$ mit $\vec b = r \cdot \vec a$.
+
+$r =$ _[{{r}}]
+#| loesung
+$r = {{u}} : {{a}} = {{r}}$
+```
+
+::: {.hint}
+Teile eine Zeile von $\vec b$ durch die passende Zeile von $\vec a$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k11-vek-ko-2
+#| mode: string
+#| zufall: |
+#|   r = {-4, -3, -2, 2, 3, 4}
+#|   a = 1..6
+#|   b = 1..6
+#|   c = 1..6
+#|   d = {0, 0, 1, -1}
+#|   u = r*a
+#|   v = r*b
+#|   w = r*c + d
+#|   z = r*c
+#|   antw = d == 0 and "ja" or "nein"
+#|   satz = d == 0 and "passt auch" or "passt nicht"
+Sind $\vec a = \begin{pmatrix} {{a}} \\ {{b}} \\ {{c}} \end{pmatrix}$ und $\vec b = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$ kollinear? (ja/nein)
+
+_[{{antw}}]
+#| loesung
+Aus Zeile 1 folgt $r = {{r}}$, Zeile 2 passt. In Zeile 3 ist ${{r}} \cdot {{c}} = {{z}}$, dort steht ${{w}}$: Das {{satz}}. Antwort: {{antw}}.
+```
+
+::: {.hint}
+Bestimme $r$ aus der ersten Zeile und prüfe es in den anderen.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k11-vek-ko-3
+#| field-labels: p, q
+#| zufall: |
+#|   r = {-4, -3, -2, 2, 3, 4}
+#|   a = 1..6
+#|   p = -6..6
+#|   c = -6..6
+#|   b = -6..6
+#|   u = r*a
+#|   v = r*b
+#|   q = r*c
+#|   bedingung: b != 0 and c != 0 and p != 0
+#|   bedingung: p == b
+Bestimme $p$ und $q$ so, dass $\begin{pmatrix} {{a}} \\ p \\ {{c}} \end{pmatrix}$ und $\begin{pmatrix} {{u}} \\ {{v}} \\ q \end{pmatrix}$ kollinear sind.
+
+$p =$ _[{{p}}]
+$q =$ _[{{q}}]
+#| loesung
+$r = {{u}} : {{a}} = {{r}}$. Zeile 2: $p = {{v}} : ({{r}}) = {{p}}$. Zeile 3: $q = {{r}} \cdot ({{c}}) = {{q}}$.
+```
+
+::: {.hint}
+Die erste Zeile liefert den Faktor.
+:::
+
+**Aufgabe 4** ★★ 🚁 Sachaufgabe
+
+Drei Drohnen verschieben sich pro Sekunde um $\vec u = \begin{pmatrix} 4 \\ -2 \\ 6 \end{pmatrix}$, $\vec v = \begin{pmatrix} -6 \\ 3 \\ -9 \end{pmatrix}$ und $\vec w = \begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix}$ (in Metern). Welche Drohne fliegt **nicht** parallel zu den beiden anderen? Gib die Nummer an ($\vec u$ = 1, $\vec v$ = 2, $\vec w$ = 3).
+
+```{math-exercise}
+#| label: k11-vek-ko-4
+Drohne _[3]
+```
+
+::: {.hint}
+Vergleiche die Vektoren paarweise: Gibt es einen gemeinsamen Faktor?
+:::
+
+::: {.solution}
+$\vec v = -1{,}5 \cdot \vec u$: $\vec u$ und $\vec v$ sind parallel (entgegengesetzt). Zu $\vec w$ gibt es keinen Faktor, also Drohne $3$.
+:::
+
+**Aufgabe 5** ★★★ Nullen beachten
+
+Für welches $k$ sind $\vec a = \begin{pmatrix} 3 \\ 0 \\ -6 \end{pmatrix}$ und $\vec b = \begin{pmatrix} -5 \\ k \\ 10 \end{pmatrix}$ kollinear? Bestimme auch den Faktor $r$ mit $\vec b = r \cdot \vec a$.
+
+```{math-exercise}
+#| label: k11-vek-ko-5
+#| field-labels: k, r
+$k =$ _[0]
+$r =$ _[-5/3]
+```
+
+::: {.hint}
+Ein Vielfaches von $0$ bleibt $0$.
+:::
+
+::: {.solution}
+Zeile 1: $r = -\frac53$. Zeile 3: $-\frac53 \cdot (-6) = 10$ ✓. Zeile 2: $k = r \cdot 0 = 0$.
+:::
+
+## 2 · Punkte auf einer Geraden, Vierecke
+
+Drei Punkte $A$, $B$, $C$ liegen auf einer Geraden, wenn $\overrightarrow{AB}$ und $\overrightarrow{AC}$ kollinear sind. Zwei Seiten eines Vierecks sind parallel, wenn ihre Vektoren kollinear sind.
+
+::: {.merke}
+- $A, B, C$ auf einer Geraden $\;\Leftrightarrow\;$ $\overrightarrow{AC} = r \cdot \overrightarrow{AB}$
+- **Trapez:** mindestens ein Paar paralleler Seiten. **Parallelogramm:** $\overrightarrow{AB} = \overrightarrow{DC}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Liegen drei Punkte auf einer Geraden?"}
+$A(1 \mid 0 \mid 2)$, $B(3 \mid 2 \mid 1)$, $C(7 \mid 6 \mid -1)$.
+
+::: {.schritt frage="Zwei Vektoren mit gemeinsamem Startpunkt?"}
+$\overrightarrow{AB} = \begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix}$, $\overrightarrow{AC} = \begin{pmatrix} 6 \\ 6 \\ -3 \end{pmatrix}$
+:::
+
+::: {.schritt frage="Gibt es ein passendes r?"}
+$\overrightarrow{AC} = 3 \cdot \overrightarrow{AB}$. Die Punkte liegen auf einer Geraden.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k11-vek-ko-6
+#| zufall: |
+#|   r = {-3, -2, 2, 3, 4}
+#|   a = -4..4
+#|   b = -4..4
+#|   c = -4..4
+#|   u = 1..4
+#|   v = -4..4
+#|   w = 1..4
+#|   d = a + u
+#|   e = b + v
+#|   f = c + w
+#|   g = a + r*u
+#|   h = b + r*v
+#|   i = c + r*w
+#|   s = r*u
+#|   t = r*v
+#|   z = r*w
+$A({{a}} \mid {{b}} \mid {{c}})$, $B({{d}} \mid {{e}} \mid {{f}})$, $C({{g}} \mid {{h}} \mid {{i}})$ liegen auf einer Geraden. Bestimme $r$ mit $\overrightarrow{AC} = r \cdot \overrightarrow{AB}$.
+
+$r =$ _[{{r}}]
+#| loesung
+$\overrightarrow{AB} = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$, $\overrightarrow{AC} = \begin{pmatrix} {{s}} \\ {{t}} \\ {{z}} \end{pmatrix}$, also $r = {{r}}$.
+```
+
+::: {.hint}
+Bilde beide Verbindungsvektoren von $A$ aus.
+:::
+
+**Aufgabe 7** ★★
+
+```{math-exercise}
+#| label: k11-vek-ko-7
+#| mode: string
+#| zufall: |
+#|   r = {-2, 2, 3}
+#|   a = -4..4
+#|   b = -4..4
+#|   c = -4..4
+#|   u = 1..4
+#|   v = 1..4
+#|   w = -4..4
+#|   k = {0, 0, 1, -1}
+#|   d = a + u
+#|   e = b + v
+#|   f = c + w
+#|   g = a + r*u
+#|   h = b + r*v + k
+#|   i = c + r*w
+#|   s = r*u
+#|   t = r*v + k
+#|   z = r*w
+#|   antw = k == 0 and "ja" or "nein"
+Liegen $A({{a}} \mid {{b}} \mid {{c}})$, $B({{d}} \mid {{e}} \mid {{f}})$ und $C({{g}} \mid {{h}} \mid {{i}})$ auf einer Geraden? (ja/nein)
+
+_[{{antw}}]
+#| loesung
+$\overrightarrow{AB} = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$, $\overrightarrow{AC} = \begin{pmatrix} {{s}} \\ {{t}} \\ {{z}} \end{pmatrix}$. Zeile 1 liefert $r = {{r}}$; prüfe die übrigen Zeilen damit. Antwort: {{antw}}.
+```
+
+::: {.hint}
+Prüfe, ob derselbe Faktor in allen Zeilen passt.
+:::
+
+**Aufgabe 8** ★★ Verlängern
+
+```{math-exercise}
+#| label: k11-vek-ko-8
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = -5..5
+#|   b = -5..5
+#|   c = -5..5
+#|   u = -4..4
+#|   v = -4..4
+#|   w = -4..4
+#|   k = {3, 4}
+#|   bedingung: u != 0 and v != 0 and w != 0
+#|   d = a + u
+#|   e = b + v
+#|   f = c + w
+#|   x = a + k*u
+#|   y = b + k*v
+#|   z = c + k*w
+Die Strecke $AB$ mit $A({{a}} \mid {{b}} \mid {{c}})$ und $B({{d}} \mid {{e}} \mid {{f}})$ wird über $B$ hinaus verlängert bis $C$, sodass $\overrightarrow{AC} = {{k}} \cdot \overrightarrow{AB}$. Bestimme $C$.
+
+$x =$ _[{{x}}]
+$y =$ _[{{y}}]
+$z =$ _[{{z}}]
+#| loesung
+$\overrightarrow{AB} = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$, ${{k}}$-fach von $A$ aus: $C({{x}} \mid {{y}} \mid {{z}})$.
+```
+
+::: {.hint}
+Erst den Vektor, vervielfachen, dann an $A$ ansetzen.
+:::
+
+**Aufgabe 9** ★★ 🏗️ Sachaufgabe
+
+Ein gerades Seil ist in $S(0 \mid 0 \mid 4)$ befestigt und endet in $E(12 \mid 8 \mid 16)$ (Meter). Eine Stütze soll bei $x = 9$ genau an das Seil reichen. Bestimme $y$ und die Höhe $z$ dieses Punktes.
+
+```{math-exercise}
+#| label: k11-vek-ko-9
+#| field-labels: y, z
+$y =$ _[6]
+$z =$ _[13]
+```
+
+::: {.hint}
+Der Punkt liegt auf $SE$: $\overrightarrow{SP} = r \cdot \overrightarrow{SE}$. Die $x$-Zeile liefert $r$.
+:::
+
+::: {.solution}
+$\overrightarrow{SE} = \begin{pmatrix}12\\8\\12\end{pmatrix}$, $9 = r \cdot 12$, also $r = \frac34$. $\overrightarrow{SP} = \begin{pmatrix}9\\6\\9\end{pmatrix}$, also $P(9 \mid 6 \mid 13)$: $y = 6$, $z = 13$.
+:::
+
+**Aufgabe 10** ★★★ Viereck
+
+$A(0 \mid 1 \mid 2)$, $B(6 \mid 3 \mid 0)$, $C(5 \mid 6 \mid 1)$, $D(2 \mid 5 \mid 2)$. Bestimme den Faktor $r$ mit $\overrightarrow{AB} = r \cdot \overrightarrow{DC}$. Begründe anschließend für dich, ob $ABCD$ ein Trapez oder sogar ein Parallelogramm ist.
+
+```{math-exercise}
+#| label: k11-vek-ko-10
+$r =$ _[2]
+```
+
+::: {.hint}
+$\overrightarrow{DC}$ beginnt bei $D$ und endet bei $C$.
+:::
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix}6\\2\\-2\end{pmatrix}$, $\overrightarrow{DC} = \begin{pmatrix}3\\1\\-1\end{pmatrix}$, also $r = 2$. Die Seiten sind parallel (Trapez), aber nicht gleich lang, also kein Parallelogramm.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt wählst du das Werkzeug selbst: Verbindungsvektor, Vielfaches, Betrag, Mittelpunkt oder Kollinearität.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Erst planen, dann rechnen"}
+Ein Ballon startet in $S(0 \mid 0 \mid 0)$ und treibt pro Minute um $\begin{pmatrix} 40 \\ 30 \\ 120 \end{pmatrix}$ (m). Wie weit ist er nach $5$ Minuten in Luftlinie vom Start entfernt?
+
+::: {.schritt frage="Wo ist er nach 5 Minuten?"}
+$5 \cdot \begin{pmatrix} 40 \\ 30 \\ 120 \end{pmatrix} = \begin{pmatrix} 200 \\ 150 \\ 600 \end{pmatrix}$
+:::
+
+::: {.schritt frage="Und die Entfernung?"}
+$\sqrt{200^2 + 150^2 + 600^2} = \sqrt{422\,500} = 650$ m
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★★ 🐟 Taucher
+
+```{math-exercise}
+#| label: k11-vek-ko-11
+#| mode: numeric
+#| tolerance: 0.1
+#| zufall: |
+#|   a = 10..30
+#|   b = 10..30
+#|   d = 5..25
+#|   q = a*a + b*b + d*d
+#|   m = -d
+#|   l = round(sqrt(q), 1)
+Ein Taucher startet an der Wasseroberfläche bei $(0 \mid 0 \mid 0)$ und befindet sich nun bei $T({{a}} \mid {{b}} \mid {{m}})$ (Meter). Wie weit muss er in Luftlinie zurück zum Start schwimmen? Runde auf eine Nachkommastelle.
+
+_[{{l}}] m
+#| loesung
+$\sqrt{ {{a}}^2 + {{b}}^2 + {{d}}^2 } = \sqrt{ {{q}} } \approx {{l}}$ m
+```
+
+::: {.hint}
+Gesucht ist eine Länge.
+:::
+
+**Aufgabe 12** ★★ 🛰️ Rettungshubschrauber
+
+Ein Hubschrauber fliegt geradlinig von $H(2 \mid 1 \mid 0)$ nach $U(14 \mid 17 \mid 0)$ (in km) und braucht dafür $8$ Minuten bei gleichbleibendem Tempo. Bestimme, wo er nach $2$ Minuten ist.
+
+```{math-exercise}
+#| label: k11-vek-ko-12
+#| field-labels: x, y
+$x =$ _[5]
+$y =$ _[5]
+```
+
+::: {.hint}
+Welchen Bruchteil des Weges hat er nach $2$ Minuten geschafft?
+:::
+
+::: {.solution}
+$2$ von $8$ Minuten sind $\frac14$. $\overrightarrow{HU} = \begin{pmatrix}12\\16\\0\end{pmatrix}$, davon ein Viertel: $\begin{pmatrix}3\\4\\0\end{pmatrix}$. Position $(5 \mid 5 \mid 0)$.
+:::
+
+**Aufgabe 13** ★★ ⛺ Zeltmast
+
+Zwei Befestigungen eines Zelts liegen bei $P(1 \mid 0 \mid 0)$ und $Q(5 \mid 4 \mid 0)$ (Meter). Ein $3$ m hoher Mast steht senkrecht in der Mitte zwischen ihnen. Wie lang ist ein Seil von der Mastspitze nach $P$? Runde auf zwei Nachkommastellen.
+
+```{math-exercise}
+#| label: k11-vek-ko-13
+#| mode: numeric
+#| tolerance: 0.01
+_[4.12] m
+```
+
+::: {.hint}
+Erst den Fußpunkt des Mastes, dann die Spitze.
+:::
+
+::: {.solution}
+Mitte $M(3 \mid 2 \mid 0)$, Spitze $S(3 \mid 2 \mid 3)$. $\left|\overrightarrow{PS}\right| = \sqrt{4 + 4 + 9} = \sqrt{17} \approx 4{,}12$ m.
+:::
+
+**Aufgabe 14** ★★★ 🔦 Kletterwand
+
+An einer schrägen Kletterwand liegen die Griffe $G_1(0 \mid 2 \mid 1)$, $G_2(1 \mid 4 \mid 3)$ und $G_3(3 \mid 8 \mid k)$ (Meter). Bestimme $k$ so, dass alle drei auf einer Geraden liegen, und berechne dann den Abstand $G_1 G_3$ (auf zwei Nachkommastellen).
+
+```{math-exercise}
+#| label: k11-vek-ko-14
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: k, Abstand
+$k =$ _[7]
+Abstand _[9] m
+```
+
+::: {.hint}
+Kollinearität liefert $k$, danach kommt der Betrag.
+:::
+
+::: {.solution}
+$\overrightarrow{G_1G_2} = \begin{pmatrix}1\\2\\2\end{pmatrix}$, $\overrightarrow{G_1G_3} = \begin{pmatrix}3\\6\\k-1\end{pmatrix} = 3 \cdot \overrightarrow{G_1G_2}$, also $k - 1 = 6$, $k = 7$. Abstand $= 3 \cdot 3 = 9$ m.
+:::
+
+**Aufgabe 15** ★★★ 🏀 Parallelogramm-Spielfeld
+
+Drei Ecken eines Spielfelds $ABCD$ (Parallelogramm) sind $A(1 \mid 1 \mid 0)$, $B(9 \mid 7 \mid 0)$ und $C(6 \mid 11 \mid 0)$ (Meter). Bestimme die vierte Ecke $D$ und den Umfang des Feldes (auf zwei Nachkommastellen).
+
+```{math-exercise}
+#| label: k11-vek-ko-15
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: D x, D y, Umfang
+$D($_[-2]$\mid$_[5]$\mid 0)$
+Umfang _[30] m
+```
+
+::: {.hint}
+In einem Parallelogramm gilt $\overrightarrow{AD} = \overrightarrow{BC}$. Für den Umfang brauchst du zwei Seitenlängen.
+:::
+
+::: {.solution}
+$\overrightarrow{BC} = \begin{pmatrix}-3\\4\\0\end{pmatrix}$, also $D(-2 \mid 5 \mid 0)$. Seiten: $\left|\overrightarrow{AB}\right| = \sqrt{64 + 36} = 10$, $\left|\overrightarrow{BC}\right| = 5$. Umfang $2 \cdot (10 + 5) = 30$ m.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe
+
+Für welche Zahl $t$ liegen $A(1 \mid 2 \mid 3)$, $B(3 \mid 3 \mid 1)$ und $C(t \mid 5 \mid -3)$ auf einer Geraden? Und in welchem Verhältnis teilt $B$ die Strecke $AC$? Gib an, wie oft $\left|AB\right|$ in $\left|BC\right|$ passt.
+
+```{math-exercise}
+#| label: k11-vek-ko-16
+#| field-labels: t, Vielfaches
+$t =$ _[7]
+$\left|BC\right| =$ _[2] $\cdot \left|AB\right|$
+```
+
+::: {.hint}
+Vergleiche zuerst die zweiten Zeilen von $\overrightarrow{AB}$ und $\overrightarrow{AC}$.
+:::
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix}2\\1\\-2\end{pmatrix}$, $\overrightarrow{AC} = \begin{pmatrix}t-1\\3\\-6\end{pmatrix} = 3 \cdot \overrightarrow{AB}$, also $t = 7$. Dann $\overrightarrow{BC} = 2 \cdot \overrightarrow{AB}$, also $\left|BC\right| = 2 \cdot \left|AB\right|$.
+:::

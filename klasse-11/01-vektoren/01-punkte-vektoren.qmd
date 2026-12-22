@@ -1,19 +1,232 @@
 ---
 title: "Punkte und Vektoren im Raum"
-description: "Koordinaten im Raum, Verbindungsvektoren und Beträge."
+description: "Punkte im 3D-Koordinatensystem, Ortsvektoren und Verbindungsvektoren."
 engine: markdown
 ---
 
+## 1 · Punkte im Raum
+
+In der Ebene reichen zwei Koordinaten. Im Raum kommt die Höhe dazu: $P(x \mid y \mid z)$. Die $x$-Achse zeigt schräg nach vorn, die $y$-Achse nach rechts, die $z$-Achse nach oben.
+
+<svg viewBox="0 0 370 240" style="max-width:370px;width:100%;height:auto" role="img" aria-label="Schrägbild: Vom Ursprung 3 Einheiten in x-Richtung, 4 in y-Richtung und 2 nach oben zum Punkt P(3|4|2)">
+<g stroke="currentColor" stroke-width="1.5" fill="none">
+<path d="M130 130 L40 220"/><path d="M130 130 L340 130"/><path d="M130 130 L130 8"/>
+<path d="M46 208 L40 220 L52 214"/><path d="M330 125 L340 130 L330 135"/><path d="M125 18 L130 8 L135 18"/>
+</g>
+<g stroke="#2a7ae2" stroke-width="3" fill="none"><path d="M130 130 L76 184 L216 184 L216 114"/></g>
+<circle cx="216" cy="114" r="5" fill="#2a7ae2"/>
+<g fill="currentColor" font-size="14">
+<text x="24" y="232">x</text><text x="346" y="134">y</text><text x="138" y="14">z</text><text x="112" y="126">O</text>
+<text x="66" y="162">3</text><text x="142" y="202">4</text><text x="224" y="154">2</text><text x="224" y="108">P(3|4|2)</text>
+</g>
+</svg>
+
 ::: {.merke}
-- Ein Punkt im Raum hat drei Koordinaten: $P(x \mid y \mid z)$.
-- Der **Verbindungsvektor** von $A$ nach $B$: $\overrightarrow{AB} = \begin{pmatrix} b_1 - a_1 \\ b_2 - a_2 \\ b_3 - a_3 \end{pmatrix}$ („Spitze minus Fuß“).
-- **Betrag** (Länge): $\left|\vec v\right| = \sqrt{v_1^2 + v_2^2 + v_3^2}$.
-- **Mittelpunkt** von $AB$: $M\left(\frac{a_1 + b_1}{2} \mid \frac{a_2 + b_2}{2} \mid \frac{a_3 + b_3}{2}\right)$.
+- Punkt im Raum: $P(x \mid y \mid z)$.
+- In der $xy$-Ebene ist $z = 0$, in der $xz$-Ebene $y = 0$, in der $yz$-Ebene $x = 0$.
+- Spiegeln an einer Koordinatenebene: Die **fehlende** Koordinate wechselt das Vorzeichen (an der $xy$-Ebene also $z$).
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** $A(1 \mid 2 \mid 3)$, $B(4 \mid 6 \mid 3)$. Berechne $\overrightarrow{AB}$.
+::: {.schrittweise titel="Spiegeln an der xy-Ebene"}
+Spiegle $P(2 \mid -3 \mid 5)$ an der $xy$-Ebene.
+
+::: {.schritt frage="Welche Koordinate misst den Abstand zur xy-Ebene?"}
+Die $z$-Koordinate: $P$ liegt $5$ Einheiten über der Ebene.
+:::
+
+::: {.schritt frage="Was passiert beim Spiegeln?"}
+Der Bildpunkt liegt $5$ Einheiten darunter. $x$ und $y$ bleiben: $P'(2 \mid -3 \mid -5)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k11-vek-pv-6
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = 1..8
+#|   b = 1..8
+#|   c = 1..8
+#|   bedingung: a != b and b != c
+Du startest im Ursprung, gehst ${{a}}$ Einheiten in $x$-Richtung, dann ${{b}}$ Einheiten in $y$-Richtung und schließlich ${{c}}$ Einheiten nach oben. Bestimme den Punkt, an dem du ankommst.
+
+$x =$ _[{{a}}]
+$y =$ _[{{b}}]
+$z =$ _[{{c}}]
+#| loesung
+Die Wege sind genau die Koordinaten: $P({{a}} \mid {{b}} \mid {{c}})$.
+```
+
+::: {.hint}
+Jede Richtung liefert eine Koordinate.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k11-vek-pv-7
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = -7..7
+#|   b = -7..7
+#|   c = 2..9
+#|   bedingung: a != 0 and b != 0
+$F$ liegt in der $xy$-Ebene senkrecht unter dem Punkt $P({{a}} \mid {{b}} \mid {{c}})$. Bestimme $F$.
+
+$x =$ _[{{a}}]
+$y =$ _[{{b}}]
+$z =$ _[0]
+#| loesung
+Senkrecht darunter bleiben $x$ und $y$ gleich, die Höhe ist $0$: $F({{a}} \mid {{b}} \mid 0)$.
+```
+
+::: {.hint}
+Welche Koordinate beschreibt die Höhe? Was ist sie in der $xy$-Ebene?
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k11-vek-pv-8
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = -8..8
+#|   b = -8..8
+#|   c = -8..8
+#|   e = {"xy", "xz", "yz"}
+#|   bedingung: a != 0 and b != 0 and c != 0
+#|   u = e == "yz" and -a or a
+#|   v = e == "xz" and -b or b
+#|   w = e == "xy" and -c or c
+#|   k = e == "xy" and "z" or (e == "xz" and "y" or "x")
+Spiegle $P({{a}} \mid {{b}} \mid {{c}})$ an der ${{e}}$-Ebene und bestimme den Bildpunkt $P'$.
+
+$x =$ _[{{u}}]
+$y =$ _[{{v}}]
+$z =$ _[{{w}}]
+#| loesung
+Nur die ${{k}}$-Koordinate wechselt das Vorzeichen: $P'({{u}} \mid {{v}} \mid {{w}})$.
+```
+
+::: {.hint}
+Die Ebene heißt nach zwei Achsen. Die dritte Koordinate dreht ihr Vorzeichen um.
+:::
+
+**Aufgabe 4** ★★ 📦 Quader
+
+Der Quader $ABCDEFGH$ hat die Ecke $D$ im Ursprung. $A$ liegt auf der $x$-Achse, $C$ auf der $y$-Achse, $H$ auf der $z$-Achse. $E, F, G, H$ liegen senkrecht über $A, B, C, D$. Es ist $F(3 \mid 4 \mid 2)$. Bestimme die Koordinaten von $C$ und $E$.
+
+<svg viewBox="0 0 370 230" style="max-width:370px;width:100%;height:auto" role="img" aria-label="Schrägbild eines Quaders mit den Ecken A bis H, D im Ursprung">
+<g stroke="currentColor" stroke-width="1.5" fill="none">
+<path d="M44 196 L204 196 L270 130 L270 50 L110 50 L44 116 Z"/><path d="M44 116 L204 116 L270 50"/><path d="M204 116 L204 196"/>
+<path stroke-dasharray="5 4" d="M110 130 L44 196 M110 130 L270 130 M110 130 L110 50"/>
+<path d="M44 196 L20 220"/><path d="M270 130 L345 130"/><path d="M110 50 L110 10"/>
+</g>
+<g fill="currentColor" font-size="14">
+<text x="28" y="194">A</text><text x="208" y="208">B</text><text x="276" y="146">C</text><text x="114" y="146">D</text>
+<text x="28" y="114">E</text><text x="208" y="112">F</text><text x="276" y="48">G</text><text x="94" y="46">H</text>
+<text x="8" y="227">x</text><text x="350" y="134">y</text><text x="118" y="16">z</text>
+</g>
+</svg>
+
+```{math-exercise}
+#| label: k11-vek-pv-9
+#| field-labels: C x, C y, C z, E x, E y, E z
+$C:\; x =$ _[0] $\;y =$ _[4] $\;z =$ _[0]
+$E:\; x =$ _[3] $\;y =$ _[0] $\;z =$ _[2]
+```
+
+::: {.hint}
+Lies aus $F$ Länge, Breite und Höhe ab. Welche Koordinaten sind bei $C$ und $E$ null?
+:::
+
+::: {.solution}
+Aus $F(3 \mid 4 \mid 2)$: $3$ in $x$-Richtung, $4$ in $y$-Richtung, Höhe $2$. $C(0 \mid 4 \mid 0)$ und $E(3 \mid 0 \mid 2)$.
+:::
+
+**Aufgabe 5** ★★ 🚁 Sachaufgabe
+
+```{math-exercise}
+#| label: k11-vek-pv-10
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = 10..40
+#|   b = 10..40
+#|   h = 20..60
+#|   p = 3..9
+#|   q = 3..25
+#|   x = a - p
+#|   y = b + q
+Eine Drohne steht am Punkt $S({{a}} \mid {{b}} \mid 0)$ (Angaben in Metern, $z$ ist die Höhe). Sie steigt ${{h}}$ m senkrecht auf, fliegt dann ${{p}}$ m gegen die $x$-Richtung und ${{q}}$ m in $y$-Richtung. Bestimme ihre Position.
+
+$x =$ _[{{x}}]
+$y =$ _[{{y}}]
+$z =$ _[{{h}}]
+#| loesung
+$x = {{a}} - {{p}} = {{x}}$, $y = {{b}} + {{q}} = {{y}}$, $z = 0 + {{h}} = {{h}}$.
+```
+
+::: {.hint}
+„Gegen die Richtung“ bedeutet: Die Koordinate wird kleiner.
+:::
+
+**Aufgabe 6** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k11-vek-pv-11
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = -9..9
+#|   b = -9..9
+#|   c = -9..9
+#|   bedingung: a != 0 and b != 0 and c != 0
+#|   u = -a
+#|   w = -c
+Ein Punkt $P$ wird erst an der $xy$-Ebene und das Ergebnis dann an der $yz$-Ebene gespiegelt. Am Ende erhält man $Q({{u}} \mid {{b}} \mid {{w}})$. Bestimme $P$.
+
+$x =$ _[{{a}}]
+$y =$ _[{{b}}]
+$z =$ _[{{c}}]
+#| loesung
+Das erste Spiegeln dreht das Vorzeichen von $z$, das zweite das von $x$. Rückgängig gemacht: $P({{a}} \mid {{b}} \mid {{c}})$.
+```
+
+::: {.hint}
+Welche Koordinaten ändern sich bei den beiden Spiegelungen? Mache sie rückgängig.
+:::
+
+## 2 · Verbindungsvektoren
+
+Ein **Vektor** beschreibt eine Verschiebung: so weit in $x$-, $y$- und $z$-Richtung. Man schreibt ihn als Spalte. Der Vektor vom Ursprung zu $P$ heißt **Ortsvektor** von $P$.
+
+::: {.merke}
+- Verbindungsvektor: $\overrightarrow{AB} = \begin{pmatrix} b_1 - a_1 \\ b_2 - a_2 \\ b_3 - a_3 \end{pmatrix}$ („Spitze minus Fuß“).
+- Endpunkt finden: $B = A$ plus der Vektor (koordinatenweise).
+- **Gegenvektor:** $\overrightarrow{BA} = -\overrightarrow{AB}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Spitze minus Fuß"}
+Bestimme $\overrightarrow{AB}$ für $A(2 \mid -1 \mid 4)$ und $B(5 \mid 3 \mid 1)$.
+
+::: {.schritt frage="Welcher Punkt ist die Spitze?"}
+$B$. Also wird $A$ von $B$ abgezogen.
+:::
+
+::: {.schritt frage="Wie rechnet man je Koordinate?"}
+$\overrightarrow{AB} = \begin{pmatrix} 5 - 2 \\ 3 - (-1) \\ 1 - 4 \end{pmatrix} = \begin{pmatrix} 3 \\ 4 \\ -3 \end{pmatrix}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ $A(1 \mid 2 \mid 3)$, $B(4 \mid 6 \mid 3)$. Berechne $\overrightarrow{AB}$.
 
 ```{math-exercise}
 #| label: k11-vek-pv-1
@@ -28,56 +241,149 @@ Spitze minus Fuß.
 :::
 
 ::: {.solution}
-$\begin{pmatrix}3\\4\\0\end{pmatrix}$.
+$\overrightarrow{AB} = \begin{pmatrix} 4 - 1 \\ 6 - 2 \\ 3 - 3 \end{pmatrix} = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$.
 :::
 
-**Aufgabe 2:** Wie lang ist die Strecke $AB$ aus Aufgabe 1?
+**Aufgabe 8** ★
 
 ```{math-exercise}
-#| label: k11-vek-pv-2
-_[5]
+#| label: k11-vek-pv-12
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = -6..6
+#|   b = -6..6
+#|   c = -6..6
+#|   d = -6..6
+#|   e = -6..6
+#|   f = -6..6
+#|   u = d - a
+#|   v = e - b
+#|   w = f - c
+#|   bedingung: a < 0 or b < 0 or c < 0
+#|   as = a < 0 and "(" .. a .. ")" or a
+#|   bs = b < 0 and "(" .. b .. ")" or b
+#|   cs = c < 0 and "(" .. c .. ")" or c
+Berechne $\overrightarrow{PQ}$ für $P({{a}} \mid {{b}} \mid {{c}})$ und $Q({{d}} \mid {{e}} \mid {{f}})$.
+
+$v_1 =$ _[{{u}}]
+$v_2 =$ _[{{v}}]
+$v_3 =$ _[{{w}}]
+#| loesung
+$v_1 = {{d}} - {{as}} = {{u}}$, $v_2 = {{e}} - {{bs}} = {{v}}$, $v_3 = {{f}} - {{cs}} = {{w}}$.
 ```
 
 ::: {.hint}
-$\sqrt{9 + 16 + 0}$.
+Minus eine negative Zahl wird zu Plus.
 :::
 
-::: {.solution}
-$5$.
-:::
-
-**Aufgabe 3:** Betrag von $\vec v = \begin{pmatrix}2 \\ -1 \\ 2\end{pmatrix}$?
+**Aufgabe 9** ★★
 
 ```{math-exercise}
-#| label: k11-vek-pv-3
-_[3]
-```
-
-::: {.hint}
-$\sqrt{4 + 1 + 4}$.
-:::
-
-::: {.solution}
-$3$.
-:::
-
-**Aufgabe 4:** Mittelpunkt von $P(2 \mid -4 \mid 6)$ und $Q(8 \mid 0 \mid -2)$?
-
-```{math-exercise}
-#| label: k11-vek-pv-4
+#| label: k11-vek-pv-13
 #| field-labels: x, y, z
-$M($_[5]$\mid$_[-2]$\mid$_[2]$)$
+#| zufall: |
+#|   a = -6..6
+#|   b = -6..6
+#|   c = -6..6
+#|   u = -7..7
+#|   v = -7..7
+#|   w = -7..7
+#|   x = a + u
+#|   y = b + v
+#|   z = c + w
+#|   bedingung: u != 0 and v != 0
+Der Punkt $A({{a}} \mid {{b}} \mid {{c}})$ wird um $\vec v = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$ verschoben. Bestimme den Bildpunkt $B$.
+
+$x =$ _[{{x}}]
+$y =$ _[{{y}}]
+$z =$ _[{{z}}]
+#| loesung
+Koordinatenweise addieren: $B({{x}} \mid {{y}} \mid {{z}})$.
 ```
 
 ::: {.hint}
-Koordinatenweise mitteln.
+Addiere jede Vektorkoordinate zur passenden Punktkoordinate.
+:::
+
+**Aufgabe 10** ★★ 🚠 Sachaufgabe
+
+```{math-exercise}
+#| label: k11-vek-pv-14
+#| field-labels: v1, v2, v3
+#| zufall: |
+#|   a = 20..90 schritt 10
+#|   b = 30..90 schritt 10
+#|   h = 400..700 schritt 50
+#|   d = 300..900 schritt 50
+#|   e = 400..900 schritt 50
+#|   g = 900..1500 schritt 50
+#|   u = d - a
+#|   v = e - b
+#|   w = g - h
+#|   bedingung: u > 0 and v > 0
+Die Talstation einer Seilbahn liegt bei $T({{a}} \mid {{b}} \mid {{h}})$, die Bergstation bei $G({{d}} \mid {{e}} \mid {{g}})$ (in Metern). Bestimme den Vektor $\overrightarrow{TG}$.
+
+$v_1 =$ _[{{u}}]
+$v_2 =$ _[{{v}}]
+$v_3 =$ _[{{w}}]
+#| loesung
+$v_1 = {{d}} - {{a}} = {{u}}$, $v_2 = {{e}} - {{b}} = {{v}}$, $v_3 = {{g}} - {{h}} = {{w}}$. Die Bahn überwindet ${{w}}$ m Höhe.
+```
+
+::: {.hint}
+Die Spitze ist die Bergstation.
+:::
+
+**Aufgabe 11** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k11-vek-pv-15
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = -6..6
+#|   b = -6..6
+#|   c = -6..6
+#|   u = -7..7
+#|   v = -7..7
+#|   w = -7..7
+#|   x = a + u
+#|   y = b + v
+#|   z = c + w
+#|   bedingung: u != 0 and w != 0
+Es gilt $\overrightarrow{AB} = \begin{pmatrix} {{u}} \\ {{v}} \\ {{w}} \end{pmatrix}$ und $B({{x}} \mid {{y}} \mid {{z}})$. Bestimme den Startpunkt $A$.
+
+$x =$ _[{{a}}]
+$y =$ _[{{b}}]
+$z =$ _[{{c}}]
+#| loesung
+Man geht den Vektor von $B$ aus rückwärts (subtrahieren): $A({{a}} \mid {{b}} \mid {{c}})$.
+```
+
+::: {.hint}
+Von $B$ aus den Vektor wieder abziehen.
+:::
+
+**Aufgabe 12** ★★★ Fehler finden
+
+Jonas soll $\overrightarrow{AB}$ für $A(7 \mid 2 \mid -1)$ und $B(3 \mid 5 \mid -4)$ bestimmen und schreibt $\begin{pmatrix} 4 \\ -3 \\ 3 \end{pmatrix}$. Er hat „Fuß minus Spitze“ gerechnet. Berechne den richtigen Vektor.
+
+```{math-exercise}
+#| label: k11-vek-pv-16
+#| field-labels: v1, v2, v3
+$v_1 =$ _[-4]
+$v_2 =$ _[3]
+$v_3 =$ _[-3]
+```
+
+::: {.hint}
+Jonas hat den Gegenvektor berechnet.
 :::
 
 ::: {.solution}
-$M(5 \mid -2 \mid 2)$.
+$\overrightarrow{AB} = \begin{pmatrix} 3 - 7 \\ 5 - 2 \\ -4 - (-1) \end{pmatrix} = \begin{pmatrix} -4 \\ 3 \\ -3 \end{pmatrix}$.
 :::
 
-**Aufgabe 5:** ⭐ $ABCD$ ist ein Parallelogramm mit $A(0 \mid 0 \mid 0)$, $B(3 \mid 1 \mid 0)$, $C(4 \mid 4 \mid 2)$. Bestimme $D$.
+**Aufgabe 13** ⭐ $ABCD$ ist ein Parallelogramm mit $A(0 \mid 0 \mid 0)$, $B(3 \mid 1 \mid 0)$, $C(4 \mid 4 \mid 2)$. Bestimme $D$.
 
 ```{math-exercise}
 #| label: k11-vek-pv-5
@@ -90,5 +396,5 @@ $\overrightarrow{AD} = \overrightarrow{BC}$.
 :::
 
 ::: {.solution}
-$\overrightarrow{BC} = (1, 3, 2)$, also $D(1 \mid 3 \mid 2)$.
+$\overrightarrow{BC} = \begin{pmatrix} 1 \\ 3 \\ 2 \end{pmatrix}$, also $D(1 \mid 3 \mid 2)$.
 :::
