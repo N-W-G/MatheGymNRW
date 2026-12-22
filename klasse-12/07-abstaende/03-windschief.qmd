@@ -1,0 +1,249 @@
+---
+title: "Abstand windschiefer Geraden"
+description: "Kürzeste Verbindung zweier windschiefer Geraden: Normalenvektor und Lotfußpunkte."
+engine: markdown
+---
+
+Zwei Seilbahnen oder Leitungen kreuzen sich im Raum, ohne sich zu treffen: Die Geraden sind **windschief** (nicht parallel, kein Schnittpunkt). Wie nah kommen sie sich?
+
+## 1 · Die kürzeste Verbindung
+
+Die kürzeste Strecke steht auf **beiden** Geraden senkrecht. Ein Vektor $\vec n$ mit $\vec n \cdot \vec u = 0$ und $\vec n \cdot \vec v = 0$ gibt ihre Richtung an. Legt man durch jede Gerade eine Ebene mit diesem Normalenvektor, sind beide parallel. Gesucht ist ihr Abstand.
+
+::: {.merke}
+$g: \vec x = \vec a + r\,\vec u$, $h: \vec x = \vec b + s\,\vec v$ windschief, $\vec n \perp \vec u$ und $\vec n \perp \vec v$:
+
+$$d(g, h) = \frac{|(\vec b - \vec a) \cdot \vec n|}{|\vec n|}$$
+
+**Lotfußpunkte** $F$ auf $g$, $G$ auf $h$: $\overrightarrow{FG} \cdot \vec u = 0$ und $\overrightarrow{FG} \cdot \vec v = 0$.
+:::
+
+### Vorgemacht: nur die Länge
+
+$g: \vec x = (1 \mid 2 \mid 0) + r\,(1 \mid -2 \mid 0)$ und $h: \vec x = (5 \mid 1 \mid 1) + s\,(1 \mid 0 \mid -1)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Normalenvektor und Formel"}
+::: {.schritt frage="Welche Gleichungen muss n erfüllen?"}
+$n_1 - 2n_2 = 0$ und $n_1 - n_3 = 0$. Mit $n_2 = 1$: $\vec n = (2 \mid 1 \mid 2)$, $|\vec n| = 3$.
+:::
+
+::: {.schritt frage="Welcher Vektor verbindet die Stützpunkte?"}
+$\vec b - \vec a = (4 \mid -1 \mid 1)$
+:::
+
+::: {.schritt}
+$d = \frac{|8 - 1 + 2|}{3} = 3$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Das Gleichungssystem für $\vec n$ (mit $n_2 = 1$) löst {{< tr lgs "x-2=0, x-z=0" "x, z" menue=true >}}
+
+Ausgabe: $x = 2$, $z = 2$. Dann {{< tr skalarprodukt "4,-1,1" "2,1,2" >}} ergibt $9$, geteilt durch $|\vec n| = 3$ also $d = 3$.
+:::
+
+### Vorgemacht: die Lotfußpunkte
+
+::: {.weg-hand}
+::: {.schrittweise titel="Zwei Bedingungen, zwei Unbekannte"}
+::: {.schritt frage="Wie lautet der Verbindungsvektor?"}
+$\overrightarrow{FG} = (4 + s - r \mid -1 + 2r \mid 1 - s)$
+:::
+
+::: {.schritt frage="Was ergibt senkrecht zu u und zu v?"}
+I: $6 - 5r + s = 0$, II: $3 - r + 2s = 0$
+:::
+
+::: {.schritt}
+$r = 1$, $s = -1$. $F(2 \mid 0 \mid 0)$, $G(4 \mid 1 \mid 2)$, $|\overrightarrow{FG}| = 3$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Die zwei Bedingungen direkt als System: {{< tr lgs "6-5*r+s=0, 3-r+2*s=0" "r, s" menue=true >}}
+
+Ausgabe: $r = 1$, $s = -1$. Damit $F$ und $G$ berechnen.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `abstand_windschief(a, b, n)` mit den Stützvektoren `a`, `b` und einem gemeinsamen Normalenvektor `n`.
+
+```{py-exercise}
+#| label: k12-abst-py-windschief
+from math import sqrt
+
+def abstand_windschief(a, b, n):
+    return 0  # ersetze diese Zeile
+
+print(abstand_windschief([0, 0, 0], [3, 0, 3], [2, 1, 2]))
+
+## TESTS ##
+assert abs(abstand_windschief([0, 0, 0], [3, 0, 3], [2, 1, 2]) - 4) < 1e-9, "Abstand 4"
+assert abs(abstand_windschief([3, 0, 3], [0, 0, 0], [2, 1, 2]) - 4) < 1e-9, "Reihenfolge ist egal"
+assert abs(abstand_windschief([1, 1, 1], [1, 1, 6], [0, 0, 2]) - 5) < 1e-9, "Länge von n ist egal"
+```
+::::
+
+:::: {.py-frei}
+Ohne Normalenvektor: Man probiert viele Paare $(r, s)$ durch und merkt sich die kürzeste Verbindung. Das Gitter reicht nur von $-3$ bis $3$. Liegt das beste Paar am Rand, muss es größer werden.
+
+```{pyodide-python}
+from math import sqrt
+
+def laenge(r, s):
+    f = (1 + r, 2 - 2*r, 0)
+    g = (5 + s, 1, 1 - s)
+    return sqrt(sum((g[i] - f[i])**2 for i in range(3)))
+
+gitter = [i / 4 for i in range(-12, 13)]
+r, s = min(((r, s) for r in gitter for s in gitter), key=lambda p: laenge(*p))
+print("r =", r, " s =", s, " Länge =", laenge(r, s))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Zwei windschiefe Geraden haben die Stützpunkte $A(0 \mid 0 \mid 0)$ und $B(3 \mid 0 \mid 3)$ und den gemeinsamen Normalenvektor $\vec n = (2 \mid 1 \mid 2)$. Berechne ihren Abstand.
+
+```{math-exercise}
+#| label: k12-abst-ws-1
+_[4]
+```
+
+::: {.hint}
+Verbindungsvektor der Stützpunkte, Skalarprodukt mit $\vec n$, durch $|\vec n|$ teilen.
+:::
+
+::: {.solution}
+$\frac{|6 + 0 + 6|}{3} = 4$.
+:::
+
+**Aufgabe 2** ★
+
+Gesucht ist $\vec n = (2 \mid y \mid z)$ senkrecht zu $\vec u = (1 \mid 0 \mid -2)$ und $\vec v = (0 \mid 1 \mid -2)$.
+
+```{math-exercise}
+#| label: k12-abst-ws-2
+#| field-labels: y, z
+$y =$ _[2], $z =$ _[1]
+```
+
+::: {.hint}
+Jede Orthogonalität liefert eine Gleichung.
+:::
+
+::: {.solution}
+$2 - 2z = 0$ und $y - 2z = 0$, also $z = 1$, $y = 2$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k12-abst-ws-3
+#| zufall: |
+#|   a = 1..5
+#|   c = 1..4
+#|   k = 1..6
+#|   s = {-1, 1}
+#|   b = s*3*k - 2*a - 2*c
+#|   bedingung: b != 0
+#|   bedingung: abs(b) <= 15
+$g: \vec x = r\,(1 \mid -2 \mid 0)$ und $h: \vec x = ({{a}} \mid {{b}} \mid {{c}}) + t\,(1 \mid 0 \mid -1)$ sind windschief. Berechne ihren Abstand.
+
+_[{{k}}]
+#| loesung
+$\vec n = (2 \mid 1 \mid 2)$, $|\vec n| = 3$ und $2 \cdot {{a}} + ({{b}}) + 2 \cdot {{c}} = {{s*3*k}}$. Der Betrag geteilt durch $3$ ergibt ${{k}}$.
+```
+
+::: {.hint}
+Bestimme zuerst $\vec n$ aus den beiden Richtungsvektoren.
+:::
+
+**Aufgabe 4** ★★ 🚠 Sachaufgabe
+
+Zwei Seile verlaufen auf $g: \vec x = (0 \mid 0 \mid 8) + r\,(2 \mid -1 \mid 0)$ und $h: \vec x = (3 \mid 1 \mid 10) + s\,(2 \mid 0 \mid -1)$ (Meter). Vorgeschrieben sind mindestens $5$ m Abstand. Berechne den Abstand und entscheide, ob die Vorschrift erfüllt ist (ja/nein).
+
+```{math-exercise}
+#| label: k12-abst-ws-4
+#| mode: string_ci
+#| field-labels: Abstand, erfüllt
+Abstand __[3] m, erfüllt: __[nein]
+```
+
+::: {.hint}
+$\vec n = (1 \mid y \mid z)$ aus zwei Gleichungen bestimmen.
+:::
+
+::: {.solution}
+$\vec n = (1 \mid 2 \mid 2)$, $\vec b - \vec a = (3 \mid 1 \mid 2)$, $d = \frac{9}{3} = 3 \lt 5$: nein.
+:::
+
+**Aufgabe 5** ★★★ Lotfußpunkte
+
+$g: \vec x = r\,(1 \mid -2 \mid 0)$ und $h: \vec x = (3 \mid -3 \mid 3) + s\,(1 \mid 0 \mid -1)$. Bestimme die Parameter der Lotfußpunkte und den Abstand.
+
+```{math-exercise}
+#| label: k12-abst-ws-5
+#| field-labels: r, s, Abstand
+$r =$ _[2], $s =$ _[1], Abstand _[3]
+```
+
+::: {.hint}
+$\overrightarrow{FG}$ allgemein aufschreiben und zweimal Skalarprodukt gleich null setzen.
+:::
+
+::: {.solution}
+$\overrightarrow{FG} = (3 + s - r \mid -3 + 2r \mid 3 - s)$. I: $9 - 5r + s = 0$, II: $2s - r = 0$. Also $r = 2$, $s = 1$, $\overrightarrow{FG} = (2 \mid 1 \mid 2)$, Länge $3$.
+:::
+
+**Aufgabe 6** ★★★ Wahr oder falsch?
+
+A: Ist $(\vec b - \vec a) \cdot \vec n = 0$ und sind $g$, $h$ nicht parallel, so schneiden sie sich.
+
+B: Der Abstand windschiefer Geraden ist immer $|\vec b - \vec a|$.
+
+C: Verdoppelt man $\vec n$, verdoppelt sich der berechnete Abstand.
+
+D: Wählt man auf $g$ einen anderen Stützpunkt, ändert sich der Abstand nicht.
+
+Antworte mit `w` (wahr) oder `f` (falsch).
+
+```{math-exercise}
+#| label: k12-abst-ws-6
+#| mode: string_ci
+#| field-labels: A, B, C, D
+A: __[w] B: __[f] C: __[f] D: __[w]
+```
+
+::: {.hint}
+Sieh dir an, wo $\vec n$ in der Formel überall vorkommt und was sich beim Verschieben des Stützpunkts ändert.
+:::
+
+::: {.solution}
+A: wahr, Abstand null. B: falsch, nur wenn $\vec b - \vec a \parallel \vec n$. C: falsch, Zähler und Nenner verdoppeln sich. D: wahr, der Unterschied ist ein Vielfaches von $\vec u$, und $\vec u \cdot \vec n = 0$.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+$g: \vec x = r\,(1 \mid -2 \mid 0)$ und $h: \vec x = (4 \mid 1 \mid w) + s\,(1 \mid 0 \mid -1)$. Für welche zwei Werte von $w$ ist der Abstand genau $1$?
+
+```{math-exercise}
+#| label: k12-abst-ws-7
+#| field-labels: kleineres w, größeres w
+kleineres $w =$ _[-6], größeres $w =$ _[-3]
+```
+
+::: {.hint}
+Formel mit unbekanntem $w$ aufstellen, der Betrag hat zwei Lösungen.
+:::
+
+::: {.solution}
+$\vec n = (2 \mid 1 \mid 2)$: $\frac{|9 + 2w|}{3} = 1$, also $9 + 2w = \pm 3$: $w = -3$ oder $w = -6$.
+:::

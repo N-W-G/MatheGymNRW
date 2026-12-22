@@ -1,0 +1,119 @@
+---
+title: "Test: Abstände"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+Gib alle Abstände als Zahl an.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Punkt und Ebene** (2 P.)
+
+Berechne die Abstände von $P(4 \mid 2 \mid 1)$ und $Q(0 \mid 0 \mid -3)$ zu $E: 2x + 2y - z = 2$.
+
+```{math-exercise}
+#| label: k12-abst-test-1
+#| thema: klasse-12/07-abstaende/01-punkt-ebene
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: P, Q
+$d(P, E) =$ _[3], $\;d(Q, E) =$ _[0.333333]
+```
+
+::: {.solution}
+$|\vec n| = 3$; $\frac{|8 + 4 - 1 - 2|}{3} = 3$ und $\frac{|3 - 2|}{3} = \frac13$.
+:::
+
+**Aufgabe 2 – Lotfußpunkt in der Ebene** (4 P.)
+
+Bestimme den Lotfußpunkt $F$ von $P(3 \mid 5 \mid 6)$ auf $E: x + 2y + 2z = 7$ und den Abstand.
+
+```{math-exercise}
+#| label: k12-abst-test-2
+#| thema: klasse-12/07-abstaende/01-punkt-ebene
+#| field-labels: F x, F y, F z, Abstand
+$F($ _[1] $\mid$ _[1] $\mid$ _[2] $)$, Abstand _[6]
+```
+
+::: {.solution}
+$(3+t) + 2(5+2t) + 2(6+2t) = 7$ ergibt $25 + 9t = 7$, $t = -2$; $F(1 \mid 1 \mid 2)$, $d = 2 \cdot 3 = 6$.
+:::
+
+**Aufgabe 3 – Parallele Ebenen** (1 P.)
+
+Berechne den Abstand von $2x + 3y + 6z = 4$ und $2x + 3y + 6z = 39$.
+
+```{math-exercise}
+#| label: k12-abst-test-3
+#| thema: klasse-12/07-abstaende/01-punkt-ebene
+_[5]
+```
+
+::: {.solution}
+$\frac{|39 - 4|}{7} = 5$.
+:::
+
+**Aufgabe 4 – Punkt und Gerade** (2 P.)
+
+$g: \vec x = (1 \mid -1 \mid 2) + t\,(2 \mid 2 \mid 1)$ und $P(7 \mid -1 \mid 8)$. Bestimme den Parameter des Lotfußpunkts und den Abstand.
+
+```{math-exercise}
+#| label: k12-abst-test-4
+#| thema: klasse-12/07-abstaende/02-punkt-gerade
+#| field-labels: t, Abstand
+$t =$ _[2], Abstand _[6]
+```
+
+::: {.solution}
+$(\vec p - \vec a) \cdot \vec u = 12 + 0 + 6 = 18 = 9t$, also $t = 2$, $F(5 \mid 3 \mid 4)$, $\overrightarrow{PF} = (-2 \mid 4 \mid -4)$, Länge $6$.
+:::
+
+**Aufgabe 5 – Sachaufgabe Flugbahn** (2 P.)
+
+Ein Flugzeug befindet sich nach $t$ Minuten bei $(0 \mid 0 \mid 2) + t\,(3 \mid 4 \mid 0)$ (Kilometer). Ein Funkturm hat die Spitze $T(18 \mid 24 \mid 0)$. Wann ist das Flugzeug am nächsten, und wie nah?
+
+```{math-exercise}
+#| label: k12-abst-test-5
+#| thema: klasse-12/07-abstaende/02-punkt-gerade
+#| field-labels: Zeit, Abstand
+nach _[6] min, Abstand _[2] km
+```
+
+::: {.solution}
+$25t - 150 = 0$, $t = 6$; dort bleibt der Höhenunterschied von $2$ km.
+:::
+
+**Aufgabe 6 – Windschiefe Geraden** (3 P.)
+
+$g: \vec x = (1 \mid 0 \mid 0) + r\,(2 \mid -1 \mid 0)$, $h: \vec x = (4 \mid 3 \mid 3) + s\,(2 \mid 0 \mid -1)$. Bestimme $\vec n = (1 \mid y \mid z)$ und den Abstand.
+
+```{math-exercise}
+#| label: k12-abst-test-6
+#| thema: klasse-12/07-abstaende/03-windschief
+#| field-labels: y, z, Abstand
+$y =$ _[2], $z =$ _[2], Abstand _[5]
+```
+
+::: {.solution}
+$\vec n = (1 \mid 2 \mid 2)$, $\vec b - \vec a = (3 \mid 3 \mid 3)$, $d = \frac{15}{3} = 5$.
+:::
+
+**Aufgabe 7 – Verfahren beurteilen** (2 P.)
+
+Zu welcher Lage passt welches Verfahren? A: Hessesche Normalform. B: Orthogonalität zum Richtungsvektor. C: gemeinsamer Normalenvektor beider Richtungen.
+
+```{math-exercise}
+#| label: k12-abst-test-7
+#| thema: klasse-12/07-abstaende/03-windschief
+#| mode: string_ci
+#| field-labels: windschiefe Geraden, Punkt und Gerade
+windschiefe Geraden: __[C], Punkt und Gerade: __[B]
+```
+
+::: {.solution}
+C für windschiefe Geraden, B für Punkt und Gerade, A für Punkt und Ebene.
+:::
+:::

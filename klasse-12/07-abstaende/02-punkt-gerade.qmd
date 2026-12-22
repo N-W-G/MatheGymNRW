@@ -1,0 +1,376 @@
+---
+title: "Abstand Punkt–Gerade"
+description: "Lotfußpunkt auf einer Geraden berechnen und den Abstand als Minimum suchen."
+engine: markdown
+---
+
+Eine Gerade im Raum hat keinen einzelnen Normalenvektor, die Hessesche Normalform hilft hier nicht. Man sucht den Punkt der Geraden, der $P$ am nächsten liegt.
+
+## 1 · Der Lotfußpunkt auf der Geraden
+
+Am nächsten ist man dort, wo die Verbindung zu $P$ senkrecht auf der Geraden steht.
+
+::: {.merke}
+**Lotfußpunkt** $F$ auf $g: \vec x = \vec a + t\,\vec u$:
+
+$$(\vec f - \vec p) \cdot \vec u = 0 \quad\text{mit}\quad \vec f = \vec a + t\,\vec u$$
+
+Dann ist $d(P, g) = |\overrightarrow{PF}|$.
+:::
+
+### Vorgemacht
+
+$g: \vec x = \begin{pmatrix}1\\1\\1\end{pmatrix} + t \begin{pmatrix}2\\1\\2\end{pmatrix}$ und $P(6 \mid 5 \mid 3)$. Bestimme den Abstand.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Senkrecht treffen"}
+::: {.schritt frage="Wie sieht der Vektor von P zu einem Geradenpunkt aus?"}
+$\vec f - \vec p = \begin{pmatrix}2t - 5\\t - 4\\2t - 2\end{pmatrix}$
+:::
+
+::: {.schritt frage="Welche Bedingung liefert t?"}
+$2(2t-5) + (t-4) + 2(2t-2) = 0$, also $9t = 18$ und $t = 2$.
+:::
+
+::: {.schritt}
+$F(5 \mid 3 \mid 5)$, $\overrightarrow{PF} = (-1 \mid -2 \mid 2)$, $d = \sqrt{1 + 4 + 4} = 3$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Skalarprodukt gleich null setzen und lösen: {{< tr solve "2*(2*t-5)+(t-4)+2*(2*t-2)=0" t menue=true >}}
+
+Ausgabe: $t = 2$. Die Länge von $\overrightarrow{PF}$ liefert {{< tr betrag "-1,-2,2" >}} mit dem Ergebnis $3$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `abstand_gerade(a, u, p)`. Aus der Bedingung folgt $t = \frac{(\vec p - \vec a) \cdot \vec u}{\vec u \cdot \vec u}$.
+
+```{py-exercise}
+#| label: k12-abst-py-gerade
+from math import sqrt
+
+def skalar(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+def abstand_gerade(a, u, p):
+    # t bestimmen, F bilden, Länge von F - P
+    return 0
+
+print(abstand_gerade([0, 0, 0], [1, 0, 0], [3, 4, 0]))
+
+## TESTS ##
+assert abs(abstand_gerade([0, 0, 0], [1, 0, 0], [3, 4, 0]) - 4) < 1e-9, "Abstand 4 zur x-Achse"
+assert abs(abstand_gerade([2, 0, 1], [2, 2, 1], [5, 0, 4]) - 3) < 1e-9, "Abstand 3"
+assert abs(abstand_gerade([1, 1, 1], [4, 2, 4], [6, 5, 3]) - 3) < 1e-9, "Länge von u ist egal"
+```
+::::
+
+:::: {.py-frei}
+So kontrollierst du ein $t$: Ist das Skalarprodukt null, ist $F$ gefunden.
+
+```{pyodide-python}
+p = [6, 5, 3]
+a = [1, 1, 1]
+u = [2, 1, 2]
+for t in [0, 1, 2, 3]:
+    v = [a[i] + t * u[i] - p[i] for i in range(3)]
+    print("t =", t, " PF =", v, " PF·u =", sum(v[i] * u[i] for i in range(3)))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+$g: \vec x = t \begin{pmatrix}1\\1\\1\end{pmatrix}$ und $P(1 \mid 2 \mid 6)$. Bestimme den Parameter $t$ des Lotfußpunkts.
+
+```{math-exercise}
+#| label: k12-abst-pg-1
+$t =$ _[3]
+```
+
+::: {.hint}
+$\vec f - \vec p$ aufstellen und mit dem Richtungsvektor multiplizieren.
+:::
+
+::: {.solution}
+$(t-1) + (t-2) + (t-6) = 0$, also $t = 3$.
+:::
+
+**Aufgabe 2** ★
+
+Berechne den Abstand von $P(5 \mid 0 \mid 4)$ zu $g: \vec x = \begin{pmatrix}2\\0\\1\end{pmatrix} + t \begin{pmatrix}2\\2\\1\end{pmatrix}$.
+
+```{math-exercise}
+#| label: k12-abst-pg-2
+_[3]
+```
+
+::: {.hint}
+Erst $t$, dann $F$, dann die Länge.
+:::
+
+::: {.solution}
+$t = 1$, $F(4 \mid 2 \mid 2)$, $\overrightarrow{PF} = (-1 \mid 2 \mid -2)$, Länge $3$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k12-abst-pg-3
+#| zufall: |
+#|   a1 = 1..4
+#|   a2 = 1..4
+#|   a3 = 6..9
+#|   t = {-2, -1, 1, 2, 3}
+#|   k = 1..3
+#|   p1 = a1 + 2*t + k
+#|   p2 = a2 + t + 2*k
+#|   p3 = a3 + 2*t - 2*k
+#|   d = 3*k
+#| field-labels: t, Abstand
+Gegeben: $g: \vec x = ({{a1}} \mid {{a2}} \mid {{a3}}) + t\,(2 \mid 1 \mid 2)$ und $P({{p1}} \mid {{p2}} \mid {{p3}})$.
+
+$t =$ _[{{t}}], Abstand _[{{d}}]
+#| loesung
+Aus $(\vec f - \vec p) \cdot \vec u = 0$ folgt $9t = {{9*t}}$, also $t = {{t}}$. Dann $\overrightarrow{PF} = ({{-k}} \mid {{-2*k}} \mid {{2*k}})$ mit der Länge ${{d}}$.
+```
+
+::: {.hint}
+Die rechte Seite der Gleichung ist das Skalarprodukt aus $\vec p - \vec a$ und dem Richtungsvektor.
+:::
+
+**Aufgabe 4** ★★ Schritte ordnen
+
+- **A** $t$ in die Gerade einsetzen und $F$ erhalten
+- **B** Den allgemeinen Geradenpunkt $F_t$ aufschreiben
+- **C** Die Länge von $\overrightarrow{PF}$ berechnen
+- **D** Die Gleichung nach $t$ auflösen
+- **E** Den Vektor $\vec f_t - \vec p$ bilden
+- **F** Das Skalarprodukt mit $\vec u$ gleich null setzen
+
+```{math-exercise}
+#| label: k12-abst-pg-4
+#| mode: string_ci
+Reihenfolge (sechs Buchstaben ohne Leerzeichen): __[BEFDAC]
+```
+
+::: {.hint}
+Die Länge kommt ganz zum Schluss.
+:::
+
+::: {.solution}
+B, E, F, D, A, C.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+Tom berechnet den Abstand von $P(4 \mid 0 \mid 3)$ zu $g: \vec x = (1 \mid 0 \mid 0) + t\,(1 \mid 2 \mid 2)$:
+
+```text
+Zeile 1:  p - a        = (3 | 0 | 3)
+Zeile 2:  (p - a) · u  = 9
+Zeile 3:  t            = 9 : 3 = 3
+Zeile 4:  F            = (4 | 6 | 6)
+Zeile 5:  |PF|         = Wurzel aus 45
+```
+
+```{math-exercise}
+#| label: k12-abst-pg-5
+#| field-labels: Fehlerzeile, Abstand
+Der erste Fehler steht in Zeile _[3]. Richtig ist der Abstand _[3].
+```
+
+::: {.hint}
+Durch welche Zahl muss man beim Auflösen nach $t$ teilen?
+:::
+
+::: {.solution}
+Geteilt wird durch $\vec u \cdot \vec u = 9$, nicht durch $|\vec u| = 3$: $t = 1$, $F(2 \mid 2 \mid 2)$, $\overrightarrow{PF} = (-2 \mid 2 \mid -1)$, Länge $3$.
+:::
+
+## 2 · Der Abstand als Minimum
+
+Jeder Parameter $t$ gehört zu einem Geradenpunkt. Der Abstand ist der kleinste Wert, den $|\vec f_t - \vec p|$ annimmt. So rechnet auch ein Computer: Er **sucht** das Minimum.
+
+::: {.merke}
+$h(t) = |\vec a + t\,\vec u - \vec p|^2$ ist eine Parabel, nach oben geöffnet. Ihr Minimum liegt beim Lotfußpunkt, und $d(P, g) = \sqrt{h_{\min}}$.
+:::
+
+### Vorgemacht
+
+Gleiche Gerade wie oben, $P(6 \mid 5 \mid 3)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Parabel untersuchen"}
+::: {.schritt frage="Wie lautet h(t)?"}
+$h(t) = (2t-5)^2 + (t-4)^2 + (2t-2)^2 = 9t^2 - 36t + 45$
+:::
+
+::: {.schritt frage="Wo liegt der Scheitel?"}
+$h'(t) = 18t - 36 = 0$, also $t = 2$.
+:::
+
+::: {.schritt}
+$h(2) = 9$, also $d = \sqrt 9 = 3$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Die Stelle des Minimums findet {{< tr fmin "(2*t-5)^2+(t-4)^2+(2*t-2)^2" t -10 10 menue=true >}}
+
+Ausgabe: $t = 2$. Setze $t$ in $h$ ein und ziehe die Wurzel. Liefert das Gerät eine Grenze des Bereichs, war der Bereich zu klein.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Verfahren „Intervall verkleinern“: Teile $[l, r]$ in drei Teile und vergleiche $h$ an den beiden Teilpunkten. Das Randstück auf der Seite mit dem größeren Wert kann nicht das Minimum enthalten. Voraussetzung: Das Minimum liegt zu Beginn zwischen $l$ und $r$.
+
+```{py-exercise}
+#| label: k12-abst-py-suche
+def minimum(h, l, r):
+    for schritt in range(100):
+        m1 = l + (r - l) / 3
+        m2 = r - (r - l) / 3
+        # welches Randstück fällt weg?
+        pass
+    return (l + r) / 2
+
+def h(t):
+    return (2*t - 5)**2 + (t - 4)**2 + (2*t - 2)**2
+
+print(minimum(h, -10, 10))
+
+## TESTS ##
+assert abs(minimum(h, -10, 10) - 2) < 1e-4, "Minimum bei t = 2"
+assert abs(minimum(lambda t: (t + 4)**2, -10, 10) + 4) < 1e-4, "Minimum bei -4"
+assert abs(minimum(lambda t: (t - 7)**2 + 1, 0, 10) - 7) < 1e-4, "Minimum bei 7"
+```
+::::
+
+:::: {.py-frei}
+Die einfachste Suche probiert viele Werte durch. Ändere die Schrittweite. Liegt der beste Wert am Rand, ist der Bereich zu klein.
+
+```{pyodide-python}
+from math import sqrt
+
+def abstand(t):
+    return sqrt((2*t - 5)**2 + (t - 4)**2 + (2*t - 2)**2)
+
+werte = [i * 0.5 for i in range(11)]   # t von 0 bis 5
+for t in werte:
+    print(t, round(abstand(t), 3))
+print("kleinster Wert bei t =", min(werte, key=abstand))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+$g$ ist die $x$-Achse, $P(3 \mid 4 \mid 0)$. Dann ist $h(t) = (t-3)^2 + 16$.
+
+```{math-exercise}
+#| label: k12-abst-pg-6
+#| field-labels: h(0), h(3), Abstand
+$h(0) =$ _[25], $h(3) =$ _[16], Abstand _[4]
+```
+
+::: {.hint}
+Der Abstand ist die Wurzel aus dem kleinsten Wert.
+:::
+
+::: {.solution}
+$h(0) = 25$, $h(3) = 16$ ist das Minimum, $d = 4$.
+:::
+
+**Aufgabe 7** ★★ Ausgabe deuten
+
+Ein Programm gibt für eine Gerade und einen Punkt $h(t) = |\vec f_t - \vec p|^2$ aus:
+
+```text
+t = 0   h = 41
+t = 1   h = 25
+t = 4   h = 25
+t = 5   h = 41
+```
+
+```{math-exercise}
+#| label: k12-abst-pg-7
+#| mode: numeric
+#| field-labels: t, Abstand
+Lotfußpunkt bei $t =$ _[2.5], Abstand _[4]
+
+```
+
+::: {.hint}
+Eine Parabel ist symmetrisch. Danach $h(t) = c\,(t - t_s)^2 + m$ mit zwei Tabellenwerten bestimmen.
+:::
+
+::: {.solution}
+Symmetrie: $t_s = 2{,}5$. Aus $2{,}25c + m = 25$ und $6{,}25c + m = 41$ folgt $c = 4$, $m = 16$, also $d = 4$.
+:::
+
+**Aufgabe 8** ★★ 🚁 Sachaufgabe
+
+```{math-exercise}
+#| label: k12-abst-pg-8
+#| zufall: |
+#|   k = {1, 3}
+#|   hoehe = k == 1 and 12 or 8
+#|   d = k == 1 and 13 or 17
+#|   t0 = 2..8
+#|   p1 = 3*t0 - 4*k
+#|   p2 = 4*t0 + 3*k
+#|   p3 = 10 + hoehe
+#| field-labels: Zeit, Abstand
+Eine Drohne fliegt nach $t$ Sekunden im Punkt $(0 \mid 0 \mid 10) + t\,(3 \mid 4 \mid 0)$ (Meter). Eine Antennenspitze liegt bei $A({{p1}} \mid {{p2}} \mid {{p3}})$. Wann kommt die Drohne der Spitze am nächsten, und wie nah?
+
+nach _[{{t0}}] s, Abstand _[{{d}}] m
+#| loesung
+$(\vec f_t - \vec a) \cdot (3 \mid 4 \mid 0) = 25t - {{25*t0}} = 0$, also $t = {{t0}}$. Die Verbindung hat dort die Länge ${{d}}$ (Meter).
+```
+
+::: {.hint}
+Der nächste Punkt ist der Lotfußpunkt auf der Flugbahn.
+:::
+
+**Aufgabe 9** ★★★ Parallele Geraden
+
+Berechne den Abstand der parallelen Geraden $g: \vec x = (1 \mid 0 \mid 0) + r\,(1 \mid 2 \mid 2)$ und $h: \vec x = (6 \mid -2 \mid 4) + s\,(2 \mid 4 \mid 4)$.
+
+```{math-exercise}
+#| label: k12-abst-pg-9
+_[6]
+```
+
+::: {.hint}
+Wähle einen Punkt von $h$ und führe die Aufgabe auf Punkt–Gerade zurück.
+:::
+
+::: {.solution}
+$P(6 \mid -2 \mid 4)$: $(\vec p - \vec a) \cdot \vec u = 5 - 4 + 8 = 9$, $t = 1$, $F(2 \mid 2 \mid 2)$, $\overrightarrow{PF} = (-4 \mid 4 \mid -2)$, Länge $6$.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe
+
+Berechne den Flächeninhalt des Dreiecks $A(0 \mid 0 \mid 0)$, $B(4 \mid 4 \mid 2)$, $C(4 \mid -2 \mid 5)$.
+
+```{math-exercise}
+#| label: k12-abst-pg-10
+_[18]
+```
+
+::: {.hint}
+Die Höhe ist der Abstand einer Ecke zur gegenüberliegenden Seite.
+:::
+
+::: {.solution}
+$|\overline{AB}| = 6$. Lotfußpunkt von $C$ auf $AB$: $F(2 \mid 2 \mid 1)$, Höhe $|(-2 \mid 4 \mid -4)| = 6$. Fläche $\frac{1}{2} \cdot 6 \cdot 6 = 18$.
+:::
