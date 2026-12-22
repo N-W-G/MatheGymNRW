@@ -55,13 +55,13 @@ a) $\frac{105}{180} = \frac{7}{12}$. b) $\frac{11}{9} \cdot 180° = 220°$. c) $
 #| field-labels: a, b, c
 a) Periode von $\sin x$: _[2] $\pi$
 
-b) $\sin x = 0{,}5$ mit $0 \le x \le 2\pi$, kleinere Lösung: _[1/6] $\pi$
+b) $\sin x = -1$ mit $0 \le x \le 2\pi$: $x =$ _[3/2] $\pi$
 
-c) größere Lösung: _[5/6] $\pi$
+c) Anzahl der Lösungen von $\sin x = 0{,}5$ mit $0 \le x \le 4\pi$: _[4]
 ```
 
 ::: {.solution}
-a) $2\pi$. b) $\frac{\pi}{6}$. c) $\pi - \frac{\pi}{6} = \frac{5\pi}{6}$.
+a) $2\pi$. b) Der tiefste Punkt liegt bei $\frac{3\pi}{2}$. c) Zwei Lösungen je Periode, $4\pi$ sind zwei Perioden, also $4$.
 :::
 
 **Aufgabe 4 – Amplitude und Periode** (4 P.)
@@ -106,17 +106,17 @@ Eine Welle endet bei $\frac{2\pi}{3}$. $a = 4$ und $b = 2\pi : \frac{2\pi}{3} = 
 #| label: k10-sinf-test-6
 #| thema: klasse-10/06-sinusfunktionen/03-periodische-vorgaenge
 #| field-labels: a, b, d
-Eine Größe schwankt zwischen $3$ und $17$ mit der Periode $16$. Bei $t = 0$ liegt sie auf der Mittellinie und steigt. $h(t) = a \sin(bt) + d$:
+Die Temperatur an einem Ort schwankt zwischen $3$ °C und $17$ °C mit der Periode $24$ Stunden. Bei $t = 0$ liegt sie auf der Mittellinie und steigt. $h(t) = a \sin(bt) + d$:
 
 $a =$ _[7]
 
-$b =$ _[1/8] $\pi$
+$b =$ _[1/12] $\pi$
 
 $d =$ _[10]
 ```
 
 ::: {.solution}
-$a = \frac{17 - 3}{2} = 7$, $b = \frac{2\pi}{16} = \frac{\pi}{8}$, $d = \frac{17 + 3}{2} = 10$.
+$a = \frac{17 - 3}{2} = 7$, $b = \frac{2\pi}{24} = \frac{\pi}{12}$, $d = \frac{17 + 3}{2} = 10$.
 :::
 
 **Aufgabe 7 – Wasserrad 💧** (3 P.)

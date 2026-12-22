@@ -56,11 +56,11 @@ $h(15) = 20 \cdot \sin\frac{\pi}{2} + 22 = 42\,\text{m}$
 ```{math-exercise}
 #| label: k10-sin-4
 #| field-labels: max, min
-Ein Riesenrad hat $20\,\text{m}$ Radius, seine Achse ist $22\,\text{m}$ hoch. Wie hoch ist eine Gondel höchstens und mindestens?
+Ein Riesenrad hat $25\,\text{m}$ Radius, seine Achse ist $28\,\text{m}$ hoch. Wie hoch ist eine Gondel höchstens und mindestens?
 
-max: _[42] m
+max: _[53] m
 
-min: _[2] m
+min: _[3] m
 ```
 
 ::: {.hint}
@@ -68,7 +68,7 @@ Von der Achse aus geht es um den Radius nach oben und nach unten.
 :::
 
 ::: {.solution}
-$22 + 20 = 42\,\text{m}$ und $22 - 20 = 2\,\text{m}$.
+$28 + 25 = 53\,\text{m}$ und $28 - 25 = 3\,\text{m}$.
 :::
 
 **Aufgabe 2** ★ Kenngrößen
@@ -77,11 +77,11 @@ $22 + 20 = 42\,\text{m}$ und $22 - 20 = 2\,\text{m}$.
 #| label: k10-sinf-vorg-2
 #| field-labels: d, a
 #| zufall: |
-#|   d = 8..40
+#|   d = 14..28
 #|   a = 2..7
 #|   lo = d - a
 #|   hi = d + a
-Eine Größe schwankt regelmäßig zwischen ${{lo}}$ und ${{hi}}$.
+Die Temperatur in einem Gewächshaus schwankt regelmäßig zwischen ${{lo}}$ °C und ${{hi}}$ °C.
 
 a) Mittellinie $d =$ _[{{d}}]
 
@@ -147,12 +147,12 @@ a) $20 \cdot \sin\frac{\pi}{6} + 22 = 32\,\text{m}$. b) $20 \cdot \sin\frac{2\pi
 #| label: k10-sinf-vorg-5
 #| field-labels: a, b, d
 #| zufall: |
-#|   a = 2..9
-#|   d = 10..30
+#|   a = 1..3
+#|   d = 5..20
 #|   p = {5, 7, 9, 11, 13, 15}
 #|   lo = d - a
 #|   hi = d + a
-Eine Größe schwankt zwischen ${{lo}}$ und ${{hi}}$ mit der Periode ${{p}}$. Zur Zeit $t = 0$ liegt sie auf der Mittellinie und steigt. Bestimme $h(t) = a \cdot \sin(bt) + d$.
+Eine Boje schaukelt auf den Wellen. Ihre Höhe über dem Meeresboden schwankt zwischen ${{lo}}\,\text{m}$ und ${{hi}}\,\text{m}$ mit der Periode ${{p}}\,\text{s}$. Zur Zeit $t = 0$ liegt sie auf der Mittellinie und steigt. Bestimme $h(t) = a \cdot \sin(bt) + d$.
 
 $a =$ _[{{a}}]
 
@@ -403,15 +403,15 @@ a) $\frac{ {{z1}} }{ {{n1}} }$, b) $\frac{ {{z2}} }{ {{n2}} }$, c) $\frac{ {{z3}
 
 ```{math-exercise}
 #| label: k10-sinf-knobel
-Für das Riesenrad gilt $h(t) = 20 \cdot \sin\left(\frac{\pi}{30}t\right) + 22$. Wie viele Sekunden lang ist eine Gondel bei jeder Umdrehung **höher als $32\,\text{m}$**?
+Für das Riesenrad gilt $h(t) = 20 \cdot \sin\left(\frac{\pi}{30}t\right) + 22$. Wie viele Sekunden lang ist eine Gondel bei jeder Umdrehung **höher als $12\,\text{m}$**?
 
-_[20] s
+_[40] s
 ```
 
 ::: {.hint}
-Bestimme zuerst die beiden Zeitpunkte, an denen die Gondel genau $32\,\text{m}$ hoch ist.
+Bestimme zuerst die beiden Zeitpunkte, an denen die Gondel genau $12\,\text{m}$ hoch ist. Ist sie dazwischen höher oder tiefer?
 :::
 
 ::: {.solution}
-$20 \sin\left(\frac{\pi}{30}t\right) + 22 = 32$ gibt $\sin\left(\frac{\pi}{30}t\right) = 0{,}5$. Also $\frac{\pi}{30}t = \frac{\pi}{6}$ oder $\frac{5\pi}{6}$, das ist $t = 5$ oder $t = 25$. Dauer: $20\,\text{s}$.
+$20 \sin\left(\frac{\pi}{30}t\right) + 22 = 12$ gibt $\sin\left(\frac{\pi}{30}t\right) = -0{,}5$. Also $\frac{\pi}{30}t = \frac{7\pi}{6}$ oder $\frac{11\pi}{6}$, das ist $t = 35$ oder $t = 55$. Dazwischen ist die Gondel $20\,\text{s}$ lang tiefer als $12\,\text{m}$, also ist sie $60 - 20 = 40\,\text{s}$ höher.
 :::

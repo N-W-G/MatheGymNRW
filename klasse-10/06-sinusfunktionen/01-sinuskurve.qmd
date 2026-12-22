@@ -323,7 +323,7 @@ a) $60° = \frac{1}{3}\pi$. b) $b = r \cdot x = 5 \cdot \frac{\pi}{3} \approx 5{
 ```{math-exercise}
 #| label: k10-sinf-bogen-6
 #| mode: numeric
-#| tolerance: 0.5%
+#| tolerance: 1%
 #| field-labels: a, b
 #| zufall: |
 #|   r = 30..60 schritt 5
@@ -334,7 +334,7 @@ Der Minutenzeiger einer Bahnhofsuhr ist ${{r}}\,\text{cm}$ lang. Er läuft ${{t}
 
 a) Überstrichener Winkel im Bogenmaß: _[{{x}}] (auf zwei Nachkommastellen)
 
-b) Weg der Zeigerspitze auf eine Nachkommastelle: _[{{w}}] cm
+b) Weg der Zeigerspitze auf eine Nachkommastelle (rechne mit dem ungerundeten Winkel): _[{{w}}] cm
 #| loesung
 a) $\frac{ {{t}} }{60} \cdot 2\pi \approx {{x}}$. b) ${{r}} \cdot \frac{ {{t}} }{60} \cdot 2\pi \approx {{w}}\,\text{cm}$ (mit ungerundetem Winkel).
 ```
