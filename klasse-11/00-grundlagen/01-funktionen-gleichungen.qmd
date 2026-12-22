@@ -277,8 +277,8 @@ Setze Scheitel und Punkt ein, dann bleibt nur $a$ unbekannt.
 #| label: k11-grund-fg-13
 #| field-labels: Höhe, Stelle
 #| zufall: |
-#|   d = 8..16
-#|   e = {2.5, 3, 3.5, 4, 4.5}
+#|   d = {6, 8, 10}
+#|   e = round(0.05*d*d, 2)
 Die Flugbahn eines Balls wird durch $h(x) = -0{,}05(x - {{d}})^2 + {{e}}$ beschrieben ($x$ und $h$ in Metern). Gib die größte Höhe an und nach wie vielen Metern sie erreicht wird.
 
 Höhe: _[{{e}}] m, Stelle: _[{{d}}] m

@@ -30,10 +30,13 @@ Exponenten subtrahieren: $x^9 : x^2 = x^7$.
 
 ### Deine Aufgaben
 
+Tippe nur die ausgerechnete Zahl ein, keinen Rechenausdruck.
+
 **Aufgabe 1** ★ Mal
 
 ```{math-exercise}
 #| label: k11-grund-pot-1
+#| mode: string
 #| zufall: |
 #|   m = 2..9
 #|   n = 2..9
@@ -52,6 +55,7 @@ Gleiche Basis beim Multiplizieren: Was passiert mit den Exponenten?
 
 ```{math-exercise}
 #| label: k11-grund-pot-2
+#| mode: string
 #| zufall: |
 #|   m = 7..15
 #|   n = 2..6
@@ -70,6 +74,7 @@ Beim Dividieren wird subtrahiert.
 
 ```{math-exercise}
 #| label: k11-grund-pot-3
+#| mode: string
 #| zufall: |
 #|   m = 2..5
 #|   n = 2..4
@@ -89,6 +94,7 @@ Zuerst die Klammer, dann das Produkt.
 
 ```{math-exercise}
 #| label: k11-grund-pot-4
+#| mode: string
 #| zufall: |
 #|   a = {2, 4, 5}
 #|   b = {5, 25, 50}
@@ -131,6 +137,7 @@ Schreibe eine Gleichung für die Exponenten auf.
 
 ```{math-exercise}
 #| label: k11-grund-pot-6
+#| mode: string
 #| zufall: |
 #|   g = 12..18
 Ein Foto braucht $2^2$ MB. Auf eine Speicherkarte passen $2^{ {{g}} }$ MB. Die Anzahl der Fotos ist $2^{\square}$.
@@ -167,10 +174,13 @@ Danach hoch 3 nehmen: $2^3 = 8$.
 
 ### Deine Aufgaben
 
+Tippe nur das ausgerechnete Ergebnis ein, Brüche gekürzt (z. B. `1/16`, nicht als Dezimalzahl).
+
 **Aufgabe 7** ★ Negativer Exponent
 
 ```{math-exercise}
 #| label: k11-grund-pot-7
+#| mode: string
 #| zufall: |
 #|   a = {2, 3, 4, 5, 10}
 #|   n = {2, 3}
@@ -188,6 +198,7 @@ Ein negativer Exponent führt zum Kehrwert.
 
 ```{math-exercise}
 #| label: k11-grund-pot-8
+#| mode: string
 #| zufall: |
 #|   b = 2..6
 #|   n = {2, 3}
@@ -205,6 +216,7 @@ Welche Zahl ergibt, mit dem Nenner potenziert, die Basis?
 
 ```{math-exercise}
 #| label: k11-grund-pot-9
+#| mode: string
 #| zufall: |
 #|   b = 2..5
 #|   n = {2, 3}
@@ -244,6 +256,7 @@ Bruch: negativer Exponent. Wurzel: Bruch im Exponenten.
 
 ```{math-exercise}
 #| label: k11-grund-pot-11
+#| mode: string
 Tom schreibt: $2^{-3} \cdot 2^{5} = 2^{-15}$. Berechne den richtigen Wert.
 
 _[4]
@@ -281,6 +294,8 @@ $5 \cdot b^2 = 45$, also $b^2 = 9$ und $b = 3$.
 
 ### Deine Aufgaben
 
+Beim Funktionswert tippst du nur die ausgerechnete Zahl ein.
+
 **Aufgabe 12** ★ Gleichung
 
 ```{math-exercise}
@@ -302,6 +317,7 @@ $32 = 2^5$, also $x = 5$.
 
 ```{math-exercise}
 #| label: k11-grund-pot-12
+#| mode: string
 #| zufall: |
 #|   a = 2..9
 #|   b = {2, 3}
