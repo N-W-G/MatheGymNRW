@@ -1,0 +1,336 @@
+---
+title: "Funktionsscharen"
+description: "Eine Bedingung weniger: Scharen, gemeinsame Punkte und Ortskurven."
+niveau: lk
+engine: markdown
+---
+
+Gibst du **eine Bedingung weniger** vor, als es Unbekannte gibt, bleibt ein Parameter frei. Du erhältst nicht eine Funktion, sondern eine **Funktionsschar** $f_t$.
+
+## 1 · Eine Schar aufstellen
+
+::: {.merke}
+Löse das LGS nach allen Unbekannten bis auf eine auf. Diese eine ist der Parameter. Eine weitere Bedingung wählt genau eine Kurve aus der Schar.
+:::
+
+### Vorgemacht
+
+Parabeln durch $(0 \mid 3)$ mit Extremstelle $x = 2$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Schar aufstellen"}
+$f(x) = ax^2 + bx + c$
+
+::: {.schritt frage="Zwei Bedingungen, drei Unbekannte: Was bleibt frei?"}
+$c = 3$ und $f'(2) = 4a + b = 0$, also $b = -4a$. Frei bleibt $a$.
+:::
+
+::: {.schritt}
+$f_a(x) = ax^2 - 4ax + 3$ mit $a \ne 0$
+:::
+
+::: {.schritt frage="Welche Kurve geht durch (1 | 0)?"}
+$a - 4a + 3 = 0$, also $a = 1$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Das CAS rechnet mit Parametern: {{< tr lgs "c=3,4a+b=0" "b,c" >}}
+
+Du bekommst $b = -4a$ und $c = 3$. Für die Kurve durch $(1 \mid 0)$: {{< tr solve "a-4a+3=0" a >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `parameter(px, py)`: Für welches $a$ geht $f_a(x) = ax^2 - 4ax + 3$ durch den Punkt?
+
+```{py-exercise}
+#| label: k12-steck-py-schar
+def parameter(px, py):
+    # stelle f_a(px) = py nach a um (px ist weder 0 noch 4)
+    return 0
+
+print(parameter(1, 0))
+
+## TESTS ##
+assert abs(parameter(1, 0) - 1) < 1e-9, "Punkt (1 | 0)"
+assert abs(parameter(2, -5) - 2) < 1e-9, "Punkt (2 | -5)"
+assert abs(parameter(5, 13) - 2) < 1e-9, "Punkt (5 | 13)"
+```
+::::
+
+:::: {.py-frei}
+Das Programm gibt für mehrere Parameter Werte der Schar aus. Welche Spalte bleibt gleich?
+
+```{pyodide-python}
+def f(a, x):
+    return a * x**2 - 4 * a * x + 3
+
+for a in [-2, -1, 1, 2]:
+    print("a =", a, [f(a, x) for x in [0, 1, 2, 3, 4]])
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Freien Koeffizienten ausdrücken
+
+```{math-exercise}
+#| label: k12-steck-schar-1
+#| vars: a
+#| zufall: |
+#|   c = 1..9
+#|   s = 2..6
+#|   k = -2*s
+Alle Parabeln $ax^2 + bx + {{c}}$ mit Extremstelle $x = {{s}}$. Drücke $b$ durch $a$ aus.
+
+$b =$ __[{{k}}*a]
+#| loesung
+$f'({{s}}) = 2a \cdot {{s}} + b = 0$, also $b = {{k}}a$.
+```
+
+::: {.hint}
+Die Extremstelle liefert eine Gleichung mit $a$ und $b$.
+:::
+
+**Aufgabe 2** ★ Kurve auswählen
+
+```{math-exercise}
+#| label: k12-steck-schar-2
+#| zufall: |
+#|   a = {-3, -2, -1, 2, 3, 4}
+#|   p = 2..5
+#|   c = 1..9
+#|   q = a*p*p + c
+Für welches $a$ geht $f_a(x) = ax^2 + {{c}}$ durch $({{p}} \mid {{q}})$?
+
+$a =$ _[{{a}}]
+#| loesung
+${{p*p}}a + {{c}} = {{q}}$, also $a = {{a}}$.
+```
+
+::: {.hint}
+Setze den Punkt ein und löse nach $a$ auf.
+:::
+
+**Aufgabe 3** ★★ Gemeinsamer Punkt
+
+```{math-exercise}
+#| label: k12-steck-schar-3
+#| field-labels: x, y
+#| zufall: |
+#|   p = 2..9
+#|   q = p*p
+Alle Graphen der Schar $f_t(x) = x^2 + t \cdot (x - {{p}})$ gehen durch denselben Punkt. Welchen?
+
+$($_[{{p}}]$\mid$_[{{q}}]$)$
+#| loesung
+$t$ fällt weg, wenn die Klammer null ist: $x = {{p}}$, $y = {{q}}$.
+```
+
+::: {.hint}
+An welcher Stelle spielt $t$ keine Rolle?
+:::
+
+**Aufgabe 4** ★ 💶 Kosten
+
+```{math-exercise}
+#| label: k12-steck-schar-4
+#| zufall: |
+#|   m = 3..15
+#|   F = {200, 350, 500}
+#|   n = {40, 60, 80, 120}
+#|   g = m*n + F
+Die Kosten einer Werkstatt folgen $K_m(x) = m x + {{F}}$ ($x$ Stück, Kosten in €). Für ${{n}}$ Stück fallen ${{g}}$ € an. Bestimme $m$.
+
+$m =$ _[{{m}}]
+#| loesung
+$m \cdot {{n}} + {{F}} = {{g}}$, also $m = {{m}}$.
+```
+
+::: {.hint}
+Die Fixkosten fallen unabhängig von der Stückzahl an.
+:::
+
+**Aufgabe 5** ★★★ Sattelpunkt gesucht
+
+```{math-exercise}
+#| label: k12-steck-schar-5
+#| zufall: |
+#|   s = 1..5
+#|   b = 3*s
+#|   k = 3*s*s
+Für welches $k$ hat $f_k(x) = x^3 - {{b}}x^2 + kx$ eine Stelle mit $f' = 0$ und zugleich $f'' = 0$?
+
+$k =$ _[{{k}}]
+#| loesung
+$f''(x) = 6x - {{2*b}} = 0$ bei $x = {{s}}$. Dort $f'({{s}}) = 0$: $k = {{k}}$. Wegen $f''' = 6 \ne 0$ ist es ein Sattelpunkt.
+```
+
+::: {.hint}
+Bestimme zuerst die Wendestelle.
+:::
+
+## 2 · Ortskurven
+
+Die Extrempunkte einer Schar wandern mit dem Parameter. Die Kurve, auf der sie liegen, heißt **Ortskurve**.
+
+::: {.merke}
+1. Punkt in Abhängigkeit vom Parameter bestimmen: $x(t)$, $y(t)$
+2. $x(t)$ nach $t$ auflösen
+3. in $y(t)$ einsetzen
+:::
+
+### Vorgemacht
+
+Ortskurve der Scheitel von $f_t(x) = x^2 - 2tx + 4$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Ortskurve"}
+$f_t'(x) = 2x - 2t = 0$, also $x = t$.
+
+::: {.schritt frage="Wie hoch liegt der Scheitel?"}
+$y = f_t(t) = 4 - t^2$
+:::
+
+::: {.schritt}
+$t = x$ einsetzen: Ortskurve $y = 4 - x^2$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr solve "2x-2t=0" x >}} liefert die Scheitelstelle.
+2. Stelle in den Term einsetzen und vereinfachen.
+3. Zur Kontrolle mehrere Kurven zeichnen, zum Beispiel {{< tr graph "x^2-2*3*x+4" >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Gib den Scheitelpunkt von $f_t(x) = x^2 - 2tx + 4$ als Paar zurück.
+
+```{py-exercise}
+#| label: k12-steck-py-ort
+def scheitel(t):
+    x = 0   # Scheitelstelle
+    y = 0   # Funktionswert dort
+    return (x, y)
+
+print([scheitel(t) for t in [-1, 0, 1, 2]])
+
+## TESTS ##
+assert scheitel(0) == (0, 4), "t = 0"
+assert scheitel(3) == (3, -5), "t = 3"
+assert scheitel(-2) == (-2, 0), "t = -2"
+```
+::::
+
+:::: {.py-frei}
+Das Programm sucht die Scheitel numerisch. Vergleiche die letzten beiden Spalten.
+
+```{pyodide-python}
+for t in range(-3, 4):
+    xs = [i / 10 for i in range(-50, 51)]
+    x_min = min(xs, key=lambda x: x**2 - 2*t*x + 4)
+    y = x_min**2 - 2*t*x_min + 4
+    print(t, x_min, y, 4 - x_min**2)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Scheitel in Abhängigkeit von t
+
+```{math-exercise}
+#| label: k12-steck-ort-1
+#| vars: t
+#| field-labels: x, y
+#| zufall: |
+#|   k = 2..6
+$f_t(x) = x^2 - {{2*k}}tx$. Bestimme die Koordinaten des Scheitels.
+
+$x =$ __[{{k}}*t], $\;y =$ __[-{{k*k}}*t^2]
+#| loesung
+$f_t'(x) = 2x - {{2*k}}t = 0$ liefert $x = {{k}}t$, dort ist $y = -{{k*k}}t^2$.
+```
+
+::: {.hint}
+Leite nach $x$ ab, $t$ ist eine feste Zahl.
+:::
+
+**Aufgabe 7** ★ Ortskurve
+
+```{math-exercise}
+#| label: k12-steck-ort-2
+#| vars: x
+#| zufall: |
+#|   a = 2..6
+#|   c = 1..9
+Die Scheitel einer Schar sind $S_t(t \mid {{a}}t^2 + {{c}})$. Gib die Ortskurve an.
+
+$y =$ __[{{a}}*x^2 + {{c}}]
+#| loesung
+$t = x$ einsetzen: $y = {{a}}x^2 + {{c}}$.
+```
+
+::: {.hint}
+Ersetze den Parameter durch $x$.
+:::
+
+**Aufgabe 8** ★★ Erst umstellen
+
+```{math-exercise}
+#| label: k12-steck-ort-3
+#| vars: x
+#| zufall: |
+#|   k = 2..6
+Die Tiefpunkte sind $T_t({{k}}t \mid t^2)$. Gib die Ortskurve an.
+
+$y =$ __[x^2/{{k*k}}]
+#| loesung
+$x = {{k}}t$, also $t = \frac{x}{ {{k}} }$ und $y = \frac{x^2}{ {{k*k}} }$.
+```
+
+::: {.hint}
+Löse zuerst die x-Koordinate nach $t$ auf.
+:::
+
+**Aufgabe 9** ★★★ Kubische Schar
+
+```{math-exercise}
+#| label: k12-steck-ort-4
+#| vars: t, x
+#| field-labels: x, y, Ortskurve
+$f_t(x) = x^3 - 3t^2x$ mit $t \gt 0$. Bestimme den Tiefpunkt und die Ortskurve aller Tiefpunkte.
+
+$T($__[t]$\mid$__[-2*t^3]$)$, Ortskurve $y =$ __[-2*x^3]
+```
+
+::: {.hint}
+Die Nullstellen der Ableitung hängen von $t$ ab. Prüfe mit der zweiten Ableitung.
+:::
+
+::: {.solution}
+$f'(x) = 3x^2 - 3t^2 = 0$ bei $\pm t$, $f''(t) = 6t \gt 0$. $T(t \mid -2t^3)$, Ortskurve $y = -2x^3$ (für $x \gt 0$).
+:::
+
+**Aufgabe 10** ⭐ Höchster Scheitel
+
+```{math-exercise}
+#| label: k12-steck-ort-5
+#| field-labels: t, Höhe
+#| zufall: |
+#|   k = 2..9
+$f_t(x) = x^2 - 2tx + {{2*k}}t$. Für welches $t$ liegt der Scheitel am höchsten, und wie hoch?
+
+$t =$ _[{{k}}], Höhe: _[{{k*k}}]
+#| loesung
+Scheitel $(t \mid {{2*k}}t - t^2)$. Die Höhe ist maximal für $t = {{k}}$ und beträgt ${{k*k}}$.
+```
+
+::: {.hint}
+Die Höhe des Scheitels ist selbst eine Funktion von $t$.
+:::

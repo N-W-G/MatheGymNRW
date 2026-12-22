@@ -1,0 +1,302 @@
+---
+title: "Gleichungssysteme lösen: Gauß-Verfahren"
+description: "Das Gauß-Verfahren Schritt für Schritt, mit CAS und mit Python."
+engine: markdown
+---
+
+Aus den Bedingungen entsteht ein **lineares Gleichungssystem** (LGS). Das Gauß-Verfahren löst es immer nach demselben Plan, deshalb kann es auch ein Rechner ausführen.
+
+## 1 · Das Gauß-Verfahren
+
+::: {.merke}
+1. **Eliminieren:** Mit Zeile I die erste Unbekannte aus II und III entfernen, dann mit der neuen Zeile II die zweite aus III.
+2. **Stufenform:** Die letzte Zeile hat nur noch eine Unbekannte.
+3. **Rückwärts einsetzen:** von unten nach oben lösen.
+
+Erlaubt: Zeilen tauschen, eine Zeile mit einer Zahl $\ne 0$ multiplizieren, Vielfache einer anderen Zeile addieren.
+:::
+
+### Vorgemacht
+
+Eine Parabel $ax^2 + bx + c$ geht durch $(1 \mid 2)$, $(2 \mid 3)$ und $(3 \mid 6)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Gauß-Verfahren"}
+I: $a + b + c = 2$
+
+II: $4a + 2b + c = 3$
+
+III: $9a + 3b + c = 6$
+
+::: {.schritt frage="Wie wirst du a in Zeile II und III los?"}
+II $- 4 \cdot$ I: $-2b - 3c = -5$
+
+III $- 9 \cdot$ I: $-6b - 8c = -12$
+:::
+
+::: {.schritt frage="Und jetzt b in der dritten Zeile?"}
+III' $- 3 \cdot$ II': $c = 3$
+:::
+
+::: {.schritt}
+In II': $-2b - 9 = -5$, also $b = -2$.
+:::
+
+::: {.schritt}
+In I: $a - 2 + 3 = 2$, also $a = 1$. Ergebnis: $f(x) = x^2 - 2x + 3$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Alle Gleichungen auf einmal eingeben:
+
+{{< tr lgs "a+b+c=2,4a+2b+c=3,9a+3b+c=6" "a,b,c" menue=true >}}
+
+Zwischen Zahl und Buchstabe ist kein Malzeichen nötig. Probe: Den gefundenen Term in einen Punkt einsetzen.
+:::
+
+::::: {.weg-python}
+Jede Zeile wird als Liste gespeichert: die Koeffizienten und am Ende die rechte Seite.
+
+:::: {.py-aufgabe}
+Ergänze in `gauss` die zwei Zeilen: den Faktor `k` und die neue Zeile. (Wir nehmen an, dass nie durch 0 geteilt wird.)
+
+```{py-exercise}
+#| label: k12-steck-py-gauss
+def gauss(M):
+    n = len(M)
+    for s in range(n):
+        for z in range(s + 1, n):
+            k = 0          # Faktor: womit muss Zeile s multipliziert werden?
+            M[z] = M[z]    # neue Zeile z = alte Zeile z minus k mal Zeile s
+    x = [0] * n
+    for z in range(n - 1, -1, -1):
+        rest = M[z][n] - sum(M[z][j] * x[j] for j in range(z + 1, n))
+        x[z] = rest / M[z][z]
+    return x
+
+print(gauss([[1, 1, 1, 2], [4, 2, 1, 3], [9, 3, 1, 6]]))
+
+## TESTS ##
+def nah(u, v):
+    return all(abs(p - q) < 1e-9 for p, q in zip(u, v))
+assert nah(gauss([[1, 1, 1, 2], [4, 2, 1, 3], [9, 3, 1, 6]]), [1, -2, 3]), "Beispiel aus dem Vorgemacht"
+assert nah(gauss([[2, 1, 5], [4, 3, 11]]), [2, 1]), "System mit zwei Unbekannten"
+assert nah(gauss([[1, 1, 1, 6], [2, 3, 1, 11], [1, 2, 3, 14]]), [1, 2, 3]), "Zweites 3x3-System"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus: Nach jedem Schritt siehst du, wie die Stufenform wächst.
+
+```{pyodide-python}
+from sympy import Matrix
+
+M = Matrix([[1, 1, 1, 2], [4, 2, 1, 3], [9, 3, 1, 6]])
+print(M.row(0), M.row(1), M.row(2), sep="\n")
+
+# "n->n+km": Zeile row wird zu Zeile row plus k mal Zeile row2 (gezählt ab 0)
+M = M.elementary_row_op("n->n+km", row=1, k=-4, row2=0)
+print("II - 4*I:  ", M.row(1))
+M = M.elementary_row_op("n->n+km", row=2, k=-9, row2=0)
+print("III - 9*I: ", M.row(2))
+M = M.elementary_row_op("n->n+km", row=2, k=-3, row2=1)
+print("III - 3*II:", M.row(2))
+```
+Ändere die rechten Seiten und führe es noch einmal aus: Die Faktoren bleiben gleich, nur die letzte Spalte ändert sich.
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Rückwärts einsetzen
+
+```{math-exercise}
+#| label: k12-steck-gauss-1
+#| field-labels: a, b, c
+#| zufall: |
+#|   x = -5..5
+#|   y = -5..5
+#|   w = -5..5
+#|   r = x + y + w
+#|   s = 2*y + w
+#|   t = 3*w
+Das System ist schon in Stufenform:
+
+I: $a + b + c = {{r}}$
+
+II: $2b + c = {{s}}$
+
+III: $3c = {{t}}$
+
+$a =$ _[{{x}}], $\;b =$ _[{{y}}], $\;c =$ _[{{w}}]
+#| loesung
+III: $c = {{w}}$. II: $2b = {{2*y}}$, also $b = {{y}}$. I: $a = {{x}}$.
+```
+
+::: {.hint}
+Beginne unten: Dort steht nur eine Unbekannte.
+:::
+
+**Aufgabe 2** ★ Ein Eliminationsschritt
+
+```{math-exercise}
+#| label: k12-steck-gauss-2
+#| field-labels: vor b, vor c, rechte Seite
+#| zufall: |
+#|   p = {2, 3, 4}
+#|   u = 1..9
+#|   v = 2..30
+#|   kb = p - p*p
+#|   kc = 1 - p*p
+#|   rs = v - p*p*u
+I: $a + b + c = {{u}}$
+
+II: ${{p*p}}a + {{p}}b + c = {{v}}$
+
+Rechne II $- {{p*p}} \cdot$ I. Die neue Zeile ist $\square\, b + \square\, c = \square$.
+
+Faktor vor b: _[{{kb}}]
+
+Faktor vor c: _[{{kc}}]
+
+rechte Seite: _[{{rs}}]
+#| loesung
+$({{p}} - {{p*p}})b + (1 - {{p*p}})c = {{v}} - {{p*p}} \cdot {{u}}$, also Faktoren ${{kb}}$ und ${{kc}}$, rechte Seite ${{rs}}$.
+```
+
+::: {.hint}
+Auch die rechte Seite wird mitgerechnet.
+:::
+
+**Aufgabe 3** ★★ Komplett lösen
+
+```{math-exercise}
+#| label: k12-steck-gauss-3
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = {-3, -2, -1, 1, 2, 3}
+#|   b = -5..5
+#|   c = -5..5
+#|   u = a + b + c
+#|   v = 4*a + 2*b + c
+#|   w = 9*a + 3*b + c
+Löse mit dem Gauß-Verfahren:
+
+I: $a + b + c = {{u}}$
+
+II: $4a + 2b + c = {{v}}$
+
+III: $9a + 3b + c = {{w}}$
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}]
+#| loesung
+II $-4\cdot$I: $-2b - 3c = {{v - 4*u}}$. III $-9\cdot$I: $-6b - 8c = {{w - 9*u}}$. III' $- 3\cdot$II': $c = {{c}}$. Dann $b = {{b}}$, $a = {{a}}$.
+```
+
+::: {.hint}
+Erst $a$ aus II und III entfernen, dann $b$ aus III.
+:::
+
+**Aufgabe 4** ★★ 🎟️ Eintrittskarten
+
+Eine Theater-AG verkauft Karten für Kinder, Jugendliche und Erwachsene.
+
+```{math-exercise}
+#| label: k12-steck-gauss-4
+#| field-labels: Kinder, Jugendliche, Erwachsene
+#| zufall: |
+#|   k = 20..60
+#|   d = 5..30
+#|   w = 30..90
+#|   j = k + d
+#|   n = k + j + w
+#|   e = 3*k + 5*j + 8*w
+Insgesamt wurden ${{n}}$ Karten verkauft. Kinder zahlen 3 €, Jugendliche 5 €, Erwachsene 8 €, die Einnahmen betragen ${{e}}$ €. Es wurden ${{d}}$ Jugendkarten mehr als Kinderkarten verkauft.
+
+Kinder: _[{{k}}]
+
+Jugendliche: _[{{j}}]
+
+Erwachsene: _[{{w}}]
+#| loesung
+$k + j + w = {{n}}$, $3k + 5j + 8w = {{e}}$, $j - k = {{d}}$. Lösung: $k = {{k}}$, $j = {{j}}$, $w = {{w}}$.
+```
+
+::: {.hint}
+Drei Unbekannte, drei Sätze mit Zahlen: Stelle drei Gleichungen auf.
+:::
+
+**Aufgabe 5** ★★ 🧮 Mit dem CAS
+
+Vier Bedingungen, vier Unbekannte: Hier lohnt sich der Rechner ({{< tr lgs >}}).
+
+```{math-exercise}
+#| label: k12-steck-gauss-5
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = {-2, -1, 1, 2, 3}
+#|   b = -4..4
+#|   c = -6..6
+#|   d = -5..5
+#|   m = -a + b - c + d
+#|   e = a + b + c + d
+#|   g = 8*a + 4*b + 2*c + d
+Der Graph von $f(x) = ax^3 + bx^2 + cx + d$ geht durch $(-1 \mid {{m}})$, $(0 \mid {{d}})$, $(1 \mid {{e}})$ und $(2 \mid {{g}})$.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}], $\;d =$ _[{{d}}]
+#| loesung
+Das LGS $-a+b-c+d = {{m}}$, $d = {{d}}$, $a+b+c+d = {{e}}$, $8a+4b+2c+d = {{g}}$ hat die Lösung $a = {{a}}$, $b = {{b}}$, $c = {{c}}$, $d = {{d}}$.
+```
+
+::: {.hint}
+Setze jeden Punkt in den Ansatz ein und gib alle vier Gleichungen zusammen ein.
+:::
+
+**Aufgabe 6** ★★★ Fehler finden
+
+I: $x + y + z = 6$, II: $2x + 3y + z = 11$, III: $x + 2y + 3z = 14$
+
+1. II $- 2 \cdot$ I: $y - z = -1$
+2. III $-$ I: $y + 2z = 8$
+3. (2.) $-$ (1.): $3z = 7$
+4. Aus (1.): $y = z - 1$
+
+```{math-exercise}
+#| label: k12-steck-gauss-6
+#| field-labels: Schritt, x, y, z
+Fehlerhafter Schritt (Nummer): _[3]
+
+Richtig ist: $x =$ _[1], $\;y =$ _[2], $\;z =$ _[3]
+```
+
+::: {.hint}
+Rechne jeden Schritt nach, besonders das Minus vor einer negativen Zahl.
+:::
+
+::: {.solution}
+Schritt 3: $8 - (-1) = 9$, also $z = 3$, dann $y = 2$, $x = 1$.
+:::
+
+**Aufgabe 7** ★★★ Wie viele Lösungen?
+
+```{math-exercise}
+#| label: k12-steck-gauss-7
+#| mode: string_ci
+#| zufall: |
+#|   p = {0, 0, 3, 5}
+#|   r = {0, 4, 6}
+#|   h = p != 0 and "B" or (r == 0 and "C" or "A")
+Nach dem Eliminieren lautet die letzte Zeile ${{p}} \cdot c = {{r}}$. Die Zeilen darüber sind in Ordnung.
+
+A: keine Lösung $\quad$ B: genau eine $\quad$ C: unendlich viele
+
+Antwort: _[{{h}}]
+#| loesung
+Antwort {{h}}: Bei $0 \cdot c = 0$ ist $c$ frei wählbar, bei $0 \cdot c \ne 0$ entsteht ein Widerspruch, sonst ist $c$ eindeutig.
+```
+
+::: {.hint}
+Überlege, welche Werte für $c$ die Zeile erfüllen.
+:::

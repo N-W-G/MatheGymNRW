@@ -1,0 +1,118 @@
+---
+title: "Test: Funktionen aus Bedingungen"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Ansatz** (2 P.)
+
+Wie viele Unbekannte hat der Ansatz?
+
+```{math-exercise}
+#| label: k12-steck-test-1
+#| thema: klasse-12/02-steckbrief/01-bedingungen
+#| field-labels: Grad 4, Grad 5
+Grad 4 ohne Symmetrie: _[5]
+
+Grad 5, punktsymmetrisch zum Ursprung: _[3]
+```
+
+::: {.solution}
+$5$ und $3$ ($x^5$, $x^3$, $x$).
+:::
+
+**Aufgabe 2 – Übersetzen** (3 P.)
+
+Der Graph berührt die x-Achse bei $x = 4$ und hat bei $x = 1$ die Steigung $6$. Ergänze die rechten Seiten.
+
+```{math-exercise}
+#| label: k12-steck-test-2
+#| thema: klasse-12/02-steckbrief/01-bedingungen
+#| field-labels: erste, zweite, dritte
+$f(4) =$ _[0], $\;f'(4) =$ _[0], $\;f'(1) =$ _[6]
+```
+
+::: {.solution}
+Berühren: $f(4) = 0$ und $f'(4) = 0$; Steigung: $f'(1) = 6$.
+:::
+
+**Aufgabe 3 – LGS** (3 P.)
+
+Löse: I: $a + b + c = 4$, II: $4a + 2b + c = 9$, III: $9a + 3b + c = 18$.
+
+```{math-exercise}
+#| label: k12-steck-test-3
+#| thema: klasse-12/02-steckbrief/02-gauss
+#| field-labels: a, b, c
+$a =$ _[2], $\;b =$ _[-1], $\;c =$ _[3]
+```
+
+::: {.solution}
+$3a + b = 5$, $5a + b = 9$: $a = 2$, $b = -1$, $c = 3$.
+:::
+
+**Aufgabe 4 – Wie viele Lösungen?** (1 P.)
+
+Nach dem Eliminieren steht in der letzten Zeile $0 = 7$. A: keine Lösung, B: genau eine, C: unendlich viele.
+
+```{math-exercise}
+#| label: k12-steck-test-4
+#| thema: klasse-12/02-steckbrief/02-gauss
+#| mode: string_ci
+Antwort: _[A]
+```
+
+::: {.solution}
+A: Widerspruch.
+:::
+
+**Aufgabe 5 – Parabel** (3 P.)
+
+Eine Parabel hat den Scheitel $S(3 \mid -2)$ und geht durch $(1 \mid 10)$.
+
+```{math-exercise}
+#| label: k12-steck-test-5
+#| thema: klasse-12/02-steckbrief/03-steckbrief
+#| field-labels: a, b, c
+$a =$ _[3], $\;b =$ _[-18], $\;c =$ _[25]
+```
+
+::: {.solution}
+$f(3) = -2$, $f'(3) = 0$, $f(1) = 10$: $a = 3$, $b = -18$, $c = 25$.
+:::
+
+**Aufgabe 6 – Steckbrief Grad 3** (4 P.)
+
+Grad 3, Wendepunkt $W(0 \mid 2)$, Tiefpunkt $T(1 \mid 0)$.
+
+```{math-exercise}
+#| label: k12-steck-test-6
+#| thema: klasse-12/02-steckbrief/03-steckbrief
+#| field-labels: a, b, c, d
+$a =$ _[1], $\;b =$ _[0], $\;c =$ _[-3], $\;d =$ _[2]
+```
+
+::: {.solution}
+$d = 2$, $b = 0$, $f'(1) = 3a + c = 0$, $f(1) = a + c + 2 = 0$: $a = 1$, $c = -3$.
+:::
+
+**Aufgabe 7 – Rampe** (4 P.)
+
+Eine Rampe führt von $(0 \mid 0)$ nach $(6 \mid 3)$ (in m) und ist an beiden Enden waagerecht. $f(x) = ax^3 + bx^2$. Gib $a$ und $b$ als gekürzte Brüche an.
+
+```{math-exercise}
+#| label: k12-steck-test-7
+#| thema: klasse-12/02-steckbrief/03-steckbrief
+#| field-labels: a, b
+$a =$ _[-1/36], $\;b =$ _[1/4]
+```
+
+::: {.solution}
+$216a + 36b = 3$, $108a + 12b = 0$: $a = -\frac{1}{36}$, $b = \frac{1}{4}$.
+:::
+
+:::

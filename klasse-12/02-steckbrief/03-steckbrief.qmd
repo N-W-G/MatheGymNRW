@@ -1,0 +1,274 @@
+---
+title: "Steckbriefaufgaben lösen"
+description: "Vom Text zur Funktionsgleichung: Ansatz, Bedingungen, LGS und Probe."
+engine: markdown
+---
+
+Jetzt kommt alles zusammen. Der Plan ist immer gleich und lässt sich wie ein Programm abarbeiten.
+
+## 1 · Der Lösungsplan
+
+::: {.merke}
+1. **Ansatz** (Grad, Symmetrie) und Ableitungen
+2. **Bedingungen** übersetzen
+3. **LGS** lösen
+4. **Probe**: $f'(p) = 0$ reicht nicht für ein Extremum, also $f''(p)$ prüfen: $f''(p) \lt 0$ Hochpunkt, $f''(p) \gt 0$ Tiefpunkt. Wendestelle: $f'''(p) \ne 0$ prüfen.
+:::
+
+### Vorgemacht
+
+Grad 3, Hochpunkt $H(1 \mid 4)$, Wendepunkt $W(2 \mid 2)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Steckbrief"}
+$f(x) = ax^3 + bx^2 + cx + d$, $\;f'(x) = 3ax^2 + 2bx + c$, $\;f''(x) = 6ax + 2b$
+
+::: {.schritt frage="Welche vier Gleichungen liefert der Text?"}
+$f(1) = 4$: $a + b + c + d = 4$
+
+$f'(1) = 0$: $3a + 2b + c = 0$
+
+$f(2) = 2$: $8a + 4b + 2c + d = 2$
+
+$f''(2) = 0$: $12a + 2b = 0$
+:::
+
+::: {.schritt}
+Aus der letzten Zeile $b = -6a$. Gauß liefert $a = 1$, $b = -6$, $c = 9$, $d = 0$.
+:::
+
+::: {.schritt frage="Ist bei 1 wirklich ein Hochpunkt?"}
+$f''(1) = 6 - 12 = -6 \lt 0$: ja. $f(x) = x^3 - 6x^2 + 9x$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr lgs "a+b+c+d=4,3a+2b+c=0,8a+4b+2c+d=2,12a+2b=0" "a,b,c,d" >}}
+
+Probe mit der zweiten Ableitung: {{< tr zweite-ableitung "x^3-6x^2+9x" x >}} und $x = 1$ einsetzen. Oder den Graphen ansehen: {{< tr graph "x^3-6x^2+9x" >}}
+:::
+
+::::: {.weg-python}
+Mit `sympy` schreibst du die Bedingungen fast wie im Heft. Der Rechner übernimmt nur das LGS.
+
+:::: {.py-aufgabe}
+Neuer Steckbrief: Tiefpunkt $(0 \mid 1)$, Wendepunkt $(1 \mid 3)$. Ergänze die fehlenden Bedingungen.
+
+```{py-exercise}
+#| label: k12-steck-py-brief
+from sympy import symbols, Eq, solve, diff
+a, b, c, d, x = symbols("a b c d x")
+f = a*x**3 + b*x**2 + c*x + d
+
+bedingungen = [
+    Eq(f.subs(x, 0), 1),
+    # ergänze die anderen Bedingungen (diff(f, x) ist f', diff(f, x, 2) ist f'')
+]
+loesung = solve(bedingungen, [a, b, c, d], dict=True)[0]
+print(loesung)
+
+## TESTS ##
+assert loesung.get(a) == -1 and loesung.get(b) == 3, "a und b stimmen noch nicht"
+assert loesung.get(c) == 0 and loesung.get(d) == 1, "c und d stimmen noch nicht"
+```
+::::
+
+:::: {.py-frei}
+Das Programm löst den Steckbrief aus dem Vorgemacht und macht die Probe.
+
+```{pyodide-python}
+from sympy import symbols, Eq, solve, diff
+a, b, c, d, x = symbols("a b c d x")
+f = a*x**3 + b*x**2 + c*x + d
+
+bedingungen = [
+    Eq(f.subs(x, 1), 4),
+    Eq(diff(f, x).subs(x, 1), 0),
+    Eq(f.subs(x, 2), 2),
+    Eq(diff(f, x, 2).subs(x, 2), 0),
+]
+g = f.subs(solve(bedingungen, [a, b, c, d]))
+print("f(x) =", g)
+print("f''(1) =", diff(g, x, 2).subs(x, 1))
+```
+Ändere die Werte der Punkte und sieh, was mit $f$ passiert.
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Parabel mit Scheitel
+
+```{math-exercise}
+#| label: k12-steck-brief-1
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = {-3, -2, -1, 1, 2, 3}
+#|   p = 1..4
+#|   q = -5..5
+#|   b = -2*a*p
+#|   c = a*p*p + q
+Eine Parabel $ax^2 + bx + c$ hat den Scheitelpunkt $S({{p}} \mid {{q}})$ und schneidet die y-Achse bei ${{c}}$.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}]
+#| loesung
+$c = {{c}}$, $f'({{p}}) = 0$ liefert $b = -2a \cdot {{p}}$, und $f({{p}}) = {{q}}$ ergibt $a = {{a}}$, $b = {{b}}$.
+```
+
+::: {.hint}
+Der Scheitel liefert zwei Gleichungen.
+:::
+
+**Aufgabe 2** ★★ Wendepunkt und Steigung
+
+```{math-exercise}
+#| label: k12-steck-brief-2
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = {-2, -1, 1, 2}
+#|   p = 1..3
+#|   m = -6..6
+#|   b = -3*a*p
+#|   c = 3*a*p*p + m
+#|   w = a*p*p*p + m*p
+#|   bedingung: w != 0
+Der Graph einer Funktion 3. Grades geht durch den Ursprung, hat den Wendepunkt $W({{p}} \mid {{w}})$ mit der Steigung ${{m}}$, und es gilt $f(x) = ax^3 + bx^2 + cx + d$.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}]
+#| loesung
+$f(0) = 0$ gibt $d = 0$. $f''({{p}}) = 0$, $f'({{p}}) = {{m}}$ und $f({{p}}) = {{w}}$ liefern $a = {{a}}$, $b = {{b}}$, $c = {{c}}$. Probe: $f'''({{p}}) = 6a \ne 0$.
+```
+
+::: {.hint}
+Durch den Ursprung heißt $d = 0$. Der Wendepunkt mit Steigung liefert drei Gleichungen.
+:::
+
+**Aufgabe 3** ★★ 🧮 Hoch- und Tiefpunkt
+
+```{math-exercise}
+#| label: k12-steck-brief-3
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   a = {1, 2, 3}
+#|   u = -2..1
+#|   k = 1..3
+#|   v = u + k
+#|   d = -5..5
+#|   bedingung: (a*(u + v)) % 2 == 0
+#|   b = -3*a*(u + v) // 2
+#|   c = 3*a*u*v
+#|   yu = a*u*u*u + b*u*u + c*u + d
+#|   yv = a*v*v*v + b*v*v + c*v + d
+Gesucht ist $f(x) = ax^3 + bx^2 + cx + d$ mit Hochpunkt $H({{u}} \mid {{yu}})$ und Tiefpunkt $T({{v}} \mid {{yv}})$. Stelle vier Gleichungen auf und löse sie mit dem Rechner.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}], $\;d =$ _[{{d}}]
+#| loesung
+$f({{u}}) = {{yu}}$, $f'({{u}}) = 0$, $f({{v}}) = {{yv}}$, $f'({{v}}) = 0$ ergeben $a = {{a}}$, $b = {{b}}$, $c = {{c}}$, $d = {{d}}$.
+```
+
+::: {.hint}
+Jeder Extrempunkt liefert zwei Gleichungen.
+:::
+
+**Aufgabe 4** ★★ 🛝 Rutsche
+
+```{math-exercise}
+#| label: k12-steck-brief-4
+#| field-labels: a, b, c, d
+#| zufall: |
+#|   h = {1, 2}
+#|   L = {4, 5}
+#|   a = 2*h/(L*L*L)
+#|   b = -3*h/(L*L)
+Eine Rutsche beginnt in ${{h}}\,\text{m}$ Höhe bei $x = 0$ und endet am Boden bei $x = {{L}}$ (in m). Am Anfang und am Ende ist sie waagerecht. Modell: $f(x) = ax^3 + bx^2 + cx + d$.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[0], $\;d =$ _[{{h}}]
+#| loesung
+$f(0) = {{h}}$, $f'(0) = 0$, $f({{L}}) = 0$, $f'({{L}}) = 0$. Daraus $d = {{h}}$, $c = 0$, $a = {{a}}$, $b = {{b}}$.
+```
+
+::: {.hint}
+Waagerecht heißt: Die Steigung ist null.
+:::
+
+**Aufgabe 5** ★★ 🏀 Wurf
+
+```{math-exercise}
+#| label: k12-steck-brief-5
+#| field-labels: a, b, c
+#| zufall: |
+#|   h = {1, 2}
+#|   k = 2..5
+#|   H = h + k
+#|   w = {2, 4, 5}
+#|   a = -k/(w*w)
+#|   b = 2*k/w
+Ein Ball wird in ${{h}}\,\text{m}$ Höhe abgeworfen und erreicht nach ${{w}}\,\text{m}$ Weite seinen höchsten Punkt in ${{H}}\,\text{m}$ Höhe. Die Flugbahn ist eine Parabel $f(x) = ax^2 + bx + c$.
+
+$a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{h}}]
+#| loesung
+$c = {{h}}$, $f'({{w}}) = 0$ gibt $b = -2a \cdot {{w}}$, $f({{w}}) = {{H}}$ gibt $a = {{a}}$ und $b = {{b}}$.
+```
+
+::: {.hint}
+Der höchste Punkt ist der Scheitel.
+:::
+
+**Aufgabe 6** ★★★ Die Probe zählt
+
+Gesucht: Grad 3 mit **Hochpunkt** $(0 \mid 0)$ und **Tiefpunkt** $(2 \mid 4)$. Lea setzt an: $f(x) = ax^3 + bx^2$.
+
+```{math-exercise}
+#| label: k12-steck-brief-6
+#| field-labels: a, b, zweite Ableitung
+$a =$ _[-1], $\;b =$ _[3], $\;f''(0) =$ _[6]
+```
+
+::: {.hint}
+Löse das LGS und prüfe danach die Art des Punktes bei 0.
+:::
+
+::: {.solution}
+$f(2) = 4$ und $f'(2) = 0$ ergeben $a = -1$, $b = 3$. $f''(0) = 6 \gt 0$: Bei 0 liegt ein Tiefpunkt.
+:::
+
+```{math-exercise}
+#| label: k12-steck-brief-7
+#| mode: string_ci
+Was folgt daraus?
+
+A: Es gibt die gesuchte Funktion. B: Es gibt keine solche Funktion. C: Lea hat sich beim LGS verrechnet.
+
+Antwort: _[B]
+```
+
+::: {.hint}
+Die Bedingungen mit $f'$ unterscheiden Hoch- und Tiefpunkt nicht.
+:::
+
+::: {.solution}
+B: Das LGS hat genau eine Lösung, sie vertauscht aber Hoch- und Tiefpunkt. Deshalb ist die Probe nötig.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k12-steck-brief-8
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = {-3, -2, -1, 1, 2, 3}
+#|   c = -6..9
+#|   b = -6*a
+#|   m = -8*a
+#|   y = c - 5*a
+Eine Funktion 4. Grades ist achsensymmetrisch zur y-Achse, hat bei $x = 1$ den Wendepunkt $(1 \mid {{y}})$, und die Wendetangente dort hat die Steigung ${{m}}$.
+
+$f(x) = ax^4 + bx^2 + c$ mit $a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}]
+#| loesung
+$f''(1) = 12a + 2b = 0$, also $b = -6a$. $f'(1) = 4a + 2b = -8a = {{m}}$, also $a = {{a}}$ und $b = {{b}}$. Aus $f(1) = {{y}}$ folgt $c = {{c}}$.
+```
+
+::: {.hint}
+Nutze zuerst die zweite Ableitung an der Stelle 1.
+:::
