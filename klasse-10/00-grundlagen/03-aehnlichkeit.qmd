@@ -344,7 +344,7 @@ Teile die Zahlen und die Zehnerpotenzen getrennt.
 #| zufall: |
 #|   a = {0.05, 0.1, 0.2}
 #|   w = {10, 12, 15, 20}
-#|   e = round(a*w*w, 1)
+#|   e = round(a*w*w, 2)
 #|   u = 4..8
 #|   y = round(e - a*u*u, 2)
 #|   bedingung: e >= 5 and e <= 30
@@ -365,19 +365,19 @@ Am Boden ist die Höhe null. Für den Pfosten setzt du den Abstand zur Mitte ein
 ```{math-exercise}
 #| label: k10-grund-misch-5
 #| zufall: |
-#|   a = {4, 5, 6, 8}
-#|   c = {6, 9, 12}
-#|   k = 3..6
-#|   bedingung: a != c
-Lea will die Breite eines Flusses bestimmen. Sie peilt von $S$ aus einen Baum am anderen Ufer an und steckt eine Skizze wie oben ab: $A$ liegt am diesseitigen Ufer mit $SA = {{a}}$ m, $A'$ ist der Fuß des Baums auf der Geraden $SA$. Die parallelen Strecken sind $AB = {{c}}$ m und $A'B' = {{c*k}}$ m. Wie breit ist der Fluss von $A$ bis $A'$?
+#|   a = {8, 10, 12, 16, 20}
+#|   c = {6, 8, 12}
+#|   k = {1.5, 2, 2.5}
+#|   d = a*(k-1)
+Lea will die Breite eines Flusses bestimmen. Am anderen Ufer steht ein Baum $S$. An ihrem Ufer steckt sie eine Strahlensatzfigur wie oben ab: $A$ liegt direkt am Wasser gegenüber dem Baum, $A'$ liegt ${{d}}$ m weiter hinten auf der Geraden $SA$. Die parallelen Strecken sind $AB = {{c}}$ m und $A'B' = {{c*k}}$ m. Wie breit ist der Fluss, also $SA$?
 
-_[{{a*(k-1)}}] m
+_[{{a}}] m
 #| loesung
-$SA' = {{a}} \cdot \frac{ {{c*k}} }{ {{c}} } = {{a*k}}$ m. Flussbreite: ${{a*k}} - {{a}} = {{a*(k-1)}}$ m.
+Mit $x = SA$ gilt $\frac{x + {{d}}}{x} = \frac{ {{c*k}} }{ {{c}} } = {{k}}$, also $x + {{d}} = {{k}} \cdot x$. Daraus folgt $x = {{a}}$ m.
 ```
 
 ::: {.hint}
-Bestimme zuerst die Entfernung vom Zentrum bis zum Baum.
+Nenne die gesuchte Strecke $x$ und drücke die lange Strecke vom Zentrum aus damit aus.
 :::
 
 ## Knobelaufgabe
