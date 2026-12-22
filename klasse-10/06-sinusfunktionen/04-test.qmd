@@ -1,0 +1,160 @@
+---
+title: "Test: Sinusfunktionen"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+engine: markdown
+test: klassenarbeit
+zeit: 45
+---
+
+Taschenrechner erlaubt. Wo hinter einem Feld $\pi$ steht, gibst du nur die Zahl davor ein (als Bruch wie `3/4` oder als exakte Dezimalzahl). Dezimalzahlen darfst du mit Komma oder Punkt eingeben. Zahlen ohne Einheit eintragen.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Einheitskreis** (3 P.)
+
+```{math-exercise}
+#| label: k10-sinf-test-1
+#| thema: klasse-10/06-sinusfunktionen/01-sinuskurve
+#| mode: string
+#| field-labels: a, b, c
+Vergleiche mit null.
+
+a) $\sin 160°$ _[>] $0$
+
+b) $\sin 250°$ _[<] $0$
+
+c) $\sin 360°$ _[=] $0$
+```
+
+::: {.solution}
+a) $160°$ liegt über der x-Achse. b) $250°$ liegt darunter. c) Bei $360°$ liegt der Punkt auf der x-Achse.
+:::
+
+**Aufgabe 2 – Bogenmaß** (3 P.)
+
+```{math-exercise}
+#| label: k10-sinf-test-2
+#| thema: klasse-10/06-sinusfunktionen/01-sinuskurve
+#| field-labels: a, b, c
+a) $105° =$ _[7/12] $\pi$
+
+b) $\frac{11}{9}\pi =$ _[220]°
+
+c) $320°$ als Vielfaches von $\pi$: _[16/9] $\pi$
+```
+
+::: {.solution}
+a) $\frac{105}{180} = \frac{7}{12}$. b) $\frac{11}{9} \cdot 180° = 220°$. c) $\frac{320}{180} = \frac{16}{9}$.
+:::
+
+**Aufgabe 3 – Sinuskurve** (3 P.)
+
+```{math-exercise}
+#| label: k10-sinf-test-3
+#| thema: klasse-10/06-sinusfunktionen/01-sinuskurve
+#| field-labels: a, b, c
+a) Periode von $\sin x$: _[2] $\pi$
+
+b) $\sin x = 0{,}5$ mit $0 \le x \le 2\pi$, kleinere Lösung: _[1/6] $\pi$
+
+c) größere Lösung: _[5/6] $\pi$
+```
+
+::: {.solution}
+a) $2\pi$. b) $\frac{\pi}{6}$. c) $\pi - \frac{\pi}{6} = \frac{5\pi}{6}$.
+:::
+
+**Aufgabe 4 – Amplitude und Periode** (4 P.)
+
+```{math-exercise}
+#| label: k10-sinf-test-4
+#| thema: klasse-10/06-sinusfunktionen/02-amplitude-periode
+#| field-labels: a Amplitude, a Periode, b Amplitude, b Periode
+a) $f(x) = 7 \sin(4x)$: Amplitude _[7], Periode _[1/2] $\pi$
+
+b) $g(x) = -1{,}5 \sin(0{,}2x)$: Amplitude _[1.5], Periode _[10] $\pi$
+```
+
+::: {.solution}
+a) Amplitude $7$, $p = \frac{2\pi}{4} = \frac{\pi}{2}$. b) Amplitude $1{,}5$, $p = \frac{2\pi}{0{,}2} = 10\pi$.
+:::
+
+**Aufgabe 5 – Graph auswerten** (3 P.)
+
+{{< include _svg/graph-test.html >}}
+
+```{math-exercise}
+#| label: k10-sinf-test-5
+#| thema: klasse-10/06-sinusfunktionen/02-amplitude-periode
+#| field-labels: Periode, a, b
+Bestimme zum Graphen $f(x) = a \cdot \sin(bx)$ mit $a, b \gt 0$.
+
+Periode: _[2/3] $\pi$
+
+$a =$ _[4]
+
+$b =$ _[3]
+```
+
+::: {.solution}
+Eine Welle endet bei $\frac{2\pi}{3}$. $a = 4$ und $b = 2\pi : \frac{2\pi}{3} = 3$.
+:::
+
+**Aufgabe 6 – Modell aufstellen** (3 P.)
+
+```{math-exercise}
+#| label: k10-sinf-test-6
+#| thema: klasse-10/06-sinusfunktionen/03-periodische-vorgaenge
+#| field-labels: a, b, d
+Eine Größe schwankt zwischen $3$ und $17$ mit der Periode $16$. Bei $t = 0$ liegt sie auf der Mittellinie und steigt. $h(t) = a \sin(bt) + d$:
+
+$a =$ _[7]
+
+$b =$ _[1/8] $\pi$
+
+$d =$ _[10]
+```
+
+::: {.solution}
+$a = \frac{17 - 3}{2} = 7$, $b = \frac{2\pi}{16} = \frac{\pi}{8}$, $d = \frac{17 + 3}{2} = 10$.
+:::
+
+**Aufgabe 7 – Wasserrad 💧** (3 P.)
+
+```{math-exercise}
+#| label: k10-sinf-test-7
+#| thema: klasse-10/06-sinusfunktionen/03-periodische-vorgaenge
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: a, b, c
+Die Höhe einer Schaufel über der Wasseroberfläche ist $h(t) = 3 \sin\left(\frac{\pi}{10}t\right) + 2$ ($t$ in Sekunden, $h$ in Metern; Rechner auf RAD).
+
+a) Dauer einer Umdrehung: _[20] s
+
+b) Größte Höhe: _[5] m
+
+c) Höhe nach $3$ Sekunden, auf eine Nachkommastelle: _[4.4] m
+```
+
+::: {.solution}
+a) $2\pi : \frac{\pi}{10} = 20\,\text{s}$. b) $3 + 2 = 5\,\text{m}$. c) $3 \sin(0{,}3\pi) + 2 \approx 4{,}4\,\text{m}$.
+:::
+
+**Aufgabe 8 – Pendeluhr 🕰️** (2 P.)
+
+```{math-exercise}
+#| label: k10-sinf-test-8
+#| thema: klasse-10/06-sinusfunktionen/03-periodische-vorgaenge
+#| field-labels: a, b
+Der Ausschlag eines Pendels ist $s(t) = 9 \sin(\pi t)$ (in Zentimetern, $t$ in Sekunden).
+
+a) Abstand zwischen den beiden äußersten Lagen: _[18] cm
+
+b) Wie viele ganze Schwingungen macht es in einer Minute? _[30]
+```
+
+::: {.solution}
+a) $2 \cdot 9 = 18\,\text{cm}$. b) $p = \frac{2\pi}{\pi} = 2\,\text{s}$, also $60 : 2 = 30$.
+:::
+
+:::

@@ -1,0 +1,417 @@
+---
+title: "Periodische Vorgänge"
+description: "Riesenrad, Gezeiten und Co. mit der Sinusfunktion beschreiben."
+engine: markdown
+---
+
+Gezeiten, Riesenräder, Wechselstrom, Tageslängen: Solche **periodischen Vorgänge** schwanken meist nicht um die Null, sondern um einen Mittelwert $d$. Dann schiebt man die Sinuskurve einfach um $d$ nach oben: $h(t) = a \cdot \sin(bt) + d$.
+
+Stelle den Taschenrechner auf **RAD** (Bogenmaß).
+
+```{plotter}
+#| bereich: -5, 65, -5, 48
+#| hoehe: 340
+#| skizze: false
+#| werte: h
+h(x) = 20*sin(pi/30*x) + 22
+```
+
+## 6 · Vorgänge mit Sinus beschreiben
+
+::: {.merke}
+$h(t) = a \cdot \sin(bt) + d$ (mit $a \gt 0$)
+
+- **Mittellinie** $d = \frac{\text{max} + \text{min}}{2}$
+- **Amplitude** $a = \frac{\text{max} - \text{min}}{2}$
+- **Periode** $p$ (Dauer eines Durchlaufs): $b = \frac{2\pi}{p}$
+- Start bei $t = 0$ auf der Mittellinie, dann zuerst nach oben.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein Modell aufstellen"}
+Die Kurve oben gehört zu einem Riesenrad: höchster Punkt $42\,\text{m}$, tiefster $2\,\text{m}$, eine Umdrehung dauert $60\,\text{s}$. Die Gondel startet auf halber Höhe nach oben.
+
+::: {.schritt frage="Wie groß sind Mittellinie und Amplitude?"}
+$d = \frac{42 + 2}{2} = 22$ und $a = \frac{42 - 2}{2} = 20$
+:::
+
+::: {.schritt frage="Wie groß ist b?"}
+$b = \frac{2\pi}{60} = \frac{\pi}{30}$
+:::
+
+::: {.schritt frage="Wie lautet das Modell?"}
+$h(t) = 20 \cdot \sin\left(\frac{\pi}{30}t\right) + 22$
+:::
+
+::: {.schritt frage="Wie hoch ist die Gondel nach 15 s?"}
+$h(15) = 20 \cdot \sin\frac{\pi}{2} + 22 = 42\,\text{m}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🎡 Riesenrad
+
+```{math-exercise}
+#| label: k10-sin-4
+#| field-labels: max, min
+Ein Riesenrad hat $20\,\text{m}$ Radius, seine Achse ist $22\,\text{m}$ hoch. Wie hoch ist eine Gondel höchstens und mindestens?
+
+max: _[42] m
+
+min: _[2] m
+```
+
+::: {.hint}
+Von der Achse aus geht es um den Radius nach oben und nach unten.
+:::
+
+::: {.solution}
+$22 + 20 = 42\,\text{m}$ und $22 - 20 = 2\,\text{m}$.
+:::
+
+**Aufgabe 2** ★ Kenngrößen
+
+```{math-exercise}
+#| label: k10-sinf-vorg-2
+#| field-labels: d, a
+#| zufall: |
+#|   d = 8..40
+#|   a = 2..7
+#|   lo = d - a
+#|   hi = d + a
+Eine Größe schwankt regelmäßig zwischen ${{lo}}$ und ${{hi}}$.
+
+a) Mittellinie $d =$ _[{{d}}]
+
+b) Amplitude $a =$ _[{{a}}]
+#| loesung
+a) $d = \frac{ {{hi}} + {{lo}} }{2} = {{d}}$. b) $a = \frac{ {{hi}} - {{lo}} }{2} = {{a}}$.
+```
+
+::: {.hint}
+Die Mittellinie liegt genau in der Mitte, die Amplitude ist der halbe Abstand.
+:::
+
+**Aufgabe 3** ★★ Werte zu besonderen Zeiten
+
+```{math-exercise}
+#| label: k10-sinf-vorg-3
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 1..4
+#|   d = 5..12
+Der Wasserstand in einem Hafen ist $h(t) = {{a}} \cdot \sin\left(\frac{\pi}{6}t\right) + {{d}}$ (in Metern, $t$ in Stunden).
+
+a) $h(0) =$ _[{{d}}] m
+
+b) $h(3) =$ _[{{d+a}}] m
+
+c) $h(9) =$ _[{{d-a}}] m
+#| loesung
+a) $\sin 0 = 0$, also ${{d}}\,\text{m}$. b) $\sin\frac{\pi}{2} = 1$: ${{a}} + {{d}} = {{d+a}}\,\text{m}$. c) $\sin\frac{3\pi}{2} = -1$: ${{d}} - {{a}} = {{d-a}}\,\text{m}$.
+```
+
+::: {.hint}
+Berechne zuerst, was in der Klammer steht.
+:::
+
+**Aufgabe 4** ★★ Mit dem Taschenrechner
+
+```{math-exercise}
+#| label: k10-sinf-vorg-4
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: a, b, c
+Für das Riesenrad gilt $h(t) = 20 \cdot \sin\left(\frac{\pi}{30}t\right) + 22$ ($t$ in Sekunden, Höhe in Metern). Runde auf eine Nachkommastelle.
+
+a) $h(5) =$ _[32] m
+
+b) $h(20) =$ _[39.3] m
+
+c) $h(40) =$ _[4.7] m
+```
+
+::: {.hint}
+Rechner auf RAD stellen.
+:::
+
+::: {.solution}
+a) $20 \cdot \sin\frac{\pi}{6} + 22 = 32\,\text{m}$. b) $20 \cdot \sin\frac{2\pi}{3} + 22 \approx 39{,}3\,\text{m}$. c) $20 \cdot \sin\frac{4\pi}{3} + 22 \approx 4{,}7\,\text{m}$.
+:::
+
+**Aufgabe 5** ★★★ Modell aufstellen
+
+```{math-exercise}
+#| label: k10-sinf-vorg-5
+#| field-labels: a, b, d
+#| zufall: |
+#|   a = 2..9
+#|   d = 10..30
+#|   p = {5, 7, 9, 11, 13, 15}
+#|   lo = d - a
+#|   hi = d + a
+Eine Größe schwankt zwischen ${{lo}}$ und ${{hi}}$ mit der Periode ${{p}}$. Zur Zeit $t = 0$ liegt sie auf der Mittellinie und steigt. Bestimme $h(t) = a \cdot \sin(bt) + d$.
+
+$a =$ _[{{a}}]
+
+$b =$ _[2/{{p}}] $\pi$
+
+$d =$ _[{{d}}]
+#| loesung
+$a = \frac{ {{hi}} - {{lo}} }{2} = {{a}}$, $b = \frac{2\pi}{ {{p}} } = \frac{2}{ {{p}} }\pi$, $d = \frac{ {{hi}} + {{lo}} }{2} = {{d}}$.
+```
+
+::: {.hint}
+Berechne die drei Werte nacheinander mit den Formeln aus dem Merkkasten.
+:::
+
+**Aufgabe 6** ★★★ 🎢 Sachaufgabe: Schiffschaukel im Test
+
+```{math-exercise}
+#| label: k10-sinf-vorg-6
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a, b, c
+Die Höhe eines Messpunkts an einem Fahrgeschäft ist $h(t) = 6 \cdot \sin\left(\frac{\pi}{4}t\right) + 8$ ($t$ in Sekunden, $h$ in Metern).
+
+a) Periode: _[8] s
+
+b) Zum ersten Mal ist der Punkt $14\,\text{m}$ hoch bei $t =$ _[2] s
+
+c) Zum ersten Mal ist er $11\,\text{m}$ hoch bei $t =$ _[0.67] s (auf zwei Nachkommastellen)
+```
+
+::: {.hint}
+Für c) setzt du $h(t) = 11$, stellst nach dem Sinus um und überlegst, welcher Winkel im Bogenmaß passt.
+:::
+
+::: {.solution}
+a) $p = 2\pi : \frac{\pi}{4} = 8\,\text{s}$. b) $14$ ist das Maximum, erreicht nach $\frac{p}{4} = 2\,\text{s}$. c) $\sin\left(\frac{\pi}{4}t\right) = 0{,}5$, also $\frac{\pi}{4}t = \frac{\pi}{6}$ und $t = \frac{2}{3} \approx 0{,}67\,\text{s}$.
+:::
+
+## 7 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier musst du selbst erkennen, was gesucht ist: Amplitude, Mittellinie, Periode oder ein Funktionswert.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Erst fragen: Was ist gesucht?"}
+Beim ruhigen Atmen ist die Luftmenge in der Lunge ungefähr $V(t) = 0{,}25 \cdot \sin(0{,}4\pi t) + 2{,}75$ (in Litern, $t$ in Sekunden). Wie viele Atemzüge sind das pro Minute?
+
+::: {.schritt frage="Welche Größe hilft weiter?"}
+Ein Atemzug ist ein Durchlauf, also brauchst du die Periode.
+:::
+
+::: {.schritt frage="Wie lang ist sie?"}
+$p = \frac{2\pi}{0{,}4\pi} = 5\,\text{s}$
+:::
+
+::: {.schritt frage="Wie oft passt das in eine Minute?"}
+$60 : 5 = 12$ Atemzüge
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🔌 Steckdose
+
+```{math-exercise}
+#| label: k10-sinf-misch-1
+#| field-labels: a, b
+Die Spannung an einer Steckdose ist ungefähr $U(t) = 325 \cdot \sin(100\pi t)$ (in Volt, $t$ in Sekunden).
+
+a) Höchste Spannung: _[325] V
+
+b) Wie viele ganze Schwingungen gibt es pro Sekunde? _[50]
+```
+
+::: {.hint}
+Lies die eine Größe direkt ab, für die andere brauchst du $p$.
+:::
+
+::: {.solution}
+a) Amplitude: $325\,\text{V}$. b) $p = \frac{2\pi}{100\pi} = 0{,}02\,\text{s}$, also $1 : 0{,}02 = 50$.
+:::
+
+**Aufgabe 2** ★★ ☀️ Tageslänge
+
+```{math-exercise}
+#| label: k10-sinf-misch-2
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: a, b, c
+In einer Stadt in NRW ist der Tag (Sonnenaufgang bis Sonnenuntergang) ungefähr $L(t) = 4{,}4 \cdot \sin\left(\frac{2\pi}{365}t\right) + 12{,}2$ Stunden lang, $t$ in Tagen ab dem 21. März.
+
+a) Längster Tag: _[16.6] h
+
+b) Kürzester Tag: _[7.8] h
+
+c) Länge $30$ Tage nach dem 21. März, auf eine Nachkommastelle: _[14.4] h
+```
+
+::: {.hint}
+Für c) brauchst du den Rechner im Modus RAD.
+:::
+
+::: {.solution}
+a) $12{,}2 + 4{,}4 = 16{,}6$. b) $12{,}2 - 4{,}4 = 7{,}8$. c) $4{,}4 \cdot \sin\frac{60\pi}{365} + 12{,}2 \approx 14{,}4$.
+:::
+
+**Aufgabe 3** ★★ ⚓ Ebbe und Flut
+
+```{math-exercise}
+#| label: k10-sinf-misch-3
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = 1.1..1.9 schritt 0.1
+#|   d = 3..5 schritt 0.5
+#|   lo = round(d - a, 1)
+#|   hi = round(d + a, 1)
+In einem Nordseehafen steht das Wasser bei Niedrigwasser ${{lo}}\,\text{m}$ und bei Hochwasser ${{hi}}\,\text{m}$ hoch. Von einem Hochwasser bis zum nächsten vergehen etwa $12{,}4$ Stunden.
+
+a) Um wie viele Meter schwankt der Wasserstand nach oben und unten um den Mittelwert? _[{{a}}] m
+
+b) Mittlerer Wasserstand: _[{{d}}] m
+
+c) Wie viele Stunden liegen zwischen Hochwasser und dem folgenden Niedrigwasser? _[6.2] h
+#| loesung
+a) $\frac{ {{hi}} - {{lo}} }{2} = {{a}}\,\text{m}$. b) $\frac{ {{hi}} + {{lo}} }{2} = {{d}}\,\text{m}$. c) Eine halbe Periode: $6{,}2\,\text{h}$.
+```
+
+::: {.hint}
+Ordne jede Frage zu: Amplitude, Mittellinie oder ein Teil der Periode.
+:::
+
+**Aufgabe 4** ★★★ 🌡️ Gewächshaus
+
+```{math-exercise}
+#| label: k10-sinf-misch-4
+#| mode: numeric
+#| field-labels: a, b, c
+Die Temperatur in einem Gewächshaus schwankt im Lauf von $24$ Stunden gleichmäßig zwischen $14\,°\text{C}$ und $26\,°\text{C}$. Um 9 Uhr ($t = 0$) hat sie den Mittelwert und steigt.
+
+a) Wie warm ist es um 15 Uhr? _[26] °C
+
+b) Wie warm ist es um 11 Uhr? _[23] °C
+
+c) Um wie viel Uhr wird es am kältesten? _[3] Uhr
+```
+
+::: {.hint}
+Stelle zuerst das Modell $T(t) = a \cdot \sin(bt) + d$ auf. $t$ zählt die Stunden ab 9 Uhr.
+:::
+
+::: {.solution}
+$T(t) = 6 \cdot \sin\left(\frac{\pi}{12}t\right) + 20$. a) $T(6) = 6 + 20 = 26$. b) $T(2) = 6 \cdot \sin\frac{\pi}{6} + 20 = 23$. c) Minimum bei $t = 18$, das ist 3 Uhr nachts.
+:::
+
+**Aufgabe 5** ★★★ ❤️ Blutdruck
+
+```{math-exercise}
+#| label: k10-sinf-misch-5
+#| field-labels: a, b, c
+Ein stark vereinfachtes Modell für den Blutdruck: $B(t) = 20 \cdot \sin(2{,}4\pi t) + 100$ ($t$ in Sekunden). Ein Durchlauf entspricht einem Herzschlag.
+
+a) Höchster Wert: _[120]
+
+b) Niedrigster Wert: _[80]
+
+c) Puls in Schlägen pro Minute: _[72]
+```
+
+::: {.hint}
+Für den Puls brauchst du zuerst die Dauer eines Herzschlags.
+:::
+
+::: {.solution}
+a) $100 + 20 = 120$. b) $100 - 20 = 80$. c) $p = \frac{2\pi}{2{,}4\pi} = \frac{5}{6}\,\text{s}$, also $60 : \frac{5}{6} = 72$.
+:::
+
+## 8 · Päckchen zum ganzen Thema
+
+### Vorgemacht
+
+::: {.schrittweise titel="Drei Fragetypen kurz"}
+Zu $72°$ und $f(x) = -4 \sin(5x)$: Bogenmaß, Amplitude, Periode.
+
+::: {.schritt frage="Bogenmaß?"}
+$\frac{72}{180} = \frac{2}{5}$, also $\frac{2}{5}\pi$
+:::
+
+::: {.schritt frage="Amplitude?"}
+$|-4| = 4$
+:::
+
+::: {.schritt frage="Periode?"}
+$\frac{2}{5}\pi$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★★ Päckchen
+
+```{math-exercise}
+#| label: k10-sinf-pack-1
+#| field-labels: a, b, c, d, e, f, g, h, i
+#| zufall: |
+#|   g1 = {30, 45, 60}
+#|   g2 = {120, 135, 150}
+#|   g3 = {210, 225, 240, 300, 315, 330}
+#|   z1 = g1//ggT(g1, 180)
+#|   n1 = 180//ggT(g1, 180)
+#|   z2 = g2//ggT(g2, 180)
+#|   n2 = 180//ggT(g2, 180)
+#|   z3 = g3//ggT(g3, 180)
+#|   n3 = 180//ggT(g3, 180)
+#|   a1 = 2..9
+#|   a2 = -9..-2
+#|   a3 = 2..9
+#|   b1 = {3, 5}
+#|   b2 = {7, 9}
+#|   b3 = {11, 13}
+**Bogenmaß** (Faktor vor $\pi$):
+
+a) ${{g1}}° =$ _[{{z1}}/{{n1}}] $\pi$
+
+b) ${{g2}}° =$ _[{{z2}}/{{n2}}] $\pi$
+
+c) ${{g3}}° =$ _[{{z3}}/{{n3}}] $\pi$
+
+**Amplitude:**
+
+d) $f(x) = {{a1}} \sin x$: _[{{abs(a1)}}]
+
+e) $f(x) = {{a2}} \sin(3x)$: _[{{abs(a2)}}]
+
+f) $f(x) = -{{a3}} \sin(2x)$: _[{{a3}}]
+
+**Periode** (Faktor vor $\pi$):
+
+g) $\sin({{b1}}x)$: _[2/{{b1}}] $\pi$
+
+h) $\sin({{b2}}x)$: _[2/{{b2}}] $\pi$
+
+i) $5\sin({{b3}}x)$: _[2/{{b3}}] $\pi$
+#| loesung
+a) $\frac{ {{z1}} }{ {{n1}} }$, b) $\frac{ {{z2}} }{ {{n2}} }$, c) $\frac{ {{z3}} }{ {{n3}} }$. Amplituden: d) ${{abs(a1)}}$, e) ${{abs(a2)}}$, f) ${{a3}}$. Perioden: g) $\frac{2}{ {{b1}} }$, h) $\frac{2}{ {{b2}} }$, i) $\frac{2}{ {{b3}} }$ (jeweils mal $\pi$).
+```
+
+**Aufgabe 2** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k10-sinf-knobel
+Für das Riesenrad gilt $h(t) = 20 \cdot \sin\left(\frac{\pi}{30}t\right) + 22$. Wie viele Sekunden lang ist eine Gondel bei jeder Umdrehung **höher als $32\,\text{m}$**?
+
+_[20] s
+```
+
+::: {.hint}
+Bestimme zuerst die beiden Zeitpunkte, an denen die Gondel genau $32\,\text{m}$ hoch ist.
+:::
+
+::: {.solution}
+$20 \sin\left(\frac{\pi}{30}t\right) + 22 = 32$ gibt $\sin\left(\frac{\pi}{30}t\right) = 0{,}5$. Also $\frac{\pi}{30}t = \frac{\pi}{6}$ oder $\frac{5\pi}{6}$, das ist $t = 5$ oder $t = 25$. Dauer: $20\,\text{s}$.
+:::
