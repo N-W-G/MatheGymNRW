@@ -76,6 +76,11 @@ befehle:
     befehl: '∫({1},{2})'
     menue: 'menu → Analysis → Integral (Grenzen leer lassen)'
     unsicher: 'Menüweg und getippte Form (am Gerät liefert das Menü eine Eingabevorlage)'
+  ncr:
+    argumente: 'n; k'
+    befehl: 'nCr({1},{2})'
+    menue: 'menu → Wahrscheinlichkeit → Kombinationen'
+    unsicher: 'Menüweg'
   binompdf:
     argumente: 'n; p; k'
     befehl: 'binomPdf({1},{2},{3})'

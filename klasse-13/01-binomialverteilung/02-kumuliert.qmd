@@ -1,0 +1,556 @@
+---
+title: "Binomialverteilung berechnen"
+description: "Kumulierte Wahrscheinlichkeiten mit Taschenrechner und Python: höchstens, mindestens, zwischen."
+engine: markdown
+---
+
+Wenn nach „höchstens“ oder „mindestens“ gefragt ist, muss man viele Einzelwerte addieren. Das erledigt ein Werkzeug – **du** entscheidest, von welcher bis zu welcher Trefferzahl addiert wird.
+
+## 1 · Höchstens k Treffer
+
+::: {.merke}
+**Kumuliert:** $F(k) = P(X \le k) = P(X=0) + P(X=1) + \dots + P(X=k)$
+
+Am Taschenrechner: untere Grenze $0$, obere Grenze $k$.
+:::
+
+### Vorgemacht
+
+In einer Stadt nutzen 30 % der Pendler das Rad. Wie wahrscheinlich sind unter 20 Befragten **höchstens 8** Radfahrende?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Was wird addiert?"}
+$n = 20$, $p = 0{,}3$.
+
+::: {.schritt frage="Welche Trefferzahlen gehören dazu?"}
+$0, 1, 2, \dots, 8$ – also neun Einzelwerte.
+:::
+
+::: {.schritt frage="Wie schreibt man das?"}
+$P(X \le 8) = \sum_{k=0}^{8} \binom{20}{k} \cdot 0{,}3^k \cdot 0{,}7^{20-k}$
+:::
+
+::: {.schritt}
+Von Hand zu mühsam: Tabelle oder Rechner liefern $\approx 0{,}8867$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr binomcdf 20 0.3 0 8 menue=true >}} liefert ungefähr $0{,}8867$. Die Angaben sind $n$, $p$, untere Grenze, obere Grenze.
+:::
+
+::::: {.weg-python}
+Das Programm tut, was der Taschenrechner intern tut: eine Schleife über alle Trefferzahlen, jeden Wert addieren.
+
+:::: {.py-aufgabe}
+Schreibe die Schleife fertig.
+
+```{py-exercise}
+#| label: k13-binom-py-cdf
+from math import comb
+
+def binom_pdf(n, p, k):
+    return comb(n, k) * p**k * (1 - p)**(n - k)
+
+def hoechstens(n, p, k):
+    summe = 0
+    # alle Werte von 0 bis einschließlich k addieren
+    return summe
+
+print(hoechstens(20, 0.3, 8))
+
+## TESTS ##
+assert abs(hoechstens(20, 0.3, 8) - 0.8867) < 0.001, "P(X <= 8) bei n=20, p=0,3 ist etwa 0,8867"
+assert abs(hoechstens(5, 0.5, 5) - 1) < 1e-9, "Alle Werte zusammen ergeben 1"
+assert abs(hoechstens(4, 0.5, 0) - 0.0625) < 1e-9, "Nur k = 0"
+```
+::::
+
+:::: {.py-frei}
+Eine Simulation: 20 000 Befragungen mit je 20 Personen. Vergleiche den Anteil mit $0{,}8867$.
+
+```{pyodide-python}
+import random
+random.seed(6)
+runden = 20000
+zaehler = 0
+for _ in range(runden):
+    radfahrende = sum(random.random() < 0.3 for _ in range(20))
+    if radfahrende <= 8:
+        zaehler += 1
+print("Anteil mit höchstens 8:", zaehler / runden)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Die Grenzen festlegen
+
+```{math-exercise}
+#| label: k13-binom-kum-1
+#| field-labels: untere Grenze, obere Grenze
+#| zufall: |
+#|   n = 30..80
+#|   p = {0.2, 0.3, 0.4, 0.6}
+#|   k = 5..25
+Gesucht ist $P(X \le {{k}})$ für $n = {{n}}$ und $p = {{p}}$. Welche Grenzen gibst du ein?
+
+von _[0] bis _[{{k}}]
+#| loesung
+„Höchstens {{k}}“ bedeutet alle Trefferzahlen von $0$ bis ${{k}}$.
+```
+
+**Aufgabe 2** ★ Ohne Gerät: höchstens ein Treffer
+
+```{math-exercise}
+#| label: k13-binom-kum-2
+#| mode: numeric
+#| tolerance: 0.0005
+#| zufall: |
+#|   n = 3..8
+#|   p = {0.1, 0.2, 0.3}
+#|   q = round(1 - p, 2)
+#|   m = n - 1
+#|   w0 = round(q^n, 4)
+#|   w1 = round(n * p * q^m, 4)
+#|   w = round(q^n + n * p * q^m, 4)
+$X$ ist binomialverteilt mit $n = {{n}}$, $p = {{p}}$. Berechne $P(X \le 1)$ (4 Nachkommastellen).
+
+_[{{w}}]
+#| loesung
+$P(X=0) + P(X=1) = {{q}}^{ {{n}} } + {{n}} \cdot {{p}} \cdot {{q}}^{ {{m}} } \approx {{w}}$.
+```
+
+::: {.hint}
+Zwei Einzelwerte addieren. Runde erst am Ende.
+:::
+
+**Aufgabe 3** ★★ 🌱 Werkzeug-Aufgabe
+
+```{math-exercise}
+#| label: k13-binom-kum-3
+#| mode: numeric
+#| tolerance: 0.0005
+Von 50 Samen keimt jeder unabhängig mit $p = 0{,}3$. Wie wahrscheinlich keimen höchstens 12? (4 Nachkommastellen)
+
+_[0.2229]
+```
+
+::: {.hint}
+Kumuliert von $0$ bis zur Grenze.
+:::
+
+::: {.solution}
+$P(X \le 12) \approx 0{,}2229$ mit $n = 50$, $p = 0{,}3$.
+:::
+
+**Aufgabe 4** ★★ ☎️ Hotline
+
+```{math-exercise}
+#| label: k13-binom-kum-4
+#| mode: numeric
+#| tolerance: 0.0005
+Eine Hotline weiß: 15 % aller Anrufe dauern länger als 10 Minuten. Heute gehen 100 Anrufe ein. Wie wahrscheinlich sind höchstens 20 lange Gespräche? (4 Nachkommastellen)
+
+_[0.9337]
+```
+
+::: {.hint}
+Treffer = „langes Gespräch“.
+:::
+
+::: {.solution}
+$n = 100$, $p = 0{,}15$: $P(X \le 20) \approx 0{,}9337$.
+:::
+
+**Aufgabe 5** ★★★ Ausgabe deuten
+
+Ein Programm liefert für $n = 12$ und $p = 0{,}25$ die kumulierten Werte:
+
+| $k$ | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| $P(X \le k)$ | 0,3907 | 0,6488 | 0,8424 | 0,9456 |
+
+```{math-exercise}
+#| label: k13-binom-kum-5
+#| mode: numeric
+#| tolerance: 0.0002
+#| field-labels: P(X=4), P(X>3)
+$P(X = 4) =$ _[0.1936]
+
+$P(X \gt 3) =$ _[0.3512]
+```
+
+::: {.hint}
+Wie unterscheidet sich die Summe bis 4 von der Summe bis 3? Und was fehlt zur 1?
+:::
+
+::: {.solution}
+$P(X=4) = 0{,}8424 - 0{,}6488 = 0{,}1936$. $P(X>3) = 1 - 0{,}6488 = 0{,}3512$.
+:::
+
+## 2 · Mindestens k und zwischen a und b
+
+Viele Werkzeuge können jeden Bereich direkt addieren. Von Hand (Tabelle) gibt es nur $F(k)$ – dann hilft die Gegenwahrscheinlichkeit.
+
+::: {.merke}
+$P(X \ge k) = 1 - P(X \le k-1)$
+
+$P(a \le X \le b) = P(X \le b) - P(X \le a-1)$
+
+„mehr als $k$“ beginnt bei $k+1$, „weniger als $k$“ endet bei $k-1$.
+:::
+
+### Vorgemacht
+
+$n = 20$, $p = 0{,}3$: Wie wahrscheinlich sind **mindestens 9** Treffer?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Über die Gegenwahrscheinlichkeit"}
+Gesucht: $P(X \ge 9)$.
+
+::: {.schritt frage="Was ist das Gegenereignis?"}
+„höchstens 8 Treffer“: $X \le 8$
+:::
+
+::: {.schritt}
+$P(X \ge 9) = 1 - P(X \le 8) \approx 1 - 0{,}8867 = 0{,}1133$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Direkt mit Grenzen $9$ und $20$: {{< tr binomcdf 20 0.3 9 20 >}} liefert ungefähr $0{,}1133$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `bereich(n, p, a, b)`: die Summe aller $P(X=k)$ von $a$ bis $b$. Achtung: `range` endet **vor** der zweiten Zahl.
+
+```{py-exercise}
+#| label: k13-binom-py-bereich
+from math import comb
+
+def bereich(n, p, a, b):
+    # P(a <= X <= b)
+    pass
+
+print(bereich(20, 0.3, 9, 20))
+
+## TESTS ##
+assert abs(bereich(20, 0.3, 9, 20) - 0.1133) < 0.001, "mindestens 9 Treffer"
+assert abs(bereich(20, 0.3, 4, 8) - 0.7796) < 0.001, "zwischen 4 und 8 (einschließlich)"
+assert abs(bereich(4, 0.5, 2, 2) - 0.375) < 1e-9, "genau 2"
+```
+::::
+
+:::: {.py-frei}
+Eine Simulation: 10 000-mal werden 20 Versuche gemacht. Vergleiche den Anteil mit mindestens 9 Treffern mit dem Wert $0{,}1133$ aus der Rechnung.
+
+```{pyodide-python}
+import random
+random.seed(3)
+n, p = 20, 0.3
+runden = 10000
+zaehler = 0
+for _ in range(runden):
+    x = sum(random.random() < p for _ in range(n))
+    if x >= 9:
+        zaehler += 1
+print("Anteil mit mindestens 9 Treffern:", zaehler / runden)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Grenzen bei „mindestens“
+
+```{math-exercise}
+#| label: k13-binom-ber-1
+#| field-labels: untere Grenze, obere Grenze
+#| zufall: |
+#|   n = 30..90
+#|   p = {0.2, 0.3, 0.5, 0.7}
+#|   k = 6..25
+Gesucht ist $P(X \ge {{k}})$ für $n = {{n}}$, $p = {{p}}$. Grenzen?
+
+von _[{{k}}] bis _[{{n}}]
+#| loesung
+„Mindestens {{k}}“ sind alle Zahlen von ${{k}}$ bis $n = {{n}}$.
+```
+
+**Aufgabe 7** ★ Grenzen bei „mehr als“ und „weniger als“
+
+```{math-exercise}
+#| label: k13-binom-ber-2
+#| field-labels: A von, A bis, B von, B bis
+#| zufall: |
+#|   n = 30..90
+#|   a = 6..20
+#|   c = 8..25
+#|   a1 = a + 1
+#|   c1 = c - 1
+Es ist $n = {{n}}$.
+
+A: „mehr als {{a}} Treffer“: von _[{{a1}}] bis _[{{n}}]
+
+B: „weniger als {{c}} Treffer“: von _[0] bis _[{{c1}}]
+#| loesung
+„Mehr als {{a}}“ beginnt bei ${{a1}}$ (bis ${{n}}$). „Weniger als {{c}}“ geht von $0$ bis ${{c1}}$.
+```
+
+::: {.hint}
+Gehört die genannte Zahl selbst dazu?
+:::
+
+**Aufgabe 8** ★★ 🎯 Mindestens
+
+```{math-exercise}
+#| label: k13-binom-ber-3
+#| mode: numeric
+#| tolerance: 0.0005
+$X$ ist binomialverteilt mit $n = 60$, $p = 0{,}4$. Berechne $P(X \ge 30)$ (4 Nachkommastellen).
+
+_[0.0746]
+```
+
+::: {.hint}
+Untere Grenze 30, obere Grenze $n$.
+:::
+
+::: {.solution}
+$P(30 \le X \le 60) \approx 0{,}0746$.
+:::
+
+**Aufgabe 9** ★★ 🎵 Zwischen zwei Grenzen
+
+```{math-exercise}
+#| label: k13-binom-ber-4
+#| mode: numeric
+#| tolerance: 0.0005
+In einer Playlist wird jedes Lied mit $p = 0{,}25$ übersprungen. Wie wahrscheinlich werden bei 80 Liedern mindestens 15 und höchstens 25 übersprungen? (4 Nachkommastellen)
+
+_[0.8455]
+```
+
+::: {.hint}
+Beide Grenzen gehören dazu.
+:::
+
+::: {.solution}
+$n = 80$, $p = 0{,}25$: $P(15 \le X \le 25) \approx 0{,}8455$.
+:::
+
+**Aufgabe 10** ★★ ✈️ Überbuchung
+
+```{math-exercise}
+#| label: k13-binom-ber-5
+#| mode: numeric
+#| tolerance: 0.0005
+Ein Flugzeug hat 105 Plätze. Es werden 110 Tickets verkauft; jede Person erscheint unabhängig mit $p = 0{,}92$. Wie wahrscheinlich reichen die Plätze **nicht**? (4 Nachkommastellen)
+
+_[0.0549]
+```
+
+::: {.hint}
+Wann sind es zu viele? Übersetze in „mindestens“.
+:::
+
+::: {.solution}
+Zu viele ab $106$ Personen: $P(106 \le X \le 110) \approx 0{,}0549$.
+:::
+
+**Aufgabe 11** ★★★ Fehler finden
+
+Mira berechnet $P(X \ge 8)$ bei $n = 20$, $p = 0{,}3$:
+
+1. Gegenereignis bilden
+2. $P(X \ge 8) = 1 - P(X \le 8)$
+3. $\approx 1 - 0{,}8867 = 0{,}1133$
+
+```{math-exercise}
+#| label: k13-binom-ber-6
+#| field-labels: fehlerhafte Zeile, richtige obere Grenze
+In welcher Zeile steckt der Fehler? _[2]
+
+Bis zu welcher Trefferzahl muss die Gegenwahrscheinlichkeit gehen? _[7]
+```
+
+::: {.hint}
+Gehört die 8 zum Ereignis oder zum Gegenereignis?
+:::
+
+::: {.solution}
+Zeile 2: Das Gegenteil von „mindestens 8“ ist „höchstens 7“: $1 - P(X \le 7)$.
+:::
+
+## 3 · Rückwärts: n oder k gesucht
+
+Jetzt ist die Wahrscheinlichkeit vorgegeben und eine Grenze oder die Länge $n$ gesucht. Das löst man durch **systematisches Probieren** – ein Suchalgorithmus.
+
+::: {.merke}
+**Suche:** Startwert wählen → Wahrscheinlichkeit berechnen → Bedingung erfüllt? Wenn nein, um 1 erhöhen → erste passende Zahl ist die Antwort. Zur Kontrolle den Wert davor prüfen.
+:::
+
+### Vorgemacht
+
+Wie oft muss man würfeln, damit mit mindestens 95 % Wahrscheinlichkeit **mindestens eine** Sechs fällt?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Gegenwahrscheinlichkeit und Logarithmus"}
+Gesucht $n$ mit $P(X \ge 1) \ge 0{,}95$.
+
+::: {.schritt frage="Was ist das Gegenereignis?"}
+„keine Sechs“: $\left(\frac56\right)^n \le 0{,}05$
+:::
+
+::: {.schritt frage="Wie bekommt man n aus dem Exponenten?"}
+$n \ge \dfrac{\ln 0{,}05}{\ln(5/6)} \approx 16{,}4$ (beim Teilen durch eine negative Zahl dreht sich das Zeichen)
+:::
+
+::: {.schritt}
+Aufrunden: $n = 17$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Löse die Ungleichung mit {{< tr solve "(5/6)^n=0.05" n menue=true >}} (Ergebnis etwa $16{,}4$) und runde auf. Für kumulierte Bedingungen probierst du $n$ aus und liest {{< tr binomcdf >}} ab.
+:::
+
+::::: {.weg-python}
+Die Schleife ist genau das Suchverfahren: so lange erhöhen, bis die Bedingung erfüllt ist.
+
+:::: {.py-aufgabe}
+Vervollständige die Suche.
+
+```{py-exercise}
+#| label: k13-binom-py-suche
+def mindestlaenge(p, ziel):
+    # kleinstes n mit 1 - (1 - p)**n >= ziel
+    n = 1
+    # hier eine while-Schleife
+    return n
+
+print(mindestlaenge(1/6, 0.95))
+
+## TESTS ##
+assert mindestlaenge(1/6, 0.95) == 17, "Sechs beim Würfeln, 95 %"
+assert mindestlaenge(0.5, 0.99) == 7, "Münze, 99 %"
+assert mindestlaenge(0.9, 0.5) == 1, "Ein Versuch reicht"
+```
+::::
+
+:::: {.py-frei}
+Hier sucht das Programm die kleinste Grenze $k$ mit $P(X \le k) \ge 0{,}9$. Ändere $n$ und $p$.
+
+```{pyodide-python}
+from math import comb
+n, p = 30, 0.5
+summe = 0
+for k in range(n + 1):
+    summe += comb(n, k) * p**k * (1 - p)**(n - k)
+    if summe >= 0.9:
+        print("Kleinstes k:", k, " P(X <= k) =", round(summe, 4))
+        break
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Mindestlänge
+
+```{math-exercise}
+#| label: k13-binom-such-1
+Ein Glücksrad gewinnt mit $p = 0{,}25$. Wie oft muss man mindestens drehen, damit mit mindestens 95 % Wahrscheinlichkeit mindestens ein Gewinn dabei ist?
+
+$n =$ _[11]
+```
+
+::: {.hint}
+Gegenereignis: nur Nieten.
+:::
+
+::: {.solution}
+$0{,}75^n \le 0{,}05$ gilt ab $n \approx 10{,}4$, also $n = 11$.
+:::
+
+**Aufgabe 13** ★★ Die kleinste Grenze
+
+```{math-exercise}
+#| label: k13-binom-such-2
+Es ist $n = 50$, $p = 0{,}2$. Bestimme das **kleinste** $k$ mit $P(X \le k) \ge 0{,}9$.
+
+$k =$ _[14]
+```
+
+::: {.hint}
+Starte beim Erwartungswert und erhöhe schrittweise.
+:::
+
+::: {.solution}
+$P(X \le 13) \approx 0{,}8894$, $P(X \le 14) \approx 0{,}9393$, also $k = 14$.
+:::
+
+**Aufgabe 14** ★★ ✈️ Wie viele Tickets?
+
+```{math-exercise}
+#| label: k13-binom-such-3
+Ein Flugzeug hat 105 Plätze; jede Person mit Ticket erscheint unabhängig mit $p = 0{,}92$. Wie viele Tickets dürfen höchstens verkauft werden, damit die Plätze mit mindestens 95 % Wahrscheinlichkeit reichen?
+
+_[109] Tickets
+```
+
+::: {.hint}
+$n$ ist gesucht: Prüfe $P(X \le 105)$ für verschiedene $n$.
+:::
+
+::: {.solution}
+$n = 109$: $P(X \le 105) \approx 0{,}978$. $n = 110$: $\approx 0{,}945 \lt 0{,}95$. Also höchstens $109$.
+:::
+
+**Aufgabe 15** ★★★ Algorithmus ordnen
+
+Gesucht: das kleinste $k$ mit $P(X \le k) \ge 0{,}9$. Bringe die Schritte in die richtige Reihenfolge (Buchstaben).
+
+```{math-exercise}
+#| label: k13-binom-such-4
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4.
+A: Wenn die Summe kleiner als 0,9 ist, erhöhe $k$ um 1.
+
+B: Setze $k = 0$ und die Summe auf 0.
+
+C: Gib $k$ als Ergebnis aus.
+
+D: Addiere $P(X = k)$ zur Summe.
+
+Reihenfolge: _[B], _[D], _[A], _[C]
+
+(Nach A geht es wieder bei D weiter, solange die Summe noch zu klein ist.)
+```
+
+::: {.solution}
+B, D, A, C: initialisieren, addieren, prüfen und erhöhen, ausgeben.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe: Tulpenzwiebeln
+
+```{math-exercise}
+#| label: k13-binom-such-5
+Jede Tulpenzwiebel blüht unabhängig mit $p = 0{,}7$. Lea möchte mit mindestens 95 % Wahrscheinlichkeit **mindestens 10** Blüten. Wie viele Zwiebeln muss sie mindestens setzen?
+
+_[19]
+```
+
+::: {.hint}
+Berechne für wachsendes $n$ die Wahrscheinlichkeit $P(X \ge 10)$.
+:::
+
+::: {.solution}
+$n = 18$: $P(X \ge 10) \approx 0{,}940$. $n = 19$: $\approx 0{,}967$. Also $19$ Zwiebeln.
+:::

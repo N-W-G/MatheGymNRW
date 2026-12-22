@@ -1,0 +1,550 @@
+---
+title: "Kenngrößen und Histogramme"
+description: "Erwartungswert, Standardabweichung und was das Histogramm über n und p verrät."
+engine: markdown
+---
+
+Eine Verteilung hat viele Werte. Zwei Kennzahlen fassen sie zusammen: **Wo** liegt die Mitte, und **wie breit** streut es?
+
+## 1 · Erwartungswert und Standardabweichung
+
+::: {.merke}
+Für binomialverteiltes $X$:
+
+- **Erwartungswert** $\mu = n \cdot p$
+- **Varianz** $\sigma^2 = n \cdot p \cdot (1-p)$
+- **Standardabweichung** $\sigma = \sqrt{n \cdot p \cdot (1-p)}$
+:::
+
+### Vorgemacht
+
+Ein Shop weiß: 20 % aller Bestellungen werden zurückgeschickt. Heute sind es 100 Bestellungen.
+
+::: {.weg-hand}
+::: {.schrittweise titel="μ und σ"}
+$n = 100$, $p = 0{,}2$.
+
+::: {.schritt frage="Wie viele Rücksendungen erwartet man im Mittel?"}
+$\mu = 100 \cdot 0{,}2 = 20$
+:::
+
+::: {.schritt frage="Wie stark schwankt die Zahl?"}
+$\sigma = \sqrt{100 \cdot 0{,}2 \cdot 0{,}8} = \sqrt{16} = 4$. Typisch sind also etwa $16$ bis $24$ Rücksendungen.
+:::
+:::
+:::
+
+::: {.weg-tr}
+$\mu$ und $\sigma$ tippst du direkt ein: $100 \cdot 0.2$ und $\sqrt{100 \cdot 0.2 \cdot 0.8}$. Wie oft es im Bereich um $\mu$ liegt, zeigt {{< tr binomcdf 100 0.2 16 24 >}}.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `kenngroessen(n, p)`: Die Funktion gibt das Paar $(\mu, \sigma)$ zurück.
+
+```{py-exercise}
+#| label: k13-binom-py-mu
+from math import sqrt
+
+def kenngroessen(n, p):
+    # return mu, sigma
+    pass
+
+print(kenngroessen(100, 0.2))
+
+## TESTS ##
+mu, sigma = kenngroessen(100, 0.2)
+assert abs(mu - 20) < 1e-9 and abs(sigma - 4) < 1e-9, "n=100, p=0,2: mu=20, sigma=4"
+mu, sigma = kenngroessen(20, 0.25)
+assert abs(mu - 5) < 1e-9 and abs(sigma - 1.9365) < 0.001, "n=20, p=0,25"
+```
+::::
+
+:::: {.py-frei}
+Simulation vieler Tage mit je 100 Bestellungen: Mittelwert und Streuung liegen nahe bei deinen Werten für $\mu$ und $\sigma$.
+
+```{pyodide-python}
+import random, statistics
+random.seed(2)
+tage = [sum(random.random() < 0.2 for _ in range(100)) for _ in range(3000)]
+print("Mittelwert:", round(statistics.mean(tage), 2))
+print("Streuung:  ", round(statistics.pstdev(tage), 2))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Erwartungswert
+
+```{math-exercise}
+#| label: k13-binom-kg-1
+#| zufall: |
+#|   n = {40, 60, 80, 120, 200}
+#|   p = {0.1, 0.2, 0.3, 0.4, 0.6, 0.7}
+#|   mu = round(n*p, 0)
+#|   bedingung: abs(mu - n*p) < 0.001
+$X$ ist binomialverteilt mit $n = {{n}}$, $p = {{p}}$. $\;\mu =$ _[{{mu}}]
+#| loesung
+$\mu = {{n}} \cdot {{p}} = {{mu}}$.
+```
+
+**Aufgabe 2** ★★ 📝 Raten im Test
+
+```{math-exercise}
+#| label: k13-binom-4
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: mu, sigma
+Ein Multiple-Choice-Test hat 20 Fragen mit je 4 Antworten, man rät. Erwartete Anzahl richtiger Antworten und Standardabweichung (2 Nachkommastellen)?
+
+$\mu =$ _[5]
+
+$\sigma \approx$ _[1.94]
+```
+
+::: {.hint}
+$n = 20$, $p = 0{,}25$.
+:::
+
+::: {.solution}
+$\mu = 5$, $\sigma = \sqrt{3{,}75} \approx 1{,}94$.
+:::
+
+**Aufgabe 3** ★★ 🚆 Verspätungen
+
+```{math-exercise}
+#| label: k13-binom-kg-2
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   n = {50, 80, 120, 150, 200}
+#|   p = {0.1, 0.15, 0.2, 0.25, 0.3}
+#|   s = round(sqrt(n*p*(1-p)), 2)
+#|   q = round(1 - p, 2)
+Ein Pendler hat im Jahr {{n}} Fahrten; jede verspätet sich unabhängig mit $p = {{p}}$. Berechne die Standardabweichung der Anzahl verspäteter Fahrten (2 Nachkommastellen).
+
+$\sigma \approx$ _[{{s}}]
+#| loesung
+$\sigma = \sqrt{ {{n}} \cdot {{p}} \cdot {{q}} } \approx {{s}}$.
+```
+
+::: {.hint}
+Erst die Varianz, dann die Wurzel.
+:::
+
+**Aufgabe 4** ★★★ Rückwärts aus μ und σ²
+
+```{math-exercise}
+#| label: k13-binom-kg-3
+#| field-labels: n, p
+#| zufall: |
+#|   n = {50, 100, 150, 200, 300}
+#|   p = {0.1, 0.2, 0.4, 0.6, 0.8}
+#|   mu = round(n*p, 0)
+#|   v = round(n*p*(1-p), 2)
+Eine binomialverteilte Größe hat $\mu = {{mu}}$ und Varianz $\sigma^2 = {{v}}$. Bestimme $n$ und $p$.
+
+$n =$ _[{{n}}], $\;p =$ _[{{p}}]
+#| loesung
+$\dfrac{\sigma^2}{\mu} = 1-p$, also $p = {{p}}$ und $n = \dfrac{\mu}{p} = {{n}}$.
+```
+
+::: {.hint}
+Teile die Varianz durch den Erwartungswert. Was bleibt übrig?
+:::
+
+**Aufgabe 5** ★★★ 📦 Im Streubereich
+
+Ein Versandhandel: $n = 150$ Pakete, jedes kommt unabhängig mit $p = 0{,}4$ am selben Tag an. Wie wahrscheinlich liegt die Anzahl **höchstens eine Standardabweichung** vom Erwartungswert entfernt?
+
+```{math-exercise}
+#| label: k13-binom-kg-4
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: untere Grenze, obere Grenze, Wahrscheinlichkeit
+von _[54] bis _[66]
+
+Wahrscheinlichkeit (3 Nachkommastellen): _[0.721]
+```
+
+::: {.hint}
+Berechne zuerst $\mu$ und $\sigma$, dann das Intervall.
+:::
+
+::: {.solution}
+$\mu = 60$, $\sigma = 6$, also $54 \le X \le 66$; Wahrscheinlichkeit $\approx 0{,}721$.
+:::
+
+## 2 · Histogramme lesen
+
+Im Histogramm ist jeder Trefferzahl ein Balken zugeordnet; seine Höhe ist $P(X=k)$. Alle Höhen zusammen ergeben $1$.
+
+::: {.merke}
+- Der höchste Balken liegt beim Erwartungswert $n \cdot p$ (oder direkt daneben).
+- $p = 0{,}5$: symmetrisch. $p \lt 0{,}5$: Gipfel links. $p \gt 0{,}5$: Gipfel rechts.
+- Größeres $n$: Die Verteilung wird breiter und flacher.
+:::
+
+### Vorgemacht
+
+Ein Versuch mit $n = 8$, $p = 0{,}5$ hat dieses Histogramm. Wie wahrscheinlich sind mindestens 5 Treffer?
+
+<svg viewBox="0 0 360 200" role="img" aria-label="Histogramm n = 8, p = 0,5" style="max-width:26em;width:100%;height:auto;display:block;margin:.5em auto;color:inherit" fill="currentColor" font-size="11" text-anchor="middle">
+<text x="180.0" y="13" font-size="13">n = 8, p = 0,5</text>
+<line x1="10" y1="172" x2="350" y2="172" stroke="currentColor"/>
+<rect x="10.0" y="170.1" width="37.8" height="1.9" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="28.9" y="185">0</text>
+<rect x="47.8" y="156.9" width="37.8" height="15.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="66.7" y="185">1</text>
+<text x="66.7" y="153.9" font-size="10">0,03</text>
+<rect x="85.6" y="119.2" width="37.8" height="52.8" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="104.4" y="185">2</text>
+<text x="104.4" y="116.2" font-size="10">0,11</text>
+<rect x="123.3" y="66.4" width="37.8" height="105.6" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="142.2" y="185">3</text>
+<text x="142.2" y="63.4" font-size="10">0,22</text>
+<rect x="161.1" y="40.0" width="37.8" height="132.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="180.0" y="185">4</text>
+<text x="180.0" y="37.0" font-size="10">0,27</text>
+<rect x="198.9" y="66.4" width="37.8" height="105.6" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="217.8" y="185">5</text>
+<text x="217.8" y="63.4" font-size="10">0,22</text>
+<rect x="236.7" y="119.2" width="37.8" height="52.8" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="255.6" y="185">6</text>
+<text x="255.6" y="116.2" font-size="10">0,11</text>
+<rect x="274.4" y="156.9" width="37.8" height="15.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="293.3" y="185">7</text>
+<text x="293.3" y="153.9" font-size="10">0,03</text>
+<rect x="312.2" y="170.1" width="37.8" height="1.9" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="331.1" y="185">8</text>
+<text x="350" y="198" text-anchor="end">Trefferzahl k</text></svg>
+
+::: {.weg-hand}
+::: {.schrittweise titel="Histogramm lesen"}
+Gesucht: $P(X \ge 5)$ für $n = 8$, $p = 0{,}5$.
+
+::: {.schritt frage="Welche Balken gehören dazu?"}
+Die Balken über $5, 6, 7, 8$.
+:::
+
+::: {.schritt}
+Höhen addieren: $0{,}22 + 0{,}11 + 0{,}03 + 0{,}00 \approx 0{,}36$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Genauer als jede Ablesung: {{< tr binomcdf 8 0.5 5 8 >}} liefert etwa $0{,}3633$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+`balken` ist die Liste aller Werte $P(X=k)$. Schreibe `gipfel(balken)`: Die Funktion liefert das $k$ mit dem höchsten Balken.
+
+```{py-exercise}
+#| label: k13-binom-py-gipfel
+def gipfel(balken):
+    # Index des größten Werts
+    pass
+
+print(gipfel([0.1, 0.3, 0.4, 0.2]))
+
+## TESTS ##
+assert gipfel([0.1, 0.3, 0.4, 0.2]) == 2, "höchster Balken bei k = 2"
+assert gipfel([0.6, 0.3, 0.1]) == 0, "höchster Balken bei k = 0"
+assert gipfel([0.05, 0.15, 0.8]) == 2, "höchster Balken am Ende"
+```
+::::
+
+:::: {.py-frei}
+Zeichne ein Histogramm mit Textbalken und ändere $p$: Wohin wandert der Gipfel?
+
+```{pyodide-python}
+from math import comb
+n, p = 12, 0.3
+for k in range(n + 1):
+    w = comb(n, k) * p**k * (1 - p)**(n - k)
+    print(f"{k:2d} {'#' * round(w * 100)} {w:.3f}")
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Gipfel ablesen
+
+<svg viewBox="0 0 360 200" role="img" aria-label="Histogramm n = 10" style="max-width:26em;width:100%;height:auto;display:block;margin:.5em auto;color:inherit" fill="currentColor" font-size="11" text-anchor="middle">
+<text x="180.0" y="13" font-size="13">n = 10</text>
+<line x1="10" y1="172" x2="350" y2="172" stroke="currentColor"/>
+<rect x="10.0" y="158.0" width="30.9" height="14.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="25.5" y="185">0</text>
+<text x="25.5" y="155.0" font-size="10">0,03</text>
+<rect x="40.9" y="112.1" width="30.9" height="59.9" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="56.4" y="185">1</text>
+<text x="56.4" y="109.1" font-size="10">0,12</text>
+<rect x="71.8" y="56.5" width="30.9" height="115.5" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="87.3" y="185">2</text>
+<text x="87.3" y="53.5" font-size="10">0,23</text>
+<rect x="102.7" y="40.0" width="30.9" height="132.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="118.2" y="185">3</text>
+<text x="118.2" y="37.0" font-size="10">0,27</text>
+<rect x="133.6" y="73.0" width="30.9" height="99.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="149.1" y="185">4</text>
+<text x="149.1" y="70.0" font-size="10">0,20</text>
+<rect x="164.5" y="121.1" width="30.9" height="50.9" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="180.0" y="185">5</text>
+<text x="180.0" y="118.1" font-size="10">0,10</text>
+<rect x="195.5" y="153.8" width="30.9" height="18.2" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="210.9" y="185">6</text>
+<text x="210.9" y="150.8" font-size="10">0,04</text>
+<rect x="226.4" y="167.5" width="30.9" height="4.5" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="241.8" y="185">7</text>
+<text x="241.8" y="164.5" font-size="10">0,01</text>
+<rect x="257.3" y="171.3" width="30.9" height="0.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="272.7" y="185">8</text>
+<rect x="288.2" y="171.9" width="30.9" height="0.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="303.6" y="185">9</text>
+<rect x="319.1" y="172.0" width="30.9" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="334.5" y="185">10</text>
+<text x="350" y="198" text-anchor="end">Trefferzahl k</text></svg>
+
+```{math-exercise}
+#| label: k13-binom-his-1
+#| field-labels: wahrscheinlichste Trefferzahl
+Das Histogramm gehört zu $n = 10$. Welche Trefferzahl ist am wahrscheinlichsten? _[3]
+```
+
+::: {.solution}
+Der höchste Balken steht bei $k = 3$.
+:::
+
+**Aufgabe 7** ★★ Balken addieren
+
+Nutze das Histogramm aus Aufgabe 6.
+
+```{math-exercise}
+#| label: k13-binom-his-2
+#| mode: numeric
+#| tolerance: 0.011
+$P(2 \le X \le 4) \approx$ _[0.70]
+```
+
+::: {.hint}
+Drei Balken, beide Grenzen gehören dazu.
+:::
+
+::: {.solution}
+$0{,}23 + 0{,}27 + 0{,}20 = 0{,}70$.
+:::
+
+**Aufgabe 8** ★★ Welches p?
+
+Alle drei Histogramme haben $n = 12$; es ist $p = 0{,}2$, $p = 0{,}5$ oder $p = 0{,}8$.
+
+<svg viewBox="0 0 360 200" role="img" aria-label="Histogramm A" style="max-width:26em;width:100%;height:auto;display:block;margin:.5em auto;color:inherit" fill="currentColor" font-size="11" text-anchor="middle">
+<text x="180.0" y="13" font-size="13">A</text>
+<line x1="10" y1="172" x2="350" y2="172" stroke="currentColor"/>
+<rect x="10.0" y="171.9" width="26.2" height="0.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="23.1" y="185">0</text>
+<rect x="36.2" y="170.3" width="26.2" height="1.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="49.2" y="185">1</text>
+<rect x="62.3" y="162.6" width="26.2" height="9.4" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="75.4" y="185">2</text>
+<rect x="88.5" y="140.6" width="26.2" height="31.4" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="101.5" y="185">3</text>
+<rect x="114.6" y="101.3" width="26.2" height="70.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="127.7" y="185">4</text>
+<rect x="140.8" y="58.9" width="26.2" height="113.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="153.8" y="185">5</text>
+<rect x="166.9" y="40.0" width="26.2" height="132.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="180.0" y="185">6</text>
+<rect x="193.1" y="58.9" width="26.2" height="113.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="206.2" y="185">7</text>
+<rect x="219.2" y="101.3" width="26.2" height="70.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="232.3" y="185">8</text>
+<rect x="245.4" y="140.6" width="26.2" height="31.4" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="258.5" y="185">9</text>
+<rect x="271.5" y="162.6" width="26.2" height="9.4" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="284.6" y="185">10</text>
+<rect x="297.7" y="170.3" width="26.2" height="1.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="310.8" y="185">11</text>
+<rect x="323.8" y="171.9" width="26.2" height="0.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="336.9" y="185">12</text>
+<text x="350" y="198" text-anchor="end">Trefferzahl k</text></svg>
+
+<svg viewBox="0 0 360 200" role="img" aria-label="Histogramm B" style="max-width:26em;width:100%;height:auto;display:block;margin:.5em auto;color:inherit" fill="currentColor" font-size="11" text-anchor="middle">
+<text x="180.0" y="13" font-size="13">B</text>
+<line x1="10" y1="172" x2="350" y2="172" stroke="currentColor"/>
+<rect x="10.0" y="172.0" width="26.2" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="23.1" y="185">0</text>
+<rect x="36.2" y="172.0" width="26.2" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="49.2" y="185">1</text>
+<rect x="62.3" y="172.0" width="26.2" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="75.4" y="185">2</text>
+<rect x="88.5" y="172.0" width="26.2" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="101.5" y="185">3</text>
+<rect x="114.6" y="171.8" width="26.2" height="0.2" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="127.7" y="185">4</text>
+<rect x="140.8" y="170.5" width="26.2" height="1.5" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="153.8" y="185">5</text>
+<rect x="166.9" y="164.8" width="26.2" height="7.2" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="180.0" y="185">6</text>
+<rect x="193.1" y="147.3" width="26.2" height="24.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="206.2" y="185">7</text>
+<rect x="219.2" y="110.1" width="26.2" height="61.9" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="232.3" y="185">8</text>
+<rect x="245.4" y="62.0" width="26.2" height="110.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="258.5" y="185">9</text>
+<rect x="271.5" y="40.0" width="26.2" height="132.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="284.6" y="185">10</text>
+<rect x="297.7" y="76.0" width="26.2" height="96.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="310.8" y="185">11</text>
+<rect x="323.8" y="140.0" width="26.2" height="32.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="336.9" y="185">12</text>
+<text x="350" y="198" text-anchor="end">Trefferzahl k</text></svg>
+
+<svg viewBox="0 0 360 200" role="img" aria-label="Histogramm C" style="max-width:26em;width:100%;height:auto;display:block;margin:.5em auto;color:inherit" fill="currentColor" font-size="11" text-anchor="middle">
+<text x="180.0" y="13" font-size="13">C</text>
+<line x1="10" y1="172" x2="350" y2="172" stroke="currentColor"/>
+<rect x="10.0" y="140.0" width="26.2" height="32.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="23.1" y="185">0</text>
+<rect x="36.2" y="76.0" width="26.2" height="96.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="49.2" y="185">1</text>
+<rect x="62.3" y="40.0" width="26.2" height="132.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="75.4" y="185">2</text>
+<rect x="88.5" y="62.0" width="26.2" height="110.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="101.5" y="185">3</text>
+<rect x="114.6" y="110.1" width="26.2" height="61.9" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="127.7" y="185">4</text>
+<rect x="140.8" y="147.2" width="26.2" height="24.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="153.8" y="185">5</text>
+<rect x="166.9" y="164.8" width="26.2" height="7.2" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="180.0" y="185">6</text>
+<rect x="193.1" y="170.5" width="26.2" height="1.5" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="206.2" y="185">7</text>
+<rect x="219.2" y="171.8" width="26.2" height="0.2" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="232.3" y="185">8</text>
+<rect x="245.4" y="172.0" width="26.2" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="258.5" y="185">9</text>
+<rect x="271.5" y="172.0" width="26.2" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="284.6" y="185">10</text>
+<rect x="297.7" y="172.0" width="26.2" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="310.8" y="185">11</text>
+<rect x="323.8" y="172.0" width="26.2" height="0.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="336.9" y="185">12</text>
+<text x="350" y="198" text-anchor="end">Trefferzahl k</text></svg>
+
+```{math-exercise}
+#| label: k13-binom-his-3
+#| mode: string_ci
+#| field-labels: kleines p, mittleres p, großes p
+Trage den Buchstaben ein: $p = 0{,}2$: _[C], $\;p = 0{,}5$: _[A], $\;p = 0{,}8$: _[B]
+```
+
+::: {.hint}
+Wo liegt jeweils der Gipfel?
+:::
+
+::: {.solution}
+Gipfel bei $k = 6$ (A), rechts (B), links (C).
+:::
+
+**Aufgabe 9** ★★★ p schätzen
+
+<svg viewBox="0 0 360 200" role="img" aria-label="Histogramm n = 20" style="max-width:26em;width:100%;height:auto;display:block;margin:.5em auto;color:inherit" fill="currentColor" font-size="11" text-anchor="middle">
+<text x="180.0" y="13" font-size="13">n = 20</text>
+<line x1="10" y1="172" x2="350" y2="172" stroke="currentColor"/>
+<rect x="10.0" y="171.0" width="22.7" height="1.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="21.3" y="185">5</text>
+<rect x="32.7" y="168.4" width="22.7" height="3.6" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="44.0" y="185">6</text>
+<rect x="55.3" y="161.3" width="22.7" height="10.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="66.7" y="185">7</text>
+<rect x="78.0" y="145.9" width="22.7" height="26.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="89.3" y="185">8</text>
+<rect x="100.7" y="119.9" width="22.7" height="52.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="112.0" y="185">9</text>
+<rect x="123.3" y="86.0" width="22.7" height="86.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="134.7" y="185">10</text>
+<rect x="146.0" y="54.7" width="22.7" height="117.3" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="157.3" y="185">11</text>
+<rect x="168.7" y="40.0" width="22.7" height="132.0" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="180.0" y="185">12</text>
+<rect x="191.3" y="50.2" width="22.7" height="121.8" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="202.7" y="185">13</text>
+<rect x="214.0" y="80.6" width="22.7" height="91.4" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="225.3" y="185">14</text>
+<rect x="236.7" y="117.2" width="22.7" height="54.8" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="248.0" y="185">15</text>
+<rect x="259.3" y="146.3" width="22.7" height="25.7" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="270.7" y="185">16</text>
+<rect x="282.0" y="162.9" width="22.7" height="9.1" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="293.3" y="185">17</text>
+<rect x="304.7" y="169.7" width="22.7" height="2.3" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="316.0" y="185">18</text>
+<rect x="327.3" y="171.6" width="22.7" height="0.4" fill="#4a90d9" stroke="currentColor" stroke-width=".8"/>
+<text x="338.7" y="185">19</text>
+<text x="350" y="198" text-anchor="end">Trefferzahl k</text></svg>
+
+```{math-exercise}
+#| label: k13-binom-his-4
+#| mode: numeric
+#| field-labels: mu, p
+Dieses Histogramm gehört zu $n = 20$. Gezeigt sind nur die Balken mit sichtbarer Höhe, und $\mu$ ist ganzzahlig. Lies $\mu$ ab und bestimme $p$.
+
+$\mu =$ _[12], $\;p =$ _[0.6]
+```
+
+::: {.hint}
+Bei ganzzahligem $\mu$ liegt der höchste Balken genau dort.
+:::
+
+::: {.solution}
+Höchster Balken bei $12$, also $\mu = 12$ und $p = \frac{12}{20} = 0{,}6$.
+:::
+
+**Aufgabe 10** ★★★ Aussagen prüfen
+
+Trage **j** (stimmt) oder **n** (stimmt nicht) ein.
+
+```{math-exercise}
+#| label: k13-binom-his-5
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) Die Summe aller Balkenhöhen ist $1$. _[j]
+
+b) Für $p = 0{,}5$ ist das Histogramm symmetrisch. _[j]
+
+c) Verdoppelt man $n$ (bei gleichem $p$), verdoppelt sich $\sigma$. _[n]
+
+d) $p = 0{,}1$ und $p = 0{,}9$ (gleiches $n$) haben dasselbe $\sigma$. _[j]
+```
+
+::: {.hint}
+Setze in die Formel für $\sigma$ ein.
+:::
+
+::: {.solution}
+c) stimmt nicht: $\sigma$ wächst nur um den Faktor $\sqrt2$. d) stimmt, denn $p(1-p)$ ist beide Male $0{,}09$.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe: Größte Streuung
+
+```{math-exercise}
+#| label: k13-binom-kg-5
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: p, sigma
+Für $n = 40$: Bei welchem $p$ ist die Standardabweichung am größten, und wie groß ist sie dann (2 Nachkommastellen)?
+
+$p =$ _[0.5], $\;\sigma \approx$ _[3.16]
+```
+
+::: {.hint}
+Wann ist $p \cdot (1-p)$ am größten? Denk an den Scheitelpunkt.
+:::
+
+::: {.solution}
+$p(1-p)$ ist bei $p = 0{,}5$ maximal: $\sigma = \sqrt{10} \approx 3{,}16$.
+:::
