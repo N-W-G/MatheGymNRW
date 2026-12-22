@@ -1,0 +1,227 @@
+---
+title: "Probe-Abitur LK: Teil B mit CAS"
+description: "Je eine Aufgabe zu Analysis, Geometrie und Stochastik auf Leistungskurs-Niveau – mit CAS und Formelsammlung."
+test: klassenarbeit
+niveau: lk
+zeit: 150
+engine: markdown
+---
+
+Selbst geschriebene Probeklausur im Stil von Prüfungsteil B des Abiturs (Leistungskurs, CAS) – keine Original-Aufgaben.
+**Erlaubt sind ein CAS-Rechner und die Formelsammlung.** Im Abitur gibt es für die drei Aufgaben 30, 20 und 20 Punkte;
+die Punktzahlen hier im Test zählen die Eingabefelder. Runde, wenn nichts anderes dasteht, auf zwei Nachkommastellen.
+Die Eulersche Zahl gibst du als `e` ein.
+
+::: {.lp-test}
+
+## Aufgabe B1 – Analysis
+
+### Teil 1: Ein Regenrückhaltebecken
+
+In ein Rückhaltebecken fließt nach Beginn eines Regens Wasser mit der Zuflussrate
+$$r(t) = 30t^2 \cdot e^{-0{,}5t}, \qquad t \ge 0,$$
+($t$ in Stunden, $r(t)$ in m³ pro Stunde). Gleichzeitig pumpt eine Pumpe konstant $20$ m³ pro Stunde ab.
+Zu Beginn sind $150$ m³ im Becken.
+
+```{math-exercise}
+#| label: k13-abilk-b-1
+#| thema: klasse-13/07-modellieren
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a) Zeitpunkt größte Zuflussrate, a) größte Zuflussrate, b) Zeitpunkt stärkste Zunahme, b) Zeitpunkt stärkste Abnahme
+a) Die Zuflussrate ist am größten nach _[4] Stunden. Sie beträgt dann _[64.96] m³/h.
+
+b) Die Zuflussrate nimmt am stärksten zu nach _[1.17] Stunden und am stärksten ab nach _[6.83] Stunden.
+```
+
+::: {.solution}
+a) $r'(t) = 30t\,(2 - 0{,}5t)\,e^{-0{,}5t} = 0 \Leftrightarrow t = 4$ (oder $t = 0$). Vorzeichenwechsel von $+$ nach $-$: $r(4) = 480e^{-2} \approx 64{,}96$.
+b) Gesucht sind die Extrema von $r'$: $r''(t) = 30\,(0{,}25t^2 - 2t + 2)\,e^{-0{,}5t} = 0 \Leftrightarrow t = 4 \pm 2\sqrt{2}$, also $t \approx 1{,}17$ (Maximum von $r'$) und $t \approx 6{,}83$ (Minimum).
+:::
+
+```{math-exercise}
+#| label: k13-abilk-b-2
+#| thema: klasse-12/04-integral
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: c) Zufluss 10 h, c) Zufluss langfristig, d) Beginn Anstieg, d) Ende Anstieg, d) größter Wasserinhalt
+c) In den ersten $10$ Stunden fließen _[420.17] m³ zu. Langfristig sind es insgesamt höchstens _[480] m³.
+
+d) Der Wasserinhalt steigt von $t_1 =$ _[1.07] bis $t_2 =$ _[10.04] (Stunden). Der größte Wasserinhalt ist _[370.17] m³.
+```
+
+::: {.solution}
+c) $\displaystyle\int_0^{10} r(t)\,dt \approx 420{,}17$; $\displaystyle\int_0^{\infty} r(t)\,dt = 480$.
+d) Der Inhalt steigt, solange $r(t) \gt 20$: $r(t) = 20$ liefert $t_1 \approx 1{,}07$ und $t_2 \approx 10{,}04$.
+Größter Inhalt: $150 + \displaystyle\int_0^{t_2} (r(t) - 20)\,dt \approx 370{,}17$. (Am Anfang sinkt der Inhalt zunächst auf etwa $137$ m³, weil weniger zufließt als abgepumpt wird.)
+:::
+
+### Teil 2: Eine Funktionenschar
+
+Für $k \in \mathbb{R}$ ist $f_k(x) = x \cdot (k - \ln x)$ mit $x \gt 0$ gegeben.
+
+```{math-exercise}
+#| label: k13-abilk-b-3
+#| thema: klasse-13/05-ableitungsregeln
+#| vars: x, k
+#| field-labels: e) Hochpunkt x, e) Ortskurve, f) Nullstelle, f) Steigung, g) Fläche, g) k
+e) Der Hochpunkt von $f_k$ liegt bei $x =$ _[e^(k-1)]. Alle Hochpunkte liegen auf der Ortskurve $y =$ __[x].
+
+f) Nullstelle: $x =$ _[e^k]; dort hat der Graph die Steigung _[-1].
+
+g) Die Fläche zwischen dem Graphen und der $x$-Achse von $0$ bis zur Nullstelle hat den Inhalt (in Abhängigkeit von $k$) _[e^(2*k)/4].
+Der Inhalt ist $4$ für $k =$ _[ln(4)].
+```
+
+::: {.solution}
+e) $f_k'(x) = k - 1 - \ln x = 0 \Leftrightarrow x = e^{k-1}$; $f_k''(x) = -\frac{1}{x} \lt 0$. $f_k(e^{k-1}) = e^{k-1}$, also $y = x$.
+f) $k - \ln x = 0 \Leftrightarrow x = e^k$; $f_k'(e^k) = -1$.
+g) Stammfunktion $F(x) = \frac{x^2}{2}(k - \ln x) + \frac{x^2}{4}$; wegen $F(x) \to 0$ für $x \to 0$ ist $A = F(e^k) = \frac{e^{2k}}{4}$. $e^{2k} = 16 \Rightarrow k = \ln 4$.
+:::
+
+### Teil 3: Ebbe und Flut
+
+In einem Hafen schwankt der Wasserstand sinusförmig, $h(t) = a \cdot \sin(b \cdot (t - c)) + d$ mit $a, b \gt 0$
+($t$ in Stunden, $h$ in Metern). Ein Hochwasser mit $5{,}2$ m folgt auf das vorige genau $12{,}4$ Stunden später,
+dazwischen sinkt das Wasser bis auf $1{,}8$ m.
+
+```{math-exercise}
+#| label: k13-abilk-b-4
+#| thema: klasse-11/03-transformationen
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: h) a, h) b, h) d, i) Dauer
+h) $a =$ _[1.7], $\;b \approx$ _[0.507] (drei Nachkommastellen), $\;d =$ _[3.5]
+
+i) Ein Schiff braucht mindestens $4{,}35$ m Wasser. Pro Periode ist das so lange der Fall: _[4.133] Stunden (drei Nachkommastellen).
+```
+
+::: {.solution}
+h) $a = \frac{5{,}2 - 1{,}8}{2} = 1{,}7$, $d = \frac{5{,}2 + 1{,}8}{2} = 3{,}5$, $b = \frac{2\pi}{12{,}4} \approx 0{,}507$.
+i) $4{,}35 = d + \frac{a}{2}$, also $\sin(\ldots) \ge 0{,}5$. Das gilt auf einem Drittel der Periode: $\frac{12{,}4}{3} \approx 4{,}133$ h.
+:::
+
+## Aufgabe B2 – Geometrie: Ein Pultdach
+
+Die rechteckige Dachfläche eines Schuppens hat die Ecken $A(8 \mid 0 \mid 4)$, $B(8 \mid 10 \mid 4)$,
+$C(4 \mid 10 \mid 7)$ und $D(4 \mid 0 \mid 7)$. Die $xy$-Ebene ist der Erdboden, Einheit: Meter.
+
+```{math-exercise}
+#| label: k13-abilk-b-5
+#| thema: klasse-12/06-ebenen
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a) Koeffizient y, a) Koeffizient z, a) rechte Seite, b) Neigungswinkel, b) Flächeninhalt
+a) Koordinatengleichung der Dachebene $E$: $\;3x +$ _[0] $y +$ _[4] $z =$ _[40]
+
+b) Neigungswinkel des Daches gegen den Erdboden: _[36.87] °. Flächeninhalt des Daches: _[50] m²
+```
+
+::: {.solution}
+a) $\overrightarrow{AB} = (0 \mid 10 \mid 0)$, $\overrightarrow{AD} = (-4 \mid 0 \mid 3)$; $\vec n = (3 \mid 0 \mid 4)$. Mit $A$: $24 + 16 = 40$.
+b) $\cos\alpha = \frac{4}{5}$, $\alpha \approx 36{,}87°$. $A_{\text{Dach}} = 10 \cdot 5 = 50$.
+:::
+
+```{math-exercise}
+#| label: k13-abilk-b-6
+#| thema: klasse-12/07-abstaende
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: c) Abstand zum Dach, d) Abstand zur Kante, e) x, e) y, e) z
+Auf dem Dach steht eine Messstange mit der Spitze $T(6 \mid 5 \mid 10)$.
+
+c) Abstand von $T$ zur Dachebene: _[3.6] m
+
+d) Abstand von $T$ zur Geraden durch die Dachkante $CD$: _[3.61] m
+
+e) Sonnenstrahlen fallen in Richtung $\vec v = \begin{pmatrix} 0 \\ 1 \\ -2 \end{pmatrix}$ ein. Der Schatten der Spitze liegt auf dem Dach im Punkt $($_[6] $\mid$ _[7.25] $\mid$ _[5.5]$)$.
+```
+
+::: {.solution}
+c) $d = \frac{|18 + 40 - 40|}{5} = 3{,}6$.
+d) Die Kante liegt auf $x = 4$, $z = 7$: $d = \sqrt{2^2 + 3^2} = \sqrt{13} \approx 3{,}61$.
+e) $(6 \mid 5 + t \mid 10 - 2t)$ in $E$: $18 + 40 - 8t = 40 \Rightarrow t = 2{,}25$, Punkt $(6 \mid 7{,}25 \mid 5{,}5)$. Er liegt im Rechteck.
+:::
+
+```{math-exercise}
+#| label: k13-abilk-b-7
+#| thema: klasse-12/07-abstaende
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: f) Abstand Bahn zur Dachebene, g) Abstand Bahn zum Kabel, g) x, g) y, g) z
+Eine Drohne fliegt geradlinig auf $\;g\colon \vec x = \begin{pmatrix} 10 \\ 2 \\ 12 \end{pmatrix} + t \begin{pmatrix} -4 \\ 1 \\ 3 \end{pmatrix}$. Ein Kabel verläuft entlang
+$\;h\colon \vec x = \begin{pmatrix} 0 \\ 0 \\ 12 \end{pmatrix} + s \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$.
+
+f) Die Flugbahn ist parallel zur Dachebene. Ihr Abstand zu $E$ beträgt _[7.6] m.
+
+g) Kleinster Abstand zwischen Flugbahn und Kabel: _[6] m. Der Punkt der Flugbahn, der dem Kabel am nächsten ist: $($_[3.6] $\mid$ _[3.6] $\mid$ _[16.8]$)$
+```
+
+::: {.solution}
+f) $d = \frac{|30 + 48 - 40|}{5} = 7{,}6$.
+g) Die Geraden sind windschief mit gemeinsamem Lotvektor $(3 \mid 0 \mid 4)$: $d = \frac{|(10 \mid 2 \mid 0) \cdot (3 \mid 0 \mid 4)|}{5} = 6$.
+Verbindungsvektor $(10 - 4t \mid 2 + t - s \mid 3t)$ muss ein Vielfaches von $(3 \mid 0 \mid 4)$ sein: $s = 2 + t$ und $\frac{10 - 4t}{3} = \frac{3t}{4}$, also $t = 1{,}6$. Punkt $(3{,}6 \mid 3{,}6 \mid 16{,}8)$.
+:::
+
+## Aufgabe B3 – Stochastik: Saatgut
+
+Eine Gärtnerei verkauft Saatgut, das laut Hersteller mit der Wahrscheinlichkeit $p = 0{,}85$ keimt. Es werden $200$ Samen
+ausgesät; die Anzahl $X$ der keimenden Samen wird als binomialverteilt angenommen.
+
+```{math-exercise}
+#| label: k13-abilk-b-8
+#| thema: klasse-13/01-binomialverteilung
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: a) P(X ≥ 175), a) Standardabweichung, b) kleinste Anzahl, b) größte Anzahl, c) Mindestzahl Samen
+a) $P(X \ge 175) \approx$ _[0.1876] (vier Nachkommastellen), $\;\sigma \approx$ _[5.05]
+
+b) Die ganzen Zahlen im Intervall $[\mu - 1{,}96\sigma;\ \mu + 1{,}96\sigma]$ reichen von _[161] bis _[179].
+
+c) So viele Samen muss man mindestens aussäen, damit mit mindestens $95\,\%$ Wahrscheinlichkeit mindestens $100$ keimen: _[125]
+```
+
+::: {.solution}
+a) Kumulierte Binomialverteilung: $P(X \ge 175) \approx 0{,}1876$; $\sigma = \sqrt{200 \cdot 0{,}85 \cdot 0{,}15} \approx 5{,}05$.
+b) $\mu = 170$, $[160{,}10;\ 179{,}90]$, also $161$ bis $179$.
+c) $P(X_n \ge 100) \ge 0{,}95$ durch Probieren: $n = 124$ ergibt $\approx 0{,}927$, $n = 125$ ergibt $\approx 0{,}950$.
+:::
+
+```{math-exercise}
+#| label: k13-abilk-b-9
+#| thema: klasse-13/02-konfidenzintervalle
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: d) untere Grenze, d) obere Grenze, e) Stichprobenumfang
+d) In einer Probe keimen $316$ von $400$ Samen. Bestimme das Näherungsintervall (Konfidenzniveau $95\,\%$, $h \pm 1{,}96\sqrt{h(1-h)/n}$):
+$[$_[0.750]$;\ $_[0.830]$]$ (drei Nachkommastellen)
+
+e) Wie groß muss eine Stichprobe mindestens sein, damit dieses Näherungsintervall für **jedes** mögliche $h$ höchstens $0{,}06$ lang ist? _[1068]
+```
+
+::: {.solution}
+d) $h = 0{,}79$, $1{,}96\sqrt{\frac{0{,}79 \cdot 0{,}21}{400}} \approx 0{,}040$, also $[0{,}750;\ 0{,}830]$. Der Herstellerwert $0{,}85$ liegt nicht darin.
+e) Größter Wert bei $h = 0{,}5$: $2 \cdot 1{,}96 \cdot \sqrt{0{,}25/n} \le 0{,}06 \Rightarrow n \ge 1067{,}1$, also $1068$.
+:::
+
+```{math-exercise}
+#| label: k13-abilk-b-10
+#| thema: klasse-13/03-normalverteilung
+#| mode: numeric
+#| tolerance: 0.003
+#| field-labels: f) P(T < 5), f) P(6 ≤ T ≤ 8), g) Zeit für 90 %, h) Maximum der Dichte
+Die Keimdauer $T$ (in Tagen) ist normalverteilt mit $\mu = 6{,}5$ und $\sigma = 1{,}2$.
+
+f) $P(T \lt 5) \approx$ _[0.1056], $\;P(6 \le T \le 8) \approx$ _[0.5559] (vier Nachkommastellen)
+
+g) Nach _[8.04] Tagen sind $90\,\%$ der keimenden Samen aufgegangen (zwei Nachkommastellen).
+
+h) Größter Funktionswert der Dichtefunktion: _[0.332] (drei Nachkommastellen)
+```
+
+::: {.solution}
+f) Mit dem CAS (Verteilungsfunktion): $P(T \lt 5) \approx 0{,}1056$, $P(6 \le T \le 8) \approx 0{,}5559$.
+g) Gesucht ist $t$ mit $P(T \le t) = 0{,}9$: $t \approx 8{,}04$. h) $\varphi(\mu) = \frac{1}{\sigma\sqrt{2\pi}} \approx 0{,}332$.
+:::
+
+:::

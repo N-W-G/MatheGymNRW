@@ -1,0 +1,234 @@
+---
+title: "Probe-Abitur LK: Teil A ohne Hilfsmittel"
+description: "4 Pflicht- und 6 Wahlpflichtaufgaben auf Leistungskurs-Niveau – ohne Taschenrechner."
+test: klassenarbeit
+hilfsmittel: keine
+niveau: lk
+zeit: 110
+engine: markdown
+---
+
+Selbst geschriebene Probeklausur im Stil von Prüfungsteil A des Abiturs (Leistungskurs) – keine Original-Aufgaben.
+**Erlaubt sind nur Zeichengeräte und ein Rechtschreibwörterbuch.** Im Abitur bearbeitest du die 4 Pflichtaufgaben
+und **2 der 6** Wahlpflichtaufgaben (30 Punkte); hier übst du alle zehn. Rechne auf einem Blatt und trage nur die
+Ergebnisse ein. Brüche darfst du als Bruch eingeben, die Eulersche Zahl als `e`.
+
+::: {.lp-test}
+
+## Pflichtaufgaben
+
+**P1 – Analysis** (5 P.): Gegeben ist $f(x) = (x^2 - 3) \cdot e^x$.
+
+```{math-exercise}
+#| label: k13-abilk-a-p1
+#| thema: klasse-13/07-modellieren
+#| vars: x
+#| field-labels: f'(x), Hochpunkt x, Tiefpunkt x, Tiefpunkt y, Grenzwert
+a) $f'(x) =$ __[(x^2 + 2*x - 3)*e^x]
+
+b) $f$ hat einen Hochpunkt an der Stelle $x =$ _[-3] und einen Tiefpunkt $T($_[1] $\mid$ _[-2*e]$)$.
+
+c) Für $x \to -\infty$ nähert sich $f(x)$ dem Wert _[0].
+```
+
+::: {.solution}
+a) Produktregel: $f'(x) = 2x\,e^x + (x^2 - 3)\,e^x = (x^2 + 2x - 3)\,e^x$.
+b) $f'(x) = 0 \Leftrightarrow x^2 + 2x - 3 = 0 \Leftrightarrow x = -3$ oder $x = 1$. $f'$ wechselt bei $-3$ von $+$ nach $-$ (Hochpunkt)
+und bei $1$ von $-$ nach $+$ (Tiefpunkt), $f(1) = -2e$.
+c) $e^x$ fällt für $x \to -\infty$ schneller gegen 0, als $x^2 - 3$ wächst: Grenzwert $0$.
+:::
+
+**P2 – Analysis** (5 P.): Gegeben ist $f(x) = 2 \ln(3x - 6)$ mit maximalem Definitionsbereich.
+
+```{math-exercise}
+#| label: k13-abilk-a-p2
+#| thema: klasse-13/06-umkehrfunktionen
+#| vars: x
+#| field-labels: Definitionsbereich ab, f'(x), Nullstelle, Umkehrfunktion, Ableitung der Umkehrfunktion
+a) $f$ ist definiert für alle $x \gt$ _[2].
+
+b) $f'(x) =$ __[2/(x - 2)]
+
+c) Nullstelle: $x =$ _[7/3]
+
+d) Term der Umkehrfunktion: $f^{-1}(x) =$ __[(e^(x/2) + 6)/3]
+
+e) $\left(f^{-1}\right)'(0) =$ _[1/6]
+```
+
+::: {.solution}
+a) $3x - 6 \gt 0 \Leftrightarrow x \gt 2$. b) Kettenregel: $f'(x) = 2 \cdot \frac{3}{3x - 6} = \frac{2}{x - 2}$.
+c) $\ln(3x - 6) = 0 \Leftrightarrow 3x - 6 = 1 \Leftrightarrow x = \frac{7}{3}$.
+d) $y = 2\ln(3x - 6) \Leftrightarrow e^{y/2} = 3x - 6 \Leftrightarrow x = \frac{e^{y/2} + 6}{3}$.
+e) $\left(f^{-1}\right)'(0) = \frac{1}{f'(7/3)} = \frac{1}{6}$.
+:::
+
+**P3 – Geometrie** (5 P.): Gegeben sind die Ebene $E\colon x + 2y + 2z = 9$ und der Punkt $P(2 \mid 3 \mid 5)$.
+
+```{math-exercise}
+#| label: k13-abilk-a-p3
+#| thema: klasse-12/07-abstaende
+#| mode: numeric
+#| field-labels: Abstand, F x, F y, F z, rechte Seite
+a) Abstand von $P$ zu $E$: _[3]
+
+b) Fußpunkt $F$ des Lotes von $P$ auf $E$: $F($_[1] $\mid$ _[1] $\mid$ _[3]$)$
+
+c) Die zu $E$ parallele Ebene durch $P$ hat die Gleichung $x + 2y + 2z =$ _[18].
+```
+
+::: {.solution}
+a) $|\vec n| = \sqrt{1 + 4 + 4} = 3$, also $d = \frac{|2 + 6 + 10 - 9|}{3} = 3$.
+b) Lotgerade $\vec x = (2 \mid 3 \mid 5) + t\,(1 \mid 2 \mid 2)$ in $E$: $18 + 9t = 9 \Rightarrow t = -1$, $F(1 \mid 1 \mid 3)$.
+c) $P$ einsetzen: $2 + 6 + 10 = 18$.
+:::
+
+**P4 – Stochastik** (5 P.): $X$ ist normalverteilt mit $\mu = 50$ und $\sigma = 4$. $Y$ ist binomialverteilt
+mit dem Erwartungswert $20$ und der Standardabweichung $4$.
+
+```{math-exercise}
+#| label: k13-abilk-a-p4
+#| thema: klasse-13/03-normalverteilung
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: P(X ≤ 50), P(46 ≤ X ≤ 54), P(X > 58), n, p
+a) Gib mithilfe der $\sigma$-Regeln Näherungswerte als Dezimalzahl an:
+$P(X \le 50) =$ _[0.5], $\;P(46 \le X \le 54) \approx$ _[0.683], $\;P(X \gt 58) \approx$ _[0.023]
+
+b) Parameter von $Y$: $n =$ _[100], $p =$ _[0.2]
+```
+
+::: {.solution}
+a) Symmetrie: $P(X \le 50) = 0{,}5$. $[46; 54]$ ist der $1\sigma$-Bereich: etwa $68{,}3\,\%$. $58 = \mu + 2\sigma$; außerhalb des
+$2\sigma$-Bereichs liegen etwa $4{,}6\,\%$, davon die Hälfte rechts: $\approx 0{,}023$.
+b) $np = 20$ und $np(1-p) = 16$, also $1 - p = 0{,}8$, $p = 0{,}2$, $n = 100$.
+:::
+
+## Wahlpflichtaufgaben
+
+**W1 – Analysis** (5 P.): Gegeben sind $f(x) = \dfrac{6}{2x + 1}$ für $x \gt -0{,}5$ und $g(x) = \sqrt{x}$.
+
+```{math-exercise}
+#| label: k13-abilk-a-w1
+#| thema: klasse-12/04-integral
+#| vars: x
+#| field-labels: F(x), Integral, Mittelwert, uneigentliches Integral, k
+a) Die Stammfunktion $F$ von $f$ mit $F(0) = 0$: $F(x) =$ __[3*ln(2*x + 1)]
+
+b) $\displaystyle\int_0^4 f(x)\,dx =$ _[3*ln(9)]
+
+c) Mittelwert von $g$ auf dem Intervall $[0; 9]$: _[2]
+
+d) $\displaystyle\int_0^{\infty} 4e^{-2x}\,dx =$ _[2]
+
+e) Es gilt $\displaystyle\int_1^{k} \frac{1}{x}\,dx = 2$ für $k =$ _[e^2]
+```
+
+::: {.solution}
+a) Lineare Kettenregel rückwärts: $F(x) = 6 \cdot \frac{1}{2}\ln(2x + 1) = 3\ln(2x + 1)$. b) $F(4) = 3\ln 9$.
+c) $\frac{1}{9}\displaystyle\int_0^9 x^{1/2}\,dx = \frac{1}{9} \cdot \frac{2}{3} \cdot 27 = 2$.
+d) $\displaystyle\lim_{b \to \infty} \left(2 - 2e^{-2b}\right) = 2$. e) $\ln k = 2 \Rightarrow k = e^2$.
+:::
+
+**W2 – Analysis** (5 P.): Für $a \gt 0$ ist die Funktionenschar $f_a(x) = x^3 - 3a^2x$ gegeben.
+
+```{math-exercise}
+#| label: k13-abilk-a-w2
+#| thema: klasse-12/02-steckbrief
+#| vars: x, a
+#| field-labels: Hochpunkt x, Hochpunkt y, Ortskurve, a, Steigung Wendetangente
+a) Hochpunkt von $f_a$: $H($_[-a] $\mid$ _[2*a^3]$)$
+
+b) Alle Tiefpunkte liegen auf dem Graphen von $y =$ __[-2*x^3] (für $x \gt 0$).
+
+c) Der Hochpunkt hat die $y$-Koordinate $16$ für $a =$ _[2].
+
+d) Steigung der Tangente im Wendepunkt von $f_a$: _[-3*a^2]
+```
+
+::: {.solution}
+a) $f_a'(x) = 3x^2 - 3a^2 = 0 \Leftrightarrow x = \pm a$; $f_a''(-a) = -6a \lt 0$, $f_a(-a) = 2a^3$.
+b) Tiefpunkt $(a \mid -2a^3)$: $x = a$ einsetzen, $y = -2x^3$. c) $2a^3 = 16 \Rightarrow a = 2$.
+d) Wendestelle $x = 0$, $f_a'(0) = -3a^2$.
+:::
+
+**W3 – Geometrie** (5 P.): Gegeben sind die Gerade $g\colon \vec x = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}$ und der Punkt $P(4 \mid 3 \mid 2)$.
+
+```{math-exercise}
+#| label: k13-abilk-a-w3
+#| thema: klasse-12/07-abstaende
+#| mode: numeric
+#| field-labels: t, F x, F y, F z, Abstand
+a) Der Lotfußpunkt $F$ von $P$ auf $g$ gehört zum Parameter $t =$ _[1]; $\;F($_[3] $\mid$ _[1] $\mid$ _[4]$)$
+
+b) Abstand von $P$ zu $g$: _[3]
+```
+
+::: {.solution}
+a) Verbindungsvektor von $P$ zum Geradenpunkt: $(2t - 3 \mid t - 3 \mid 2t)$. Er ist orthogonal zu $(2 \mid 1 \mid 2)$:
+$4t - 6 + t - 3 + 4t = 0 \Rightarrow t = 1$, also $F(3 \mid 1 \mid 4)$. b) $|\overrightarrow{PF}| = |(-1 \mid -2 \mid 2)| = 3$.
+:::
+
+**W4 – Geometrie** (5 P.): Gegeben sind $E\colon 2x - y + 2z = 9$ und die Geradenschar
+$g_k\colon \vec x = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} + t \begin{pmatrix} 1 \\ k \\ 1 \end{pmatrix}$.
+
+```{math-exercise}
+#| label: k13-abilk-a-w4
+#| thema: klasse-12/07-abstaende
+#| mode: numeric
+#| field-labels: k, Abstand, S x, S y, S z
+a) $g_k$ ist parallel zu $E$ für $k =$ _[4].
+
+b) Diese Gerade hat von $E$ den Abstand _[2].
+
+c) Schnittpunkt von $g_1$ mit $E$: $S($_[3] $\mid$ _[3] $\mid$ _[3]$)$
+```
+
+::: {.solution}
+a) Richtungsvektor orthogonal zum Normalenvektor: $2 - k + 2 = 0 \Rightarrow k = 4$.
+b) Abstand des Stützpunkts: $\frac{|2 - 1 + 2 - 9|}{3} = 2$.
+c) $2(1 + t) - (1 + t) + 2(1 + t) = 9 \Rightarrow 3 + 3t = 9 \Rightarrow t = 2$, $S(3 \mid 3 \mid 3)$.
+:::
+
+**W5 – Stochastik** (5 P.): $X$ ist binomialverteilt mit $n = 4$. Es gilt $P(X = 0) = \dfrac{16}{81}$.
+
+```{math-exercise}
+#| label: k13-abilk-a-w5
+#| thema: klasse-13/01-binomialverteilung
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: p, P(X ≥ 1), P(X = 1), E(X), V(X)
+$p =$ _[1/3], $\;P(X \ge 1) =$ _[65/81], $\;P(X = 1) =$ _[32/81], $\;E(X) =$ _[4/3], $\;V(X) =$ _[8/9]
+```
+
+::: {.solution}
+$(1-p)^4 = \frac{16}{81} \Rightarrow 1 - p = \frac{2}{3}$, $p = \frac{1}{3}$. $P(X \ge 1) = 1 - \frac{16}{81} = \frac{65}{81}$.
+$P(X = 1) = 4 \cdot \frac{1}{3} \cdot \left(\frac{2}{3}\right)^3 = \frac{32}{81}$. $E(X) = np = \frac{4}{3}$, $V(X) = np(1-p) = \frac{8}{9}$.
+:::
+
+**W6 – Stochastik** (5 P.): $10\,\%$ aller E-Mails an eine Firma sind Spam. Ein Filter sortiert $90\,\%$ der Spam-Mails aus,
+aber auch $20\,\%$ der erwünschten Mails.
+
+```{math-exercise}
+#| label: k13-abilk-a-w6
+#| thema: klasse-12/08-wahrscheinlichkeit
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: aussortiert, Spam unter Aussortierten, erwünscht und aussortiert, Spam unter Durchgelassenen, Fehlentscheidungen
+a) Wahrscheinlichkeit, dass eine Mail aussortiert wird: _[0.27]
+
+b) Wahrscheinlichkeit, dass eine aussortierte Mail Spam ist: _[1/3]
+
+c) Wahrscheinlichkeit, dass eine Mail erwünscht ist **und** aussortiert wird: _[0.18]
+
+d) Wahrscheinlichkeit, dass eine durchgelassene Mail Spam ist: _[1/73]
+
+e) So viele von $1000$ Mails ordnet der Filter im Mittel falsch ein: _[190]
+```
+
+::: {.solution}
+a) $0{,}1 \cdot 0{,}9 + 0{,}9 \cdot 0{,}2 = 0{,}27$. b) $\frac{0{,}09}{0{,}27} = \frac{1}{3}$. c) $0{,}9 \cdot 0{,}2 = 0{,}18$.
+d) $\frac{0{,}1 \cdot 0{,}1}{0{,}73} = \frac{1}{73}$. e) Falsch: erwünscht und aussortiert ($0{,}18$) oder Spam und durchgelassen ($0{,}01$), zusammen $190$ Mails.
+:::
+
+:::
