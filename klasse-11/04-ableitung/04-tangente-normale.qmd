@@ -1,0 +1,425 @@
+---
+title: "Tangente und Normale"
+description: "Gleichungen von Tangenten und Normalen bestimmen."
+engine: markdown
+---
+
+Ein Scheinwerfer leuchtet genau in Fahrtrichtung aus der Kurve heraus: entlang der **Tangente**. Senkrecht dazu steht die **Normale**. Beide Geraden bestimmst du mit der Ableitung.
+
+```{plotter}
+#| bereich: -2, 5, -3, 8
+#| hoehe: 360
+#| skizze: false
+f(x) = 0,5x^2
+t(x) = 2x - 2
+```
+
+Im Bild: die Parabel und ihre Tangente an der Stelle $2$. Geraden gibst du als Term ein, zum Beispiel `3x - 5`.
+
+## 1 · Tangentengleichung
+
+::: {.merke}
+Tangente an der Stelle $u$: Steigung $m = f'(u)$, Punkt $(u \mid f(u))$.
+$$t(x) = f'(u) \cdot (x - u) + f(u)$$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Tangente"}
+Bestimme die Tangente an $f(x) = x^2 - 3$ an der Stelle $2$.
+
+::: {.schritt frage="Welcher Punkt liegt auf der Tangente?"}
+$f(2) = 1$, also $(2 \mid 1)$.
+:::
+
+::: {.schritt frage="Welche Steigung hat sie?"}
+$f'(x) = 2x$, also $m = f'(2) = 4$.
+:::
+
+::: {.schritt frage="Wie findest du den Achsenabschnitt?"}
+$1 = 4 \cdot 2 + b$, also $b = -7$ und $t(x) = 4x - 7$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Die beiden Bausteine
+
+```{math-exercise}
+#| label: k11-abl-tang-1
+#| field-labels: y-Wert, Steigung
+#| zufall: |
+#|   u = 2..7
+#|   c = 1..9
+#|   y = u*u + c
+#|   m = 2*u
+Tangente an $f(x) = x^2 + {{c}}$ an der Stelle ${{u}}$: Bestimme den $y$-Wert des Berührpunkts und die Steigung.
+
+$f({{u}}) =$ _[{{y}}], $m =$ _[{{m}}]
+#| loesung
+$f({{u}}) = {{y}}$ und $f'({{u}}) = 2 \cdot {{u}} = {{m}}$.
+```
+
+::: {.hint}
+Für den Punkt nimmst du $f$, für die Steigung $f'$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k11-abl-mm-5
+#| vars: x
+#| form: expanded
+Tangente an $f(x) = x^2$ im Punkt $(2 \mid 4)$:
+
+$t(x) =$ __[4*x - 4]
+```
+
+::: {.hint}
+Steigung mit $f'$, dann den Punkt einsetzen.
+:::
+
+::: {.solution}
+$f'(2) = 4$, $4 = 4 \cdot 2 + b$ ergibt $t(x) = 4x - 4$.
+:::
+
+**Aufgabe 3** ★★ Parabel
+
+```{math-exercise}
+#| label: k11-abl-tang-3
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 2..4
+#|   u = 1..4
+#|   c = 1..9
+#|   m = 2*a*u
+#|   y = a*u*u + c
+#|   b = c - a*u*u
+#|   bedingung: b != 0
+#|   sb = b < 0 and "-" or "+"
+#|   bm = abs(b)
+Bestimme die Tangente an $f(x) = {{a}}x^2 + {{c}}$ an der Stelle ${{u}}$.
+
+$t(x) =$ __[{{m}}*x {{sb}} {{bm}}]
+#| loesung
+$f({{u}}) = {{y}}$, $f'({{u}}) = {{m}}$, also $t(x) = {{m}}x {{sb}} {{bm}}$.
+```
+
+::: {.hint}
+Setze den Berührpunkt in $y = mx + b$ ein.
+:::
+
+**Aufgabe 4** ★★ Negative Stelle
+
+```{math-exercise}
+#| label: k11-abl-tang-4
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   u = 1..4
+#|   c = 2..9
+#|   m = c + 3*u*u
+#|   q = -u
+#|   y = -u*u*u - c*u
+#|   b = 2*u*u*u
+Bestimme die Tangente an $f(x) = x^3 + {{c}}x$ an der Stelle ${{q}}$.
+
+$t(x) =$ __[{{m}}*x + {{b}}]
+#| loesung
+$f({{q}}) = {{y}}$ und $f'({{q}}) = {{m}}$. Daraus $t(x) = {{m}}x + {{b}}$.
+```
+
+::: {.hint}
+Setze negative Zahlen in Klammern ein.
+:::
+
+**Aufgabe 5** ★★★ Parallel zu einer Geraden
+
+```{math-exercise}
+#| label: k11-abl-tang-5
+#| vars: x
+#| form: expanded
+#| field-labels: Stelle, Tangente
+#| zufall: |
+#|   u = 2..7
+#|   m = 2*u
+#|   q = u*u
+#|   d = 1..9
+An welcher Stelle ist die Tangente an $f(x) = x^2$ parallel zur Geraden $g(x) = {{m}}x + {{d}}$? Gib auch die Tangente an.
+
+Stelle: _[{{u}}], $t(x) =$ __[{{m}}*x - {{q}}]
+#| loesung
+$f'(x) = 2x = {{m}}$, also $x = {{u}}$. Mit dem Punkt $({{u}} \mid {{q}})$ folgt $t(x) = {{m}}x - {{q}}$.
+```
+
+::: {.hint}
+Parallele Geraden haben dieselbe Steigung.
+:::
+
+**Aufgabe 6** ★★ 🎿 Skisprungschanze
+
+```{math-exercise}
+#| label: k11-abl-tang-6
+#| field-labels: Steigung, Höhe
+#| zufall: |
+#|   u = {10, 20, 30, 40}
+#|   c = 2..9
+#|   y = u*u // 100 + c
+#|   m = u/50
+Ein Hang wird durch $f(x) = 0{,}01x^2 + {{c}}$ beschrieben ($x$, $f(x)$ in m). Du fährst bei $x = {{u}}$ tangential ab. Welche Steigung hat deine Bahn, und in welcher Höhe startest du?
+
+Steigung: _[{{m}}], Höhe: _[{{y}}] m
+#| loesung
+$f'(x) = 0{,}02x$, also $f'({{u}}) = {{m}}$. Die Höhe ist $f({{u}}) = {{y}}$ m.
+```
+
+::: {.hint}
+Tangential heißt: Die Bahn hat dieselbe Steigung wie der Hang an dieser Stelle.
+:::
+
+## 2 · Normalengleichung
+
+::: {.merke}
+Die **Normale** steht im Berührpunkt senkrecht auf der Tangente. Für $f'(u) \neq 0$ gilt $m_n = -\dfrac{1}{f'(u)}$, denn $m_t \cdot m_n = -1$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Normale"}
+Bestimme die Normale an $f(x) = x^2$ an der Stelle $1$.
+
+::: {.schritt frage="Welche Steigung hat die Tangente?"}
+$f'(1) = 2$
+:::
+
+::: {.schritt frage="Welche Steigung steht senkrecht dazu?"}
+$m_n = -\frac{1}{2}$
+:::
+
+::: {.schritt frage="Welchen Punkt setzt du ein?"}
+$(1 \mid 1)$: $1 = -\frac12 \cdot 1 + b$, also $b = 1{,}5$ und $n(x) = -0{,}5x + 1{,}5$.
+:::
+:::
+
+### Deine Aufgaben
+
+Brüche darfst du als Bruch (`-1/4`) oder Dezimalzahl eingeben.
+
+**Aufgabe 7** ★ Senkrechte Steigung
+
+```{math-exercise}
+#| label: k11-abl-norm-1
+#| zufall: |
+#|   m = {2, 4, 5, -2, -4, -5}
+#|   z = m > 0 and -1 or 1
+#|   n = abs(m)
+Die Tangente hat die Steigung ${{m}}$. Welche Steigung hat die Normale?
+
+$m_n =$ _[{{z}}/{{n}}]
+#| loesung
+$m_n = -\frac{1}{ {{m}} }$, also ${{z}}/{{n}}$.
+```
+
+::: {.hint}
+Kehrwert bilden und das Vorzeichen wechseln.
+:::
+
+**Aufgabe 8** ★ Steigung der Normalen an einer Parabel
+
+```{math-exercise}
+#| label: k11-abl-norm-2
+#| zufall: |
+#|   u = 1..8
+#|   m = 2*u
+Welche Steigung hat die Normale an $f(x) = x^2$ an der Stelle ${{u}}$?
+
+$m_n =$ _[-1/{{m}}]
+#| loesung
+$f'({{u}}) = {{m}}$, also $m_n = -1/{{m}}$.
+```
+
+::: {.hint}
+Erst die Tangentensteigung.
+:::
+
+**Aufgabe 9** ★★ Normalengleichung
+
+```{math-exercise}
+#| label: k11-abl-norm-3
+#| vars: x
+#| zufall: |
+#|   u = {1, 2, 4}
+#|   c = 1..6
+#|   m = 2*u
+#|   y = u*u + c
+#|   h = u*u + c + 0.5
+Bestimme die Normale an $f(x) = x^2 + {{c}}$ an der Stelle ${{u}}$.
+
+$n(x) =$ __[-x/{{m}} + {{h}}]
+#| loesung
+$f({{u}}) = {{y}}$, $m_n = -1/{{m}}$. Aus ${{y}} = -{{u}}/{{m}} + b$ folgt $b = {{h}}$, also $n(x) = -x/{{m}} + {{h}}$.
+```
+
+::: {.hint}
+Setze den Berührpunkt ein, um den Achsenabschnitt zu finden.
+:::
+
+**Aufgabe 10** ★★ Schnitt mit der y-Achse
+
+```{math-exercise}
+#| label: k11-abl-norm-4
+#| zufall: |
+#|   u = 1..5
+#|   k = 3*u*u
+#|   y = u*u*u
+#|   z = 3*u*u*u*u + 1
+#|   nn = 3*u
+#|   g = ggT(z, nn)
+Die Normale an $f(x) = x^3$ an der Stelle ${{u}}$ schneidet die y-Achse in $(0 \mid b)$. Bestimme $b$ (als Bruch).
+
+$b =$ _[{{z//g}}/{{nn//g}}]
+#| loesung
+$m_n = -1/{{k}}$ und $f({{u}}) = {{y}}$. $b = {{y}} + {{u}}/{{k}} = {{z//g}}/{{nn//g}}$.
+```
+
+**Aufgabe 11** ★★★ Gerade gesucht
+
+```{math-exercise}
+#| label: k11-abl-norm-5
+#| field-labels: Stelle
+Die Normale an $f(x) = x^2$ an einer Stelle $u \neq 0$ hat die Steigung $\frac{1}{6}$. Bestimme $u$.
+
+$u =$ _[-3]
+```
+
+::: {.hint}
+Rechne zuerst die Tangentensteigung aus der Normalensteigung zurück.
+:::
+
+::: {.solution}
+$m_t = -6$, also $2u = -6$ und $u = -3$.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Überlege bei jeder Aufgabe zuerst: Brauchst du einen Funktionswert, eine Änderungsrate, eine Stelle oder eine Gerade?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Plan machen"}
+Eine Straße verläuft wie $f(x) = 0{,}5x^2$. Ein Auto rutscht bei $x = 4$ tangential weg. Wo schneidet seine Bahn die x-Achse?
+
+::: {.schritt frage="Was ist die Bahn?"}
+Die Tangente an der Stelle $4$: $f(4) = 8$, $f'(4) = 4$, also $t(x) = 4x - 8$.
+:::
+
+::: {.schritt frage="Was heißt: schneidet die x-Achse?"}
+$t(x) = 0$, also $x = 2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★★ 🔦 Lichtstrahl
+
+```{math-exercise}
+#| label: k11-abl-mix-1
+#| zufall: |
+#|   u = {2, 4, 6, 8, 10}
+#|   z = u // 2
+Ein Lichtstrahl verläuft tangential zu $f(x) = x^2$ im Punkt mit $x = {{u}}$. Wo trifft er die x-Achse?
+
+$x =$ _[{{z}}]
+#| loesung
+Tangente $t(x) = {{2*u}}x - {{u*u}}$. $t(x) = 0$ liefert $x = {{z}}$.
+```
+
+**Aufgabe 13** ★★ 📱 Downloads
+
+```{math-exercise}
+#| label: k11-abl-mix-2
+#| field-labels: mittlere Rate, momentane Rate
+#| zufall: |
+#|   a = 2..6
+#|   t = 4..10
+#|   m = a*t
+#|   r = 2*a*t
+Eine App wird in den ersten $t$ Tagen $N(t) = {{a}}t^2$ Mal heruntergeladen. Wie viele Downloads pro Tag sind es im Mittel in den ersten ${{t}}$ Tagen, und wie groß ist die momentane Rate am Tag ${{t}}$?
+
+im Mittel _[{{m}}], momentan _[{{r}}]
+#| loesung
+$\frac{N({{t}})}{ {{t}} } = {{m}}$ pro Tag. $N'(t) = {{2*a}}t$, also $N'({{t}}) = {{r}}$.
+```
+
+**Aufgabe 14** ★★ 🛹 Rampe
+
+```{math-exercise}
+#| label: k11-abl-mix-3
+#| field-labels: Winkel
+Eine Rampe folgt $f(x) = 0{,}25x^2$. Unter welchem Winkel zur Waagerechten verläuft sie bei $x = 2$? (in Grad)
+
+_[45] °
+```
+
+::: {.hint}
+Die Steigung ist der Tangens des Winkels.
+:::
+
+::: {.solution}
+$f'(x) = 0{,}5x$, $f'(2) = 1$, $\tan \alpha = 1$, also $\alpha = 45°$.
+:::
+
+**Aufgabe 15** ★★★ ⛳ Treffpunkt auf der Achse
+
+```{math-exercise}
+#| label: k11-abl-mix-4
+#| field-labels: Stelle
+Die Tangente an $f(x) = x^2 + 9$ an einer positiven Stelle $u$ soll durch den Ursprung gehen. Bestimme $u$.
+
+$u =$ _[3]
+```
+
+::: {.hint}
+Stelle die Tangente allgemein mit $u$ auf und setze $(0 \mid 0)$ ein.
+:::
+
+::: {.solution}
+$t(x) = 2u(x - u) + u^2 + 9$. $t(0) = -u^2 + 9 = 0$, also $u = 3$.
+:::
+
+**Aufgabe 16** ★★★ 🏔️ Sichtlinie
+
+```{math-exercise}
+#| label: k11-abl-mix-5
+#| field-labels: x, y
+Ein Hügel hat das Profil $f(x) = -x^2 + 4x$. Von welchem Punkt der y-Achse aus sieht man genau tangential auf die Stelle $x = 1$? Gib den Punkt an.
+
+$x =$ _[0], $y =$ _[1]
+```
+
+::: {.hint}
+Der Punkt ist der y-Achsenabschnitt der Tangente.
+:::
+
+::: {.solution}
+$f(1) = 3$, $f'(1) = 2$, $t(x) = 2x + 1$. Der Punkt ist $(0 \mid 1)$.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k11-abl-mix-6
+#| field-labels: a
+Für welches $a \gt 0$ stehen die Tangenten an $f(x) = a x^2$ an den Stellen $-1$ und $1$ senkrecht aufeinander?
+
+$a =$ _[1/2]
+```
+
+::: {.hint}
+Zwei Steigungen sind senkrecht, wenn ihr Produkt $-1$ ist.
+:::
+
+::: {.solution}
+Steigungen $-2a$ und $2a$: $-4a^2 = -1$, also $a = 0{,}5$.
+:::
