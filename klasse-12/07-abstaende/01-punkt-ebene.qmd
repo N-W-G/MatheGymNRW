@@ -39,7 +39,7 @@ $d = \frac{|9|}{3} = 3$
 :::
 
 ::: {.weg-tr}
-Länge des Normalenvektors: {{< tr betrag "2,-1,2" menue=true >}} ergibt $3$. Den Zähler tippst du als normale Rechnung mit `abs(…)` ein und teilst durch die Länge: `abs(2*5-4+2*2-1)/3` ergibt $3$.
+Länge des Normalenvektors: {{< tr betrag "2,-1,2" menue=true >}} ergibt $3$. Den Zähler tippst du als normale Rechnung in den Betrag ein: {{< tr betrag "2*5-4+2*2-1" >}} ergibt $9$. Geteilt durch die Länge $3$ ist $d = 3$.
 :::
 
 ::::: {.weg-python}

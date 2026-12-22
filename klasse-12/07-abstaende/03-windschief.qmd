@@ -44,6 +44,22 @@ Das Gleichungssystem für $\vec n$ (mit $n_2 = 1$) löst {{< tr lgs "x-2=0, x-z=
 Ausgabe: $x = 2$, $z = 2$. Dann {{< tr skalarprodukt "4,-1,1" "2,1,2" >}} ergibt $9$, geteilt durch $|\vec n| = 3$ also $d = 3$.
 :::
 
+::::: {.weg-python}
+:::: {.py-frei}
+Python prüft, ob $\vec n$ auf beiden Richtungen senkrecht steht (beide Werte $0$), und rechnet dann den Abstand.
+
+```{pyodide-python}
+def skalar(x, y):
+    return sum(x[i] * y[i] for i in range(3))
+
+n, u, v = [2, 1, 2], [1, -2, 0], [1, 0, -1]
+ab = [5 - 1, 1 - 2, 1 - 0]
+print(skalar(n, u), skalar(n, v))
+print("d =", abs(skalar(n, ab)) / skalar(n, n)**0.5)
+```
+::::
+:::::
+
 ### Vorgemacht: die Lotfußpunkte
 
 ::: {.weg-hand}
