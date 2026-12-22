@@ -21,12 +21,12 @@ befehle:
     argumente: 'Term; Variable'
     befehl: 'derivative({1},{2})'
     menue: 'menu → Analysis → Ableitung'
-    unsicher: 'Menüweg'
+    unsicher: 'Menüweg und getippte Form (am Gerät liefert das Menü eine Eingabevorlage)'
   ableitung-stelle:
     argumente: 'Term; Variable; Stelle'
     befehl: 'derivative({1},{2})|{2}={3}'
     menue: 'menu → Analysis → Ableitung an einem Punkt'
-    unsicher: 'Menüweg'
+    unsicher: 'Menüweg und getippte Form (am Gerät liefert das Menü eine Eingabevorlage)'
   fmin:
     argumente: 'Term; Variable; von; bis'
     befehl: 'fMin({1},{2},{3},{4})'
@@ -51,7 +51,7 @@ befehle:
     argumente: 'Term; Variable; von; bis'
     befehl: '∫({1},{2},{3},{4})'
     menue: 'menu → Analysis → Integral'
-    unsicher: 'Menüweg'
+    unsicher: 'Menüweg und getippte Form (am Gerät liefert das Menü eine Eingabevorlage)'
   binompdf:
     argumente: 'n; p; k'
     befehl: 'binomPdf({1},{2},{3})'
