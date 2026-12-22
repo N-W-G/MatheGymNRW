@@ -362,6 +362,7 @@
       if (!F.name || funcs.some(f => f.name === F.name)) F.name = freeName();
       F.color = COLORS[funcs.length % COLORS.length];
       F.visible = true;
+      F.preset = !!opts.preset;
       F.curve = board.create('functiongraph', [x => F.eval(x)], { strokeColor: F.color, strokeWidth: 3, highlight: false, name: '' });
       funcs.push(F);
       renderList();
@@ -409,7 +410,8 @@
         <div class="fp-func-head">
           <button type="button" class="fp-dot" title="ein-/ausblenden" aria-pressed="${F.visible}"></button>
           <button type="button" class="fp-eq" ${canEdit ? 'title="Antippen zum Bearbeiten"' : 'disabled'}>${equation(F)}</button>
-          ${canEdit ? '<button type="button" class="fp-del" title="Entfernen">✕</button>' : ''}
+          <button type="button" class="fp-hide" title="${F.visible ? 'Ausblenden' : 'Einblenden'}" aria-label="${F.name} ${F.visible ? 'ausblenden' : 'einblenden'}">${F.visible ? '👁' : '🙈'}</button>
+          ${canEdit && !F.preset ? '<button type="button" class="fp-del" title="Entfernen">✕</button>' : ''}
         </div>
         ${F.kind ? `<div class="fp-kind">${KINDS[F.kind].label}</div>` : ''}
         ${pnames.length ? `<details class="fp-sec" data-key="${F.name}-par"${open.has(F.name + '-par') || F.openPar ? ' open' : ''}>
@@ -417,15 +419,17 @@
         <details class="fp-sec" data-key="${F.name}-walk"${open.has(F.name + '-walk') ? ' open' : ''}>
           <summary>Werte durchgehen</summary><div class="fp-walk"></div></details>`;
       F.openPar = false;
-      card.querySelector('.fp-dot').addEventListener('click', () => {
+      const toggle = () => {
         F.visible = !F.visible;
         F.curve.setAttribute({ visible: F.visible });
         if (F.walk) stopWalk(F);
         renderList();
-      });
+      };
+      card.querySelector('.fp-dot').addEventListener('click', toggle);
+      card.querySelector('.fp-hide').addEventListener('click', toggle);
       if (canEdit) {
         card.querySelector('.fp-eq').addEventListener('click', () => editEq(F, card));
-        card.querySelector('.fp-del').addEventListener('click', () => removeFunc(F));
+        card.querySelector('.fp-del')?.addEventListener('click', () => removeFunc(F));
       }
       const par = card.querySelector('.fp-params');
       if (par) buildParams(F, par, card);
@@ -656,7 +660,7 @@
     // ---------- Start
     // Lua schreibt eine leere Liste als {} – dann einfach ohne Funktionen starten
     for (const line of Array.isArray(conf.functions) ? conf.functions : []) {
-      const r = addFunc(line);
+      const r = addFunc(line, { preset: true });
       if (r instanceof Error) console.warn('[funktionsplotter]', line, r.message);
     }
     const openFor = (opt, key) => (O[opt] || '').split(/[,\s]+/).filter(Boolean).forEach((n) => {

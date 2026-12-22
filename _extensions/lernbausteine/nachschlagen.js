@@ -159,6 +159,14 @@
     btn.innerHTML = `<span aria-hidden="true">📖</span><span class="ns-fab-text">${T.button}</span>`;
     btn.addEventListener('click', () => open());
     document.body.append(btn);
+    // Beim Runterscrollen aus dem Weg gehen, beim Hochscrollen (oder ganz oben) wieder zeigen
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      btn.classList.toggle('ns-weg', y > lastY && y > 80);
+      lastY = y;
+    }, { passive: true });
     const sync = () => {
       const l = locked();
       btn.classList.toggle('ns-locked', l);

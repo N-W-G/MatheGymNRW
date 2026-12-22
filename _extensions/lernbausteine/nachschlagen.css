@@ -1,19 +1,21 @@
 /* nachschlagen.css – Seitenleiste mit Formelsammlung/Spickzettel und Glossar (Teil von lernbausteine) */
 
-/* Knopf unten links */
+/* Knopf unten rechts; beim Runterscrollen ausgeblendet (ns-weg) */
 .ns-fab {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 1040; display: flex; align-items: center; gap: .45rem;
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1040; display: flex; align-items: center; gap: .45rem;
   border: 0; border-radius: 999px; padding: .55rem 1.05rem .55rem .85rem; cursor: pointer;
   background: var(--lb-accent); color: #fff; font-weight: 650; font-size: .95rem;
-  box-shadow: 0 6px 18px rgba(59, 91, 219, .38); transition: transform .15s, box-shadow .15s, filter .15s;
+  box-shadow: 0 6px 18px rgba(59, 91, 219, .38); transition: transform .2s, opacity .2s, box-shadow .15s, filter .15s;
 }
+.ns-fab.ns-weg:not(:focus-visible) { opacity: 0; transform: translateY(5rem); pointer-events: none; }
+body:has(.lp-timer) .ns-fab { bottom: 4.25rem; }
 .ns-fab span[aria-hidden] { font-size: 1.15rem; line-height: 1; }
 .ns-fab:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(59, 91, 219, .45); }
 .ns-fab:focus-visible { outline: 3px solid rgba(59, 91, 219, .5); outline-offset: 3px; }
 .ns-fab.ns-locked { background: #8a94a6; box-shadow: none; filter: saturate(.4); }
 .ns-fab.ns-locked::after { content: "🔒"; font-size: .9rem; }
 @media (max-width: 576px) {
-  .ns-fab { padding: .7rem; left: .75rem; bottom: .75rem; }
+  .ns-fab { padding: .7rem; right: .75rem; bottom: .75rem; }
   .ns-fab-text { display: none; }
 }
 @media print { .ns-fab, .ns-panel, .ns-pop { display: none !important; } }

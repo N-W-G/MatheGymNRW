@@ -31,6 +31,7 @@
 .fp-eq:disabled { cursor: default; }
 .fp-del { flex: none; border: none; background: none; color: #adb5bd; cursor: pointer; font-size: .95rem; padding: .1rem .3rem; }
 .fp-del:hover { color: #c92a2a; }
+.fp-hide { flex: none; border: none; background: none; cursor: pointer; font-size: .95rem; padding: .1rem .3rem; }
 .fp-kind { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: #868e96; margin: 0 0 .15rem 1.6rem; }
 .fp-edit { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
 .fp-edit input { flex: 1; min-width: 6rem; font: inherit; font-size: 1rem; padding: .2rem .4rem; border: 1px solid #3b5bdb; border-radius: 6px; }
