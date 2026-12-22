@@ -1,0 +1,385 @@
+---
+title: "Lagebeziehungen"
+description: "Identisch, parallel, schneidend oder windschief."
+engine: markdown
+---
+
+## 1 · Parallel oder identisch
+
+Zwei Straßen nebeneinander oder dieselbe Straße? Zuerst schaust du auf die **Richtungsvektoren**. Sind sie Vielfache voneinander, entscheidet eine Punktprobe.
+
+::: {.merke}
+Richtungsvektoren kollinear: Setze den Stützpunkt von $h$ in $g$ ein.
+
+- Punkt liegt auf $g$: **identisch**
+- sonst: **echt parallel**
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Identisch oder parallel?"}
+$g: \vec x = \begin{pmatrix}1\\2\\0\end{pmatrix} + r \cdot \begin{pmatrix}2\\-1\\1\end{pmatrix}$, $h: \vec x = \begin{pmatrix}5\\0\\3\end{pmatrix} + s \cdot \begin{pmatrix}-4\\2\\-2\end{pmatrix}$
+
+::: {.schritt frage="Sind die Richtungsvektoren kollinear?"}
+Ja: $\vec v = -2 \cdot \vec u$ in allen Zeilen.
+:::
+
+::: {.schritt frage="Liegt der Stützpunkt von h auf g?"}
+$1 + 2r = 5$ liefert $r = 2$. Zeile 2: $2 - 2 = 0$ ✓. Zeile 3: $0 + 2 = 2 \ne 3$. Also **echt parallel**.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k11-ger-la-1
+#| zufall: |
+#|   a = 1..5
+#|   b = -5..5
+#|   c = -5..5
+#|   k = {-4, -3, -2, 2, 3, 4}
+#|   x = k*a
+#|   y = k*b
+#|   z = k*c
+#|   bedingung: b != 0 and c != 0
+Die Geraden $g$ und $h$ haben die Richtungsvektoren $\vec u = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix}$ und $\vec v = \begin{pmatrix}{{x}}\\{{y}}\\{{z}}\end{pmatrix}$. Bestimme $k$ mit $\vec v = k \cdot \vec u$.
+
+$k =$ _[{{k}}]
+#| loesung
+$k = {{x}} : {{a}} = {{k}}$, passt in allen Zeilen.
+```
+
+::: {.hint}
+Teile eine Zeile durch die passende andere.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k11-ger-la-2
+#| mode: string
+#| zufall: |
+#|   a = 1..4
+#|   b = -4..4
+#|   c = -4..4
+#|   k = {-3, -2, 2, 3}
+#|   d = {0, 0, 1, -1}
+#|   x = k*a
+#|   y = k*b
+#|   z = k*c
+#|   s = z + d
+#|   antw = d == 0 and "ja" or "nein"
+#|   satz = d == 0 and "Die Vektoren sind kollinear" or "Die Vektoren sind nicht kollinear"
+#|   bedingung: b != 0 and c != 0
+Können die Geraden mit den Richtungsvektoren $\vec u = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix}$ und $\vec v = \begin{pmatrix}{{x}}\\{{y}}\\{{s}}\end{pmatrix}$ parallel oder identisch sein? (ja/nein)
+
+_[{{antw}}]
+#| loesung
+Zeile 1 und 2 liefern den Faktor ${{k}}$. In Zeile 3 wäre ${{z}}$ nötig, dort steht ${{s}}$. {{satz}}: {{antw}}.
+```
+
+::: {.hint}
+Prüfe, ob ein Faktor für alle drei Zeilen passt.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k11-ger-la-3
+#| zufall: |
+#|   fall = {1, 2}
+#|   a = -4..4
+#|   b = -4..4
+#|   c = -4..4
+#|   u = {1, 2, 3}
+#|   v = {-3, -2, -1, 1, 2, 3}
+#|   w = -3..3
+#|   k = {-3, -2, 2, 3}
+#|   n = {-3, -2, 2, 3}
+#|   x = a + n*u
+#|   y = b + n*v
+#|   z = c + n*w + (fall == 2 and 2 or 0)
+#|   d = k*u
+#|   e = k*v
+#|   f = k*w
+#|   satz = fall == 1 and "passt auch: identisch" or "passt nicht: echt parallel"
+#|   bedingung: w != 0
+$g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$, $h: \vec x = \begin{pmatrix}{{x}}\\{{y}}\\{{z}}\end{pmatrix} + s \cdot \begin{pmatrix}{{d}}\\{{e}}\\{{f}}\end{pmatrix}$. Sind die Geraden identisch (**1**) oder echt parallel (**2**)?
+
+Nummer _[{{fall}}]
+#| loesung
+Punktprobe mit $({{x}} \mid {{y}} \mid {{z}})$ in $g$: Zeile 1 gibt $r = {{n}}$, Zeile 2 passt, Zeile 3 {{satz}}.
+```
+
+::: {.hint}
+Die Richtungen sind kollinear. Jetzt entscheidet die Punktprobe mit einem Stützpunkt.
+:::
+
+**Aufgabe 4** ★★ Fehlende Werte
+
+Für welche $p$ und $q$ sind die Richtungsvektoren $\vec u = \begin{pmatrix}3\\-6\\p\end{pmatrix}$ und $\vec v = \begin{pmatrix}-2\\q\\8\end{pmatrix}$ kollinear?
+
+```{math-exercise}
+#| label: k11-ger-la-4
+#| field-labels: p, q
+$p =$ _[-12]
+$q =$ _[4]
+```
+
+::: {.hint}
+Die erste Zeile ist vollständig: Sie liefert den Faktor.
+:::
+
+::: {.solution}
+$\vec v = -\frac23 \cdot \vec u$. Also $q = -\frac23 \cdot (-6) = 4$ und $-\frac23 \cdot p = 8$, $p = -12$.
+:::
+
+**Aufgabe 5** ★★ ⚡ Stromleitungen
+
+Leitung 1 verläuft entlang $g: \vec x = \begin{pmatrix}0\\0\\12\end{pmatrix} + r \cdot \begin{pmatrix}30\\40\\0\end{pmatrix}$. Leitung 2 läuft durch $A(10 \mid 0 \mid 12)$ und $B(70 \mid 80 \mid 12)$ (in m). Bestimme den Faktor $k$ mit $\overrightarrow{AB} = k \cdot \vec u$ und die Lage: **1** = identisch, **2** = echt parallel.
+
+```{math-exercise}
+#| label: k11-ger-la-5
+#| field-labels: k, Lage
+$k =$ _[2]
+Lage _[2]
+```
+
+::: {.hint}
+Erst die Richtungen vergleichen, dann eine Punktprobe.
+:::
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix}60\\80\\0\end{pmatrix} = 2 \cdot \vec u$. Punktprobe mit $A$: $30r = 10$ gibt $r = \frac13$, dann wäre $y = \frac{40}{3} \ne 0$. Echt parallel.
+:::
+
+**Aufgabe 6** ★★★ Identisch machen
+
+$g: \vec x = \begin{pmatrix}1\\2\\3\end{pmatrix} + r \cdot \begin{pmatrix}2\\-1\\4\end{pmatrix}$ und $h: \vec x = \begin{pmatrix}7\\a\\b\end{pmatrix} + s \cdot \begin{pmatrix}-4\\2\\-8\end{pmatrix}$. Für welche $a$ und $b$ sind die Geraden identisch?
+
+```{math-exercise}
+#| label: k11-ger-la-6
+#| field-labels: a, b
+$a =$ _[-1]
+$b =$ _[15]
+```
+
+::: {.hint}
+Die Richtungen passen schon. Was muss der Stützpunkt von $h$ erfüllen?
+:::
+
+::: {.solution}
+$(7 \mid a \mid b)$ muss auf $g$ liegen: $1 + 2r = 7$, $r = 3$. Also $a = -1$ und $b = 15$.
+:::
+
+## 2 · Schneiden oder windschief
+
+Sind die Richtungen **nicht** kollinear, treffen sich die Geraden in einem Punkt, oder sie laufen wie eine Brücke über eine Straße aneinander vorbei. Dann heißen sie **windschief**.
+
+::: {.merke}
+Richtungen nicht kollinear: $g$ und $h$ gleichsetzen.
+
+1. $r$ und $s$ aus zwei Zeilen berechnen
+2. in die dritte Zeile einsetzen
+3. wahr: **schneiden**, falsch: **windschief**
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gleichsetzen und prüfen"}
+$g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r \cdot \begin{pmatrix}1\\2\\1\end{pmatrix}$, $h: \vec x = \begin{pmatrix}6\\4\\1\end{pmatrix} + s \cdot \begin{pmatrix}-1\\2\\3\end{pmatrix}$
+
+::: {.schritt frage="Wie lauten die drei Gleichungen?"}
+I: $1 + r = 6 - s$; II: $2r = 4 + 2s$; III: $2 + r = 1 + 3s$
+:::
+
+::: {.schritt frage="Was liefern I und II?"}
+Aus II: $r = 2 + s$. In I: $3 + s = 6 - s$, also $s = 1{,}5$ und $r = 3{,}5$.
+:::
+
+::: {.schritt frage="Stimmt III?"}
+$5{,}5 = 5{,}5$ ✓. Die Geraden **schneiden** sich.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Zwei Zeilen lösen
+
+```{math-exercise}
+#| label: k11-ger-la-7
+#| field-labels: r, s
+#| zufall: |
+#|   p = -4..5
+#|   q = -4..5
+#|   a = -5..5
+#|   d = -5..5
+#|   b = a + p - q
+#|   c = d + q + p
+Beim Gleichsetzen entstehen I: ${{a}} + r = {{b}} + s$ und II: ${{c}} - r = {{d}} + s$. Bestimme $r$ und $s$.
+
+$r =$ _[{{p}}]
+$s =$ _[{{q}}]
+#| loesung
+Einsetzen oder Addieren liefert $r = {{p}}$ und $s = {{q}}$.
+```
+
+::: {.hint}
+Addiere die beiden Gleichungen: Ein Parameter fällt heraus.
+:::
+
+**Aufgabe 8** ★ Dritte Zeile prüfen
+
+Aus I und II folgt $r = 2$ und $s = -1$. Die dritte Zeile lautet $4 + 3r = 7 - 3s$. Berechne beide Seiten und gib die Lage an (**3** = schneiden, **4** = windschief).
+
+```{math-exercise}
+#| label: k11-ger-la-8
+#| field-labels: links, rechts, Lage
+links _[10]
+rechts _[10]
+Lage _[3]
+```
+
+::: {.hint}
+Sind beide Seiten gleich, gibt es einen gemeinsamen Punkt.
+:::
+
+::: {.solution}
+$4 + 6 = 10$ und $7 + 3 = 10$: wahr, die Geraden schneiden sich.
+:::
+
+**Aufgabe 9** ★★
+
+```{math-exercise}
+#| label: k11-ger-la-9
+#| zufall: |
+#|   fall = {3, 4}
+#|   p = -3..3
+#|   q = -3..3
+#|   m = -3..3
+#|   u = {1, 2}
+#|   v = {-2, -1, 1, 2}
+#|   w = -2..2
+#|   d = {-2, -1, 1, 2}
+#|   e = {-2, -1, 1, 2}
+#|   f = -2..2
+#|   k = {-2, -1, 1, 2, 3}
+#|   n = {-2, -1, 1, 2}
+#|   a = p - k*u
+#|   b = q - k*v
+#|   c = m - k*w
+#|   x = p - n*d
+#|   y = q - n*e
+#|   z = m - n*f + (fall == 4 and 3 or 0)
+#|   links = m
+#|   rechts = m + (fall == 4 and 3 or 0)
+#|   satz = fall == 3 and "wahr: Die Geraden schneiden sich" or "falsch: Die Geraden sind windschief"
+#|   bedingung: u*e - v*d != 0
+$g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$, $h: \vec x = \begin{pmatrix}{{x}}\\{{y}}\\{{z}}\end{pmatrix} + s \cdot \begin{pmatrix}{{d}}\\{{e}}\\{{f}}\end{pmatrix}$. Die Richtungen sind nicht kollinear. Schneiden sich die Geraden (**3**) oder sind sie windschief (**4**)?
+
+Nummer _[{{fall}}]
+#| loesung
+I und II liefern $r = {{k}}$, $s = {{n}}$. Zeile III: links ${{links}}$, rechts ${{rechts}}$. Das ist {{satz}}. Nummer {{fall}}.
+```
+
+::: {.hint}
+Setze gleich, löse zwei Zeilen und prüfe die dritte.
+:::
+
+**Aufgabe 10** ★★ Schnitt erzwingen
+
+$g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\1\\1\end{pmatrix}$, $h: \vec x = \begin{pmatrix}6\\1\\k\end{pmatrix} + s \cdot \begin{pmatrix}-1\\1\\2\end{pmatrix}$. Für welches $k$ schneiden sich die Geraden?
+
+```{math-exercise}
+#| label: k11-ger-la-10
+$k =$ _[2]
+```
+
+::: {.hint}
+Die ersten beiden Zeilen enthalten das Unbekannte $k$ nicht.
+:::
+
+::: {.solution}
+I: $1 + 2r = 6 - s$, II: $r = 1 + s$, also $s = 1$, $r = 2$. III: $4 = k + 2$, $k = 2$.
+:::
+
+**Aufgabe 11** ★★ ✈️ Flugrouten
+
+Zwei Flugrouten (in km): $g: \vec x = \begin{pmatrix}0\\0\\1\end{pmatrix} + r \cdot \begin{pmatrix}3\\4\\1\end{pmatrix}$ und $h: \vec x = \begin{pmatrix}9\\0\\2\end{pmatrix} + s \cdot \begin{pmatrix}0\\3\\0\end{pmatrix}$. Gib die Lage an (**3** = schneiden, **4** = windschief) und den Höhenunterschied an der Stelle, an der die Routen übereinander kreuzen.
+
+```{math-exercise}
+#| label: k11-ger-la-11
+#| field-labels: Lage, Höhenunterschied
+Lage _[4]
+Höhenunterschied _[2] km
+```
+
+::: {.hint}
+„Übereinander“ heißt: gleiche $x$- und $y$-Koordinate.
+:::
+
+::: {.solution}
+$3r = 9$, $r = 3$; $12 = 3s$, $s = 4$. Höhen: $4$ km und $2$ km. Windschief, $2$ km Unterschied.
+:::
+
+**Aufgabe 12** ★★★ Alle vier Fälle
+
+```{math-exercise}
+#| label: k11-ger-la-12
+#| zufall: |
+#|   fall = {1, 2, 3, 4}
+#|   p = -3..3
+#|   q = -3..3
+#|   m = -3..3
+#|   u = {1, 2}
+#|   v = {-2, -1, 1, 2}
+#|   w = {-2, -1, 1, 2}
+#|   i = {-2, -1, 1, 2}
+#|   j = {-2, -1, 1, 2}
+#|   h = {-2, -1, 1, 2}
+#|   t = {-3, -2, 2, 3}
+#|   k = {-2, -1, 1, 2, 3}
+#|   n = {-2, -1, 1, 2}
+#|   par = fall < 3
+#|   d = par and t*u or i
+#|   e = par and t*v or j
+#|   f = par and t*w or h
+#|   a = p - k*u
+#|   b = q - k*v
+#|   c = m - k*w
+#|   x = par and p or p - n*i
+#|   y = par and q or q - n*j
+#|   z = (par and m or m - n*h) + ((fall == 2 or fall == 4) and 3 or 0)
+#|   text = fall == 1 and "Richtungen kollinear, Punktprobe wahr: identisch" or (fall == 2 and "Richtungen kollinear, Punktprobe falsch: echt parallel" or (fall == 3 and "Richtungen nicht kollinear, Gleichungssystem lösbar: Schnitt" or "Richtungen nicht kollinear, Widerspruch: windschief"))
+#|   bedingung: u*j - v*i != 0
+$g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$, $h: \vec x = \begin{pmatrix}{{x}}\\{{y}}\\{{z}}\end{pmatrix} + s \cdot \begin{pmatrix}{{d}}\\{{e}}\\{{f}}\end{pmatrix}$. Wie liegen die Geraden zueinander? **1** = identisch, **2** = echt parallel, **3** = schneiden sich, **4** = windschief.
+
+Nummer _[{{fall}}]
+#| loesung
+{{text}}. Nummer {{fall}}.
+```
+
+::: {.hint}
+Frage zuerst: Sind die Richtungsvektoren kollinear?
+:::
+
+**Aufgabe 13** ⭐ Knobelaufgabe: Würfel
+
+Ein Würfel hat die Ecken $A(0 \mid 0 \mid 0)$, $B(4 \mid 0 \mid 0)$, $F(4 \mid 0 \mid 4)$, $G(4 \mid 4 \mid 4)$ und $H(0 \mid 4 \mid 4)$. Wie liegt die Gerade $AG$ a) zur Geraden $BH$, b) zur Geraden $BF$? **1** = identisch, **2** = echt parallel, **3** = schneiden sich, **4** = windschief.
+
+```{math-exercise}
+#| label: k11-ger-la-13
+#| field-labels: a, b
+a) _[3]
+b) _[4]
+```
+
+::: {.hint}
+Stelle alle drei Geradengleichungen auf.
+:::
+
+::: {.solution}
+a) Die Raumdiagonalen schneiden sich im Mittelpunkt $(2 \mid 2 \mid 2)$: 3. b) Auf $BF$ ist $x = 4$, $y = 0$; auf $AG$ ist $x = y$. Kein gemeinsamer Punkt, nicht parallel: 4.
+:::

@@ -1,0 +1,132 @@
+---
+title: "Test: Geraden im Raum"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+Trage jede Koordinate in ein eigenes Feld ein. Brüche gibst du als $a/b$ ein. „(ja/nein)“-Fragen beantwortest du mit ja oder nein.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Aufstellen** (3 P.): Gib zur Geraden durch $A(3 \mid -2 \mid 5)$ und $B(1 \mid 4 \mid 8)$ den Richtungsvektor $\overrightarrow{AB}$ an.
+
+```{math-exercise}
+#| label: k11-ger-t-1
+#| thema: klasse-11/06-geraden/01-geradengleichung
+#| field-labels: u1, u2, u3
+$u_1 =$ _[-2]
+$u_2 =$ _[6]
+$u_3 =$ _[3]
+```
+
+::: {.solution}
+$\overrightarrow{AB} = \begin{pmatrix}-2\\6\\3\end{pmatrix}$
+:::
+
+**Aufgabe 2 – Punkt berechnen** (3 P.): Welcher Punkt von $g: \vec x = \begin{pmatrix}5\\-1\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\3\\-4\end{pmatrix}$ gehört zu $r = -3$?
+
+```{math-exercise}
+#| label: k11-ger-t-2
+#| thema: klasse-11/06-geraden/01-geradengleichung
+#| field-labels: x, y, z
+$($_[-1]$\mid$_[-10]$\mid$_[14]$)$
+```
+
+::: {.solution}
+$(5 - 6 \mid -1 - 9 \mid 2 + 12) = (-1 \mid -10 \mid 14)$
+:::
+
+**Aufgabe 3 – Punktprobe** (2 P.): $g: \vec x = \begin{pmatrix}1\\2\\-1\end{pmatrix} + r \cdot \begin{pmatrix}3\\-1\\2\end{pmatrix}$. Liegen die Punkte auf $g$? (ja/nein) a) $P(13 \mid -2 \mid 7)$ b) $Q(-5 \mid 4 \mid -3)$
+
+```{math-exercise}
+#| label: k11-ger-t-3
+#| thema: klasse-11/06-geraden/01-geradengleichung
+#| mode: string
+#| field-labels: a, b
+a) _[ja]
+b) _[nein]
+```
+
+::: {.solution}
+a) $r = 4$ passt überall. b) $r = -2$: $y = 4$ passt, aber $z = -5 \ne -3$.
+:::
+
+**Aufgabe 4 – Lagebeziehungen** (3 P.): Gib jeweils die Nummer an: **1** = identisch, **2** = echt parallel, **3** = schneiden sich, **4** = windschief. Dabei ist $g: \vec x = \begin{pmatrix}1\\0\\1\end{pmatrix} + r \cdot \begin{pmatrix}1\\2\\-1\end{pmatrix}$.
+
+a) $h: \vec x = \begin{pmatrix}3\\4\\-1\end{pmatrix} + s \cdot \begin{pmatrix}-2\\-4\\2\end{pmatrix}$
+
+b) $k: \vec x = \begin{pmatrix}2\\0\\1\end{pmatrix} + s \cdot \begin{pmatrix}2\\4\\-2\end{pmatrix}$
+
+c) $m: \vec x = \begin{pmatrix}3\\4\\0\end{pmatrix} + s \cdot \begin{pmatrix}1\\0\\1\end{pmatrix}$
+
+```{math-exercise}
+#| label: k11-ger-t-4
+#| thema: klasse-11/06-geraden/02-lagebeziehungen
+#| field-labels: a, b, c
+a) _[1]
+b) _[2]
+c) _[4]
+```
+
+::: {.solution}
+a) Richtung $-2$-fach, $(3 \mid 4 \mid -1)$ gehört zu $r = 2$: identisch. b) Richtung $2$-fach, Punktprobe falsch: parallel. c) $1 + r = 3 + s$, $2r = 4$: $r = 2$, $s = 0$; Zeile 3: $-1 \ne 0$: windschief.
+:::
+
+**Aufgabe 5 – Schnittpunkt** (3 P.): $g: \vec x = \begin{pmatrix}2\\1\\0\end{pmatrix} + r \cdot \begin{pmatrix}1\\1\\2\end{pmatrix}$ und $h: \vec x = \begin{pmatrix}7\\2\\6\end{pmatrix} + s \cdot \begin{pmatrix}-1\\1\\0\end{pmatrix}$ schneiden sich. Berechne $S$.
+
+```{math-exercise}
+#| label: k11-ger-t-5
+#| thema: klasse-11/06-geraden/03-schnittpunkte
+#| field-labels: x, y, z
+$($_[5]$\mid$_[4]$\mid$_[6]$)$
+```
+
+::: {.solution}
+Zeile 3: $2r = 6$, $r = 3$; dann $s = 2$. $S(5 \mid 4 \mid 6)$.
+:::
+
+**Aufgabe 6 – Spurpunkt** (2 P.): Berechne den Spurpunkt von $g: \vec x = \begin{pmatrix}-3\\2\\8\end{pmatrix} + r \cdot \begin{pmatrix}1\\3\\-2\end{pmatrix}$ in der $xy$-Ebene.
+
+```{math-exercise}
+#| label: k11-ger-t-6
+#| thema: klasse-11/06-geraden/03-schnittpunkte
+#| field-labels: x, y
+$x =$ _[1]
+$y =$ _[14]
+```
+
+::: {.solution}
+$8 - 2r = 0$, $r = 4$: $(1 \mid 14 \mid 0)$.
+:::
+
+**Aufgabe 7 – Sachaufgabe 🚁** (4 P.): Ein Hubschrauber befindet sich zur Zeit $t$ (in min) bei $\vec x = \begin{pmatrix}1\\2\\0{,}2\end{pmatrix} + t \cdot \begin{pmatrix}2\\1\\0{,}3\end{pmatrix}$ (in km). In welcher Höhe ist er, wenn $x = 9$ ist, und nach wie vielen Minuten?
+
+```{math-exercise}
+#| label: k11-ger-t-7
+#| thema: klasse-11/06-geraden/03-schnittpunkte
+#| field-labels: Zeit, Höhe
+Zeit _[4] min
+Höhe _[1.4] km
+```
+
+::: {.solution}
+$1 + 2t = 9$, $t = 4$. Höhe $0{,}2 + 4 \cdot 0{,}3 = 1{,}4$ km.
+:::
+
+**Aufgabe 8 – Parameter bestimmen** (2 P.): Für welche $p$ und $q$ ist $h: \vec x = \begin{pmatrix}0\\0\\0\end{pmatrix} + s \cdot \begin{pmatrix}p\\6\\q\end{pmatrix}$ parallel oder identisch zu $g: \vec x = \begin{pmatrix}1\\1\\1\end{pmatrix} + r \cdot \begin{pmatrix}2\\-3\\5\end{pmatrix}$?
+
+```{math-exercise}
+#| label: k11-ger-t-8
+#| thema: klasse-11/06-geraden/02-lagebeziehungen
+#| field-labels: p, q
+$p =$ _[-4]
+$q =$ _[-10]
+```
+
+::: {.solution}
+Faktor $6 : (-3) = -2$: $p = -4$, $q = -10$.
+:::
+
+:::

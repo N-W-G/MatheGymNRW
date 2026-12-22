@@ -1,25 +1,51 @@
 ---
-title: "Geraden im Raum"
-description: "Parameterform einer Geraden, Punktprobe."
+title: "Geradengleichung und Punktprobe"
+description: "Parameterform aufstellen, Punkte berechnen, Punktprobe."
 engine: markdown
 ---
 
+## 1 · Die Parameterform aufstellen
+
+Ein Flugzeug auf geradem Kurs, ein gespanntes Seil, ein Laserstrahl: Eine Gerade im Raum legst du durch **einen Punkt** und **eine Richtung** fest. Es gibt dafür viele richtige Gleichungen. Deshalb steht in den Aufgaben, welchen Punkt und welchen Richtungsvektor du nehmen sollst.
+
 ::: {.merke}
-Eine Gerade im Raum wird durch einen **Stützvektor** $\vec p$ (Ortsvektor eines Punktes) und einen **Richtungsvektor** $\vec u$ beschrieben:
+Gerade mit **Stützvektor** $\vec p$ und **Richtungsvektor** $\vec u \ne \vec 0$:
 
 $$g: \vec x = \vec p + r \cdot \vec u, \quad r \in \mathbb{R}$$
 
-**Punktprobe**: Liegt $Q$ auf $g$? Setze $\vec q = \vec p + r\vec u$ und prüfe, ob **ein** $r$ alle drei Gleichungen erfüllt.
+Durch $A$ und $B$: $\vec p = \overrightarrow{OA}$, $\vec u = \overrightarrow{AB}$.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Gerade durch $A(1 \mid 0 \mid 2)$ und $B(3 \mid 4 \mid 2)$: Richtungsvektor $\overrightarrow{AB}$?
+::: {.schrittweise titel="Gerade durch zwei Punkte"}
+Stelle eine Gleichung der Geraden durch $A(2 \mid 1 \mid 3)$ und $B(5 \mid -1 \mid 4)$ auf.
+
+::: {.schritt frage="Welchen Stützvektor nimmst du?"}
+Den Ortsvektor von $A$: $\vec p = \begin{pmatrix}2\\1\\3\end{pmatrix}$
+:::
+
+::: {.schritt frage="Wie lautet der Richtungsvektor?"}
+Spitze minus Fuß: $\overrightarrow{AB} = \begin{pmatrix}3\\-2\\1\end{pmatrix}$
+:::
+
+::: {.schritt frage="Wie sieht die Gleichung aus?"}
+$g: \vec x = \begin{pmatrix}2\\1\\3\end{pmatrix} + r \cdot \begin{pmatrix}3\\-2\\1\end{pmatrix}$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+Gerade durch $A(1 \mid 0 \mid 2)$ und $B(3 \mid 4 \mid 2)$: Bestimme den Richtungsvektor $\vec u = \overrightarrow{AB}$.
 
 ```{math-exercise}
 #| label: k11-ger-1
 #| field-labels: u1, u2, u3
-_[2], _[4], _[0]
+$u_1 =$ _[2]
+$u_2 =$ _[4]
+$u_3 =$ _[0]
 ```
 
 ::: {.hint}
@@ -27,10 +53,133 @@ Spitze minus Fuß.
 :::
 
 ::: {.solution}
-$\vec u = (2, 4, 0)$.
+$\vec u = \begin{pmatrix}2\\4\\0\end{pmatrix}$
 :::
 
-**Aufgabe 2:** $g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r\begin{pmatrix}2\\4\\0\end{pmatrix}$. Welcher Punkt gehört zu $r = 3$?
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k11-ger-6
+#| field-labels: p1, p2, p3, u1, u2, u3
+#| zufall: |
+#|   a = -5..5
+#|   b = -5..5
+#|   c = -5..5
+#|   d = -6..6
+#|   e = -6..6
+#|   f = -6..6
+#|   u = d - a
+#|   v = e - b
+#|   w = f - c
+#|   bedingung: u != 0 and v != 0 and w != 0
+Gib die Gleichung $g: \vec x = \vec p + r \cdot \vec u$ der Geraden durch $A({{a}} \mid {{b}} \mid {{c}})$ und $B({{d}} \mid {{e}} \mid {{f}})$ an. Nimm $A$ als Stützpunkt und $\vec u = \overrightarrow{AB}$.
+
+$p_1 =$ _[{{a}}] $p_2 =$ _[{{b}}] $p_3 =$ _[{{c}}]
+
+$u_1 =$ _[{{u}}] $u_2 =$ _[{{v}}] $u_3 =$ _[{{w}}]
+#| loesung
+$\vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$
+```
+
+::: {.hint}
+Stützvektor ist der Ortsvektor von $A$, Richtungsvektor ist $B$ minus $A$.
+:::
+
+**Aufgabe 3** ★★ 📐 Seitenhalbierende
+
+Im Dreieck mit $A(1 \mid 2 \mid 0)$, $B(7 \mid 4 \mid 2)$ und $C(3 \mid 8 \mid 6)$ verläuft eine Gerade durch $A$ und den Mittelpunkt $M$ der Seite $BC$. Bestimme $M$ und den Richtungsvektor $\vec u = \overrightarrow{AM}$.
+
+```{math-exercise}
+#| label: k11-ger-7
+#| field-labels: M x, M y, M z, u1, u2, u3
+$M($_[5]$\mid$_[6]$\mid$_[4]$)$
+
+$u_1 =$ _[4]
+$u_2 =$ _[4]
+$u_3 =$ _[4]
+```
+
+::: {.hint}
+Mittelpunkt: je Koordinate den Durchschnitt bilden.
+:::
+
+::: {.solution}
+$M(5 \mid 6 \mid 4)$, $\overrightarrow{AM} = \begin{pmatrix}4\\4\\4\end{pmatrix}$
+:::
+
+**Aufgabe 4** ★★ 🚠 Seilbahn
+
+Eine Seilbahn fährt geradlinig und gleichmäßig von der Talstation $T(100 \mid 200 \mid 800)$ zur Bergstation $B(700 \mid 1000 \mid 1400)$ (in m) und braucht dafür $5$ Minuten. In $g: \vec x = \overrightarrow{OT} + t \cdot \vec u$ soll $t$ die Zeit in Minuten sein. Bestimme $\vec u$.
+
+```{math-exercise}
+#| label: k11-ger-8
+#| field-labels: u1, u2, u3
+$u_1 =$ _[120]
+$u_2 =$ _[160]
+$u_3 =$ _[120]
+```
+
+::: {.hint}
+Nach $t = 5$ soll die Kabine oben sein. Welcher Anteil von $\overrightarrow{TB}$ gehört zu einer Minute?
+:::
+
+::: {.solution}
+$\vec u = \frac15 \cdot \overrightarrow{TB} = \frac15 \cdot \begin{pmatrix}600\\800\\600\end{pmatrix} = \begin{pmatrix}120\\160\\120\end{pmatrix}$
+:::
+
+**Aufgabe 5** ★★★ Gleiche Gerade finden
+
+$g: \vec x = \begin{pmatrix}1\\2\\0\end{pmatrix} + r \cdot \begin{pmatrix}2\\-1\\3\end{pmatrix}$. Welche Gleichung beschreibt **dieselbe** Gerade? Gib die Nummer an.
+
+1. $\vec x = \begin{pmatrix}1\\2\\0\end{pmatrix} + s \cdot \begin{pmatrix}2\\1\\3\end{pmatrix}$
+2. $\vec x = \begin{pmatrix}3\\1\\0\end{pmatrix} + s \cdot \begin{pmatrix}2\\-1\\3\end{pmatrix}$
+3. $\vec x = \begin{pmatrix}3\\1\\3\end{pmatrix} + s \cdot \begin{pmatrix}-4\\2\\-6\end{pmatrix}$
+4. $\vec x = \begin{pmatrix}2\\-1\\3\end{pmatrix} + s \cdot \begin{pmatrix}1\\2\\0\end{pmatrix}$
+
+```{math-exercise}
+#| label: k11-ger-9
+Nummer _[3]
+```
+
+::: {.hint}
+Zwei Dinge müssen passen: die Richtung (ein Vielfaches) und der Stützpunkt (er muss auf $g$ liegen).
+:::
+
+::: {.solution}
+Nummer 3: Der Richtungsvektor ist das $(-2)$-Fache von $\vec u$, und $(3 \mid 1 \mid 3)$ gehört zu $r = 1$.
+:::
+
+## 2 · Punkte auf der Geraden berechnen
+
+Jeder Wert des **Parameters** $r$ liefert genau einen Punkt. Ist $r$ die Zeit, liest du so ab, wo sich ein Objekt gerade befindet.
+
+::: {.merke}
+$r$ einsetzen liefert den Punkt:
+
+- $r = 0$: Stützpunkt
+- $0 \le r \le 1$: Strecke $AB$ (bei $\vec u = \overrightarrow{AB}$)
+- $r \lt 0$: rückwärts über $A$ hinaus
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Parameter einsetzen und rückwärts suchen"}
+$g: \vec x = \begin{pmatrix}4\\1\\2\end{pmatrix} + r \cdot \begin{pmatrix}1\\3\\-2\end{pmatrix}$
+
+::: {.schritt frage="Welcher Punkt gehört zu r = −2?"}
+$\begin{pmatrix}4 - 2\\1 - 6\\2 + 4\end{pmatrix}$, also $P(2 \mid -5 \mid 6)$.
+:::
+
+::: {.schritt frage="Welcher Punkt hat x = 9?"}
+Aus $4 + r = 9$ folgt $r = 5$. Also $Q(9 \mid 16 \mid -8)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+$g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\4\\0\end{pmatrix}$. Welcher Punkt gehört zu $r = 3$?
 
 ```{math-exercise}
 #| label: k11-ger-2
@@ -39,14 +188,171 @@ $($_[7]$\mid$_[12]$\mid$_[2]$)$
 ```
 
 ::: {.hint}
-$1 + 3 \cdot 2$, …
+Setze den Parameter in jede Zeile ein.
 :::
 
 ::: {.solution}
-$(7 \mid 12 \mid 2)$.
+$(7 \mid 12 \mid 2)$
 :::
 
-**Aufgabe 3:** Liegt $Q(5 \mid 8 \mid 2)$ auf $g$ aus Aufgabe 2? Gib $r$ an.
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k11-ger-10
+#| field-labels: x, y, z
+#| zufall: |
+#|   a = -6..6
+#|   b = -6..6
+#|   c = -6..6
+#|   u = -4..4
+#|   v = -4..4
+#|   w = -4..4
+#|   k = {-4, -3, -2, 4, 5}
+#|   x = a + k*u
+#|   y = b + k*v
+#|   z = c + k*w
+#|   bedingung: u != 0 and v != 0 and w != 0
+$g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$. Welcher Punkt gehört zu $r = {{k}}$?
+
+$($_[{{x}}]$\mid$_[{{y}}]$\mid$_[{{z}}]$)$
+#| loesung
+Einsetzen von $r = {{k}}$ in jede Zeile: $({{x}} \mid {{y}} \mid {{z}})$
+```
+
+::: {.hint}
+Achte auf die Vorzeichen beim Multiplizieren.
+:::
+
+**Aufgabe 8** ★★
+
+```{math-exercise}
+#| label: k11-ger-11
+#| field-labels: r, y, z
+#| zufall: |
+#|   a = -5..5
+#|   b = -5..5
+#|   c = -5..5
+#|   u = {2, 3, 4, 5}
+#|   v = -4..4
+#|   w = -4..4
+#|   k = {-3, -2, 2, 3, 4, 5}
+#|   x = a + k*u
+#|   y = b + k*v
+#|   z = c + k*w
+#|   bedingung: v != 0 and w != 0
+Auf $g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$ liegt ein Punkt $P$ mit $x = {{x}}$. Bestimme $r$ und die anderen Koordinaten.
+
+$r =$ _[{{k}}]
+$y =$ _[{{y}}]
+$z =$ _[{{z}}]
+#| loesung
+Aus Zeile 1 folgt $r = {{k}}$. Eingesetzt: $y = {{y}}$, $z = {{z}}$.
+```
+
+::: {.hint}
+Die erste Zeile ist eine Gleichung für den Parameter.
+:::
+
+**Aufgabe 9** ★★ Besondere Punkte
+
+$g: \vec x = \overrightarrow{OA} + r \cdot \overrightarrow{AB}$ mit $A(1 \mid 2 \mid 3)$ und $B(5 \mid 0 \mid 7)$. Welcher Parameterwert liefert a) den Punkt $B$, b) den Mittelpunkt von $AB$, c) den Punkt, der entsteht, wenn man $B$ an $A$ spiegelt?
+
+```{math-exercise}
+#| label: k11-ger-12
+#| field-labels: a, b, c
+a) $r =$ _[1]
+b) $r =$ _[1/2]
+c) $r =$ _[-1]
+```
+
+::: {.hint}
+$r$ zählt, wie oft du $\overrightarrow{AB}$ von $A$ aus abträgst.
+:::
+
+::: {.solution}
+a) $r = 1$, b) $r = \frac12$, c) $r = -1$ (einmal rückwärts).
+:::
+
+**Aufgabe 10** ★★ 🛸 Drohne
+
+```{math-exercise}
+#| label: k11-ger-13
+#| field-labels: x, y, z, Zeit
+#| zufall: |
+#|   a = 1..9
+#|   b = 1..9
+#|   c = 1..5
+#|   u = 1..5
+#|   v = 1..5
+#|   w = 1..4
+#|   k = 4..9
+#|   m = 10..20
+#|   x = a + k*u
+#|   y = b + k*v
+#|   z = c + k*w
+#|   h = c + m*w
+Eine Drohne befindet sich zur Zeit $t$ (in s) bei $\vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + t \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$ (in m). Wo ist sie nach ${{k}}$ Sekunden? Nach wie vielen Sekunden erreicht sie die Höhe $z = {{h}}$?
+
+$($_[{{x}}]$\mid$_[{{y}}]$\mid$_[{{z}}]$)$
+
+Zeit: _[{{m}}] s
+#| loesung
+$t = {{k}}$ liefert $({{x}} \mid {{y}} \mid {{z}})$. Höhe: ${{c}} + t \cdot {{w}} = {{h}}$, also $t = {{m}}$.
+```
+
+::: {.hint}
+Die Höhe steht in der dritten Zeile.
+:::
+
+**Aufgabe 11** ★★★ Punkt mit vorgegebenem Abstand
+
+$A(2 \mid 1 \mid 0)$ und $B(8 \mid -5 \mid 3)$. Welcher Punkt $P$ der Strecke $AB$ ist $3$ Längeneinheiten von $A$ entfernt?
+
+```{math-exercise}
+#| label: k11-ger-14
+#| field-labels: x, y, z
+$($_[4]$\mid$_[-1]$\mid$_[1]$)$
+```
+
+::: {.hint}
+Wie lang ist die ganze Strecke? Welchen Parameterwert bekommt dann $P$?
+:::
+
+::: {.solution}
+$\left|\overrightarrow{AB}\right| = \sqrt{36 + 36 + 9} = 9$, also $r = \frac39 = \frac13$: $P(4 \mid -1 \mid 1)$.
+:::
+
+## 3 · Punktprobe
+
+Liegt ein Punkt auf der Geraden? Dann muss **ein und derselbe** Parameterwert alle drei Zeilen erfüllen.
+
+::: {.merke}
+**Punktprobe** für $Q$:
+
+1. $\vec q = \vec p + r \cdot \vec u$ aufschreiben
+2. $r$ aus einer Zeile bestimmen
+3. $r$ in den anderen Zeilen prüfen
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Liegt Q auf g?"}
+$g: \vec x = \begin{pmatrix}2\\0\\1\end{pmatrix} + r \cdot \begin{pmatrix}3\\1\\-1\end{pmatrix}$, $Q(11 \mid 3 \mid -1)$.
+
+::: {.schritt frage="Welches r folgt aus Zeile 1?"}
+$2 + 3r = 11$, also $r = 3$.
+:::
+
+::: {.schritt frage="Passen Zeile 2 und 3?"}
+Zeile 2: $0 + 3 = 3$ ✓. Zeile 3: $1 - 3 = -2 \ne -1$. $Q$ liegt **nicht** auf $g$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★
+
+Liegt $Q(5 \mid 8 \mid 2)$ auf $g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\4\\0\end{pmatrix}$? Er liegt darauf. Gib $r$ an.
 
 ```{math-exercise}
 #| label: k11-ger-3
@@ -54,41 +360,158 @@ $r =$ _[2]
 ```
 
 ::: {.hint}
-$1 + 2r = 5$; prüfe die anderen Koordinaten.
+Nimm eine Zeile, in der der Parameter vorkommt.
 :::
 
 ::: {.solution}
-$r = 2$ passt in allen drei Zeilen.
+$1 + 2r = 5$ liefert $r = 2$; Zeile 2 und 3 passen.
 :::
 
-**Aufgabe 4:** Liegt $R(3 \mid 4 \mid 5)$ auf $g$? (*ja* oder *nein*)
+**Aufgabe 13** ★
+
+Liegt $R(3 \mid 4 \mid 5)$ auf der Geraden $g$ aus Aufgabe 12? (ja/nein)
 
 ```{math-exercise}
 #| label: k11-ger-4
 #| mode: string_ci
-__[nein]
+_[nein]
 ```
 
 ::: {.hint}
-z-Koordinate ist immer 2.
+Sieh dir die dritte Zeile an.
 :::
 
 ::: {.solution}
-nein.
+nein: Auf $g$ ist immer $z = 2$.
 :::
 
-**Aufgabe 5:** ⭐ Wo durchstößt $h: \vec x = \begin{pmatrix}2\\1\\4\end{pmatrix} + s\begin{pmatrix}1\\1\\-2\end{pmatrix}$ die $xy$-Ebene ($z = 0$)?
+**Aufgabe 14** ★★
 
 ```{math-exercise}
-#| label: k11-ger-5
-#| field-labels: x, y, z
-$($_[4]$\mid$_[3]$\mid$_[0]$)$
+#| label: k11-ger-15
+#| mode: string
+#| zufall: |
+#|   a = -4..4
+#|   b = -4..4
+#|   c = -4..4
+#|   u = 1..4
+#|   v = -4..4
+#|   w = -4..4
+#|   k = {-3, -2, 2, 3, 4}
+#|   d = {0, 0, 1, -1, 2}
+#|   x = a + k*u
+#|   y = b + k*v
+#|   z = c + k*w
+#|   s = z + d
+#|   antw = d == 0 and "ja" or "nein"
+#|   satz = d == 0 and "passt auch" or "passt nicht"
+#|   bedingung: v != 0 and w != 0
+Liegt $Q({{x}} \mid {{y}} \mid {{s}})$ auf $g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$? (ja/nein)
+
+_[{{antw}}]
+#| loesung
+Zeile 1: $r = {{k}}$, Zeile 2 passt. Zeile 3 liefert $z = {{z}}$, bei $Q$ steht ${{s}}$: Das {{satz}}. Antwort: {{antw}}.
 ```
 
 ::: {.hint}
-$4 - 2s = 0$.
+Bestimme den Parameter aus der ersten Zeile und prüfe beide anderen.
+:::
+
+**Aufgabe 15** ★★
+
+```{math-exercise}
+#| label: k11-ger-16
+#| field-labels: p, q
+#| zufall: |
+#|   a = -6..6
+#|   b = -6..6
+#|   c = -6..6
+#|   u = {-3, -2, 2, 3}
+#|   v = -5..5
+#|   w = -5..5
+#|   k = {-4, -3, -2, 2, 3, 4}
+#|   x = a + k*u
+#|   y = b + k*v
+#|   z = c + k*w
+#|   bedingung: v != 0 and w != 0
+Der Punkt $Q({{x}} \mid p \mid q)$ liegt auf $g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$. Bestimme $p$ und $q$.
+
+$p =$ _[{{y}}]
+$q =$ _[{{z}}]
+#| loesung
+Zeile 1: $r = {{k}}$. Damit $p = {{y}}$ und $q = {{z}}$.
+```
+
+::: {.hint}
+Die erste Koordinate verrät den Parameter.
+:::
+
+**Aufgabe 16** ★★ 🔦 Laser
+
+Ein Laser startet in $(0 \mid 0 \mid 2)$ in Richtung $\begin{pmatrix}4\\3\\1\end{pmatrix}$. Welchen Sensor trifft er: **1** bei $S_1(20 \mid 15 \mid 8)$ oder **2** bei $S_2(24 \mid 18 \mid 8)$?
+
+```{math-exercise}
+#| label: k11-ger-17
+Sensor _[2]
+```
+
+::: {.hint}
+Mache für beide Sensoren eine Punktprobe.
 :::
 
 ::: {.solution}
-$s = 2$: $(4 \mid 3 \mid 0)$.
+$S_1$: $r = 5$, aber $2 + 5 = 7 \ne 8$. $S_2$: $r = 6$, $3 \cdot 6 = 18$, $2 + 6 = 8$ ✓. Sensor 2.
+:::
+
+**Aufgabe 17** ★★★ Strecke oder Gerade?
+
+```{math-exercise}
+#| label: k11-ger-18
+#| zufall: |
+#|   fall = {1, 2, 3}
+#|   a = -4..4
+#|   b = -4..4
+#|   c = -4..4
+#|   u = {-2, -1, 1, 2}
+#|   v = {-2, -1, 1, 2}
+#|   w = {-2, -1, 1, 2}
+#|   i = {1, 2, 3}
+#|   j = {-4, -2, 6, 8}
+#|   m = {1, 2, 3, 6, -2}
+#|   n = fall == 1 and i or (fall == 2 and j or m)
+#|   d = a + 4*u
+#|   e = b + 4*v
+#|   f = c + 4*w
+#|   x = a + n*u
+#|   y = b + n*v
+#|   z = c + n*w
+#|   s = z + (fall == 3 and 1 or 0)
+#|   text = fall == 1 and "liegt zwischen 0 und 1, alle Zeilen passen" or (fall == 2 and "liegt nicht zwischen 0 und 1, alle Zeilen passen" or "erfüllt die dritte Zeile nicht")
+Gegeben sind $A({{a}} \mid {{b}} \mid {{c}})$, $B({{d}} \mid {{e}} \mid {{f}})$ und $Q({{x}} \mid {{y}} \mid {{s}})$. Wo liegt $Q$? **1** = auf der Strecke $AB$, **2** = auf der Geraden $AB$, aber außerhalb der Strecke, **3** = nicht auf der Geraden.
+
+Nummer _[{{fall}}]
+#| loesung
+Aus Zeile 1 und 2 folgt $r = \frac{ {{n}} }{4}$. Dieser Wert {{text}}. Nummer {{fall}}.
+```
+
+::: {.hint}
+Stelle $\vec x = \overrightarrow{OA} + r \cdot \overrightarrow{AB}$ auf. Auf der Strecke liegt $Q$ nur für $0 \le r \le 1$.
+:::
+
+**Aufgabe 18** ⭐ Knobelaufgabe
+
+Welcher Punkt auf $g: \vec x = \begin{pmatrix}1\\7\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\-1\\3\end{pmatrix}$ hat gleich große $x$- und $y$-Koordinaten?
+
+```{math-exercise}
+#| label: k11-ger-19
+#| field-labels: x, y, z
+$($_[5]$\mid$_[5]$\mid$_[8]$)$
+```
+
+::: {.hint}
+Schreibe die ersten beiden Koordinaten als Terme mit dem Parameter und setze sie gleich.
+:::
+
+::: {.solution}
+$1 + 2r = 7 - r$ liefert $r = 2$: $(5 \mid 5 \mid 8)$.
 :::

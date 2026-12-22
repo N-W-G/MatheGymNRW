@@ -1,0 +1,431 @@
+---
+title: "Schnittpunkte und Spurpunkte"
+description: "Schnittpunkte, Spurpunkte und Sachaufgaben zu Geraden."
+engine: markdown
+---
+
+## 1 · Schnittpunkte berechnen
+
+Wenn sich zwei Geraden schneiden, willst du auch wissen, **wo**: Setze den gefundenen Parameter in eine der Gleichungen ein.
+
+::: {.merke}
+Schnittpunkt $S$:
+
+1. gleichsetzen, $r$ und $s$ bestimmen
+2. dritte Zeile prüfen
+3. $r$ in $g$ einsetzen (Probe: $s$ in $h$)
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wo schneiden sich g und h?"}
+$g: \vec x = \begin{pmatrix}0\\1\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\1\\0\end{pmatrix}$, $h: \vec x = \begin{pmatrix}4\\0\\5\end{pmatrix} + s \cdot \begin{pmatrix}1\\2\\-1\end{pmatrix}$
+
+::: {.schritt frage="Welche Gleichungen entstehen?"}
+I: $2r = 4 + s$; II: $1 + r = 2s$; III: $2 = 5 - s$
+:::
+
+::: {.schritt frage="Was liefern sie?"}
+III: $s = 3$. II: $r = 5$. I: $10 = 7$ ist falsch!
+:::
+
+::: {.schritt frage="Was bedeutet das?"}
+Kein Schnittpunkt: Die Geraden sind windschief. Ohne Probe in **allen** Zeilen darfst du $S$ nicht angeben.
+:::
+
+::: {.schritt frage="Und wenn h bei (7 | 0 | 5) startet?"}
+Dann gilt I: $10 = 10$ ✓ und $S(10 \mid 6 \mid 2)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+$g: \vec x = \begin{pmatrix}1\\1\\0\end{pmatrix} + r \cdot \begin{pmatrix}2\\0\\1\end{pmatrix}$, $h: \vec x = \begin{pmatrix}7\\3\\1\end{pmatrix} + s \cdot \begin{pmatrix}2\\2\\-1\end{pmatrix}$. Beim Gleichsetzen ergibt sich $r = 2$ und $s = -1$. Bestimme $S$.
+
+```{math-exercise}
+#| label: k11-ger-sp-1
+#| field-labels: x, y, z
+$($_[5]$\mid$_[1]$\mid$_[2]$)$
+```
+
+::: {.hint}
+Einer der beiden Parameterwerte genügt.
+:::
+
+::: {.solution}
+$r = 2$ in $g$: $S(5 \mid 1 \mid 2)$. Probe mit $s = -1$ in $h$ liefert denselben Punkt.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k11-ger-sp-2
+#| field-labels: x, y, z
+#| zufall: |
+#|   p = -5..6
+#|   b = -5..5
+#|   c = -5..5
+#|   d = {-3, -2, -1, 1, 2, 3}
+#|   e = {-3, -2, -1, 1, 2, 3}
+#|   f = {-3, -2, -1, 1, 2, 3}
+#|   n = {-3, -2, -1, 1, 2, 3}
+#|   x = p - n*d
+#|   y = b - n*e
+#|   z = c - n*f
+$g: \vec x = \begin{pmatrix}0\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}1\\0\\0\end{pmatrix}$, $h: \vec x = \begin{pmatrix}{{x}}\\{{y}}\\{{z}}\end{pmatrix} + s \cdot \begin{pmatrix}{{d}}\\{{e}}\\{{f}}\end{pmatrix}$ schneiden sich. Bestimme $S$.
+
+$($_[{{p}}]$\mid$_[{{b}}]$\mid$_[{{c}}]$)$
+#| loesung
+Zeile 2 liefert $s = {{n}}$. Einsetzen in $h$: $({{p}} \mid {{b}} \mid {{c}})$.
+```
+
+::: {.hint}
+Auf $g$ sind zwei Koordinaten fest. Damit findest du den Parameter von $h$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k11-ger-sp-3
+#| field-labels: x, y, z
+#| zufall: |
+#|   p = -4..4
+#|   q = -4..4
+#|   m = -4..4
+#|   u = {1, 2, 3}
+#|   v = {-2, -1, 1, 2}
+#|   w = -3..3
+#|   d = {-2, -1, 1, 2}
+#|   e = {-3, -2, -1, 1, 2, 3}
+#|   f = -3..3
+#|   k = {-2, -1, 1, 2, 3}
+#|   n = {-2, -1, 1, 2, 3}
+#|   a = p - k*u
+#|   b = q - k*v
+#|   c = m - k*w
+#|   x = p - n*d
+#|   y = q - n*e
+#|   z = m - n*f
+#|   bedingung: u*e - v*d != 0
+$g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$ und $h: \vec x = \begin{pmatrix}{{x}}\\{{y}}\\{{z}}\end{pmatrix} + s \cdot \begin{pmatrix}{{d}}\\{{e}}\\{{f}}\end{pmatrix}$ schneiden sich. Berechne den Schnittpunkt.
+
+$($_[{{p}}]$\mid$_[{{q}}]$\mid$_[{{m}}]$)$
+#| loesung
+$r = {{k}}$, $s = {{n}}$, also $S({{p}} \mid {{q}} \mid {{m}})$.
+```
+
+::: {.hint}
+Löse zwei Zeilen nach beiden Parametern und setze dann in eine Gerade ein.
+:::
+
+**Aufgabe 4** ★★ 🏗️ Stahlstreben
+
+Eine Strebe verbindet $(0 \mid 0 \mid 0)$ mit $(6 \mid 6 \mid 3)$, eine zweite $(6 \mid 0 \mid 1)$ mit $(0 \mid 6 \mid 2)$ (in m). In welchem Punkt berühren sie sich?
+
+```{math-exercise}
+#| label: k11-ger-sp-4
+#| field-labels: x, y, z
+$($_[3]$\mid$_[3]$\mid$_[1.5]$)$
+```
+
+::: {.hint}
+Stelle für jede Strebe eine Geradengleichung auf.
+:::
+
+::: {.solution}
+$r \cdot \begin{pmatrix}6\\6\\3\end{pmatrix} = \begin{pmatrix}6\\0\\1\end{pmatrix} + s \cdot \begin{pmatrix}-6\\6\\1\end{pmatrix}$ liefert $r = s = \frac12$; Zeile 3: $1{,}5 = 1{,}5$ ✓. $S(3 \mid 3 \mid 1{,}5)$.
+:::
+
+**Aufgabe 5** ★★★ Schwerpunkt
+
+Dreieck $A(0 \mid 0 \mid 0)$, $B(6 \mid 0 \mid 3)$, $C(3 \mid 9 \mid 6)$. Berechne den Schnittpunkt $S$ der Seitenhalbierenden durch $A$ und durch $B$. Gib außerdem den Parameterwert $r$ von $S$ auf $g: \vec x = r \cdot \overrightarrow{AM_a}$ an ($M_a$ = Mitte von $BC$).
+
+```{math-exercise}
+#| label: k11-ger-sp-5
+#| field-labels: x, y, z, r
+$($_[3]$\mid$_[3]$\mid$_[3]$)$
+
+$r =$ _[2/3]
+```
+
+::: {.hint}
+Eine Seitenhalbierende geht von einer Ecke zur Mitte der Gegenseite.
+:::
+
+::: {.solution}
+$M_a(4{,}5 \mid 4{,}5 \mid 4{,}5)$, $M_b(1{,}5 \mid 4{,}5 \mid 3)$. $g: r \cdot \begin{pmatrix}4{,}5\\4{,}5\\4{,}5\end{pmatrix}$, $h: \begin{pmatrix}6\\0\\3\end{pmatrix} + s \cdot \begin{pmatrix}-4{,}5\\4{,}5\\0\end{pmatrix}$. Zeile 3: $4{,}5r = 3$, $r = \frac23$, $S(3 \mid 3 \mid 3)$.
+:::
+
+## 2 · Spurpunkte: Wo trifft die Gerade eine Koordinatenebene?
+
+Wo landet das Flugzeug, wo trifft der Lichtstrahl den Boden? Gesucht ist der Punkt, an dem die Gerade eine **Koordinatenebene** durchstößt.
+
+::: {.merke}
+In der Ebene ist eine Koordinate $0$:
+
+- $xy$-Ebene: $z = 0$
+- $xz$-Ebene: $y = 0$
+- $yz$-Ebene: $x = 0$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Spurpunkt berechnen"}
+Wo durchstößt $g: \vec x = \begin{pmatrix}1\\4\\6\end{pmatrix} + r \cdot \begin{pmatrix}2\\1\\-3\end{pmatrix}$ die $xy$-Ebene?
+
+::: {.schritt frage="Welche Koordinate ist null?"}
+$z = 0$: $6 - 3r = 0$, also $r = 2$.
+:::
+
+::: {.schritt frage="Und der Punkt?"}
+$r = 2$ einsetzen: $S(5 \mid 6 \mid 0)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+Wo durchstößt $h: \vec x = \begin{pmatrix}2\\1\\4\end{pmatrix} + s \cdot \begin{pmatrix}1\\1\\-2\end{pmatrix}$ die $xy$-Ebene?
+
+```{math-exercise}
+#| label: k11-ger-5
+#| field-labels: x, y, z
+$($_[4]$\mid$_[3]$\mid$_[0]$)$
+```
+
+::: {.hint}
+In dieser Ebene ist die dritte Koordinate null.
+:::
+
+::: {.solution}
+$4 - 2s = 0$, $s = 2$: $(4 \mid 3 \mid 0)$.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k11-ger-sp-6
+#| field-labels: x, y, z
+#| zufall: |
+#|   v = {-3, -2, -1, 1, 2, 3}
+#|   k = {-4, -3, -2, 2, 3, 4}
+#|   b = -k*v
+#|   a = -5..5
+#|   c = -5..5
+#|   u = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   w = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   x = a + k*u
+#|   z = c + k*w
+Berechne den Spurpunkt von $g: \vec x = \begin{pmatrix}{{a}}\\{{b}}\\{{c}}\end{pmatrix} + r \cdot \begin{pmatrix}{{u}}\\{{v}}\\{{w}}\end{pmatrix}$ in der $xz$-Ebene.
+
+$($_[{{x}}]$\mid$_[0]$\mid$_[{{z}}]$)$
+#| loesung
+$y = 0$ liefert $r = {{k}}$: $({{x}} \mid 0 \mid {{z}})$.
+```
+
+::: {.hint}
+In der $xz$-Ebene ist $y = 0$.
+:::
+
+**Aufgabe 8** ★★ Drei Ebenen
+
+$g: \vec x = \begin{pmatrix}4\\6\\2\end{pmatrix} + r \cdot \begin{pmatrix}-2\\-2\\1\end{pmatrix}$. Bei welchem $r$ trifft $g$ a) die $xy$-Ebene, b) die $xz$-Ebene, c) die $yz$-Ebene?
+
+```{math-exercise}
+#| label: k11-ger-sp-7
+#| field-labels: a, b, c
+a) $r =$ _[-2]
+b) $r =$ _[3]
+c) $r =$ _[2]
+```
+
+::: {.hint}
+Setze jeweils die passende Koordinate null.
+:::
+
+::: {.solution}
+a) $2 + r = 0$, b) $6 - 2r = 0$, c) $4 - 2r = 0$.
+:::
+
+**Aufgabe 9** ★★ 🛬 Landeanflug
+
+Ein Flugzeug ist bei $(2 \mid 5 \mid 1{,}2)$ (in km) und fliegt pro Minute um $\begin{pmatrix}3\\4\\-0{,}3\end{pmatrix}$ weiter. Nach wie vielen Minuten setzt es auf ($z = 0$), und wo?
+
+```{math-exercise}
+#| label: k11-ger-sp-8
+#| field-labels: Zeit, x, y
+Zeit _[4] min
+$x =$ _[14]
+$y =$ _[21]
+```
+
+::: {.hint}
+Die Landebahn liegt in der $xy$-Ebene.
+:::
+
+::: {.solution}
+$1{,}2 - 0{,}3t = 0$, $t = 4$: $(14 \mid 21 \mid 0)$.
+:::
+
+**Aufgabe 10** ★★★ Rückwärts
+
+$g: \vec x = \begin{pmatrix}1\\2\\6\end{pmatrix} + r \cdot \begin{pmatrix}2\\-1\\c\end{pmatrix}$ durchstößt die $xy$-Ebene in $S(7 \mid y \mid 0)$. Bestimme $c$ und $y$.
+
+```{math-exercise}
+#| label: k11-ger-sp-9
+#| field-labels: c, y
+$c =$ _[-2]
+$y =$ _[-1]
+```
+
+::: {.hint}
+Die $x$-Koordinate von $S$ verrät den Parameter.
+:::
+
+::: {.solution}
+$1 + 2r = 7$, $r = 3$. $6 + 3c = 0$, $c = -2$; $y = 2 - 3 = -1$.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Punktprobe, Schnittpunkt, Spurpunkt oder Abstand? Du wählst das Werkzeug.
+
+::: {.merke}
+Bewegung: $\vec x = \vec p + t \cdot \vec v$ mit der Zeit $t$.
+
+- Bahnen kreuzen sich: **verschiedene** Parameter
+- Zusammenstoß: gleicher Ort zur **gleichen** Zeit
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Treffen sich die beiden?"}
+Boot 1: $\vec x = \begin{pmatrix}0\\0\\0\end{pmatrix} + t \cdot \begin{pmatrix}3\\2\\0\end{pmatrix}$, Boot 2: $\vec x = \begin{pmatrix}12\\0\\0\end{pmatrix} + t \cdot \begin{pmatrix}-1\\2\\0\end{pmatrix}$.
+
+::: {.schritt frage="Wo kreuzen sich die Bahnen?"}
+$3r = 12 - s$ und $2r = 2s$ liefern $r = s = 3$: Punkt $(9 \mid 6 \mid 0)$.
+:::
+
+::: {.schritt frage="Stoßen sie zusammen?"}
+Beide sind zur Zeit $t = 3$ dort. Sie müssen ausweichen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★★ ✈️ Kreuzende Flugzeuge
+
+Flugzeug 1: $\vec x = \begin{pmatrix}0\\0\\4\end{pmatrix} + t \cdot \begin{pmatrix}4\\3\\0\end{pmatrix}$, Flugzeug 2: $\vec x = \begin{pmatrix}22\\3\\4\end{pmatrix} + t \cdot \begin{pmatrix}-2\\3\\0\end{pmatrix}$ ($t$ in min). Wo kreuzen sich die Bahnen, und nach wie vielen Minuten ist jedes Flugzeug dort?
+
+```{math-exercise}
+#| label: k11-ger-sp-10
+#| field-labels: x, y, z, Flugzeug 1, Flugzeug 2
+$($_[16]$\mid$_[12]$\mid$_[4]$)$
+
+Flugzeug 1: _[4] min
+Flugzeug 2: _[3] min
+```
+
+::: {.hint}
+Nimm zum Gleichsetzen zwei verschiedene Parameter.
+:::
+
+::: {.solution}
+$4r = 22 - 2s$, $3r = 3 + 3s$ liefern $r = 4$, $s = 3$: $(16 \mid 12 \mid 4)$. Kein Zusammenstoß.
+:::
+
+**Aufgabe 12** ★★ 🌊 U-Boot
+
+Ein U-Boot taucht von $(10 \mid 20 \mid -180)$ geradlinig auf und bewegt sich pro Minute um $\begin{pmatrix}2\\6\\9\end{pmatrix}$ (in m). Wo erreicht es die Wasseroberfläche, und wie lang ist der Weg bis dahin?
+
+```{math-exercise}
+#| label: k11-ger-sp-11
+#| field-labels: x, y, z, Weg
+$($_[50]$\mid$_[140]$\mid$_[0]$)$
+
+Weg _[220] m
+```
+
+::: {.hint}
+Die Wasseroberfläche ist die $xy$-Ebene. Für den Weg brauchst du den Betrag.
+:::
+
+::: {.solution}
+$-180 + 9t = 0$, $t = 20$: $(50 \mid 140 \mid 0)$. Weg: $20 \cdot \sqrt{4 + 36 + 81} = 220$ m.
+:::
+
+**Aufgabe 13** ★★ 🌞 Schatten
+
+Ein senkrechter Mast reicht von $(3 \mid 2 \mid 0)$ bis $(3 \mid 2 \mid 6)$ (in m). Sonnenstrahlen verlaufen in Richtung $\begin{pmatrix}2\\1\\-3\end{pmatrix}$. Wie lang ist der Schatten auf dem Boden? Runde auf zwei Nachkommastellen.
+
+```{math-exercise}
+#| label: k11-ger-sp-12
+#| mode: numeric
+#| tolerance: 0.01
+_[4.47] m
+```
+
+::: {.hint}
+Der Strahl durch die Mastspitze trifft den Boden am Ende des Schattens.
+:::
+
+::: {.solution}
+$6 - 3r = 0$, $r = 2$: Schattenende $(7 \mid 4 \mid 0)$. Länge $\sqrt{4^2 + 2^2} = \sqrt{20} \approx 4{,}47$ m.
+:::
+
+**Aufgabe 14** ★★ 🚇 Tunnelbau
+
+Ein Tunnel wird geradlinig von $A(0 \mid 0 \mid 0)$ nach $B(300 \mid 400 \mid 0)$ (in m) gebohrt, jeden Tag $5$ m. Wie viele Tage dauert es, und wo ist der Bohrkopf nach $30$ Tagen?
+
+```{math-exercise}
+#| label: k11-ger-sp-13
+#| field-labels: Dauer, x, y
+Dauer _[100] Tage
+$x =$ _[90]
+$y =$ _[120]
+```
+
+::: {.hint}
+Wie lang ist die Strecke?
+:::
+
+::: {.solution}
+Länge $500$ m, also $100$ Tage. Nach $30$ Tagen sind es $\frac{3}{10}$ der Strecke: $(90 \mid 120 \mid 0)$.
+:::
+
+**Aufgabe 15** ★★★ 🛸 Drohnen-Show
+
+Drohne 1: $\vec x = \begin{pmatrix}0\\0\\10\end{pmatrix} + t \cdot \begin{pmatrix}2\\3\\1\end{pmatrix}$, Drohne 2: $\vec x = \begin{pmatrix}12\\1\\7\end{pmatrix} + t \cdot \begin{pmatrix}-2\\1\\2\end{pmatrix}$ ($t$ in s, Längen in m). Wie weit sind sie nach $3$ Sekunden voneinander entfernt?
+
+```{math-exercise}
+#| label: k11-ger-sp-14
+_[5] m
+```
+
+::: {.hint}
+Berechne zuerst beide Positionen zur selben Zeit.
+:::
+
+::: {.solution}
+$(6 \mid 9 \mid 13)$ und $(6 \mid 4 \mid 13)$: Abstand $5$ m.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe
+
+$g: \vec x = \begin{pmatrix}6\\5\\4\end{pmatrix} + r \cdot \begin{pmatrix}-2\\1\\-2\end{pmatrix}$. Wie weit sind die Spurpunkte in der $xy$- und in der $yz$-Ebene voneinander entfernt?
+
+```{math-exercise}
+#| label: k11-ger-sp-15
+Abstand _[3]
+```
+
+::: {.hint}
+Berechne beide Punkte nacheinander.
+:::
+
+::: {.solution}
+$xy$: $r = 2$, $(2 \mid 7 \mid 0)$. $yz$: $r = 3$, $(0 \mid 8 \mid -2)$. Abstand $\sqrt{4 + 1 + 4} = 3$.
+:::
