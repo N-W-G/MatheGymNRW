@@ -1,0 +1,397 @@
+---
+title: "Ableitungsregeln"
+description: "Potenz-, Faktor- und Summenregel sicher anwenden."
+engine: markdown
+---
+
+Die h-Methode ist mühsam. Zum Glück folgen die Ergebnisse einem Muster: Aus $x^2$ wird $2x$, aus $x^3$ wird $3x^2$. Daraus werden drei Regeln, mit denen du jede ganzrationale Funktion ableiten kannst.
+
+Terme gibst du so ein: `3x^2 - 4x`. Fasse vollständig zusammen.
+
+## 1 · Potenzregel
+
+::: {.merke}
+**Potenzregel:** $f(x) = x^n \Rightarrow f'(x) = n \cdot x^{n-1}$ (für $n = 1, 2, 3, \dots$). Konstante Funktionen haben die Ableitung $0$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Potenzregel"}
+Leite $f(x) = x^6$ ab.
+
+::: {.schritt frage="Was wandert nach vorne?"}
+Der Exponent $6$.
+:::
+
+::: {.schritt frage="Was passiert mit dem Exponenten?"}
+Er sinkt um $1$: $f'(x) = 6x^5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k11-abl-reg-1
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   n = 3..12
+#|   m = n - 1
+$f(x) = x^{ {{n}} }$
+
+$f'(x) =$ __[{{n}}*x^{{m}}]
+#| loesung
+$f'(x) = {{n}}x^{ {{m}} }$.
+```
+
+::: {.hint}
+Exponent nach vorne, dann um eins verkleinern.
+:::
+
+**Aufgabe 2** ★ Sonderfälle
+
+```{math-exercise}
+#| label: k11-abl-reg-2
+#| field-labels: a, b
+a) $f(x) = x$: $f'(x) =$ _[1]
+
+b) $g(x) = 17$: $g'(x) =$ _[0]
+```
+
+::: {.hint}
+Welche Steigung haben diese Geraden?
+:::
+
+::: {.solution}
+a) $1$ b) $0$
+:::
+
+**Aufgabe 3** ★★ Steigung an einer Stelle
+
+```{math-exercise}
+#| label: k11-abl-reg-3
+#| zufall: |
+#|   n = {3, 4, 5}
+#|   a = {-3, -2, -1, 2, 3}
+#|   m = n - 1
+#|   w = n * floor((a^m) + 0.5)
+#|   kl = a < 0 and "(" or ""
+#|   kr = a < 0 and ")" or ""
+Berechne für $f(x) = x^{ {{n}} }$ die Steigung an der Stelle $x = {{a}}$.
+
+$f'({{a}}) =$ _[{{w}}]
+#| loesung
+$f'(x) = {{n}}x^{ {{m}} }$, also $f'({{a}}) = {{n}} \cdot {{kl}}{{a}}{{kr}}^{ {{m}} } = {{w}}$.
+```
+
+::: {.hint}
+Negative Zahlen beim Potenzieren einklammern.
+:::
+
+**Aufgabe 4** ★★ Stellen gesucht
+
+```{math-exercise}
+#| label: k11-abl-reg-4
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 1..6
+#|   m = 3*a*a
+#|   u = -a
+An welchen Stellen hat $f(x) = x^3$ die Steigung ${{m}}$? Kleinere Stelle zuerst.
+
+$x_1 =$ _[{{u}}], $x_2 =$ _[{{a}}]
+#| loesung
+$3x^2 = {{m}}$ liefert $x = {{u}}$ oder $x = {{a}}$.
+```
+
+::: {.hint}
+Eine quadratische Gleichung hat oft zwei Lösungen.
+:::
+
+**Aufgabe 5** ★★★ Exponent gesucht
+
+```{math-exercise}
+#| label: k11-abl-reg-5
+#| field-labels: n, Steigung
+#| zufall: |
+#|   n = 3..9
+#|   m = n - 1
+#|   w = floor(n * 2^m + 0.5)
+Für $f(x) = x^n$ ist $f'(1) = {{n}}$. Bestimme $n$ und berechne $f'(2)$.
+
+$n =$ _[{{n}}], $f'(2) =$ _[{{w}}]
+#| loesung
+$f'(x) = nx^{n-1}$, also $f'(1) = n = {{n}}$. Dann ist $f'(2) = {{n}} \cdot 2^{ {{m}} } = {{w}}$.
+```
+
+::: {.hint}
+Was ergibt jede Potenz von $1$?
+:::
+
+## 2 · Faktor- und Summenregel
+
+::: {.merke}
+- **Faktorregel:** $(c \cdot g(x))' = c \cdot g'(x)$
+- **Summenregel:** $(g(x) + h(x))' = g'(x) + h'(x)$
+- Ein konstanter Summand fällt weg.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Summand für Summand"}
+Leite $f(x) = 4x^3 - 5x^2 + 7x - 2$ ab.
+
+::: {.schritt frage="Was wird aus 4x³?"}
+$4 \cdot 3x^2 = 12x^2$
+:::
+
+::: {.schritt frage="Was aus den anderen Summanden?"}
+$-10x$, dann $7$, und die $-2$ fällt weg.
+:::
+
+::: {.schritt frage="Alles zusammen?"}
+$f'(x) = 12x^2 - 10x + 7$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Faktor bleibt
+
+```{math-exercise}
+#| label: k11-abl-reg-6
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   c = 2..9
+#|   n = 3..6
+#|   d = c*n
+#|   m = n - 1
+$f(x) = {{c}}x^{ {{n}} }$
+
+$f'(x) =$ __[{{d}}*x^{{m}}]
+#| loesung
+$f'(x) = {{c}} \cdot {{n}}x^{ {{m}} } = {{d}}x^{ {{m}} }$.
+```
+
+::: {.hint}
+Der Vorfaktor wird mit dem Exponenten multipliziert.
+:::
+
+**Aufgabe 7** ★
+
+```{math-exercise}
+#| label: k11-abl-mm-2
+#| vars: x
+#| form: expanded
+#| field-labels: a, b, c
+a) $(x^4)' =$ __[4*x^3]
+
+b) $(3x^2 - 2x + 7)' =$ __[6*x - 2]
+
+c) $(0{,}5x^3)' =$ __[1.5*x^2]
+```
+
+::: {.hint}
+Leite Summand für Summand ab.
+:::
+
+::: {.solution}
+a) $4x^3$ b) $6x - 2$ c) $1{,}5x^2$
+:::
+
+**Aufgabe 8** ★★ Ganzrationale Funktion
+
+```{math-exercise}
+#| label: k11-abl-reg-7
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 2..6
+#|   b = 2..9
+#|   c = 2..9
+#|   d = 1..20
+#|   u = 3*a
+#|   v = 2*b
+$f(x) = {{a}}x^3 - {{b}}x^2 + {{c}}x + {{d}}$
+
+$f'(x) =$ __[{{u}}*x^2 - {{v}}*x + {{c}}]
+#| loesung
+$f'(x) = {{u}}x^2 - {{v}}x + {{c}}$, die Konstante ${{d}}$ fällt weg.
+```
+
+::: {.hint}
+Das Absolutglied hat keinen Einfluss auf die Steigung.
+:::
+
+**Aufgabe 9** ★★ Erst ausmultiplizieren
+
+```{math-exercise}
+#| label: k11-abl-reg-8
+#| vars: x
+#| form: expanded
+#| zufall: |
+#|   a = 1..6
+#|   b = 2..9
+#|   bedingung: abs(b - a) > 1
+#|   s = b - a
+#|   p = a*b
+#|   sz = s < 0 and "-" or "+"
+#|   sm = abs(s)
+$f(x) = (x - {{a}})(x + {{b}})$
+
+$f'(x) =$ __[2*x {{sz}} {{sm}}]
+#| loesung
+$f(x) = x^2 {{sz}} {{sm}}x - {{p}}$, also $f'(x) = 2x {{sz}} {{sm}}$.
+```
+
+::: {.hint}
+Die Klammern darfst du nicht einzeln ableiten.
+:::
+
+**Aufgabe 10** ★★★ Parameter bestimmen
+
+```{math-exercise}
+#| label: k11-abl-reg-9
+#| zufall: |
+#|   a = 2..6
+#|   x = 2..4
+#|   b = 1..9
+#|   m = 2*a*x + b
+Für $f(x) = ax^2 + {{b}}x$ gilt $f'({{x}}) = {{m}}$. Bestimme $a$.
+
+$a =$ _[{{a}}]
+#| loesung
+$f'(x) = 2ax + {{b}}$, also $2a \cdot {{x}} + {{b}} = {{m}}$ und damit $a = {{a}}$.
+```
+
+::: {.hint}
+Leite zuerst mit dem Buchstaben $a$ ab.
+:::
+
+## 3 · Ableitung in Anwendungen
+
+Jetzt nutzt du die Regeln, um Änderungsraten in Sachzusammenhängen zu berechnen.
+
+::: {.merke}
+Ist $f$ eine Größe über der Zeit, so ist $f'(t)$ ihre momentane Änderungsrate. Einheit: Einheit von $f$ pro Zeiteinheit.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Höhe und Geschwindigkeit"}
+Ein Ball hat nach $t$ Sekunden die Höhe $h(t) = -5t^2 + 20t + 2$ (in m). Wie schnell steigt er nach $1$ s?
+
+::: {.schritt frage="Was beschreibt die Ableitung?"}
+Die Geschwindigkeit: $h'(t) = -10t + 20$.
+:::
+
+::: {.schritt frage="Welchen Wert setzt du ein?"}
+$h'(1) = 10$, also $10$ m/s nach oben.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ 🏀 Ballwurf
+
+```{math-exercise}
+#| label: k11-abl-anw-1
+#| zufall: |
+#|   v = {15, 20, 25, 30}
+#|   t = 1..3
+#|   bedingung: 10*t < v
+#|   w = v - 10*t
+Ein Ball hat die Höhe $h(t) = -5t^2 + {{v}}t + 1$ (in m, $t$ in s). Wie groß ist seine Geschwindigkeit nach ${{t}}$ s?
+
+_[{{w}}] m/s
+#| loesung
+$h'(t) = -10t + {{v}}$, also $h'({{t}}) = {{w}}$ m/s.
+```
+
+::: {.hint}
+Erst ableiten, dann einsetzen.
+:::
+
+**Aufgabe 12** ★★ 🏀 Höchster Punkt
+
+```{math-exercise}
+#| label: k11-abl-anw-2
+#| field-labels: Zeit, Höhe
+#| zufall: |
+#|   t = 1..4
+#|   c = 1..5
+#|   v = 10*t
+#|   h = 5*t*t + c
+Ein Ball fliegt mit $h(t) = -5t^2 + {{v}}t + {{c}}$ (in m, $t$ in s). Wann ist er am höchsten, und wie hoch ist er dann?
+
+nach _[{{t}}] s, Höhe _[{{h}}] m
+#| loesung
+Oben ist die Geschwindigkeit null: $h'(t) = -10t + {{v}} = 0$, also $t = {{t}}$. Dann ist $h({{t}}) = {{h}}$ m.
+```
+
+::: {.hint}
+Im höchsten Punkt ist die Tangente waagerecht.
+:::
+
+**Aufgabe 13** ★★ 🏭 Grenzkosten
+
+```{math-exercise}
+#| label: k11-abl-anw-3
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   b = 10..40 schritt 5
+#|   x = 5..20
+#|   k = 500..900 schritt 100
+#|   g = 2*a*x + b
+Ein Betrieb hat bei $x$ hergestellten Stühlen die Kosten $K(x) = {{a}}x^2 + {{b}}x + {{k}}$ (in €). Die Grenzkosten sind $K'(x)$. Berechne sie bei ${{x}}$ Stühlen.
+
+_[{{g}}] € pro Stuhl
+#| loesung
+$K'(x) = {{2*a}}x + {{b}}$, also $K'({{x}}) = {{g}}$.
+```
+
+::: {.hint}
+Die Fixkosten spielen beim Ableiten keine Rolle.
+:::
+
+**Aufgabe 14** ★★★ 💧 Zulauf
+
+```{math-exercise}
+#| label: k11-abl-anw-4
+#| field-labels: Zeitpunkt, Volumen
+#| zufall: |
+#|   t = 4..9
+#|   c = 50..100 schritt 10
+#|   r = 6*t
+#|   v = c + 3*t*t
+In einem Becken befinden sich $V(t) = 3t^2 + {{c}}$ Liter ($t$ in Minuten). Wann fließen momentan ${{r}}$ Liter pro Minute zu, und wie viel ist dann im Becken?
+
+nach _[{{t}}] min, _[{{v}}] Liter
+#| loesung
+$V'(t) = 6t = {{r}}$, also $t = {{t}}$. Dann ist $V({{t}}) = {{v}}$ Liter.
+```
+
+::: {.hint}
+„Liter pro Minute“ ist eine Änderungsrate.
+:::
+
+**Aufgabe 15** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k11-abl-reg-10
+#| field-labels: a, b
+$f(x) = ax^2 + bx$ hat an der Stelle $1$ die Steigung $2$ und an der Stelle $3$ die Steigung $14$. Bestimme $a$ und $b$.
+
+$a =$ _[3], $b =$ _[-4]
+```
+
+::: {.hint}
+Du bekommst zwei Gleichungen mit zwei Unbekannten.
+:::
+
+::: {.solution}
+$f'(x) = 2ax + b$: $2a + b = 2$ und $6a + b = 14$. Subtrahieren: $4a = 12$, also $a = 3$ und $b = -4$.
+:::
