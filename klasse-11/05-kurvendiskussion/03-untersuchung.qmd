@@ -53,7 +53,7 @@ Der Graph ersetzt die Begründung nicht: Er zeigt, **was** herauskommen muss, di
 :::
 
 ::::: {.weg-python}
-Aus jedem Schritt wird eine Programmzeile. Führe das Programm aus und ordne jede Ausgabezeile einem Punkt im Merkkasten zu.
+Aus jedem Schritt wird eine Programmzeile.
 
 :::: {.py-aufgabe}
 Ergänze `steckbrief(f)`. Nullstellen sind fertig; fülle Hoch-, Tief- und Wendestellen.
@@ -84,6 +84,8 @@ assert b["hoch"] == [1] and b["tief"] == [3] and b["wende"] == [2], "x^3-6x^2+9x
 ::::
 
 :::: {.py-frei}
+Führe das Programm aus und ordne jede Ausgabezeile einem Punkt im Merkkasten zu.
+
 ```{pyodide-python}
 import sympy
 x = sympy.symbols('x', real=True)
@@ -194,46 +196,54 @@ Du brauchst $f$ nicht. Die Wendestelle ist der tiefste Punkt der Parabel $f'$.
 Ein Programm gibt für eine Funktion aus:
 
 ```text
-f'(x) = 0 bei:   x = -3   f''(-3) = -18   f(-3) = 32
 f'(x) = 0 bei:   x =  3   f''(3)  =  18   f(3)  = -76
+f'(x) = 0 bei:   x = -3   f''(-3) = -18   f(-3) = 32
 f''(x) = 0 bei:  x =  0   f'''(0) =   6   f(0)  = -22
 ```
 
 ```{math-exercise}
 #| label: k11-kurv-un-5
-#| field-labels: HP x, HP y, TP x, TP y, Schnitt y-Achse
+#| field-labels: HP x, HP y, TP x, TP y, Höhenunterschied
 $H($_[-3]$\mid$_[32]$)$, $\;T($_[3]$\mid$_[-76]$)$
 
-Schnitt mit der y-Achse bei $y =$ _[-22]
+Um wie viel liegt der Hochpunkt höher als der Tiefpunkt? _[108]
 ```
 
 ::: {.solution}
-Negatives $f''$ → Hochpunkt $(-3 \mid 32)$, positives → Tiefpunkt $(3 \mid -76)$. Die Zeile mit $x = 0$ liefert auch den y-Achsenabschnitt $-22$.
+Negatives $f''$ → Hochpunkt $(-3 \mid 32)$, positives → Tiefpunkt $(3 \mid -76)$. Höhenunterschied: $32 - (-76) = 108$.
 :::
 
 **Aufgabe 6** ★★★ Fehler im Programm
 
 ```text
 1  for s in loese(f1):
-2      if f2(s) > 0:
-3          print("Hochpunkt", s, f(s))
+2      if f1(s) > 0:
+3          print("Tiefpunkt", s, f(s))
 4      elif f2(s) < 0:
-5          print("Tiefpunkt", s, f(s))
+5          print("Hochpunkt", s, f(s))
 6      else:
 7          print("Vorzeichenwechsel prüfen", s)
 ```
 
+`f1` und `f2` sind die erste und zweite Ableitung von `f`.
+
 ```{math-exercise}
 #| label: k11-kurv-un-6
-#| field-labels: Zeile 3, Zeile 5
+#| field-labels: Zeile, richtige Funktion
 #| mode: string_ci
-Das Programm meldet für $f(x) = x^2$ bei $0$ einen „Hochpunkt“. Korrigiere es: Was muss stattdessen in Zeile 3 und in Zeile 5 stehen? (**HP** oder **TP**)
+Für $f(x) = x^2$ meldet das Programm bei $0$ „Vorzeichenwechsel prüfen“ statt „Tiefpunkt“.
 
-Zeile 3: _[TP], Zeile 5: _[HP]
+In welcher Zeile steckt der Fehler? _[2]
+
+Welche Funktion muss dort stehen (**f**, **f1** oder **f2**)? _[f2]
 ```
 
+::: {.hint}
+Welchen Wert hat jede Ableitung an einer Stelle, die die Schleife durchläuft?
+:::
+
 ::: {.solution}
-$f''(s) \gt 0$ bedeutet Linkskurve, also Tiefpunkt (Zeile 3); $f''(s) \lt 0$ Hochpunkt (Zeile 5).
+Zeile 2: An den Stellen aus `loese(f1)` ist `f1(s)` immer $0$. Über die Art entscheidet `f2(s)`.
 :::
 
 **Aufgabe 7** ★★★ 💊 Wirkstoff im Blut

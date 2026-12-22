@@ -42,13 +42,11 @@ $m = 1{,}375$, $f(1{,}375) \approx -0{,}11$. Neues Intervall $[1{,}375; 1{,}5]$.
 
 ::: {.weg-tr}
 1. Funktion speichern: {{< tr graph "x^2-2" >}}
-2. Für jede Mitte $f1(m)$ aufrufen und nur auf das **Vorzeichen** achten.
-3. Kontrolle mit dem eingebauten Suchverfahren: {{< tr solve "x^2-2=0" x >}}
+2. Für jede Mitte {{< tr funktion m >}} aufrufen und nur auf das **Vorzeichen** achten.
+3. Kontrolle: {{< tr solve "x^2-2=0" x >}} liefert die exakten Lösungen $\pm\sqrt{2}$, den Dezimalwert bekommst du mit {{< tr dezimal >}}. Im Intervall $[1; 2]$ liegt $\sqrt{2}$.
 :::
 
 ::::: {.weg-python}
-Führe das Programm aus: Wie verändert sich die Breite des Intervalls von Zeile zu Zeile?
-
 :::: {.py-aufgabe}
 Ergänze die Funktion `bisektion`: Sie halbiert, bis das Intervall schmaler als `genau` ist, und gibt die Mitte zurück.
 
@@ -72,6 +70,8 @@ assert abs(bisektion(lambda x: x**3 - 2*x - 5, 2, 3, 0.0001) - 2.09455) < 0.0001
 ::::
 
 :::: {.py-frei}
+Führe das Programm aus: Wie verändert sich die Breite des Intervalls von Zeile zu Zeile?
+
 ```{pyodide-python}
 def f(x):
     return x**2 - 2
@@ -243,14 +243,14 @@ $f(2{,}0625) \lt 0$, also wird $a = 2{,}0625$ und $b$ bleibt $2{,}125$.
 
 **Aufgabe 7** ★★★ 📦 Kiste
 
-Eine Kiste hat eine quadratische Grundfläche mit Seite $x$ (in dm), ist $x + 2$ hoch und soll 100 Liter fassen. Also ist eine Nullstelle von $f(x) = x^3 + 2x^2 - 100$ gesucht.
+Eine Kiste hat eine quadratische Grundfläche mit Seite $x$ (in dm), ist $x + 2$ hoch und soll 120 Liter fassen. Also ist eine Nullstelle von $f(x) = x^3 + 2x^2 - 120$ gesucht.
 
 ```{math-exercise}
 #| label: k11-kurv-bis-7
 #| field-labels: a, b
 Führe auf $[4; 5]$ **drei** Bisektionsschritte aus. In welchem Intervall liegt $x$ dann?
 
-$[$_[4]$;\,$_[4.125]$]$
+$[$_[4.25]$;\,$_[4.375]$]$
 ```
 
 ::: {.hint}
@@ -258,7 +258,7 @@ Nimm den Taschenrechner und achte nur auf das Vorzeichen von $f(m)$.
 :::
 
 ::: {.solution}
-$f(4{,}5) \gt 0$ → $[4; 4{,}5]$. $f(4{,}25) \gt 0$ → $[4; 4{,}25]$. $f(4{,}125) \gt 0$ → $[4; 4{,}125]$.
+$f(4{,}5) \gt 0$ → $[4; 4{,}5]$. $f(4{,}25) \lt 0$ → $[4{,}25; 4{,}5]$. $f(4{,}375) \gt 0$ → $[4{,}25; 4{,}375]$.
 :::
 
 ## 2 · Gradientenabstieg: den Tiefpunkt suchen
@@ -301,14 +301,12 @@ $K'(3) = -2$, $x_3 = 3{,}5$. Die Schritte werden von selbst kleiner und nähern 
 :::
 
 ::: {.weg-tr}
-Am CAS rechnest du mit der letzten Antwort weiter: erst $0$ eingeben, dann `ans` $- 0{,}25 \cdot 2 \cdot ($`ans` $- 4)$ und immer wieder enter drücken.
+Am CAS rechnest du mit der letzten Antwort weiter: erst $0$ eingeben, dann {{< tr ans >}} $- 0{,}25 \cdot 2 \cdot ($ {{< tr ans >}} $- 4)$ und immer wieder enter drücken.
 
 Kontrolle mit der eingebauten Minimumsuche: {{< tr fmin "(x-4)^2+3" x 0 10 menue=true >}}
 :::
 
 ::::: {.weg-python}
-Führe das Programm aus und beobachte, wie schnell sich $x$ dem Tiefpunkt nähert.
-
 :::: {.py-aufgabe}
 Ergänze `abstieg`: Sie führt `schritte` Schritte aus und gibt das letzte $x$ zurück. `df` ist die Ableitung.
 
@@ -334,6 +332,8 @@ assert abs(abstieg(lambda x: 4*x - 24, 2, 0.1, 100) - 6) < 0.001, "Andere Funkti
 ::::
 
 :::: {.py-frei}
+Führe das Programm aus und beobachte, wie schnell sich $x$ dem Tiefpunkt nähert.
+
 ```{pyodide-python}
 def K(x):
     return (x - 4)**2 + 3
@@ -471,7 +471,7 @@ B: Jeder Schritt multipliziert $x$ mit $-1{,}2$. Die Schrittweite ist zu groß.
 
 **Aufgabe 13** ★★★ Zwei Täler
 
-$f(x) = x^4 - 8x^2$ hat zwei Tiefpunkte. Der Gradientenabstieg läuft mit kleiner Schrittweite.
+$f(x) = x^4 - 8x^2$ hat zwei Tiefpunkte. Der Gradientenabstieg läuft mit der Schrittweite $\eta = 0{,}01$.
 
 ```{math-exercise}
 #| label: k11-kurv-gd-7

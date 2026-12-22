@@ -49,14 +49,13 @@ $f(1) = -2$, also $W(1 \mid -2)$. Die Steigung dort ist $f'(1) = -3$.
 :::
 
 ::: {.weg-tr}
-1. Erste Ableitung: {{< tr ableitung "x^3-3x^2" x >}}
-2. Diese noch einmal ableiten: {{< tr ableitung "3x^2-6x" x >}}
-3. Nullstelle: {{< tr solve "6x-6=0" x >}}
-4. Wendetangente in einem Schritt: {{< tr tangente "x^3-3x^2" x 1 menue=true >}}
+1. Zweite Ableitung: {{< tr zweite-ableitung "x^3-3x^2" x >}}
+2. Nullstelle: {{< tr solve "6x-6=0" x >}}
+3. Wendetangente in einem Schritt: {{< tr tangente "x^3-3x^2" x 1 menue=true >}}
 :::
 
 ::::: {.weg-python}
-Das Programm prüft den Vorzeichenwechsel von $f''$, indem es knapp links und knapp rechts einsetzt. Führe es aus: Was zeigen die beiden Vorzeichen?
+Das Programm prüft den Vorzeichenwechsel von $f''$, indem es knapp links und knapp rechts einsetzt.
 
 :::: {.py-aufgabe}
 Ergänze `wendestellen(f)`: Gib die Liste aller Stellen zurück, an denen $f''$ wirklich das Vorzeichen wechselt.
@@ -86,6 +85,8 @@ assert wendestellen(x**4) == [], "x^4 hat keine Wendestelle: f'' wechselt das Vo
 ::::
 
 :::: {.py-frei}
+Führe das Programm aus: Was zeigen die beiden Vorzeichen?
+
 ```{pyodide-python}
 import sympy
 x = sympy.symbols('x', real=True)
@@ -219,7 +220,7 @@ Ordne die Schritte zur Wendepunktsuche.
 
 A: Prüfen, ob $f''$ an der Stelle das Vorzeichen wechselt.
 
-B: Die Stelle in $f$ einsetzen.
+B: Nur für bestätigte Wendestellen den $y$-Wert berechnen.
 
 C: $f'$ und daraus $f''$ bilden.
 

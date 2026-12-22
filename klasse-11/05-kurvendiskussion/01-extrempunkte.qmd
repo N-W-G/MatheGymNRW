@@ -51,7 +51,7 @@ Kontrolle mit dem Graphen: {{< tr graph "x^3-3x^2" >}}
 :::
 
 ::::: {.weg-python}
-Das Programm macht genau dasselbe wie du von Hand: ableiten, Nullstellen suchen, je Intervall einen Testwert einsetzen. Führe es aus und vergleiche die Ausgabe mit deiner Rechnung.
+Das Programm macht genau dasselbe wie du von Hand: ableiten, Nullstellen suchen, je Intervall einen Testwert einsetzen.
 
 :::: {.py-aufgabe}
 Schreibe die Funktion `verhalten` fertig: Sie bekommt die Steigung an einem Testwert und gibt `"steigt"` oder `"fällt"` zurück. Mit „Prüfen“ läuft das Programm samt Tests.
@@ -80,6 +80,8 @@ assert verhalten(-3) == "fällt", "Bei negativer Steigung fällt f"
 ::::
 
 :::: {.py-frei}
+Führe das Programm aus und vergleiche die Ausgabe mit deiner Rechnung.
+
 ```{pyodide-python}
 import sympy
 x = sympy.symbols('x', real=True)
@@ -301,15 +303,13 @@ $f(-2) = 16$, $\;f(2) = -16$. **Ergebnis:** $H(-2 \mid 16)$, $\;T(2 \mid -16)$
 ::: {.weg-tr}
 1. Kandidaten: {{< tr solve "3x^2-12=0" x >}}
 2. Prüfen mit der Steigung der Ableitung, also $f''$: {{< tr ableitung-stelle "3x^2-12" x -2 menue=true >}} ergibt $-12$ → Hochpunkt.
-3. $y$-Werte: {{< tr graph "x^3-12x" >}}, dann $f1(-2)$ und $f1(2)$ aufrufen.
+3. $y$-Werte: {{< tr graph "x^3-12x" >}}, dann {{< tr funktion -2 >}} und {{< tr funktion 2 >}} aufrufen.
 4. Direkt auf einem Abschnitt suchen: {{< tr fmin "x^3-12x" x 0 4 >}} liefert die Stelle des Minimums.
 
 Ohne die Grenzen sucht das CAS das kleinste Ergebnis überhaupt – bei Funktionen dritten Grades gibt es das nicht.
 :::
 
 ::::: {.weg-python}
-Erst ausführen, dann die Ausgabe deuten: Welche Zeile ist der Hochpunkt, welche der Tiefpunkt?
-
 :::: {.py-aufgabe}
 Ergänze `extremstellen(f)`: Die Funktion gibt zwei Listen zurück, erst die Hochstellen, dann die Tiefstellen. Die erste Hälfte ist schon fertig.
 
@@ -338,6 +338,8 @@ assert extremstellen(x**3 + 3*x) == ([], []), "x^3+3x hat keine Extremstellen"
 ::::
 
 :::: {.py-frei}
+Erst ausführen, dann die Ausgabe deuten: Welche Zeile ist der Hochpunkt, welche der Tiefpunkt?
+
 ```{pyodide-python}
 import sympy
 x = sympy.symbols('x', real=True)
