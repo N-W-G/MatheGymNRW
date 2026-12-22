@@ -1,13 +1,401 @@
 ---
-title: "Umkehrfunktionen und ln"
-description: "Umkehrfunktionen bestimmen, Logarithmusfunktion und ihre Ableitung."
+title: "Umkehrfunktionen bestimmen"
+description: "Umkehrbarkeit prüfen, Umkehrterm, Definitions- und Wertemenge."
 engine: markdown
 ---
 
+Eine Funktion rechnet vorwärts: aus $x$ wird $y$. Die **Umkehrfunktion** beantwortet die Rückfrage: Welches $x$ gehört zu diesem $y$? Das geht nur, wenn die Antwort eindeutig ist.
+
+## 1 · Ist die Funktion umkehrbar?
+
 ::: {.merke}
-- Die **Umkehrfunktion** $\bar f$ macht $f$ rückgängig: $\bar f(f(x)) = x$. Ihr Graph ist die **Spiegelung** an der Geraden $y = x$.
-- Bestimmen: $y = f(x)$ nach $x$ auflösen, dann $x$ und $y$ tauschen.
-- $\ln x$ ist die Umkehrfunktion von $e^x$; $(\ln x)' = \frac1x$ für $x > 0$.
+- $f$ ist auf einem Intervall **umkehrbar**, wenn jeder Funktionswert nur einmal vorkommt.
+- Ausreichend: $f$ ist **streng monoton**, z. B. $f'(x) \gt 0$ überall (oder überall $\lt 0$).
+- Einzelne Stellen mit $f'(x) = 0$ ohne Vorzeichenwechsel schaden nicht.
+:::
+
+### Vorgemacht
+
+Ist $f(x) = x^3 + 2x$ auf ganz $\mathbb{R}$ umkehrbar?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Monotonie prüfen"}
+::: {.schritt frage="Welches Vorzeichen hat die Ableitung?"}
+$f'(x) = 3x^2 + 2 \ge 2 \gt 0$ für alle $x$.
+:::
+
+::: {.schritt}
+$f$ ist streng monoton steigend, jeder Wert kommt höchstens einmal vor: $f$ ist umkehrbar.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr ableitung "x^3+2*x" x >}} liefert $3x^2 + 2$.
+2. {{< tr graph "x^3+2*x" >}} zeigt: Jede waagerechte Gerade schneidet den Graphen nur einmal.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ein Programm kann die Monotonie an vielen Stellen **abtasten**. Das ist ein Indiz, kein Beweis. Ergänze die Prüfung: `True`, wenn die Werte immer steigen oder immer fallen.
+
+```{py-exercise}
+#| label: k13-umk-py-monoton
+def monoton(f, a, b, n):
+    h = (b - a) / n
+    werte = [f(a + i * h) for i in range(n + 1)]
+    steigt = True
+    faellt = True
+    for i in range(n):
+        # setze steigt bzw. faellt auf False, wenn die Werte dagegen sprechen
+        pass
+    return steigt or faellt
+
+print(monoton(lambda x: x**3 + 2*x, -3, 3, 60))
+
+## TESTS ##
+assert monoton(lambda x: x**3 + 2*x, -3, 3, 60) == True, "x^3+2x steigt"
+assert monoton(lambda x: 5 - x, 0, 4, 40) == True, "5 - x fällt"
+assert monoton(lambda x: x**2, -3, 3, 60) == False, "x^2 fällt und steigt"
+assert monoton(lambda x: x**2, 0, 3, 30) == True, "x^2 auf [0;3]"
+```
+::::
+
+:::: {.py-frei}
+Suche in der Ausgabe Funktionswerte, die doppelt vorkommen.
+
+```{pyodide-python}
+def f(x):
+    return x**2
+
+for x in range(-4, 5):
+    print(x, f(x))
+```
+Probiere danach `x**3`.
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1 ★ Umkehrbar oder nicht?**
+
+```{math-exercise}
+#| label: k13-umk-mon-1
+#| mode: string_ci
+#| field-labels: e^x, x^2+1, x^3-4, sin x
+Ist die Funktion auf ganz $\mathbb{R}$ umkehrbar? Antworte mit **j** oder **n**.
+
+$e^x$: _[j], $\;x^2 + 1$: _[n], $\;x^3 - 4$: _[j], $\;\sin x$: _[n]
+```
+
+::: {.hint}
+Stell dir eine waagerechte Gerade vor, die den Graphen schneidet.
+:::
+
+::: {.solution}
+$e^x$ und $x^3 - 4$ sind streng monoton. $x^2 + 1$ nimmt Werte zweimal an, $\sin x$ sogar unendlich oft.
+:::
+
+**Aufgabe 2 ★ 🎾 Höhe und Zeit**
+
+```{math-exercise}
+#| label: k13-umk-mon-2
+#| zufall: |
+#|   s = 1..4
+#|   v = 10*s
+Ein senkrecht hochgeschlagener Ball hat nach $t$ Sekunden die Höhe $h(t) = -5t^2 + {{v}}t$ (in m).
+
+Bis zu welchem Zeitpunkt $a$ (möglichst groß) gehört auf $[0; a]$ zu jeder Höhe genau ein Zeitpunkt?
+
+$a =$ _[{{s}}] s
+#| loesung
+$h'(t) = -10t + {{v}} \gt 0$ für $t \lt {{s}}$. Bis zum höchsten Punkt steigt $h$ streng, danach fällt der Ball durch dieselben Höhen.
+```
+
+::: {.hint}
+Wann wechselt die Bewegung die Richtung?
+:::
+
+**Aufgabe 3 ★★ Größtes Intervall um 0**
+
+```{math-exercise}
+#| label: k13-umk-mon-3
+#| field-labels: Anfang, Ende
+#| zufall: |
+#|   k = 1..6
+#|   c = 3*k*k
+#|   m = -k
+$f(x) = x^3 - {{c}}x$ soll auf einem möglichst großen Intervall um $0$ umkehrbar sein.
+
+von _[{{m}}] bis _[{{k}}]
+#| loesung
+$f'(x) = 3x^2 - {{c}} = 0$ bei $\pm {{k}}$. Dazwischen ist $f' \lt 0$, also $f$ streng fallend.
+```
+
+::: {.hint}
+Die Ränder liegen dort, wo die Steigung das Vorzeichen wechselt.
+:::
+
+**Aufgabe 4 ★★ Zweimal derselbe Wert**
+
+```{math-exercise}
+#| label: k13-umk-mon-4
+#| field-labels: kleinere, größere
+#| zufall: |
+#|   p = 2..6
+#|   q = 1..6
+#|   r = 2..7
+#|   bedingung: r != p
+#|   w = q + r*r
+#|   u = p - r
+#|   o = p + r
+Zeige, dass $f(x) = (x - {{p}})^2 + {{q}}$ nicht umkehrbar ist: Bestimme beide Stellen mit $f(x) = {{w}}$.
+
+kleinere Stelle: _[{{u}}], $\;$ größere Stelle: _[{{o}}]
+#| loesung
+$(x - {{p}})^2 = {{r*r}}$, also $x = {{p}} \pm {{r}}$: Zu ${{w}}$ gehören ${{u}}$ und ${{o}}$.
+```
+
+::: {.hint}
+Ziehe die Wurzel und vergiss die negative Lösung nicht.
+:::
+
+**Aufgabe 5 ★★★ Wahr oder falsch?**
+
+```{math-exercise}
+#| label: k13-umk-mon-5
+#| mode: string_ci
+#| field-labels: A, B, C, D
+Antworte mit **w** oder **f** (alle Funktionen sind auf einem Intervall stetig).
+
+A: Jede streng monotone Funktion ist umkehrbar. _[w]
+
+B: Bei jeder umkehrbaren, ableitbaren Funktion ist $f'(x) \neq 0$ überall. _[f]
+
+C: Hat $f$ im Inneren des Intervalls einen Hochpunkt, so ist $f$ dort nicht umkehrbar. _[w]
+
+D: Ist $f'(x) \gt 0$ auf zwei getrennten Intervallen, so ist $f$ auf beiden zusammen umkehrbar. _[f]
+```
+
+::: {.hint}
+Prüfe B mit einer bekannten Potenzfunktion. Zeichne für D zwei steigende Stücke.
+:::
+
+::: {.solution}
+A wahr. B falsch: $x^3$ ist umkehrbar, obwohl $f'(0) = 0$. C wahr: Werte knapp unter dem Hochpunkt kommen links und rechts vor. D falsch: Das zweite Stück kann Werte des ersten wiederholen, z. B. bei $-\frac1x$.
+:::
+
+## 2 · Den Umkehrterm bestimmen
+
+::: {.merke}
+1. $y = f(x)$ nach $x$ **auflösen**
+2. $x$ und $y$ **tauschen**: Das ist $\bar f(x)$.
+3. Kontrolle: $f(\bar f(x)) = x$
+:::
+
+### Vorgemacht
+
+Bestimme die Umkehrfunktion von $f(x) = e^{2x} - 1$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Auflösen und tauschen"}
+::: {.schritt frage="Was muss zuerst weg?"}
+$y + 1 = e^{2x}$
+:::
+
+::: {.schritt}
+Logarithmieren: $\ln(y + 1) = 2x$, also $x = \frac12 \ln(y + 1)$.
+:::
+
+::: {.schritt}
+Tauschen: $\bar f(x) = \frac12 \ln(x + 1)$ für $x \gt -1$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Erst tauschen, dann lösen: {{< tr solve "x=e^(2*y)-1" y >}} liefert $y = \frac{\ln(x+1)}{2}$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ohne Formel kann ein Rechner $\bar f(y)$ **suchen**: Bisektion für eine streng steigende Funktion auf $[a; b]$. Liegt $y$ außerhalb von $[f(a); f(b)]$, gibt es dort keine Lösung. Ergänze das Halbieren.
+
+```{py-exercise}
+#| label: k13-umk-py-suche
+from math import exp
+
+def umkehr(f, y, a, b, genau):
+    if y < f(a) or y > f(b):
+        return None
+    while b - a > genau:
+        m = (a + b) / 2
+        # ersetze a oder b durch m - und entferne das break
+        break
+    return (a + b) / 2
+
+print(umkehr(lambda x: exp(2*x) - 1, 5, 0, 3, 0.0001))
+
+## TESTS ##
+assert abs(umkehr(lambda x: exp(2*x) - 1, 5, 0, 3, 0.0001) - 0.89588) < 0.001, "e^(2x)-1 = 5"
+assert abs(umkehr(lambda x: x**3 + x, 10, 0, 5, 0.0001) - 2) < 0.001, "x^3+x = 10"
+assert umkehr(lambda x: x**3 + x, 500, 0, 5, 0.0001) is None, "außerhalb des Intervalls"
+assert abs(umkehr(lambda x: x**3 + x, 0, 0, 5, 0.0001)) < 0.001, "Lösung am linken Rand"
+```
+::::
+
+:::: {.py-frei}
+Die Probe mit einem anderen Paar: Was kommt bei `g(f(x))` heraus?
+
+```{pyodide-python}
+def f(x):
+    return 5 * x - 10
+
+def g(x):
+    return (x + 10) / 5
+
+for x in [-2, 0, 3, 7]:
+    print(x, f(x), g(f(x)))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6 ★ Linear**
+
+```{math-exercise}
+#| label: k13-umk-1
+#| vars: x
+Umkehrfunktion von $f(x) = 2x + 6$?
+
+$\bar f(x) =$ __[(x - 6)/2]
+```
+
+::: {.hint}
+$y = 2x + 6$ nach $x$ auflösen, dann tauschen.
+:::
+
+::: {.solution}
+$\bar f(x) = \frac{x - 6}{2}$.
+:::
+
+**Aufgabe 7 ★ Hin und zurück**
+
+```{math-exercise}
+#| label: k13-umk-3
+#| field-labels: ln, e
+Berechne $\ln(e^3)$ und $e^{\ln 7}$.
+
+$\ln(e^3) =$ _[3], $\;e^{\ln 7} =$ _[7]
+```
+
+::: {.hint}
+Funktion und Umkehrfunktion heben sich auf.
+:::
+
+::: {.solution}
+$3$ und $7$.
+:::
+
+**Aufgabe 8 ★★ Exponentialfunktion**
+
+```{math-exercise}
+#| label: k13-umk-2
+#| vars: x
+Umkehrfunktion von $f(x) = e^{x} + 1$?
+
+$\bar f(x) =$ __[ln(x - 1)]
+```
+
+::: {.hint}
+Bringe zuerst die e-Potenz allein auf eine Seite.
+:::
+
+::: {.solution}
+$\bar f(x) = \ln(x - 1)$ für $x \gt 1$.
+:::
+
+**Aufgabe 9 ★★ Logarithmusfunktion**
+
+```{math-exercise}
+#| label: k13-umk-term-4
+#| vars: x
+#| zufall: |
+#|   a = 1..6
+#|   b = 1..6
+Umkehrfunktion von $f(x) = \ln(x - {{a}}) + {{b}}$ (für $x \gt {{a}}$)?
+
+$\bar f(x) =$ __[e^(x - {{b}}) + {{a}}]
+#| loesung
+$y - {{b}} = \ln(x - {{a}})$, also $x = e^{y - {{b}}} + {{a}}$. Tauschen: $\bar f(x) = e^{x - {{b}}} + {{a}}$.
+```
+
+::: {.hint}
+Erst die Zahl außerhalb des Logarithmus wegrechnen, dann $e$ hoch beide Seiten. Eingabe z. B. e^(x-1).
+:::
+
+**Aufgabe 10 ★★ 🦠 Wann sind es so viele?**
+
+```{math-exercise}
+#| label: k13-umk-term-5
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {100, 200, 500}
+#|   k = {0.2, 0.3, 0.4, 0.5}
+#|   f = {3, 4, 6, 8, 12}
+#|   z = a*f
+#|   l = f == 3 and 1.0986123 or f == 4 and 1.3862944 or f == 6 and 1.7917595 or f == 8 and 2.0794415 or 2.4849066
+#|   t = round(l/k, 2)
+Eine Bakterienkultur wächst nach $B(t) = {{a}} \cdot e^{ {{k|1}}t}$ ($t$ in Stunden). Die Umkehrfunktion gibt an, **wann** ein Bestand erreicht ist.
+
+Nach wie vielen Stunden sind es ${{z}}$ Bakterien? (2 Nachkommastellen)
+
+$t \approx$ _[{{t}}] h
+#| loesung
+$t(B) = \frac{1}{ {{k|1}} } \ln\frac{B}{ {{a}} }$, also $t = \frac{\ln {{f}}}{ {{k|1}} } \approx {{t|2}}$.
+```
+
+::: {.hint}
+Löse die Modellgleichung nach der Zeit auf.
+:::
+
+**Aufgabe 11 ★★★ Fehler finden**
+
+```{math-exercise}
+#| label: k13-umk-term-6
+#| vars: x
+#| field-labels: Zeile, Term unter der Wurzel
+Jemand bestimmt die Umkehrfunktion von $f(x) = 3x^3 + 6$:
+
+Zeile 1: $y = 3x^3 + 6$
+
+Zeile 2: $y - 6 = 3x^3$
+
+Zeile 3: $\frac{y}{3} - 6 = x^3$
+
+Zeile 4: $\bar f(x) = \sqrt[3]{\frac x3 - 6}$
+
+Welche Zeile ist als erste falsch, und wie lautet der richtige Term unter der dritten Wurzel?
+
+Zeile: _[3], $\;$ Term: __[x/3 - 2]
+```
+
+::: {.hint}
+Prüfe, ob beim Teilen jeder Summand geteilt wurde.
+:::
+
+::: {.solution}
+Zeile 3: Aus $y - 6 = 3x^3$ folgt $\frac{y - 6}{3} = \frac y3 - 2 = x^3$. Also $\bar f(x) = \sqrt[3]{\frac x3 - 2}$.
+:::
+
+## 3 · Definitionsmenge, Wertemenge und Graph
+
+::: {.merke}
+- $D_{\bar f} = W_f$ und $W_{\bar f} = D_f$
+- Der Graph von $\bar f$ ist das **Spiegelbild** an der Geraden $y = x$: aus $(a|b)$ wird $(b|a)$.
+- Nicht umkehrbare Funktionen **schränkt** man auf ein monotones Stück **ein**.
 :::
 
 ```{plotter}
@@ -19,84 +407,157 @@ g(x) = ln(x)
 h(x) = x
 ```
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Umkehrfunktion von $f(x) = 2x + 6$?
+Kehre $f(x) = (x - 2)^2 + 3$ für $x \ge 2$ um.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Einschränken und umkehren"}
+::: {.schritt frage="Welche Werte nimmt f auf diesem Stück an?"}
+Ab dem Scheitel $(2|3)$ steigt $f$: $W_f = [3; \infty)$.
+:::
+
+::: {.schritt}
+$y - 3 = (x - 2)^2$. Wegen $x \ge 2$ nur die positive Wurzel: $x = 2 + \sqrt{y - 3}$.
+:::
+
+::: {.schritt}
+$\bar f(x) = 2 + \sqrt{x - 3}$ mit $D_{\bar f} = [3; \infty)$ und $W_{\bar f} = [2; \infty)$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "x=(y-2)^2+3" y >}} liefert zwei Zweige. Wähle den mit $y \ge 2$, denn $W_{\bar f} = D_f$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe die Umkehrung für den **rechten Ast** von $(x - p)^2 + q$. Für $y \lt q$ gibt es keine Lösung: `None`.
+
+```{py-exercise}
+#| label: k13-umk-py-ast
+from math import sqrt
+
+def umkehr_ast(y, p, q):
+    # deine Rechnung
+    return 0
+
+print(umkehr_ast(12, 2, 3))
+
+## TESTS ##
+assert umkehr_ast(12, 2, 3) == 5, "y=12"
+assert umkehr_ast(3, 2, 3) == 2, "Rand y=q"
+assert umkehr_ast(1, 2, 3) is None, "y unter q"
+assert umkehr_ast(20, -1, 4) == 3, "p=-1, q=4"
+```
+::::
+
+:::: {.py-frei}
+Spiegeln heißt Koordinaten tauschen.
+
+```{pyodide-python}
+punkte = [(x, x**3) for x in range(-2, 3)]
+spiegel = [(y, x) for (x, y) in punkte]
+print(punkte)
+print(spiegel)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 12 ★ Punkt spiegeln**
 
 ```{math-exercise}
-#| label: k13-umk-1
+#| label: k13-umk-dw-1
+#| field-labels: x, y
+#| zufall: |
+#|   a = 2..9
+#|   b = 10..40
+Für eine umkehrbare Funktion gilt $f({{a}}) = {{b}}$. Welcher Punkt liegt sicher auf dem Graphen von $\bar f$?
+
+$P($_[{{b}}]$\mid$_[{{a}}]$)$
+#| loesung
+Koordinaten tauschen: $({{b}} \mid {{a}})$.
+```
+
+::: {.hint}
+Spiegeln an der Winkelhalbierenden.
+:::
+
+**Aufgabe 13 ★ Wo ist die Umkehrfunktion definiert?**
+
+```{math-exercise}
+#| label: k13-umk-dw-2
+#| zufall: |
+#|   c = -9..9
+#|   bedingung: c != 0
+$f(x) = e^x + {{c}}$ mit $D_f = \mathbb{R}$. $\bar f$ ist definiert für alle $x$, die größer sind als
+
+_[{{c}}]
+#| loesung
+$W_f = ({{c}}; \infty)$, und $D_{\bar f} = W_f$.
+```
+
+::: {.hint}
+Welche Werte kann die e-Funktion mit Verschiebung annehmen?
+:::
+
+**Aufgabe 14 ★★ Linker Ast**
+
+```{math-exercise}
+#| label: k13-umk-dw-3
 #| vars: x
-$\bar f(x) =$ __[(x - 6)/2]
+#| zufall: |
+#|   p = 1..7
+#|   q = 1..7
+Bestimme die Umkehrfunktion von $f(x) = (x - {{p}})^2 + {{q}}$ für $x \le {{p}}$.
+
+$\bar f(x) =$ __[{{p}} - sqrt(x - {{q}})]
+#| loesung
+$y - {{q}} = (x - {{p}})^2$. Wegen $x \le {{p}}$ ist $x - {{p}} = -\sqrt{y - {{q}}}$, also $\bar f(x) = {{p}} - \sqrt{x - {{q}}}$.
 ```
 
 ::: {.hint}
-$y = 2x + 6$ nach $x$ auflösen.
+Welches Vorzeichen hat die Klammer auf diesem Ast? Wurzel als sqrt(...) eingeben.
 :::
 
-::: {.solution}
-$\bar f(x) = \frac{x - 6}{2}$.
-:::
-
-**Aufgabe 2:** Umkehrfunktion von $f(x) = e^{x} + 1$?
+**Aufgabe 15 ★★ 🚗 Bremsspur**
 
 ```{math-exercise}
-#| label: k13-umk-2
-#| vars: x
-$\bar f(x) =$ __[ln(x - 1)]
+#| label: k13-umk-dw-4
+#| zufall: |
+#|   v = {40, 60, 80, 100, 120, 140}
+#|   s = v*v//200
+Bei einer Gefahrenbremsung gilt ungefähr $s(v) = \frac{v^2}{200}$ ($v$ in km/h, $s$ in m, $v \ge 0$). Ein Gutachten braucht die Umkehrung.
+
+Wie schnell war ein Auto mit ${{s}}$ m Bremsweg?
+
+$v =$ _[{{v}}] km/h
+#| loesung
+$v(s) = \sqrt{200s}$, also $v = \sqrt{ {{v*v}} } = {{v}}$ km/h.
 ```
 
 ::: {.hint}
-$y - 1 = e^x$.
+Stelle die Formel nach der Geschwindigkeit um. Nur die positive Lösung zählt.
 :::
 
-::: {.solution}
-$\ln(x - 1)$, $x > 1$.
-:::
-
-**Aufgabe 3:** Berechne: $\ln(e^3)$ und $e^{\ln 7}$.
+**Aufgabe 16 ★★★ Treffpunkt auf der Spiegelachse**
 
 ```{math-exercise}
-#| label: k13-umk-3
-#| field-labels: ln, e
-_[3]
-_[7]
+#| label: k13-umk-dw-5
+#| field-labels: x, y
+#| zufall: |
+#|   m = 2..9
+#|   c = m*m - m
+$f(x) = x^2 - {{c}}$ für $x \ge 0$. Der Graph von $f$ und der von $\bar f$ schneiden sich in einem Punkt auf der Geraden $y = x$.
+
+$S($_[{{m}}]$\mid$_[{{m}}]$)$
+#| loesung
+Statt $f(x) = \bar f(x)$ löse $f(x) = x$: $x^2 - x - {{c}} = 0$ hat die nichtnegative Lösung $x = {{m}}$.
 ```
 
 ::: {.hint}
-Sie heben sich auf.
-:::
-
-::: {.solution}
-$3$ und $7$.
-:::
-
-**Aufgabe 4:** Ableitung von $\ln(x)$ bei $x = 4$?
-
-```{math-exercise}
-#| label: k13-umk-4
-#| mode: numeric
-_[0.25]
-```
-
-::: {.hint}
-$\frac1x$.
-:::
-
-::: {.solution}
-$0{,}25$.
-:::
-
-**Aufgabe 5:** ⭐ $(\ln(x^2 + 1))'$ bei $x = 1$?
-
-```{math-exercise}
-#| label: k13-umk-5
-_[1]
-```
-
-::: {.hint}
-Kettenregel: $\frac{2x}{x^2 + 1}$.
-:::
-
-::: {.solution}
-$\frac{2}{2} = 1$.
+Auf der Spiegelachse ist der Funktionswert gleich der Stelle.
 :::

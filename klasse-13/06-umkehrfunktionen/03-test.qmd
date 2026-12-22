@@ -1,0 +1,137 @@
+---
+title: "Test: Umkehrfunktionen"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 30
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Monotonie (2 P.)**
+
+```{math-exercise}
+#| label: k13-umk-test-1
+#| thema: klasse-13/06-umkehrfunktionen/01-ln
+#| field-labels: Anfang, Ende
+In welchem größtmöglichen Intervall um $1$ ist $f(x) = x^3 - 6x^2$ umkehrbar?
+
+von _[0] bis _[4]
+```
+
+::: {.solution}
+$f'(x) = 3x^2 - 12x = 0$ bei $0$ und $4$, dazwischen ist $f' \lt 0$.
+:::
+
+**Aufgabe 2 – Umkehrterme (2 P.)**
+
+```{math-exercise}
+#| label: k13-umk-test-2
+#| thema: klasse-13/06-umkehrfunktionen/01-ln
+#| vars: x
+#| field-labels: erste, zweite
+$f(x) = 4x - 12$ und $g(x) = e^{3x}$. Gib die Umkehrterme ein.
+
+$\bar f(x) =$ __[x/4 + 3], $\;\bar g(x) =$ __[ln(x)/3]
+```
+
+::: {.solution}
+$\bar f(x) = \frac x4 + 3$; $\bar g(x) = \frac13 \ln x$.
+:::
+
+**Aufgabe 3 – Parabelast (3 P.)**
+
+```{math-exercise}
+#| label: k13-umk-test-3
+#| thema: klasse-13/06-umkehrfunktionen/01-ln
+#| vars: x
+#| field-labels: Term, Grenze
+$f(x) = (x + 1)^2 - 4$ für $x \ge -1$. Gib den Umkehrterm an und die kleinste Zahl seiner Definitionsmenge.
+
+$\bar f(x) =$ __[sqrt(x + 4) - 1], $\;$ ab $x =$ _[-4]
+```
+
+::: {.solution}
+$\bar f(x) = \sqrt{x + 4} - 1$ mit $D_{\bar f} = [-4; \infty)$.
+:::
+
+**Aufgabe 4 – Ableitung der Umkehrfunktion (2 P.)**
+
+```{math-exercise}
+#| label: k13-umk-test-4
+#| thema: klasse-13/06-umkehrfunktionen/02-ableitung
+#| field-labels: erste, zweite
+$f(x) = x^5 + 2x$. Bestimme $\bar f\,'(3)$ und $h'(2)$ für $h(x) = \ln(3x)$.
+
+$\bar f\,'(3) =$ _[1/7], $\;h'(2) =$ _[1/2]
+```
+
+::: {.solution}
+$f(1) = 3$, $f'(1) = 7$. $h'(x) = \frac1x$, also $h'(2) = \frac12$.
+:::
+
+**Aufgabe 5 – Programmausgabe (2 P.)**
+
+```text
+x      f(x)
+-2     -3
+-1      2
+ 0      1
+ 1      0
+ 2      5
+```
+
+```{math-exercise}
+#| label: k13-umk-test-5
+#| thema: klasse-13/06-umkehrfunktionen/01-ln
+#| mode: string_ci
+#| field-labels: Aussage, Anzahl
+Die Tabelle gehört zu einer stetigen Funktion. A: $f$ ist auf $[-2; 2]$ umkehrbar. B: $f$ ist auf $[-2; 2]$ nicht umkehrbar. C: Die Tabelle sagt darüber nichts.
+
+Antwort: _[B]
+
+Wie oft nimmt $f$ den Wert $1{,}5$ auf $[-2; 2]$ mindestens an? _[3]
+```
+
+::: {.solution}
+B: Die Werte steigen, fallen und steigen wieder; bei stetigem $f$ kommen dann Werte mehrfach vor. Der Wert $1{,}5$ liegt zwischen $-3$ und $2$, zwischen $2$ und $1$ und zwischen $0$ und $5$: mindestens dreimal.
+:::
+
+**Aufgabe 6 – Sachaufgabe (2 P.)**
+
+```{math-exercise}
+#| label: k13-umk-test-6
+#| thema: klasse-13/06-umkehrfunktionen/02-ableitung
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Jahre, Nenner
+Ein Guthaben entwickelt sich nach $K(t) = 2000 \cdot e^{0{,}04t}$ (Euro, $t$ in Jahren).
+
+Nach wie vielen Jahren ist es auf $3000$ Euro gewachsen (2 Nachkommastellen)? Bestimme außerdem die Ableitung der Umkehrfunktion bei $3000$ Euro als Bruch mit Zähler $1$.
+
+$t \approx$ _[10.14] Jahre, $\;t'(3000) = 1 /$ _[120]
+```
+
+::: {.solution}
+$t = \frac{\ln 1{,}5}{0{,}04} \approx 10{,}14$. $K' = 0{,}04 \cdot 3000 = 120$ Euro je Jahr, also $t'(3000) = \frac1{120}$ Jahre je Euro.
+:::
+
+**Aufgabe 7 – Verfahren ordnen (4 P.)**
+
+```{math-exercise}
+#| label: k13-umk-test-7
+#| thema: klasse-13/06-umkehrfunktionen/01-ln
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4.
+Ordne das Verfahren „Umkehrfunktion bestimmen“.
+
+A: $x$ und $y$ tauschen. B: Prüfen, ob $f$ streng monoton ist. C: Probe $f(\bar f(x)) = x$. D: $y = f(x)$ nach $x$ auflösen.
+
+Reihenfolge: _[B], _[D], _[A], _[C]
+```
+
+::: {.solution}
+B, D, A, C.
+:::
+
+:::
