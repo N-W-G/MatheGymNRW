@@ -31,6 +31,9 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+# Windows-Konsole (cp1252) stürzt sonst beim Ausgeben von Fehlertexten ab
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
