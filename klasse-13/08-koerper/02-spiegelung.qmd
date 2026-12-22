@@ -1,0 +1,434 @@
+---
+title: "Höhe und Spiegelung an Ebenen"
+description: "Mit dem Lot zur Höhe einer Pyramide und zum Spiegelpunkt."
+engine: markdown
+---
+
+Steht ein Körper schief, sieht man seine Höhe nicht mehr an einer Koordinate. Man braucht den Weg von der Spitze **senkrecht**
+auf die Ebene. Derselbe Weg, doppelt so weit, führt zum Spiegelbild.
+
+## 1 · Lot und Höhe
+
+::: {.merke}
+**Lotfußpunkt** $F$ von $S$ auf $E: ax + by + cz = d$:
+
+1. Lotgerade $\vec x = \vec s + t\,\vec n$ mit $\vec n = (a|b|c)$
+2. in $E$ einsetzen und nach $t$ auflösen
+3. $t$ in die Gerade einsetzen: Das ist $F$.
+
+Höhe: $h = |\overrightarrow{SF}| = |t| \cdot |\vec n|$
+:::
+
+### Vorgemacht
+
+Die Grundfläche einer Pyramide liegt in $E: x + 2y + 2z = 6$ und hat den Inhalt $G = 13{,}5$. Die Spitze ist $S(4|5|5)$. Berechne $V$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Senkrecht zur Grundfläche"}
+Gesucht sind $F$, $h$ und $V$.
+
+::: {.schritt frage="In welche Richtung geht man von S aus?"}
+In Richtung des Normalenvektors: $\vec x = (4|5|5) + t\,(1|2|2)$
+:::
+
+::: {.schritt frage="Wann liegt der Punkt in E?"}
+$(4+t) + 2(5+2t) + 2(5+2t) = 6$, also $24 + 9t = 6$ und $t = -2$.
+:::
+
+::: {.schritt}
+$F(2|1|1)$, $h = 2 \cdot 3 = 6$ und $V = \tfrac13 \cdot 13{,}5 \cdot 6 = 27$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Lotgerade $(4+t\,|\,5+2t\,|\,5+2t)$ in $E$ einsetzen und lösen: {{< tr solve "(4+t)+2*(5+2*t)+2*(5+2*t)=6" t menue=true >}}
+Ausgabe: $t = -2$. Die Länge des Normalenvektors liefert {{< tr betrag "1,2,2" menue=true >}} (Ausgabe $3$). Also $h = 2 \cdot 3 = 6$ und $V = 27$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `hoehe(n, d, s)`: Abstand der Spitze `s` von der Ebene $\vec n \cdot \vec x = d$. Berechne dazu zuerst $t = \dfrac{d - \vec n \cdot \vec s}{\vec n \cdot \vec n}$.
+
+```{py-exercise}
+#| label: k13-koerper-py-hoehe
+from math import sqrt
+
+def hoehe(n, d, s):
+    ns = sum(a * b for a, b in zip(n, s))
+    nn = sum(a * a for a in n)
+    # t berechnen, dann die Länge von t·n zurückgeben
+    return 0
+
+print(hoehe([1, 2, 2], 6, [4, 5, 5]))
+
+## TESTS ##
+assert abs(hoehe([1, 2, 2], 6, [4, 5, 5]) - 6) < 1e-9, "Beispiel: 6"
+assert abs(hoehe([2, 3, 6], 12, [3, 2, 0])) < 1e-9, "Punkt in der Ebene: 0"
+assert abs(hoehe([0, 3, 4], 10, [7, 0, 0]) - 2) < 1e-9, "nicht negativ"
+```
+::::
+
+:::: {.py-frei}
+Ohne Formel: **Intervallhalbierung** auf der Lotgeraden. Liegt zwischen zwei Werten von $t$ ein Vorzeichenwechsel, halbiert man so lange,
+bis die Stelle genau genug ist. Hier für $E: 2x + 3y + 6z = 12$ und $S(6|8|9)$.
+
+```{pyodide-python}
+def rest(t):
+    x, y, z = 6 + 2*t, 8 + 3*t, 9 + 6*t
+    return 2*x + 3*y + 6*z - 12
+
+links, rechts = -10, 10
+if rest(links) * rest(rechts) > 0:
+    print("Kein Vorzeichenwechsel: Bereich vergrößern")
+else:
+    while rechts - links > 0.0001:
+        mitte = (links + rechts) / 2
+        if rest(links) * rest(mitte) <= 0:
+            rechts = mitte
+        else:
+            links = mitte
+    print("t ist etwa", round(links, 3))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Lotfußpunkt
+
+Bestimme den Lotfußpunkt von $S(4|4|4)$ auf $E: x + y + z = 3$.
+
+```{math-exercise}
+#| label: k13-koerper-s-1
+#| field-labels: F x, F y, F z
+$F($_[1]$\mid$_[1]$\mid$_[1]$)$
+```
+
+::: {.hint}
+Der Normalenvektor steht als Koeffizienten in der Ebenengleichung.
+:::
+
+::: {.solution}
+$(4+t) \cdot 3 = 3$, also $t = -3$ und $F(1|1|1)$.
+:::
+
+**Aufgabe 2** ★ Höhe
+
+Die Grundfläche einer Pyramide liegt in $E: 2x + 2y + z = 4$, die Spitze ist $S(5|5|2)$. Der Lotfußpunkt ist $F(1|1|0)$. Wie hoch ist die Pyramide?
+
+```{math-exercise}
+#| label: k13-koerper-s-2
+$h =$ _[6]
+```
+
+::: {.hint}
+Die Höhe ist die Länge der Strecke zwischen Spitze und Lotfußpunkt.
+:::
+
+::: {.solution}
+$\overrightarrow{FS} = (4|4|2)$, $h = \sqrt{16 + 16 + 4} = 6$.
+:::
+
+**Aufgabe 3** ★★ Alles selbst
+
+```{math-exercise}
+#| label: k13-koerper-s-3
+#| field-labels: F x, F y, F z, h
+#| zufall: |
+#|   f1 = 1..5
+#|   f2 = 1..5
+#|   f3 = 1..5
+#|   t = 1..3
+#|   s1 = f1 + t
+#|   s2 = f2 + 2*t
+#|   s3 = f3 + 2*t
+#|   d = f1 + 2*f2 + 2*f3
+#|   w = d + 9*t
+#|   mt = -t
+#|   h = 3*t
+Eine Pyramide hat die Spitze $S({{s1}}|{{s2}}|{{s3}})$, ihre Grundfläche liegt in $E: x + 2y + 2z = {{d}}$. Bestimme den Lotfußpunkt und die Höhe.
+
+$F($_[{{f1}}]$\mid$_[{{f2}}]$\mid$_[{{f3}}]$)$
+
+$h =$ _[{{h}}]
+#| loesung
+Einsetzen der Lotgeraden ergibt ${{w}} + 9t = {{d}}$, also $t = {{mt}}$. Damit $F({{f1}}|{{f2}}|{{f3}})$ und $h = {{t}} \cdot 3 = {{h}}$.
+```
+
+::: {.hint}
+Lotgerade durch die Spitze, in die Ebene einsetzen, dann die Länge bestimmen.
+:::
+
+**Aufgabe 4** ★★ 🗿 Sachaufgabe
+
+```{math-exercise}
+#| label: k13-koerper-s-4
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Höhe, Volumen
+#| zufall: |
+#|   f1 = 1..4
+#|   f2 = 1..4
+#|   f3 = 0..1
+#|   t = {0.5, 1}
+#|   g = {6, 9, 12, 15}
+#|   s1 = f1 + 2*t
+#|   s2 = f2 + 3*t
+#|   s3 = f3 + 6*t
+#|   d = 2*f1 + 3*f2 + 6*f3
+#|   w = d + 49*t
+#|   mt = -t
+#|   h = 7*t
+#|   v = g*h/3
+Eine Kunst-Pyramide steht auf einer schrägen Rampe $E: 2x + 3y + 6z = {{d}}$ (Einheit Meter). Ihre Grundfläche ist ${{g}}$ m² groß, die Spitze liegt bei $S({{s1}}|{{s2}}|{{s3}})$.
+Wie hoch ist die Pyramide und wie viel Beton braucht man?
+
+Höhe: _[{{h}}] m
+
+Volumen: _[{{v}}] m³
+#| loesung
+Lotgerade in $E$: ${{w}} + 49t = {{d}}$, also $t = {{mt}}$. Mit $|\vec n| = 7$ ist $h = {{t}} \cdot 7 = {{h}}$ und $V = \tfrac13 \cdot {{g}} \cdot {{h}} = {{v}}$.
+```
+
+::: {.hint}
+Die Höhe wird senkrecht zur Rampe gemessen, nicht senkrecht nach unten.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+Emil berechnet die Höhe für $S(5|4|6)$ über $E: x + 2y + 2z = 7$:
+
+```text
+Zeile 1:  (5+t) + 2(4+2t) + 2(6+2t) = 7
+Zeile 2:  25 + 9t = 7, also t = -2
+Zeile 3:  Höhe h = |t| = 2
+```
+
+```{math-exercise}
+#| label: k13-koerper-s-5
+#| field-labels: Fehlerzeile, h
+Der Fehler steht in Zeile _[3]. Richtig ist $h =$ _[6].
+```
+
+::: {.hint}
+Was bedeutet $t$: eine Länge oder eine Anzahl von Schritten mit dem Vektor $\vec n$?
+:::
+
+::: {.solution}
+In Zeile 3 fehlt die Länge des Normalenvektors: $h = |t| \cdot |\vec n| = 2 \cdot 3 = 6$.
+:::
+
+## 2 · An Ebenen spiegeln
+
+Das Spiegelbild $P'$ liegt auf der anderen Seite der Ebene, auf demselben Lot und genauso weit entfernt. Der Lotfußpunkt ist also der Mittelpunkt von $PP'$.
+
+::: {.merke}
+- An der $xy$-Ebene: $z$ wechselt das Vorzeichen (entsprechend an $xz$: $y$, an $yz$: $x$).
+- An einer beliebigen Ebene: erst $F$, dann $\vec p\,' = \vec p + 2 \cdot \overrightarrow{PF} = 2\vec f - \vec p$.
+:::
+
+### Vorgemacht
+
+Spiegle $P(4|5|6)$ an $E: x + 2y + 2z = 8$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Durch die Ebene hindurch"}
+Gesucht ist $P'$.
+
+::: {.schritt frage="Wo trifft das Lot die Ebene?"}
+$(4+t) + 2(5+2t) + 2(6+2t) = 8$, also $26 + 9t = 8$, $t = -2$ und $F(2|1|2)$.
+:::
+
+::: {.schritt frage="Wie kommt man von F weiter zum Spiegelpunkt?"}
+Noch einmal denselben Vektor $\overrightarrow{PF} = (-2|-4|-4)$: $P'(0|-3|-2)$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "(4+t)+2*(5+2*t)+2*(6+2*t)=8" t menue=true >}} ergibt $t = -2$. Zum Spiegelpunkt geht man **doppelt** so weit:
+$P' = (4|5|6) + 2 \cdot (-2) \cdot (1|2|2) = (0|-3|-2)$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `spiegeln(n, d, p)`, die den Spiegelpunkt von `p` an der Ebene $\vec n \cdot \vec x = d$ als Liste zurückgibt.
+
+```{py-exercise}
+#| label: k13-koerper-py-spiegel
+def spiegeln(n, d, p):
+    ns = sum(a * b for a, b in zip(n, p))
+    nn = sum(a * a for a in n)
+    t = (d - ns) / nn       # führt von p zum Lotfußpunkt
+    return p
+
+print(spiegeln([1, 2, 2], 8, [4, 5, 6]))
+
+## TESTS ##
+assert [round(x, 6) for x in spiegeln([1, 2, 2], 8, [4, 5, 6])] == [0, -3, -2], "Beispiel"
+assert [round(x, 6) for x in spiegeln([0, 0, 1], 0, [3, 1, 5])] == [3, 1, -5], "xy-Ebene"
+assert [round(x, 6) for x in spiegeln([1, 1, 0], 4, [2, 2, 7])] == [2, 2, 7], "Punkt in der Ebene bleibt"
+```
+::::
+
+:::: {.py-frei}
+Ganze Körper spiegelt man Ecke für Ecke. Hier an der $yz$-Ebene. Ändere die Zeile, um an einer anderen Koordinatenebene zu spiegeln.
+
+```{pyodide-python}
+ecken = {"A": (1, 0, 0), "B": (4, 0, 0), "C": (1, 3, 0), "S": (2, 1, 5)}
+for name, (x, y, z) in ecken.items():
+    print(name + "'", (-x, y, z))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Doppelpyramide
+
+Spiegle die Spitze $S(2|2|6)$ der Pyramide mit Grundfläche $A(0|0|0)$, $B(4|0|0)$, $C(4|4|0)$, $D(0|4|0)$ an der $xy$-Ebene.
+Wie groß ist das Volumen der Doppelpyramide, die so entsteht?
+
+```{math-exercise}
+#| label: k13-koerper-s-6
+#| field-labels: x, y, z, V
+$S'($_[2]$\mid$_[2]$\mid$_[-6]$)$
+
+Volumen: _[64]
+```
+
+::: {.hint}
+Beim Spiegeln an der $xy$-Ebene ändert sich nur eine Koordinate.
+:::
+
+::: {.solution}
+$S'(2|2|-6)$. Zwei gleiche Pyramiden: $2 \cdot \tfrac13 \cdot 16 \cdot 6 = 64$.
+:::
+
+**Aufgabe 7** ★ Mit gegebenem Fußpunkt
+
+```{math-exercise}
+#| label: k13-koerper-s-7
+#| field-labels: x, y, z
+#| zufall: |
+#|   p1 = 1..6
+#|   p2 = 1..6
+#|   p3 = 6..9
+#|   f1 = 1..6
+#|   f2 = 1..6
+#|   f3 = 1..5
+#|   q1 = 2*f1 - p1
+#|   q2 = 2*f2 - p2
+#|   q3 = 2*f3 - p3
+#|   bedingung: f1 != p1
+Beim Spiegeln von $P({{p1}}|{{p2}}|{{p3}})$ an einer Ebene ist der Lotfußpunkt $F({{f1}}|{{f2}}|{{f3}})$. Bestimme $P'$.
+
+$P'($_[{{q1}}]$\mid$_[{{q2}}]$\mid$_[{{q3}}]$)$
+#| loesung
+$\vec p\,' = 2\vec f - \vec p$, also $P'({{q1}}|{{q2}}|{{q3}})$.
+```
+
+::: {.hint}
+Der Lotfußpunkt ist die Mitte zwischen Punkt und Spiegelpunkt.
+:::
+
+**Aufgabe 8** ★★ Kompletter Weg
+
+```{math-exercise}
+#| label: k13-koerper-s-8
+#| field-labels: x, y, z
+#| zufall: |
+#|   f1 = 2..6
+#|   f2 = 2..6
+#|   f3 = 2..6
+#|   t = 1..2
+#|   p1 = f1 + 2*t
+#|   p2 = f2 + t
+#|   p3 = f3 + 2*t
+#|   q1 = f1 - 2*t
+#|   q2 = f2 - t
+#|   q3 = f3 - 2*t
+#|   d = 2*f1 + f2 + 2*f3
+#|   w = d + 9*t
+#|   mt = -t
+Spiegle $P({{p1}}|{{p2}}|{{p3}})$ an $E: 2x + y + 2z = {{d}}$.
+
+$P'($_[{{q1}}]$\mid$_[{{q2}}]$\mid$_[{{q3}}]$)$
+#| loesung
+${{w}} + 9t = {{d}}$ ergibt $t = {{mt}}$, also $F({{f1}}|{{f2}}|{{f3}})$. Doppelt so weit: $P'({{q1}}|{{q2}}|{{q3}})$.
+```
+
+::: {.hint}
+Bestimme zuerst den Lotfußpunkt.
+:::
+
+**Aufgabe 9** ★★★ 🔦 Sachaufgabe
+
+```{math-exercise}
+#| label: k13-koerper-s-9
+#| field-labels: R y, R z
+#| zufall: |
+#|   a = 1..4
+#|   b = 1..4
+#|   u = 1..2
+#|   ry = 6..9
+#|   rz = 5..8
+#|   py = ry - a*u
+#|   pz = rz - a
+#|   qy = ry + b*u
+#|   qz = rz + b
+#|   mb = -b
+#|   bedingung: a != b
+#|   bedingung: py >= 0
+In einem Spiegelkabinett liegt ein Wandspiegel in der $yz$-Ebene. Ein Laser bei $P({{a}}|{{py}}|{{pz}})$ soll über den Spiegel das Ziel $Q({{b}}|{{qy}}|{{qz}})$ treffen.
+Auf welchen Punkt $R(0|y|z)$ des Spiegels muss man zielen?
+
+$R(0\,|\,$_[{{ry}}]$\mid$_[{{rz}}]$)$
+#| loesung
+Der Strahl zielt auf das Spiegelbild $Q'({{mb}}|{{qy}}|{{qz}})$. Die Gerade $PQ'$ hat $x = 0$ beim Anteil $\frac{ {{a}} }{ {{a}} + {{b}} }$ des Weges. Dort ist $R(0|{{ry}}|{{rz}})$.
+```
+
+::: {.hint}
+Vom Laser aus gesehen liegt das Ziel scheinbar hinter dem Spiegel.
+:::
+
+**Aufgabe 10** ★★★ Spiegelebene gesucht
+
+Beim Spiegeln wird aus $P(1|2|3)$ der Punkt $P'(5|6|5)$. Bestimme die Spiegelebene.
+
+```{math-exercise}
+#| label: k13-koerper-s-10
+#| field-labels: Koeffizient y, Koeffizient z, rechte Seite
+$E:\; 2x +$ _[2] $y +$ _[1] $z =$ _[18]
+```
+
+::: {.hint}
+Welche Richtung hat der Normalenvektor, und welcher Punkt liegt sicher in der Ebene?
+:::
+
+::: {.solution}
+$\overrightarrow{PP'} = (4|4|2) = 2 \cdot (2|2|1)$ ist ein Normalenvektor. Die Mitte $M(3|4|4)$ liegt in $E$: $6 + 8 + 4 = 18$.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe
+
+Die drei Koordinatenebenen sind verspiegelt, wie in einem Rückstrahler am Fahrrad. Ein Lichtstrahl startet in $P(4|5|6)$ in Richtung
+$(-1|-1|-2)$. Er trifft nacheinander alle drei Spiegel. Wo trifft er den dritten, und in welche Richtung läuft er danach?
+
+```{math-exercise}
+#| label: k13-koerper-s-11
+#| field-labels: Punkt x, Punkt y, Punkt z, Richtung x, Richtung y, Richtung z
+Dritter Treffpunkt $($_[1]$\mid$_[0]$\mid$_[4]$)$
+
+neue Richtung $($_[1]$\mid$_[1]$\mid$_[2]$)$
+```
+
+::: {.hint}
+Bei jedem Treffer wechselt genau eine Komponente der Richtung das Vorzeichen. Welche Koordinate wird zuerst null?
+:::
+
+::: {.solution}
+Zuerst $z = 0$ bei $(1|2|0)$, neue Richtung $(-1|-1|2)$. Dann $x = 0$ bei $(0|1|2)$, Richtung $(1|-1|2)$.
+Dann $y = 0$ bei $(1|0|4)$, Richtung $(1|1|2)$: genau zurück, parallel zum einfallenden Strahl.
+:::

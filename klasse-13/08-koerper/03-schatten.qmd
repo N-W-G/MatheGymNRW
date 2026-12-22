@@ -1,0 +1,201 @@
+---
+title: "Schattenwurf"
+description: "Schatten bei Sonnenlicht und bei einer Lampe berechnen."
+niveau: lk
+engine: markdown
+---
+
+Ein Schattenpunkt ist der Ort, an dem der Lichtstrahl **hinter** dem Hindernis auf eine Fläche trifft. Rechnerisch ist das immer
+ein Schnitt Gerade mit Ebene.
+
+## 1 · Sonne und Lampe
+
+::: {.merke}
+- **Sonnenlicht** (parallel, Richtung $\vec v$): Strahl $\vec x = \vec p + t\,\vec v$
+- **Lampe** im Punkt $L$: Strahl $\vec x = \vec l + t\,(\vec p - \vec l)$
+- Schattenpunkt: Strahl mit der Fläche schneiden (Boden: $z = 0$).
+- Trifft der Strahl zuerst eine Wand, **knickt** der Schatten an der Bodenkante.
+:::
+
+```{=html}
+<svg viewBox="0 0 300 170" width="100%" style="max-width:300px" role="img" aria-label="Seitenansicht: Von einer Lampe L läuft ein Strahl über die Mastspitze P bis zum Schattenpunkt auf dem Boden">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 145 H290"/><path d="M110 145 V80" stroke-width="4"/>
+<path d="M40 20 L225 145" stroke-dasharray="6 4"/><path d="M110 145 H225" stroke-width="6" opacity="0.4"/>
+</g>
+<g fill="currentColor" font-size="14"><circle cx="40" cy="20" r="6"/><text x="22" y="16">L</text><text x="116" y="76">P</text><text x="140" y="164">Schatten</text></g>
+</svg>
+```
+
+### Vorgemacht
+
+Die Sonnenstrahlen haben die Richtung $\vec v = (1|2|-2)$. Wo liegt der Schatten von $P(2|1|6)$ auf dem Boden?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Strahl bis zum Boden"}
+Gesucht ist der Schattenpunkt $P'$.
+
+::: {.schritt frage="Wie lautet der Strahl durch P?"}
+$\vec x = (2|1|6) + t\,(1|2|-2)$
+:::
+
+::: {.schritt frage="Welche Bedingung erfüllt jeder Punkt am Boden?"}
+$z = 0$: $6 - 2t = 0$, also $t = 3$.
+:::
+
+::: {.schritt}
+$P'(5|7|0)$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "6-2*t=0" t menue=true >}} ergibt $t = 3$. Eingesetzt in $(2+t\,|\,1+2t\,|\,6-2t)$ erhältst du $P'(5|7|0)$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `schatten(l, p)`: Eine Lampe in `l` beleuchtet den Punkt `p` (tiefer als die Lampe). Gib den Schattenpunkt am Boden als Liste zurück.
+
+```{py-exercise}
+#| label: k13-koerper-py-schatten
+def schatten(l, p):
+    # Strahl: l + t*(p - l), gesucht ist das t mit z = 0
+    return p
+
+print(schatten([0, 0, 6], [2, 1, 3]))
+
+## TESTS ##
+assert [round(x, 6) for x in schatten([0, 0, 6], [2, 1, 3])] == [4, 2, 0], "Schatten (4|2|0)"
+assert [round(x, 6) for x in schatten([1, 1, 5], [1, 1, 2])] == [1, 1, 0], "Lampe genau darüber"
+assert [round(x, 6) for x in schatten([8, 2, 10], [6, 4, 4])] == [round(14/3, 6), round(16/3, 6), 0], "auch mit Brüchen"
+```
+::::
+
+:::: {.py-frei}
+Die Sonne wandert, der Schatten auch. Hier eine vereinfachte Simulation für einen $4$ m hohen Mast im Ursprung: Für verschiedene Höhenwinkel wird die Schattenlänge ausgegeben.
+
+```{pyodide-python}
+from math import tan, radians
+mast = 4
+for winkel in [10, 20, 30, 45, 60, 75]:
+    print(winkel, "Grad:", round(mast / tan(radians(winkel)), 2), "m")
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Sonnenlicht
+
+```{math-exercise}
+#| label: k13-koerper-sch-1
+#| field-labels: x, y
+#| zufall: |
+#|   p1 = 1..6
+#|   p2 = 1..6
+#|   v1 = 1..3
+#|   v2 = 1..3
+#|   k = 2..5
+#|   p3 = 2*k
+#|   s1 = p1 + k*v1
+#|   s2 = p2 + k*v2
+Sonnenlicht mit der Richtung $\vec v = ({{v1}}|{{v2}}|-2)$ fällt auf den Punkt $P({{p1}}|{{p2}}|{{p3}})$. Wo liegt sein Schatten auf dem Boden?
+
+$P'($_[{{s1}}]$\mid$_[{{s2}}]$\mid 0)$
+#| loesung
+$z = 0$: ${{p3}} - 2t = 0$, also $t = {{k}}$. Damit $P'({{s1}}|{{s2}}|0)$.
+```
+
+::: {.hint}
+Bestimme zuerst, für welchen Parameter der Strahl den Boden erreicht.
+:::
+
+**Aufgabe 2** ★★ Lampe
+
+Eine Lampe hängt in $L(2|2|6)$. Wo liegt der Schatten des Punktes $P(3|4|2)$ auf dem Boden?
+
+```{math-exercise}
+#| label: k13-koerper-sch-2
+#| mode: numeric
+#| field-labels: x, y
+$P'($_[3.5]$\mid$_[5]$\mid 0)$
+```
+
+::: {.hint}
+Der Richtungsvektor zeigt von der Lampe zum Punkt.
+:::
+
+::: {.solution}
+$\vec x = (2|2|6) + t\,(1|2|-4)$, $z = 0$ bei $t = 1{,}5$, also $P'(3{,}5|5|0)$.
+:::
+
+**Aufgabe 3** ★★ 🏕️ Sachaufgabe
+
+```{math-exercise}
+#| label: k13-koerper-sch-3
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: x, y, Länge
+#| zufall: |
+#|   a = 1..8
+#|   b = 1..8
+#|   m = 1..3
+#|   h = {4, 6, 8}
+#|   k = h//2
+#|   s1 = a + 3*m*k
+#|   s2 = b + 4*m*k
+#|   l = 5*m*k
+Auf einem Zeltplatz steht ein ${{h}}$ m hoher Fahnenmast mit dem Fuß in $({{a}}|{{b}}|0)$. Das Sonnenlicht hat die Richtung $(3 \cdot {{m}}\,|\,4 \cdot {{m}}\,|\,-2)$.
+Wo endet der Schatten, und wie lang ist er?
+
+Ende: $($_[{{s1}}]$\mid$_[{{s2}}]$\mid 0)$
+
+Länge: _[{{l}}] m
+#| loesung
+Die Spitze liegt bei $({{a}}|{{b}}|{{h}})$; der Boden wird bei $t = {{k}}$ erreicht. Ende $({{s1}}|{{s2}}|0)$, Länge vom Fuß aus ${{l}}$ (Meter).
+```
+
+::: {.hint}
+Der Schatten reicht vom Fuß des Mastes bis zum Schatten der Spitze.
+:::
+
+**Aufgabe 4** ★★★ Schatten mit Knick
+
+Ein $6$ m hoher Mast steht in $(3|2|0)$. Die Ebene $x = 0$ ist eine Hauswand. Das Sonnenlicht hat die Richtung $(-1|1|-1)$.
+Wo knickt der Schatten an der Wand, und wo endet er?
+
+```{math-exercise}
+#| label: k13-koerper-sch-4
+#| field-labels: Knick y, Ende y, Ende z
+Knick $(0\,|\,$_[5]$\mid 0)$
+
+Ende $(0\,|\,$_[5]$\mid$_[3]$)$
+```
+
+::: {.hint}
+Prüfe, was der Strahl durch die Mastspitze zuerst trifft. Der Knick liegt an der Stelle, an der der Bodenschatten die Wand erreicht.
+:::
+
+::: {.solution}
+Strahl durch die Spitze: $(3-t\,|\,2+t\,|\,6-t)$. Bei $t = 3$ ist $x = 0$ und $z = 3 > 0$: Ende $(0|5|3)$ an der Wand.
+Der Bodenschatten läuft vom Fuß in Richtung $(-1|1|0)$ und erreicht die Wand bei $(0|5|0)$.
+:::
+
+**Aufgabe 5** ⭐ Wie hoch hängt die Lampe?
+
+Eine Lampe in $L(0|0|h)$ wirft den Schatten des Punktes $P(2|1|3)$ nach $P'(6|3|0)$. Bestimme $h$.
+
+```{math-exercise}
+#| label: k13-koerper-sch-5
+#| mode: numeric
+$h =$ _[4.5]
+```
+
+::: {.hint}
+Lampe, Punkt und Schatten liegen auf einer Geraden.
+:::
+
+::: {.solution}
+$P = P' + s\,(L - P')$: aus $x$ folgt $2 = 6 - 6s$, also $s = \tfrac23$. Aus $z$: $3 = \tfrac23 h$, also $h = 4{,}5$.
+:::
