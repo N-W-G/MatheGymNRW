@@ -1,0 +1,401 @@
+---
+title: "Ähnlichkeit auffrischen"
+description: "Wiederholung aus Klasse 9: Streckfaktor, ähnliche Figuren und Strahlensätze, dazu gemischte Sachaufgaben."
+engine: markdown
+---
+
+Ähnliche Dreiecke sind die Grundlage der Trigonometrie in Klasse 10. Hier wiederholst du Streckfaktor und Strahlensätze. Dezimalzahlen kannst du mit Komma oder Punkt eingeben.
+
+## 1 · Streckfaktor und ähnliche Figuren
+
+::: {.merke}
+- Ähnliche Figuren haben gleiche Winkel, alle Längen ändern sich mit demselben Faktor $k$.
+- $k = \dfrac{\text{Bildlänge}}{\text{Originallänge}}$
+- Flächen ändern sich mit dem Faktor $k^2$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Fehlende Seite in ähnlichen Dreiecken"}
+Dreieck 1 hat die Seiten $4$ cm und $7$ cm. Im ähnlichen Dreieck 2 gehört zur $4$-cm-Seite eine Seite von $10$ cm. Wie lang ist dort die andere Seite?
+
+::: {.schritt frage="Wie groß ist der Streckfaktor?"}
+$k = 10 : 4 = 2{,}5$
+:::
+
+::: {.schritt}
+$7 \cdot 2{,}5 = 17{,}5$ cm
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Streckfaktor bestimmen
+
+```{math-exercise}
+#| label: k10-grund-aehn-1
+#| zufall: |
+#|   a = {2, 4, 5, 8}
+#|   k = {1.5, 2, 2.5, 3, 4}
+Eine Strecke von ${{a}}$ cm wird auf ${{a*k}}$ cm gestreckt. Wie groß ist der Streckfaktor?
+
+$k =$ _[{{k}}]
+#| loesung
+$k = {{a*k}} : {{a}} = {{k}}$
+```
+
+::: {.hint}
+Teile die Bildlänge durch die Originallänge.
+:::
+
+**Aufgabe 2** ★ Fehlende Seite
+
+```{math-exercise}
+#| label: k10-grund-aehn-2
+#| zufall: |
+#|   a = {4, 6, 8}
+#|   b = 3..15
+#|   k = {1.5, 2.5, 3}
+#|   bedingung: a != b
+Zwei Dreiecke sind ähnlich. Zur Seite $a = {{a}}$ cm gehört $a' = {{a*k}}$ cm. Wie lang ist $b'$, wenn $b = {{b}}$ cm ist?
+
+$b' =$ _[{{b*k}}] cm
+#| loesung
+$k = {{a*k}} : {{a}} = {{k}}$, also $b' = {{k}} \cdot {{b}} = {{b*k}}$ cm.
+```
+
+::: {.hint}
+Bestimme zuerst den Streckfaktor aus dem bekannten Seitenpaar.
+:::
+
+**Aufgabe 3** ★★ Verkleinern
+
+```{math-exercise}
+#| label: k10-grund-aehn-3
+#| field-labels: k, Höhe
+#| zufall: |
+#|   n = {4, 5, 8, 10}
+#|   b = 2..6
+#|   h = 2..9
+#|   bedingung: b != h and h <= 2*b and b <= 2*h
+Ein Foto ist ${{b*n}}$ cm breit und ${{h*n}}$ cm hoch. Als Vorschaubild ist es ${{b}}$ cm breit. Bestimme den Streckfaktor und die Höhe.
+
+$k =$ _[1/{{n}}], Höhe: _[{{h}}] cm
+#| loesung
+$k = {{b}} : {{b*n}} = \frac{1}{ {{n}} }$. Höhe: ${{h*n}} : {{n}} = {{h}}$ cm.
+```
+
+::: {.hint}
+Beim Verkleinern liegt der Faktor zwischen null und eins.
+:::
+
+**Aufgabe 4** ★★ Flächen
+
+```{math-exercise}
+#| label: k10-grund-aehn-4
+#| zufall: |
+#|   k = 2..5
+#|   A = 5..30
+Eine Figur mit dem Flächeninhalt ${{A}}$ cm² wird mit $k = {{k}}$ gestreckt. Wie groß ist die Bildfläche?
+
+_[{{A*k*k}}] cm²
+#| loesung
+$A' = k^2 \cdot A = {{k*k}} \cdot {{A}} = {{A*k*k}}$ cm².
+```
+
+::: {.hint}
+Länge und Breite werden beide gestreckt.
+:::
+
+**Aufgabe 5** ★★★ Rückwärts aus der Fläche
+
+```{math-exercise}
+#| label: k10-grund-aehn-5
+#| field-labels: k, Seite
+#| zufall: |
+#|   k = 2..6
+#|   A = {6, 8, 10, 12, 15}
+#|   a = 3..9
+Ein Dreieck mit ${{A}}$ cm² Fläche wird zu einem ähnlichen Dreieck mit ${{A*k*k}}$ cm² vergrößert. Bestimme $k$ und die Bildlänge einer Seite, die vorher ${{a}}$ cm lang war.
+
+$k =$ _[{{k}}], Seite: _[{{a*k}}] cm
+#| loesung
+$k^2 = {{A*k*k}} : {{A}} = {{k*k}}$, also $k = {{k}}$. Seite: ${{k}} \cdot {{a}} = {{a*k}}$ cm.
+```
+
+::: {.hint}
+Das Flächenverhältnis ist das Quadrat des Streckfaktors.
+:::
+
+## 2 · Strahlensätze
+
+Zwei Strahlen beginnen in $S$ und werden von zwei **parallelen** Geraden geschnitten. $A$ und $B$ liegen näher bei $S$, $A'$ und $B'$ weiter weg.
+
+```{=html}
+<svg viewBox="0 0 320 210" width="320" role="img" aria-label="Strahlensatzfigur: Zentrum S, parallele Strecken AB und A'B'"><g stroke="currentColor" stroke-width="2" fill="none"><line x1="30" y1="175" x2="300" y2="175"/><line x1="30" y1="175" x2="270" y2="25"/><line x1="134" y1="110" x2="150" y2="175"/><line x1="238" y1="45" x2="270" y2="175"/></g><g fill="currentColor" font-size="15" font-style="italic" text-anchor="middle"><text x="22" y="192">S</text><text x="124" y="104">A</text><text x="150" y="194">B</text><text x="228" y="38">A′</text><text x="270" y="194">B′</text></g></svg>
+```
+
+::: {.merke}
+- **1. Strahlensatz:** $\dfrac{SA'}{SA} = \dfrac{SB'}{SB}$
+- **2. Strahlensatz:** $\dfrac{A'B'}{AB} = \dfrac{SA'}{SA}$ (Strecken ab $S$)
+- Voraussetzung: $AB \parallel A'B'$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Die Parallele berechnen"}
+Es ist $SA = 3$ cm, $AA' = 6$ cm und $AB = 2$ cm. Wie lang ist $A'B'$?
+
+::: {.schritt frage="Welche Strecke beginnt bei S?"}
+$SA' = SA + AA' = 9$ cm. Mit $AA'$ allein darf man beim 2. Strahlensatz nicht rechnen.
+:::
+
+::: {.schritt}
+$\dfrac{A'B'}{2} = \dfrac{9}{3}$, also $A'B' = 6$ cm.
+:::
+:::
+
+### Deine Aufgaben
+
+Die Bezeichnungen gehören immer zur Skizze oben.
+
+**Aufgabe 6** ★ 1. Strahlensatz
+
+```{math-exercise}
+#| label: k10-grund-strahl-1
+#| zufall: |
+#|   a = 2..6
+#|   b = 3..9
+#|   k = 2..4
+#|   bedingung: a != b
+$SA = {{a}}$ cm, $SA' = {{a*k}}$ cm, $SB = {{b}}$ cm. Wie lang ist $SB'$?
+
+_[{{b*k}}] cm
+#| loesung
+$\frac{SB'}{ {{b}} } = \frac{ {{a*k}} }{ {{a}} } = {{k}}$, also $SB' = {{b*k}}$ cm.
+```
+
+::: {.hint}
+Die Verhältnisse auf beiden Strahlen sind gleich.
+:::
+
+**Aufgabe 7** ★ 2. Strahlensatz
+
+```{math-exercise}
+#| label: k10-grund-strahl-2
+#| zufall: |
+#|   a = {4, 6, 8}
+#|   c = 3..9
+#|   k = {1.5, 2, 2.5}
+$SA = {{a}}$ cm, $SA' = {{a*k}}$ cm, $AB = {{c}}$ cm. Wie lang ist $A'B'$?
+
+_[{{c*k}}] cm
+#| loesung
+$\frac{A'B'}{ {{c}} } = \frac{ {{a*k}} }{ {{a}} } = {{k}}$, also $A'B' = {{c*k}}$ cm.
+```
+
+::: {.hint}
+Die parallelen Strecken stehen im selben Verhältnis wie die Abschnitte von $S$ aus.
+:::
+
+**Aufgabe 8** ★★ Mit Teilstrecke
+
+```{math-exercise}
+#| label: k10-grund-strahl-3
+#| zufall: |
+#|   a = 2..6
+#|   c = 2..8
+#|   k = 3..5
+$SA = {{a}}$ cm, $AA' = {{a*(k-1)}}$ cm, $AB = {{c}}$ cm. Wie lang ist $A'B'$?
+
+_[{{c*k}}] cm
+#| loesung
+$SA' = {{a}} + {{a*(k-1)}} = {{a*k}}$ cm. $A'B' = {{c}} \cdot \frac{ {{a*k}} }{ {{a}} } = {{c*k}}$ cm.
+```
+
+::: {.hint}
+Berechne zuerst die ganze Strecke vom Zentrum aus.
+:::
+
+**Aufgabe 9** ★★ 🌳 Schattenlänge
+
+```{math-exercise}
+#| label: k10-grund-strahl-4
+#| zufall: |
+#|   s = {1.2, 1.5, 2, 2.4}
+#|   k = 4..9
+#|   h = {1.5, 1.6, 1.8}
+Ein ${{h}}$ m hoher Pfosten wirft einen ${{s}}$ m langen Schatten. Zur selben Zeit ist der Schatten eines Baums ${{round(s*k, 1)}}$ m lang. Wie hoch ist der Baum?
+
+_[{{round(h*k, 1)}}] m
+#| loesung
+Gleiche Sonnenstrahlen ergeben ähnliche Dreiecke: $k = {{round(s*k, 1)}} : {{s}} = {{k}}$. Höhe: ${{k}} \cdot {{h}} = {{round(h*k, 1)}}$ m.
+```
+
+::: {.hint}
+Vergleiche die beiden Schattenlängen, um den Streckfaktor zu finden.
+:::
+
+**Aufgabe 10** ★★★ Zurück zur Teilstrecke
+
+```{math-exercise}
+#| label: k10-grund-strahl-5
+#| zufall: |
+#|   a = 2..6
+#|   c = 2..7
+#|   k = 2..5
+$AB = {{c}}$ cm, $A'B' = {{c*k}}$ cm, $SA = {{a}}$ cm. Wie lang ist die Teilstrecke $AA'$?
+
+_[{{a*(k-1)}}] cm
+#| loesung
+$SA' = {{a}} \cdot \frac{ {{c*k}} }{ {{c}} } = {{a*k}}$ cm, also $AA' = {{a*k}} - {{a}} = {{a*(k-1)}}$ cm.
+```
+
+::: {.hint}
+Berechne zuerst die Strecke vom Zentrum bis zum äußeren Punkt. Gefragt ist aber nur ein Stück davon.
+:::
+
+## Gemischte Sachaufgaben – entscheide selbst
+
+Hier entscheidest du, ob Pythagoras, eine quadratische Gleichung, Potenzen oder Ähnlichkeit hilft.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Passt das Brett durch die Tür?"}
+Eine Tür ist $0{,}9$ m breit und $2{,}0$ m hoch. Passt eine $2{,}1$ m breite, dünne Platte schräg hindurch?
+
+::: {.schritt frage="Welche Strecke in der Türöffnung ist die längste?"}
+Die Diagonale. Sie ist die Hypotenuse zu Breite und Höhe.
+:::
+
+::: {.schritt}
+$d = \sqrt{0{,}81 + 4} = \sqrt{4{,}81} \approx 2{,}19$ m. Das ist mehr als $2{,}1$ m, die Platte passt.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ 📺 Neuer Bildschirm
+
+```{math-exercise}
+#| label: k10-grund-misch-1
+#| mode: numeric
+#| tolerance: 0.5
+#| zufall: |
+#|   b = {88, 96, 111, 122, 144}
+#|   h = {50, 54, 63, 69, 81}
+#|   bedingung: b/h > 1.7 and b/h < 1.82
+#|   d = round(sqrt(b*b + h*h), 0)
+Ein Bildschirm ist ${{b}}$ cm breit und ${{h}}$ cm hoch. Wie lang ist die Diagonale? Runde auf ganze cm.
+
+_[{{d}}] cm
+#| loesung
+$d = \sqrt{ {{b}}^2 + {{h}}^2 } = \sqrt{ {{b*b+h*h}} } \approx {{d}}$ cm.
+```
+
+::: {.hint}
+Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke.
+:::
+
+**Aufgabe 12** ★★ 🖼️ Passepartout
+
+```{math-exercise}
+#| label: k10-grund-misch-2
+#| zufall: |
+#|   b = {10, 13, 20}
+#|   h = {15, 18, 30}
+#|   x = 2..6
+#|   A = (b + 2*x)*(h + 2*x)
+#|   bedingung: b < h
+Ein Foto ist ${{b}}$ cm × ${{h}}$ cm groß. Es bekommt ringsum einen gleich breiten Rand. Foto und Rand bedecken zusammen ${{A}}$ cm². Wie breit ist der Rand?
+
+_[{{x}}] cm
+#| loesung
+$({{b}} + 2x)({{h}} + 2x) = {{A}}$ führt auf $4x^2 + {{2*(b+h)}}x - {{A - b*h}} = 0$. Nach Division durch 4 liefert die pq-Formel als positive Lösung $x = {{x}}$.
+```
+
+::: {.hint}
+Der Rand kommt links und rechts sowie oben und unten dazu.
+:::
+
+**Aufgabe 13** ★★ 💾 Speicherplatz
+
+```{math-exercise}
+#| label: k10-grund-misch-3
+#| zufall: |
+#|   f = {2, 4, 5, 8}
+#|   g = {16, 32, 64, 128}
+Ein Foto belegt ${{f}} \cdot 10^6$ Byte. Wie viele solcher Fotos passen auf eine Speicherkarte mit ${{g}} \cdot 10^9$ Byte?
+
+_[{{g*1000//f}}] Fotos
+#| loesung
+$\left({{g}} \cdot 10^9\right) : \left({{f}} \cdot 10^6\right) = \frac{ {{g}} }{ {{f}} } \cdot 10^3 = {{g*1000//f}}$
+```
+
+::: {.hint}
+Teile die Zahlen und die Zehnerpotenzen getrennt.
+:::
+
+**Aufgabe 14** ★★★ 🌉 Brückenbogen
+
+```{math-exercise}
+#| label: k10-grund-misch-4
+#| field-labels: Spannweite, Pfosten
+#| zufall: |
+#|   a = {0.05, 0.1, 0.2}
+#|   w = {10, 12, 15, 20}
+#|   e = round(a*w*w, 2)
+#|   u = 4..8
+#|   y = round(e - a*u*u, 2)
+#|   bedingung: e >= 5 and e <= 30
+#|   bedingung: u < w
+Ein Brückenbogen wird durch $h(x) = -{{a}}x^2 + {{e}}$ beschrieben (alle Längen in m, $x = 0$ ist die Mitte). Wie weit ist der Bogen am Boden gespannt, und wie hoch ist ein Stützpfosten, der ${{u}}$ m neben der Mitte bis zum Bogen reicht?
+
+Spannweite: _[{{2*w}}] m, Pfosten: _[{{y}}] m
+#| loesung
+Nullstellen: ${{a}}x^2 = {{e}}$, also $x^2 = {{w*w}}$ und $x = \pm {{w}}$. Spannweite ${{2*w}}$ m. Pfosten: $h({{u}}) = -{{a}} \cdot {{u*u}} + {{e}} = {{y}}$ m.
+```
+
+::: {.hint}
+Am Boden ist die Höhe null. Für den Pfosten setzt du den Abstand zur Mitte ein.
+:::
+
+**Aufgabe 15** ★★★ 🏞️ Flussbreite
+
+```{math-exercise}
+#| label: k10-grund-misch-5
+#| zufall: |
+#|   a = {8, 10, 12, 16, 20}
+#|   c = {6, 8, 12}
+#|   k = {1.5, 2, 2.5}
+#|   d = a*(k-1)
+Lea will die Breite eines Flusses bestimmen. Am anderen Ufer steht ein Baum $S$. An ihrem Ufer steckt sie eine Strahlensatzfigur wie oben ab: $A$ liegt direkt am Wasser gegenüber dem Baum, $A'$ liegt ${{d}}$ m weiter hinten auf der Geraden $SA$. Die parallelen Strecken sind $AB = {{c}}$ m und $A'B' = {{c*k}}$ m. Wie breit ist der Fluss, also $SA$?
+
+_[{{a}}] m
+#| loesung
+Mit $x = SA$ gilt $\frac{x + {{d}}}{x} = \frac{ {{c*k}} }{ {{c}} } = {{k}}$, also $x + {{d}} = {{k}} \cdot x$. Daraus folgt $x = {{a}}$ m.
+```
+
+::: {.hint}
+Nenne die gesuchte Strecke $x$ und drücke die lange Strecke vom Zentrum aus damit aus.
+:::
+
+## Knobelaufgabe
+
+**Aufgabe 16** ⭐ Papierformate
+
+Ein Blatt wird quer halbiert. Jede Hälfte ist dem ganzen Blatt ähnlich.
+
+```{math-exercise}
+#| label: k10-grund-knobel-3
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: Flächenfaktor, Verhältnis
+Mit welchem Faktor ändert sich die Fläche beim Halbieren? _[0.5]
+
+Wie groß ist das Verhältnis „lange Seite : kurze Seite“ (auf zwei Nachkommastellen)? _[1.41]
+```
+
+::: {.solution}
+Die Fläche wird halbiert. Mit langer Seite $a$ und kurzer Seite $b$ hat die Hälfte die Seiten $b$ und $\frac a2$. Aus $\frac ab = \frac{b}{a/2}$ folgt $a^2 = 2b^2$, also $\frac ab = \sqrt2 \approx 1{,}41$.
+:::
