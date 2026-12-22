@@ -119,7 +119,7 @@ $f'(x) = -xe^{-x}$, $f''(x) = (x - 1)e^{-x}$: $x = 1$, $f'(1) = -e^{-1} \approx 
 #| mode: numeric
 #| tolerance: 0.1
 #| field-labels: Tag, Höchstwert, stärkster Rückgang am Tag
-Die Zahl der Seitenaufrufe pro Tag ist $a(t) = 500te^{-0{,}2t}$. Wann ist sie am höchsten, wie hoch ist sie dann, und an welchem Tag geht sie am stärksten zurück?
+Die Zahl der Seitenaufrufe pro Tag ist $a(t) = 500te^{-0{,}2t}$. Wann ist sie am höchsten, wie hoch ist sie dann, und an welchem Tag geht sie am stärksten zurück? (Höchstwert auf 1 Nachkommastelle)
 
 Tag _[5], _[919.7] Aufrufe, stärkster Rückgang am Tag _[10]
 ```

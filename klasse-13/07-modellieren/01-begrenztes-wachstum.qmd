@@ -323,12 +323,14 @@ $e^{-5k} = 0{,}625 \Rightarrow k = -\frac{\ln 0{,}625}{5} \approx 0{,}094$.
 #| zufall: |
 #|   a = 2..6
 #|   b = 1..7
-#|   s = a + b
-Für $f(x) = (ax + b)e^{-x}$ gilt $f(0) = {{b}}$ und $f(1) = \dfrac{ {{s}} }{e}$.
+#|   k = 2..3
+#|   c = k*b
+#|   s = a + k*b
+Für $f(x) = (ax + {{k}}b)e^{-x}$ gilt $f(0) = {{c}}$ und $f(1) = \dfrac{ {{s}} }{e}$.
 
 $a =$ _[{{a}}], $\;b =$ _[{{b}}]
 #| loesung
-$f(0) = b = {{b}}$ und $f(1) = (a + b)e^{-1}$, also $a + b = {{s}}$ und $a = {{a}}$.
+$f(0) = {{k}}b = {{c}}$, also $b = {{b}}$. Aus $f(1) = (a + {{k}}b)e^{-1}$ folgt $a + {{c}} = {{s}}$, also $a = {{a}}$.
 ```
 
 ::: {.hint}

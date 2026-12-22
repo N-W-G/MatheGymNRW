@@ -345,13 +345,14 @@ Ableiten und logarithmieren.
 #| field-labels: a, b
 #| zufall: |
 #|   a = 2..6
-#|   x = 2..4
-#|   b = a*(1 - x)
-$f(x) = (ax + b)e^{-x}$ hat den Hochpunkt $H\left({{x}} \,\middle|\, \dfrac{ {{a}} }{e^{ {{x}} } }\right)$. Bestimme $a$ und $b$.
+#|   x = 3..5
+#|   b = a*(2 - x)
+#|   m = 2*a
+$f(x) = (ax + b)e^{-x/2}$ hat den Hochpunkt $H\left({{x}} \,\middle|\, \dfrac{ {{m}} }{e^{ {{x}}/2 } }\right)$. Bestimme $a$ und $b$.
 
 $a =$ _[{{a}}], $\;b =$ _[{{b}}]
 #| loesung
-$f'(x) = (a - ax - b)e^{-x}$, also $a(1 - {{x}}) = b$. Damit ist $f({{x}}) = ({{x}}a + b)e^{-{{x}} } = a e^{-{{x}} }$, also $a = {{a}}$ und $b = {{b}}$.
+$f'(x) = \left(a - \frac{ax + b}{2}\right)e^{-x/2}$, also $b = a(2 - {{x}})$. Damit ist $f({{x}}) = ({{x}}a + b)e^{-{{x}}/2 } = 2a e^{-{{x}}/2 }$, also $2a = {{m}}$, $a = {{a}}$ und $b = {{b}}$.
 ```
 
 ::: {.hint}
