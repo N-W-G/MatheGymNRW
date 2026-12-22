@@ -1,0 +1,140 @@
+---
+title: "Test: Binomialverteilung"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Binomialkoeffizient** (2 P.)
+
+```{math-exercise}
+#| label: k13-binom-test-1
+#| thema: klasse-13/01-binomialverteilung/01-bernoulli
+#| field-labels: a, b
+a) $\binom{7}{2} =$ _[21]
+
+b) $\binom{9}{6} =$ _[84]
+```
+
+::: {.solution}
+a) $\frac{7\cdot6}{2} = 21$. b) $\binom96 = \binom93 = 84$.
+:::
+
+**Aufgabe 2 – Genau k Treffer** (2 P.)
+
+Bei einem Gewinnspiel gewinnt jedes Los unabhängig mit $p = 0{,}2$. Jemand kauft 8 Lose. Berechne (4 Nachkommastellen):
+
+```{math-exercise}
+#| label: k13-binom-test-2
+#| thema: klasse-13/01-binomialverteilung/01-bernoulli
+#| mode: numeric
+#| tolerance: 0.0005
+#| field-labels: genau 2, keines
+$P(X = 2) \approx$ _[0.2936], $\;P(X = 0) \approx$ _[0.1678]
+```
+
+::: {.solution}
+$\binom82 \cdot 0{,}2^2 \cdot 0{,}8^6 \approx 0{,}2936$; $0{,}8^8 \approx 0{,}1678$.
+:::
+
+**Aufgabe 3 – Grenzen wählen** (4 P.)
+
+Es ist $n = 75$. Gib die Grenzen für die kumulierte Berechnung an.
+
+```{math-exercise}
+#| label: k13-binom-test-3
+#| thema: klasse-13/01-binomialverteilung/02-kumuliert
+#| field-labels: A von, A bis, B von, B bis
+A: „höchstens 18 Treffer“: von _[0] bis _[18]
+
+B: „mehr als 24 Treffer“: von _[25] bis _[75]
+```
+
+::: {.solution}
+A: $0$ bis $18$. B: $25$ bis $75$.
+:::
+
+**Aufgabe 4 – Kumuliert berechnen** (2 P.)
+
+Von 70 Bestellungen wird jede unabhängig mit $p = 0{,}35$ per Express verschickt. Berechne (4 Nachkommastellen):
+
+```{math-exercise}
+#| label: k13-binom-test-4
+#| thema: klasse-13/01-binomialverteilung/02-kumuliert
+#| mode: numeric
+#| tolerance: 0.0005
+#| field-labels: höchstens 20, mindestens 30
+höchstens 20 Express: _[0.1580], $\;$mindestens 30: _[0.1062]
+```
+
+::: {.solution}
+$P(X \le 20) \approx 0{,}1580$; $P(30 \le X \le 70) \approx 0{,}1062$.
+:::
+
+**Aufgabe 5 – Kenngrößen** (2 P.)
+
+```{math-exercise}
+#| label: k13-binom-test-5
+#| thema: klasse-13/01-binomialverteilung/03-kenngroessen
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: mu, sigma
+$X$ ist binomialverteilt mit $n = 180$, $p = 0{,}3$.
+
+$\mu =$ _[54], $\;\sigma \approx$ _[6.15]
+```
+
+::: {.solution}
+$\mu = 54$, $\sigma = \sqrt{37{,}8} \approx 6{,}15$.
+:::
+
+**Aufgabe 6 – Länge gesucht** (1 P.)
+
+Bei jedem Anruf wird unabhängig mit $p = 0{,}15$ ein Vertrag abgeschlossen. Wie viele Anrufe sind mindestens nötig, damit mit mindestens 90 % Wahrscheinlichkeit mindestens ein Vertrag dabei ist?
+
+```{math-exercise}
+#| label: k13-binom-test-6
+#| thema: klasse-13/01-binomialverteilung/02-kumuliert
+$n =$ _[15]
+```
+
+::: {.solution}
+$0{,}85^n \le 0{,}1$, $n \ge 14{,}2$, also $15$.
+:::
+
+**Aufgabe 7 – Sachproblem** (2 P.)
+
+Ein Hotel hat 40 Zimmer und nimmt 43 Buchungen an; jede Person erscheint unabhängig mit $p = 0{,}9$. Berechne die Wahrscheinlichkeit, dass die Zimmer **nicht** reichen (4 Nachkommastellen), und die erwartete Zahl der Gäste.
+
+```{math-exercise}
+#| label: k13-binom-test-7
+#| thema: klasse-13/01-binomialverteilung/02-kumuliert
+#| mode: numeric
+#| tolerance: 0.0005
+#| field-labels: Wahrscheinlichkeit, erwartete Gäste
+$P \approx$ _[0.1824], $\;\mu =$ _[38.7]
+```
+
+::: {.solution}
+Nicht genug ab 41 Personen: $P(41 \le X \le 43) \approx 0{,}1824$; $\mu = 43 \cdot 0{,}9 = 38{,}7$.
+:::
+
+**Aufgabe 8 – Verfahren verstehen** (2 P.)
+
+Ein Programm addiert $P(X = k)$ für $k = 0, 1, 2, \dots$ so lange, bis die Summe erstmals mindestens $0{,}95$ ist. Es läuft mit $n = 40$, $p = 0{,}25$.
+
+```{math-exercise}
+#| label: k13-binom-test-8
+#| thema: klasse-13/01-binomialverteilung/02-kumuliert
+#| field-labels: letzter addierter k, Werte addiert
+Letztes addiertes $k =$ _[15]. Anzahl addierter Einzelwerte: _[16]
+```
+
+::: {.solution}
+$P(X \le 14) \lt 0{,}95 \le P(X \le 15)$. Addiert werden $k = 0$ bis 15, also 16 Werte.
+:::
+
+:::

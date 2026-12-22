@@ -1,0 +1,367 @@
+---
+title: "LK: σ-Regeln und Prognoseintervalle"
+description: "Wie weit streuen Trefferzahlen typischerweise? Faustregeln und 95-%-Prognosen."
+niveau: lk
+engine: markdown
+---
+
+Du kennst $\mu$ und $\sigma$. Jetzt sagst du voraus, in welchem Bereich das Ergebnis **fast sicher** landet – ohne alle Einzelwerte zu addieren.
+
+## 1 · Die σ-Regeln
+
+::: {.merke}
+Gilt die **Laplace-Bedingung** $\sigma \gt 3$, dann näherungsweise:
+
+| Intervall um $\mu$ | Wahrscheinlichkeit |
+|---|---|
+| $\pm 1\sigma$ | 68,3 % |
+| $\pm 2\sigma$ | 95,4 % |
+| $\pm 3\sigma$ | 99,7 % |
+
+Runde Werte: 90 % → $\pm1{,}64\sigma$, 95 % → $\pm1{,}96\sigma$, 99 % → $\pm2{,}58\sigma$.
+:::
+
+### Vorgemacht
+
+Wie wahrscheinlich liegt die Zahl der „Kopf“ bei 100 Münzwürfen zwischen 45 und 55?
+
+::: {.weg-hand}
+::: {.schrittweise titel="σ-Regel anwenden"}
+$n = 100$, $p = 0{,}5$.
+
+::: {.schritt frage="Wie groß sind μ und σ?"}
+$\mu = 50$, $\sigma = \sqrt{25} = 5 \gt 3$, die Regel ist also anwendbar.
+:::
+
+::: {.schritt frage="Welches Vielfache von σ ist der Abstand?"}
+$45 = \mu - 1\sigma$ und $55 = \mu + 1\sigma$: etwa $68{,}3\,\%$.
+:::
+
+::: {.schritt}
+Exakt sind es etwa $72{,}9\,\%$. Die Regel ist eine Näherung; die ganzen Randwerte zählen mit.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Exakt nachprüfen: {{< tr binomcdf 100 0.5 45 55 menue=true >}} liefert etwa $0{,}7287$.
+:::
+
+::::: {.weg-python}
+Die Schleife summiert die exakten Werte – so prüfst du, wie gut die Faustregel ist.
+
+:::: {.py-aufgabe}
+Schreibe `sigma_intervall(n, p, z)`, das die beiden Grenzen $\mu - z\sigma$ und $\mu + z\sigma$ als Paar zurückgibt.
+
+```{py-exercise}
+#| label: k13-binom-py-sigma
+from math import sqrt
+
+def sigma_intervall(n, p, z):
+    # (untere, obere) Grenze
+    pass
+
+print(sigma_intervall(100, 0.5, 1))
+
+## TESTS ##
+a, b = sigma_intervall(100, 0.5, 1)
+assert abs(a - 45) < 1e-9 and abs(b - 55) < 1e-9, "n=100, p=0,5, z=1"
+a, b = sigma_intervall(400, 0.5, 2)
+assert abs(a - 180) < 1e-9 and abs(b - 220) < 1e-9, "n=400, p=0,5, z=2"
+```
+::::
+
+:::: {.py-frei}
+Vergleiche für verschiedene $n$ den exakten Anteil im Bereich $\mu \pm 2\sigma$ mit $95{,}4\,\%$.
+
+```{pyodide-python}
+from math import comb, sqrt
+p = 0.3
+for n in [20, 50, 200, 500]:
+    mu, s = n * p, sqrt(n * p * (1 - p))
+    anteil = sum(comb(n, k) * p**k * (1 - p)**(n - k) for k in range(n + 1) if abs(k - mu) <= 2 * s)
+    print("n =", n, " sigma =", round(s, 2), " Anteil:", round(anteil, 4))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Laplace-Bedingung
+
+Kette A: $n = 50$, $p = 0{,}5$. Kette B: $n = 100$, $p = 0{,}05$.
+
+```{math-exercise}
+#| label: k13-binom-sig-1
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: sigma A, sigma B, Nummer
+$\sigma_A \approx$ _[3.54], $\;\sigma_B \approx$ _[2.18]
+
+Bei wie vielen der beiden Ketten ist die Laplace-Bedingung erfüllt? _[1]
+```
+
+::: {.hint}
+Vergleiche jedes $\sigma$ mit 3.
+:::
+
+::: {.solution}
+$\sigma_A \approx 3{,}54 \gt 3$, $\sigma_B \approx 2{,}18 \lt 3$: nur bei einer (A).
+:::
+
+**Aufgabe 2** ★ 2σ-Intervall
+
+```{math-exercise}
+#| label: k13-binom-sig-2
+#| field-labels: untere Grenze, obere Grenze
+#| zufall: |
+#|   i = 1..6
+#|   n = ({100, 100, 400, 150, 225, 400})[i]
+#|   p = ({0.5, 0.2, 0.5, 0.4, 0.2, 0.2})[i]
+#|   mu = ({50, 20, 200, 60, 45, 80})[i]
+#|   s = ({5, 4, 10, 6, 6, 8})[i]
+#|   a = mu - 2*s
+#|   b = mu + 2*s
+Für $n = {{n}}$, $p = {{p}}$: Zwischen welchen Grenzen liegt $X$ mit etwa $95{,}4\,\%$ Wahrscheinlichkeit ($\mu \pm 2\sigma$)?
+
+von _[{{a}}] bis _[{{b}}]
+#| loesung
+$\mu = {{mu}}$, $\sigma = {{s}}$, also von ${{a}}$ bis ${{b}}$.
+```
+
+**Aufgabe 3** ★★ Regel gegen Rechner
+
+```{math-exercise}
+#| label: k13-binom-sig-3
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: exakte Wahrscheinlichkeit
+Für $n = 64$, $p = 0{,}5$ gilt $\mu = 32$, $\sigma = 4$. Berechne die **exakte** Wahrscheinlichkeit für $28 \le X \le 36$ (3 Nachkommastellen).
+
+_[0.740]
+```
+
+::: {.hint}
+Kumulierte Funktion mit beiden Grenzen.
+:::
+
+::: {.solution}
+$P(28 \le X \le 36) \approx 0{,}740$, also deutlich mehr als $68{,}3\,\%$.
+:::
+
+**Aufgabe 4** ★★ Die Faktoren
+
+```{math-exercise}
+#| label: k13-binom-sig-4
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: 90 %, 95 %, 99 %
+Welcher Faktor $z$ gehört zum Intervall $\mu \pm z\sigma$?
+
+90 %: _[1.64], $\;$95 %: _[1.96], $\;$99 %: _[2.58]
+```
+
+::: {.hint}
+Je sicherer die Aussage, desto breiter das Intervall.
+:::
+
+::: {.solution}
+$1{,}64$; $1{,}96$; $2{,}58$.
+:::
+
+**Aufgabe 5** ★★★ Ab welchem n?
+
+```{math-exercise}
+#| label: k13-binom-sig-5
+Wie groß muss $n$ bei $p = 0{,}1$ mindestens sein, damit die Laplace-Bedingung $\sigma \gt 3$ gilt?
+
+$n =$ _[101]
+```
+
+::: {.hint}
+Löse die Ungleichung für die Varianz: $\sigma^2 \gt 9$. Achte auf „echt größer“.
+:::
+
+::: {.solution}
+$\sigma^2 = 0{,}09n \gt 9 \Rightarrow n \gt 100$, also $n = 101$.
+:::
+
+## 2 · Prognoseintervalle
+
+Vor dem Experiment sagst du: „Mit 95 % Sicherheit liegt das Ergebnis in diesem Bereich.“ Liegt es außerhalb, ist die angenommene Wahrscheinlichkeit $p$ zweifelhaft.
+
+::: {.merke}
+**95-%-Prognoseintervall** für die Trefferzahl: $[\mu - 1{,}96\sigma;\ \mu + 1{,}96\sigma]$
+
+Für die relative Häufigkeit $h = \frac{X}{n}$: $\;p \pm 1{,}96 \sqrt{\dfrac{p(1-p)}{n}}$
+
+Grenzen für $X$ hier: untere **abrunden**, obere **aufrunden**.
+:::
+
+### Vorgemacht
+
+Ein Würfel wird 300-mal geworfen. In welchem Bereich liegt die Zahl der Sechsen mit etwa 95 %?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Prognoseintervall"}
+$n = 300$, $p = \frac16$.
+
+::: {.schritt frage="μ und σ?"}
+$\mu = 50$, $\sigma = \sqrt{300 \cdot \frac16 \cdot \frac56} \approx 6{,}45$
+:::
+
+::: {.schritt frage="Welcher Abstand gehört zu 95 %?"}
+$1{,}96\sigma \approx 12{,}65$
+:::
+
+::: {.schritt}
+$[37{,}35;\ 62{,}65]$, gerundet nach außen: $37$ bis $63$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Rechne $50 \pm 1.96 \cdot \sqrt{300 \cdot (1/6) \cdot (5/6)}$ und prüfe das Ergebnis mit {{< tr binomcdf 300 "1/6" 37 63 >}} – es sollten mindestens 95 % herauskommen.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `prognose(n, p)`: Rückgabe ist das Paar ganzer Zahlen (abgerundete untere, aufgerundete obere Grenze).
+
+```{py-exercise}
+#| label: k13-binom-py-prog
+from math import sqrt, floor, ceil
+
+def prognose(n, p):
+    # 95 %, Grenzen nach außen runden
+    pass
+
+print(prognose(300, 1/6))
+
+## TESTS ##
+assert prognose(300, 1/6) == (37, 63), "Würfel, 300 Würfe"
+assert prognose(200, 0.5) == (86, 114), "Münze, 200 Würfe"
+```
+::::
+
+:::: {.py-frei}
+Simuliere viele Versuchsreihen: Wie oft landet die Trefferzahl innerhalb $\mu \pm 1{,}96\sigma$?
+
+```{pyodide-python}
+import random
+from math import sqrt
+random.seed(5)
+n, p = 100, 0.4
+mu, s = n * p, sqrt(n * p * (1 - p))
+reihen = 2000
+drin = 0
+for _ in range(reihen):
+    x = sum(random.random() < p for _ in range(n))
+    if abs(x - mu) <= 1.96 * s:
+        drin += 1
+print("Anteil im Intervall:", drin / reihen)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Grenzen berechnen
+
+```{math-exercise}
+#| label: k13-binom-prog-1
+#| field-labels: untere Grenze, obere Grenze
+#| zufall: |
+#|   n = {200, 250, 300, 400, 500, 600}
+#|   p = {0.2, 0.3, 0.4, 0.5, 0.6}
+#|   mu = round(n*p, 0)
+#|   s = sqrt(n*p*(1-p))
+#|   sr = round(s, 2)
+#|   a = floor(mu - 1.96*s)
+#|   b = ceil(mu + 1.96*s)
+Bestimme das 95-%-Prognoseintervall für die Trefferzahl bei $n = {{n}}$, $p = {{p}}$ (Grenzen nach außen runden).
+
+von _[{{a}}] bis _[{{b}}]
+#| loesung
+$\mu = {{mu}}$, $\sigma \approx {{sr}}$; $\mu \mp 1{,}96\sigma$ ergibt nach außen gerundet ${{a}}$ und ${{b}}$.
+```
+
+::: {.hint}
+Berechne $\mu$, $\sigma$, dann $\mu \mp 1{,}96\sigma$.
+:::
+
+**Aufgabe 7** ★★ Relative Häufigkeit
+
+```{math-exercise}
+#| label: k13-binom-prog-2
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: untere Grenze, obere Grenze
+In einer Stadt nutzen angeblich 30 % das Rad. Es werden 500 Personen befragt. Bestimme das 95-%-Prognoseintervall für den **Anteil** $h$ (3 Nachkommastellen).
+
+von _[0.260] bis _[0.340]
+```
+
+::: {.hint}
+Formel für die relative Häufigkeit.
+:::
+
+::: {.solution}
+$0{,}3 \pm 1{,}96\sqrt{\frac{0{,}3 \cdot 0{,}7}{500}} \approx 0{,}3 \pm 0{,}040$.
+:::
+
+**Aufgabe 8** ★★ 🪙 Ist die Münze fair?
+
+Eine Münze zeigt bei 200 Würfen 118-mal „Kopf“. Prüfe mit dem 95-%-Prognoseintervall für $p = 0{,}5$ (Grenzen nach außen runden).
+
+```{math-exercise}
+#| label: k13-binom-prog-3
+#| field-labels: untere Grenze, obere Grenze, darin?
+von _[86] bis _[114]
+
+Liegt 118 im Intervall? (1 = ja, 0 = nein) _[0]
+```
+
+::: {.solution}
+$\mu = 100$, $\sigma \approx 7{,}07$, Intervall $86$ bis $114$. $118$ liegt außerhalb: Die Annahme „fair“ ist zweifelhaft.
+:::
+
+**Aufgabe 9** ★★★ Wie groß muss die Stichprobe sein?
+
+```{math-exercise}
+#| label: k13-binom-prog-4
+Bei $p = 0{,}5$ soll das 95-%-Intervall für den Anteil $h$ höchstens $\pm 0{,}02$ um $p$ liegen. Wie groß muss $n$ mindestens sein?
+
+$n =$ _[2401]
+```
+
+::: {.hint}
+Setze die halbe Breite gleich der Grenze und löse nach $n$ auf.
+:::
+
+::: {.solution}
+$1{,}96\sqrt{\frac{0{,}25}{n}} \le 0{,}02 \Rightarrow n \ge \left(\frac{1{,}96 \cdot 0{,}5}{0{,}02}\right)^2 = 2401$.
+:::
+
+**Aufgabe 10** ★★★ Aussagen beurteilen
+
+Trage **j** oder **n** ein.
+
+```{math-exercise}
+#| label: k13-binom-prog-5
+#| mode: string_ci
+#| field-labels: a, b, c
+a) Mit 99 % Sicherheit statt 95 % wird das Intervall breiter. _[j]
+
+b) Liegt das Ergebnis außerhalb des Intervalls, ist $p$ sicher falsch. _[n]
+
+c) Vervierfacht man $n$, halbiert sich die Breite des Intervalls für $h$. _[j]
+```
+
+::: {.hint}
+Überlege bei b), was „95 %“ übrig lässt; bei c) wo $n$ in der Formel steht.
+:::
+
+::: {.solution}
+b) nein: In etwa 5 % der Fälle liegt man auch bei richtigem $p$ außerhalb. c) ja, weil $\sqrt{4} = 2$.
+:::

@@ -1,40 +1,485 @@
 ---
-title: "Bernoulli-Ketten und Binomialverteilung"
-description: "Wahrscheinlichkeiten für k Treffer bei n unabhängigen Versuchen."
+title: "Bernoulli-Ketten und Binomialkoeffizient"
+description: "Treffer oder Niete: Pfade zählen und die Formel von Bernoulli verstehen."
 engine: markdown
 ---
 
+Münzwurf, Freiwürfe, Qualitätskontrolle: Immer dieselbe Frage, immer dasselbe **Verfahren**. Wichtiger als schnelles Rechnen ist, dass du weißt, was die Formel zählt. Wähle oben deinen Lösungsweg (Hand, Taschenrechner oder Python – Python ist freiwillig).
+
+## 1 · Bernoulli-Ketten
+
+Ein **Bernoulli-Versuch** hat nur zwei Ausgänge: Treffer oder Niete. Wiederholst du ihn $n$-mal **unabhängig** und mit **gleicher** Trefferwahrscheinlichkeit $p$, entsteht eine Bernoulli-Kette.
+
 ::: {.merke}
-Eine **Bernoulli-Kette** der Länge $n$: $n$ unabhängige Versuche mit nur „Treffer“ (Wahrscheinlichkeit $p$) oder „Niete“.
+**Bernoulli-Kette** der Länge $n$: nur Treffer (W. $p$) oder Niete (W. $q = 1-p$), Versuche unabhängig, $p$ bleibt gleich.
 
-$$P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}$$
-
-- $\binom{n}{k}$ zählt die Pfade mit genau $k$ Treffern.
-- **Erwartungswert** $\mu = n \cdot p$, **Standardabweichung** $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$.
-- Kumuliert: $P(X \le k)$ mit dem Taschenrechner (binomcdf) bzw. Tabelle.
+**Ein bestimmter Pfad** mit $k$ Treffern hat die W. $p^k \cdot q^{\,n-k}$.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Ein Würfel wird 10-mal geworfen. $X$ = Anzahl Sechsen. Berechne $P(X = 2)$ (4 Nachkommastellen).
+Ein Glücksrad zeigt mit $p = 0{,}3$ „Gewinn“. Wie wahrscheinlich ist genau die Folge Gewinn, Niete, Niete, Gewinn?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Ein Pfad im Baumdiagramm"}
+Gesucht ist **eine** bestimmte Reihenfolge.
+
+::: {.schritt frage="Welche Wahrscheinlichkeit hat eine Niete?"}
+$q = 1 - 0{,}3 = 0{,}7$
+:::
+
+::: {.schritt frage="Wie rechnet man entlang eines Pfades?"}
+Man multipliziert (Pfadregel): $0{,}3 \cdot 0{,}7 \cdot 0{,}7 \cdot 0{,}3$
+:::
+
+::: {.schritt}
+$= 0{,}3^2 \cdot 0{,}7^2 = 0{,}0441$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Tippe $0.3^2 \cdot 0.7^2$ direkt ein (Dezimalpunkt statt Komma) und erhalte $0{,}0441$. Die Potenzschreibweise spart Fehler: Zähle zuerst Treffer und Nieten.
+:::
+
+::::: {.weg-python}
+Das Programm läuft die Folge Buchstabe für Buchstabe entlang und multipliziert – genau wie du am Baum.
+
+:::: {.py-aufgabe}
+Schreibe `pfad(folge, p)` fertig: `folge` ist ein Text aus `T` (Treffer) und `N` (Niete). Mit „Prüfen“ laufen die Tests.
+
+```{py-exercise}
+#| label: k13-binom-py-pfad
+def pfad(folge, p):
+    w = 1
+    for zeichen in folge:
+        pass   # hier w passend multiplizieren
+    return w
+
+print(pfad("TNNT", 0.3))
+
+## TESTS ##
+assert abs(pfad("TNNT", 0.3) - 0.0441) < 1e-9, "TNNT mit p = 0,3 ergibt 0,0441"
+assert abs(pfad("TTT", 0.5) - 0.125) < 1e-9, "Drei Treffer mit p = 0,5"
+assert abs(pfad("NN", 0.2) - 0.64) < 1e-9, "Zwei Nieten mit p = 0,2"
+```
+::::
+
+:::: {.py-frei}
+Das Programm simuliert viele Ketten der Länge 4 und zählt, wie oft die Folge `NTNT` vorkommt. Vergleiche den Anteil mit der Rechnung.
+
+```{pyodide-python}
+import random
+random.seed(1)
+p, ziel = 0.3, "NTNT"
+versuche = 20000
+treffer = 0
+for _ in range(versuche):
+    kette = "".join("T" if random.random() < p else "N" for _ in range(4))
+    if kette == ziel:
+        treffer += 1
+print("Anteil in der Simulation:", treffer / versuche)
+print("Rechnung:", (1 - p)**2 * p**2)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Bernoulli-Kette oder nicht?
+
+Trage je Fall **j** (ja) oder **n** (nein) ein.
+
+```{math-exercise}
+#| label: k13-binom-bern-1
+#| mode: string_ci
+#| field-labels: a, b, c, d
+a) Eine Münze wird 12-mal geworfen, gezählt wird „Zahl“. _[j]
+
+b) Aus einer Urne mit 5 roten und 5 blauen Kugeln werden 4 Kugeln **ohne** Zurücklegen gezogen, gezählt wird „rot“. _[n]
+
+c) Ein Würfel wird geworfen und die Augenzahl (1 bis 6) notiert. _[n]
+
+d) Aus der laufenden Produktion von Millionen Schrauben werden 50 geprüft: defekt oder nicht. _[j]
+```
+
+::: {.hint}
+Prüfe: nur zwei Ausgänge? Bleibt $p$ von Versuch zu Versuch gleich?
+:::
+
+::: {.solution}
+a) ja. b) nein: ohne Zurücklegen ändert sich $p$. c) nein: sechs Ausgänge (erst „Sechs/keine Sechs“ wäre eine). d) ja: bei riesiger Menge bleibt $p$ praktisch gleich.
+:::
+
+**Aufgabe 2** ★ Zwei Treffer, dann eine Niete
+
+```{math-exercise}
+#| label: k13-binom-bern-2
+#| mode: numeric
+#| tolerance: 0.0005
+#| zufall: |
+#|   p = {0.2, 0.3, 0.4, 0.6, 0.7}
+#|   q = round(1 - p, 2)
+#|   w = round(p*p*q, 4)
+Bei einem Versuch mit $p = {{p}}$ folgt die Reihenfolge Treffer, Treffer, Niete. Wie wahrscheinlich ist genau diese Folge?
+
+_[{{w}}]
+#| loesung
+$q = {{q}}$, also ${{p}}^2 \cdot {{q}} = {{w}}$.
+```
+
+**Aufgabe 3** ★★ Erst beim letzten Mal
+
+```{math-exercise}
+#| label: k13-binom-bern-3
+#| mode: numeric
+#| tolerance: 0.0005
+#| zufall: |
+#|   p = {0.2, 0.25, 0.3, 0.4}
+#|   m = 2..5
+#|   q = round(1 - p, 2)
+#|   w = round(q^m * p, 4)
+#|   n = m + 1
+Eine Basketballerin übt Würfe mit Trefferwahrscheinlichkeit $p = {{p}}$. Wie wahrscheinlich ist es, dass sie zuerst {{m}}-mal danebenwirft und erst beim {{n}}. Wurf trifft? (4 Nachkommastellen)
+
+_[{{w}}]
+#| loesung
+${{q}}^{ {{m}} } \cdot {{p}} \approx {{w}}$.
+```
+
+::: {.hint}
+Erst lauter Nieten, dann ein Treffer – alles entlang eines Pfades.
+:::
+
+**Aufgabe 4** ★★ 🏀 Freiwurf-Muster
+
+```{math-exercise}
+#| label: k13-binom-bern-4
+#| mode: numeric
+#| tolerance: 0.0001
+Jonas trifft Freiwürfe mit $p = 0{,}8$. Wie wahrscheinlich ist genau die Folge Treffer, daneben, Treffer, daneben?
+
+_[0.0256]
+```
+
+::: {.hint}
+Zähle Treffer und Nieten in der Folge.
+:::
+
+::: {.solution}
+$0{,}8^2 \cdot 0{,}2^2 = 0{,}0256$.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+Lena will die Wahrscheinlichkeit für **genau einen** Treffer bei 3 Versuchen mit $p = 0{,}5$ berechnen. Sie schreibt: $0{,}5 \cdot 0{,}5 \cdot 0{,}5 = 0{,}125$.
+
+```{math-exercise}
+#| label: k13-binom-bern-5
+#| mode: numeric
+#| field-labels: Anzahl Pfade, richtiger Wert
+Wie viele Pfade mit genau einem Treffer gibt es? _[3]
+
+Richtige Wahrscheinlichkeit: _[0.375]
+```
+
+::: {.hint}
+An welcher Stelle kann der eine Treffer stehen?
+:::
+
+::: {.solution}
+Der Treffer kann an Stelle 1, 2 oder 3 stehen: $3 \cdot 0{,}125 = 0{,}375$. Lena hat nur einen Pfad gezählt.
+:::
+
+## 2 · Binomialkoeffizient
+
+Wie viele Pfade mit genau $k$ Treffern gibt es bei $n$ Versuchen? Man wählt aus den $n$ Stellen die $k$ Trefferstellen aus – die Reihenfolge der Auswahl ist egal.
+
+::: {.merke}
+**Binomialkoeffizient** „n über k“: Anzahl der Möglichkeiten, $k$ aus $n$ Stellen zu wählen.
+
+$$\binom{n}{k} = \frac{n!}{k! \cdot (n-k)!} \qquad \binom{n}{k} = \binom{n}{n-k}$$
+:::
+
+### Vorgemacht
+
+Wie viele Möglichkeiten gibt es, bei 6 Würfen genau 2 Treffer unterzubringen?
+
+::: {.weg-hand}
+::: {.schrittweise titel="6 über 2"}
+Zwei von sechs Stellen werden Trefferstellen.
+
+::: {.schritt frage="Wie viele Möglichkeiten gibt es für die erste, dann die zweite Stelle?"}
+$6 \cdot 5 = 30$ (mit Reihenfolge)
+:::
+
+::: {.schritt frage="Warum ist das zu viel?"}
+„Stelle 2, dann 5“ und „5, dann 2“ sind dieselbe Auswahl. Also durch $2 \cdot 1$ teilen.
+:::
+
+::: {.schritt}
+$\binom{6}{2} = \frac{6 \cdot 5}{2 \cdot 1} = 15$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Viele Geräte haben eine eigene Funktion nCr. Sie lässt sich auch aus der Binomialverteilung mit $p = 0{,}5$ gewinnen: {{< tr binompdf 6 0.5 2 >}} liefert $\frac{15}{64}$; mal $2^6 = 64$ ergibt $15$.
+:::
+
+::::: {.weg-python}
+Python rechnet Schritt für Schritt genau wie von Hand: obere Faktoren multiplizieren, untere teilen.
+
+:::: {.py-aufgabe}
+Schreibe `koeffizient(n, k)` mit einer Schleife, ohne `math.comb`.
+
+```{py-exercise}
+#| label: k13-binom-py-koeff
+def koeffizient(n, k):
+    ergebnis = 1
+    for i in range(1, k + 1):
+        pass   # mit (n - i + 1) malnehmen und durch i teilen
+    return ergebnis
+
+print(koeffizient(6, 2))
+
+## TESTS ##
+assert koeffizient(6, 2) == 15, "6 über 2 ist 15"
+assert koeffizient(10, 3) == 120, "10 über 3 ist 120"
+assert koeffizient(7, 0) == 1, "n über 0 ist 1"
+```
+::::
+
+:::: {.py-frei}
+Das Programm gibt das Pascalsche Dreieck aus: In Zeile $n$ stehen alle $\binom{n}{k}$. Suche die Zahl für 7 über 3.
+
+```{pyodide-python}
+from math import comb
+for n in range(9):
+    print(n, ":", [comb(n, k) for k in range(n + 1)])
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k13-binom-2
+Berechne $\binom{5}{2}$: _[10]
+```
+
+::: {.hint}
+Zwei Faktoren oben, $2 \cdot 1$ unten.
+:::
+
+::: {.solution}
+$\binom52 = \frac{5 \cdot 4}{2 \cdot 1} = 10$.
+:::
+
+**Aufgabe 7** ★ Zwei aus $n$
+
+```{math-exercise}
+#| label: k13-binom-koeff-1
+#| zufall: |
+#|   n = 7..20
+#|   c = n*(n-1)//2
+Berechne $\binom{ {{n}} }{2}$: _[{{c}}]
+#| loesung
+$\frac{ {{n}} \cdot ({{n}}-1)}{2} = {{c}}$.
+```
+
+**Aufgabe 8** ★★ 🍕 Pizza-Beläge
+
+```{math-exercise}
+#| label: k13-binom-koeff-2
+#| zufall: |
+#|   n = 6..15
+#|   c = n*(n-1)*(n-2)//6
+#|   a = n*(n-1)*(n-2)
+Eine Pizzeria bietet {{n}} Beläge an. Wie viele verschiedene Pizzen mit genau 3 verschiedenen Belägen gibt es?
+
+_[{{c}}]
+#| loesung
+$\binom{ {{n}} }{3} = \frac{ {{a}} }{6} = {{c}}$.
+```
+
+::: {.hint}
+Die Reihenfolge der Beläge ist egal.
+:::
+
+**Aufgabe 9** ★★ Symmetrie nutzen
+
+```{math-exercise}
+#| label: k13-binom-koeff-3
+#| zufall: |
+#|   n = 8..16
+#|   c = n*(n-1)//2
+#|   k = n - 2
+Berechne geschickt $\binom{ {{n}} }{ {{k}} }$: _[{{c}}]
+#| loesung
+$\binom{ {{n}} }{ {{k}} } = \binom{ {{n}} }{2} = {{c}}$, denn „{{k}} Treffer wählen“ ist dasselbe wie „2 Nieten wählen“.
+```
+
+::: {.hint}
+Statt der Treffer kann man auch die Nieten wählen.
+:::
+
+**Aufgabe 10** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k13-binom-koeff-4
+#| zufall: |
+#|   n = 9..20
+#|   c = n*(n-1)//2
+Beim Turnier spielt jede Mannschaft genau einmal gegen jede andere. Es gibt {{c}} Spiele. Wie viele Mannschaften sind es?
+
+_[{{n}}]
+#| loesung
+$\binom{n}{2} = \frac{n(n-1)}{2} = {{c}}$, also $n = {{n}}$.
+```
+
+::: {.hint}
+Ein Spiel ist eine Auswahl von 2 Mannschaften. Stelle die Gleichung auf.
+:::
+
+## 3 · Die Formel von Bernoulli
+
+Alle Pfade mit $k$ Treffern sind gleich wahrscheinlich. Deshalb: **Anzahl Pfade mal Pfadwahrscheinlichkeit.**
+
+::: {.merke}
+$$P(X = k) = \binom{n}{k} \cdot p^k \cdot (1-p)^{n-k}$$
+
+$X$ = Anzahl der Treffer, $X$ ist **binomialverteilt** mit $n$ und $p$.
+:::
+
+### Vorgemacht
+
+Ein Würfel wird 6-mal geworfen. Wie wahrscheinlich sind genau 2 Sechsen?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Bernoulli-Formel"}
+$n = 6$, $p = \frac16$, $k = 2$.
+
+::: {.schritt frage="Wie viele Pfade haben genau 2 Treffer?"}
+$\binom62 = 15$
+:::
+
+::: {.schritt frage="Wie wahrscheinlich ist jeder davon?"}
+$\left(\frac16\right)^2 \cdot \left(\frac56\right)^4$
+:::
+
+::: {.schritt}
+$P(X=2) = 15 \cdot \left(\frac16\right)^2 \cdot \left(\frac56\right)^4 \approx 0{,}2009$
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr binompdf 6 "1/6" 2 menue=true >}} liefert ungefähr $0{,}2009$. Die Angaben sind $n$, $p$, $k$ – in dieser Reihenfolge.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Setze Anzahl der Pfade und Pfadwahrscheinlichkeit zur Formel zusammen.
+
+```{py-exercise}
+#| label: k13-binom-py-bpdf
+from math import comb
+
+def binom_pdf(n, p, k):
+    # gib P(X = k) zurück
+    pass
+
+print(binom_pdf(6, 1/6, 2))
+
+## TESTS ##
+assert abs(binom_pdf(6, 1/6, 2) - 0.2009) < 0.001, "6 Würfe, 2 Sechsen: ungefähr 0,2009"
+assert abs(binom_pdf(4, 0.5, 2) - 0.375) < 1e-9, "Münze, 4 Würfe, 2-mal Kopf"
+assert abs(sum(binom_pdf(8, 0.3, k) for k in range(9)) - 1) < 1e-9, "Alle k zusammen ergeben 1"
+```
+::::
+
+:::: {.py-frei}
+Eine Simulation: 20 000-mal werden 5 Münzen geworfen. Die Ausgabe zeigt, wie oft jede Trefferzahl vorkam. Vergleiche mit der Formel.
+
+```{pyodide-python}
+import random
+random.seed(4)
+n, p = 5, 0.5
+runden = 20000
+anzahl = [0] * (n + 1)
+for _ in range(runden):
+    x = sum(random.random() < p for _ in range(n))
+    anzahl[x] += 1
+for k in range(n + 1):
+    print(k, "Treffer:", anzahl[k] / runden)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★
+
+```{math-exercise}
+#| label: k13-binom-3
+#| mode: numeric
+#| tolerance: 0.0005
+Eine Münze wird 4-mal geworfen. Berechne $P(\text{genau 2-mal Kopf})$.
+
+_[0.375]
+```
+
+::: {.hint}
+$n = 4$, $p = 0{,}5$, $k = 2$.
+:::
+
+::: {.solution}
+$\binom42 \cdot 0{,}5^4 = 6 \cdot \frac1{16} = 0{,}375$.
+:::
+
+**Aufgabe 12** ★ Genau ein Treffer
+
+```{math-exercise}
+#| label: k13-binom-bpf-1
+#| mode: numeric
+#| tolerance: 0.0005
+#| zufall: |
+#|   n = 3..6
+#|   p = {0.1, 0.2, 0.3, 0.4}
+#|   q = round(1 - p, 2)
+#|   m = n - 1
+#|   w = round(n * p * q^m, 4)
+$X$ ist binomialverteilt mit $n = {{n}}$ und $p = {{p}}$. Berechne $P(X = 1)$ (4 Nachkommastellen).
+
+_[{{w}}]
+#| loesung
+$\binom{ {{n}} }{1} \cdot {{p}} \cdot {{q}}^{ {{m}} } \approx {{w}}$.
+```
+
+**Aufgabe 13** ★★ 🎲 Zwei Sechsen
 
 ```{math-exercise}
 #| label: k13-binom-1
 #| mode: numeric
 #| tolerance: 0.0005
+Ein Würfel wird 10-mal geworfen. $X$ = Anzahl Sechsen. Berechne $P(X = 2)$ (4 Nachkommastellen).
+
 _[0.2907]
 ```
 
 ::: {.hint}
-$\binom{10}{2} \cdot \left(\frac16\right)^2 \cdot \left(\frac56\right)^8$.
+$n = 10$, $p = \frac16$, $k = 2$.
 :::
 
 ::: {.solution}
-$45 \cdot \frac{1}{36} \cdot 0{,}2326 \approx 0{,}2907$.
+$\binom{10}{2} \cdot \left(\frac16\right)^2 \cdot \left(\frac56\right)^8 \approx 0{,}2907$.
 :::
 
 ::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Wie oft muss man mindestens würfeln, damit mit mindestens 90 % Wahrscheinlichkeit mindestens eine Sechs fällt?
+**Aufgabe 13 (LK-Fassung):** Ein Würfel wird geworfen. Wie oft muss man mindestens würfeln, damit mit mindestens 90 % Wahrscheinlichkeit mindestens eine Sechs fällt?
 
 *Unterschied zum GK:* Eine „Mindestens-mindestens-mindestens“-Aufgabe: $n$ ist gesucht, über die Gegenwahrscheinlichkeit und Logarithmus.
 
@@ -52,69 +497,83 @@ $\left(\frac56\right)^n \le 0{,}1 \Rightarrow n \ge \frac{\ln 0{,}1}{\ln(5/6)} \
 :::
 :::
 
-**Aufgabe 2:** Berechne $\binom{5}{2}$.
-
-```{math-exercise}
-#| label: k13-binom-2
-_[10]
-```
-
-::: {.hint}
-$\frac{5 \cdot 4}{2 \cdot 1}$.
-:::
-
-::: {.solution}
-$10$.
-:::
-
-**Aufgabe 3:** Eine Münze wird 4-mal geworfen. $P(\text{genau 2-mal Kopf})$?
-
-```{math-exercise}
-#| label: k13-binom-3
-#| mode: numeric
-_[0.375]
-```
-
-::: {.hint}
-$\binom42 \cdot 0{,}5^4$.
-:::
-
-::: {.solution}
-$6 \cdot \frac{1}{16} = 0{,}375$.
-:::
-
-**Aufgabe 4:** Ein Multiple-Choice-Test: 20 Fragen mit je 4 Antworten, man rät. Erwartete Anzahl richtiger Antworten und Standardabweichung (2 Nachkommastellen)?
-
-```{math-exercise}
-#| label: k13-binom-4
-#| mode: numeric
-#| tolerance: 0.01
-#| field-labels: mu, sigma
-$\mu =$ _[5]
-$\sigma \approx$ _[1.94]
-```
-
-::: {.hint}
-$n = 20$, $p = 0{,}25$.
-:::
-
-::: {.solution}
-$\mu = 5$, $\sigma = \sqrt{3{,}75} \approx 1{,}94$.
-:::
-
-**Aufgabe 5:** ⭐ 5 % der Teile einer Maschine sind defekt. In einer Kiste sind 20 Teile. Wahrscheinlichkeit, dass **kein** Teil defekt ist? (4 Nachkommastellen)
+**Aufgabe 14** ★★ 🔧 Qualitätskontrolle
 
 ```{math-exercise}
 #| label: k13-binom-5
 #| mode: numeric
 #| tolerance: 0.0005
+5 % der Teile einer Maschine sind defekt. In einer Kiste liegen 20 Teile. Wie wahrscheinlich ist es, dass **kein** Teil defekt ist? (4 Nachkommastellen)
+
 _[0.3585]
 ```
 
 ::: {.hint}
-$0{,}95^{20}$.
+Kein Treffer: nur ein Pfad.
 :::
 
 ::: {.solution}
-$\approx 0{,}3585$.
+$0{,}95^{20} \approx 0{,}3585$.
+:::
+
+**Aufgabe 15** ★★ 📱 Displayschäden
+
+```{math-exercise}
+#| label: k13-binom-bpf-2
+#| mode: numeric
+#| tolerance: 0.0005
+#| zufall: |
+#|   n = 4..8
+#|   p = {0.1, 0.2, 0.3}
+#|   q = round(1 - p, 2)
+#|   c = n*(n-1)//2
+#|   m = n - 2
+#|   w = round(c * p^2 * q^m, 4)
+In einer Reparaturwerkstatt ist bei jedem Auftrag mit Wahrscheinlichkeit ${{p}}$ zusätzlich der Akku defekt. Heute kommen {{n}} unabhängige Aufträge. Wie wahrscheinlich ist bei genau 2 davon der Akku defekt? (4 Nachkommastellen)
+
+_[{{w}}]
+#| loesung
+$\binom{ {{n}} }{2} \cdot {{p}}^2 \cdot {{q}}^{ {{m}} } = {{c}} \cdot {{p}}^2 \cdot {{q}}^{ {{m}} } \approx {{w}}$.
+```
+
+::: {.hint}
+Treffer = „Akku defekt“. Lege $n$, $p$ und $k$ fest.
+:::
+
+**Aufgabe 16** ★★★ Den Term lesen
+
+Zu welcher Bernoulli-Kette gehört $\binom{8}{3} \cdot 0{,}2^3 \cdot 0{,}8^5$?
+
+```{math-exercise}
+#| label: k13-binom-bpf-3
+#| field-labels: n, p, k
+$n =$ _[8], $\;p =$ _[0.2], $\;k =$ _[3]
+```
+
+::: {.hint}
+Vergleiche die Stellen mit der Formel.
+:::
+
+::: {.solution}
+$n = 8$ Versuche, Trefferwahrscheinlichkeit $0{,}2$, genau $3$ Treffer.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Die Trefferquote gesucht
+
+Bei 4 Versuchen ist die Wahrscheinlichkeit für **gar keinen** Treffer $0{,}4096$.
+
+```{math-exercise}
+#| label: k13-binom-bpf-4
+#| mode: numeric
+#| tolerance: 0.0005
+#| field-labels: p, P(X=1)
+$p =$ _[0.2], $\;P(X=1) =$ _[0.4096]
+```
+
+::: {.hint}
+Stelle für „kein Treffer“ eine Gleichung auf und ziehe die vierte Wurzel.
+:::
+
+::: {.solution}
+$(1-p)^4 = 0{,}4096 \Rightarrow 1-p = 0{,}8$, also $p = 0{,}2$. $P(X=1) = 4 \cdot 0{,}2 \cdot 0{,}8^3 = 0{,}4096$.
 :::
