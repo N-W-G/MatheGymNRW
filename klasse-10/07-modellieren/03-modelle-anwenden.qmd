@@ -318,14 +318,14 @@ Doppelte Geschwindigkeit: Was macht das Quadrat?
 $k = 12{,}5 : 2500 = 0{,}005$; $s = 0{,}005 \cdot 10\,000 = 50\,\text{m}$. Das ist viermal so weit.
 :::
 
-**Aufgabe 14** ★★ 🌡️ Eine Temperatur schwankt täglich regelmäßig zwischen $8\,°\text{C}$ (um 3 Uhr) und $20\,°\text{C}$ (um 15 Uhr). Wie hoch ist sie laut Sinusmodell um 9 Uhr, und wann ist es das nächste Mal am wärmsten, wenn es gerade 16 Uhr ist (Uhrzeit)?
+**Aufgabe 14** ★★ 🌡️ Eine Temperatur schwankt täglich regelmäßig zwischen $8\,°\text{C}$ (um 3 Uhr) und $20\,°\text{C}$ (um 15 Uhr). Wie hoch ist sie laut Sinusmodell um 9 Uhr, und in wie vielen Stunden ist es das nächste Mal am wärmsten, wenn es gerade 16 Uhr ist?
 
 ```{math-exercise}
 #| label: k10-mod-v-12
-#| field-labels: Temperatur um 9 Uhr, nächstes Maximum
+#| field-labels: Temperatur um 9 Uhr, Stunden bis zum Maximum
 um 9 Uhr: _[14] °C
 
-nächstes Maximum: _[15] Uhr
+nächstes Maximum in _[23] Stunden
 ```
 
 ::: {.hint}
@@ -333,7 +333,7 @@ nächstes Maximum: _[15] Uhr
 :::
 
 ::: {.solution}
-Mittellinie $14\,°\text{C}$, um 9 Uhr wird sie durchlaufen. Periode 24 h: das nächste Maximum ist morgen um 15 Uhr.
+Mittellinie $14\,°\text{C}$, um 9 Uhr wird sie durchlaufen. Periode 24 h: das nächste Maximum ist morgen um 15 Uhr. Von 16 Uhr aus sind das $24 - 1 = 23$ Stunden.
 :::
 
 **Aufgabe 15** ★★★ 🛵 Zwei Schritte: Ein Roller für $3000\,€$ verliert im ersten Jahr $20\,\%$, danach jedes Jahr $10\,\%$. Wie viel ist er nach 4 Jahren wert? Runde auf ganze Euro.

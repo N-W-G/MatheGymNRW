@@ -23,7 +23,7 @@ b) Ein Bestand schrumpft jedes Jahr um $7\,\%$: __[exponentiell]
 
 c) Fläche eines Kreises je nach Radius: __[quadratisch]
 
-d) Höhe eines Sitzes in einem Karussell, das auf und ab fährt: __[periodisch]
+d) Höhe eines Sitzes, der sich beim Drehen eines Karussells gleichmäßig hebt und senkt: __[periodisch]
 ```
 
 ::: {.solution}
@@ -157,24 +157,26 @@ $b \approx$ _[0.628]
 $d = 7$, $a = 4$, $b = \frac{2\pi}{10} \approx 0{,}628$.
 :::
 
-**Aufgabe 8 – Vergleichen** (3 P.)
+**Aufgabe 8 – Vergleichen und Grenzen** (4 P.)
 
-Sparplan A: $S_A(n) = 500 + 60n$. Sparplan B: $S_B(n) = 500 \cdot 1{,}1^n$ ($n$ in Jahren). Berechne beide für $n = 5$ (B auf ganze Euro) und entscheide, welcher dann mehr hat (*A* oder *B*).
+Sparplan A: $S_A(n) = 500 + 60n$. Sparplan B: $S_B(n) = 500 \cdot 1{,}1^n$ ($n$ in Jahren). Berechne beide für $n = 5$ (B auf ganze Euro) und entscheide, welcher dann mehr hat (*A* oder *B*). Gib außerdem an: Das Modell $f(t) = 84 - 7t$ beschreibt ein Restguthaben in € nach $t$ Wochen. Bis zu welchem $t$ ist es sinnvoll?
 
 ```{math-exercise}
 #| label: k10-mod-test-8
 #| thema: klasse-10/07-modellieren/03-modelle-anwenden
 #| mode: string_ci
-#| field-labels: A, B, mehr
+#| field-labels: A, B, mehr, sinnvoll bis
 $S_A(5) =$ _[800] €
 
 $S_B(5) \approx$ _[805] €
 
 Mehr hat Plan __[B]
+
+$f(t)$ ist sinnvoll bis $t =$ _[12]
 ```
 
 ::: {.solution}
-$S_A(5) = 800$, $S_B(5) = 500 \cdot 1{,}1^5 \approx 805{,}26$: Plan B.
+$S_A(5) = 800$, $S_B(5) = 500 \cdot 1{,}1^5 \approx 805{,}26$: Plan B. $f(t) \ge 0$: $84 - 7t = 0$ bei $t = 12$.
 :::
 
 :::
