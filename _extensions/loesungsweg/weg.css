@@ -1,0 +1,16 @@
+/* Lösungsweg-Umschalter. Dass tr/python ohne Auswahl verborgen sind, steht in lernpfad.css. */
+.weg-wahl { border: 1px solid var(--bs-border-color, #ced4da); border-radius: .6rem; padding: .4rem .8rem .6rem; margin: 0 0 1rem; }
+.weg-wahl legend { float: none; width: auto; font-size: .85rem; margin: 0; padding: 0 .3rem; }
+.weg-wahl div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.weg-wahl label { border: 1px solid var(--bs-border-color, #ced4da); border-radius: 2rem; padding: .2rem .7rem; cursor: pointer; }
+.weg-wahl label:has(:checked) { border-color: var(--bs-primary, #3b5bdb); background: var(--lp-soft, #eef2ff); color: #111; }
+.weg-wahl label:has(:disabled) { opacity: .55; cursor: default; }
+.weg-wahl-hinweis { margin: .3rem 0 0; font-size: .85rem; }
+.weg-wahl-hinweis:empty { display: none; }
+.weg-je-aufgabe { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; }
+.weg-modell { font-size: .8rem; opacity: .75; }
+.weg code.tr-cmd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tr-menue { font-size: .85em; opacity: .8; }
+.weg .py-exercise-cell, .weg .qpyodide-interactive-area { max-width: 100%; }
+/* solange Python nicht geladen ist: keine Statuszeile zeigen */
+body.lp-py-zu [id^="qpyodide-status"] { display: none !important; }

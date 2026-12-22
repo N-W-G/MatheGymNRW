@@ -1023,10 +1023,14 @@
   // ---------------------------------------------------------------------------
   // Init
   // ---------------------------------------------------------------------------
+  // LOKAL ANGEPASST (loesungsweg): erst starten, wenn Python als Lösungsweg gewählt ist. Das Nullzeit-Warten
+  // lässt pyodide-interaktiv zuerst den gemeinsamen Worker (mit seinem Plugin) anlegen.
+  var lpTor = window.lpPyGate && !window.lpPyOffen
+    ? window.lpPyGate.then(function () { return new Promise(function (r) { setTimeout(r, 0); }); }) : null;
   var initialUI = new Promise(function (resolve) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', resolve, {once: true});
     else resolve();
-  }).then(async function () {
+  }).then(function () { return lpTor; }).then(async function () {
     // Editors appear as soon as Monaco is ready; Python loads in the
     // background and the first Check waits for it (and reports a failure).
     ensurePyodide().catch(function (error) {
@@ -1061,7 +1065,7 @@
     }
     await setUpExercises();
   });
-  globalThis.MathExerciseRuntime.trackInitialUI(initialUI);
+  if (!lpTor) globalThis.MathExerciseRuntime.trackInitialUI(initialUI);
 
   // LOKAL ANGEPASST (lernpfad): von der KI erzeugte Aufgaben ("Similar task") nutzen denselben
   // Aufgabenblock; run() prüft vorher unsichtbar, ob die erzeugte Musterlösung die Tests besteht.
