@@ -267,7 +267,7 @@ Noch offen neben K13: K11 (außer 05) um Lösungswege nachrüsten (mit Noah klä
 ## Stand 22.12. abends (Sitzung bei 95 % Nutzungslimit beendet)
 
 - Gemergt: K12 komplett; K13 00 bis 06.
-- Offen: K13 07-modellieren (Branch w12-k13-mod: Ausbau + Nachbesserung der 3 B-Befunde),
+- 07-modellieren ist gemergt. Offen: K13 08-koerper (Branch w12-k13-koerper).
   K13 08-koerper (Branch w12-k13-koerper). Je nach Commit-Stand mergen
   (`git merge --no-ff`, `python scripts/sidebar.py`, Seitenleiste committen). Befunde/Prüfung für 08 fehlen.
 - Danach: Abitur-Seiten (09) ansehen, kompletter `quarto render` + `python tools/native-pruefen.py`
