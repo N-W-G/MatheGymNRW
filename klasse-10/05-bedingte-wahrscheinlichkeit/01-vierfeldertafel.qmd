@@ -1,17 +1,23 @@
 ---
 title: "Vierfeldertafel und bedingte Wahrscheinlichkeit"
-description: "Daten in Vierfeldertafeln ordnen und bedingte Wahrscheinlichkeiten berechnen."
+description: "Daten in Vierfeldertafeln ordnen, Wahrscheinlichkeiten ablesen und bedingte Wahrscheinlichkeiten berechnen."
 engine: markdown
 ---
 
+Bei einer Befragung interessieren oft **zwei Merkmale zugleich**: Nebenjob und Geschlecht, Roller und Führerschein, Abo und Altersgruppe.
+Eine **Vierfeldertafel** ordnet solche Daten übersichtlich. Aus ihr liest du Anzahlen, Wahrscheinlichkeiten und
+bedingte Wahrscheinlichkeiten ab.
+
 ::: {.merke}
-In einer **Vierfeldertafel** stehen die Anzahlen (oder Wahrscheinlichkeiten) für zwei Merkmale:
+In einer **Vierfeldertafel** stehen die Anzahlen (oder Wahrscheinlichkeiten) für zwei Merkmale $A$ und $B$:
 
 |  | $B$ | $\overline{B}$ | Summe |
 |---|---|---|---|
 | $A$ | $A \cap B$ | $A \cap \overline{B}$ | $A$ |
 | $\overline{A}$ | $\overline{A} \cap B$ | $\overline{A} \cap \overline{B}$ | $\overline{A}$ |
 | Summe | $B$ | $\overline{B}$ | gesamt |
+
+Jede Zeile und jede Spalte ergibt zusammen die Summe am Rand.
 
 **Bedingte Wahrscheinlichkeit**: $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$ – „Wahrscheinlichkeit für $B$, **wenn** man schon weiß, dass $A$ eingetreten ist“.
 :::
@@ -20,9 +26,40 @@ In einer **Vierfeldertafel** stehen die Anzahlen (oder Wahrscheinlichkeiten) fü
 200 Schüler: 120 fahren Rad ($R$), davon tragen 90 einen Helm ($H$). Dann ist $P_R(H) = \frac{90}{120} = 0{,}75$.
 :::
 
-## Deine Aufgaben
+## 1 · Vierfeldertafel mit Anzahlen ausfüllen
 
-**Aufgabe 1:** Ergänze die Vierfeldertafel: 200 Schüler, 120 Radfahrer, 90 davon mit Helm, insgesamt tragen 100 Schüler (z. B. beim Skaten) Helm.
+Du kennst einige Zahlen und ergänzt die fehlenden. Dabei gilt immer: Zeile = Summe der beiden Felder, Spalte ebenso.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Streamingdienst und Geschlecht"}
+Von 120 befragten Jugendlichen sind 45 Mädchen ($M$). Insgesamt nutzen 70 einen Streamingdienst ($S$), darunter 30 Mädchen.
+
+::: {.schritt frage="Welche Zahlen kannst du sofort eintragen?"}
+$M \cap S = 30$, Summe $M = 45$, Summe $S = 70$, gesamt $= 120$.
+:::
+
+::: {.schritt frage="Was folgt aus den Summen?"}
+$M \cap \overline{S} = 45 - 30 = 15$ und $\overline{M} \cap S = 70 - 30 = 40$.
+Außerdem: $\overline{M} = 120 - 45 = 75$ und $\overline{S} = 120 - 70 = 50$.
+:::
+
+::: {.schritt frage="Bleibt ein Feld übrig?"}
+$\overline{M} \cap \overline{S} = 75 - 40 = 35$. Probe: $15 + 35 = 50 = \overline{S}$ – passt.
+
+|  | $S$ | $\overline{S}$ | Summe |
+|---|---|---|---|
+| $M$ | 30 | 15 | 45 |
+| $\overline{M}$ | 40 | 35 | 75 |
+| Summe | 70 | 50 | 120 |
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🚲
+
+200 Schüler: 120 sind Radfahrer ($R$), davon tragen 90 einen Helm ($H$). Insgesamt tragen 100 Schüler (z. B. beim Skaten) einen Helm.
 
 ```{math-exercise}
 #| label: k10-vft-1
@@ -40,7 +77,336 @@ Zeilen- und Spaltensummen müssen passen.
 $120 - 90 = 30$; $100 - 90 = 10$; $80 - 10 = 70$.
 :::
 
-**Aufgabe 2:** Wie groß ist (aus Aufgabe 1) die Wahrscheinlichkeit, dass ein zufällig gewählter Helmträger Radfahrer ist?
+**Aufgabe 2** ★ 🎓
+
+```{math-exercise}
+#| label: k10-vft-6
+#| field-labels: Mädchen, Jungen, Nebenjob, kein Nebenjob, gesamt
+#| zufall: |
+#|   a = 6..30
+#|   b = 4..25
+#|   c = 5..30
+#|   d = 8..40
+In einer Jahrgangsstufe wurde nach einem Nebenjob gefragt. Die Tafel zeigt die vier Felder. Ergänze die Summen.
+
+|  | Nebenjob | kein Nebenjob | Summe |
+|---|---|---|---|
+| Mädchen | {{a}} | {{b}} | ? |
+| Jungen | {{c}} | {{d}} | ? |
+| Summe | ? | ? | ? |
+
+Mädchen insgesamt: _[{{a+b}}]
+
+Jungen insgesamt: _[{{c+d}}]
+
+Nebenjob insgesamt: _[{{a+c}}]
+
+Kein Nebenjob insgesamt: _[{{b+d}}]
+
+Alle Befragten: _[{{a+b+c+d}}]
+#| loesung
+Zeilen: ${{a}} + {{b}} = {{a+b}}$ und ${{c}} + {{d}} = {{c+d}}$. Spalten: ${{a}} + {{c}} = {{a+c}}$ und ${{b}} + {{d}} = {{b+d}}$.
+Gesamt: ${{a+b}} + {{c+d}} = {{a+b+c+d}}$.
+```
+
+::: {.hint}
+Zeile für Zeile, dann Spalte für Spalte addieren. Zur Probe muss die Summe der Zeilensummen gleich der Summe der Spaltensummen sein.
+:::
+
+**Aufgabe 3** ★★ 🎸
+
+```{math-exercise}
+#| label: k10-vft-7
+#| field-labels: nur Instrument, nur Sportverein, keines von beiden
+#| zufall: |
+#|   a = 20..50
+#|   b = 20..50
+#|   k = 5..15
+#|   m = 8..30
+#|   n = a + b - k + m
+In einer Stufe mit {{n}} Schülerinnen und Schülern spielen {{a}} ein Instrument, {{b}} sind im Sportverein und {{k}} tun beides.
+
+Wie viele spielen **nur** ein Instrument? _[{{a-k}}]
+
+Wie viele sind **nur** im Sportverein? _[{{b-k}}]
+
+Wie viele tun **keines von beiden**? _[{{m}}]
+#| loesung
+Nur Instrument: ${{a}} - {{k}} = {{a-k}}$. Nur Sportverein: ${{b}} - {{k}} = {{b-k}}$.
+Mindestens eines: ${{a-k}} + {{k}} + {{b-k}} = {{a+b-k}}$, also keines: ${{n}} - {{a+b-k}} = {{m}}$.
+```
+
+::: {.hint}
+Zeichne die Tafel mit den Merkmalen „Instrument“ und „Sportverein“. Das Feld „beides“ ist schon bekannt.
+:::
+
+**Aufgabe 4** ★★ Fehlende Felder
+
+```{math-exercise}
+#| label: k10-vft-8
+#| field-labels: Feld oben links, Feld unten rechts
+#| zufall: |
+#|   a = 5..30
+#|   b = 5..30
+#|   c = 5..30
+#|   d = 5..30
+Die Tafel ist nur teilweise ausgefüllt.
+
+|  | $B$ | $\overline{B}$ | Summe |
+|---|---|---|---|
+| $A$ | ? | {{b}} | {{a+b}} |
+| $\overline{A}$ | {{c}} | ? | {{c+d}} |
+| Summe | {{a+c}} | {{b+d}} | {{a+b+c+d}} |
+
+Wie viele sind in $A \cap B$? _[{{a}}]
+
+Wie viele sind in $\overline{A} \cap \overline{B}$? _[{{d}}]
+#| loesung
+$A \cap B$: ${{a+b}} - {{b}} = {{a}}$ (Zeile) oder ${{a+c}} - {{c}} = {{a}}$ (Spalte).
+$\overline{A} \cap \overline{B}$: ${{b+d}} - {{b}} = {{d}}$ (Spalte).
+```
+
+::: {.hint}
+Ein Feld, dessen Zeilen- oder Spaltensumme bekannt ist und bei dem das Nachbarfeld bekannt ist, ergibt sich durch Subtrahieren.
+:::
+
+**Aufgabe 5** ★★★ 📺 Mindestens eines
+
+```{math-exercise}
+#| label: k10-vft-9
+#| field-labels: beide, keines
+#| zufall: |
+#|   a = 25..50
+#|   b = 20..40
+#|   k = 4..14
+#|   m = a + b - k
+#|   e = 5..20
+#|   n = m + e
+Von {{n}} Befragten schauen {{a}} Serien (S) und {{b}} Videos von Influencern (V). Genau {{m}} schauen **mindestens eines von beiden**.
+
+Wie viele schauen beides? _[{{k}}]
+
+Wie viele schauen keines von beiden? _[{{e}}]
+#| loesung
+Zählt man {{a}} und {{b}} zusammen, werden die „Beides“ doppelt gezählt: ${{a}} + {{b}} - {{m}} = {{k}}$.
+Keines: ${{n}} - {{m}} = {{e}}$.
+```
+
+::: {.hint}
+Wer beides schaut, steckt in beiden Zahlen – und wird beim Addieren doppelt gezählt.
+:::
+
+## 2 · Wahrscheinlichkeiten in der Vierfeldertafel
+
+Teilst du jede Zahl durch die Gesamtzahl, entstehen **relative Häufigkeiten**. Sie dienen als Wahrscheinlichkeiten,
+wenn man eine Person zufällig auswählt.
+
+::: {.merke}
+$P(A \cap B) = \dfrac{\text{Anzahl in } A \cap B}{\text{Gesamtzahl}}$
+
+Randsummen: $P(A) = P(A \cap B) + P(A \cap \overline{B})$, außerdem $P(\overline{A}) = 1 - P(A)$.
+
+Genau eines von beiden: $P(A \cap \overline{B}) + P(\overline{A} \cap B)$. Mindestens eines: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Von Prozent zur vollen Tafel"}
+Bei einer Umfrage haben 60 % ein Abo ($A$), 50 % hören Podcasts ($P$), und 35 % haben beides.
+
+::: {.schritt frage="Was steht schon in der Tafel?"}
+$P(A) = 0{,}6$, $P(P) = 0{,}5$, $P(A \cap P) = 0{,}35$, gesamt $1$.
+:::
+
+::: {.schritt frage="Welche Felder fehlen?"}
+$P(A \cap \overline{P}) = 0{,}6 - 0{,}35 = 0{,}25$ und $P(\overline{A} \cap P) = 0{,}5 - 0{,}35 = 0{,}15$.
+:::
+
+::: {.schritt}
+Rest: $P(\overline{A} \cap \overline{P}) = 1 - 0{,}35 - 0{,}25 - 0{,}15 = 0{,}25$.
+Die Wahrscheinlichkeit, dass jemand **weder** Abo noch Podcasts hat, beträgt also $25\,\%$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Anzahlen in Wahrscheinlichkeiten umrechnen
+
+```{math-exercise}
+#| label: k10-vft-10
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: P(A∩B), P(A), P(B)
+#| zufall: |
+#|   n = {100, 200, 500}
+#|   a = 10..40
+#|   b = 10..40
+#|   c = 10..40
+#|   d = n - a - b - c
+#|   bedingung: d >= 5
+Eine Person aus {{n}} Befragten wird zufällig ausgewählt.
+
+|  | $B$ | $\overline{B}$ | Summe |
+|---|---|---|---|
+| $A$ | {{a}} | {{b}} | {{a+b}} |
+| $\overline{A}$ | {{c}} | {{d}} | {{c+d}} |
+| Summe | {{a+c}} | {{b+d}} | {{n}} |
+
+Gib als Dezimalzahl (oder Bruch) an.
+
+$P(A \cap B) =$ _[{{a/n}}]
+
+$P(A) =$ _[{{(a+b)/n}}]
+
+$P(B) =$ _[{{(a+c)/n}}]
+#| loesung
+$P(A \cap B) = \frac{ {{a}} }{ {{n}} } = {{a/n}}$, $P(A) = \frac{ {{a+b}} }{ {{n}} } = {{(a+b)/n}}$, $P(B) = \frac{ {{a+c}} }{ {{n}} } = {{(a+c)/n}}$.
+```
+
+::: {.hint}
+Immer durch die **Gesamtzahl** teilen, nicht durch die Zeilensumme.
+:::
+
+**Aufgabe 7** ★ Prozente in der Tafel
+
+```{math-exercise}
+#| label: k10-vft-11
+#| mode: numeric
+#| tolerance: 0.5
+#| field-labels: A∩B̄, Ā∩B, Ā∩B̄
+#| zufall: |
+#|   r = 10..30 schritt 5
+#|   s = 5..30 schritt 5
+#|   t = 5..30 schritt 5
+#|   bedingung: r + s + t <= 90
+#|   u = 100 - r - s - t
+Es gilt $P(A) = {{r+s}}\,\%$, $P(B) = {{r+t}}\,\%$ und $P(A \cap B) = {{r}}\,\%$. Ergänze die übrigen Felder (in Prozent, ohne Zeichen).
+
+$P(A \cap \overline{B}) =$ _[{{s}}] %
+
+$P(\overline{A} \cap B) =$ _[{{t}}] %
+
+$P(\overline{A} \cap \overline{B}) =$ _[{{u}}] %
+#| loesung
+$P(A \cap \overline{B}) = {{r+s}} - {{r}} = {{s}}$, $P(\overline{A} \cap B) = {{r+t}} - {{r}} = {{t}}$.
+Rest: $100 - {{r}} - {{s}} - {{t}} = {{u}}$ (in Prozent).
+```
+
+::: {.hint}
+Die vier Felder ergeben zusammen $100\,\%$.
+:::
+
+**Aufgabe 8** ★★ 🛴 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-vft-12
+#| mode: numeric
+#| tolerance: 0.5
+#| field-labels: genau eines, keines
+#| zufall: |
+#|   p = 40..70 schritt 5
+#|   q = 30..60 schritt 5
+#|   r = 10..30 schritt 5
+#|   bedingung: p + q - r <= 95
+Von den Jugendlichen eines Orts besitzen {{p}} % ein Fahrrad und {{q}} % einen Roller. Genau {{r}} % besitzen beides.
+
+Wie viel Prozent besitzen **genau eines** der beiden Geräte? _[{{p+q-2*r}}] %
+
+Wie viel Prozent besitzen **keines** von beiden? _[{{100-p-q+r}}] %
+#| loesung
+Nur Fahrrad: ${{p}} - {{r}} = {{p-r}}$, nur Roller: ${{q}} - {{r}} = {{q-r}}$, zusammen ${{p+q-2*r}}\,\%$.
+Mindestens eines: ${{p}} + {{q}} - {{r}} = {{p+q-r}}\,\%$, also keines: $100 - {{p+q-r}} = {{100-p-q+r}}\,\%$.
+```
+
+::: {.hint}
+„Genau eines“ heißt: **nur** das eine oder **nur** das andere.
+:::
+
+**Aufgabe 9** ★★ 📱 Anzahlen aus Prozenten
+
+```{math-exercise}
+#| label: k10-vft-13
+#| field-labels: nur Messenger, weder noch
+#| zufall: |
+#|   n = {200, 400, 500, 800}
+#|   p = 55..80 schritt 5
+#|   q = 20..50 schritt 5
+#|   r = 10..25 schritt 5
+#|   bedingung: r < q
+#|   bedingung: p + q - r <= 95
+Eine Umfrage unter {{n}} Jugendlichen: {{p}} % nutzen einen Messenger (M), {{q}} % ein Online-Netzwerk (N), {{r}} % beides.
+
+Wie viele nutzen **nur** den Messenger? _[{{n*(p-r)//100}}]
+
+Wie viele nutzen **weder** Messenger **noch** Netzwerk? _[{{n*(100-p-q+r)//100}}]
+#| loesung
+Nur Messenger: $({{p}} - {{r}})\,\% = {{p-r}}\,\%$ von ${{n}}$, also ${{n*(p-r)//100}}$.
+Weder noch: $100 - {{p}} - {{q}} + {{r}} = {{100-p-q+r}}$ Prozent, also ${{n*(100-p-q+r)//100}}$ Personen.
+```
+
+::: {.hint}
+Rechne erst die Prozentwerte in der Tafel aus, dann nimm den Anteil von der Gesamtzahl.
+:::
+
+**Aufgabe 10** ★★★ Kann das stimmen?
+
+Prüfe, ob die Angaben zu einer gültigen Vierfeldertafel passen. Code: **1** = möglich, **2** = unmöglich.
+
+```{math-exercise}
+#| label: k10-vft-14
+#| field-labels: Code
+#| zufall: |
+#|   p = 30..90 schritt 10
+#|   q = 30..90 schritt 10
+#|   r = 10..80 schritt 10
+#|   ok = (r <= p and r <= q and r >= p + q - 100) and 1 or 2
+Für zwei Ereignisse gilt $P(A) = {{p}}\,\%$, $P(B) = {{q}}\,\%$ und $P(A \cap B) = {{r}}\,\%$.
+
+Code (1 = möglich, 2 = unmöglich): _[{{ok}}]
+#| loesung
+Es muss ${{max(0,p+q-100)}} \le {{r}} \le {{min(p,q)}}$ gelten (Prozent): $P(A \cap B)$ ist höchstens so groß wie jede Randwahrscheinlichkeit,
+und $P(A \cup B) = {{p+q-r}}\,\% \le 100\,\%$. Also Code ${{ok}}$.
+```
+
+::: {.hint}
+Der Schnitt kann nicht größer sein als $A$ oder $B$ – und die Vereinigung nicht größer als $100\,\%$.
+:::
+
+## 3 · Bedingte Wahrscheinlichkeit aus der Tafel ablesen
+
+Oft ist nicht die ganze Gruppe gemeint, sondern nur ein Teil davon: „Wie viele **der Radfahrer** tragen Helm?“
+Dann ist die Zeile der Radfahrer die neue Gesamtheit.
+
+::: {.merke}
+$P_A(B) = \dfrac{P(A \cap B)}{P(A)} = \dfrac{\text{Anzahl in } A \cap B}{\text{Anzahl in } A}$
+
+Das Merkmal **hinter dem Strich** (hier $A$) ist bekannt; man rechnet nur in dessen Zeile bzw. Spalte.
+$P_A(B)$ und $P_B(A)$ sind meistens **verschieden**!
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Anteil in einer Zeile"}
+Tafel aus dem ersten Beispiel: 120 Jugendliche, 45 Mädchen, 70 Streaming, 30 Mädchen mit Streaming.
+
+::: {.schritt frage="Wie groß ist die Wahrscheinlichkeit, dass ein Mädchen Streaming nutzt, $P_M(S)$?"}
+Nur die Zeile der Mädchen zählt: $P_M(S) = \frac{30}{45} = \frac{2}{3} \approx 0{,}67$.
+:::
+
+::: {.schritt frage="Und umgekehrt: Wie wahrscheinlich ist es, dass eine Person mit Streaming ein Mädchen ist, $P_S(M)$?"}
+Jetzt zählt die Spalte von $S$: $P_S(M) = \frac{30}{70} = \frac{3}{7} \approx 0{,}43$.
+:::
+
+::: {.schritt}
+Die beiden Werte sind verschieden: Der Nenner ist beim ersten Mal die Zahl der Mädchen, beim zweiten Mal die Zahl der Streaming-Nutzenden.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ 🚲
+
+200 Schüler: 120 Radfahrer ($R$), davon 90 mit Helm ($H$), insgesamt 100 Helmträger. Wie groß ist die Wahrscheinlichkeit, dass ein zufällig gewählter Helmträger Radfahrer ist? (Dezimalzahl)
 
 ```{math-exercise}
 #| label: k10-vft-2
@@ -56,7 +422,7 @@ $P_H(R) = \frac{90}{100}$.
 $0{,}9$.
 :::
 
-**Aufgabe 3:** Und dass ein Nicht-Radfahrer einen Helm trägt?
+**Aufgabe 12** ★ 🚲 Und dass ein Nicht-Radfahrer einen Helm trägt? (selbe Schule, Dezimalzahl)
 
 ```{math-exercise}
 #| label: k10-vft-3
@@ -72,36 +438,126 @@ $\frac{10}{80}$.
 $0{,}125$.
 :::
 
-**Aufgabe 4:** Bei einem Test: 1 % der Menschen haben eine Krankheit. Der Test erkennt 99 % der Kranken, schlägt aber auch bei 2 % der Gesunden an. Von 10 000 Getesteten: Wie viele sind krank und positiv, wie viele gesund und positiv?
+**Aufgabe 13** ★ 🎮 Sachaufgabe
 
 ```{math-exercise}
-#| label: k10-vft-4
-#| field-labels: krank+, gesund+
-krank & positiv: _[99]
-gesund & positiv: _[198]
-```
-
-::: {.hint}
-100 Kranke, 9 900 Gesunde.
-:::
-
-::: {.solution}
-$99$ und $0{,}02 \cdot 9\,900 = 198$.
-:::
-
-**Aufgabe 5:** ⭐ Wie wahrscheinlich ist man (aus Aufgabe 4) bei positivem Test wirklich krank? (2 Nachkommastellen)
-
-```{math-exercise}
-#| label: k10-vft-5
+#| label: k10-vft-15
 #| mode: numeric
-#| tolerance: 0.01
-_[0.33]
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {20, 25, 40, 50}
+#|   p = {1, 2, 3, 4}
+#|   k = a * p // 5
+#|   m = {60, 80, 100}
+Von {{m}} Jugendlichen spielen {{a}} regelmäßig ein Onlinespiel (O). Davon sind {{k}} im Verein aktiv (V).
+
+Wie groß ist die Wahrscheinlichkeit, dass ein Jugendlicher aus der Gruppe der Spielenden im Verein aktiv ist, $P_O(V)$? (Dezimalzahl)
+
+$P_O(V) =$ _[{{k/a}}]
+#| loesung
+Nur die ${{a}}$ Spielenden zählen: $P_O(V) = \frac{ {{k}} }{ {{a}} } = {{k/a}}$. Die Gesamtzahl ${{m}}$ wird nicht gebraucht.
 ```
 
 ::: {.hint}
-$\frac{99}{99 + 198}$.
+Wer ist hier die neue Gesamtheit? Die Gesamtzahl der Jugendlichen spielt keine Rolle.
+:::
+
+**Aufgabe 14** ★★ Zwei Richtungen
+
+```{math-exercise}
+#| label: k10-vft-16
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: P_A(B), P_B(A)
+#| zufall: |
+#|   a = {20, 25, 40, 50, 80}
+#|   b = {20, 25, 40, 50, 80}
+#|   k = {5, 10, 15, 20}
+#|   bedingung: a != b
+#|   bedingung: k < a
+#|   bedingung: k < b
+In einer Gruppe gehören {{a}} Personen zu $A$, {{b}} zu $B$ und {{k}} zu beiden Merkmalen. Berechne (Dezimalzahl, auf 2 Stellen gerundet oder als Bruch):
+
+$P_A(B) =$ _[{{round(k/a,3)}}]
+
+$P_B(A) =$ _[{{round(k/b,3)}}]
+#| loesung
+$P_A(B) = \frac{ {{k}} }{ {{a}} } \approx {{round(k/a,3)}}$ (durch die Zahl in $A$), $P_B(A) = \frac{ {{k}} }{ {{b}} } \approx {{round(k/b,3)}}$ (durch die Zahl in $B$).
+```
+
+::: {.hint}
+Bei $P_A(B)$ steht $A$ im Nenner, bei $P_B(A)$ steht $B$ im Nenner.
+:::
+
+**Aufgabe 15** ★★★ Welche Wahrscheinlichkeit ist gemeint?
+
+Bei den 200 Schülern (120 Radfahrer, 100 Helmträger, 90 Radfahrer mit Helm) werden drei Fragen gestellt. Ordne zu mit dem Code:
+**1** = $P_R(H)$, **2** = $P_H(R)$, **3** = $P_{\overline{R} }(H)$.
+
+```{math-exercise}
+#| label: k10-vft-17
+#| field-labels: a, b, c
+a) „Wie viel Prozent der Helmträger sind Radfahrer?“ _[2]
+
+b) „Wie viel Prozent der Radfahrer tragen einen Helm?“ _[1]
+
+c) „Wie viel Prozent der Nicht-Radfahrer tragen einen Helm?“ _[3]
+```
+
+::: {.hint}
+Nach „der“ oder „unter den“ kommt die Gruppe, die als bekannt vorausgesetzt wird – sie steht hinter dem Strich.
 :::
 
 ::: {.solution}
-$\approx 0{,}33$ – nur jeder Dritte! Das überrascht die meisten.
+a) Gruppe sind die Helmträger: $P_H(R) = \frac{90}{100}$ (Code 2). b) Gruppe sind die Radfahrer: $P_R(H) = \frac{90}{120}$ (Code 1).
+c) Gruppe sind die Nicht-Radfahrer: $P_{\overline{R} }(H) = \frac{10}{80}$ (Code 3).
+:::
+
+**Aufgabe 16** ★★★ Rückwärts zur Tafel
+
+```{math-exercise}
+#| label: k10-vft-18
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: A∩B, Ā∩B, P_Ā(B)
+#| zufall: |
+#|   n = {200, 400}
+#|   a = {80, 120, 160}
+#|   r = {25, 50, 75}
+#|   t = 10..40
+#|   k = a * r // 100
+#|   b = k + t
+Von {{n}} Personen gehören {{a}} zu $A$. Von diesen haben {{r}} % auch das Merkmal $B$. Insgesamt haben {{b}} Personen das Merkmal $B$.
+
+Wie viele Personen sind in $A \cap B$? _[{{k}}]
+
+Wie viele sind in $\overline{A} \cap B$? _[{{t}}]
+
+Wie groß ist $P_{\overline{A} }(B)$? (Dezimalzahl, auf 2 Stellen gerundet oder als Bruch) _[{{round(t/(n-a),3)}}]
+#| loesung
+$A \cap B$: ${{r}}\,\%$ von ${{a}}$ sind ${{k}}$. Dann ${{b}} - {{k}} = {{t}}$ in $\overline{A} \cap B$.
+In $\overline{A}$ sind ${{n}} - {{a}} = {{n-a}}$ Personen, also $P_{\overline{A} }(B) = \frac{ {{t}} }{ {{n-a}} } \approx {{round(t/(n-a),3)}}$.
+```
+
+::: {.hint}
+Zuerst das Feld $A \cap B$ aus dem Prozentsatz, dann die Spalte $B$ auffüllen.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe
+
+Von zwei Ereignissen weißt du nur $P(A) = 0{,}7$ und $P(B) = 0{,}8$. Wie klein kann $P_A(B)$ höchstens werden, wenn man $P(A \cap B)$ so klein wie möglich wählt? (Dezimalzahl, auf 3 Stellen gerundet)
+
+```{math-exercise}
+#| label: k10-vft-19
+#| mode: numeric
+#| tolerance: 0.005
+_[0.714]
+```
+
+::: {.hint}
+Die Vereinigung darf nicht größer als $1$ sein. Das legt fest, wie klein der Schnitt mindestens ist.
+:::
+
+::: {.solution}
+$P(A \cap B) = P(A) + P(B) - P(A \cup B) \ge 0{,}7 + 0{,}8 - 1 = 0{,}5$. Also $P_A(B) \ge \frac{0{,}5}{0{,}7} \approx 0{,}714$.
 :::

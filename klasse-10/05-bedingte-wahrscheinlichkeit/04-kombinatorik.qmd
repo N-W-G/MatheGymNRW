@@ -1,0 +1,494 @@
+---
+title: "Kombinatorik: geschickt zählen"
+description: "Zählprinzip, Anordnungen mit Fakultät und Auswahlen ohne Reihenfolge."
+engine: markdown
+---
+
+Wie viele Outfits, Passwörter oder Mannschaften sind möglich? Alles aufzuschreiben dauert oft viel zu lange.
+Die **Kombinatorik** zählt geschickt – und liefert dir bei Laplace-Versuchen die Anzahl aller Ergebnisse.
+
+::: {.merke}
+- **Zählprinzip:** Bei mehreren Entscheidungen nacheinander werden die Anzahlen **multipliziert**.
+- **Fakultät:** $n$ verschiedene Dinge lassen sich auf $n! = n \cdot (n-1) \cdot \ldots \cdot 2 \cdot 1$ Arten anordnen.
+- **Auswahl ohne Reihenfolge:** $\dbinom{n}{k}$ („$n$ über $k$“) – erst mit Reihenfolge zählen, dann durch $k!$ teilen.
+:::
+
+## 1 · Das Zählprinzip
+
+Triffst du nacheinander mehrere Entscheidungen, verzweigt sich jede Möglichkeit erneut – wie in einem Baumdiagramm.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Outfit wählen"}
+Du hast 3 Hosen, 4 Shirts und 2 Paar Schuhe. Wie viele Outfits gibt es?
+
+::: {.schritt frage="Wie viele Kombinationen aus Hose und Shirt gibt es?"}
+Zu jeder der 3 Hosen passen 4 Shirts: $3 \cdot 4 = 12$.
+:::
+
+::: {.schritt frage="Was bringen die Schuhe?"}
+Jede der 12 Kombinationen gibt es mit 2 Paar Schuhen: $12 \cdot 2 = 24$ Outfits.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🍝
+
+```{math-exercise}
+#| label: k10-vft-52
+#| zufall: |
+#|   v = 2..5
+#|   h = 3..7
+#|   n = 2..4
+In der Mensa wählst du eine von {{v}} Vorspeisen, eines von {{h}} Hauptgerichten und einen von {{n}} Nachtischen.
+
+Mögliche Menüs: _[{{v*h*n}}]
+#| loesung
+${{v}} \cdot {{h}} \cdot {{n}} = {{v*h*n}}$ Menüs.
+```
+
+::: {.hint}
+Jede Wahl kann mit jeder anderen kombiniert werden.
+:::
+
+**Aufgabe 2** ★ 🔒
+
+```{math-exercise}
+#| label: k10-vft-53
+#| zufall: |
+#|   d = {4, 5, 6, 8, 10}
+Ein Fahrradschloss hat 3 Rädchen. Auf jedem stehen {{d}} verschiedene Ziffern.
+
+Mögliche Codes: _[{{d*d*d}}]
+#| loesung
+${{d}} \cdot {{d}} \cdot {{d}} = {{d*d*d}}$ Codes.
+```
+
+::: {.hint}
+Jedes Rädchen ist eine eigene Entscheidung. Ziffern dürfen sich wiederholen.
+:::
+
+**Aufgabe 3** ★★ 🗺️
+
+```{math-exercise}
+#| label: k10-vft-54
+#| zufall: |
+#|   a = 3..6
+#|   b = 3..5
+Von Ahausen nach Bedorf führen {{a}} Wege, von Bedorf nach Cestadt {{b}} Wege. Du fährst von A über B nach C und wieder zurück. Auf der Rückfahrt benutzt du **keinen** Weg der Hinfahrt.
+
+Mögliche Rundtouren: _[{{a*b*(a-1)*(b-1)}}]
+#| loesung
+Hin: ${{a}} \cdot {{b}} = {{a*b}}$. Zurück: ${{b-1}} \cdot {{a-1}} = {{(a-1)*(b-1)}}$. Zusammen ${{a*b}} \cdot {{(a-1)*(b-1)}} = {{a*b*(a-1)*(b-1)}}$.
+```
+
+::: {.hint}
+Wie viele Wege bleiben auf jedem Abschnitt für die Rückfahrt übrig?
+:::
+
+**Aufgabe 4** ★★ 🔑 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-vft-55
+#| zufall: |
+#|   n = {5, 6, 8, 10, 12}
+#|   z = {2, 3}
+#|   p = z == 2 and 100 or 1000
+Ein Buchungscode besteht aus 2 Buchstaben (jeweils einer von {{n}} erlaubten) und danach {{z}} Ziffern von 0 bis 9. Wiederholungen sind erlaubt.
+
+Mögliche Codes: _[{{n*n*p}}]
+#| loesung
+${{n}} \cdot {{n}} \cdot 10^{ {{z}} } = {{n*n*p}}$.
+```
+
+::: {.hint}
+Zähle für jede Stelle einzeln, wie viele Zeichen möglich sind.
+:::
+
+**Aufgabe 5** ★★★ 🍨 Rückwärts
+
+```{math-exercise}
+#| label: k10-vft-56
+#| zufall: |
+#|   s = 4..12
+#|   w = 2..3
+#|   k = 3..5
+An einer Eisdiele stellt man einen Becher zusammen: eine Eissorte, eine von {{k}} Soßen und eine von {{w}} Bechergrößen. Insgesamt sind {{s*k*w}} verschiedene Becher möglich.
+
+Anzahl der Eissorten: _[{{s}}]
+#| loesung
+$x \cdot {{k}} \cdot {{w}} = {{s*k*w}}$, also $x = {{s*k*w}} : {{k*w}} = {{s}}$.
+```
+
+::: {.hint}
+Stelle eine Gleichung mit der gesuchten Anzahl $x$ auf.
+:::
+
+## 2 · Anordnungen und Fakultät
+
+Sollen alle Personen in einer Reihe stehen, wird die Auswahl mit jedem Platz um eins kleiner.
+Das Baumdiagramm zeigt das für drei Personen: $3 \cdot 2 \cdot 1 = 6$ Reihenfolgen.
+
+{{< include _svg/perm3.html >}}
+
+### Vorgemacht
+
+::: {.schrittweise titel="Staffellauf"}
+Fünf Läuferinnen stehen für eine Staffel bereit, alle laufen. Wie viele Startreihenfolgen gibt es? Und wie viele Möglichkeiten gibt es nur für die ersten beiden Läuferinnen?
+
+::: {.schritt frage="Wie viele Möglichkeiten gibt es je Position?"}
+Position 1: 5, Position 2: noch 4, dann 3, 2, 1.
+:::
+
+::: {.schritt frage="Wie viele Reihenfolgen sind das?"}
+$5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$.
+:::
+
+::: {.schritt frage="Und nur für die ersten beiden Positionen?"}
+Man hört nach zwei Faktoren auf: $5 \cdot 4 = 20$.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ 📸
+
+```{math-exercise}
+#| label: k10-vft-57
+#| zufall: |
+#|   n = {4, 5, 6, 7}
+#|   f = n == 4 and 24 or n == 5 and 120 or n == 6 and 720 or 5040
+Für ein Foto stellen sich {{n}} Personen nebeneinander auf.
+
+Mögliche Reihenfolgen: _[{{f}}]
+#| loesung
+${{n}}! = {{f}}$.
+```
+
+::: {.hint}
+Für den ersten Platz kommen alle in Frage, für den nächsten eine Person weniger.
+:::
+
+**Aufgabe 7** ★ 🎧
+
+```{math-exercise}
+#| label: k10-vft-58
+#| zufall: |
+#|   n = 6..15
+Aus {{n}} Liedern stellst du die ersten 3 Titel einer Playlist zusammen. Kein Lied kommt doppelt vor, die Reihenfolge zählt.
+
+Möglichkeiten: _[{{n*(n-1)*(n-2)}}]
+#| loesung
+${{n}} \cdot {{n-1}} \cdot {{n-2}} = {{n*(n-1)*(n-2)}}$.
+```
+
+::: {.hint}
+Nur drei Plätze werden besetzt, also drei Faktoren.
+:::
+
+**Aufgabe 8** ★★ 🎬 Zusammen sitzen
+
+```{math-exercise}
+#| label: k10-vft-59
+#| zufall: |
+#|   n = {4, 5, 6, 7}
+#|   f = n == 4 and 6 or n == 5 and 24 or n == 6 and 120 or 720
+{{n}} Freunde sitzen im Kino in einer Reihe. Zwei von ihnen, Aylin und Ben, wollen direkt nebeneinander sitzen.
+
+Mögliche Sitzordnungen: _[{{2*f}}]
+#| loesung
+Aylin und Ben als ein Block: ${{n-1}}! = {{f}}$ Anordnungen. Im Block gibt es 2 Reihenfolgen: $2 \cdot {{f}} = {{2*f}}$.
+```
+
+::: {.hint}
+Behandle die beiden zuerst wie eine einzige Person. Wie können sie innerhalb dieses Blocks sitzen?
+:::
+
+**Aufgabe 9** ★★ 📚 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-vft-60
+#| zufall: |
+#|   m = {2, 3, 4}
+#|   d = {3, 4, 5}
+#|   fm = m == 2 and 2 or m == 3 and 6 or 24
+#|   fd = d == 3 and 6 or d == 4 and 24 or 120
+Auf ein Regalbrett kommen {{m}} verschiedene Mathebücher und {{d}} verschiedene Romane. Bücher der gleichen Art sollen nebeneinander stehen.
+
+Mögliche Anordnungen: _[{{2*fm*fd}}]
+#| loesung
+Innerhalb der Mathebücher ${{m}}! = {{fm}}$, innerhalb der Romane ${{d}}! = {{fd}}$, und welcher Block links steht: 2. Also $2 \cdot {{fm}} \cdot {{fd}} = {{2*fm*fd}}$.
+```
+
+::: {.hint}
+Ordne erst jeden Stapel für sich an. Welche Entscheidung bleibt dann noch?
+:::
+
+**Aufgabe 10** ★★★ 🗳️ Rückwärts
+
+```{math-exercise}
+#| label: k10-vft-61
+#| zufall: |
+#|   n = 6..20
+In einem Verein werden aus allen Kandidierenden eine Vorsitzende Person und eine Stellvertretung gewählt. Niemand bekommt beide Ämter. Dafür gibt es {{n*(n-1)}} Möglichkeiten.
+
+Anzahl der Kandidierenden: _[{{n}}]
+#| loesung
+$n \cdot (n-1) = {{n*(n-1)}}$. Zwei aufeinanderfolgende Zahlen mit diesem Produkt: ${{n}} \cdot {{n-1}}$, also $n = {{n}}$.
+```
+
+::: {.hint}
+Gesucht sind zwei aufeinanderfolgende Zahlen mit diesem Produkt. Die Wurzel hilft beim Schätzen.
+:::
+
+## 3 · Auswählen ohne Reihenfolge
+
+Bei einer Zweiergruppe ist „Lea und Emil“ dasselbe wie „Emil und Lea“. Dann zählt man erst **mit** Reihenfolge
+und teilt durch die Anzahl der Reihenfolgen der Ausgewählten.
+
+::: {.merke}
+$\dbinom{n}{2} = \dfrac{n \cdot (n-1)}{2}$ und $\dbinom{n}{3} = \dfrac{n \cdot (n-1) \cdot (n-2)}{3 \cdot 2 \cdot 1}$.
+Auf dem Taschenrechner: Taste **nCr**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Delegation wählen"}
+Aus 6 Jugendlichen fahren 3 zu einem Treffen. Wie viele Gruppen sind möglich?
+
+::: {.schritt frage="Wie viele Möglichkeiten gäbe es mit Reihenfolge?"}
+$6 \cdot 5 \cdot 4 = 120$.
+:::
+
+::: {.schritt frage="Wie oft wird jede Gruppe dabei gezählt?"}
+Drei Personen kann man auf $3! = 6$ Arten anordnen.
+:::
+
+::: {.schritt frage="Wie viele Gruppen sind es also?"}
+$120 : 6 = 20$.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ 🤝
+
+```{math-exercise}
+#| label: k10-vft-62
+#| zufall: |
+#|   n = 7..25
+{{n}} Personen begrüßen sich. Jede gibt jeder anderen genau einmal die Hand.
+
+Händedrücke: _[{{n*(n-1)//2}}]
+#| loesung
+$\dbinom{ {{n}} }{2} = \frac{ {{n}} \cdot {{n-1}} }{2} = {{n*(n-1)//2}}$.
+```
+
+::: {.hint}
+Ein Händedruck gehört zu zwei Personen – die Reihenfolge ist egal.
+:::
+
+**Aufgabe 12** ★ 🍕
+
+```{math-exercise}
+#| label: k10-vft-63
+#| zufall: |
+#|   n = 6..12
+Für eine Pizza wählst du 3 verschiedene Beläge aus {{n}} Belägen.
+
+Möglichkeiten: _[{{n*(n-1)*(n-2)//6}}]
+#| loesung
+$\frac{ {{n}} \cdot {{n-1}} \cdot {{n-2}} }{6} = {{n*(n-1)*(n-2)//6}}$.
+```
+
+::: {.hint}
+Auf der Pizza spielt die Reihenfolge der Beläge keine Rolle.
+:::
+
+**Aufgabe 13** ★★ 🏐 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-vft-64
+#| zufall: |
+#|   m = 4..9
+#|   j = 4..9
+Für ein Mixed-Turnier werden aus {{m}} Mädchen 2 und aus {{j}} Jungen ebenfalls 2 ausgewählt.
+
+Mögliche Teams: _[{{m*(m-1)//2 * (j*(j-1)//2)}}]
+#| loesung
+$\dbinom{ {{m}} }{2} \cdot \dbinom{ {{j}} }{2} = {{m*(m-1)//2}} \cdot {{j*(j-1)//2}} = {{m*(m-1)//2 * (j*(j-1)//2)}}$.
+```
+
+::: {.hint}
+Zwei Auswahlen nacheinander: erst jede für sich zählen, dann das Zählprinzip.
+:::
+
+**Aufgabe 14** ★★ 🎟️ Verlosung
+
+```{math-exercise}
+#| label: k10-vft-65
+#| zufall: |
+#|   n = 6..20
+Unter {{n}} Personen werden 2 Freikarten verlost, niemand bekommt beide. Mia und Lea nehmen teil.
+
+Wahrscheinlichkeit, dass genau diese beiden gewinnen: _[1/{{n*(n-1)//2}}]
+#| loesung
+Es gibt $\dbinom{ {{n}} }{2} = {{n*(n-1)//2}}$ gleich wahrscheinliche Paare, eines davon ist günstig: $\frac{1}{ {{n*(n-1)//2}} }$.
+```
+
+::: {.hint}
+Laplace: günstige durch mögliche Paare.
+:::
+
+**Aufgabe 15** ★★★ 🏓 Rückwärts
+
+```{math-exercise}
+#| label: k10-vft-66
+#| zufall: |
+#|   n = 6..18
+Bei einem Turnier spielt jede Person genau einmal gegen jede andere. Insgesamt sind es {{n*(n-1)//2}} Spiele.
+
+Anzahl der Teilnehmenden: _[{{n}}]
+#| loesung
+$\frac{n \cdot (n-1)}{2} = {{n*(n-1)//2}}$, also $n \cdot (n-1) = {{n*(n-1)}} = {{n}} \cdot {{n-1}}$. Es sind {{n}} Personen.
+```
+
+::: {.hint}
+Verdopple die Zahl der Spiele. Welche zwei aufeinanderfolgenden Zahlen haben dieses Produkt?
+:::
+
+## 4 · Gemischte Sachaufgaben – entscheide selbst
+
+Frage dich jedes Mal: Sind es mehrere getrennte Entscheidungen? Zählt die Reihenfolge? Darf etwas doppelt vorkommen?
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welche Zählweise passt?"}
+Aus 8 Personen werden (a) Kassenwart und Schriftführung gewählt, (b) zwei Kassenprüfer. Niemand hat zwei Posten.
+
+::: {.schritt frage="Ist bei (a) wichtig, wer welchen Posten hat?"}
+Ja, die Ämter sind verschieden: $8 \cdot 7 = 56$.
+:::
+
+::: {.schritt frage="Und bei (b)?"}
+Nein, beide haben dieselbe Aufgabe: $56 : 2 = 28$.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★★ 🧢
+
+```{math-exercise}
+#| label: k10-vft-67
+#| zufall: |
+#|   c = 3..6
+#|   g = 3..5
+#|   f = 4..9
+Eine Kappe gibt es in {{c}} Schnitten, {{g}} Größen und {{f}} Farben.
+
+Verschiedene Ausführungen: _[{{c*g*f}}]
+#| loesung
+Getrennte Entscheidungen: ${{c}} \cdot {{g}} \cdot {{f}} = {{c*g*f}}$.
+```
+
+::: {.hint}
+Wird hier aus einer Menge ausgewählt, oder triffst du mehrere getrennte Entscheidungen?
+:::
+
+**Aufgabe 17** ★★ 📺
+
+```{math-exercise}
+#| label: k10-vft-68
+#| zufall: |
+#|   n = 8..16
+Du hast {{n}} Serien auf deiner Merkliste und wählst 3 davon für die Ferien aus. In welcher Reihenfolge du sie schaust, ist noch egal.
+
+Mögliche Auswahlen: _[{{n*(n-1)*(n-2)//6}}]
+#| loesung
+Ohne Reihenfolge: $\dbinom{ {{n}} }{3} = {{n*(n-1)*(n-2)//6}}$.
+```
+
+::: {.hint}
+Macht es einen Unterschied, welche Serie zuerst genannt wird?
+:::
+
+**Aufgabe 18** ★★ 🏅
+
+```{math-exercise}
+#| label: k10-vft-69
+#| zufall: |
+#|   n = 7..14
+Im Finale eines Wettbewerbs stehen {{n}} Teams. Vergeben werden Platz 1, Platz 2 und Platz 3.
+
+Mögliche Siegerlisten: _[{{n*(n-1)*(n-2)}}]
+#| loesung
+Die Plätze sind verschieden: ${{n}} \cdot {{n-1}} \cdot {{n-2}} = {{n*(n-1)*(n-2)}}$.
+```
+
+::: {.hint}
+Zählt die Reihenfolge der drei Teams?
+:::
+
+**Aufgabe 19** ★★★ 📱 Zwei Schritte
+
+```{math-exercise}
+#| label: k10-vft-70
+#| zufall: |
+#|   d = {4, 5, 6}
+#|   alle = d*d*d
+#|   ohne = d*(d-1)*(d-2)
+Eine App erzeugt Codes aus 3 Zeichen. Zur Auswahl stehen {{d}} Symbole, Wiederholungen sind erlaubt.
+
+Wie viele Codes enthalten **mindestens ein** Symbol doppelt? _[{{alle-ohne}}]
+#| loesung
+Alle Codes: ${{d}}^3 = {{alle}}$. Ohne Doppelte: ${{d}} \cdot {{d-1}} \cdot {{d-2}} = {{ohne}}$. Also ${{alle}} - {{ohne}} = {{alle-ohne}}$.
+```
+
+::: {.hint}
+Das Gegenereignis ist leichter zu zählen.
+:::
+
+**Aufgabe 20** ★★★ 🚌 Zwei Schritte
+
+```{math-exercise}
+#| label: k10-vft-71
+#| zufall: |
+#|   a = 4..8
+#|   b = 3..6
+Aus {{a}} Personen der Klasse 10a und {{b}} der Klasse 10b werden 2 Personen ausgelost. Wie wahrscheinlich kommen **beide aus derselben Klasse**? Gib einen Bruch an.
+
+Wahrscheinlichkeit: _[{{a*(a-1)+b*(b-1)}}/{{(a+b)*(a+b-1)}}]
+#| loesung
+Günstig: $\dbinom{ {{a}} }{2} + \dbinom{ {{b}} }{2} = {{a*(a-1)//2}} + {{b*(b-1)//2}} = {{(a*(a-1)+b*(b-1))//2}}$. Möglich: $\dbinom{ {{a+b}} }{2} = {{(a+b)*(a+b-1)//2}}$. Also $\frac{ {{(a*(a-1)+b*(b-1))//2}} }{ {{(a+b)*(a+b-1)//2}} }$.
+```
+
+::: {.hint}
+Zwei günstige Fälle: beide aus der 10a oder beide aus der 10b.
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe: Mindestens eine
+
+```{math-exercise}
+#| label: k10-vft-72
+#| zufall: |
+#|   j = 4..7
+#|   m = 4..7
+#|   n = j+m
+#|   alle = n*(n-1)*(n-2)//6
+#|   nur = j*(j-1)*(j-2)//6
+Eine Dreiergruppe wird aus {{j}} Jungen und {{m}} Mädchen gebildet. In der Gruppe soll mindestens ein Mädchen sein.
+
+Mögliche Gruppen: _[{{alle-nur}}]
+#| loesung
+Alle Gruppen: $\dbinom{ {{n}} }{3} = {{alle}}$. Nur Jungen: $\dbinom{ {{j}} }{3} = {{nur}}$. Also ${{alle}} - {{nur}} = {{alle-nur}}$.
+```
+
+::: {.hint}
+Zähle die Gruppen, die die Bedingung **nicht** erfüllen.
+:::

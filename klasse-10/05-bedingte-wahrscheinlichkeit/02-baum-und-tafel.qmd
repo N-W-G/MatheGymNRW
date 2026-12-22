@@ -1,0 +1,576 @@
+---
+title: "Baumdiagramm, Vierfeldertafel und Tests"
+description: "Bedingte Wahrscheinlichkeiten im Baumdiagramm, Umkehren von Baum und Tafel, Tests auf ein Merkmal und die Basisrate."
+engine: markdown
+---
+
+Im Baumdiagramm aus Klasse 8 hast du Pfade multipliziert. Jetzt hängt die **zweite Stufe vom Ergebnis der ersten ab**:
+Die Zahlen an den Ästen der zweiten Stufe sind **bedingte Wahrscheinlichkeiten**. Baum und Vierfeldertafel zeigen dieselben
+Informationen – und man kann von der einen Darstellung in die andere wechseln.
+
+::: {.merke}
+- Äste der 1. Stufe: $P(A)$ und $P(\overline{A})$. Äste der 2. Stufe: $P_A(B)$, $P_A(\overline{B})$ bzw. $P_{\overline{A} }(B)$, $P_{\overline{A} }(\overline{B})$.
+- **1. Pfadregel:** $P(A \cap B) = P(A) \cdot P_A(B)$.
+- **2. Pfadregel:** Gehören mehrere Pfade zu einem Ereignis, werden ihre Wahrscheinlichkeiten **addiert**:
+  $P(B) = P(A \cap B) + P(\overline{A} \cap B)$.
+- Die Äste eines Verzweigungspunkts ergeben zusammen $1$.
+:::
+
+## 1 · Baumdiagramm mit bedingten Wahrscheinlichkeiten
+
+### Vorgemacht
+
+::: {.schrittweise titel="Bus und Verspätung"}
+60 % der Schüler fahren mit dem Bus ($B$). Von den Busfahrern kommen 25 % zu spät ($Z$), von den anderen 10 %.
+
+{{< include _svg/bus_voll.html >}}
+
+::: {.schritt frage="Wie wahrscheinlich ist es, dass ein Schüler mit dem Bus fährt und zu spät kommt?"}
+Pfad $B \to Z$: $P(B \cap Z) = 0{,}6 \cdot 0{,}25 = 0{,}15$.
+:::
+
+::: {.schritt frage="Wie wahrscheinlich ist es, dass irgendein Schüler zu spät kommt?"}
+Zwei Pfade führen zu $Z$: $P(Z) = 0{,}6 \cdot 0{,}25 + 0{,}4 \cdot 0{,}1 = 0{,}15 + 0{,}04 = 0{,}19$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ 🚲
+
+Von 200 Schülern fahren 60 % mit dem Rad ($R$). Von den Radfahrern tragen 75 % einen Helm ($H$), von den Nicht-Radfahrern 12,5 %.
+
+{{< include _svg/rad_leer.html >}}
+
+```{math-exercise}
+#| label: k10-vft-20
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: R∩H, R̄∩H, R̄∩H̄
+Gib als Dezimalzahl an.
+
+$P(R \cap H) =$ _[0.45]
+
+$P(\overline{R} \cap H) =$ _[0.05]
+
+$P(\overline{R} \cap \overline{H}) =$ _[0.35]
+```
+
+::: {.hint}
+Entlang des Pfades multiplizieren. Der Ast „$\overline{R}$“ hat die Wahrscheinlichkeit $0{,}4$.
+:::
+
+::: {.solution}
+$0{,}6 \cdot 0{,}75 = 0{,}45$; $0{,}4 \cdot 0{,}125 = 0{,}05$; $0{,}4 \cdot 0{,}875 = 0{,}35$.
+:::
+
+**Aufgabe 2** ★
+
+```{math-exercise}
+#| label: k10-vft-21
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: P(A∩B), P(A∩B̄)
+#| zufall: |
+#|   p = 10..90 schritt 10
+#|   q = 10..90 schritt 10
+In einem Baumdiagramm gilt $P(A) = {{p}}\,\%$, $P_A(B) = {{q}}\,\%$ und $P_A(\overline{B}) = {{100-q}}\,\%$.
+
+$P(A \cap B) =$ _[{{p*q//100}}] %
+
+$P(A \cap \overline{B}) =$ _[{{p*(100-q)//100}}] %
+#| loesung
+$P(A \cap B) = {{p}}\,\% \cdot {{q}}\,\% = {{p*q//100}}\,\%$ und $P(A \cap \overline{B}) = {{p}}\,\% \cdot {{100-q}}\,\% = {{p*(100-q)//100}}\,\%$.
+```
+
+::: {.hint}
+Prozent in Dezimalzahlen umrechnen, multiplizieren, zurückrechnen – oder: $q\,\%$ von $p\,\%$ bilden.
+:::
+
+**Aufgabe 3** ★★ Zwei Pfade addieren
+
+```{math-exercise}
+#| label: k10-vft-22
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: Pfad über A, Pfad über Ā, P(B)
+#| zufall: |
+#|   p = 20..80 schritt 10
+#|   x = 10..90 schritt 10
+#|   y = 10..90 schritt 10
+Es gilt $P(A) = {{p}}\,\%$, $P_A(B) = {{x}}\,\%$ und $P_{\overline{A} }(B) = {{y}}\,\%$. Gib alle Werte in Prozent an.
+
+Pfad über $A$ zu $B$: _[{{p*x//100}}] %
+
+Pfad über $\overline{A}$ zu $B$: _[{{(100-p)*y//100}}] %
+
+$P(B) =$ _[{{(p*x+(100-p)*y)//100}}] %
+#| loesung
+$P(A \cap B) = {{p}}\,\% \cdot {{x}}\,\% = {{p*x//100}}\,\%$ und $P(\overline{A} \cap B) = {{100-p}}\,\% \cdot {{y}}\,\% = {{(100-p)*y//100}}\,\%$.
+Zusammen: $P(B) = {{(p*x+(100-p)*y)//100}}\,\%$.
+```
+
+::: {.hint}
+Zwei Pfade führen zu $B$: einer über $A$, einer über $\overline{A}$. Beide Pfadwahrscheinlichkeiten werden addiert.
+:::
+
+**Aufgabe 4** ★★ 🎵 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-vft-23
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: Jahresabo und gekündigt, insgesamt gekündigt
+#| zufall: |
+#|   j = {50, 60, 80}
+#|   a = {2, 4, 5}
+#|   m = {10, 15, 20}
+#|   t1 = j * a / 100
+#|   t2 = (100 - j) * m / 100
+Bei einem Musik-Streamingdienst haben {{j}} % der Kunden ein Jahresabo, die übrigen ein Monatsabo. Im Lauf eines Jahres kündigen {{a}} % der Jahresabo-Kunden und {{m}} % der Monatsabo-Kunden.
+
+Wie viel Prozent aller Kunden haben ein Jahresabo **und** kündigen? _[{{t1}}] %
+
+Wie viel Prozent aller Kunden kündigen insgesamt? _[{{t1+t2}}] %
+#| loesung
+Jahresabo und gekündigt: ${{j}}\,\% \cdot {{a}}\,\% = {{t1}}\,\%$. Monatsabo und gekündigt: ${{100-j}}\,\% \cdot {{m}}\,\% = {{t2}}\,\%$.
+Insgesamt: ${{t1}} + {{t2}} = {{t1+t2}}\,\%$.
+```
+
+::: {.hint}
+Zeichne einen Baum: 1. Stufe Abo-Art, 2. Stufe gekündigt oder nicht. Dann zwei Pfade zu „gekündigt“ addieren.
+:::
+
+**Aufgabe 5** ★★ Fehlende Äste
+
+```{math-exercise}
+#| label: k10-vft-24
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: P_Ā(B), P(Ā∩B), P(B)
+#| zufall: |
+#|   p = 20..80 schritt 10
+#|   q = 10..90 schritt 10
+#|   r = 10..90 schritt 10
+Im Baumdiagramm sind angegeben: $P(A) = {{p}}\,\%$, $P_A(B) = {{q}}\,\%$ und $P_{\overline{A} }(\overline{B}) = {{r}}\,\%$. Berechne in Prozent.
+
+$P_{\overline{A} }(B) =$ _[{{100-r}}] %
+
+$P(\overline{A} \cap B) =$ _[{{(100-p)*(100-r)//100}}] %
+
+$P(B) =$ _[{{(p*q+(100-p)*(100-r))//100}}] %
+#| loesung
+$P_{\overline{A} }(B) = 100\,\% - {{r}}\,\% = {{100-r}}\,\%$. $P(\overline{A} \cap B) = {{100-p}}\,\% \cdot {{100-r}}\,\% = {{(100-p)*(100-r)//100}}\,\%$.
+$P(A \cap B) = {{p*q//100}}\,\%$, also $P(B) = {{p*q//100}} + {{(100-p)*(100-r)//100}} = {{(p*q+(100-p)*(100-r))//100}}\,\%$.
+```
+
+::: {.hint}
+Die zwei Äste an einem Verzweigungspunkt ergeben zusammen $100\,\%$. Achtung: Gegeben ist der Ast zu $\overline{B}$, nicht zu $B$.
+:::
+
+**Aufgabe 6** ★★★ 🧩 Ohne Zurücklegen
+
+```{math-exercise}
+#| label: k10-vft-25
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: P_R1(R2), P(R1∩R2)
+#| zufall: |
+#|   r = 3..8
+#|   s = 3..8
+In einer Tüte sind {{r}} rote und {{s}} blaue Murmeln. Es werden nacheinander zwei Murmeln **ohne Zurücklegen** gezogen. $R_1$ = „erste Murmel rot“, $R_2$ = „zweite Murmel rot“. Gib Dezimalzahlen auf 3 Stellen gerundet an (oder Brüche).
+
+$P_{R_1}(R_2) =$ _[{{round((r-1)/(r+s-1),3)}}]
+
+$P(R_1 \cap R_2) =$ _[{{round(r*(r-1)/((r+s)*(r+s-1)),3)}}]
+#| loesung
+Nach einer roten Murmel sind noch ${{r-1}}$ rote von ${{r+s-1}}$ Murmeln übrig: $P_{R_1}(R_2) = \frac{ {{r-1}} }{ {{r+s-1}} } \approx {{round((r-1)/(r+s-1),3)}}$.
+$P(R_1 \cap R_2) = \frac{ {{r}} }{ {{r+s}} } \cdot \frac{ {{r-1}} }{ {{r+s-1}} } \approx {{round(r*(r-1)/((r+s)*(r+s-1)),3)}}$.
+```
+
+::: {.hint}
+Beim Ziehen ohne Zurücklegen ändert sich die Zusammensetzung der Tüte. Die zweite Stufe ist eine bedingte Wahrscheinlichkeit.
+:::
+
+## 2 · Baum und Vierfeldertafel ineinander umwandeln
+
+Ein Baum zeigt die Reihenfolge „erst $A$, dann $B$“. Fragt man aber nach $P_B(A)$ – also „erst $B$, dann $A$“ –,
+hilft die Vierfeldertafel: Man trägt die Pfade ein und liest die andere Richtung ab.
+
+::: {.merke}
+- **Baum → Tafel:** Jeder Pfad liefert ein inneres Feld: $P(A \cap B) = P(A) \cdot P_A(B)$ usw.
+- **Tafel → Baum:** 1. Stufe aus den Randsummen, 2. Stufe als Anteil in der Zeile: $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$.
+- **Umkehren:** $P_B(A) = \dfrac{P(A \cap B)}{P(B)}$ mit $P(B) = P(A \cap B) + P(\overline{A} \cap B)$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Vom Bus-Baum zur Umkehrung"}
+Bus-Baum von eben: $P(B) = 0{,}6$, $P_B(Z) = 0{,}25$, $P_{\overline{B} }(Z) = 0{,}1$.
+Wie wahrscheinlich ist es, dass jemand **mit dem Bus fuhr, wenn er zu spät kam**, also $P_Z(B)$?
+
+::: {.schritt frage="Welche Pfade ergeben die Felder der Tafel?"}
+$P(B \cap Z) = 0{,}15$, $P(B \cap \overline{Z}) = 0{,}45$, $P(\overline{B} \cap Z) = 0{,}04$, $P(\overline{B} \cap \overline{Z}) = 0{,}36$.
+:::
+
+::: {.schritt frage="Wie groß ist $P(Z)$?"}
+Spalte $Z$: $0{,}15 + 0{,}04 = 0{,}19$.
+:::
+
+::: {.schritt}
+$P_Z(B) = \dfrac{P(B \cap Z)}{P(Z)} = \dfrac{0{,}15}{0{,}19} \approx 0{,}79$.
+Von den Zuspätkommenden sind etwa 79 % mit dem Bus gefahren – obwohl nur 25 % der Busfahrer zu spät kommen.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ 🧃 Baum → Tafel mit Anzahlen
+
+```{math-exercise}
+#| label: k10-vft-26
+#| field-labels: A∩B, A∩B̄, Ā∩B, Ā∩B̄
+#| zufall: |
+#|   p = {20, 30, 40, 60}
+#|   q = 10..90 schritt 10
+#|   r = 10..90 schritt 10
+Bei 1000 Personen gilt im Baumdiagramm: $P(A) = {{p}}\,\%$, $P_A(B) = {{q}}\,\%$ und $P_{\overline{A} }(B) = {{r}}\,\%$. Wie viele Personen gehören zu …
+
+$A \cap B$: _[{{p*q//10}}]
+
+$A \cap \overline{B}$: _[{{p*(100-q)//10}}]
+
+$\overline{A} \cap B$: _[{{(100-p)*r//10}}]
+
+$\overline{A} \cap \overline{B}$: _[{{(100-p)*(100-r)//10}}]
+#| loesung
+${{p}}\,\%$ von $1000$ gehören zu $A$, das sind ${{p*10}}$. Davon ${{q}}\,\%$ in $B$: ${{p*q//10}}$; der Rest ${{p*(100-q)//10}}$ in $\overline{B}$.
+In $\overline{A}$ sind ${{(100-p)*10}}$ Personen: ${{(100-p)*r//10}}$ in $B$ und ${{(100-p)*(100-r)//10}}$ in $\overline{B}$.
+```
+
+::: {.hint}
+Zuerst die Zahl der Personen in $A$ und $\overline{A}$ bestimmen, dann die zweite Stufe anwenden.
+:::
+
+**Aufgabe 8** ★ Tafel → Baum
+
+```{math-exercise}
+#| label: k10-vft-27
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: P(A), P_A(B), P_Ā(B)
+#| zufall: |
+#|   sa = {80, 100, 120}
+#|   x = {25, 50, 75}
+#|   y = {10, 20, 30, 40, 50}
+#|   a = sa * x // 100
+#|   b = sa - a
+#|   c = (200 - sa) * y // 100
+#|   d = 200 - sa - c
+Gegeben ist eine Vierfeldertafel mit 200 Personen.
+
+|  | $B$ | $\overline{B}$ | Summe |
+|---|---|---|---|
+| $A$ | {{a}} | {{b}} | {{sa}} |
+| $\overline{A}$ | {{c}} | {{d}} | {{200-sa}} |
+| Summe | {{a+c}} | {{b+d}} | 200 |
+
+Bestimme die Äste des Baums (in Prozent): $P(A) =$ _[{{sa/2}}] %
+
+$P_A(B) =$ _[{{x}}] %
+
+$P_{\overline{A} }(B) =$ _[{{y}}] %
+#| loesung
+$P(A) = \frac{ {{sa}} }{200} = {{sa/2}}\,\%$. $P_A(B) = \frac{ {{a}} }{ {{sa}} } = {{x}}\,\%$. $P_{\overline{A} }(B) = \frac{ {{c}} }{ {{200-sa}} } = {{y}}\,\%$.
+```
+
+::: {.hint}
+1. Stufe: Anteil der Zeilensummen an der Gesamtzahl. 2. Stufe: Anteil **innerhalb der jeweiligen Zeile**.
+:::
+
+**Aufgabe 9** ★★ Umkehren
+
+```{math-exercise}
+#| label: k10-vft-28
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: P(B), P_B(A)
+#| zufall: |
+#|   p = {20, 30, 40, 60}
+#|   x = {50, 60, 70, 80, 90}
+#|   y = {10, 20, 30}
+#|   t = (p * x + (100 - p) * y) / 100
+#|   u = p * x / 100
+Es gilt $P(A) = {{p}}\,\%$, $P_A(B) = {{x}}\,\%$ und $P_{\overline{A} }(B) = {{y}}\,\%$. Gib in Prozent an (bei $P_B(A)$ auf eine Nachkommastelle gerundet).
+
+$P(B) =$ _[{{t}}] %
+
+$P_B(A) =$ _[{{round(u/t*100,1)}}] %
+#| loesung
+$P(A \cap B) = {{u}}\,\%$, $P(\overline{A} \cap B) = {{(100-p)*y/100}}\,\%$, also $P(B) = {{t}}\,\%$.
+$P_B(A) = \frac{ {{u}} }{ {{t}} } \approx {{round(u/t*100,1)}}\,\%$.
+```
+
+::: {.hint}
+Erst $P(B)$ über beide Pfade. Dann $P(A \cap B)$ durch $P(B)$ teilen.
+:::
+
+**Aufgabe 10** ★★ 📦 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-vft-29
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: P(falsch), P_falsch(App)
+#| zufall: |
+#|   a = {60, 70, 80}
+#|   fa = {2, 4, 5}
+#|   ft = {10, 15, 20}
+#|   t1 = a * fa / 100
+#|   t2 = (100 - a) * ft / 100
+Bei einem Lieferdienst kommen {{a}} % der Bestellungen über die App, der Rest per Telefon. Bei App-Bestellungen wird in {{fa}} % der Fälle etwas falsch geliefert, bei Telefon-Bestellungen in {{ft}} %. Eine Lieferung wird zufällig ausgewählt. Angabe in Prozent, Nachkommastellen mit Dezimalkomma.
+
+Wie groß ist die Wahrscheinlichkeit, dass sie falsch geliefert wurde? _[{{t1+t2}}] %
+
+Die Lieferung war falsch. Wie wahrscheinlich war es eine App-Bestellung? (auf 1 Nachkommastelle gerundet) _[{{round(t1/(t1+t2)*100,1)}}] %
+#| loesung
+Falsch über App: ${{a}}\,\% \cdot {{fa}}\,\% = {{t1}}\,\%$; über Telefon: ${{100-a}}\,\% \cdot {{ft}}\,\% = {{t2}}\,\%$. Zusammen ${{t1+t2}}\,\%$.
+$P_{\text{falsch} }(\text{App}) = \frac{ {{t1}} }{ {{t1+t2}} } \approx {{round(t1/(t1+t2)*100,1)}}\,\%$.
+```
+
+::: {.hint}
+Die zweite Frage dreht die Reihenfolge um: gesucht ist der Anteil der App-Bestellungen **unter den falsch gelieferten**.
+:::
+
+**Aufgabe 11** ★★★ Welche Richtung ist größer?
+
+Code: **1** = $P_A(B)$ ist größer, **2** = $P_B(A)$ ist größer, **3** = beide sind gleich.
+
+```{math-exercise}
+#| label: k10-vft-30
+#| field-labels: Code
+#| zufall: |
+#|   sa = 20..80 schritt 10
+#|   sb = 20..80 schritt 10
+#|   k = 10..30 schritt 10
+#|   bedingung: k < sa
+#|   bedingung: k < sb
+#|   code = sa < sb and 1 or (sa > sb and 2 or 3)
+In einer Gruppe von 100 Personen gehören {{sa}} zu $A$, {{sb}} zu $B$ und {{k}} zu beiden. Welche Wahrscheinlichkeit ist größer, $P_A(B)$ oder $P_B(A)$?
+
+Code (1 = $P_A(B)$ größer, 2 = $P_B(A)$ größer, 3 = gleich): _[{{code}}]
+#| loesung
+$P_A(B) = \frac{ {{k}} }{ {{sa}} }$ und $P_B(A) = \frac{ {{k}} }{ {{sb}} }$. Der Zähler ist gleich, also ist der Bruch mit dem **kleineren Nenner** größer. Code ${{code}}$.
+```
+
+::: {.hint}
+Beide Wahrscheinlichkeiten haben denselben Zähler. Wovon hängt dann ab, welche größer ist?
+:::
+
+## 3 · Tests auf ein Merkmal und die Basisrate
+
+Ein Test soll anzeigen, ob jemand ein Merkmal $X$ hat (oder ob eine Mail Spam ist, ein Bauteil fehlerhaft…). Kein Test ist perfekt.
+Entscheidend ist: Wie wahrscheinlich hat jemand das Merkmal, **wenn der Test positiv ausfällt**?
+
+::: {.merke}
+- **Basisrate:** $P(X)$ – Anteil der Gruppe mit Merkmal $X$.
+- **Trefferquote:** $P_X(+)$ – positiv, obwohl $X$ da ist. **Falscher Alarm:** $P_{\overline{X} }(+)$ – positiv ohne $X$.
+- Gesucht ist meist $P_+(X)$ – das ist **nicht** dasselbe wie $P_X(+)$!
+- Ist $X$ selten (kleine Basisrate), kommen viele falsche Alarme: Auch ein guter Test bringt dann viele falsch Positive.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Test auf Merkmal X"}
+5 % einer Gruppe haben Merkmal $X$. Der Test zeigt bei $X$ in 80 % der Fälle „positiv“ ($+$), bei Personen ohne $X$ in 10 %.
+
+{{< include _svg/test_voll.html >}}
+
+::: {.schritt frage="Wie viele von 1000 Personen sind positiv und haben $X$, wie viele positiv ohne $X$?"}
+$50$ haben $X$, davon sind $0{,}8 \cdot 50 = 40$ positiv. $950$ haben kein $X$, davon sind $0{,}1 \cdot 950 = 95$ positiv.
+:::
+
+::: {.schritt frage="Wie wahrscheinlich hat jemand $X$, wenn der Test positiv ist?"}
+Positiv sind $40 + 95 = 135$ Personen, davon haben $40$ das Merkmal:
+$P_+(X) = \frac{40}{135} \approx 0{,}30$.
+
+{{< include _svg/test_umgekehrt.html >}}
+:::
+
+::: {.schritt}
+Trotz eines „ziemlich guten“ Tests hat nur etwa **jeder Dritte** Positive das Merkmal – die Basisrate ist klein.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Kennzahlen ablesen
+
+```{math-exercise}
+#| label: k10-vft-31
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: Basisrate, Trefferquote, falscher Alarm
+#| zufall: |
+#|   x = {20, 40, 100, 200}
+#|   s = {80, 90, 95}
+#|   f = {5, 10}
+#|   tp = x * s // 100
+#|   fp = (1000 - x) * f // 100
+Bei 1000 Personen wurde ein Test ausgewertet:
+
+|  | positiv | negativ | Summe |
+|---|---|---|---|
+| mit $X$ | {{tp}} | {{x-tp}} | {{x}} |
+| ohne $X$ | {{fp}} | {{1000-x-fp}} | {{1000-x}} |
+
+Gib in Prozent an.
+
+Basisrate $P(X) =$ _[{{x/10}}] %
+
+Trefferquote $P_X(+) =$ _[{{s}}] %
+
+Falscher Alarm $P_{\overline{X} }(+) =$ _[{{f}}] %
+#| loesung
+$P(X) = \frac{ {{x}} }{1000} = {{x/10}}\,\%$, $P_X(+) = \frac{ {{tp}} }{ {{x}} } = {{s}}\,\%$, $P_{\overline{X} }(+) = \frac{ {{fp}} }{ {{1000-x}} } = {{f}}\,\%$.
+```
+
+::: {.hint}
+Bei der Trefferquote ist die Zeile „mit $X$“ die Gesamtheit, beim falschen Alarm die Zeile „ohne $X$“.
+:::
+
+**Aufgabe 13** ★★ 🔬 Wie viele sind betroffen?
+
+Bei einer Reihenuntersuchung haben 1 % der Menschen ein Merkmal $X$. Der Test erkennt 99 % der Merkmalsträger, schlägt aber auch bei 2 % der Personen ohne $X$ an. Von 10 000 Getesteten: Wie viele haben $X$ und sind positiv, wie viele haben **kein** $X$ und sind positiv?
+
+```{math-exercise}
+#| label: k10-vft-4
+#| field-labels: X+, ohne X+
+$X$ und positiv: _[99]
+ohne $X$ und positiv: _[198]
+```
+
+::: {.hint}
+100 Personen haben $X$, 9 900 nicht.
+:::
+
+::: {.solution}
+$0{,}99 \cdot 100 = 99$ und $0{,}02 \cdot 9\,900 = 198$.
+:::
+
+**Aufgabe 14** ★★ Und bei einem positiven Test?
+
+Wie wahrscheinlich hat man (aus Aufgabe 13) bei positivem Test wirklich das Merkmal $X$? (Dezimalzahl, 2 Nachkommastellen)
+
+```{math-exercise}
+#| label: k10-vft-5
+#| mode: numeric
+#| tolerance: 0.01
+_[0.33]
+```
+
+::: {.hint}
+$\frac{99}{99 + 198}$.
+:::
+
+::: {.solution}
+$\approx 0{,}33$ – nur jeder Dritte! Das überrascht die meisten.
+:::
+
+**Aufgabe 15** ★★ Allgemeine Rechnung
+
+```{math-exercise}
+#| label: k10-vft-32
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: positiv insgesamt, P_+(X)
+#| zufall: |
+#|   b = {1, 2, 5}
+#|   s = {90, 95, 99}
+#|   f = {2, 4, 5}
+#|   tp = b * s
+#|   fp = (100 - b) * f
+Bei 10 000 Personen haben {{b}} % das Merkmal $X$. Der Test zeigt bei {{s}} % der Merkmalsträger „positiv“ und bei {{f}} % der Personen ohne $X$.
+
+Wie viele der 10 000 sind positiv? _[{{tp+fp}}]
+
+Wie wahrscheinlich hat jemand $X$, der positiv getestet wurde? (Dezimalzahl auf 3 Stellen gerundet) _[{{round(tp/(tp+fp),3)}}]
+#| loesung
+Mit $X$: ${{b*100}}$ Personen, davon positiv ${{tp}}$. Ohne $X$: ${{(100-b)*100}}$ Personen, davon positiv ${{fp}}$.
+Positiv insgesamt: ${{tp}} + {{fp}} = {{tp+fp}}$, also $P_+(X) = \frac{ {{tp}} }{ {{tp+fp}} } \approx {{round(tp/(tp+fp),3)}}$.
+```
+
+::: {.hint}
+Bei 10 000 Personen sind alle Zwischenergebnisse ganze Zahlen. Baue die Tafel mit Anzahlen auf.
+:::
+
+**Aufgabe 16** ★★ 📧 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-vft-33
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: markierte Mails, P_markiert(Spam)
+#| zufall: |
+#|   sp = {10, 20, 30, 40}
+#|   s = {90, 95, 98}
+#|   f = {1, 2, 5}
+#|   t1 = sp * s // 10
+#|   t2 = (100 - sp) * f // 10
+Ein Mailprogramm erhält 1000 Mails, davon sind {{sp}} % Spam. Der Filter markiert {{s}} % der Spam-Mails, aber auch {{f}} % der übrigen Mails.
+
+Wie viele Mails werden markiert? _[{{t1+t2}}]
+
+Eine Mail wurde markiert. Wie wahrscheinlich ist es Spam? (Dezimalzahl auf 3 Stellen gerundet) _[{{round(t1/(t1+t2),3)}}]
+#| loesung
+Spam: ${{sp*10}}$ Mails, davon markiert ${{t1}}$. Keine Spam: ${{(100-sp)*10}}$ Mails, davon fälschlich markiert ${{t2}}$.
+Markiert insgesamt: ${{t1+t2}}$. $P = \frac{ {{t1}} }{ {{t1+t2}} } \approx {{round(t1/(t1+t2),3)}}$.
+```
+
+::: {.hint}
+Baue mit 1000 Mails eine Vierfeldertafel: Spam / kein Spam gegen markiert / nicht markiert.
+:::
+
+**Aufgabe 17** ★★★ „Der Test ist zu 95 % zuverlässig“
+
+```{math-exercise}
+#| label: k10-vft-34
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: P_+(X), Code
+#| zufall: |
+#|   b = {1, 2, 5, 10, 20}
+#|   z = {90, 95, 99}
+#|   ok = (b * z > (100 - b) * (100 - z)) and 1 or 2
+Ein Test erkennt {{z}} % der Merkmalsträger richtig und gibt bei {{z}} % der Personen ohne Merkmal richtig „negativ“ an. {{b}} % der Gruppe haben das Merkmal $X$. Eine Person wird positiv getestet.
+
+Wie wahrscheinlich hat die Person $X$? (Dezimalzahl auf 3 Stellen gerundet) _[{{round(b*z/(b*z+(100-b)*(100-z)),3)}}]
+
+Stimmt die Aussage „Mehr als die Hälfte der positiv Getesteten hat $X$“? Code: 1 = stimmt, 2 = stimmt nicht: _[{{ok}}]
+#| loesung
+Mit $X$: ${{b}}$ von 100 Personen, davon positiv ${{b*z/100}}$ (Anteil ${{z}}\,\%$). Ohne $X$: ${{100-b}}$ Personen, davon positiv ${{(100-b)*(100-z)/100}}$.
+$P_+(X) = \frac{ {{b*z}} }{ {{b*z+(100-b)*(100-z)}} } \approx {{round(b*z/(b*z+(100-b)*(100-z)),3)}}$. Mehr als $0{,}5$? Code ${{ok}}$.
+```
+
+::: {.hint}
+Die Zuverlässigkeit des Tests ($P_X(+)$) ist nicht dasselbe wie die Wahrscheinlichkeit $P_+(X)$. Rechne mit einer Tafel.
+:::
+
+**Aufgabe 18** ⭐ Knobelaufgabe
+
+Ein Test hat die Trefferquote $90\,\%$ und den falschen Alarm $10\,\%$. Wie groß muss die Basisrate mindestens sein (in Prozent), damit unter den positiv Getesteten mindestens die Hälfte das Merkmal hat?
+
+```{math-exercise}
+#| label: k10-vft-35
+#| mode: numeric
+#| tolerance: 0.5
+_[10] %
+```
+
+::: {.hint}
+Bei der gesuchten Basisrate sind unter den Positiven gleich viele mit und ohne $X$: $0{,}9 \cdot b = 0{,}1 \cdot (1 - b)$.
+:::
+
+::: {.solution}
+$0{,}9\,b = 0{,}1 - 0{,}1\,b$, also $b = 0{,}1 = 10\,\%$. Probe bei 1000 Personen: 100 mit $X$ (90 positiv), 900 ohne (90 positiv).
+:::

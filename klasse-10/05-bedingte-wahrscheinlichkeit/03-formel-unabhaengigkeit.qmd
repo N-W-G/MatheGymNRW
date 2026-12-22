@@ -1,0 +1,510 @@
+---
+title: "Formel, Unabhängigkeit und gemischte Aufgaben"
+description: "Die Formel für bedingte Wahrscheinlichkeiten, stochastische Unabhängigkeit prüfen und Sachaufgaben selbst lösen."
+engine: markdown
+---
+
+Die Vierfeldertafel und das Baumdiagramm sind Hilfsmittel. Dahinter steckt eine Formel, die du auch direkt benutzen kannst –
+und mit ihr lässt sich eine wichtige Frage klären: **Beeinflusst das eine Ereignis das andere überhaupt?**
+
+::: {.merke}
+- **Bedingte Wahrscheinlichkeit:** $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$ (für $P(A) > 0$).
+- **Multiplikationssatz:** $P(A \cap B) = P(A) \cdot P_A(B)$.
+- Umgestellt: $P(A) = \dfrac{P(A \cap B)}{P_A(B)}$.
+- **Unabhängig**, wenn $P(A \cap B) = P(A) \cdot P(B)$ gilt – gleichbedeutend: $P_A(B) = P(B)$.
+  Sonst sind $A$ und $B$ **abhängig**.
+:::
+
+## 1 · Die Formel für bedingte Wahrscheinlichkeiten
+
+### Vorgemacht
+
+::: {.schrittweise titel="Formel anwenden"}
+Es gilt $P(A) = 0{,}4$ und $P(A \cap B) = 0{,}3$. Wie groß ist $P_A(B)$?
+
+::: {.schritt frage="Was steht im Zähler, was im Nenner?"}
+Im Zähler der Schnitt $P(A \cap B) = 0{,}3$, im Nenner die **bekannte** Bedingung $P(A) = 0{,}4$.
+:::
+
+::: {.schritt}
+$P_A(B) = \dfrac{0{,}3}{0{,}4} = 0{,}75$.
+:::
+
+::: {.schritt frage="Und wenn $P(A)$ und $P_A(B)$ bekannt sind, aber der Schnitt gesucht ist?"}
+Umstellen: $P(A \cap B) = P(A) \cdot P_A(B) = 0{,}4 \cdot 0{,}75 = 0{,}3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k10-vft-36
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   pa = {20, 40, 60, 80}
+#|   r = {25, 50, 75}
+#|   k = pa * r // 100
+Es gilt $P(A) = {{pa}}\,\%$ und $P(A \cap B) = {{k}}\,\%$. Wie groß ist $P_A(B)$ (in Prozent)?
+
+$P_A(B) =$ _[{{r}}] %
+#| loesung
+$P_A(B) = \frac{ {{k}} }{ {{pa}} } = {{r}}\,\%$
+```
+
+::: {.hint}
+Schnitt geteilt durch die Wahrscheinlichkeit der Bedingung (das Ereignis hinter dem Strich).
+:::
+
+**Aufgabe 2** ★ Multiplikationssatz
+
+```{math-exercise}
+#| label: k10-vft-37
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = 2..9
+#|   b = 1..9
+Es gilt $P(A) = {{a/10}}$ und $P_A(B) = {{b/10}}$. Berechne $P(A \cap B)$ (Dezimalzahl).
+
+$P(A \cap B) =$ _[{{round(a*b/100,2)}}]
+#| loesung
+$P(A \cap B) = P(A) \cdot P_A(B) = {{a/10}} \cdot {{b/10}} = {{round(a*b/100,2)}}$
+```
+
+::: {.hint}
+Die Formel für $P_A(B)$ nach $P(A \cap B)$ umstellen.
+:::
+
+**Aufgabe 3** ★★ 🛵 Sachaufgabe
+
+```{math-exercise}
+#| label: k10-vft-38
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: F∩R, P_R(F)
+#| zufall: |
+#|   pf = {40, 50, 60, 80}
+#|   r = {50, 60, 75, 80}
+#|   pr = {50, 60, 80}
+#|   k = pf * r // 100
+#|   bedingung: (pf * r) % 100 == 0
+#|   bedingung: k < pr
+In einer Stadt haben {{pf}} % der Jugendlichen einen Rollerführerschein (F). Von ihnen besitzen {{r}} % auch einen Roller (R). Insgesamt besitzen {{pr}} % aller Jugendlichen einen Roller.
+
+Wie viel Prozent aller Jugendlichen haben Führerschein **und** Roller? _[{{k}}] %
+
+Wie viel Prozent der Roller-Besitzer haben einen Führerschein? (auf 1 Nachkommastelle gerundet) _[{{round(k/pr*100,1)}}] %
+#| loesung
+$P(F \cap R) = {{pf}}\,\% \cdot {{r}}\,\% = {{k}}\,\%$. Dann $P_R(F) = \frac{ {{k}} }{ {{pr}} } \approx {{round(k/pr*100,1)}}\,\%$.
+```
+
+::: {.hint}
+Die erste Frage nutzt den Multiplikationssatz, die zweite die Formel für $P_R(F)$ – mit dem Roller-Besitz als Bedingung.
+:::
+
+**Aufgabe 4** ★★ Bedingung gesucht
+
+```{math-exercise}
+#| label: k10-vft-39
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: Nebenjob, kein Nebenjob
+#| zufall: |
+#|   pa = {20, 30, 40, 50, 60}
+#|   r = {20, 25, 40, 50}
+#|   k = pa * r // 100
+#|   bedingung: (pa * r) % 100 == 0
+Eine Umfrage: {{k}} % der Jugendlichen haben einen Nebenjob und sparen auf ein Auto. Unter den Jugendlichen mit Nebenjob sparen {{r}} % auf ein Auto.
+
+Wie viel Prozent aller Befragten haben einen Nebenjob? _[{{pa}}] %
+
+Wie viel Prozent haben **keinen** Nebenjob? _[{{100-pa}}] %
+#| loesung
+Mit $P_J(A) = {{r}}\,\%$ und $P(J \cap A) = {{k}}\,\%$ gilt $P(J) = \frac{ {{k}} }{ {{r}}\,\% } = {{pa}}\,\%$ (denn ${{k}} / {{r}} \cdot 100 = {{pa}}$). Kein Nebenjob: $100 - {{pa}} = {{100-pa}}$.
+```
+
+::: {.hint}
+Stelle $P_J(A) = \frac{P(J \cap A)}{P(J)}$ nach $P(J)$ um.
+:::
+
+**Aufgabe 5** ★★★ Aus der Vereinigung
+
+```{math-exercise}
+#| label: k10-vft-40
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: P(A∩B) in %, P_A(B), P_B(A)
+#| zufall: |
+#|   pa = {40, 50, 60, 80}
+#|   pb = {30, 40, 50, 60, 70}
+#|   k = {10, 20, 30}
+#|   bedingung: k < pa
+#|   bedingung: k < pb
+#|   bedingung: pa + pb - k <= 95
+#|   u = pa + pb - k
+Es gilt $P(A) = {{pa}}\,\%$, $P(B) = {{pb}}\,\%$ und $P(A \cup B) = {{u}}\,\%$.
+
+$P(A \cap B) =$ _[{{k}}] %
+
+$P_A(B) =$ _[{{round(k/pa,3)}}] (Dezimalzahl auf 3 Stellen gerundet)
+
+$P_B(A) =$ _[{{round(k/pb,3)}}] (Dezimalzahl auf 3 Stellen gerundet)
+#| loesung
+$P(A \cap B) = P(A) + P(B) - P(A \cup B) = {{pa}} + {{pb}} - {{u}} = {{k}}\,\%$.
+$P_A(B) = \frac{ {{k}} }{ {{pa}} } \approx {{round(k/pa,3)}}$ und $P_B(A) = \frac{ {{k}} }{ {{pb}} } \approx {{round(k/pb,3)}}$.
+```
+
+::: {.hint}
+Zuerst den Schnitt aus $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ bestimmen.
+:::
+
+## 2 · Stochastische Unabhängigkeit prüfen
+
+Bei **unabhängigen** Ereignissen ändert das Wissen über $A$ nichts an der Wahrscheinlichkeit von $B$.
+Zum Prüfen vergleichst du $P(A \cap B)$ mit dem Produkt $P(A) \cdot P(B)$.
+
+::: {.merke}
+- Unabhängig $\iff$ $P(A \cap B) = P(A) \cdot P(B)$ $\iff$ $P_A(B) = P(B)$.
+- Ist der Schnitt **kleiner oder größer** als das Produkt, sind die Ereignisse abhängig.
+- **Unabhängig ist nicht dasselbe wie unvereinbar** (disjunkt): Unvereinbare Ereignisse mit positiver Wahrscheinlichkeit sind sogar abhängig.
+- Codes in den Aufgaben: **1** = unabhängig, **2** = abhängig.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nebenjob und Geschlecht"}
+In einer Stufe mit 200 Jugendlichen haben 80 einen Nebenjob (J), 120 sind Mädchen (M), und 48 Mädchen haben einen Nebenjob. Sind „Nebenjob“ und „Mädchen“ unabhängig?
+
+::: {.schritt frage="Wie groß sind die Einzelwahrscheinlichkeiten und das Produkt?"}
+$P(J) = \frac{80}{200} = 0{,}4$, $P(M) = \frac{120}{200} = 0{,}6$, Produkt $0{,}4 \cdot 0{,}6 = 0{,}24$.
+:::
+
+::: {.schritt frage="Wie groß ist der Schnitt?"}
+$P(J \cap M) = \frac{48}{200} = 0{,}24$.
+:::
+
+::: {.schritt}
+Schnitt $=$ Produkt, also **unabhängig** (Code 1). Probe: $P_M(J) = \frac{48}{120} = 0{,}4 = P(J)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★
+
+```{math-exercise}
+#| label: k10-vft-41
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: Produkt in %, Code
+#| zufall: |
+#|   p = {20, 40, 50, 60, 80}
+#|   q = {10, 20, 25, 30, 40, 50, 60, 75}
+#|   d = {0, 0, 1, 2, 3}
+#|   bedingung: (p * q) % 100 == 0
+#|   pr = p * q // 100
+#|   r = pr - d
+#|   bedingung: r >= 1
+#|   code = d == 0 and 1 or 2
+Es gilt $P(A) = {{p}}\,\%$, $P(B) = {{q}}\,\%$ und $P(A \cap B) = {{r}}\,\%$.
+
+$P(A) \cdot P(B) =$ _[{{pr}}] %
+
+Sind $A$ und $B$ unabhängig? Code (1 = unabhängig, 2 = abhängig): _[{{code}}]
+#| loesung
+$P(A) \cdot P(B) = {{p}}\,\% \cdot {{q}}\,\% = {{pr}}\,\%$. Der Schnitt ist ${{r}}\,\%$. Gleich? Code ${{code}}$.
+```
+
+::: {.hint}
+Rechne $p\,\%$ von $q\,\%$ aus und vergleiche mit dem Schnitt.
+:::
+
+**Aufgabe 7** ★★ Aus der Tafel
+
+```{math-exercise}
+#| label: k10-vft-42
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: P_A(B), P(B), Code
+#| zufall: |
+#|   n = {100, 200}
+#|   sa = {40, 50, 60, 80}
+#|   sb = {20, 25, 40, 50}
+#|   bedingung: (sa * sb) % n == 0
+#|   d = {0, 0, 1, 2, 3}
+#|   k = sa * sb // n + d
+#|   bedingung: k < sa
+#|   bedingung: k < sb
+#|   bedingung: n - sa - sb + k > 0
+#|   code = d == 0 and 1 or 2
+Eine Tafel mit {{n}} Personen:
+
+|  | $B$ | $\overline{B}$ | Summe |
+|---|---|---|---|
+| $A$ | {{k}} | {{sa-k}} | {{sa}} |
+| $\overline{A}$ | {{sb-k}} | {{n-sa-sb+k}} | {{n-sa}} |
+| Summe | {{sb}} | {{n-sb}} | {{n}} |
+
+$P_A(B) =$ _[{{round(k/sa,3)}}] (Dezimalzahl auf 3 Stellen gerundet)
+
+$P(B) =$ _[{{round(sb/n,3)}}] (Dezimalzahl auf 3 Stellen gerundet)
+
+Code (1 = unabhängig, 2 = abhängig): _[{{code}}]
+#| loesung
+$P_A(B) = \frac{ {{k}} }{ {{sa}} } \approx {{round(k/sa,3)}}$ und $P(B) = \frac{ {{sb}} }{ {{n}} } \approx {{round(sb/n,3)}}$.
+Gleich? Dann unabhängig. Code ${{code}}$.
+```
+
+::: {.hint}
+Unabhängig heißt: $P_A(B) = P(B)$ – das Wissen über $A$ ändert nichts an $B$.
+:::
+
+**Aufgabe 8** ★★ 📱 Sachaufgabe
+
+400 Jugendliche wurden befragt. Prüfe jeweils, ob die beiden Merkmale unabhängig sind. Code: **1** = unabhängig, **2** = abhängig.
+
+```{math-exercise}
+#| label: k10-vft-43
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: a) Produkt, a) Code, b) Produkt, b) Code
+a) 240 nutzen einen Messenger (M), 100 besitzen eine Smartwatch (W), 60 haben beides.
+$P(M) \cdot P(W) =$ _[0.15]
+
+Code: _[1]
+
+b) 160 sind im Sportverein (S), 250 haben ein Fahrrad (F), 120 haben beides.
+$P(S) \cdot P(F) =$ _[0.25]
+
+Code: _[2]
+```
+
+::: {.hint}
+Vergleiche jeweils $P(\text{beides}) = \frac{\text{beides}}{400}$ mit dem Produkt.
+:::
+
+::: {.solution}
+a) $0{,}6 \cdot 0{,}25 = 0{,}15$ und $P(M \cap W) = \frac{60}{400} = 0{,}15$ – gleich, unabhängig (1).
+b) $0{,}4 \cdot 0{,}625 = 0{,}25$, aber $P(S \cap F) = \frac{120}{400} = 0{,}3$ – verschieden, abhängig (2).
+:::
+
+**Aufgabe 9** ★★★ Aus der Vereinigung
+
+```{math-exercise}
+#| label: k10-vft-44
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: P(A∩B) in %, Code
+#| zufall: |
+#|   p = {20, 40, 50, 60, 80}
+#|   q = {10, 20, 25, 30, 40, 50, 60, 75}
+#|   d = {0, 0, 1, 2, 3}
+#|   bedingung: (p * q) % 100 == 0
+#|   pr = p * q // 100
+#|   k = pr - d
+#|   bedingung: k >= 1
+#|   u = p + q - k
+#|   code = d == 0 and 1 or 2
+Es gilt $P(A) = {{p}}\,\%$, $P(B) = {{q}}\,\%$ und $P(A \cup B) = {{u}}\,\%$.
+
+$P(A \cap B) =$ _[{{k}}] %
+
+Sind $A$ und $B$ unabhängig? Code (1 = unabhängig, 2 = abhängig): _[{{code}}]
+#| loesung
+$P(A \cap B) = {{p}} + {{q}} - {{u}} = {{k}}\,\%$. Produkt: ${{p}}\,\% \cdot {{q}}\,\% = {{pr}}\,\%$. Code ${{code}}$.
+```
+
+::: {.hint}
+Erst den Schnitt aus der Vereinigung bestimmen, dann mit dem Produkt vergleichen.
+:::
+
+**Aufgabe 10** ★★★ 🎨 Mit und ohne Zurücklegen
+
+```{math-exercise}
+#| label: k10-vft-45
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: P(B), P_A(B) ohne Zurücklegen, Code mit Zurücklegen, Code ohne Zurücklegen
+#| zufall: |
+#|   r = 3..8
+#|   s = 3..8
+In einer Tüte sind {{r}} rote und {{s}} blaue Murmeln. Man zieht zwei Murmeln nacheinander. $A$ = „1. Murmel rot“, $B$ = „2. Murmel rot“. Dezimalzahlen auf 3 Stellen gerundet.
+
+$P(B) =$ _[{{round(r/(r+s),3)}}] (auch ohne Zurücklegen)
+
+$P_A(B)$ **ohne** Zurücklegen: _[{{round((r-1)/(r+s-1),3)}}]
+
+Sind $A$ und $B$ **mit** Zurücklegen unabhängig? Code (1 = unabhängig, 2 = abhängig): _[1]
+
+Sind $A$ und $B$ **ohne** Zurücklegen unabhängig? Code (1 = unabhängig, 2 = abhängig): _[2]
+#| loesung
+$P(B) = \frac{ {{r}} }{ {{r+s}} } \approx {{round(r/(r+s),3)}}$. Ohne Zurücklegen: $P_A(B) = \frac{ {{r-1}} }{ {{r+s-1}} } \approx {{round((r-1)/(r+s-1),3)}}$, das ist nicht $P(B)$: abhängig (2).
+Mit Zurücklegen bleibt die Tüte gleich, $P_A(B) = P(B)$: unabhängig (1).
+```
+
+::: {.hint}
+Verändert die 1. Ziehung die Zusammensetzung der Tüte? Dann hängt die 2. Ziehung von ihr ab.
+:::
+
+**Aufgabe 11** ⭐ Knobelaufgabe: Zwei Würfel
+
+Ein Würfel wird zweimal geworfen. $B$ = „erster Wurf ist eine 3“. Prüfe die Unabhängigkeit von $B$ mit
+a) $A_7$ = „Augensumme ist 7“ und b) $A_8$ = „Augensumme ist 8“. Code: **1** = unabhängig, **2** = abhängig.
+
+```{math-exercise}
+#| label: k10-vft-46
+#| field-labels: a) Summe 7, b) Summe 8
+a) Summe 7: _[1]
+
+b) Summe 8: _[2]
+```
+
+::: {.hint}
+Zähle die günstigen Ergebnisse von $36$: $P(B) = \frac{1}{6}$. Wie viele Paare haben die Summe 7 bzw. 8, und wie viele davon beginnen mit 3?
+:::
+
+::: {.solution}
+a) $P(A_7) = \frac{6}{36} = \frac16$, $P(A_7 \cap B) = \frac{1}{36} = \frac16 \cdot \frac16$ – unabhängig (1).
+b) $P(A_8) = \frac{5}{36}$, $P(A_8 \cap B) = \frac{1}{36}$, aber $\frac{5}{36} \cdot \frac{1}{6} = \frac{5}{216} \ne \frac{6}{216}$ – abhängig (2).
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Hier sagt dir keine Überschrift, welches Hilfsmittel du brauchst. Entscheide selbst: Tafel, Baum oder Formel?
+Alle Antworten sind Zahlen; die Rundung steht in der Aufgabe.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Welches Hilfsmittel passt?"}
+Frage: „Ein Bauteil ist defekt – wie wahrscheinlich stammt es von Maschine 1?“
+
+::: {.schritt frage="Woran erkennst du, dass es um eine umgekehrte Richtung geht?"}
+Bekannt sind Anteile der Maschinen und Fehlerquoten **je Maschine** ($P_{M_1}(D)$). Gefragt ist $P_D(M_1)$ – die Bedingung ist vertauscht.
+:::
+
+::: {.schritt frage="Welche Darstellung hilft?"}
+Eine Vierfeldertafel mit konkreten Anzahlen (z. B. 10 000 Bauteile) oder ein Baum mit anschließender Umkehrung.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★★ 🔩
+
+```{math-exercise}
+#| label: k10-vft-47
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: P(defekt), P_defekt(Maschine 1)
+#| zufall: |
+#|   m1 = {50, 60, 70}
+#|   d1 = {1, 2, 3}
+#|   d2 = {4, 5, 6}
+#|   t1 = m1 * d1 / 100
+#|   t2 = (100 - m1) * d2 / 100
+Zwei Maschinen fertigen Schrauben. Maschine 1 liefert {{m1}} % der Schrauben, davon sind {{d1}} % defekt; Maschine 2 liefert den Rest, davon sind {{d2}} % defekt. Angaben in Prozent.
+
+Wie viel Prozent aller Schrauben sind defekt? _[{{t1+t2}}] %
+
+Eine defekte Schraube wird gefunden. Mit welcher Wahrscheinlichkeit stammt sie von Maschine 1? (auf 1 Nachkommastelle gerundet) _[{{round(t1/(t1+t2)*100,1)}}] %
+#| loesung
+Defekt von Maschine 1: ${{m1}}\,\% \cdot {{d1}}\,\% = {{t1}}\,\%$, von Maschine 2: ${{100-m1}}\,\% \cdot {{d2}}\,\% = {{t2}}\,\%$. Zusammen ${{t1+t2}}\,\%$.
+$P_{D}(M_1) = \frac{ {{t1}} }{ {{t1+t2}} } \approx {{round(t1/(t1+t2)*100,1)}}\,\%$.
+```
+
+::: {.hint}
+Die erste Frage addiert zwei Pfade. Die zweite fragt nach dem Anteil eines Pfades an dieser Summe.
+:::
+
+**Aufgabe 13** ★★ 🚗 Fahrschule
+
+250 Fahrschüler: 150 bestehen die Theorie im ersten Versuch (T). Davon bestehen 120 auch die Praxis im ersten Versuch (P). Von den 100 anderen bestehen 40 die Praxis im ersten Versuch. (Dezimalzahlen)
+
+```{math-exercise}
+#| label: k10-vft-48
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: P(P), P_P(T)
+$P(P) =$ _[0.64]
+
+Ein Schüler hat die Praxis im ersten Versuch bestanden. Wie wahrscheinlich hat er auch die Theorie im ersten Versuch bestanden, $P_P(T)$? _[0.75]
+```
+
+::: {.hint}
+Praxis bestanden haben $120 + 40$ Personen.
+:::
+
+::: {.solution}
+$P(P) = \frac{120 + 40}{250} = 0{,}64$. $P_P(T) = \frac{120}{160} = 0{,}75$.
+:::
+
+**Aufgabe 14** ★★ 🏀 Zwei Würfe
+
+```{math-exercise}
+#| label: k10-vft-49
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: genau ein Treffer, mindestens ein Treffer
+#| zufall: |
+#|   p = {60, 70, 80, 90}
+Eine Basketballspielerin trifft jeden Freiwurf mit einer Wahrscheinlichkeit von {{p}} %. Die beiden Würfe sind unabhängig voneinander. Angaben in Prozent.
+
+Wie wahrscheinlich ist **genau ein** Treffer? _[{{2*p*(100-p)//100}}] %
+
+Wie wahrscheinlich ist **mindestens ein** Treffer? _[{{100-(100-p)*(100-p)//100}}] %
+#| loesung
+Genau ein Treffer: Treffer–Fehlwurf oder Fehlwurf–Treffer, ${{p}}\,\% \cdot {{100-p}}\,\% + {{100-p}}\,\% \cdot {{p}}\,\% = {{2*p*(100-p)//100}}\,\%$.
+Kein Treffer: ${{100-p}}\,\% \cdot {{100-p}}\,\% = {{(100-p)*(100-p)//100}}\,\%$. Mindestens ein Treffer: $100 - {{(100-p)*(100-p)//100}} = {{100-(100-p)*(100-p)//100}}\,\%$.
+```
+
+::: {.hint}
+Unabhängig: Die Wahrscheinlichkeiten der beiden Stufen werden multipliziert. Bei „mindestens ein“ hilft das Gegenereignis.
+:::
+
+**Aufgabe 15** ★★★ 🔧 Wenn das Gerät schweigt
+
+Ein Prüfgerät meldet defekte Bauteile. 3 % der Bauteile sind defekt. Das Gerät meldet 95 % der defekten und fälschlich 4 % der intakten Bauteile. Betrachte 10 000 Bauteile.
+
+```{math-exercise}
+#| label: k10-vft-50
+#| mode: numeric
+#| tolerance: 0.0001
+#| field-labels: nicht gemeldet, davon defekt, P_nicht gemeldet(defekt)
+Wie viele der 10 000 Bauteile werden **nicht** gemeldet? _[9327]
+
+Wie viele davon sind trotzdem defekt? _[15]
+
+Wie groß ist die Wahrscheinlichkeit, dass ein nicht gemeldetes Bauteil defekt ist? (Dezimalzahl auf 4 Nachkommastellen gerundet) _[0.0016]
+```
+
+::: {.hint}
+Baue eine Tafel: 300 defekte und 9 700 intakte Bauteile. Nicht gemeldet sind 5 % der defekten und 96 % der intakten.
+:::
+
+::: {.solution}
+Defekt: $300$, davon nicht gemeldet $0{,}05 \cdot 300 = 15$. Intakt: $9\,700$, davon nicht gemeldet $0{,}96 \cdot 9\,700 = 9\,312$.
+Nicht gemeldet: $15 + 9\,312 = 9\,327$. $P = \frac{15}{9327} \approx 0{,}0016$.
+:::
+
+**Aufgabe 16** ⭐ Knobelaufgabe: Zweiter Test
+
+Bei einem Test auf Merkmal $X$ gilt: Basisrate $1\,\%$, Trefferquote $99\,\%$, falscher Alarm $2\,\%$. Eine Person ist positiv. Sie wird **ein zweites Mal** getestet (unabhängig vom ersten Test) – wieder positiv. Wie wahrscheinlich hat sie $X$ jetzt? (Dezimalzahl auf 3 Stellen gerundet)
+
+```{math-exercise}
+#| label: k10-vft-51
+#| mode: numeric
+#| tolerance: 0.005
+_[0.961]
+```
+
+::: {.hint}
+Nach dem ersten positiven Test hat die Person $X$ mit der Wahrscheinlichkeit $\frac{1}{3}$. Diese Zahl ist die neue Basisrate für den zweiten Test.
+:::
+
+::: {.solution}
+Nach Test 1: $P = \frac{0{,}01 \cdot 0{,}99}{0{,}01 \cdot 0{,}99 + 0{,}99 \cdot 0{,}02} = \frac13$. Nach Test 2 mit Basisrate $\frac13$:
+$P = \frac{\frac13 \cdot 0{,}99}{\frac13 \cdot 0{,}99 + \frac23 \cdot 0{,}02} = \frac{0{,}33}{0{,}3433\ldots} \approx 0{,}961$.
+:::
