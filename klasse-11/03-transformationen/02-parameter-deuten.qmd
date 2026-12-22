@@ -1,0 +1,503 @@
+---
+title: "Strecken in x-Richtung und Parameter deuten"
+description: "Der Parameter b, Graphen lesen und alle Parameter in Sachzusammenhängen deuten."
+engine: markdown
+---
+
+## 1 · Strecken und Spiegeln in x-Richtung
+
+Steht ein Faktor **im Argument**, ändert sich die x-Richtung, und zwar „umgekehrt“: Bei $f(2x)$ wird jeder Wert schon an der halben Stelle erreicht.
+
+::: {.merke}
+$g(x) = f(b \cdot x)$:
+
+- Streckung in x-Richtung mit Faktor $\frac{1}{|b|}$ ($b = 2$: halb so breit, $b = \frac12$: doppelt so breit),
+- $b \lt 0$: zusätzlich **Spiegelung an der y-Achse**,
+- Sinus: **Periode** $\frac{2\pi}{|b|}$.
+
+In $f(b(x - c))$ ist $c$ die Verschiebung. Deshalb $b$ zuerst **ausklammern**: $f(2x - 6) = f(2(x - 3))$.
+:::
+
+```{plotter}
+#| bereich: -7, 7, -2, 2
+#| hoehe: 300
+#| skizze: false
+#| parameter: g
+f(x) = sin(x)
+g(x) = sin(b*x) | b = 2
+```
+
+### Vorgemacht
+
+::: {.schrittweise titel="Periode und Verschiebung"}
+Bestimme Periode und Verschiebung von $g(x) = \sin(4x - 8)$.
+
+::: {.schritt frage="Was muss man ausklammern?"}
+$\sin(4x - 8) = \sin(4(x - 2))$
+:::
+
+::: {.schritt frage="Periode?"}
+$b = 4$, also $\frac{2\pi}{4} = \frac{\pi}{2}$.
+:::
+
+::: {.schritt frage="Verschiebung?"}
+Um 2 nach rechts.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k11-trafo-x-1
+#| zufall: |
+#|   b = {2, 3, 4}
+#|   n = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   p = b*n
+#|   q = -6..6
+Der Punkt $P({{p}} \mid {{q}})$ liegt auf dem Graphen von $f$. Bei welchem $x$ erreicht $g(x) = f({{b}}x)$ denselben y-Wert?
+
+$x =$ _[{{n}}]
+#| loesung
+${{b}} \cdot x = {{p}}$, also $x = {{n}}$.
+```
+
+::: {.hint}
+Im Argument von $f$ muss wieder die alte Stelle stehen.
+:::
+
+**Aufgabe 2** ★ $f(x) = \sin(x)$ hat die Periode $2\pi$. Welche Periode hat $g(x) = \sin(3x)$? Gib die Zahl vor $\pi$ an (Bruch oder auf zwei Stellen gerundet).
+
+```{math-exercise}
+#| label: k11-trans-3
+#| mode: numeric
+#| tolerance: 0.01
+_[2/3] $\cdot \pi$
+```
+
+::: {.hint}
+Teile die Periode von $\sin$ durch $b$.
+:::
+
+::: {.solution}
+$\frac{2\pi}{3} = \frac23 \cdot \pi$.
+:::
+
+**Aufgabe 3** ★★
+
+```{math-exercise}
+#| label: k11-trafo-x-2
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   k = {2, 3, 4, 5, 6, 8}
+#|   art = {1, 2}
+#|   t = art == 1 and ("\\sin\\left(\\frac{x}{" .. k .. "}\\right)") or ("\\sin(" .. 4*k .. "x)")
+#|   p = art == 1 and 2*k or 1/(2*k)
+#|   s = art == 1 and tostring(2*k) or ("1/" .. 2*k)
+#|   bt = art == 1 and ("\\frac{1}{" .. k .. "}") or tostring(4*k)
+#|   st = art == 1 and tostring(2*k) or ("\\frac{1}{" .. 2*k .. "}")
+Bestimme die Periode von $g(x) = {{t}}$. Gib die Zahl vor $\pi$ an.
+
+_[{{s}}] $\cdot \pi$
+#| loesung
+Hier ist $b = {{bt}}$. Also ist die Periode $\frac{2\pi}{b} = {{st}} \cdot \pi$.
+```
+
+::: {.hint}
+Lies zuerst $b$ ab. Geteilt durch eine Zahl heißt: $b$ ist ein Bruch.
+:::
+
+**Aufgabe 4** ★★ $g(x) = f(-x)$. An welcher Achse wird der Graph von $f$ gespiegelt? (*x-Achse* oder *y-Achse*)
+
+```{math-exercise}
+#| label: k11-trans-5
+#| mode: string_ci
+__[y-Achse]
+```
+
+::: {.hint}
+Jeder x-Wert wechselt das Vorzeichen.
+:::
+
+::: {.solution}
+An der y-Achse.
+:::
+
+**Aufgabe 5** ★★
+
+```{math-exercise}
+#| label: k11-trafo-x-3
+#| field-labels: x, y
+#| zufall: |
+#|   k = {2, 3, 4, 5}
+#|   p = {-4, -3, -2, -1, 1, 2, 3, 4}
+#|   q = {-5, -3, -2, 2, 3, 5}
+#|   a = {-3, -2, 2, 3}
+Der Graph von $f$ hat einen Hochpunkt oder Tiefpunkt bei $E({{p}} \mid {{q}})$. Wohin wandert dieser Punkt bei $g(x) = {{a}} \cdot f\left(\frac{x}{ {{k}} }\right)$?
+
+$E'($ _[{{k*p}}] $\mid$ _[{{a*q}}] $)$
+#| loesung
+x-Richtung: Streckung mit Faktor {{k}}, also ${{k*p}}$. y-Richtung: ${{a}} \cdot ({{q}}) = {{a*q}}$.
+```
+
+::: {.hint}
+Behandle x- und y-Koordinate getrennt.
+:::
+
+**Aufgabe 6** ★★★
+
+```{math-exercise}
+#| label: k11-trafo-x-4
+#| field-labels: b, c
+#| zufall: |
+#|   b = {2, 3, 4, 5}
+#|   c = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   m = b*c
+#|   i = m > 0 and (b .. "x - " .. m) or (b .. "x + " .. -m)
+Schreibe $g(x) = f({{i}})$ in der Form $g(x) = f(b(x - c))$.
+
+$b =$ _[{{b}}]  $c =$ _[{{c}}]
+#| loesung
+${{i}} = {{b}}(x - ({{c}}))$, also $b = {{b}}$ und $c = {{c}}$.
+```
+
+::: {.hint}
+Klammere den Faktor vor $x$ aus beiden Summanden aus.
+:::
+
+**Aufgabe 7** ★★ 🎡 Sachaufgabe: Die Höhe einer Gondel eines Riesenrads (in Metern, $t$ in Minuten) ist $h(t) = R \cdot \sin\left(\frac{2\pi}{T}(t - c)\right) + M$.
+
+```{math-exercise}
+#| label: k11-trafo-x-5
+#| field-labels: höchster Punkt, tiefster Punkt, Dauer einer Runde
+#| zufall: |
+#|   R = {15, 20, 25, 30}
+#|   e = {2, 3, 4}
+#|   T = {4, 8, 12, 16}
+#|   M = R + e
+$h(t) = {{R}} \cdot \sin\left(\frac{2\pi}{ {{T}} }(t - {{T//4}})\right) + {{M}}$
+
+Höchste Höhe: _[{{M + R}}] m  
+Niedrigste Höhe: _[{{M - R}}] m  
+Dauer einer Runde: _[{{T}}] min
+#| loesung
+Der Sinus liegt zwischen $-1$ und $1$: ${{M}} + {{R}} = {{M + R}}$ und ${{M}} - {{R}} = {{M - R}}$. Die Periode ist $T = {{T}}$ Minuten.
+```
+
+::: {.hint}
+Welche Werte kann der Sinus höchstens und mindestens annehmen?
+:::
+
+## 2 · Parameter aus dem Graphen ablesen
+
+Suche zuerst einen **markanten Punkt** (Scheitelpunkt, Wendepunkt, Mittellinie) für $c$ und $d$. Ein zweiter Punkt liefert dann $a$.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term zu einem Graphen"}
+Eine Parabel hat den Scheitelpunkt $S(2 \mid -1)$ und geht durch $(3 \mid 2)$. Bestimme den Term.
+
+::: {.schritt frage="Was liefert der Scheitelpunkt?"}
+$g(x) = a(x - 2)^2 - 1$
+:::
+
+::: {.schritt frage="Wie findet man a?"}
+$a \cdot (3 - 2)^2 - 1 = 2$, also $a = 3$ und $g(x) = 3(x - 2)^2 - 1$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ Der Graph ist eine verschobene Normalparabel. Bestimme den Term.
+
+```{=html}
+<svg viewBox="-4 -4 296 328" style="max-width:288px;width:100%;height:auto;display:block;margin:0 auto" role="img" aria-label="verschobene Normalparabel"><line x1="0" y1="0" x2="0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="32" y1="0" x2="32" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="64" y1="0" x2="64" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="96" y1="0" x2="96" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="128" y1="0" x2="128" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="160" y1="0" x2="160" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="192" y1="0" x2="192" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="224" y1="0" x2="224" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="256" y1="0" x2="256" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="288" y1="0" x2="288" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="320" x2="288" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="288" x2="288" y2="288" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="256" x2="288" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="224" x2="288" y2="224" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="192" x2="288" y2="192" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="160" x2="288" y2="160" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="128" x2="288" y2="128" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="96" x2="288" y2="96" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="64" x2="288" y2="64" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="32" x2="288" y2="32" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="0" x2="288" y2="0" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="192" x2="288" y2="192" stroke="currentColor" stroke-width="1.5"/><line x1="192" y1="0" x2="192" y2="320" stroke="currentColor" stroke-width="1.5"/><text x="32" y="205" font-size="11" fill="currentColor" text-anchor="middle">-5</text><text x="64" y="205" font-size="11" fill="currentColor" text-anchor="middle">-4</text><text x="96" y="205" font-size="11" fill="currentColor" text-anchor="middle">-3</text><text x="128" y="205" font-size="11" fill="currentColor" text-anchor="middle">-2</text><text x="160" y="205" font-size="11" fill="currentColor" text-anchor="middle">-1</text><text x="224" y="205" font-size="11" fill="currentColor" text-anchor="middle">1</text><text x="256" y="205" font-size="11" fill="currentColor" text-anchor="middle">2</text><text x="187" y="292" font-size="11" fill="currentColor" text-anchor="end">-3</text><text x="187" y="260" font-size="11" fill="currentColor" text-anchor="end">-2</text><text x="187" y="228" font-size="11" fill="currentColor" text-anchor="end">-1</text><text x="187" y="164" font-size="11" fill="currentColor" text-anchor="end">1</text><text x="187" y="132" font-size="11" fill="currentColor" text-anchor="end">2</text><text x="187" y="100" font-size="11" fill="currentColor" text-anchor="end">3</text><text x="187" y="68" font-size="11" fill="currentColor" text-anchor="end">4</text><text x="187" y="36" font-size="11" fill="currentColor" text-anchor="end">5</text><text x="284" y="186" font-size="12" fill="currentColor" text-anchor="end">x</text><text x="199" y="11" font-size="12" fill="currentColor">y</text><polyline points="32.2,1.0 32.6,3.8 33.1,6.7 33.6,9.5 34.1,12.3 34.6,15.2 35.0,18.0 35.5,20.7 36.0,23.5 36.5,26.3 37.0,29.0 37.4,31.7 37.9,34.4 38.4,37.1 38.9,39.8 39.4,42.5 39.8,45.1 40.3,47.8 40.8,50.4 41.3,53.0 41.8,55.6 42.2,58.2 42.7,60.7 43.2,63.3 43.7,65.8 44.2,68.3 44.6,70.8 45.1,73.3 45.6,75.8 46.1,78.3 46.6,80.7 47.0,83.2 47.5,85.6 48.0,88.0 48.5,90.4 49.0,92.8 49.4,95.1 49.9,97.5 50.4,99.8 50.9,102.1 51.4,104.4 51.8,106.7 52.3,109.0 52.8,111.3 53.3,113.5 53.8,115.8 54.2,118.0 54.7,120.2 55.2,122.4 55.7,124.6 56.2,126.7 56.6,128.9 57.1,131.0 57.6,133.1 58.1,135.2 58.6,137.3 59.0,139.4 59.5,141.5 60.0,143.5 60.5,145.5 61.0,147.6 61.4,149.6 61.9,151.5 62.4,153.5 62.9,155.5 63.4,157.4 63.8,159.4 64.3,161.3 64.8,163.2 65.3,165.1 65.8,166.9 66.2,168.8 66.7,170.6 67.2,172.5 67.7,174.3 68.2,176.1 68.6,177.9 69.1,179.7 69.6,181.4 70.1,183.2 70.6,184.9 71.0,186.6 71.5,188.3 72.0,190.0 72.5,191.7 73.0,193.3 73.4,195.0 73.9,196.6 74.4,198.2 74.9,199.8 75.4,201.4 75.8,203.0 76.3,204.5 76.8,206.1 77.3,207.6 77.8,209.1 78.2,210.6 78.7,212.1 79.2,213.6 79.7,215.0 80.2,216.5 80.6,217.9 81.1,219.3 81.6,220.7 82.1,222.1 82.6,223.5 83.0,224.8 83.5,226.2 84.0,227.5 84.5,228.8 85.0,230.1 85.4,231.4 85.9,232.7 86.4,233.9 86.9,235.2 87.4,236.4 87.8,237.6 88.3,238.8 88.8,240.0 89.3,241.1 89.8,242.3 90.2,243.4 90.7,244.6 91.2,245.7 91.7,246.8 92.2,247.9 92.6,248.9 93.1,250.0 93.6,251.0 94.1,252.0 94.6,253.1 95.0,254.1 95.5,255.0 96.0,256.0 96.5,257.0 97.0,257.9 97.4,258.8 97.9,259.7 98.4,260.6 98.9,261.5 99.4,262.4 99.8,263.2 100.3,264.1 100.8,264.9 101.3,265.7 101.8,266.5 102.2,267.3 102.7,268.0 103.2,268.8 103.7,269.5 104.2,270.2 104.6,270.9 105.1,271.6 105.6,272.3 106.1,273.0 106.6,273.6 107.0,274.3 107.5,274.9 108.0,275.5 108.5,276.1 109.0,276.7 109.4,277.2 109.9,277.8 110.4,278.3 110.9,278.8 111.4,279.3 111.8,279.8 112.3,280.3 112.8,280.8 113.3,281.2 113.8,281.7 114.2,282.1 114.7,282.5 115.2,282.9 115.7,283.3 116.2,283.6 116.6,284.0 117.1,284.3 117.6,284.6 118.1,284.9 118.6,285.2 119.0,285.5 119.5,285.8 120.0,286.0 120.5,286.2 121.0,286.5 121.4,286.7 121.9,286.8 122.4,287.0 122.9,287.2 123.4,287.3 123.8,287.5 124.3,287.6 124.8,287.7 125.3,287.8 125.8,287.8 126.2,287.9 126.7,287.9 127.2,288.0 127.7,288.0 128.2,288.0 128.6,288.0 129.1,288.0 129.6,287.9 130.1,287.9 130.6,287.8 131.0,287.7 131.5,287.6 132.0,287.5 132.5,287.4 133.0,287.2 133.4,287.1 133.9,286.9 134.4,286.7 134.9,286.5 135.4,286.3 135.8,286.1 136.3,285.8 136.8,285.6 137.3,285.3 137.8,285.0 138.2,284.7 138.7,284.4 139.2,284.1 139.7,283.7 140.2,283.4 140.6,283.0 141.1,282.6 141.6,282.2 142.1,281.8 142.6,281.4 143.0,280.9 143.5,280.5 144.0,280.0 144.5,279.5 145.0,279.0 145.4,278.5 145.9,278.0 146.4,277.4 146.9,276.9 147.4,276.3 147.8,275.7 148.3,275.1 148.8,274.5 149.3,273.8 149.8,273.2 150.2,272.5 150.7,271.9 151.2,271.2 151.7,270.5 152.2,269.8 152.6,269.0 153.1,268.3 153.6,267.5 154.1,266.7 154.6,266.0 155.0,265.2 155.5,264.3 156.0,263.5 156.5,262.7 157.0,261.8 157.4,260.9 157.9,260.0 158.4,259.1 158.9,258.2 159.4,257.3 159.8,256.3 160.3,255.4 160.8,254.4 161.3,253.4 161.8,252.4 162.2,251.4 162.7,250.3 163.2,249.3 163.7,248.2 164.2,247.1 164.6,246.0 165.1,244.9 165.6,243.8 166.1,242.7 166.6,241.5 167.0,240.4 167.5,239.2 168.0,238.0 168.5,236.8 169.0,235.6 169.4,234.3 169.9,233.1 170.4,231.8 170.9,230.5 171.4,229.2 171.8,227.9 172.3,226.6 172.8,225.3 173.3,223.9 173.8,222.6 174.2,221.2 174.7,219.8 175.2,218.4 175.7,217.0 176.2,215.5 176.6,214.1 177.1,212.6 177.6,211.1 178.1,209.6 178.6,208.1 179.0,206.6 179.5,205.1 180.0,203.5 180.5,201.9 181.0,200.4 181.4,198.8 181.9,197.1 182.4,195.5 182.9,193.9 183.4,192.2 183.8,190.6 184.3,188.9 184.8,187.2 185.3,185.5 185.8,183.7 186.2,182.0 186.7,180.2 187.2,178.5 187.7,176.7 188.2,174.9 188.6,173.1 189.1,171.3 189.6,169.4 190.1,167.6 190.6,165.7 191.0,163.8 191.5,161.9 192.0,160.0 192.5,158.1 193.0,156.1 193.4,154.2 193.9,152.2 194.4,150.2 194.9,148.2 195.4,146.2 195.8,144.2 196.3,142.1 196.8,140.1 197.3,138.0 197.8,135.9 198.2,133.8 198.7,131.7 199.2,129.6 199.7,127.4 200.2,125.3 200.6,123.1 201.1,120.9 201.6,118.7 202.1,116.5 202.6,114.3 203.0,112.0 203.5,109.8 204.0,107.5 204.5,105.2 205.0,102.9 205.4,100.6 205.9,98.3 206.4,95.9 206.9,93.6 207.4,91.2 207.8,88.8 208.3,86.4 208.8,84.0 209.3,81.5 209.8,79.1 210.2,76.6 210.7,74.2 211.2,71.7 211.7,69.2 212.2,66.7 212.6,64.1 213.1,61.6 213.6,59.0 214.1,56.4 214.6,53.9 215.0,51.3 215.5,48.6 216.0,46.0 216.5,43.4 217.0,40.7 217.4,38.0 217.9,35.3 218.4,32.6 218.9,29.9 219.4,27.2 219.8,24.4 220.3,21.7 220.8,18.9 221.3,16.1 221.8,13.3 222.2,10.5 222.7,7.6 223.2,4.8 223.7,1.9" fill="none" stroke="#d9480f" stroke-width="2.5"/></svg>
+```
+
+```{math-exercise}
+#| label: k11-trafo-par-1
+#| vars: x
+$g(x) =$ __[(x + 2)^2 - 3]
+```
+
+::: {.hint}
+Wo liegt der Scheitelpunkt?
+:::
+
+::: {.solution}
+Scheitelpunkt $(-2 \mid -3)$: $g(x) = (x + 2)^2 - 3$.
+:::
+
+**Aufgabe 9** ★ Der Graph ist aus $f(x) = x^3$ durch Verschieben entstanden. Bestimme den Term.
+
+```{=html}
+<svg viewBox="-4 -4 232 392" style="max-width:224px;width:100%;height:auto;display:block;margin:0 auto" role="img" aria-label="verschobener Graph von x hoch 3"><line x1="0" y1="0" x2="0" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="32" y1="0" x2="32" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="64" y1="0" x2="64" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="96" y1="0" x2="96" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="128" y1="0" x2="128" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="160" y1="0" x2="160" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="192" y1="0" x2="192" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="224" y1="0" x2="224" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="384" x2="224" y2="384" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="352" x2="224" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="320" x2="224" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="288" x2="224" y2="288" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="256" x2="224" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="224" x2="224" y2="224" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="192" x2="224" y2="192" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="160" x2="224" y2="160" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="128" x2="224" y2="128" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="96" x2="224" y2="96" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="64" x2="224" y2="64" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="32" x2="224" y2="32" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="0" x2="224" y2="0" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="224" x2="224" y2="224" stroke="currentColor" stroke-width="1.5"/><line x1="64" y1="0" x2="64" y2="384" stroke="currentColor" stroke-width="1.5"/><text x="32" y="237" font-size="11" fill="currentColor" text-anchor="middle">-1</text><text x="96" y="237" font-size="11" fill="currentColor" text-anchor="middle">1</text><text x="128" y="237" font-size="11" fill="currentColor" text-anchor="middle">2</text><text x="160" y="237" font-size="11" fill="currentColor" text-anchor="middle">3</text><text x="192" y="237" font-size="11" fill="currentColor" text-anchor="middle">4</text><text x="59" y="356" font-size="11" fill="currentColor" text-anchor="end">-4</text><text x="59" y="324" font-size="11" fill="currentColor" text-anchor="end">-3</text><text x="59" y="292" font-size="11" fill="currentColor" text-anchor="end">-2</text><text x="59" y="260" font-size="11" fill="currentColor" text-anchor="end">-1</text><text x="59" y="196" font-size="11" fill="currentColor" text-anchor="end">1</text><text x="59" y="164" font-size="11" fill="currentColor" text-anchor="end">2</text><text x="59" y="132" font-size="11" fill="currentColor" text-anchor="end">3</text><text x="59" y="100" font-size="11" fill="currentColor" text-anchor="end">4</text><text x="59" y="68" font-size="11" fill="currentColor" text-anchor="end">5</text><text x="59" y="36" font-size="11" fill="currentColor" text-anchor="end">6</text><text x="220" y="218" font-size="12" fill="currentColor" text-anchor="end">x</text><text x="71" y="11" font-size="12" fill="currentColor">y</text><polyline points="70.2,380.7 70.6,377.1 70.9,373.5 71.3,369.9 71.7,366.5 72.1,363.0 72.4,359.6 72.8,356.3 73.2,352.9 73.5,349.7 73.9,346.5 74.3,343.3 74.7,340.1 75.0,337.1 75.4,334.0 75.8,331.0 76.2,328.0 76.5,325.1 76.9,322.3 77.3,319.4 77.7,316.6 78.0,313.9 78.4,311.2 78.8,308.5 79.1,305.9 79.5,303.3 79.9,300.7 80.3,298.2 80.6,295.7 81.0,293.3 81.4,290.9 81.8,288.6 82.1,286.2 82.5,283.9 82.9,281.7 83.3,279.5 83.6,277.3 84.0,275.2 84.4,273.1 84.7,271.0 85.1,269.0 85.5,267.0 85.9,265.0 86.2,263.1 86.6,261.2 87.0,259.4 87.4,257.5 87.7,255.8 88.1,254.0 88.5,252.3 88.9,250.6 89.2,248.9 89.6,247.3 90.0,245.7 90.3,244.1 90.7,242.6 91.1,241.1 91.5,239.6 91.8,238.2 92.2,236.8 92.6,235.4 93.0,234.0 93.3,232.7 93.7,231.4 94.1,230.1 94.5,228.9 94.8,227.7 95.2,226.5 95.6,225.3 95.9,224.2 96.3,223.0 96.7,222.0 97.1,220.9 97.4,219.9 97.8,218.9 98.2,217.9 98.6,216.9 98.9,216.0 99.3,215.1 99.7,214.2 100.1,213.3 100.4,212.5 100.8,211.7 101.2,210.9 101.5,210.1 101.9,209.3 102.3,208.6 102.7,207.9 103.0,207.2 103.4,206.5 103.8,205.9 104.2,205.2 104.5,204.6 104.9,204.0 105.3,203.5 105.7,202.9 106.0,202.4 106.4,201.8 106.8,201.3 107.1,200.9 107.5,200.4 107.9,199.9 108.3,199.5 108.6,199.1 109.0,198.7 109.4,198.3 109.8,197.9 110.1,197.6 110.5,197.2 110.9,196.9 111.3,196.6 111.6,196.3 112.0,196.0 112.4,195.7 112.7,195.5 113.1,195.2 113.5,195.0 113.9,194.8 114.2,194.5 114.6,194.3 115.0,194.2 115.4,194.0 115.7,193.8 116.1,193.6 116.5,193.5 116.9,193.4 117.2,193.2 117.6,193.1 118.0,193.0 118.3,192.9 118.7,192.8 119.1,192.7 119.5,192.6 119.8,192.5 120.2,192.5 120.6,192.4 121.0,192.3 121.3,192.3 121.7,192.2 122.1,192.2 122.5,192.2 122.8,192.1 123.2,192.1 123.6,192.1 123.9,192.1 124.3,192.0 124.7,192.0 125.1,192.0 125.4,192.0 125.8,192.0 126.2,192.0 126.6,192.0 126.9,192.0 127.3,192.0 127.7,192.0 128.1,192.0 128.4,192.0 128.8,192.0 129.2,192.0 129.5,192.0 129.9,192.0 130.3,192.0 130.7,192.0 131.0,192.0 131.4,192.0 131.8,191.9 132.2,191.9 132.5,191.9 132.9,191.9 133.3,191.9 133.7,191.8 134.0,191.8 134.4,191.7 134.8,191.7 135.1,191.6 135.5,191.6 135.9,191.5 136.3,191.4 136.6,191.4 137.0,191.3 137.4,191.2 137.8,191.1 138.1,191.0 138.5,190.9 138.9,190.7 139.3,190.6 139.6,190.5 140.0,190.3 140.4,190.2 140.7,190.0 141.1,189.8 141.5,189.6 141.9,189.4 142.2,189.2 142.6,189.0 143.0,188.7 143.4,188.5 143.7,188.2 144.1,187.9 144.5,187.6 144.9,187.3 145.2,187.0 145.6,186.7 146.0,186.3 146.3,186.0 146.7,185.6 147.1,185.2 147.5,184.8 147.8,184.4 148.2,183.9 148.6,183.5 149.0,183.0 149.3,182.5 149.7,182.0 150.1,181.5 150.5,180.9 150.8,180.4 151.2,179.8 151.6,179.2 151.9,178.6 152.3,178.0 152.7,177.3 153.1,176.6 153.4,175.9 153.8,175.2 154.2,174.5 154.6,173.7 154.9,172.9 155.3,172.1 155.7,171.3 156.1,170.4 156.4,169.6 156.8,168.7 157.2,167.8 157.5,166.8 157.9,165.8 158.3,164.9 158.7,163.8 159.0,162.8 159.4,161.7 159.8,160.6 160.2,159.5 160.5,158.4 160.9,157.2 161.3,156.0 161.7,154.8 162.0,153.5 162.4,152.2 162.8,150.9 163.1,149.6 163.5,148.2 163.9,146.8 164.3,145.4 164.6,144.0 165.0,142.5 165.4,141.0 165.8,139.4 166.1,137.8 166.5,136.2 166.9,134.6 167.3,132.9 167.6,131.2 168.0,129.5 168.4,127.7 168.7,125.9 169.1,124.1 169.5,122.2 169.9,120.3 170.2,118.4 170.6,116.4 171.0,114.4 171.4,112.4 171.7,110.3 172.1,108.2 172.5,106.1 172.9,103.9 173.2,101.7 173.6,99.4 174.0,97.1 174.3,94.8 174.7,92.4 175.1,90.0 175.5,87.6 175.8,85.1 176.2,82.6 176.6,80.0 177.0,77.4 177.3,74.7 177.7,72.1 178.1,69.3 178.5,66.6 178.8,63.8 179.2,60.9 179.6,58.0 179.9,55.1 180.3,52.1 180.7,49.1 181.1,46.1 181.4,43.0 181.8,39.8 182.2,36.6 182.6,33.4 182.9,30.1 183.3,26.8 183.7,23.4 184.1,20.0 184.4,16.6 184.8,13.0 185.2,9.5 185.5,5.9 185.9,2.2" fill="none" stroke="#d9480f" stroke-width="2.5"/></svg>
+```
+
+```{math-exercise}
+#| label: k11-trafo-par-2
+#| vars: x
+$g(x) =$ __[(x - 2)^3 + 1]
+```
+
+::: {.hint}
+Suche den Punkt, an dem der Graph kurz waagerecht verläuft.
+:::
+
+::: {.solution}
+Der Sattelpunkt liegt bei $(2 \mid 1)$: $g(x) = (x - 2)^3 + 1$.
+:::
+
+**Aufgabe 10** ★★ Die Parabel hat die Form $g(x) = a(x - c)^2 + d$. Lies die drei Parameter ab.
+
+```{=html}
+<svg viewBox="-4 -4 264 360" style="max-width:256px;width:100%;height:auto;display:block;margin:0 auto" role="img" aria-label="nach unten geöffnete Parabel"><line x1="0" y1="0" x2="0" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="32" y1="0" x2="32" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="64" y1="0" x2="64" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="96" y1="0" x2="96" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="128" y1="0" x2="128" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="160" y1="0" x2="160" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="192" y1="0" x2="192" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="224" y1="0" x2="224" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="256" y1="0" x2="256" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="352" x2="256" y2="352" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="320" x2="256" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="288" x2="256" y2="288" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="256" x2="256" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="224" x2="256" y2="224" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="192" x2="256" y2="192" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="160" x2="256" y2="160" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="128" x2="256" y2="128" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="96" x2="256" y2="96" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="64" x2="256" y2="64" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="32" x2="256" y2="32" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="0" x2="256" y2="0" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="192" x2="256" y2="192" stroke="currentColor" stroke-width="1.5"/><line x1="96" y1="0" x2="96" y2="352" stroke="currentColor" stroke-width="1.5"/><text x="32" y="205" font-size="11" fill="currentColor" text-anchor="middle">-2</text><text x="64" y="205" font-size="11" fill="currentColor" text-anchor="middle">-1</text><text x="128" y="205" font-size="11" fill="currentColor" text-anchor="middle">1</text><text x="160" y="205" font-size="11" fill="currentColor" text-anchor="middle">2</text><text x="192" y="205" font-size="11" fill="currentColor" text-anchor="middle">3</text><text x="224" y="205" font-size="11" fill="currentColor" text-anchor="middle">4</text><text x="91" y="324" font-size="11" fill="currentColor" text-anchor="end">-4</text><text x="91" y="292" font-size="11" fill="currentColor" text-anchor="end">-3</text><text x="91" y="260" font-size="11" fill="currentColor" text-anchor="end">-2</text><text x="91" y="228" font-size="11" fill="currentColor" text-anchor="end">-1</text><text x="91" y="164" font-size="11" fill="currentColor" text-anchor="end">1</text><text x="91" y="132" font-size="11" fill="currentColor" text-anchor="end">2</text><text x="91" y="100" font-size="11" fill="currentColor" text-anchor="end">3</text><text x="91" y="68" font-size="11" fill="currentColor" text-anchor="end">4</text><text x="91" y="36" font-size="11" fill="currentColor" text-anchor="end">5</text><text x="252" y="186" font-size="12" fill="currentColor" text-anchor="end">x</text><text x="103" y="11" font-size="12" fill="currentColor">y</text><polyline points="60.2,351.6 60.6,348.0 61.0,344.5 61.4,340.9 61.9,337.4 62.3,333.8 62.7,330.3 63.1,326.9 63.6,323.4 64.0,320.0 64.4,316.6 64.9,313.2 65.3,309.9 65.7,306.5 66.1,303.2 66.6,299.9 67.0,296.7 67.4,293.4 67.8,290.2 68.3,287.0 68.7,283.8 69.1,280.7 69.5,277.5 70.0,274.4 70.4,271.4 70.8,268.3 71.3,265.3 71.7,262.2 72.1,259.3 72.5,256.3 73.0,253.3 73.4,250.4 73.8,247.5 74.2,244.6 74.7,241.8 75.1,238.9 75.5,236.1 75.9,233.3 76.4,230.6 76.8,227.8 77.2,225.1 77.7,222.4 78.1,219.8 78.5,217.1 78.9,214.5 79.4,211.9 79.8,209.3 80.2,206.7 80.6,204.2 81.1,201.7 81.5,199.2 81.9,196.7 82.3,194.3 82.8,191.8 83.2,189.4 83.6,187.1 84.1,184.7 84.5,182.4 84.9,180.1 85.3,177.8 85.8,175.5 86.2,173.3 86.6,171.1 87.0,168.9 87.5,166.7 87.9,164.5 88.3,162.4 88.7,160.3 89.2,158.2 89.6,156.2 90.0,154.1 90.5,152.1 90.9,150.1 91.3,148.2 91.7,146.2 92.2,144.3 92.6,142.4 93.0,140.5 93.4,138.6 93.9,136.8 94.3,135.0 94.7,133.2 95.1,131.5 95.6,129.7 96.0,128.0 96.4,126.3 96.9,124.6 97.3,123.0 97.7,121.4 98.1,119.8 98.6,118.2 99.0,116.6 99.4,115.1 99.8,113.6 100.3,112.1 100.7,110.6 101.1,109.2 101.5,107.7 102.0,106.3 102.4,105.0 102.8,103.6 103.3,102.3 103.7,101.0 104.1,99.7 104.5,98.4 105.0,97.2 105.4,96.0 105.8,94.8 106.2,93.6 106.7,92.4 107.1,91.3 107.5,90.2 107.9,89.1 108.4,88.1 108.8,87.0 109.2,86.0 109.7,85.0 110.1,84.1 110.5,83.1 110.9,82.2 111.4,81.3 111.8,80.4 112.2,79.6 112.6,78.7 113.1,77.9 113.5,77.2 113.9,76.4 114.3,75.7 114.8,74.9 115.2,74.2 115.6,73.6 116.1,72.9 116.5,72.3 116.9,71.7 117.3,71.1 117.8,70.6 118.2,70.0 118.6,69.5 119.0,69.0 119.5,68.6 119.9,68.1 120.3,67.7 120.7,67.3 121.2,66.9 121.6,66.6 122.0,66.2 122.5,65.9 122.9,65.6 123.3,65.4 123.7,65.1 124.2,64.9 124.6,64.7 125.0,64.6 125.4,64.4 125.9,64.3 126.3,64.2 126.7,64.1 127.1,64.0 127.6,64.0 128.0,64.0 128.4,64.0 128.9,64.0 129.3,64.1 129.7,64.2 130.1,64.3 130.6,64.4 131.0,64.6 131.4,64.7 131.8,64.9 132.3,65.1 132.7,65.4 133.1,65.6 133.5,65.9 134.0,66.2 134.4,66.6 134.8,66.9 135.3,67.3 135.7,67.7 136.1,68.1 136.5,68.6 137.0,69.0 137.4,69.5 137.8,70.0 138.2,70.6 138.7,71.1 139.1,71.7 139.5,72.3 139.9,72.9 140.4,73.6 140.8,74.2 141.2,74.9 141.7,75.7 142.1,76.4 142.5,77.2 142.9,77.9 143.4,78.7 143.8,79.6 144.2,80.4 144.6,81.3 145.1,82.2 145.5,83.1 145.9,84.1 146.3,85.0 146.8,86.0 147.2,87.0 147.6,88.1 148.1,89.1 148.5,90.2 148.9,91.3 149.3,92.4 149.8,93.6 150.2,94.8 150.6,96.0 151.0,97.2 151.5,98.4 151.9,99.7 152.3,101.0 152.7,102.3 153.2,103.6 153.6,105.0 154.0,106.3 154.5,107.7 154.9,109.2 155.3,110.6 155.7,112.1 156.2,113.6 156.6,115.1 157.0,116.6 157.4,118.2 157.9,119.8 158.3,121.4 158.7,123.0 159.1,124.6 159.6,126.3 160.0,128.0 160.4,129.7 160.9,131.5 161.3,133.2 161.7,135.0 162.1,136.8 162.6,138.6 163.0,140.5 163.4,142.4 163.8,144.3 164.3,146.2 164.7,148.2 165.1,150.1 165.5,152.1 166.0,154.1 166.4,156.2 166.8,158.2 167.3,160.3 167.7,162.4 168.1,164.5 168.5,166.7 169.0,168.9 169.4,171.1 169.8,173.3 170.2,175.5 170.7,177.8 171.1,180.1 171.5,182.4 171.9,184.7 172.4,187.1 172.8,189.4 173.2,191.8 173.7,194.3 174.1,196.7 174.5,199.2 174.9,201.7 175.4,204.2 175.8,206.7 176.2,209.3 176.6,211.9 177.1,214.5 177.5,217.1 177.9,219.8 178.3,222.4 178.8,225.1 179.2,227.8 179.6,230.6 180.1,233.3 180.5,236.1 180.9,238.9 181.3,241.8 181.8,244.6 182.2,247.5 182.6,250.4 183.0,253.3 183.5,256.3 183.9,259.3 184.3,262.2 184.7,265.3 185.2,268.3 185.6,271.4 186.0,274.4 186.5,277.5 186.9,280.7 187.3,283.8 187.7,287.0 188.2,290.2 188.6,293.4 189.0,296.7 189.4,299.9 189.9,303.2 190.3,306.5 190.7,309.9 191.1,313.2 191.6,316.6 192.0,320.0 192.4,323.4 192.9,326.9 193.3,330.3 193.7,333.8 194.1,337.4 194.6,340.9 195.0,344.5 195.4,348.0 195.8,351.6" fill="none" stroke="#d9480f" stroke-width="2.5"/></svg>
+```
+
+```{math-exercise}
+#| label: k11-trafo-par-3
+#| field-labels: a, c, d
+$a =$ _[-2]  $c =$ _[1]  $d =$ _[4]
+```
+
+::: {.hint}
+Gehe vom Scheitelpunkt 1 nach rechts und lies ab, wie weit der Graph fällt.
+:::
+
+::: {.solution}
+Scheitelpunkt $(1 \mid 4)$, von dort 1 nach rechts und 2 nach unten: $a = -2$, $c = 1$, $d = 4$.
+:::
+
+**Aufgabe 11** ★★
+
+```{math-exercise}
+#| label: k11-trafo-par-4
+#| field-labels: a, d
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 1.5..8 schritt 0.5
+#|   d = -5..9
+#|   hoch = d + a
+#|   tief = d - a
+Eine Funktion $g(x) = a \cdot \sin(x) + d$ mit $a \gt 0$ hat als größten Wert {{hoch}} und als kleinsten Wert {{tief}}. Bestimme $a$ und $d$.
+
+$a =$ _[{{a}}]  $d =$ _[{{d}}]
+#| loesung
+$d$ ist die Mitte der beiden Werte: $d = {{d}}$. $a$ ist der halbe Abstand: $a = {{a}}$.
+```
+
+::: {.hint}
+$d$ liegt in der Mitte zwischen größtem und kleinstem Wert.
+:::
+
+**Aufgabe 12** ★★★ Bestimme den Term der Parabel in der Form $g(x) = a(x - c)^2 + d$.
+
+```{=html}
+<svg viewBox="-4 -4 328 328" style="max-width:320px;width:100%;height:auto;display:block;margin:0 auto" role="img" aria-label="gestauchte Parabel"><line x1="0" y1="0" x2="0" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="32" y1="0" x2="32" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="64" y1="0" x2="64" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="96" y1="0" x2="96" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="128" y1="0" x2="128" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="160" y1="0" x2="160" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="192" y1="0" x2="192" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="224" y1="0" x2="224" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="256" y1="0" x2="256" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="288" y1="0" x2="288" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="320" y1="0" x2="320" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="320" x2="320" y2="320" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="288" x2="320" y2="288" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="256" x2="320" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="224" x2="320" y2="224" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="192" x2="320" y2="192" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="160" x2="320" y2="160" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="128" x2="320" y2="128" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="96" x2="320" y2="96" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="64" x2="320" y2="64" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="32" x2="320" y2="32" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="0" x2="320" y2="0" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="224" x2="320" y2="224" stroke="currentColor" stroke-width="1.5"/><line x1="64" y1="0" x2="64" y2="320" stroke="currentColor" stroke-width="1.5"/><text x="32" y="237" font-size="11" fill="currentColor" text-anchor="middle">-1</text><text x="96" y="237" font-size="11" fill="currentColor" text-anchor="middle">1</text><text x="128" y="237" font-size="11" fill="currentColor" text-anchor="middle">2</text><text x="160" y="237" font-size="11" fill="currentColor" text-anchor="middle">3</text><text x="192" y="237" font-size="11" fill="currentColor" text-anchor="middle">4</text><text x="224" y="237" font-size="11" fill="currentColor" text-anchor="middle">5</text><text x="256" y="237" font-size="11" fill="currentColor" text-anchor="middle">6</text><text x="288" y="237" font-size="11" fill="currentColor" text-anchor="middle">7</text><text x="59" y="292" font-size="11" fill="currentColor" text-anchor="end">-2</text><text x="59" y="260" font-size="11" fill="currentColor" text-anchor="end">-1</text><text x="59" y="196" font-size="11" fill="currentColor" text-anchor="end">1</text><text x="59" y="164" font-size="11" fill="currentColor" text-anchor="end">2</text><text x="59" y="132" font-size="11" fill="currentColor" text-anchor="end">3</text><text x="59" y="100" font-size="11" fill="currentColor" text-anchor="end">4</text><text x="59" y="68" font-size="11" fill="currentColor" text-anchor="end">5</text><text x="59" y="36" font-size="11" fill="currentColor" text-anchor="end">6</text><text x="316" y="218" font-size="12" fill="currentColor" text-anchor="end">x</text><text x="71" y="11" font-size="12" fill="currentColor">y</text><polyline points="24.5,1.3 25.1,3.5 25.6,5.8 26.1,8.0 26.7,10.2 27.2,12.4 27.7,14.6 28.3,16.8 28.8,19.0 29.3,21.2 29.9,23.4 30.4,25.6 30.9,27.7 31.5,29.9 32.0,32.0 32.5,34.1 33.1,36.2 33.6,38.4 34.1,40.5 34.7,42.6 35.2,44.6 35.7,46.7 36.3,48.8 36.8,50.8 37.3,52.9 37.9,54.9 38.4,57.0 38.9,59.0 39.5,61.0 40.0,63.0 40.5,65.0 41.1,67.0 41.6,69.0 42.1,70.9 42.7,72.9 43.2,74.8 43.7,76.8 44.3,78.7 44.8,80.6 45.3,82.6 45.9,84.5 46.4,86.4 46.9,88.2 47.5,90.1 48.0,92.0 48.5,93.9 49.1,95.7 49.6,97.6 50.1,99.4 50.7,101.2 51.2,103.0 51.7,104.8 52.3,106.6 52.8,108.4 53.3,110.2 53.9,112.0 54.4,113.8 54.9,115.5 55.5,117.3 56.0,119.0 56.5,120.7 57.1,122.4 57.6,124.2 58.1,125.9 58.7,127.6 59.2,129.2 59.7,130.9 60.3,132.6 60.8,134.2 61.3,135.9 61.9,137.5 62.4,139.2 62.9,140.8 63.5,142.4 64.0,144.0 64.5,145.6 65.1,147.2 65.6,148.8 66.1,150.3 66.7,151.9 67.2,153.4 67.7,155.0 68.3,156.5 68.8,158.0 69.3,159.6 69.9,161.1 70.4,162.6 70.9,164.0 71.5,165.5 72.0,167.0 72.5,168.5 73.1,169.9 73.6,171.4 74.1,172.8 74.7,174.2 75.2,175.6 75.7,177.0 76.3,178.4 76.8,179.8 77.3,181.2 77.9,182.6 78.4,184.0 78.9,185.3 79.5,186.7 80.0,188.0 80.5,189.3 81.1,190.6 81.6,192.0 82.1,193.3 82.7,194.6 83.2,195.8 83.7,197.1 84.3,198.4 84.8,199.6 85.3,200.9 85.9,202.1 86.4,203.4 86.9,204.6 87.5,205.8 88.0,207.0 88.5,208.2 89.1,209.4 89.6,210.6 90.1,211.7 90.7,212.9 91.2,214.0 91.7,215.2 92.3,216.3 92.8,217.4 93.3,218.6 93.9,219.7 94.4,220.8 94.9,221.8 95.5,222.9 96.0,224.0 96.5,225.1 97.1,226.1 97.6,227.2 98.1,228.2 98.7,229.2 99.2,230.2 99.7,231.2 100.3,232.2 100.8,233.2 101.3,234.2 101.9,235.2 102.4,236.2 102.9,237.1 103.5,238.1 104.0,239.0 104.5,239.9 105.1,240.8 105.6,241.8 106.1,242.7 106.7,243.6 107.2,244.4 107.7,245.3 108.3,246.2 108.8,247.0 109.3,247.9 109.9,248.7 110.4,249.6 110.9,250.4 111.5,251.2 112.0,252.0 112.5,252.8 113.1,253.6 113.6,254.4 114.1,255.1 114.7,255.9 115.2,256.6 115.7,257.4 116.3,258.1 116.8,258.8 117.3,259.6 117.9,260.3 118.4,261.0 118.9,261.6 119.5,262.3 120.0,263.0 120.5,263.7 121.1,264.3 121.6,265.0 122.1,265.6 122.7,266.2 123.2,266.8 123.7,267.4 124.3,268.0 124.8,268.6 125.3,269.2 125.9,269.8 126.4,270.4 126.9,270.9 127.5,271.5 128.0,272.0 128.5,272.5 129.1,273.0 129.6,273.6 130.1,274.1 130.7,274.6 131.2,275.0 131.7,275.5 132.3,276.0 132.8,276.4 133.3,276.9 133.9,277.3 134.4,277.8 134.9,278.2 135.5,278.6 136.0,279.0 136.5,279.4 137.1,279.8 137.6,280.2 138.1,280.5 138.7,280.9 139.2,281.2 139.7,281.6 140.3,281.9 140.8,282.2 141.3,282.6 141.9,282.9 142.4,283.2 142.9,283.4 143.5,283.7 144.0,284.0 144.5,284.3 145.1,284.5 145.6,284.8 146.1,285.0 146.7,285.2 147.2,285.4 147.7,285.6 148.3,285.8 148.8,286.0 149.3,286.2 149.9,286.4 150.4,286.6 150.9,286.7 151.5,286.9 152.0,287.0 152.5,287.1 153.1,287.2 153.6,287.4 154.1,287.5 154.7,287.6 155.2,287.6 155.7,287.7 156.3,287.8 156.8,287.8 157.3,287.9 157.9,287.9 158.4,288.0 158.9,288.0 159.5,288.0 160.0,288.0 160.5,288.0 161.1,288.0 161.6,288.0 162.1,287.9 162.7,287.9 163.2,287.8 163.7,287.8 164.3,287.7 164.8,287.6 165.3,287.6 165.9,287.5 166.4,287.4 166.9,287.2 167.5,287.1 168.0,287.0 168.5,286.9 169.1,286.7 169.6,286.6 170.1,286.4 170.7,286.2 171.2,286.0 171.7,285.8 172.3,285.6 172.8,285.4 173.3,285.2 173.9,285.0 174.4,284.8 174.9,284.5 175.5,284.3 176.0,284.0 176.5,283.7 177.1,283.4 177.6,283.2 178.1,282.9 178.7,282.6 179.2,282.2 179.7,281.9 180.3,281.6 180.8,281.2 181.3,280.9 181.9,280.5 182.4,280.2 182.9,279.8 183.5,279.4 184.0,279.0 184.5,278.6 185.1,278.2 185.6,277.8 186.1,277.3 186.7,276.9 187.2,276.4 187.7,276.0 188.3,275.5 188.8,275.0 189.3,274.6 189.9,274.1 190.4,273.6 190.9,273.0 191.5,272.5 192.0,272.0 192.5,271.5 193.1,270.9 193.6,270.4 194.1,269.8 194.7,269.2 195.2,268.6 195.7,268.0 196.3,267.4 196.8,266.8 197.3,266.2 197.9,265.6 198.4,265.0 198.9,264.3 199.5,263.7 200.0,263.0 200.5,262.3 201.1,261.6 201.6,261.0 202.1,260.3 202.7,259.6 203.2,258.8 203.7,258.1 204.3,257.4 204.8,256.6 205.3,255.9 205.9,255.1 206.4,254.4 206.9,253.6 207.5,252.8 208.0,252.0 208.5,251.2 209.1,250.4 209.6,249.6 210.1,248.7 210.7,247.9 211.2,247.0 211.7,246.2 212.3,245.3 212.8,244.4 213.3,243.6 213.9,242.7 214.4,241.8 214.9,240.8 215.5,239.9 216.0,239.0 216.5,238.1 217.1,237.1 217.6,236.2 218.1,235.2 218.7,234.2 219.2,233.2 219.7,232.2 220.3,231.2 220.8,230.2 221.3,229.2 221.9,228.2 222.4,227.2 222.9,226.1 223.5,225.1 224.0,224.0 224.5,222.9 225.1,221.8 225.6,220.8 226.1,219.7 226.7,218.6 227.2,217.4 227.7,216.3 228.3,215.2 228.8,214.0 229.3,212.9 229.9,211.7 230.4,210.6 230.9,209.4 231.5,208.2 232.0,207.0 232.5,205.8 233.1,204.6 233.6,203.4 234.1,202.1 234.7,200.9 235.2,199.6 235.7,198.4 236.3,197.1 236.8,195.8 237.3,194.6 237.9,193.3 238.4,192.0 238.9,190.6 239.5,189.3 240.0,188.0 240.5,186.7 241.1,185.3 241.6,184.0 242.1,182.6 242.7,181.2 243.2,179.8 243.7,178.4 244.3,177.0 244.8,175.6 245.3,174.2 245.9,172.8 246.4,171.4 246.9,169.9 247.5,168.5 248.0,167.0 248.5,165.5 249.1,164.0 249.6,162.6 250.1,161.1 250.7,159.6 251.2,158.0 251.7,156.5 252.3,155.0 252.8,153.4 253.3,151.9 253.9,150.3 254.4,148.8 254.9,147.2 255.5,145.6 256.0,144.0 256.5,142.4 257.1,140.8 257.6,139.2 258.1,137.5 258.7,135.9 259.2,134.2 259.7,132.6 260.3,130.9 260.8,129.2 261.3,127.6 261.9,125.9 262.4,124.2 262.9,122.4 263.5,120.7 264.0,119.0 264.5,117.3 265.1,115.5 265.6,113.8 266.1,112.0 266.7,110.2 267.2,108.4 267.7,106.6 268.3,104.8 268.8,103.0 269.3,101.2 269.9,99.4 270.4,97.6 270.9,95.7 271.5,93.9 272.0,92.0 272.5,90.1 273.1,88.2 273.6,86.4 274.1,84.5 274.7,82.6 275.2,80.6 275.7,78.7 276.3,76.8 276.8,74.8 277.3,72.9 277.9,70.9 278.4,69.0 278.9,67.0 279.5,65.0 280.0,63.0 280.5,61.0 281.1,59.0 281.6,57.0 282.1,54.9 282.7,52.9 283.2,50.8 283.7,48.8 284.3,46.7 284.8,44.6 285.3,42.6 285.9,40.5 286.4,38.4 286.9,36.2 287.5,34.1 288.0,32.0 288.5,29.9 289.1,27.7 289.6,25.6 290.1,23.4 290.7,21.2 291.2,19.0 291.7,16.8 292.3,14.6 292.8,12.4 293.3,10.2 293.9,8.0 294.4,5.8 294.9,3.5 295.5,1.3" fill="none" stroke="#d9480f" stroke-width="2.5"/></svg>
+```
+
+```{math-exercise}
+#| label: k11-trafo-par-5
+#| vars: x
+$g(x) =$ __[0.5*(x - 3)^2 - 2]
+```
+
+::: {.hint}
+Lies den Scheitelpunkt ab und setze dann einen weiteren Gitterpunkt ein.
+:::
+
+::: {.solution}
+Scheitelpunkt $(3 \mid -2)$, Punkt $(5 \mid 0)$: $a \cdot 4 - 2 = 0$, also $a = 0{,}5$ und $g(x) = 0{,}5(x - 3)^2 - 2$.
+:::
+
+**Aufgabe 13** ★★★ Der Graph hat die Form $g(x) = a \cdot \sin(b x) + d$ mit $a, b \gt 0$. Die Periode ist eine Vielfache von $\pi$.
+
+```{=html}
+<svg viewBox="-4 -4 360 264" style="max-width:352px;width:100%;height:auto;display:block;margin:0 auto" role="img" aria-label="Sinuskurve mit Mittellinie, Gitter in Einheiten von 1"><line x1="0" y1="0" x2="0" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="32" y1="0" x2="32" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="64" y1="0" x2="64" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="96" y1="0" x2="96" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="128" y1="0" x2="128" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="160" y1="0" x2="160" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="192" y1="0" x2="192" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="224" y1="0" x2="224" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="256" y1="0" x2="256" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="288" y1="0" x2="288" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="320" y1="0" x2="320" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="352" y1="0" x2="352" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="256" x2="352" y2="256" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="224" x2="352" y2="224" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="192" x2="352" y2="192" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="160" x2="352" y2="160" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="128" x2="352" y2="128" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="96" x2="352" y2="96" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="64" x2="352" y2="64" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="32" x2="352" y2="32" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="0" x2="352" y2="0" stroke="currentColor" stroke-opacity="0.15"/><line x1="0" y1="160" x2="352" y2="160" stroke="currentColor" stroke-width="1.5"/><line x1="128" y1="0" x2="128" y2="256" stroke="currentColor" stroke-width="1.5"/><text x="32" y="173" font-size="11" fill="currentColor" text-anchor="middle">-3</text><text x="64" y="173" font-size="11" fill="currentColor" text-anchor="middle">-2</text><text x="96" y="173" font-size="11" fill="currentColor" text-anchor="middle">-1</text><text x="160" y="173" font-size="11" fill="currentColor" text-anchor="middle">1</text><text x="192" y="173" font-size="11" fill="currentColor" text-anchor="middle">2</text><text x="224" y="173" font-size="11" fill="currentColor" text-anchor="middle">3</text><text x="256" y="173" font-size="11" fill="currentColor" text-anchor="middle">4</text><text x="288" y="173" font-size="11" fill="currentColor" text-anchor="middle">5</text><text x="320" y="173" font-size="11" fill="currentColor" text-anchor="middle">6</text><text x="123" y="228" font-size="11" fill="currentColor" text-anchor="end">-2</text><text x="123" y="196" font-size="11" fill="currentColor" text-anchor="end">-1</text><text x="123" y="132" font-size="11" fill="currentColor" text-anchor="end">1</text><text x="123" y="100" font-size="11" fill="currentColor" text-anchor="end">2</text><text x="123" y="68" font-size="11" fill="currentColor" text-anchor="end">3</text><text x="123" y="36" font-size="11" fill="currentColor" text-anchor="end">4</text><text x="348" y="154" font-size="12" fill="currentColor" text-anchor="end">x</text><text x="135" y="11" font-size="12" fill="currentColor">y</text><polyline points="0.0,191.3 0.6,191.6 1.2,191.8 1.8,192.0 2.3,192.0 2.9,192.0 3.5,191.8 4.1,191.6 4.7,191.3 5.3,190.9 5.9,190.4 6.5,189.9 7.0,189.3 7.6,188.5 8.2,187.7 8.8,186.8 9.4,185.9 10.0,184.8 10.6,183.7 11.1,182.5 11.7,181.3 12.3,179.9 12.9,178.5 13.5,177.1 14.1,175.5 14.7,173.9 15.3,172.3 15.8,170.5 16.4,168.7 17.0,166.9 17.6,165.0 18.2,163.1 18.8,161.1 19.4,159.1 19.9,157.0 20.5,154.9 21.1,152.7 21.7,150.6 22.3,148.3 22.9,146.1 23.5,143.8 24.1,141.6 24.6,139.3 25.2,136.9 25.8,134.6 26.4,132.3 27.0,129.9 27.6,127.6 28.2,125.2 28.7,122.9 29.3,120.6 29.9,118.2 30.5,115.9 31.1,113.6 31.7,111.3 32.3,109.1 32.9,106.9 33.4,104.7 34.0,102.5 34.6,100.4 35.2,98.3 35.8,96.2 36.4,94.2 37.0,92.2 37.5,90.3 38.1,88.4 38.7,86.6 39.3,84.9 39.9,83.1 40.5,81.5 41.1,79.9 41.7,78.4 42.2,77.0 42.8,75.6 43.4,74.3 44.0,73.0 44.6,71.9 45.2,70.8 45.8,69.8 46.3,68.8 46.9,68.0 47.5,67.2 48.1,66.5 48.7,65.9 49.3,65.4 49.9,64.9 50.5,64.6 51.0,64.3 51.6,64.1 52.2,64.0 52.8,64.0 53.4,64.1 54.0,64.2 54.6,64.5 55.1,64.8 55.7,65.2 56.3,65.7 56.9,66.3 57.5,67.0 58.1,67.7 58.7,68.5 59.3,69.5 59.8,70.4 60.4,71.5 61.0,72.6 61.6,73.9 62.2,75.1 62.8,76.5 63.4,77.9 63.9,79.4 64.5,81.0 65.1,82.6 65.7,84.3 66.3,86.0 66.9,87.8 67.5,89.7 68.1,91.6 68.6,93.5 69.2,95.5 69.8,97.6 70.4,99.7 71.0,101.8 71.6,104.0 72.2,106.2 72.7,108.4 73.3,110.6 73.9,112.9 74.5,115.2 75.1,117.5 75.7,119.8 76.3,122.1 76.9,124.5 77.4,126.8 78.0,129.2 78.6,131.5 79.2,133.9 79.8,136.2 80.4,138.5 81.0,140.8 81.5,143.1 82.1,145.4 82.7,147.6 83.3,149.8 83.9,152.0 84.5,154.2 85.1,156.3 85.7,158.4 86.2,160.4 86.8,162.4 87.4,164.4 88.0,166.3 88.6,168.2 89.2,170.0 89.8,171.7 90.3,173.4 90.9,175.0 91.5,176.6 92.1,178.1 92.7,179.5 93.3,180.9 93.9,182.1 94.5,183.4 95.0,184.5 95.6,185.6 96.2,186.5 96.8,187.5 97.4,188.3 98.0,189.0 98.6,189.7 99.1,190.3 99.7,190.8 100.3,191.2 100.9,191.5 101.5,191.8 102.1,191.9 102.7,192.0 103.3,192.0 103.8,191.9 104.4,191.7 105.0,191.4 105.6,191.1 106.2,190.6 106.8,190.1 107.4,189.5 107.9,188.8 108.5,188.0 109.1,187.2 109.7,186.2 110.3,185.2 110.9,184.1 111.5,183.0 112.1,181.7 112.6,180.4 113.2,179.0 113.8,177.6 114.4,176.1 115.0,174.5 115.6,172.9 116.2,171.2 116.7,169.4 117.3,167.6 117.9,165.7 118.5,163.8 119.1,161.8 119.7,159.8 120.3,157.7 120.9,155.6 121.4,153.5 122.0,151.3 122.6,149.1 123.2,146.9 123.8,144.7 124.4,142.4 125.0,140.1 125.5,137.8 126.1,135.4 126.7,133.1 127.3,130.8 127.9,128.4 128.5,126.1 129.1,123.7 129.7,121.4 130.2,119.1 130.8,116.8 131.4,114.4 132.0,112.2 132.6,109.9 133.2,107.7 133.8,105.5 134.3,103.3 134.9,101.1 135.5,99.0 136.1,96.9 136.7,94.9 137.3,92.9 137.9,91.0 138.5,89.1 139.0,87.3 139.6,85.5 140.2,83.8 140.8,82.1 141.4,80.5 142.0,78.9 142.6,77.5 143.1,76.1 143.7,74.7 144.3,73.5 144.9,72.3 145.5,71.2 146.1,70.1 146.7,69.2 147.3,68.3 147.8,67.5 148.4,66.7 149.0,66.1 149.6,65.6 150.2,65.1 150.8,64.7 151.4,64.4 151.9,64.2 152.5,64.0 153.1,64.0 153.7,64.0 154.3,64.2 154.9,64.4 155.5,64.7 156.1,65.1 156.6,65.5 157.2,66.1 157.8,66.7 158.4,67.4 159.0,68.2 159.6,69.1 160.2,70.1 160.7,71.1 161.3,72.2 161.9,73.4 162.5,74.7 163.1,76.0 163.7,77.4 164.3,78.9 164.9,80.4 165.4,82.0 166.0,83.7 166.6,85.4 167.2,87.2 167.8,89.0 168.4,90.9 169.0,92.8 169.5,94.8 170.1,96.9 170.7,98.9 171.3,101.0 171.9,103.2 172.5,105.4 173.1,107.6 173.7,109.8 174.2,112.1 174.8,114.4 175.4,116.7 176.0,119.0 176.6,121.3 177.2,123.6 177.8,126.0 178.3,128.3 178.9,130.7 179.5,133.0 180.1,135.3 180.7,137.7 181.3,140.0 181.9,142.3 182.5,144.6 183.0,146.8 183.6,149.0 184.2,151.2 184.8,153.4 185.4,155.6 186.0,157.7 186.6,159.7 187.1,161.7 187.7,163.7 188.3,165.6 188.9,167.5 189.5,169.3 190.1,171.1 190.7,172.8 191.3,174.4 191.8,176.0 192.4,177.5 193.0,179.0 193.6,180.4 194.2,181.7 194.8,182.9 195.4,184.1 195.9,185.2 196.5,186.2 197.1,187.1 197.7,188.0 198.3,188.8 198.9,189.5 199.5,190.1 200.1,190.6 200.6,191.1 201.2,191.4 201.8,191.7 202.4,191.9 203.0,192.0 203.6,192.0 204.2,191.9 204.7,191.8 205.3,191.5 205.9,191.2 206.5,190.8 207.1,190.3 207.7,189.7 208.3,189.1 208.9,188.3 209.4,187.5 210.0,186.6 210.6,185.6 211.2,184.5 211.8,183.4 212.4,182.2 213.0,180.9 213.5,179.6 214.1,178.1 214.7,176.6 215.3,175.1 215.9,173.5 216.5,171.8 217.1,170.0 217.7,168.2 218.2,166.4 218.8,164.5 219.4,162.5 220.0,160.5 220.6,158.5 221.2,156.4 221.8,154.3 222.3,152.1 222.9,149.9 223.5,147.7 224.1,145.5 224.7,143.2 225.3,140.9 225.9,138.6 226.5,136.3 227.0,134.0 227.6,131.6 228.2,129.3 228.8,126.9 229.4,124.6 230.0,122.2 230.6,119.9 231.1,117.6 231.7,115.3 232.3,113.0 232.9,110.7 233.5,108.5 234.1,106.2 234.7,104.1 235.3,101.9 235.8,99.8 236.4,97.7 237.0,95.6 237.6,93.6 238.2,91.7 238.8,89.8 239.4,87.9 239.9,86.1 240.5,84.4 241.1,82.7 241.7,81.1 242.3,79.5 242.9,78.0 243.5,76.6 244.1,75.2 244.6,73.9 245.2,72.7 245.8,71.6 246.4,70.5 247.0,69.5 247.6,68.6 248.2,67.7 248.7,67.0 249.3,66.3 249.9,65.7 250.5,65.2 251.1,64.8 251.7,64.5 252.3,64.2 252.9,64.1 253.4,64.0 254.0,64.0 254.6,64.1 255.2,64.3 255.8,64.6 256.4,64.9 257.0,65.4 257.5,65.9 258.1,66.5 258.7,67.2 259.3,67.9 259.9,68.8 260.5,69.7 261.1,70.7 261.7,71.8 262.2,73.0 262.8,74.2 263.4,75.5 264.0,76.9 264.6,78.3 265.2,79.9 265.8,81.4 266.3,83.1 266.9,84.8 267.5,86.5 268.1,88.4 268.7,90.2 269.3,92.1 269.9,94.1 270.5,96.1 271.0,98.2 271.6,100.3 272.2,102.4 272.8,104.6 273.4,106.8 274.0,109.0 274.6,111.3 275.1,113.5 275.7,115.8 276.3,118.1 276.9,120.5 277.5,122.8 278.1,125.1 278.7,127.5 279.3,129.8 279.8,132.2 280.4,134.5 281.0,136.8 281.6,139.2 282.2,141.5 282.8,143.7 283.4,146.0 283.9,148.2 284.5,150.5 285.1,152.6 285.7,154.8 286.3,156.9 286.9,159.0 287.5,161.0 288.1,163.0 288.6,164.9 289.2,166.8 289.8,168.7 290.4,170.5 291.0,172.2 291.6,173.8 292.2,175.5 292.7,177.0 293.3,178.5 293.9,179.9 294.5,181.2 295.1,182.5 295.7,183.7 296.3,184.8 296.9,185.8 297.4,186.8 298.0,187.7 298.6,188.5 299.2,189.2 299.8,189.9 300.4,190.4 301.0,190.9 301.5,191.3 302.1,191.6 302.7,191.8 303.3,192.0 303.9,192.0 304.5,192.0 305.1,191.8 305.7,191.6 306.2,191.3 306.8,191.0 307.4,190.5 308.0,189.9 308.6,189.3 309.2,188.6 309.8,187.8 310.3,186.9 310.9,186.0 311.5,184.9 312.1,183.8 312.7,182.6 313.3,181.4 313.9,180.0 314.5,178.6 315.0,177.2 315.6,175.6 316.2,174.0 316.8,172.4 317.4,170.7 318.0,168.9 318.6,167.1 319.1,165.2 319.7,163.2 320.3,161.3 320.9,159.2 321.5,157.2 322.1,155.0 322.7,152.9 323.3,150.7 323.8,148.5 324.4,146.3 325.0,144.0 325.6,141.7 326.2,139.4 326.8,137.1 327.4,134.8 327.9,132.5 328.5,130.1 329.1,127.8 329.7,125.4 330.3,123.1 330.9,120.7 331.5,118.4 332.1,116.1 332.6,113.8 333.2,111.5 333.8,109.3 334.4,107.0 335.0,104.8 335.6,102.7 336.2,100.5 336.7,98.4 337.3,96.4 337.9,94.4 338.5,92.4 339.1,90.5 339.7,88.6 340.3,86.8 340.9,85.0 341.4,83.3 342.0,81.6 342.6,80.0 343.2,78.5 343.8,77.1 344.4,75.7 345.0,74.4 345.5,73.1 346.1,72.0 346.7,70.9 347.3,69.8 347.9,68.9 348.5,68.0 349.1,67.3 349.7,66.6 350.2,65.9 350.8,65.4 351.4,65.0 352.0,64.6" fill="none" stroke="#d9480f" stroke-width="2.5"/></svg>
+```
+
+```{math-exercise}
+#| label: k11-trafo-par-6
+#| field-labels: a, b, d
+$a =$ _[2]  $b =$ _[2]  $d =$ _[1]
+```
+
+::: {.hint}
+Mittellinie, größter Ausschlag, Länge einer vollen Schwingung (vergleiche mit $3{,}14$).
+:::
+
+::: {.solution}
+Mittellinie $d = 1$, Amplitude $a = 2$, eine Schwingung dauert etwa $3{,}14 = \pi$, also $b = \frac{2\pi}{\pi} = 2$.
+:::
+
+**Aufgabe 14** ★★ Päckchen: Gib zu jeder Funktion die verlangte Größe an. Vorzeichen mitnehmen.
+
+```{math-exercise}
+#| label: k11-trafo-par-7
+#| field-labels: a, b, c, d, e, f, g, h
+a) Verschiebung in x-Richtung bei $f(x - 7)$ (rechts positiv): _[7]  
+b) Verschiebung in x-Richtung bei $f(x + 4)$: _[-4]  
+c) Verschiebung in x-Richtung bei $f(3x - 12)$: _[4]  
+d) Verschiebung in y-Richtung bei $2f(x) - 5$: _[-5]  
+e) Streckfaktor in y-Richtung bei $0{,}25 \cdot f(x) + 3$: _[0.25]  
+f) Streckfaktor in x-Richtung bei $f(5x)$: _[1/5]  
+g) Streckfaktor in x-Richtung bei $f\left(\frac{x}{3}\right)$: _[3]  
+h) Verschiebung in x-Richtung bei $f(2x + 10)$: _[-5]
+```
+
+::: {.hint}
+Bei Faktoren im Argument zuerst ausklammern.
+:::
+
+::: {.solution}
+c) $3(x - 4)$. h) $2(x + 5)$. f) und g): Der Streckfaktor in x-Richtung ist der Kehrwert von $b$.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt musst du selbst erkennen, welcher Parameter gefragt ist.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein späterer Start"}
+Ein Ball hat die Höhe $h(t) = -5t^2 + 10t$. Ein zweiter Ball wird genauso geworfen, aber 1 Sekunde später. Wann ist er am höchsten?
+
+::: {.schritt frage="Welcher Parameter ändert sich?"}
+Später bedeutet eine Verschiebung nach rechts: $k(t) = h(t - 1)$.
+:::
+
+::: {.schritt frage="Wo liegt das Maximum?"}
+Bei $h$ liegt es bei $t = 1$, bei $k$ also bei $t = 2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 15** ★ 💊 Die Konzentration eines Wirkstoffs nach Einnahme eines Medikaments wird durch $K(t)$ beschrieben ($t$ in Stunden). Sie ist 2 Stunden nach der Einnahme am höchsten.
+
+```{math-exercise}
+#| label: k11-trafo-sa-1
+#| zufall: |
+#|   s = 3..11
+Eine zweite Person nimmt dieselbe Dosis {{s}} Stunden später ein, ihre Konzentration ist $K(t - {{s}})$. Zu welcher Zeit $t$ ist sie am höchsten?
+
+$t =$ _[{{s + 2}}] h
+#| loesung
+Verschiebung um {{s}} nach rechts: $t = 2 + {{s}} = {{s + 2}}$.
+```
+
+::: {.hint}
+In welche Richtung verschiebt sich der Graph?
+:::
+
+**Aufgabe 16** ★★ 📡 Ein Mobilfunktarif kostet pro Monat $K(x)$ Euro bei $x$ GB Zusatzvolumen: $K(x) = 3x + 12$. Der Anbieter erhöht alle Preisanteile und dann die Grundgebühr: $N(x) = a \cdot K(x) + d$.
+
+```{math-exercise}
+#| label: k11-trafo-sa-2
+#| field-labels: neuer GB-Preis, neue Grundgebühr
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {1.1, 1.2, 1.3, 1.5}
+#|   d = {1, 2, 3, 4}
+#|   p = round(3*a, 2)
+#|   g = round(12*a + d, 2)
+Es gilt $a = {{a}}$ und $d = {{d}}$. Bestimme den neuen Preis pro GB und die neue Grundgebühr.
+
+Preis pro GB: _[{{p}}] €  
+Grundgebühr: _[{{g}}] €
+#| loesung
+$N(x) = {{a}} \cdot (3x + 12) + {{d}} = {{p}}x + {{g}}$
+```
+
+::: {.hint}
+Setze den alten Term ein und multipliziere aus.
+:::
+
+**Aufgabe 17** ★★ 🌡️ Die Temperatur an einem Sommertag wird durch $T(t) = a \cdot \sin\left(\frac{\pi}{12}(t - 9)\right) + d$ beschrieben ($t$: Uhrzeit in Stunden).
+
+```{math-exercise}
+#| label: k11-trafo-sa-3
+#| field-labels: a, d, Uhrzeit des Maximums
+#| zufall: |
+#|   a = 4..8
+#|   d = 16..22
+Die höchste Temperatur ist {{d + a}} °C, die niedrigste {{d - a}} °C. Bestimme $a$ und $d$ und die Uhrzeit, zu der es am wärmsten ist.
+
+$a =$ _[{{a}}]  $d =$ _[{{d}}]  Uhrzeit: _[15] Uhr
+#| loesung
+$d = {{d}}$ (Mitte), $a = {{a}}$ (halber Unterschied). Das Maximum liegt eine Viertelperiode nach $t = 9$: Periode 24 h, also um $9 + 6 = 15$ Uhr.
+```
+
+::: {.hint}
+Die Periode ist 24 Stunden. Wann erreicht eine Sinuskurve ihren höchsten Wert?
+:::
+
+**Aufgabe 18** ★★ 🌉 Ein Brückenbogen hat die Form $h(x) = -a(x - c)^2 + H$ (in Metern). Er beginnt am Boden bei $x = 0$.
+
+```{math-exercise}
+#| label: k11-trafo-sa-4
+#| field-labels: c, a
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   c = {5, 10, 15, 20, 25}
+#|   a = {0.02, 0.04, 0.05, 0.08}
+#|   H = round(a*c*c, 2)
+#|   bedingung: H >= 3
+#|   bedingung: H <= 25
+#|   w = 2*c
+Der Bogen ist am Boden {{w}} m breit und in der Mitte {{H}} m hoch. Bestimme $c$ und $a$.
+
+$c =$ _[{{c}}]  $a =$ _[{{a}}]
+#| loesung
+Die Mitte liegt bei $c = {{c}}$. Aus $h(0) = 0$: $-a \cdot {{c}}^2 + {{H}} = 0$, also $a = {{a}}$.
+```
+
+::: {.hint}
+Der höchste Punkt liegt in der Mitte. Nutze dann, dass der Bogen bei $x = 0$ die Höhe $0$ hat.
+:::
+
+**Aufgabe 19** ★★ 🏀 Ein Wurf hat die Flugbahn $f(x) = -0{,}25(x - 4)^2 + 4$ (in Metern). Bei einem zweiten Wurf steht die Werferin weiter rechts und lässt den Ball höher los; die Bahnform bleibt gleich. Der höchste Punkt liegt jetzt anders.
+
+```{math-exercise}
+#| label: k11-trafo-sa-5
+#| field-labels: nach rechts, nach oben
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   s = 0.5..3 schritt 0.5
+#|   v = {0.2, 0.3, 0.4, 0.5}
+#|   x = 4 + s
+#|   y = round(4 + v, 2)
+Der neue höchste Punkt ist $H({{x}} \mid {{y}})$. Um wie viel wurde die Bahn verschoben?
+
+nach rechts: _[{{s}}] m  
+nach oben: _[{{v}}] m
+#| loesung
+Alter höchster Punkt $(4 \mid 4)$, neuer $({{x}} \mid {{y}})$: nach rechts {{s}} m, nach oben {{v}} m.
+```
+
+::: {.hint}
+Vergleiche die höchsten Punkte.
+:::
+
+**Aufgabe 20** ⭐ Knobelaufgabe: Eine Streckung in x-Richtung lässt sich bei $x^2$ auch als Streckung in y-Richtung schreiben.
+
+```{math-exercise}
+#| label: k11-trafo-kn-2
+#| zufall: |
+#|   b = 2..15
+Für $f(x) = x^2$ gilt $f({{b}}x) = a \cdot f(x)$ für alle $x$. Bestimme $a$.
+
+$a =$ _[{{b*b}}]
+#| loesung
+$f({{b}}x) = ({{b}}x)^2 = {{b*b}}x^2$, also $a = {{b*b}}$.
+```
+
+::: {.hint}
+Setze das Argument in $f$ ein und wende die Potenzgesetze an.
+:::
