@@ -1,0 +1,171 @@
+---
+title: "Test: Bedingte Wahrscheinlichkeit"
+description: "Klassenarbeit zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 45
+engine: markdown
+---
+
+Du darfst den Taschenrechner benutzen. Wahrscheinlichkeiten gibst du als Dezimalzahl (Komma oder Punkt) oder als Bruch ein, Prozentangaben als Zahl vor dem Prozentzeichen. Wenn gerundet werden soll, steht es in der Aufgabe.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Vierfeldertafel ergänzen** (4 P.)
+
+```{math-exercise}
+#| label: k10-vft-test-1
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit/01-vierfeldertafel
+#| field-labels: a, b, c, d
+Von 240 Befragten haben 96 ein eigenes Fahrrad mit Motor (E). 150 wohnen in der Stadt (S), davon haben 54 ein solches Rad. Ergänze:
+
+a) in der Stadt, ohne E-Rad: _[96]
+
+b) nicht in der Stadt, mit E-Rad: _[42]
+
+c) nicht in der Stadt, ohne E-Rad: _[48]
+
+d) Befragte ohne E-Rad insgesamt: _[144]
+```
+
+::: {.solution}
+a) $150-54=96$ b) $96-54=42$ c) $90-42=48$ d) $240-96=144$
+:::
+
+**Aufgabe 2 – Zwei Richtungen** (3 P.)
+
+```{math-exercise}
+#| label: k10-vft-test-2
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit/01-vierfeldertafel
+#| field-labels: a, b, c
+#| mode: numeric
+#| tolerance: 0.001
+Von 80 Personen eines Kurses haben 32 einen Ferienjob (J), 50 sparen auf den Führerschein (F), 24 tun beides.
+
+a) $P(J \cap F) =$ _[0.3]
+
+b) $P_J(F) =$ _[0.75]
+
+c) $P_F(J) =$ _[0.48]
+```
+
+::: {.solution}
+a) $\frac{24}{80}=0{,}3$ b) $\frac{24}{32}=0{,}75$ c) $\frac{24}{50}=0{,}48$
+:::
+
+**Aufgabe 3 – Baumdiagramm** (3 P.)
+
+```{math-exercise}
+#| label: k10-vft-test-3
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit/02-baum-und-tafel
+#| field-labels: a, b, c
+#| mode: numeric
+#| tolerance: 0.001
+30 % der Bestellungen eines Shops kommen über die App (A). Von ihnen werden 10 % zurückgeschickt, von den übrigen Bestellungen 20 %.
+
+a) Wahrscheinlichkeit für „App und zurückgeschickt“: _[0.03]
+
+b) Wahrscheinlichkeit für „zurückgeschickt“: _[0.17]
+
+c) Wahrscheinlichkeit, dass eine zurückgeschickte Bestellung aus der App kam (3 Stellen): _[0.176]
+```
+
+::: {.solution}
+a) $0{,}3\cdot0{,}1=0{,}03$ b) $0{,}03+0{,}7\cdot0{,}2=0{,}17$ c) $\frac{0{,}03}{0{,}17}\approx0{,}176$
+:::
+
+**Aufgabe 4 – Medizinischer Test** (3 P.)
+
+```{math-exercise}
+#| label: k10-vft-test-4
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit/02-baum-und-tafel
+#| field-labels: a, b, c
+#| mode: numeric
+#| tolerance: 0.001
+2 % der Getesteten haben eine Allergie. Der Test ist bei 90 % der Allergiker positiv, aber auch bei 5 % der Personen ohne Allergie. Betrachte 10 000 Personen.
+
+a) Positiv getestete mit Allergie: _[180]
+
+b) Positiv getestete insgesamt: _[670]
+
+c) Wahrscheinlichkeit für eine Allergie bei positivem Test (3 Stellen): _[0.269]
+```
+
+::: {.solution}
+a) $200\cdot0{,}9=180$ b) $180+9800\cdot0{,}05=670$ c) $\frac{180}{670}\approx0{,}269$
+:::
+
+**Aufgabe 5 – Unabhängigkeit** (4 P.)
+
+```{math-exercise}
+#| label: k10-vft-test-5
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit/03-formel-unabhaengigkeit
+#| field-labels: a Produkt, a Code, b Schnitt, b Code
+#| mode: numeric
+#| tolerance: 0.001
+Trage als Code ein: **1** = unabhängig, **2** = abhängig.
+
+a) $P(A)=0{,}3$, $P(B)=0{,}6$, $P(A\cap B)=0{,}18$. Produkt $P(A)\cdot P(B)$: _[0.18] Code: _[1]
+
+b) $P(C)=0{,}5$, $P(D)=0{,}4$, $P(C\cup D)=0{,}65$. $P(C\cap D)$: _[0.25] Code: _[2]
+```
+
+::: {.solution}
+a) $0{,}3\cdot0{,}6=0{,}18$, gleich dem Schnitt. b) $0{,}5+0{,}4-0{,}65=0{,}25\neq0{,}2$.
+:::
+
+**Aufgabe 6 – Zählen** (3 P.)
+
+```{math-exercise}
+#| label: k10-vft-test-6
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit/04-kombinatorik
+#| field-labels: a, b, c
+a) Ein Menü besteht aus einer von 4 Suppen, einem von 6 Hauptgerichten und einem von 3 Desserts. Anzahl Menüs: _[72]
+
+b) 6 Personen stellen sich in einer Schlange an. Anzahl Reihenfolgen: _[720]
+
+c) Aus 9 Personen werden nacheinander Sprecher und Vertretung gewählt. Möglichkeiten: _[72]
+```
+
+::: {.solution}
+a) $4\cdot6\cdot3=72$ b) $6!=720$ c) $9\cdot8=72$
+:::
+
+**Aufgabe 7 – Auswählen** (2 P.)
+
+```{math-exercise}
+#| label: k10-vft-test-7
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit/04-kombinatorik
+#| field-labels: a, b
+Aus 10 Jugendlichen werden 3 für ein Projektteam ausgelost.
+
+a) Anzahl möglicher Teams: _[120]
+
+b) Wahrscheinlichkeit, dass es genau Ali, Jule und Tom trifft (Bruch): _[1/120]
+```
+
+::: {.solution}
+a) $\frac{10\cdot9\cdot8}{6}=120$ b) Ein günstiges Team von 120: $\frac{1}{120}$.
+:::
+
+**Aufgabe 8 – Sachaufgabe** (3 P.)
+
+```{math-exercise}
+#| label: k10-vft-test-8
+#| thema: klasse-10/05-bedingte-wahrscheinlichkeit/03-formel-unabhaengigkeit
+#| field-labels: a, b, c
+#| mode: numeric
+#| tolerance: 0.05
+Ein Bus ist an 15 % der Tage voll (V). An 6 % aller Tage ist er voll **und** verspätet. Verspätet ist er an 20 % aller Tage.
+
+a) Wie viel Prozent der vollen Busse sind verspätet? _[40] %
+
+b) Wie viel Prozent der verspäteten Busse sind voll? _[30] %
+
+c) Sind „voll“ und „verspätet“ unabhängig? Code (1 = ja, 2 = nein): _[2]
+```
+
+::: {.solution}
+a) $\frac{6}{15}=40\,\%$ b) $\frac{6}{20}=30\,\%$ c) $15\,\%\cdot20\,\%=3\,\%\neq6\,\%$.
+:::
+
+:::
