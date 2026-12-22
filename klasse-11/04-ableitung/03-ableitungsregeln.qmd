@@ -235,7 +235,7 @@ Das Absolutglied hat keinen Einfluss auf die Steigung.
 #| zufall: |
 #|   a = 1..6
 #|   b = 2..9
-#|   bedingung: a != b
+#|   bedingung: abs(b - a) > 1
 #|   s = b - a
 #|   p = a*b
 #|   sz = s < 0 and "-" or "+"
