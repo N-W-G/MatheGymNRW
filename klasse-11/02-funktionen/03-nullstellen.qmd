@@ -7,6 +7,8 @@ engine: markdown
 
 Wann landet ein Ball, ab wann macht ein Betrieb Verlust? Solche Fragen führen auf **Nullstellen**: die Lösungen von $f(x) = 0$. Sie sind die Schnittstellen des Graphen mit der x-Achse.
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ```{plotter}
 #| bereich: -3, 5, -7, 7
 #| hoehe: 340
@@ -25,8 +27,11 @@ f(x) = 0,5x(x + 2)(x - 4)
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Ausklammern"}
 Bestimme die Nullstellen von $f(x) = x^3 - x^2 - 6x$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Ausklammern"}
+Gesucht: alle Lösungen von $f(x) = 0$.
 
 ::: {.schritt frage="Was steckt in jedem Summanden?"}
 Der Faktor $x$: $x (x^2 - x - 6) = 0$.
@@ -40,6 +45,50 @@ $x_1 = 0$ oder $x^2 - x - 6 = 0$.
 pq-Formel: $x = 0{,}5 \pm \sqrt{0{,}25 + 6} = 0{,}5 \pm 2{,}5$, also $x_2 = -2$ und $x_3 = 3$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Ein Befehl erledigt alle Schritte: {{< tr zeros "x^3-x^2-6x" x menue=true >}} liefert $-2$, $0$ und $3$.
+
+Kontrolle am Graphen: {{< tr graph "x^3-x^2-6x" >}}
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `nullstellen(p, q)` für $f(x) = x \cdot (x^2 + px + q)$: Sie gibt alle Nullstellen **aufsteigend** und ohne Doppelte als Liste zurück.
+
+```{py-exercise}
+#| label: k11-funk-null-py-aus
+from math import sqrt
+
+def nullstellen(p, q):
+    ergebnis = {0}              # eine Menge speichert nichts doppelt
+    d = (p / 2)**2 - q          # Diskriminante
+    # ergänze die Lösungen der pq-Formel
+    return sorted(ergebnis)
+
+print(nullstellen(-1, -6))
+
+## TESTS ##
+assert nullstellen(-1, -6) == [-2, 0, 3], "x(x^2 - x - 6) hat -2, 0 und 3"
+assert nullstellen(-4, 4) == [0, 2], "x(x - 2)^2 hat 0 und 2"
+assert nullstellen(0, 1) == [0], "x(x^2 + 1) hat nur die 0"
+assert nullstellen(5, 0) == [-5, 0], "x^2 (x + 5) hat -5 und 0"
+```
+::::
+:::: {.py-frei}
+Das Programm setzt ganze Zahlen ein und meldet Treffer und Vorzeichen.
+
+```{pyodide-python}
+def f(x):
+    return x**3 - x**2 - 6*x
+
+for x in range(-4, 5):
+    print(x, f(x), "  Nullstelle" if f(x) == 0 else "")
+```
+Welche Nullstellen könnte so ein Raster übersehen?
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -224,8 +273,11 @@ Eine Gleichung wie $x^4 - 5x^2 + 4 = 0$ heißt **biquadratisch**. Mit $z = x^2$ 
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Biquadratische Gleichung"}
 Löse $x^4 - 3x^2 - 4 = 0$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Biquadratische Gleichung"}
+Gesucht: alle Lösungen über die Hilfsvariable $z$.
 
 ::: {.schritt frage="Wie lautet die Gleichung in z?"}
 $z = x^2$: $z^2 - 3z - 4 = 0$.
@@ -239,6 +291,51 @@ pq-Formel: $z = 1{,}5 \pm 2{,}5$, also $z_1 = -1$ und $z_2 = 4$.
 $x^2 = -1$ hat keine Lösung. $x^2 = 4$ liefert $x = -2$ und $x = 2$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Das CAS braucht keine Substitution: {{< tr zeros "x^4-3x^2-4" x menue=true >}} liefert $-2$ und $2$.
+
+Die Zwischenwerte für $z$ siehst du so: {{< tr solve "z^2-3z-4=0" z >}} ergibt $-1$ und $4$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe die **Rücksubstitution** `zurueck(z_werte)`: Zu einer Liste von $z$-Werten gibt sie alle $x$ mit $x^2 = z$ aufsteigend zurück.
+
+```{py-exercise}
+#| label: k11-funk-null-py-sub
+from math import sqrt
+
+def zurueck(z_werte):
+    ergebnis = []
+    for z in z_werte:
+        # hänge die passenden x-Werte an
+        pass
+    return sorted(ergebnis)
+
+print(zurueck([-1, 4]))
+
+## TESTS ##
+assert zurueck([-1, 4]) == [-2, 2], "z = -1 liefert nichts, z = 4 liefert -2 und 2"
+assert zurueck([1, 9]) == [-3, -1, 1, 3], "zwei positive z-Werte liefern vier Lösungen"
+assert zurueck([0, 25]) == [-5, 0, 5], "z = 0 liefert genau eine Lösung"
+assert zurueck([-2, -7]) == [], "negative z-Werte liefern keine Lösung"
+```
+::::
+:::: {.py-frei}
+Erster Teil des Verfahrens für $x^4 - 10x^2 + 9 = 0$: die Werte von $z$.
+
+```{pyodide-python}
+from math import sqrt
+
+p, q = -10, 9
+d = (p / 2)**2 - q
+print("z1 =", -p / 2 - sqrt(d), "  z2 =", -p / 2 + sqrt(d))
+```
+Überlege selbst: Welche $x$ gehören zu diesen beiden $z$-Werten?
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -409,8 +506,11 @@ Wähle jeweils das passende Verfahren: Nullprodukt, Ausklammern, Substitution od
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Das Verfahren wählen"}
 Löse $2x^3 = 54$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Das Verfahren wählen"}
+Gesucht: die Lösung nach dem Umstellen.
 
 ::: {.schritt frage="Kommt x mehrfach vor?"}
 Nein. Also direkt nach $x^3$ auflösen: $x^3 = 27$.
@@ -420,6 +520,57 @@ Nein. Also direkt nach $x^3$ auflösen: $x^3 = 27$.
 Bei ungeradem Exponenten genau eine: $x = 3$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+{{< tr solve "2x^3=54" x menue=true >}} liefert $3$.
+
+Zum Vergleich: {{< tr solve "x^4=81" x >}} liefert zwei Lösungen, $-3$ und $3$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `loesungen(n, z)`: alle reellen Lösungen von $x^n = z$ ($n \ge 2$) als aufsteigende Liste. Tipp: `abs(z)**(1/n)` ist die $n$-te Wurzel aus dem Betrag.
+
+```{py-exercise}
+#| label: k11-funk-null-py-potenz
+def loesungen(n, z):
+    w = abs(z)**(1/n)
+    # unterscheide: n gerade oder ungerade, z positiv, null oder negativ
+    pass
+
+print(loesungen(3, 27))
+
+## TESTS ##
+def gerundet(liste):
+    return [round(v, 6) for v in liste]
+
+assert gerundet(loesungen(3, 27)) == [3], "x^3 = 27 hat nur 3"
+assert gerundet(loesungen(4, 16)) == [-2, 2], "x^4 = 16 hat -2 und 2"
+assert gerundet(loesungen(2, -4)) == [], "x^2 = -4 hat keine Lösung"
+assert gerundet(loesungen(5, -32)) == [-2], "x^5 = -32 hat -2"
+assert gerundet(loesungen(4, 0)) == [0], "x^4 = 0 hat nur die 0"
+```
+::::
+:::: {.py-frei}
+**Intervallhalbierung:** So findet ein Rechner die Lösung von $2x^3 = 54$ ohne Umstellen. Startintervall $[0; 10]$, Abbruch, wenn es kürzer als $0{,}001$ ist.
+
+```{pyodide-python}
+def g(x):
+    return 2*x**3 - 54
+
+a, b = 0, 10
+assert g(a) < 0 < g(b), "Im Startintervall muss das Vorzeichen wechseln"
+while b - a > 0.001:
+    m = (a + b) / 2
+    if g(m) < 0:
+        a = m
+    else:
+        b = m
+    print(round(a, 4), round(b, 4))
+```
+::::
+::::::
 
 ### Deine Aufgaben
 

@@ -7,6 +7,8 @@ engine: markdown
 
 Addierst du Potenzfunktionen mit Vorfaktoren, entsteht eine **ganzrationale Funktion**, zum Beispiel $f(x) = 2x^3 - 5x + 1$. Am Term erkennst du ohne Wertetabelle schon viel über den Graphen.
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ## 1 · Ganzrationale Funktionen
 
 ::: {.merke}
@@ -19,8 +21,11 @@ $f(x) = a_n x^n + \dots + a_1 x + a_0$ mit $a_n \neq 0$ und $n \in \mathbb{N}_0$
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Term lesen"}
 Gib Grad, Leitkoeffizient und Absolutglied von $f(x) = 4x - 3x^5 + 7$ an.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Term lesen"}
+Gesucht: Grad, Leitkoeffizient und Absolutglied.
 
 ::: {.schritt frage="Welcher Exponent ist der höchste?"}
 $x^5$, also Grad $5$. Die Reihenfolge im Term spielt keine Rolle.
@@ -30,6 +35,49 @@ $x^5$, also Grad $5$. Die Reihenfolge im Term spielt keine Rolle.
 Leitkoeffizient $-3$, Absolutglied $7$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Grad und Leitkoeffizient liest du direkt am Term ab, dafür braucht niemand ein CAS. Zur Kontrolle:
+
+1. {{< tr graph "4x-3x^5+7" menue=true >}}
+2. {{< tr funktion 0 >}} ergibt das Absolutglied $7$.
+3. {{< tr funktion 10 >}} ergibt $-299953$: nahe an $-3 \cdot 10^5$. Daran erkennst du Leitkoeffizient und Grad.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Ein Term ist hier als Verzeichnis `Exponent: Vorfaktor` gespeichert. Schreibe `lies(term)`: Sie gibt Grad, Leitkoeffizient und Absolutglied zurück (fehlt das Absolutglied, ist es $0$).
+
+```{py-exercise}
+#| label: k11-funk-sym-py-term
+def lies(term):
+    grad = None
+    leit = None
+    absolut = None
+    return grad, leit, absolut
+
+print(lies({1: 4, 5: -3, 0: 7}))
+
+## TESTS ##
+assert lies({1: 4, 5: -3, 0: 7}) == (5, -3, 7), "4x - 3x^5 + 7: Grad 5, Leitkoeffizient -3, Absolutglied 7"
+assert lies({2: 1, 6: 2}) == (6, 2, 0), "2x^6 + x^2: Absolutglied 0"
+assert lies({0: -4, 3: 8}) == (3, 8, -4), "8x^3 - 4: Grad 3"
+```
+::::
+:::: {.py-frei}
+Führe das Programm aus: Was verraten $f(0)$ und die Werte für große $x$?
+
+```{pyodide-python}
+def f(x):
+    return 4*x - 3*x**5 + 7
+
+print("f(0) =", f(0))
+for x in [10, 100, 1000]:
+    print("x =", x, "  f(x) / x^5 =", f(x) / x**5)
+```
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -180,8 +228,11 @@ g(x) = x^3 - 3x
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Symmetrie rechnerisch prüfen"}
 Untersuche $f(x) = x^3 - 5x$ auf Symmetrie.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Symmetrie rechnerisch prüfen"}
+Gesucht: $f(-x)$ im Vergleich mit $f(x)$.
 
 ::: {.schritt frage="Was ergibt f(-x)?"}
 $f(-x) = (-x)^3 - 5(-x) = -x^3 + 5x$.
@@ -191,6 +242,47 @@ $f(-x) = (-x)^3 - 5(-x) = -x^3 + 5x$.
 $-f(x) = -x^3 + 5x = f(-x)$. Der Graph ist punktsymmetrisch zum Ursprung.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. Funktion speichern: {{< tr graph "x^3-5x" menue=true >}}
+2. {{< tr funktion "-x" >}} liefert $-x^3 + 5x$.
+3. Gilt das für **alle** $x$? {{< tr solve "f1(-x)=-f1(x)" x >}} liefert `true`: punktsymmetrisch.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `symmetrie(f)`: Sie prüft die Stellen $1$ bis $5$ und gibt `"achse"`, `"punkt"` oder `"keine"` zurück.
+
+```{py-exercise}
+#| label: k11-funk-sym-py-sym
+def symmetrie(f):
+    stellen = [1, 2, 3, 4, 5]
+    # vergleiche f(-x) mit f(x) und mit -f(x) an allen Stellen
+    pass
+
+print(symmetrie(lambda x: x**3 - 5*x))
+
+## TESTS ##
+assert symmetrie(lambda x: x**3 - 5*x) == "punkt", "x^3 - 5x ist punktsymmetrisch"
+assert symmetrie(lambda x: x**4 - 3*x**2 + 1) == "achse", "x^4 - 3x^2 + 1 ist achsensymmetrisch"
+assert symmetrie(lambda x: x**3 + 1) == "keine", "x^3 + 1 hat keine der beiden Symmetrien"
+assert symmetrie(lambda x: x**2 + x) == "keine", "x^2 + x hat keine der beiden Symmetrien"
+```
+::::
+:::: {.py-frei}
+Die Tabelle stellt $f(x)$ und $f(-x)$ nebeneinander. Welche Symmetrie vermutest du?
+
+```{pyodide-python}
+def f(x):
+    return x**4 - 3*x**2
+
+for x in [0.5, 1, 2, 3]:
+    print("x =", x, "  f(x) =", f(x), "  f(-x) =", f(-x))
+```
+Ein paar Stellen sind nur ein **Indiz**. Den Beweis liefert die Rechnung mit allgemeinem $x$.
+::::
+::::::
 
 ### Deine Aufgaben
 
@@ -338,8 +430,11 @@ Für $x \to \pm\infty$ verhält sich $f$ wie $a_n x^n$:
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Verhalten bestimmen"}
 Wie verhält sich $f(x) = 5x^2 - x^4$ für $x \to \pm\infty$?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Verhalten bestimmen"}
+Gesucht: das Verhalten für $x \to \pm\infty$.
 
 ::: {.schritt frage="Welcher Summand dominiert?"}
 $-x^4$: höchster Exponent, auch wenn er hinten steht.
@@ -349,6 +444,50 @@ $-x^4$: höchster Exponent, auch wenn er hinten steht.
 $x^4$ ist immer positiv, mit dem Minus also negativ: $f(x) \to -\infty$ auf beiden Seiten.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Setze sehr große Beträge ein:
+
+1. {{< tr graph "5x^2-x^4" menue=true >}}
+2. {{< tr funktion 100 >}} und {{< tr funktion "-100" >}} liefern beide $-99950000$.
+
+Also $f(x) \to -\infty$ auf beiden Seiten. Zwei Werte sind ein Indiz, die Begründung bleibt der Summand $-x^4$.
+:::
+
+:::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `rand(n, a)` für den Summanden $a \cdot x^n$ mit $n \ge 1$: Sie gibt das Verhalten links und rechts zurück, jeweils `"+"` oder `"-"`.
+
+```{py-exercise}
+#| label: k11-funk-sym-py-rand
+def rand(n, a):
+    links = None
+    rechts = None
+    return links, rechts
+
+print(rand(4, -1))
+
+## TESTS ##
+assert rand(4, -1) == ("-", "-"), "-x^4: beide Seiten nach -unendlich"
+assert rand(2, 3) == ("+", "+"), "3x^2: beide Seiten nach +unendlich"
+assert rand(3, 2) == ("-", "+"), "2x^3: links -, rechts +"
+assert rand(5, -3) == ("+", "-"), "-3x^5: links +, rechts -"
+```
+::::
+:::: {.py-frei}
+Vergleiche $f(x)$ mit dem stärksten Summanden $-x^4$.
+
+```{pyodide-python}
+def f(x):
+    return 5*x**2 - x**4
+
+for x in [-1000, -100, -10, 10, 100, 1000]:
+    print("x =", x, "  f(x) =", f(x), "  Anteil:", f(x) / (-x**4))
+```
+Der Anteil nähert sich $1$: Für große Beträge zählt fast nur noch $-x^4$.
+::::
+::::::
 
 ### Deine Aufgaben
 
