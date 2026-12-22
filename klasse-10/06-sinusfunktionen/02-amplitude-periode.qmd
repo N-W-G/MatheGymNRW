@@ -1,0 +1,376 @@
+---
+title: "Amplitude und Periode"
+description: "f(x) = a·sin(bx): Höhe und Länge der Wellen bestimmen."
+engine: markdown
+---
+
+Die einfache Sinuskurve schwankt zwischen $-1$ und $1$ und wiederholt sich alle $2\pi$. Mit zwei Zahlen $a$ und $b$ in $f(x) = a \cdot \sin(b \cdot x)$ passt du Höhe und Tempo an.
+
+Verändere $a$ und $b$ unter **Parameter** und beobachte, was passiert. Zum Vergleich ist auch $g(x) = \sin x$ eingezeichnet.
+
+```{plotter}
+#| bereich: -1, 13, -4.5, 4.5
+#| hoehe: 340
+#| skizze: false
+#| parameter: f
+f(x) = a*sin(b*x) | a = 2, b = 1
+g(x) = sin(x)
+```
+
+## 4 · Die Amplitude a
+
+Der Faktor $a$ streckt die Kurve in y-Richtung. Der größte Abstand von der x-Achse heißt **Amplitude**.
+
+::: {.merke}
+- $f(x) = a \cdot \sin x$ hat die **Amplitude** $|a|$: Werte zwischen $-|a|$ und $|a|$.
+- Ist $a \lt 0$, wird die Kurve zusätzlich an der x-Achse **gespiegelt**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Amplitude und Vorzeichen"}
+Beschreibe $f(x) = -2{,}5 \cdot \sin x$.
+
+::: {.schritt frage="Wie groß ist die Amplitude?"}
+$|-2{,}5| = 2{,}5$. Die Werte liegen zwischen $-2{,}5$ und $2{,}5$.
+:::
+
+::: {.schritt frage="Was bewirkt das Minuszeichen?"}
+Die Kurve geht vom Ursprung aus zuerst nach unten.
+:::
+
+::: {.schritt frage="Welcher Wert gehört zu π/2?"}
+$f\left(\frac{\pi}{2}\right) = -2{,}5 \cdot 1 = -2{,}5$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Ablesen am Term
+
+```{math-exercise}
+#| label: k10-sinf-amp-1
+#| field-labels: Amplitude, Maximum, Minimum
+#| zufall: |
+#|   a = -6.5..6.5 schritt 0.5
+#|   bedingung: abs(a) > 1
+#|   m = abs(a)
+$f(x) = {{a}} \cdot \sin x$
+
+a) Amplitude: _[{{m}}]
+
+b) Größter Funktionswert: _[{{m}}]
+
+c) Kleinster Funktionswert: _[{{-m}}]
+#| loesung
+Amplitude $= |{{a}}| = {{m}}$, Werte zwischen ${{-m}}$ und ${{m}}$.
+```
+
+::: {.hint}
+Die Amplitude ist nie negativ.
+:::
+
+**Aufgabe 2** ★ Werte berechnen
+
+```{math-exercise}
+#| label: k10-sinf-amp-2
+#| field-labels: a, b, c
+#| zufall: |
+#|   a = -9..9
+#|   bedingung: abs(a) > 1
+$f(x) = {{a}} \cdot \sin x$
+
+a) $f\left(\frac{\pi}{2}\right) =$ _[{{a}}]
+
+b) $f(\pi) =$ _[0]
+
+c) $f\left(\frac{3\pi}{2}\right) =$ _[{{-a}}]
+#| loesung
+a) ${{a}} \cdot 1 = {{a}}$. b) ${{a}} \cdot 0 = 0$. c) ${{a}} \cdot (-1) = {{-a}}$.
+```
+
+::: {.hint}
+Setze zuerst den Wert von $\sin$ ein: $1$, $0$ oder $-1$.
+:::
+
+**Aufgabe 3** ★★ Ablesen am Graphen
+
+{{< include _svg/graph-a.html >}}
+
+```{math-exercise}
+#| label: k10-sinf-amp-3
+Der Graph gehört zu $f(x) = a \cdot \sin x$. Bestimme $a$.
+
+$a =$ _[3]
+```
+
+::: {.hint}
+Wie hoch liegt der Hochpunkt?
+:::
+
+::: {.solution}
+Der Hochpunkt liegt bei $\left(\frac{\pi}{2}\,\middle|\,3\right)$, also $a = 3$.
+:::
+
+**Aufgabe 4** ★★ Gespiegelt
+
+{{< include _svg/graph-b.html >}}
+
+```{math-exercise}
+#| label: k10-sinf-amp-4
+Auch dieser Graph gehört zu $f(x) = a \cdot \sin x$.
+
+$a =$ _[-2]
+```
+
+::: {.hint}
+Achte darauf, ob die Kurve am Anfang nach oben oder nach unten geht.
+:::
+
+::: {.solution}
+Die Amplitude ist 2 und die Kurve geht zuerst nach unten: $a = -2$.
+:::
+
+**Aufgabe 5** ★★★ Durch einen Punkt
+
+```{math-exercise}
+#| label: k10-sinf-amp-5
+#| field-labels: a, Maximum
+#| zufall: |
+#|   y = -4.5..4.5 schritt 0.5
+#|   bedingung: abs(y) > 0.5
+Der Graph von $f(x) = a \cdot \sin x$ verläuft durch den Punkt $P\left(\frac{\pi}{6}\,\middle|\,{{y}}\right)$.
+
+a) $a =$ _[{{2*y}}]
+
+b) Größter Funktionswert: _[{{abs(2*y)}}]
+#| loesung
+$a \cdot \sin\frac{\pi}{6} = a \cdot 0{,}5 = {{y}}$, also $a = {{2*y}}$. Größter Wert: $|a| = {{abs(2*y)}}$.
+```
+
+::: {.hint}
+Setze den Punkt ein. Wie groß ist $\sin\frac{\pi}{6}$?
+:::
+
+**Aufgabe 6** ★★ 🔊 Sachaufgabe: Lautsprecher
+
+```{math-exercise}
+#| label: k10-sinf-amp-6
+#| field-labels: a, b
+#| zufall: |
+#|   a = 0.6..4.6 schritt 0.2
+Die Membran eines Lautsprechers schwingt. Ihre Auslenkung aus der Ruhelage in Millimetern ist $s(x) = {{a}} \cdot \sin x$.
+
+a) Wie weit entfernt sie sich höchstens von der Ruhelage? _[{{a}}] mm
+
+b) Wie weit liegen die beiden äußersten Positionen auseinander? _[{{2*a}}] mm
+#| loesung
+a) Amplitude: ${{a}}\,\text{mm}$. b) Von $-{{a}}$ bis ${{a}}$: $2 \cdot {{a}} = {{2*a}}\,\text{mm}$.
+```
+
+::: {.hint}
+Die Membran schwingt nach vorne und nach hinten.
+:::
+
+## 5 · Die Periode
+
+Der Faktor $b$ staucht oder streckt die Kurve in x-Richtung. Bei $b = 2$ läuft sie doppelt so schnell, in $2\pi$ passen also zwei ganze Wellen.
+
+::: {.merke}
+- $f(x) = a \cdot \sin(b x)$ mit $b \gt 0$ hat die **Periode** $p = \frac{2\pi}{b}$.
+- Umgekehrt: $b = \frac{2\pi}{p}$.
+- Großes $b$: kurze Periode. Kleines $b$: lange Periode.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Periode berechnen und Graph beschreiben"}
+Bestimme Amplitude, Periode und den ersten Hochpunkt von $f(x) = 4 \sin(3x)$.
+
+::: {.schritt frage="Was liest du direkt ab?"}
+Amplitude $4$ und $b = 3$.
+:::
+
+::: {.schritt frage="Wie lang ist eine Periode?"}
+$p = \frac{2\pi}{3} = \frac{2}{3}\pi$
+:::
+
+::: {.schritt frage="Wo ist der erste Hochpunkt?"}
+Nach einem Viertel der Periode: $x = \frac{p}{4} = \frac{\pi}{6}$, Punkt $\left(\frac{\pi}{6}\,\middle|\,4\right)$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+```{math-exercise}
+#| label: k10-sin-2
+#| mode: numeric
+#| field-labels: Amplitude, Periode
+$f(x) = 3 \sin(2x)$
+
+Amplitude: _[3]
+
+Periode: _[1] $\pi$
+```
+
+::: {.hint}
+$p = \frac{2\pi}{b}$
+:::
+
+::: {.solution}
+Amplitude 3, Periode $\frac{2\pi}{2} = 1 \cdot \pi$.
+:::
+
+**Aufgabe 2** ★ Periode berechnen
+
+```{math-exercise}
+#| label: k10-sinf-per-2
+#| zufall: |
+#|   b = {3, 4, 5, 6, 8, 10, 12, 0.25, 0.4, 0.5}
+#|   g = ggT(round(200), round(b*100))
+#|   u = 200//g
+#|   n = round(b*100)//g
+#|   t = n == 1 and tostring(u) or u .. "/" .. n
+#|   tex = n == 1 and tostring(u) or "\\frac{" .. u .. "}{" .. n .. "}"
+$f(x) = \sin({{b}}x)$. Gib die Periode als Vielfaches von $\pi$ an.
+
+$p =$ _[{{t}}] $\pi$
+#| loesung
+$p = \frac{2\pi}{ {{b}} } = {{tex}}\pi$
+```
+
+::: {.hint}
+Teile $2\pi$ durch $b$.
+:::
+
+**Aufgabe 3** ★★ Rückwärts
+
+```{math-exercise}
+#| label: k10-sin-5
+#| mode: numeric
+Für welches $b$ hat $\sin(bx)$ die Periode $4\pi$?
+
+$b =$ _[0.5]
+```
+
+::: {.hint}
+Stelle $p = \frac{2\pi}{b}$ nach $b$ um.
+:::
+
+::: {.solution}
+$b = \frac{2\pi}{4\pi} = 0{,}5$
+:::
+
+**Aufgabe 4** ★★ Ablesen am Graphen
+
+{{< include _svg/graph-c.html >}}
+
+```{math-exercise}
+#| label: k10-sinf-per-4
+#| field-labels: Periode, a, b
+Die Kurve gehört zu $f(x) = a \cdot \sin(bx)$ mit $a, b \gt 0$.
+
+a) Periode: _[1] $\pi$
+
+b) $a =$ _[2]
+
+c) $b =$ _[2]
+```
+
+::: {.hint}
+Nach welcher Strecke auf der x-Achse beginnt die Welle von vorn?
+:::
+
+::: {.solution}
+Eine Welle endet bei $\pi$, also $p = 1 \cdot \pi$. Amplitude $a = 2$ und $b = \frac{2\pi}{\pi} = 2$.
+:::
+
+**Aufgabe 5** ★★★ Gleichung aufstellen
+
+{{< include _svg/graph-d.html >}}
+
+```{math-exercise}
+#| label: k10-sinf-per-5
+#| field-labels: Periode, a, b
+Bestimme zu diesem Graphen $f(x) = a \cdot \sin(bx)$.
+
+a) Periode: _[4] $\pi$
+
+b) $a =$ _[3]
+
+c) $b =$ _[1/2]
+```
+
+::: {.hint}
+Hier ist im Bild nur eine einzige Welle zu sehen.
+:::
+
+::: {.solution}
+Eine Welle reicht von $0$ bis $4\pi$. $a = 3$, $b = \frac{2\pi}{4\pi} = \frac{1}{2}$.
+:::
+
+**Aufgabe 6** ★★★ Periode ohne π
+
+```{math-exercise}
+#| label: k10-sinf-per-6
+#| field-labels: Periode, b
+#| zufall: |
+#|   k = 3..30
+#|   p = {5, 7, 9, 11, 13, 15}
+Steckt $\pi$ in $b$, kürzt es sich weg.
+
+a) $f(x) = \sin\left(\frac{\pi}{ {{k}} }x\right)$ hat die Periode _[{{2*k}}]
+
+b) $g(x) = \sin(bx)$ soll die Periode ${{p}}$ haben. Dann ist $b =$ _[2/{{p}}] $\pi$
+#| loesung
+a) $p = 2\pi : \frac{\pi}{ {{k}} } = 2 \cdot {{k}} = {{2*k}}$. b) $b = \frac{2\pi}{ {{p}} } = \frac{2}{ {{p}} }\pi$.
+```
+
+::: {.hint}
+Setze in $p = \frac{2\pi}{b}$ ein bzw. stelle nach $b$ um.
+:::
+
+**Aufgabe 7** ★★ 🎵 Sachaufgabe: Stimmgabel
+
+```{math-exercise}
+#| label: k10-sinf-per-7
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: a, b
+#| zufall: |
+#|   n = {220, 262, 294, 330, 349, 392, 440, 494, 523}
+#|   ms = round(1000/n, 2)
+Der Ton einer Stimmgabel lässt sich mit $s(t) = 0{,}5 \cdot \sin(2\pi \cdot {{n}} \cdot t)$ beschreiben ($t$ in Sekunden).
+
+a) Wie viele Schwingungen macht sie in einer Sekunde? _[{{n}}]
+
+b) Wie lange dauert eine Schwingung in Millisekunden? Runde auf zwei Nachkommastellen: _[{{ms}}] ms
+#| loesung
+$p = \frac{2\pi}{2\pi \cdot {{n}}} = \frac{1}{ {{n}} }\,\text{s}$. Also ${{n}}$ Schwingungen pro Sekunde, jede dauert $\frac{1000}{ {{n}} } \approx {{ms}}\,\text{ms}$.
+```
+
+::: {.hint}
+Bestimme zuerst die Periode in Sekunden: $p = \frac{2\pi}{b}$.
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k10-sinf-per-8
+#| field-labels: a, b
+$f(x) = \sin(3x)$ im Bereich $0 \le x \le 4\pi$.
+
+a) Wie viele ganze Perioden passen hinein? _[6]
+
+b) Wie viele Nullstellen hat $f$ dort (Ränder mitgezählt)? _[13]
+```
+
+::: {.hint}
+Berechne die Periode. Wie viele Nullstellen kommen je Periode neu dazu, und was ist mit dem Anfang?
+:::
+
+::: {.solution}
+a) $p = \frac{2}{3}\pi$, und $4\pi : \frac{2}{3}\pi = 6$. b) Je Periode 2 Nullstellen, dazu die am Ende: $6 \cdot 2 + 1 = 13$.
+:::

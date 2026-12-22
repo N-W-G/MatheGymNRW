@@ -1,109 +1,532 @@
 ---
-title: "Die Sinusfunktion"
-description: "Sinus am Einheitskreis, Periode und Amplitude."
+title: "Einheitskreis, Bogenmaß und Sinuskurve"
+description: "Sinus am Einheitskreis, Winkel im Bogenmaß und der Graph von sin x."
 engine: markdown
 ---
 
+Ein Riesenrad dreht sich, das Meer steigt und fällt, eine Saite schwingt: Vieles wiederholt sich regelmäßig. Um solche Vorgänge zu beschreiben, braucht man den Sinus auch für Winkel über $90°$ und eine neue Art, Winkel zu messen.
+
+## 1 · Der Sinus am Einheitskreis
+
+Der **Einheitskreis** ist ein Kreis mit Radius 1 um den Ursprung. Ein Punkt $P$ startet rechts bei $(1|0)$ und wandert **gegen den Uhrzeigersinn** um den Winkel $\alpha$. Im rechtwinkligen Dreieck ist die Hypotenuse dann 1 lang, also ist die Gegenkathete genau $\sin\alpha$.
+
+{{< include _svg/einheitskreis.html >}}
+
 ::: {.merke}
-- Am **Einheitskreis** ist $\sin\alpha$ die y-Koordinate des Punktes zum Winkel $\alpha$.
-- Im **Bogenmaß**: $360° = 2\pi$, $180° = \pi$, $90° = \frac{\pi}{2}$.
-- $f(x) = a \cdot \sin(b \cdot x)$: **Amplitude** $|a|$ (größter Ausschlag), **Periode** $p = \frac{2\pi}{b}$.
+- $\sin\alpha$ ist die **y-Koordinate** des Punktes $P$ auf dem Einheitskreis.
+- Oberhalb der x-Achse ist $\sin\alpha \gt 0$, darunter $\sin\alpha \lt 0$.
+- $\sin(180° - \alpha) = \sin\alpha$ und $\sin(180° + \alpha) = -\sin\alpha$.
 :::
 
-Verändere $a$ und $b$ unter **Parameter** und beobachte Amplitude und Periode.
+### Vorgemacht
 
-```{plotter}
-#| bereich: -1, 13, -3.5, 3.5
-#| hoehe: 340
-#| skizze: false
-#| parameter: f
-f(x) = a*sin(b*x) | a = 2, b = 1
+::: {.schrittweise titel="Sinus eines großen Winkels"}
+Bestimme $\sin 210°$, ohne Taschenrechner. Du weißt: $\sin 30° = 0{,}5$.
+
+::: {.schritt frage="Wo liegt der Punkt P?"}
+$210° = 180° + 30°$. $P$ liegt links unten, also unterhalb der x-Achse.
+:::
+
+::: {.schritt frage="Welches Vorzeichen hat der Sinus?"}
+Die y-Koordinate ist negativ.
+:::
+
+::: {.schritt frage="Wie groß ist der Abstand zur x-Achse?"}
+Genauso groß wie bei $30°$, nämlich $0{,}5$. Also $\sin 210° = -0{,}5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Vorzeichen
+
+```{math-exercise}
+#| label: k10-sinf-kreis-1
+#| mode: string
+#| field-labels: a, b, c
+#| zufall: |
+#|   u = 10..170 schritt 10
+#|   v = 190..350 schritt 10
+#|   w = {20, 70, 140, 180, 220, 280, 340}
+#|   za = ">"
+#|   zb = "<"
+#|   zc = w == 180 and "=" or (w < 180 and ">" or "<")
+Größer, kleiner oder gleich null? Entscheide ohne Taschenrechner.
+
+a) $\sin {{u}}°$ _[{{za}}] $0$
+
+b) $\sin {{v}}°$ _[{{zb}}] $0$
+
+c) $\sin {{w}}°$ _[{{zc}}] $0$
+#| loesung
+Zwischen $0°$ und $180°$ liegt der Punkt über der x-Achse, zwischen $180°$ und $360°$ darunter, bei $180°$ genau darauf. Deshalb: a) bei ${{u}}°$ „{{za}}“, b) bei ${{v}}°$ „{{zb}}“, c) bei ${{w}}°$ „{{zc}}“.
 ```
 
-## Deine Aufgaben
+::: {.hint}
+Liegt der Punkt über, unter oder auf der x-Achse?
+:::
 
-**Aufgabe 1:** Rechne ins Bogenmaß um (als Vielfaches von $\pi$, gib den Faktor an).
+**Aufgabe 2** ★ Besondere Punkte
+
+```{math-exercise}
+#| label: k10-sinf-kreis-2
+#| field-labels: a, b, c, d
+Lies am Einheitskreis ab.
+
+a) $\sin 90° =$ _[1]
+
+b) $\sin 180° =$ _[0]
+
+c) $\sin 270° =$ _[-1]
+
+d) $\sin 360° =$ _[0]
+```
+
+::: {.hint}
+Stell dir vor, wo $P$ nach einer Viertel-, halben, Dreiviertel- und ganzen Drehung steht.
+:::
+
+::: {.solution}
+$P$ steht bei $(0|1)$, $(-1|0)$, $(0|-1)$ und $(1|0)$. Die y-Koordinaten sind $1$, $0$, $-1$ und $0$.
+:::
+
+**Aufgabe 3** ★★ Gleicher Sinus
+
+```{math-exercise}
+#| label: k10-sinf-kreis-3
+#| zufall: |
+#|   a = 5..85
+Gesucht ist ein Winkel $\beta$ zwischen $90°$ und $180°$ mit $\sin\beta = \sin {{a}}°$.
+
+$\beta =$ _[{{180-a}}]°
+#| loesung
+Gleiche Höhe an der y-Achse gespiegelt: $\beta = 180° - {{a}}° = {{180-a}}°$.
+```
+
+::: {.hint}
+Spiegele den Punkt an der y-Achse.
+:::
+
+**Aufgabe 4** ★★ Ein Wert, drei Winkel
+
+```{math-exercise}
+#| label: k10-sinf-kreis-4
+#| field-labels: a, b, c
+#| zufall: |
+#|   i = 1..6
+#|   al = ({10, 20, 40, 50, 70, 80})[i]
+#|   s = ({0.174, 0.342, 0.643, 0.766, 0.94, 0.985})[i]
+Es ist $\sin {{al}}° \approx {{s}}$. Gib ohne Taschenrechner an:
+
+a) $\sin {{180-al}}° \approx$ _[{{s}}]
+
+b) $\sin {{180+al}}° \approx$ _[{{-s}}]
+
+c) $\sin {{360-al}}° \approx$ _[{{-s}}]
+#| loesung
+Alle drei Punkte sind gleich weit von der x-Achse entfernt: a) oben, also ${{s}}$. b) und c) unten, also ${{-s}}$.
+```
+
+::: {.hint}
+Überlege bei jedem Winkel, ob der Punkt über oder unter der x-Achse liegt. Die Höhe bleibt dem Betrag nach gleich.
+:::
+
+**Aufgabe 5** ★★★ Rückwärts
+
+```{math-exercise}
+#| label: k10-sinf-kreis-5
+#| mode: numeric
+#| tolerance: 0.1
+#| field-labels: a kleiner, a größer, b kleiner, b größer
+Gib jeweils beide Winkel zwischen $0°$ und $360°$ an, den kleineren zuerst. Runde auf eine Nachkommastelle, wenn nötig.
+
+a) $\sin\alpha = -0{,}5$: _[210]° und _[330]°
+
+b) $\sin\alpha = 0{,}8$: _[53.1]° und _[126.9]°
+```
+
+::: {.hint}
+Zeichne eine waagerechte Gerade in der passenden Höhe: Sie schneidet den Kreis zweimal. Für b) hilft $\sin^{-1}$ (Rechner auf DEG).
+:::
+
+::: {.solution}
+a) $\sin 30° = 0{,}5$, unter der Achse: $180° + 30° = 210°$ und $360° - 30° = 330°$. b) $\sin^{-1}(0{,}8) \approx 53{,}1°$, dazu $180° - 53{,}1° = 126{,}9°$.
+:::
+
+**Aufgabe 6** ★★ 🚲 Sachaufgabe: Ventil am Rad
+
+```{math-exercise}
+#| label: k10-sinf-kreis-6
+#| zufall: |
+#|   r = 20..30 schritt 2
+#|   al = {30, 90, 150, 210, 270, 330}
+#|   h = (al == 90 and r) or (al == 270 and -r) or (al < 180 and r//2) or -(r//2)
+Am Hinterrad eines Fahrrads sitzt das Ventil ${{r}}\,\text{cm}$ von der Achse entfernt. Es startet auf Höhe der Achse und hat sich um ${{al}}°$ gedreht (gegen den Uhrzeigersinn). Wie hoch liegt es **über** der Achse? Liegt es darunter, gib eine negative Zahl an.
+
+Höhe: _[{{h}}] cm
+#| loesung
+Höhe $= {{r}} \cdot \sin {{al}}° = {{h}}\,\text{cm}$.
+```
+
+::: {.hint}
+Am Kreis mit Radius $r$ ist alles $r$-mal so groß wie am Einheitskreis.
+:::
+
+## 2 · Das Bogenmaß
+
+Statt in Grad kann man einen Winkel durch die **Länge des Bogens** messen, den $P$ auf dem Einheitskreis zurücklegt (im Bild grün). Der ganze Umfang ist $2\pi \cdot 1 = 2\pi$. Eine volle Drehung $360°$ entspricht also $2\pi$.
+
+::: {.merke}
+- $180° = \pi$, $360° = 2\pi$, $90° = \frac{\pi}{2}$.
+- Grad → Bogenmaß: $x = \alpha \cdot \frac{\pi}{180°}$.
+- Bogenmaß → Grad: $\alpha = x \cdot \frac{180°}{\pi}$.
+:::
+
+Beim Bogenmaß schreibst du kein Einheitenzeichen. Oft gibt man Vielfache von $\pi$ an: Dann steht das $\pi$ schon hinter dem Feld, und du trägst nur die Zahl davor ein (Bruch wie `3/4`).
+
+### Vorgemacht
+
+::: {.schrittweise titel="Umrechnen in beide Richtungen"}
+Rechne $135°$ ins Bogenmaß und $\frac{2\pi}{3}$ in Grad um.
+
+::: {.schritt frage="Welcher Anteil von 180° ist 135°?"}
+$\frac{135}{180} = \frac{3}{4}$
+:::
+
+::: {.schritt frage="Wie heißt das Bogenmaß?"}
+$135° = \frac{3}{4}\pi$
+:::
+
+::: {.schritt frage="Und rückwärts: Was setzt du für π ein?"}
+Für $\pi$ setzt du $180°$ ein: $\frac{2}{3} \cdot 180° = 120°$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
 
 ```{math-exercise}
 #| label: k10-sin-1
 #| mode: numeric
 #| field-labels: a, b, c
-a) $180° = $ _[1] $\pi$
+a) $180° =$ _[1] $\pi$
+
 b) $90° =$ _[0.5] $\pi$
+
 c) $270° =$ _[1.5] $\pi$
 ```
 
 ::: {.hint}
-$180° = \pi$.
+Welcher Anteil oder welches Vielfache von $180°$ ist der Winkel?
 :::
 
 ::: {.solution}
-a) $\pi$ b) $\frac{\pi}{2}$ c) $\frac{3\pi}{2}$
+a) $\pi$, also Faktor 1. b) $\frac{90}{180} = 0{,}5$. c) $\frac{270}{180} = 1{,}5$.
 :::
 
-**Aufgabe 2:** Amplitude und Periode von $f(x) = 3\sin(2x)$? (Periode als Vielfaches von $\pi$)
+**Aufgabe 2** ★ Ins Bogenmaß
 
 ```{math-exercise}
-#| label: k10-sin-2
-#| mode: numeric
-#| field-labels: Amplitude, Periode
-Amplitude: _[3]
-Periode: _[1] $\pi$
+#| label: k10-sinf-bogen-2
+#| zufall: |
+#|   d = {20, 30, 36, 40, 45, 60, 72, 120, 150, 210, 225, 240, 300, 315, 330}
+#|   g = ggT(d, 180)
+#|   z = d//g
+#|   n = 180//g
+#|   bedingung: n > 1
+Gib als Vielfaches von $\pi$ an.
+
+${{d}}° =$ _[{{z}}/{{n}}] $\pi$
+#| loesung
+$\frac{ {{d}} }{180} = \frac{ {{z}} }{ {{n}} }$, also ${{d}}° = \frac{ {{z}} }{ {{n}} }\pi$.
 ```
 
 ::: {.hint}
-$p = \frac{2\pi}{2}$.
+Teile den Winkel durch $180°$ und kürze.
+:::
+
+**Aufgabe 3** ★★ Ins Gradmaß
+
+```{math-exercise}
+#| label: k10-sinf-bogen-3
+#| field-labels: a, b
+#| zufall: |
+#|   m = {3, 4, 5, 6}
+#|   a = 1..11
+#|   n = {9, 10, 12, 18}
+#|   b = 1..17
+#|   bedingung: ggT(a, m) == 1
+#|   bedingung: a < 2*m
+#|   bedingung: ggT(b, n) == 1
+#|   bedingung: b < 2*n
+a) $\frac{ {{a}} }{ {{m}} }\pi =$ _[{{a*180//m}}]°
+
+b) $\frac{ {{b}} }{ {{n}} }\pi =$ _[{{b*180//n}}]°
+#| loesung
+a) $\frac{ {{a}} }{ {{m}} } \cdot 180° = {{a*180//m}}°$. b) $\frac{ {{b}} }{ {{n}} } \cdot 180° = {{b*180//n}}°$.
+```
+
+::: {.hint}
+$\pi$ entspricht $180°$.
+:::
+
+**Aufgabe 4** ★★ Mit Dezimalzahlen
+
+```{math-exercise}
+#| label: k10-sinf-bogen-4
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: a, b
+#| zufall: |
+#|   d = 25..335 schritt 5
+#|   y = 0.4..5.8 schritt 0.2
+#|   x = round(d*pi/180, 2)
+#|   g = round(y*180/pi, 1)
+a) ${{d}}°$ im Bogenmaß, auf zwei Nachkommastellen: _[{{x}}]
+
+b) Das Bogenmaß ${{y|1}}$ in Grad, auf eine Nachkommastelle: _[{{g}}]°
+#| loesung
+a) ${{d}} \cdot \frac{\pi}{180} \approx {{x}}$. b) ${{y|1}} \cdot \frac{180°}{\pi} \approx {{g}}°$.
+```
+
+::: {.hint}
+a) mal $\pi$, durch $180$. b) mal $180$, durch $\pi$.
+:::
+
+**Aufgabe 5** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k10-sinf-bogen-5
+#| mode: numeric
+#| tolerance: 0.05
+#| field-labels: a, b, c
+Jana schreibt: „$60° = 60\pi$, und der Bogen dazu auf einem Kreis mit Radius $5\,\text{cm}$ ist $5 \cdot 60\pi \approx 942\,\text{cm}$.“ Der Bogen wäre viel länger als der ganze Kreis. Korrigiere.
+
+a) $60° =$ _[1/3] $\pi$
+
+b) Bogenlänge auf dem Kreis mit $r = 5\,\text{cm}$, auf eine Nachkommastelle: _[5.2] cm
+
+c) Auf demselben Kreis ist ein anderer Bogen $12\,\text{cm}$ lang. Gib den Winkel im Bogenmaß an: _[2.4]
+```
+
+::: {.hint}
+Auf einem Kreis mit Radius $r$ ist der Bogen $r$-mal so lang wie auf dem Einheitskreis.
 :::
 
 ::: {.solution}
-Amplitude 3, Periode $\pi$.
+a) $60° = \frac{1}{3}\pi$. b) $b = r \cdot x = 5 \cdot \frac{\pi}{3} \approx 5{,}2\,\text{cm}$. c) $x = \frac{b}{r} = \frac{12}{5} = 2{,}4$.
 :::
 
-**Aufgabe 3:** Wo hat $\sin x$ im Intervall $[0; 2\pi]$ ihren höchsten Punkt? (Vielfaches von $\pi$)
+**Aufgabe 6** ★★ 🕒 Sachaufgabe: Minutenzeiger
+
+```{math-exercise}
+#| label: k10-sinf-bogen-6
+#| mode: numeric
+#| tolerance: 1%
+#| field-labels: a, b
+#| zufall: |
+#|   r = 30..60 schritt 5
+#|   t = {5, 10, 20, 25, 40, 50}
+#|   x = round(pi*t/30, 2)
+#|   w = round(r*pi*t/30, 1)
+Der Minutenzeiger einer Bahnhofsuhr ist ${{r}}\,\text{cm}$ lang. Er läuft ${{t}}$ Minuten.
+
+a) Überstrichener Winkel im Bogenmaß: _[{{x}}] (auf zwei Nachkommastellen)
+
+b) Weg der Zeigerspitze auf eine Nachkommastelle (rechne mit dem ungerundeten Winkel): _[{{w}}] cm
+#| loesung
+a) $\frac{ {{t}} }{60} \cdot 2\pi \approx {{x}}$. b) ${{r}} \cdot \frac{ {{t}} }{60} \cdot 2\pi \approx {{w}}\,\text{cm}$ (mit ungerundetem Winkel).
+```
+
+::: {.hint}
+60 Minuten sind eine volle Drehung, also $2\pi$. Bogenlänge = Radius mal Winkel im Bogenmaß.
+:::
+
+## 3 · Die Sinuskurve
+
+Trägt man zu jedem Winkel $x$ (im Bogenmaß) die Höhe $\sin x$ auf, entsteht die **Sinuskurve**. Nach einer vollen Drehung beginnt alles von vorn. Die x-Achse ist hier mit Vielfachen von $\pi$ beschriftet.
+
+{{< include _svg/sinus.html >}}
+
+Im Plotter kannst du unter **Werte durchgehen** einen Punkt auf der Kurve verschieben. Dort sind die x-Werte Dezimalzahlen: $\pi \approx 3{,}14$ und $2\pi \approx 6{,}28$.
+
+```{plotter}
+#| bereich: -1, 13, -1.6, 1.6
+#| hoehe: 340
+#| skizze: false
+#| werte: f
+f(x) = sin(x)
+```
+
+::: {.merke}
+$f(x) = \sin x$ hat die **Periode** $2\pi$: $\sin(x + 2\pi) = \sin x$.
+
+- Nullstellen: $0,\ \pi,\ 2\pi,\ \ldots$
+- Hochpunkte bei $\frac{\pi}{2}$ (Wert $1$), Tiefpunkte bei $\frac{3\pi}{2}$ (Wert $-1$), dann alle $2\pi$ wieder.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Alle Stellen mit einem bestimmten Wert"}
+Für welche $x$ zwischen $0$ und $2\pi$ ist $\sin x = 0{,}5$?
+
+::: {.schritt frage="Welcher Winkel in Grad passt?"}
+$\sin 30° = 0{,}5$, im Bogenmaß $x_1 = \frac{\pi}{6}$.
+:::
+
+::: {.schritt frage="Gibt es eine zweite Stelle?"}
+Ja, die Kurve ist in der ersten Hälfte symmetrisch zu $\frac{\pi}{2}$: $x_2 = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Höchster Punkt
 
 ```{math-exercise}
 #| label: k10-sin-3
 #| mode: numeric
+Wo liegt im Bereich von $0$ bis $2\pi$ der höchste Punkt von $\sin x$?
+
 $x =$ _[0.5] $\pi$
 ```
 
 ::: {.hint}
-Bei $90°$.
+Schau dir die Kurve an.
 :::
 
 ::: {.solution}
-$x = \frac{\pi}{2}$.
+Der höchste Punkt liegt bei $x = 0{,}5\pi = \frac{\pi}{2}$.
 :::
 
-**Aufgabe 4:** Ein Riesenrad hat $20\,\text{m}$ Radius, die Achse ist $22\,\text{m}$ hoch. Wie hoch ist eine Gondel höchstens und mindestens?
+**Aufgabe 2** ★ Nullstellen und Tiefpunkt
 
 ```{math-exercise}
-#| label: k10-sin-4
-#| field-labels: max, min
-max: _[42] m
-min: _[2] m
+#| label: k10-sinf-kurve-2
+#| field-labels: a, b, c
+Betrachte $\sin x$ für $0 \le x \le 2\pi$.
+
+a) Nullstelle zwischen $0$ und $2\pi$ (nicht am Rand): $x =$ _[1] $\pi$
+
+b) Tiefpunkt: $x =$ _[3/2] $\pi$
+
+c) Funktionswert dort: _[-1]
 ```
 
 ::: {.hint}
-$h(t) = 22 + 20\sin(\ldots)$.
+Lies an der Kurve ab, wo sie die x-Achse kreuzt und wo sie ganz unten ist.
 :::
 
 ::: {.solution}
-$42\,\text{m}$ und $2\,\text{m}$.
+a) $x = 1 \cdot \pi$. b) $x = \frac{3}{2}\pi$. c) $\sin\frac{3\pi}{2} = -1$.
 :::
 
-**Aufgabe 5:** ⭐ Für welches $b$ hat $\sin(bx)$ die Periode $4\pi$?
+**Aufgabe 3** ★★ Über oder unter der Achse?
 
 ```{math-exercise}
-#| label: k10-sin-5
+#| label: k10-sinf-kurve-3
+#| mode: string
+#| field-labels: a, b
+#| zufall: |
+#|   a = 1..13
+#|   b = 1..9
+#|   bedingung: a != 7
+#|   bedingung: b != 5
+#|   za = a < 7 and ">" or "<"
+#|   zb = b < 5 and ">" or "<"
+Vergleiche mit null.
+
+a) $\sin\left(\frac{ {{a}} }{7}\pi\right)$ _[{{za}}] $0$
+
+b) $\sin\left(\frac{ {{b}} }{5}\pi\right)$ _[{{zb}}] $0$
+#| loesung
+a) Der Faktor $\frac{ {{a}} }{7}$ entscheidet: Ergebnis „{{za}}“. b) Faktor $\frac{ {{b}} }{5}$: Ergebnis „{{zb}}“.
+```
+
+::: {.hint}
+Zwischen $0$ und $\pi$ liegt die Kurve oben, zwischen $\pi$ und $2\pi$ unten.
+:::
+
+**Aufgabe 4** ★★ Periode nutzen
+
+```{math-exercise}
+#| label: k10-sinf-kurve-4
+#| zufall: |
+#|   n = {3, 4, 6}
+#|   z = 1..11
+#|   k = 1..3
+#|   bedingung: ggT(z, n) == 1
+#|   bedingung: z < 2*n
+#|   c = z + 2*n*k
+Welche Stelle $x$ zwischen $0$ und $2\pi$ hat denselben Sinuswert, weil sie um volle Perioden verschoben ist?
+
+$\sin\left(\frac{ {{c}} }{ {{n}} }\pi\right) = \sin x$ mit $x =$ _[{{z}}/{{n}}] $\pi$
+#| loesung
+$\frac{ {{c}} }{ {{n}} }\pi - {{k}} \cdot 2\pi = \frac{ {{z}} }{ {{n}} }\pi$.
+```
+
+::: {.hint}
+Ziehe so oft $2\pi$ ab, bis du zwischen $0$ und $2\pi$ landest. Schreibe $2\pi$ mit demselben Nenner.
+:::
+
+**Aufgabe 5** ★★★ Gleichung lösen
+
+```{math-exercise}
+#| label: k10-sinf-kurve-5
+#| field-labels: x1, x2
+Für welche $x$ zwischen $0$ und $2\pi$ ist $\sin x = -0{,}5$? Kleinere Stelle zuerst, als Bruch.
+
+$x_1 =$ _[7/6] $\pi$
+
+$x_2 =$ _[11/6] $\pi$
+```
+
+::: {.hint}
+Die Kurve ist nur in der zweiten Hälfte negativ. Nutze $\sin\frac{\pi}{6} = 0{,}5$.
+:::
+
+::: {.solution}
+$x_1 = \pi + \frac{\pi}{6} = \frac{7}{6}\pi$ und $x_2 = 2\pi - \frac{\pi}{6} = \frac{11}{6}\pi$.
+:::
+
+**Aufgabe 6** ★★ 🌊 Sachaufgabe: Boje
+
+```{math-exercise}
+#| label: k10-sinf-kurve-6
 #| mode: numeric
-$b =$ _[0.5]
+#| tolerance: 0.01
+#| field-labels: a, b, c
+Eine Boje schaukelt. Ihre Höhe über der Ruhelage (in Metern) ist nach $t$ Sekunden ungefähr $h(t) = \sin t$ (Bogenmaß).
+
+a) Nach wie vielen Sekunden ist sie zum ersten Mal ganz oben? Auf zwei Nachkommastellen: _[1.57] s
+
+b) Wie lange dauert eine komplette Schwingung? _[6.28] s
+
+c) Wie oft ist sie in den ersten $13$ Sekunden ganz oben? _[2] mal
 ```
 
 ::: {.hint}
-$\frac{2\pi}{b} = 4\pi$.
+Hochpunkte liegen bei $\frac{\pi}{2}$ und dann immer eine Periode später.
 :::
 
 ::: {.solution}
-$b = \frac12$.
+a) $\frac{\pi}{2} \approx 1{,}57\,\text{s}$. b) $2\pi \approx 6{,}28\,\text{s}$. c) Bei $1{,}57\,\text{s}$ und $7{,}85\,\text{s}$; der nächste wäre erst bei $14{,}14\,\text{s}$: also 2 mal.
+:::
+
+**Aufgabe 7** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k10-sinf-kurve-7
+Wie viele Lösungen hat die Gleichung $\sin x = 0{,}3$ im Bereich $0 \le x \le 10\pi$?
+
+_[10] Lösungen
+```
+
+::: {.hint}
+Zähle zuerst die Lösungen in einer Periode.
+:::
+
+::: {.solution}
+In jeder Periode wird der Wert $0{,}3$ zweimal erreicht. $10\pi$ sind 5 Perioden, also $5 \cdot 2 = 10$ Lösungen.
 :::
