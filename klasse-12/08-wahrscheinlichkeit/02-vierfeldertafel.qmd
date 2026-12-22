@@ -1,0 +1,499 @@
+---
+title: "Vierfeldertafel, bedingte Wahrscheinlichkeit, Unabhängigkeit"
+description: "Daten ordnen, Bedingungen umdrehen und Unabhängigkeit prüfen."
+engine: markdown
+---
+
+Zwei Merkmale zugleich – etwa „geimpft“ und „erkrankt“ – lassen sich in einer **Vierfeldertafel** ordnen. Damit sieht man auch, wie stark eine Bedingung die Wahrscheinlichkeit verändert.
+
+## 1 · Vierfeldertafel
+
+::: {.merke}
+| | $B$ | $\overline B$ | Summe |
+|---|---|---|---|
+| $A$ | $A \cap B$ | $A \cap \overline B$ | $A$ |
+| $\overline A$ | $\overline A \cap B$ | $\overline A \cap \overline B$ | $\overline A$ |
+| Summe | $B$ | $\overline B$ | gesamt |
+
+Zeilen und Spalten addieren sich zu den Randsummen.
+:::
+
+### Vorgemacht
+
+Von 100 Befragten treiben 60 Sport ($S$), 45 schlafen gut ($G$), 33 tun beides.
+
+::: {.schrittweise titel="Tafel ausfüllen"}
+Gegeben: gesamt 100, $S = 60$, $G = 45$, $S \cap G = 33$.
+
+::: {.schritt frage="Welches Feld lässt sich zuerst ausrechnen?"}
+$S \cap \overline G = 60 - 33 = 27$
+:::
+
+::: {.schritt}
+$\overline S \cap G = 45 - 33 = 12$
+:::
+
+::: {.schritt}
+$\overline S = 40$, also $\overline S \cap \overline G = 40 - 12 = 28$. Probe: $33 + 27 + 12 + 28 = 100$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Felder ergänzen
+
+```{math-exercise}
+#| label: k12-wahr-vf-1
+#| field-labels: nur A, nur B, weder noch
+#| zufall: |
+#|   s = 20..50
+#|   x = 10..40
+#|   y = 10..40
+#|   z = 10..40
+#|   a = s + x
+#|   b = s + y
+#|   n = s + x + y + z
+Von {{n}} Haushalten haben {{a}} ein Fahrrad ($A$), {{b}} ein Auto ($B$) und {{s}} beides.
+
+nur Fahrrad: _[{{x}}], nur Auto: _[{{y}}], keins von beiden: _[{{z}}]
+#| loesung
+nur Fahrrad ${{a}} - {{s}} = {{x}}$, nur Auto ${{b}} - {{s}} = {{y}}$, keins ${{n}} - {{s}} - {{x}} - {{y}} = {{z}}$.
+```
+
+::: {.hint}
+Ziehe „beides“ von den Randsummen ab.
+:::
+
+**Aufgabe 2** ★ Aus Prozentangaben
+
+```{math-exercise}
+#| label: k12-wahr-vf-2
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: A ohne B, weder noch
+#| zufall: |
+#|   a = {40, 50, 60, 70}
+#|   b = {30, 40, 50}
+#|   s = {10, 15, 20}
+#|   x = (a - s)/100
+#|   z = (100 - a - b + s)/100
+#|   bedingung: z > 0
+Es gilt $P(A) = {{a/100}}$, $P(B) = {{b/100}}$ und $P(A \cap B) = {{s/100}}$.
+
+$P(A \cap \overline B) =$ _[{{x}}]
+
+$P(\overline A \cap \overline B) =$ _[{{z}}]
+#| loesung
+$P(A \cap \overline B) = {{a/100}} - {{s/100}} = {{x}}$ und $P(\overline A \cap \overline B) = 1 - {{a/100}} - {{b/100}} + {{s/100}} = {{z}}$.
+```
+
+::: {.hint}
+Zeichne die Tafel mit Gesamtsumme 1.
+:::
+
+**Aufgabe 3** ★★ Vereinigung
+
+```{math-exercise}
+#| label: k12-wahr-vf-3
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {35, 45, 55, 65}
+#|   b = {20, 30, 40}
+#|   w = {10, 15, 20, 25}
+#|   s = a + b + w - 100
+#|   bedingung: s > 0
+#|   bedingung: s < b
+#|   y = s/100
+In einer Stadt haben {{a}} % der Haushalte ein Streaming-Abo ($A$), {{b}} % ein Zeitungs-Abo ($B$), {{w}} % haben keines von beiden.
+
+$P(A \cap B) =$ _[{{y}}] (Dezimalzahl)
+#| loesung
+$P(A \cup B) = 1 - {{w/100}} = {{(100-w)/100}}$. $P(A \cap B) = P(A) + P(B) - P(A \cup B) = {{y}}$.
+```
+
+::: {.hint}
+Wie groß ist der Anteil mit mindestens einem Abo?
+:::
+
+**Aufgabe 4** ★★ 🚲 Verkehrszählung
+
+```{math-exercise}
+#| label: k12-wahr-vf-4
+#| field-labels: E-Bikes mit Helm, Räder ohne Helm
+#| zufall: |
+#|   n = {200, 300, 400}
+#|   e = {20, 30, 40}
+#|   h = {60, 70, 80}
+#|   k = {40, 50}
+#|   E = n*e//100
+#|   eh = E*h//100
+#|   N = n - E
+#|   nh = N*k//100
+#|   y = (E - eh) + (N - nh)
+Bei einer Zählung fahren {{n}} Räder vorbei, {{e}} % davon sind E-Bikes. Von den E-Bike-Fahrenden tragen {{h}} % einen Helm, von den übrigen {{k}} %.
+
+E-Bikes mit Helm: _[{{eh}}], Räder ohne Helm (beide Sorten): _[{{y}}]
+#| loesung
+E-Bikes: {{E}}, davon mit Helm {{eh}}. Andere Räder: {{N}}, mit Helm {{nh}}. Ohne Helm: ${{E-eh}} + {{N-nh}} = {{y}}$.
+```
+
+::: {.hint}
+Rechne erst die Anzahl der E-Bikes aus.
+:::
+
+**Aufgabe 5** ★★★ Widerspruch erkennen
+
+```{math-exercise}
+#| label: k12-wahr-vf-5
+#| mode: string_ci
+#| field-labels: A, B, C
+Welche Angaben können zu einer Vierfeldertafel gehören? Antworte je mit **ja** oder **nein**.
+
+A: $P(A) = 0{,}5$, $P(B) = 0{,}7$, $P(A \cap B) = 0{,}1$: _[nein]
+
+B: $P(A) = 0{,}3$, $P(B) = 0{,}4$, $P(A \cap B) = 0$: _[ja]
+
+C: $P(A) = 0{,}2$, $P(B) = 0{,}6$, $P(A \cap B) = 0{,}3$: _[nein]
+```
+
+::: {.hint}
+Jedes der vier Felder muss mindestens 0 sein.
+:::
+
+::: {.solution}
+A: „weder noch“ wäre $1 - 0{,}5 - 0{,}7 + 0{,}1 = -0{,}1$. B: möglich. C: $A \cap B$ kann nicht größer als $A$ sein.
+:::
+
+## 2 · Bedingte Wahrscheinlichkeit
+
+$P_A(B)$ ist die Wahrscheinlichkeit von $B$, **wenn man schon weiß**, dass $A$ eingetreten ist. Man betrachtet nur noch die Zeile (oder Spalte) von $A$.
+
+::: {.merke}
+$$P_A(B) = \frac{P(A \cap B)}{P(A)}$$
+
+Achtung: $P_A(B)$ und $P_B(A)$ sind meist verschieden.
+:::
+
+### Vorgemacht
+
+Ein Schnelltest: 2 % von 10 000 Personen sind krank. Kranke testen zu 95 % positiv, Gesunde zu 4 % (Fehlalarm). Wie wahrscheinlich ist man krank, wenn der Test positiv ist?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Mit absoluten Häufigkeiten"}
+Krank: 200, gesund: 9 800.
+
+::: {.schritt frage="Wie viele sind positiv?"}
+Krank und positiv: $200 \cdot 0{,}95 = 190$. Gesund und positiv: $9800 \cdot 0{,}04 = 392$. Zusammen 582.
+:::
+
+::: {.schritt}
+$P_{\text{positiv}}(\text{krank}) = \frac{190}{582} \approx 0{,}33$
+:::
+
+::: {.warum}
+Es gibt viel mehr Gesunde als Kranke. Deshalb stammen viele positive Tests aus Fehlalarmen.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Als ein Ausdruck: `0.02*0.95/(0.02*0.95+0.98*0.04)`. Ergebnis ungefähr $0{,}3265$. Gibst du Brüche ein, liefert {{< tr dezimal >}} den Dezimalwert.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe die Funktion `krank_wenn_positiv`: `p` ist der Anteil Kranker, `sens` die Trefferquote bei Kranken, `fehl` die Fehlalarmquote bei Gesunden (alle als Dezimalzahl).
+
+```{py-exercise}
+#| label: k12-wahr-py-test
+def krank_wenn_positiv(p, sens, fehl):
+    krank_und_positiv = p * sens
+    # berechne alle Positiven und dann die bedingte Wahrscheinlichkeit
+    return krank_und_positiv
+
+print(krank_wenn_positiv(0.02, 0.95, 0.04))
+
+## TESTS ##
+assert abs(krank_wenn_positiv(0.02, 0.95, 0.04) - 190/582) < 1e-9, "Beispiel aus dem Vorgemacht"
+assert abs(krank_wenn_positiv(0.5, 0.9, 0.1) - 0.9) < 1e-9, "Hälfte krank: 0,9"
+assert abs(krank_wenn_positiv(0.01, 1, 0) - 1) < 1e-9, "Ohne Fehlalarm ist ein positiver Test sicher"
+```
+::::
+
+:::: {.py-frei}
+Wie wirkt die Häufigkeit der Krankheit? Das Programm zählt hier nur die Fehlalarme unter 10 000 Personen.
+
+```{pyodide-python}
+for anteil in [0.001, 0.01, 0.1, 0.5]:
+    gesund = 10000 * (1 - anteil)
+    print("Anteil krank", anteil, "-> Fehlalarme:", round(gesund * 0.04))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Aus der Tafel ablesen
+
+```{math-exercise}
+#| label: k12-wahr-bed-1
+#| zufall: |
+#|   s = 10..30
+#|   x = 10..30
+#|   y = 10..30
+#|   z = 10..30
+#|   a = s + x
+#|   b = s + y
+#|   n = s + x + y + z
+Von {{n}} Personen fahren {{a}} mit dem Bus ($A$), {{b}} hören unterwegs Musik ($B$), {{s}} tun beides.
+
+$P_A(B) =$ _[{{s}}/{{a}}]
+#| loesung
+Nur die Busfahrenden zählen: $P_A(B) = \frac{ {{s}} }{ {{a}} }$.
+```
+
+::: {.hint}
+Grundmenge sind nur die Personen, die zu $A$ gehören.
+:::
+
+**Aufgabe 7** ★ Formel anwenden
+
+```{math-exercise}
+#| label: k12-wahr-bed-2
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   a = {40, 50, 80}
+#|   k = {20, 30, 40, 60, 70}
+#|   s = a*k/100
+Es gilt $P(A) = {{a/100}}$ und $P(A \cap B) = {{s/100}}$.
+
+$P_A(B) =$ _[{{k/100}}]
+#| loesung
+$P_A(B) = \frac{ {{s/100}} }{ {{a/100}} } = {{k/100}}$
+```
+
+::: {.hint}
+Teile den Schnitt durch die Wahrscheinlichkeit der Bedingung.
+:::
+
+**Aufgabe 8** ★★ Umgedreht
+
+```{math-exercise}
+#| label: k12-wahr-bed-3
+#| field-labels: P_A(B), P_B(A)
+#| zufall: |
+#|   s = 12..30
+#|   x = 5..40
+#|   y = 5..40
+#|   bedingung: x != y
+In einer Befragung gilt: {{s}} Personen haben $A$ und $B$, {{x}} nur $A$, {{y}} nur $B$.
+
+$P_A(B) =$ _[{{s}}/{{s+x}}], $\;P_B(A) =$ _[{{s}}/{{s+y}}]
+#| loesung
+$P_A(B) = \frac{ {{s}} }{ {{s+x}} }$, $P_B(A) = \frac{ {{s}} }{ {{s+y}} }$ – die Grundmengen sind verschieden.
+```
+
+::: {.hint}
+Wer gehört jeweils zur Bedingung?
+:::
+
+**Aufgabe 9** ★★ 📦 Zwei Maschinen
+
+```{math-exercise}
+#| label: k12-wahr-bed-4
+#| mode: numeric
+#| tolerance: 0.0001
+#| field-labels: P(defekt), Anteil von Maschine 1
+#| zufall: |
+#|   m = {40, 60, 70}
+#|   f = {2, 3, 4}
+#|   g = {5, 6, 8}
+#|   d = (m*f + (100-m)*g)/10000
+#|   y = m*f/10000/d
+Maschine 1 fertigt {{m}} % aller Teile und davon sind {{f}} % defekt. Bei Maschine 2 (Rest) sind {{g}} % defekt.
+
+$P(\text{Teil defekt}) =$ _[{{d}}]
+
+Wie wahrscheinlich stammt ein **defektes** Teil von Maschine 1? _[{{round(y,4)}}] (4 Nachkommastellen)
+#| loesung
+$P(D) = {{m/100}} \cdot {{f/100}} + {{(100-m)/100}} \cdot {{g/100}} = {{d}}$, $P_D(M_1) = \frac{ {{m*f/10000}} }{ {{d}} } \approx {{round(y,4)}}$
+```
+
+::: {.hint}
+Addiere die defekten Teile beider Maschinen, dann ist „defekt“ die Bedingung.
+:::
+
+**Aufgabe 10** ★★★ Aussage deuten
+
+Beim Schnelltest gilt mit $K$ = krank und $T$ = positiv getestet: $P_K(T) = 0{,}95$ und $P_T(K) = 0{,}33$.
+
+```{math-exercise}
+#| label: k12-wahr-bed-5
+#| mode: string_ci
+#| field-labels: erste Aussage, zweite Aussage
+A: Von 100 Kranken werden etwa 95 positiv getestet. $\quad$ B: Von 100 positiv Getesteten sind etwa 95 krank. $\quad$ C: Von 100 positiv Getesteten sind etwa 33 krank. $\quad$ D: Von 100 Personen sind 33 krank.
+
+Was bedeutet $0{,}95$? _[A]
+
+Was bedeutet $0{,}33$? _[C]
+```
+
+::: {.hint}
+Der Index nennt die Gruppe, die man betrachtet.
+:::
+
+::: {.solution}
+A und C.
+:::
+
+## 3 · Stochastische Unabhängigkeit
+
+Weiß man, dass $A$ eingetreten ist, und ändert das die Wahrscheinlichkeit von $B$ nicht, dann sind $A$ und $B$ **unabhängig**.
+
+::: {.merke}
+$A$ und $B$ sind unabhängig $\Leftrightarrow P(A \cap B) = P(A) \cdot P(B)$ $\Leftrightarrow P_A(B) = P(B)$ (falls $P(A) \gt 0$).
+:::
+
+### Vorgemacht
+
+$P(A) = 0{,}4$, $P(B) = 0{,}5$, $P(A \cap B) = 0{,}2$. Sind $A$ und $B$ unabhängig?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Produkt prüfen"}
+$P(A) \cdot P(B) = 0{,}4 \cdot 0{,}5 = 0{,}2$
+
+::: {.schritt frage="Was folgt aus dem Vergleich?"}
+Das ist genau $P(A \cap B)$, also unabhängig.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Du kannst die Gleichheit als Aussage eintippen: `0.4*0.5=0.2`. Der CAS antwortet mit `true` oder `false`. Bei gerundeten Werten aus echten Daten vergleichst du die beiden Zahlen selbst.
+:::
+
+::::: {.weg-python}
+:::: {.py-frei}
+Bei Kommazahlen nie mit `==` vergleichen, sondern den Abstand prüfen. Führe das Programm aus.
+
+```{pyodide-python}
+print(0.1 * 0.3 == 0.03)
+
+p_a, p_b, p_ab = 0.1, 0.3, 0.03
+print(abs(p_a * p_b - p_ab) < 1e-9)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Schnittmenge bei Unabhängigkeit
+
+```{math-exercise}
+#| label: k12-wahr-unab-1
+#| mode: numeric
+#| tolerance: 0.0001
+#| zufall: |
+#|   a = {20, 30, 40, 50, 60, 70, 80}
+#|   b = {15, 25, 35, 45, 55}
+#|   y = a*b/10000
+$A$ und $B$ sind unabhängig mit $P(A) = {{a/100}}$ und $P(B) = {{b/100}}$.
+
+$P(A \cap B) =$ _[{{y}}]
+#| loesung
+$P(A \cap B) = {{a/100}} \cdot {{b/100}} = {{y}}$
+```
+
+::: {.hint}
+Bei Unabhängigkeit gilt die Produktregel.
+:::
+
+**Aufgabe 12** ★ Prüfen
+
+```{math-exercise}
+#| label: k12-wahr-unab-2
+#| mode: string_ci
+#| zufall: |
+#|   a = {20, 40, 60}
+#|   b = {40, 60, 80}
+#|   d = {0, 0, 4, -4}
+#|   s = a*b//100 + d
+#|   h = d == 0 and "ja" or "nein"
+Es gilt $P(A) = {{a/100}}$, $P(B) = {{b/100}}$, $P(A \cap B) = {{s/100}}$.
+
+Sind $A$ und $B$ unabhängig? (**ja** / **nein**) _[{{h}}]
+#| loesung
+$P(A) \cdot P(B) = {{a*b/10000}}$, verglichen mit $P(A \cap B) = {{s/100}}$: {{h}}.
+```
+
+::: {.hint}
+Vergleiche das Produkt mit dem Schnitt.
+:::
+
+**Aufgabe 13** ★★ Mindestens eines
+
+```{math-exercise}
+#| label: k12-wahr-unab-3
+#| mode: numeric
+#| tolerance: 0.0001
+#| zufall: |
+#|   a = {10, 20, 30, 40}
+#|   b = {15, 25, 50, 60}
+#|   y = (100*a + 100*b - a*b)/10000
+Zwei Server fallen unabhängig voneinander mit {{a}} % bzw. {{b}} % Wahrscheinlichkeit an einem Tag aus.
+
+$P(\text{mindestens ein Server fällt aus}) =$ _[{{y}}] (Dezimalzahl)
+#| loesung
+$1 - (1 - {{a/100}}) \cdot (1 - {{b/100}}) = {{y}}$
+```
+
+::: {.hint}
+Gegenereignis: beide laufen.
+:::
+
+**Aufgabe 14** ★★ 🏀 Freiwürfe
+
+```{math-exercise}
+#| label: k12-wahr-unab-4
+#| field-labels: P_A(B), P(B), Differenz
+Eine Spielerin hat bei je zwei Freiwürfen diese Bilanz aus 100 Versuchen: erster und zweiter getroffen 56-mal, nur der erste 14-mal, nur der zweite 24-mal, keiner 6-mal. $A$: erster Wurf trifft, $B$: zweiter trifft.
+
+$P_A(B) =$ _[0.8] (Dezimalzahl mit Punkt oder Komma)
+
+$P(B) =$ _[0.8]
+
+$P_A(B) - P(B) =$ _[0]
+
+Überlege: Was sagt diese Differenz über die Unabhängigkeit?
+```
+
+::: {.hint}
+Bilde zuerst die Randsummen.
+:::
+
+::: {.solution}
+$P(A) = 0{,}7$, $P_A(B) = \frac{56}{70} = 0{,}8$, $P(B) = \frac{56 + 24}{100} = 0{,}8$: unabhängig.
+:::
+
+**Aufgabe 15** ★★★ Unabhängig oder unvereinbar?
+
+```{math-exercise}
+#| label: k12-wahr-unab-5
+#| mode: string_ci
+#| field-labels: 1., 2.
+$A$ und $B$ haben beide eine Wahrscheinlichkeit größer als 0 und können **nicht gleichzeitig** eintreten.
+
+1. $P(A \cap B)$ ist: _[0]
+
+2. Sind $A$ und $B$ unabhängig? (**ja** / **nein**) _[nein]
+```
+
+::: {.hint}
+Vergleiche mit dem Produkt $P(A) \cdot P(B)$.
+:::
+
+::: {.solution}
+$P(A \cap B) = 0$, aber $P(A) \cdot P(B) \gt 0$. Also abhängig: Tritt $A$ ein, ist $B$ unmöglich.
+:::

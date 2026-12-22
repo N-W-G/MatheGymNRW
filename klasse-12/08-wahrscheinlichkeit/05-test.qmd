@@ -1,0 +1,158 @@
+---
+title: "Test: Wahrscheinlichkeitsrechnung"
+description: "Klausurtraining zum Themenfeld – ohne Hilfen, mit Note."
+test: klassenarbeit
+zeit: 40
+engine: markdown
+---
+
+::: {.lp-test}
+
+**Aufgabe 1 – Mit Zurücklegen** (2 P.)
+
+Eine Urne enthält 3 rote und 7 schwarze Kugeln. Es wird zweimal mit Zurücklegen gezogen. Gib die Wahrscheinlichkeiten als Dezimalzahl an.
+
+```{math-exercise}
+#| label: k12-wahr-test-1
+#| thema: klasse-12/08-wahrscheinlichkeit/01-mehrstufig
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: zweimal rot, mindestens einmal rot
+zweimal rot: _[0.09]
+
+mindestens einmal rot: _[0.51]
+```
+
+::: {.solution}
+$0{,}3^2 = 0{,}09$ und $1 - 0{,}7^2 = 0{,}51$.
+:::
+
+**Aufgabe 2 – Ohne Zurücklegen** (2 P.)
+
+In einer Kiste liegen 9 Akkus, 3 davon sind leer. Zwei werden zufällig entnommen. Gib Brüche an.
+
+```{math-exercise}
+#| label: k12-wahr-test-2
+#| thema: klasse-12/08-wahrscheinlichkeit/01-mehrstufig
+#| field-labels: beide leer, genau einer leer
+beide leer: _[1/12]
+
+genau einer leer: _[1/2]
+```
+
+::: {.solution}
+$\frac39 \cdot \frac28 = \frac1{12}$ und $2 \cdot \frac39 \cdot \frac68 = \frac12$.
+:::
+
+**Aufgabe 3 – Vierfeldertafel** (3 P.)
+
+Von 150 Gästen bestellen 90 ein Getränk, 60 ein Dessert und 36 beides.
+
+```{math-exercise}
+#| label: k12-wahr-test-3
+#| thema: klasse-12/08-wahrscheinlichkeit/02-vierfeldertafel
+#| field-labels: nur Getränk, nur Dessert, nichts
+nur Getränk: _[54], nur Dessert: _[24], weder noch: _[36]
+```
+
+::: {.solution}
+$90 - 36 = 54$, $60 - 36 = 24$, $150 - 54 - 24 - 36 = 36$.
+:::
+
+**Aufgabe 4 – Bedingte Wahrscheinlichkeit und Unabhängigkeit** (3 P.)
+
+Es gilt $P(A) = 0{,}4$, $P(B) = 0{,}5$ und $P(A \cap B) = 0{,}3$.
+
+```{math-exercise}
+#| label: k12-wahr-test-4
+#| thema: klasse-12/08-wahrscheinlichkeit/02-vierfeldertafel
+#| field-labels: P_A(B), P_B(A), Produkt
+$P_A(B) =$ _[0.75], $\;P_B(A) =$ _[0.6] (Dezimalzahlen)
+
+Zur Prüfung auf Unabhängigkeit: $P(A) \cdot P(B) =$ _[0.2]
+```
+
+::: {.solution}
+$\frac{0{,}3}{0{,}4} = 0{,}75$, $\frac{0{,}3}{0{,}5} = 0{,}6$; $0{,}4 \cdot 0{,}5 = 0{,}2 \neq 0{,}3$, also nicht unabhängig.
+:::
+
+**Aufgabe 5 – Sachaufgabe: Filter** (2 P.)
+
+20 % aller Mails sind Werbung. Ein Filter markiert 90 % der Werbemails und irrtümlich 5 % der übrigen.
+
+```{math-exercise}
+#| label: k12-wahr-test-5
+#| thema: klasse-12/08-wahrscheinlichkeit/02-vierfeldertafel
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: markiert, Werbung wenn markiert
+Anteil markierter Mails: _[0.22]
+
+Wahrscheinlichkeit, dass eine markierte Mail Werbung ist (3 Nachkommastellen): _[0.8182]
+```
+
+::: {.solution}
+$0{,}2 \cdot 0{,}9 + 0{,}8 \cdot 0{,}05 = 0{,}22$; $\frac{0{,}18}{0{,}22} \approx 0{,}818$.
+:::
+
+**Aufgabe 6 – Erwartungswert** (2 P.)
+
+Bei einem Spiel erhält man $12\,€$ mit Wahrscheinlichkeit 0,15 und $3\,€$ mit Wahrscheinlichkeit 0,4, sonst nichts. Der Einsatz ist $4\,€$.
+
+```{math-exercise}
+#| label: k12-wahr-test-6
+#| thema: klasse-12/08-wahrscheinlichkeit/03-erwartungswert
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: erwarteter Gewinn, fairer Einsatz
+erwarteter Gewinn (Auszahlung minus Einsatz): _[-1] €
+
+fairer Einsatz: _[3] €
+```
+
+::: {.solution}
+$E(\text{Auszahlung}) = 1{,}8 + 1{,}2 = 3$, Gewinn $3 - 4 = -1$.
+:::
+
+**Aufgabe 7 – Standardabweichung** (3 P.)
+
+$X$ nimmt $2$, $4$ und $10$ mit den Wahrscheinlichkeiten 0,5, 0,3 und 0,2 an.
+
+```{math-exercise}
+#| label: k12-wahr-test-7
+#| thema: klasse-12/08-wahrscheinlichkeit/04-streuung
+#| mode: numeric
+#| tolerance: 0.01
+#| field-labels: E(X), V(X), sigma
+$E(X) =$ _[4.2], $\;V(X) =$ _[9.16], $\;\sigma \approx$ _[3.03] (2 Nachkommastellen)
+```
+
+::: {.solution}
+$E = 1 + 1{,}2 + 2 = 4{,}2$; $V = 4{,}84 \cdot 0{,}5 + 0{,}04 \cdot 0{,}3 + 33{,}64 \cdot 0{,}2 = 9{,}16$; $\sigma \approx 3{,}03$.
+:::
+
+**Aufgabe 8 – Simulation deuten** (2 P.)
+
+```text
+Versuche:          10000
+Treffer "Pasch":    1703
+```
+
+```{math-exercise}
+#| label: k12-wahr-test-8
+#| thema: klasse-12/08-wahrscheinlichkeit/01-mehrstufig
+#| mode: numeric
+#| tolerance: 0.0001
+#| field-labels: relative Häufigkeit, exakte Wahrscheinlichkeit
+Es wurden zwei faire Würfel geworfen (Pasch = gleiche Augenzahl).
+
+relative Häufigkeit: _[0.1703]
+
+exakte Wahrscheinlichkeit (als Bruch): _[1/6]
+```
+
+::: {.solution}
+$\frac{1703}{10000} = 0{,}1703$ und $\frac{6}{36} = \frac16$.
+:::
+
+:::

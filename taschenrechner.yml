@@ -86,6 +86,11 @@ befehle:
     befehl: 'binomCdf({1},{2},{3},{4})'
     menue: 'menu → Wahrscheinlichkeit → Verteilungen → Binomial Cdf'
     unsicher: 'Menüweg'
+  randint:
+    argumente: 'von; bis; Anzahl'
+    befehl: 'randInt({1},{2},{3})'
+    menue: 'menu → Wahrscheinlichkeit → Zufall → Ganzzahl'
+    unsicher: 'Menüweg'
   normcdf:
     argumente: 'untere Grenze; obere Grenze; μ; σ'
     befehl: 'normCdf({1},{2},{3},{4})'
