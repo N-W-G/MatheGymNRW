@@ -1,0 +1,258 @@
+---
+title: "Pythagoras und Koordinaten"
+description: "Wiederholung: Satz des Pythagoras, Abstand und Mittelpunkt im Koordinatensystem."
+engine: markdown
+---
+
+Das ist die Grundlage für die Vektorrechnung: Längen und Abstände im Raum berechnest du später mit genau dieser Idee.
+
+## 1 · Satz des Pythagoras
+
+::: {.merke}
+Im rechtwinkligen Dreieck gilt $a^2 + b^2 = c^2$. Dabei ist $c$ die Hypotenuse (gegenüber dem rechten Winkel).
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Raumdiagonale im Quader"}
+Ein Quader ist $2$ cm lang, $3$ cm breit und $6$ cm hoch. Wie lang ist die Raumdiagonale?
+
+::: {.schritt frage="Welches Dreieck liegt am Boden?"}
+Die Bodendiagonale: $e^2 = 2^2 + 3^2 = 13$.
+:::
+
+::: {.schritt frage="Und dann?"}
+$e$ und die Höhe stehen senkrecht: $d^2 = 13 + 6^2 = 49$, also $d = 7$ cm.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Hypotenuse
+
+```{math-exercise}
+#| label: k11-grund-kp-1
+#| zufall: |
+#|   t = {1, 2, 3}
+#|   k = 1..4
+#|   a = k * (t == 1 and 3 or (t == 2 and 5 or 8))
+#|   b = k * (t == 1 and 4 or (t == 2 and 12 or 15))
+#|   c = k * (t == 1 and 5 or (t == 2 and 13 or 17))
+Die Katheten sind ${{a}}$ cm und ${{b}}$ cm lang. Hypotenuse: _[{{c}}] cm
+#| loesung
+$c = \sqrt{ {{a*a}} + {{b*b}} } = {{c}}$ cm
+```
+
+::: {.hint}
+Quadriere, addiere, ziehe die Wurzel.
+:::
+
+**Aufgabe 2** ★★ Kathete
+
+```{math-exercise}
+#| label: k11-grund-kp-2
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = 3..9
+#|   c = 10..15
+#|   b = round(sqrt(c*c - a*a), 2)
+#|   bedingung: b != floor(b)
+Die Hypotenuse ist ${{c}}$ cm lang, eine Kathete ${{a}}$ cm. Runde auf zwei Nachkommastellen.
+
+Andere Kathete: _[{{b}}] cm
+#| loesung
+$b = \sqrt{ {{c*c}} - {{a*a}} } \approx {{b}}$ cm
+```
+
+::: {.hint}
+Gesucht ist eine Kathete, also wird subtrahiert.
+:::
+
+**Aufgabe 3** ★★ Raumdiagonale
+
+```{math-exercise}
+#| label: k11-grund-kp-3
+#| zufall: |
+#|   t = {1, 2, 3, 4}
+#|   k = 1..3
+#|   a = k * (t == 1 and 1 or (t == 2 and 2 or (t == 3 and 2 or 4)))
+#|   b = k * (t == 1 and 2 or (t == 2 and 3 or (t == 3 and 6 or 4)))
+#|   c = k * (t == 1 and 2 or (t == 2 and 6 or (t == 3 and 9 or 7)))
+#|   d = k * (t == 1 and 3 or (t == 2 and 7 or (t == 3 and 11 or 9)))
+Ein Quader hat die Kanten ${{a}}$ cm, ${{b}}$ cm und ${{c}}$ cm. Raumdiagonale: _[{{d}}] cm
+#| loesung
+$d = \sqrt{ {{a*a}} + {{b*b}} + {{c*c}} } = {{d}}$ cm
+```
+
+::: {.hint}
+Rechne in zwei Schritten: erst die Bodendiagonale.
+:::
+
+**Aufgabe 4** ★★★ Rechter Winkel
+
+```{math-exercise}
+#| label: k11-grund-kp-4
+Ein Dreieck hat die Seiten $20$ cm, $21$ cm und $c$ (längste Seite). Wie groß muss $c$ sein, damit es rechtwinklig ist?
+
+$c =$ _[29] cm
+```
+
+::: {.hint}
+Der rechte Winkel liegt der längsten Seite gegenüber.
+:::
+
+::: {.solution}
+$c = \sqrt{400 + 441} = \sqrt{841} = 29$
+:::
+
+**Aufgabe 5** ★★ 📺 Bildschirm
+
+```{math-exercise}
+#| label: k11-grund-kp-5
+#| zufall: |
+#|   b = {89, 111, 122, 145}
+#|   h = {50, 62, 69, 81}
+#|   bedingung: b/h > 1.7 and b/h < 1.85
+#|   d = sqrt(b*b + h*h)
+#|   z = floor(d/2.54 + 0.5)
+Ein Fernseher ist {{b}} cm breit und {{h}} cm hoch. Wie lang ist die Bildschirmdiagonale in Zoll (1 Zoll = 2,54 cm)? Runde auf ganze Zoll.
+
+_[{{z}}] Zoll
+#| loesung
+$d = \sqrt{ {{b}}^2 + {{h}}^2 }$ cm, geteilt durch $2{,}54$ sind das rund ${{z}}$ Zoll.
+```
+
+::: {.hint}
+Erst die Diagonale in Zentimetern, dann umrechnen.
+:::
+
+## 2 · Abstand und Mittelpunkt
+
+::: {.merke}
+- Abstand: $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
+- Mittelpunkt: $M\left(\frac{x_1 + x_2}{2} \,\middle|\, \frac{y_1 + y_2}{2}\right)$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Abstand und Mittelpunkt"}
+Gegeben sind $A(-1 | 2)$ und $B(5 | 10)$.
+
+::: {.schritt frage="Wie weit geht es in x und in y?"}
+$\Delta x = 6$ und $\Delta y = 8$
+:::
+
+::: {.schritt frage="Wie lang ist die Strecke?"}
+$d = \sqrt{36 + 64} = 10$
+:::
+
+::: {.schritt frage="Wo liegt die Mitte?"}
+$M\left(\frac{-1 + 5}{2} \,\middle|\, \frac{2 + 10}{2}\right) = M(2 | 6)$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Mittelpunkt
+
+```{math-exercise}
+#| label: k11-grund-kp-6
+#| field-labels: x, y
+#| zufall: |
+#|   mx = -4..5
+#|   my = -4..5
+#|   dx = 1..5
+#|   dy = 1..5
+#|   x1 = mx - dx
+#|   x2 = mx + dx
+#|   y1 = my + dy
+#|   y2 = my - dy
+$A({{x1}} | {{y1}})$, $B({{x2}} | {{y2}})$
+
+$M($_[{{mx}}] $|$ _[{{my}}]$)$
+#| loesung
+$M({{mx}} | {{my}})$: jeweils die Mittelwerte der Koordinaten.
+```
+
+::: {.hint}
+Bilde für jede Koordinate den Mittelwert.
+:::
+
+**Aufgabe 7** ★★ Abstand
+
+```{math-exercise}
+#| label: k11-grund-kp-7
+#| zufall: |
+#|   t = {1, 2}
+#|   k = 1..3
+#|   a = k * (t == 1 and 3 or 5)
+#|   b = k * (t == 1 and 4 or 12)
+#|   d = k * (t == 1 and 5 or 13)
+#|   x1 = -6..2
+#|   y1 = -6..2
+#|   x2 = x1 + a
+#|   y2 = y1 + b
+Berechne den Abstand von $P({{x1}} | {{y1}})$ und $Q({{x2}} | {{y2}})$.
+
+$d =$ _[{{d}}]
+#| loesung
+$d = \sqrt{ {{a}}^2 + {{b}}^2 } = {{d}}$
+```
+
+::: {.hint}
+Bestimme zuerst die Unterschiede in $x$ und $y$.
+:::
+
+**Aufgabe 8** ★★★ Endpunkt gesucht
+
+```{math-exercise}
+#| label: k11-grund-kp-8
+#| field-labels: x, y
+$M(3 | -1)$ ist der Mittelpunkt von $AB$ mit $A(-2 | 4)$. Bestimme $B$.
+
+$B($_[8] $|$ _[-6]$)$
+```
+
+::: {.hint}
+Von $A$ nach $M$ ist es derselbe Weg wie von $M$ nach $B$.
+:::
+
+::: {.solution}
+$x = 2 \cdot 3 - (-2) = 8$ und $y = 2 \cdot (-1) - 4 = -6$
+:::
+
+**Aufgabe 9** ★★ 🚁 Drohnenflug
+
+```{math-exercise}
+#| label: k11-grund-kp-9
+Auf einer Karte (1 Einheit = 100 m) startet eine Drohne bei $S(1 | 2)$, fliegt geradlinig zu $Z(9 | 17)$ und auf demselben Weg zurück. Wie viele Meter fliegt sie insgesamt?
+
+_[3400] m
+```
+
+::: {.hint}
+Erst den Abstand in Einheiten, dann umrechnen.
+:::
+
+::: {.solution}
+$\sqrt{8^2 + 15^2} = 17$ Einheiten $= 1700$ m, hin und zurück $3400$ m.
+:::
+
+**Aufgabe 10** ⭐ Knobelaufgabe: Gleichschenklig
+
+```{math-exercise}
+#| label: k11-grund-kp-10
+Der Punkt $C$ liegt auf der $x$-Achse und hat von $A(1 | 4)$ und $B(7 | 2)$ denselben Abstand. Bestimme seine $x$-Koordinate.
+
+$x =$ _[3]
+```
+
+::: {.hint}
+Setze die Quadrate der beiden Abstände gleich.
+:::
+
+::: {.solution}
+$(x - 1)^2 + 16 = (x - 7)^2 + 4$ führt auf $12x = 36$, also $x = 3$.
+:::
+

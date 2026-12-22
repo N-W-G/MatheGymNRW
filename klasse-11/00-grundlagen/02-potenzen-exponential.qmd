@@ -1,0 +1,379 @@
+---
+title: "Potenzen und exponentielles Wachstum"
+description: "Wiederholung: Potenzgesetze, negative und gebrochene Exponenten, Exponentialfunktionen."
+engine: markdown
+---
+
+Potenzen brauchst du in der Einführungsphase ständig: bei Potenzfunktionen und beim Ableiten. Brüche tippst du so: `1/8`.
+
+## 1 · Potenzgesetze
+
+::: {.merke}
+- $a^m \cdot a^n = a^{m+n}$ und $a^m : a^n = a^{m-n}$
+- $(a^m)^n = a^{m \cdot n}$
+- $a^n \cdot b^n = (a \cdot b)^n$
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Exponenten zusammenfassen"}
+Vereinfache $\frac{x^5 \cdot x^4}{x^2}$.
+
+::: {.schritt frage="Was passiert im Zähler?"}
+Gleiche Basis, also Exponenten addieren: $x^5 \cdot x^4 = x^9$.
+:::
+
+::: {.schritt frage="Und beim Teilen?"}
+Exponenten subtrahieren: $x^9 : x^2 = x^7$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Mal
+
+```{math-exercise}
+#| label: k11-grund-pot-1
+#| zufall: |
+#|   m = 2..9
+#|   n = 2..9
+$x^{ {{m}} } \cdot x^{ {{n}} } = x^{\square}$
+
+Exponent: _[{{m+n}}]
+#| loesung
+$x^{ {{m}} + {{n}} } = x^{ {{m+n}} }$
+```
+
+::: {.hint}
+Gleiche Basis beim Multiplizieren: Was passiert mit den Exponenten?
+:::
+
+**Aufgabe 2** ★ Geteilt
+
+```{math-exercise}
+#| label: k11-grund-pot-2
+#| zufall: |
+#|   m = 7..15
+#|   n = 2..6
+$a^{ {{m}} } : a^{ {{n}} } = a^{\square}$
+
+Exponent: _[{{m-n}}]
+#| loesung
+$a^{ {{m}} - {{n}} } = a^{ {{m-n}} }$
+```
+
+::: {.hint}
+Beim Dividieren wird subtrahiert.
+:::
+
+**Aufgabe 3** ★★ Potenz einer Potenz
+
+```{math-exercise}
+#| label: k11-grund-pot-3
+#| zufall: |
+#|   m = 2..5
+#|   n = 2..4
+#|   k = 2..7
+$\left(x^{ {{m}} }\right)^{ {{n}} } \cdot x^{ {{k}} } = x^{\square}$
+
+Exponent: _[{{m*n+k}}]
+#| loesung
+$x^{ {{m*n}} } \cdot x^{ {{k}} } = x^{ {{m*n+k}} }$
+```
+
+::: {.hint}
+Zuerst die Klammer, dann das Produkt.
+:::
+
+**Aufgabe 4** ★★ Gleiche Exponenten
+
+```{math-exercise}
+#| label: k11-grund-pot-4
+#| zufall: |
+#|   a = {2, 4, 5}
+#|   b = {5, 25, 50}
+#|   n = {2, 3}
+#|   bedingung: a*b == 10 or a*b == 100
+#|   e = (a*b)^n
+Berechne geschickt: ${{a}}^{ {{n}} } \cdot {{b}}^{ {{n}} }$
+
+Ergebnis: _[{{e}}]
+#| loesung
+${{a}}^{ {{n}} } \cdot {{b}}^{ {{n}} } = {{a*b}}^{ {{n}} } = {{e}}$
+```
+
+::: {.hint}
+Multipliziere erst die Basen.
+:::
+
+**Aufgabe 5** ★★★ Lücke in der Basis
+
+```{math-exercise}
+#| label: k11-grund-pot-5
+#| zufall: |
+#|   m = 3..8
+#|   k = 2..6
+#|   n = 2..9
+#|   e = m + n - k
+#|   bedingung: e > 1
+Bestimme $n$: $\dfrac{x^{ {{m}} } \cdot x^{n} }{x^{ {{k}} } } = x^{ {{e}} }$
+
+$n =$ _[{{n}}]
+#| loesung
+${{m}} + n - {{k}} = {{e}}$, also $n = {{n}}$.
+```
+
+::: {.hint}
+Schreibe eine Gleichung für die Exponenten auf.
+:::
+
+**Aufgabe 6** ★★ 📱 Speicherplatz
+
+```{math-exercise}
+#| label: k11-grund-pot-6
+#| zufall: |
+#|   g = 12..18
+Ein Foto braucht $2^2$ MB. Auf eine Speicherkarte passen $2^{ {{g}} }$ MB. Die Anzahl der Fotos ist $2^{\square}$.
+
+Exponent: _[{{g-2}}]
+#| loesung
+$2^{ {{g}} } : 2^2 = 2^{ {{g-2}} }$
+```
+
+::: {.hint}
+Wie oft passt die Größe eines Fotos in die Karte?
+:::
+
+## 2 · Negative und gebrochene Exponenten
+
+::: {.merke}
+- $a^0 = 1$ und $a^{-n} = \frac{1}{a^n}$ (für $a \neq 0$)
+- $a^{\frac1n} = \sqrt[n]{a}$ und $a^{\frac{m}{n} } = \sqrt[n]{a^m}$ (für $a \geq 0$)
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Potenzen umschreiben"}
+Berechne $16^{\frac34}$.
+
+::: {.schritt frage="Was bedeutet der Nenner 4?"}
+Die vierte Wurzel: $\sqrt[4]{16} = 2$.
+:::
+
+::: {.schritt frage="Und der Zähler 3?"}
+Danach hoch 3 nehmen: $2^3 = 8$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Negativer Exponent
+
+```{math-exercise}
+#| label: k11-grund-pot-7
+#| zufall: |
+#|   a = {2, 3, 4, 5, 10}
+#|   n = {2, 3}
+#|   v = a^n
+${{a}}^{-{{n}}} =$ _[1/{{v}}]
+#| loesung
+${{a}}^{-{{n}}} = \frac{1}{ {{a}}^{ {{n}} } } = \frac{1}{ {{v}} }$
+```
+
+::: {.hint}
+Ein negativer Exponent führt zum Kehrwert.
+:::
+
+**Aufgabe 8** ★★ Wurzel als Potenz
+
+```{math-exercise}
+#| label: k11-grund-pot-8
+#| zufall: |
+#|   b = 2..6
+#|   n = {2, 3}
+#|   w = b^n
+${{w}}^{\frac{1}{ {{n}} } } =$ _[{{b}}]
+#| loesung
+$\sqrt[{{n}}]{ {{w}} } = {{b}}$, denn ${{b}}^{ {{n}} } = {{w}}$.
+```
+
+::: {.hint}
+Welche Zahl ergibt, mit dem Nenner potenziert, die Basis?
+:::
+
+**Aufgabe 9** ★★ Bruch im Exponenten
+
+```{math-exercise}
+#| label: k11-grund-pot-9
+#| zufall: |
+#|   b = 2..5
+#|   n = {2, 3}
+#|   m = {2, 3}
+#|   bedingung: m != n
+#|   w = b^n
+#|   e = b^m
+${{w}}^{\frac{ {{m}} }{ {{n}} } } =$ _[{{e}}]
+#| loesung
+Erst die Wurzel: ${{b}}$, dann potenzieren: ${{b}}^{ {{m}} } = {{e}}$.
+```
+
+::: {.hint}
+Erst die Wurzel ziehen, dann potenzieren.
+:::
+
+**Aufgabe 10** ★★ Ableiten vorbereiten
+
+```{math-exercise}
+#| label: k11-grund-pot-10
+#| field-labels: a, b
+#| zufall: |
+#|   n = 2..7
+#|   k = 2..6
+Schreibe als Potenz von $x$: $\dfrac{1}{x^{ {{n}} } } = x^{\square}$ und $\sqrt[{{k}}]{x} = x^{\square}$
+
+Exponenten: _[{{-n}}] und _[1/{{k}}]
+#| loesung
+$\frac{1}{x^{ {{n}} } } = x^{-{{n}}}$ und $\sqrt[{{k}}]{x} = x^{\frac{1}{ {{k}} } }$
+```
+
+::: {.hint}
+Bruch: negativer Exponent. Wurzel: Bruch im Exponenten.
+:::
+
+**Aufgabe 11** ★★★ Fehler finden
+
+```{math-exercise}
+#| label: k11-grund-pot-11
+Tom schreibt: $2^{-3} \cdot 2^{5} = 2^{-15}$. Berechne den richtigen Wert.
+
+_[4]
+```
+
+::: {.hint}
+Prüfe, welches Potenzgesetz hier gilt.
+:::
+
+::: {.solution}
+Exponenten addieren, nicht multiplizieren: $2^{-3+5} = 2^2 = 4$.
+:::
+
+## 3 · Exponentialfunktionen
+
+::: {.merke}
+- $f(x) = a \cdot b^x$: $a$ ist der Anfangswert, $b$ der Wachstumsfaktor.
+- Zunahme um $p\,\%$ je Schritt: $b = 1 + \frac{p}{100}$, Abnahme: $b = 1 - \frac{p}{100}$.
+- $b > 1$: Wachstum, $0 < b < 1$: Zerfall.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Funktion aus zwei Werten"}
+Für $f(x) = a \cdot b^x$ gilt $f(0) = 5$ und $f(2) = 45$ mit $b > 0$.
+
+::: {.schritt frage="Was verrät f(0)?"}
+$f(0) = a \cdot b^0 = a$, also $a = 5$.
+:::
+
+::: {.schritt frage="Und f(2)?"}
+$5 \cdot b^2 = 45$, also $b^2 = 9$ und $b = 3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ Gleichung
+
+```{math-exercise}
+#| label: k11-grund-fg-3
+Löse $2^x = 32$.
+
+$x =$ _[5]
+```
+
+::: {.hint}
+Schreibe $32$ als Potenz von $2$.
+:::
+
+::: {.solution}
+$32 = 2^5$, also $x = 5$.
+:::
+
+**Aufgabe 13** ★ Funktionswert
+
+```{math-exercise}
+#| label: k11-grund-pot-12
+#| zufall: |
+#|   a = 2..9
+#|   b = {2, 3}
+#|   x = 2..4
+#|   y = a * b^x
+$f(x) = {{a}} \cdot {{b}}^x$
+
+$f({{x}}) =$ _[{{y}}]
+#| loesung
+$f({{x}}) = {{a}} \cdot {{b}}^{ {{x}} } = {{y}}$
+```
+
+::: {.hint}
+Erst potenzieren, dann multiplizieren.
+:::
+
+**Aufgabe 14** ★★ Wachstumsfaktor
+
+```{math-exercise}
+#| label: k11-grund-pot-13
+#| zufall: |
+#|   p = {2, 3, 4, 5, 8, 12, 15, 25, 40}
+#|   t = {1, 2}
+#|   wort = t == 1 and "wächst" or "schrumpft"
+#|   b = round(t == 1 and 1 + p/100 or 1 - p/100, 2)
+Ein Bestand {{wort}} jedes Jahr um {{p}} %. Wachstumsfaktor: $b =$ _[{{b}}]
+#| loesung
+$b = {{b}}$
+```
+
+::: {.hint}
+Zu $100\,\%$ kommt etwas dazu oder es wird etwas weggenommen.
+:::
+
+**Aufgabe 15** ★★★ Funktion bestimmen
+
+```{math-exercise}
+#| label: k11-grund-pot-14
+#| zufall: |
+#|   a = 2..8
+#|   b = 2..6
+#|   y = a*b*b
+Für $f(x) = a \cdot b^x$ mit $b > 0$ gilt $f(0) = {{a}}$ und $f(2) = {{y}}$.
+
+$b =$ _[{{b}}]
+#| loesung
+$b^2 = \frac{ {{y}} }{ {{a}} } = {{b*b}}$, also $b = {{b}}$.
+```
+
+::: {.hint}
+Aus $f(0)$ kennst du $a$.
+:::
+
+**Aufgabe 16** ★★ 🚗 Wertverlust
+
+```{math-exercise}
+#| label: k11-grund-pot-15
+#| mode: numeric
+#| tolerance: 1
+#| zufall: |
+#|   a = {18000, 20000, 24000, 30000}
+#|   p = {10, 12, 15, 20}
+#|   f = round(1 - p/100, 2)
+#|   w = floor(a * f^3 + 0.5)
+Ein Auto kostet neu {{a}} € und verliert jedes Jahr {{p}} % seines Werts. Was ist es nach 3 Jahren wert? Runde auf ganze Euro.
+
+_[{{w}}] €
+#| loesung
+${{a}} \cdot {{f}}^3 \approx {{w}}$ €
+```
+
+::: {.hint}
+Jedes Jahr wird mit demselben Faktor multipliziert.
+:::
+

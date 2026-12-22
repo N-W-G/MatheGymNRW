@@ -1,78 +1,453 @@
 ---
 title: "Funktionen und Gleichungen aus der Sek I"
-description: "Wiederholung: lineare, quadratische und Exponentialfunktionen, Gleichungen lösen."
+description: "Wiederholung: lineare und quadratische Funktionen, lineare und quadratische Gleichungen."
 engine: markdown
 ---
 
-Die Einführungsphase baut auf allem auf, was du zu Funktionen kennst. Diese Aufgaben zeigen dir, ob du sicher bist.
+Die Einführungsphase baut auf allem auf, was du über Funktionen und Gleichungen weißt. Hier prüfst du, ob du noch sicher bist. Dezimalzahlen kannst du mit Komma oder Punkt eingeben.
+
+## 1 · Lineare Funktionen
 
 ::: {.merke}
-- linear $f(x) = mx + b$, quadratisch $f(x) = a(x - d)^2 + e$, exponentiell $f(x) = a \cdot b^x$
-- Nullstellen: $f(x) = 0$ lösen; quadratisch mit pq-Formel oder Ausklammern.
+- $f(x) = mx + b$: $m$ ist die Steigung, $b$ der $y$-Achsenabschnitt.
+- Steigung aus zwei Punkten: $m = \frac{y_2 - y_1}{x_2 - x_1}$
+- Nullstelle: $f(x) = 0$ setzen und nach $x$ auflösen.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Gerade durch $(1 \mid 4)$ und $(3 \mid 10)$?
+::: {.schrittweise titel="Gerade durch zwei Punkte"}
+Bestimme die Gleichung der Geraden durch $P(2 | 1)$ und $Q(6 | 9)$.
+
+::: {.schritt frage="Wie steil ist die Gerade?"}
+$m = \frac{9 - 1}{6 - 2} = \frac{8}{4} = 2$
+:::
+
+::: {.schritt frage="Wie findet man b?"}
+Einen Punkt einsetzen: $1 = 2 \cdot 2 + b$, also $b = -3$.
+:::
+
+::: {.schritt frage="Und die Gleichung?"}
+$f(x) = 2x - 3$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Steigung
+
+```{math-exercise}
+#| label: k11-grund-fg-5
+#| zufall: |
+#|   x1 = 0..4
+#|   d = 1..4
+#|   m = {-3, -2, 2, 3, 4}
+#|   y1 = 1..9
+#|   x2 = x1 + d
+#|   y2 = y1 + m*d
+Eine Gerade geht durch $A({{x1}} | {{y1}})$ und $B({{x2}} | {{y2}})$. Steigung: $m =$ _[{{m}}]
+#| loesung
+$m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{ {{y2 - y1}} }{ {{d}} } = {{m}}$
+```
+
+::: {.hint}
+Unterschied der $y$-Werte durch Unterschied der $x$-Werte, in derselben Reihenfolge.
+:::
+
+**Aufgabe 2** ★ Funktionsgleichung
 
 ```{math-exercise}
 #| label: k11-grund-fg-1
 #| vars: x
+Die Gerade geht durch $(1 | 4)$ und $(3 | 10)$.
+
 $f(x) =$ __[3*x + 1]
 ```
 
 ::: {.hint}
-$m = \frac{10 - 4}{3 - 1}$.
+Erst die Steigung berechnen, dann einen Punkt einsetzen.
 :::
 
 ::: {.solution}
-$m = 3$, $b = 1$.
+$m = \frac{10 - 4}{3 - 1} = 3$ und $4 = 3 \cdot 1 + b$, also $b = 1$: $f(x) = 3x + 1$.
 :::
 
-**Aufgabe 2:** Nullstellen von $f(x) = x^2 - x - 6$ (kleinere zuerst).
+**Aufgabe 3** ★★ Nullstelle
 
 ```{math-exercise}
-#| label: k11-grund-fg-2
-#| field-labels: x1, x2
-$x_1 =$ _[-2]
-$x_2 =$ _[3]
+#| label: k11-grund-fg-6
+#| zufall: |
+#|   m = {-5, -4, -3, -2, 2, 3, 4, 5}
+#|   n = -6..6
+#|   bedingung: n != 0
+#|   b = -m*n
+#|   vz = b < 0 and "-" or "+"
+#|   ab = abs(b)
+$f(x) = {{m}}x {{vz}} {{ab}}$
+
+Nullstelle: $x =$ _[{{n}}]
+#| loesung
+${{m}}x {{vz}} {{ab}} = 0$ führt auf ${{m}}x = {{-b}}$, also $x = {{n}}$.
 ```
 
 ::: {.hint}
-pq-Formel mit $p = -1$, $q = -6$.
+Setze den Funktionsterm gleich null.
 :::
 
-::: {.solution}
-$0{,}5 \pm 2{,}5$.
-:::
-
-**Aufgabe 3:** Löse: $2^x = 32$.
+**Aufgabe 4** ★★ Parallele
 
 ```{math-exercise}
-#| label: k11-grund-fg-3
-$x =$ _[5]
+#| label: k11-grund-fg-7
+#| zufall: |
+#|   m = {2, 3, 4, 5}
+#|   px = 2..6
+#|   b = -9..9
+#|   bedingung: b != 1
+#|   py = m*px + b
+Die Gerade $g$ ist parallel zu $f(x) = {{m}}x + 1$ und geht durch $P({{px}} | {{py}})$. Bestimme ihren $y$-Achsenabschnitt.
+
+$b =$ _[{{b}}]
+#| loesung
+Parallel heißt gleiche Steigung. ${{py}} = {{m}} \cdot {{px}} + b$, also $b = {{py}} - {{m*px}} = {{b}}$.
 ```
 
 ::: {.hint}
-$32 = 2^?$
+Parallele Geraden haben dieselbe Steigung.
+:::
+
+**Aufgabe 5** ★★★ Punkt auf der Geraden?
+
+```{math-exercise}
+#| label: k11-grund-fg-8
+Die Punkte $A(0 | -2)$, $B(3 | 7)$ und $C(8 | c)$ liegen auf einer Geraden. Bestimme $c$.
+
+$c =$ _[22]
+```
+
+::: {.hint}
+Bestimme zuerst die Gerade durch $A$ und $B$.
 :::
 
 ::: {.solution}
-$x = 5$.
+$m = 3$, $b = -2$, also $c = 3 \cdot 8 - 2 = 22$.
 :::
 
-**Aufgabe 4:** Bringe $f(x) = x^2 - 6x + 11$ in Scheitelpunktform: Scheitel?
+**Aufgabe 6** ★★ 🚕 Taxifahrt
+
+```{math-exercise}
+#| label: k11-grund-fg-9
+#| zufall: |
+#|   g = {4, 4.5, 5}
+#|   k = {2, 2.5, 3}
+#|   x = 4..15
+#|   p = g + k*x
+Ein Taxi kostet {{g|2}} € Grundgebühr und {{k|2}} € pro Kilometer. Du hast genau {{p|2}} € bezahlt. Wie viele Kilometer bist du gefahren?
+
+_[{{x}}] km
+#| loesung
+${{g}} + {{k}} \cdot x = {{p}}$, also $x = \frac{ {{p - g}} }{ {{k}} } = {{x}}$.
+```
+
+::: {.hint}
+Stelle eine lineare Funktion für den Preis auf und setze den bezahlten Betrag ein.
+:::
+
+## 2 · Parabeln
+
+::: {.merke}
+- Scheitelpunktform $f(x) = a(x - d)^2 + e$ mit Scheitel $S(d | e)$.
+- $a > 0$: nach oben geöffnet, $a < 0$: nach unten. $|a| > 1$: gestreckt.
+- Aus der Normalform kommt man mit der quadratischen Ergänzung zur Scheitelpunktform.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Quadratische Ergänzung"}
+Bringe $f(x) = x^2 + 8x + 10$ in Scheitelpunktform.
+
+::: {.schritt frage="Was muss ergänzt werden?"}
+Die Hälfte von $8$ ist $4$, also $4^2 = 16$ addieren und gleich wieder abziehen: $x^2 + 8x + 16 - 16 + 10$.
+:::
+
+::: {.schritt frage="Wie sieht die Klammer aus?"}
+$f(x) = (x + 4)^2 - 6$
+:::
+
+::: {.schritt frage="Wo liegt der Scheitel?"}
+$S(-4 | -6)$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Scheitel ablesen
+
+```{math-exercise}
+#| label: k11-grund-fg-10
+#| field-labels: x, y
+#| zufall: |
+#|   a = {-3, -2, 2, 3, 4}
+#|   d = -6..6
+#|   e = -8..8
+#|   bedingung: d != 0
+#|   bedingung: e != 0
+#|   vz = d < 0 and "+" or "-"
+#|   ad = abs(d)
+#|   vz2 = e < 0 and "-" or "+"
+#|   ae = abs(e)
+$f(x) = {{a}}(x {{vz}} {{ad}})^2 {{vz2}} {{ae}}$
+
+Scheitel $S($_[{{d}}] $|$ _[{{e}}]$)$
+#| loesung
+$S({{d}} | {{e}})$. Das Vorzeichen in der Klammer dreht sich um.
+```
+
+::: {.hint}
+Achte beim $x$-Wert auf das Vorzeichen in der Klammer.
+:::
+
+**Aufgabe 8** ★★ Ergänzen
 
 ```{math-exercise}
 #| label: k11-grund-fg-4
 #| field-labels: x, y
-$S($_[3]$\mid$_[2]$)$
+Bringe $f(x) = x^2 - 6x + 11$ in Scheitelpunktform und gib den Scheitel an.
+
+$S($_[3] $|$ _[2]$)$
 ```
 
 ::: {.hint}
-Quadratische Ergänzung: $x^2 - 6x + 9 + 2$.
+Halbiere die Zahl vor $x$ und quadriere.
 :::
 
 ::: {.solution}
-$(x - 3)^2 + 2$.
+$f(x) = x^2 - 6x + 9 + 2 = (x - 3)^2 + 2$
 :::
+
+**Aufgabe 9** ★★ Funktionswert
+
+```{math-exercise}
+#| label: k11-grund-fg-11
+#| zufall: |
+#|   a = {-2, -1, 2, 3}
+#|   b = -5..5
+#|   c = 1..9
+#|   x = {-4, -3, -2, 3, 4}
+#|   bedingung: b != 0
+#|   bedingung: abs(b) != 1
+#|   vz = b < 0 and "-" or "+"
+#|   ab = abs(b)
+#|   y = a*x*x + b*x + c
+$f(x) = {{a}}x^2 {{vz}} {{ab}}x + {{c}}$
+
+$f({{x}}) =$ _[{{y}}]
+#| loesung
+$f({{x}}) = {{a}} \cdot ({{x}})^2 {{vz}} {{ab}} \cdot ({{x}}) + {{c}} = {{y}}$
+```
+
+::: {.hint}
+Setze negative Zahlen immer mit Klammer ein. Erst quadrieren, dann malnehmen.
+:::
+
+**Aufgabe 10** ★★★ Streckfaktor gesucht
+
+```{math-exercise}
+#| label: k11-grund-fg-12
+#| zufall: |
+#|   a = {-3, -2, 2, 3}
+#|   d = 1..4
+#|   e = 1..6
+#|   t = {2, 3}
+#|   px = d + t
+#|   py = a*t*t + e
+Eine Parabel hat den Scheitel $S({{d}} | {{e}})$ und geht durch $P({{px}} | {{py}})$. Bestimme $a$ in $f(x) = a(x - d)^2 + e$.
+
+$a =$ _[{{a}}]
+#| loesung
+${{py}} = a \cdot ({{px}} - {{d}})^2 + {{e}}$, also ${{py - e}} = {{t*t}}a$ und $a = {{a}}$.
+```
+
+::: {.hint}
+Setze Scheitel und Punkt ein, dann bleibt nur $a$ unbekannt.
+:::
+
+**Aufgabe 11** ★★ ⚽ Freistoß
+
+```{math-exercise}
+#| label: k11-grund-fg-13
+#| field-labels: Höhe, Stelle
+#| zufall: |
+#|   d = 8..16
+#|   e = {2.5, 3, 3.5, 4, 4.5}
+Die Flugbahn eines Balls wird durch $h(x) = -0{,}05(x - {{d}})^2 + {{e}}$ beschrieben ($x$ und $h$ in Metern). Gib die größte Höhe an und nach wie vielen Metern sie erreicht wird.
+
+Höhe: _[{{e}}] m, Stelle: _[{{d}}] m
+#| loesung
+Der Scheitel $S({{d}} | {{e}})$ ist der höchste Punkt, weil $a < 0$ ist.
+```
+
+::: {.hint}
+Wo ist bei einer nach unten geöffneten Parabel der höchste Punkt?
+:::
+
+## 3 · Quadratische Gleichungen
+
+::: {.merke}
+- $x^2 = c$: $x = \pm\sqrt{c}$
+- Ohne Zahl ohne $x$: ausklammern, Satz vom Nullprodukt.
+- $x^2 + px + q = 0$: $x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}$
+- Steht vor $x^2$ eine Zahl, teile zuerst durch sie.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="pq-Formel"}
+Löse $2x^2 - 4x - 30 = 0$.
+
+::: {.schritt frage="Passt die Form schon?"}
+Nein, vor $x^2$ steht $2$. Durch $2$ teilen: $x^2 - 2x - 15 = 0$.
+:::
+
+::: {.schritt frage="Was sind p und q?"}
+$p = -2$, $q = -15$
+:::
+
+::: {.schritt frage="Und die Lösungen?"}
+$x_{1,2} = 1 \pm \sqrt{1 + 15} = 1 \pm 4$, also $x_1 = -3$ und $x_2 = 5$.
+:::
+:::
+
+### Deine Aufgaben
+
+In diesem Abschnitt kommt immer die **kleinere** Lösung zuerst.
+
+**Aufgabe 12** ★ Ausklammern
+
+```{math-exercise}
+#| label: k11-grund-fg-14
+#| field-labels: x1, x2
+#| zufall: |
+#|   n = {-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9}
+#|   p = -n
+#|   vz = p < 0 and "-" or "+"
+#|   ap = abs(p)
+#|   x1 = min(0, n)
+#|   x2 = max(0, n)
+$x^2 {{vz}} {{ap}}x = 0$
+
+$x_1 =$ _[{{x1}}], $x_2 =$ _[{{x2}}]
+#| loesung
+$x(x {{vz}} {{ap}}) = 0$, also $x = 0$ oder $x = {{n}}$.
+```
+
+::: {.hint}
+Klammere $x$ aus. Ein Produkt ist null, wenn ein Faktor null ist.
+:::
+
+**Aufgabe 13** ★★ Nullstellen
+
+```{math-exercise}
+#| label: k11-grund-fg-2
+#| field-labels: x1, x2
+Bestimme die Nullstellen von $f(x) = x^2 - x - 6$.
+
+$x_1 =$ _[-2], $x_2 =$ _[3]
+```
+
+::: {.hint}
+pq-Formel. Achte auf die Vorzeichen von $p$ und $q$.
+:::
+
+::: {.solution}
+$x_{1,2} = 0{,}5 \pm \sqrt{0{,}25 + 6} = 0{,}5 \pm 2{,}5$
+:::
+
+**Aufgabe 14** ★★ Erst teilen
+
+```{math-exercise}
+#| label: k11-grund-fg-15
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   x1 = -7..3
+#|   x2 = -2..8
+#|   bedingung: x1 < x2
+#|   bedingung: x1 != 0
+#|   bedingung: x2 != 0
+#|   bedingung: x1 + x2 != 0
+#|   p = -(x1+x2)
+#|   q = x1*x2
+#|   bedingung: abs(p) != 1
+#|   b = a*p
+#|   c = a*q
+#|   vz = b < 0 and "-" or "+"
+#|   ab = abs(b)
+#|   vz2 = c < 0 and "-" or "+"
+#|   ac = abs(c)
+${{a}}x^2 {{vz}} {{ab}}x {{vz2}} {{ac}} = 0$
+
+$x_1 =$ _[{{x1}}], $x_2 =$ _[{{x2}}]
+#| loesung
+Durch ${{a}}$ teilen: $p = {{p}}$, $q = {{q}}$. Die pq-Formel liefert $x_1 = {{x1}}$ und $x_2 = {{x2}}$.
+```
+
+::: {.hint}
+Teile die ganze Gleichung durch die Zahl vor $x^2$.
+:::
+
+**Aufgabe 15** ★★★ Anzahl der Lösungen
+
+```{math-exercise}
+#| label: k11-grund-fg-16
+#| zufall: |
+#|   h = 2..9
+#|   p = 2*h
+#|   c = h*h
+Für welchen Wert von $c$ hat $x^2 - {{p}}x + c = 0$ **genau eine** Lösung?
+
+$c =$ _[{{c}}]
+#| loesung
+Genau eine Lösung: Unter der Wurzel steht null, also ${{h}}^2 - c = 0$ und $c = {{c}}$.
+```
+
+::: {.hint}
+Wann liefert die pq-Formel nur einen Wert?
+:::
+
+**Aufgabe 16** ★★ 🌱 Gemüsebeet
+
+```{math-exercise}
+#| label: k11-grund-fg-17
+#| zufall: |
+#|   x = 3..9
+#|   d = 2..6
+#|   A = x*(x+d)
+Ein rechteckiges Beet ist {{d}} m länger als breit und hat eine Fläche von {{A}} m². Wie breit ist es?
+
+_[{{x}}] m
+#| loesung
+$x(x + {{d}}) = {{A}}$ hat die Lösungen ${{x}}$ und ${{-x-d}}$. Eine Breite ist positiv: ${{x}}$ m.
+```
+
+::: {.hint}
+Nenne die Breite $x$ und stelle die Flächengleichung auf.
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Berührt oder schneidet?
+
+```{math-exercise}
+#| label: k11-grund-fg-18
+#| field-labels: b, x
+Für welches $b$ hat die Gerade $g(x) = 4x + b$ mit der Parabel $f(x) = x^2 - 2x + 5$ genau einen gemeinsamen Punkt?
+
+$b =$ _[-4], Stelle: $x =$ _[3]
+```
+
+::: {.hint}
+Setze die Terme gleich und überlege, wann die entstehende Gleichung genau eine Lösung hat.
+:::
+
+::: {.solution}
+$x^2 - 6x + 5 - b = 0$ hat genau eine Lösung, wenn $9 - (5 - b) = 0$, also $b = -4$. Dann ist $x = 3$.
+:::
+

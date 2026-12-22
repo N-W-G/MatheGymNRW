@@ -1,0 +1,139 @@
+---
+title: "Eingangstest: Was bringst du aus der Sek I mit?"
+description: "Wiederholungstest zur Sek I: Funktionen, Gleichungen, Potenzen, Pythagoras und Koordinaten."
+test: eingang
+zeit: 40
+engine: markdown
+---
+
+Hier testest du, was du aus der Sek I für die Einführungsphase mitbringst. Nach der Abgabe siehst du, was du noch einmal wiederholen solltest, ganz ohne Note. Brüche tippst du so: `1/8`. Dezimalzahlen gehen mit Komma oder Punkt. Bei zwei Lösungen kommt die kleinere zuerst. Du hast 40 Minuten, wenn du die Uhr startest.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Lineare Funktion**
+
+```{math-exercise}
+#| label: k11-grund-eingang-1
+#| field-labels: m, b
+#| thema: klasse-8/03-lineare-funktionen/03-gleichung-aufstellen
+Die Gerade $f(x) = mx + b$ geht durch $(2 | 3)$ und $(5 | -6)$.
+
+$m =$ _[-3], $b =$ _[9]
+```
+
+::: {.solution}
+$m = \frac{-9}{3} = -3$ und $3 = -6 + b$
+:::
+
+**Aufgabe 2 – Scheitel einer Parabel**
+
+```{math-exercise}
+#| label: k11-grund-eingang-2
+#| field-labels: x, y
+#| thema: klasse-9/04-quadratische-funktionen/03-normalform
+$g(x) = x^2 + 4x - 1$
+
+Scheitel $S($_[-2] $|$ _[-5]$)$
+```
+
+::: {.solution}
+$g(x) = (x + 2)^2 - 5$
+:::
+
+**Aufgabe 3 – Quadratische Gleichungen**
+
+```{math-exercise}
+#| label: k11-grund-eingang-3
+#| field-labels: a x1, a x2, b x1, b x2
+#| thema: klasse-9/05-quadratische-gleichungen/05-welcher-weg
+a) $x^2 - 3x - 10 = 0$: _[-2] und _[5]
+
+b) $3x^2 - 12x = 0$: _[0] und _[4]
+```
+
+::: {.solution}
+a) pq-Formel: $1{,}5 \pm 3{,}5$ b) $3x(x - 4) = 0$
+:::
+
+**Aufgabe 4 – Potenzgesetze**
+
+```{math-exercise}
+#| label: k11-grund-eingang-4
+#| field-labels: a, b
+#| thema: klasse-9/07-potenzen/02-potenzgesetze
+Gib jeweils den Exponenten an.
+
+a) $x^6 \cdot x^3 = x^{\square}$: _[9]
+
+b) $\left(x^4\right)^2 : x^3 = x^{\square}$: _[5]
+```
+
+::: {.solution}
+a) $6 + 3$ b) $8 - 3$
+:::
+
+**Aufgabe 5 – Besondere Exponenten**
+
+```{math-exercise}
+#| label: k11-grund-eingang-5
+#| field-labels: a, b
+#| thema: klasse-9/07-potenzen/03-negative-rationale-exponenten
+a) $5^{-2} =$ _[1/25]
+
+b) $81^{\frac14} =$ _[3]
+```
+
+::: {.solution}
+a) $\frac{1}{5^2}$ b) $3^4 = 81$
+:::
+
+**Aufgabe 6 – Bakterien**
+
+```{math-exercise}
+#| label: k11-grund-eingang-6
+#| field-labels: Anzahl, Stunden
+#| thema: klasse-10/02-exponentialfunktionen/01-wachstum
+Zu Beginn sind es $200$ Bakterien, ihre Anzahl verdoppelt sich jede Stunde.
+
+Anzahl nach $4$ Stunden: _[3200]
+
+Nach wie vielen Stunden sind es $12800$? _[6]
+```
+
+::: {.solution}
+$200 \cdot 2^4 = 3200$ und $2^t = 64$, also $t = 6$
+:::
+
+**Aufgabe 7 – Rampe**
+
+```{math-exercise}
+#| label: k11-grund-eingang-7
+#| field-labels: Länge
+#| thema: klasse-9/01-pythagoras/02-laengen
+Eine Rampe überwindet $0{,}7$ m Höhe auf $2{,}4$ m waagerechter Strecke. Wie lang ist die schräge Fläche?
+
+_[2.5] m
+```
+
+::: {.solution}
+$\sqrt{0{,}49 + 5{,}76} = \sqrt{6{,}25} = 2{,}5$
+:::
+
+**Aufgabe 8 – Strecke im Koordinatensystem**
+
+```{math-exercise}
+#| label: k11-grund-eingang-8
+#| field-labels: Länge, x, y
+#| thema: klasse-9/01-pythagoras/02-laengen
+$A(-3 | 1)$ und $B(5 | 7)$
+
+Länge der Strecke: _[10]
+
+Mittelpunkt $M($_[1] $|$ _[4]$)$
+```
+
+::: {.solution}
+$\sqrt{64 + 36} = 10$ und $M(1 | 4)$
+:::
+
+:::
