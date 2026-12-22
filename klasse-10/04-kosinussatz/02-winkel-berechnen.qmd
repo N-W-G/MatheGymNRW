@@ -1,0 +1,400 @@
+---
+title: "Winkel und ganze Dreiecke"
+description: "Aus drei Seiten Winkel berechnen und Dreiecke vollständig bestimmen."
+engine: markdown
+---
+
+Bisher kanntest du zwei Seiten und den Winkel dazwischen. Jetzt drehst du die Frage um: **Alle drei Seiten** sind bekannt, gesucht ist ein **Winkel**. Dafür stellst du den Kosinussatz nach dem Kosinus um.
+
+{{< include _svg/sss.html >}}
+
+::: {.merke}
+$$\cos\gamma = \frac{a^2 + b^2 - c^2}{2ab} \qquad \gamma = \cos^{-1}\!\left(\frac{a^2 + b^2 - c^2}{2ab}\right)$$
+Entsprechend $\cos\alpha = \dfrac{b^2 + c^2 - a^2}{2bc}$ und $\cos\beta = \dfrac{a^2 + c^2 - b^2}{2ac}$. Ist der Kosinus **negativ**, ist der Winkel **stumpf**.
+:::
+
+## 3 · Winkel aus drei Seiten
+
+Der gesuchte Winkel liegt immer der Seite gegenüber, deren Quadrat im Zähler mit Minus steht. Taschenrechner im **DEG**-Modus.
+
+### Vorgemacht
+
+::: {.schrittweise titel="Winkel aus drei Seiten"}
+{{< include _svg/sss.html >}}
+
+Ein Dreieck hat die Seiten $a = 6\,\text{cm}$, $b = 7\,\text{cm}$ und $c = 9\,\text{cm}$. Berechne $\gamma$.
+
+::: {.schritt frage="Welcher Winkel gehört zu welcher Seite?"}
+$\gamma$ liegt $c$ gegenüber: $\cos\gamma = \dfrac{a^2 + b^2 - c^2}{2ab}$.
+:::
+
+::: {.schritt frage="Einsetzen"}
+$\cos\gamma = \dfrac{36 + 49 - 81}{2 \cdot 6 \cdot 7} = \dfrac{4}{84} \approx 0{,}0476$.
+:::
+
+::: {.schritt frage="Mit $\cos^{-1}$ den Winkel bestimmen"}
+$\gamma = \cos^{-1}(0{,}0476) \approx 87{,}3°$.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★
+
+{{< include _svg/sss.html >}}
+
+Ein Dreieck hat die Seiten $4$, $5$ und $6$. Wie groß ist der Winkel gegenüber der Seite $6$?
+
+```{math-exercise}
+#| label: k10-kos-3
+#| mode: numeric
+#| tolerance: 0.1
+_[82.8]°
+```
+
+::: {.hint}
+$\cos\gamma = \frac{16 + 25 - 36}{2 \cdot 4 \cdot 5}$.
+:::
+
+::: {.solution}
+$\cos\gamma = 0{,}125$, $\gamma \approx 82{,}8°$.
+:::
+
+**Aufgabe 2** ★ Winkel gegenüber von c
+
+{{< include _svg/sss.html >}}
+
+```{math-exercise}
+#| label: k10-kos-win-2
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..12
+#|   a = ({5, 6, 7, 6, 5, 8, 7, 9, 6, 8, 10, 9})[i]
+#|   b = ({6, 7, 8, 8, 7, 9, 9, 10, 7, 10, 12, 11})[i]
+#|   c = ({7, 8, 9, 9, 8, 11, 10, 12, 9, 11, 13, 13})[i]
+#|   cg = ({0.2, 0.25, 0.2857, 0.1979, 0.1429, 0.1667, 0.2381, 0.2056, 0.0476, 0.2688, 0.3125, 0.1667})[i]
+#|   g = ({78.5, 75.5, 73.4, 78.6, 81.8, 80.4, 76.2, 78.1, 87.3, 74.4, 71.8, 80.4})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne $\gamma$ auf eine Nachkommastelle.
+
+$\gamma \approx$ _[{{g}}]°
+#| loesung
+$\cos\gamma = \dfrac{ {{a}}^2 + {{b}}^2 - {{c}}^2 }{ 2 \cdot {{a}} \cdot {{b}} } \approx {{cg}}$, also $\gamma = \cos^{-1}({{cg}}) \approx {{g}}°$.
+```
+
+::: {.hint}
+Zuerst den Kosinus als Bruch berechnen, dann mit der Umkehrfunktion den Winkel bestimmen.
+:::
+
+**Aufgabe 3** ★★ Stumpfer Winkel
+
+{{< include _svg/stumpf.html >}}
+
+```{math-exercise}
+#| label: k10-kos-win-3
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..12
+#|   a = ({3, 4, 5, 4, 5, 6, 3, 4, 5, 6, 7, 5})[i]
+#|   b = ({4, 5, 6, 6, 7, 7, 5, 5, 8, 9, 8, 6})[i]
+#|   c = ({6, 8, 10, 9, 11, 11, 7, 7, 11, 13, 13, 9})[i]
+#|   cg = ({-0.4583, -0.575, -0.65, -0.6042, -0.6714, -0.4286, -0.5, -0.2, -0.4, -0.4815, -0.5, -0.3333})[i]
+#|   g = ({117.3, 125.1, 130.5, 127.2, 132.2, 115.4, 120, 101.5, 113.6, 118.8, 120, 109.5})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne $\gamma$ auf eine Nachkommastelle.
+
+$\gamma \approx$ _[{{g}}]°
+#| loesung
+$\cos\gamma = \dfrac{ {{a}}^2 + {{b}}^2 - {{c}}^2 }{ 2 \cdot {{a}} \cdot {{b}} } \approx {{cg}}$. Der Kosinus ist negativ, also ist $\gamma = \cos^{-1}({{cg}}) \approx {{g}}°$ stumpf.
+```
+
+::: {.hint}
+Kommt für den Kosinus ein negativer Wert heraus, ist das in Ordnung: Der Winkel ist dann größer als $90°$.
+:::
+
+**Aufgabe 4** ★★ Ein anderer Winkel
+
+{{< include _svg/dreieck.html >}}
+
+```{math-exercise}
+#| label: k10-kos-win-4
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..12
+#|   a = ({6, 7, 8, 9, 10, 5, 11, 12, 6, 7, 10, 9})[i]
+#|   b = ({7, 5, 6, 8, 7, 7, 9, 8, 9, 9, 11, 6})[i]
+#|   c = ({9, 9, 11, 7, 12, 8, 7, 9, 10, 5, 13, 12})[i]
+#|   ca = ({0.746, 0.6333, 0.7045, 0.2857, 0.5536, 0.7857, 0.0714, 0.0069, 0.8056, 0.6333, 0.6643, 0.6875})[i]
+#|   al = ({41.8, 50.7, 45.2, 73.4, 56.4, 38.2, 85.9, 89.6, 36.3, 50.7, 48.4, 46.6})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne $\alpha$ auf eine Nachkommastelle.
+
+$\alpha \approx$ _[{{al}}]°
+#| loesung
+$\alpha$ liegt $a$ gegenüber: $\cos\alpha = \dfrac{ {{b}}^2 + {{c}}^2 - {{a}}^2 }{ 2 \cdot {{b}} \cdot {{c}} } \approx {{ca}}$, also $\alpha \approx {{al}}°$.
+```
+
+::: {.hint}
+Das Quadrat der Seite $a$ steht im Zähler mit Minus, weil $\alpha$ ihr gegenüberliegt.
+:::
+
+**Aufgabe 5** ★★ 🏠 Dachgiebel
+
+{{< include _svg/giebel.html >}}
+
+```{math-exercise}
+#| label: k10-kos-win-5
+#| mode: numeric
+#| tolerance: 0.15
+#| zufall: |
+#|   i = 1..12
+#|   s = ({5, 5, 6, 6, 4, 4.5, 5, 6, 5, 5.5, 6, 5.5})[i]
+#|   g = ({7, 9, 6, 8, 6, 7, 6, 7, 8, 9, 9, 6})[i]
+#|   cs = ({0.02, -0.62, 0.5, 0.1111, -0.125, -0.2099, 0.28, 0.3194, -0.28, -0.3388, -0.125, 0.405})[i]
+#|   sg = ({88.9, 128.3, 60, 83.6, 97.2, 102.1, 73.7, 71.4, 106.3, 109.8, 97.2, 66.1})[i]
+Der Giebel eines Hauses ist ein gleichschenkliges Dreieck mit zwei Dachsparren von je $s = {{s}}\,\text{m}$ und einer Spannweite von $g = {{g}}\,\text{m}$. Wie groß ist der Winkel $\sigma$ am First (an der Spitze)?
+
+$\sigma \approx$ _[{{sg}}]°
+#| loesung
+$\sigma$ liegt $g$ gegenüber: $\cos\sigma = \dfrac{ {{s}}^2 + {{s}}^2 - {{g}}^2 }{ 2 \cdot {{s}} \cdot {{s}} } \approx {{cs}}$, also $\sigma \approx {{sg}}°$.
+```
+
+::: {.hint}
+Die beiden Sparren sind gleich lang: Zwei der drei Seiten sind $s$.
+:::
+
+**Aufgabe 6** ★★ Alle drei Winkel
+
+```{math-exercise}
+#| label: k10-kos-win-6
+#| mode: numeric
+#| tolerance: 0.15
+#| field-labels: α, β, γ
+#| zufall: |
+#|   i = 1..10
+#|   a = ({5, 6, 7, 8, 9, 6, 5, 7, 9, 10})[i]
+#|   b = ({6, 8, 9, 9, 10, 7, 8, 8, 11, 12})[i]
+#|   c = ({7, 9, 11, 10, 12, 10, 9, 12, 13, 15})[i]
+#|   ca = ({0.7143, 0.7569, 0.7727, 0.65, 0.6792, 0.8071, 0.8333, 0.8281, 0.7308, 0.7472})[i]
+#|   cb = ({0.5429, 0.4907, 0.5779, 0.5188, 0.5787, 0.725, 0.4667, 0.7679, 0.5513, 0.6033})[i]
+#|   cg = ({0.2, 0.1979, 0.0714, 0.3125, 0.2056, -0.1786, 0.1, -0.2768, 0.1667, 0.0792})[i]
+#|   al = ({44.4, 40.8, 39.4, 49.5, 47.2, 36.2, 33.6, 34.1, 43, 41.6})[i]
+#|   be = ({57.1, 60.6, 54.7, 58.8, 54.6, 43.5, 62.2, 39.8, 56.5, 52.9})[i]
+#|   g = ({78.5, 78.6, 85.9, 71.8, 78.1, 100.3, 84.3, 106.1, 80.4, 85.5})[i]
+Ein Dreieck hat die Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne alle drei Winkel auf eine Nachkommastelle.
+
+$\alpha \approx$ _[{{al}}]°  $\beta \approx$ _[{{be}}]°  $\gamma \approx$ _[{{g}}]°
+#| loesung
+$\cos\alpha \approx {{ca}}$, $\cos\beta \approx {{cb}}$, $\cos\gamma \approx {{cg}}$, also $\alpha \approx {{al}}°$, $\beta \approx {{be}}°$, $\gamma \approx {{g}}°$. Probe: Die Summe ist $180°$ (bis auf Rundung).
+```
+
+::: {.hint}
+Jeder Winkel hat seine eigene Formel. Zur Kontrolle: Die Winkelsumme im Dreieck beträgt $180°$.
+:::
+
+**Aufgabe 7** ★★ Gibt es dieses Dreieck?
+
+```{math-exercise}
+#| label: k10-kos-win-7
+#| mode: numeric
+#| tolerance: 0.005
+#| field-labels: cos γ, Dreieck? (1 = ja, 2 = nein)
+#| zufall: |
+#|   i = 1..10
+#|   a = ({3, 2, 5, 4, 2, 3, 5, 4, 4, 5})[i]
+#|   b = ({4, 3, 6, 4, 5, 3, 5, 7, 5, 6})[i]
+#|   c = ({8, 6, 12, 9, 9, 7, 11, 12, 6, 7})[i]
+#|   cg = ({-1.625, -1.917, -1.383, -1.531, -2.6, -1.722, -1.42, -1.411, 0.125, 0.2})[i]
+#|   e = ({2, 2, 2, 2, 2, 2, 2, 2, 1, 1})[i]
+Jemand behauptet, es gäbe ein Dreieck mit den Seiten $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Berechne dazu den Bruch für $\cos\gamma$ (auf drei Nachkommastellen) und prüfe, ob er als Kosinus eines Winkels möglich ist. Gibt es das Dreieck?
+
+$\cos\gamma \approx$ _[{{cg}}]
+
+Dreieck vorhanden (1 = ja, 2 = nein): _[{{e}}]
+#| loesung
+$\cos\gamma = \dfrac{ {{a}}^2 + {{b}}^2 - {{c}}^2 }{ 2 \cdot {{a}} \cdot {{b}} } \approx {{cg}}$. Ein Kosinus liegt immer zwischen $-1$ und $1$. Gibt es kein solches $\gamma$, gibt es das Dreieck nicht (dann ist $c$ größer als $a + b$). Liegt der Kosinus zwischen $-1$ und $1$, gibt es das Dreieck.
+```
+
+::: {.hint}
+Welche Werte kann ein Kosinus überhaupt annehmen? Vergleiche mit deinem Ergebnis. Bei einem möglichen Wert gibt es das Dreieck.
+:::
+
+## 4 · Dreiecke vollständig berechnen
+
+Oft sind **alle** Seiten und Winkel gefragt. Mit dem Kosinussatz kommst du Schritt für Schritt ans Ziel und brauchst dazu nur noch die Winkelsumme.
+
+::: {.merke}
+**SWS** (zwei Seiten und der Winkel dazwischen): erst die dritte Seite, dann einen Winkel mit dem umgestellten Kosinussatz, den letzten mit $180°$ minus die beiden anderen.
+
+**SSS** (drei Seiten): zwei Winkel mit dem Kosinussatz, der dritte mit der Winkelsumme.
+
+Rechne mit den **ungerundeten** Zwischenergebnissen und runde erst am Ende.
+
+Mit SWS und SSS lässt sich jedes Dreieck lösen, das hier vorkommt. Der **Sinussatz** wird hier nicht behandelt. Andere Angaben (z. B. zwei Winkel und eine Seite) brauchst du für diese Aufgaben nicht.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Ein ganzes Dreieck"}
+{{< include _svg/sws.html >}}
+
+Im Dreieck $ABC$ ist $a = 8\,\text{cm}$, $b = 11\,\text{cm}$ und $\gamma = 40°$. Berechne $c$, $\alpha$ und $\beta$.
+
+::: {.schritt frage="Zuerst die Seite $c$"}
+$c^2 = 8^2 + 11^2 - 2 \cdot 8 \cdot 11 \cdot \cos 40° \approx 50{,}18$, also $c \approx 7{,}1\,\text{cm}$ (angezeigt gerundet). Rechne danach mit dem **ungerundeten** Wert $c = \sqrt{50{,}18} \approx 7{,}084$ weiter, am besten im Taschenrechner-Speicher.
+:::
+
+::: {.schritt frage="Dann $\alpha$ mit dem Kosinussatz"}
+$\cos\alpha = \dfrac{b^2 + c^2 - a^2}{2bc} \approx \dfrac{121 + 50{,}18 - 64}{2 \cdot 11 \cdot 7{,}084}$, also $\alpha \approx 46{,}5°$.
+:::
+
+::: {.schritt frage="Zuletzt $\beta$"}
+$\beta = 180° - \alpha - \gamma \approx 180° - 46{,}5° - 40° = 93{,}5°$.
+:::
+
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Seite und ein Winkel
+
+{{< include _svg/sws.html >}}
+
+```{math-exercise}
+#| label: k10-kos-voll-1
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: c, α
+#| zufall: |
+#|   i = 1..14
+#|   a = ({9, 6, 6, 9, 6, 5, 9, 6, 10, 8, 10, 5, 10, 7})[i]
+#|   b = ({8, 7, 9, 11, 9, 8, 8, 8, 7, 9, 8, 8, 12, 13})[i]
+#|   g = ({80, 70, 75, 40, 35, 35, 70, 75, 45, 45, 50, 60, 35, 65})[i]
+#|   c2 = ({119.99, 56.27, 89.05, 50.32, 28.53, 23.47, 95.75, 75.15, 50.01, 43.18, 61.15, 49, 47.4, 141.08})[i]
+#|   c = ({11, 7.5, 9.4, 7.1, 5.3, 4.8, 9.8, 8.7, 7.1, 6.6, 7.8, 7, 6.9, 11.9})[i]
+#|   al = ({54, 48.7, 37.9, 54.6, 40.1, 36.3, 59.8, 42, 90.6, 59.4, 78.4, 38.2, 56.4, 32.3})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $\gamma = {{g}}°$. Berechne $c$ und $\alpha$ (eine Nachkommastelle).
+
+$c \approx$ _[{{c}}] cm  $\alpha \approx$ _[{{al}}]°
+#| loesung
+$c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot \cos {{g}}° \approx {{c2}}$, $c \approx {{c}}\,\text{cm}$. Dann $\cos\alpha = \dfrac{ {{b}}^2 + c^2 - {{a}}^2 }{2 \cdot {{b}} \cdot c}$, also $\alpha \approx {{al}}°$.
+```
+
+::: {.hint}
+Erst $c$ mit dem Kosinussatz, dann $\alpha$ mit der umgestellten Form. Die Seite $a$ liegt $\alpha$ gegenüber. Rechne mit dem ungerundeten $c$ weiter (Taschenrechner-Speicher), sonst weicht $\alpha$ leicht ab.
+:::
+
+**Aufgabe 2** ★★ Alle Größen
+
+{{< include _svg/sws.html >}}
+
+```{math-exercise}
+#| label: k10-kos-voll-2
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: c, α, β
+#| zufall: |
+#|   i = 1..14
+#|   a = ({6, 8, 9, 9, 10, 9, 7, 10, 9, 10, 5, 9, 10, 9})[i]
+#|   b = ({9, 7, 12, 7, 7, 11, 8, 7, 11, 13, 13, 11, 7, 8})[i]
+#|   g = ({70, 110, 40, 50, 120, 60, 100, 110, 85, 40, 100, 130, 40, 70})[i]
+#|   c = ({8.9, 12.3, 7.7, 7, 14.8, 10.1, 11.5, 14, 13.6, 8.4, 14.7, 18.1, 6.5, 9.8})[i]
+#|   al = ({39.1, 37.7, 48.6, 80, 35.8, 50.2, 36.8, 42, 41.3, 50.3, 19.5, 22.3, 95.9, 59.8})[i]
+#|   be = ({70.9, 32.3, 91.4, 50, 24.2, 69.8, 43.2, 28, 53.7, 89.7, 60.5, 27.7, 44.1, 50.2})[i]
+Im Dreieck $ABC$ ist $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $\gamma = {{g}}°$. Berechne die Seite $c$ und die Winkel $\alpha$ und $\beta$ (eine Nachkommastelle).
+
+$c \approx$ _[{{c}}] cm  $\alpha \approx$ _[{{al}}]°  $\beta \approx$ _[{{be}}]°
+#| loesung
+$c \approx {{c}}\,\text{cm}$ (Kosinussatz), $\alpha \approx {{al}}°$ (umgestellter Kosinussatz), $\beta = 180° - {{al}}° - {{g}}° \approx {{be}}°$.
+```
+
+::: {.hint}
+Den letzten Winkel brauchst du nicht noch einmal mit dem Kosinussatz zu rechnen: Winkelsumme. Rechne auch hier mit dem ungerundeten $c$ weiter (Taschenrechner-Speicher).
+:::
+
+**Aufgabe 3** ★★ Andere Ausgangswerte
+
+{{< include _svg/sws-ab.html >}}
+
+```{math-exercise}
+#| label: k10-kos-voll-3
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: a, β, γ
+#| zufall: |
+#|   i = 1..14
+#|   b = ({7, 7, 7, 7, 9, 8, 10, 10, 6, 6, 7, 8, 6, 6})[i]
+#|   c = ({12, 12, 11, 5, 8, 12, 5, 9, 8, 11, 9, 5, 12, 11})[i]
+#|   al = ({35, 75, 35, 45, 115, 35, 35, 55, 115, 100, 115, 35, 35, 35})[i]
+#|   a2 = ({55.38, 149.52, 43.85, 24.5, 205.86, 50.72, 43.08, 77.76, 140.57, 179.92, 183.25, 23.47, 62.04, 48.87})[i]
+#|   a = ({7.4, 12.2, 6.6, 5, 14.3, 7.1, 6.6, 8.8, 11.9, 13.4, 13.5, 4.8, 7.9, 7})[i]
+#|   be = ({32.7, 33.6, 37.3, 89.4, 34.6, 40.1, 119.1, 68.3, 27.3, 26.1, 27.9, 108.7, 25.9, 29.5})[i]
+#|   ga = ({112.3, 71.4, 107.7, 45.6, 30.4, 104.9, 25.9, 56.7, 37.7, 53.9, 37.1, 36.3, 119.1, 115.5})[i]
+Im Dreieck $ABC$ sind $b = {{b}}\,\text{cm}$, $c = {{c}}\,\text{cm}$ und $\alpha = {{al}}°$ gegeben. Berechne $a$, $\beta$ und $\gamma$ (eine Nachkommastelle).
+
+$a \approx$ _[{{a}}] cm  $\beta \approx$ _[{{be}}]°  $\gamma \approx$ _[{{ga}}]°
+#| loesung
+$a^2 = b^2 + c^2 - 2bc\cos\alpha \approx {{a2}}$, $a \approx {{a}}\,\text{cm}$. Dann $\beta \approx {{be}}°$ aus $\cos\beta = \dfrac{a^2 + c^2 - b^2}{2ac}$ und $\gamma = 180° - {{al}}° - \beta \approx {{ga}}°$.
+```
+
+::: {.hint}
+Der gegebene Winkel liegt der gesuchten Seite $a$ gegenüber. Danach fehlt noch ein Winkel mit dem Kosinussatz und einer mit der Winkelsumme. Zwischenergebnisse **nicht runden**, sondern ungerundet weiterrechnen.
+:::
+
+**Aufgabe 4** ★★ ⛵ Dreieckssegel
+
+{{< include _svg/sws.html >}}
+
+```{math-exercise}
+#| label: k10-kos-voll-4
+#| mode: numeric
+#| tolerance: 0.2
+#| field-labels: c, α
+#| zufall: |
+#|   i = 1..10
+#|   a = ({5, 6, 6, 5, 5, 3, 5, 3, 3, 4})[i]
+#|   b = ({6, 5, 4, 4, 7, 6, 4, 4, 6, 7})[i]
+#|   g = ({50, 50, 80, 60, 70, 100, 100, 60, 50, 110})[i]
+#|   c2 = ({22.43, 22.43, 43.66, 21, 50.06, 51.25, 47.95, 13, 21.86, 84.15})[i]
+#|   c = ({4.7, 4.7, 6.6, 4.6, 7.1, 7.2, 6.9, 3.6, 4.7, 9.2})[i]
+#|   al = ({54, 76, 63.4, 70.9, 41.6, 24.4, 45.3, 46.1, 29.4, 24.2})[i]
+Ein dreieckiges Segel hat zwei Kanten von ${{a}}\,\text{m}$ und ${{b}}\,\text{m}$, die an der Ecke $C$ einen Winkel von ${{g}}°$ einschließen. Wie lang ist die dritte Kante $c$, und wie groß ist der Winkel $\alpha$ an der Ecke $A$ (gegenüber von $a$)?
+
+$c \approx$ _[{{c}}] m  $\alpha \approx$ _[{{al}}]°
+#| loesung
+$c^2 = {{a}}^2 + {{b}}^2 - 2 \cdot {{a}} \cdot {{b}} \cdot \cos {{g}}° \approx {{c2}}$, $c \approx {{c}}\,\text{m}$; $\alpha$ aus $\cos\alpha = \dfrac{b^2 + c^2 - a^2}{2bc}$: $\alpha \approx {{al}}°$.
+```
+
+::: {.hint}
+Skizziere das Dreieck: $\gamma$ liegt $c$ gegenüber. Für $\alpha$ brauchst du die berechnete Seite $c$.
+:::
+
+**Aufgabe 5** ★★★ Parallelogramm
+
+{{< include _svg/parallelogramm.html >}}
+
+```{math-exercise}
+#| label: k10-kos-voll-5
+#| mode: numeric
+#| tolerance: 0.15
+#| field-labels: e, f
+#| zufall: |
+#|   i = 1..12
+#|   a = ({8, 6, 9, 12, 6, 8, 12, 8, 9, 6, 12, 12})[i]
+#|   b = ({11, 8, 11, 4, 8, 4, 8, 7, 4, 4, 7, 8})[i]
+#|   al = ({50, 75, 60, 70, 55, 75, 55, 55, 70, 70, 75, 75})[i]
+#|   be = ({130, 105, 120, 110, 125, 105, 125, 125, 110, 110, 105, 105})[i]
+#|   e = ({17.3, 11.2, 17.3, 13.9, 12.5, 9.8, 17.8, 13.3, 11, 8.3, 15.4, 16.1})[i]
+#|   f = ({8.5, 8.7, 10.1, 11.3, 6.7, 8, 9.9, 7, 8.5, 6, 12.2, 12.6})[i]
+Ein Parallelogramm $ABCD$ hat die Seiten $a = {{a}}\,\text{cm}$ und $b = {{b}}\,\text{cm}$ und den Winkel $\alpha = {{al}}°$ bei $A$. Berechne die Diagonalen $e = AC$ und $f = BD$ (eine Nachkommastelle).
+
+$e \approx$ _[{{e}}] cm  $f \approx$ _[{{f}}] cm
+#| loesung
+Im Dreieck $ABC$ ist der Winkel bei $B$ gleich $180° - {{al}}° = {{be}}°$ (Nachbarwinkel im Parallelogramm): $e^2 = a^2 + b^2 - 2ab\cos {{be}}°$, $e \approx {{e}}\,\text{cm}$. Im Dreieck $ABD$ liegt $\alpha$ bei $A$: $f^2 = a^2 + b^2 - 2ab\cos {{al}}°$, $f \approx {{f}}\,\text{cm}$.
+```
+
+::: {.hint}
+Jede Diagonale teilt das Parallelogramm in zwei Dreiecke. Benachbarte Winkel im Parallelogramm ergänzen sich zu $180°$.
+:::
+
