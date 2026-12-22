@@ -96,11 +96,13 @@ $\frac{2\pi}{3} = \frac23 \cdot \pi$.
 #|   t = art == 1 and ("\\sin\\left(\\frac{x}{" .. k .. "}\\right)") or ("\\sin(" .. 4*k .. "x)")
 #|   p = art == 1 and 2*k or 1/(2*k)
 #|   s = art == 1 and tostring(2*k) or ("1/" .. 2*k)
+#|   bt = art == 1 and ("\\frac{1}{" .. k .. "}") or tostring(4*k)
+#|   st = art == 1 and tostring(2*k) or ("\\frac{1}{" .. 2*k .. "}")
 Bestimme die Periode von $g(x) = {{t}}$. Gib die Zahl vor $\pi$ an.
 
 _[{{s}}] $\cdot \pi$
 #| loesung
-Periode $= \frac{2\pi}{b}$, das sind hier {{s}} mal $\pi$.
+Hier ist $b = {{bt}}$. Also ist die Periode $\frac{2\pi}{b} = {{st}} \cdot \pi$.
 ```
 
 ::: {.hint}
@@ -442,11 +444,11 @@ Die Periode ist 24 Stunden. Wann erreicht eine Sinuskurve ihren höchsten Wert?
 #| mode: numeric
 #| tolerance: 0.001
 #| zufall: |
-#|   c = {10, 20}
+#|   c = {5, 10, 15, 20, 25}
 #|   a = {0.02, 0.04, 0.05, 0.08}
 #|   H = round(a*c*c, 2)
-#|   bedingung: H >= 4
-#|   bedingung: H <= 20
+#|   bedingung: H >= 3
+#|   bedingung: H <= 25
 #|   w = 2*c
 Der Bogen ist am Boden {{w}} m breit und in der Mitte {{H}} m hoch. Bestimme $c$ und $a$.
 
@@ -459,7 +461,7 @@ Die Mitte liegt bei $c = {{c}}$. Aus $h(0) = 0$: $-a \cdot {{c}}^2 + {{H}} = 0$,
 Der höchste Punkt liegt in der Mitte. Nutze dann, dass der Bogen bei $x = 0$ die Höhe $0$ hat.
 :::
 
-**Aufgabe 19** ★★★ 🏀 Ein Wurf hat die Flugbahn $f(x) = -0{,}25(x - 4)^2 + 4$ (in Metern). Bei einem zweiten Wurf steht die Werferin weiter rechts und lässt den Ball höher los; die Bahnform bleibt gleich. Der höchste Punkt liegt jetzt anders.
+**Aufgabe 19** ★★ 🏀 Ein Wurf hat die Flugbahn $f(x) = -0{,}25(x - 4)^2 + 4$ (in Metern). Bei einem zweiten Wurf steht die Werferin weiter rechts und lässt den Ball höher los; die Bahnform bleibt gleich. Der höchste Punkt liegt jetzt anders.
 
 ```{math-exercise}
 #| label: k11-trafo-sa-5

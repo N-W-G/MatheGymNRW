@@ -125,21 +125,23 @@ Der Punkt wird mitverschoben: $x$: ${{p}} + ({{c}}) = {{p + c}}$, $y$: ${{q}} + 
 Wie bewegt sich der ganze Graph? Jeder einzelne Punkt bewegt sich genauso.
 :::
 
-**Aufgabe 5** ★★ ⛲ Sachaufgabe: Ein Wasserstrahl hat die Höhe $h(x) = -0{,}5x^2 + 2x$ (in Metern, $x$: waagerechter Abstand in Metern). Die Düse wird 3 m nach rechts versetzt und auf einen 1 m hohen Sockel gestellt, die Form des Strahls bleibt. Der neue Strahl heißt $k$.
+**Aufgabe 5** ★★ ⛲ Sachaufgabe: Ein Wasserstrahl hat die Höhe $h(x) = -0{,}5x^2 + 2x$ (in Metern, $x$: waagerechter Abstand in Metern). Die Düse wird nach rechts versetzt und auf einen Sockel gestellt, die Form des Strahls bleibt. Der neue Strahl heißt $k$.
 
 ```{math-exercise}
 #| label: k11-trafo-ver-4
 #| mode: numeric
 #| tolerance: 0.01
 #| zufall: |
-#|   x = {4, 4.5, 5, 5.5, 6, 6.5}
-#|   t = x - 3
-#|   y = -0.5*t*t + 2*t + 1
-Wie hoch ist der neue Strahl an der Stelle $x = {{x}}$?
+#|   s = 2..5
+#|   H = {0.5, 1, 1.5, 2}
+#|   t = {1, 1.5, 2, 2.5, 3, 3.5}
+#|   x = s + t
+#|   y = -0.5*t*t + 2*t + H
+Die Düse steht jetzt {{s}} m weiter rechts auf einem {{H}} m hohen Sockel. Wie hoch ist der neue Strahl an der Stelle $x = {{x}}$?
 
 $k({{x}}) =$ _[{{y}}] m
 #| loesung
-$k(x) = h(x - 3) + 1$, also $k({{x}}) = h({{t}}) + 1 = -0{,}5 \cdot {{t}}^2 + 2 \cdot {{t}} + 1 = {{y}}$.
+$k(x) = h(x - {{s}}) + {{H}}$, also $k({{x}}) = h({{t}}) + {{H}} = -0{,}5 \cdot {{t}}^2 + 2 \cdot {{t}} + {{H}} = {{y}}$.
 ```
 
 ::: {.hint}
@@ -313,17 +315,19 @@ Die Stauchung ändert $(0 \mid 0)$ nicht, die Verschiebung bringt ihn nach $(1 \
 #| mode: numeric
 #| tolerance: 0.01
 #| zufall: |
-#|   a = {0.5, 0.75, 1.25, 1.5, 1.75, 2}
-#|   H = round(1.8*a, 2)
-Bei $x = 3$ soll die neue Rampe {{H}} m hoch sein. Bestimme $a$.
+#|   a = {0.5, 0.75, 1.25, 1.5, 1.75, 2, 2.25, 2.5}
+#|   x0 = {2, 3}
+#|   h0 = round(0.2*x0*x0, 2)
+#|   H = round(0.2*x0*x0*a, 2)
+Bei $x = {{x0}}$ soll die neue Rampe {{H}} m hoch sein. Bestimme $a$.
 
 $a =$ _[{{a}}]
 #| loesung
-$h(3) = 1{,}8$, also $a \cdot 1{,}8 = {{H}}$ und damit $a = {{a}}$.
+$h({{x0}}) = {{h0}}$, also $a \cdot {{h0}} = {{H}}$ und damit $a = {{a}}$.
 ```
 
 ::: {.hint}
-Berechne zuerst die alte Höhe bei $x = 3$.
+Berechne zuerst die alte Höhe an dieser Stelle.
 :::
 
 **Aufgabe 13** ★★★
