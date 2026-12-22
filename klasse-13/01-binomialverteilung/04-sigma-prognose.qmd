@@ -72,15 +72,14 @@ assert abs(a - 180) < 1e-9 and abs(b - 220) < 1e-9, "n=400, p=0,5, z=2"
 ::::
 
 :::: {.py-frei}
-Vergleiche für verschiedene $n$ den exakten Anteil im Bereich $\mu \pm 2\sigma$ mit $95{,}4\,\%$.
+Hier werden für $n = 100$, $p = 0{,}3$ die exakten Werte zwischen vorgegebenen Grenzen addiert. Die Grenzen umfassen die ganzen Zahlen im Abstand von höchstens $1\sigma$, $2\sigma$ und $3\sigma$ um $30$. Vergleiche mit der Tabelle oben.
 
 ```{pyodide-python}
-from math import comb, sqrt
-p = 0.3
-for n in [20, 50, 200, 500]:
-    mu, s = n * p, sqrt(n * p * (1 - p))
-    anteil = sum(comb(n, k) * p**k * (1 - p)**(n - k) for k in range(n + 1) if abs(k - mu) <= 2 * s)
-    print("n =", n, " sigma =", round(s, 2), " Anteil:", round(anteil, 4))
+from math import comb
+n, p = 100, 0.3
+for unten, oben in [(26, 34), (21, 39), (17, 43)]:
+    anteil = sum(comb(n, k) * p**k * (1 - p)**(n - k) for k in range(unten, oben + 1))
+    print("von", unten, "bis", oben, " Anteil:", round(anteil, 4))
 ```
 ::::
 :::::
@@ -154,7 +153,7 @@ $P(28 \le X \le 36) \approx 0{,}740$, also deutlich mehr als $68{,}3\,\%$.
 ```{math-exercise}
 #| label: k13-binom-sig-4
 #| mode: numeric
-#| tolerance: 0.005
+#| tolerance: 0.006
 #| field-labels: 90 %, 95 %, 99 %
 Welcher Faktor $z$ gehört zum Intervall $\mu \pm z\sigma$?
 
@@ -245,21 +244,15 @@ assert prognose(200, 0.5) == (86, 114), "Münze, 200 Würfe"
 ::::
 
 :::: {.py-frei}
-Simuliere viele Versuchsreihen: Wie oft landet die Trefferzahl innerhalb $\mu \pm 1{,}96\sigma$?
+Simuliere 2000 Versuchsreihen mit $n = 100$, $p = 0{,}4$, sortiere die Trefferzahlen und streiche oben und unten je 2,5 %. Vergleiche die übrigen Werte mit deinem `prognose(100, 0.4)`.
 
 ```{pyodide-python}
 import random
-from math import sqrt
 random.seed(5)
 n, p = 100, 0.4
-mu, s = n * p, sqrt(n * p * (1 - p))
 reihen = 2000
-drin = 0
-for _ in range(reihen):
-    x = sum(random.random() < p for _ in range(n))
-    if abs(x - mu) <= 1.96 * s:
-        drin += 1
-print("Anteil im Intervall:", drin / reihen)
+treffer = sorted(sum(random.random() < p for _ in range(n)) for _ in range(reihen))
+print("Mittlere 95 %: von", treffer[50], "bis", treffer[1949])
 ```
 ::::
 :::::
@@ -279,6 +272,7 @@ print("Anteil im Intervall:", drin / reihen)
 #|   sr = round(s, 2)
 #|   a = floor(mu - 1.96*s)
 #|   b = ceil(mu + 1.96*s)
+#|   bedingung: abs(1.96*s - floor(1.96*s + 0.5)) > 0.01
 Bestimme das 95-%-Prognoseintervall für die Trefferzahl bei $n = {{n}}$, $p = {{p}}$ (Grenzen nach außen runden).
 
 von _[{{a}}] bis _[{{b}}]
@@ -295,7 +289,7 @@ Berechne $\mu$, $\sigma$, dann $\mu \mp 1{,}96\sigma$.
 ```{math-exercise}
 #| label: k13-binom-prog-2
 #| mode: numeric
-#| tolerance: 0.001
+#| tolerance: 0.0015
 #| field-labels: untere Grenze, obere Grenze
 In einer Stadt nutzen angeblich 30 % das Rad. Es werden 500 Personen befragt. Bestimme das 95-%-Prognoseintervall für den **Anteil** $h$ (3 Nachkommastellen).
 
@@ -330,9 +324,9 @@ $\mu = 100$, $\sigma \approx 7{,}07$, Intervall $86$ bis $114$. $118$ liegt auß
 
 ```{math-exercise}
 #| label: k13-binom-prog-4
-Bei $p = 0{,}5$ soll das 95-%-Intervall für den Anteil $h$ höchstens $\pm 0{,}02$ um $p$ liegen. Wie groß muss $n$ mindestens sein?
+Bei $p = 0{,}2$ soll das 95-%-Intervall für den Anteil $h$ höchstens $\pm 0{,}02$ um $p$ liegen. Wie groß muss $n$ mindestens sein?
 
-$n =$ _[2401]
+$n =$ _[1537]
 ```
 
 ::: {.hint}
@@ -340,7 +334,7 @@ Setze die halbe Breite gleich der Grenze und löse nach $n$ auf.
 :::
 
 ::: {.solution}
-$1{,}96\sqrt{\frac{0{,}25}{n}} \le 0{,}02 \Rightarrow n \ge \left(\frac{1{,}96 \cdot 0{,}5}{0{,}02}\right)^2 = 2401$.
+$1{,}96\sqrt{\frac{0{,}2 \cdot 0{,}8}{n}} \le 0{,}02 \Rightarrow n \ge \left(\frac{1{,}96}{0{,}02}\right)^2 \cdot 0{,}16 = 1536{,}64$, also $n = 1537$.
 :::
 
 **Aufgabe 10** ★★★ Aussagen beurteilen
@@ -355,13 +349,13 @@ a) Mit 99 % Sicherheit statt 95 % wird das Intervall breiter. _[j]
 
 b) Liegt das Ergebnis außerhalb des Intervalls, ist $p$ sicher falsch. _[n]
 
-c) Vervierfacht man $n$, halbiert sich die Breite des Intervalls für $h$. _[j]
+c) Bei gleichem $n$ ist das Intervall für $h$ bei $p = 0{,}5$ breiter als bei $p = 0{,}1$. _[j]
 ```
 
 ::: {.hint}
-Überlege bei b), was „95 %“ übrig lässt; bei c) wo $n$ in der Formel steht.
+Überlege bei b), was „95 %“ übrig lässt; bei c) wie groß $p(1-p)$ jeweils ist.
 :::
 
 ::: {.solution}
-b) nein: In etwa 5 % der Fälle liegt man auch bei richtigem $p$ außerhalb. c) ja, weil $\sqrt{4} = 2$.
+b) nein: In etwa 5 % der Fälle liegt man auch bei richtigem $p$ außerhalb. c) ja: $0{,}5 \cdot 0{,}5 = 0{,}25$ ist größer als $0{,}1 \cdot 0{,}9 = 0{,}09$.
 :::

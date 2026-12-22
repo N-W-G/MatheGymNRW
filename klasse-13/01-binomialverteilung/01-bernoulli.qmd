@@ -224,7 +224,7 @@ $\binom{6}{2} = \frac{6 \cdot 5}{2 \cdot 1} = 15$
 :::
 
 ::: {.weg-tr}
-Viele Geräte haben eine eigene Funktion nCr. Sie lässt sich auch aus der Binomialverteilung mit $p = 0{,}5$ gewinnen: {{< tr binompdf 6 0.5 2 >}} liefert $\frac{15}{64}$; mal $2^6 = 64$ ergibt $15$.
+Für den Binomialkoeffizienten gibt es eine eigene Funktion: {{< tr ncr 6 2 menue=true >}} liefert $15$. Die Angaben sind $n$ und $k$.
 :::
 
 ::::: {.weg-python}

@@ -247,19 +247,19 @@ assert abs(bereich(4, 0.5, 2, 2) - 0.375) < 1e-9, "genau 2"
 ::::
 
 :::: {.py-frei}
-Eine Simulation: 10 000-mal werden 20 Versuche gemacht. Vergleiche den Anteil mit dem Wert aus der Rechnung.
+Eine Simulation: 10 000-mal werden 20 Versuche gemacht. Vergleiche den Anteil mit mindestens 9 Treffern mit dem Wert $0{,}1133$ aus der Rechnung.
 
 ```{pyodide-python}
 import random
 random.seed(3)
-n, p = 15, 0.4
+n, p = 20, 0.3
 runden = 10000
 zaehler = 0
 for _ in range(runden):
     x = sum(random.random() < p for _ in range(n))
-    if x >= 8:
+    if x >= 9:
         zaehler += 1
-print("Anteil mit mindestens 8 Treffern:", zaehler / runden)
+print("Anteil mit mindestens 9 Treffern:", zaehler / runden)
 ```
 ::::
 :::::
