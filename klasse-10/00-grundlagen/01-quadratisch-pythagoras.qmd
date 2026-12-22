@@ -1,76 +1,475 @@
 ---
-title: "Quadratisches und Pythagoras auffrischen"
-description: "Wiederholung aus Klasse 9: Parabeln, pq-Formel, Pythagoras, Potenzen."
+title: "Pythagoras und Quadratisches auffrischen"
+description: "Wiederholung aus Klasse 9: Satz des Pythagoras, Parabeln und quadratische Gleichungen."
 engine: markdown
 ---
 
+In Klasse 10 brauchst du den Satz des Pythagoras bei Kegeln und in der Trigonometrie, Parabeln und quadratische Gleichungen beim Modellieren. Hier frischst du alles auf. Dezimalzahlen kannst du mit Komma oder Punkt eingeben.
+
+## 1 · Satz des Pythagoras
+
 ::: {.merke}
-- Scheitelpunktform $f(x) = a(x - d)^2 + e$, Scheitel $S(d \mid e)$.
-- pq-Formel: $x_{1,2} = -\frac p2 \pm \sqrt{\left(\frac p2\right)^2 - q}$.
-- Pythagoras: $a^2 + b^2 = c^2$.
+- Im **rechtwinkligen** Dreieck gilt: $a^2 + b^2 = c^2$.
+- $c$ ist die **Hypotenuse** (gegenüber dem rechten Winkel), $a$ und $b$ sind die **Katheten**.
+- Kathete gesucht: $a^2 = c^2 - b^2$.
+- Gilt $a^2 + b^2 = c^2$, dann ist das Dreieck rechtwinklig.
 :::
 
-## Deine Aufgaben
+### Vorgemacht
 
-**Aufgabe 1:** Löse: $x^2 - 2x - 8 = 0$ (kleinere Lösung zuerst).
+::: {.schrittweise titel="Fehlende Kathete berechnen"}
+Die Hypotenuse ist $13$ cm lang, eine Kathete $5$ cm. Wie lang ist die andere?
+
+::: {.schritt frage="Wird addiert oder subtrahiert?"}
+Gesucht ist eine Kathete, also subtrahieren: $a^2 = 13^2 - 5^2 = 169 - 25 = 144$.
+:::
+
+::: {.schritt}
+Wurzel ziehen: $a = \sqrt{144} = 12$ cm.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Hypotenuse
 
 ```{math-exercise}
-#| label: k10-grund-q-1
-#| field-labels: x1, x2
-$x_1 =$ _[-2]
-$x_2 =$ _[4]
+#| label: k10-grund-q-3
+Die Katheten sind $9$ cm und $12$ cm lang. Hypotenuse: _[15] cm
 ```
 
 ::: {.hint}
-$1 \pm \sqrt{1 + 8}$.
+Quadriere beide Katheten, addiere und ziehe die Wurzel.
 :::
 
 ::: {.solution}
-$1 \pm 3$.
+$c = \sqrt{81 + 144} = \sqrt{225} = 15$ cm.
 :::
 
-**Aufgabe 2:** Scheitelpunkt von $f(x) = 2(x + 1)^2 - 3$?
+**Aufgabe 2** ★ Mit Runden
+
+```{math-exercise}
+#| label: k10-grund-pyt-1
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   a = 4..9
+#|   b = 10..15
+#|   c = round(sqrt(a*a + b*b), 1)
+#|   bedingung: c != floor(c)
+Die Katheten sind ${{a}}$ cm und ${{b}}$ cm lang. Berechne die Hypotenuse und runde auf eine Nachkommastelle.
+
+$c \approx$ _[{{c}}] cm
+#| loesung
+$c = \sqrt{ {{a*a}} + {{b*b}} } = \sqrt{ {{a*a+b*b}} } \approx {{c}}$ cm.
+```
+
+::: {.hint}
+Erst beide Quadrate addieren, dann die Wurzel ziehen und runden.
+:::
+
+**Aufgabe 3** ★★ Kathete gesucht
+
+```{math-exercise}
+#| label: k10-grund-pyt-2
+#| zufall: |
+#|   t = {1, 2, 3}
+#|   k = 2..5
+#|   a = k * (t == 1 and 3 or (t == 2 and 5 or 8))
+#|   b = k * (t == 1 and 4 or (t == 2 and 12 or 15))
+#|   c = k * (t == 1 and 5 or (t == 2 and 13 or 17))
+Die Hypotenuse ist ${{c}}$ cm lang, eine Kathete ${{a}}$ cm. Berechne die andere Kathete.
+
+_[{{b}}] cm
+#| loesung
+$b = \sqrt{ {{c}}^2 - {{a}}^2 } = \sqrt{ {{c*c}} - {{a*a}} } = \sqrt{ {{b*b}} } = {{b}}$ cm.
+```
+
+::: {.hint}
+Die Hypotenuse ist die längste Seite. Ziehe das Quadrat der Kathete von ihrem Quadrat ab.
+:::
+
+**Aufgabe 4** ★★ 🪜 Die Leiter
+
+```{math-exercise}
+#| label: k10-grund-pyt-3
+#| mode: numeric
+#| tolerance: 0.05
+#| zufall: |
+#|   l = {4, 4.5, 5, 5.5, 6}
+#|   d = {1.2, 1.4, 1.5, 1.6, 1.8}
+#|   h = round(sqrt(l*l - d*d), 1)
+Eine ${{l}}$ m lange Leiter lehnt an einer senkrechten Hauswand. Ihr Fuß steht ${{d}}$ m von der Wand entfernt. In welcher Höhe berührt sie die Wand? Runde auf eine Nachkommastelle.
+
+_[{{h}}] m
+#| loesung
+Die Leiter ist die Hypotenuse: $h = \sqrt{ {{l}}^2 - {{d}}^2 } = \sqrt{ {{round(l*l - d*d, 2)}} } \approx {{h}}$ m.
+```
+
+::: {.hint}
+Überlege, welche Strecke dem rechten Winkel gegenüberliegt.
+:::
+
+**Aufgabe 5** ★★★ Rechtwinklig oder nicht?
+
+Vergleiche $a^2 + b^2$ mit $c^2$. Nur bei Gleichheit ist das Dreieck rechtwinklig.
+
+```{math-exercise}
+#| label: k10-grund-pyt-4
+#| mode: string
+#| field-labels: a, b, c
+#| zufall: |
+#|   k = 2..4
+#|   d1 = {-1, 0, 1}
+#|   d2 = {-1, 0, 1}
+#|   d3 = {-1, 0, 1}
+#|   bedingung: d1 != d2 and d2 != d3 and d1 != d3
+#|   c1 = 5*k + d1
+#|   c2 = 13*k + d2
+#|   c3 = 17*k + d3
+#|   z1 = d1 > 0 and "<" or (d1 < 0 and ">" or "=")
+#|   z2 = d2 > 0 and "<" or (d2 < 0 and ">" or "=")
+#|   z3 = d3 > 0 and "<" or (d3 < 0 and ">" or "=")
+a) Seiten ${{3*k}}$, ${{4*k}}$, ${{c1}}$: $a^2 + b^2$ _[{{z1}}] $c^2$
+
+b) Seiten ${{5*k}}$, ${{12*k}}$, ${{c2}}$: $a^2 + b^2$ _[{{z2}}] $c^2$
+
+c) Seiten ${{8*k}}$, ${{15*k}}$, ${{c3}}$: $a^2 + b^2$ _[{{z3}}] $c^2$
+#| loesung
+a) ${{25*k*k}}$ {{z1}} ${{c1*c1}}$ b) ${{169*k*k}}$ {{z2}} ${{c2*c2}}$ c) ${{289*k*k}}$ {{z3}} ${{c3*c3}}$. Rechtwinklig ist nur das Dreieck mit dem Zeichen „=“.
+```
+
+::: {.hint}
+Die längste Seite ist $c$. Rechne beide Seiten getrennt aus.
+:::
+
+**Aufgabe 6** ★★★ Gleichschenkliges Dreieck
+
+```{math-exercise}
+#| label: k10-grund-pyt-5
+#| field-labels: Höhe, Fläche
+#| zufall: |
+#|   t = {1, 2, 3}
+#|   k = 2..4
+#|   g = k * (t == 1 and 3 or (t == 2 and 5 or 8))
+#|   h = k * (t == 1 and 4 or (t == 2 and 12 or 15))
+#|   s = k * (t == 1 and 5 or (t == 2 and 13 or 17))
+Ein gleichschenkliges Dreieck hat die Grundseite ${{2*g}}$ cm und zwei Schenkel von je ${{s}}$ cm. Berechne die Höhe auf die Grundseite und den Flächeninhalt.
+
+Höhe: _[{{h}}] cm, Fläche: _[{{g*h}}] cm²
+#| loesung
+Die Höhe halbiert die Grundseite: $h = \sqrt{ {{s}}^2 - {{g}}^2 } = {{h}}$ cm. $A = \frac12 \cdot {{2*g}} \cdot {{h}} = {{g*h}}$ cm².
+```
+
+::: {.hint}
+Die Höhe teilt das Dreieck in zwei rechtwinklige Dreiecke. Wie lang ist dort die untere Kathete?
+:::
+
+## 2 · Parabeln und Scheitelpunktform
+
+::: {.merke}
+- $f(x) = a(x - d)^2 + e$ hat den Scheitelpunkt $S(d \mid e)$.
+- $a > 0$: nach oben geöffnet, $a < 0$: nach unten.
+- Nullstellen: $f(x) = 0$ setzen und auflösen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nullstellen aus der Scheitelpunktform"}
+Bestimme die Nullstellen von $f(x) = 2(x - 3)^2 - 8$.
+
+::: {.schritt frage="Wie bekommt man die Klammer allein?"}
+$2(x - 3)^2 - 8 = 0$, also $2(x - 3)^2 = 8$ und $(x - 3)^2 = 4$.
+:::
+
+::: {.schritt frage="Wie viele Lösungen hat die Wurzel?"}
+$x - 3 = \pm 2$, also $x_1 = 1$ und $x_2 = 5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 7** ★ Scheitelpunkt ablesen
 
 ```{math-exercise}
 #| label: k10-grund-q-2
 #| field-labels: x, y
-$S($_[-1]$\mid$_[-3]$)$
+Scheitelpunkt von $f(x) = 2(x + 1)^2 - 3$: $S($_[-1]$\mid$_[-3]$)$
 ```
 
 ::: {.hint}
-$S(d \mid e)$.
+Vergleiche mit $a(x - d)^2 + e$ und achte auf das Vorzeichen in der Klammer.
 :::
 
 ::: {.solution}
-$S(-1 \mid -3)$.
+$x + 1 = x - (-1)$, also $S(-1 \mid -3)$.
 :::
 
-**Aufgabe 3:** Katheten $9$ und $12$. Hypotenuse?
+**Aufgabe 8** ★ Funktionswert
 
 ```{math-exercise}
-#| label: k10-grund-q-3
-_[15]
+#| label: k10-grund-par-1
+#| zufall: |
+#|   a = {-3, -2, 2, 3}
+#|   d = 1..4
+#|   e = 1..9
+#|   x = -3..6
+#|   bedingung: abs(x - d) > 1
+Gegeben ist $f(x) = {{a}}(x - {{d}})^2 + {{e}}$. Berechne $f({{x}})$.
+
+_[{{a*(x-d)*(x-d)+e}}]
+#| loesung
+$f({{x}}) = {{a}} \cdot ({{x-d}})^2 + {{e}} = {{a}} \cdot {{(x-d)*(x-d)}} + {{e}} = {{a*(x-d)*(x-d)+e}}$.
 ```
 
 ::: {.hint}
-$\sqrt{81 + 144}$.
+Erst die Klammer, dann quadrieren, dann mit dem Vorfaktor multiplizieren.
 :::
 
-::: {.solution}
-$15$.
-:::
-
-**Aufgabe 4:** Schreibe $0{,}00042$ als $4{,}2 \cdot 10^n$. $n =$ ?
+**Aufgabe 9** ★★ Gleichung aufstellen
 
 ```{math-exercise}
-#| label: k10-grund-q-4
-_[-4]
+#| label: k10-grund-par-2
+#| zufall: |
+#|   d = 1..5
+#|   e = 1..6
+#|   a = {-3, -2, 2, 3, 4}
+#|   u = {1, 2}
+#|   p = d + u
+#|   q = a*u*u + e
+Eine Parabel hat den Scheitelpunkt $S({{d}} \mid {{e}})$ und geht durch $P({{p}} \mid {{q}})$. Bestimme den Faktor $a$.
+
+$a =$ _[{{a}}]
+#| loesung
+$a({{p}} - {{d}})^2 + {{e}} = {{q}}$, also $a \cdot {{u*u}} = {{q - e}}$ und $a = {{a}}$.
 ```
 
 ::: {.hint}
-Komma 4 Stellen nach rechts.
+Setze Scheitelpunkt und Punkt in die Scheitelpunktform ein und löse nach $a$ auf.
+:::
+
+**Aufgabe 10** ★★ Nullstellen
+
+```{math-exercise}
+#| label: k10-grund-par-3
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = {2, 3, 4}
+#|   d = 1..6
+#|   w = 2..5
+#|   bedingung: d != w
+Bestimme die Nullstellen von $f(x) = {{a}}(x - {{d}})^2 - {{a*w*w}}$ (kleinere zuerst).
+
+$x_1 =$ _[{{d-w}}], $x_2 =$ _[{{d+w}}]
+#| loesung
+${{a}}(x - {{d}})^2 = {{a*w*w}}$, also $(x - {{d}})^2 = {{w*w}}$ und $x - {{d}} = \pm {{w}}$. Damit $x_1 = {{d-w}}$ und $x_2 = {{d+w}}$.
+```
+
+::: {.hint}
+Bringe zuerst die Klammer allein auf eine Seite.
+:::
+
+**Aufgabe 11** ★★★ 🏀 Wurfbahn
+
+Die Höhe eines geworfenen Balls (in m) wird durch eine Parabel beschrieben. $x$ ist die waagerechte Entfernung vom Werfer in m.
+
+```{math-exercise}
+#| label: k10-grund-par-4
+#| field-labels: Abwurfhöhe, größte Höhe, Weite
+#| zufall: |
+#|   a = {0.1, 0.2, 0.25}
+#|   w = 4..8
+#|   d = 2..5
+#|   e = round(a*w*w, 2)
+#|   h0 = round(a*w*w - a*d*d, 2)
+#|   bedingung: d < w
+#|   bedingung: h0 >= 1 and h0 <= 2.5
+#|   bedingung: e <= 10
+$h(x) = -{{a}}(x - {{d}})^2 + {{e}}$
+
+Abwurfhöhe: _[{{h0}}] m, größte Höhe: _[{{e}}] m, der Ball landet nach _[{{d+w}}] m.
+#| loesung
+Abwurf: $h(0) = -{{a}} \cdot {{d*d}} + {{e}} = {{h0}}$. Größte Höhe im Scheitel: ${{e}}$. Landung: ${{a}}(x - {{d}})^2 = {{e}}$, also $(x - {{d}})^2 = {{w*w}}$ und $x = {{d}} + {{w}} = {{d+w}}$ (die zweite Lösung ist negativ).
+```
+
+::: {.hint}
+Abwurf bedeutet $x = 0$, die größte Höhe steckt im Scheitelpunkt, Landung bedeutet Höhe null.
+:::
+
+## 3 · Quadratische Gleichungen
+
+::: {.merke}
+- $x^2 = c$ mit $c > 0$: $x = \pm\sqrt{c}$.
+- $x^2 + bx = 0$: $x$ ausklammern.
+- pq-Formel für $x^2 + px + q = 0$: $x_{1,2} = -\frac p2 \pm \sqrt{\left(\frac p2\right)^2 - q}$.
+- Unter der Wurzel positiv: 2 Lösungen, null: 1, negativ: keine.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="pq-Formel"}
+Löse $x^2 - 6x + 5 = 0$.
+
+::: {.schritt frage="Wie groß sind p und q?"}
+$p = -6$ und $q = 5$.
+:::
+
+::: {.schritt}
+$x_{1,2} = 3 \pm \sqrt{9 - 5} = 3 \pm 2$
+:::
+
+::: {.schritt}
+$x_1 = 1$ und $x_2 = 5$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 12** ★ pq-Formel zum Einstieg
+
+```{math-exercise}
+#| label: k10-grund-q-1
+#| field-labels: x1, x2
+Löse $x^2 - 2x - 8 = 0$ (kleinere Lösung zuerst).
+
+$x_1 =$ _[-2], $x_2 =$ _[4]
+```
+
+::: {.hint}
+Lies $p$ und $q$ mit Vorzeichen ab.
 :::
 
 ::: {.solution}
-$4{,}2 \cdot 10^{-4}$.
+$x_{1,2} = 1 \pm \sqrt{1 + 8} = 1 \pm 3$.
 :::
+
+**Aufgabe 13** ★ Ausklammern
+
+```{math-exercise}
+#| label: k10-grund-gl-1
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 2..6
+#|   r = 2..9
+Löse ${{a}}x^2 - {{a*r}}x = 0$ (kleinere Lösung zuerst).
+
+$x_1 =$ _[0], $x_2 =$ _[{{r}}]
+#| loesung
+${{a}}x(x - {{r}}) = 0$. Ein Produkt ist null, wenn ein Faktor null ist: $x_1 = 0$, $x_2 = {{r}}$.
+```
+
+::: {.hint}
+Klammere $x$ aus und nutze, wann ein Produkt null wird.
+:::
+
+**Aufgabe 14** ★★ pq-Formel
+
+```{math-exercise}
+#| label: k10-grund-gl-2
+#| field-labels: x1, x2
+#| zufall: |
+#|   r = -9..-1
+#|   s = 1..9
+#|   p = -(r + s)
+#|   q = r*s
+#|   bedingung: abs(p) > 1
+#|   vz = p < 0 and "-" or "+"
+Löse $x^2 {{vz}} {{abs(p)}}x - {{-q}} = 0$ (kleinere Lösung zuerst).
+
+$x_1 =$ _[{{r}}], $x_2 =$ _[{{s}}]
+#| loesung
+$p = {{p}}$, $q = {{q}}$. Unter der Wurzel steht $\left(\frac{ {{p}} }{2}\right)^2 + {{-q}} = {{(p/2)*(p/2) - q}}$. Damit $x_1 = {{r}}$ und $x_2 = {{s}}$.
+```
+
+::: {.hint}
+Ist $q$ negativ, wird unter der Wurzel addiert.
+:::
+
+**Aufgabe 15** ★★ Erst normieren
+
+```{math-exercise}
+#| label: k10-grund-gl-3
+#| field-labels: x1, x2
+#| zufall: |
+#|   a = 2..5
+#|   r = 1..6
+#|   s = 2..9
+#|   bedingung: r < s
+Löse ${{a}}x^2 - {{a*(r+s)}}x + {{a*r*s}} = 0$ (kleinere Lösung zuerst).
+
+$x_1 =$ _[{{r}}], $x_2 =$ _[{{s}}]
+#| loesung
+Durch ${{a}}$ teilen: $x^2 - {{r+s}}x + {{r*s}} = 0$. Die pq-Formel ergibt $x_1 = {{r}}$ und $x_2 = {{s}}$.
+```
+
+::: {.hint}
+Die pq-Formel setzt voraus, dass vor $x^2$ eine Eins steht.
+:::
+
+**Aufgabe 16** ★★★ Wie viele Lösungen?
+
+Gib ohne die Lösungen auszurechnen an, wie viele Lösungen die Gleichung hat (0, 1 oder 2).
+
+```{math-exercise}
+#| label: k10-grund-gl-4
+#| field-labels: a, b, c
+#| zufall: |
+#|   m1 = 3..6
+#|   m2 = 3..6
+#|   m3 = 3..6
+#|   n = 1..5
+#|   d1 = {-1, 0, 1}
+#|   d2 = {-1, 0, 1}
+#|   d3 = {-1, 0, 1}
+#|   bedingung: d1 != d2 and d2 != d3 and d1 != d3
+a) $x^2 - {{2*m1}}x + {{m1*m1 + d1*n}} = 0$: _[{{1-d1}}]
+
+b) $x^2 + {{2*m2}}x + {{m2*m2 + d2*n}} = 0$: _[{{1-d2}}]
+
+c) $x^2 - {{2*m3}}x + {{m3*m3 + d3*n}} = 0$: _[{{1-d3}}]
+#| loesung
+Entscheidend ist $\left(\frac p2\right)^2 - q$: a) ${{-d1*n}}$ b) ${{-d2*n}}$ c) ${{-d3*n}}$. Positiv bedeutet 2 Lösungen, null 1, negativ keine.
+```
+
+::: {.hint}
+Berechne nur den Ausdruck unter der Wurzel.
+:::
+
+**Aufgabe 17** ★★★ 🌻 Blumenbeet
+
+```{math-exercise}
+#| label: k10-grund-gl-5
+#| field-labels: Breite, Länge
+#| zufall: |
+#|   b = 3..9
+#|   u = 2..8
+#|   A = b*(b+u)
+Ein rechteckiges Beet ist ${{u}}$ m länger als breit und hat die Fläche ${{A}}$ m². Wie breit und wie lang ist es?
+
+Breite: _[{{b}}] m, Länge: _[{{b+u}}] m
+#| loesung
+$x(x + {{u}}) = {{A}}$, also $x^2 + {{u}}x - {{A}} = 0$. Die pq-Formel liefert $x = {{b}}$ (die negative Lösung passt nicht). Länge: ${{b+u}}$ m.
+```
+
+::: {.hint}
+Nenne die Breite $x$ und stelle die Fläche als Produkt auf.
+:::
+
+## Knobelaufgabe
+
+**Aufgabe 18** ⭐ Fast gleich lang
+
+```{math-exercise}
+#| label: k10-grund-knobel-1
+#| field-labels: Kathete, Hypotenuse
+#| zufall: |
+#|   b = {8, 10, 12, 14, 16, 18}
+#|   u = {2, 4}
+#|   x = (b*b - u*u) / (2*u)
+#|   bedingung: x == floor(x) and x > 0
+In einem rechtwinkligen Dreieck ist eine Kathete ${{b}}$ cm lang. Die Hypotenuse ist um ${{u}}$ cm länger als die andere Kathete. Wie lang sind diese beiden Seiten?
+
+Kathete: _[{{x}}] cm, Hypotenuse: _[{{x+u}}] cm
+#| loesung
+$x^2 + {{b}}^2 = (x + {{u}})^2$, also $x^2 + {{b*b}} = x^2 + {{2*u}}x + {{u*u}}$. Daraus ${{2*u}}x = {{b*b - u*u}}$ und $x = {{x}}$. Hypotenuse: ${{x+u}}$ cm.
+```

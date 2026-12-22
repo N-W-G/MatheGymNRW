@@ -1,0 +1,153 @@
+---
+title: "Eingangstest: Was kannst du aus Klasse 9?"
+description: "Wiederholungstest zu Klasse 9: Pythagoras, quadratische Funktionen und Gleichungen, Potenzen, Ähnlichkeit."
+test: eingang
+zeit: 40
+engine: markdown
+---
+
+Hier testest du, was du aus Klasse 9 für Klasse 10 mitbringst. Nach der Abgabe siehst du, welche Grundlagen du noch einmal wiederholen solltest, ganz ohne Note. Brüche tippst du so: `1/8`. Dezimalzahlen gehen mit Komma oder Punkt. Du hast 40 Minuten, wenn du die Uhr startest.
+
+::: {.lp-test}
+
+**Aufgabe 1 – Seiten berechnen**
+
+```{math-exercise}
+#| label: k10-grund-eingang-1
+#| thema: klasse-9/01-pythagoras/02-laengen
+#| field-labels: a, b
+a) Katheten $8$ cm und $15$ cm. Hypotenuse: _[17] cm
+b) Hypotenuse $26$ cm, Kathete $10$ cm. Andere Kathete: _[24] cm
+```
+
+::: {.solution}
+a) $\sqrt{64 + 225} = 17$ b) $\sqrt{676 - 100} = 24$
+:::
+
+**Aufgabe 2 – Antenne sichern** 📡
+
+```{math-exercise}
+#| label: k10-grund-eingang-2
+#| thema: klasse-9/01-pythagoras/02-laengen
+#| field-labels: Seil
+Ein Mast ist $12$ m hoch und steht senkrecht. Ein Seil führt von seiner Spitze zu einem Punkt am Boden, der $9$ m vom Mast entfernt ist. Länge des Seils: _[15] m
+```
+
+::: {.solution}
+$\sqrt{144 + 81} = \sqrt{225} = 15$ m
+:::
+
+**Aufgabe 3 – Parabeln**
+
+```{math-exercise}
+#| label: k10-grund-eingang-3
+#| thema: klasse-9/04-quadratische-funktionen/02-streckung-scheitelpunktform
+#| field-labels: x, y, f(0)
+Gegeben ist $f(x) = 3(x - 2)^2 - 5$.
+
+Scheitelpunkt $S($_[2]$\mid$_[-5]$)$
+
+$f(0) =$ _[7]
+```
+
+::: {.solution}
+$S(2 \mid -5)$ und $f(0) = 3 \cdot 4 - 5 = 7$
+:::
+
+**Aufgabe 4 – Nullstellen**
+
+```{math-exercise}
+#| label: k10-grund-eingang-4
+#| thema: klasse-9/04-quadratische-funktionen/04-nullstellen
+#| field-labels: x1, x2
+Bestimme die Nullstellen von $g(x) = (x + 1)^2 - 16$ (kleinere zuerst).
+
+$x_1 =$ _[-5], $x_2 =$ _[3]
+```
+
+::: {.solution}
+$(x + 1)^2 = 16$, also $x + 1 = \pm 4$.
+:::
+
+**Aufgabe 5 – Quadratische Gleichungen**
+
+```{math-exercise}
+#| label: k10-grund-eingang-5
+#| thema: klasse-9/05-quadratische-gleichungen/04-pq-formel
+#| field-labels: a x1, a x2, b x1, b x2
+Gib jeweils die kleinere Lösung zuerst an.
+
+a) $x^2 - 8x + 12 = 0$: _[2] und _[6]
+
+b) $2x^2 + 4x - 30 = 0$: _[-5] und _[3]
+```
+
+::: {.solution}
+a) $4 \pm \sqrt{16 - 12}$ b) Durch 2 teilen: $x^2 + 2x - 15 = 0$, $-1 \pm \sqrt{1 + 15}$
+:::
+
+**Aufgabe 6 – Potenzgesetze**
+
+```{math-exercise}
+#| label: k10-grund-eingang-6
+#| thema: klasse-9/07-potenzen/02-potenzgesetze
+#| field-labels: a, b, c
+Gib jeweils den Exponenten an.
+
+a) $4^3 \cdot 4^5 = 4^{\square}$: _[8]
+
+b) $x^{11} : x^4 = x^{\square}$: _[7]
+
+c) $\left(10^3\right)^4 = 10^{\square}$: _[12]
+```
+
+::: {.solution}
+a) $3 + 5 = 8$ b) $11 - 4 = 7$ c) $3 \cdot 4 = 12$
+:::
+
+**Aufgabe 7 – Exponenten und Zehnerpotenzen**
+
+```{math-exercise}
+#| label: k10-grund-eingang-7
+#| thema: klasse-9/07-potenzen/03-negative-rationale-exponenten
+#| field-labels: a, b, c
+a) $2^{-3} =$ _[1/8]
+
+b) $49^{\frac12} =$ _[7]
+
+c) $57\,000 = 5{,}7 \cdot 10^n$ mit $n =$ _[4]
+```
+
+::: {.solution}
+a) $\frac{1}{2^3} = \frac18$ b) $\sqrt{49} = 7$ c) Komma 4 Stellen
+:::
+
+**Aufgabe 8 – Ähnliche Figuren**
+
+```{math-exercise}
+#| label: k10-grund-eingang-8
+#| thema: klasse-9/08-aehnlichkeit/02-aehnliche-figuren
+#| field-labels: k, Höhe, Fläche
+Ein Rechteck ($4$ cm breit, $6$ cm hoch) wird zu einem ähnlichen Rechteck mit $10$ cm Breite vergrößert.
+
+$k =$ _[2.5], neue Höhe: _[15] cm, neue Fläche: _[150] cm²
+```
+
+::: {.solution}
+$k = 10 : 4 = 2{,}5$, Höhe $15$ cm, Fläche $10 \cdot 15 = 150$ cm².
+:::
+
+**Aufgabe 9 – Turm im Schatten** 🗼
+
+```{math-exercise}
+#| label: k10-grund-eingang-9
+#| thema: klasse-9/08-aehnlichkeit/03-strahlensatz
+#| field-labels: Höhe
+Ein $2$ m hoher Stab wirft einen $3$ m langen Schatten. Zur selben Zeit ist der Schatten eines Turms $36$ m lang. Höhe des Turms: _[24] m
+```
+
+::: {.solution}
+$\frac{h}{36} = \frac{2}{3}$, also $h = 24$ m.
+:::
+
+:::
