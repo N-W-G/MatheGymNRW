@@ -1,0 +1,536 @@
+---
+title: "Suchalgorithmen: Nullstellen und Tiefpunkte"
+description: "Bisektion und Gradientenabstieg – wie ein Computer sucht, wenn man nicht auflösen kann."
+engine: markdown
+---
+
+Viele Gleichungen lassen sich nicht nach $x$ auflösen. Computer und Taschenrechner **suchen** dann: Sie starten irgendwo und verbessern den Wert Schritt für Schritt. Zwei solche Verfahren lernst du hier kennen.
+
+## 1 · Bisektion: Nullstellen durch Halbieren
+
+Zahlen raten mit „höher oder tiefer“: Du nennst immer die Mitte und halbierst so den Bereich. Genauso findet man eine Nullstelle, wenn $f$ (ohne Sprünge) am linken Rand ein anderes Vorzeichen hat als am rechten.
+
+::: {.merke}
+**Bisektion** auf $[a; b]$, wenn $f(a)$ und $f(b)$ verschiedene Vorzeichen haben:
+
+1. Mitte $m = \frac{a+b}{2}$
+2. Haben $f(a)$ und $f(m)$ verschiedene Vorzeichen: $b = m$, sonst $a = m$
+3. wiederholen, bis $b - a$ klein genug ist
+:::
+
+### Vorgemacht
+
+Suche die Nullstelle von $f(x) = x^2 - 2$ (also $\sqrt{2}$) im Intervall $[1; 2]$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Bisektion"}
+Start: $f(1) = -1 \lt 0$, $f(2) = 2 \gt 0$.
+
+::: {.schritt frage="Welche Hälfte behältst du nach der ersten Mitte?"}
+$m = 1{,}5$, $f(1{,}5) = 0{,}25 \gt 0$. Wechsel links: neues Intervall $[1; 1{,}5]$.
+:::
+
+::: {.schritt}
+$m = 1{,}25$, $f(1{,}25) \approx -0{,}44$. Wechsel rechts: $[1{,}25; 1{,}5]$.
+:::
+
+::: {.schritt}
+$m = 1{,}375$, $f(1{,}375) \approx -0{,}11$. Neues Intervall $[1{,}375; 1{,}5]$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Funktion speichern: {{< tr graph "x^2-2" >}}
+2. Für jede Mitte {{< tr funktion m >}} aufrufen und nur auf das **Vorzeichen** achten.
+3. Kontrolle: {{< tr solve "x^2-2=0" x >}} liefert die exakten Lösungen $\pm\sqrt{2}$, den Dezimalwert bekommst du mit {{< tr dezimal >}}. Im Intervall $[1; 2]$ liegt $\sqrt{2}$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze die Funktion `bisektion`: Sie halbiert, bis das Intervall schmaler als `genau` ist, und gibt die Mitte zurück.
+
+```{py-exercise}
+#| label: k11-kurv-py-bisektion
+def bisektion(f, a, b, genau):
+    while b - a > genau:
+        m = (a + b) / 2
+        print(a, b, "Mitte", m, "f(m) =", f(m))
+        # setze a oder b auf m – und entferne das break
+        break
+    return (a + b) / 2
+
+print(bisektion(lambda x: x**2 - 2, 1, 2, 0.001))
+
+## TESTS ##
+assert abs(bisektion(lambda x: x**2 - 2, 1, 2, 0.001) - 2**0.5) < 0.001, "Wurzel 2 auf 0,001 genau"
+assert abs(bisektion(lambda x: 5 - x, 0, 9, 0.001) - 5) < 0.001, "Auch fallende Funktionen: 5 - x"
+assert abs(bisektion(lambda x: x**3 - 2*x - 5, 2, 3, 0.0001) - 2.09455) < 0.0001, "x^3-2x-5 auf [2;3]"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus: Wie verändert sich die Breite des Intervalls von Zeile zu Zeile?
+
+```{pyodide-python}
+def f(x):
+    return x**2 - 2
+
+a, b = 1, 2
+for schritt in range(1, 11):
+    m = (a + b) / 2
+    if f(a) * f(m) < 0:
+        b = m
+    else:
+        a = m
+    print(schritt, a, b, "Breite", b - a)
+```
+Ändere die Funktion auf `x**3 - 2*x - 5` mit Start `a, b = 2, 3`.
+::::
+:::::
+
+::: {.callout-note}
+**Schneller, aber heikler – das Newton-Verfahren:** Statt zu halbieren folgt man der Tangente bis zur x-Achse: $x_{neu} = x - \frac{f(x)}{f'(x)}$. Es braucht meist viel weniger Schritte, kann aber bei $f'(x) \approx 0$ weit danebenspringen.
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Erste Mitte
+
+```{math-exercise}
+#| label: k11-kurv-bis-1
+#| field-labels: Mitte m, f(m)
+#| zufall: |
+#|   a = 2..6
+#|   b = a + 1
+#|   c = 5..48
+#|   bedingung: c > a*a
+#|   bedingung: c < b*b
+#|   m = a + 0.5
+#|   y = m*m - c
+Erster Bisektionsschritt für $f(x) = x^2 - {{c}}$ auf $[{{a}}; {{b}}]$:
+
+$m =$ _[{{m}}], $\;f(m) =$ _[{{y}}]
+#| loesung
+$m = {{m}}$ und $f({{m}}) = {{m*m}} - {{c}} = {{y}}$.
+```
+
+::: {.hint}
+Die Mitte ist der Durchschnitt der beiden Ränder.
+:::
+
+**Aufgabe 2** ★ Welche Hälfte?
+
+```{math-exercise}
+#| label: k11-kurv-bis-2
+#| mode: string_ci
+#| zufall: |
+#|   u = {1, -1}
+#|   w = {1, -1}
+#|   p = 2..9
+#|   q = 2..9
+#|   r = 2..9
+#|   fa = -u*p
+#|   fb = u*q
+#|   fm = w*r
+#|   h = w == u and "l" or "r"
+Auf einem Intervall $[a; b]$ mit Mitte $m$ gilt $f(a) = {{fa}}$, $f(m) = {{fm}}$, $f(b) = {{fb}}$.
+
+In welcher Hälfte sucht die Bisektion weiter? **l** (links, $[a; m]$) oder **r** (rechts, $[m; b]$): _[{{h}}]
+#| loesung
+Gesucht ist die Hälfte mit Vorzeichenwechsel: {{h}}.
+```
+
+::: {.hint}
+Vergleiche die Vorzeichen an den Rändern jeder Hälfte.
+:::
+
+**Aufgabe 3** ★★ Zwei Schritte
+
+```{math-exercise}
+#| label: k11-kurv-bis-3
+#| field-labels: neues a, neues b
+#| zufall: |
+#|   a = 2..6
+#|   c = 5..48
+#|   bedingung: c > a*a
+#|   bedingung: c < (a+1)*(a+1)
+#|   m = a + 0.5
+#|   lo = c < m*m and a or m
+#|   n = lo + 0.25
+#|   x = c < n*n and lo or n
+#|   y = x + 0.25
+Führe **zwei** Bisektionsschritte für $f(x) = x^2 - {{c}}$ auf $[{{a}}; {{a+1}}]$ aus.
+
+neues Intervall: $[$_[{{x}}]$;\,$_[{{y}}]$]$
+#| loesung
+1. Mitte ${{m}}$, ${{m}}^2 = {{m*m}}$, mit ${{c}}$ verglichen. 2. Mitte ${{n}}$, ${{n}}^2 = {{n*n}}$. Ergebnis $[{{x}}; {{y}}]$.
+```
+
+::: {.hint}
+Ist $f(m)$ positiv, liegt die Nullstelle hier links von $m$.
+:::
+
+**Aufgabe 4** ★★ Programm ordnen
+
+```{math-exercise}
+#| label: k11-kurv-bis-4
+#| mode: string_ci
+#| field-labels: 1., 2., 3., 4.
+Ordne die Zeilen eines Bisektionsprogramms.
+
+A: Falls $f(a) \cdot f(m) \lt 0$: setze $b = m$, sonst $a = m$.
+
+B: Gib $m$ als Näherung aus.
+
+C: Solange $b - a$ größer als die gewünschte Genauigkeit ist, wiederhole:
+
+D: Berechne $m = (a + b) / 2$.
+
+Reihenfolge: _[C], _[D], _[A], _[B]
+```
+
+::: {.solution}
+C (Schleife), darin D und A, nach der Schleife B.
+:::
+
+**Aufgabe 5** ★★★ Wie viele Halbierungen?
+
+```{math-exercise}
+#| label: k11-kurv-bis-5
+#| zufall: |
+#|   w = {1, 2, 4, 8}
+#|   g = {0.1, 0.01, 0.001}
+#|   n = 1..20
+#|   bedingung: w / 2^n < g
+#|   bedingung: w / 2^(n-1) >= g
+Ein Startintervall hat die Breite ${{w}}$. Nach wie vielen Halbierungen ist die Breite erstmals kleiner als ${{g}}$?
+
+_[{{n}}]
+#| loesung
+Nach $n$ Schritten ist die Breite $\frac{ {{w}} }{2^n}$. Erstmals kleiner als ${{g}}$ ist sie für $n = {{n}}$ (denn $2^{ {{n}} } = {{2^n}}$).
+```
+
+::: {.hint}
+Die Breite halbiert sich in jedem Schritt. Probiere Zweierpotenzen.
+:::
+
+**Aufgabe 6** ★★ Ausgabe deuten
+
+```text
+a       b       m       f(m)
+2.0     3.0     2.5      5.625
+2.0     2.5     2.25     1.891
+2.0     2.25    2.125    0.346
+2.0     2.125   2.0625  -0.351
+```
+
+```{math-exercise}
+#| label: k11-kurv-bis-6
+#| field-labels: a, b
+Am Anfang war $f(a) \lt 0 \lt f(b)$. Mit welchem Intervall rechnet das Programm in der nächsten Zeile?
+
+$a =$ _[2.0625], $\;b =$ _[2.125]
+```
+
+::: {.hint}
+Welches Vorzeichen hat der letzte Wert $f(m)$?
+:::
+
+::: {.solution}
+$f(2{,}0625) \lt 0$, also wird $a = 2{,}0625$ und $b$ bleibt $2{,}125$.
+:::
+
+**Aufgabe 7** ★★★ 📦 Kiste
+
+Eine Kiste hat eine quadratische Grundfläche mit Seite $x$ (in dm), ist $x + 2$ hoch und soll 120 Liter fassen. Also ist eine Nullstelle von $f(x) = x^3 + 2x^2 - 120$ gesucht.
+
+```{math-exercise}
+#| label: k11-kurv-bis-7
+#| field-labels: a, b
+Führe auf $[4; 5]$ **drei** Bisektionsschritte aus. In welchem Intervall liegt $x$ dann?
+
+$[$_[4.25]$;\,$_[4.375]$]$
+```
+
+::: {.hint}
+Nimm den Taschenrechner und achte nur auf das Vorzeichen von $f(m)$.
+:::
+
+::: {.solution}
+$f(4{,}5) \gt 0$ → $[4; 4{,}5]$. $f(4{,}25) \lt 0$ → $[4{,}25; 4{,}5]$. $f(4{,}375) \gt 0$ → $[4{,}25; 4{,}375]$.
+:::
+
+## 2 · Gradientenabstieg: den Tiefpunkt suchen
+
+Du stehst im Nebel an einem Hang und willst ins Tal. Du siehst nichts, spürst aber die **Steigung** unter den Füßen. Also gehst du ein Stück bergab, und zwar umso weiter, je steiler es ist. Nach diesem Prinzip („Gradient Descent“) werden auch neuronale Netze trainiert.
+
+::: {.merke}
+**Gradientenabstieg:** Startwert wählen, dann wiederholen:
+$$x_{neu} = x - \eta \cdot f'(x)$$
+$\eta$ (sprich „eta“) ist die **Schrittweite**. Ende, wenn $f'(x)$ fast $0$ ist.
+:::
+
+```{plotter}
+#| bereich: -1, 9, 0, 20
+#| hoehe: 320
+#| skizze: false
+f(x) = (x - 4)^2 + 3
+```
+
+### Vorgemacht
+
+Die Kosten einer Maschine sind $K(x) = (x - 4)^2 + 3$. Suche die günstigste Einstellung mit Start $x_0 = 0$ und $\eta = 0{,}25$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Gradientenabstieg"}
+Ableitung: $K'(x) = 2(x - 4)$.
+
+::: {.schritt frage="In welche Richtung geht der erste Schritt?"}
+$K'(0) = -8$: Es geht bergab nach rechts. $x_1 = 0 - 0{,}25 \cdot (-8) = 2$
+:::
+
+::: {.schritt}
+$K'(2) = -4$, $x_2 = 2 + 1 = 3$
+:::
+
+::: {.schritt frage="Was fällt an der Schrittlänge auf?"}
+$K'(3) = -2$, $x_3 = 3{,}5$. Die Schritte werden von selbst kleiner und nähern sich $4$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Am CAS rechnest du mit der letzten Antwort weiter: erst $0$ eingeben, dann {{< tr ans >}} $- 0{,}25 \cdot 2 \cdot ($ {{< tr ans >}} $- 4)$ und immer wieder enter drücken.
+
+Kontrolle mit der eingebauten Minimumsuche: {{< tr fmin "(x-4)^2+3" x 0 10 menue=true >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze `abstieg`: Sie führt `schritte` Schritte aus und gibt das letzte $x$ zurück. `df` ist die Ableitung.
+
+```{py-exercise}
+#| label: k11-kurv-py-gradient
+def abstieg(df, x, eta, schritte):
+    for i in range(schritte):
+        print(i, x)
+        # berechne hier das neue x
+    return x
+
+def dK(x):
+    return 2 * (x - 4)
+
+print(abstieg(dK, 0, 0.25, 10))
+
+## TESTS ##
+assert abstieg(dK, 0, 0.25, 1) == 2, "Nach einem Schritt von 0 aus bist du bei 2"
+assert abstieg(dK, 0, 0.25, 3) == 3.5, "Nach drei Schritten bei 3,5"
+assert abs(abstieg(dK, 10, 0.1, 100) - 4) < 0.001, "Auch von rechts aus zum Minimum"
+assert abs(abstieg(lambda x: 4*x - 24, 2, 0.1, 100) - 6) < 0.001, "Andere Funktion: Minimum bei 6"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus und beobachte, wie schnell sich $x$ dem Tiefpunkt nähert.
+
+```{pyodide-python}
+def K(x):
+    return (x - 4)**2 + 3
+
+def dK(x):
+    return 2 * (x - 4)
+
+x, eta = 0, 0.25
+for i in range(10):
+    x = x - eta * dK(x)
+    print(i + 1, round(x, 4), round(K(x), 4))
+```
+Probiere nacheinander `eta = 0.05`, `eta = 1` und `eta = 1.1`.
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 8** ★ Ein Schritt
+
+```{math-exercise}
+#| label: k11-kurv-gd-1
+#| field-labels: f'(x0), x1
+#| zufall: |
+#|   c = 3..9
+#|   s = {0, 1, 2}
+#|   e = {0.1, 0.2, 0.25}
+#|   d = 2*(s - c)
+#|   z = s - e*d
+$f(x) = (x - {{c}})^2$, Start $x_0 = {{s}}$, Schrittweite $\eta = {{e}}$.
+
+$f'(x_0) =$ _[{{d}}], $\;x_1 =$ _[{{z}}]
+#| loesung
+$f'({{s}}) = 2 \cdot ({{s}} - {{c}}) = {{d}}$ und $x_1 = {{s}} - {{e}} \cdot ({{d}}) = {{z}}$.
+```
+
+::: {.hint}
+Erst die Steigung am Startwert, dann die Formel aus dem Merkkasten.
+:::
+
+**Aufgabe 9** ★ Richtung
+
+```{math-exercise}
+#| label: k11-kurv-gd-2
+#| mode: string_ci
+#| zufall: |
+#|   x = 1..9
+#|   v = {1, -1}
+#|   p = 2..9
+#|   d = v*p
+#|   r = v > 0 and "l" or "r"
+An der Stelle $x = {{x}}$ ist $f'(x) = {{d}}$. In welche Richtung geht der nächste Schritt? **l** (nach links) oder **r** (nach rechts): _[{{r}}]
+#| loesung
+Man geht entgegen der Steigung: {{r}}.
+```
+
+::: {.hint}
+Geht es nach rechts bergauf, liegt das Tal auf der anderen Seite.
+:::
+
+**Aufgabe 10** ★★ Zwei Schritte
+
+```{math-exercise}
+#| label: k11-kurv-gd-3
+#| field-labels: x1, x2
+#| zufall: |
+#|   c = {8, 16, 24, 32}
+#|   e = {0.25, 0.375}
+#|   a = 2*e*c
+#|   b = a - e*2*(a - c)
+$f(x) = (x - {{c}})^2$, $x_0 = 0$, $\eta = {{e}}$.
+
+$x_1 =$ _[{{a}}], $\;x_2 =$ _[{{b}}]
+#| loesung
+$x_1 = 0 - {{e}} \cdot 2 \cdot (0 - {{c}}) = {{a}}$, $x_2 = {{a}} - {{e}} \cdot 2 \cdot ({{a}} - {{c}}) = {{b}}$.
+```
+
+::: {.hint}
+Im zweiten Schritt brauchst du die Steigung an der neuen Stelle.
+:::
+
+**Aufgabe 11** ★★ 🏭 Kosten minimieren
+
+Die Kosten je Teil (in Cent) bei der Bandgeschwindigkeit $x$ sind $K(x) = 2x^2 - 24x + 100$.
+
+```{math-exercise}
+#| label: k11-kurv-gd-4
+#| field-labels: x1, x2, Minimum bei
+Führe von $x_0 = 2$ aus zwei Schritte mit $\eta = 0{,}1$ durch.
+
+$x_1 =$ _[3.6], $\;x_2 =$ _[4.56]
+
+Wohin läuft die Folge auf Dauer? Prüfe mit $K'(x) = 0$: _[6]
+```
+
+::: {.hint}
+Bilde zuerst $K'$.
+:::
+
+::: {.solution}
+$K'(x) = 4x - 24$. $x_1 = 2 - 0{,}1 \cdot (-16) = 3{,}6$, $x_2 = 3{,}6 - 0{,}1 \cdot (-9{,}6) = 4{,}56$. Minimum bei $x = 6$.
+:::
+
+**Aufgabe 12** ★★★ Zu große Schritte
+
+```{math-exercise}
+#| label: k11-kurv-gd-5
+#| field-labels: x1, x2
+Für $f(x) = x^2$ starte bei $x_0 = 1$ mit $\eta = 1{,}1$.
+
+$x_1 =$ _[-1.2], $\;x_2 =$ _[1.44]
+```
+
+```{math-exercise}
+#| label: k11-kurv-gd-6
+#| mode: string_ci
+Was passiert hier auf Dauer?
+
+A: Die Werte nähern sich $0$, nur im Zickzack.
+
+B: Die Werte entfernen sich immer weiter von $0$.
+
+C: Die Werte pendeln für immer zwischen $-1$ und $1$.
+
+Antwort (A, B oder C): _[B]
+```
+
+::: {.hint}
+Vergleiche die Beträge aufeinanderfolgender Werte.
+:::
+
+::: {.solution}
+B: Jeder Schritt multipliziert $x$ mit $-1{,}2$. Die Schrittweite ist zu groß.
+:::
+
+**Aufgabe 13** ★★★ Zwei Täler
+
+$f(x) = x^4 - 8x^2$ hat zwei Tiefpunkte. Der Gradientenabstieg läuft mit der Schrittweite $\eta = 0{,}01$.
+
+```{math-exercise}
+#| label: k11-kurv-gd-7
+#| field-labels: Start 0.5, Start −3, Start 0
+Gegen welche Stelle läuft das Verfahren?
+
+Start $x_0 = 0{,}5$: _[2]
+
+Start $x_0 = -3$: _[-2]
+
+Start $x_0 = 0$: _[0]
+```
+
+::: {.hint}
+Bestimme alle Stellen mit $f'(x) = 0$ und überlege, wohin es vom Start aus bergab geht.
+:::
+
+::: {.solution}
+$f'(x) = 4x(x - 2)(x + 2)$. Von $0{,}5$ geht es bergab bis $2$, von $-3$ bis $-2$. Bei $0$ ist die Steigung null: Das Verfahren bleibt stehen, obwohl dort ein Hochpunkt ist.
+:::
+
+**Aufgabe 14** ★★ Ausgabe deuten
+
+```text
+eta = 0.01   x nach 20 Schritten:  1.33
+eta = 0.40   x nach 20 Schritten:  4.00
+eta = 1.00   x nach 20 Schritten:  0.00
+```
+
+```{math-exercise}
+#| label: k11-kurv-gd-8
+#| mode: string_ci
+#| field-labels: eta 0.01, eta 1
+Gesucht ist das Minimum von $(x - 4)^2$, Start $0$. Was ist passiert?
+
+A: Schrittweite zu klein, noch nicht angekommen. B: Das Verfahren springt nur hin und her. C: Minimum gefunden.
+
+$\eta = 0{,}01$: _[A], $\;\eta = 1$: _[B]
+```
+
+::: {.solution}
+Bei $0{,}01$ sind die Schritte winzig (A). Bei $1$ springt $x$ abwechselnd auf $8$ und $0$ (B).
+:::
+
+**Aufgabe 15** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k11-kurv-gd-9
+#| zufall: |
+#|   a = {2, 4, 5, 10}
+#|   c = 2..9
+#|   e = 1/(2*a)
+Bei $f(x) = {{a}}(x - {{c}})^2$: Mit welcher Schrittweite $\eta$ landet der Gradientenabstieg von **jedem** Start aus nach genau einem Schritt im Minimum?
+
+$\eta =$ _[{{e}}]
+#| loesung
+$x_1 = x - \eta \cdot {{2*a}} \cdot (x - {{c}})$. Das ist genau ${{c}}$, wenn $\eta \cdot {{2*a}} = 1$, also $\eta = {{e}}$.
+```
+
+::: {.hint}
+Setze die Ableitung in die Formel ein und verlange, dass $x_1$ die Minimalstelle ist.
+:::

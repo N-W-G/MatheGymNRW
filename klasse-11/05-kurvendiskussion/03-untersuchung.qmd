@@ -1,0 +1,291 @@
+---
+title: "Vollständige Untersuchung"
+description: "Alle Verfahren zu einem Ablauf zusammensetzen – wie ein Programm."
+engine: markdown
+---
+
+Eine vollständige Untersuchung ist ein **Algorithmus**: feste Schritte in fester Reihenfolge, jeder liefert ein Stück des Graphen. Genau deshalb kann man sie auch programmieren.
+
+## 4 · Vollständige Untersuchung
+
+::: {.merke}
+1. $f'$, $f''$, $f'''$ bilden
+2. Symmetrie und Verhalten für $x \to \pm\infty$
+3. Achsenschnittpunkte: $f(0)$ und $f(x) = 0$
+4. Extrempunkte: $f'(x) = 0$, dann prüfen
+5. Wendepunkte: $f''(x) = 0$, dann prüfen
+6. Skizze
+:::
+
+### Vorgemacht
+
+Untersuche $f(x) = x^3 - 3x$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Vollständige Untersuchung"}
+Ziel: ein Steckbrief, aus dem man den Graphen zeichnen kann.
+
+::: {.schritt frage="Was kannst du ohne Ableitung sagen?"}
+Nur ungerade Hochzahlen: punktsymmetrisch zum Ursprung. Für $x \to \infty$ gilt $f(x) \to \infty$, für $x \to -\infty$ gilt $f(x) \to -\infty$.
+:::
+
+::: {.schritt}
+$x(x^2 - 3) = 0$: Nullstellen $0$ und $\pm\sqrt{3}$.
+:::
+
+::: {.schritt frage="Welche Gleichung liefert die Extremstellen?"}
+$3x^2 - 3 = 0$, also $x = \pm 1$. $f''(x) = 6x$: $H(-1 \mid 2)$, $T(1 \mid -2)$.
+:::
+
+::: {.schritt}
+$6x = 0$ und $f''' = 6 \ne 0$: $W(0 \mid 0)$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Graph zuerst ansehen: {{< tr graph "x^3-3x" >}}
+2. Nullstellen: {{< tr zeros "x^3-3x" x >}}
+3. Extremstellen: {{< tr solve "3x^2-3=0" x >}}
+4. Wendestellen: {{< tr solve "6x=0" x >}}
+
+Der Graph ersetzt die Begründung nicht: Er zeigt, **was** herauskommen muss, die Bedingungen zeigen, **warum**.
+:::
+
+::::: {.weg-python}
+Aus jedem Schritt wird eine Programmzeile.
+
+:::: {.py-aufgabe}
+Ergänze `steckbrief(f)`. Nullstellen sind fertig; fülle Hoch-, Tief- und Wendestellen.
+
+```{py-exercise}
+#| label: k11-kurv-py-steckbrief
+import sympy
+x = sympy.symbols('x', real=True)
+
+def steckbrief(f):
+    f1 = sympy.diff(f, x)
+    f2 = sympy.diff(f1, x)
+    f3 = sympy.diff(f2, x)
+    s = {"null": sorted(sympy.solve(f, x)), "hoch": [], "tief": [], "wende": []}
+    # ergänze "hoch" und "tief" (mit f1 und f2) und "wende" (mit f2 und f3)
+    return s
+
+print(steckbrief(x**3 - 3*x))
+
+## TESTS ##
+a = steckbrief(x**3 - 3*x)
+assert len(a["null"]) == 3, "Drei Nullstellen"
+assert a["hoch"] == [-1] and a["tief"] == [1], "Hochstelle -1, Tiefstelle 1"
+assert a["wende"] == [0], "Wendestelle 0"
+b = steckbrief(x**3 - 6*x**2 + 9*x)
+assert b["hoch"] == [1] and b["tief"] == [3] and b["wende"] == [2], "x^3-6x^2+9x: hoch 1, tief 3, wende 2"
+```
+::::
+
+:::: {.py-frei}
+Führe das Programm aus und ordne jede Ausgabezeile einem Punkt im Merkkasten zu.
+
+```{pyodide-python}
+import sympy
+x = sympy.symbols('x', real=True)
+f = x**3 - 3*x
+f1, f2 = sympy.diff(f, x), sympy.diff(f, x, 2)
+
+print("Nullstellen:     ", sympy.solve(f, x))
+print("y-Achse:         ", f.subs(x, 0))
+for s in sympy.solve(f1, x):
+    print("Extremkandidat:  ", s, f.subs(x, s), "f'' =", f2.subs(x, s))
+for s in sympy.solve(f2, x):
+    print("Wendekandidat:   ", s, f.subs(x, s))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Welche Gleichung wofür?
+
+```{math-exercise}
+#| label: k11-kurv-un-1
+#| mode: string_ci
+#| field-labels: Nullstellen, Extremstellen, Wendestellen, y-Achse
+A: $f'(x) = 0$ lösen $\quad$ B: $f(0)$ ausrechnen
+
+C: $f(x) = 0$ lösen $\quad$ D: $f''(x) = 0$ lösen
+
+Nullstellen: _[C], Extremstellen: _[A]
+
+Wendestellen: _[D], Schnitt mit der y-Achse: _[B]
+```
+
+::: {.solution}
+C, A, D, B.
+:::
+
+**Aufgabe 2** ★ Nullstellen durch Ausklammern
+
+```{math-exercise}
+#| label: k11-kurv-un-2
+#| field-labels: kleinste, mittlere, größte
+#| zufall: |
+#|   a = 2..9
+#|   q = a*a
+Bestimme alle Nullstellen von $f(x) = x^3 - {{q}}x$.
+
+_[{{-a}}], _[0], _[{{a}}]
+#| loesung
+$x(x^2 - {{q}}) = 0$: Nullstellen ${{-a}}$, $0$ und ${{a}}$.
+```
+
+::: {.hint}
+Klammere $x$ aus.
+:::
+
+**Aufgabe 3** ★★ Steckbrief
+
+```{math-exercise}
+#| label: k11-kurv-un-3
+#| field-labels: Nullstelle ≠ 0, HP x, HP y, TP x, WP x, WP y
+#| zufall: |
+#|   k = 2..5
+#|   p = 6*k
+#|   q = 9*k*k
+#|   n = 3*k
+#|   h = 4*k*k*k
+#|   w = 2*k
+#|   v = 2*k*k*k
+Untersuche $f(x) = x^3 - {{p}}x^2 + {{q}}x$.
+
+Nullstelle außer $0$: _[{{n}}]
+
+$H($_[{{k}}]$\mid$_[{{h}}]$)$, Tiefstelle $x =$ _[{{n}}]
+
+$W($_[{{w}}]$\mid$_[{{v}}]$)$
+#| loesung
+$f(x) = x(x - {{n}})^2$: Nullstellen $0$ und ${{n}}$. $f'(x) = 0$ bei ${{k}}$ und ${{n}}$, also $H({{k}} \mid {{h}})$ und Tiefstelle ${{n}}$. $f''(x) = 0$ bei ${{w}}$: $W({{w}} \mid {{v}})$.
+```
+
+::: {.hint}
+Klammere für die Nullstellen erst $x$ aus. Arbeite dann die Liste im Merkkasten ab.
+:::
+
+**Aufgabe 4** ★★ Aus der Ableitung lesen
+
+```{math-exercise}
+#| label: k11-kurv-un-4
+#| field-labels: Hochstelle, Tiefstelle, Wendestelle
+#| zufall: |
+#|   p = 1..5
+#|   d = {4, 6, 8}
+#|   q = p + d
+#|   w = p + d//2
+Von $f$ kennst du nur $f'(x) = (x - {{p}})(x - {{q}})$.
+
+Hochstelle: _[{{p}}], Tiefstelle: _[{{q}}], Wendestelle: _[{{w}}]
+#| loesung
+$f'$ wechselt bei ${{p}}$ von $+$ nach $-$, bei ${{q}}$ von $-$ nach $+$. Der Scheitel von $f'$ liegt in der Mitte bei ${{w}}$: Dort ist $f'' = 0$.
+```
+
+::: {.hint}
+Du brauchst $f$ nicht. Die Wendestelle ist der tiefste Punkt der Parabel $f'$.
+:::
+
+**Aufgabe 5** ★★ Programmausgabe deuten
+
+Ein Programm gibt für eine Funktion aus:
+
+```text
+f'(x) = 0 bei:   x =  3   f''(3)  =  18   f(3)  = -76
+f'(x) = 0 bei:   x = -3   f''(-3) = -18   f(-3) = 32
+f''(x) = 0 bei:  x =  0   f'''(0) =   6   f(0)  = -22
+```
+
+```{math-exercise}
+#| label: k11-kurv-un-5
+#| field-labels: HP x, HP y, TP x, TP y, Höhenunterschied
+$H($_[-3]$\mid$_[32]$)$, $\;T($_[3]$\mid$_[-76]$)$
+
+Um wie viel liegt der Hochpunkt höher als der Tiefpunkt? _[108]
+```
+
+::: {.solution}
+Negatives $f''$ → Hochpunkt $(-3 \mid 32)$, positives → Tiefpunkt $(3 \mid -76)$. Höhenunterschied: $32 - (-76) = 108$.
+:::
+
+**Aufgabe 6** ★★★ Fehler im Programm
+
+```text
+1  for s in loese(f1):
+2      if f1(s) > 0:
+3          print("Tiefpunkt", s, f(s))
+4      elif f2(s) < 0:
+5          print("Hochpunkt", s, f(s))
+6      else:
+7          print("Vorzeichenwechsel prüfen", s)
+```
+
+`f1` und `f2` sind die erste und zweite Ableitung von `f`.
+
+```{math-exercise}
+#| label: k11-kurv-un-6
+#| field-labels: Zeile, richtige Funktion
+#| mode: string_ci
+Für $f(x) = x^2$ meldet das Programm bei $0$ „Vorzeichenwechsel prüfen“ statt „Tiefpunkt“.
+
+In welcher Zeile steckt der Fehler? _[2]
+
+Welche Funktion muss dort stehen (**f**, **f1** oder **f2**)? _[f2]
+```
+
+::: {.hint}
+Welchen Wert hat jede Ableitung an einer Stelle, die die Schleife durchläuft?
+:::
+
+::: {.solution}
+Zeile 2: An den Stellen aus `loese(f1)` ist `f1(s)` immer $0$. Über die Art entscheidet `f2(s)`.
+:::
+
+**Aufgabe 7** ★★★ 💊 Wirkstoff im Blut
+
+Die Konzentration eines Wirkstoffs (in mg/l) nach $t$ Stunden ist $K(t) = t^3 - 12t^2 + 36t$ für $0 \le t \le 6$.
+
+```{math-exercise}
+#| label: k11-kurv-un-7
+#| field-labels: Zeit des Maximums, Maximum, abgebaut nach, schnellster Abbau bei
+Wann ist die Konzentration am höchsten? nach _[2] Stunden mit _[32] mg/l
+
+Wann ist der Wirkstoff vollständig abgebaut? nach _[6] Stunden
+
+Wann sinkt die Konzentration am schnellsten? nach _[4] Stunden
+```
+
+::: {.hint}
+Ordne jede Frage einem Verfahren zu: Extrempunkt, Nullstelle oder Wendepunkt.
+:::
+
+::: {.solution}
+$K'(t) = 0$ bei $2$ und $6$: Maximum $K(2) = 32$. $K(t) = t(t - 6)^2 = 0$ bei $6$. $K''(t) = 6t - 24 = 0$ bei $4$.
+:::
+
+**Aufgabe 8** ⭐ Knobelaufgabe
+
+```{math-exercise}
+#| label: k11-kurv-un-8
+#| field-labels: b, c
+#| zufall: |
+#|   p = 1..3
+#|   q = {5, 7}
+#|   bedingung: (p + q) % 2 == 0
+#|   b = -3*(p+q)//2
+#|   c = 3*p*q
+Die Funktion $f(x) = x^3 + bx^2 + cx$ soll Extremstellen bei $x = {{p}}$ und $x = {{q}}$ haben.
+
+$b =$ _[{{b}}], $\;c =$ _[{{c}}]
+#| loesung
+$f'(x) = 3(x - {{p}})(x - {{q}}) = 3x^2 - {{3*(p+q)}}x + {{c}}$. Vergleich mit $3x^2 + 2bx + c$: $b = {{b}}$, $c = {{c}}$.
+```
+
+::: {.hint}
+Du kennst die Nullstellen von $f'$. Wie sieht $f'$ dann als Produkt aus?
+:::

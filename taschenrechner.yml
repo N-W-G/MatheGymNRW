@@ -27,6 +27,25 @@ befehle:
     befehl: 'derivative({1},{2})|{2}={3}'
     menue: 'menu → Analysis → Ableitung an einem Punkt'
     unsicher: 'Menüweg und getippte Form (am Gerät liefert das Menü eine Eingabevorlage)'
+  zweite-ableitung:
+    argumente: 'Term; Variable'
+    befehl: 'derivative({1},{2},2)'
+    menue: 'menu → Analysis → Ableitung'
+    unsicher: 'Menüweg und getippte Form (am Gerät liefert das Menü eine Eingabevorlage)'
+  funktion:
+    argumente: 'Stelle'
+    befehl: 'f1({1})'
+    menue: 'gespeicherte Funktion f1 mit der Stelle aufrufen'
+    unsicher: 'Bedienfolge'
+  ans:
+    argumente: ''
+    befehl: 'ans'
+    menue: 'letzte Antwort'
+  dezimal:
+    argumente: ''
+    befehl: ''
+    menue: 'ctrl+enter'
+    unsicher: 'Tastenfolge'
   fmin:
     argumente: 'Term; Variable; von; bis'
     befehl: 'fMin({1},{2},{3},{4})'
