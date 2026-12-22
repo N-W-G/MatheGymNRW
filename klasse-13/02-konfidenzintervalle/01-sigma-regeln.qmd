@@ -1,104 +1,718 @@
 ---
-title: "Sigma-Regeln und Konfidenzintervalle"
+title: "Konfidenzintervalle"
 description: "Von der Stichprobe auf die unbekannte Wahrscheinlichkeit schließen."
+niveau: lk
 engine: markdown
 ---
 
+Beim [Prognoseintervall](../01-binomialverteilung/04-sigma-prognose.qmd) kennst du $p$ und sagst voraus, wo die relative Häufigkeit $h$ landet. Jetzt ist es umgekehrt: Du hast $h$ aus einer Stichprobe gemessen und fragst, **welche $p$ dazu passen**.
+
+## 1 · Das Näherungsintervall
+
+Da $p$ unbekannt ist, setzt man in der Streuung einfach den Messwert $h$ für $p$ ein. Das ist bei großem $n$ eine gute Näherung.
+
 ::: {.merke}
-**Sigma-Regeln** (gelten gut, wenn $\sigma > 3$): Mit etwa
+**95-%-Konfidenzintervall (Näherung)** mit $h = \frac{k}{n}$:
 
-- 68,3 % liegt $X$ in $[\mu - \sigma;\, \mu + \sigma]$,
-- 95,4 % in $[\mu - 2\sigma;\, \mu + 2\sigma]$, **95 %** in $[\mu - 1{,}96\sigma;\, \mu + 1{,}96\sigma]$.
+$$\left[h - 1{,}96\sqrt{\tfrac{h(1-h)}{n}};\ h + 1{,}96\sqrt{\tfrac{h(1-h)}{n}}\right]$$
 
-**Konfidenzintervall** zum Niveau 95 % für eine unbekannte Wahrscheinlichkeit $p$ bei relativer Häufigkeit $h = \frac{k}{n}$ (Näherung):
-
-$$\left[h - 1{,}96\sqrt{\tfrac{h(1-h)}{n}};\; h + 1{,}96\sqrt{\tfrac{h(1-h)}{n}}\right]$$
+Statt $1{,}96$: $1{,}64$ für 90 %, $2{,}58$ für 99 %.
 :::
 
-Ergebnisse auf 3 Nachkommastellen; kleine Abweichungen werden toleriert.
+### Vorgemacht
 
-## Deine Aufgaben
+Von 200 befragten Personen nutzen 60 ein Leihfahrrad. Welche Anteile $p$ passen dazu (95 %)?
 
-**Aufgabe 1:** $n = 400$, $p = 0{,}5$. Berechne $\mu$ und $\sigma$.
+::: {.weg-hand}
+::: {.schrittweise titel="Näherungsintervall"}
+$n = 200$, $k = 60$.
+
+::: {.schritt frage="Wie groß ist h?"}
+$h = \frac{60}{200} = 0{,}3$
+:::
+
+::: {.schritt frage="Wie groß ist die halbe Breite?"}
+$1{,}96\sqrt{\frac{0{,}3 \cdot 0{,}7}{200}} \approx 0{,}064$
+:::
+
+::: {.schritt}
+$[0{,}236;\ 0{,}364]$
+:::
+:::
+:::
+
+::: {.weg-tr}
+Rechne die untere Grenze mit `0.3-1.96*√(0.3*0.7/200)` und die obere mit `+`.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `intervall(k, n, z)`: Rückgabe ist das Paar (untere, obere Grenze) des Näherungsintervalls.
+
+```{py-exercise}
+#| label: k13-konf-py-naeherung
+from math import sqrt
+
+def intervall(k, n, z):
+    # (untere, obere) Grenze
+    pass
+
+print(intervall(60, 200, 1.96))
+
+## TESTS ##
+a, b = intervall(60, 200, 1.96)
+assert abs(a - 0.2365) < 0.001 and abs(b - 0.3635) < 0.001, "60 von 200"
+a, b = intervall(420, 1000, 2.58)
+assert abs(a - 0.3797) < 0.001 and abs(b - 0.4603) < 0.001, "420 von 1000, 99 %"
+```
+::::
+
+:::: {.py-frei}
+Wie oft enthält so ein Intervall das wahre $p$? Hier wird $p = 0{,}4$ vorgegeben und 1000-mal eine Stichprobe mit $n = 200$ gezogen.
+
+```{pyodide-python}
+import random
+from math import sqrt
+random.seed(3)
+p, n, treffer = 0.4, 200, 0
+for versuch in range(1000):
+    h = sum(random.random() < p for _ in range(n)) / n
+    e = 1.96 * sqrt(h * (1 - h) / n)
+    if h - e <= p <= h + e:
+        treffer += 1
+print("Intervalle, die p enthalten:", treffer / 1000)
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+Ergebnisse auf 3 Nachkommastellen.
+
+**Aufgabe 1** ★ Halbe Breite
 
 ```{math-exercise}
-#| label: k13-konf-1
-#| field-labels: mu, sigma
-$\mu =$ _[200]
-$\sigma =$ _[10]
+#| label: k13-konf-halb
+#| mode: numeric
+#| tolerance: 0.0015
+#| field-labels: h, halbe Breite
+#| zufall: |
+#|   n = {200, 400, 500, 800}
+#|   q = 3..7
+#|   k = n*q//10
+#|   h = k/n
+#|   e = round(1.96*sqrt(h*(1-h)/n), 4)
+Von ${{n}}$ Befragten antworten ${{k}}$ mit „ja“. Bestimme $h$ und die halbe Breite des 95-%-Intervalls.
+
+$h =$ _[{{h}}], halbe Breite: _[{{e}}]
+#| loesung
+$h = \frac{ {{k}} }{ {{n}} } = {{h}}$ und $1{,}96\sqrt{ {{h}} \cdot (1 - {{h}})/{{n}} } \approx {{e}}$.
 ```
 
 ::: {.hint}
-$\sigma = \sqrt{400 \cdot 0{,}25}$.
+Die halbe Breite ist der Teil, der zu $h$ addiert und von $h$ abgezogen wird.
 :::
 
-::: {.solution}
-$200$ und $10$.
-:::
-
-**Aufgabe 2:** In welchem Intervall liegt (aus Aufgabe 1) $X$ mit etwa 95,4 % Wahrscheinlichkeit?
-
-```{math-exercise}
-#| label: k13-konf-2
-#| field-labels: links, rechts
-[_[180]; _[220]]
-```
-
-::: {.hint}
-$\mu \pm 2\sigma$.
-:::
-
-::: {.solution}
-$[180; 220]$.
-:::
-
-**Aufgabe 3:** Bei einer Umfrage unter 1 000 Personen sagen 420 „ja“. Gib das 95-%-Konfidenzintervall für den Anteil an.
+**Aufgabe 2** ★ Umfrage
 
 ```{math-exercise}
 #| label: k13-konf-3
 #| mode: numeric
 #| tolerance: 0.002
 #| field-labels: links, rechts
+Bei einer Umfrage unter 1 000 Personen sagen 420 „ja“. Gib das 95-%-Konfidenzintervall für den Anteil an.
+
 [_[0.389]; _[0.451]]
 ```
 
 ::: {.hint}
-$h = 0{,}42$, $\sqrt{\frac{0{,}42 \cdot 0{,}58}{1000}} \approx 0{,}0156$.
+Zuerst $h$, dann die halbe Breite.
 :::
 
 ::: {.solution}
-$0{,}42 \pm 0{,}031$: $[0{,}389; 0{,}451]$.
+$0{,}42 \pm 0{,}031$: $[0{,}389;\ 0{,}451]$.
 :::
 
-**Aufgabe 4:** Wie ändert sich die Breite des Konfidenzintervalls, wenn man $n$ vervierfacht? Sie wird … (Faktor)
+**Aufgabe 3** ★★ Andere Sicherheit
+
+```{math-exercise}
+#| label: k13-konf-niveau
+#| mode: numeric
+#| tolerance: 0.0015
+#| field-labels: links, rechts
+#| zufall: |
+#|   i = 1..2
+#|   s = ({90, 99})[i]
+#|   z = ({1.64, 2.58})[i]
+#|   n = {250, 400, 600, 900}
+#|   q = {2, 3, 4, 6}
+#|   h = q/10
+#|   e = 0 + z*sqrt(h*(1-h)/n)
+#|   a = round(h - e, 4)
+#|   b = round(h + e, 4)
+Bei $n = {{n}}$ wurde $h = {{h}}$ gemessen. Bestimme das Näherungsintervall zum Niveau {{s}} %.
+
+[_[{{a}}]; _[{{b}}]]
+#| loesung
+Faktor $z = {{z}}$: ${{h}} \pm {{z}}\sqrt{ {{h}} \cdot (1 - {{h}})/{{n}} }$, also $[{{a}};\ {{b}}]$.
+```
+
+::: {.hint}
+Nur der Faktor ändert sich gegenüber 95 %.
+:::
+
+**Aufgabe 4** ★★ 🔋 Akkutest
+
+Ein Hersteller prüft 500 zufällig ausgewählte Akkus. 40 halten weniger als die versprochene Zeit. Bestimme das 95-%-Intervall für den Anteil schwacher Akkus in der gesamten Produktion.
+
+```{math-exercise}
+#| label: k13-konf-akku
+#| mode: numeric
+#| tolerance: 0.0015
+#| field-labels: links, rechts
+[_[0.056]; _[0.104]]
+```
+
+::: {.hint}
+Treffer ist hier ein schwacher Akku.
+:::
+
+::: {.solution}
+$h = 0{,}08$, $0{,}08 \pm 1{,}96\sqrt{\frac{0{,}08 \cdot 0{,}92}{500}} \approx 0{,}08 \pm 0{,}024$.
+:::
+
+**Aufgabe 5** ★★★ Rückwärts
+
+Ein Bericht nennt nur das 95-%-Näherungsintervall $[0{,}313;\ 0{,}407]$ bei $n = 400$. Wie groß war $h$, und wie viele Treffer $k$ gab es?
+
+```{math-exercise}
+#| label: k13-konf-rueck
+#| field-labels: h, k
+$h =$ _[0.36], $k =$ _[144]
+```
+
+::: {.hint}
+Wo liegt $h$ im Näherungsintervall?
+:::
+
+::: {.solution}
+$h$ ist die Mitte: $\frac{0{,}313 + 0{,}407}{2} = 0{,}36$, also $k = 0{,}36 \cdot 400 = 144$.
+:::
+
+## 2 · Das genaue Intervall
+
+Die Näherung tauscht $p$ gegen $h$. Genau ist die Frage: Für welche $p$ liegt das gemessene $h$ noch im **Prognoseintervall von $p$**? Solche $p$ heißen **verträglich**.
+
+::: {.merke}
+$p$ gehört zum 95-%-Konfidenzintervall, wenn
+
+$$|h - p| \le 1{,}96\sqrt{\tfrac{p(1-p)}{n}}$$
+
+Die Grenzen sind die Lösungen der Gleichung mit „$=$“.
+:::
+
+### Vorgemacht
+
+Wieder $h = 0{,}3$ bei $n = 200$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Quadratische Gleichung"}
+Gleichung: $|0{,}3 - p| = 1{,}96\sqrt{\frac{p(1-p)}{200}}$
+
+::: {.schritt frage="Wie wird man Betrag und Wurzel los?"}
+Quadrieren: $(0{,}3 - p)^2 = 0{,}019208 \cdot p(1-p)$
+:::
+
+::: {.schritt}
+Sortiert: $1{,}019208\,p^2 - 0{,}619208\,p + 0{,}09 = 0$
+:::
+
+::: {.schritt}
+$p_1 \approx 0{,}241$, $p_2 \approx 0{,}367$. Das Intervall liegt nicht symmetrisch um $0{,}3$.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "abs(0.3-p)=1.96*√(p*(1-p)/200)" p menue=true >}} liefert beide Grenzen.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Suchverfahren: Probiere $p = 0{,}000;\ 0{,}001;\ \dots;\ 1{,}000$ durch. Schreibe `genau(k, n)`: Rückgabe ist das Paar (kleinstes, größtes) verträgliches $p$.
+
+```{py-exercise}
+#| label: k13-konf-py-genau
+from math import sqrt
+
+def genau(k, n):
+    h = k / n
+    passend = []
+    for i in range(1001):
+        p = i / 1000
+        # verträgliche p sammeln
+    return (passend[0], passend[-1])
+
+print(genau(60, 200))
+
+## TESTS ##
+assert genau(60, 200) == (0.241, 0.366), "60 von 200"
+assert genau(130, 500) == (0.224, 0.3), "130 von 500"
+```
+::::
+
+:::: {.py-frei}
+Prüfe einzelne Werte: Für welche der Probewerte ist der Abstand zu $h = 0{,}54$ ($n = 850$) klein genug?
+
+```{pyodide-python}
+from math import sqrt
+h, n = 0.54, 850
+for p in [0.49, 0.50, 0.51, 0.54, 0.57, 0.58]:
+    grenze = 1.96 * sqrt(p * (1 - p) / n)
+    print(p, "Abstand", round(abs(h - p), 4), "erlaubt", round(grenze, 4))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Verträglich?
+
+$n = 1000$, $h = 0{,}42$. Ist der Wert $p$ verträglich (95 %)? Trage **j** oder **n** ein.
+
+```{math-exercise}
+#| label: k13-konf-vertr
+#| mode: string_ci
+#| field-labels: p = 0.40, p = 0.46, p = 0.38
+$p = 0{,}40$: _[j] $\;$ $p = 0{,}46$: _[n] $\;$ $p = 0{,}38$: _[n]
+```
+
+::: {.hint}
+Vergleiche für jeden Wert $|h - p|$ mit der rechten Seite der Ungleichung.
+:::
+
+::: {.solution}
+$p = 0{,}40$: $0{,}020 \le 0{,}030$. $p = 0{,}46$: $0{,}040 \gt 0{,}031$. $p = 0{,}38$: $0{,}040 \gt 0{,}030$.
+:::
+
+**Aufgabe 7** ★ Grenzen mit dem Rechner
+
+Bei 600 Kontrollen werden 72 Fehler gefunden. Bestimme das genaue 95-%-Konfidenzintervall.
+
+```{math-exercise}
+#| label: k13-konf-genau1
+#| mode: numeric
+#| tolerance: 0.0012
+#| field-labels: links, rechts
+[_[0.096]; _[0.148]]
+```
+
+::: {.hint}
+Löse die Gleichung mit „$=$“ nach $p$.
+:::
+
+::: {.solution}
+$h = 0{,}12$. $|0{,}12 - p| = 1{,}96\sqrt{\frac{p(1-p)}{600}}$ hat die Lösungen $p_1 \approx 0{,}096$ und $p_2 \approx 0{,}148$.
+:::
+
+**Aufgabe 8** ★★ 🏀 Freiwürfe
+
+Eine Spielerin trifft 30 von 50 Freiwürfen. Bestimme das genaue 95-%-Intervall für ihre Trefferwahrscheinlichkeit.
+
+```{math-exercise}
+#| label: k13-konf-genau2
+#| mode: numeric
+#| tolerance: 0.0012
+#| field-labels: links, rechts
+[_[0.462]; _[0.724]]
+```
+
+::: {.solution}
+$h = 0{,}6$, $n = 50$: $p_1 \approx 0{,}462$, $p_2 \approx 0{,}724$. Bei so kleinem $n$ ist das Intervall sehr breit.
+:::
+
+**Aufgabe 9** ★★ Algorithmus ordnen
+
+Ein Programm soll die untere Grenze per **Intervallhalbierung** zwischen $0$ und $h$ finden. Gib die Reihenfolge der Schritte an (Nummern 1 bis 4).
+
+- A: Ist `m` verträglich, setze `rechts = m`, sonst `links = m`.
+- B: Gib `rechts` aus, sobald `rechts - links` kleiner als $0{,}0001$ ist.
+- C: Setze `links = 0` und `rechts = h`.
+- D: Berechne die Mitte `m = (links + rechts) / 2`.
+
+```{math-exercise}
+#| label: k13-konf-ordnen
+#| field-labels: erster, zweiter, dritter, vierter
+Reihenfolge (A, B, C, D): _[C], _[D], _[A], _[B]
+```
+
+::: {.hint}
+Was muss bekannt sein, bevor man eine Mitte bilden kann?
+:::
+
+::: {.solution}
+C, D, A (D und A werden wiederholt), dann B.
+:::
+
+**Aufgabe 10** ★★★ Zwei Verfahren vergleichen
+
+$n = 80$, $h = 0{,}2$. Das Näherungsintervall ist $[0{,}112;\ 0{,}288]$, das genaue $[0{,}127;\ 0{,}301]$. Trage **j** oder **n** ein.
+
+```{math-exercise}
+#| label: k13-konf-vergleich
+#| mode: string_ci
+#| field-labels: a, b, c
+a) $p = 0{,}12$ liegt im Näherungsintervall, ist aber nicht verträglich. _[j]
+
+b) Für $p = 0{,}295$ liegt $h = 0{,}2$ außerhalb des Prognoseintervalls. _[n]
+
+c) Das genaue Intervall hat seine Mitte bei $h$. _[n]
+```
+
+::: {.hint}
+Das genaue Intervall enthält genau die verträglichen $p$.
+:::
+
+::: {.solution}
+a) ja: $0{,}12 \lt 0{,}127$. b) nein: $0{,}295$ liegt im genauen Intervall, ist also verträglich. c) nein: Die Mitte ist $0{,}214$.
+:::
+
+## 3 · Der Stichprobenumfang
+
+Soll die halbe Breite höchstens $d$ sein, muss man vor der Umfrage wissen, wie viele Personen man braucht.
+
+::: {.merke}
+Aus $1{,}96\sqrt{\frac{h(1-h)}{n}} \le d$ folgt
+
+$$n \ge \left(\frac{1{,}96}{d}\right)^2 h(1-h)$$
+
+Ist $h$ unbekannt, nimmt man den ungünstigsten Fall $h = 0{,}5$. Immer **aufrunden**.
+:::
+
+### Vorgemacht
+
+Der Anteil soll auf $\pm 0{,}04$ genau sein, erwartet werden etwa $25\,\%$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Nach n auflösen"}
+$1{,}96\sqrt{\frac{0{,}25 \cdot 0{,}75}{n}} \le 0{,}04$
+
+::: {.schritt frage="Was passiert beim Quadrieren?"}
+$\frac{1{,}96^2 \cdot 0{,}1875}{n} \le 0{,}0016$
+:::
+
+::: {.schritt}
+$n \ge 450{,}19$, also mindestens $451$ Personen.
+:::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr solve "1.96*√(0.25*0.75/n)=0.04" n >}} liefert etwa $450{,}19$; danach aufrunden.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `umfang(d, h)`: kleinstes $n$, für das die halbe Breite höchstens $d$ ist. Erhöhe $n$ in einer Schleife.
+
+```{py-exercise}
+#| label: k13-konf-py-umfang
+from math import sqrt
+
+def umfang(d, h):
+    n = 1
+    # erhöhen, bis die Breite passt
+    return n
+
+print(umfang(0.04, 0.25))
+
+## TESTS ##
+assert umfang(0.04, 0.25) == 451, "d=0,04, h=0,25"
+assert umfang(0.03, 0.5) == 1068, "d=0,03, h=0,5"
+```
+::::
+
+:::: {.py-frei}
+Wie schrumpft die halbe Breite, wenn $n$ wächst?
+
+```{pyodide-python}
+from math import sqrt
+for n in [100, 200, 400, 800, 1600, 3200]:
+    print(n, round(1.96 * sqrt(0.25 / n), 4))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Vierfacher Umfang
 
 ```{math-exercise}
 #| label: k13-konf-4
 #| mode: numeric
-_[0.5]
+Wie ändert sich die Breite des Näherungsintervalls bei gleichem $h$, wenn man $n$ vervierfacht? Sie wird mit dem Faktor _[0.5] multipliziert.
 ```
 
 ::: {.hint}
-$\sqrt{n}$ steht im Nenner.
+Wo steht $n$ in der Formel?
 :::
 
 ::: {.solution}
-Halbiert: Faktor $0{,}5$.
+$n$ steht unter der Wurzel im Nenner: Faktor $\frac{1}{\sqrt4} = 0{,}5$.
 :::
 
-**Aufgabe 5:** ⭐ Wie viele Personen muss man mindestens befragen, damit das 95-%-Intervall bei $h \approx 0{,}5$ höchstens $\pm 0{,}02$ breit ist?
+**Aufgabe 12** ★ Ohne Vorwissen
 
 ```{math-exercise}
 #| label: k13-konf-5
-#| mode: numeric
-#| tolerance: 1
-_[2401]
+Wie viele Personen muss man mindestens befragen, damit die halbe Breite des 95-%-Intervalls sicher höchstens $0{,}02$ ist ($h$ unbekannt)?
+
+$n =$ _[2401]
 ```
 
 ::: {.hint}
-$1{,}96\sqrt{\frac{0{,}25}{n}} \le 0{,}02$.
+Ungünstigster Fall für $h(1-h)$.
 :::
 
 ::: {.solution}
-$n \ge \left(\frac{1{,}96 \cdot 0{,}5}{0{,}02}\right)^2 = 2\,401$.
+$n \ge \left(\frac{1{,}96}{0{,}02}\right)^2 \cdot 0{,}25 = 2401$.
+:::
+
+**Aufgabe 13** ★★ Mit Vorwissen
+
+```{math-exercise}
+#| label: k13-konf-n
+#| zufall: |
+#|   i = 1..4
+#|   d = ({0.02, 0.03, 0.01, 0.025})[i]
+#|   h = ({0.2, 0.1, 0.3, 0.4})[i]
+#|   roh = ({1536.64, 384.16, 8067.36, 1475.17})[i]
+#|   n = ({1537, 385, 8068, 1476})[i]
+Aus früheren Erhebungen erwartet man $h \approx {{h}}$. Die halbe Breite soll höchstens ${{d}}$ sein (95 %). Wie groß muss $n$ mindestens sein?
+
+$n =$ _[{{n}}]
+#| loesung
+$n \ge \left(\frac{1{,}96}{ {{d}} }\right)^2 \cdot {{h}} \cdot (1 - {{h}}) \approx {{roh}}$, aufgerundet ${{n}}$.
+```
+
+::: {.hint}
+Löse nach $n$ auf und runde auf eine ganze Zahl auf.
+:::
+
+**Aufgabe 14** ★★ Mehr Sicherheit kostet
+
+Bei gleicher Breite und gleichem $h$ will man 99 % statt 95 % Sicherheit. Mit welchem Faktor muss man $n$ ungefähr multiplizieren (2 Nachkommastellen)?
+
+```{math-exercise}
+#| label: k13-konf-faktor
+#| mode: numeric
+#| tolerance: 0.006
+Faktor: _[1.73]
+```
+
+::: {.hint}
+Der Faktor $z$ geht im Quadrat in $n$ ein.
+:::
+
+::: {.solution}
+$\left(\frac{2{,}58}{1{,}96}\right)^2 \approx 1{,}73$.
+:::
+
+**Aufgabe 15** ★★★ Fehler finden
+
+Gesucht: $n$ für $d = 0{,}05$ und $h = 0{,}5$. In welcher Zeile steckt der erste Fehler, und wie groß ist $n$ richtig?
+
+1. $1{,}96\sqrt{\frac{0{,}25}{n}} \le 0{,}05$
+2. $1{,}96^2 \cdot \frac{0{,}25}{n} \le 0{,}05$
+3. $n \ge 19{,}21$, also $n = 20$
+
+```{math-exercise}
+#| label: k13-konf-fehler
+#| field-labels: Zeile, richtiges n
+Erster Fehler in Zeile _[2]; richtig ist $n =$ _[385].
+```
+
+::: {.hint}
+Beim Quadrieren muss mit beiden Seiten dasselbe passieren.
+:::
+
+::: {.solution}
+Zeile 2: Rechts muss $0{,}05^2 = 0{,}0025$ stehen. Dann $n \ge 384{,}16$, also $385$.
+:::
+
+## 4 · Ergebnisse deuten
+
+::: {.merke}
+„95 %“ beschreibt das **Verfahren**: Von vielen Stichproben liefern etwa 95 % ein Intervall, das das wahre $p$ enthält. Über ein einzelnes, fertiges Intervall sagt man: Man **vertraut** darauf, dass es $p$ überdeckt.
+:::
+
+### Vorgemacht
+
+Ein Hersteller behauptet höchstens $8\,\%$ Ausschuss. In einer Stichprobe sind 60 von 500 Teilen fehlerhaft.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Behauptung prüfen"}
+$h = 0{,}12$, $n = 500$.
+
+::: {.schritt frage="Welche p passen zur Stichprobe?"}
+Näherung: $[0{,}092;\ 0{,}148]$
+:::
+
+::: {.schritt frage="Liegt die Behauptung darin?"}
+Nein, $0{,}08$ liegt darunter. Die Stichprobe spricht deutlich gegen die Behauptung, beweist aber nichts mit Sicherheit.
+:::
+:::
+:::
+
+::: {.weg-tr}
+Genau: {{< tr solve "abs(0.12-p)=1.96*√(p*(1-p)/500)" p >}}. Auch die untere Grenze liegt über $0{,}08$.
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `passt(k, n, p0)`: `True`, wenn $p_0$ zur Stichprobe verträglich ist (genaue Bedingung).
+
+```{py-exercise}
+#| label: k13-konf-py-passt
+from math import sqrt
+
+def passt(k, n, p0):
+    pass
+
+print(passt(60, 500, 0.08))
+
+## TESTS ##
+assert passt(60, 500, 0.08) is False, "8 % bei 60 von 500"
+assert passt(60, 500, 0.11) is True, "11 % bei 60 von 500"
+assert passt(420, 1000, 0.5) is False, "50 % bei 420 von 1000"
+```
+::::
+
+:::: {.py-frei}
+20 Stichproben zum selben $p = 0{,}3$: Wie viele Intervalle verfehlen $p$?
+
+```{pyodide-python}
+import random
+from math import sqrt
+random.seed(11)
+p, n = 0.3, 300
+for versuch in range(20):
+    h = sum(random.random() < p for _ in range(n)) / n
+    e = 1.96 * sqrt(h * (1 - h) / n)
+    print(round(h - e, 3), round(h + e, 3), "enthält p" if h - e <= p <= h + e else "VERFEHLT p")
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ Viele Stichproben
+
+200 Institute befragen unabhängig voneinander und berechnen je ein 95-%-Intervall. Wie viele Intervalle werden das wahre $p$ voraussichtlich **nicht** enthalten?
+
+```{math-exercise}
+#| label: k13-konf-institute
+Etwa _[10] Intervalle.
+```
+
+::: {.solution}
+$5\,\%$ von $200$, also etwa $10$.
+:::
+
+**Aufgabe 17** ★ Breiter oder schmaler?
+
+Trage **b** (breiter) oder **s** (schmaler) ein.
+
+```{math-exercise}
+#| label: k13-konf-breite
+#| mode: string_ci
+#| field-labels: a, b, c
+a) $n$ wird größer. _[s]
+
+b) Sicherheit 99 % statt 90 %. _[b]
+
+c) $h = 0{,}5$ statt $h = 0{,}1$ (gleiches $n$). _[b]
+```
+
+::: {.solution}
+a) schmaler, b) breiter, c) breiter, weil $h(1-h)$ bei $0{,}5$ am größten ist.
+:::
+
+**Aufgabe 18** ★★ 🗳️ Wahlabend
+
+Partei A erhält in einer Befragung von 1 200 Personen 55 %. Kann man (95 %, Näherung) von einer Mehrheit ausgehen?
+
+```{math-exercise}
+#| label: k13-konf-wahl
+#| mode: numeric
+#| tolerance: 0.0015
+#| field-labels: untere Grenze, Mehrheit
+Untere Grenze: _[0.522]
+
+Liegt das ganze Intervall über 50 %? (1 = ja, 0 = nein) _[1]
+```
+
+::: {.hint}
+Vergleiche die untere Grenze mit $0{,}5$.
+:::
+
+::: {.solution}
+$0{,}55 - 1{,}96\sqrt{\frac{0{,}55 \cdot 0{,}45}{1200}} \approx 0{,}522 \gt 0{,}5$, also ja.
+:::
+
+**Aufgabe 19** ★★ Überlappung
+
+Umfrage A: $[0{,}21;\ 0{,}27]$, Umfrage B (ein Jahr später): $[0{,}25;\ 0{,}31]$. Trage **j** oder **n** ein.
+
+```{math-exercise}
+#| label: k13-konf-ueberlapp
+#| mode: string_ci
+#| field-labels: a, b
+a) Ein $p = 0{,}26$ ist mit beiden Umfragen verträglich. _[j]
+
+b) Damit ist bewiesen, dass sich der Anteil nicht geändert hat. _[n]
+```
+
+::: {.solution}
+a) ja, $0{,}26$ liegt in beiden. b) nein: Überlappung heißt nur, dass man eine Änderung nicht belegen kann.
+:::
+
+**Aufgabe 20** ★★★ Welche Aussage stimmt?
+
+Aus einer Stichprobe folgt das 95-%-Intervall $[0{,}32;\ 0{,}38]$. Genau eine Aussage ist richtig.
+
+1. Das wahre $p$ liegt mit Wahrscheinlichkeit 95 % bei $0{,}35$.
+2. 95 % aller Befragten liegen zwischen 32 % und 38 %.
+3. Das Verfahren liefert in etwa 95 % der Fälle ein Intervall, das $p$ enthält.
+4. Jede neue Stichprobe hat ein $h$ in diesem Intervall.
+
+```{math-exercise}
+#| label: k13-konf-aussage
+Richtig ist Aussage _[3].
+```
+
+::: {.solution}
+Nur 3. Die Prozentzahl beschreibt die Zuverlässigkeit des Verfahrens.
+:::
+
+## Knobelaufgabe
+
+**Aufgabe 21** ⭐ Welche Sicherheit?
+
+Ein Bericht gibt bei $n = 400$ und $h = 0{,}5$ das Näherungsintervall $[0{,}46;\ 0{,}54]$ an. Welches Sicherheitsniveau wurde verwendet? Gib $z$ und das Niveau als Dezimalzahl (3 Stellen) an.
+
+```{math-exercise}
+#| label: k13-konf-knobel
+#| mode: numeric
+#| tolerance: 0.002
+#| field-labels: z, Niveau
+$z =$ _[1.6], Niveau $\approx$ _[0.890]
+```
+
+::: {.hint}
+Löse die Formel für die halbe Breite nach $z$ auf. Die Sicherheit ist die Fläche der Standardnormalverteilung zwischen $-z$ und $z$.
+:::
+
+::: {.solution}
+$0{,}04 = z \cdot \sqrt{\frac{0{,}25}{400}} = 0{,}025z$, also $z = 1{,}6$. normCdf$(-1{,}6;\ 1{,}6;\ 0;\ 1) \approx 0{,}890$.
 :::
