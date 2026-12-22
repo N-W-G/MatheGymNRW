@@ -1,0 +1,542 @@
+---
+title: "Passendes Modell aufstellen"
+description: "Funktionsterme für lineare, exponentielle, quadratische und periodische Vorgänge."
+engine: markdown
+---
+
+Du kennst den Typ – jetzt brauchst du die **Zahlen** dazu. Lege immer zuerst fest, wofür $x$ (oder $t$) und der
+Funktionswert stehen. Mit diesem Plotter kannst du deine Terme kontrollieren (Term antippen und ändern).
+
+```{plotter}
+#| bereich: -2, 20, -5, 45
+#| hoehe: 360
+f(x) = 2x + 5
+```
+
+## 1 · Lineare Modelle
+
+::: {.merke}
+$f(x) = mx + b$: $b$ ist der **Startwert**, $m$ die **Änderung pro Schritt**.
+Aus zwei Wertepaaren: $m = \dfrac{y_2 - y_1}{x_2 - x_1}$, dann $b$ einsetzen.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Term aus zwei Angaben"}
+Nach 3 Monaten liegen $190\,€$ in der Spardose, nach 7 Monaten $350\,€$. Es kommt jeden Monat gleich viel dazu.
+
+::: {.schritt frage="Wie groß ist die Änderung pro Monat?"}
+$m = (350 - 190) : (7 - 3) = 160 : 4 = 40$
+:::
+
+::: {.schritt frage="Wie groß ist der Startwert?"}
+$190 = 40 \cdot 3 + b$, also $b = 70$. Modell: $f(x) = 40x + 70$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Ein Leihfahrrad kostet eine Startgebühr und dann pro Stunde einen festen Preis. Stelle $f(x) = mx + b$ auf ($x$ in Stunden, $f(x)$ in Euro).
+
+```{math-exercise}
+#| label: k10-mod-a-1
+#| field-labels: m, b
+#| zufall: |
+#|   b = 2..6
+#|   m = 3..9
+Startgebühr ${{b}}\,€$, jede Stunde ${{m}}\,€$.
+
+$m =$ _[{{m}}] $\qquad b =$ _[{{b}}]
+#| loesung
+$f(x) = {{m}}x + {{b}}$: pro Stunde kommen ${{m}}\,€$ dazu, ${{b}}\,€$ fallen am Anfang an.
+```
+
+::: {.hint}
+Was zahlst du schon bei $x = 0$?
+:::
+
+**Aufgabe 2** ★ 🕯️ Eine Kerze ist anfangs $h$ cm hoch und wird pro Stunde gleich viel kürzer. Wie hoch ist sie nach der angegebenen Zeit?
+
+```{math-exercise}
+#| label: k10-mod-a-2
+#| zufall: |
+#|   h = {18, 20, 24, 30}
+#|   k = {1.5, 2, 2.5}
+#|   t = 3..7
+Anfangshöhe ${{h}}\,\text{cm}$, pro Stunde ${{k}}\,\text{cm}$ kürzer. Höhe nach ${{t}}$ Stunden:
+
+_[{{h - k*t}}] cm
+#| loesung
+$f(t) = {{h}} - {{k}}t$, also $f({{t}}) = {{h}} - {{k}} \cdot {{t}} = {{h - k*t}}$.
+```
+
+::: {.hint}
+Die Steigung ist hier negativ.
+:::
+
+**Aufgabe 3** ★★ Eine lineare Funktion geht durch zwei Punkte. Bestimme $m$ und $b$.
+
+```{math-exercise}
+#| label: k10-mod-a-3
+#| field-labels: m, b
+#| zufall: |
+#|   m = {-6, -5, -3, 2, 4, 7, 8}
+#|   b = 20..60
+#|   x1 = 1..4
+#|   d = 2..5
+#|   x2 = x1 + d
+#|   bedingung: m*x2 + b >= 0
+$P({{x1}} | {{m*x1+b}})$ und $Q({{x2}} | {{m*x2+b}})$
+
+$m =$ _[{{m}}] $\qquad b =$ _[{{b}}]
+#| loesung
+$m = ({{m*x2+b}} - {{m*x1+b}}) : ({{x2}} - {{x1}}) = {{m}}$. Einsetzen von $P$: ${{m*x1+b}} = {{m}} \cdot {{x1}} + b$, also $b = {{b}}$.
+```
+
+::: {.hint}
+Erst die Steigung aus beiden Punkten, dann einen Punkt einsetzen.
+:::
+
+**Aufgabe 4** ★★ 🚿 Ein Regenfass enthält am Anfang Wasser, der Hahn ist offen. Nach wie vielen Minuten ist es leer?
+
+```{math-exercise}
+#| label: k10-mod-a-4
+#| zufall: |
+#|   r = {4, 5, 6, 8}
+#|   t = 15..40
+#|   v = r*t
+Inhalt: ${{v}}$ Liter. Pro Minute laufen ${{r}}$ Liter ab.
+
+_[{{t}}] Minuten
+#| loesung
+$f(t) = {{v}} - {{r}}t = 0$ ergibt $t = {{v}} : {{r}} = {{t}}$.
+```
+
+::: {.hint}
+Leer heißt: Funktionswert null.
+:::
+
+**Aufgabe 5** ★★★ 🚕 Zwei Fahrten beim selben Taxi (Grundpreis + Preis pro km): 4 km kosten $13{,}10\,€$, 10 km kosten $26{,}90\,€$. Bestimme den Kilometerpreis und den Grundpreis.
+
+```{math-exercise}
+#| label: k10-mod-a-5
+#| mode: numeric
+#| field-labels: Kilometerpreis, Grundpreis
+Kilometerpreis: _[2.30] €
+
+Grundpreis: _[3.90] €
+```
+
+::: {.hint}
+Wie viele Kilometer und wie viele Euro liegen zwischen den Fahrten?
+:::
+
+::: {.solution}
+$(26{,}90 - 13{,}10) : 6 = 2{,}30\,€$ pro km. $13{,}10 - 4 \cdot 2{,}30 = 3{,}90\,€$ Grundpreis.
+:::
+
+## 2 · Exponentielle Modelle
+
+::: {.merke}
+$f(t) = a \cdot q^t$: $a$ ist der Startwert, $q$ der **Faktor pro Zeitschritt**.
+Zunahme um $p\,\%$: $q = 1 + \frac{p}{100}$. Abnahme um $p\,\%$: $q = 1 - \frac{p}{100}$.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wertverlust"}
+Ein Roller kostet neu $2400\,€$ und verliert jedes Jahr $15\,\%$ an Wert.
+
+::: {.schritt frage="Welcher Faktor gehört zu −15 %?"}
+Es bleiben $85\,\%$: $q = 0{,}85$.
+:::
+
+::: {.schritt frage="Wie lautet das Modell, was ist er nach 3 Jahren wert?"}
+$f(t) = 2400 \cdot 0{,}85^t$, $f(3) = 2400 \cdot 0{,}85^3 \approx 1473{,}90\,€$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Gib Startwert $a$ und Faktor $q$ an.
+
+```{math-exercise}
+#| label: k10-mod-a-6
+#| mode: numeric
+#| field-labels: a, q
+#| zufall: |
+#|   a = {200, 500, 800, 1200, 3000}
+#|   p = {3, 5, 8, 12, 20, 25}
+#|   r = {1, -1}
+#|   q = (100 + r*p)/100
+#|   w = r == 1 and "wächst" or "sinkt"
+Ein Bestand von ${{a}}$ {{w}} jedes Jahr um ${{p}}\,\%$.
+
+$a =$ _[{{a}}] $\qquad q =$ _[{{q}}]
+#| loesung
+Der Startwert ist ${{a}}$, der Faktor ${{q}}$.
+```
+
+::: {.hint}
+Bei Abnahme ist der Faktor kleiner als 1.
+:::
+
+**Aufgabe 7** ★ 🦠 Eine Bakterienkultur beginnt mit $a$ Bakterien und verdoppelt sich jede Stunde. Wie viele sind es nach $t$ Stunden?
+
+```{math-exercise}
+#| label: k10-mod-a-7
+#| zufall: |
+#|   a = {30, 50, 80, 150, 400}
+#|   t = 3..7
+#|   f = ({2, 4, 8, 16, 32, 64, 128})[t]
+Start: ${{a}}$ Bakterien, Zeit: ${{t}}$ Stunden.
+
+_[{{a*f}}]
+#| loesung
+${{a}} \cdot 2^{ {{t}} } = {{a*f}}$
+```
+
+::: {.hint}
+$f(t) = a \cdot 2^t$
+:::
+
+**Aufgabe 8** ★★ 💶 Ein Kapital wird jährlich verzinst. Wie viel ist es nach der angegebenen Zeit wert? Runde auf ganze Euro.
+
+```{math-exercise}
+#| label: k10-mod-a-8
+#| mode: numeric
+#| tolerance: 0.5
+#| zufall: |
+#|   a = {1500, 2000, 2500, 4000, 6000}
+#|   p = {2, 2.5, 3, 4}
+#|   t = 3..6
+#|   q = 1 + p/100
+#|   w = a*q^t
+#|   e = floor(w + 0.5)
+Startkapital ${{a}}\,€$, ${{p}}\,\%$ Zinsen pro Jahr, ${{t}}$ Jahre.
+
+_[{{e}}] €
+#| loesung
+$f({{t}}) = {{a}} \cdot {{q}}^{ {{t}} } \approx {{e}}\,€$
+```
+
+::: {.hint}
+Zinseszins: Jedes Jahr wird mit demselben Faktor multipliziert.
+:::
+
+**Aufgabe 9** ★★ Aus zwei Werten: $f(t) = a \cdot q^t$ mit $f(0) = a$ und $f(2)$. Bestimme $q$ (positiv).
+
+```{math-exercise}
+#| label: k10-mod-a-9
+#| mode: numeric
+#| zufall: |
+#|   a = {200, 400, 500, 800, 2000}
+#|   q = {1.1, 1.2, 1.5, 0.5, 0.8, 0.9}
+$f(0) = {{a}}$ und $f(2) = {{a*q*q}}$
+
+$q =$ _[{{q}}]
+#| loesung
+${{a}} \cdot q^2 = {{a*q*q}}$, also $q^2 = {{q*q}}$ und $q = {{q}}$.
+```
+
+::: {.hint}
+Zwei Schritte bedeuten $q^2$. Ziehe am Ende die Wurzel.
+:::
+
+**Aufgabe 10** ★★★ 🔍 Fehler finden: Ein Preis von $500\,€$ steigt 3 Jahre lang um je $10\,\%$. Kim rechnet $500 \cdot (1 + 3 \cdot 0{,}1) = 650\,€$. Berechne den richtigen Preis und den Betrag, um den Kim danebenliegt.
+
+```{math-exercise}
+#| label: k10-mod-a-10
+#| mode: numeric
+#| field-labels: richtiger Preis, Unterschied
+richtiger Preis: _[665.50] €
+
+Unterschied: _[15.50] €
+```
+
+::: {.hint}
+Kim hat linear gerechnet. Worauf beziehen sich die 10 % im zweiten Jahr?
+:::
+
+::: {.solution}
+$500 \cdot 1{,}1^3 = 665{,}50\,€$, also $15{,}50\,€$ mehr als $650\,€$.
+:::
+
+## 3 · Quadratische Modelle
+
+::: {.merke}
+Scheitelpunktform $f(x) = a(x - d)^2 + e$: Scheitelpunkt $(d|e)$.
+Aus $f(x) = ax^2 + bx + c$: $x_S = -\dfrac{b}{2a}$. Bei $a < 0$ ist der Scheitel das **Maximum**.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Größtes Rechteck"}
+Mit $20\,\text{m}$ Zaun wird ein Rechteck vollständig eingezäunt. Eine Seite ist $x$ Meter lang.
+
+::: {.schritt frage="Wie lang ist die andere Seite?"}
+$2x + 2y = 20$, also $y = 10 - x$.
+:::
+
+::: {.schritt frage="Wie lautet die Flächenfunktion?"}
+$A(x) = x(10 - x) = -x^2 + 10x$
+:::
+
+::: {.schritt frage="Wo ist die Fläche am größten?"}
+$x_S = -\frac{10}{2 \cdot (-1)} = 5$, $A(5) = 25\,\text{m}^2$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ Ein Rechteck hat den Umfang $U$. Wie groß ist die Fläche, wenn eine Seite $x$ Meter lang ist?
+
+```{math-exercise}
+#| label: k10-mod-a-11
+#| field-labels: andere Seite, Fläche
+#| zufall: |
+#|   h = 9..20
+#|   x = 2..8
+#|   u = 2*h
+#|   bedingung: x < h
+Umfang ${{u}}\,\text{m}$, eine Seite $x = {{x}}\,\text{m}$.
+
+andere Seite: _[{{h-x}}] m
+
+Fläche: _[{{x*(h-x)}}] m²
+#| loesung
+Andere Seite: ${{h}} - {{x}} = {{h-x}}$. Fläche: ${{x}} \cdot {{h-x}} = {{x*(h-x)}}$.
+```
+
+::: {.hint}
+Zwei benachbarte Seiten ergeben zusammen den halben Umfang.
+:::
+
+**Aufgabe 12** ★ 🎾 Ein Ball hat die Höhe $h(t) = -5t^2 + vt + 1$ (Meter, $t$ in Sekunden). Wie hoch ist er zum Zeitpunkt $t$?
+
+```{math-exercise}
+#| label: k10-mod-a-12
+#| zufall: |
+#|   v = {15, 20, 25, 30}
+#|   t = {1, 2, 3}
+$h(t) = -5t^2 + {{v}}t + 1$, gesucht: $h({{t}})$
+
+_[{{-5*t*t + v*t + 1}}] m
+#| loesung
+$h({{t}}) = -5 \cdot {{t}}^2 + {{v}} \cdot {{t}} + 1 = {{-5*t*t + v*t + 1}}$
+```
+
+::: {.hint}
+Erst quadrieren, dann mit $-5$ multiplizieren.
+:::
+
+**Aufgabe 13** ★★ Ein Ball wird geworfen: $h(t) = -5t^2 + 20t + 1$ (Meter, Sekunden). Wann ist er am höchsten, und wie hoch?
+
+```{math-exercise}
+#| label: k10-mod-4
+#| field-labels: t, h
+$t =$ _[2] s
+
+$h =$ _[21] m
+```
+
+::: {.hint}
+Scheitelpunkt: $t = -\frac{b}{2a}$.
+:::
+
+::: {.solution}
+$t = -\frac{20}{2 \cdot (-5)} = 2$, $h(2) = 21\,\text{m}$.
+:::
+
+**Aufgabe 14** ★★ 🌉 Ein parabelförmiger Brückenbogen ist $20\,\text{m}$ breit und in der Mitte $8\,\text{m}$ hoch. Modell: $h(x) = a(x - 10)^2 + 8$ mit $h(0) = 0$. Bestimme $a$ und die Höhe $5\,\text{m}$ vom linken Rand.
+
+```{math-exercise}
+#| label: k10-mod-a-13
+#| mode: numeric
+#| field-labels: a, Höhe
+$a =$ _[-0.08]
+
+Höhe: _[6] m
+```
+
+::: {.hint}
+Setze den Fußpunkt in den Term ein und löse nach $a$ auf.
+:::
+
+::: {.solution}
+$0 = a \cdot 100 + 8$, also $a = -0{,}08$. $h(5) = -0{,}08 \cdot 25 + 8 = 6\,\text{m}$.
+:::
+
+**Aufgabe 15** ★★★ 🐇 An einer Hauswand soll mit $40\,\text{m}$ Zaun ein rechteckiges Gehege entstehen; an der Wand braucht man keinen Zaun. $x$ ist die Länge der beiden Seiten, die von der Wand wegführen. Für welches $x$ ist die Fläche am größten, und wie groß ist sie?
+
+```{math-exercise}
+#| label: k10-mod-a-14
+#| field-labels: x, größte Fläche
+$x =$ _[10] m
+
+Fläche: _[200] m²
+```
+
+::: {.hint}
+Wie viel Zaun bleibt für die Seite gegenüber der Wand? Stelle $A(x)$ auf.
+:::
+
+::: {.solution}
+$A(x) = x(40 - 2x) = -2x^2 + 40x$. Scheitel: $x = 10$, $A(10) = 200\,\text{m}^2$.
+:::
+
+## 4 · Periodische Modelle
+
+::: {.merke}
+$f(t) = a \sin(bt) + d$: **Mittellinie** $d = \dfrac{\text{Max} + \text{Min}}{2}$,
+**Amplitude** $a = \dfrac{\text{Max} - \text{Min}}{2}$, **Periode** $T = \dfrac{2\pi}{b}$, also $b = \dfrac{2\pi}{T}$.
+Rechne mit dem Taschenrechner im **Bogenmaß** (RAD).
+:::
+
+```{plotter}
+#| bereich: -1, 25, -1, 9
+#| hoehe: 320
+#| parameter: f
+f(x) = a*sin(pi/6*x) + d | a = 2, d = 4
+```
+
+### Vorgemacht
+
+::: {.schrittweise titel="Gezeiten als Sinusfunktion"}
+Das Wasser schwankt zwischen $1\,\text{m}$ und $5\,\text{m}$, die Periode ist $12$ Stunden. Bei $t = 0$ steigt es durch die Mitte.
+
+::: {.schritt frage="Mittellinie und Amplitude?"}
+$d = (5 + 1) : 2 = 3$, $a = (5 - 1) : 2 = 2$
+:::
+
+::: {.schritt frage="Wie groß ist b?"}
+$b = \frac{2\pi}{12} = \frac{\pi}{6}$. Modell: $f(t) = 2 \sin\left(\frac{\pi}{6} t\right) + 3$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 16** ★ Bestimme Mittellinie $d$ und Amplitude $a$.
+
+```{math-exercise}
+#| label: k10-mod-a-15
+#| field-labels: d, a
+#| zufall: |
+#|   d = 4..20
+#|   a = 2..9
+#|   bedingung: a < d
+Die Werte schwanken zwischen ${{d-a}}$ und ${{d+a}}$.
+
+$d =$ _[{{d}}] $\qquad a =$ _[{{a}}]
+#| loesung
+$d = ({{d+a}} + {{d-a}}) : 2 = {{d}}$, $a = ({{d+a}} - {{d-a}}) : 2 = {{a}}$.
+```
+
+::: {.hint}
+Mitte und halber Abstand.
+:::
+
+**Aufgabe 17** ★ Bestimme $b$ aus der Periode. Runde auf drei Nachkommastellen.
+
+```{math-exercise}
+#| label: k10-mod-a-16
+#| mode: numeric
+#| tolerance: 0.001
+#| zufall: |
+#|   T = {4, 8, 10, 12, 24, 365}
+#|   b = round(2*3.14159265358979/T, 3)
+Periode $T = {{T}}$
+
+$b \approx$ _[{{b}}]
+#| loesung
+$b = \frac{2\pi}{ {{T}} } \approx {{b}}$
+```
+
+::: {.hint}
+$b = 2\pi : T$
+:::
+
+**Aufgabe 18** ★★ 🌊 Wasserstand in Metern: $f(t) = a \sin\left(\frac{\pi}{6} t\right) + d$ ($t$ in Stunden). Berechne den Wert zum Zeitpunkt $t$.
+
+```{math-exercise}
+#| label: k10-mod-a-17
+#| mode: numeric
+#| tolerance: 0.01
+#| zufall: |
+#|   a = {1, 1.5, 2, 3}
+#|   d = 4..7
+#|   k = 1..6
+#|   t = 2*k - 1
+#|   s = ({0.5, 1, 0.5, -0.5, -1, -0.5})[k]
+$f(t) = {{a}} \sin\left(\frac{\pi}{6} t\right) + {{d}}$, gesucht: $f({{t}})$
+
+_[{{d + a*s}}] m
+#| loesung
+$\sin\left(\frac{\pi}{6} \cdot {{t}}\right) = {{s}}$, also $f({{t}}) = {{a}} \cdot ({{s}}) + {{d}} = {{d + a*s}}$.
+```
+
+::: {.hint}
+Stelle den Taschenrechner auf RAD.
+:::
+
+**Aufgabe 19** ★★ ☀️ Tageslänge in Stunden: $L(t) = 12 + 4{,}5\sin\left(\frac{2\pi}{365}(t - 80)\right)$, $t$ = Tag im Jahr. Wie lang sind der längste und der kürzeste Tag?
+
+```{math-exercise}
+#| label: k10-mod-5
+#| mode: numeric
+#| field-labels: längster Tag, kürzester Tag
+längster Tag: _[16.5] h
+
+kürzester Tag: _[7.5] h
+```
+
+::: {.hint}
+Zwischen welchen Werten liegt der Sinus?
+:::
+
+::: {.solution}
+$\sin$ liegt zwischen $-1$ und $1$: $12 + 4{,}5 = 16{,}5$ h und $12 - 4{,}5 = 7{,}5$ h.
+:::
+
+**Aufgabe 20** ★★★ 🎡 Ein Riesenrad: Die Gondel ist unten $2\,\text{m}$ und oben $42\,\text{m}$ hoch, eine Runde dauert $8$ Minuten. Modell: $h(t) = a\sin(b(t - 2)) + d$, Start unten. Bestimme $a$, $d$, $b$ (auf drei Nachkommastellen) und die Höhe nach $4$ Minuten.
+
+```{math-exercise}
+#| label: k10-mod-a-18
+#| mode: numeric
+#| tolerance: 0.001
+#| field-labels: a, d, b, Höhe
+$a =$ _[20]
+
+$d =$ _[22]
+
+$b \approx$ _[0.785]
+
+$h(4) =$ _[42] m
+```
+
+::: {.hint}
+Nach einer halben Runde ist die Gondel ganz oben.
+:::
+
+::: {.solution}
+$a = 20$, $d = 22$, $b = \frac{2\pi}{8} \approx 0{,}785$. Nach 4 Minuten (halbe Runde) ist die Gondel oben: $42\,\text{m}$.
+:::
+
+**Aufgabe 21** ⭐ Knobelaufgabe: Ein Modell $f(x) = a \cdot q^x$ geht durch $(2|36)$ und $(4|81)$. Bestimme $q > 0$ und $a$.
+
+```{math-exercise}
+#| label: k10-mod-a-19
+#| mode: numeric
+#| field-labels: q, a
+$q =$ _[1.5]
+
+$a =$ _[16]
+```
+
+::: {.hint}
+Wie oft wird zwischen den Punkten mit $q$ multipliziert?
+:::
+
+::: {.solution}
+$q^2 = 81 : 36 = 2{,}25$, also $q = 1{,}5$. $a = 36 : 1{,}5^2 = 16$.
+:::

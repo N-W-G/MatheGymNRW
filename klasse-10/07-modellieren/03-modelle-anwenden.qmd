@@ -1,0 +1,400 @@
+---
+title: "Modelle vergleichen und bewerten"
+description: "Prognosen berechnen, Modelle vergleichen, Grenzen erkennen und selbst das Modell wählen."
+engine: markdown
+---
+
+Ein Modell ist eine Vereinfachung. Du rechnest damit Prognosen aus – und prüfst dann, ob das Ergebnis in der
+Wirklichkeit **sinnvoll** ist.
+
+## 1 · Modelle vergleichen
+
+::: {.merke}
+Zum Vergleich beide Funktionen für dieselben Werte berechnen (Wertetabelle) oder ihre Graphen zeichnen.
+„Ab wann?“ heißt: erster Zeitschritt, in dem die Bedingung erfüllt ist.
+:::
+
+```{plotter}
+#| bereich: -1, 20, 0, 4500
+#| hoehe: 360
+f(x) = 1000 + 150x
+g(x) = 1000*1.08^x
+```
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wann überholt das exponentielle Modell?"}
+$f(x) = 100 + 30x$ und $g(x) = 100 \cdot 1{,}2^x$ ($x$ in Jahren).
+
+::: {.schritt frage="Wer liegt am Anfang vorn?"}
+Nach 1 Jahr: $f(1) = 130$, $g(1) = 120$. Die Gerade liegt vorn.
+:::
+
+::: {.schritt frage="Wie findest du den Zeitpunkt?"}
+Werte probieren: $f(4) = 220$, $g(4) \approx 207$; $f(5) = 250$, $g(5) \approx 249$; $f(6) = 280$, $g(6) \approx 299$.
+Ab dem 6. Jahr liegt $g$ vorn.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Berechne beide Modelle für das angegebene Jahr. Runde auf ganze Zahlen.
+
+```{math-exercise}
+#| label: k10-mod-v-1
+#| mode: numeric
+#| tolerance: 0.5
+#| field-labels: linear, exponentiell
+#| zufall: |
+#|   a = {400, 500, 800, 1000}
+#|   m = {40, 50, 80}
+#|   p = {4, 5, 6, 8}
+#|   x = 4..10
+#|   q = 1 + p/100
+#|   l = a + m*x
+#|   e = floor(a*q^x + 0.5)
+$f(x) = {{a}} + {{m}}x$ und $g(x) = {{a}} \cdot {{q}}^x$ für $x = {{x}}$
+
+$f({{x}}) =$ _[{{l}}]
+
+$g({{x}}) \approx$ _[{{e}}]
+#| loesung
+$f({{x}}) = {{a}} + {{m}} \cdot {{x}} = {{l}}$, $g({{x}}) = {{a}} \cdot {{q}}^{ {{x}} } \approx {{e}}$.
+```
+
+::: {.hint}
+Setze für $x$ ein; bei $g$ zuerst die Potenz berechnen.
+:::
+
+**Aufgabe 2** ★ Ein Handytarif A: $5\,€ + 0{,}09\,€$ pro Minute. Tarif B: $15\,€$ Flatrate. Ab wie vielen Minuten ist B günstiger (ganze Minuten)?
+
+```{math-exercise}
+#| label: k10-mod-2
+ab _[112] Minuten
+```
+
+::: {.hint}
+Wann ist der Preis von A größer als der von B?
+:::
+
+::: {.solution}
+$5 + 0{,}09x > 15$ ergibt $x > 111{,}1$: ab 112 Minuten.
+:::
+
+**Aufgabe 3** ★★ Eine Stadt hat 50 000 Einwohner und wächst um 2 % pro Jahr. Nach wie vielen ganzen Jahren hat sie erstmals über 60 000 Einwohner?
+
+```{math-exercise}
+#| label: k10-mod-3
+_[10] Jahre
+```
+
+::: {.hint}
+Probiere verschiedene Hochzahlen aus.
+:::
+
+::: {.solution}
+$50\,000 \cdot 1{,}02^9 \approx 59\,755$, $50\,000 \cdot 1{,}02^{10} \approx 60\,950$: nach 10 Jahren.
+:::
+
+**Aufgabe 4** ★★ 💼 Angebot A: $1000\,€$ im ersten Jahr, jedes Jahr $100\,€$ mehr, also $A(n) = 1000 + 100n$. Angebot B: $B(n) = 1000 \cdot 1{,}08^n$. Ab welchem ganzen $n \ge 1$ liegt B über A?
+
+```{math-exercise}
+#| label: k10-mod-v-2
+ab $n =$ _[7]
+```
+
+::: {.hint}
+Lege eine Wertetabelle an.
+:::
+
+::: {.solution}
+$A(6) = 1600$, $B(6) \approx 1587$; $A(7) = 1700$, $B(7) \approx 1714$. Ab $n = 7$.
+:::
+
+**Aufgabe 5** ★★★ 📈 Die Klickzahl eines Kanals: Monat 0: 2000, Monat 1: 2400, Monat 2: 2880. Berechne die Vorhersage für Monat 6 einmal mit einem linearen Modell (aus Monat 0 und 1) und einmal mit einem exponentiellen. Runde auf ganze Klicks.
+
+```{math-exercise}
+#| label: k10-mod-v-3
+#| mode: numeric
+#| tolerance: 0.5
+#| field-labels: linear, exponentiell
+linear: _[4400]
+
+exponentiell: _[5972]
+```
+
+::: {.hint}
+Linear: gleicher Zuwachs wie im ersten Monat. Exponentiell: gleicher Faktor.
+:::
+
+::: {.solution}
+Linear: $2000 + 6 \cdot 400 = 4400$. Exponentiell: $q = 1{,}2$, $2000 \cdot 1{,}2^6 \approx 5972$. Monat 2 (2880) passt nur zum exponentiellen Modell.
+:::
+
+## 2 · Grenzen eines Modells
+
+::: {.merke}
+Prüfe: Sind die Werte möglich (keine negative Länge, keine 120 %)? Gilt der Zusammenhang auch **außerhalb**
+der gemessenen Zeit? Der sinnvolle Bereich für $x$ heißt **Definitionsbereich** des Modells.
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Wie lange gilt das Modell?"}
+Der Akkustand in Prozent wird mit $f(t) = 90 - 15t$ ($t$ in Stunden) beschrieben.
+
+::: {.schritt frage="Ab wann ist das Modell sinnlos?"}
+$90 - 15t = 0$ ergibt $t = 6$. Danach wären die Werte negativ.
+:::
+
+::: {.schritt frage="Welcher Bereich ist sinnvoll?"}
+$0 \le t \le 6$
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 6** ★ Bis zu welchem Zeitpunkt $t$ ist das Modell sinnvoll (Wert nicht negativ)?
+
+```{math-exercise}
+#| label: k10-mod-v-4
+#| zufall: |
+#|   m = {4, 5, 8, 12}
+#|   t = 5..12
+#|   b = m*t
+$f(t) = {{b}} - {{m}}t$
+
+bis $t =$ _[{{t}}]
+#| loesung
+${{b}} - {{m}}t = 0$ ergibt $t = {{t}}$.
+```
+
+::: {.hint}
+Setze den Term gleich null.
+:::
+
+**Aufgabe 7** ★ 🏃 Eine Läuferin verbessert ihre 5-km-Zeit laut Modell $z(w) = 32 - 0{,}5w$ (Minuten, $w$ in Wochen). Berechne die Vorhersage nach 8 und nach 60 Wochen. Ist die zweite sinnvoll?
+
+```{math-exercise}
+#| label: k10-mod-v-5
+#| mode: string_ci
+#| field-labels: nach 8 Wochen, nach 60 Wochen, sinnvoll
+nach 8 Wochen: _[28] min
+
+nach 60 Wochen: _[2] min
+
+sinnvoll (ja/nein): __[nein]
+```
+
+::: {.hint}
+Vergleiche mit dem, was ein Mensch schaffen kann.
+:::
+
+::: {.solution}
+$z(8) = 28$, $z(60) = 2$. 5 km in 2 Minuten ist unmöglich: Das lineare Modell gilt nur kurzfristig.
+:::
+
+**Aufgabe 8** ★★ ⚽ Ein Ball hat die Höhe $h(t) = -5t^2 + 15t$ (Meter, Sekunden). Für welche Zeiten ist das Modell sinnvoll?
+
+```{math-exercise}
+#| label: k10-mod-v-6
+#| field-labels: von, bis
+von $t =$ _[0] s bis $t =$ _[3] s
+```
+
+::: {.hint}
+Wann ist der Ball am Boden?
+:::
+
+::: {.solution}
+$-5t(t - 3) = 0$: $t = 0$ (Abschuss) und $t = 3$ (Landung).
+:::
+
+**Aufgabe 9** ★★ 📱 Messwerte zum Datenverbrauch: nach 0, 2, 4 Tagen $0$, $3{,}1$ und $5{,}9\,\text{GB}$. Modell A: $1{,}5t$. Modell B: $0{,}4t^2$. Berechne beide für $t = 4$ und entscheide, welches passt.
+
+```{math-exercise}
+#| label: k10-mod-v-7
+#| mode: string_ci
+#| field-labels: A(4), B(4), besser
+$A(4) =$ _[6]
+
+$B(4) =$ _[6.4]
+
+Besser passt Modell __[A]
+```
+
+::: {.hint}
+Vergleiche auch den Wert bei $t = 2$ mit der Messung.
+:::
+
+::: {.solution}
+$A(4) = 6$ (Messung 5,9), $B(4) = 6{,}4$. Bei $t = 2$: $A = 3$, $B = 1{,}6$ (Messung 3,1). Modell A passt deutlich besser.
+:::
+
+**Aufgabe 10** ★★★ 🌱 Eine Seerose bedeckt $2\,\text{m}^2$ eines $100\,\text{m}^2$ großen Teichs und verdoppelt ihre Fläche jede Woche. Nach wie vielen ganzen Wochen wäre die Fläche laut Modell erstmals größer als der Teich?
+
+```{math-exercise}
+#| label: k10-mod-v-8
+_[6] Wochen
+```
+
+::: {.hint}
+Verdopple so lange, bis du über der Teichfläche bist.
+:::
+
+::: {.solution}
+$4, 8, 16, 32, 64, 128$: nach 6 Wochen. Spätestens dann kann das Modell nicht mehr stimmen.
+:::
+
+## 3 · Gemischte Sachaufgaben – entscheide selbst
+
+Jetzt steht kein Typ dabei. Überlege zuerst: **Was bleibt von Schritt zu Schritt gleich?**
+
+::: {.merke}
+1. Typ wählen. 2. Term aufstellen. 3. Rechnen. 4. Antwort prüfen: sinnvoll?
+:::
+
+### Vorgemacht
+
+::: {.schrittweise titel="Kaffee kühlt ab"}
+Ein Getränk ist $60\,°\text{C}$ wärmer als der Raum. Der Unterschied sinkt alle 5 Minuten um die Hälfte. Wie groß ist er nach 15 Minuten?
+
+::: {.schritt frage="Welcher Typ?"}
+Gleicher Faktor je 5 Minuten: **exponentiell**.
+:::
+
+::: {.schritt frage="Wie rechnest du?"}
+15 Minuten sind 3 Schritte: $60 \cdot 0{,}5^3 = 7{,}5\,°\text{C}$.
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 11** ★ 🎟️ Ein Verein verkauft Karten: 40 sind schon weg, jeden Tag kommen 25 dazu. Wie viele sind es nach 12 Tagen?
+
+```{math-exercise}
+#| label: k10-mod-v-9
+_[340] Karten
+```
+
+::: {.hint}
+Kommt ein fester Betrag oder ein fester Faktor dazu?
+:::
+
+::: {.solution}
+Linear: $40 + 25 \cdot 12 = 340$.
+:::
+
+**Aufgabe 12** ★★ 💊 Von $400\,\text{mg}$ eines Wirkstoffs werden jede Stunde $20\,\%$ der noch vorhandenen Menge abgebaut. Wie viel ist nach 5 Stunden übrig? Runde auf ganze mg.
+
+```{math-exercise}
+#| label: k10-mod-v-10
+#| mode: numeric
+#| tolerance: 0.5
+_[131] mg
+```
+
+::: {.hint}
+Wie viel Prozent bleiben jede Stunde?
+:::
+
+::: {.solution}
+$400 \cdot 0{,}8^5 \approx 131\,\text{mg}$.
+:::
+
+**Aufgabe 13** ★★ 🚗 Der Bremsweg ist proportional zum Quadrat der Geschwindigkeit: $s = k \cdot v^2$. Bei $50\,\text{km/h}$ sind es $12{,}5\,\text{m}$. Wie lang ist er bei $100\,\text{km/h}$?
+
+```{math-exercise}
+#| label: k10-mod-v-11
+#| mode: numeric
+_[50] m
+```
+
+::: {.hint}
+Doppelte Geschwindigkeit: Was macht das Quadrat?
+:::
+
+::: {.solution}
+$k = 12{,}5 : 2500 = 0{,}005$; $s = 0{,}005 \cdot 10\,000 = 50\,\text{m}$. Das ist viermal so weit.
+:::
+
+**Aufgabe 14** ★★ 🌡️ Eine Temperatur schwankt täglich regelmäßig zwischen $8\,°\text{C}$ (um 3 Uhr) und $20\,°\text{C}$ (um 15 Uhr). Wie hoch ist sie laut Sinusmodell um 9 Uhr, und wann ist es das nächste Mal am wärmsten, wenn es gerade 16 Uhr ist (Uhrzeit)?
+
+```{math-exercise}
+#| label: k10-mod-v-12
+#| field-labels: Temperatur um 9 Uhr, nächstes Maximum
+um 9 Uhr: _[14] °C
+
+nächstes Maximum: _[15] Uhr
+```
+
+::: {.hint}
+9 Uhr liegt genau zwischen Tiefst- und Höchstwert. Wie lang ist eine Periode?
+:::
+
+::: {.solution}
+Mittellinie $14\,°\text{C}$, um 9 Uhr wird sie durchlaufen. Periode 24 h: das nächste Maximum ist morgen um 15 Uhr.
+:::
+
+**Aufgabe 15** ★★★ 🛵 Zwei Schritte: Ein Roller für $3000\,€$ verliert im ersten Jahr $20\,\%$, danach jedes Jahr $10\,\%$. Wie viel ist er nach 4 Jahren wert? Runde auf ganze Euro.
+
+```{math-exercise}
+#| label: k10-mod-v-13
+#| mode: numeric
+#| tolerance: 0.5
+_[1750] €
+```
+
+::: {.hint}
+Der Faktor ändert sich nach dem ersten Jahr.
+:::
+
+::: {.solution}
+$3000 \cdot 0{,}8 \cdot 0{,}9^3 = 1749{,}60\,€ \approx 1750\,€$.
+:::
+
+**Aufgabe 16** Päckchen: Welcher Typ passt? Schreibe *linear*, *quadratisch*, *exponentiell* oder *periodisch*.
+
+```{math-exercise}
+#| label: k10-mod-v-14
+#| mode: string_ci
+#| field-labels: a, b, c, d, e, f, g, h
+a) Lohn bei festem Stundensatz: __[linear]
+
+b) Kilometerstand bei gleichbleibendem Tempo: __[linear]
+
+c) Follower mit 6 % Zuwachs pro Woche: __[exponentiell]
+
+d) Zerfall mit fester Halbwertszeit: __[exponentiell]
+
+e) Flugbahn eines Basketballs: __[quadratisch]
+
+f) Oberfläche eines Würfels je nach Kantenlänge: __[quadratisch]
+
+g) Höhe eines Ventils am rollenden Rad: __[periodisch]
+
+h) Stellung eines Pendels über die Zeit: __[periodisch]
+```
+
+::: {.hint}
+Betrag, Faktor, Quadrat oder Wiederholung?
+:::
+
+::: {.solution}
+a) linear b) linear c) exponentiell d) exponentiell e) quadratisch f) quadratisch ($O = 6a^2$) g) periodisch h) periodisch
+:::
+
+**Aufgabe 17** ⭐ Knobelaufgabe: Angebot 1: Du bekommst 30 Tage lang jeden Tag $1000\,€$. Angebot 2: am ersten Tag 1 Cent, jeden Tag doppelt so viel wie am Vortag. Am wievielten Tag ist die **Tageszahlung** von Angebot 2 erstmals größer als $1000\,€$?
+
+```{math-exercise}
+#| label: k10-mod-v-15
+am _[18]. Tag
+```
+
+::: {.hint}
+Rechne in Cent und zähle die Verdopplungen: Am ersten Tag gab es noch keine.
+:::
+
+::: {.solution}
+Am Tag $n$ sind es $2^{n-1}$ Cent. $2^{16} = 65\,536$, $2^{17} = 131\,072 > 100\,000$: am 18. Tag.
+:::
