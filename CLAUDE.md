@@ -101,6 +101,34 @@ breiten Tabellen, keine `\quad`-Ketten im Fließtext. Im Text: `[Hypotenuse]{.be
 Antippen (Titel muss exakt einem `###` entsprechen, sonst `ziel="…"`). `hilfsmittel: keine` im Front-Matter
 sperrt die Leiste bis zur Abgabe (gesetzt in ZP10 Teil 1 und Abi Teil A).
 
+## Lösungswege (`_extensions/loesungsweg`, Oberstufe)
+
+Aufgabe und Antwortfelder bleiben gleich, nur Erklärung/Musterlösung/Hilfsmittel wechseln:
+
+````
+::: {.weg-hand}
+$f'(x)=2x$ …
+:::
+::: {.weg-tr}
+{{< tr ableitung "x^2" x >}}
+:::
+::::: {.weg-python}
+:::: {.py-aufgabe}      ← Stil „Aufgaben mit Tests“: {py-exercise}, Tests nach der Zeile ## TESTS ##
+::::
+:::: {.py-frei}         ← Stil „interaktiv“: {pyodide-python}
+::::
+:::::
+````
+
+- Direkt aufeinanderfolgende Blöcke = eine Gruppe; fehlt der gewählte Weg, wird „Hand“ gezeigt. Geht auch in
+  `.solution`, `.hint`, `.schritt`. Nicht innerhalb von `#| loesung` mit `{{< tr >}}` (Shortcode wirkt dort nicht).
+- **Taschenrechner:** Modell und Befehle NUR in `taschenrechner.yml`, in Lektionen ausschließlich
+  `{{< tr kürzel arg1 … [menue=true] >}}` bzw. `{{< tr modell >}}`. Unbekanntes Kürzel bricht das Rendern ab.
+- Python ist freiwillig (kein XP/Ring/Test/course.json). Wahl oben auf der Seite (je Kapitel), dauerhaft unter
+  ☰ → „Ansicht und Startseite“, je Aufgabe hinter ⋯. Gesperrt in Tests und bei `hilfsmittel: keine` bis zur Abgabe.
+- Python-Editoren laden erst bei gewähltem Python (`window.lpPyGate`; lokale Patches in `py-exercise.js` und
+  `qpyodide-document-engine-initialization.js`/`-cell-initialization.js`, bei Updates erhalten).
+
 ## Zufallsaufgaben (`_extensions/zufall`, `#| zufall:`)
 
 Eigener Lua-Filter (läuft vor `lernpfad`): würfelt beim Rendern aus einer Regel N Varianten aus

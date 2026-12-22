@@ -4,7 +4,9 @@
 // (see qpyodide-cell-classes.js) and runs the setup/output/autorun cells
 // once the cells may run.
 
-globalThis.qpyodideBuildingInitialUI = true;
+// LOKAL ANGEPASST (loesungsweg): Editoren erst bauen, wenn Python gewählt ist.
+const qpyodideBauen = () => {
+globalThis.qpyodideBuildingInitialUI = document.readyState !== "complete";  // nachträglich gebaut: nicht mehr anmelden
 try {
   qpyodideCellDetails.forEach((entry) => {
     qpyodideCellContainer.addCell(qpyodideCreateCell(entry));
@@ -12,6 +14,9 @@ try {
 } finally {
   globalThis.qpyodideBuildingInitialUI = false;
 }
+};
+if (globalThis.lpPyGate && !globalThis.lpPyOffen) globalThis.lpPyGate.then(qpyodideBauen);
+else qpyodideBauen();
 
 // Hook up Quarto's global "Code" tools (Show All Code / Hide All Code,
 // rendered when `code-tools: true`). Quarto's own handler (in

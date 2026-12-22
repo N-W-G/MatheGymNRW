@@ -113,7 +113,8 @@ function qpyodideStartWorker() {
   // the backend the plot setup would set.
   env: { ...qpyodideCustomizedPyodideOptions.env, MPLBACKEND: "AGG" },
   packages: qpyodideSetupPythonPackages ? qpyodideInstallPythonPackagesList : [],
-  background: globalThis.qpyodidePreloadPackages === false ? {} : {
+  // LOKAL ANGEPASST (loesungsweg): ohne gewählten Python-Weg keine Zusatzpakete (runCell lädt Importe selbst)
+  background: globalThis.qpyodidePreloadPackages === false || (globalThis.lpPyGate && !globalThis.lpPyOffen) ? {} : {
     packages: ["pyodide_http", "micropip", "matplotlib"],
     // Shim requests/urllib3 (synchronous XHR is allowed in the worker)
     run: "import pyodide_http\npyodide_http.patch_all()"
@@ -145,10 +146,16 @@ function qpyodideStartWorker() {
 // Publish before any async wait so other components reuse this worker's
 // promise instead of starting a fallback interpreter. COI can reload the
 // initial document without starting packages or authored startup cells there.
-const qpyodideStarted = globalThis.qpyodideCoiCanStart
-  ? qpyodideStartWorker()
-  : globalThis.qpyodideCoiSettled.then(qpyodideStartWorker);
-if (!globalThis.qpyodideCoiCanStart) {
+// LOKAL ANGEPASST (loesungsweg): Python nicht gewählt und keine Mathe-Aufgabe, die den Worker ohnehin
+// braucht -> Start erst beim Wechsel.
+const qpyodideTor = globalThis.lpPyGate && !globalThis.lpPyOffen && !document.querySelector(".math-exercise-cell")
+  ? globalThis.lpPyGate : null;
+const qpyodideStarted = qpyodideTor
+  ? qpyodideTor.then(() => globalThis.qpyodideCoiSettled).then(qpyodideStartWorker)
+  : globalThis.qpyodideCoiCanStart
+    ? qpyodideStartWorker()
+    : globalThis.qpyodideCoiSettled.then(qpyodideStartWorker);
+if (!qpyodideTor && !globalThis.qpyodideCoiCanStart) {
   globalThis.qpyodideReady = globalThis.qpyodideInstance = qpyodideStarted;
   globalThis._qpyodideGetInstance = () => globalThis.qpyodideInstance;
 }

@@ -143,7 +143,7 @@ body.docked #quarto-content.page-layout-full main.content { padding-left: 2.25re
 .ctm-python-status { display: none; }
 
 /* Inline-Grafiken in Lektionen nie breiter als die Spalte */
-main svg[role="img"] { max-width: 100%; height: auto; }
+main svg[role="img"]:not(.svg-inline--fa) { max-width: 100%; height: auto; }   /* Font-Awesome-Symbole (Python-Knöpfe) ausgenommen */
 
 /* Anschauung: Reiter mit Bild links, Erklärung rechts */
 .panel-tabset { margin: 1rem 0 1.5rem; }

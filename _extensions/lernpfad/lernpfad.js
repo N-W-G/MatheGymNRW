@@ -28,6 +28,8 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
   let selection = {};
   try { selection = JSON.parse(localStorage.getItem(SEL_KEY)) || {}; } catch (e) { /* leer */ }
   function saveSelection() { try { localStorage.setItem(SEL_KEY, JSON.stringify(selection)); } catch (e) { /* egal */ } }
+  // für loesungsweg/weg.js: dieselbe Auswahl benutzen (sonst überschreibt ein späteres Speichern die Wahl)
+  window.LpAuswahl = { get: () => selection, set: (k, v) => { selection[k] = v; saveSelection(); } };
   const SOLUTION_AFTER = 3;      // Lösung wird nach so vielen Fehlversuchen freigeschaltet
   const NO_HELP_BONUS = 1.5;     // XP-Faktor, wenn ohne Hinweis/Lösung gelöst
 
@@ -349,6 +351,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
   document.addEventListener('ctm:result', (event) => {
     const d = event.detail || {};
     if (!d.id || d.status === 'invalid' || String(d.id).startsWith('gen:')) return;   // erzeugte Aufgaben zählen nicht
+    if (document.querySelector(`.weg .py-exercise-cell[data-ctm-id="${CSS.escape(String(d.id))}"]`)) return;   // Lösungsweg: zählt nicht
     if (TEST_IDS.has(d.id)) { testResults[d.id] = d; return; }                        // Test: wird gesammelt ausgewertet
     const lkInfo = exIndex[d.id];
     if (lkInfo && lkInfo.lk && !lkMode) {   // LK-Aufgabe im Grundkurs: lösbar, zählt aber nicht
@@ -387,6 +390,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     // Aufgaben-Container: py-exercise (.py-exercise-cell) oder eigene Komponenten (.lp-exercise), jeweils mit data-ctm-id
     for (const el of document.querySelectorAll('.py-exercise-cell, .math-exercise-cell, .lp-exercise, .lp-help')) {
       if (el.closest('.lp-test')) continue;   // Tests haben eigene Regeln (setupTests)
+      if (el.classList.contains('py-exercise-cell') && el.closest('.weg')) continue;   // Python-Lösungsweg: freiwillig
       if (!el.classList.contains('lp-help')) {
         current = { id: el.dataset.ctmId, el, hints: [], solution: null };
         cells.push(current);
@@ -1619,14 +1623,22 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     const dlg = dialog('lp-start', `⚙️ ${T.viewTitle}`,
       `<fieldset><legend>${T.viewEx}</legend><div class="lp-start-options">${radios('lp-view', T.viewOptions, viewMode())}</div></fieldset>` +
       `<fieldset><legend>${T.startTitle}</legend><p>${T.startIntro}</p><div class="lp-start-options">${radios('lp-start', T.startOptions, selection.start || 'overview')}</div>` +
-      `<p class="lp-start-note">${T.startNote}</p></fieldset><p class="lp-start-saved" role="status"></p>`);
+      `<p class="lp-start-note">${T.startNote}</p></fieldset>` +
+      (CONF.weg ? `<fieldset><legend>Lösungsweg (Oberstufe)</legend><div class="lp-start-options">${radios('lp-weg',
+        [['hand', 'Von Hand'], ['tr', 'Taschenrechner'], ['python', 'Python (freiwillig)']], selection.weg || 'hand')}</div></fieldset>` +
+        `<fieldset><legend>Python-Stil</legend><div class="lp-start-options">${radios('lp-pystil',
+        [['test', 'Aufgaben mit Tests'], ['frei', 'Interaktiv ausprobieren']], selection.pystil || 'test')}</div></fieldset>` : '') +
+      `<p class="lp-start-saved" role="status"></p>`);
     const first = dlg.querySelector('input:checked') || dlg.querySelector('input');
     if (first) first.focus();
     dlg.addEventListener('change', (e) => {
       if (e.target.name === 'lp-start') selection.start = e.target.value;
       else if (e.target.name === 'lp-view') { selection.ansicht = e.target.value; applyView(); }
+      else if (e.target.name === 'lp-weg') { selection.weg = e.target.value; delete selection.wegKapitel; }
+      else if (e.target.name === 'lp-pystil') selection.pystil = e.target.value;
       else return;
       saveSelection();
+      document.dispatchEvent(new Event('lp:weg'));
       dlg.querySelector('.lp-start-saved').textContent = T.startSaved;
     });
   }

@@ -53,7 +53,7 @@ def front_matter(text: str) -> dict:
 def exercises(text: str, datei: Path) -> list[tuple[str, bool, str | None]]:
     """Labels aller Aufgaben-Blöcke einer Seite, mit Merker 'steht in .lk-blick' und Option 'thema'."""
     ergebnis: list[tuple[str, bool, str | None]] = []
-    stapel: list[bool] = []          # offene Divs: True = .lk-blick
+    stapel: list[str] = []           # offene Divs (Klassen/Attribute)
     zeilen = text.splitlines()
     i = 0
     in_code = False
@@ -61,6 +61,8 @@ def exercises(text: str, datei: Path) -> list[tuple[str, bool, str | None]]:
         z = zeilen[i].strip()
         if FENCE.match(z):
             label = thema = None
+            # Python-Aufgaben in einem Lösungsweg (::: {.weg-python}) sind freiwillig: kein XP, kein Ring
+            freiwillig = "py-exercise" in z and any("weg-" in a for a in stapel)
             i += 1
             while i < len(zeilen) and zeilen[i].startswith("#|"):
                 m = OPTION.match(zeilen[i])
@@ -69,10 +71,12 @@ def exercises(text: str, datei: Path) -> list[tuple[str, bool, str | None]]:
                 if m and m.group(1) == "thema":
                     thema = m.group(2).strip("'\"")
                 i += 1
-            if not label:
+            if freiwillig:
+                pass
+            elif not label:
                 fehler.append(f"{datei.relative_to(ROOT)}: Aufgabe ohne '#| label:' (Zeile {i})")
             else:
-                ergebnis.append((label, any(stapel), thema))
+                ergebnis.append((label, any("lk-blick" in a for a in stapel), thema))
             # bis zum Ende des Blocks springen
             while i < len(zeilen) and not zeilen[i].strip().startswith("```"):
                 i += 1
@@ -87,7 +91,7 @@ def exercises(text: str, datei: Path) -> list[tuple[str, bool, str | None]]:
             else:
                 m = DIV_OPEN.match(z)
                 if m and m.group(2).strip():
-                    stapel.append("lk-blick" in m.group(2))
+                    stapel.append(m.group(2))
         i += 1
     return ergebnis
 

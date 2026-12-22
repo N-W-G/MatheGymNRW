@@ -1,0 +1,89 @@
+# Taschenrechner – die EINZIGE Stelle für Modell und Befehle. Lektionen verweisen nur per Kürzel:
+#   {{< tr solve "x^2=4" x >}}      {{< tr modell >}}      {{< tr invnorm menue=true >}}
+# Anderes Modell: hier modell, befehl, menue anpassen; die Lektionen bleiben unverändert.
+# argumente: Namen mit ; getrennt, befehl: {1}, {2}, … werden ersetzt.
+# Befehlsnamen geprüft gegen „TI-Nspire CAS Reference Guide EN GB“ (education.ti.com).
+# unsicher: nicht gegen die Dokumentation geprüft (vor allem die deutschen Menüwege) – am Gerät kontrollieren.
+# Am Gerät: Dezimalzahlen mit Punkt, Argumente mit Komma, Gleichungssysteme/Vektoren mit [ ] bzw. { }.
+modell: 'TI-Nspire CX II-T CAS'
+befehle:
+  solve:
+    argumente: 'Gleichung; Variable'
+    befehl: 'solve({1},{2})'
+    menue: 'menu → Algebra → Löse'
+    unsicher: 'Menüweg'
+  zeros:
+    argumente: 'Term; Variable'
+    befehl: 'zeros({1},{2})'
+    menue: 'menu → Algebra → Nullstellen'
+    unsicher: 'Menüweg'
+  ableitung:
+    argumente: 'Term; Variable'
+    befehl: 'derivative({1},{2})'
+    menue: 'menu → Analysis → Ableitung'
+    unsicher: 'Menüweg'
+  ableitung-stelle:
+    argumente: 'Term; Variable; Stelle'
+    befehl: 'derivative({1},{2})|{2}={3}'
+    menue: 'menu → Analysis → Ableitung an einem Punkt'
+    unsicher: 'Menüweg'
+  fmin:
+    argumente: 'Term; Variable; von; bis'
+    befehl: 'fMin({1},{2},{3},{4})'
+    menue: 'menu → Analysis → Minimum'
+    unsicher: 'Menüweg'
+  fmax:
+    argumente: 'Term; Variable; von; bis'
+    befehl: 'fMax({1},{2},{3},{4})'
+    menue: 'menu → Analysis → Maximum'
+    unsicher: 'Menüweg'
+  tangente:
+    argumente: 'Term; Variable; Stelle'
+    befehl: 'tangentLine({1},{2},{3})'
+    menue: 'menu → Analysis → Tangente'
+    unsicher: 'Menüweg'
+  graph:
+    argumente: 'Term'
+    befehl: 'f1(x)={1}'
+    menue: 'neue Seite „Graphs“, Term in die Eingabezeile, enter'
+    unsicher: 'Bedienfolge'
+  integral:
+    argumente: 'Term; Variable; von; bis'
+    befehl: '∫({1},{2},{3},{4})'
+    menue: 'menu → Analysis → Integral'
+    unsicher: 'Menüweg'
+  binompdf:
+    argumente: 'n; p; k'
+    befehl: 'binomPdf({1},{2},{3})'
+    menue: 'menu → Wahrscheinlichkeit → Verteilungen → Binomial Pdf'
+    unsicher: 'Menüweg'
+  binomcdf:
+    argumente: 'n; p; untere Grenze; obere Grenze'
+    befehl: 'binomCdf({1},{2},{3},{4})'
+    menue: 'menu → Wahrscheinlichkeit → Verteilungen → Binomial Cdf'
+    unsicher: 'Menüweg'
+  normcdf:
+    argumente: 'untere Grenze; obere Grenze; μ; σ'
+    befehl: 'normCdf({1},{2},{3},{4})'
+    menue: 'menu → Wahrscheinlichkeit → Verteilungen → Normal Cdf'
+    unsicher: 'Menüweg'
+  invnorm:
+    argumente: 'Fläche; μ; σ'
+    befehl: 'invNorm({1},{2},{3})'
+    menue: 'menu → Wahrscheinlichkeit → Verteilungen → Inverse Normal'
+    unsicher: 'Menüweg'
+  lgs:
+    argumente: 'Gleichung 1, Gleichung 2, …; Variablen'
+    befehl: 'linSolve({{1}},{{2}})'
+    menue: 'menu → Algebra → Löse ein System linearer Gleichungen'
+    unsicher: 'Menüweg'
+  skalarprodukt:
+    argumente: 'Vektor 1; Vektor 2'
+    befehl: 'dotP([{1}],[{2}])'
+    menue: 'menu → Matrix und Vektor → Vektor → Skalarprodukt'
+    unsicher: 'Menüweg'
+  betrag:
+    argumente: 'Vektor'
+    befehl: 'norm([{1}])'
+    menue: 'menu → Matrix und Vektor → Normen → Norm'
+    unsicher: 'Menüweg'

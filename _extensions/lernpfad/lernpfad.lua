@@ -31,6 +31,7 @@ return {
         local m = meta["lernpfad"]
         if m then
           if m.key then conf.key = pandoc.utils.stringify(m.key) end
+          if m.weg then conf.weg = true end   -- Lösungsweg-Einstellungen (loesungsweg)
           if m.progress then conf.progress = pandoc.utils.stringify(m.progress) end
           if m.ranks then
             conf.ranks = {}

@@ -698,6 +698,7 @@ format:
 
 filters:
   - zufall          # vor lernpfad: macht aus #| zufall: einen Aufgaben-Pool + Lösung je Variante
+  - loesungsweg     # vor lernpfad und ctm-assessment: Lösungswege (.weg-hand/.weg-tr/.weg-python)
   - lernpfad        # vor ctm-assessment (siehe _extensions/lernpfad/_extension.yml)
   - lernbausteine
   - funktionsplotter
@@ -715,6 +716,7 @@ lernbausteine:
 lernpfad:
   key: mathe-nrw
   progress: fortschritt.html
+  weg: true        # ☰ → Ansicht: Lösungsweg und Python-Stil
   ranks: ["Zahlenneuling", "Rechenprofi", "Termtüftler", "Formelfuchs", "Beweisheld", "Mathe-Ass"]
 
 math-exercise:
