@@ -263,3 +263,16 @@ Offen (K9): Browser-Stichprobe K9 03-flaechen-quadrate nicht gefahren; Eingangst
 **Stand 22.12. (Welle 11 läuft):** K12 gemergt: 00, 01, 02, 03, 04, 05. In Arbeit: 06 Ebenen, 07 Abstände, 08 Wahrscheinlichkeit (Branches `w11-k12-*`, worktrees: `git worktree list`; halbfertige dort weiterführen). Danach K13 (00–08 und Abitur-Seiten prüfen), nach AUSBAU-MUSTER §9. Noah (63 %): **durchziehen bis alles fertig ist**, die 80-%-Grenze gilt nicht mehr.
 Ablauf je Thema: Autor → Prüfer (Sonnet, sparsam) → Nachbesserung → merge, `scripts/sidebar.py`; am Ende Gesamt-Render + `tools/native-pruefen.py` + Push.
 Noch offen neben K13: K11 (außer 05) um Lösungswege nachrüsten (mit Noah klären); `nachschlagen.qmd` hat keine Einträge zu Stammfunktion/Integral; Abtipp-Falle in älteren Potenz-Themen; Browser-/400-px-Sichtlauf K11–K13; CAS-Befehle mit „unsicher“ am Gerät prüfen.
+
+## Stand 22.12. abends (Sitzung bei 95 % Nutzungslimit beendet)
+
+- Gemergt: K12 komplett; K13 00 bis 06.
+- Offen: K13 07-modellieren (Branch w12-k13-mod: Ausbau + Nachbesserung der 3 B-Befunde),
+  K13 08-koerper (Branch w12-k13-koerper). Je nach Commit-Stand mergen
+  (`git merge --no-ff`, `python scripts/sidebar.py`, Seitenleiste committen). Befunde/Prüfung für 08 fehlen.
+- Danach: Abitur-Seiten (09) ansehen, kompletter `quarto render` + `python tools/native-pruefen.py`
+  (der letzte Gesamtlauf war beim Beenden noch nicht fertig).
+- Später: K11 (außer 05) mit Lösungswegen nachrüsten (mit Noah klären), Nachschlagen-Einträge
+  Stammfunktion/Integral, Abtipp-Falle bei Potenzen (K9/K10, zentral im Prüfer),
+  Sichtprüfung 400 px K11–K13, "unsicher"-Befehle am Taschenrechner prüfen,
+  Python-Musterlösungen teils nur mit CPython geprüft.
