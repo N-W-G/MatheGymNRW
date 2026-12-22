@@ -421,10 +421,8 @@ Für $\vec v \cdot \vec n = 3$, $|\vec v| = 2$, $|\vec n| = 3$ rechnet jemand $\
 
 ```{math-exercise}
 #| label: k12-eb-winkel-5
-#| field-labels: Winkel zur Normalen, Schnittwinkel
-Die $60°$ sind der Winkel zwischen $\vec v$ und $\vec n$: richtig sind das _[60]°.
-
-Der Schnittwinkel mit der Ebene ist $\alpha =$ _[30]°.
+#| field-labels: sin α, Schnittwinkel
+Rechne richtig: $\sin\alpha =$ _[1/2], also ist der Schnittwinkel mit der Ebene $\alpha =$ _[30]°.
 ```
 
 ::: {.hint}
@@ -432,7 +430,7 @@ Zeichne Ebene, Normale und Gerade im Querschnitt.
 :::
 
 ::: {.solution}
-$\cos$ liefert den Winkel zur Normalen ($60°$). Zur Ebene fehlen $90° - 60° = 30°$; oder direkt $\sin\alpha = \frac12$.
+$\cos$ liefert den Winkel zur Normalen ($60°$), nicht den zur Ebene. Richtig ist $\sin\alpha = \frac{3}{2 \cdot 3} = \frac12$, also $\alpha = 30°$ (oder $90° - 60°$).
 :::
 
 **Aufgabe 12** ⭐ Rückwärts

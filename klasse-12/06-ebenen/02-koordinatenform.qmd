@@ -86,20 +86,29 @@ for n in [(a, b, c) for a in zahlen for b in zahlen for c in zahlen]:
 
 ```{math-exercise}
 #| label: k12-eb-normal-1
-#| field-labels: n·u, n·v
+#| field-labels: n·u, n·v, Normalenvektor (1 ja / 0 nein)
 #| zufall: |
-#|   a = 1..5
-#|   b = 1..5
+#|   j = {0, 1}
+#|   a = 1..4
 #|   c = 1..5
 #|   d = 1..5
-#|   p = a*2 - b
-Ist $\vec n = (2 \mid -1 \mid 1)$ ein Normalenvektor der Ebene mit $\vec u = ({{a}} \mid {{b}} \mid 0)$ und $\vec v = ({{c}} \mid -{{d}} \mid {{d}})$? Berechne beide Skalarprodukte.
+#|   s = {-3, -2, -1, 0, 1, 2, 3}
+#|   t = {-3, -2, -1, 0, 1, 2, 3}
+#|   p = (1 - j)*s
+#|   q = (1 - j)*t
+#|   b = 2*a - p
+#|   e = d - 2*c + q
+#|   bedingung: b > 0 and e != 0
+#|   bedingung: j == 1 or p != 0 or q != 0
+Ist $\vec n = (2 \mid -1 \mid 1)$ ein Normalenvektor der Ebene mit $\vec u = ({{a}} \mid {{b}} \mid 0)$ und $\vec v = ({{c}} \mid {{d}} \mid {{e}})$? Berechne beide Skalarprodukte und entscheide (1 = ja, 0 = nein).
 
 $\vec n \cdot \vec u =$ _[{{p}}]
 
-$\vec n \cdot \vec v =$ _[{{2*c+2*d}}]
+$\vec n \cdot \vec v =$ _[{{q}}]
+
+Normalenvektor? _[{{j}}]
 #| loesung
-$\vec n \cdot \vec u = 2 \cdot {{a}} - {{b}} = {{p}}$, $\vec n \cdot \vec v = 2 \cdot {{c}} + {{d}} + {{d}} = {{2*c+2*d}}$. Nur wenn beide $0$ sind, ist $\vec n$ ein Normalenvektor.
+$\vec n \cdot \vec u = 2 \cdot {{a}} - {{b}} = {{p}}$, $\vec n \cdot \vec v = 2 \cdot {{c}} - {{d}} + ({{e}}) = {{q}}$. Nur wenn beide $0$ sind, ist $\vec n$ ein Normalenvektor: Antwort ${{j}}$.
 ```
 
 ::: {.hint}
@@ -131,7 +140,7 @@ Jede der beiden Gleichungen enthält nur eine Unbekannte.
 
 ```{math-exercise}
 #| label: k12-eb-normal-3
-#| field-labels: n1, n2, n3
+#| field-labels: n2, n3
 #| zufall: |
 #|   a = 1..4
 #|   b = 1..4
@@ -143,7 +152,7 @@ Jede der beiden Gleichungen enthält nur eine Unbekannte.
 #|   bedingung: ggT(ggT(c*b, c*a), d*b) == 1
 $\vec u = ({{a}} \mid {{b}} \mid 0)$, $\vec v = ({{d}} \mid 0 \mid {{c}})$. Bestimme den Normalenvektor mit $n_1 = {{n1}}$.
 
-$\vec n = ($ _[{{n1}}] $\mid$ _[{{n2}}] $\mid$ _[{{n3}}] $)$
+$\vec n = ({{n1}} \mid$ _[{{n2}}] $\mid$ _[{{n3}}] $)$
 #| loesung
 ${{a}}n_1 + {{b}}n_2 = 0$ mit $n_1 = {{n1}}$ gibt $n_2 = {{n2}}$; ${{d}}n_1 + {{c}}n_3 = 0$ gibt $n_3 = {{n3}}$.
 ```
@@ -340,7 +349,7 @@ $a + 3 - 1 = 4$ gibt $a = 2$. $\vec n \cdot (0 \mid 0 \mid 1) = -1 \ne 0$ für j
 
 ```{math-exercise}
 #| label: k12-eb-koord-1
-#| field-labels: a, b, c, d
+#| field-labels: a, b, c
 #| zufall: |
 #|   p = {2, 3, 4, 5}
 #|   q = {2, 3, 4, 5}
@@ -352,7 +361,7 @@ $a + 3 - 1 = 4$ gibt $a = 2$. $\vec n \cdot (0 \mid 0 \mid 1) = -1 \ne 0$ für j
 #|   d = p*q*w
 Bestimme die Koordinatenform der Ebene durch $A({{p}} \mid 0 \mid 0)$, $B(0 \mid {{q}} \mid 0)$, $C(0 \mid 0 \mid {{w}})$ mit $d = {{d}}$.
 
-$ax + by + cz = {{d}}$: $\;a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}], $\;d =$ _[{{d}}]
+$ax + by + cz = {{d}}$: $\;a =$ _[{{a}}], $\;b =$ _[{{b}}], $\;c =$ _[{{c}}]
 #| loesung
 $A$: $a \cdot {{p}} = {{d}}$, $B$: $b \cdot {{q}} = {{d}}$, $C$: $c \cdot {{w}} = {{d}}$. Also ${{a}}x + {{b}}y + {{c}}z = {{d}}$.
 ```

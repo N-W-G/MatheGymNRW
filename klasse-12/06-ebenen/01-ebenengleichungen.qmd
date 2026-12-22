@@ -202,15 +202,23 @@ Ein Solarmodul hat die Form eines Parallelogramms $ABDC$: Die Seiten $\overline{
 #|   l = 4..9
 #|   t = 2..5
 #|   h = {1, 2}
+#|   m = {1, 2}
+#|   n = {1, 2}
+#|   o = {1, 2}
 #|   d = a + l
-#|   f = w + h
+#|   y = b + n
+#|   z = w + m
+#|   c = a + o
 #|   g = b + t
-#|   k = f + h
-$A({{a}} \mid {{b}} \mid {{w}})$, $B({{d}} \mid {{b}} \mid {{w}})$, $C({{a}} \mid {{g}} \mid {{f}})$. Bestimme die vierte Ecke $D$.
+#|   f = w + h
+#|   dx = d + o
+#|   dy = g + n
+#|   dz = f + m
+$A({{a}} \mid {{b}} \mid {{w}})$, $B({{d}} \mid {{y}} \mid {{z}})$, $C({{c}} \mid {{g}} \mid {{f}})$. Bestimme die vierte Ecke $D$.
 
-$D($ _[{{d}}] $\mid$ _[{{g}}] $\mid$ _[{{f}}] $)$
+$D($ _[{{dx}}] $\mid$ _[{{dy}}] $\mid$ _[{{dz}}] $)$
 #| loesung
-$D = A + \overrightarrow{AB} + \overrightarrow{AC} = ({{d}} \mid {{g}} \mid {{f}})$, das ist der Punkt mit $r = s = 1$.
+$D = B + \overrightarrow{AC} = ({{d}} \mid {{y}} \mid {{z}}) + ({{o}} \mid {{t}} \mid {{h}}) = ({{dx}} \mid {{dy}} \mid {{dz}})$, das ist der Punkt mit $r = s = 1$.
 ```
 
 ::: {.hint}
