@@ -123,7 +123,7 @@ Wie groß ist der Anteil mit mindestens einem Abo?
 #| field-labels: E-Bikes mit Helm, Räder ohne Helm
 #| zufall: |
 #|   n = {200, 300, 400}
-#|   e = {25, 30, 40}
+#|   e = {20, 30, 40}
 #|   h = {60, 70, 80}
 #|   k = {40, 50}
 #|   E = n*e//100
@@ -304,7 +304,7 @@ Wer gehört jeweils zur Bedingung?
 ```{math-exercise}
 #| label: k12-wahr-bed-4
 #| mode: numeric
-#| tolerance: 0.001
+#| tolerance: 0.0001
 #| field-labels: P(defekt), Anteil von Maschine 1
 #| zufall: |
 #|   m = {40, 60, 70}
@@ -316,7 +316,7 @@ Maschine 1 fertigt {{m}} % aller Teile und davon sind {{f}} % defekt. Bei Maschi
 
 $P(\text{Teil defekt}) =$ _[{{d}}]
 
-Wie wahrscheinlich stammt ein **defektes** Teil von Maschine 1? _[{{round(y,4)}}] (3 Nachkommastellen)
+Wie wahrscheinlich stammt ein **defektes** Teil von Maschine 1? _[{{round(y,4)}}] (4 Nachkommastellen)
 #| loesung
 $P(D) = {{m/100}} \cdot {{f/100}} + {{(100-m)/100}} \cdot {{g/100}} = {{d}}$, $P_D(M_1) = \frac{ {{m*f/10000}} }{ {{d}} } \approx {{round(y,4)}}$
 ```

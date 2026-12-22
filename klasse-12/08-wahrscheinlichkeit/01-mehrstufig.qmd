@@ -346,7 +346,7 @@ Nach vielen Durchläufen den Anteil bilden. Bei 20 Versuchen schwankt er stark, 
 :::
 
 ::: {.weg-tr}
-Mit dem {{< tr modell >}} simulierst du einen Zug über Zufallszahlen: Nummeriere die Kugeln von 1 bis 6 (1–4 rot) und erzeuge zwei **verschiedene** Zufallszahlen. Kommt dieselbe Nummer zweimal, wiederholst du den zweiten Zug. Kontrolliere die Rechnung mit `4/6*3/5` und {{< tr dezimal >}}.
+Mit dem {{< tr modell >}} simulierst du einen Zug über Zufallszahlen: Nummeriere die Kugeln von 1 bis 6 (1–4 rot) und erzeuge zwei **verschiedene** Zufallszahlen mit {{< tr randint 1 6 2 >}}. Kommt dieselbe Nummer zweimal, wiederholst du den zweiten Zug. Kontrolliere die Rechnung mit `4/6*3/5` und {{< tr dezimal >}}.
 :::
 
 ::::: {.weg-python}
@@ -429,7 +429,7 @@ C, dann in der Schleife D und B, danach A.
 #| field-labels: relative Häufigkeit, Wahrscheinlichkeit
 #| zufall: |
 #|   s = {2000, 4000, 5000}
-#|   t = 12..19
+#|   t = 15..17
 #|   h = s*t/100
 #|   y = t/100
 Eine Simulation mit {{s}} Durchläufen meldet {{h}} Treffer für das Ereignis „beide Kugeln blau“. In der Urne liegen 5 Kugeln, 2 davon blau; gezogen wird zweimal **mit** Zurücklegen.

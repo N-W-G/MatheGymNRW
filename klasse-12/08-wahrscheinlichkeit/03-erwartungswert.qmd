@@ -107,7 +107,7 @@ $2{,}6 - 3 = -0{,}40\,€$: Auf Dauer verliert man 40 ct pro Spiel.
 :::
 
 ::: {.lk-blick}
-**Aufgabe 1 (LK-Fassung):** Beim selben Spiel (0,2 → $10\,€$, 0,3 → $2\,€$) ist der Einsatz $e$. Für welchen Einsatz ist das Spiel fair? Berechne außerdem die Standardabweichung der Auszahlung (2 Nachkommastellen).
+**Aufgabe 1 (LK-Fassung):** Beim selben Spiel (0,2 → $10\,€$, 0,3 → $2\,€$) ist der Einsatz $e$. Für welchen Einsatz ist das Spiel fair? Berechne außerdem die Standardabweichung $\sigma = \sqrt{V}$ der Auszahlung (2 Nachkommastellen). Dabei ist die Varianz $V$ die Summe aller $(x - E(X))^2 \cdot P(X = x)$, auch für die Nieten ($0\,€$).
 
 *Unterschied zum GK:* Zusätzlich zum Erwartungswert wird die Streuung (Varianz/Standardabweichung) betrachtet, die im LK verbindlich ist.
 
