@@ -12,6 +12,8 @@ engine: markdown
 
 Ein Rechteck hat den Umfang $56\,\text{cm}$, eine Seite ist $a$.
 
+Gib $b$ und den Flächeninhalt $A(a)$ in Abhängigkeit von $a$ an.
+
 ```{math-exercise}
 #| label: k12-opt-test-1
 #| thema: klasse-12/01-optimierung/01-extremwertaufgaben
@@ -27,6 +29,8 @@ $2a + 2b = 56 \Rightarrow b = 28 - a$, $A(a) = a(28 - a)$.
 **Aufgabe 2 – Maximale Fläche** (2 P.)
 
 Mit $80\,\text{m}$ Zaun wird ein Rechteck an einer Mauer abgegrenzt (an der Mauer kein Zaun), $x$ ist die Seite senkrecht zur Mauer.
+
+Bestimme $x$ so, dass die Fläche maximal wird, und gib den größten Flächeninhalt an.
 
 ```{math-exercise}
 #| label: k12-opt-test-2
@@ -58,6 +62,8 @@ $S(x) = x + \frac{81}{x}$, $S'(x) = 0 \Rightarrow x = 9$.
 
 Aus einem quadratischen Blech der Seite $18\,\text{cm}$ entsteht durch Eckquadrate der Seite $x$ eine offene Schachtel.
 
+Gib die obere Grenze für $x$ an und bestimme $x$ so, dass das Volumen maximal wird.
+
 ```{math-exercise}
 #| label: k12-opt-test-4
 #| thema: klasse-12/01-optimierung/01-extremwertaufgaben
@@ -73,6 +79,8 @@ $V(x) = x(18 - 2x)^2$, $V'(x) = 0$ bei $3$ und $9$. $V(3) = 432$.
 
 $A(x) = x(30 - x)$ mit $0 < x \le 10$.
 
+Bestimme das Maximum von $A$ in diesem Bereich.
+
 ```{math-exercise}
 #| label: k12-opt-test-5
 #| thema: klasse-12/01-optimierung/01-extremwertaufgaben
@@ -87,6 +95,8 @@ $A$ steigt bis $x = 15$, also liegt das Maximum am Rand $x = 10$.
 **Aufgabe 6 – Sachaufgabe** (2 P.)
 
 Ein Schwimmbad verkauft bei $8$ € Eintritt $200$ Karten; jeder Euro mehr kostet $10$ Gäste.
+
+Bestimme den Eintrittspreis mit dem größten Umsatz und berechne diesen.
 
 ```{math-exercise}
 #| label: k12-opt-test-6

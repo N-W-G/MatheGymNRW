@@ -13,7 +13,9 @@ Nicht jede Gleichung $f'(x) = 0$ lässt sich bequem lösen. Computer **suchen** 
 
 1. $f$ an den Stellen $a, a+h, \dots, b$ berechnen
 2. besten Wert $x^*$ merken
-3. in $[x^* - h; x^* + h]$ mit kleinerem $h$ wiederholen
+3. in $[x^* - h; x^* + h]$ mit kleinerem $h$ wiederholen, aber nicht über $a$ und $b$ hinaus
+
+Achtung: Eine sehr schmale Spitze zwischen zwei Rasterstellen kann übersehen werden.
 :::
 
 ### Vorgemacht
@@ -53,7 +55,7 @@ Weiter in $[1{,}5; 2{,}5]$ mit $h = 0{,}1$ …
 
 ::::: {.weg-python}
 :::: {.py-aufgabe}
-`raster` gibt die beste Stelle eines Rasters zurück. Ergänze in `verfeinern` die neuen Grenzen und teile die Schrittweite durch 10.
+`raster` gibt die beste Stelle eines Rasters zurück. Ergänze in `verfeinern` die neuen Grenzen (nie über die ursprünglichen Grenzen `links` und `rechts` hinaus) und teile die Schrittweite durch 10.
 
 ```{py-exercise}
 #| label: k12-opt-py-verfeinern
@@ -63,6 +65,7 @@ def raster(f, a, b, h):
     return max(stellen, key=f)
 
 def verfeinern(f, a, b, h, runden):
+    links, rechts = a, b  # ursprüngliche Grenzen
     for r in range(runden):
         x = raster(f, a, b, h)
         print("h =", h, " x =", x)
@@ -78,6 +81,7 @@ print(verfeinern(V, 0, 5, 1, 4))
 assert abs(verfeinern(V, 0, 5, 1, 4) - 2.113) < 0.002, "Schachtel: etwa 2,113"
 assert abs(verfeinern(lambda x: -(x - 7.342)**2, 0, 10, 1, 4) - 7.342) < 0.002, "Maximum bei 7,342"
 assert abs(verfeinern(lambda x: x * (10 - x), 0, 10, 1, 3) - 5) < 0.02, "Maximum bei 5"
+assert abs(verfeinern(lambda x: x, 0, 5, 1, 3) - 5) < 1e-9, "Maximum am Rand: nicht über 5 hinaus"
 ```
 ::::
 
@@ -93,7 +97,7 @@ for runde in range(4):
     stellen = [a + i * h for i in range(round((b - a) / h) + 1)]
     x = max(stellen, key=V)
     print("h =", h, " x =", round(x, 4), " V =", round(V(x), 3))
-    a, b, h = x - h, x + h, h / 10
+    a, b, h = max(0, x - h), min(5, x + h), h / 10
 ```
 ::::
 :::::
@@ -211,7 +215,9 @@ Statt alles durchzuprobieren, fragt man an einer Stelle nach der Steigung und ge
 ::: {.merke}
 **Minimum:** $x_{neu} = x - \eta \cdot f'(x)$
 **Maximum:** $x_{neu} = x + \eta \cdot f'(x)$
-$\eta$ ist die Schrittweite; Ende, wenn $f'(x)$ fast $0$ ist.
+$\eta$ ist die Schrittweite; Ende, wenn $f'(x)$ fast $0$ ist, z. B. $|f'(x)| < 0{,}001$.
+
+Das Verfahren findet nur ein lokales Extremum in der Nähe des Starts und kann den Definitionsbereich verlassen.
 :::
 
 ### Vorgemacht

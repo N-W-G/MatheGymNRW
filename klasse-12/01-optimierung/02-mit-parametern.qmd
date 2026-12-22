@@ -59,12 +59,12 @@ assert bestes_x(100) == 25, "Umfang 100: Seite 25"
 ::::
 
 :::: {.py-frei}
-Die Rastersuche braucht für jeden Parameterwert einen neuen Lauf. Vergleiche ihre Ergebnisse mit der Formel $\frac u4$.
+Die Rastersuche braucht für jeden Parameterwert einen neuen Lauf. Welche Formel erkennst du in den Ergebnissen?
 
 ```{pyodide-python}
 for u in [20, 40, 60, 100]:
     bestes = max(range(0, u * 5 + 1), key=lambda i: (i / 10) * (u / 2 - i / 10))
-    print("u =", u, " x =", bestes / 10, " u/4 =", u / 4)
+    print("u =", u, " x =", bestes / 10)
 ```
 ::::
 :::::
@@ -222,11 +222,11 @@ assert tiefpunkt(-2) == (-4, -16), "a = -2"
 ::::
 
 :::: {.py-frei}
-Die Tiefpunkte verschiedener Scharkurven: Prüfe, ob sie alle $y = -x^2$ erfüllen.
+Eine andere Schar, $g_a(x) = x^2 - 6ax$, mit den Tiefpunkten $T_a(3a \mid -9a^2)$: Liegen auch diese alle auf $y = -x^2$?
 
 ```{pyodide-python}
 for a in [-2, -1, 0, 1, 2, 3]:
-    x, y = 2 * a, -4 * a**2
+    x, y = 3 * a, -9 * a**2
     print("a =", a, " T =", (x, y), " -x^2 =", -x**2)
 ```
 ::::

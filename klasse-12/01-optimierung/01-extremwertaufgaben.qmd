@@ -69,11 +69,11 @@ assert flaeche(18) == 36, "a = 18: die andere Seite ist 2"
 ::::
 
 :::: {.py-frei}
-Führe das Programm aus: Die Nebenbedingung steckt in der Zeile für `b`.
+Gleiche Idee an einer Mauer ($30\,\text{m}$ Zaun, an der Mauer keiner): Die Nebenbedingung steckt in der Zeile für `b`.
 
 ```{pyodide-python}
-for a in [2, 5, 8, 10, 12, 15, 18]:
-    b = 20 - a
+for a in [2, 4, 6, 8, 10, 12, 14]:
+    b = 30 - 2 * a
     print("a =", a, " b =", b, " A =", a * b)
 ```
 ::::
@@ -424,17 +424,16 @@ assert abs(material(8) - 80) < 1e-9, "x = 8: Höhe 0,5"
 ::::
 
 :::: {.py-frei}
-Führe das Programm aus und grenze das Minimum ein.
+Gleiche Bauart mit dem Volumen $108$: Führe das Programm aus und grenze das Minimum ein.
 
 ```{pyodide-python}
 def material(x):
-    return x**2 + 4 * x * (32 / x**2)
+    return x**2 + 4 * x * (108 / x**2)
 
-for i in range(30, 51, 2):
+for i in range(50, 71, 2):
     x = i / 10
     print(x, round(material(x), 3))
 ```
-Ändere das Volumen auf `108`.
 ::::
 :::::
 
@@ -497,7 +496,7 @@ Gib das Volumen $V(x)$, den sinnvollen Definitionsbereich und das maximale Volum
 ```{math-exercise}
 #| label: k12-opt-extrem-2
 #| vars: x
-#| field-labels: V(x), x_max, x, V_max
+#| field-labels: V(x), obere Grenze, x, V_max
 $V(x) =$ __[x*(12-2*x)**2]
 Definitionsbereich: $0 < x <$ _[6]
 Maximum bei $x =$ _[2] cm
@@ -628,12 +627,12 @@ assert umsatz(3.5) == 2645, "11,50 Euro mal 230 Besucher"
 ::::
 
 :::: {.py-frei}
-Führe das Programm aus und lies ab, bei welchem Preis der Umsatz am größten ist.
+Ein anderer Fall ($12$ € Eintritt, $400$ Gäste, je Euro mehr $20$ weniger): Lies ab, bei welchem Preis der Umsatz am größten ist.
 
 ```{pyodide-python}
 for i in range(0, 15):
     x = i / 2
-    preis, besucher = 8 + x, 300 - 20 * x
+    preis, besucher = 12 + x, 400 - 20 * x
     print(preis, "Euro:", besucher, "Besucher, Umsatz", preis * besucher)
 ```
 ::::
