@@ -134,7 +134,7 @@ $t$ fällt weg, wenn die Klammer null ist: $x = {{p}}$, $y = {{q}}$.
 An welcher Stelle spielt $t$ keine Rolle?
 :::
 
-**Aufgabe 4** ★★ 💶 Kosten
+**Aufgabe 4** ★ 💶 Kosten
 
 ```{math-exercise}
 #| label: k12-steck-schar-4
@@ -166,7 +166,7 @@ Für welches $k$ hat $f_k(x) = x^3 - {{b}}x^2 + kx$ eine Stelle mit $f' = 0$ und
 
 $k =$ _[{{k}}]
 #| loesung
-$f''(x) = 6x - {{2*b}} = 0$ bei $x = {{s}}$. Dort $f'({{s}}) = 0$: $k = {{k}}$.
+$f''(x) = 6x - {{2*b}} = 0$ bei $x = {{s}}$. Dort $f'({{s}}) = 0$: $k = {{k}}$. Wegen $f''' = 6 \ne 0$ ist es ein Sattelpunkt.
 ```
 
 ::: {.hint}
@@ -261,7 +261,7 @@ $f_t'(x) = 2x - {{2*k}}t = 0$ liefert $x = {{k}}t$, dort ist $y = -{{k*k}}t^2$.
 Leite nach $x$ ab, $t$ ist eine feste Zahl.
 :::
 
-**Aufgabe 7** ★★ Ortskurve
+**Aufgabe 7** ★ Ortskurve
 
 ```{math-exercise}
 #| label: k12-steck-ort-2

@@ -146,6 +146,8 @@ Jede Eigenschaft im Text wird zu einer oder mehreren Gleichungen mit $f$, $f'$ o
 - Steigung $m$ bei $p$: $f'(p) = m$
 - Wendestelle $p$: $f''(p) = 0$
 - berührt die x-Achse bei $p$: $f(p) = 0$ und $f'(p) = 0$
+
+Bei Extrem- und Wendestellen sind die Gleichungen nur notwendig: Nach dem Lösen die Probe machen.
 :::
 
 ### Vorgemacht
@@ -320,18 +322,19 @@ $a = -1$, $b = 3$: $f(x) = -x^3 + 3x$.
 
 **Aufgabe 12** ⭐ 🌉 Brückenbogen
 
-Eine Brücke hat einen parabelförmigen Bogen: Spannweite $40\,\text{m}$ (Fußpunkte bei $x = \pm 20$), Höhe $10\,\text{m}$. Bestimme $a$ in $f(x) = ax^2 + 10$.
+Eine Brücke hat einen parabelförmigen Bogen: Spannweite $40\,\text{m}$ (Fußpunkte bei $x = \pm 20$), Höhe $10\,\text{m}$. Bestimme $a$ in $f(x) = ax^2 + 10$. Wie breit ist der Bogen in $8{,}4\,\text{m}$ Höhe?
 
 ```{math-exercise}
 #| label: k12-steck-5
 #| mode: numeric
-$a =$ _[-0.025]
+#| field-labels: a, Breite in m
+$a =$ _[-0.025], $\;$ Breite: _[16] m
 ```
 
 ::: {.hint}
-$f(20) = 0$.
+Erst $f(20) = 0$, dann $f(x) = 8{,}4$. Der Bogen liegt symmetrisch zur y-Achse.
 :::
 
 ::: {.solution}
-$400a + 10 = 0 \Rightarrow a = -0{,}025$.
+$400a + 10 = 0 \Rightarrow a = -0{,}025$. Aus $-0{,}025x^2 + 10 = 8{,}4$ folgt $x^2 = 64$, also $x = \pm 8$: Breite $16\,\text{m}$.
 :::
