@@ -1,0 +1,283 @@
+---
+title: "Die Integralfunktion"
+description: "Die obere Grenze wird variabel: eine Funktion, die den Bestand mitschreibt."
+engine: markdown
+---
+
+Ein Schrittzähler zeigt zu **jedem** Zeitpunkt den bisherigen Stand. Genau das macht die Integralfunktion: Sie rechnet die orientierte Fläche von einem festen Start $a$ bis zur laufenden Stelle $x$.
+
+## 4 · Integralfunktion
+
+::: {.merke}
+$\displaystyle I_a(x) = \int_a^x f(t)\,dt$
+
+- $I_a(a) = 0$
+- $f > 0$: $I_a$ steigt. $f < 0$: $I_a$ fällt.
+- $f$ wechselt von $+$ nach $-$: $I_a$ hat ein Maximum (von $-$ nach $+$: Minimum).
+:::
+
+### Vorgemacht
+
+$f(t) = 2t - 4$. Untersuche $I_0(x)$ für $x$ von $0$ bis $5$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Von Hand"}
+$x$ ist jetzt die rechte Grenze, $t$ läuft darunter.
+
+::: {.schritt frage="Wie groß ist I₀(2)?"}
+Dreieck unter der Achse: $I_0(2) = -\frac12 \cdot 2 \cdot 4 = -4$
+:::
+
+::: {.schritt frage="Wann ist der Wert wieder null?"}
+Ab $t = 2$ kommt gleich viel Fläche oben dazu: $I_0(4) = -4 + 4 = 0$
+:::
+
+::: {.schritt frage="Was passiert bei x = 2?"}
+$f$ wechselt von $-$ nach $+$: $I_0$ hat dort sein Minimum
+:::
+:::
+:::
+
+::: {.weg-tr}
+1. Einzelne Werte: {{< tr integral "2t-4" t 0 2 >}}
+2. Als Funktion von $x$: {{< tr integral "2t-4" t 0 x >}} – Ergebnis $x^2 - 4x$.
+3. Ansehen: {{< tr graph "x^2-4x" >}}
+:::
+
+::::: {.weg-python}
+:::: {.py-aufgabe}
+Ergänze die Schleife. Die Mitte des Streifens Nummer `i` ist `a + (i + 0.5) * h`.
+
+```{py-exercise}
+#| label: k12-best-py-ifunk
+def integralwert(f, a, x, n=1000):
+    h = (x - a) / n
+    s = 0
+    for i in range(n):
+        # Rechteck in der Streifenmitte addieren
+        pass
+    return s
+
+print(integralwert(lambda t: 2*t - 4, 0, 5))
+
+## TESTS ##
+f = lambda t: 2*t - 4
+assert abs(integralwert(f, 0, 2) - (-4)) < 0.001, "I_0(2) = -4"
+assert abs(integralwert(f, 0, 5) - 5) < 0.001, "I_0(5) = 5"
+assert abs(integralwert(f, 1, 1)) < 0.001, "I_1(1) = 0"
+```
+::::
+
+:::: {.py-frei}
+Führe aus und vergleiche die Vorzeichen von $f(x)$ mit dem Verlauf von $I(x)$.
+
+```{pyodide-python}
+def f(t):
+    return 2*t - 4
+
+h = 0.01
+bestand = 0
+for i in range(500):
+    bestand += f((i + 0.5) * h) * h
+    if (i + 1) % 50 == 0:
+        x = (i + 1) * h
+        print("x =", x, "  f(x) =", round(f(x), 2), "  I(x) =", round(bestand, 2))
+```
+::::
+:::::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Konstante Rate
+
+```{math-exercise}
+#| label: k12-best-int-1
+#| field-labels: am Start, weiter rechts
+#| zufall: |
+#|   c = 2..12
+#|   a = 1..5
+#|   k = 2..9
+#|   x = a+k
+#|   v = c*k
+$f(t) = {{c}}$. Berechne $I_{ {{a}} }({{a}})$ und $I_{ {{a}} }({{x}})$.
+
+_[0] und _[{{v}}]
+#| loesung
+Bei gleichen Grenzen ist die Fläche $0$. Sonst: ${{c}} \cdot ({{x}} - {{a}}) = {{v}}$.
+```
+
+::: {.hint}
+Die kleine Zahl unten ist der Start.
+:::
+
+**Aufgabe 2** ★ Gerade durch den Ursprung
+
+```{math-exercise}
+#| label: k12-best-int-2
+#| zufall: |
+#|   m = {2, 4, 6, 8}
+#|   x = 2..10
+#|   h = m*x
+#|   v = x*h//2
+$f(t) = {{m}}t$. Berechne $I_0({{x}})$.
+
+_[{{v}}]
+#| loesung
+Dreieck: $\frac12 \cdot {{x}} \cdot {{h}} = {{v}}$.
+```
+
+::: {.hint}
+Zeichne das Dreieck.
+:::
+
+**Aufgabe 3** ★★ Term aufstellen
+
+```{math-exercise}
+#| label: k12-best-int-3
+#| vars: x
+#| zufall: |
+#|   m = {4, 6, 8, 10}
+#|   b = 2..9
+#|   h = m//2
+$f(t) = {{m}}t + {{b}}$. Gib $I_0(x)$ als Term an (Trapez unter dem Graphen, $x > 0$).
+
+$I_0(x) =$ __[{{h}}*x^2+{{b}}*x]
+#| loesung
+$I_0(x) = \frac{ {{b}} + ({{m}}x + {{b}}) }{2} \cdot x = {{h}}x^2 + {{b}}x$.
+```
+
+::: {.hint}
+Parallele Seiten: Funktionswert bei 0 und bei x. Höhe des Trapezes: x.
+:::
+
+**Aufgabe 4** ★★ Hoch und tief
+
+```{math-exercise}
+#| label: k12-best-int-4
+#| field-labels: Maximum, Minimum
+#| zufall: |
+#|   p = 1..6
+#|   d = 2..6
+#|   q = p+d
+$f(t) = (t - {{p}})(t - {{q}})$. An welcher Stelle hat $I_0$ ein lokales Maximum, an welcher ein Minimum?
+
+Maximum: _[{{p}}], Minimum: _[{{q}}]
+#| loesung
+$f$ ist links von ${{p}}$ positiv, dazwischen negativ, rechts von ${{q}}$ positiv.
+```
+
+::: {.hint}
+Du brauchst keinen Term für die Integralfunktion, nur die Vorzeichen von f.
+:::
+
+**Aufgabe 5** ★★ 🔋 Heimspeicher
+
+```{math-exercise}
+#| label: k12-best-int-5
+#| field-labels: Maximum, am Ende
+#| zufall: |
+#|   p = 2..5
+#|   a = 3..6
+#|   q = 1..2
+#|   k = 2..5
+#|   M = p*a
+#|   bedingung: q*k < M
+#|   x = a+k
+#|   e = M-q*k
+Ein Batteriespeicher ist bei $t = 0$ leer genug zum Laden. Ladeleistung in kW (negativ = Entladen), $t$ in Stunden:
+
+$f(t) = {{p}}$ für $0 \le t \le {{a}}$, danach $f(t) = -{{q}}$.
+
+$I_0(x)$ ist die Änderung des Energieinhalts in kWh. Wie groß ist sie maximal, und wie groß ist sie bei $x = {{x}}$?
+
+_[{{M}}] kWh und _[{{e}}] kWh
+#| loesung
+Maximum beim Vorzeichenwechsel: ${{p}} \cdot {{a}} = {{M}}$. Danach ${{q}} \cdot {{k}}$ kWh weniger: ${{e}}$.
+```
+
+::: {.hint}
+Leistung mal Zeit ist Energie.
+:::
+
+**Aufgabe 6** ★★★ Anderer Start
+
+```{math-exercise}
+#| label: k12-best-int-6
+#| zufall: |
+#|   m = {2, 4, 6, 8}
+#|   a = 2..9
+#|   h = m*a
+#|   v = a*h//2
+$f(t) = {{m}}t$. Um welche Konstante unterscheiden sich $I_0$ und $I_{ {{a}} }$? Berechne $I_0(x) - I_{ {{a}} }(x)$.
+
+_[{{v}}]
+#| loesung
+Die Differenz ist die Fläche von $0$ bis ${{a}}$: $\frac12 \cdot {{a}} \cdot {{h}} = {{v}}$, unabhängig von $x$.
+```
+
+::: {.hint}
+Welches Flächenstück gehört nur zu einer der beiden Funktionen?
+:::
+
+**Aufgabe 7** ★★★ Wahr oder falsch?
+
+```{math-exercise}
+#| label: k12-best-int-7
+#| mode: string_ci
+#| field-labels: A, B, C, D
+$f$ ist positiv auf $[0; 3[$ und negativ auf $]3; 8]$. Entscheide mit **w** oder **f**.
+
+A: $I_0(3)$ ist der größte Wert von $I_0$ auf $[0; 8]$. _[w]
+
+B: Für $x > 3$ ist $I_0(x)$ immer negativ. _[f]
+
+C: $I_3(x) \le 0$ für alle $x$ in $[0; 8]$. _[w]
+
+D: $I_0(0) = f(0)$. _[f]
+```
+
+::: {.solution}
+A: erst steigend, dann fallend. B: fällt von einem positiven Wert, muss nicht negativ werden. C: $I_3$ hat bei $3$ sein Maximum mit Wert $0$. D: $I_0(0) = 0$.
+:::
+
+**Aufgabe 8** ★★ Werkzeug: Stand gesucht
+
+```{math-exercise}
+#| label: k12-best-int-8
+#| zufall: |
+#|   m = {2, 4, 6, 8}
+#|   x = 3..12
+#|   h = m//2
+#|   v = h*x*x+x
+$f(t) = {{m}}t + 1$. Für welches $x > 0$ gilt $I_0(x) = {{v}}$? Nutze CAS oder Python.
+
+$x =$ _[{{x}}]
+#| loesung
+$I_0(x) = {{h}}x^2 + x = {{v}}$, positive Lösung $x = {{x}}$.
+```
+
+::: {.hint}
+Stelle erst die Integralfunktion auf und löse dann die Gleichung.
+:::
+
+**Aufgabe 9** ⭐ Knobelaufgabe: Zweite Nullstelle
+
+```{math-exercise}
+#| label: k12-best-int-9
+#| zufall: |
+#|   n = 4..12
+#|   a = 0..11
+#|   bedingung: a < n
+#|   c = 2*n
+#|   z = c-a
+$f(t) = 2t - {{c}}$. $I_{ {{a}} }$ hat die Nullstelle $x = {{a}}$. Bestimme die zweite.
+
+$x =$ _[{{z}}]
+#| loesung
+Die Flächen links und rechts von $t = {{n}}$ müssen gleich groß sein. ${{a}}$ an ${{n}}$ gespiegelt: ${{z}}$.
+```
+
+::: {.hint}
+Wo wechselt f das Vorzeichen? Denk an Symmetrie.
+:::
+
