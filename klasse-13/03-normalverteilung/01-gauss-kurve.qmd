@@ -72,6 +72,7 @@ print(flaeche(1, 3, 2, 1, 100))
 ## TESTS ##
 assert abs(flaeche(1, 3, 2, 1, 100) - 0.6827) < 0.0005, "1 Sigma um mu=2"
 assert abs(flaeche(495, 505, 500, 4, 200) - 0.7887) < 0.0005, "Flaschen"
+assert abs(flaeche(0, 1, 0, 1, 100) - 0.34134) < 0.0002, "Rechteckhöhe in der Mitte nehmen"
 ```
 ::::
 
@@ -511,13 +512,13 @@ invNorm$(0{,}02;\ 0;\ 1) \approx -2{,}054$, also $\mu - 2{,}054 \cdot 4 \ge 500$
 
 **Aufgabe 15** ★★★ Streuung gesucht
 
-Bei $\mu = 500$ sollen nur 5 % unter 495 liegen. Wie groß darf $\sigma$ höchstens sein (2 Nachkommastellen)?
+Bei $\mu = 500$ sollen nur 5 % unter 495 liegen. Wie groß darf $\sigma$ höchstens sein (2 Nachkommastellen, abrunden)?
 
 ```{math-exercise}
 #| label: k13-normal-sigma
 #| mode: numeric
-#| tolerance: 0.011
-$\sigma \approx$ _[3.04]
+#| tolerance: 0.001
+$\sigma \approx$ _[3.03]
 ```
 
 ::: {.hint}
@@ -525,7 +526,7 @@ $495$ liegt $z$ Standardabweichungen unter $\mu$, wobei $z$ aus der Standardnorm
 :::
 
 ::: {.solution}
-invNorm$(0{,}05;\ 0;\ 1) \approx -1{,}645$, also $\sigma = \frac{5}{1{,}645} \approx 3{,}04$.
+invNorm$(0{,}05;\ 0;\ 1) \approx -1{,}645$, also $\sigma \le \frac{5}{1{,}645} \approx 3{,}0398$, abgerundet $3{,}03$. (Mit $3{,}04$ lägen schon etwas mehr als 5 % unter 495.)
 :::
 
 ## Knobelaufgabe

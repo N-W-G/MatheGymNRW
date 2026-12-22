@@ -13,7 +13,7 @@ Intervalle und Anteile auf 3 Nachkommastellen, Niveau 95 %, wenn nichts anderes 
 
 **Aufgabe 1 – Näherungsintervall** (2 P.)
 
-Von 400 Befragten lesen 144 täglich Nachrichten.
+Von 400 Befragten lesen 164 täglich Nachrichten.
 
 ```{math-exercise}
 #| label: k13-konf-test-1
@@ -21,11 +21,11 @@ Von 400 Befragten lesen 144 täglich Nachrichten.
 #| mode: numeric
 #| tolerance: 0.0015
 #| field-labels: links, rechts
-[_[0.313]; _[0.407]]
+[_[0.362]; _[0.458]]
 ```
 
 ::: {.solution}
-$h = 0{,}36$, $0{,}36 \pm 0{,}047$.
+$h = 0{,}41$, $0{,}41 \pm 0{,}048$.
 :::
 
 **Aufgabe 2 – Genaues Intervall** (2 P.)
@@ -58,7 +58,7 @@ a) $p = 0{,}42$: _[j] $\;$ b) $p = 0{,}50$: _[n] $\;$ c) $p = 0{,}40$: _[n]
 ```
 
 ::: {.solution}
-Das genaue Intervall ist etwa $[0{,}408;\ 0{,}472]$: nur a) liegt darin.
+Das genaue Intervall ist etwa $[0{,}408;\ 0{,}473]$: nur a) liegt darin.
 :::
 
 **Aufgabe 4 – Stichprobenumfang** (2 P.)

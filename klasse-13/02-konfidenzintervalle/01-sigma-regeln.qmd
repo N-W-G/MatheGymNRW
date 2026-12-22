@@ -77,8 +77,8 @@ random.seed(3)
 p, n, treffer = 0.4, 200, 0
 for versuch in range(1000):
     h = sum(random.random() < p for _ in range(n)) / n
-    e = 1.96 * sqrt(h * (1 - h) / n)
-    if h - e <= p <= h + e:
+    z = abs(h - p) / sqrt(h * (1 - h) / n)   # Abstand in Streuungen
+    if z <= 1.96:
         treffer += 1
 print("Intervalle, die p enthalten:", treffer / 1000)
 ```
@@ -262,14 +262,14 @@ assert genau(130, 500) == (0.224, 0.3), "130 von 500"
 ::::
 
 :::: {.py-frei}
-Prüfe einzelne Werte: Für welche der Probewerte ist der Abstand zu $h = 0{,}54$ ($n = 850$) klein genug?
+Prüfe einzelne Werte: Wie viele Streuungen ist $h = 0{,}54$ ($n = 850$) von jedem Probewert $p$ entfernt? Verträglich ist $p$ bis $1{,}96$.
 
 ```{pyodide-python}
 from math import sqrt
 h, n = 0.54, 850
 for p in [0.49, 0.50, 0.51, 0.54, 0.57, 0.58]:
-    grenze = 1.96 * sqrt(p * (1 - p) / n)
-    print(p, "Abstand", round(abs(h - p), 4), "erlaubt", round(grenze, 4))
+    z = abs(h - p) / sqrt(p * (1 - p) / n)
+    print(p, "Abstand in Streuungen:", round(z, 2))
 ```
 ::::
 :::::
@@ -585,6 +585,7 @@ print(passt(60, 500, 0.08))
 assert passt(60, 500, 0.08) is False, "8 % bei 60 von 500"
 assert passt(60, 500, 0.11) is True, "11 % bei 60 von 500"
 assert passt(420, 1000, 0.5) is False, "50 % bei 420 von 1000"
+assert passt(60, 500, 0.15) is True, "15 % bei 60 von 500 (genaue Bedingung)"
 ```
 ::::
 
