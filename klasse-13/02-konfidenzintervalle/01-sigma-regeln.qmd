@@ -14,7 +14,7 @@ Da $p$ unbekannt ist, setzt man in der Streuung einfach den Messwert $h$ für $p
 ::: {.merke}
 **95-%-Konfidenzintervall (Näherung)** mit $h = \frac{k}{n}$:
 
-$$\left[h - 1{,}96\sqrt{\tfrac{h(1-h)}{n}};\ h + 1{,}96\sqrt{\tfrac{h(1-h)}{n}}\right]$$
+$$\begin{gathered}\Big[\,h - 1{,}96\sqrt{\tfrac{h(1-h)}{n}}\,; \\ h + 1{,}96\sqrt{\tfrac{h(1-h)}{n}}\,\Big]\end{gathered}$$
 
 Statt $1{,}96$: $1{,}64$ für 90 %, $2{,}58$ für 99 %.
 :::

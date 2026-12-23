@@ -13,7 +13,7 @@ Zerlege $[a; b]$ in $n$ Streifen der Breite $h = \frac{b-a}{n}$.
 
 - **Linke Rechtecke:** $h \cdot$ (Werte ohne den letzten)
 - **Rechte Rechtecke:** $h \cdot$ (Werte ohne den ersten)
-- **Trapeze:** $h \cdot \left(\frac{\text{erster} + \text{letzter}}{2} + \text{alle dazwischen}\right)$
+- **Trapeze:** $h$ mal (halbe Summe aus erstem und letztem Wert, plus alle Werte dazwischen)
 
 Wächst $f$, ist die linke Summe die **Untersumme** und die rechte die **Obersumme**. Mehr Streifen → genauer.
 :::

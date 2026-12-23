@@ -444,7 +444,7 @@ Vergleiche das Produkt mit dem Schnitt.
 #|   y = (100*a + 100*b - a*b)/10000
 Zwei Server fallen unabhängig voneinander mit {{a}} % bzw. {{b}} % Wahrscheinlichkeit an einem Tag aus.
 
-$P(\text{mindestens ein Server fällt aus}) =$ _[{{y}}] (Dezimalzahl)
+*P*(mindestens ein Server fällt aus) = _[{{y}}] (Dezimalzahl)
 #| loesung
 $1 - (1 - {{a/100}}) \cdot (1 - {{b/100}}) = {{y}}$
 ```
