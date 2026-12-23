@@ -198,7 +198,7 @@ Wie viele Pfade mit genau $k$ Treffern gibt es bei $n$ Versuchen? Man wählt aus
 ::: {.merke}
 **Binomialkoeffizient** „n über k“: Anzahl der Möglichkeiten, $k$ aus $n$ Stellen zu wählen.
 
-$$\binom{n}{k} = \frac{n!}{k! \cdot (n-k)!} \qquad \binom{n}{k} = \binom{n}{n-k}$$
+$$\begin{gathered}\binom{n}{k} = \frac{n!}{k! \cdot (n-k)!} \\ \binom{n}{k} = \binom{n}{n-k}\end{gathered}$$
 :::
 
 ### Vorgemacht
@@ -349,7 +349,7 @@ Ein Spiel ist eine Auswahl von 2 Mannschaften. Stelle die Gleichung auf.
 Alle Pfade mit $k$ Treffern sind gleich wahrscheinlich. Deshalb: **Anzahl Pfade mal Pfadwahrscheinlichkeit.**
 
 ::: {.merke}
-$$P(X = k) = \binom{n}{k} \cdot p^k \cdot (1-p)^{n-k}$$
+$$\begin{aligned}P(X = k) &= \binom{n}{k} \cdot p^k \\ &\quad \cdot (1-p)^{n-k}\end{aligned}$$
 
 $X$ = Anzahl der Treffer, $X$ ist **binomialverteilt** mit $n$ und $p$.
 :::

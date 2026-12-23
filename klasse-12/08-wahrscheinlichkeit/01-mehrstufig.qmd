@@ -91,7 +91,7 @@ Ein Pfad: auf beiden Stufen rot.
 #|   n = r + b
 In einer Urne liegen {{r}} rote und {{b}} grüne Kugeln. Zweimal wird **mit** Zurücklegen gezogen.
 
-$P(\text{beide Kugeln haben dieselbe Farbe}) =$ _[{{r*r+b*b}}/{{n*n}}]
+*P*(beide Kugeln haben dieselbe Farbe) = _[{{r*r+b*b}}/{{n*n}}]
 #| loesung
 $P(rr) + P(gg) = \frac{ {{r*r}} }{ {{n*n}} } + \frac{ {{b*b}} }{ {{n*n}} } = \frac{ {{r*r+b*b}} }{ {{n*n}} }$
 ```
@@ -113,7 +113,7 @@ Zwei Pfade gehören zum Ereignis.
 #|   y = 1 - q^k
 Ein Glücksrad zeigt in {{p}} % der Fälle „Gewinn“. Es wird {{k}}-mal gedreht.
 
-$P(\text{mindestens ein Gewinn}) \approx$ _[{{round(y,4)}}] (auf 3 Nachkommastellen)
+*P*(mindestens ein Gewinn) ≈ _[{{round(y,4)}}] (auf 3 Nachkommastellen)
 #| loesung
 Gegenereignis „kein Gewinn“: $P = 1 - {{q}}^{ {{k}} } \approx {{round(y,4)}}$
 ```
@@ -242,7 +242,7 @@ Beim zweiten Zug fehlt eine rote Kugel.
 #|   n = r + b
 In einer Schublade liegen {{r}} schwarze und {{b}} blaue Socken. Du greifst im Dunkeln zwei heraus.
 
-$P(\text{die Socken haben verschiedene Farben}) =$ _[{{2*r*b}}/{{n*(n-1)}}]
+*P*(die Socken haben verschiedene Farben) = _[{{2*r*b}}/{{n*(n-1)}}]
 #| loesung
 $\frac{ {{r}} }{ {{n}} } \cdot \frac{ {{b}} }{ {{n-1}} } + \frac{ {{b}} }{ {{n}} } \cdot \frac{ {{r}} }{ {{n-1}} } = \frac{ {{2*r*b}} }{ {{n*(n-1)}} }$
 ```
@@ -281,7 +281,7 @@ Der Baum hat drei Stufen, du brauchst nur einen Pfad.
 #|   y = n*(n-1) - c*(c-1)
 Ein Kurs hat {{n}} Personen, {{a}} davon spielen ein Instrument. Zwei Personen werden ausgelost.
 
-$P(\text{mindestens eine der beiden spielt ein Instrument}) =$ _[{{y}}/{{n*(n-1)}}]
+*P*(mindestens eine der beiden spielt ein Instrument) = _[{{y}}/{{n*(n-1)}}]
 #| loesung
 Gegenereignis „keine der beiden“: $1 - \frac{ {{c}} }{ {{n}} } \cdot \frac{ {{c-1}} }{ {{n-1}} } = \frac{ {{y}} }{ {{n*(n-1)}} }$
 ```

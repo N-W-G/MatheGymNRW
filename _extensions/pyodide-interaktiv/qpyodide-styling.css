@@ -28,6 +28,7 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   box-sizing: border-box;
   padding: 0.25rem;
   background-color: #bdecb6;
@@ -43,6 +44,8 @@
 .qpyodide-editor-toolbar-left-buttons,
 .qpyodide-editor-toolbar-right-buttons {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
   gap: 0.25rem;
 }
 

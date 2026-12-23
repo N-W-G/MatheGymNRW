@@ -360,7 +360,7 @@ normCdf$(44{,}5;\ 55{,}5;\ 50;\ 5) \approx 0{,}729$ (exakt binomial: $0{,}7287$)
 
 ## 3 · Rückwärts: die inverse Normalverteilung
 
-Oft ist die Wahrscheinlichkeit gegeben und die Grenze gesucht. **invNorm**(Fläche links, $\mu$, $\sigma$) liefert die Stelle $x$ mit $P(X \le x) = $ Fläche.
+Oft ist die Wahrscheinlichkeit gegeben und die Grenze gesucht. **invNorm**(Fläche links, $\mu$, $\sigma$) liefert die Stelle $x$ mit $P(X \le x)$ = Fläche.
 
 ::: {.merke}
 - $P(X \le x) = a$: invNorm$(a, \mu, \sigma)$
