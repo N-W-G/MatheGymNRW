@@ -220,6 +220,7 @@ $1 - \frac25 = \frac35$.
 #|   n = {5, 7, 8, 9, 10, 11}
 #|   k = 1..4
 #|   bedingung: k < n
+#|   bedingung: 2*k != n
 #|   g = ggT(n-k, n)
 Ein Ereignis tritt mit der Wahrscheinlichkeit $\frac{ {{k}} }{ {{n}} }$ ein. Wie groß ist die Wahrscheinlichkeit, dass es nicht eintritt?
 

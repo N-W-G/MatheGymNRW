@@ -178,7 +178,7 @@ def raw_not_simplified(raw, parsed):
         return True
     # 3. je Summand: höchstens ein Zahlenfaktor, jede Variable höchstens einmal als Faktor
     for term in terms:
-        nums, names = 0, {}
+        nums, names, below = 0, {}, set()
         i, prev = 0, None
         while i < len(term):
             t = term[i]
@@ -205,9 +205,11 @@ def raw_not_simplified(raw, parsed):
             elif re.match(r"[A-Za-z_]", t):
                 if prev != "/":
                     names[t] = names.get(t, 0) + 1
+                else:
+                    below.add(t)
             prev = t
             i += 1
-        if nums > 1 or any(v > 1 for v in names.values()):
+        if nums > 1 or any(v > 1 for v in names.values()) or below & set(names):
             return True
     return False
 
@@ -221,7 +223,88 @@ def _as_fraction_text(match):
     return "(Rational(%d,%d))" % (f.numerator, f.denominator)
 
 
+# --- Abtipp-Schutz: eine Zahl als Lösung muss ausgerechnet eingegeben werden ---------------------
+_NUM = r"(?:\d+(?:[.,]\d*)?|[.,]\d+)"
+_PLAIN = re.compile(r"[+-]?%s(?:/[+-]?%s)?\Z" % (_NUM, _NUM))
+# als Eingabe zählt ein Bruch nur mit ganzem Zähler und Nenner („7,4/2“ ist eine Rechnung)
+_VALUE = re.compile(r"[+-]?(?:%s|\d+/[+-]?\d+)\Z" % _NUM)
+_MIXED = re.compile(r"(-?)\+?(\d+)([+-])(\d+)/(\d+)\Z")
+_PARENS = re.compile(r"(?<![\w.,)])\(([+-]?%s(?:/[+-]?%s)?)\)(?![\w.,(])" % (_NUM, _NUM))
+
+
+def _strip_literal(text):
+    s = text.strip().replace("\u2212", "-")
+    s = s.rstrip("%").strip()
+    s = re.sub(r"\s*([+\-/()])\s*", r"\1", s)
+    while True:
+        t = _PARENS.sub(r"\1", s)
+        if t == s:
+            return s
+        s = t
+
+
+def is_computed(student, correct):
+    """True, wenn die Eingabe eine fertig ausgerechnete Zahl ist: Ganz- oder Dezimalzahl, Bruch
+    oder gemischte Zahl (1+1/2), auch eingeklammert oder mit %. Ist die Lösung eine ganze Zahl,
+    zählt kein Bruch („12/4“ für 3 ist nur die Aufgabe abgetippt)."""
+    s = _strip_literal(student)
+    whole = re.match(r"[+-]?\d+\Z", _strip_literal(correct))
+    if _VALUE.match(s):
+        return not (whole and "/" in s)
+    m = _MIXED.match(s)
+    if m and not whole:
+        sign, _, op, num, den = m.groups()
+        return op == ("-" if sign else "+") and int(num) < int(den)
+    return False
+
+
+def _uncomputed(request):
+    """True, wenn alle Lösungen reine Zahlen sind, die Eingabe aber noch ein Rechenausdruck ist."""
+    mode, student, correct = request.get("mode"), request.get("student"), request.get("correct")
+    if mode in ("string", "string_ci") or not isinstance(student, str) or not isinstance(correct, str):
+        return False
+    if mode == "set":
+        wanted, given = split_top(correct), split_top(student)
+    else:
+        wanted, given = [correct], [student]
+    if not all(_PLAIN.match(_strip_literal(c)) for c in wanted):
+        return False
+    return not all(any(is_computed(g, c) for c in wanted) for g in given)
+
+
 def check(request):
+    """Wie _check_percent; ist die Lösung eine Zahl, wird eine richtige, aber nicht ausgerechnete
+    Eingabe (z. B. die abgetippte Aufgabe „3^4“ für 81) als „rejected“ zurückgewiesen."""
+    result = _check_percent(request)
+    if result.get("status") in ("correct", "partial", "not_exact", "not_form"):
+        if _uncomputed(request):
+            return {"status": "rejected", "score": 0.0}
+        if result["status"] == "correct" and _wrong_notation(request):
+            score = request["form_credit"] if request["partial_credit"] else 0.0
+            return {"status": "not_form", "score": score}
+    return result
+
+
+def _wrong_notation(request):
+    """Eigene Formen dieser Seite für Umwandel-Aufgaben. Sie gelten nur für Felder, zu deren
+    Lösung sie passen, sodass eine Aufgabe auch gemischte Felder haben kann.
+    dezimal: Lösung ist keine Bruchzahl -> kein Bruch eintippen.
+    unecht: Lösung ist ein Bruch -> keine gemischte Zahl.
+    erweitert: Lösung ist ein Bruch -> genau mit diesem Zähler und Nenner."""
+    form, student, correct = request.get("form"), request.get("student"), request.get("correct")
+    if form not in ("dezimal", "unecht", "erweitert"):
+        return False
+    given, wanted = _strip_literal(student), _strip_literal(correct)
+    if form == "dezimal":
+        return "/" not in wanted and "/" in given
+    if "/" not in wanted:
+        return False
+    if form == "unecht":
+        return bool(_MIXED.match(given))
+    return given != wanted
+
+
+def _check_percent(request):
     """Wie _check_one; ein Prozentzeichen in der Antwort zählt wahlweise als Einheit
     („25 %“ = 25) oder als Hundertstel („25 %“ = 0,25 = 1/4). Es gilt die erste richtige Deutung."""
     student = request.get("student")

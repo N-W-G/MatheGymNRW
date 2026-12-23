@@ -202,8 +202,12 @@ Der Checker (`_extensions/ctm-checkers/`, Wheel + eingebettete Kopie in `ctm-che
   Für „vereinfache“/„löse die Klammern auf“ immer eine dieser Formen setzen (freies Termfeld statt Zahlenfeldern).
 - Ein **Prozentzeichen** in der Antwort geht: „25 %“ gilt als 25 **oder** als 1/4 (die erste richtige Deutung zählt), „12,5 %“ = 1/8.
   Wo die Aufgabe „in Prozent“ fragt, weiter die Zahl als Musterantwort nehmen; bei Wahrscheinlichkeiten Bruch/Dezimalzahl.
+- **Abtipp-Schutz (Checker, 23.12.2026):** Ist die Lösung eine reine Zahl (auch Bruch), wird ein richtiger, aber nicht
+  ausgerechneter Term (`3^4` für 81, `2^(-3)` für 1/8) zurückgewiesen. Für Umwandel-Aufgaben: `#| form: dezimal`
+  (kein Bruch, wo die Lösung eine Kommazahl ist), `unecht` (keine gemischte Zahl), `erweitert` (genau dieser Zähler/Nenner).
+  `#| loesung` geht auch in Aufgaben ohne `#| zufall:`. `native-pruefen.py` tippt die Angaben als Antwort ein.
 - Wheel ändern: `ctm_checkers-*.whl` neu packen, dann **`checkers.json` (sha256, dependency) und die Base64-Kopie `data:` in
-  `ctm-checkers.js`** neu schreiben (sonst lädt der Browser den Checker nicht: „Eingabe konnte nicht verarbeitet werden“).
+  `ctm-checkers.js`** neu schreiben (`python tools/checker-patch/bauen.py`) (sonst lädt der Browser den Checker nicht: „Eingabe konnte nicht verarbeitet werden“).
   Original-Wheel, geänderte `checks.py` und Test: `tools/checker-patch/`.
 
 ## Prüfen

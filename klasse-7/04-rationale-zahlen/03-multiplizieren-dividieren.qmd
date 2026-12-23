@@ -236,6 +236,7 @@ Gleiche Vorzeichen: Plus. Verschiedene Vorzeichen: Minus.
 
 ```{math-exercise}
 #| label: k7-rat-mult-9
+#| form: dezimal
 #| field-labels: a, b, c
 #| zufall: |
 #|   q1 = 0.5..9.5 schritt 0.5
@@ -627,6 +628,7 @@ Bei jeder Zeile: Betrag rechnen, Vorzeichen nach der Regel „gleich = plus, ver
 
 ```{math-exercise}
 #| label: k7-rat-mult-20
+#| form: dezimal
 #| field-labels: a, b, c, d, e, f
 #| zufall: |
 #|   a = 0.5..4.5 schritt 0.5
@@ -640,6 +642,7 @@ Bei jeder Zeile: Betrag rechnen, Vorzeichen nach der Regel „gleich = plus, ver
 #|   i = 2..5
 #|   j = 2..9
 #|   bedingung: e != g
+#|   bedingung: g != h and h != a*g
 a) $(-{{a}}) \cdot {{b}} =$ _[{{round(-a*b,1)}}]
 b) $(-{{c}}) \cdot (-{{d}}) =$ _[{{round(c*d,1)}}]
 c) $\left(-\frac{1}{ {{e}} }\right) \cdot {{e*f}} =$ _[{{-f}}]
