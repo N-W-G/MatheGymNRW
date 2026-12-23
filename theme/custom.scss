@@ -290,3 +290,5 @@ body {
 .lp-plan-themen { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .25rem .8rem; margin-bottom: .8rem; }
 .lp-uebung { position: fixed; left: 50%; bottom: 4.2rem; transform: translateX(-50%); z-index: 1030; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; width: max-content; max-width: 94vw; padding: .55rem .9rem; border: 1px solid var(--lp-border); border-radius: var(--lp-radius); background: var(--lp-surface); box-shadow: var(--lp-shadow); }
 .lp-uebung-ziel { outline: 3px solid var(--bs-primary); outline-offset: 3px; }
+
+section[id^="deine-aufgaben"] > h3::after { content: "★ leicht · ★★ mittel · ★★★ schwer"; display: block; margin-top: .25rem; font-size: .82rem; font-weight: 400; color: var(--bs-secondary-color); }

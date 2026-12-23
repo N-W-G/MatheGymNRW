@@ -37,6 +37,17 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 - Headless-Test: `python -m http.server 8771 -d _site`, dann
   `WAIT=7000 node tools/headless-check.mjs <url> <skript.js> [bild.png] [breite]` (der coi-Service-Worker lädt die Seite einmal neu).
 
+## Bedienhilfen für Lernende (Schülersicht-Runde, 23.12.2026)
+
+- `lernpfad.js`: „x=…“ wird vor dem Prüfen abgeschnitten; **Fehlerdiagnose** (`fehlerArt`) nach falscher Antwort;
+  Eingabe-Hilfe nach Klassenstufe (`AB_KLASSE`); ja/nein-Antworten als Auswahlfeld.
+- Klassenübersicht: **Lernplan** (`lernplan()`): aktuelles Thema (`auswahl.thema[klasse]`), „Arbeit vorbereiten“,
+  „Meine Fehler“. Die laufende Übung liegt in `sessionStorage['lernpfad:mathe-nrw:uebung']` (steht in `datenschutz.qmd`).
+- `zufall.lua` lässt Vorfaktor 1/−1 vor Variablen weg. Bruch-Vorfaktoren mit `bedingung: ggT(p, q) == 1` kürzen.
+- Hinweise nicht mit Buchstaben als Platzhalter für Zahlen der Aufgabe schreiben, sondern in Worten.
+- `ctm-libs/locales/*.js` sind lokal auf „du“ umgestellt (bei Paket-Updates erneut machen).
+- Offene Liste dazu: `berichte/schuelersicht-23-12.md`.
+
 ## Gestaltung (Stand 23.12.2026)
 
 - **Hell = Bootswatch „Morph“, ausdrücklicher Wunsch von Noah: nicht ersetzen.** `theme/hell.scss` (Morph-Farben),

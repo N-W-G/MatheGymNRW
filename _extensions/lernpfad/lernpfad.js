@@ -1901,13 +1901,15 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
   // „Neue Zahlen“ laufen unverändert darüber.
   const VERGLEICH = ['<', '>', '='];
   function vergleichsFeld(inp) {
-    if (inp.dataset.lpSelect || !VERGLEICH.includes((inp.dataset.answer || '').trim())) return;
+    const soll = (inp.dataset.answer || '').trim().toLowerCase();
+    const wahl = VERGLEICH.includes(soll) ? VERGLEICH : ['ja', 'nein'].includes(soll) ? ['ja', 'nein'] : null;
+    if (inp.dataset.lpSelect || !wahl) return;
     inp.dataset.lpSelect = '1';
     const sel = document.createElement('select');
     sel.className = 'lp-vergleich form-select';
     sel.setAttribute('aria-label', inp.getAttribute('aria-label') || T.compareLabel);
-    sel.innerHTML = `<option value="">?</option>` + VERGLEICH.map(z => `<option value="${z}">${z}</option>`).join('');
-    const holen = () => { if (VERGLEICH.includes(inp.value.trim()) || inp.value === '') sel.value = inp.value.trim(); };
+    sel.innerHTML = `<option value="">?</option>` + wahl.map(z => `<option value="${z}">${z}</option>`).join('');
+    const holen = () => { const v = inp.value.trim().toLowerCase(); if (wahl.includes(v) || v === '') sel.value = v; };
     sel.addEventListener('change', () => {
       inp.value = sel.value;
       inp.dispatchEvent(new Event('input', { bubbles: true }));

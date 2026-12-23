@@ -8,7 +8,7 @@
     done: 'Done! Can you explain every step?', why: 'Why?',
   } : {
     label: 'Schritt für Schritt', next: 'Nächster Schritt', all: 'Alle zeigen', reset: 'Von vorn',
-    of: (i, n) => `Schritt ${i} von ${n}`, start: n => `${n} Schritte`, think: 'Überleg zuerst selbst:',
+    of: (i, n) => `Schritt ${i} von ${n}`, start: n => `${n} Schritte`, think: 'Überleg kurz im Kopf (nichts eintippen):',
     done: 'Geschafft! Kannst du jeden Schritt begründen?', why: 'Warum?',
   };
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

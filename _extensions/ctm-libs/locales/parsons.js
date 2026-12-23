@@ -222,7 +222,7 @@ CTMLocales.add("parsons",
     }
   },
   "de": {
-    "usedHeader": "Ihre Lösung hier aufbauen:",
+    "usedHeader": "Bau deine Lösung hier auf:",
     "availableHeader": "Von hier ziehen:",
     "instructions": "Element mit der Tastatur verschieben: Mit Leertaste oder Eingabetaste aufnehmen, mit den Pfeiltasten bewegen, mit Leertaste oder Eingabetaste ablegen, mit Escape abbrechen. Entf gibt ein aufgenommenes oder markiertes Element zurück.",
     "itemRole": "verschiebbares Element",

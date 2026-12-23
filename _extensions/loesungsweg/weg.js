@@ -7,7 +7,7 @@
   let CONF = {};
   try { CONF = JSON.parse(meta.content); } catch (e) { /* Standardwerte */ }
   const SEL_KEY = `lernpfad:${CONF.key || 'python-path'}:auswahl`;
-  const NAMEN = { hand: '✍️ Von Hand', tr: '🖩 Taschenrechner', python: '🐍 Python' };
+  const NAMEN = { hand: '✍️ Von Hand', tr: '🖩 Taschenrechner (TI-Nspire)', python: '🐍 Python' };
   const KAPITEL = location.pathname.replace(/[^/]*$/, '');
 
   function auswahl() {
@@ -103,7 +103,8 @@
     box.innerHTML = '<legend>Lösungsweg in diesem Kapitel</legend><div>' +
       Object.entries(NAMEN).filter(([w]) => w === 'hand' || da.has(w))
         .map(([w, n]) => `<label><input type="radio" name="weg-wahl" value="${w}"> <span>${n}</span></label>`).join('') +
-      '</div><p class="weg-wahl-hinweis" role="status"></p>';
+      '</div><p class="weg-wahl-hinweis" role="status"></p>' +
+      (da.has('python') ? '<details class="weg-py-start"><summary>Neu in Python?</summary><p>Du ergänzt die Lücken im Programm. Hinter <code>=</code> schreibst du statt <code>None</code> deine Rechnung, zum Beispiel <code>faktor = n</code>. Eingerückte Zeilen gehören zur Funktion, <code>return</code> gibt das Ergebnis zurück. Dann klickst du auf „Überprüfen“. Malnehmen ist <code>*</code>, „hoch“ ist <code>**</code>.</p></details>' : '');
     box.addEventListener('change', (e) => {
       const s = auswahl();
       const k = { ...(s.wegKapitel || {}), [KAPITEL]: e.target.value };

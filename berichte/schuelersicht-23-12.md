@@ -78,6 +78,14 @@ Python-Weg), LK-Blick in K12, Graphen-Lektion K8 am Handy, Plotter, Fortschritt,
 Gut: LK-Blick-Fenster erklärt den Unterschied zum GK, Fortschritt lässt sich exportieren, Probe-Abitur erklärt die
 Wahlregeln klar, helles Design gut lesbar.
 
+## Stand der Korrekturen (23.12.2026)
+
+Erledigt: 1, 2, 4, 6, 7, 9, 10, 13, 14, 15, 16, 18, 19, 20, 22, 23, 24, 25; 8 (Blätter-Leiste, Themenliste, Etappen);
+3 nur für die Gleichungen in Klasse 7; 11 über „So funktioniert’s“ und eine Sterne-Zeile; 21 nur beschriftet.
+
+Offen: 5 (Test-Rückfragen, bisher Absicht), 12 (ausführlichere Test-Lösungen, viel Inhaltsarbeit),
+17 (Tippfehler wie „Pytagoras“ findet die Suche weiterhin nicht), 26 (Enter blättert, bisher Absicht).
+
 ## Nicht angeschaut
 
 KI-Feedback (braucht einen eigenen API-Schlüssel), Menü ☰ mit Einstellungen, die meisten Lektionen, echtes Handy.
