@@ -9,10 +9,10 @@
 .ib-bsp > svg { max-width: 100%; height: auto; background: #fff; border-radius: .6rem; padding: .3rem; }
 .bsp-cap { font-size: .93rem; text-align: center; max-width: 30rem; }
 .bsp-cap > :last-child { margin-bottom: 0; }
-.bsp-ki-ergebnis .bsp-cap { text-align: left; background: #fff; border-radius: .6rem; padding: .7rem .9rem; border: 1px dashed #9fb6d3; }
+.bsp-ki-ergebnis .bsp-cap { text-align: left; background: var(--lp-karte, #fff); border-radius: .6rem; padding: .7rem .9rem; border: 1px dashed #9fb6d3; }
 .bsp-ki-badge { display: block; font-size: .78rem; color: var(--lb-muted); margin-bottom: .3rem; }
 .bsp-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .5rem; }
-.bsp-nav button { border: 1px solid var(--lb-border); background: #fff; border-radius: .5rem; padding: .1rem .6rem; font-size: .9rem; line-height: 1.5; }
+.bsp-nav button { border: 1px solid var(--lb-border); background: var(--lp-karte, #fff); border-radius: .5rem; padding: .1rem .6rem; font-size: .9rem; line-height: 1.5; }
 .bsp-nav .bsp-prev, .bsp-nav .bsp-next { font-size: 1.1rem; padding: 0 .65rem; }
 .bsp-nav button:disabled { opacity: .45; }
 .bsp-pos { font-size: .85rem; color: var(--lb-muted); min-width: 7.5em; text-align: center; }

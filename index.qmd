@@ -1,6 +1,5 @@
 ---
-title: "Mathe üben – Klasse 5 bis 13"
-subtitle: "Wähle deine Klasse – die Seite merkt sich deine Wahl."
+pagetitle: "Mathe üben – Klasse 5 bis 13"
 toc: false
 page-layout: full
 include-in-header:
@@ -24,6 +23,48 @@ include-in-header:
     })();
     </script>
 ---
+
+```{=html}
+<div class="start-kopf">
+  <div>
+    <div class="start-titel" role="heading" aria-level="1">Mathe üben, bis es sitzt.</div>
+    <p class="start-text">Klasse 5 bis 13 am Gymnasium in NRW: kurz erklärt, Schritt für Schritt vorgemacht, mit immer neuen Zahlen. Du siehst sofort, ob es stimmt. Kostenlos und ohne Anmeldung.</p>
+    <div id="lp-weiter"></div>
+  </div>
+  <div class="start-probe">
+    <div class="start-probe-kopf"><span id="lp-figur"></span><span>Probier’s gleich aus</span></div>
+    <div class="start-probe-frage" id="probe-frage" aria-live="polite"></div>
+    <form id="probe-form" autocomplete="off">
+      <input id="probe-feld" inputmode="text" aria-label="Deine Antwort" placeholder="Deine Antwort">
+      <button class="btn btn-primary" type="submit">Prüfen</button>
+    </form>
+    <p class="start-probe-antwort" id="probe-antwort" role="status"></p>
+  </div>
+</div>
+<script>
+// Kleine Kostprobe ohne Python: rein im Browser, zählt nicht für den Fortschritt.
+// Jede Art liefert [Frage, Lösung, Tipp].
+(function () {
+  var z = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  var arten = [
+    function () { var a = z(3, 9), b = z(12, 19); return [a + ' · ' + b + ' = ?', a * b, 'Rechne ' + a + ' · 10 und ' + a + ' · ' + (b - 10) + ', dann zusammenzählen.']; },
+    function () { var x = z(3, 12), b = z(2, 9); return ['2x + ' + b + ' = ' + (2 * x + b) + ',  x = ?', x, 'Erst ' + b + ' abziehen, dann durch 2 teilen.']; },
+    function () { var p = z(1, 4) * 5, g = z(2, 9) * 20; return [p + ' % von ' + g + ' = ?', p * g / 100, '1 % sind ' + String(g / 100).replace('.', ',') + '. Und ' + p + ' %?']; }
+  ];
+  var nr = 0, jetzt, frage = document.getElementById('probe-frage'), feld = document.getElementById('probe-feld'), aus = document.getElementById('probe-antwort');
+  var neu = function () { jetzt = arten[nr++ % arten.length](); frage.textContent = jetzt[0]; };
+  neu();
+  document.getElementById('probe-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = feld.value.replace(/\s/g, '').replace(',', '.');
+    if (!t) return;
+    if (Number(t) === jetzt[1]) { aus.textContent = '✓ Richtig! Hier kommt die nächste.'; feld.value = ''; neu(); }
+    else aus.textContent = 'Noch nicht. Tipp: ' + jetzt[2];
+    feld.focus();
+  });
+})();
+</script>
+```
 
 ::: {#lp-tracks}
 :::

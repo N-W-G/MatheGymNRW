@@ -5,6 +5,7 @@
 // Stichprobe: STICHPROBE=3 WAIT=7000 node … – je Aufgabe nur 3 Varianten (erste, mittlere, letzte).
 // Die vollständige Prüfung aller Varianten macht tools/native-pruefen.py ohne Browser in Sekunden;
 // hier geht es um das, was nur der Browser sieht (Darstellung, Bedienung, eingeblendete Lösung).
+if (window.lpEtappenAuf) window.lpEtappenAuf();   // zugeklappte Etappen liefern kein innerText
 const wait = (n) => new Promise((r) => setTimeout(r, n));
 window.confirm = () => true;
 const out = { page: location.pathname, aufgaben: 0, varianten: 0, ok: 0, fehler: [], loesung: [] };

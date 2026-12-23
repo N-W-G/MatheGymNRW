@@ -37,6 +37,23 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 - Headless-Test: `python -m http.server 8771 -d _site`, dann
   `WAIT=7000 node tools/headless-check.mjs <url> <skript.js> [bild.png] [breite]` (der coi-Service-Worker lädt die Seite einmal neu).
 
+## Gestaltung (Stand 23.12.2026)
+
+- **Hell = Bootswatch „Morph“, ausdrücklicher Wunsch von Noah: nicht ersetzen.** `theme/hell.scss` (Morph-Farben),
+  `theme/dunkel.scss` (eigenes Nachtblau), Gemeinsames in `theme/custom.scss`. Farben immer als `--lp-*`-Variable in
+  **beiden** Dateien. Erweiterungs-CSS lädt nach dem Theme: Überschreibungen brauchen `body` davor.
+- Schrift Figtree liegt in `theme/schrift/`. **Keine Google Fonts** (`$web-font-path: false`), sonst stimmt `datenschutz.qmd`
+  nicht mehr. Neue externe Dienste oder Speicher-Einträge immer dort nachtragen.
+- Farbe je Inhaltsfeld: `data-feld` aus `inhaltsfeld:` (`feldVon` in `lernpfad.js`), Farben `--f-<feld>`/`--f-<feld>-bg`.
+- Aufgabenkarte `.lp-aufgabe`: `setupKarten` fasst `**Aufgabe N** ★`, Text, Zelle und Hilfen zusammen. Der Absatz muss mit
+  dem fetten „Aufgabe“ beginnen, sonst bleibt die Zelle eine einfache Karte.
+- Etappen: `##`-Abschnitte mit Aufgaben sind zuklappbar (`setupEtappen`), offen ist die erste unfertige. Prüfskripte rufen
+  vorher `window.lpEtappenAuf()` auf.
+- Optik nach Alter: `body.lp-stufe-unten` (5–6, Figur „Geo“), `-mitte` (7–10), `-oben` (11–13).
+- Bilder: `::: {.lp-bild}` mit SVG (`role="img"`, `aria-label`) und einem Satz darunter. Vorbild `scripts/k12_integral_svgs.py`.
+- „Vorgemacht“: Das Ergebnis darf nie vor dem ersten Schritt stehen; Rechnungen wachsen mit den Schritten.
+- Impressum ohne Namen (wie bei Sophia), Kontakt `lernwebseiten@gmx.de`.
+
 ## LK-Blick (`::: {.lk-blick}`)
 
 Der Block steht im GK in einem Pop-up, also **ohne** den umgebenden Text: Er muss die **vollständige**

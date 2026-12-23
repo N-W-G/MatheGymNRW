@@ -20,17 +20,31 @@ Berechne $487 + 356$.
 ```
    4 8 7
  + 3 5 6
-   1 1
  -------
-   8 4 3
 ```
 
 ::: {.schritt frage="Womit fängst du an?"}
 **Einer:** $7 + 6 = 13$. Schreibe die $3$, merke dir den Übertrag $1$.
+
+```
+   4 8 7
+ + 3 5 6
+     1
+ -------
+       3
+```
 :::
 
 ::: {.schritt}
 **Zehner:** $8 + 5 = 13$, plus den Übertrag $1$ ergibt $14$. Schreibe die $4$, merke dir $1$.
+
+```
+   4 8 7
+ + 3 5 6
+   1 1
+ -------
+     4 3
+```
 
 ::: {.warum}
 Der Übertrag sind ganze Zehner (oder Hunderter …), die in die nächste Stelle gehören. Eine Stelle
@@ -40,6 +54,14 @@ darf nur eine Ziffer ($0$ bis $9$) haben.
 
 ::: {.schritt}
 **Hunderter:** $4 + 3 = 7$, plus den Übertrag $1$ ergibt $8$. Schreibe die $8$.
+
+```
+   4 8 7
+ + 3 5 6
+   1 1
+ -------
+   8 4 3
+```
 :::
 
 ::: {.schritt frage="Passt das Ergebnis?"}
@@ -143,16 +165,29 @@ Berechne $702 - 358$.
    7 0 2
  − 3 5 8
  -------
-   3 4 4
 ```
 
 ::: {.schritt frage="Wie ziehst du 8 von 2 ab?"}
 **Einer:** $2 - 8$ geht nicht. Leihe dir ein Zehner von der Nachbarstelle und rechne $12 - 8 = 4$.
+
+```
+   7 0 2
+ − 3 5 8
+ -------
+       4
+```
 :::
 
 ::: {.schritt frage="Was ist bei den Zehnern, wenn dort eine 0 steht?"}
 **Zehner:** Die $0$ hat nichts zum Verleihen, also holst du dir erst einen Hunderter: $10$ Zehner, davon einen
 abgegeben, bleiben $9$. Rechne $9 - 5 = 4$.
+
+```
+   7 0 2
+ − 3 5 8
+ -------
+     4 4
+```
 
 ::: {.warum}
 Ein Hunderter sind $10$ Zehner. Du „entbündelst“ ihn: Aus $7$ Hundertern und $0$ Zehnern werden
@@ -162,6 +197,13 @@ $6$ Hunderter und $10$ Zehner. Danach gibst du dem Einer ein Zehner ab und hast 
 
 ::: {.schritt}
 **Hunderter:** Es sind nur noch $6$ übrig: $6 - 3 = 3$.
+
+```
+   7 0 2
+ − 3 5 8
+ -------
+   3 4 4
+```
 :::
 
 ::: {.schritt frage="Wie kontrollierst du?"}

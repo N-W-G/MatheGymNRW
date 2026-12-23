@@ -382,6 +382,18 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     refreshAll();
   });
 
+  // ---------------------------------------------------------------- Gestaltung: Inhaltsfeld, Altersstufe, Figur
+  const DE = lang === 'de';
+  const FELDER = [[/arithmetik|algebra/i, 'arithmetik'], [/geometrie/i, 'geometrie'], [/funktion/i, 'funktionen'],
+    [/stochastik/i, 'stochastik'], [/analysis/i, 'analysis'], [/prüfung/i, 'pruefung']];
+  const feldVon = g => (g && g.field && (FELDER.find(([re]) => re.test(g.field)) || [])[1]) || '';
+  const feldAttr = g => { const x = feldVon(g); return x ? ` data-feld="${x}"` : ''; };
+  const stufeVon = id => { const n = +((/^klasse-(\d+)/.exec(id || '') || [])[1] || 0); return !n ? '' : n <= 6 ? 'unten' : n <= 10 ? 'mitte' : 'oben'; };
+  // Figur „Geo“: ein freundliches Geodreieck
+  const FIGUR = `<svg class="lp-figur" viewBox="0 0 120 84" aria-hidden="true"><path d="M8 74 60 10l52 64Z" fill="#ffd166" stroke="#8a5a00" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M22 74v-6m12 6v-9m12 9v-6m14 6v-9m14 9v-6m12 6v-9m12 9v-6" stroke="#8a5a00" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="51" cy="42" r="4" fill="#2b3648"/><circle cx="69" cy="42" r="4" fill="#2b3648"/><path d="M51 52q9 9 18 0" fill="none" stroke="#2b3648" stroke-width="3" stroke-linecap="round"/></svg>`;
+
   // ---------------------------------------------------------------- Aufgaben auf der Seite
   // Ordnet .lp-help-Blöcke der vorherigen Aufgabe zu und baut Kopfzeile + Hilfeleiste.
   const cells = [];
@@ -800,7 +812,119 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
   function solutionAvailable(c, r) {
     return r.solved || r.attempts >= SOLUTION_AFTER || r.hints >= c.hints.length && c.hints.length > 0 && r.hints > 0;
   }
+  // Überschrift „**Aufgabe 3** ★★ …“ + Aufgabentext + Zelle + Hilfen zu einer Karte zusammenfassen
+  function setupKarten() {
+    for (const c of cells) {
+      if (!c.el.classList.contains('math-exercise-cell') || c.el.closest('.lp-aufgabe')) continue;
+      let kopf = null;
+      for (let el = c.el.previousElementSibling, k = 0; el && k < 10; el = el.previousElementSibling, k++) {
+        if (/^H[1-6]$/.test(el.tagName) || el.matches('.lp-helpbar, .lp-help-panels, .lp-aufgabe, .math-exercise-cell')) break;
+        const b = el.tagName === 'P' && el.firstElementChild;
+        if (b && b.tagName === 'STRONG' && el.firstChild === b && /^Aufgabe\b/.test(b.textContent)) { kopf = el; break; }
+      }
+      if (!kopf) continue;
+      const karte = document.createElement('div');
+      karte.className = 'lp-aufgabe';
+      kopf.before(karte);
+      const ende = c.genBox || c.el.nextElementSibling.nextElementSibling;   // Hilfeleiste, dann Hilfetexte
+      let el = kopf;
+      while (el) { const weiter = el === ende ? null : el.nextSibling; karte.appendChild(el); el = weiter; }
+      kopf.classList.add('lp-aufgabe-kopf');
+      for (const t of [...kopf.childNodes]) {
+        const m = t.nodeType === 3 && /★+|⭐/.exec(t.data);
+        if (!m) continue;
+        const span = document.createElement('span');
+        span.className = 'lp-sterne';
+        span.textContent = m[0];
+        if (DE) span.title = m[0] === '⭐' ? 'Knobelaufgabe' : ['leicht', 'mittel', 'schwer'][m[0].length - 1] || '';
+        const rest = t.splitText(m.index);
+        rest.data = rest.data.slice(m[0].length);
+        rest.before(span);
+        break;
+      }
+    }
+  }
+  // Schmale Felder am Handy, wo mehrere kurze Antworten in einer Zeile stehen (Koordinaten, Reihenfolgen)
+  function setupKurzeFelder() {
+    for (const q of document.querySelectorAll('.math-exercise-question')) {
+      for (const inp of q.querySelectorAll('input.math-input:not(.lp-kurz)')) {
+        const block = inp.closest('p, li, td, div');
+        if (block && block.querySelectorAll('input.math-input').length > 1 && (inp.dataset.answer || '').length <= 5) inp.classList.add('lp-kurz');
+      }
+    }
+  }
+
+  // Teilbereiche (##) mit Aufgaben sind Etappen: auf- und zuklappbar, mit Zwischenstand. Offen ist zuerst
+  // nur die erste unfertige; ☰ → Ansicht: selection.etappen = 'offen' zeigt immer alles.
+  // Zugeklappt wird per content-visibility: Plotter und Formeln behalten so ihre echten Maße.
+  const etappen = [];
+  let alleKnopf = null;
+  const istZu = e => e.sec.classList.contains('lp-zu');
+  function etappeSetzen(e, offen) {
+    e.sec.classList.toggle('lp-zu', !offen);
+    e.knopf.setAttribute('aria-expanded', String(offen));
+    if (offen) setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+    if (alleKnopf) alleKnopf.textContent = etappen.some(istZu) ? 'Alle Etappen aufklappen' : 'Alle Etappen zuklappen';
+  }
+  function setupEtappen() {
+    if (!DE || testBox) return;
+    const secs = [...document.querySelectorAll('main section.level2')].filter(x => x.querySelector('.math-exercise-cell') && x.querySelector(':scope > h2'));
+    if (secs.length < 2) return;
+    for (const sec of secs) {
+      const h = sec.querySelector(':scope > h2');
+      const inhalt = document.createElement('div');
+      inhalt.className = 'lp-etappe-inhalt';
+      while (h.nextSibling) inhalt.appendChild(h.nextSibling);
+      sec.appendChild(inhalt);
+      sec.classList.add('lp-etappe');
+      const knopf = document.createElement('button');
+      knopf.type = 'button';
+      knopf.className = 'lp-etappe-knopf';
+      knopf.textContent = '▸';
+      knopf.setAttribute('aria-label', `${h.textContent.trim()} auf- oder zuklappen`);
+      const stand = document.createElement('span');
+      stand.className = 'lp-etappe-stand';
+      h.append(knopf, stand);
+      const e = { sec, knopf, stand, cells: cells.filter(c => inhalt.contains(c.el)) };
+      etappen.push(e);
+      h.addEventListener('click', (ev) => { if (!ev.target.closest('a')) etappeSetzen(e, istZu(e)); });
+    }
+    const leiste = document.createElement('div');
+    leiste.className = 'lp-etappen-leiste';
+    alleKnopf = document.createElement('button');
+    alleKnopf.type = 'button';
+    leiste.appendChild(alleKnopf);
+    etappen[0].sec.before(leiste);
+    alleKnopf.addEventListener('click', () => { const auf = etappen.some(istZu); etappen.forEach(e => etappeSetzen(e, auf)); });
+    const erste = etappen.find(e => e.cells.some(c => !isSolved(c.id))) || etappen[0];
+    etappen.forEach(e => etappeSetzen(e, selection.etappen === 'offen' || e === erste));
+    // Sprungziele (Inhaltsverzeichnis, Links mit #) in zugeklappten Etappen öffnen
+    const zeige = (hash) => {
+      let ziel = null;
+      try { ziel = hash && document.getElementById(decodeURIComponent(hash.replace(/^#/, ''))); } catch (x) { /* kaputter Anker */ }
+      const e = ziel && etappen.find(x => x.sec.contains(ziel));
+      if (!e || !istZu(e)) return null;
+      etappeSetzen(e, true);
+      return ziel;
+    };
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest && ev.target.closest('a[href*="#"]');
+      if (a && a.pathname === location.pathname) zeige(a.hash);
+    }, true);
+    window.addEventListener('hashchange', () => { const z = zeige(location.hash); if (z) z.scrollIntoView(); });
+    const z = zeige(location.hash);
+    if (z) setTimeout(() => z.scrollIntoView(), 50);
+  }
+  window.lpEtappenAuf = () => etappen.forEach(e => etappeSetzen(e, true));   // auch für die Prüfskripte in tools/
+  function refreshEtappen() {
+    for (const e of etappen) {
+      const n = e.cells.length, fertig = e.cells.filter(c => isSolved(c.id)).length;
+      e.stand.textContent = n && fertig === n ? '✓ geschafft' : `${fertig} / ${n}`;
+      e.stand.classList.toggle('lp-fertig', !!n && fertig === n);
+    }
+  }
   function refreshExercises() {
+    refreshEtappen();
     for (const c of cells) {
       const r = state.ex[c.id] || { attempts: 0, hints: 0 };
       const info = exIndex[c.id];
@@ -834,7 +958,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       if (c.done === c.total && !banner) {
         banner = document.createElement('div');
         banner.className = 'lp-lesson-done';
-        banner.innerHTML = `<div class="lp-lesson-done-icon">🎉</div><div><strong>${T.lessonDone}</strong><br><span>${T.lessonDoneSub}</span></div>`;
+        banner.innerHTML = `${stufeVon(here) === 'unten' ? FIGUR : '<div class="lp-lesson-done-icon">🎉</div>'}<div><strong>${T.lessonDone}</strong><br><span>${T.lessonDoneSub}</span></div>`;
         const main = document.querySelector('main.content');
         const nav = main && main.querySelector('.page-navigation');
         (nav ? nav.parentNode : main || document.body).insertBefore(banner, nav || null);
@@ -858,6 +982,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     if (!strip) return;
     const dots = info.page.exercises.map(e => `<span class="lp-dot${isSolved(e.id) ? ' lp-dot-ok' : ''}"></span>`).join('');
     const prefix = info.area === 'modules' ? `${info.group.icon} ${info.group.short} · ${T.lessonOf(info.i + 1, info.group.pages.length)}` : `${info.group.icon} ${info.group.short}`;
+    if (feldVon(info.group)) strip.dataset.feld = feldVon(info.group);
     strip.innerHTML = `<span class="lp-strip-where">${prefix}</span><span class="lp-dots" title="${T.ofLessons(count([info.page]).done, info.page.exercises.length)}">${dots}</span>`;
   }
 
@@ -866,7 +991,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     // Navbar-Eintrag „Meine Klasse“ (zeigt auf index.html ohne #wahl): Name des Bereichs + Kurs
     if (course.tracks) {
       for (const link of document.querySelectorAll('.navbar-nav:not(.ms-auto) a.nav-link')) {
-        if (link.hash || sitePath(link.href) !== 'index.html') continue;
+        if (link.hash || link.classList.contains('dropdown-toggle') || sitePath(link.href) !== 'index.html') continue;
         const span = link.querySelector('.menu-text') || link;
         if (track) span.textContent = track.title + (track.courses ? ` · ${lkMode ? T.lkTag : 'GK'}` : '');
         // direkt zur Klassen-Übersicht (index.html leitet nicht mehr selbst weiter)
@@ -894,6 +1019,13 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
         // Modul-Übersichtsseite: kleiner Balken
         const group = p && [...(course.allModules || course.modules), ...course.practice].find(g => g.path === p);
         if (!group) continue;
+        if (feldVon(group)) a.dataset.feld = feldVon(group);
+        // Lange Wörter in der schmalen Leiste an der richtigen Stelle trennen (weiches Trennzeichen)
+        const wort = a.querySelector('.menu-text');
+        if (wort && !wort.dataset.lpTrenn) {
+          wort.dataset.lpTrenn = '1';
+          wort.textContent = wort.textContent.trim().replace(/(lichkeits|erungs|Konfidenz|Umkehr|ential)(?=rechnung|problem|intervall|funktion)/g, '$1\u00AD').replace('Wahrschein', 'Wahr\u00ADschein');
+        }
         if (group.lk && !lkMode) a.classList.add('lp-side-lk');
         if (!group.pages.length) continue;
         const c = count(group.pages);
@@ -931,7 +1063,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       <div class="lp-bar"><span style="width:${Math.round(pct * 100)}%"></span></div>
       <div class="lp-muted">${next ? T.rankNext(next - s.xp, T.ranks[s.rank + 1]) : T.rankMax}</div></div>`;
   }
-  function groupCard(g, open) {
+  function groupCard(g, open, ohneKopf) {
     const c = count(g.pages);
     const status = !g.pages.length ? 'soon' : c.total && c.done === c.total ? 'done' : c.done ? 'progress' : 'new';
     const label = { done: T.done, progress: T.inProgress, new: T.new, soon: T.soon }[status];
@@ -941,12 +1073,12 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       const cls = (pc.total && pc.done === pc.total ? 'lp-l-done' : pc.done ? 'lp-l-partial' : '') + (p.lk && !lkMode ? ' lp-l-lk' : '');
       return `<li class="${cls}"><a href="${url(p.path)}">${p.title}</a>${p.lk ? lkTag : ''}<span>${pc.total ? `${pc.done}/${pc.total}` : ''}</span></li>`;
     }).join('')}</ol>` : '';
-    return `<div class="lp-card lp-card-${status}${g.lk && !lkMode ? ' lp-card-lk' : ''}${g.basics ? ' lp-card-basics' : ''}">
-      <a class="lp-card-main" href="${g.path ? url(g.path) : '#'}">
+    return `<div class="lp-card lp-card-${status}${g.lk && !lkMode ? ' lp-card-lk' : ''}${g.basics ? ' lp-card-basics' : ''}"${feldAttr(g)}>
+      ${ohneKopf ? '' : `<a class="lp-card-main" href="${g.path ? url(g.path) : '#'}">
         <div class="lp-card-icon">${g.icon}</div>
         <div class="lp-card-body"><div class="lp-card-title">${g.title}${g.lk ? ' ' + lkTag : ''}</div>${g.field ? `<div class="lp-card-field">${g.field}</div>` : ''}<div class="lp-muted">${g.description || ''}</div></div>
         <div class="lp-card-state"><span class="lp-badge lp-badge-${status}">${label}</span></div>
-      </a>
+      </a>`}
       <div class="lp-bar"><span style="width:${Math.round(c.pct * 100)}%"></span></div>
       <div class="lp-card-foot lp-muted">${g.pages.length} ${T.lessons} · ${T.ofLessons(c.done, c.total)}</div>
       ${lessons}</div>`;
@@ -958,14 +1090,16 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     const c = count(s.allPages);
     const next = nextPage();
     const achieved = Object.keys(state.achievements).length;
-    el.innerHTML = `<div class="lp-hero">
+    const gruss = DE && track && stufeVon(track.id) === 'unten'
+      ? `<div class="lp-gruss">${FIGUR}<span>${c.done ? `Schon <strong>${c.done}</strong> Aufgaben geschafft. Weiter geht’s!` : 'Hallo, ich bin <strong>Geo</strong>! Such dir ein Thema aus und leg los.'}</span></div>` : '';
+    el.innerHTML = `${gruss}<div class="lp-hero">
         ${ring(c.pct)}
         <div class="lp-hero-main">
           ${rankLine(s)}
           <div class="lp-hero-tiles">
             <div class="lp-tile"><b>⭐ ${s.xp}</b><span>${T.xp}</span></div>
             <div class="lp-tile"><b>🔥 ${s.streak}</b><span>${T.streak}</span></div>
-            <div class="lp-tile"><b>🏆 ${achieved}/${course.achievements.length}</b><span>${T.achievements}</span></div>
+            <div class="lp-tile"><b>🏆 ${achieved}</b><span>${T.achievements}</span></div>
           </div>
           ${next ? `<a class="btn btn-primary lp-continue" href="${url(next.path)}">${c.done ? T.cont : T.start} → <span>${next.title}</span></a>`
                  : c.total ? `<div class="lp-alldone">🎓 ${T.allDone}</div>` : ''}
@@ -1006,18 +1140,22 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       const kursBtns = t.courses ? `<div class="lp-track-kurs">
           <a class="btn btn-sm btn-primary" href="${url(t.path)}" data-track="${t.id}" data-kurs="gk">${T.gk}</a>
           <a class="btn btn-sm btn-primary" href="${url(t.path)}" data-track="${t.id}" data-kurs="lk">${T.lk}</a></div>` : '';
-      return `<div class="lp-track${mine ? ' lp-track-mine' : ''}">
+      return `<div class="lp-track${mine ? ' lp-track-mine' : ''}" data-stufe="${stufeVon(t.id)}">
         <a class="lp-track-main" href="${url(t.path)}" data-track="${t.id}">
-          <div class="lp-track-head"><span class="lp-track-title">${t.title}</span><span class="lp-muted">${t.phase}</span>
+          <div class="lp-track-head"><span class="lp-track-zahl" aria-hidden="true">${t.title.replace(/\D+/, "")}</span><span class="lp-track-name"><span class="lp-track-title">${t.title}</span><span class="lp-muted">${t.phase}</span></span>
             ${mine ? `<span class="lp-badge lp-badge-progress">${T.yourTrack}</span>` : ''}</div>
-          <ul class="lp-track-topics">${mods.map(m => `<li>${m.icon} ${m.short}${m.lk ? ` <span class="lp-lk-tag">${T.lkTag}</span>` : ''}</li>`).join('')}</ul>
+          <ul class="lp-track-topics">${mods.map(m => `<li>${m.icon}&nbsp;${m.short}${m.lk ? ` <span class="lp-lk-tag">${T.lkTag}</span>` : ''}</li>`).join('')}</ul>
           ${c.total ? `<div class="lp-bar"><span style="width:${Math.round(c.pct * 100)}%"></span></div>` : ''}
         </a>${kursBtns}</div>`;
     };
-    el.innerHTML = stages.map(s => `<details class="lp-stage">
-        <summary><span class="lp-stage-name">${s.name}</span>
-          <span class="lp-muted">${s.tracks[0].title.replace(/\D+/, '')}–${s.tracks[s.tracks.length - 1].title.replace(/\D+/, '')}</span></summary>
-        <div class="lp-track-grid">${s.tracks.map(card).join('')}</div></details>`).join('');
+    el.innerHTML = stages.map(s => `<section><h2 class="lp-stufe-titel">${s.name}</h2>
+        <div class="lp-track-grid">${s.tracks.map(card).join('')}</div></section>`).join('');
+    // Wiederkehrer: direkt zur nächsten offenen Lektion der gewählten Klasse
+    const weiter = document.getElementById('lp-weiter');
+    const naechste = track && count(trackPages(track)).done ? nextPage() : null;
+    if (weiter && naechste) weiter.innerHTML = `<a class="btn btn-primary lp-continue" href="${url(naechste.path)}">${T.cont} → <span>${track.title}: ${naechste.title}</span></a>`;
+    const figur = document.getElementById('lp-figur');
+    if (figur) figur.innerHTML = FIGUR;
     el.addEventListener('click', (e) => {
       const a = e.target.closest('[data-track]');
       if (!a) return;
@@ -1073,7 +1211,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
   function renderThisGroup() {
     const el = document.getElementById('lp-this-module');
     const g = el && [...(course.allModules || course.modules), ...course.practice].find(x => x.path === here);
-    if (g) el.innerHTML = `<div class="lp-path">${groupCard(g, true)}</div>`;
+    if (g) el.innerHTML = `<div class="lp-path">${groupCard(g, true, true)}</div>`;
   }
 
   // ---------------------------------------------------------------- Fortschrittsseite
@@ -1120,16 +1258,20 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
           ${got ? `<div class="lp-ach-date">${new Date(got).toLocaleDateString(lang)}</div>` : ''}</div></div>`;
       };
       const visible = course.achievements.filter(a => !a.lk || lkMode);
-      const general = visible.filter(a => !a.group);
-      let html = `<div class="lp-ach-grid">${general.map(card).join('')}</div>`;
+      const meins = visible.filter(a => !a.group || (track && a.group === track.id));
+      const got = visible.filter(a => state.achievements[a.id]);
+      const naechste = meins.filter(a => !state.achievements[a.id] && !a.secret).slice(0, 3);
+      const grid = list => `<div class="lp-ach-grid">${list.map(card).join('')}</div>`;
+      let html = '';
+      if (naechste.length) html += `<h3>${DE ? 'Als Nächstes' : 'Up next'}</h3>${grid(naechste).replaceAll('class="lp-ach ', 'class="lp-ach lp-ach-naechst ')}`;
+      if (got.length) html += `<h3>${DE ? 'Geschafft' : 'Unlocked'} (${got.length})</h3>${grid(got)}`;
+      let rest = grid(visible.filter(a => !a.group));
       for (const t of course.tracks || []) {
         const list = visible.filter(a => a.group === t.id);
         if (!list.some(a => a.id.startsWith('start:'))) continue;   // Klasse ohne Inhalte
-        const got = list.filter(a => state.achievements[a.id]).length;
-        html += `<details class="lp-ach-group"${track && track.id === t.id ? ' open' : ''}>
-          <summary><strong>${t.title}</strong> <span class="lp-muted">${T.achOf(got, list.length)}</span></summary>
-          <div class="lp-ach-grid">${list.map(card).join('')}</div></details>`;
+        rest += `<details class="lp-ach-group"><summary><strong>${t.title}</strong> <span class="lp-muted">${T.achOf(list.filter(a => state.achievements[a.id]).length, list.length)}</span></summary>${grid(list)}</details>`;
       }
+      html += `<details class="lp-ach-rest"><summary>${DE ? 'Alle Erfolge ansehen' : 'All achievements'}</summary>${rest}</details>`;
       ach.innerHTML = html;
     }
     const data = document.getElementById('lp-data');
@@ -1585,11 +1727,12 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       search.after(ul);
     }
     document.addEventListener('click', (e) => {
-      const a = e.target.closest && e.target.closest('a[href$="#einstellungen"], a[href$="#tastenkuerzel"], a[href$="#startseite"], a[href$="#ansicht"]');
+      const a = e.target.closest && e.target.closest('a[href$="#einstellungen"], a[href$="#tastenkuerzel"], a[href$="#startseite"], a[href$="#ansicht"], a[href$="#hell-dunkel"]');
       if (!a) return;
       e.preventDefault();
       const h = a.getAttribute('href');
-      if (h.endsWith('#einstellungen')) openSettings(); else if (h.endsWith('#startseite') || h.endsWith('#ansicht')) openView(); else openKeys();
+      if (h.endsWith('#hell-dunkel')) { if (window.quartoToggleColorScheme) window.quartoToggleColorScheme(); }
+      else if (h.endsWith('#einstellungen')) openSettings(); else if (h.endsWith('#startseite') || h.endsWith('#ansicht')) openView(); else openKeys();
     });
     // Beim Betreten der Website (neuer Tab, Lesezeichen) entscheidet index.html über die Startseite;
     // innerhalb einer Sitzung zeigt sie immer die Übersicht.
@@ -1622,6 +1765,8 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       `<label class="form-check"><input class="form-check-input" type="radio" name="${name}" value="${v}"${v === cur ? ' checked' : ''}> <span class="form-check-label">${label}</span></label>`).join('');
     const dlg = dialog('lp-start', `⚙️ ${T.viewTitle}`,
       `<fieldset><legend>${T.viewEx}</legend><div class="lp-start-options">${radios('lp-view', T.viewOptions, viewMode())}</div></fieldset>` +
+      (DE ? `<fieldset><legend>Etappen einer Lektion</legend><div class="lp-start-options">${radios('lp-etappen',
+        [['auto', 'Nur die aktuelle Etappe aufgeklappt'], ['offen', 'Immer alles aufgeklappt']], selection.etappen || 'auto')}</div></fieldset>` : '') +
       `<fieldset><legend>${T.startTitle}</legend><p>${T.startIntro}</p><div class="lp-start-options">${radios('lp-start', T.startOptions, selection.start || 'overview')}</div>` +
       `<p class="lp-start-note">${T.startNote}</p></fieldset>` +
       (CONF.weg ? `<fieldset><legend>Lösungsweg (Oberstufe)</legend><div class="lp-start-options">${radios('lp-weg',
@@ -1634,6 +1779,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     dlg.addEventListener('change', (e) => {
       if (e.target.name === 'lp-start') selection.start = e.target.value;
       else if (e.target.name === 'lp-view') { selection.ansicht = e.target.value; applyView(); }
+      else if (e.target.name === 'lp-etappen') { selection.etappen = e.target.value; if (e.target.value === 'offen') window.lpEtappenAuf(); }
       else if (e.target.name === 'lp-weg') { selection.weg = e.target.value; delete selection.wegKapitel; }
       else if (e.target.name === 'lp-pystil') selection.pystil = e.target.value;
       else return;
@@ -1831,6 +1977,10 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
   setupVergleich();
   vorladen();
   setupCompact();
+  setupKarten();
+  setupEtappen();
+  setupKurzeFelder();
+  if (stufeVon(here)) document.body.classList.add(`lp-stufe-${stufeVon(here)}`);
   applyView();
   refreshExercises();
   fetch(url('course.json'))
@@ -1858,5 +2008,5 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       .forEach(m => m.setAttribute('tabindex', '-1'));
   }
   formelnAusTabfolge();
-  new MutationObserver(() => formelnAusTabfolge()).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['tabindex'] });
+  new MutationObserver(() => { formelnAusTabfolge(); setupKurzeFelder(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['tabindex'] });
 })();

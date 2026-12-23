@@ -1,6 +1,7 @@
 // Headless-Test: trägt in jede Aufgabe der Seite ihre hinterlegte Lösung (data-answer) ein,
 // Dezimalpunkte als Komma (wie Schüler tippen), drückt „Überprüfen“ und meldet alles, was nicht „Richtig“ ist.
 // Aufruf: WAIT=7000 node tools/headless-check.mjs <url> tools/loesungen-pruefen.js
+if (window.lpEtappenAuf) window.lpEtappenAuf();   // zugeklappte Etappen liefern kein innerText
 const wait = (n) => new Promise((r) => setTimeout(r, n));
 const out = { page: location.pathname, ok: 0, fehler: [] };
 const cells = [...document.querySelectorAll('.math-exercise-cell')];

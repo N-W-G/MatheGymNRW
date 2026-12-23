@@ -1,0 +1,47 @@
+---
+title: "Datenschutz"
+toc: false
+---
+
+**Kurz gesagt:** Es gibt kein Konto, keine Werbung, keine Besuchsmessung und keine Cookies. Dein Lernstand bleibt in deinem Browser. Beim Aufruf der Seite erfahren GitHub und jsDelivr deine IP-Adresse, weil von dort die Dateien kommen.
+
+## Was beim Aufruf übertragen wird
+
+**GitHub Pages:** Die Seite liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten, vor allem deine IP-Adresse, und speichert sie nach eigenen Angaben aus Sicherheitsgründen. Der Betreiber dieser Seite hat keinen Zugriff auf diese Daten. Näheres steht in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+
+**jsDelivr:** Seiten mit Formeln und Aufgaben laden Programme von `cdn.jsdelivr.net` nach: MathJax und KaTeX für die Formeln, Pyodide (Python) zum Prüfen deiner Antworten, auf manchen Seiten auch einen Texteditor und Symbole. Dabei erhält jsDelivr deine IP-Adresse und übliche Angaben zu deinem Browser. Deine Antworten und dein Lernstand werden nicht dorthin geschickt. Näheres steht in der [Datenschutzerklärung von jsDelivr](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+
+Rechtsgrundlage ist das berechtigte Interesse an einer sicheren und zuverlässigen Bereitstellung der Seite (Art. 6 Abs. 1 Buchst. f DSGVO). Dabei können Daten in Länder außerhalb der EU übertragen werden, zum Beispiel in die USA.
+
+## Was in deinem Browser gespeichert wird
+
+Deine Antworten werden in deinem Browser geprüft, nicht auf einem Server. Der Browser merkt sich im lokalen Speicher (`localStorage`):
+
+- **Lernstand:** gelöste Aufgaben, Versuche, benutzte Hinweise, XP, Erfolge, Übungstage, besuchte Seiten und Testergebnisse (`lernpfad:mathe-nrw:v1`)
+- **Auswahl:** deine Klasse, GK oder LK, zuletzt besuchte Seite und Ansicht (`lernpfad:mathe-nrw:auswahl`, `lernpfad:layout`)
+- **Eingaben:** deine Antworten in den Aufgaben, damit sie beim nächsten Besuch noch da sind (Einträge, die mit `ctm|` beginnen), und deine Strichlisten
+- **Darstellung:** helle oder dunkle Ansicht und gewählte Reiter (Einträge, die mit `quarto-` beginnen)
+
+Solange der Tab offen ist, merkt sich der Browser außerdem, welche Zahlen eine Aufgabe gerade zeigt (`sessionStorage`). Ein Hilfsprogramm im Browser (Service Worker) sorgt dafür, dass Python läuft.
+
+Diese Einträge werden nicht übertragen, auch der Betreiber der Seite kann sie nicht sehen. Sie sind nötig, damit die Funktionen arbeiten, die du benutzt. Dafür ist keine Einwilligung erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
+
+Den Lernstand kannst du unter [Dein Fortschritt](fortschritt.qmd) sichern oder zurücksetzen. Alles zusammen entfernst du in den Einstellungen deines Browsers bei den Websitedaten.
+
+## KI-Feedback (freiwillig)
+
+Das KI-Feedback ist ausgeschaltet, bis du in den Einstellungen selbst einen Anbieter und einen eigenen Schlüssel einträgst. Der Schlüssel bleibt in deinem Browser und wird nur an diesen Anbieter gesendet. Erst wenn du danach Feedback oder eine ähnliche Aufgabe anforderst, schickt dein Browser die Aufgabe und deine Antwort direkt dorthin. Dann gelten die Regeln des Anbieters, oft auch ein Mindestalter. Schreib nichts Persönliches in die Antwortfelder. Wenn du noch nicht volljährig bist, sprich vorher mit deinen Eltern.
+
+## Wenn du Kontakt aufnimmst
+
+Schreibst du an [lernwebseiten@gmx.de](mailto:lernwebseiten@gmx.de), wird deine Nachricht mit deiner E-Mail-Adresse nur benutzt, um sie zu beantworten, und danach gelöscht, sofern keine gesetzliche Pflicht zur Aufbewahrung besteht. Das Postfach liegt beim Anbieter GMX. Rechtsgrundlage ist das berechtigte Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 Buchst. f DSGVO). Beiträge auf GitHub sind öffentlich. Schreib dort bitte nichts Persönliches hinein.
+
+## Links zu anderen Seiten
+
+Erst wenn du einen Link zu einer anderen Seite anklickst, baut dein Browser eine Verbindung dorthin auf. Dann gelten die Regeln des jeweiligen Anbieters.
+
+## Deine Rechte
+
+Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Einer Verarbeitung aufgrund berechtigter Interessen kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, **widersprechen** (Art. 21 DSGVO). Du kannst dich außerdem bei einer Datenschutzaufsicht beschweren, in Nordrhein-Westfalen bei der [Landesbeauftragten für Datenschutz und Informationsfreiheit](https://www.ldi.nrw.de/). Verantwortlich ist, wer diese Seite betreibt: das GitHub-Konto [N-W-G](https://github.com/N-W-G), erreichbar unter [lernwebseiten@gmx.de](mailto:lernwebseiten@gmx.de), siehe [Impressum](impressum.qmd).
+
+Stand: Dezember 2026

@@ -1,35 +1,12 @@
 /*-- scss:defaults --*/
-// Basis: Bootswatch "Morph" (weiches Blaugrau statt Knallweiß), mit dunklerer Schrift für Lesbarkeit
-$primary: #3b5bdb;
-$link-color: #2f4bb8;
-$body-color: #2b3648;
-$headings-color: #1f2a3c;
-$text-muted: #5f6b80;
-$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-$font-family-monospace: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-$navbar-bg: #d9e3f1;
-$navbar-fg: #2b3648;
-$navbar-hl: $primary;
-$sidebar-bg: #d9e3f1;
-$code-color: #24527a;
-$code-bg: #e7eef8;
-$footer-bg: #d9e3f1;
+// Gemeinsame Gestaltung; Farben stehen in hell.scss (Morph) und dunkel.scss
+$font-family-sans-serif: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
 
 /*-- scss:rules --*/
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-// Farben für lernpfad.css (passend zu Morph)
-:root {
-  --lp-surface: #eef3fa;
-  --lp-soft: #e2e9f4;
-  --lp-border: #c5d3e6;
-  --lp-muted: #5f6b80;
-  --lp-ok-bg: #dcefe0;
-  --lp-shadow: 4px 4px 10px rgba(55, 94, 148, .18), -4px -4px 10px rgba(255, 255, 255, .55);
-  --lp-shadow-in: inset 2px 2px 5px rgba(55, 94, 148, .18), inset -3px -3px 7px rgba(255, 255, 255, .6);
-}
 
-.navbar { border-bottom: 1px solid #c5d3e6; box-shadow: none !important; }
+.navbar { border-bottom: 1px solid var(--lp-border); box-shadow: none !important; }
 .navbar-brand .navbar-title { font-weight: 700; letter-spacing: -.01em; }
 .navbar-brand .navbar-title::before { content: "📐 "; }
 
@@ -37,19 +14,19 @@ h1, h2, h3 { letter-spacing: -.015em; }
 h1.title { font-weight: 700; }
 main.content { line-height: 1.65; }
 
-#quarto-sidebar { border-right: 1px solid #c9d6e8; }
+#quarto-sidebar { border-right: 1px solid var(--lp-border); }
 .sidebar-item-section > .sidebar-item-container .sidebar-item-text { font-weight: 600; }
 
 .callout { border-radius: .75rem !important; border-left-width: 4px !important; background: var(--lp-surface); }
 
 // Code-Beispiele: leicht eingelassen
-div.sourceCode, pre.sourceCode { border-radius: .7rem; border: none; background: #e7eef8 !important; box-shadow: var(--lp-shadow-in); }
-pre:not(.sourceCode) { background: #e7eef8; border-radius: .7rem; padding: .6rem .9rem; box-shadow: var(--lp-shadow-in); }
+div.sourceCode, pre.sourceCode { border-radius: .7rem; border: none; background: var(--lp-soft) !important; box-shadow: var(--lp-shadow-in); }
+pre:not(.sourceCode) { background: var(--lp-soft); border-radius: .7rem; padding: .6rem .9rem; box-shadow: var(--lp-shadow-in); }
 table { background: var(--lp-surface); border-radius: .6rem; overflow: hidden; }
 
 // Merkkasten / Hinweis-Kasten "Probier's aus"
 .try {
-  border: 1px dashed #9fb6d3; border-radius: .75rem; padding: .75rem 1rem; background: var(--lp-surface); margin: 1rem 0;
+  border: 1px dashed var(--lp-border); border-radius: .75rem; padding: .75rem 1rem; background: var(--lp-surface); margin: 1rem 0;
   &::before { content: "Probier's aus"; display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: $primary; margin-bottom: .25rem; }
   :last-child { margin-bottom: 0; }
 }
@@ -66,12 +43,12 @@ main.content table td, main.content table th { padding-right: 2rem; }
 // Monaco-Editor (py-exercise) an die Morph-Töne anpassen
 .py-exercise-editor .monaco-editor,
 .py-exercise-editor .monaco-editor-background,
-.py-exercise-editor .monaco-editor .margin { background-color: #f5f8fc !important; }
+.py-exercise-editor .monaco-editor .margin { background-color: #F5F8FC !important; }
 .py-exercise-editor { border-radius: .6rem; overflow: hidden; box-shadow: var(--lp-shadow-in); }
 
 // Primär-Buttons (Check, Continue) klar als Hauptaktion – Morph macht sie sonst blass
-.btn-primary { background: $primary !important; color: #fff !important; border: none; }
-.btn-primary:hover, .btn-primary:focus { background: darken($primary, 6%) !important; color: #fff !important; }
+.btn-primary { background: var(--lp-knopf) !important; color: #fff !important; border: none; }
+.btn-primary:hover, .btn-primary:focus { background: var(--lp-knopf) !important; filter: brightness(1.1); color: #fff !important; }
 
 // Übersichtsseiten (page-layout: full): zentriert, breit, Karten mehrspaltig
 
@@ -95,12 +72,12 @@ main.content table td, main.content table th { padding-right: 2rem; }
 }
 
 // Übersichtsseiten mit Seitenleiste: Abstand, damit der Klapp-Button nichts überdeckt
-body.docked #quarto-content.page-layout-full main.content { padding-left: 2.25rem; padding-right: 2.25rem; }
+@media (min-width: 992px) { body.docked #quarto-content.page-layout-full main.content { padding-left: 2.25rem; padding-right: 2.25rem; } }
 
 // Mathe: Aufgabenkarten von math-exercise im selben Stil wie die Lernpfad-Karten
 .math-exercise-cell { border-radius: var(--lp-radius); background: var(--lp-surface); box-shadow: var(--lp-shadow); border: 1px solid var(--lp-border); padding: .9rem 1.1rem; margin: 1rem 0 .25rem; }
 .math-exercise-cell.lp-solved { border-color: #a5d6a7; box-shadow: 0 0 0 3px var(--lp-ok-bg); }
-.math-exercise-cell input { background: #f5f8fc; }
+.math-exercise-cell input { background: var(--lp-feldbg); }
 
 // Zufallsaufgaben (Pools, siehe _extensions/zufall): Variantennummer ist für Lernende ohne Bedeutung.
 .math-variant-unapproved, .math-variant-number { display: none !important; }
@@ -134,8 +111,8 @@ body.docked #quarto-content.page-layout-full main.content { padding-left: 2.25re
   :last-child { margin-bottom: 0; }
 }
 .beispiel {
-  border: 1px dashed #9fb6d3; border-radius: .75rem; padding: .7rem 1rem; margin: 1rem 0;
-  &::before { content: "Beispiel"; display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #5f6b80; margin-bottom: .25rem; }
+  border: 1px dashed var(--lp-border); border-radius: .75rem; padding: .7rem 1rem; margin: 1rem 0;
+  &::before { content: "Beispiel"; display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--lp-muted); margin-bottom: .25rem; }
   :last-child { margin-bottom: 0; }
 }
 
@@ -150,3 +127,147 @@ main svg[role="img"]:not(.svg-inline--fa) { max-width: 100%; height: auto; }   /
 .panel-tabset .nav-tabs { flex-wrap: wrap; border-bottom: 2px solid var(--lp-border); }
 .panel-tabset .nav-tabs .nav-link { padding: .35rem .8rem; font-size: .95rem; }
 .panel-tabset .tab-content { background: var(--lp-surface); border-radius: 0 0 .75rem .75rem; padding: 1rem 1.1rem; box-shadow: var(--lp-shadow); }
+
+/* ================= Gestaltungsrunde Dezember 2026 ================= */
+
+/* ---- Farbe je Inhaltsfeld (data-feld setzt lernpfad.js) ---- */
+@each $f in arithmetik, geometrie, funktionen, stochastik, analysis, pruefung {
+  [data-feld="#{$f}"] { --lp-feld: var(--f-#{$f}); --lp-feld-bg: var(--f-#{$f}-bg); }
+}
+.lp-card[data-feld] { border-top: 4px solid var(--lp-feld); }
+.lp-card[data-feld] .lp-card-icon { background: var(--lp-feld-bg); }
+.lp-card[data-feld] .lp-card-field { color: var(--lp-feld); }
+.lp-card[data-feld] .lp-bar > span { background: var(--lp-feld); }
+#quarto-sidebar a[data-feld] .menu-text::before {
+  content: ""; display: inline-block; width: .55rem; height: .55rem; margin-right: .45rem; border-radius: 50%; background: var(--lp-feld);
+}
+#quarto-sidebar .sidebar-item-text { overflow-wrap: anywhere; hyphens: auto; }
+#quarto-sidebar .sidebar-item-text .menu-text { min-width: 0; }
+.lp-lesson-strip[data-feld] { background: var(--lp-feld-bg); color: var(--bs-body-color); }
+
+/* ---- Aufgabe = eine Karte: Kopfzeile (Nummer, Sterne, „Neue Zahlen“), darunter die Frage ---- */
+.lp-aufgabe {
+  position: relative; margin: 1.1rem 0 1.4rem; padding: .85rem 1.1rem 1rem; border: 1px solid var(--lp-border);
+  border-radius: var(--lp-radius); background: var(--lp-surface); box-shadow: var(--lp-shadow);
+}
+.lp-aufgabe-kopf { margin-bottom: .5rem; line-height: 1.4; }
+.lp-aufgabe:has(.math-pool-reload) > .lp-aufgabe-kopf { padding-right: 8.6rem; min-height: 1.8rem; }
+.lp-sterne { color: var(--lp-stern); letter-spacing: .05em; white-space: nowrap; }
+body .lp-aufgabe .math-exercise-cell,
+body.lp-kompakt .lp-aufgabe .math-exercise-cell:not(.lp-open) {
+  position: static; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; border-radius: 0;
+}
+body .lp-aufgabe .math-exercise-cell:has(.math-pool-reload),
+body.lp-kompakt .lp-aufgabe .math-exercise-cell:has(.math-pool-reload):not(.lp-open) { padding-top: 0; }
+.lp-aufgabe:has(> .math-exercise-cell.lp-solved) { border-color: var(--lp-ok); }
+.lp-aufgabe:has(> .math-exercise-cell.lp-solved) > .lp-aufgabe-kopf > strong:first-child::before { content: "✓ "; color: var(--lp-ok); }
+.lp-aufgabe > .lp-helpbar { margin: .7rem 0 0; }
+.lp-aufgabe > .lp-help-panels:has(.lp-open) { margin: .6rem 0 0; }
+.lp-aufgabe .lp-help.lp-open:last-child { margin-bottom: 0; }
+.math-exercise-cell .math-exercise-body, .math-exercise-cell .math-exercise-question { background: none; }
+.math-exercise-cell input.math-input { background: var(--lp-feldbg); color: inherit; border: 1.5px solid var(--lp-border); border-radius: .5rem; }
+.math-exercise-cell input.math-input:focus { border-color: var(--lp-knopf); outline: 3px solid rgba(76, 110, 245, .3); }
+.lp-vergleich.form-select { background-color: var(--lp-feldbg); }
+body .math-exercise-cell:not(.lp-solved) .lp-quick .lp-quick-check { background: var(--lp-knopf); border-color: var(--lp-knopf); }
+.lp-aufgabe .math-exercise-cell .math-exercise-body, .lp-aufgabe .math-exercise-cell .math-exercise-question { padding: 0; }
+.lp-aufgabe .math-exercise-question > p:last-child { margin-bottom: 0; }
+
+/* ---- Etappen: Teilbereiche einer Lektion auf- und zuklappen ---- */
+.lp-etappe > h2 { display: flex; align-items: center; gap: .6rem; cursor: pointer; margin-top: 1.6rem; }
+.lp-etappe-knopf {
+  flex: none; order: -1; width: 1.9rem; height: 1.9rem; padding: 0; border-radius: 50%; border: 1px solid var(--lp-border);
+  background: var(--lp-surface); box-shadow: var(--lp-shadow); color: var(--bs-link-color); font-size: .9rem; line-height: 1; transition: transform .2s;
+}
+.lp-etappe:not(.lp-zu) .lp-etappe-knopf { transform: rotate(90deg); }
+.lp-etappe-stand {
+  margin-left: auto; flex: none; font-size: .85rem; font-weight: 600; letter-spacing: 0; padding: .15rem .65rem;
+  border-radius: 999px; background: var(--lp-soft); color: var(--lp-muted);
+}
+.lp-etappe-stand.lp-fertig { background: var(--lp-ok-bg); color: var(--lp-ok); }
+.lp-etappe.lp-zu > .lp-etappe-inhalt { content-visibility: hidden; }
+@supports not (content-visibility: hidden) { .lp-etappe.lp-zu > .lp-etappe-inhalt { display: none; } }
+.lp-etappe > h2 .anchorjs-link { display: none; }
+.lp-etappen-leiste { display: flex; justify-content: flex-end; margin: .6rem 0 -.4rem; }
+.lp-etappen-leiste button { border: 0; background: none; color: var(--bs-link-color); font-size: .88rem; padding: .2rem 0; }
+@media print { .lp-etappe.lp-zu > .lp-etappe-inhalt { content-visibility: visible; } }
+
+/* ---- Startseite ---- */
+body {
+.start-kopf { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); gap: 1.5rem 3rem; align-items: center; margin: 1rem 0 2rem; }
+.start-titel { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; line-height: 1.08; margin: 0 0 .8rem; border: 0; }
+.start-kopf p.start-text { font-size: 1.15rem; max-width: 36rem; }
+.start-probe { background: var(--lp-surface); border: 1px solid var(--lp-border); border-radius: 18px; box-shadow: var(--lp-shadow); padding: 1.1rem 1.3rem 1.2rem; }
+.start-probe-kopf { display: flex; align-items: center; gap: .8rem; font-weight: 700; }
+.start-probe-frage { font-size: 1.9rem; font-weight: 700; margin: .5rem 0; font-variant-numeric: tabular-nums; }
+.start-probe form { display: flex; gap: .5rem; }
+.start-probe input { flex: 1; min-width: 0; font-size: 1.1rem; padding: .4rem .7rem; border: 1.5px solid var(--lp-border); border-radius: .6rem; background: var(--lp-feldbg); color: inherit; }
+.start-probe-antwort { margin: .6rem 0 0; min-height: 1.6em; font-size: 1rem !important; }
+.lp-figur { flex: none; width: 3.6rem; height: auto; }
+.lp-stufe-titel { font-size: 1.3rem; margin: 1.8rem 0 .8rem; border: 0; }
+#lp-tracks .lp-track-grid { padding: 0; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+#lp-tracks .lp-track-topics li { padding-left: 1.6em; text-indent: -1.6em; overflow-wrap: anywhere; }
+#lp-tracks .lp-track { background: var(--lp-surface); box-shadow: var(--lp-shadow); overflow: hidden; }
+.lp-track-zahl {
+  display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 14px; font-size: 1.6rem; font-weight: 800;
+  background: var(--k-bg); color: var(--k);
+}
+.lp-track-head { align-items: center; gap: .75rem; }
+.lp-track-name { display: flex; flex-direction: column; line-height: 1.25; margin-right: auto; }
+.lp-track[data-stufe="unten"] { --k: var(--f-stochastik); --k-bg: var(--f-stochastik-bg); }
+.lp-track[data-stufe="mitte"] { --k: var(--f-geometrie); --k-bg: var(--f-geometrie-bg); }
+.lp-track[data-stufe="oben"] { --k: var(--f-funktionen); --k-bg: var(--f-funktionen-bg); }
+@media (max-width: 800px) { .start-kopf { grid-template-columns: minmax(0, 1fr); } }
+}
+
+/* ---- Optik nach Alter: 5–6 verspielter, 11–13 nüchtern und kompakt ---- */
+body.lp-stufe-unten { --lp-radius: 20px; }
+body.lp-stufe-unten main.content { font-size: 1.06rem; }
+body.lp-stufe-unten .lp-aufgabe { border-width: 2px; }
+body.lp-stufe-unten .merke { border-left-width: 8px; border-radius: 1.2rem; }
+body.lp-stufe-unten .btn, body.lp-stufe-unten .lp-quick button { border-radius: 999px; }
+body.lp-stufe-oben { --lp-radius: 8px; }
+body.lp-stufe-oben main.content { line-height: 1.58; }
+body.lp-stufe-oben .lp-aufgabe { margin: .8rem 0 1rem; padding: .7rem 1rem .8rem; }
+.lp-gruss { display: flex; align-items: center; gap: .9rem; margin: .5rem 0 0; font-size: 1.05rem; }
+
+/* ---- Erfolge ---- */
+body {
+.lp-ach-rest { margin-top: 1rem; }
+.lp-ach-rest > summary { cursor: pointer; font-weight: 600; padding: .4rem 0; }
+.lp-ach-naechst { opacity: 1; filter: none; }
+}
+
+/* ---- Bilder in Lektionen ---- */
+.lp-bild { margin: 1rem 0 1.2rem; text-align: center; }
+.lp-bild svg { background: #fff; border-radius: .6rem; padding: .3rem; }
+.lp-bild p { font-size: .92rem; color: var(--lp-muted); margin: .35rem 0 0; }
+
+/* ---- Handy ---- */
+body {
+.quarto-secondary-nav .quarto-btn-toggle { box-shadow: none; background: none; border: 0; border-radius: .5rem; padding: .3rem .6rem; align-self: center; color: inherit; }
+@media (max-width: 576px) {
+  .navbar-brand .navbar-title { font-size: 0; }
+  .navbar-brand .navbar-title::before { font-size: 1.4rem; }
+  .navbar-brand-container { margin: 0 !important; min-width: 0; flex: none; }
+  .navbar-brand { margin-right: .2rem; }
+  .navbar .navbar-container { padding-left: .6rem; padding-right: .6rem; }
+  .navbar .nav-link { padding-left: .35rem; padding-right: .35rem; }
+  .navbar .lp-navstats { gap: .5rem; }
+  .quarto-navbar-tools { display: none !important; }
+  .lp-hero { padding: 1.1rem; gap: 1.1rem; margin-bottom: 1.4rem; }
+  .lp-hero .lp-ring { width: 84px; height: 84px; }
+  .lp-hero-main { flex-basis: 100%; }
+  .lp-hero-tiles { gap: .5rem; }
+  .lp-tile { flex: 1 1 78px; padding: .5rem .6rem; }
+  .lp-continue { align-self: stretch; }
+  .lp-card-main { align-items: flex-start; }
+  .lp-badge-new { display: none; }
+  .lp-aufgabe { padding: .75rem .85rem .9rem; }
+  .math-exercise-question input.math-input.lp-kurz { width: 4.6rem; }
+  .lp-etappe > h2 { font-size: 1.3rem; }
+}
+}
+
+
+// Platz für den schwebenden Knopf „Nachschlagen“
+.nav-footer { padding-bottom: 4rem !important; }

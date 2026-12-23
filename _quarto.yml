@@ -5,6 +5,7 @@ project:
   pre-render: scripts/build_course.py
   resources:
     - course.json
+    - theme/schrift/*
   render:
     - "*.qmd"
     - "!README.md"
@@ -66,6 +67,16 @@ website:
           - text: "Tastenkürzel"
             icon: keyboard
             href: "#tastenkuerzel"
+          - text: "Hell / Dunkel umschalten"
+            icon: circle-half
+            href: "#hell-dunkel"
+          - text: "---"
+          - text: "Datenschutz"
+            icon: shield-check
+            href: datenschutz.qmd
+          - text: "Impressum"
+            icon: envelope
+            href: impressum.qmd
   # SIDEBAR-START (von scripts/sidebar.py erzeugt – nicht von Hand ändern)
   sidebar:
     - id: klasse-5
@@ -740,12 +751,20 @@ website:
             - klasse-13/09-abitur/04-probe-lk-teil-b.qmd
   # SIDEBAR-ENDE
   page-footer:
-    center: "Aufgaben werden direkt im Browser geprüft. Dein Fortschritt wird nur in diesem Browser gespeichert. Reihenfolge der Themen nach dem Beispiel-Lehrplan von QUA-LiS NRW – an deiner Schule kann sie abweichen."
+    center:
+      - text: "Datenschutz"
+        href: datenschutz.qmd
+      - text: "Impressum"
+        href: impressum.qmd
+    left: "Aufgaben werden direkt im Browser geprüft. Dein Fortschritt wird nur in diesem Browser gespeichert. Reihenfolge der Themen nach dem Beispiel-Lehrplan von QUA-LiS NRW – an deiner Schule kann sie abweichen."
 
 format:
   html:
     theme:
-      light: [morph, theme/custom.scss]
+      light: [morph, theme/custom.scss, theme/hell.scss]
+      dark: [default, theme/custom.scss, theme/dunkel.scss]
+    respect-user-color-scheme: true
+    css: theme/schrift.css
     toc: true
     toc-title: "Auf dieser Seite"
     smooth-scroll: true

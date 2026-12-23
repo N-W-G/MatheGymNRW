@@ -1,0 +1,38 @@
+/*-- scss:defaults --*/
+// Hell: Bootswatch "Morph" (weiches Blaugrau statt Knallweiß), mit dunklerer Schrift für Lesbarkeit.
+// Morph ist von Noah ausdrücklich gewünscht (23.12.2026) – nicht ersetzen.
+$web-font-path: false;   // keine Google-Schrift nachladen (siehe datenschutz.qmd)
+$primary: #3b5bdb;
+$link-color: #2f4bb8;
+$body-color: #2b3648;
+$headings-color: #1f2a3c;
+$text-muted: #5f6b80;
+$navbar-bg: #d9e3f1;
+$navbar-fg: #2b3648;
+$navbar-hl: $primary;
+$sidebar-bg: #d9e3f1;
+$code-color: #24527a;
+$code-bg: #e7eef8;
+$footer-bg: #d9e3f1;
+
+/*-- scss:rules --*/
+:root {
+  --lp-surface: #eef3fa;
+  --lp-karte: #ffffff;
+  --lp-soft: #e2e9f4;
+  --lp-feldbg: #f8fafd;
+  --lp-border: #c5d3e6;
+  --lp-muted: #5f6b80;
+  --lp-ok-bg: #dcefe0;
+  --lp-knopf: #3b5bdb;
+  --lp-stern: #a85f00;
+  --lp-shadow: 4px 4px 10px rgba(55, 94, 148, .18), -4px -4px 10px rgba(255, 255, 255, .55);
+  --lp-shadow-in: inset 2px 2px 5px rgba(55, 94, 148, .18), inset -3px -3px 7px rgba(255, 255, 255, .6);
+  // Inhaltsfelder: kräftige Farbe für Schrift/Linien, helle für Flächen
+  --f-arithmetik: #2f5bd0;   --f-arithmetik-bg: #d3deff;
+  --f-geometrie: #0b6f6a;    --f-geometrie-bg: #c4ebe6;
+  --f-funktionen: #7238ba;   --f-funktionen-bg: #e4d7fa;
+  --f-stochastik: #a33f14;   --f-stochastik-bg: #fcdccb;
+  --f-analysis: #a5265f;     --f-analysis-bg: #f8d3e2;
+  --f-pruefung: #4d5770;     --f-pruefung-bg: #d5dbe8;
+}

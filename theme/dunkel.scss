@@ -1,0 +1,77 @@
+/*-- scss:defaults --*/
+// Dunkel: eigenes Theme in Nachtblau, weiche Schatten wie bei Morph
+$body-bg: #1a2030;
+$body-color: #dfe5f2;
+$primary: #9db2ff;
+$link-color: #a9bbff;
+$headings-color: #f1f4fb;
+$text-muted: #a3afc6;
+$navbar-bg: #1a2030;
+$navbar-fg: #dfe5f2;
+$navbar-hl: #a9bbff;
+$sidebar-bg: #1a2030;
+$footer-bg: #1a2030;
+$footer-fg: #a3afc6;
+$code-color: #a5d0f5;
+$code-bg: #283147;
+$border-color: #3a4662;
+$form-select-indicator-color: #a3afc6;
+
+/*-- scss:rules --*/
+:root {
+  color-scheme: dark;
+  --lp-accent: #9db2ff;
+  --lp-surface: #222a3d;
+  --lp-karte: #1d2435;
+  --lp-soft: #2a344b;
+  --lp-feldbg: #171d2b;
+  --lp-border: #3a4662;
+  --lp-muted: #a3afc6;
+  --lp-ok: #8fdc9c;
+  --lp-ok-bg: #1f3d2b;
+  --lp-knopf: #4866e0;
+  --lp-stern: #ffc24d;
+  --lp-shadow: 4px 4px 10px rgba(0, 0, 0, .32), -3px -3px 8px rgba(120, 145, 200, .07);
+  --lp-shadow-in: inset 2px 2px 5px rgba(0, 0, 0, .35), inset -2px -2px 5px rgba(120, 145, 200, .06);
+  --f-arithmetik: #9db8ff;   --f-arithmetik-bg: #2a3966;
+  --f-geometrie: #72d9d0;    --f-geometrie-bg: #1a4644;
+  --f-funktionen: #cda9fb;   --f-funktionen-bg: #402e5e;
+  --f-stochastik: #ffb08a;   --f-stochastik-bg: #53301f;
+  --f-analysis: #fb9ec4;     --f-analysis-bg: #51253c;
+  --f-pruefung: #bcc6dc;     --f-pruefung-bg: #343f57;
+}
+// Erweiterungs-CSS wird nach dem Theme geladen: "body" davor, damit diese Regeln gewinnen
+body.quarto-dark, body.quarto-dark #quarto-content { background-color: $body-bg !important; }
+body {
+pre, pre code, pre code span { color: #dfe5f2; }
+.lp-lesson-strip .lp-dot { background: rgba(255, 255, 255, .25); }
+.lp-lesson-strip .lp-dot-ok { background: var(--lp-ok); }
+// Skizzen sind für hellen Grund gezeichnet: als helles Blatt zeigen
+main svg[role="img"]:not(.svg-inline--fa), dialog svg[role="img"], .ns-panel svg[role="img"] { background: #fff; color: #2b3648; border-radius: .6rem; padding: .3rem; }
+// feste helle Flächen der Erweiterungen
+.lp-help.lp-solution.lp-open, .lp-ach-got { background: #3a3319; border-color: #6b5c25; }
+.lp-ach-date, .lp-badge-progress { color: #ffd980; }
+.lp-badge-progress { background: #3a3319; border-color: #6b5c25; }
+.lp-badge-ok, .lp-badge-done, .lp-lesson-done, .lp-card-done { border-color: #2f6b41; }
+.lp-lesson-done { color: #c5f0cd; }
+.lp-test-intro, .lp-test-confirm .lp-dialog-head { background: #3b2d18; }
+.lp-test-result { background: var(--lp-surface); }
+.lp-test-filled { color: var(--lp-muted); }
+.lp-test-warn, .lp-gen-error, .ai-feedback-error { color: #ffa8a8; }
+.lp-test.lp-test-graded .lp-help.lp-solution { background: #1f3d2b; }
+.lp-test.lp-test-graded .lp-help.lp-solution::before { color: #8fdc9c; }
+.lp-ach-group { background: var(--lp-surface); }
+.lp-dialog, .lp-lk-dialog { background: var(--lp-surface); color: #dfe5f2; }
+.lp-dialog-x { color: inherit; }
+.lp-lk-dialog-head, .lp-lk-tag, #quarto-sidebar a.lp-side-lk .menu-text::after { background: #402e5e; color: #dcc4ff; }
+.lp-lk-head { color: #cda9fb; }
+.navbar .lp-menu .dropdown-menu { --bs-dropdown-bg: #283147; background: #283147; }
+.navbar .lp-menu .dropdown-item { color: #dfe5f2; }
+kbd { background: #343f57; color: #dfe5f2; border-color: #4a587a; }
+.sw-frage { background: #3a3319; border-color: #a98525; }
+.weg-wahl label:has(:checked) { color: inherit; }
+.lp-vergleich.form-select.math-input-ok, .math-exercise-cell input.math-input.math-input-ok { background-color: #1f3d2b; }
+.lp-vergleich.form-select.math-input-wrong, .lp-vergleich.form-select.math-input-err,
+.math-exercise-cell input.math-input.math-input-wrong, .math-exercise-cell input.math-input.math-input-err { background-color: #482326; }
+.lp-heat-1 { background: #2f4a75; } .lp-heat-2 { background: #4a79c4; } .lp-heat-3 { background: #9cc2ff; }
+}
