@@ -1999,6 +1999,90 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     }
   }
 
+  // ---------------------------------------------------------------- Fehlerdiagnose
+  // Nach einer falschen Antwort: passt die Eingabe zu einem typischen Fehler, sagen wir welchem.
+  const alsZahl = (t) => {
+    const s = String(t || '').trim().replace(',', '.').replace('−', '-').replace(/\s*%$/, '');
+    const b = s.match(/^(-?\d+(\.\d+)?)\s*\/\s*(-?\d+(\.\d+)?)$/);
+    if (b) return +b[3] ? b[1] / b[3] : NaN;
+    return NUM.test(s) ? +s : NaN;
+  };
+  const gleich = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+  function fehlerArt(v, a) {
+    if (gleich(v, a)) return null;
+    if (a && gleich(v, -a)) return 'Die Zahl passt, aber das Vorzeichen nicht. Achte auf Plus und Minus.';
+    if (a && [10, 100, 1000].some(f => gleich(v, a * f) || gleich(v, a / f))) return 'Die Ziffern passen, aber das Komma oder die Anzahl der Nullen nicht.';
+    if (a && Math.abs(a) !== 1 && gleich(v * a, 1)) return 'Das ist genau der Kehrwert. Sind Zähler und Nenner vertauscht, oder wurde andersherum geteilt?';
+    if (a && (gleich(v, 2 * a) || gleich(v, a / 2))) return 'Das ist genau doppelt oder halb so viel. Fehlt irgendwo ein Faktor 2, oder ist einer zu viel?';
+    if (!Number.isInteger(a) && Math.abs(v - a) <= 0.02 * Math.max(1, Math.abs(a))) return 'Ganz knapp daneben. Vielleicht zu früh oder falsch gerundet?';
+    if (Number.isInteger(a) && Math.abs(v - a) === 1) return 'Nur um 1 daneben. Rechne den letzten Schritt noch einmal.';
+    return null;
+  }
+  function diagnose(id) {
+    const q = document.getElementById(`${id}-question`) || document.querySelector(`[data-ctm-id="${CSS.escape(id)}"]`);
+    const cell = q && q.closest('.math-exercise-cell');
+    if (!cell) return;
+    let note = cell.querySelector('.lp-diagnose');
+    const felder = [...cell.querySelectorAll('input[data-answer]')];
+    const falsch = felder.filter(i => i.classList.contains('math-input-wrong'));
+    const werte = felder.map(i => [alsZahl(i.value), alsZahl(i.dataset.answer)]);
+    let text = '';
+    const vertauscht = falsch.length > 1 && falsch.every(i => { const [v] = werte[felder.indexOf(i)];
+      return falsch.some(j => j !== i && gleich(v, werte[felder.indexOf(j)][1])); });
+    if (vertauscht) text = 'Die Zahlen stimmen, stehen aber in den falschen Feldern.';
+    for (const i of falsch) {
+      if (text) break;
+      const [v, a] = werte[felder.indexOf(i)];
+      if (Number.isNaN(v) || Number.isNaN(a)) continue;
+      const art = fehlerArt(v, a);
+      if (art) text = art;
+    }
+    // Gleichungen: Die Probe findet den Fehler selbst
+    if (!text && falsch.length === 1 && felder.length === 1 && /(^|\s)L(ö|oe)se\b/.test(q.textContent) && q.textContent.includes('='))
+      text = 'Mach die Probe: Setz deine Zahl in die Gleichung ein und vergleiche linke und rechte Seite.';
+    if (!text) { if (note) note.remove(); return; }
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'lp-fb-note lp-diagnose';
+      note.setAttribute('role', 'status');
+      (cell.querySelector('.math-exercise-controls') || cell.lastElementChild).after(note);
+    }
+    note.textContent = `🔎 ${text}`;
+  }
+  document.addEventListener('ctm:result', (event) => {
+    const d = event.detail || {};
+    if (!DE || !d.id || grading || TEST_IDS.has(d.id)) return;
+    setTimeout(() => diagnose(String(d.id)), 150);
+  });
+
+  // ---------------------------------------------------------------- Eingabe-Hilfe nach Klassenstufe
+  // Ab welcher Klasse eine Schreibweise vorkommt; alles Spätere wird ausgeblendet
+  const AB_KLASSE = [['diff(', 11], ['integrate(', 12], ['inf', 11], ['log(x', 10], ['ln(', 13], ['sin(', 10], ['cos(', 10], ['tan(', 10],
+    ['Abs(', 7], ['root(', 9], ['sqrt(', 9], ['pi', 9], ['E', 10]];
+  function kuerzeHilfe(tafel) {
+    const klasse = +(String(here || '').match(/(\d+)/) || [])[1];
+    if (!klasse) return;
+    for (const zeile of tafel.querySelectorAll('tbody tr')) {
+      const code = (zeile.querySelector('.math-legend-code') || {}).textContent || '';
+      const regel = AB_KLASSE.find(([k]) => k === 'E' || k === 'pi' ? code.trim() === k : code.trim().startsWith(k));
+      if (regel && klasse < regel[1]) zeile.remove();
+    }
+    const kopf = tafel.closest('.math-legend-inner');
+    if (kopf && !kopf.querySelector('.lp-hilfe-bsp')) {
+      const p = document.createElement('p');
+      p.className = 'lp-hilfe-bsp';
+      p.innerHTML = 'Beispiele: Kommazahl <code>2,5</code> · Bruch <code>3/4</code> · negative Zahl <code>-7</code>';
+      kopf.prepend(p);
+    }
+  }
+  new MutationObserver((ms) => {
+    for (const m of ms) for (const n of m.addedNodes) {
+      if (n.nodeType !== 1) continue;
+      const tafel = n.matches('.math-legend-table') ? n : n.querySelector('.math-legend-table');
+      if (tafel) kuerzeHilfe(tafel);
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+
   setupMenu();
   applyView();
   setupKeys();

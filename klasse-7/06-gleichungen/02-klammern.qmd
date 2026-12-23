@@ -95,7 +95,7 @@ ${{a}}x = {{a*x}} \mid :{{a}}$ ergibt $x = {{x}}$. Probe: ${{a}} \cdot ({{x}} - 
 ```
 
 ::: {.hint}
-Beim Ausmultiplizieren gilt auch für das Minus: $a \cdot (-b) = -ab$.
+Multipliziere die Zahl vor der Klammer mit **jedem** Glied in der Klammer. Steht dort ein Minus, bleibt es erhalten.
 :::
 
 **Aufgabe 3** ★★ Klammer plus eine Zahl.
@@ -209,7 +209,7 @@ $-x = {{d - c + b}}$, also $x = {{x}}$. Probe: ${{c}} - ({{x}} + {{b}}) = {{d}}$
 ```
 
 ::: {.hint}
-Aus $-(x + b)$ wird $-x - b$. Am Ende steht $-x$: Das $x$ ist dann die Gegenzahl.
+Ein Minus vor der Klammer dreht **beide** Vorzeichen in der Klammer um. Am Ende steht $-x$ da: Dann ist $x$ die Gegenzahl.
 :::
 
 **Aufgabe 2** ★★ Zwei $x$-Terme.
@@ -230,7 +230,7 @@ $\mid -{{c}}$ ergibt ${{a-b}}x = {{d - c}}$, also $x = {{x}}$.
 ```
 
 ::: {.hint}
-Aus $-(bx - c)$ wird $-bx + c$.
+Ein Minus vor der Klammer dreht **beide** Vorzeichen in der Klammer um: aus plus wird minus, aus minus wird plus.
 :::
 
 **Aufgabe 3** ★★ Minus vor einer Klammer mit Minus.
@@ -250,7 +250,7 @@ $-x = {{d - a - b}}$, also $x = {{x}}$.
 ```
 
 ::: {.hint}
-Aus $-(x - b)$ wird $-x + b$. Beide Vorzeichen kehren sich um.
+Ein Minus vor der Klammer dreht **beide** Vorzeichen in der Klammer um.
 :::
 
 **Aufgabe 4** ★★ Minus vor der Klammer, $x$ in beiden Teilen.
@@ -272,7 +272,7 @@ ${{a - b}}x = {{d + c}}$, also $x = {{x}}$.
 ```
 
 ::: {.hint}
-Aus $-(bx + c)$ wird $-bx - c$. Danach $x$-Terme zusammenfassen.
+Löse zuerst die Klammer auf: Das Minus davor dreht **beide** Vorzeichen um. Danach fasst du die Glieder mit $x$ zusammen.
 :::
 
 **Aufgabe 5** ★★★ Zwei Klammern mit Minus dazwischen.
@@ -295,7 +295,7 @@ $\mid -{{a*b + c*d}}$ ergibt ${{a - c}}x = {{e - a*b - c*d}}$, also $x = {{x}}$.
 ```
 
 ::: {.hint}
-Das Minus vor der zweiten Klammer gilt für beide Summanden: $-c \cdot (x - d) = -cx + cd$.
+Die Zahl vor der zweiten Klammer gilt **mit ihrem Minus** für beide Glieder darin.
 :::
 
 ## 3 · Klammern auf beiden Seiten
@@ -368,7 +368,7 @@ $\mid +{{a*b}}$ ergibt ${{a - c}}x = {{a*b - d}}$, also $x = {{x}}$.
 ```
 
 ::: {.hint}
-Beim Ausmultiplizieren bleibt das Minus erhalten: $a \cdot (-b) = -ab$.
+Multipliziere beide Klammern aus. Ein Minus vor der Zahl gehört beim Multiplizieren dazu.
 :::
 
 **Aufgabe 3** ★★★ Klammern auf beiden Seiten.
