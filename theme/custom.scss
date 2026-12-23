@@ -239,6 +239,9 @@ body {
 
 /* ---- Bilder in Lektionen ---- */
 .lp-bild { margin: 1rem 0 1.2rem; text-align: center; }
+.lp-dreier { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+/* !important: die Bilder bringen eine eigene Breite im style-Attribut mit */
+.lp-dreier svg { flex: 1 1 200px; width: auto !important; max-width: 340px !important; min-width: 0; height: auto; }
 .lp-bild svg { background: #fff; border-radius: .6rem; padding: .3rem; }
 .lp-bild p { font-size: .92rem; color: var(--lp-muted); margin: .35rem 0 0; }
 
