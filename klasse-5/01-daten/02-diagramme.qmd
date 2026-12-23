@@ -57,7 +57,26 @@ Alle Säulen: $8 + 5 + 3 + 6 = 22$ Kinder.
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ ⚽ Lies das Diagramm oben ab.
+**Aufgabe 1** ★ ⚽ Lies das Diagramm ab.
+
+<!-- zur-aufgabe -->
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Lieblingssport: Fußball 8, Schwimmen 5, Reiten 3, Basketball 6">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="28" y="184" text-anchor="end">0</text><text x="28" y="144" text-anchor="end">2</text><text x="28" y="104" text-anchor="end">4</text><text x="28" y="64" text-anchor="end">6</text><text x="28" y="24" text-anchor="end">8</text>
+    <rect x="60" y="20" width="44" height="160" fill="#3b5bdb"/><text x="82" y="198" text-anchor="middle">Fußball</text>
+    <rect x="135" y="80" width="44" height="100" fill="#3b5bdb"/><text x="157" y="198" text-anchor="middle">Schwimmen</text>
+    <rect x="210" y="120" width="44" height="60" fill="#3b5bdb"/><text x="232" y="198" text-anchor="middle">Reiten</text>
+    <rect x="285" y="60" width="44" height="120" fill="#3b5bdb"/><text x="307" y="198" text-anchor="middle">Basketball</text>
+  </g>
+</svg>
+</div>
+```
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-daten-diag-1
@@ -78,6 +97,27 @@ Fußball **8**, Schwimmen **5** (zwischen 4 und 6), Reiten **3** (zwischen 2 und
 
 **Aufgabe 2** ★ Wie viele Kinder der Klasse 5b wurden befragt?
 
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Lieblingssport: Fußball 8, Schwimmen 5, Reiten 3, Basketball 6">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="28" y="184" text-anchor="end">0</text><text x="28" y="144" text-anchor="end">2</text><text x="28" y="104" text-anchor="end">4</text><text x="28" y="64" text-anchor="end">6</text><text x="28" y="24" text-anchor="end">8</text>
+    <rect x="60" y="20" width="44" height="160" fill="#3b5bdb"/><text x="82" y="198" text-anchor="middle">Fußball</text>
+    <rect x="135" y="80" width="44" height="100" fill="#3b5bdb"/><text x="157" y="198" text-anchor="middle">Schwimmen</text>
+    <rect x="210" y="120" width="44" height="60" fill="#3b5bdb"/><text x="232" y="198" text-anchor="middle">Reiten</text>
+    <rect x="285" y="60" width="44" height="120" fill="#3b5bdb"/><text x="307" y="198" text-anchor="middle">Basketball</text>
+  </g>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
+
 ```{math-exercise}
 #| label: k5-daten-diag-2
 Anzahl: _[22]
@@ -92,6 +132,27 @@ $8 + 5 + 3 + 6 = 22$ Kinder.
 :::
 
 **Aufgabe 3** ★ Wie viele Kinder mehr mögen Fußball als Reiten?
+
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Lieblingssport: Fußball 8, Schwimmen 5, Reiten 3, Basketball 6">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="28" y="184" text-anchor="end">0</text><text x="28" y="144" text-anchor="end">2</text><text x="28" y="104" text-anchor="end">4</text><text x="28" y="64" text-anchor="end">6</text><text x="28" y="24" text-anchor="end">8</text>
+    <rect x="60" y="20" width="44" height="160" fill="#3b5bdb"/><text x="82" y="198" text-anchor="middle">Fußball</text>
+    <rect x="135" y="80" width="44" height="100" fill="#3b5bdb"/><text x="157" y="198" text-anchor="middle">Schwimmen</text>
+    <rect x="210" y="120" width="44" height="60" fill="#3b5bdb"/><text x="232" y="198" text-anchor="middle">Reiten</text>
+    <rect x="285" y="60" width="44" height="120" fill="#3b5bdb"/><text x="307" y="198" text-anchor="middle">Basketball</text>
+  </g>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-daten-diag-3
@@ -142,6 +203,27 @@ Mai **5**, Juni **15**, Juli **10**, August **10**. Zusammen $5 + 15 + 10 + 10 =
 
 **Aufgabe 5** ★★ In welchen Monaten zusammen regnet es öfter: im Mai und August oder im Juni und Juli? Um wie viele Tage?
 
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Regentage: Mai 5, Juni 15, Juli 10, August 10">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="28" y="184" text-anchor="end">0</text><text x="28" y="144" text-anchor="end">5</text><text x="28" y="104" text-anchor="end">10</text><text x="28" y="64" text-anchor="end">15</text><text x="28" y="24" text-anchor="end">20</text>
+    <rect x="60" y="140" width="44" height="40" fill="#2f9e8f"/><text x="82" y="198" text-anchor="middle">Mai</text>
+    <rect x="135" y="60" width="44" height="120" fill="#2f9e8f"/><text x="157" y="198" text-anchor="middle">Juni</text>
+    <rect x="210" y="100" width="44" height="80" fill="#2f9e8f"/><text x="232" y="198" text-anchor="middle">Juli</text>
+    <rect x="285" y="100" width="44" height="80" fill="#2f9e8f"/><text x="307" y="198" text-anchor="middle">August</text>
+  </g>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
+
 ```{math-exercise}
 #| label: k5-daten-diag-9
 #| field-labels: Mai und August, Juni und Juli, Unterschied
@@ -159,6 +241,27 @@ $5 + 10 = 15$ und $15 + 10 = 25$. Im Juni und Juli regnet es an $25 - 15 = 10$ T
 :::
 
 **Aufgabe 6** ★★★ 🧠 Ein Monat im Regentage-Diagramm hatte **dreimal** so viele Regentage wie der Mai. Wie viele Regentage hatte dieser Monat, und wie viele Regentage weniger hatte der Juli als dieser Monat?
+
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Regentage: Mai 5, Juni 15, Juli 10, August 10">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="28" y="184" text-anchor="end">0</text><text x="28" y="144" text-anchor="end">5</text><text x="28" y="104" text-anchor="end">10</text><text x="28" y="64" text-anchor="end">15</text><text x="28" y="24" text-anchor="end">20</text>
+    <rect x="60" y="140" width="44" height="40" fill="#2f9e8f"/><text x="82" y="198" text-anchor="middle">Mai</text>
+    <rect x="135" y="60" width="44" height="120" fill="#2f9e8f"/><text x="157" y="198" text-anchor="middle">Juni</text>
+    <rect x="210" y="100" width="44" height="80" fill="#2f9e8f"/><text x="232" y="198" text-anchor="middle">Juli</text>
+    <rect x="285" y="100" width="44" height="80" fill="#2f9e8f"/><text x="307" y="198" text-anchor="middle">August</text>
+  </g>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-daten-diag-17
@@ -466,7 +569,25 @@ Im Bild sieht die Säule dreimal so hoch aus. Aber die echten Zahlen sind $230$ 
 
 ### Deine Aufgaben
 
-**Aufgabe 15** ★ 🍦 Lies das Eisstand-Diagramm oben ab.
+**Aufgabe 15** ★ 🍦 Lies das Eisstand-Diagramm ab.
+
+<!-- zur-aufgabe -->
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Eis verkauft, Achse beginnt bei 200: Montag 210, Dienstag 230, Mittwoch 220">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="34" y="184" text-anchor="end" font-weight="bold" fill="#c92a2a">200</text><text x="34" y="144" text-anchor="end">210</text><text x="34" y="104" text-anchor="end">220</text><text x="34" y="64" text-anchor="end">230</text><text x="34" y="24" text-anchor="end">240</text>
+    <rect x="60" y="140" width="50" height="40" fill="#f08c00"/><text x="85" y="198" text-anchor="middle">Montag</text>
+    <rect x="145" y="60" width="50" height="120" fill="#f08c00"/><text x="170" y="198" text-anchor="middle">Dienstag</text>
+    <rect x="230" y="100" width="50" height="80" fill="#f08c00"/><text x="255" y="198" text-anchor="middle">Mittwoch</text>
+  </g>
+</svg>
+</div>
+```
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-daten-diag-14
@@ -485,6 +606,26 @@ Montag **210**, Dienstag **230**, Mittwoch **220**.
 :::
 
 **Aufgabe 16** ★ 🍨 Wie viele Eis wurden am Dienstag mehr verkauft als am Montag? Nimm das Eisstand-Diagramm.
+
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 360 210" width="360" role="img" aria-label="Säulendiagramm Eis verkauft, Achse beginnt bei 200: Montag 210, Dienstag 230, Mittwoch 220">
+  <g font-size="12" fill="#2b3648">
+    <line x1="40" y1="180" x2="350" y2="180" stroke="#2b3648"/>
+    <line x1="40" y1="20" x2="40" y2="180" stroke="#2b3648"/>
+    <g stroke="#c5d3e6"><line x1="40" y1="140" x2="350" y2="140"/><line x1="40" y1="100" x2="350" y2="100"/><line x1="40" y1="60" x2="350" y2="60"/><line x1="40" y1="20" x2="350" y2="20"/></g>
+    <text x="34" y="184" text-anchor="end" font-weight="bold" fill="#c92a2a">200</text><text x="34" y="144" text-anchor="end">210</text><text x="34" y="104" text-anchor="end">220</text><text x="34" y="64" text-anchor="end">230</text><text x="34" y="24" text-anchor="end">240</text>
+    <rect x="60" y="140" width="50" height="40" fill="#f08c00"/><text x="85" y="198" text-anchor="middle">Montag</text>
+    <rect x="145" y="60" width="50" height="120" fill="#f08c00"/><text x="170" y="198" text-anchor="middle">Dienstag</text>
+    <rect x="230" y="100" width="50" height="80" fill="#f08c00"/><text x="255" y="198" text-anchor="middle">Mittwoch</text>
+  </g>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-daten-diag-20

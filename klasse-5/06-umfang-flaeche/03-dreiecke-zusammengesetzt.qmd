@@ -195,7 +195,20 @@ Zusammen: $30 + 20 = 50\,\text{cm}^2$.
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ Berechne den Flächeninhalt der L-förmigen Figur oben.
+**Aufgabe 1** ★ Berechne den Flächeninhalt der L-förmigen Figur.
+
+<!-- zur-aufgabe -->
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 220 150" width="220" role="img" aria-label="L-förmige Figur: unten 10 cm breit und 3 cm hoch, links darauf ein 4 cm breiter Teil, Gesamthöhe 8 cm">
+  <g font-size="12" fill="#2b3648">
+    <polygon points="20,20 84,20 84,100 180,100 180,148 20,148" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" transform="translate(0,-10)"/>
+    <text x="40" y="8">4 cm</text><text x="85" y="152">10 cm</text><text x="186" y="118">3 cm</text><text x="0" y="80" transform="rotate(-90 8 80)">8 cm</text>
+  </g>
+</svg>
+</div>
+```
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-flaeche-dreieck-2
@@ -211,6 +224,21 @@ $10 \cdot 3 + 4 \cdot 5 = 30 + 20 = 50\,\text{cm}^2$.
 :::
 
 **Aufgabe 2** ★★ Und welchen Umfang hat die L-Figur?
+
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 220 150" width="220" role="img" aria-label="L-förmige Figur: unten 10 cm breit und 3 cm hoch, links darauf ein 4 cm breiter Teil, Gesamthöhe 8 cm">
+  <g font-size="12" fill="#2b3648">
+    <polygon points="20,20 84,20 84,100 180,100 180,148 20,148" fill="#dbe4ff" stroke="#3b5bdb" stroke-width="2" transform="translate(0,-10)"/>
+    <text x="40" y="8">4 cm</text><text x="85" y="152">10 cm</text><text x="186" y="118">3 cm</text><text x="0" y="80" transform="rotate(-90 8 80)">8 cm</text>
+  </g>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-flaeche-dreieck-3

@@ -53,6 +53,8 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 - Bilder: `::: {.lp-bild}` mit SVG (`role="img"`, `aria-label`) und einem Satz darunter. Vorbild `scripts/k12_integral_svgs.py`;
   Generatoren `scripts/geo_svgs.py`, `geo2_svgs.py`, `welle_*.py`
   (Einsetzen über `scripts/bilder.py`, dort auch `plot()` für Plotter statt fester Zeichnung). Ein Bild darf kein Ergebnis aus „Vorgemacht“ vorwegnehmen.
+- Muss ein Bild **abgelesen** werden, steht es in der Aufgabenkarte selbst (nicht weiter oben, kein „oben“ im Text);
+  Folgeaufgaben zum selben Bild bekommen den Aufklapper „Bild noch einmal zeigen“ (`scripts/bild_zur_aufgabe.py`).
 - „Vorgemacht“: Das Ergebnis darf nie vor dem ersten Schritt stehen; Rechnungen wachsen mit den Schritten.
 - Impressum ohne Namen (wie bei Sophia), Kontakt `lernwebseiten@gmx.de`.
 

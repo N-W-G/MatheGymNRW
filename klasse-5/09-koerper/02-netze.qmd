@@ -43,7 +43,20 @@ Beim Falten wird die Reihe zu einem Ring um den Würfel. Die Flächen $2$ und $4
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ Falte das Netz oben in Gedanken zu einem Würfel. Welche Fläche liegt gegenüber von Fläche $3$? Und welche gegenüber von Fläche $1$?
+**Aufgabe 1** ★ Falte dieses Netz in Gedanken zu einem Würfel. Welche Fläche liegt gegenüber von Fläche $3$? Und welche gegenüber von Fläche $1$?
+
+<!-- zur-aufgabe -->
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 200 150" width="200" role="img" aria-label="Würfelnetz in Kreuzform mit nummerierten Flächen 1 bis 6">
+  <g font-size="16" text-anchor="middle" fill="#2b3648" stroke="#3b5bdb" stroke-width="2">
+    <rect x="50" y="5" width="45" height="45" fill="#dbe4ff"/><rect x="5" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="50" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="95" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="140" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="50" y="95" width="45" height="45" fill="#dbe4ff"/>
+    <g stroke="none"><text x="72" y="33">1</text><text x="27" y="78">2</text><text x="72" y="78">3</text><text x="117" y="78">4</text><text x="162" y="78">5</text><text x="72" y="123">6</text></g>
+  </g>
+</svg>
+</div>
+```
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-koerper-netz-1
@@ -62,6 +75,21 @@ $3$ liegt gegenüber von $5$, $1$ gegenüber von $6$ (und $2$ gegenüber von $4$
 
 **Aufgabe 2** ★ 🎲 Bei einem Spielwürfel ergeben gegenüberliegende Augenzahlen immer zusammen $7$. Fläche $1$ im Netz hat die Augenzahl $2$. Welche Augenzahl hat Fläche $6$?
 
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 200 150" width="200" role="img" aria-label="Würfelnetz in Kreuzform mit nummerierten Flächen 1 bis 6">
+  <g font-size="16" text-anchor="middle" fill="#2b3648" stroke="#3b5bdb" stroke-width="2">
+    <rect x="50" y="5" width="45" height="45" fill="#dbe4ff"/><rect x="5" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="50" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="95" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="140" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="50" y="95" width="45" height="45" fill="#dbe4ff"/>
+    <g stroke="none"><text x="72" y="33">1</text><text x="27" y="78">2</text><text x="72" y="78">3</text><text x="117" y="78">4</text><text x="162" y="78">5</text><text x="72" y="123">6</text></g>
+  </g>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
+
 ```{math-exercise}
 #| label: k5-koerper-netz-2
 Augenzahl auf Fläche 6: _[5]
@@ -75,7 +103,22 @@ Fläche $1$ und Fläche $6$ liegen sich gegenüber.
 $7 - 2 = 5$.
 :::
 
-**Aufgabe 3** ★★ Im Netz oben tragen die Flächen $3$, $2$ und $1$ die Augenzahlen $6$, $2$ und $3$. Welche Augenzahlen haben die Flächen $5$, $4$ und $6$? (Gegenüber ergibt immer $7$.)
+**Aufgabe 3** ★★ Im Netz tragen die Flächen $3$, $2$ und $1$ die Augenzahlen $6$, $2$ und $3$. Welche Augenzahlen haben die Flächen $5$, $4$ und $6$? (Gegenüber ergibt immer $7$.)
+
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 200 150" width="200" role="img" aria-label="Würfelnetz in Kreuzform mit nummerierten Flächen 1 bis 6">
+  <g font-size="16" text-anchor="middle" fill="#2b3648" stroke="#3b5bdb" stroke-width="2">
+    <rect x="50" y="5" width="45" height="45" fill="#dbe4ff"/><rect x="5" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="50" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="95" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="140" y="50" width="45" height="45" fill="#dbe4ff"/><rect x="50" y="95" width="45" height="45" fill="#dbe4ff"/>
+    <g stroke="none"><text x="72" y="33">1</text><text x="27" y="78">2</text><text x="72" y="78">3</text><text x="117" y="78">4</text><text x="162" y="78">5</text><text x="72" y="123">6</text></g>
+  </g>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
 
 ```{math-exercise}
 #| label: k5-koerper-netz-8
@@ -221,6 +264,23 @@ Fläche eines Rechtecks: Seite mal Seite.
 
 **Aufgabe 3** ★★ Wie groß ist das Netz im Bild, wenn es flach auf dem Tisch liegt?
 
+<!-- zur-aufgabe -->
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 230 135" width="260" role="img" aria-label="Quadernetz: vier Rechtecke in einer Reihe, darüber und darunter je ein Rechteck; Maße a, b, c">
+  <g stroke="#3b5bdb" stroke-width="2" fill="#dbe4ff">
+    <rect x="10" y="10" width="60" height="40"/><rect x="10" y="50" width="60" height="30"/><rect x="70" y="50" width="40" height="30"/><rect x="110" y="50" width="60" height="30"/><rect x="170" y="50" width="40" height="30"/><rect x="10" y="80" width="60" height="40"/>
+  </g>
+  <g font-size="14" fill="#2b3648" text-anchor="middle">
+    <text x="40" y="69">a</text><text x="90" y="69">b</text><text x="140" y="69">a</text><text x="190" y="69">b</text>
+    <text x="40" y="34">a · b</text><text x="40" y="104">a · b</text><text x="223" y="69">c</text>
+  </g>
+  <path d="M216 50 L216 80 M213 50 L219 50 M213 80 L219 80" stroke="#2b3648" stroke-width="1.5" fill="none"/>
+</svg>
+</div>
+```
+<!-- /zur-aufgabe -->
+
 ```{math-exercise}
 #| label: k5-koerper-netz-12
 #| field-labels: Breite, Höhe
@@ -229,7 +289,7 @@ Fläche eines Rechtecks: Seite mal Seite.
 #|   b = 2..5
 #|   c = 2..6
 #|   bedingung: b < a
-Ein Quader hat die Maße $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Sein Netz wird wie im Bild oben gelegt.
+Ein Quader hat die Maße $a = {{a}}\,\text{cm}$, $b = {{b}}\,\text{cm}$ und $c = {{c}}\,\text{cm}$. Sein Netz wird wie im Bild gelegt.
 
 Breite des Netzes: _[{{2*a+2*b}}] cm
 Höhe des Netzes: _[{{2*b+c}}] cm
@@ -269,6 +329,25 @@ Wie breit ist das Netz? Ziehe diese Breite von $50\,\text{cm}$ ab.
 
 **Aufgabe 5** ★★ Umkehraufgabe
 
+<!-- zur-aufgabe -->
+::: {.callout-note collapse="true" appearance="minimal" icon="false" title="Bild noch einmal zeigen"}
+```{=html}
+<div class="skizze" style="text-align:center;margin:.6em 0">
+<svg viewBox="0 0 230 135" width="260" role="img" aria-label="Quadernetz: vier Rechtecke in einer Reihe, darüber und darunter je ein Rechteck; Maße a, b, c">
+  <g stroke="#3b5bdb" stroke-width="2" fill="#dbe4ff">
+    <rect x="10" y="10" width="60" height="40"/><rect x="10" y="50" width="60" height="30"/><rect x="70" y="50" width="40" height="30"/><rect x="110" y="50" width="60" height="30"/><rect x="170" y="50" width="40" height="30"/><rect x="10" y="80" width="60" height="40"/>
+  </g>
+  <g font-size="14" fill="#2b3648" text-anchor="middle">
+    <text x="40" y="69">a</text><text x="90" y="69">b</text><text x="140" y="69">a</text><text x="190" y="69">b</text>
+    <text x="40" y="34">a · b</text><text x="40" y="104">a · b</text><text x="223" y="69">c</text>
+  </g>
+  <path d="M216 50 L216 80 M213 50 L219 50 M213 80 L219 80" stroke="#2b3648" stroke-width="1.5" fill="none"/>
+</svg>
+</div>
+```
+:::
+<!-- /zur-aufgabe -->
+
 ```{math-exercise}
 #| label: k5-koerper-netz-14
 #| zufall: |
@@ -277,7 +356,7 @@ Wie breit ist das Netz? Ziehe diese Breite von $50\,\text{cm}$ ab.
 #|   c = 2..5
 #|   bedingung: b < a
 #|   w = 2*a + 2*b
-Das Netz eines Quaders ist ${{w}}\,\text{cm}$ breit (wie im Bild oben). Die Länge des Quaders ist $a = {{a}}\,\text{cm}$. Wie breit ist der Quader?
+Das Netz eines Quaders ist ${{w}}\,\text{cm}$ breit (wie im Bild). Die Länge des Quaders ist $a = {{a}}\,\text{cm}$. Wie breit ist der Quader?
 
 $b =$ _[{{b}}] cm
 #| loesung
