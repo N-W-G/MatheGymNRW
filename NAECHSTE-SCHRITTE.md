@@ -264,14 +264,11 @@ Offen (K9): Browser-Stichprobe K9 03-flaechen-quadrate nicht gefahren; Eingangst
 Ablauf je Thema: Autor → Prüfer (Sonnet, sparsam) → Nachbesserung → merge, `scripts/sidebar.py`; am Ende Gesamt-Render + `tools/native-pruefen.py` + Push.
 Noch offen neben K13: K11 (außer 05) um Lösungswege nachrüsten (mit Noah klären); `nachschlagen.qmd` hat keine Einträge zu Stammfunktion/Integral; Abtipp-Falle in älteren Potenz-Themen; Browser-/400-px-Sichtlauf K11–K13; CAS-Befehle mit „unsicher“ am Gerät prüfen.
 
-Stand 22.12. abends (Sitzung bei 95 % Nutzungslimit beendet)
+Stand 23.12.
 
-- Gemergt und gepusht: K12 und K13 (00 bis 08) komplett. Abitur-Seiten (09) sind ausgearbeitet,
-  Probeklausuren gibt es nur für den GK.
-- Offen: 08-koerper hat noch keinen Prüfer-Durchlauf. Kompletter `quarto render` +
-  `python tools/native-pruefen.py` mit ganz K13 (der letzte Gesamtlauf: 360 Seiten, 5023 Aufgaben,
-  0 Fehler, K13 darin nur teilweise).
-- Später: K11 (außer 05) mit Lösungswegen nachrüsten (mit Noah klären), Nachschlagen-Einträge
-  Stammfunktion/Integral, Abtipp-Falle bei Potenzen (K9/K10, zentral im Prüfer),
-  Sichtprüfung 400 px K11–K13, "unsicher"-Befehle am Taschenrechner prüfen,
-  Python-Musterlösungen teils nur mit CPython geprüft.
+- Klasse 5 bis 13 komplett, inklusive GK- und LK-Probeklausuren. K11 bis K13 haben die Lösungswege
+  Hand/Taschenrechner/Python. Abtipp-Falle zentral im Checker behoben (`tools/checker-patch/bauen.py`,
+  Prüfung in `tools/native-pruefen.py`). K11–K13 im Browser bei 400 px und alle Python-Zellen geprüft.
+- Offen: 400-px-Sichtlauf K5–K10 (seit den CSS-Änderungen in lernpfad/pyodide-interaktiv),
+  "unsicher"-Befehle am Taschenrechner am Gerät prüfen, "a) … b)"-Zeilen werden teils als Liste
+  dargestellt, KaTeX-Warnung wegen Euro-Zeichen in klasse-12/08-wahrscheinlichkeit/03.
