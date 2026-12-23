@@ -4,6 +4,8 @@ description: "Identisch, parallel, schneidend oder windschief."
 engine: markdown
 ---
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ## 1 · Parallel oder identisch
 
 Zwei Straßen nebeneinander oder dieselbe Straße? Zuerst schaust du auf die **Richtungsvektoren**. Sind sie Vielfache voneinander, entscheidet eine Punktprobe.
@@ -17,8 +19,11 @@ Richtungsvektoren kollinear: Setze den Stützpunkt von $h$ in $g$ ein.
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Identisch oder parallel?"}
 $g: \vec x = \begin{pmatrix}1\\2\\0\end{pmatrix} + r \cdot \begin{pmatrix}2\\-1\\1\end{pmatrix}$, $h: \vec x = \begin{pmatrix}5\\0\\3\end{pmatrix} + s \cdot \begin{pmatrix}-4\\2\\-2\end{pmatrix}$
+
+::: {.weg-hand}
+::: {.schrittweise titel="Identisch oder parallel?"}
+Gesucht: erst die Richtungen, dann die Punktprobe.
 
 ::: {.schritt frage="Sind die Richtungsvektoren kollinear?"}
 Ja: $\vec v = -2 \cdot \vec u$ in allen Zeilen.
@@ -28,6 +33,41 @@ Ja: $\vec v = -2 \cdot \vec u$ in allen Zeilen.
 $1 + 2r = 5$ liefert $r = 2$. Zeile 2: $2 - 2 = 0$ ✓. Zeile 3: $0 + 2 = 2 \ne 3$. Also **echt parallel**.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. {{< tr lgs "-4=2*k, 2=-k, -2=k" "k" >}} ergibt $k = -2$: Die Richtungsvektoren sind kollinear.
+2. Punktprobe: {{< tr lgs "1+2*r=5, 2-r=0, r=3" "r" menue=true >}}. Keine Lösung: echt parallel.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Die Richtungsvektoren sind schon als kollinear erkannt. Schreibe `lage(p, u, q)`: `"identisch"`, wenn der Stützpunkt `q` von $h$ auf $g$ liegt, sonst `"parallel"`. Es gilt $u_1 \\ne 0$.
+
+```{py-exercise}
+#| label: k11-ger-la-py-parallel
+def lage(p, u, q):
+    # Punktprobe
+    return "parallel"
+
+print(lage([1, 2, 0], [2, -1, 1], [5, 0, 3]))
+
+## TESTS ##
+assert lage([1, 2, 0], [2, -1, 1], [5, 0, 3]) == "parallel", "Beispiel oben"
+assert lage([1, 2, 0], [2, -1, 1], [5, 0, 2]) == "identisch", "r = 2"
+assert lage([0, 0, 0], [1, 1, 1], [2, 2, 3]) == "parallel", "Zeile 3 passt nicht"
+```
+::::
+:::: {.py-frei}
+Prüfe zuerst die Richtungen: Sind alle Quotienten gleich?
+
+```{pyodide-python}
+u = [3, 1, -2]
+v = [-9, -3, 6]
+print([v[i] / u[i] for i in range(3)])
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 
@@ -188,8 +228,11 @@ Richtungen nicht kollinear: $g$ und $h$ gleichsetzen.
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Gleichsetzen und prüfen"}
 $g: \vec x = \begin{pmatrix}1\\0\\2\end{pmatrix} + r \cdot \begin{pmatrix}1\\2\\1\end{pmatrix}$, $h: \vec x = \begin{pmatrix}6\\4\\1\end{pmatrix} + s \cdot \begin{pmatrix}-1\\2\\3\end{pmatrix}$
+
+::: {.weg-hand}
+::: {.schrittweise titel="Gleichsetzen und prüfen"}
+Gesucht: $r$ und $s$, die alle drei Gleichungen erfüllen.
 
 ::: {.schritt frage="Wie lauten die drei Gleichungen?"}
 I: $1 + r = 6 - s$; II: $2r = 4 + 2s$; III: $2 + r = 1 + 3s$
@@ -203,6 +246,47 @@ Aus II: $r = 2 + s$. In I: $3 + s = 6 - s$, also $s = 1{,}5$ und $r = 3{,}5$.
 $5{,}5 = 5{,}5$ ✓. Die Geraden **schneiden** sich.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Alle drei Gleichungen auf einmal: {{< tr lgs "1+r=6-s, 2*r=4+2*s, 2+r=1+3*s" "r,s" menue=true >}} ergibt $r = 3{,}5$ und $s = 1{,}5$. Gäbe es keine Lösung, wären die Geraden windschief.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `schneiden(p, u, q, v)` für Geraden, die **nicht** parallel sind: Löse die Zeilen 1 und 2 (Formel unten) und gib `"schneiden"` oder `"windschief"` zurück, je nachdem, ob Zeile 3 passt. Du darfst voraussetzen, dass `det` nicht null ist.
+
+```{py-exercise}
+#| label: k11-ger-la-py-schneiden
+def schneiden(p, u, q, v):
+    # Zeile 1 und 2: r*u - s*v = q - p
+    a, b = q[0] - p[0], q[1] - p[1]
+    det = -u[0] * v[1] + v[0] * u[1]
+    r = (-a * v[1] + v[0] * b) / det
+    s = (u[0] * b - u[1] * a) / det
+    # prüfe Zeile 3
+    return "schneiden"
+
+print(schneiden([1, 0, 2], [1, 2, 1], [6, 4, 1], [-1, 2, 3]))
+
+## TESTS ##
+assert schneiden([1, 0, 2], [1, 2, 1], [6, 4, 1], [-1, 2, 3]) == "schneiden", "Beispiel oben"
+assert schneiden([1, 0, 2], [1, 2, 1], [6, 4, 2], [-1, 2, 3]) == "windschief", "Zeile 3 passt nicht"
+assert schneiden([0, 0, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0]) == "windschief", "übereinander vorbei"
+```
+::::
+:::: {.py-frei}
+Die ersten beiden Gleichungen löst hier `sympy`. Setze die Werte selbst in die dritte ein.
+
+```{pyodide-python}
+import sympy
+r, s = sympy.symbols('r s')
+g1 = sympy.Eq(2 + r, 1 + 2*s)
+g2 = sympy.Eq(r, 3 - s)
+print(sympy.solve([g1, g2], [r, s]))
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 

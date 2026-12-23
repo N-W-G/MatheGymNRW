@@ -280,8 +280,11 @@ Exponenten addieren, nicht multiplizieren: $2^{-3+5} = 2^2 = 4$.
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Funktion aus zwei Werten"}
 Für $f(x) = a \cdot b^x$ gilt $f(0) = 5$ und $f(2) = 45$ mit $b > 0$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Funktion aus zwei Werten"}
+Gesucht: $a$ und $b$.
 
 ::: {.schritt frage="Was verrät f(0)?"}
 $f(0) = a \cdot b^0 = a$, also $a = 5$.
@@ -290,6 +293,11 @@ $f(0) = a \cdot b^0 = a$, also $a = 5$.
 ::: {.schritt frage="Und f(2)?"}
 $5 \cdot b^2 = 45$, also $b^2 = 9$ und $b = 3$.
 :::
+:::
+:::
+
+::: {.weg-tr}
+$a = 5$ liest du direkt ab. Dann: {{< tr solve "5*b^2=45 and b>0" b menue=true >}} liefert $b = 3$.
 :::
 
 ### Deine Aufgaben

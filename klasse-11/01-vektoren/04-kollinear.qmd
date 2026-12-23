@@ -4,6 +4,8 @@ description: "Parallele Vektoren erkennen und prüfen, ob Punkte auf einer Gerad
 engine: markdown
 ---
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ## 1 · Kollineare Vektoren
 
 Zwei Vektoren heißen **kollinear** (parallel), wenn der eine ein Vielfaches des anderen ist. Dann zeigen sie in dieselbe oder in die genau entgegengesetzte Richtung.
@@ -16,8 +18,11 @@ Steht in einer Zeile von $\vec a$ eine $0$, muss dort auch in $\vec b$ eine $0$ 
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Kollinear oder nicht?"}
 Prüfe, ob $\vec a = \begin{pmatrix} 2 \\ -3 \\ 4 \end{pmatrix}$ und $\vec b = \begin{pmatrix} -6 \\ 9 \\ -10 \end{pmatrix}$ kollinear sind.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Kollinear oder nicht?"}
+Gesucht: ein $r$, das in allen drei Zeilen passt.
 
 ::: {.schritt frage="Welches r folgt aus Zeile 1?"}
 $-6 = r \cdot 2$, also $r = -3$.
@@ -27,6 +32,44 @@ $-6 = r \cdot 2$, also $r = -3$.
 Zeile 2: $-3 \cdot (-3) = 9$ ✓. Zeile 3: $-3 \cdot 4 = -12 \ne -10$. Nicht kollinear.
 :::
 :::
+:::
+
+::: {.weg-tr}
+Alle drei Zeilen zusammen lösen: {{< tr lgs "-6=2*r, 9=-3*r, -10=4*r" "r" menue=true >}}. Das CAS meldet, dass es keine Lösung gibt: nicht kollinear.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `kollinear(a, b)`: `True`, wenn $\\vec b = r \\cdot \\vec a$ für ein $r$ gilt. Die erste Zahl von `a` ist nie null. Vergleiche mit einer kleinen Toleranz.
+
+```{py-exercise}
+#| label: k11-vek-ko-py-test
+def kollinear(a, b):
+    r = b[0] / a[0]
+    # prüfe r in den anderen Zeilen
+    return True
+
+print(kollinear([2, -3, 4], [-6, 9, -10]))
+
+## TESTS ##
+assert kollinear([2, -3, 4], [-6, 9, -10]) == False, "Zeile 3 passt nicht"
+assert kollinear([2, -3, 4], [-6, 9, -12]) == True, "r = -3"
+assert kollinear([3, 1, 0], [1, 1/3, 0]) == True, "r = 1/3 (Rundungsfehler beachten)"
+assert kollinear([1, 0, 2], [2, 1, 4]) == False, "Zeile 2 passt nicht"
+```
+::::
+:::: {.py-frei}
+Die Quotienten Zeile für Zeile. Sind sie alle gleich?
+
+```{pyodide-python}
+a = [4, 5, -2]
+b = [12, 15, -8]
+for x, y in zip(a, b):
+    print(y, ":", x, "=", y / x)
+```
+Bei Nullen in `a` geht das Teilen schief. Probiere es aus.
+::::
+:::::::
 
 ### Deine Aufgaben
 
@@ -160,8 +203,11 @@ Drei Punkte $A$, $B$, $C$ liegen auf einer Geraden, wenn $\overrightarrow{AB}$ u
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Liegen drei Punkte auf einer Geraden?"}
 $A(1 \mid 0 \mid 2)$, $B(3 \mid 2 \mid 1)$, $C(7 \mid 6 \mid -1)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Liegen drei Punkte auf einer Geraden?"}
+Gesucht: ob $\overrightarrow{AC}$ ein Vielfaches von $\overrightarrow{AB}$ ist.
 
 ::: {.schritt frage="Zwei Vektoren mit gemeinsamem Startpunkt?"}
 $\overrightarrow{AB} = \begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix}$, $\overrightarrow{AC} = \begin{pmatrix} 6 \\ 6 \\ -3 \end{pmatrix}$
@@ -170,6 +216,12 @@ $\overrightarrow{AB} = \begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix}$, $\overrighta
 ::: {.schritt frage="Gibt es ein passendes r?"}
 $\overrightarrow{AC} = 3 \cdot \overrightarrow{AB}$. Die Punkte liegen auf einer Geraden.
 :::
+:::
+:::
+
+::: {.weg-tr}
+1. {{< tr term "[3;2;1]-[1;0;2]" >}} und {{< tr term "[7;6;-1]-[1;0;2]" >}} liefern $\overrightarrow{AB}$ und $\overrightarrow{AC}$.
+2. {{< tr lgs "6=2*r, 6=2*r, -3=-r" "r" >}} ergibt $r = 3$. Es gibt ein passendes $r$, also liegen die Punkte auf einer Geraden.
 :::
 
 ### Deine Aufgaben
@@ -322,8 +374,11 @@ Jetzt wählst du das Werkzeug selbst: Verbindungsvektor, Vielfaches, Betrag, Mit
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Erst planen, dann rechnen"}
 Ein Ballon startet in $S(0 \mid 0 \mid 0)$ und treibt pro Minute um $\begin{pmatrix} 40 \\ 30 \\ 120 \end{pmatrix}$ (m). Wie weit ist er nach $5$ Minuten in Luftlinie vom Start entfernt?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Erst planen, dann rechnen"}
+Gesucht: erst der Ort, dann die Entfernung.
 
 ::: {.schritt frage="Wo ist er nach 5 Minuten?"}
 $5 \cdot \begin{pmatrix} 40 \\ 30 \\ 120 \end{pmatrix} = \begin{pmatrix} 200 \\ 150 \\ 600 \end{pmatrix}$
@@ -333,6 +388,43 @@ $5 \cdot \begin{pmatrix} 40 \\ 30 \\ 120 \end{pmatrix} = \begin{pmatrix} 200 \\ 
 $\sqrt{200^2 + 150^2 + 600^2} = \sqrt{422\,500} = 650$ m
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. Ort nach $5$ Minuten: {{< tr term "5*[40;30;120]" >}}
+2. Entfernung: {{< tr betrag "200,150,600" >}} ergibt $650$.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `minuten_bis(v, ziel)`: Nach wie vielen **ganzen** Minuten ist der Ballon (Start im Ursprung, Verschiebung `v` pro Minute, `v` ist nicht der Nullvektor) erstmals mindestens `ziel` Meter vom Start entfernt? Zähle mit `while` hoch.
+
+```{py-exercise}
+#| label: k11-vek-ko-py-ballon
+def minuten_bis(v, ziel):
+    t = 0
+    # erhöhe t, solange die Entfernung kleiner als ziel ist
+    return t
+
+print(minuten_bis([40, 30, 120], 1000))
+
+## TESTS ##
+assert minuten_bis([40, 30, 120], 650) == 5, "nach 5 Minuten genau 650 m"
+assert minuten_bis([40, 30, 120], 651) == 6, "erst nach 6 Minuten"
+assert minuten_bis([2, 3, 6], 50) == 8, "pro Minute 7 m"
+```
+::::
+:::: {.py-frei}
+Simuliere den Flug Minute für Minute. Hier ein anderer Ballon.
+
+```{pyodide-python}
+v = [20, 60, 90]
+for t in range(1, 6):
+    ort = [t * x for x in v]
+    print(t, "min:", ort)
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 

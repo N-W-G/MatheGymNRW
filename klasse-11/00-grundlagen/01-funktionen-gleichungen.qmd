@@ -301,8 +301,11 @@ Wo ist bei einer nach unten geöffneten Parabel der höchste Punkt?
 
 ### Vorgemacht
 
-::: {.schrittweise titel="pq-Formel"}
 Löse $2x^2 - 4x - 30 = 0$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="pq-Formel"}
+Gesucht: beide Lösungen.
 
 ::: {.schritt frage="Passt die Form schon?"}
 Nein, vor $x^2$ steht $2$. Durch $2$ teilen: $x^2 - 2x - 15 = 0$.
@@ -316,6 +319,41 @@ $p = -2$, $q = -15$
 $x_{1,2} = 1 \pm \sqrt{1 + 15} = 1 \pm 4$, also $x_1 = -3$ und $x_2 = 5$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+{{< tr solve "2x^2-4x-30=0" x menue=true >}} liefert $x = -3$ oder $x = 5$. Umformen musst du vorher nicht.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `loesungen(p, q)` für $x^2 + px + q = 0$. Gib die Lösungen als aufsteigend sortierte Liste zurück: zwei, eine oder keine.
+
+```{py-exercise}
+#| label: k11-grund-fg-py-pq
+def loesungen(p, q):
+    d = (p / 2) ** 2 - q   # Diskriminante
+    # unterscheide die drei Fälle
+    return []
+
+print(loesungen(-2, -15))
+
+## TESTS ##
+assert loesungen(-2, -15) == [-3, 5], "x^2 - 2x - 15: zwei Lösungen"
+assert loesungen(4, 4) == [-2], "x^2 + 4x + 4: genau eine Lösung"
+assert loesungen(0, 1) == [], "x^2 + 1 = 0 hat keine Lösung"
+```
+::::
+:::: {.py-frei}
+Die Diskriminante entscheidet, wie viele Lösungen es gibt. Ändere `q` und beobachte.
+
+```{pyodide-python}
+p = 6
+for q in [5, 9, 13]:
+    print("q =", q, "  Diskriminante:", (p / 2) ** 2 - q)
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 

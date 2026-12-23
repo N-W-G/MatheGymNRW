@@ -4,6 +4,8 @@ description: "Schnittpunkte, Spurpunkte und Sachaufgaben zu Geraden."
 engine: markdown
 ---
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ## 1 · Schnittpunkte berechnen
 
 Wenn sich zwei Geraden schneiden, willst du auch wissen, **wo**: Setze den gefundenen Parameter in eine der Gleichungen ein.
@@ -18,8 +20,11 @@ Schnittpunkt $S$:
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Wo schneiden sich g und h?"}
 $g: \vec x = \begin{pmatrix}0\\1\\2\end{pmatrix} + r \cdot \begin{pmatrix}2\\1\\0\end{pmatrix}$, $h: \vec x = \begin{pmatrix}4\\0\\5\end{pmatrix} + s \cdot \begin{pmatrix}1\\2\\-1\end{pmatrix}$
+
+::: {.weg-hand}
+::: {.schrittweise titel="Wo schneiden sich g und h?"}
+Gesucht: $r$ und $s$ für alle drei Zeilen.
 
 ::: {.schritt frage="Welche Gleichungen entstehen?"}
 I: $2r = 4 + s$; II: $1 + r = 2s$; III: $2 = 5 - s$
@@ -37,6 +42,49 @@ Kein Schnittpunkt: Die Geraden sind windschief. Ohne Probe in **allen** Zeilen d
 Dann gilt I: $10 = 10$ ✓ und $S(10 \mid 6 \mid 2)$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. {{< tr lgs "2*r=4+s, 1+r=2*s, 2=5-s" "r,s" menue=true >}} findet keine Lösung.
+2. Mit dem Stützpunkt $(7 \mid 0 \mid 5)$: {{< tr lgs "2*r=7+s, 1+r=2*s, 2=5-s" "r,s" >}} ergibt $r = 5$, $s = 3$.
+3. Punkt ausrechnen: {{< tr term "[0;1;2]+5*[2;1;0]" >}} ergibt $S$.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `suche(p, u, q, v)`: Probiere alle ganzen Zahlen $r$ und $s$ von $-10$ bis $10$. Gib den gemeinsamen Punkt als Liste zurück, oder `None`, wenn es unter diesen Werten keinen gibt.
+
+```{py-exercise}
+#| label: k11-ger-sp-py-suche
+def punkt(p, u, r):
+    return [p[i] + r * u[i] for i in range(3)]
+
+def suche(p, u, q, v):
+    for r in range(-10, 11):
+        for s in range(-10, 11):
+            pass   # vergleiche die beiden Punkte
+    return None
+
+print(suche([0, 1, 2], [2, 1, 0], [7, 0, 5], [1, 2, -1]))
+
+## TESTS ##
+assert suche([0, 1, 2], [2, 1, 0], [7, 0, 5], [1, 2, -1]) == [10, 6, 2], "Start bei (7|0|5)"
+assert suche([0, 1, 2], [2, 1, 0], [4, 0, 5], [1, 2, -1]) is None, "windschief"
+assert suche([0, 0, 0], [1, 1, 1], [4, 0, 0], [-1, 1, 1]) == [2, 2, 2], "Schnitt bei r = 2"
+```
+::::
+:::: {.py-frei}
+Das exakte Verfahren mit `sympy`: eine Liste mit allen drei Gleichungen. Eine leere Antwort heißt: keine Lösung.
+
+```{pyodide-python}
+import sympy
+r, s = sympy.symbols('r s')
+gl = [sympy.Eq(1 + r, 2 + s), sympy.Eq(r, 2*s), sympy.Eq(3, s + 1)]
+print(sympy.solve(gl, [r, s]))
+```
+Die Suche findet nur ganzzahlige Parameter im Bereich. `None` beweist also nicht, dass sich die Geraden nicht schneiden.
+::::
+:::::::
 
 ### Deine Aufgaben
 
@@ -172,8 +220,11 @@ In der Ebene ist eine Koordinate $0$:
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Spurpunkt berechnen"}
 Wo durchstößt $g: \vec x = \begin{pmatrix}1\\4\\6\end{pmatrix} + r \cdot \begin{pmatrix}2\\1\\-3\end{pmatrix}$ die $xy$-Ebene?
+
+::: {.weg-hand}
+::: {.schrittweise titel="Spurpunkt berechnen"}
+Gesucht: der Punkt mit $z = 0$.
 
 ::: {.schritt frage="Welche Koordinate ist null?"}
 $z = 0$: $6 - 3r = 0$, also $r = 2$.
@@ -183,6 +234,40 @@ $z = 0$: $6 - 3r = 0$, also $r = 2$.
 $r = 2$ einsetzen: $S(5 \mid 6 \mid 0)$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. {{< tr solve "6-3*r=0" r menue=true >}} liefert $r = 2$.
+2. {{< tr term "[1;4;6]+2*[2;1;-3]" >}} ergibt $S$.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `spurpunkt(p, u, k)`: Sie gibt den Punkt zurück, in dem die Koordinate mit dem Index `k` (0 = $x$, 1 = $y$, 2 = $z$) null ist, oder `None`, wenn $u_k = 0$ ist.
+
+```{py-exercise}
+#| label: k11-ger-sp-py-spur
+def spurpunkt(p, u, k):
+    # Sonderfall, dann r bestimmen
+    return p
+
+print(spurpunkt([1, 4, 6], [2, 1, -3], 2))
+
+## TESTS ##
+assert spurpunkt([1, 4, 6], [2, 1, -3], 2) == [5, 6, 0], "Beispiel oben"
+assert spurpunkt([1, 4, 6], [2, 1, -3], 0) == [0, 3.5, 7.5], "yz-Ebene"
+assert spurpunkt([1, 4, 6], [2, 0, -3], 1) is None, "parallel zur xz-Ebene"
+```
+::::
+:::: {.py-frei}
+Verfolge die $z$-Koordinate einer anderen Geraden. Wo wechselt das Vorzeichen?
+
+```{pyodide-python}
+for r in range(0, 6):
+    print("r =", r, "  z =", 9 - 2*r)
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 
@@ -302,8 +387,11 @@ Bewegung: $\vec x = \vec p + t \cdot \vec v$ mit der Zeit $t$.
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Treffen sich die beiden?"}
 Boot 1: $\vec x = \begin{pmatrix}0\\0\\0\end{pmatrix} + t \cdot \begin{pmatrix}3\\2\\0\end{pmatrix}$, Boot 2: $\vec x = \begin{pmatrix}12\\0\\0\end{pmatrix} + t \cdot \begin{pmatrix}-1\\2\\0\end{pmatrix}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Treffen sich die beiden?"}
+Gesucht: zuerst der Kreuzungspunkt, dann die Zeiten.
 
 ::: {.schritt frage="Wo kreuzen sich die Bahnen?"}
 $3r = 12 - s$ und $2r = 2s$ liefern $r = s = 3$: Punkt $(9 \mid 6 \mid 0)$.
@@ -313,6 +401,48 @@ $3r = 12 - s$ und $2r = 2s$ liefern $r = s = 3$: Punkt $(9 \mid 6 \mid 0)$.
 Beide sind zur Zeit $t = 3$ dort. Sie müssen ausweichen.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. Kreuzung mit zwei Parametern: {{< tr lgs "3*r=12-s, 2*r=2*s" "r,s" menue=true >}} ergibt $r = s = 3$.
+2. Beide Zeiten sind gleich: Die Boote sind gleichzeitig dort.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `kleinster_abstand(p, u, q, v)`: Beide Boote fahren mit **derselben** Zeit $t$. Suche für $t$ von $0$ bis $10$ in Schritten von $0{,}01$ den kleinsten Abstand.
+
+```{py-exercise}
+#| label: k11-ger-sp-py-abstand
+def abstand(p, u, q, v, t):
+    return sum((p[i] + t*u[i] - q[i] - t*v[i])**2 for i in range(3)) ** 0.5
+
+def kleinster_abstand(p, u, q, v):
+    bester = abstand(p, u, q, v, 0)
+    for i in range(1, 1001):
+        t = i / 100
+        # merke dir den kleineren Abstand
+    return bester
+
+print(kleinster_abstand([0, 0, 0], [3, 2, 0], [12, 0, 0], [-1, 2, 0]))
+
+## TESTS ##
+assert kleinster_abstand([0, 0, 0], [3, 2, 0], [12, 0, 0], [-1, 2, 0]) < 0.001, "Zusammenstoß bei t = 3"
+assert abs(kleinster_abstand([0, 0, 0], [1, 0, 0], [0, 4, 0], [1, 0, 0]) - 4) < 0.001, "immer 4 m auseinander"
+assert abs(kleinster_abstand([0, 0, 0], [1, 0, 0], [10, 3, 0], [-1, 0, 0]) - 3) < 0.001, "3 m Abstand beim Vorbeifahren"
+```
+::::
+:::: {.py-frei}
+Simuliere zwei andere Boote Minute für Minute.
+
+```{pyodide-python}
+for t in range(0, 7):
+    a = (2*t, t)
+    b = (10 - t, t + 1)
+    print("t =", t, "  Boot 1:", a, "  Boot 2:", b)
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 

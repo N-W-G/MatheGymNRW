@@ -4,6 +4,8 @@ description: "Vektoren addieren, subtrahieren, vervielfachen und als Linearkombi
 engine: markdown
 ---
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ## 1 · Vektoren addieren
 
 Zwei Verschiebungen nacheinander ergeben wieder eine Verschiebung: Man setzt die Pfeile aneinander und rechnet **koordinatenweise**.
@@ -14,8 +16,11 @@ $\vec a + \vec b = \begin{pmatrix} a_1 + b_1 \\ a_2 + b_2 \\ a_3 + b_3 \end{pmat
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Zwei Vektoren addieren"}
 Berechne $\begin{pmatrix} 2 \\ -5 \\ 1 \end{pmatrix} + \begin{pmatrix} 4 \\ 3 \\ -6 \end{pmatrix}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Zwei Vektoren addieren"}
+Gesucht: die Summe.
 
 ::: {.schritt frage="Was gehört zusammen?"}
 Gleiche Zeilen: $2 + 4$, $\;-5 + 3$, $\;1 + (-6)$.
@@ -24,6 +29,11 @@ Gleiche Zeilen: $2 + 4$, $\;-5 + 3$, $\;1 + (-6)$.
 ::: {.schritt frage="Ergebnis?"}
 $\begin{pmatrix} 6 \\ -2 \\ -5 \end{pmatrix}$
 :::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr term "[2;-5;1]+[4;3;-6]" >}} ergibt $[6;-2;-5]$. Das Semikolon trennt die Zeilen.
 :::
 
 ### Deine Aufgaben
@@ -182,8 +192,11 @@ $\vec a - \vec b = \begin{pmatrix} a_1 - b_1 \\ a_2 - b_2 \\ a_3 - b_3 \end{pmat
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Vektoren subtrahieren"}
 Berechne $\begin{pmatrix} 3 \\ -2 \\ 7 \end{pmatrix} - \begin{pmatrix} 5 \\ -6 \\ 1 \end{pmatrix}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Vektoren subtrahieren"}
+Gesucht: die Differenz.
 
 ::: {.schritt frage="Was passiert bei der mittleren Zeile?"}
 $-2 - (-6) = -2 + 6 = 4$.
@@ -192,6 +205,11 @@ $-2 - (-6) = -2 + 6 = 4$.
 ::: {.schritt frage="Alle Zeilen?"}
 $\begin{pmatrix} -2 \\ 4 \\ 6 \end{pmatrix}$
 :::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr term "[3;-2;7]-[5;-6;1]" >}} ergibt $[-2;4;6]$.
 :::
 
 ### Deine Aufgaben
@@ -348,8 +366,11 @@ $r \cdot \vec a = \begin{pmatrix} r \cdot a_1 \\ r \cdot a_2 \\ r \cdot a_3 \end
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Mit einer Zahl multiplizieren"}
 Berechne $-2 \cdot \begin{pmatrix} 4 \\ -1 \\ 3 \end{pmatrix}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Mit einer Zahl multiplizieren"}
+Gesucht: das Vielfache.
 
 ::: {.schritt frage="Welche Zahlen werden multipliziert?"}
 Jede Zeile mit $-2$.
@@ -358,6 +379,11 @@ Jede Zeile mit $-2$.
 ::: {.schritt frage="Ergebnis?"}
 $\begin{pmatrix} -8 \\ 2 \\ -6 \end{pmatrix}$
 :::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr term "-2*[4;-1;3]" >}} ergibt $[-8;2;-6]$.
 :::
 
 ### Deine Aufgaben
@@ -505,8 +531,11 @@ Hier kommen alle drei Rechenarten zusammen. Rechne „Punkt vor Strich“: erst 
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Vielfache zuerst"}
 Berechne $2\vec a - \vec b$ mit $\vec a = \begin{pmatrix} 1 \\ 3 \\ -2 \end{pmatrix}$ und $\vec b = \begin{pmatrix} 4 \\ -1 \\ 5 \end{pmatrix}$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Vielfache zuerst"}
+Gesucht: die Linearkombination.
 
 ::: {.schritt frage="Was zuerst?"}
 $2\vec a = \begin{pmatrix} 2 \\ 6 \\ -4 \end{pmatrix}$
@@ -516,6 +545,46 @@ $2\vec a = \begin{pmatrix} 2 \\ 6 \\ -4 \end{pmatrix}$
 $2\vec a - \vec b = \begin{pmatrix} -2 \\ 7 \\ -9 \end{pmatrix}$
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. Vektoren speichern: {{< tr speichern a "[1;3;-2]" >}} und {{< tr speichern b "[4;-1;5]" >}}
+2. Rechnen: {{< tr term "2*a-b" >}} ergibt $[-2;7;-9]$.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `linear(r, a, s, b)`: Sie gibt $r \\cdot \\vec a + s \\cdot \\vec b$ als Liste zurück. Vektoren sind Listen mit drei Zahlen.
+
+```{py-exercise}
+#| label: k11-vek-re-py-linear
+def linear(r, a, s, b):
+    ergebnis = []
+    for i in range(3):
+        # berechne Zeile i und hänge sie an
+        pass
+    return ergebnis
+
+print(linear(2, [1, 3, -2], -1, [4, -1, 5]))
+
+## TESTS ##
+assert linear(2, [1, 3, -2], -1, [4, -1, 5]) == [-2, 7, -9], "2a - b"
+assert linear(1, [1, 2, 3], 1, [3, 2, 1]) == [4, 4, 4], "a + b"
+assert linear(0, [7, 7, 7], 3, [1, 0, -1]) == [3, 0, -3], "nur 3b"
+```
+::::
+:::: {.py-frei}
+Python rechnet mit Listen nicht wie mit Vektoren. Sieh dir an, was `+` macht und wie man Zeile für Zeile rechnet.
+
+```{pyodide-python}
+a = [6, 0, 2]
+b = [1, 1, 1]
+print("a + b:", a + b)          # hängt nur aneinander!
+for x, y in zip(a, b):
+    print(x, "+", y, "=", x + y)
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 
