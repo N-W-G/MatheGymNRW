@@ -66,6 +66,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       genUnavailable: 'AI exercises are not available on this page.', genFailed: 'The AI could not create a working exercise. Please try again.',
       showNav: 'Show navigation', hideNav: 'Hide navigation', showToc: 'Show table of contents', hideToc: 'Hide table of contents',
       numOnly: 'Please enter the result as a number, not a calculation.',
+      numDigits: 'Write the number with digits, for example 12.',
       achOf: (a, b) => `${a} of ${b}`,
       testTitle: 'Test – like a class exam',
       testIntro: 'No hints, no solutions, no checking in between. Answer everything and submit at the end – after that nothing can be changed and you get your grade.',
@@ -138,6 +139,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       genUnavailable: 'KI-Aufgaben sind auf dieser Seite nicht verfügbar.', genFailed: 'Die KI konnte keine funktionierende Aufgabe erstellen. Bitte noch einmal versuchen.',
       showNav: 'Navigation einblenden', hideNav: 'Navigation ausblenden', showToc: 'Inhaltsverzeichnis einblenden', hideToc: 'Inhaltsverzeichnis ausblenden',
       numOnly: 'Gib das Ergebnis als Zahl ein, nicht als Rechnung.',
+      numDigits: 'Schreib die Zahl mit Ziffern, zum Beispiel 12.',
       achOf: (a, b) => `${a} von ${b}`,
       testTitle: 'Test – wie eine Klassenarbeit',
       testIntro: 'Keine Hinweise, keine Lösungen, kein Prüfen zwischendurch. Beantworte alles und gib den Test am Ende ab – danach kannst du nichts mehr ändern und bekommst deine Note.',
@@ -753,6 +755,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
 
   // math-exercise erwartet Dezimalpunkte. Auf deutschen Seiten wird „2,5“ vor dem Prüfen zu „2.5“ und
   // „2 400 060“ zu „2400060“ (nicht bei mode: set, dort trennt das Komma die Elemente).
+  const VORSATZ = /^[a-zA-Z](_?\d|[₁₂₃])?['′]*(\(\s*[a-z0-9-]*\s*\))?\s*=\s*(?=\S)/;
   function decimalComma(cell) {
     if (lang !== 'de' || !cell || cell.dataset.mode === 'set') return;
     for (const inp of cell.querySelectorAll('input, textarea')) {
@@ -760,6 +763,8 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       // Tausendertrennung „2 400 060“ / „2.400.060“ entfernen (nur bei ganzen Zahlen in Dreiergruppen)
       if (/^-?\d{1,3}([ .  ]\d{3})+$/.test(v)) v = v.replace(/[ .  ]/g, '');
       v = v.replace(/(\d),(?=\d)/g, '$1.');
+      // „x = 5“, „x1=5“, „f'(x)=2x“: So steht es im Heft, geprüft wird nur die rechte Seite
+      if (inp.dataset.answer && !inp.dataset.answer.includes('=')) v = v.replace(VORSATZ, '');
       if (v !== inp.value) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
     }
   }
@@ -778,7 +783,8 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       note.setAttribute('role', 'status');
       cell.querySelector('.math-exercise-controls').after(note);
     }
-    note.textContent = `✏️ ${T.numOnly}`;
+    const wort = /^[a-zäöüß ]{3,}$/i.test(bad[0].value.trim());
+    note.textContent = `✏️ ${wort ? T.numDigits : T.numOnly}`;
     bad[0].focus();
     return false;
   }
@@ -884,7 +890,10 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       knopf.setAttribute('aria-label', `${h.textContent.trim()} auf- oder zuklappen`);
       const stand = document.createElement('span');
       stand.className = 'lp-etappe-stand';
-      h.append(knopf, stand);
+      const titel = document.createElement('span');   // sonst zerlegt Flexbox Text und Formel in Spalten
+      titel.className = 'lp-etappe-titel';
+      titel.append(...h.childNodes);
+      h.append(knopf, titel, stand);
       const e = { sec, knopf, stand, cells: cells.filter(c => inhalt.contains(c.el)) };
       etappen.push(e);
       h.addEventListener('click', (ev) => { if (!ev.target.closest('a')) etappeSetzen(e, istZu(e)); });
@@ -1967,6 +1976,29 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     });
   }
 
+  // Schließende Klammer eines Punkts „(1 | ▢)“ nie allein in die nächste Zeile
+  function setupKlammern() {
+    for (const inp of document.querySelectorAll('.math-exercise-question input.math-input')) {
+      const n = inp.nextSibling;
+      if (!n || inp.parentElement.classList.contains('lp-klammer')) continue;   // schon eingepackt
+      const mo = n.querySelector && n.querySelector('math');
+      const zeichen = (mo ? mo.textContent.split('\n')[0] : n.textContent).trim();
+      if (!zeichen.startsWith(')') || zeichen.length > 3) continue;
+      const huelle = document.createElement('span');
+      huelle.className = 'lp-klammer';
+      huelle.style.whiteSpace = 'nowrap';
+      inp.before(huelle);
+      huelle.append(inp, n);
+    }
+  }
+  // Varianten und Formeln werden erst nachträglich eingesetzt, deshalb beobachten
+  function beobachteKlammern() {
+    setupKlammern();
+    for (const q of document.querySelectorAll('.math-exercise-question')) {
+      new MutationObserver(() => setupKlammern()).observe(q, { childList: true, subtree: true });
+    }
+  }
+
   setupMenu();
   applyView();
   setupKeys();
@@ -1980,6 +2012,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
   setupKarten();
   setupEtappen();
   setupKurzeFelder();
+  beobachteKlammern();
   if (stufeVon(here)) document.body.classList.add(`lp-stufe-${stufeVon(here)}`);
   applyView();
   refreshExercises();

@@ -87,10 +87,10 @@ L += [(V + '03-laenge-mittelpunkt', 2, fig(r.bild('Strecke AB im Raum mit Mittel
 
 # ---- K11 Ableitung, Kurvendiskussion ----
 A = 'klasse-11/04-ableitung/03-ableitungsregeln'
-L += [(A, 1, plot('-3, 3, -5, 8', ['f(x) = x^3', 'g(x) = 3*x^2'], 'Die blaue Funktion $x^3$ und ihre Ableitung $3x^2$: Der Wert von $g$ ist die Steigung von $f$ an derselben Stelle.')),
-      (A, 2, plot('-3, 3, -6, 8', ['f(x) = x^3 - 3x', 'g(x) = 3*x^2 - 3'], 'Jeder Summand wird für sich abgeleitet. Wo $g = 0$ ist, hat $f$ eine waagrechte Tangente.')),
+L += [(A, 1, plot('-3, 3, -5, 8', ['f(x) = x^3', 'g(x) = 3*x^2'], 'Blau: $f(x) = x^3$. Orange: ihre Ableitung $f'(x) = 3x^2$. Die Höhe der orangen Kurve ist die Steigung der blauen an derselben Stelle.')),
+      (A, 2, plot('-3, 3, -6, 8', ['f(x) = x^3 - 3x', 'g(x) = 3*x^2 - 3'], 'Blau: $f(x) = x^3 - 3x$. Orange: $f'(x) = 3x^2 - 3$. Jeder Summand wird für sich abgeleitet. Wo die orange Kurve die $x$-Achse trifft, hat die blaue eine waagrechte Tangente.')),
       ('klasse-11/05-kurvendiskussion/03-untersuchung', 1, plot('-4, 4, -8, 8', ['f(x) = 0,5x^3 - 3x', 'g(x) = 1,5x^2 - 3'],
-        'Vergleiche: Nullstellen von $g$ liegen unter den Extrempunkten von $f$, der Scheitel von $g$ unter dem Wendepunkt.'))]
+        'Blau ist $f$, orange $g = f'$. Vergleiche: Nullstellen von $g$ liegen unter den Extrempunkten von $f$, der Scheitel von $g$ unter dem Wendepunkt.'))]
 
 # ---- K11 Geraden ----
 G = 'klasse-11/06-geraden/'
@@ -224,8 +224,8 @@ L += [(r13 + '01-produkt-kette', 2, fig(bild(380, 170, 'Rechteck mit den Seiten 
         [text((25, 40), 'x', 18, italic=True), pfeil((42, 40), (90, 40)), rect(95, 20, 80, 40, LIGHT), text((135, 40), 'innen', 14, BL, bold=True), pfeil((180, 40), (228, 40)),
          rect(233, 20, 80, 40, OR_H, OR), text((273, 40), 'außen', 14, OR, bold=True), pfeil((318, 40), (355, 40)), text((368, 40), 'y', 18, italic=True)]),
         'Kettenregel: Ableitung außen (an der Stelle „innen“) **mal** Ableitung innen.')),
-      (r13 + '02-ln-potenzen', 1, plot('-1, 8, -4, 5', ['f(x) = ln(x)', 'g(x) = 1/x'], 'Je größer $x$, desto flacher verläuft $\\ln x$. Genau das beschreibt die Ableitung $\\frac1x$.')),
-      (r13 + '02-ln-potenzen', 2, plot('-1, 9, -1, 4', ['f(x) = sqrt(x)', 'g(x) = 0,5x^(-0,5)'], '$\\sqrt x = x^{1/2}$: Die Potenzregel gilt auch hier. Bei $0$ wird die Steigung unendlich groß.')),
+      (r13 + '02-ln-potenzen', 1, plot('-1, 8, -4, 5', ['f(x) = ln(x)', 'g(x) = 1/x'], 'Je größer $x$, desto flacher verläuft $\\ln x$. Genau das beschreibt die Ableitung $\\frac1x$ (orange; blau ist $\\ln x$).')),
+      (r13 + '02-ln-potenzen', 2, plot('-1, 9, -1, 4', ['f(x) = sqrt(x)', 'g(x) = 0,5x^(-0,5)'], '$\\sqrt x = x^{1/2}$: Die Potenzregel gilt auch hier (blau: $\sqrt x$, orange: die Ableitung). Bei $0$ wird die Steigung unendlich groß.')),
       ('klasse-13/06-umkehrfunktionen/02-ableitung', 1, plot('-5, 6, -4, 6', ['f(x) = exp(x)', 'g(x) = ln(x)', 'h(x) = x'], 'Spiegeln an $y = x$ vertauscht $\\Delta x$ und $\\Delta y$. Aus der Steigung $m$ wird $\\frac1m$.'))]
 M = 'klasse-13/07-modellieren/01-begrenztes-wachstum'
 L += [(M, 1, plot('-1, 12, -10, 120', ['f(x) = 20 + 8x', 'g(x) = 20*1,2^x', 'h(x) = 100 - 80*exp(-0,3x)'], 'Gleicher Start, drei Verläufe: gleichmäßig, immer schneller, immer langsamer bis zur Schranke.')),

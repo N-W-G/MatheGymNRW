@@ -68,7 +68,7 @@ L += [(E + '03-halbwertszeit', 1, plot('-1, 10, -5, 45', ['f(x) = a*2^(x/d) | a 
       (E + '06-anwendungen', 1, plot('-1, 14, -10, 110', ['f(x) = a*q^x | a = 20, q = 1.15', 'g(x) = 2*a | a = 20'],
        'Die Verdopplungszeit liest du dort ab, wo der Graph den doppelten Startwert erreicht.', 'f')),
       (E + '06-anwendungen', 2, plot('-1, 16, -10, 140', ['f(x) = 5*1.4^x', 'g(x) = 100 - 95*0.7^x'],
-       'Am Anfang sehen sich beide ähnlich. Das exponentielle Wachstum $f$ schießt davon, das begrenzte $g$ nähert sich $100$.')),
+       'Am Anfang sehen sich beide ähnlich. Das exponentielle Wachstum $f$ (blau) schießt davon, das begrenzte $g$ (orange) nähert sich $100$.')),
       ]
 
 D = 'klasse-5/07-dreisatz/02-dreisatz'

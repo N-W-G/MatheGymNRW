@@ -180,7 +180,13 @@ local function fuelle(vorlage, env, label)
       expr = expr or inhalt
       local v = eval(compile(expr, label .. " {{" .. expr .. "}}"), env, label .. " {{" .. expr .. "}}")
       local art = tiefe > 0 and "antwort" or (inMathe and "mathe" or "text")
-      out[#out + 1] = formatiere(v, art, tonumber(stellen))
+      local text = formatiere(v, art, tonumber(stellen))
+      -- „1x“ schreibt niemand: Vorfaktor 1 bzw. −1 direkt vor einer Variablen weglassen (nur in Formeln)
+      if art == "mathe" and not stellen and (v == 1 or v == -1) then
+        local danach = vorlage:sub(j + 2)
+        if danach:match("^%s*[xyabt]%f[%A]") or danach:match("^%(x") then text = v == 1 and "" or "-" end
+      end
+      out[#out + 1] = text
       i = j + 2
     else
       if c == "\\" then

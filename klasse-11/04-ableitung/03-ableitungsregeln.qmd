@@ -28,7 +28,7 @@ g(x) = 3*x^2
 ```
 
 ::: {.lp-bild}
-Die blaue Funktion $x^3$ und ihre Ableitung $3x^2$: Der Wert von $g$ ist die Steigung von $f$ an derselben Stelle.
+Blau: $f(x) = x^3$. Orange: ihre Ableitung $f'(x) = 3x^2$. Die Höhe der orangen Kurve ist die Steigung der blauen an derselben Stelle.
 :::
 
 <!-- /bild:ab-1 -->
@@ -209,7 +209,7 @@ g(x) = 3*x^2 - 3
 ```
 
 ::: {.lp-bild}
-Jeder Summand wird für sich abgeleitet. Wo $g = 0$ ist, hat $f$ eine waagrechte Tangente.
+Blau: $f(x) = x^3 - 3x$. Orange: $f'(x) = 3x^2 - 3$. Jeder Summand wird für sich abgeleitet. Wo die orange Kurve die $x$-Achse trifft, hat die blaue eine waagrechte Tangente.
 :::
 
 <!-- /bild:ab-2 -->

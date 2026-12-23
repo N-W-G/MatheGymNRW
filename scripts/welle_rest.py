@@ -119,9 +119,9 @@ def punkte(gruppen, je, rest, label):
 
 
 def waage(links, rechts, label):
-    out = [poly([(190, 80), (170, 130), (210, 130)], TX, '#ced4da', 1.8), line((60, 80), (320, 80), TX, 4)]
-    for x0, teile in ((65, links), (235, rechts)):
-        x = x0
+    out = [poly([(190, 80), (170, 130), (210, 130)], TX, '#ced4da', 1.8), line((30, 80), (350, 80), TX, 4)]
+    for mitte, teile in ((105, links), (275, rechts)):
+        x = mitte - (sum((34 if t == 'x' else 24) + 4 for t in teile) - 4) / 2
         for t in teile:
             w = 34 if t == 'x' else 24
             out += [rect(x, 78 - w, w, w, OR_H if t == 'x' else LIGHT, OR if t == 'x' else BL, 1.8), text((x + w / 2, 78 - w / 2), t, 14, bold=True)]
