@@ -1,10 +1,187 @@
 ---
-title: "Die p-q-Formel"
-description: "Quadratische Gleichungen in Normalform mit der p-q-Formel lösen; Diskriminante und Anzahl der Lösungen."
+title: "Grafisch lösen und p-q-Formel"
+description: "Quadratische Gleichungen am Graphen und mit der p-q-Formel lösen; Diskriminante und Anzahl der Lösungen."
 engine: markdown
 ---
 
-Quadratische Ergänzung funktioniert immer – aber sie ist umständlich. Die **p-q-Formel** macht daraus ein festes Rezept:
+Was hat eine quadratische Gleichung mit einer Parabel zu tun? Zuerst siehst du dir die Lösungen am Graphen an,
+danach lernst du die Formel, mit der du sie ausrechnest.
+
+## 1 · Grafisch: Wo schneidet die Parabel die x-Achse?
+
+Die Lösungen von $x^2 + px + q = 0$ sind genau die **Nullstellen** der Parabel $f(x) = x^2 + px + q$ – also die Stellen,
+an denen sie die $x$-Achse schneidet. Wie oft das passiert, verrät der Scheitelpunkt.
+
+::: {.merke}
+Für die nach oben geöffnete Parabel $f(x) = x^2 + px + q$ gilt:
+
+- Scheitel **unter** der $x$-Achse: zwei Schnittpunkte, **zwei** Lösungen
+- Scheitel **auf** der $x$-Achse: ein Berührpunkt, **eine** Lösung
+- Scheitel **über** der $x$-Achse: **keine** Lösung
+
+Scheitelpunkt: $x_S = -\frac{p}{2}$ und $y_S = f(x_S)$
+:::
+
+Verändere $p$ und $q$ und beobachte, wann die Parabel die Achse trifft.
+
+```{plotter}
+#| bereich: -8, 8, -6, 10
+#| hoehe: 380
+#| parameter: f
+f(x) = x^2 + p*x + q | p = -2, q = -3
+```
+
+### Vorgemacht
+
+::: {.schrittweise titel="Nullstellen und Scheitel"}
+Untersuche $f(x) = x^2 - 6x + 5$.
+
+::: {.schritt frage="Wo liegt der Scheitelpunkt?"}
+**Scheitel:** $x_S = -\frac{p}{2} = 3$ und $y_S = f(3) = 9 - 18 + 5 = -4$. Also $S(3 \mid -4)$.
+:::
+
+::: {.schritt frage="Wie oft trifft die Parabel die x-Achse?"}
+Der Scheitel liegt **unter** der $x$-Achse ($y_S < 0$), die Parabel ist nach oben geöffnet: zwei Schnittpunkte.
+:::
+
+::: {.schritt frage="Wo liest du sie ab?"}
+Im Graphen schneidet die Parabel die Achse bei $x_1 = 1$ und $x_2 = 5$.
+**Probe:** $f(1) = 1 - 6 + 5 = 0$ ✓ und $f(5) = 25 - 30 + 5 = 0$ ✓
+:::
+:::
+
+### Deine Aufgaben
+
+**Aufgabe 1** ★ Scheitelpunkt
+
+```{math-exercise}
+#| label: k9-qgl-gr-1
+#| field-labels: xS, yS
+#| zufall: |
+#|   m = -6..6
+#|   bedingung: m != 0
+#|   k = 1..6
+#|   p = -2*m
+#|   q = m*m - k*k
+#|   bedingung: q != 0
+#|   sp = p < 0 and "-" or "+"
+#|   sq = q < 0 and "-" or "+"
+Bestimme den Scheitelpunkt $S(x_S \mid y_S)$ der Parabel $f(x) = x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}}$.
+
+$x_S =$ _[{{m}}]
+
+$y_S =$ _[{{-k*k}}]
+#| loesung
+$x_S = -\frac{p}{2} = {{m}}$. Einsetzen: $y_S = f({{m}}) = {{m*m}} + ({{p*m}}) + ({{q}}) = {{-k*k}}$.
+```
+
+::: {.hint}
+Die $x$-Koordinate ist $-\frac{p}{2}$. Setze sie in $f$ ein, um $y_S$ zu bekommen.
+:::
+
+**Aufgabe 2** ★ Wie viele Schnittpunkte?
+
+```{math-exercise}
+#| label: k9-qgl-gr-2
+#| field-labels: Anzahl
+#| zufall: |
+#|   d = -6..6
+#|   e = {-9, -4, -1, 0, 2, 5, 8}
+#|   sd = d < 0 and "+" or "-"
+#|   se = e < 0 and "-" or "+"
+#|   n = e < 0 and 2 or (e == 0 and 1 or 0)
+#|   bedingung: d != 0
+Wie oft schneidet oder berührt die Parabel $f(x) = (x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$ die $x$-Achse?
+
+Anzahl gemeinsamer Punkte: _[{{n}}]
+#| loesung
+Scheitelpunkt: $S({{d}} \mid {{e}})$. Die Parabel ist nach oben geöffnet. {{e < 0 and "Der Scheitel liegt unter der x-Achse: zwei Schnittpunkte." or (e == 0 and "Der Scheitel liegt auf der x-Achse: sie wird berührt (ein Punkt)." or "Der Scheitel liegt über der x-Achse: kein gemeinsamer Punkt.")}} Anzahl: ${{n}}$.
+```
+
+::: {.hint}
+Lies den Scheitelpunkt ab. Die Parabel öffnet nach oben: Liegt der Scheitel unter, auf oder über der Achse?
+:::
+
+**Aufgabe 3** ★★ Nullstellen aus der Scheitelpunktform
+
+```{math-exercise}
+#| label: k9-qgl-gr-3
+#| field-labels: kleinere Lösung, größere Lösung
+#| zufall: |
+#|   d = -6..6
+#|   k = 1..6
+#|   bedingung: d != 0
+#|   sd = d < 0 and "+" or "-"
+Bestimme die Nullstellen von $f(x) = (x {{sd}} {{abs(d)}})^2 - {{k*k}}$.
+
+Kleinere Lösung $x_1 =$ _[{{d - k}}]
+
+Größere Lösung $x_2 =$ _[{{d + k}}]
+#| loesung
+$f(x) = 0$: $(x {{sd}} {{abs(d)}})^2 = {{k*k}}$, also $x {{sd}} {{abs(d)}} = \pm {{k}}$ und $x = {{d}} \pm {{k}}$. Also $x_1 = {{d - k}}$ und $x_2 = {{d + k}}$ – symmetrisch um $x_S = {{d}}$.
+```
+
+::: {.hint}
+Setze $f(x) = 0$ und ziehe die Wurzel – ohne etwas auszumultiplizieren.
+:::
+
+**Aufgabe 4** ★★ Symmetrie nutzen
+
+```{math-exercise}
+#| label: k9-qgl-gr-4
+#| field-labels: xS, yS
+#| zufall: |
+#|   r1 = -8..2
+#|   r2 = 2..9
+#|   bedingung: r1 < r2
+#|   bedingung: r1 != 0
+#|   bedingung: (r1 + r2) % 2 == 0
+#|   xs = (r1 + r2)/2
+#|   ys = -((r2 - r1)/2)*((r2 - r1)/2)
+#|   sa = r1 < 0 and "+" or "-"
+#|   sb = r2 < 0 and "+" or "-"
+Die Parabel $f(x) = (x {{sa}} {{abs(r1)}})(x - {{r2}})$ hat die Nullstellen ${{r1}}$ und ${{r2}}$. Der Scheitelpunkt liegt in der Mitte zwischen den Nullstellen. Bestimme ihn.
+
+$x_S =$ _[{{xs}}]
+
+$y_S =$ _[{{ys}}]
+#| loesung
+$x_S = \frac{ {{r1}} + {{r2}} }{2} = {{xs}}$. Einsetzen: $f({{xs}}) = ({{xs - r1}}) \cdot ({{xs - r2}}) = {{ys}}$.
+```
+
+::: {.hint}
+Die Parabel ist symmetrisch. Der Scheitel liegt genau in der Mitte der beiden Nullstellen.
+:::
+
+**Aufgabe 5** ★★★ 💶 Gewinn einer Schülerfirma
+
+```{math-exercise}
+#| label: k9-qgl-gr-5
+#| field-labels: untere Grenze, obere Grenze, bester Preis
+#| zufall: |
+#|   r1 = 2..5
+#|   r2 = 8..14
+#|   bedingung: (r1 + r2) % 2 == 0
+#|   s = r1 + r2
+#|   c = r1*r2
+Eine Schülerfirma verkauft selbstgemachte Seifen. Bei einem Preis von $x$ Euro pro Stück ist der Tagesgewinn $G(x) = -x^2 + {{s}}x - {{c}}$ (in Euro). Ab welchem Preis macht die Firma keinen Verlust mehr, bis zu welchem Preis höchstens? Und bei welchem Preis ist der Gewinn am größten?
+
+Untere Grenze in €: _[{{r1}}]
+
+Obere Grenze in €: _[{{r2}}]
+
+Bester Preis in €: _[{{s/2}}]
+#| loesung
+$G(x) = 0$: Mal $-1$: $x^2 - {{s}}x + {{c}} = 0$, also $x = {{s/2}} \pm {{(r2 - r1)/2}}$ mit $x_1 = {{r1}}$ und $x_2 = {{r2}}$. Zwischen den Nullstellen ist $G > 0$. Der größte Gewinn liegt am Scheitel, in der Mitte: $x = {{s/2}}$ €.
+```
+
+::: {.hint}
+Gewinn $0$ bedeutet $G(x) = 0$. Der höchste Punkt der nach unten geöffneten Parabel liegt zwischen den Nullstellen.
+:::
+
+## 2 · Normalform, p, q und Diskriminante
+
+Am Graphen kann man Lösungen oft nur ungefähr ablesen, und quadratische Ergänzung ist umständlich. Die **p-q-Formel** macht daraus ein festes Rezept:
 Du liest nur zwei Zahlen ab und setzt sie ein.
 
 ::: {.merke}
@@ -16,7 +193,7 @@ Der Term unter der Wurzel heißt **[Diskriminante]{.begriff}** $D = \left(\frac{
 
 **Mitternachtsformel** (allgemein, mit Vorfaktor): $ax^2 + bx + c = 0$
 
-$$x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+$$x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac} }{2a}$$
 
 Ihre Diskriminante ist $D = b^2 - 4ac$ – dieselben Fälle: $D > 0$ zwei, $D = 0$ eine, $D < 0$ keine Lösung.
 Für $a = 1$ sind $b = p$ und $c = q$: Beide Formeln liefern dasselbe.
@@ -27,14 +204,14 @@ Wege ohne Formel – Wurzelziehen, Ausklammern, Vieta, binomische Formeln. Prüf
 
 Bei zwei Lösungen: kleinere zuerst eingeben.
 
-## 1 · Normalform, p, q und Diskriminante
-
 Bevor du einsetzt, brauchst du $p$, $q$ und die Diskriminante $D$. Sie verrät dir sofort, **wie viele** Lösungen es gibt.
 
 ::: {.merke}
 - $D > 0$: zwei Lösungen
 - $D = 0$: eine Lösung ($x = -\frac{p}{2}$)
 - $D < 0$: keine Lösung
+
+Am Graphen: Der Scheitelpunkt liegt bei $y_S = -D$.
 :::
 
 ### Vorgemacht
@@ -61,7 +238,7 @@ Die Formel gilt für $x^2 + px + q = 0$. Steht dort „$-4x$“, dann ist $p$ ne
 
 ### Deine Aufgaben
 
-**Aufgabe 1** ★ $p$ und $q$ ablesen
+**Aufgabe 6** ★ $p$ und $q$ ablesen
 
 ```{math-exercise}
 #| label: k9-qgl-pq-1
@@ -86,7 +263,7 @@ $p = {{p}}$ (Zahl vor $x$ samt Vorzeichen), $q = {{q}}$ (Zahl ohne $x$ samt Vorz
 Das Vorzeichen gehört zur Zahl dahinter. „$- 6x$“ bedeutet $p = -6$.
 :::
 
-**Aufgabe 2** ★ Diskriminante und Anzahl
+**Aufgabe 7** ★ Diskriminante und Anzahl
 
 ```{math-exercise}
 #| label: k9-qgl-pq-4
@@ -113,7 +290,7 @@ $D = \left(\frac{ {{p}} }{2}\right)^2 - ({{q}}) = {{p*p/4}} - ({{q}}) = {{D}}$. 
 Halbiere $p$, quadriere, ziehe $q$ ab. Achte auf die Klammern bei negativen Zahlen.
 :::
 
-**Aufgabe 3** ★★ Erst in Normalform bringen
+**Aufgabe 8** ★★ Erst in Normalform bringen
 
 ```{math-exercise}
 #| label: k9-qgl-pq-6
@@ -135,7 +312,7 @@ ${{c}}$ subtrahieren: $x^2 + {{a}}x - {{c}} = 0$. Also $p = {{a}}$ und $q = {{-c
 In der Normalform steht rechts $0$. Rechne auf beiden Seiten das Gleiche.
 :::
 
-**Aufgabe 4** ★★ ⚽ Wird die Höhe erreicht?
+**Aufgabe 9** ★★ ⚽ Wird die Höhe erreicht?
 
 ```{math-exercise}
 #| label: k9-qgl-pq-7
@@ -157,7 +334,7 @@ $p = -2$, $q = {{H/5}}$: $D = (-1)^2 - {{H/5}} = {{D}}$. {{D < 0 and "Negativ: d
 Zwei Zeitpunkte bedeuten: Der Ball fliegt an dieser Höhe zweimal vorbei, hoch und runter.
 :::
 
-## 2 · Die p-q-Formel anwenden
+## 3 · Die p-q-Formel anwenden
 
 ### Vorgemacht
 
@@ -196,7 +373,7 @@ Unter der Wurzel steht $9 > 0$, also gibt es zwei Lösungen. Achte auf die Klamm
 
 ### Deine Aufgaben
 
-**Aufgabe 5** ★ Löse mit der p-q-Formel.
+**Aufgabe 10** ★ Löse mit der p-q-Formel.
 
 ```{math-exercise}
 #| label: k9-qgl-pq-2
@@ -226,7 +403,7 @@ $p = {{p}}$, $q = {{q}}$: $x_{1,2} = {{-h}} \pm \sqrt{ {{D}} } = {{-h}} \pm {{sq
 Lies $p$ und $q$ mit Vorzeichen ab und setze in die Formel ein. Klammern bei negativen Zahlen nicht vergessen.
 :::
 
-**Aufgabe 6** ★★ Ungerades $p$
+**Aufgabe 11** ★★ Ungerades $p$
 
 ```{math-exercise}
 #| label: k9-qgl-pq-8
@@ -257,7 +434,7 @@ $p = {{p}}$, also $\frac{p}{2} = {{h}}$. $D = ({{h}})^2 - ({{q}}) = {{D}}$ und $
 Die Hälfte von $p$ ist eine Dezimalzahl. Das Endergebnis ist trotzdem ganzzahlig.
 :::
 
-**Aufgabe 7** ★★ Mit Vorfaktor
+**Aufgabe 12** ★★ Mit Vorfaktor
 
 ```{math-exercise}
 #| label: k9-qgl-pq-3
@@ -290,7 +467,7 @@ Durch ${{a}}$ teilen: $x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}} = 0$. Dann pq-Fo
 Teile **jeden** Summanden durch die Zahl vor $x^2$, auch die $0$ rechts bleibt $0$.
 :::
 
-**Aufgabe 8** ★★ Nur eine Lösung
+**Aufgabe 13** ★★ Nur eine Lösung
 
 ```{math-exercise}
 #| label: k9-qgl-pq-10
@@ -312,7 +489,7 @@ $D = \left(\frac{ {{p}} }{2}\right)^2 - {{q}} = {{r*r}} - {{q}} = 0$. Mit $D = 0
 Rechne zuerst die Diskriminante aus. Wenn sie $0$ ist, fällt das $\pm$ weg.
 :::
 
-**Aufgabe 9** ★★★ Nicht ganzzahlige Lösungen
+**Aufgabe 14** ★★★ Nicht ganzzahlige Lösungen
 
 ```{math-exercise}
 #| label: k9-qgl-pq-11
@@ -344,7 +521,7 @@ $D = {{D}}$, $\sqrt{ {{D}} } \approx {{round(sqrt(D), 3)}}$. Also $x_1 = {{-p/2}
 Rechne die Wurzel mit dem Taschenrechner aus und runde erst ganz am Ende.
 :::
 
-**Aufgabe 10** ★★★ Klammern auflösen
+**Aufgabe 15** ★★★ Klammern auflösen
 
 ```{math-exercise}
 #| label: k9-qgl-pq-12
@@ -381,7 +558,7 @@ Ausmultiplizieren: $x^2 {{sp}} {{abs(p)}}x {{sab}} {{abs(a*b)}} = {{c}}$. Normal
 Setze **nicht** $x + a = 0$ und $x + b = 0$ an, das geht nur bei rechts $0$. Multipliziere erst aus und bringe alles auf eine Seite.
 :::
 
-**Aufgabe 11** ★★ ☀️ Sachaufgabe
+**Aufgabe 16** ★★ ☀️ Sachaufgabe
 
 ```{math-exercise}
 #| label: k9-qgl-pq-5
@@ -402,7 +579,7 @@ Breite $x$, Länge $x + {{d}}$: $x(x + {{d}}) = {{A}}$, also $x^2 + {{d}}x - {{A
 Stelle erst aus „Länge mal Breite = Fläche“ eine Gleichung auf und bringe sie auf Normalform. Eine Lösung ist negativ und fällt weg.
 :::
 
-**Aufgabe 12** ★★★ Mitternachtsformel
+**Aufgabe 17** ★★★ Mitternachtsformel
 
 ```{math-exercise}
 #| label: k9-qgl-mn-1
@@ -433,7 +610,7 @@ $a = 2$, $b = {{b}}$, $c = {{c}}$: $D = ({{b}})^2 - 4 \cdot 2 \cdot ({{c}}) = {{
 Setze $a$, $b$, $c$ **mit Vorzeichen** ein. Der Nenner ist $2a$ und gilt für den **ganzen** Zähler.
 :::
 
-**Aufgabe 13** ⭐ Knobelaufgabe
+**Aufgabe 18** ⭐ Knobelaufgabe
 
 ```{math-exercise}
 #| label: k9-qgl-pq-13
@@ -451,173 +628,4 @@ $D = {{h}}^2 - q > 0$ bedeutet $q < {{h*h}}$. Die größte ganze Zahl darunter i
 
 ::: {.hint}
 Zwei Lösungen gibt es nur, wenn die Diskriminante größer als $0$ ist.
-:::
-
-## 3 · Grafisch: Wo schneidet die Parabel die x-Achse?
-
-Die Lösungen von $x^2 + px + q = 0$ sind genau die **Nullstellen** der Parabel $f(x) = x^2 + px + q$ – also die Stellen,
-an denen sie die $x$-Achse schneidet. Die Diskriminante verrät, wie oft das passiert.
-
-::: {.merke}
-- $D > 0$: Parabel **schneidet** die $x$-Achse zweimal
-- $D = 0$: Parabel **berührt** die $x$-Achse im Scheitelpunkt
-- $D < 0$: Parabel liegt ganz über der $x$-Achse, **keine** Lösung
-
-Scheitelpunkt von $f(x) = x^2 + px + q$: $S\left(-\frac{p}{2} \mid -D\right)$
-:::
-
-Verändere $p$ und $q$ und beobachte, wann die Parabel die Achse trifft.
-
-```{plotter}
-#| bereich: -8, 8, -6, 10
-#| hoehe: 380
-#| parameter: f
-f(x) = x^2 + p*x + q | p = -2, q = -3
-```
-
-### Vorgemacht
-
-::: {.schrittweise titel="Nullstellen und Scheitel"}
-Untersuche $f(x) = x^2 - 6x + 5$.
-
-::: {.schritt frage="Wo liegt der Scheitelpunkt?"}
-**Scheitel:** $x_S = -\frac{p}{2} = 3$, $D = 9 - 5 = 4$, also $y_S = -D = -4$. $S(3 \mid -4)$.
-:::
-
-::: {.schritt}
-**Anzahl der Nullstellen:** Der Scheitel liegt **unter** der $x$-Achse ($y_S < 0$), die Parabel ist nach oben geöffnet – also zwei Schnittpunkte.
-:::
-
-::: {.schritt}
-**Nullstellen:** $x = 3 \pm \sqrt{4}$, also $x_1 = 1$ und $x_2 = 5$. Sie liegen symmetrisch links und rechts von $x_S = 3$.
-:::
-:::
-
-### Deine Aufgaben
-
-**Aufgabe 14** ★ Scheitelpunkt
-
-```{math-exercise}
-#| label: k9-qgl-gr-1
-#| field-labels: xS, yS
-#| zufall: |
-#|   m = -6..6
-#|   bedingung: m != 0
-#|   k = 1..6
-#|   p = -2*m
-#|   q = m*m - k*k
-#|   bedingung: q != 0
-#|   sp = p < 0 and "-" or "+"
-#|   sq = q < 0 and "-" or "+"
-Bestimme den Scheitelpunkt $S(x_S \mid y_S)$ der Parabel $f(x) = x^2 {{sp}} {{abs(p)}}x {{sq}} {{abs(q)}}$.
-
-$x_S =$ _[{{m}}]
-
-$y_S =$ _[{{-k*k}}]
-#| loesung
-$x_S = -\frac{p}{2} = {{m}}$. $D = {{m*m}} - ({{q}}) = {{k*k}}$, also $y_S = -D = {{-k*k}}$. Probe: $f({{m}}) = {{m*m}} + ({{p*m}}) + ({{q}}) = {{-k*k}}$.
-```
-
-::: {.hint}
-Die $x$-Koordinate ist $-\frac{p}{2}$. Setze sie in $f$ ein, um $y_S$ zu bekommen.
-:::
-
-**Aufgabe 15** ★ Wie viele Schnittpunkte?
-
-```{math-exercise}
-#| label: k9-qgl-gr-2
-#| field-labels: Anzahl
-#| zufall: |
-#|   d = -6..6
-#|   e = {-9, -4, -1, 0, 2, 5, 8}
-#|   sd = d < 0 and "+" or "-"
-#|   se = e < 0 and "-" or "+"
-#|   n = e < 0 and 2 or (e == 0 and 1 or 0)
-#|   bedingung: d != 0
-Wie oft schneidet oder berührt die Parabel $f(x) = (x {{sd}} {{abs(d)}})^2 {{se}} {{abs(e)}}$ die $x$-Achse?
-
-Anzahl gemeinsamer Punkte: _[{{n}}]
-#| loesung
-Scheitelpunkt: $S({{d}} \mid {{e}})$. Die Parabel ist nach oben geöffnet. {{e < 0 and "Der Scheitel liegt unter der x-Achse: zwei Schnittpunkte." or (e == 0 and "Der Scheitel liegt auf der x-Achse: sie wird berührt (ein Punkt)." or "Der Scheitel liegt über der x-Achse: kein gemeinsamer Punkt.")}} Anzahl: ${{n}}$.
-```
-
-::: {.hint}
-Lies den Scheitelpunkt ab. Die Parabel öffnet nach oben: Liegt der Scheitel unter, auf oder über der Achse?
-:::
-
-**Aufgabe 16** ★★ Nullstellen aus der Scheitelpunktform
-
-```{math-exercise}
-#| label: k9-qgl-gr-3
-#| field-labels: kleinere Lösung, größere Lösung
-#| zufall: |
-#|   d = -6..6
-#|   k = 1..6
-#|   bedingung: d != 0
-#|   sd = d < 0 and "+" or "-"
-Bestimme die Nullstellen von $f(x) = (x {{sd}} {{abs(d)}})^2 - {{k*k}}$.
-
-Kleinere Lösung $x_1 =$ _[{{d - k}}]
-
-Größere Lösung $x_2 =$ _[{{d + k}}]
-#| loesung
-$f(x) = 0$: $(x {{sd}} {{abs(d)}})^2 = {{k*k}}$, also $x {{sd}} {{abs(d)}} = \pm {{k}}$ und $x = {{d}} \pm {{k}}$. Also $x_1 = {{d - k}}$ und $x_2 = {{d + k}}$ – symmetrisch um $x_S = {{d}}$.
-```
-
-::: {.hint}
-Setze $f(x) = 0$ und ziehe die Wurzel – ohne etwas auszumultiplizieren.
-:::
-
-**Aufgabe 17** ★★ Symmetrie nutzen
-
-```{math-exercise}
-#| label: k9-qgl-gr-4
-#| field-labels: xS, yS
-#| zufall: |
-#|   r1 = -8..2
-#|   r2 = 2..9
-#|   bedingung: r1 < r2
-#|   bedingung: r1 != 0
-#|   bedingung: (r1 + r2) % 2 == 0
-#|   xs = (r1 + r2)/2
-#|   ys = -((r2 - r1)/2)*((r2 - r1)/2)
-#|   sa = r1 < 0 and "+" or "-"
-#|   sb = r2 < 0 and "+" or "-"
-Die Parabel $f(x) = (x {{sa}} {{abs(r1)}})(x - {{r2}})$ hat die Nullstellen ${{r1}}$ und ${{r2}}$. Der Scheitelpunkt liegt in der Mitte zwischen den Nullstellen. Bestimme ihn.
-
-$x_S =$ _[{{xs}}]
-
-$y_S =$ _[{{ys}}]
-#| loesung
-$x_S = \frac{ {{r1}} + {{r2}} }{2} = {{xs}}$. Einsetzen: $f({{xs}}) = ({{xs - r1}}) \cdot ({{xs - r2}}) = {{ys}}$.
-```
-
-::: {.hint}
-Die Parabel ist symmetrisch. Der Scheitel liegt genau in der Mitte der beiden Nullstellen.
-:::
-
-**Aufgabe 18** ★★★ 💶 Gewinn einer Schülerfirma
-
-```{math-exercise}
-#| label: k9-qgl-gr-5
-#| field-labels: untere Grenze, obere Grenze, bester Preis
-#| zufall: |
-#|   r1 = 2..5
-#|   r2 = 8..14
-#|   bedingung: (r1 + r2) % 2 == 0
-#|   s = r1 + r2
-#|   c = r1*r2
-Eine Schülerfirma verkauft selbstgemachte Seifen. Bei einem Preis von $x$ Euro pro Stück ist der Tagesgewinn $G(x) = -x^2 + {{s}}x - {{c}}$ (in Euro). Ab welchem Preis macht die Firma keinen Verlust mehr, bis zu welchem Preis höchstens? Und bei welchem Preis ist der Gewinn am größten?
-
-Untere Grenze in €: _[{{r1}}]
-
-Obere Grenze in €: _[{{r2}}]
-
-Bester Preis in €: _[{{s/2}}]
-#| loesung
-$G(x) = 0$: Mal $-1$: $x^2 - {{s}}x + {{c}} = 0$, also $x = {{s/2}} \pm {{(r2 - r1)/2}}$ mit $x_1 = {{r1}}$ und $x_2 = {{r2}}$. Zwischen den Nullstellen ist $G > 0$. Der größte Gewinn liegt am Scheitel, in der Mitte: $x = {{s/2}}$ €.
-```
-
-::: {.hint}
-Gewinn $0$ bedeutet $G(x) = 0$. Der höchste Punkt der nach unten geöffneten Parabel liegt zwischen den Nullstellen.
 :::

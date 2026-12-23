@@ -9,11 +9,6 @@ Pilot `klasse-12/04-integral` von Noah für gut befunden. Muster: `scripts/k12_i
 Erste Welle fertig: Geometrie Klasse 5–7 (37 Bilder, `scripts/geo_svgs.py`).
 Als Nächstes: Geometrie Klasse 8–10, dann Funktionen, Analysis, dann der Rest.
 
-## Mit Noah zu klären
-
-- K9 Ähnlichkeit: negative Streckfaktoren stehen als „freiwillige Erweiterung“ – streichen, falls nicht im KLP Kl. 9?
-- K9 Quadratische Gleichungen: grafisches Lösen steht nach der p-q-Formel – lieber davor?
-
 ## Offen, nicht dringend
 
 - „unsicher“-Befehle in `taschenrechner.yml` am Gerät (TI-Nspire CX II-T CAS) prüfen.
