@@ -16,6 +16,18 @@ Ein **Bernoulli-Versuch** hat nur zwei Ausgänge: Treffer oder Niete. Wiederhols
 **Ein bestimmter Pfad** mit $k$ Treffern hat die W. $p^k \cdot q^{\,n-k}$.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 220" width="494" role="img" aria-label="Baumdiagramm einer Bernoulli-Kette der Länge 2"><g font-family="inherit" font-size="15" fill="#2b3648"><circle cx="30" cy="110" r="3.5" fill="#2b3648"/><line x1="30" y1="110" x2="150" y2="55" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="78" y="70.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">p</text><circle cx="163" cy="55" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="163" y="55" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">T</text><line x1="177" y1="55" x2="295" y2="25" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="228" y="29" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">p</text><circle cx="308" cy="25" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="308" y="25" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">T</text><text x="348" y="25" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">TT</text><line x1="177" y1="55" x2="295" y2="85" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="228" y="83" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1−p</text><circle cx="308" cy="85" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="308" y="85" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">N</text><text x="348" y="85" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">TN</text><line x1="30" y1="110" x2="150" y2="165" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="78" y="151.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1−p</text><circle cx="163" cy="165" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="163" y="165" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">N</text><line x1="177" y1="165" x2="295" y2="135" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="228" y="139" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">p</text><circle cx="308" cy="135" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="308" y="135" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">T</text><text x="348" y="135" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">NT</text><line x1="177" y1="165" x2="295" y2="195" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="228" y="193" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">1−p</text><circle cx="308" cy="195" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="308" y="195" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">N</text><text x="348" y="195" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">NN</text></g></svg>
+```
+
+Bernoulli-Kette: auf jeder Stufe nur Treffer oder Niete, immer mit derselben Wahrscheinlichkeit.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Ein Glücksrad zeigt mit $p = 0{,}3$ „Gewinn“. Wie wahrscheinlich ist genau die Folge Gewinn, Niete, Niete, Gewinn?
@@ -353,6 +365,18 @@ $$\begin{aligned}P(X = k) &= \binom{n}{k} \cdot p^k \\ &\quad \cdot (1-p)^{n-k}\
 
 $X$ = Anzahl der Treffer, $X$ ist **binomialverteilt** mit $n$ und $p$.
 :::
+
+<!-- bild:ab-3 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 165" width="494" role="img" aria-label="Binomialverteilung mit n = 10 und p = 0,3, die Säule bei 3 ist markiert"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="20" y1="140" x2="370" y2="140" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><polygon points="22,127.8 46.7,127.8 46.7,140 22,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="34.4" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">0</text><polygon points="52.9,87.8 77.6,87.8 77.6,140 52.9,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="65.3" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">1</text><polygon points="83.8,39.4 108.5,39.4 108.5,140 83.8,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="96.2" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">2</text><polygon points="114.7,25 139.5,25 139.5,140 114.7,140" fill="#ffe3d3" stroke="#e8590c" stroke-width="1.4" stroke-linejoin="round"/><text x="127.1" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">3</text><polygon points="145.6,53.7 170.4,53.7 170.4,140 145.6,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="158" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">4</text><polygon points="176.5,95.6 201.3,95.6 201.3,140 176.5,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="188.9" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">5</text><polygon points="207.5,124.2 232.2,124.2 232.2,140 207.5,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="219.8" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">6</text><polygon points="238.4,136.1 263.1,136.1 263.1,140 238.4,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="250.7" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">7</text><polygon points="269.3,139.4 294,139.4 294,140 269.3,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="281.6" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">8</text><polygon points="300.2,139.9 324.9,139.9 324.9,140 300.2,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="312.5" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">9</text><polygon points="331.1,140 355.8,140 355.8,140 331.1,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="343.5" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">10</text></g></svg>
+```
+
+Eine Säule ist eine Wahrscheinlichkeit $P(X = k)$, hier $n = 10$, $p = 0{,}3$, $k = 3$.
+:::
+
+<!-- /bild:ab-3 -->
 
 ### Vorgemacht
 

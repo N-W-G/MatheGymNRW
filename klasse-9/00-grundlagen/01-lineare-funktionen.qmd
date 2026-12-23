@@ -14,6 +14,23 @@ Lineare Funktionen sind die Grundlage für alles, was in Klasse 9 mit Funktionen
 - Punktprobe: Ein Punkt $P(a \mid c)$ liegt auf dem Graphen, wenn $f(a) = c$ gilt.
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -5, 5, -6, 8
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = m*x + b | m = 2, b = 1
+```
+
+::: {.lp-bild}
+$m$ ist die Steigung, $b$ der $y$-Achsenabschnitt.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Funktionswert und Punktprobe"}
@@ -332,6 +349,23 @@ Die Zeit ist die $x$-Größe, die Höhe die $y$-Größe. Sinkt das Wasser, ist d
 - **Nullstelle:** $f(x) = 0$ setzen und nach $x$ auflösen.
 - **Schnittpunkt** zweier Geraden: Funktionsterme gleichsetzen, $x$ berechnen, dann in eine Funktion einsetzen, um $y$ zu erhalten.
 :::
+
+<!-- bild:ab-3 -->
+
+```{plotter}
+#| bereich: -5, 7, -6, 8
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: zu
+f(x) = 2x - 4
+g(x) = -x + 5
+```
+
+::: {.lp-bild}
+Nullstelle: Schnitt mit der $x$-Achse. Schnittpunkt: beide Terme gleichsetzen.
+:::
+
+<!-- /bild:ab-3 -->
 
 ### Vorgemacht
 

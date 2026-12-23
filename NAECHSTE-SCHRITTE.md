@@ -7,7 +7,9 @@ Gestaltungsrunde erledigt (`CLAUDE.md`, „Gestaltung“). Ältere Übergaben st
 
 Pilot `klasse-12/04-integral` von Noah für gut befunden. Muster: `scripts/k12_integral_svgs.py`, `CLAUDE.md` („Bilder“).
 Fertig: Geometrie Klasse 5–10 (`scripts/geo_svgs.py`, `geo2_svgs.py`).
-Als Nächstes: Funktionen, dann Analysis, dann der Rest.
+Fertig auch: Funktionen (`welle_funktionen.py`), Analysis/Oberstufen-Geometrie (`welle_oberstufe.py`), übrige Themen
+(`welle_rest.py`), Einsetz-Logik in `scripts/bilder.py`. Offen nur noch Lektionen, bei denen ein Bild nichts erklärt
+(Päckchen, gemischte Sachaufgaben, reine Rechenverfahren). Noah schaut die neuen Bilder durch.
 
 ## Offen, nicht dringend
 

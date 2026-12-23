@@ -17,6 +17,18 @@ Richtungsvektoren kollinear: Setze den Stützpunkt von $h$ in $g$ ein.
 - sonst: **echt parallel**
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 240" width="494" role="img" aria-label="Zwei parallele Geraden im Raum"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="140" y1="165" x2="89.1" y2="215.9" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="89.1" y1="215.9" x2="96.7" y2="213.6" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="89.1" y1="215.9" x2="91.4" y2="208.3" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="77.1" y="219.9" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₁</text><circle cx="127.3" cy="177.7" r="1.8" fill="#868e96"/><circle cx="114.5" cy="190.5" r="1.8" fill="#868e96"/><circle cx="101.8" cy="203.2" r="1.8" fill="#868e96"/><line x1="140" y1="165" x2="356" y2="165" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="356" y1="165" x2="348.9" y2="161.2" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="356" y1="165" x2="348.9" y2="168.8" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="366" y="161" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₂</text><circle cx="176" cy="165" r="1.8" fill="#868e96"/><circle cx="212" cy="165" r="1.8" fill="#868e96"/><circle cx="248" cy="165" r="1.8" fill="#868e96"/><circle cx="284" cy="165" r="1.8" fill="#868e96"/><circle cx="320" cy="165" r="1.8" fill="#868e96"/><line x1="140" y1="165" x2="140" y2="21" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="140" y1="21" x2="136.2" y2="28.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="140" y1="21" x2="143.8" y2="28.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="128" y="28" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₃</text><circle cx="140" cy="129" r="1.8" fill="#868e96"/><circle cx="140" cy="93" r="1.8" fill="#868e96"/><circle cx="140" cy="57" r="1.8" fill="#868e96"/><line x1="127.3" y1="141.7" x2="307.3" y2="87.7" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round"/><line x1="145.3" y1="94.9" x2="325.3" y2="40.9" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/></g></svg>
+```
+
+Sind die Richtungsvektoren Vielfache voneinander, sind die Geraden parallel. Teilen sie zusätzlich einen Punkt, sind sie identisch.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 $g: \vec x = \begin{pmatrix}1\\2\\0\end{pmatrix} + r \cdot \begin{pmatrix}2\\-1\\1\end{pmatrix}$, $h: \vec x = \begin{pmatrix}5\\0\\3\end{pmatrix} + s \cdot \begin{pmatrix}-4\\2\\-2\end{pmatrix}$
@@ -225,6 +237,18 @@ Richtungen nicht kollinear: $g$ und $h$ gleichsetzen.
 2. in die dritte Zeile einsetzen
 3. wahr: **schneiden**, falsch: **windschief**
 :::
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 190" width="494" role="img" aria-label="Quader mit zwei windschiefen Kanten und einer Flächendiagonale"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="100" y1="170" x2="220" y2="170" stroke="#868e96" stroke-width="1.5" stroke-linecap="round"/><line x1="220" y1="170" x2="270" y2="120" stroke="#868e96" stroke-width="1.5" stroke-linecap="round"/><polygon points="100,170 220,170 220,60 100,60" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="220,170 269.5,120.5 269.5,10.5 220,60" fill="#cfd9ff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="100,60 220,60 269.5,10.5 149.5,10.5" fill="#fff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="100" y1="170" x2="149.5" y2="120.5" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="149.5" y1="120.5" x2="269.5" y2="120.5" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="149.5" y1="120.5" x2="149.5" y2="10.5" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="100" y1="60" x2="220" y2="60" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><line x1="220" y1="170" x2="269.5" y2="120.5" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="170" x2="220" y2="60" stroke="#2b8a3e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 4"/></g></svg>
+```
+
+Die blaue und die orange Kante sind **windschief**: nicht parallel und trotzdem ohne Schnittpunkt. Das geht nur im Raum.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

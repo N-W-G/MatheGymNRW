@@ -298,6 +298,23 @@ Löse beide Klammern auf und fasse die Zahlen auf der rechten Seite zusammen, be
 - Danach die zweite Unbekannte durch Einsetzen berechnen und eine Probe machen.
 :::
 
+<!-- bild:ab-3 -->
+
+```{plotter}
+#| bereich: -4, 8, -4, 10
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: zu
+f(x) = 2x - 1
+g(x) = -x + 8
+```
+
+::: {.lp-bild}
+Ein lineares Gleichungssystem lösen heißt: den Schnittpunkt der Geraden finden.
+:::
+
+<!-- /bild:ab-3 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Additionsverfahren mit Multiplizieren"}

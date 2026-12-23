@@ -17,6 +17,18 @@ Merke: $(a + b)^2 \neq a^2 + b^2$. Das **doppelte Produkt** $2ab$ fehlt sonst.
 
 ## 1 · Quadrat einer Summe und einer Differenz
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 218" width="494" role="img" aria-label="Quadrat mit der Seite a plus b in vier Teilen"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="90,28 210,28 210,148 90,148" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="150" y="88" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">a²</text><text x="150" y="15" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a</text><polygon points="210,28 270,28 270,148 210,148" fill="#ffe3d3" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="240" y="88" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">ab</text><text x="240" y="15" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">b</text><text x="48" y="88" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a</text><polygon points="90,148 210,148 210,208 90,208" fill="#d8f0dc" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="150" y="178" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">ab</text><polygon points="210,148 270,148 270,208 210,208" fill="#f3d9fa" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="240" y="178" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">b²</text><text x="48" y="178" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">b</text></g></svg>
+```
+
+$(a + b)^2 = a^2 + 2ab + b^2$: Das Rechteck $ab$ kommt **zweimal** vor.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="(x + 4)² ausmultiplizieren"}
@@ -221,6 +233,18 @@ Löse beide Binome auf. Die Klammer mit dem Minus davor löst du zum Schluss auf
 ::: {.merke}
 $(a + b)(a - b) = a^2 - b^2$: Es bleibt nur die **Differenz der Quadrate** übrig, das gemischte Glied fällt weg.
 :::
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 178" width="494" role="img" aria-label="Großes Quadrat mit zwei Teilquadraten"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="90,28 180,28 180,118 90,118" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="135" y="73" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">(a−b)²</text><text x="135" y="15" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a − b</text><polygon points="180,28 230,28 230,118 180,118" fill="#ffe3d3" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="205" y="73" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><text x="205" y="15" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">b</text><text x="48" y="73" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a − b</text><polygon points="90,118 180,118 180,168 90,168" fill="#d8f0dc" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="135" y="143" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><polygon points="180,118 230,118 230,168 180,168" fill="#f3d9fa" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="205" y="143" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">b²</text><text x="48" y="143" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">b</text></g></svg>
+```
+
+Nimmst du vom großen Quadrat $a^2$ das kleine $b^2$ weg, lassen sich die Reste zu $(a+b)(a-b)$ zusammenlegen.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

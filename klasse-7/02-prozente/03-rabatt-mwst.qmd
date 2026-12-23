@@ -15,6 +15,18 @@ Im Laden steht ein Preis, an der Kasse ein anderer: Es gibt **Rabatt**, und auf 
 - Mehrere Veränderungen nacheinander: **Faktoren multiplizieren**, nicht Prozente addieren.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 110" width="494" role="img" aria-label="Netto mal 1,19 ergibt brutto, mal 0,90 ergibt den Preis mit 10 Prozent Rabatt"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="7,62 79,62 79,100 7,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="43" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">netto</text><path d="M55 56Q116 14 178 56" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round"/><line x1="171" y1="49" x2="178" y2="56" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="178" y1="56" x2="175.7" y2="48.3" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="178" y1="56" x2="170.3" y2="53.7" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><text x="116.5" y="22" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">· 1,19</text><polygon points="154,62 226,62 226,100 154,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="190" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">brutto</text><path d="M202 56Q264 14 325 56" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round"/><line x1="318" y1="49" x2="325" y2="56" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="325" y1="56" x2="322.7" y2="48.3" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="325" y1="56" x2="317.3" y2="53.7" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><text x="263.5" y="22" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">· 0,90</text><polygon points="301,62 373,62 373,100 301,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="337" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">Endpreis</text></g></svg>
+```
+
+Nacheinander heißt: die Faktoren **multiplizieren**, nicht die Prozentzahlen addieren. Beispiel mit $10\,\%$ Rabatt.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Netto, Mehrwertsteuer und Rabatt"}

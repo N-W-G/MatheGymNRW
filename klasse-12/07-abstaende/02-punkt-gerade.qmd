@@ -18,6 +18,18 @@ $$\begin{gathered}(\vec f - \vec p) \cdot \vec u = 0 \\ \text{mit}\ \ \vec f = \
 Dann ist $d(P, g) = |\overrightarrow{PF}|$.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 160" width="494" role="img" aria-label="Lot vom Punkt P auf die Gerade g"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="135" x2="350" y2="75" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round"/><line x1="165" y1="25" x2="182" y2="115" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M195.8 107.1 L193.2 93.4 L179.4 95.9" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="187.7" cy="101.4" r="2.2" fill="#e8590c"/><circle cx="165" cy="25" r="5" fill="#2b3648"/><circle cx="182" cy="108" r="5" fill="#e03131"/><text x="180" y="22" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">P</text><text x="188" y="128" font-size="15" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">F</text><text x="340" y="62" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">g</text></g></svg>
+```
+
+Im Fußpunkt $F$ steht $\overrightarrow{PF}$ senkrecht auf der Richtung der Geraden.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 $g: \vec x = \begin{pmatrix}1\\1\\1\end{pmatrix} + t \begin{pmatrix}2\\1\\2\end{pmatrix}$ und $P(6 \mid 5 \mid 3)$. Bestimme den Abstand.
@@ -200,6 +212,22 @@ Jeder Parameter $t$ gehört zu einem Geradenpunkt. Der Abstand ist der kleinste 
 ::: {.merke}
 $h(t) = |\vec a + t\,\vec u - \vec p|^2$ ist eine Parabel, nach oben geöffnet. Ihr Minimum liegt beim Lotfußpunkt, und $d(P, g) = \sqrt{h_{\min}}$.
 :::
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -3, 7, -1, 10
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: zu
+f(x) = sqrt((x - 2)^2 + 9)
+```
+
+::: {.lp-bild}
+Der Abstand von $P$ zu den Geradenpunkten als Funktion des Parameters. Das Minimum ist der gesuchte Abstand (Beispielwerte).
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

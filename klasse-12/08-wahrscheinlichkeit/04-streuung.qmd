@@ -14,6 +14,18 @@ Zwei Spiele können denselben Erwartungswert haben und sich trotzdem ganz versch
 - Große $\sigma$: Werte liegen weit um $E(X)$ verstreut.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 130" width="494" role="img" aria-label="Zwei Verteilungen mit gleichem Mittelwert: eine schmal, eine breit"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="52,92 70,92 70,100 52,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="74,72 92,72 92,100 74,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="96,30 114,30 114,100 96,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="118,72 136,72 136,100 118,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="140,92 158,92 158,100 140,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="215,82 233,82 233,100 215,100" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="237,76 255,76 255,100 237,100" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="259,70 277,70 277,100 259,100" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="281,66 299,66 299,100 281,100" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="303,70 321,70 321,100 303,100" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="325,76 343,76 343,100 325,100" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="347,82 365,82 365,100 347,100" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><text x="106" y="118" font-size="13" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">kleine Streuung</text><text x="291" y="118" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">große Streuung</text></g></svg>
+```
+
+Beide haben denselben Erwartungswert. Die Standardabweichung misst, wie weit die Werte um ihn verteilt sind.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 $X$ nimmt $1, 2, 6$ mit den Wahrscheinlichkeiten $0{,}5$, $0{,}3$, $0{,}2$ an.

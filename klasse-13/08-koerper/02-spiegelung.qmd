@@ -19,6 +19,18 @@ auf die Ebene. Derselbe Weg, doppelt so weit, führt zum Spiegelbild.
 Höhe: $h = |\overrightarrow{SF}| = |t| \cdot |\vec n|$
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 175" width="494" role="img" aria-label="Pyramide mit dem Lot von der Spitze auf die Grundfläche"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="110,160 260,160 211.5,23.5" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="260,160 313,107 211.5,23.5" fill="#cfd9ff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="110" y1="160" x2="163" y2="107" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="163" y1="107" x2="313" y2="107" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="163" y1="107" x2="211.5" y2="23.5" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="210" y1="133.5" x2="210" y2="23.5" stroke="#e8590c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M222 133.5 L222 121.5 L210 121.5" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="216.1" cy="127.4" r="2.2" fill="#e8590c"/><circle cx="210" cy="23.5" r="5" fill="#2b3648"/><circle cx="210" cy="133.5" r="5" fill="#e8590c"/><text x="224" y="20" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">S</text><text x="224" y="80" font-size="17" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">h</text></g></svg>
+```
+
+Die Höhe eines Körpers ist der Abstand der Spitze von der Ebene der Grundfläche.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Die Grundfläche einer Pyramide liegt in $E: x + 2y + 2z = 6$ und hat den Inhalt $G = 13{,}5$. Die Spitze ist $S(4|5|5)$. Berechne $V$.
@@ -227,6 +239,18 @@ Das Spiegelbild $P'$ liegt auf der anderen Seite der Ebene, auf demselben Lot un
 - An der $xy$-Ebene: $z$ wechselt das Vorzeichen (entsprechend an $xz$: $y$, an $yz$: $x$).
 - An einer beliebigen Ebene: erst $F$, dann $\vec p\,' = \vec p + 2 \cdot \overrightarrow{PF} = 2\vec f - \vec p$.
 :::
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 165" width="494" role="img" aria-label="Punkt P wird an der Ebene E zum Bildpunkt P Strich gespiegelt"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="40,108 270,108 340,63 110,63" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="200" y1="85" x2="200" y2="15" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><line x1="200" y1="85" x2="200" y2="155" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M213 85 L213 72 L200 72" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="206.6" cy="78.4" r="2.2" fill="#e8590c"/><circle cx="200" cy="15" r="5" fill="#2b3648"/><circle cx="200" cy="155" r="5" fill="#e03131"/><circle cx="200" cy="85" r="5" fill="#2b3648"/><text x="216" y="14" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">P</text><text x="218" y="154" font-size="15" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">P'</text><text x="187" y="96" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">F</text><text x="70" y="100" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">E</text></g></svg>
+```
+
+Spiegeln heißt: das Lot auf die Ebene fällen und um dieselbe Strecke weitergehen.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

@@ -14,6 +14,18 @@ engine: markdown
 
 Spielt man sehr oft, pendelt sich der durchschnittliche Wert pro Spiel beim **Erwartungswert** ein. Er muss selbst kein möglicher Wert sein.
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 165" width="494" role="img" aria-label="Säulendiagramm einer Verteilung"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="20" y1="140" x2="370" y2="140" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><polygon points="22,113.6 60.9,113.6 60.9,140 22,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="41.4" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">0</text><polygon points="70.6,54.6 109.4,54.6 109.4,140 70.6,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="90" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">1</text><polygon points="119.1,25 158,25 158,140 119.1,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="138.6" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">2</text><polygon points="167.7,57.4 206.6,57.4 206.6,140 167.7,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="187.1" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">3</text><polygon points="216.3,106.7 255.1,106.7 255.1,140 216.3,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="235.7" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">4</text><polygon points="264.9,132.8 303.7,132.8 303.7,140 264.9,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="284.3" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">5</text><polygon points="313.4,139.4 352.3,139.4 352.3,140 313.4,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.4" stroke-linejoin="round"/><text x="332.9" y="154" font-size="11" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">6</text></g></svg>
+```
+
+Der Erwartungswert ist der Schwerpunkt der Verteilung: Dort wäre das Diagramm im Gleichgewicht.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Beim Drehen eines Glücksrads gibt es $6\,€$ mit $P = 0{,}1$, $1\,€$ mit $P = 0{,}5$ und sonst nichts. Der Einsatz ist $2\,€$. Lohnt sich das?

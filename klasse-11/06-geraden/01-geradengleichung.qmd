@@ -18,6 +18,18 @@ $$g: \vec x = \vec p + r \cdot \vec u, \quad r \in \mathbb{R}$$
 Durch $A$ und $B$: $\vec p = \overrightarrow{OA}$, $\vec u = \overrightarrow{AB}$.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 240" width="494" role="img" aria-label="Gerade im Raum mit Stützvektor p und Richtungsvektor u"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="140" y1="165" x2="89.1" y2="215.9" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="89.1" y1="215.9" x2="96.7" y2="213.6" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="89.1" y1="215.9" x2="91.4" y2="208.3" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="77.1" y="219.9" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₁</text><circle cx="127.3" cy="177.7" r="1.8" fill="#868e96"/><circle cx="114.5" cy="190.5" r="1.8" fill="#868e96"/><circle cx="101.8" cy="203.2" r="1.8" fill="#868e96"/><line x1="140" y1="165" x2="356" y2="165" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="356" y1="165" x2="348.9" y2="161.2" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="356" y1="165" x2="348.9" y2="168.8" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="366" y="161" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₂</text><circle cx="176" cy="165" r="1.8" fill="#868e96"/><circle cx="212" cy="165" r="1.8" fill="#868e96"/><circle cx="248" cy="165" r="1.8" fill="#868e96"/><circle cx="284" cy="165" r="1.8" fill="#868e96"/><circle cx="320" cy="165" r="1.8" fill="#868e96"/><line x1="140" y1="165" x2="140" y2="21" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="140" y1="21" x2="136.2" y2="28.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="140" y1="21" x2="143.8" y2="28.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="128" y="28" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₃</text><circle cx="140" cy="129" r="1.8" fill="#868e96"/><circle cx="140" cy="93" r="1.8" fill="#868e96"/><circle cx="140" cy="57" r="1.8" fill="#868e96"/><line x1="101.8" y1="185.2" x2="335.4" y2="46.1" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round"/><line x1="140" y1="165" x2="168.5" y2="145.5" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round"/><line x1="168.5" y1="145.5" x2="160.6" y2="146.3" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round"/><line x1="168.5" y1="145.5" x2="164.8" y2="152.5" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round"/><text x="144.3" y="151.2" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">p</text><line x1="168.5" y1="145.5" x2="235.3" y2="105.7" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><line x1="235.3" y1="105.7" x2="227.3" y2="106.1" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><line x1="235.3" y1="105.7" x2="231.1" y2="112.6" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><text x="205.9" y="113.6" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">u</text><circle cx="168.5" cy="145.5" r="4.5" fill="#2b3648"/><text x="170.5" y="159.5" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">P</text></g></svg>
+```
+
+Der Stützvektor $\vec p$ führt auf die Gerade, der Richtungsvektor $\vec u$ führt an ihr entlang.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Stelle eine Gleichung der Geraden durch $A(2 \mid 1 \mid 3)$ und $B(5 \mid -1 \mid 4)$ auf.
@@ -384,6 +396,18 @@ Liegt ein Punkt auf der Geraden? Dann muss **ein und derselbe** Parameterwert al
 2. $r$ aus einer Zeile bestimmen
 3. $r$ in den anderen Zeilen prüfen
 :::
+
+<!-- bild:ab-3 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 240" width="494" role="img" aria-label="Gerade mit einem Punkt A darauf und einem Punkt B daneben"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="140" y1="165" x2="89.1" y2="215.9" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="89.1" y1="215.9" x2="96.7" y2="213.6" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="89.1" y1="215.9" x2="91.4" y2="208.3" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="77.1" y="219.9" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₁</text><circle cx="127.3" cy="177.7" r="1.8" fill="#868e96"/><circle cx="114.5" cy="190.5" r="1.8" fill="#868e96"/><circle cx="101.8" cy="203.2" r="1.8" fill="#868e96"/><line x1="140" y1="165" x2="356" y2="165" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="356" y1="165" x2="348.9" y2="161.2" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="356" y1="165" x2="348.9" y2="168.8" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="366" y="161" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₂</text><circle cx="176" cy="165" r="1.8" fill="#868e96"/><circle cx="212" cy="165" r="1.8" fill="#868e96"/><circle cx="248" cy="165" r="1.8" fill="#868e96"/><circle cx="284" cy="165" r="1.8" fill="#868e96"/><circle cx="320" cy="165" r="1.8" fill="#868e96"/><line x1="140" y1="165" x2="140" y2="21" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="140" y1="21" x2="136.2" y2="28.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="140" y1="21" x2="143.8" y2="28.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="128" y="28" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₃</text><circle cx="140" cy="129" r="1.8" fill="#868e96"/><circle cx="140" cy="93" r="1.8" fill="#868e96"/><circle cx="140" cy="57" r="1.8" fill="#868e96"/><line x1="114.5" y1="154.5" x2="294.5" y2="82.5" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round"/><circle cx="204.5" cy="118.5" r="4.5" fill="#2b8a3e"/><text x="214.5" y="109.5" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">A</text><circle cx="240.5" cy="154.5" r="4.5" fill="#e03131"/><text x="252.5" y="158.5" font-size="14" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">B</text></g></svg>
+```
+
+Punktprobe: Gibt es **ein** $t$, das alle drei Koordinaten erfüllt? Bei $A$ ja, bei $B$ nein.
+:::
+
+<!-- /bild:ab-3 -->
 
 ### Vorgemacht
 

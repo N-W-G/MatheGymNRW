@@ -147,6 +147,18 @@ $F$: $6 - 4 + 10 = 12$. $E$: $2 + 0 + 4 = 6$.
 **Winkel zwischen Ebenen:** $\cos\varphi = \dfrac{|\vec n_1 \cdot \vec n_2|}{|\vec n_1| \cdot |\vec n_2|}$
 :::
 
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 165" width="494" role="img" aria-label="Zwei Ebenen, die sich in einer Geraden schneiden"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="40,120 260,120 340,75 120,75" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="120,155 250,40 330,0 200,115" fill="#ffe3d3" fill-opacity="0.7" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><line x1="160" y1="120" x2="240" y2="75" stroke="#e03131" stroke-width="4" stroke-linecap="round"/><text x="70" y="112" font-size="15" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">E₁</text><text x="305" y="25" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">E₂</text><text x="252" y="90" font-size="13" fill="#e03131" text-anchor="start" dominant-baseline="middle" font-weight="600">Schnittgerade</text></g></svg>
+```
+
+Zwei Ebenen sind identisch, echt parallel oder sie schneiden sich in einer Geraden.
+:::
+
+<!-- /bild:ab-2 -->
+
 ### Vorgemacht
 
 Schnittgerade von $E: x + 2y - z = 4$ und $F: x - y + z = 1$.

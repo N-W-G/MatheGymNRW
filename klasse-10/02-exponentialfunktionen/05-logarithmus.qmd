@@ -27,6 +27,24 @@ $$q^x = y \quad\Longleftrightarrow\quad x = \log_q(y)$$
 
 Lies $\log_2(8)$ als Frage: **„2 hoch wie viel ergibt 8?“** Antwort: $3$.
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -3, 6, -2, 20
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: g
+f(x) = 2^x
+g(x) = c | c = 12
+```
+
+::: {.lp-bild}
+Gesucht ist die Hochzahl: die Stelle $x$, an der $2^x$ den Wert $c$ erreicht. Das ist $\log_2 c$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Logarithmen ohne Taschenrechner"}
@@ -344,6 +362,24 @@ Jetzt kannst du jede Gleichung der Form $q^x = c$ lösen: Die Lösung ist per De
 
 Ist $q < 1$ (Abnahme) und der Zielwert $c$ kleiner als der Startwert $a$ (also $c/a < 1$), sind $\lg(q)$ und $\lg(c/a)$ beide negativ – der Quotient und damit das Ergebnis $x$ wird trotzdem positiv.
 :::
+
+<!-- bild:ab-3 -->
+
+```{plotter}
+#| bereich: -3, 10, -5, 30
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a*q^x | a = 3, q = 1.3
+g(x) = c | c = 20
+```
+
+::: {.lp-bild}
+Die Lösung der Gleichung $a \cdot q^x = c$ ist die Stelle, an der sich beide Graphen schneiden.
+:::
+
+<!-- /bild:ab-3 -->
 
 ### Vorgemacht
 

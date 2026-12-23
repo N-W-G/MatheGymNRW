@@ -13,6 +13,24 @@ Spiegelt man eine Tangente an $y = x$, werden waagerechter und senkrechter Schri
 - Damit folgt: $(\ln x)' = \dfrac1x$ für $x \gt 0$.
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -5, 6, -4, 6
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: zu
+f(x) = exp(x)
+g(x) = ln(x)
+h(x) = x
+```
+
+::: {.lp-bild}
+Spiegeln an $y = x$ vertauscht $\Delta x$ und $\Delta y$. Aus der Steigung $m$ wird $\frac1m$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 $f(x) = x^3 + x$ ist umkehrbar. Bestimme $\bar f\,'(10)$.

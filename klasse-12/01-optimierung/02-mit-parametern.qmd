@@ -13,6 +13,23 @@ Bei einer **Schar** wird nach $x$ abgeleitet; der Parameter bleibt stehen. Am En
 
 ## 1 · Parameter in Sachsituationen
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -1, 11, -5, 40
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = x*(a - x) | a = 10
+```
+
+::: {.lp-bild}
+Der Parameter $a$ ist eine feste, aber beliebige Zahl. Das Maximum wandert mit ihm.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Ein Rechteck hat den Umfang $u$. Wann ist seine Fläche maximal?
@@ -175,6 +192,23 @@ Nutze das Ergebnis aus dem Vorgemacht rückwärts.
 :::
 
 ## 2 · Funktionenscharen
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -3, 7, -6, 12
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = x^2 - t*x | t = 2
+```
+
+::: {.lp-bild}
+Eine Schar: für jeden Wert von $t$ eine eigene Parabel.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

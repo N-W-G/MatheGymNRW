@@ -17,6 +17,18 @@ und mit ihr lässt sich eine wichtige Frage klären: **Beeinflusst das eine Erei
 
 ## 1 · Die Formel für bedingte Wahrscheinlichkeiten
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 220" width="494" role="img" aria-label="Baumdiagramm mit bedingten Wahrscheinlichkeiten auf der zweiten Stufe"><g font-family="inherit" font-size="15" fill="#2b3648"><circle cx="30" cy="110" r="3.5" fill="#2b3648"/><line x1="30" y1="110" x2="150" y2="55" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="78" y="70.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">P(A)</text><circle cx="163" cy="55" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="163" y="55" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">A</text><line x1="177" y1="55" x2="295" y2="25" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="228" y="29" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">P_A(B)</text><circle cx="308" cy="25" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="308" y="25" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">B</text><text x="348" y="25" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">AB</text><line x1="177" y1="55" x2="295" y2="85" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="228" y="83" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><circle cx="308" cy="85" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="308" y="85" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">B̄</text><text x="348" y="85" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">AB̄</text><line x1="30" y1="110" x2="150" y2="165" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="78" y="151.5" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><circle cx="163" cy="165" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="163" y="165" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">Ā</text><line x1="177" y1="165" x2="295" y2="135" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="228" y="139" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><circle cx="308" cy="135" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="308" y="135" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">B</text><text x="348" y="135" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">ĀB</text><line x1="177" y1="165" x2="295" y2="195" stroke="#868e96" stroke-width="1.8" stroke-linecap="round"/><text x="228" y="193" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><circle cx="308" cy="195" r="14" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5"/><text x="308" y="195" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">B̄</text><text x="348" y="195" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">ĀB̄</text></g></svg>
+```
+
+Auf der zweiten Stufe stehen bedingte Wahrscheinlichkeiten: $P(A \cap B) = P(A) \cdot P_A(B)$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Formel anwenden"}
@@ -173,6 +185,18 @@ Zum Prüfen vergleichst du $P(A \cap B)$ mit dem Produkt $P(A) \cdot P(B)$.
 - **Unabhängig ist nicht dasselbe wie unvereinbar** (disjunkt): Unvereinbare Ereignisse mit positiver Wahrscheinlichkeit sind sogar abhängig.
 - Codes in den Aufgaben: **1** = unabhängig, **2** = abhängig.
 :::
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 198" width="494" role="img" aria-label="Flächenbild zweier unabhängiger Ereignisse"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="90,28 180,28 180,88 90,88" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="135" y="58" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><text x="135" y="15" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">B</text><polygon points="180,28 330,28 330,88 180,88" fill="#ffe3d3" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="255" y="58" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><text x="255" y="15" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">nicht B</text><text x="48" y="58" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">A</text><polygon points="90,88 180,88 180,188 90,188" fill="#d8f0dc" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="135" y="138" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><polygon points="180,88 330,88 330,188 180,188" fill="#f3d9fa" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="255" y="138" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><text x="48" y="138" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">nicht A</text></g></svg>
+```
+
+Unabhängig: Der Anteil von $B$ ist in beiden Zeilen gleich groß, die Trennlinie läuft gerade durch.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

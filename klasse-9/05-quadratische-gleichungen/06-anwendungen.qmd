@@ -173,6 +173,23 @@ Rechtwinklig heißt: Pythagoras. Die Straßen sind die Katheten, der Fußweg die
 Bei Wurf und Fall liefert die Physik die Gleichung (Höhe $h$ in m, Zeit $t$ in s, Erdbeschleunigung gerundet auf $10\,\text{m/s}^2$).
 Die Zeit läuft erst ab $t = 0$ – negative Lösungen sind **keine** Zeitpunkte der Bewegung.
 
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -0.5, 5, -2, 22
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = -5x^2 + v*x + 1 | v = 18
+```
+
+::: {.lp-bild}
+Flugbahn eines Balls: Höhe über der Zeit. Die positive Nullstelle ist der Aufprall.
+:::
+
+<!-- /bild:ab-2 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Ball im Flug"}

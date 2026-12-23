@@ -23,6 +23,23 @@ Der Scheitelpunkt liegt immer **in der Mitte** der Nullstellen: $d = \frac{x_1 +
 Aus zwei Nullstellen entstehen zwei Faktoren. Der Streckfaktor $a$ bleibt offen, bis ein weiterer Punkt oder
 eine Angabe zur Höhe kommt.
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -6, 8, -12, 12
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a*(x - r)*(x - s) | a = 1, r = -1, s = 4
+```
+
+::: {.lp-bild}
+Die Nullstellen allein legen die Parabel noch nicht fest: $a$ braucht einen weiteren Punkt.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Nullstellen −1 und 3, Punkt P(1 | −8)"}
@@ -168,6 +185,18 @@ Die Nullstellen liegen symmetrisch zum Scheitelpunkt. Für $a$ setzt du die beka
 
 Kennst du die faktorisierte Form, bekommst du den Scheitelpunkt ohne quadratische Ergänzung: $x$ in der Mitte der
 Nullstellen, $y$ durch Einsetzen.
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 250" width="494" role="img" aria-label="Parabel mit zwei Nullstellen, der Scheitel liegt genau in der Mitte"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="101" y1="238" x2="101" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="101" y="109.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">1</text><line x1="145.5" y1="238" x2="145.5" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="145.5" y="109.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">2</text><line x1="190" y1="238" x2="190" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="190" y="109.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">3</text><line x1="234.5" y1="238" x2="234.5" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="234.5" y="109.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">4</text><line x1="279" y1="238" x2="279" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="279" y="109.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">5</text><line x1="323.5" y1="238" x2="323.5" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="323.5" y="109.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">6</text><line x1="12" y1="209.8" x2="368" y2="209.8" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="209.8" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">−4</text><line x1="12" y1="181.5" x2="368" y2="181.5" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="181.5" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">−3</text><line x1="12" y1="153.2" x2="368" y2="153.2" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="153.2" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">−2</text><line x1="12" y1="125" x2="368" y2="125" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="125" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">−1</text><line x1="12" y1="68.5" x2="368" y2="68.5" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="68.5" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">1</text><line x1="12" y1="40.2" x2="368" y2="40.2" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="40.2" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">2</text><line x1="12" y1="96.8" x2="368" y2="96.8" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="56.5" y1="238" x2="56.5" y2="12" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><path d="M368 96.8l-8 -4v8z" fill="#2b3648"/><path d="M56.5 12l-4 8h8z" fill="#2b3648"/><text x="362" y="83.8" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text><text x="69.5" y="19" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">y</text><path d="M47.6 8.6 L52.3 18.1 L57.1 27.3 L61.8 36.1 L66.6 44.6 L71.3 52.8 L76.1 60.7 L80.8 68.2 L85.6 75.5 L90.3 82.4 L95.1 89 L99.8 95.2 L104.6 101.2 L109.3 106.8 L114.1 112.1 L118.8 117.1 L123.5 121.8 L128.3 126.1 L133 130.1 L137.8 133.8 L142.5 137.2 L147.3 140.2 L152 143 L156.8 145.4 L161.5 147.5 L166.3 149.2 L171 150.7 L175.8 151.8 L180.5 152.6 L185.3 153.1 L190 153.2 L194.7 153.1 L199.5 152.6 L204.2 151.8 L209 150.7 L213.7 149.2 L218.5 147.5 L223.2 145.4 L228 143 L232.7 140.2 L237.5 137.2 L242.2 133.8 L247 130.1 L251.7 126.1 L256.5 121.8 L261.2 117.1 L265.9 112.1 L270.7 106.8 L275.4 101.2 L280.2 95.2 L284.9 89 L289.7 82.4 L294.4 75.5 L299.2 68.2 L303.9 60.7 L308.7 52.8 L313.4 44.6 L318.2 36.1 L322.9 27.3 L327.7 18.1 L332.4 8.6" fill="none" stroke="#3b5bdb" stroke-width="2.8" stroke-linejoin="round"/><circle cx="101" cy="96.8" r="4" fill="#2b3648"/><circle cx="279" cy="96.8" r="4" fill="#2b3648"/><circle cx="190" cy="153.2" r="4" fill="#2b3648"/><line x1="190" y1="223.9" x2="190" y2="26.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="118.8" y="79.8" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">r</text><text x="261.2" y="79.8" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">s</text><text x="190" y="173" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">S</text><text x="247.8" y="209.8" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">x = (r + s) : 2</text></g></svg>
+```
+
+Der Scheitel liegt in der Mitte zwischen den Nullstellen.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

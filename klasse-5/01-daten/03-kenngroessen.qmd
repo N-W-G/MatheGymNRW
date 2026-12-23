@@ -22,6 +22,18 @@ Kommazahlen kannst du mit Komma oder mit Punkt eingeben. Der **Median** kommt in
 Die Spannweite sagt dir, wie weit die Werte **auseinanderliegen**: Ist sie klein, sind alle ähnlich; ist sie groß, gibt es
 große Unterschiede.
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 390 132" width="507" role="img" aria-label="Werte auf dem Zahlenstrahl, Spannweite zwischen kleinstem und größtem Wert"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="15" y1="75" x2="372" y2="75" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="372" y1="75" x2="364.9" y2="71.2" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="372" y1="75" x2="364.9" y2="78.8" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="69" x2="30" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="30" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">0</text><line x1="83.3" y1="69" x2="83.3" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="83.3" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">2</text><line x1="136.7" y1="69" x2="136.7" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="136.7" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">4</text><line x1="190" y1="69" x2="190" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="190" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">6</text><line x1="243.3" y1="69" x2="243.3" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="243.3" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">8</text><line x1="296.7" y1="69" x2="296.7" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="296.7" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">10</text><line x1="350" y1="69" x2="350" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="350" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">12</text><circle cx="110" cy="75" r="5.5" fill="#3b5bdb"/><text x="110" y="118" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">Minimum</text><circle cx="323.3" cy="75" r="5.5" fill="#e8590c"/><text x="323.3" y="118" font-size="14" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">Maximum</text><circle cx="163.3" cy="75" r="5.5" fill="#868e96"/><text x="163.3" y="118" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><circle cx="190" cy="75" r="5.5" fill="#868e96"/><text x="190" y="118" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><circle cx="270" cy="75" r="5.5" fill="#868e96"/><text x="270" y="118" font-size="14" fill="#868e96" text-anchor="middle" dominant-baseline="middle" font-weight="600"></text><path d="M110.0 68Q216.7 20 323.3 68" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round"/><line x1="302" y1="58" x2="323.3" y2="68" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="323.3" y1="68" x2="318.5" y2="61.6" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="323.3" y1="68" x2="315.3" y2="68.4" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><text x="216.7" y="32" font-size="13" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">Spannweite</text></g></svg>
+```
+
+Die Spannweite ist der Abstand zwischen dem kleinsten und dem größten Wert.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Spannweite bestimmen"}
@@ -161,6 +173,18 @@ Die Spannweite ist „Maximum minus Minimum“. Stelle die Rechnung um.
 
 Das **Mittel** sagt dir, wie viel jeder hätte, wenn man **gerecht verteilt**: Alle Werte werden zusammengezählt und
 gleichmäßig auf alle verteilt.
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 156" width="494" role="img" aria-label="Drei Säulen mit den Werten 3, 8 und 4 und der Mittelwertlinie bei 5"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="30" y1="130" x2="370" y2="130" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><polygon points="45,97.2 109,97.2 109,130 45,130" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.8" stroke-linejoin="round"/><text x="77" y="144" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Ali</text><text x="77" y="109.2" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">3</text><polygon points="151.7,42.5 215.7,42.5 215.7,130 151.7,130" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.8" stroke-linejoin="round"/><text x="183.7" y="144" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Bea</text><text x="183.7" y="54.5" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">8</text><polygon points="258.3,86.2 322.3,86.2 322.3,130 258.3,130" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.8" stroke-linejoin="round"/><text x="290.3" y="144" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Cem</text><text x="290.3" y="98.2" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">4</text><line x1="35" y1="75.3" x2="365" y2="75.3" stroke="#e8590c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 4"/><text x="372" y="65.3" font-size="15" fill="#e8590c" text-anchor="end" dominant-baseline="middle" font-weight="600">Ø</text></g></svg>
+```
+
+Der Mittelwert verteilt gerecht: Was über der Linie liegt, füllt die Lücken darunter.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

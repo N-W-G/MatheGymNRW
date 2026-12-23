@@ -16,6 +16,24 @@ Rechne Jahr für Jahr $K_0 \cdot q^n$ (Taschenrechner, Tabelle) für $n = 1, 2, 
 bis das Ziel **zum ersten Mal erreicht oder überschritten** ist. Die Antwort ist ein ganzes Jahr.
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -2, 30, -500, 5000
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = 1000*q^x | q = 1.06
+g(x) = 2000
+```
+
+::: {.lp-bild}
+Probieren heißt: die Stelle suchen, an der $f$ die Zielmarke $g$ überschreitet.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Ab wann sind 1 500 € erreicht?"}

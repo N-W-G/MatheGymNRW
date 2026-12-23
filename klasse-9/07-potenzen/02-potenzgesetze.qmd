@@ -15,6 +15,18 @@ $a^m \cdot a^n = a^{m+n}$ – die Basis bleibt, die Exponenten werden **addiert*
 $a$ allein ist $a^1$.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 80" width="494" role="img" aria-label="a hoch 3 mal a hoch 2 ausgeschrieben sind fünf Faktoren a"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="20,22 70,22 70,58 20,58" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="82,22 132,22 132,58 82,58" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="144,22 194,22 194,58 144,58" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="206,22 256,22 256,58 206,58" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="268,22 318,22 318,58 268,58" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><text x="45" y="40" font-size="18" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a</text><text x="107" y="40" font-size="18" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a</text><text x="169" y="40" font-size="18" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a</text><text x="231" y="40" font-size="18" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a</text><text x="293" y="40" font-size="18" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a</text></g></svg>
+```
+
+$a^3 \cdot a^2$: erst drei, dann zwei Faktoren, zusammen $a^5$. Die Exponenten werden addiert.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Gleiche Basis, Produkt"}

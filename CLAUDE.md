@@ -51,7 +51,8 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
   vorher `window.lpEtappenAuf()` auf.
 - Optik nach Alter: `body.lp-stufe-unten` (5–6, Figur „Geo“), `-mitte` (7–10), `-oben` (11–13).
 - Bilder: `::: {.lp-bild}` mit SVG (`role="img"`, `aria-label`) und einem Satz darunter. Vorbild `scripts/k12_integral_svgs.py`;
-  Geometrie Kl. 5–10 in `scripts/geo_svgs.py` und `geo2_svgs.py`. Ein Bild darf kein Ergebnis aus „Vorgemacht“ vorwegnehmen.
+  Generatoren `scripts/geo_svgs.py`, `geo2_svgs.py`, `welle_*.py`
+  (Einsetzen über `scripts/bilder.py`, dort auch `plot()` für Plotter statt fester Zeichnung). Ein Bild darf kein Ergebnis aus „Vorgemacht“ vorwegnehmen.
 - „Vorgemacht“: Das Ergebnis darf nie vor dem ersten Schritt stehen; Rechnungen wachsen mit den Schritten.
 - Impressum ohne Namen (wie bei Sophia), Kontakt `lernwebseiten@gmx.de`.
 

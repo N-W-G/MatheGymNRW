@@ -12,6 +12,23 @@ Mehr Kunden, mehr Umsatz. Mehr Helfer, weniger Zeit. Solche Zuordnungen brauchst
 **Proportional:** Doppelte Menge, doppelter Wert. Der Quotient $\frac{y}{x}$ ist immer gleich (Proportionalitätsfaktor). Rechnen mit dem Dreisatz: erst auf **eine Einheit** teilen, dann malnehmen.
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -1, 10, -2, 20
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a*x | a = 2
+```
+
+::: {.lp-bild}
+Proportional: Gerade durch den Ursprung.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Datenvolumen"}
@@ -120,6 +137,23 @@ Wie viel ml ist ein Teil? Die Menge Wasser verrät es.
 ::: {.merke}
 **Antiproportional:** Doppelte Menge, halber Wert. Das **Produkt** $x \cdot y$ bleibt gleich. Dreisatz: erst das Produkt (Gesamtaufwand) berechnen, dann teilen.
 :::
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -1, 14, -2, 26
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a/x | a = 24
+```
+
+::: {.lp-bild}
+Antiproportional: Das Produkt bleibt gleich.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

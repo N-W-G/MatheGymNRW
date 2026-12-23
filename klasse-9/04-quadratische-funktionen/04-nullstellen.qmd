@@ -24,6 +24,23 @@ Wenn die Zahl unter der Wurzel ein schönes Quadrat ist, kannst du die Gleichung
 gibt, siehst du schon an $a$ und $e$: Eine nach oben geöffnete Parabel ($a > 0$) mit Scheitelpunkt über der
 $x$-Achse ($e > 0$) berührt die Achse nie.
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -6, 8, -8, 10
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = (x - d)^2 + e | d = 1, e = -4
+```
+
+::: {.lp-bild}
+Die Nullstellen liegen symmetrisch links und rechts vom Scheitel. Für $e > 0$ gibt es keine.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="(x − 2)² − 9 = 0"}
@@ -269,6 +286,23 @@ $f(x) = a(x - x_1)(x - x_2)$ hat die Nullstellen $x_1$ und $x_2$.
 die $x$-Achse in $(x_1 \mid 0)$ und $(x_2 \mid 0)$.
 :::
 
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -6, 8, -10, 10
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = (x - r)*(x - s) | r = -2, s = 3
+```
+
+::: {.lp-bild}
+In der faktorisierten Form liest du die Nullstellen direkt ab: Ein Produkt ist null, wenn ein Faktor null ist.
+:::
+
+<!-- /bild:ab-2 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Nullstellen ablesen"}
@@ -466,6 +500,23 @@ Nicht jede Funktion steht schon als Produkt da. Zwei Sonderfälle bringst du sel
 - **Dritte binomische Formel** ($x^2 - k^2$): $x^2 - 9 = (x + 3)(x - 3)$. Nullstellen $-3$ und $3$.
 - Beim Ausklammern **nie durch $x$ teilen**: Du würdest die Nullstelle $x = 0$ verlieren.
 :::
+
+<!-- bild:ab-3 -->
+
+```{plotter}
+#| bereich: -8, 8, -10, 10
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = x^2 - b*x | b = 4
+```
+
+::: {.lp-bild}
+Ohne Zahl am Ende geht die Parabel immer durch den Ursprung. Eine Nullstelle ist also $0$.
+:::
+
+<!-- /bild:ab-3 -->
 
 ### Vorgemacht
 

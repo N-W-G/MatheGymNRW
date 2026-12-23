@@ -21,6 +21,18 @@ Bei einer **Extremwertaufgabe** soll eine Größe so groß (oder so klein) wie m
 
 Die Nebenbedingung ist die Information, mit der du eine Variable loswirst. Ohne diesen Schritt kannst du nicht ableiten, denn die Zielfunktion hätte zwei Unbekannte.
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 172" width="494" role="img" aria-label="Rechteckiges Gehege an einer Mauer mit drei Zaunseiten"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="40,20 340,20 340,44 40,44" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linejoin="round"/><text x="190" y="32" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Mauer</text><polygon points="100,44 280,44 280,144 100,144" fill="#d8f0dc" stroke="none" stroke-width="2.5" stroke-linejoin="round"/><line x1="100" y1="44" x2="100" y2="144" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="144" x2="280" y2="144" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><line x1="280" y1="144" x2="280" y2="44" stroke="#e8590c" stroke-width="4" stroke-linecap="round"/><text x="85" y="95" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text><text x="295" y="95" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text><text x="190" y="160" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">b</text><text x="190" y="95" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">A = x · b</text></g></svg>
+```
+
+Erst die Größe, die maximal werden soll ($A$), dann die **Nebenbedingung** (hier die Zaunlänge $2x + b$), dann einsetzen.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Ein Rechteck hat den Umfang $40\,\text{cm}$. Stelle den Flächeninhalt als Funktion **einer** Seitenlänge $a$ auf.
@@ -191,6 +203,22 @@ Steht die Zielfunktion, suchst du ihre Extremstelle **im Definitionsbereich**. $
 $f'(x_0) = 0$ und $f''(x_0) > 0$: **Minimum** · $f''(x_0) < 0$: **Maximum**.
 Ist der Bereich eingeschränkt, auch die **Randwerte** vergleichen.
 :::
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -1, 13, -10, 90
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: zu
+f(x) = x*(20 - 2x)
+```
+
+::: {.lp-bild}
+Eine Zielfunktion als Graph: Am höchsten Punkt ist die Steigung null. Prüfe immer auch die Ränder des sinnvollen Bereichs.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 
@@ -370,6 +398,18 @@ B: Bei $x_0$ liegt ein Minimum. Auf einem abgeschlossenen Intervall wird das Max
 ## 3 · Flächen, Volumen, Material
 
 Jetzt das ganze Schema am Stück. Skizze zuerst: An ihr liest du Zielfunktion und Nebenbedingung ab.
+
+<!-- bild:ab-3 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 180" width="494" role="img" aria-label="Aus den Ecken eines Blatts werden Quadrate geschnitten, dann entsteht eine offene Schachtel"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="30,25 170,25 170,165 30,165" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="30,25 60,25 60,55 30,55" fill="#ffe3d3" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><polygon points="30,135 60,135 60,165 30,165" fill="#ffe3d3" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><polygon points="140,25 170,25 170,55 140,55" fill="#ffe3d3" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><polygon points="140,135 170,135 170,165 140,165" fill="#ffe3d3" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><text x="45" y="17" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text><line x1="190" y1="95" x2="225" y2="95" stroke="#2b3648" stroke-width="1.8" stroke-linecap="round"/><line x1="225" y1="95" x2="217.9" y2="91.2" stroke="#2b3648" stroke-width="1.8" stroke-linecap="round"/><line x1="225" y1="95" x2="217.9" y2="98.8" stroke="#2b3648" stroke-width="1.8" stroke-linecap="round"/><polygon points="240,140 320,140 320,100 240,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="320,140 348.3,111.7 348.3,71.7 320,100" fill="#cfd9ff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="240,100 320,100 348.3,71.7 268.3,71.7" fill="#fff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="240" y1="140" x2="268.3" y2="111.7" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="268.3" y1="111.7" x2="348.3" y2="111.7" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="268.3" y1="111.7" x2="268.3" y2="71.7" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><text x="232" y="120" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text></g></svg>
+```
+
+Die ausgeschnittene Seitenlänge $x$ wird zur Höhe der Schachtel. Die Grundseite schrumpft auf beiden Seiten um $x$.
+:::
+
+<!-- /bild:ab-3 -->
 
 ### Vorgemacht
 

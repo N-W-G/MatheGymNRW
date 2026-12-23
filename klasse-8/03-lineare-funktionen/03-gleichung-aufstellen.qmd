@@ -17,6 +17,23 @@ zwei Punkte. Daraus bestimmst du $m$ und $b$ und schreibst die Funktionsgleichun
 
 ## 1 · Aus Steigung und einem Punkt
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -6, 6, -6, 8
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = m*(x - 2) + 3 | m = 1
+```
+
+::: {.lp-bild}
+Alle diese Geraden gehen durch $P(2 \mid 3)$. Erst die Steigung $m$ legt fest, welche es ist.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="m = 3 und P(2|1)"}
@@ -158,6 +175,18 @@ Parallele Geraden steigen gleich stark. Der y-Achsenabschnitt unterscheidet sich
 :::
 
 ## 2 · Aus zwei Punkten
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 250" width="494" role="img" aria-label="Gerade durch zwei Punkte P und Q mit Steigungsdreieck"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="101" y1="238" x2="101" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="101" y="200.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">1</text><line x1="145.5" y1="238" x2="145.5" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="145.5" y="200.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">2</text><line x1="190" y1="238" x2="190" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="190" y="200.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">3</text><line x1="234.5" y1="238" x2="234.5" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="234.5" y="200.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">4</text><line x1="279" y1="238" x2="279" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="279" y="200.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">5</text><line x1="323.5" y1="238" x2="323.5" y2="12" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="323.5" y="200.8" font-size="12" fill="#868e96" text-anchor="middle" dominant-baseline="middle">6</text><line x1="12" y1="212.9" x2="368" y2="212.9" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="212.9" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">−1</text><line x1="12" y1="162.7" x2="368" y2="162.7" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="162.7" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">1</text><line x1="12" y1="137.6" x2="368" y2="137.6" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="137.6" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">2</text><line x1="12" y1="112.4" x2="368" y2="112.4" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="112.4" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">3</text><line x1="12" y1="87.3" x2="368" y2="87.3" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="87.3" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">4</text><line x1="12" y1="62.2" x2="368" y2="62.2" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="62.2" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">5</text><line x1="12" y1="37.1" x2="368" y2="37.1" stroke="#e3e8f2" stroke-width="1" stroke-linecap="round"/><text x="49.5" y="37.1" font-size="12" fill="#868e96" text-anchor="end" dominant-baseline="middle">6</text><line x1="12" y1="187.8" x2="368" y2="187.8" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="56.5" y1="238" x2="56.5" y2="12" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><path d="M368 187.8l-8 -4v8z" fill="#2b3648"/><path d="M56.5 12l-4 8h8z" fill="#2b3648"/><text x="362" y="174.8" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text><text x="69.5" y="19" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">y</text><path d="M12 168.9 L17.8 166.5 L23.6 164 L29.4 161.6 L35.1 159.2 L40.9 156.7 L46.7 154.3 L52.5 151.8 L58.3 149.4 L64.1 146.9 L69.8 144.5 L75.6 142 L81.4 139.6 L87.2 137.1 L93 134.7 L98.8 132.2 L104.6 129.8 L110.3 127.3 L116.1 124.9 L121.9 122.4 L127.7 120 L133.5 117.5 L139.3 115.1 L145.1 112.6 L150.8 110.2 L156.6 107.7 L162.4 105.3 L168.2 102.8 L174 100.4 L179.8 97.9 L185.5 95.5 L191.3 93 L197.1 90.6 L202.9 88.1 L208.7 85.7 L214.5 83.3 L220.3 80.8 L226 78.4 L231.8 75.9 L237.6 73.5 L243.4 71 L249.2 68.6 L255 66.1 L260.8 63.7 L266.5 61.2 L272.3 58.8 L278.1 56.3 L283.9 53.9 L289.7 51.4 L295.5 49 L301.2 46.5 L307 44.1 L312.8 41.6 L318.6 39.2 L324.4 36.7 L330.2 34.3 L336 31.8 L341.7 29.4 L347.5 26.9 L353.3 24.5 L359.1 22" fill="none" stroke="#3b5bdb" stroke-width="2.8" stroke-linejoin="round"/><circle cx="145.5" cy="112.4" r="4" fill="#2b3648"/><circle cx="323.5" cy="37.1" r="4" fill="#2b3648"/><line x1="145.5" y1="112.4" x2="323.5" y2="112.4" stroke="#2b8a3e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><line x1="323.5" y1="112.4" x2="323.5" y2="37.1" stroke="#2b8a3e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/><text x="234.5" y="127.5" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">Δx</text><text x="345.8" y="74.8" font-size="15" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">Δy</text><text x="127.7" y="94.9" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">P</text><text x="305.7" y="27.1" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">Q</text></g></svg>
+```
+
+Zwei Punkte liefern das Steigungsdreieck: $m = \dfrac{\Delta y}{\Delta x}$.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

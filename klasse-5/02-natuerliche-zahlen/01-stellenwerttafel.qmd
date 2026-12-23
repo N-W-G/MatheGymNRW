@@ -318,6 +318,18 @@ Der **Nachfolger** einer Zahl ist die nächste Zahl ($+1$), der **Vorgänger** d
 - Endet eine Zahl auf lauter Nullen, werden sie beim Vorgänger zu Neunen.
 :::
 
+<!-- bild:ab-3 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 390 132" width="507" role="img" aria-label="Zahlenstrahl mit 400, Vorgänger und Nachfolger"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="15" y1="75" x2="372" y2="75" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="372" y1="75" x2="364.9" y2="71.2" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="372" y1="75" x2="364.9" y2="78.8" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="69" x2="30" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="30" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">398</text><line x1="110" y1="69" x2="110" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="110" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">399</text><line x1="190" y1="69" x2="190" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="190" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">400</text><line x1="270" y1="69" x2="270" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="270" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">401</text><line x1="350" y1="69" x2="350" y2="81" stroke="#2b3648" stroke-width="1.5" stroke-linecap="round"/><text x="350" y="96" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">402</text><circle cx="190" cy="75" r="5.5" fill="#3b5bdb"/><text x="190" y="118" font-size="14" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">Zahl</text><circle cx="110" cy="75" r="5.5" fill="#e8590c"/><text x="110" y="118" font-size="14" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">Vorgänger</text><circle cx="270" cy="75" r="5.5" fill="#2b8a3e"/><text x="270" y="118" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">Nachfolger</text></g></svg>
+```
+
+Der Vorgänger ist um $1$ kleiner, der Nachfolger um $1$ größer.
+:::
+
+<!-- /bild:ab-3 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Nachfolger von 49 999 und Vorgänger von 300 000"}

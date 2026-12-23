@@ -16,6 +16,18 @@ Die linke Seite $ax + by + cz - d$ ist für Punkte auf der Ebene null. Für ande
 $$d(P, E) = \frac{|a p_1 + b p_2 + c p_3 - d|}{\sqrt{a^2 + b^2 + c^2}}$$
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 165" width="494" role="img" aria-label="Lot vom Punkt P auf die Ebene E mit Fußpunkt F"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="40,140 270,140 340,95 110,95" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="200" y1="120" x2="200" y2="25" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M214 120 L214 106 L200 106" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="207.1" cy="112.9" r="2.2" fill="#e8590c"/><circle cx="200" cy="25" r="5" fill="#2b3648"/><circle cx="200" cy="120" r="5" fill="#e03131"/><text x="215" y="22" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">P</text><text x="188" y="130" font-size="15" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">F</text><text x="218" y="72" font-size="17" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">d</text><text x="70" y="132" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">E</text></g></svg>
+```
+
+Der Abstand ist immer der **kürzeste** Weg, also die Länge des Lots.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Berechne den Abstand von $P(5 \mid 4 \mid 2)$ zu $E: 2x - y + 2z = 1$.
@@ -205,6 +217,18 @@ Die Formel liefert nur die Länge. Will man wissen, **wo** das Lot auftrifft, ge
 
 **Parallele Ebenen:** Ein beliebiger Punkt der einen Ebene, Abstand zur anderen.
 :::
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 165" width="494" role="img" aria-label="Lot auf die Ebene und eine parallele Ebene durch P"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="40,140 270,140 340,95 110,95" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="200" y1="120" x2="200" y2="25" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M214 120 L214 106 L200 106" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="207.1" cy="112.9" r="2.2" fill="#e8590c"/><circle cx="200" cy="25" r="5" fill="#2b3648"/><circle cx="200" cy="120" r="5" fill="#e03131"/><text x="215" y="22" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">P</text><text x="188" y="130" font-size="15" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">F</text><text x="218" y="72" font-size="17" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">d</text><text x="70" y="132" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">E</text><polygon points="60,45 270,45 320,8 110,8" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/></g></svg>
+```
+
+Alle Punkte mit diesem Abstand auf derselben Seite bilden die parallele Ebene durch $P$.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

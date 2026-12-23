@@ -19,6 +19,18 @@ $$\begin{gathered}\Big[\,h - 1{,}96\sqrt{\tfrac{h(1-h)}{n}}\,; \\ h + 1{,}96\sqr
 Statt $1{,}96$: $1{,}64$ für 90 %, $2{,}58$ für 99 %.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 125" width="494" role="img" aria-label="Drei Konfidenzintervalle, zwei enthalten den wahren Anteil, eines nicht"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="20" y1="90" x2="360" y2="90" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><line x1="190" y1="25" x2="190" y2="95" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/><text x="190" y="15" font-size="17" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">p</text><line x1="135" y1="38" x2="225" y2="38" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><circle cx="180" cy="38" r="4.5" fill="#3b5bdb"/><line x1="170" y1="56" x2="260" y2="56" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/><circle cx="215" cy="56" r="4.5" fill="#3b5bdb"/><line x1="225" y1="74" x2="315" y2="74" stroke="#e03131" stroke-width="4" stroke-linecap="round"/><circle cx="270" cy="74" r="4.5" fill="#e03131"/><text x="190" y="112" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">Intervalle aus drei Stichproben</text></g></svg>
+```
+
+Jede Stichprobe liefert ein anderes Intervall. Die meisten enthalten das wahre $p$, aber nicht alle.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Von 200 befragten Personen nutzen 60 ein Leihfahrrad. Welche Anteile $p$ passen dazu (95 %)?

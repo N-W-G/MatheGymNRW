@@ -13,6 +13,23 @@ Gibst du **eine Bedingung weniger** vor, als es Unbekannte gibt, bleibt ein Para
 Löse das LGS nach allen Unbekannten bis auf eine auf. Diese eine ist der Parameter. Eine weitere Bedingung wählt genau eine Kurve aus der Schar.
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -4, 6, -8, 8
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a*x*(x - 4) | a = 1
+```
+
+::: {.lp-bild}
+Zwei Nullstellen sind vorgegeben, eine Bedingung fehlt: Es bleibt eine ganze Schar mit dem Parameter $a$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Parabeln durch $(0 \mid 3)$ mit Extremstelle $x = 2$.
@@ -182,6 +199,24 @@ Die Extrempunkte einer Schar wandern mit dem Parameter. Die Kurve, auf der sie l
 2. $x(t)$ nach $t$ auflösen
 3. in $y(t)$ einsetzen
 :::
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -5, 5, -8, 8
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = x^2 - 2*t*x | t = 1
+g(x) = -x^2
+```
+
+::: {.lp-bild}
+Die Tiefpunkte aller Kurven der Schar liegen auf einer gemeinsamen Kurve, der **Ortskurve** $g$.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

@@ -18,6 +18,24 @@ Beim Modellieren sind drei Fragen wichtiger als das Rechnen: **Welcher Funktions
 | regelmäßiges Auf und Ab | Sinus |
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -1, 12, -10, 120
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: zu
+f(x) = 20 + 8x
+g(x) = 20*1,2^x
+h(x) = 100 - 80*exp(-0,3x)
+```
+
+::: {.lp-bild}
+Gleicher Start, drei Verläufe: gleichmäßig, immer schneller, immer langsamer bis zur Schranke.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Messwerte zu $t = 0, 1, 2, 3$: $\;20,\; 60,\; 80,\; 90$. Welches Modell passt?
@@ -210,6 +228,23 @@ $1{,}4^t = 80 \Rightarrow t = \frac{\ln 80}{\ln 1{,}4} \approx 13{,}02$, also ab
 - Punkt: $f(t_0) = y_0$. Hochpunkt: zusätzlich $f'(t_0) = 0$.
 - $f(t) = a t e^{-kt}$ hat das Maximum bei $t = \frac{1}{k}$.
 :::
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -1, 14, -10, 130
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = S - (S - a)*exp(-k*x) | S = 100, a = 20, k = 0.3
+```
+
+::: {.lp-bild}
+$S$ ist die Schranke, $a$ der Startwert, $k$ das Tempo. Probiere aus, was welcher Regler bewirkt.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

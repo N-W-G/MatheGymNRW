@@ -14,6 +14,23 @@ Die Einführungsphase baut auf allem auf, was du über Funktionen und Gleichunge
 - Nullstelle: $f(x) = 0$ setzen und nach $x$ auflösen.
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -5, 5, -6, 6
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = m*x + b | m = 1, b = -1
+```
+
+::: {.lp-bild}
+$m$ ist die Steigung, $b$ der $y$-Achsenabschnitt.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Gerade durch zwei Punkte"}
@@ -159,6 +176,23 @@ Stelle eine lineare Funktion für den Preis auf und setze den bezahlten Betrag e
 - $a > 0$: nach oben geöffnet, $a < 0$: nach unten. $|a| > 1$: gestreckt.
 - Aus der Normalform kommt man mit der quadratischen Ergänzung zur Scheitelpunktform.
 :::
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -6, 6, -6, 9
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a*(x - d)^2 + e | a = 1, d = 1, e = -2
+```
+
+::: {.lp-bild}
+Scheitelpunktform: $d$ und $e$ verschieben, $a$ streckt und spiegelt.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

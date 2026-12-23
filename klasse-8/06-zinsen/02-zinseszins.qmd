@@ -14,6 +14,18 @@ Jedes Jahr gilt: neues Kapital = altes Kapital + Zinsen. Die Zinsen des nächste
 **neuen, größeren** Kapital berechnet.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 190" width="494" role="img" aria-label="Säulen für das Guthaben bei 10 Prozent Zinseszins über vier Jahre"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="35" y1="160" x2="370" y2="160" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><polygon points="45,82.8 86.6,82.8 86.6,160 45,160" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.8" stroke-linejoin="round"/><polygon points="45,82.8 86.6,82.8 86.6,82.8 45,82.8" fill="#ffe3d3" stroke="#e8590c" stroke-width="1.8" stroke-linejoin="round"/><text x="65.5" y="176" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Start</text><polygon points="109,82.8 150.6,82.8 150.6,160 109,160" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.8" stroke-linejoin="round"/><polygon points="109,75.1 150.6,75.1 150.6,82.8 109,82.8" fill="#ffe3d3" stroke="#e8590c" stroke-width="1.8" stroke-linejoin="round"/><text x="129.5" y="176" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Jahr 1</text><polygon points="173,82.8 214.6,82.8 214.6,160 173,160" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.8" stroke-linejoin="round"/><polygon points="173,66.6 214.6,66.6 214.6,82.8 173,82.8" fill="#ffe3d3" stroke="#e8590c" stroke-width="1.8" stroke-linejoin="round"/><text x="193.5" y="176" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Jahr 2</text><polygon points="237,82.8 278.6,82.8 278.6,160 237,160" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.8" stroke-linejoin="round"/><polygon points="237,57.2 278.6,57.2 278.6,82.8 237,82.8" fill="#ffe3d3" stroke="#e8590c" stroke-width="1.8" stroke-linejoin="round"/><text x="257.5" y="176" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Jahr 3</text><polygon points="301,82.8 342.6,82.8 342.6,160 301,160" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.8" stroke-linejoin="round"/><polygon points="301,47 342.6,47 342.6,82.8 301,82.8" fill="#ffe3d3" stroke="#e8590c" stroke-width="1.8" stroke-linejoin="round"/><text x="321.5" y="176" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Jahr 4</text></g></svg>
+```
+
+Beispiel mit $10\,\%$: Der orange Zuwachs wird jedes Jahr größer, weil die Zinsen selbst mitverzinst werden.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Drei Jahre Zinseszins"}
@@ -373,6 +385,24 @@ $$K_n = K_0 \cdot q^n$$
 
 $K_0$ Anfangskapital · $q$ Wachstumsfaktor · $n$ Jahre · $K_n$ Kapital nach $n$ Jahren
 :::
+
+<!-- bild:ab-3 -->
+
+```{plotter}
+#| bereich: -2, 30, -500, 6000
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = 1000*q^x | q = 1.05
+g(x) = 1000 + 1000*(q - 1)*x | q = 1.05
+```
+
+::: {.lp-bild}
+Mit Zinseszins $f$ und ohne $g$: Der Unterschied wächst mit der Laufzeit.
+:::
+
+<!-- /bild:ab-3 -->
 
 ### Vorgemacht
 

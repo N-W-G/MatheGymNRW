@@ -16,6 +16,23 @@ Weil $e^{\ln x} = x$ gilt, kannst du beide Seiten ableiten: links mit der Ketten
 - $\big(\ln v(x)\big)' = \dfrac{v'(x)}{v(x)}$ für $v(x) \gt 0$
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -1, 8, -4, 5
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: zu
+f(x) = ln(x)
+g(x) = 1/x
+```
+
+::: {.lp-bild}
+Je größer $x$, desto flacher verläuft $\ln x$. Genau das beschreibt die Ableitung $\frac1x$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 Leite ab: $f(x) = \ln(x^2 + 1)$ und bestimme $f'(2)$.
@@ -226,6 +243,23 @@ Wurzeln sind Potenzen mit Brüchen: $\sqrt[n]{x^m} = x^{\frac mn}$. Die Potenzre
 - $\dfrac{1}{x^r} = x^{-r}$
 - $(x^r)' = r \cdot x^{r-1}$
 :::
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -1, 9, -1, 4
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: zu
+f(x) = sqrt(x)
+g(x) = 0,5x^(-0,5)
+```
+
+::: {.lp-bild}
+$\sqrt x = x^{1/2}$: Die Potenzregel gilt auch hier. Bei $0$ wird die Steigung unendlich groß.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

@@ -17,6 +17,23 @@ Jetzt kommen Dezimalzahlen dazu und die Gegenrichtung.
 
 ## 1 · Proportional: mehr gibt mehr
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -1, 10, -2, 20
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a*x | a = 1.5
+```
+
+::: {.lp-bild}
+Proportional: eine Gerade durch den Ursprung. Doppeltes $x$ gibt doppeltes $y$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Dreisatz proportional"}
@@ -147,6 +164,23 @@ A: $900 : 12 = 75$ ct. B: $1\,440 : 20 = 72$ ct. B ist pro Stück günstiger.
 :::
 
 ## 2 · Antiproportional: mehr gibt weniger
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -1, 14, -2, 26
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a/x | a = 24
+```
+
+::: {.lp-bild}
+Antiproportional: doppeltes $x$ gibt halbes $y$. Das Produkt $x \cdot y = a$ bleibt gleich.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

@@ -16,6 +16,18 @@ Term als Produkt zu schreiben.
 
 ## 1 · Klammern auflösen
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 108" width="494" role="img" aria-label="Rechteck aus zwei Teilen zum Distributivgesetz"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="90,28 240,28 240,98 90,98" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="165" y="63" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">a · b</text><text x="165" y="15" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">b</text><polygon points="240,28 330,28 330,98 240,98" fill="#ffe3d3" stroke="#3b5bdb" stroke-width="1.6" stroke-linejoin="round"/><text x="285" y="63" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">a · c</text><text x="285" y="15" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">c</text><text x="48" y="63" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">a</text></g></svg>
+```
+
+Die ganze Fläche ist $a(b + c)$, die beiden Teile sind $ab + ac$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Minus vor der Klammer"}

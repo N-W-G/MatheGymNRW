@@ -16,6 +16,18 @@ Die Zeilen der Geraden in die Koordinatenform **einsetzen** und nach $t$ auflös
 - immer wahr (z. B. $7 = 7$): $g$ **liegt in** $E$
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 250" width="494" role="img" aria-label="Eine Gerade durchstößt eine Ebene im Punkt S"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="150" y1="175" x2="99.1" y2="225.9" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="99.1" y1="225.9" x2="106.7" y2="223.6" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="99.1" y1="225.9" x2="101.4" y2="218.3" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="87.1" y="229.9" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₁</text><circle cx="137.3" cy="187.7" r="1.8" fill="#868e96"/><circle cx="124.5" cy="200.5" r="1.8" fill="#868e96"/><circle cx="111.8" cy="213.2" r="1.8" fill="#868e96"/><line x1="150" y1="175" x2="366" y2="175" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="366" y1="175" x2="358.9" y2="171.2" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="366" y1="175" x2="358.9" y2="178.8" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="376" y="171" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₂</text><circle cx="186" cy="175" r="1.8" fill="#868e96"/><circle cx="222" cy="175" r="1.8" fill="#868e96"/><circle cx="258" cy="175" r="1.8" fill="#868e96"/><circle cx="294" cy="175" r="1.8" fill="#868e96"/><circle cx="330" cy="175" r="1.8" fill="#868e96"/><line x1="150" y1="175" x2="150" y2="31" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="150" y1="31" x2="146.2" y2="38.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><line x1="150" y1="31" x2="153.8" y2="38.1" stroke="#868e96" stroke-width="1.4" stroke-linecap="round"/><text x="138" y="38" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">x₃</text><circle cx="150" cy="139" r="1.8" fill="#868e96"/><circle cx="150" cy="103" r="1.8" fill="#868e96"/><circle cx="150" cy="67" r="1.8" fill="#868e96"/><polygon points="123.5,201.5 303.5,183.5 330,67 150,85" fill="#e7ecfb" fill-opacity="0.65" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><line x1="183.5" y1="62.3" x2="226.7" y2="134.3" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><line x1="226.7" y1="134.3" x2="251.9" y2="177.5" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/><circle cx="226.7" cy="134.3" r="4.5" fill="#2b3648"/><text x="236.7" y="125.3" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">S</text></g></svg>
+```
+
+Gerade in die Ebenengleichung einsetzen, nach $t$ auflösen: Das liefert den **Durchstoßpunkt** $S$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 $g: \vec x = \begin{pmatrix}1\\2\\0\end{pmatrix} + t\begin{pmatrix}1\\0\\2\end{pmatrix}$, $E: 2x + y + z = 12$
@@ -240,6 +252,18 @@ Der Winkel zwischen Gerade und Ebene ist der **kleinste** Winkel zwischen $g$ un
 $$\sin\alpha = \frac{|\vec v \cdot \vec n|}{|\vec v| \cdot |\vec n|}$$
 $\vec v$ Richtungsvektor, $\vec n$ Normalenvektor. Winkel im Modus **Grad**, $0° \le \alpha \le 90°$.
 :::
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 145" width="494" role="img" aria-label="Schnittwinkel zwischen Gerade und Ebene, gemessen zum Schatten der Geraden"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="40,130 270,130 340,90 110,90" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="190" y1="110" x2="290" y2="25" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><line x1="190" y1="110" x2="290" y2="110" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/><line x1="290" y1="25" x2="290" y2="110" stroke="#868e96" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/><path d="M290 98 L278 98 L278 110" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="283.9" cy="103.9" r="2.2" fill="#e8590c"/><circle cx="190" cy="110" r="3.5" fill="#2b3648"/><path d="M235 110A45 45 0 0 0 224 81" fill="none" stroke="#2b8a3e" stroke-width="2.5" stroke-linejoin="round"/><text x="250" y="93" font-size="17" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">α</text><text x="298" y="20" font-size="16" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">g</text><text x="70" y="122" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">E</text></g></svg>
+```
+
+Gemessen wird zwischen Gerade und ihrem Schatten in der Ebene. Deshalb steht in der Formel der **Sinus**.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

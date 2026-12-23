@@ -100,6 +100,18 @@ Die Trefferquote ist die relative Häufigkeit.
 Bei gleich wahrscheinlichen Ergebnissen gilt $P(E) = \frac{\text{Anzahl der günstigen Ergebnisse}}{\text{Anzahl aller Ergebnisse}}$. Gegenereignis: $P(\text{nicht } E) = 1 - P(E)$.
 :::
 
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 165" width="494" role="img" aria-label="Glücksrad mit fünf Feldern"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M190 85L190.0 15.0A70 70 0 0 1 256.6 63.4Z" fill="#ffc9c9" stroke="#2b3648" stroke-width="1.6" stroke-linejoin="round"/><path d="M190 85L256.6 63.4A70 70 0 0 1 231.1 141.6Z" fill="#cfd9ff" stroke="#2b3648" stroke-width="1.6" stroke-linejoin="round"/><path d="M190 85L231.1 141.6A70 70 0 0 1 148.9 141.6Z" fill="#cfd9ff" stroke="#2b3648" stroke-width="1.6" stroke-linejoin="round"/><path d="M190 85L148.9 141.6A70 70 0 0 1 123.4 63.4Z" fill="#d8f0dc" stroke="#2b3648" stroke-width="1.6" stroke-linejoin="round"/><path d="M190 85L123.4 63.4A70 70 0 0 1 190.0 15.0Z" fill="#ffc9c9" stroke="#2b3648" stroke-width="1.6" stroke-linejoin="round"/><line x1="190" y1="85" x2="222" y2="42" stroke="#2b3648" stroke-width="3" stroke-linecap="round"/><line x1="222" y1="42" x2="214.8" y2="45.4" stroke="#2b3648" stroke-width="3" stroke-linecap="round"/><line x1="222" y1="42" x2="220.8" y2="49.9" stroke="#2b3648" stroke-width="3" stroke-linecap="round"/><circle cx="190" cy="85" r="6" fill="#2b3648"/></g></svg>
+```
+
+Laplace: Alle Felder sind gleich groß, also zählt nur die Anzahl.
+:::
+
+<!-- /bild:ab-2 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Würfel"}

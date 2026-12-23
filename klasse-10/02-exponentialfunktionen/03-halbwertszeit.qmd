@@ -17,6 +17,23 @@ Nach der Zeit $t$ gibt es $n = \dfrac{t}{T}$ Verdopplungen:
 $\;\text{Bestand}(t) = a \cdot 2^{\,t/T}$ ($a$ = Anfangsbestand).
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -1, 10, -5, 45
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a*2^(x/d) | a = 5, d = 3
+```
+
+::: {.lp-bild}
+Stell $d$ um: Nach jeweils $d$ Zeiteinheiten hat sich der Wert verdoppelt, egal wo du startest.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Bakterien verdoppeln sich alle 3 Stunden"}
@@ -190,6 +207,23 @@ $\;\text{Menge}(t) = a \cdot \left(\dfrac{1}{2}\right)^{t/T} = a \cdot 0{,}5^{\,
 
 Der Wachstumsfaktor pro Zeiteinheit ist $q = 0{,}5^{\,1/T}$.
 :::
+
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -1, 12, -5, 45
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = a*0.5^(x/d) | a = 40, d = 4
+```
+
+::: {.lp-bild}
+Nach jeweils $d$ Zeiteinheiten ist nur noch die Hälfte da. Null wird der Wert nie.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 

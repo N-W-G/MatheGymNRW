@@ -18,6 +18,18 @@ $$d(g, h) = \frac{|(\vec b - \vec a) \cdot \vec n|}{|\vec n|}$$
 **Lotfußpunkte** $F$ auf $g$, $G$ auf $h$: $\overrightarrow{FG} \cdot \vec u = 0$ und $\overrightarrow{FG} \cdot \vec v = 0$.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 175" width="494" role="img" aria-label="Zwei windschiefe Geraden mit der kürzesten Verbindungsstrecke"><g font-family="inherit" font-size="15" fill="#2b3648"><line x1="40" y1="45" x2="340" y2="45" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round"/><line x1="90" y1="165" x2="290" y2="100" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><line x1="190" y1="45" x2="190" y2="132.5" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M203 45 L203 32 L190 32" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="196.6" cy="38.4" r="2.2" fill="#e8590c"/><path d="M202.4 128.5 L198.3 116.1 L186 120.1" fill="none" stroke="#e8590c" stroke-width="2"/><circle cx="194.2" cy="124.2" r="2.2" fill="#e8590c"/><circle cx="190" cy="45" r="5" fill="#2b3648"/><circle cx="190" cy="132.5" r="5" fill="#2b3648"/><text x="330" y="30" font-size="16" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">g</text><text x="297" y="93" font-size="16" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">h</text><text x="204" y="85" font-size="17" fill="#e03131" text-anchor="middle" dominant-baseline="middle" font-style="italic" font-weight="600">d</text></g></svg>
+```
+
+Die kürzeste Verbindung steht auf **beiden** Geraden senkrecht.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht: nur die Länge
 
 $g: \vec x = (1 \mid 2 \mid 0) + r\,(1 \mid -2 \mid 0)$ und $h: \vec x = (5 \mid 1 \mid 1) + s\,(1 \mid 0 \mid -1)$.

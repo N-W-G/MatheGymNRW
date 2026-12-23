@@ -17,6 +17,18 @@ Mit $\sqrt{2}$ stößt du an eine Grenze: Diese Zahl lässt sich **nicht** als B
 - Kriterium: $\sqrt{n}$ ist **irrational**, wenn $n$ keine Quadratzahl ist (z. B. $\sqrt{30}$); ist $n$ eine Quadratzahl, geht die Wurzel auf.
 :::
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 185" width="494" role="img" aria-label="Zahlenmengen ineinander: natürliche, ganze, rationale und reelle Zahlen"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="20,15 360,15 360,175 20,175" fill="#f3d9fa" stroke="#ae3ec9" stroke-width="2.5" stroke-linejoin="round"/><polygon points="35,45 275,45 275,165 35,165" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="50,75 210,75 210,155 50,155" fill="#d8f0dc" stroke="#2b8a3e" stroke-width="2.5" stroke-linejoin="round"/><polygon points="65,105 145,105 145,145 65,145" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="105" y="125" font-size="20" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">ℕ</text><text x="175" y="92" font-size="20" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">ℤ</text><text x="240" y="62" font-size="20" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">ℚ</text><text x="320" y="32" font-size="20" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">ℝ</text><text x="318" y="110" font-size="13" fill="#ae3ec9" text-anchor="middle" dominant-baseline="middle">irrational</text></g></svg>
+```
+
+Jede Menge steckt in der nächsten. Die irrationalen Zahlen liegen in $\mathbb R$, aber nicht in $\mathbb Q$.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Zahlen einordnen"}
@@ -306,6 +318,18 @@ Du kannst solche Zahlen trotzdem beliebig genau **einschließen** (Intervallscha
 - Eine irrationale Zahl kann man nicht als Bruch schreiben, aber auf dem Zahlenstrahl markieren, z. B. $\sqrt{2}$ als Diagonale eines Einheitsquadrats.
 - Intervallschachtelung: Grenzen Schritt für Schritt auf Zehntel, Hundertstel, … verfeinern.
 :::
+
+<!-- bild:ab-3 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 175" width="494" role="img" aria-label="Die Diagonale des Einheitsquadrats wird auf den Zahlenstrahl übertragen"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="110,40 210,40 210,140 110,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="110" y1="140" x2="210" y2="40" stroke="#e8590c" stroke-width="3.5" stroke-linecap="round"/><path d="M210 40A141.4 141.4 0 0 1 251.4 140" fill="none" stroke="#e8590c" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/><line x1="90" y1="140" x2="300" y2="140" stroke="#2b3648" stroke-width="1.6" stroke-linecap="round"/><text x="110" y="156" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">0</text><text x="210" y="156" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">1</text><circle cx="251.4" cy="140" r="5" fill="#e8590c"/><text x="254" y="160" font-size="16" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">√2</text><text x="145" y="80" font-size="16" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">√2</text></g></svg>
+```
+
+$\sqrt2$ hat einen festen Platz auf dem Zahlenstrahl, aber keine abbrechende oder periodische Dezimalzahl.
+:::
+
+<!-- /bild:ab-3 -->
 
 ### Vorgemacht
 

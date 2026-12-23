@@ -190,6 +190,23 @@ Die **Definitionsmenge** $D$ enthält alle Zahlen, die man für $x$ einsetzen da
 - Der **Zähler** spielt für $D$ keine Rolle.
 :::
 
+<!-- bild:ab-2 -->
+
+```{plotter}
+#| bereich: -5, 9, -8, 8
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: f
+f(x) = 1/(x - a) | a = 2
+```
+
+::: {.lp-bild}
+Bei $x = a$ wäre der Nenner null. Dort hat der Graph eine Lücke: Diese Zahl gehört nicht zur Definitionsmenge.
+:::
+
+<!-- /bild:ab-2 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Definitionsmenge eines Produkts"}

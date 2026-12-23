@@ -23,6 +23,24 @@ deren Quadrat gleich ist: $5^2 = 25$ und $(-5)^2 = 25$.
 - $(x - d)^2 = c$: erst Wurzel ziehen, dann $d$ addieren: $x = d \pm \sqrt{c}$
 :::
 
+<!-- bild:ab-1 -->
+
+```{plotter}
+#| bereich: -6, 6, -4, 20
+#| hoehe: 340
+#| skizze: false
+#| seitenleiste: offen
+#| parameter: g
+f(x) = x^2
+g(x) = c | c = 9
+```
+
+::: {.lp-bild}
+$x^2 = c$ hat für $c > 0$ **zwei** Lösungen, für $c = 0$ eine und für $c < 0$ keine.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="3x² − 48 = 0"}

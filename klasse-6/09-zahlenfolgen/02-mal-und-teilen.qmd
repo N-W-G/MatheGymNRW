@@ -15,6 +15,18 @@ Andere Folgen werden immer wieder **geteilt** und schrumpfen.
 
 ## 1 · Immer mal dieselbe Zahl
 
+<!-- bild:ab-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 110" width="494" role="img" aria-label="Zahlenfolge 2, 10, 50, 250, jedes Mal mal 5"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="7,62 79,62 79,100 7,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="43" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">2</text><path d="M55 56Q92 14 129 56" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round"/><line x1="122" y1="49" x2="129" y2="56" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="129" y1="56" x2="126.7" y2="48.3" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="129" y1="56" x2="121.3" y2="53.7" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><text x="92" y="22" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">· 5</text><polygon points="105,62 177,62 177,100 105,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="141" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">10</text><path d="M153 56Q190 14 227 56" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round"/><line x1="220" y1="49" x2="227" y2="56" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="227" y1="56" x2="224.7" y2="48.3" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="227" y1="56" x2="219.3" y2="53.7" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><text x="190" y="22" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">· 5</text><polygon points="203,62 275,62 275,100 203,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="239" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">50</text><path d="M251 56Q288 14 325 56" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round"/><line x1="318" y1="49" x2="325" y2="56" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="325" y1="56" x2="322.7" y2="48.3" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><line x1="325" y1="56" x2="317.3" y2="53.7" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/><text x="288" y="22" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">· 5</text><polygon points="301,62 373,62 373,100 301,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="337" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">250</text></g></svg>
+```
+
+Von jeder Zahl zur nächsten führt derselbe Faktor. Die Zahlen wachsen immer schneller.
+:::
+
+<!-- /bild:ab-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="3, 6, 12, 24, … fortsetzen"}
@@ -169,6 +181,18 @@ Die Folge kann auch **schrumpfen**: Jede Zahl wird durch dieselbe Zahl geteilt.
 ::: {.merke}
 Teilen statt Malnehmen: $\text{erste} : \text{zweite} = \text{Teiler}$ ergibt den Teiler, den du in jedem Schritt benutzt.
 :::
+
+<!-- bild:ab-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 110" width="494" role="img" aria-label="Zahlenfolge 96, 48, 24, 12, jedes Mal durch 2"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="7,62 79,62 79,100 7,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="43" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">96</text><path d="M55 56Q92 14 129 56" fill="none" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><line x1="122" y1="49" x2="129" y2="56" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><line x1="129" y1="56" x2="126.7" y2="48.3" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><line x1="129" y1="56" x2="121.3" y2="53.7" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><text x="92" y="22" font-size="14" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">: 2</text><polygon points="105,62 177,62 177,100 105,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="141" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">48</text><path d="M153 56Q190 14 227 56" fill="none" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><line x1="220" y1="49" x2="227" y2="56" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><line x1="227" y1="56" x2="224.7" y2="48.3" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><line x1="227" y1="56" x2="219.3" y2="53.7" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><text x="190" y="22" font-size="14" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">: 2</text><polygon points="203,62 275,62 275,100 203,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="239" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">24</text><path d="M251 56Q288 14 325 56" fill="none" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><line x1="318" y1="49" x2="325" y2="56" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><line x1="325" y1="56" x2="322.7" y2="48.3" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><line x1="325" y1="56" x2="317.3" y2="53.7" stroke="#e8590c" stroke-width="1.8" stroke-linecap="round"/><text x="288" y="22" font-size="14" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">: 2</text><polygon points="301,62 373,62 373,100 301,100" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><text x="337" y="82" font-size="16" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">12</text></g></svg>
+```
+
+Jedes Mal durch dieselbe Zahl: Die Zahlen werden kleiner, aber in immer kleineren Schritten.
+:::
+
+<!-- /bild:ab-2 -->
 
 ### Vorgemacht
 
