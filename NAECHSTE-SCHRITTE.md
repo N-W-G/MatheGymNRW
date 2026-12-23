@@ -11,6 +11,13 @@ Fertig auch: Funktionen (`welle_funktionen.py`), Analysis/Oberstufen-Geometrie (
 (`welle_rest.py`), Einsetz-Logik in `scripts/bilder.py`. Offen nur noch Lektionen, bei denen ein Bild nichts erklärt
 (Päckchen, gemischte Sachaufgaben, reine Rechenverfahren). Noah schaut die neuen Bilder durch.
 
+## Aus der Vorschlagsliste (PLANUNG.md §6c) noch offen
+
+- K11 Extrempunkte: Graph von f′ unter dem von f, damit man den Vorzeichenwechsel sieht (nächster kleiner Schritt).
+- Nur falls Noah das Format will: K5 Körperformen und K6 Abbildungen als „Im Bild“-Reiter mit je 3 Beispielen.
+- K10/K12: Noah liest die Vergleichstabelle Baum/Vierfeldertafel gegen (Texte von Claude, `scripts/baum_tafel.py`).
+- Die Häkchen in PLANUNG.md §7 sind veraltet (Klassen stehen als offen, obwohl ausgebaut).
+
 ## Offen, nicht dringend
 
 - „unsicher“-Befehle in `taschenrechner.yml` am Gerät (TI-Nspire CX II-T CAS) prüfen.
