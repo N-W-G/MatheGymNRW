@@ -242,6 +242,18 @@ Vektor von $A$ nach $B$: $\;\overrightarrow{AB} = \vec b - \vec a$
 
 Gerade durch $A$ mit Richtung $\vec u$: $\;g\colon \vec x = \vec a + t \cdot \vec u$
 
+### Stammfunktionen {ab="12"}
+
+| Funktion | Stammfunktion |
+|---|---|
+| $x^n$ $(n \ne -1)$ | $\frac{1}{n+1}x^{n+1}$ |
+| $c \cdot f(x)$ | $c \cdot F(x)$ |
+| $f(x) + g(x)$ | $F(x) + G(x)$ |
+| $\sin x$ | $-\cos x$ |
+| $\cos x$ | $\sin x$ |
+
+Mit $F$ ist auch $F(x) + c$ eine Stammfunktion. Probe: $F' = f$.
+
 ### Integralrechnung {ab="12"}
 
 **Hauptsatz:** $\;\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$, wobei $F' = f$ (Stammfunktion).
@@ -327,6 +339,10 @@ Der **kleinste** gemeinsame Nenner zweier Brüche, also das kgV der Nenner. Für
 ### Hypotenuse {ab="9"}
 
 Die längste Seite im rechtwinkligen Dreieck. Sie liegt **gegenüber dem rechten Winkel**.
+
+### Integral {ab="12"}
+
+$\int_a^b f(x)\,dx$ ist die Flächenbilanz zwischen Graph und x-Achse von $a$ bis $b$: Flächen oberhalb zählen positiv, unterhalb negativ.
 
 ### Kathete {ab="9"}
 

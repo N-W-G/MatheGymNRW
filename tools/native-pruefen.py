@@ -13,6 +13,9 @@ Je Aufgabe und **jede Variante** (Zufallsaufgaben: der ganze Pool aus data-pool)
   2. Gegenprobe: eine Zahl 10 % daneben (mindestens ±1) muss „wrong“ sein – sonst ist die Toleranz
      viel zu weit oder der Checker nimmt alles an.
   2b. mode: exact mit Bruch a/b: der erweiterte Bruch 2a/2b darf nicht „correct“ sein.
+  2c. Abtipp-Probe: Rechenausdrücke aus der Aufgabenstellung (alles in $…$ mit Rechenzeichen, je Seite
+     eines =) als Antwort eingetippt – keiner darf „correct“ sein. Abhilfe: Ist die Lösung eine reine Zahl,
+     macht das der Checker selbst; sonst `#| form:` (simplified, expanded, dezimal, unecht, erweitert) setzen.
   3. Reste der Zufallsregel im Text oder in der Antwort ({{ }}, nan, inf, None).
   4. Zufallsaufgaben mit #| loesung: Die Musterlösung der Variante muss jede Antwortzahl als ganze Zahl
      enthalten (strenger als tools/zufall-pruefen.js, das nur Ziffernfolgen vergleicht).
@@ -115,6 +118,80 @@ def zahlen(text):
 REST = re.compile(r'\{\{|\}\}|\bnan\b|\binf\b|\bNone\b|attempt to|nil value|zufall:')
 
 
+# ---------------------------------------------------------------- Abtipp-Probe
+def _gruppe(s, i):
+    """Inhalt der bei s[i] beginnenden {…}-Gruppe und Index dahinter."""
+    tiefe = 0
+    for j in range(i, len(s)):
+        tiefe += {'{': 1, '}': -1}.get(s[j], 0)
+        if tiefe == 0:
+            return s[i + 1:j], j + 1
+    return s[i + 1:], len(s)
+
+
+def _argument(s, i):
+    while i < len(s) and s[i] == ' ':
+        i += 1
+    return _gruppe(s, i) if s[i:i + 1] == '{' else (s[i:i + 1], i + 1)
+
+
+def tex_als_eingabe(t):
+    """Ein Stück LaTeX so, wie man es abtippen würde: \\frac{5}{15} → 5/15, \\cdot → *."""
+    t = t.replace('{,}', '.').replace('\\left', '').replace('\\right', '')
+    t = re.sub(r'\\[,;!: ]|~|\\qquad|\\quad|\\[bB]ig[lr]?|\\displaystyle', '', t)
+    t = re.sub(r'(?<=\d),(?=\d)', '.', t)
+    while (m := re.search(r'\\[dt]?frac', t)):
+        a, i = _argument(t, m.end())
+        b, i = _argument(t, i)
+        vor = t[:m.start()]
+        gemischt = '+' if re.search(r'\d\s*$', vor) else ''
+        einfach = re.fullmatch(r'\w+', a.strip()) and re.fullmatch(r'\w+', b.strip())
+        bruch = f'{a.strip()}/{b.strip()}' if einfach else f'(({a})/({b}))'
+        # „3 · 1/3“ bleibt ohne Klammern eindeutig, „a : 1/3“ nicht
+        if einfach and re.search(r'(:|\\div)\s*$', vor):
+            bruch = f'({bruch})'
+        t = vor.rstrip() + gemischt + bruch + t[i:]
+    while (k := t.find('\\sqrt')) >= 0:
+        i, n = k + 5, None
+        if t[i:i + 1] == '[':
+            e = t.index(']', i)
+            n, i = t[i + 1:e], e + 1
+        a, i = _argument(t, i)
+        t = t[:k] + (f'sqrt({a})' if n is None else f'(({a})^(1/({n})))') + t[i:]
+    for alt, neu in (('\\cdot', '*'), ('\\times', '*'), ('\\pi', 'pi'), ('\\div', '/'), (':', '/'),
+                     ('{', '('), ('}', ')'), ('[', '('), (']', ')')):
+        t = t.replace(alt, neu)
+    t = re.sub(r'\\(sin|cos|tan|ln|log)', r'\1', t)
+    t = re.sub(r'(?<![A-Za-z])\((\d+(?:\.\d+)?)\)', r'\1', t)
+    return re.sub(r'\s+', ' ', t).strip().rstrip('.,?').strip()
+
+
+TRENNER = re.compile(r'=|\\approx|\\Rightarrow|\\Leftrightarrow|\\to\b|;|\\text\{[^}]*\}|<|>|\\le\b|\\ge\b|\\mid')
+
+
+def abtipp_kandidaten(text, pool):
+    """Rechenausdrücke der Aufgabenstellung (pool: Markdown mit $…$, sonst HTML mit \\(…\\))."""
+    muster = r'\$\$(.+?)\$\$|\$(.+?)\$' if pool else r'\\\((.+?)\\\)|\\\[(.+?)\\\]'
+    out = []
+    for a, b in re.findall(muster, text, re.S):
+        for teil in TRENNER.split(a or b if pool else html.unescape(a or b)):
+            t = tex_als_eingabe(teil)
+            if not t or any(z in t for z in ('\\', '|', '_', '…')):
+                continue
+            if re.search(r'[+\-*/^]|sqrt|\d\s*[a-z(]|\)\s*\(', t.lstrip('-')):
+                out.append(t)
+    return out
+
+
+# Aufgaben, bei denen das Eintippen der gegebenen Zahlen die verlangte Antwort ist
+ABTIPP_ERLAUBT = {'k7-rat-ordnen-15'}   # der Größe nach ordnen
+
+
+def _gleich_geschrieben(a, b):
+    norm = lambda t: re.sub(r'[\s*()]', '', t.replace(',', '.'))
+    return norm(a) == norm(b)
+
+
 def seite_pruefen(pfad):
     check = checker_laden()
     s = Path(pfad).read_text(encoding='utf-8')
@@ -135,6 +212,8 @@ def seite_pruefen(pfad):
         label = a.get('data-label', f'#{k + 1}')
         ende = treffer[k + 1].start() if k + 1 < len(treffer) else len(s)
         modus = a.get('data-mode') or 'equivalent'
+        if '#| loesung<br>' in s[m.end():ende]:
+            bericht['fehler'].append(f'{label}: Musterlösung steht offen in der Aufgabenstellung')
         if modus in ('custom',) or a.get('data-checker', '""') not in ('""', ''):
             bericht['hinweise'].append(f'{label}: eigener Checker – nur im Browser prüfbar')
             continue
@@ -155,11 +234,14 @@ def seite_pruefen(pfad):
             wo = f'{label}' + (f' #{nr}' if text is not None else '')
             if text is None:
                 antworten = [html.unescape(x) for x in EINGABE.findall(s, m.end(), ende)]
+                frage = s[m.end():ende].split('class="math-exercise-controls"')[0]
+                kandidaten = abtipp_kandidaten(re.sub(r'data-math-exercise-source="[^"]*"', '', frage), False)
             else:
                 if vec_mat(text):
                     bericht['hinweise'].append(f'{wo}: Vektor/Matrix – nur im Browser prüfbar')
                     continue
                 antworten = felder(text)
+                kandidaten = abtipp_kandidaten(text, True)
                 if REST.search(TAG.sub('', text)):
                     bericht['fehler'].append(f'{wo}: Rest der Zufallsregel im Text: {text[:90]!r}')
             if not antworten:
@@ -175,6 +257,12 @@ def seite_pruefen(pfad):
                 if r.get('status') != 'correct':
                     bericht['fehler'].append(f'{feld}: Musterantwort wird nicht angenommen → {r.get("status")} {r.get("message", "")}'.rstrip())
                     continue
+                if modus not in ('string', 'string_ci') and label not in ABTIPP_ERLAUBT:
+                    for k in kandidaten:
+                        if (not _gleich_geschrieben(k, antwort)
+                                and check(dict(optionen, student=k, correct=antwort)).get('status') == 'correct'):
+                            bericht['fehler'].append(f'{feld}: abgetippte Angabe „{k}“ wird angenommen')
+                            break
                 if modus != 'set' and ZAHL.match(antwort):
                     # 10 % daneben (mindestens 1): Rundungstoleranzen (z. B. π, 1 %) bleiben erlaubt,
                     # eine viel zu weite Toleranz oder ein Checker, der alles annimmt, fällt auf

@@ -279,17 +279,36 @@ local function istAufgabe(b)
   return b.t == "CodeBlock" and b.classes:includes("{math-exercise}") and b.text:find("#|%s?zufall:")
 end
 
+-- „#| loesung“ geht auch ohne #| zufall: – sonst stünde die Lösung offen in der Aufgabe
+local function baueFest(block)
+  local frage, loesung, ziel = {}, {}, nil
+  ziel = frage
+  for line in (block.text:gsub("\r\n", "\n") .. "\n"):gmatch("([^\n]*)\n") do
+    if line:match("^#|%s*loesung%s*$") then ziel = loesung else ziel[#ziel + 1] = line end
+  end
+  local text = trimmed(table.concat(loesung, "\n"))
+  return pandoc.CodeBlock(trimmed(table.concat(frage, "\n")), block.attr),
+    text ~= "" and pandoc.Div(pandoc.read(text, "markdown").blocks, pandoc.Attr("", { "solution" })) or nil
+end
+
+local function istFest(b)
+  if b.t ~= "CodeBlock" or not b.classes:includes("{math-exercise}") then return false end
+  return ("\n" .. b.text):find("\n#|%s*loesung%s*\r?\n") ~= nil
+end
+
 return {
   {
     Blocks = function(blocks)
       local out, i, geaendert = {}, 1, false
       while i <= #blocks do
         local b = blocks[i]
-        if istAufgabe(b) then
-          local neu, loesung = baue(b)
+        local zufaellig = istAufgabe(b)
+        if zufaellig or istFest(b) then
+          local neu, loesung
+          if zufaellig then neu, loesung = baue(b) else neu, loesung = baueFest(b) end
           out[#out + 1] = neu
           i = i + 1
-          benutzt, geaendert = true, true
+          benutzt, geaendert = benutzt or zufaellig, true
           -- Hinweise direkt nach der Aufgabe bleiben davor, die Lösung kommt dahinter
           while i <= #blocks and blocks[i].t == "Div" and blocks[i].classes:includes("hint") do
             out[#out + 1] = blocks[i]; i = i + 1

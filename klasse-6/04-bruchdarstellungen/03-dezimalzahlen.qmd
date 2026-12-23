@@ -191,6 +191,7 @@ Alternativ rechnest du $3 : 8$ schriftlich und bekommst auch $0{,}375$.
 
 ```{math-exercise}
 #| label: k6-dar-dez-8
+#| form: dezimal
 #| zufall: |
 #|   n = {10, 100}
 #|   z = 1..99
@@ -208,6 +209,7 @@ Zehntel: eine Nachkommastelle, Hundertstel: zwei.
 
 ```{math-exercise}
 #| label: k6-dar-dez-9
+#| form: dezimal
 #| zufall: |
 #|   n = {2, 5}
 #|   z = 1..4
@@ -225,6 +227,7 @@ Mit welcher Zahl wird aus dem Nenner die $10$?
 
 ```{math-exercise}
 #| label: k6-dar-dez-10
+#| form: dezimal
 #| zufall: |
 #|   n = {4, 20, 25, 50}
 #|   z = 1..49
@@ -242,6 +245,7 @@ Erweitere auf den Nenner $100$. Zwei Nachkommastellen!
 
 ```{math-exercise}
 #| label: k6-dar-dez-11
+#| form: dezimal
 #| zufall: |
 #|   n = {8, 40}
 #|   z = 1..39
@@ -259,6 +263,7 @@ Wie oft passt der Nenner in $1000$? Drei Nachkommastellen.
 
 ```{math-exercise}
 #| label: k6-dar-dez-12
+#| form: dezimal
 #| zufall: |
 #|   name = {"Mia", "Ben", "Lea", "Emil", "Noah", "Aylin"}
 #|   n = {4, 5, 8, 20}
@@ -277,6 +282,7 @@ Erweitere auf $10$, $100$ oder $1000$ – oder teile den Zähler durch den Nenne
 
 ```{math-exercise}
 #| label: k6-dar-dez-13
+#| form: dezimal
 #| zufall: |
 #|   w = 1..5
 #|   n = {2, 4, 5, 8}
