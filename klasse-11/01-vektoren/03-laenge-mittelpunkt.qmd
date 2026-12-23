@@ -4,6 +4,8 @@ description: "Betrag eines Vektors, Abstand zweier Punkte, Mittelpunkte."
 engine: markdown
 ---
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ## 1 · Betrag und Abstand
 
 Die Länge eines Vektors bekommt man mit dem Satz des Pythagoras, zweimal nacheinander angewendet.
@@ -15,8 +17,11 @@ Die Länge eines Vektors bekommt man mit dem Satz des Pythagoras, zweimal nachei
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Abstand zweier Punkte"}
 Berechne den Abstand von $A(1 \mid 0 \mid 2)$ und $B(3 \mid 6 \mid 5)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Abstand zweier Punkte"}
+Gesucht: die Länge von $\overrightarrow{AB}$.
 
 ::: {.schritt frage="Zuerst der Vektor?"}
 $\overrightarrow{AB} = \begin{pmatrix} 2 \\ 6 \\ 3 \end{pmatrix}$
@@ -26,6 +31,46 @@ $\overrightarrow{AB} = \begin{pmatrix} 2 \\ 6 \\ 3 \end{pmatrix}$
 $\sqrt{2^2 + 6^2 + 3^2} = \sqrt{49} = 7$
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. Verbindungsvektor: {{< tr term "[3;6;5]-[1;0;2]" >}} ergibt $[2;6;3]$.
+2. Länge: {{< tr betrag "2,6,3" menue=true >}} ergibt $7$.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `abstand(a, b)` für den Abstand zweier Punkte im Raum (Listen mit drei Zahlen).
+
+```{py-exercise}
+#| label: k11-vek-lg-py-abstand
+def abstand(a, b):
+    summe = 0
+    for i in range(3):
+        # addiere das Quadrat der Differenz
+        pass
+    return summe
+
+print(abstand([1, 0, 2], [3, 6, 5]))
+
+## TESTS ##
+assert abs(abstand([1, 0, 2], [3, 6, 5]) - 7) < 0.001, "Beispiel oben: 7"
+assert abs(abstand([0, 0, 0], [2, -1, 2]) - 3) < 0.001, "Länge 3"
+assert abs(abstand([1, 1, 1], [1, 1, 1]) - 0) < 0.001, "gleiche Punkte: 0"
+assert abs(abstand([0, 0, 0], [1, 1, 0]) - 2**0.5) < 0.001, "Wurzel aus 2"
+```
+::::
+:::: {.py-frei}
+Die Wurzel ist `** 0.5`. Vergleiche die Summe der Quadrate mit der Länge.
+
+```{pyodide-python}
+v = [4, 4, 7]
+q = v[0]**2 + v[1]**2 + v[2]**2
+print("Summe der Quadrate:", q)
+print("Länge:", q ** 0.5)
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 
@@ -191,8 +236,11 @@ $M\left(\frac{a_1 + b_1}{2} \,\middle|\, \frac{a_2 + b_2}{2} \,\middle|\, \frac{
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Mittelpunkt"}
 Bestimme die Mitte von $A(3 \mid -2 \mid 8)$ und $B(7 \mid 6 \mid -4)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Mittelpunkt"}
+Gesucht: der Mittelwert je Koordinate.
 
 ::: {.schritt frage="Wie mittelt man die x-Werte?"}
 $\dfrac{3 + 7}{2} = 5$
@@ -201,6 +249,11 @@ $\dfrac{3 + 7}{2} = 5$
 ::: {.schritt frage="Die anderen Koordinaten?"}
 $\dfrac{-2 + 6}{2} = 2$ und $\dfrac{8 + (-4)}{2} = 2$, also $M(5 \mid 2 \mid 2)$.
 :::
+:::
+:::
+
+::: {.weg-tr}
+{{< tr term "([3;-2;8]+[7;6;-4])/2" >}} ergibt $[5;2;2]$. Die Klammer um die Summe ist nötig.
 :::
 
 ### Deine Aufgaben

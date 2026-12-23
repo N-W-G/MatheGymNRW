@@ -4,6 +4,8 @@ description: "Parameterform aufstellen, Punkte berechnen, Punktprobe."
 engine: markdown
 ---
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS) oder mit Python. Python ist freiwillig.
+
 ## 1 · Die Parameterform aufstellen
 
 Ein Flugzeug auf geradem Kurs, ein gespanntes Seil, ein Laserstrahl: Eine Gerade im Raum legst du durch **einen Punkt** und **eine Richtung** fest. Es gibt dafür viele richtige Gleichungen. Deshalb steht in den Aufgaben, welchen Punkt und welchen Richtungsvektor du nehmen sollst.
@@ -18,8 +20,11 @@ Durch $A$ und $B$: $\vec p = \overrightarrow{OA}$, $\vec u = \overrightarrow{AB}
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Gerade durch zwei Punkte"}
 Stelle eine Gleichung der Geraden durch $A(2 \mid 1 \mid 3)$ und $B(5 \mid -1 \mid 4)$ auf.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Gerade durch zwei Punkte"}
+Gesucht: Stützvektor und Richtungsvektor.
 
 ::: {.schritt frage="Welchen Stützvektor nimmst du?"}
 Den Ortsvektor von $A$: $\vec p = \begin{pmatrix}2\\1\\3\end{pmatrix}$
@@ -32,6 +37,13 @@ Spitze minus Fuß: $\overrightarrow{AB} = \begin{pmatrix}3\\-2\\1\end{pmatrix}$
 ::: {.schritt frage="Wie sieht die Gleichung aus?"}
 $g: \vec x = \begin{pmatrix}2\\1\\3\end{pmatrix} + r \cdot \begin{pmatrix}3\\-2\\1\end{pmatrix}$
 :::
+:::
+:::
+
+::: {.weg-tr}
+1. Punkte speichern: {{< tr speichern a "[2;1;3]" >}} und {{< tr speichern b "[5;-1;4]" >}}
+2. Richtungsvektor: {{< tr term "b-a" >}} ergibt $[3;-2;1]$.
+3. Die Gerade als Term: {{< tr speichern "g(r)" "a+r*(b-a)" >}}. Probe: {{< tr term "g(1)" >}} ergibt $B$.
 :::
 
 ### Deine Aufgaben
@@ -163,8 +175,11 @@ $r$ einsetzen liefert den Punkt:
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Parameter einsetzen und rückwärts suchen"}
 $g: \vec x = \begin{pmatrix}4\\1\\2\end{pmatrix} + r \cdot \begin{pmatrix}1\\3\\-2\end{pmatrix}$
+
+::: {.weg-hand}
+::: {.schrittweise titel="Parameter einsetzen und rückwärts suchen"}
+Gesucht: erst ein Punkt zu $r$, dann $r$ zu einer Koordinate.
 
 ::: {.schritt frage="Welcher Punkt gehört zu r = −2?"}
 $\begin{pmatrix}4 - 2\\1 - 6\\2 + 4\end{pmatrix}$, also $P(2 \mid -5 \mid 6)$.
@@ -174,6 +189,42 @@ $\begin{pmatrix}4 - 2\\1 - 6\\2 + 4\end{pmatrix}$, also $P(2 \mid -5 \mid 6)$.
 Aus $4 + r = 9$ folgt $r = 5$. Also $Q(9 \mid 16 \mid -8)$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+1. Gerade speichern: {{< tr speichern "g(r)" "[4;1;2]+r*[1;3;-2]" >}}
+2. {{< tr term "g(-2)" >}} ergibt $P$.
+3. {{< tr solve "4+r=9" r >}} liefert $r = 5$, dann {{< tr term "g(5)" >}}.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `punkt_mit_x(p, u, x)`: Sie gibt den Punkt der Geraden $\\vec p + r \\cdot \\vec u$ zurück, dessen $x$-Koordinate `x` ist. Es gilt $u_1 \\ne 0$.
+
+```{py-exercise}
+#| label: k11-ger-py-punkt
+def punkt_mit_x(p, u, x):
+    r = 0   # bestimme r aus Zeile 1
+    return [p[i] + r * u[i] for i in range(3)]
+
+print(punkt_mit_x([4, 1, 2], [1, 3, -2], 9))
+
+## TESTS ##
+assert punkt_mit_x([4, 1, 2], [1, 3, -2], 9) == [9, 16, -8], "Beispiel oben"
+assert punkt_mit_x([1, 0, 0], [2, 1, 1], -3) == [-3, -2, -2], "negatives r"
+```
+::::
+:::: {.py-frei}
+Laufe an der Geraden entlang und lies die Punkte ab.
+
+```{pyodide-python}
+p = [0, 5, 1]
+u = [2, -1, 3]
+for r in range(-2, 3):
+    print("r =", r, [p[i] + r * u[i] for i in range(3)])
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 
@@ -336,8 +387,11 @@ Liegt ein Punkt auf der Geraden? Dann muss **ein und derselbe** Parameterwert al
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Liegt Q auf g?"}
 $g: \vec x = \begin{pmatrix}2\\0\\1\end{pmatrix} + r \cdot \begin{pmatrix}3\\1\\-1\end{pmatrix}$, $Q(11 \mid 3 \mid -1)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Liegt Q auf g?"}
+Gesucht: ein $r$, das in allen drei Zeilen passt.
 
 ::: {.schritt frage="Welches r folgt aus Zeile 1?"}
 $2 + 3r = 11$, also $r = 3$.
@@ -347,6 +401,44 @@ $2 + 3r = 11$, also $r = 3$.
 Zeile 2: $0 + 3 = 3$ ✓. Zeile 3: $1 - 3 = -2 \ne -1$. $Q$ liegt **nicht** auf $g$.
 :::
 :::
+:::
+
+::: {.weg-tr}
+{{< tr lgs "2+3*r=11, 0+r=3, 1-r=-1" "r" menue=true >}}. Das CAS findet keine Lösung, also liegt $Q$ nicht auf $g$.
+:::
+
+::::::: {.weg-python}
+:::: {.py-aufgabe}
+Schreibe `liegt_auf(p, u, q)`: `True`, wenn der Punkt `q` auf der Geraden $\\vec p + r \\cdot \\vec u$ liegt. Es gilt $u_1 \\ne 0$.
+
+```{py-exercise}
+#| label: k11-ger-py-probe
+def liegt_auf(p, u, q):
+    r = (q[0] - p[0]) / u[0]
+    # prüfe die Zeilen 2 und 3
+    return True
+
+print(liegt_auf([2, 0, 1], [3, 1, -1], [11, 3, -1]))
+
+## TESTS ##
+assert liegt_auf([2, 0, 1], [3, 1, -1], [11, 3, -1]) == False, "Zeile 3 passt nicht"
+assert liegt_auf([2, 0, 1], [3, 1, -1], [11, 3, -2]) == True, "r = 3"
+assert liegt_auf([0, 0, 0], [3, 1, 1], [1, 1/3, 1/3]) == True, "Bruch als r: mit Toleranz vergleichen"
+assert liegt_auf([1, 1, 1], [1, 2, 0], [2, 4, 1]) == False, "Zeile 2 passt nicht"
+```
+::::
+:::: {.py-frei}
+Berechne $r$ aus jeder Zeile einzeln. Was fällt auf, wenn der Punkt nicht passt?
+
+```{pyodide-python}
+p = [1, 2, 3]
+u = [2, 4, -1]
+q = [7, 14, 1]
+for i in range(3):
+    print("Zeile", i + 1, ": r =", (q[i] - p[i]) / u[i])
+```
+::::
+:::::::
 
 ### Deine Aufgaben
 

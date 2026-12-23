@@ -4,6 +4,8 @@ description: "Punkte im 3D-Koordinatensystem, Ortsvektoren und Verbindungsvektor
 engine: markdown
 ---
 
+Bei jedem vorgemachten Beispiel kannst du deinen **Lösungsweg** wählen: von Hand, mit dem Taschenrechner (CAS).
+
 ## 1 · Punkte im Raum
 
 In der Ebene reichen zwei Koordinaten. Im Raum kommt die Höhe dazu: $P(x \mid y \mid z)$. Die $x$-Achse zeigt schräg nach vorn, die $y$-Achse nach rechts, die $z$-Achse nach oben.
@@ -29,8 +31,11 @@ In der Ebene reichen zwei Koordinaten. Im Raum kommt die Höhe dazu: $P(x \mid y
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Spiegeln an der xy-Ebene"}
 Spiegle $P(2 \mid -3 \mid 5)$ an der $xy$-Ebene.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Spiegeln an der xy-Ebene"}
+Gesucht: der Bildpunkt.
 
 ::: {.schritt frage="Welche Koordinate misst den Abstand zur xy-Ebene?"}
 Die $z$-Koordinate: $P$ liegt $5$ Einheiten über der Ebene.
@@ -39,6 +44,11 @@ Die $z$-Koordinate: $P$ liegt $5$ Einheiten über der Ebene.
 ::: {.schritt frage="Was passiert beim Spiegeln?"}
 Der Bildpunkt liegt $5$ Einheiten darunter. $x$ und $y$ bleiben: $P'(2 \mid -3 \mid -5)$.
 :::
+:::
+:::
+
+::: {.weg-tr}
+Spiegeln an der $xy$-Ebene heißt: Nur $z$ wechselt das Vorzeichen. Als Matrix mal Spalte: {{< tr term "[1,0,0;0,1,0;0,0,-1]*[2;-3;5]" >}} ergibt $[2;-3;-5]$. Das Komma trennt die Spalten, das Semikolon die Zeilen. Im Kopf bist du hier schneller.
 :::
 
 ### Deine Aufgaben
@@ -212,8 +222,11 @@ Ein **Vektor** beschreibt eine Verschiebung: so weit in $x$-, $y$- und $z$-Richt
 
 ### Vorgemacht
 
-::: {.schrittweise titel="Spitze minus Fuß"}
 Bestimme $\overrightarrow{AB}$ für $A(2 \mid -1 \mid 4)$ und $B(5 \mid 3 \mid 1)$.
+
+::: {.weg-hand}
+::: {.schrittweise titel="Spitze minus Fuß"}
+Gesucht: die Differenz $B - A$.
 
 ::: {.schritt frage="Welcher Punkt ist die Spitze?"}
 $B$. Also wird $A$ von $B$ abgezogen.
@@ -222,6 +235,11 @@ $B$. Also wird $A$ von $B$ abgezogen.
 ::: {.schritt frage="Wie rechnet man je Koordinate?"}
 $\overrightarrow{AB} = \begin{pmatrix} 5 - 2 \\ 3 - (-1) \\ 1 - 4 \end{pmatrix} = \begin{pmatrix} 3 \\ 4 \\ -3 \end{pmatrix}$
 :::
+:::
+:::
+
+::: {.weg-tr}
+Vektoren tippst du als Spalte in eckigen Klammern: {{< tr term "[5;3;1]-[2;-1;4]" >}} ergibt $[3;4;-3]$.
 :::
 
 ### Deine Aufgaben

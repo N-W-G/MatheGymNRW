@@ -121,3 +121,12 @@ befehle:
     befehl: 'norm([{1}])'
     menue: 'menu → Matrix und Vektor → Normen → Norm'
     unsicher: 'Menüweg'
+  term:
+    argumente: 'Term'
+    befehl: '{1}'
+    menue: 'in der Calculator-Seite eintippen, enter'
+  speichern:
+    argumente: 'Name; Term'
+    befehl: '{1}:={2}'
+    menue: 'Zuweisung in der Calculator-Seite'
+    unsicher: 'Bedienfolge'
