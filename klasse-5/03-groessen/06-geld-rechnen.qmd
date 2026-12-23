@@ -47,11 +47,11 @@ $470\,\text{ct} = 4{,}70\,€$. Alles zusammen kostet $4{,}70\,€$.
 #|   a = 55..195 schritt 5
 #|   b = 65..195 schritt 5
 #|   t = a + b
-Ein Radiergummi kostet ${{a/100|2}}\,€$, ein Bleistift ${{b/100|2}}\,€$.
+Ein Radiergummi kostet ${{a/100|2}}$ €, ein Bleistift ${{b/100|2}}$ €.
 
 Zusammen: _[{{t/100|2}}] €
 #| loesung
-${{a}} + {{b}} = {{t}}\,\text{ct}$, also ${{t/100|2}}\,€$.
+${{a}} + {{b}} = {{t}}\,\text{ct}$, also ${{t/100|2}}$ €.
 ```
 
 ::: {.hint}
@@ -67,11 +67,11 @@ Rechne in Cent oder schreibe die Preise mit dem Komma untereinander.
 #|   a = 350..550 schritt 50
 #|   b = 180..320 schritt 20
 #|   t = a + b
-Im Schwimmbad kostet der Eintritt für Kinder ${{a/100|2}}\,€$. Dazu kommen Pommes für ${{b/100|2}}\,€$.
+Im Schwimmbad kostet der Eintritt für Kinder ${{a/100|2}}$ €. Dazu kommen Pommes für ${{b/100|2}}$ €.
 
 Zusammen: _[{{t/100|2}}] €
 #| loesung
-${{a}} + {{b}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+${{a}} + {{b}} = {{t}}\,\text{ct} = {{t/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -89,11 +89,11 @@ Beide Preise in Cent addieren.
 #|   b = 120..350 schritt 5
 #|   c = 45..195 schritt 5
 #|   t = a + b + c
-Lea kauft ein Heft für ${{a/100|2}}\,€$, einen Stift für ${{b/100|2}}\,€$ und einen Radierer für ${{c/100|2}}\,€$.
+Lea kauft ein Heft für ${{a/100|2}}$ €, einen Stift für ${{b/100|2}}$ € und einen Radierer für ${{c/100|2}}$ €.
 
 Alles kostet zusammen: _[{{t/100|2}}] €
 #| loesung
-${{a}} + {{b}} + {{c}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+${{a}} + {{b}} + {{c}} = {{t}}\,\text{ct} = {{t/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -111,11 +111,11 @@ In Cent addieren, am Ende durch $100$ teilen.
 #|   c = 120..280 schritt 5
 #|   d = 65..195 schritt 5
 #|   t = a + b + c + d
-Für den Klassenausflug kauft Emil: Saft ${{a/100|2}}\,€$, Brezel ${{b/100|2}}\,€$, Obst ${{c/100|2}}\,€$ und Kekse ${{d/100|2}}\,€$.
+Für den Klassenausflug kauft Emil: Saft ${{a/100|2}}$ €, Brezel ${{b/100|2}}$ €, Obst ${{c/100|2}}$ € und Kekse ${{d/100|2}}$ €.
 
 Zusammen: _[{{t/100|2}}] €
 #| loesung
-${{a}} + {{b}} + {{c}} + {{d}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+${{a}} + {{b}} + {{c}} + {{d}} = {{t}}\,\text{ct} = {{t/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -134,13 +134,13 @@ Rechne in Cent und achte darauf, nichts zu vergessen.
 #|   d = 100..250 schritt 5
 #|   e = 80..200 schritt 5
 #|   t = a + b + c + d + e
-Kassenzettel vom Kiosk: Snack ${{a/100|2}}\,€$, Eis ${{b/100|2}}\,€$, Saft ${{c/100|2}}\,€$, Heft ${{d/100|2}}\,€$, Stift ${{e/100|2}}\,€$.
+Kassenzettel vom Kiosk: Snack ${{a/100|2}}$ €, Eis ${{b/100|2}}$ €, Saft ${{c/100|2}}$ €, Heft ${{d/100|2}}$ €, Stift ${{e/100|2}}$ €.
 
 Gesamtbetrag: _[{{t/100|2}}] €
 #| loesung
 ${{a}} + {{b}} + {{c}} + {{d}} + {{e}} = {{t}}\,\text{ct}$
 
-Das sind ${{t/100|2}}\,€$.
+Das sind ${{t/100|2}}$ €.
 ```
 
 ::: {.hint}
@@ -166,11 +166,11 @@ Rechne jeden Betrag in Cent und zähle fünf Zahlen zusammen. Zum Schluss durch 
 #|   za = da < 0 and ">" or (da > 0 and "<" or "=")
 #|   zb = db < 0 and ">" or (db > 0 and "<" or "=")
 #|   zc = dc < 0 and ">" or (dc > 0 and "<" or "=")
-a) ${{a1/100|2}}\,€ + {{a2/100|2}}\,€$ _[{{za}}] ${{(a1 + a2 + da)/100|2}}\,€$
+a) ${{a1/100|2}}$ € $+ {{a2/100|2}}$ € _[{{za}}] ${{(a1 + a2 + da)/100|2}}$ €
 
-b) ${{b1/100|2}}\,€ + {{b2/100|2}}\,€$ _[{{zb}}] ${{(b1 + b2 + db)/100|2}}\,€$
+b) ${{b1/100|2}}$ € $+ {{b2/100|2}}$ € _[{{zb}}] ${{(b1 + b2 + db)/100|2}}$ €
 
-c) ${{c1/100|2}}\,€ + {{c2/100|2}}\,€$ _[{{zc}}] ${{(c1 + c2 + dc)/100|2}}\,€$
+c) ${{c1/100|2}}$ € $+ {{c2/100|2}}$ € _[{{zc}}] ${{(c1 + c2 + dc)/100|2}}$ €
 #| loesung
 a) ${{a1}} + {{a2}} = {{a1 + a2}}\,\text{ct}$, verglichen mit ${{a1 + a2 + da}}\,\text{ct}$: {{za}}.
 
@@ -222,11 +222,11 @@ $435\,\text{ct} = 4{,}35\,€$. Probe: $4{,}35 + 0{,}65 = 5{,}00$ ✓
 #|   p = 55..495 schritt 5
 #|   s = {5, 10}
 #|   r = s*100 - p
-Ein Eis kostet ${{p/100|2}}\,€$. Du zahlst mit einem ${{s}}$-€-Schein.
+Ein Eis kostet ${{p/100|2}}$ €. Du zahlst mit einem ${{s}}$-€-Schein.
 
 Rückgeld: _[{{r/100|2}}] €
 #| loesung
-${{s*100}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}\,€$
+${{s*100}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -243,11 +243,11 @@ Schein in Cent umrechnen, dann abziehen.
 #|   s = {10, 20}
 #|   bedingung: p < s*100
 #|   r = s*100 - p
-Ein Fußball-Sammelalbum kostet ${{p/100|2}}\,€$. Aylin zahlt mit ${{s}}\,€$.
+Ein Fußball-Sammelalbum kostet ${{p/100|2}}$ €. Aylin zahlt mit ${{s}}$ €.
 
 Rückgeld: _[{{r/100|2}}] €
 #| loesung
-${{s*100}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}\,€$
+${{s*100}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -265,15 +265,15 @@ Schein in Cent, dann abziehen.
 #|   b = 149..399 schritt 50
 #|   t = a + b
 #|   r = 2000 - t
-Mia kauft ein Buch für ${{a/100|2}}\,€$ und eine Karte für ${{b/100|2}}\,€$. Sie bezahlt mit $20\,€$.
+Mia kauft ein Buch für ${{a/100|2}}$ € und eine Karte für ${{b/100|2}}$ €. Sie bezahlt mit $20$ €.
 
 zusammen: _[{{t/100|2}}] €
 
 Rückgeld: _[{{r/100|2}}] €
 #| loesung
-${{a}} + {{b}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+${{a}} + {{b}} = {{t}}\,\text{ct} = {{t/100|2}}$ €
 
-$2\,000 - {{t}} = {{r}}\,\text{ct} = {{r/100|2}}\,€$
+$2\,000 - {{t}} = {{r}}\,\text{ct} = {{r/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -289,11 +289,11 @@ Erst die beiden Preise zusammenzählen, dann vom Schein abziehen. Probe mit dem 
 #|   r = 105..895 schritt 5
 #|   s = {10, 20}
 #|   p = s*100 - r
-Noah zahlt mit einem ${{s}}$-€-Schein und bekommt ${{r/100|2}}\,€$ zurück.
+Noah zahlt mit einem ${{s}}$-€-Schein und bekommt ${{r/100|2}}$ € zurück.
 
 Der Einkauf hat gekostet: _[{{p/100|2}}] €
 #| loesung
-Der Einkauf plus das Rückgeld ergibt den Schein: ${{s*100}} - {{r}} = {{p}}\,\text{ct} = {{p/100|2}}\,€$.
+Der Einkauf plus das Rückgeld ergibt den Schein: ${{s*100}} - {{r}} = {{p}}\,\text{ct} = {{p/100|2}}$ €.
 
 Probe: ${{p/100|2}} + {{r/100|2}} = {{s}}$
 ```
@@ -311,11 +311,11 @@ Rückgeld plus Preis ergibt den Schein. Also: Schein minus Rückgeld.
 #|   p = 125..475 schritt 5
 #|   n = {"Ein Eis", "Ein Sandwich", "Ein Becher Saft", "Ein Müsliriegel"}
 #|   r = 1000 - p
-{{n}} kostet ${{p/100|2}}\,€$. Du bezahlst mit $10\,€$.
+{{n}} kostet ${{p/100|2}}$ €. Du bezahlst mit $10$ €.
 
 Rückgeld: _[{{r/100|2}}] €
 #| loesung
-${{1000}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}\,€$
+${{1000}} - {{p}} = {{r}}\,\text{ct} = {{r/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -353,11 +353,11 @@ $3\,000\,\text{ct} = 30{,}00\,€$. Zusammen zahlen sie $30\,€$.
 #| zufall: |
 #|   n = 3..6
 #|   p = 6..12
-Eine Eintrittskarte für den Zoo kostet für Kinder ${{p}}\,€$. Eine Familie braucht ${{n}}$ Karten.
+Eine Eintrittskarte für den Zoo kostet für Kinder ${{p}}$ €. Eine Familie braucht ${{n}}$ Karten.
 
 Zusammen: _[{{n*p}}] €
 #| loesung
-${{n}} \cdot {{p}} = {{n*p}}$, also ${{n*p}}\,€$.
+${{n}} \cdot {{p}} = {{n*p}}$, also ${{n*p}}$ €.
 ```
 
 ::: {.hint}
@@ -374,11 +374,11 @@ Anzahl mal Preis.
 #|   p = 35..95 schritt 5
 #|   bedingung: p % 10 != 0
 #|   t = n*p
-{{n}} Postkarten aus dem Museumsshop kosten je ${{p/100|2}}\,€$.
+{{n}} Postkarten aus dem Museumsshop kosten je ${{p/100|2}}$ €.
 
 Zusammen: _[{{t/100|2}}] €
 #| loesung
-${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -394,11 +394,11 @@ Rechne in Cent: Anzahl mal Einzelpreis, dann durch $100$.
 #|   n = 4..8
 #|   p = {650, 700, 750, 800, 850}
 #|   t = n*p
-Eine Kinokarte kostet ${{p/100|2}}\,€$. Es gehen ${{n}}$ Kinder ins Kino.
+Eine Kinokarte kostet ${{p/100|2}}$ €. Es gehen ${{n}}$ Kinder ins Kino.
 
 Zusammen: _[{{t/100|2}}] €
 #| loesung
-${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -418,7 +418,7 @@ Ein Brötchen beim Bäcker kostet ${{p}}\,\text{ct}$. Für die Klassenfeier best
 
 Gesamtpreis: _[{{t/100|2}}] €
 #| loesung
-${{n}} \cdot {{p}} = {{t}}\,\text{ct}$, das sind ${{t/100|2}}\,€$.
+${{n}} \cdot {{p}} = {{t}}\,\text{ct}$, das sind ${{t/100|2}}$ €.
 ```
 
 ::: {.hint}
@@ -434,11 +434,11 @@ Mal Anzahl in Cent. Erst am Ende in Euro umrechnen.
 #|   n = 3..6
 #|   p = {850, 925, 995, 1050, 1150}
 #|   t = n*p
-Für die Pizza-Party bestellt Emil ${{n}}$ Pizzen für je ${{p/100|2}}\,€$.
+Für die Pizza-Party bestellt Emil ${{n}}$ Pizzen für je ${{p/100|2}}$ €.
 
 Gesamt: _[{{t/100|2}}] €
 #| loesung
-${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -456,11 +456,11 @@ Anzahl mal Preis.
 #|   p = {45, 55, 65, 75, 85}
 #|   t = n*p
 #|   w = t/10
-{{name}} kauft ${{n}}$ Müsliriegel zu je ${{p}}\,\text{ct}$ und schreibt auf: „Das kostet ${{w|2}}\,€$.“ Das Komma ist falsch gesetzt.
+{{name}} kauft ${{n}}$ Müsliriegel zu je ${{p}}\,\text{ct}$ und schreibt auf: „Das kostet ${{w|2}}$ €.“ Das Komma ist falsch gesetzt.
 
 Richtig sind: _[{{t/100|2}}] €
 #| loesung
-${{n}} \cdot {{p}} = {{t}}\,\text{ct}$, und ${{t}}\,\text{ct} = {{t/100|2}}\,€$. {{name}} hat das Komma um eine Stelle zu weit rechts gesetzt: Von Cent zu Euro rückt es um zwei Stellen nach links.
+${{n}} \cdot {{p}} = {{t}}\,\text{ct}$, und ${{t}}\,\text{ct} = {{t/100|2}}$ €. {{name}} hat das Komma um eine Stelle zu weit rechts gesetzt: Von Cent zu Euro rückt es um zwei Stellen nach links.
 ```
 
 ::: {.hint}
@@ -498,11 +498,11 @@ $350\,\text{ct} = 3{,}50\,€$. Jedes Kind zahlt $3{,}50\,€$.
 #|   n = 3..6
 #|   q = 3..12
 #|   t = n*q
-Die Klasse hat ${{t}}\,€$ in der Klassenkasse und ${{n}}$ Gruppen teilen es gerecht.
+Die Klasse hat ${{t}}$ € in der Klassenkasse und ${{n}}$ Gruppen teilen es gerecht.
 
 Jede Gruppe bekommt: _[{{q}}] €
 #| loesung
-${{t}} : {{n}} = {{q}}$, also ${{q}}\,€$.
+${{t}} : {{n}} = {{q}}$, also ${{q}}$ €.
 ```
 
 ::: {.hint}
@@ -520,11 +520,11 @@ Gesamtbetrag geteilt durch die Anzahl.
 #|   t = n*q
 #|   bedingung: t >= 1000
 #|   bedingung: t <= 1600
-Eine Pizza kostet ${{t/100|2}}\,€$. {{n}} Kinder teilen sie sich gerecht.
+Eine Pizza kostet ${{t/100|2}}$ €. {{n}} Kinder teilen sie sich gerecht.
 
 Jedes Kind zahlt: _[{{q/100|2}}] €
 #| loesung
-${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$
+${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -541,11 +541,11 @@ Rechne in Cent: Gesamtbetrag geteilt durch die Anzahl.
 #|   q = 150..450 schritt 50
 #|   bedingung: n*q <= 2500
 #|   t = n*q
-Für ein Geburtstagsgeschenk für ${{t/100|2}}\,€$ legen ${{n}}$ Kinder zusammen.
+Für ein Geburtstagsgeschenk für ${{t/100|2}}$ € legen ${{n}}$ Kinder zusammen.
 
 Jedes zahlt: _[{{q/100|2}}] €
 #| loesung
-${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$
+${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -560,11 +560,11 @@ In Cent teilen.
 #|   n = {6, 8, 10, 12}
 #|   q = {15, 20, 25, 30, 35, 40}
 #|   t = n*q
-Im Laden kosten ${{n}}$ Radiergummis zusammen ${{t/100|2}}\,€$.
+Im Laden kosten ${{n}}$ Radiergummis zusammen ${{t/100|2}}$ €.
 
 Ein Radiergummi kostet: _[{{q}}] ct
 #| loesung
-${{t/100|2}}\,€ = {{t}}\,\text{ct}$ und ${{t}} : {{n}} = {{q}}$.
+${{t/100|2}}$ € $= {{t}}\,\text{ct}$ und ${{t}} : {{n}} = {{q}}$.
 
 Ein Radiergummi kostet ${{q}}\,\text{ct}$.
 ```
@@ -581,9 +581,9 @@ Gesamtpreis in Cent geteilt durch die Stückzahl. Die Antwort wird in Cent verla
 #|   i = 1..6
 #|   v = i == 1 and 135 or (i == 2 and 90 or (i == 3 and 285 or (i == 4 and 77 or (i == 5 and 163 or 245))))
 #|   n = i == 1 and 4 or (i == 2 and 3 or (i == 3 and 5 or (i == 4 and 4 or (i == 5 and 5 or 4))))
-Es gibt diese Münzen: $1, 2, 5, 10, 20, 50\,\text{ct}$ sowie $1\,€$ und $2\,€$.
+Es gibt diese Münzen: $1, 2, 5, 10, 20, 50\,\text{ct}$ sowie $1$ € und $2$ €.
 
-Du willst genau ${{v/100|2}}\,€$ bezahlen. Wie viele Münzen brauchst du mindestens?
+Du willst genau ${{v/100|2}}$ € bezahlen. Wie viele Münzen brauchst du mindestens?
 
 Mindestens _[{{n}}] Münzen.
 #| loesung
@@ -627,11 +627,11 @@ Sie bekommen $4{,}60\,€$ zurück.
 #|   n = 3..7
 #|   p = {450, 550, 650, 750}
 #|   t = n*p
-Der Eintritt in das Hallenbad kostet für Kinder ${{p/100|2}}\,€$. Es kommen ${{n}}$ Kinder.
+Der Eintritt in das Hallenbad kostet für Kinder ${{p/100|2}}$ €. Es kommen ${{n}}$ Kinder.
 
 Das kostet zusammen: _[{{t/100|2}}] €
 #| loesung
-${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
+${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -647,11 +647,11 @@ ${{n}} \cdot {{p}} = {{t}}\,\text{ct} = {{t/100|2}}\,€$
 #|   n = {2, 4, 5}
 #|   q = 50..250 schritt 50
 #|   t = n*q
-Auf dem Klassenfest kosten alle Getränke zusammen ${{t/100|2}}\,€$. ${{n}}$ Kinder teilen die Kosten.
+Auf dem Klassenfest kosten alle Getränke zusammen ${{t/100|2}}$ €. ${{n}}$ Kinder teilen die Kosten.
 
 Jedes Kind zahlt: _[{{q/100|2}}] €
 #| loesung
-${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$
+${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}$ €
 ```
 
 ::: {.hint}
@@ -669,13 +669,13 @@ ${{t}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$
 #|   b = 120..420 schritt 20
 #|   r = g - a - b
 #|   bedingung: r >= 100
-Mia hat ${{g/100|2}}\,€$ Taschengeld. Sie kauft ein Comic-Heft für ${{a/100|2}}\,€$ und ein Eis für ${{b/100|2}}\,€$.
+Mia hat ${{g/100|2}}$ € Taschengeld. Sie kauft ein Comic-Heft für ${{a/100|2}}$ € und ein Eis für ${{b/100|2}}$ €.
 
 Es bleiben übrig: _[{{r/100|2}}] €
 #| loesung
 ${{a}} + {{b}} = {{a+b}}\,\text{ct}$ und ${{g}} - {{a+b}} = {{r}}\,\text{ct}$.
 
-Das sind ${{r/100|2}}\,€$.
+Das sind ${{r/100|2}}$ €.
 ```
 
 ::: {.hint}
@@ -694,13 +694,13 @@ Das sind ${{r/100|2}}\,€$.
 #|   t = k*p*n
 #|   q = k*p
 #|   m = n*k
-Die Klassenlehrerin kauft ${{m}}$ Eintrittskarten für je ${{p/100|2}}\,€$. Die Kosten teilen sich ${{n}}$ Gruppen gerecht.
+Die Klassenlehrerin kauft ${{m}}$ Eintrittskarten für je ${{p/100|2}}$ €. Die Kosten teilen sich ${{n}}$ Gruppen gerecht.
 
 Eine Gruppe zahlt: _[{{q/100|2}}] €
 #| loesung
 Alle Karten: ${{m}} \cdot {{p}} = {{m*p}}\,\text{ct}$.
 
-Geteilt auf ${{n}}$ Gruppen: ${{m*p}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}\,€$.
+Geteilt auf ${{n}}$ Gruppen: ${{m*p}} : {{n}} = {{q}}\,\text{ct} = {{q/100|2}}$ €.
 ```
 
 ::: {.hint}
@@ -717,7 +717,7 @@ Zuerst die Gesamtkosten, dann auf die Klassen verteilen.
 #|   n = z*w
 #|   bedingung: n >= 15
 #|   bedingung: n <= 40
-Aylin möchte ein Gesellschaftsspiel für ${{n}}\,€$ kaufen. Sie spart jede Woche ${{z}}\,€$.
+Aylin möchte ein Gesellschaftsspiel für ${{n}}$ € kaufen. Sie spart jede Woche ${{z}}$ €.
 
 Wie viele Wochen braucht sie? (Gib die Zahl ein.) _[{{w}}]
 #| loesung

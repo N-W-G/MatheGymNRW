@@ -352,7 +352,7 @@ Gesucht ist ein Wert nach einer bekannten Zeit: Faktor bestimmen und einsetzen.
 #| mode: numeric
 #| tolerance: 0.02
 #| field-labels: Anbieter A, Anbieter B
-Zwei Streamingdienste kosten heute je $9{,}99\,€$ pro Monat. Anbieter A erhöht den Preis jedes Jahr um $2\,€$, Anbieter B jedes Jahr um $8\,\%$. Wie viel kostet es bei jedem Anbieter nach 10 Jahren (auf Cent gerundet)?
+Zwei Streamingdienste kosten heute je $9{,}99$ € pro Monat. Anbieter A erhöht den Preis jedes Jahr um $2$ €, Anbieter B jedes Jahr um $8\,\%$. Wie viel kostet es bei jedem Anbieter nach 10 Jahren (auf Cent gerundet)?
 
 Anbieter A: _[29.99] €
 
@@ -378,11 +378,11 @@ A (linear): $9{,}99 + 10 \cdot 2 = 29{,}99\,€$. B (exponentiell): $9{,}99 \cdo
 #|   x = {4.3, 6.6, 8.4, 10.7}
 #|   q = round(1 - p/100, 2)
 #|   c = round(a*q^x, 0)
-Ein E-Roller kostet neu ${{a}}\,€$ und verliert jedes Jahr ${{p}}\,\%$ seines Werts. Nach wie vielen **vollen** Jahren ist er erstmals weniger als ${{c}}\,€$ wert?
+Ein E-Roller kostet neu ${{a}}$ € und verliert jedes Jahr ${{p}}\,\%$ seines Werts. Nach wie vielen **vollen** Jahren ist er erstmals weniger als ${{c}}$ € wert?
 
 _[{{ceil(x)}}] Jahre
 #| loesung
-$q = {{q}}$. ${{a}} \cdot {{q}}^x = {{c}}$, also ${{q}}^x = {{c}} : {{a}}$ und $x = \dfrac{\lg({{c}} : {{a}})}{\lg({{q}})} \approx {{x}}$. Nach ${{ceil(x)}}$ vollen Jahren ist der Wert zum ersten Mal unter ${{c}}\,€$.
+$q = {{q}}$. ${{a}} \cdot {{q}}^x = {{c}}$, also ${{q}}^x = {{c}} : {{a}}$ und $x = \dfrac{\lg({{c}} : {{a}})}{\lg({{q}})} \approx {{x}}$. Nach ${{ceil(x)}}$ vollen Jahren ist der Wert zum ersten Mal unter ${{c}}$ €.
 ```
 
 ::: {.hint}

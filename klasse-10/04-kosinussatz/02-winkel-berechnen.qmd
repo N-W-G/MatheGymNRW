@@ -199,7 +199,7 @@ Jeder Winkel hat seine eigene Formel. Zur Kontrolle: Die Winkelsumme im Dreieck 
 #| label: k10-kos-win-7
 #| mode: numeric
 #| tolerance: 0.005
-#| field-labels: cos γ, Dreieck? (1 = ja, 2 = nein)
+#| field-labels: cos γ, Dreieck? (1 = ja; 2 = nein)
 #| zufall: |
 #|   i = 1..10
 #|   a = ({3, 2, 5, 4, 2, 3, 5, 4, 4, 5})[i]

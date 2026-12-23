@@ -21,7 +21,7 @@ Eine Fläche kannst du mit Kästchen messen. Halbe Kästchen zählst du zusammen
 ### Vorgemacht
 
 ```{=html}
-<svg viewBox="0 0 190 100" width="190" role="img" aria-label="Figur aus 9 ganzen Kästchen (3 mal 3, blau) und 4 halben Kästchen (rechts davon, hellblau)">
+<svg viewBox="0 0 250 100" width="250" style="max-width:100%;height:auto" role="img" aria-label="Figur aus 9 ganzen Kästchen (3 mal 3, blau) und 4 halben Kästchen (rechts davon, hellblau)">
   <g stroke="#3b5bdb" stroke-width="1.5">
     <g fill="#dbe4ff"><rect x="10" y="10" width="26" height="26"/><rect x="36" y="10" width="26" height="26"/><rect x="62" y="10" width="26" height="26"/><rect x="10" y="36" width="26" height="26"/><rect x="36" y="36" width="26" height="26"/><rect x="62" y="36" width="26" height="26"/><rect x="10" y="62" width="26" height="26"/><rect x="36" y="62" width="26" height="26"/><rect x="62" y="62" width="26" height="26"/></g>
     <g fill="#edf2ff"><rect x="88" y="10" width="13" height="26"/><rect x="88" y="36" width="13" height="26"/><rect x="88" y="62" width="13" height="26"/><rect x="101" y="10" width="13" height="26"/></g>

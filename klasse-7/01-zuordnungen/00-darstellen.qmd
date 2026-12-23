@@ -57,7 +57,7 @@ Für 10 Stunden: $y = 3 \cdot 10 + 4 = 34$. Der Preis ist $34\,€$.
 #| field-labels: 2 Tickets, 3 Tickets, 5 Tickets
 #| zufall: |
 #|   p = {3, 4, 6, 7}
-Ein Ticket für den Skatepark kostet ${{p}}\,€$. Wie viel Euro kosten:
+Ein Ticket für den Skatepark kostet ${{p}}$ €. Wie viel Euro kosten:
 
 2 Tickets: _[{{2*p}}] €
 
@@ -123,11 +123,11 @@ a) ja, jede Person hat genau einen Geburtstag. b) nein, an einem Tag können meh
 #|   g = {1, 1.5, 2}
 #|   p = {0.2, 0.25, 0.3}
 #|   x = 12..30
-Ein Leih-Roller kostet ${{g|2}}\,€$ Startgebühr plus ${{p|2}}\,€$ pro Minute. Der Term lautet $y = {{p|2}} \cdot x + {{g|2}}$. Wie viel Euro kostet eine Fahrt von ${{x}}$ Minuten?
+Ein Leih-Roller kostet ${{g|2}}$ € Startgebühr plus ${{p|2}}$ € pro Minute. Der Term lautet $y = {{p|2}} \cdot x + {{g|2}}$. Wie viel Euro kostet eine Fahrt von ${{x}}$ Minuten?
 
 Preis: _[{{p*x+g}}] €
 #| loesung
-Setze $x = {{x}}$ ein: $y = {{p|2}} \cdot {{x}} + {{g|2}} = {{p*x+g|2}}$. Die Fahrt kostet ${{p*x+g|2}}\,€$.
+Setze $x = {{x}}$ ein: $y = {{p|2}} \cdot {{x}} + {{g|2}} = {{p*x+g|2}}$. Die Fahrt kostet ${{p*x+g|2}}$ €.
 ```
 
 ::: {.hint}

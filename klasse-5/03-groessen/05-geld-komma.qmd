@@ -57,17 +57,17 @@ $4{,}25\,€ = 425\,\text{ct}$.
 #|   x = a*100 + ac
 #|   y = c
 #|   z = d*100 + 5
-${{a}}{,}{{ac}}\,€ =$ _[{{x}}] ct
+${{a}}{,}{{ac}}$ € $=$ _[{{x}}] ct
 
-$0{,}{{c}}\,€ =$ _[{{y}}] ct
+$0{,}{{c}}$ € $=$ _[{{y}}] ct
 
-${{d}}{,}05\,€ =$ _[{{z}}] ct
+${{d}}{,}05$ € $=$ _[{{z}}] ct
 #| loesung
-${{a}}{,}{{ac}}\,€ = {{x}}\,\text{ct}$
+${{a}}{,}{{ac}}$ € $= {{x}}\,\text{ct}$
 
-$0{,}{{c}}\,€ = {{y}}\,\text{ct}$
+$0{,}{{c}}$ € $= {{y}}\,\text{ct}$
 
-${{d}}{,}05\,€ = {{z}}\,\text{ct}$, denn ${{d}}\,€ = {{d*100}}\,\text{ct}$ und dazu $5\,\text{ct}$.
+${{d}}{,}05$ € $= {{z}}\,\text{ct}$, denn ${{d}}$ € $= {{d*100}}\,\text{ct}$ und dazu $5\,\text{ct}$.
 ```
 
 ::: {.hint}
@@ -83,11 +83,11 @@ Mal $100$ – das Komma rückt um zwei Stellen nach rechts. Bei Beträgen unter 
 #|   j = 1..10
 #|   p = (i == 1 and 150 or (i == 2 and 90 or (i == 3 and 40 or (i == 4 and 100 or 150)))) + j*10 - 10
 #|   x = i == 1 and "Ein Eis" or (i == 2 and "Eine Brezel" or (i == 3 and "Ein Radiergummi" or (i == 4 and "Ein Heft" or "Ein Saft")))
-{{x}} kostet ${{p/100|2}}\,€$.
+{{x}} kostet ${{p/100|2}}$ €.
 
 Das sind _[{{p}}] ct.
 #| loesung
-${{p/100|2}}\,€ = {{p}}\,\text{ct}$
+${{p/100|2}}$ € $= {{p}}\,\text{ct}$
 ```
 
 ::: {.hint}
@@ -102,9 +102,9 @@ Mal $100$: Euro in Cent.
 #|   a = 1..19
 #|   z = 1..9
 #|   x = a*100 + z*10
-${{a}}{,}{{z}}\,€ =$ _[{{x}}] ct
+${{a}}{,}{{z}}$ € $=$ _[{{x}}] ct
 #| loesung
-${{a}}{,}{{z}}\,€ = {{a}}{,}{{z}}0\,€$, also ${{x}}\,\text{ct}$.
+${{a}}{,}{{z}}$ € $= {{a}}{,}{{z}}0$ €, also ${{x}}\,\text{ct}$.
 ```
 
 ::: {.hint}
@@ -118,13 +118,13 @@ Eine einzige Stelle hinter dem Komma sind Zehntel-Euro, also Zehner-Cent. Hänge
 #| zufall: |
 #|   e = 25..79
 #|   c = 1..9
-Ein Fahrradhelm kostet ${{e}}\,€\ {{c}}\,\text{ct}$. Leo schreibt: „${{e}}{,}{{c}}\,€$“. Das stimmt nicht.
+Ein Fahrradhelm kostet ${{e}}$ € ${{c}}\,\text{ct}$. Leo schreibt: „${{e}}{,}{{c}}$ €“. Das stimmt nicht.
 
 Wie viele Cent kostet der Helm wirklich? _[{{e*100 + c}}] ct
 #| loesung
-${{e}}\,€ = {{e*100}}\,\text{ct}$, dazu ${{c}}\,\text{ct}$: ${{e*100 + c}}\,\text{ct}$.
+${{e}}$ € $= {{e*100}}\,\text{ct}$, dazu ${{c}}\,\text{ct}$: ${{e*100 + c}}\,\text{ct}$.
 
-Richtig geschrieben wäre ${{e}}{,}0{{c}}\,€$. Leo hat die Null vergessen.
+Richtig geschrieben wäre ${{e}}{,}0{{c}}$ €. Leo hat die Null vergessen.
 ```
 
 ::: {.hint}
@@ -138,11 +138,11 @@ Die Euro mal $100$ nehmen und die Cent dazuzählen. Bei einstelligen Cent-Beträ
 #| zufall: |
 #|   p = 605..2995 schritt 5
 #|   bedingung: p % 100 != 0
-Im Sparschwein von Mia sind ${{p/100|2}}\,€$. Mia schreibt auf: Wie viele Cent sind das?
+Im Sparschwein von Mia sind ${{p/100|2}}$ €. Mia schreibt auf: Wie viele Cent sind das?
 
 Das sind _[{{p}}] ct.
 #| loesung
-${{p/100|2}}\,€ = {{p}}\,\text{ct}$
+${{p/100|2}}$ € $= {{p}}\,\text{ct}$
 ```
 
 ::: {.hint}
@@ -195,7 +195,7 @@ ${{c}}\,\text{ct} =$ _[{{c/100}}] €
 #| loesung
 ${{a}} : 100 = {{a/100}}$ und ${{b}} : 100 = {{b/100}}$ und ${{c}} : 100 = {{c/100}}$.
 
-Also ${{a/100}}\,€$, ${{b/100}}\,€$ und ${{c/100}}\,€$.
+Also ${{a/100}}$ €, ${{b/100}}$ € und ${{c/100}}$ €.
 ```
 
 ::: {.hint}
@@ -211,7 +211,7 @@ Geteilt durch $100$: Das Komma rückt um zwei Stellen nach links.
 #|   c = 5..95 schritt 5
 ${{c}}\,\text{ct} =$ _[{{c/100}}] €
 #| loesung
-${{c}} : 100 = {{c/100}}$, also ${{c/100}}\,€$. Vor dem Komma steht eine $0$.
+${{c}} : 100 = {{c/100}}$, also ${{c/100}}$ €. Vor dem Komma steht eine $0$.
 ```
 
 ::: {.hint}
@@ -230,7 +230,7 @@ Ein Stück Pizza kostet ${{c}}\,\text{ct}$ beim Bäcker.
 
 Das sind _[{{c/100}}] €.
 #| loesung
-${{c}} : 100 = {{c/100}}$, also ${{c/100}}\,€$
+${{c}} : 100 = {{c/100}}$, also ${{c/100}}$ €
 ```
 
 ::: {.hint}
@@ -253,17 +253,17 @@ Geteilt durch $100$.
 #|   za = da < 0 and ">" or (da > 0 and "<" or "=")
 #|   zb = db < 0 and ">" or (db > 0 and "<" or "=")
 #|   zc = dc < 0 and ">" or (dc > 0 and "<" or "=")
-a) ${{pa/100|2}}\,€$ _[{{za}}] ${{pa + da}}\,\text{ct}$
+a) ${{pa/100|2}}$ € _[{{za}}] ${{pa + da}}\,\text{ct}$
 
-b) ${{pb/100|2}}\,€$ _[{{zb}}] ${{pb + db}}\,\text{ct}$
+b) ${{pb/100|2}}$ € _[{{zb}}] ${{pb + db}}\,\text{ct}$
 
-c) ${{pc/100|2}}\,€$ _[{{zc}}] ${{pc + dc}}\,\text{ct}$
+c) ${{pc/100|2}}$ € _[{{zc}}] ${{pc + dc}}\,\text{ct}$
 #| loesung
-a) ${{pa/100|2}}\,€ = {{pa}}\,\text{ct}$, verglichen mit ${{pa + da}}\,\text{ct}$: {{za}}.
+a) ${{pa/100|2}}$ € $= {{pa}}\,\text{ct}$, verglichen mit ${{pa + da}}\,\text{ct}$: {{za}}.
 
-b) ${{pb/100|2}}\,€ = {{pb}}\,\text{ct}$, verglichen mit ${{pb + db}}\,\text{ct}$: {{zb}}.
+b) ${{pb/100|2}}$ € $= {{pb}}\,\text{ct}$, verglichen mit ${{pb + db}}\,\text{ct}$: {{zb}}.
 
-c) ${{pc/100|2}}\,€ = {{pc}}\,\text{ct}$, verglichen mit ${{pc + dc}}\,\text{ct}$: {{zc}}.
+c) ${{pc/100|2}}$ € $= {{pc}}\,\text{ct}$, verglichen mit ${{pc + dc}}\,\text{ct}$: {{zc}}.
 ```
 
 ::: {.hint}
@@ -278,11 +278,11 @@ Wandle erst in dieselbe Einheit um, dann vergleichst du die Zahlen.
 #| zufall: |
 #|   c = 45..295 schritt 5
 #|   bedingung: c % 100 != 0
-Die Tüte Gummibärchen kostet ${{c}}\,\text{ct}$. Ben schreibt: „${{c//10}}{,}{{c%10}}\,€$“. Das stimmt nicht.
+Die Tüte Gummibärchen kostet ${{c}}\,\text{ct}$. Ben schreibt: „${{c//10}}{,}{{c%10}}$ €“. Das stimmt nicht.
 
 Richtig sind _[{{c/100}}] €.
 #| loesung
-${{c}}\,\text{ct} = {{c/100}}\,€$. Ben hat nur durch $10$ geteilt, es muss aber durch $100$ geteilt werden.
+${{c}}\,\text{ct} = {{c/100}}$ €. Ben hat nur durch $10$ geteilt, es muss aber durch $100$ geteilt werden.
 ```
 
 ::: {.hint}
@@ -331,13 +331,13 @@ $3\,\text{kg}\ 40\,\text{g} = 3{,}040\,\text{kg} = 3{,}04\,\text{kg}$
 #|   bc = 15..95 schritt 5
 #|   c = 1..9
 #|   cg = {100, 200, 250, 300, 400, 500, 600, 700, 750, 800, 900}
-a) ${{a}}\,€\ {{ac}}\,\text{ct} =$ _[{{a + ac/100}}] €
+a) ${{a}}$ € ${{ac}}\,\text{ct} =$ _[{{a + ac/100}}] €
 
 b) ${{b}}\,\text{m}\ {{bc}}\,\text{cm} =$ _[{{b + bc/100}}] m
 
 c) ${{c}}\,\text{kg}\ {{cg}}\,\text{g} =$ _[{{c + cg/1000}}] kg
 #| loesung
-a) ${{a}}\,€\ {{ac}}\,\text{ct} = {{a + ac/100}}\,€$
+a) ${{a}}$ € ${{ac}}\,\text{ct} = {{a + ac/100}}$ €
 
 b) ${{b}}\,\text{m}\ {{bc}}\,\text{cm} = {{b + bc/100}}\,\text{m}$
 
@@ -361,13 +361,13 @@ Bei € und m stehen zwei Stellen nach dem Komma, bei kg drei.
 #|   bc = 1..9
 #|   c = 1..9
 #|   cg = 1..9
-a) ${{a}}\,€\ {{ac}}\,\text{ct} =$ _[{{a + ac/100}}] €
+a) ${{a}}$ € ${{ac}}\,\text{ct} =$ _[{{a + ac/100}}] €
 
 b) ${{b}}\,\text{m}\ {{bc}}\,\text{cm} =$ _[{{b + bc/100}}] m
 
 c) ${{c}}\,\text{kg}\ {{cg}}\,\text{g} =$ _[{{c + cg/1000}}] kg
 #| loesung
-a) ${{a}}\,€\ {{ac}}\,\text{ct} = {{a}}{,}0{{ac}}\,€$
+a) ${{a}}$ € ${{ac}}\,\text{ct} = {{a}}{,}0{{ac}}$ €
 
 b) ${{b}}\,\text{m}\ {{bc}}\,\text{cm} = {{b}}{,}0{{bc}}\,\text{m}$
 
@@ -393,13 +393,13 @@ Bei € und m braucht der Nachkommateil zwei Stellen, bei kg drei. Fehlende Stel
 #|   bedingung: ac % 10 != 0
 #|   bedingung: bc % 10 != 0
 #|   bedingung: cg % 10 != 0
-${{a}}{,}{{ac}}\,€ =$ _[{{a}}] € _[{{ac}}] ct
+${{a}}{,}{{ac}}$ € $=$ _[{{a}}] € _[{{ac}}] ct
 
 ${{b}}{,}{{bc}}\,\text{m} =$ _[{{b}}] m _[{{bc}}] cm
 
 ${{c}}{,}{{cg}}\,\text{kg} =$ _[{{c}}] kg _[{{cg}}] g
 #| loesung
-${{a}}{,}{{ac}}\,€ = {{a}}\,€\ {{ac}}\,\text{ct}$
+${{a}}{,}{{ac}}$ € $= {{a}}$ € ${{ac}}\,\text{ct}$
 
 ${{b}}{,}{{bc}}\,\text{m} = {{b}}\,\text{m}\ {{bc}}\,\text{cm}$
 

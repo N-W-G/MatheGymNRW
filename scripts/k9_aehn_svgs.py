@@ -122,7 +122,7 @@ save('streckung_gitter', gitter())
 def lochkamera():
     K = (40, 40); L = (160, 100); B = (220, 130); F = (40, 100)
     out = [
-        line((20, 100), (300, 100), '#ced4da', 1.5, '4 4'),
+        line((20, 100), (285, 100), '#ced4da', 1.5, '4 4'),
         line((160, 10), (160, 92), TX, 5, None, 'butt'), line((160, 108), (160, 190), TX, 5, None, 'butt'),
         line((220, 60), (220, 150), GY, 4, None, 'butt'),
         line(F, K, GR, 4),

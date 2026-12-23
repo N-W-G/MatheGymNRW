@@ -171,7 +171,7 @@ Zuerst den Faktor aus zwei Werten bestimmen, die nebeneinander stehen. Die Lück
 #|   n = {7, 8, 9, 10}
 #|   b = a*n
 #|   c = 2^(n-1)
-Beim Ferienjob bietet dir die Chefin pro Monat einen Bonus an. **Modell A:** im 1. Monat ${{a}}\,€$, jeden Monat ${{a}}\,€$ mehr als im Vormonat. **Modell B:** im 1. Monat $1\,€$, jeden Monat doppelt so viel wie im Vormonat. Wie hoch ist der Bonus im {{n}}. Monat?
+Beim Ferienjob bietet dir die Chefin pro Monat einen Bonus an. **Modell A:** im 1. Monat ${{a}}$ €, jeden Monat ${{a}}$ € mehr als im Vormonat. **Modell B:** im 1. Monat $1$ €, jeden Monat doppelt so viel wie im Vormonat. Wie hoch ist der Bonus im {{n}}. Monat?
 
 Modell A: _[{{b}}] €
 
@@ -437,7 +437,7 @@ $q = 0{,}85$, also $30\,000 \cdot 0{,}85^3 \approx 18\,424\,€$.
 #|   n = {2, 3, 4}
 #|   q = round(1 - p/100, 2)
 #|   e = round(a*q^n, 0)
-Ein Handy kostet neu ${{a}}\,€$ und verliert jedes Jahr ${{p}}\,\%$ seines Werts. Was ist es nach {{n}} Jahren noch wert (auf ganze Euro gerundet)?
+Ein Handy kostet neu ${{a}}$ € und verliert jedes Jahr ${{p}}\,\%$ seines Werts. Was ist es nach {{n}} Jahren noch wert (auf ganze Euro gerundet)?
 
 _[{{e}}] €
 #| loesung
@@ -462,7 +462,7 @@ Wie viel Prozent bleiben jedes Jahr übrig?
 #|   q = round(1 - p/100, 2)
 #|   e = round(a*q^n, 2)
 #|   an = round(100*q^n, 1)
-Ein Gerät kostet ${{a}}\,€$ und verliert jedes Jahr ${{p}}\,\%$ an Wert. Lena rechnet: „${{n}} \cdot {{p}}\,\% = 100\,\%$, also ist das Gerät nach {{n}} Jahren nichts mehr wert.“ Das stimmt nicht. Berechne den tatsächlichen Restwert nach {{n}} Jahren und gib an, wie viel Prozent vom Anfangswert dann noch übrig sind.
+Ein Gerät kostet ${{a}}$ € und verliert jedes Jahr ${{p}}\,\%$ an Wert. Lena rechnet: „${{n}} \cdot {{p}}\,\% = 100\,\%$, also ist das Gerät nach {{n}} Jahren nichts mehr wert.“ Das stimmt nicht. Berechne den tatsächlichen Restwert nach {{n}} Jahren und gib an, wie viel Prozent vom Anfangswert dann noch übrig sind.
 
 Restwert: _[{{e}}] €
 

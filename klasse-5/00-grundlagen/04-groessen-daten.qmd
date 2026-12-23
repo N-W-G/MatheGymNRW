@@ -158,7 +158,7 @@ Beim Rechnen mit Größen müssen alle Zahlen dieselbe Einheit haben, sonst addi
 #| zufall: |
 #|   e = 1..9
 #|   c = 5..95 schritt 5
-Rechne um: ${{e}}\,€\ {{c}}\,\text{ct} =$ _[{{e*100+c}}] ct
+Rechne um: ${{e}}$ € ${{c}}\,\text{ct} =$ _[{{e*100+c}}] ct
 #| loesung
 ${{e}} \cdot 100 + {{c}} = {{e*100+c}}$ Cent.
 ```
@@ -179,7 +179,7 @@ Schreibe ${{e*100+c}}\,\text{ct}$ in Euro und Cent:
 
 _[{{e}}] € _[{{c}}] ct
 #| loesung
-${{e*100+c}}\,\text{ct} = {{e}}\,€\ {{c}}\,\text{ct}$, denn ${{e}} \cdot 100 = {{e*100}}$.
+${{e*100+c}}\,\text{ct} = {{e}}$ € ${{c}}\,\text{ct}$, denn ${{e}} \cdot 100 = {{e*100}}$.
 ```
 
 ::: {.hint}
@@ -214,7 +214,7 @@ Du kaufst für {{k}} ct ein und bezahlst mit einem 10-€-Schein. Wie viele Cent
 
 Rückgeld: _[{{1000-k}}] ct
 #| loesung
-$10\,€ = 1\,000$ Cent. ${{1000}} - {{k}} = {{1000-k}}$ Cent.
+$10$ € $= 1\,000$ Cent. ${{1000}} - {{k}} = {{1000-k}}$ Cent.
 ```
 
 ::: {.hint}

@@ -112,11 +112,11 @@ Hier ist die Zeit gesucht, die zu $100\,\%$ gehört. Gehe wieder über $1\,\%$.
 #|   v = s*r
 #|   p = {1.6, 1.7, 1.8, 1.9}
 #|   b = {80, 120, 300}
-Ein Moped verbraucht auf ${{s}}$ km genau ${{v}}$ Liter. Ein Liter kostet ${{p|2}}\,€$. Wie viel Euro kostet eine Fahrt über ${{b}}$ km?
+Ein Moped verbraucht auf ${{s}}$ km genau ${{v}}$ Liter. Ein Liter kostet ${{p|2}}$ €. Wie viel Euro kostet eine Fahrt über ${{b}}$ km?
 
 _[{{b*r*p}}] €
 #| loesung
-Verbrauch pro km: ${{v}} : {{s}} = {{r}}$ Liter. Für ${{b}}$ km: ${{b*r}}$ Liter. Kosten: ${{b*r}} \cdot {{p|2}} = {{b*r*p|2}}\,€$.
+Verbrauch pro km: ${{v}} : {{s}} = {{r}}$ Liter. Für ${{b}}$ km: ${{b*r}}$ Liter. Kosten: ${{b*r}} \cdot {{p|2}} = {{b*r*p|2}}$ €.
 ```
 
 ::: {.hint}
@@ -129,7 +129,7 @@ Zwei Schritte: erst die Liter für die Strecke, dann der Preis.
 #| label: k7-zuord-drei-5
 #| mode: string_ci
 #| field-labels: A in ct, B in ct, günstiger
-Radiergummis gibt es im Angebot A: $12$ Stück für $9\,€$. Angebot B: $20$ Stück für $14{,}40\,€$.
+Radiergummis gibt es im Angebot A: $12$ Stück für $9$ €. Angebot B: $20$ Stück für $14{,}40$ €.
 
 Preis pro Stück bei A (in ct): _[75]
 
@@ -180,11 +180,11 @@ Probe: Mehr Personen, also zahlt jeder weniger ✓
 #|   m = {2, 3, 10, 12, 15, 20}
 #|   bedingung: c % m == 0
 #|   bedingung: m != n
-${{n}}$ Freunde teilen sich die Miete einer Hütte und zahlen je ${{p}}\,€$. Wie viel zahlt jeder, wenn es ${{m}}$ Personen sind?
+${{n}}$ Freunde teilen sich die Miete einer Hütte und zahlen je ${{p}}$ €. Wie viel zahlt jeder, wenn es ${{m}}$ Personen sind?
 
 _[{{c//m}}] €
 #| loesung
-Gesamtmiete (auf eine Person): ${{n}} \cdot {{p}} = {{c}}\,€$. Auf ${{m}}$ Personen: ${{c}} : {{m}} = {{c//m}}\,€$.
+Gesamtmiete (auf eine Person): ${{n}} \cdot {{p}} = {{c}}$ €. Auf ${{m}}$ Personen: ${{c}} : {{m}} = {{c//m}}$ €.
 ```
 
 ::: {.hint}
@@ -309,7 +309,7 @@ Gib zuerst die **Art** an (1 = proportional, 2 = antiproportional, 3 = keins von
 #| mode: numeric
 #| tolerance: 0.01
 #| field-labels: Art, Preis
-Der Schulkiosk bezahlt für $5$ Kisten Saft $36\,€$. Was kosten $8$ Kisten?
+Der Schulkiosk bezahlt für $5$ Kisten Saft $36$ €. Was kosten $8$ Kisten?
 
 Art: _[1]
 
@@ -393,7 +393,7 @@ Antiproportional: $8 \cdot 9 = 72$ Kinderstunden, $72 : 6 = 12$ Stunden.
 #| label: k7-zuord-drei-15
 #| mode: numeric
 #| field-labels: Art, Preis
-Ein Taxi berechnet für $4$ km insgesamt $9\,€$, darin sind $3\,€$ Grundpreis. Wie viel kostet eine Fahrt über $8$ km, wenn der Grundpreis gleich bleibt und der Rest proportional zur Strecke ist?
+Ein Taxi berechnet für $4$ km insgesamt $9$ €, darin sind $3$ € Grundpreis. Wie viel kostet eine Fahrt über $8$ km, wenn der Grundpreis gleich bleibt und der Rest proportional zur Strecke ist?
 
 Art der Zuordnung Strecke → Gesamtpreis: _[3]
 

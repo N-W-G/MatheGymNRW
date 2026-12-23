@@ -491,11 +491,11 @@ Erst die ganze Fläche, dann teilen.
 #|   L = {12, 16, 20}
 #|   w = {1, 2}
 #|   p = {12, 15, 20}
-Ein Gartenweg ist ${{L}}\,\text{m}$ lang und ${{w}}\,\text{m}$ breit. Eine Pflasterplatte kostet ${{p}}\,\text{€}$ und deckt $1\,\text{m}^2$. Wie viel kosten die Platten insgesamt?
+Ein Gartenweg ist ${{L}}\,\text{m}$ lang und ${{w}}\,\text{m}$ breit. Eine Pflasterplatte kostet ${{p}}$ € und deckt $1\,\text{m}^2$. Wie viel kosten die Platten insgesamt?
 
 Kosten: _[{{L*w*p}}] €
 #| loesung
-Fläche: ${{L}} \cdot {{w}} = {{L*w}}\,\text{m}^2$, also ${{L*w}}$ Platten. ${{L*w}} \cdot {{p}} = {{L*w*p}}\,\text{€}$.
+Fläche: ${{L}} \cdot {{w}} = {{L*w}}\,\text{m}^2$, also ${{L*w}}$ Platten. ${{L*w}} \cdot {{p}} = {{L*w*p}}$ €.
 ```
 
 ::: {.hint}
