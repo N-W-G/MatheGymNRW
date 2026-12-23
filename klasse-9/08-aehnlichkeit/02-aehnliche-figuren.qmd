@@ -22,6 +22,18 @@ Das orange Dreieck entsteht aus dem blauen durch Strecken (und eventuell Verschi
 - Kongruent (deckungsgleich) heißt ähnlich mit $k = 1$.
 :::
 
+<!-- bild:geo-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 390 190" width="507" role="img" aria-label="Zwei ähnliche Rechtecke und ein drittes, das deutlich länglicher ist"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="15,80 90,80 90,130 15,130" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="115,55 227.5,55 227.5,130 115,130" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="255,100 375,100 375,130 255,130" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><line x1="15" y1="130" x2="90" y2="80" stroke="#868e96" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="115" y1="130" x2="227.5" y2="55" stroke="#868e96" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/><text x="52" y="150" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Original</text><text x="171" y="150" font-size="14" fill="#2b8a3e" text-anchor="middle" dominant-baseline="middle" font-weight="600">ähnlich</text><text x="315" y="150" font-size="14" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">nicht ähnlich</text></g></svg>
+```
+
+Beim ähnlichen Rechteck wachsen beide Seiten mit demselben Faktor. Die Form bleibt gleich.
+:::
+
+<!-- /bild:geo-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Fehlende Seiten eines ähnlichen Dreiecks"}
@@ -240,6 +252,18 @@ Wenn man ein Bild mit $k = 2$ vergrößert, wächst nicht nur die Länge auf das
 - Beispiel $k = 3$: Länge $\cdot 3$, Fläche $\cdot 9$, Volumen $\cdot 27$.
 :::
 
+<!-- bild:geo-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 390 190" width="507" role="img" aria-label="Bei Streckfaktor 2 passt das kleine Quadrat viermal und der kleine Würfel achtmal hinein"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="15,92 63,92 63,140 15,140" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="85,44 133,44 133,92 85,92" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="85,92 133,92 133,140 85,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="133,44 181,44 181,92 133,92" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="133,92 181,92 181,140 133,140" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="85,92 133,92 133,140 85,140" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="215,140 249,140 249,106 215,106" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="249,140 261,128 261,94 249,106" fill="#ffc9a8" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="215,106 249,106 261,94 227,94" fill="#fff0e8" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="285,140 353,140 353,72 285,72" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="353,140 377,116 377,48 353,72" fill="#cfd9ff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="285,72 353,72 377,48 309,48" fill="#fff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="319" y1="140" x2="319" y2="72" stroke="#3b5bdb" stroke-width="1" stroke-linecap="round"/><line x1="319" y1="72" x2="343" y2="48" stroke="#3b5bdb" stroke-width="1" stroke-linecap="round"/><line x1="285" y1="106" x2="353" y2="106" stroke="#3b5bdb" stroke-width="1" stroke-linecap="round"/><line x1="353" y1="106" x2="377" y2="82" stroke="#3b5bdb" stroke-width="1" stroke-linecap="round"/><line x1="297" y1="60" x2="365" y2="60" stroke="#3b5bdb" stroke-width="1" stroke-linecap="round"/><line x1="365" y1="128" x2="365" y2="60" stroke="#3b5bdb" stroke-width="1" stroke-linecap="round"/><text x="100" y="165" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">Fläche: 4-mal</text><text x="300" y="165" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">Volumen: 8-mal</text><text x="100" y="182" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">k = 2</text><text x="300" y="182" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">k = 2</text></g></svg>
+```
+
+Bei $k = 2$: Jede Länge wird doppelt so lang, aber es passen $2 \cdot 2$ Quadrate und $2 \cdot 2 \cdot 2$ Würfel hinein.
+:::
+
+<!-- /bild:geo-2 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Fläche und Volumen bei Streckung"}
@@ -413,6 +437,18 @@ Ein **Maßstab** $1 : 25\,000$ ist nichts anderes als eine Streckung mit $k = \f
 - Flächen im Maßstab $1 : n^2$, Volumen im Maßstab $1 : n^3$.
 - $1\,\text{km} = 100\,000\,\text{cm}$, $1\,\text{m} = 100\,\text{cm}$.
 :::
+
+<!-- bild:geo-3 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 170" width="494" role="img" aria-label="Ein Zentimeter auf der Karte entspricht 500 Metern in Wirklichkeit"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="20,40 130,40 130,120 20,120" fill="#d8f0dc" stroke="#2b8a3e" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 105Q60 60 85 85T120 55" fill="none" stroke="#e8590c" stroke-width="3" stroke-linejoin="round"/><line x1="45" y1="135" x2="85" y2="135" stroke="#2b3648" stroke-width="3" stroke-linecap="round"/><text x="65" y="153" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">1 cm</text><text x="75" y="25" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">Karte 1 : 50 000</text><line x1="145" y1="80" x2="195" y2="80" stroke="#2b3648" stroke-width="1.8" stroke-linecap="round"/><line x1="195" y1="80" x2="187.9" y2="76.2" stroke="#2b3648" stroke-width="1.8" stroke-linecap="round"/><line x1="195" y1="80" x2="187.9" y2="83.8" stroke="#2b3648" stroke-width="1.8" stroke-linecap="round"/><line x1="210" y1="100" x2="365" y2="100" stroke="#e8590c" stroke-width="6" stroke-linecap="round"/><line x1="211.5" y1="94" x2="211.5" y2="106" stroke="#2b3648" stroke-width="2" stroke-linecap="round"/><line x1="363.5" y1="94" x2="363.5" y2="106" stroke="#2b3648" stroke-width="2" stroke-linecap="round"/><text x="287" y="80" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">50 000 cm = 500 m</text><text x="287" y="25" font-size="14" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-weight="600">Wirklichkeit</text></g></svg>
+```
+
+Jede Länge auf der Karte ist in Wirklichkeit $50\,000$-mal so lang.
+:::
+
+<!-- /bild:geo-3 -->
 
 ### Vorgemacht
 

@@ -180,6 +180,18 @@ Bei der Oberfläche zählt nur die **Außenhaut**. Flächen, an denen zwei Teilk
 - Ausgehöhlte Mulden zählen mit: Ihre Innenfläche gehört zur Oberfläche.
 :::
 
+<!-- bild:geo-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 225" width="494" role="img" aria-label="Zylinder mit Halbkugel obendrauf; der Kreis dazwischen ist gestrichelt und zählt nicht"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M60 90V190A60 19.2 0 0 0 180 190V90" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 190A60 19.2 0 0 1 180 190" fill="none" stroke="#3b5bdb" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 4"/><ellipse cx="120" cy="90" rx="60" ry="19.2" fill="#cfd9ff" stroke="#3b5bdb" stroke-width="2.5"/><path d="M60 90A60 60 0 0 1 180 90A60 19.2 0 0 1 60 90Z" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="120" cy="90" rx="60" ry="19.2" fill="none" stroke="#e03131" stroke-width="2.5" stroke-dasharray="6 4"/><text x="215" y="50" font-size="14" fill="#e8590c" text-anchor="start" dominant-baseline="middle" font-weight="600">Halbkugel: 2πr²</text><text x="215" y="90" font-size="14" fill="#e03131" text-anchor="start" dominant-baseline="middle" font-weight="600">Kreis innen: zählt nicht</text><text x="215" y="140" font-size="14" fill="#3b5bdb" text-anchor="start" dominant-baseline="middle" font-weight="600">Mantel: 2πrh</text><text x="215" y="195" font-size="14" fill="#868e96" text-anchor="start" dominant-baseline="middle">Boden: nur wenn gefragt</text></g></svg>
+```
+
+Erst die sichtbaren Flächen aufzählen, dann rechnen.
+:::
+
+<!-- /bild:geo-2 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Silo: Blech für Mantel und Dach"}

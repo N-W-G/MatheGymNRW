@@ -6,8 +6,8 @@ Gestaltungsrunde erledigt (`CLAUDE.md`, „Gestaltung“). Ältere Übergaben st
 ## Als Nächstes: Bilder in Wellen
 
 Pilot `klasse-12/04-integral` von Noah für gut befunden. Muster: `scripts/k12_integral_svgs.py`, `CLAUDE.md` („Bilder“).
-Erste Welle fertig: Geometrie Klasse 5–7 (37 Bilder, `scripts/geo_svgs.py`).
-Als Nächstes: Geometrie Klasse 8–10, dann Funktionen, Analysis, dann der Rest.
+Fertig: Geometrie Klasse 5–10 (`scripts/geo_svgs.py`, `geo2_svgs.py`).
+Als Nächstes: Funktionen, dann Analysis, dann der Rest.
 
 ## Offen, nicht dringend
 

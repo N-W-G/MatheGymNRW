@@ -412,12 +412,16 @@ def einsetzen(t, nr, abschnitt, name):
     return t[:i] + block + t[i:]
 
 
-if __name__ == '__main__':
-    for datei, abschnitt, name in ORT:
+def schreiben(orte):
+    for datei, abschnitt, name in orte:
         p = f'{datei}.qmd'
         with open(p, encoding='utf8', newline='') as fh:
             t = fh.read()
         t = einsetzen(t, datei, abschnitt, name)
         with open(p, 'w', encoding='utf8', newline='') as fh:
             fh.write(t)
-    print(len(ORT), 'Bilder eingesetzt')
+    print(len(orte), 'Bilder eingesetzt')
+
+
+if __name__ == '__main__':
+    schreiben(ORT)
