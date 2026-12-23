@@ -268,7 +268,13 @@ Stand 23.12.
 
 - Klasse 5 bis 13 komplett, inklusive GK- und LK-Probeklausuren. K11 bis K13 haben die Lösungswege
   Hand/Taschenrechner/Python. Abtipp-Falle zentral im Checker behoben (`tools/checker-patch/bauen.py`,
-  Prüfung in `tools/native-pruefen.py`). K11–K13 im Browser bei 400 px und alle Python-Zellen geprüft.
-- Offen: 400-px-Sichtlauf K5–K10 (seit den CSS-Änderungen in lernpfad/pyodide-interaktiv),
-  "unsicher"-Befehle am Taschenrechner am Gerät prüfen, "a) … b)"-Zeilen werden teils als Liste
-  dargestellt, KaTeX-Warnung wegen Euro-Zeichen in klasse-12/08-wahrscheinlichkeit/03.
+  Prüfung in `tools/native-pruefen.py`). Alle Seiten im Browser bei 400 px geprüft.
+- Offen (nur noch Kleinigkeiten): "unsicher"-Befehle am Taschenrechner am Gerät prüfen;
+  bei 400 px ist der Seitenname oben links oft zu "📐 .." gekürzt.
+
+## Nächste Sitzung: Opus als Coach (Wunsch von Noah)
+
+Frage: Was könnte die Seite attraktiver machen? Erst die Live-Seite ansehen
+(https://n-w-g.github.io/MatheGymNRW/, Handy- und Desktopbreite, je eine Seite aus unterer und oberer
+Klasse, eine Probeklausur), dann priorisierte Vorschläge mit Nutzen und Aufwand. Noch nichts umbauen,
+Noah wählt aus.
