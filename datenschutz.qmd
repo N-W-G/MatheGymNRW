@@ -18,11 +18,11 @@ Rechtsgrundlage ist das berechtigte Interesse an einer sicheren und zuverlässig
 Deine Antworten werden in deinem Browser geprüft, nicht auf einem Server. Der Browser merkt sich im lokalen Speicher (`localStorage`):
 
 - **Lernstand:** gelöste Aufgaben, Versuche, benutzte Hinweise, XP, Erfolge, Übungstage, besuchte Seiten und Testergebnisse (`lernpfad:mathe-nrw:v1`)
-- **Auswahl:** deine Klasse, GK oder LK, zuletzt besuchte Seite und Ansicht (`lernpfad:mathe-nrw:auswahl`, `lernpfad:layout`)
+- **Auswahl:** deine Klasse, GK oder LK, das Thema, bei dem ihr gerade seid, zuletzt besuchte Seite und Ansicht (`lernpfad:mathe-nrw:auswahl`, `lernpfad:layout`)
 - **Eingaben:** deine Antworten in den Aufgaben, damit sie beim nächsten Besuch noch da sind (Einträge, die mit `ctm|` beginnen), und deine Strichlisten
 - **Darstellung:** helle oder dunkle Ansicht und gewählte Reiter (Einträge, die mit `quarto-` beginnen)
 
-Solange der Tab offen ist, merkt sich der Browser außerdem, welche Zahlen eine Aufgabe gerade zeigt (`sessionStorage`). Ein Hilfsprogramm im Browser (Service Worker) sorgt dafür, dass Python läuft.
+Solange der Tab offen ist, merkt sich der Browser außerdem, welche Zahlen eine Aufgabe gerade zeigt und welche Aufgaben zu einer laufenden Übung gehören (`sessionStorage`). Ein Hilfsprogramm im Browser (Service Worker) sorgt dafür, dass Python läuft.
 
 Diese Einträge werden nicht übertragen, auch der Betreiber der Seite kann sie nicht sehen. Sie sind nötig, damit die Funktionen arbeiten, die du benutzt. Dafür ist keine Einwilligung erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
 

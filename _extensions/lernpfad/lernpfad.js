@@ -1053,8 +1053,10 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
   }
 
   // ---------------------------------------------------------------- Übersichten (Startseite, Lernen, Üben)
+  const thema = () => track && (course.modules || []).find(m => m.id === (selection.thema || {})[track.id]);
   function nextPage() {
-    for (const m of course.modules) for (const p of m.pages) if (p.exercises.some(e => counts(e) && !isSolved(e.id))) return p;
+    const t = thema();
+    for (const m of t ? [t, ...course.modules] : course.modules) for (const p of m.pages) if (p.exercises.some(e => counts(e) && !isSolved(e.id))) return p;
     return null;
   }
   function ring(pct, size = 120) {
@@ -1114,9 +1116,104 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
                  : c.total ? `<div class="lp-alldone">🎓 ${T.allDone}</div>` : ''}
         </div></div>
       ${kursSwitch()}
+      ${lernplan()}
       ${moduleList(course.modules)}`;
+    bindeLernplan(el);
     el.querySelectorAll('[data-kurs]').forEach(b => b.addEventListener('click', () => setKurs(b.dataset.kurs)));
   }
+  // ---------------------------------------------------------------- Lernplan: aktuelles Thema, Arbeit, Fehler
+  const UEBUNG_KEY = 'lernpfad:mathe-nrw:uebung';
+  const UEBUNG_ANZAHL = 12;
+  const planOffen = { thema: false, arbeit: false, fehler: false };
+  const arbeitThemen = new Set();
+  const istPruefung = path => /(test|zp10|abitur)[^/]*\//i.test(path) || /(test|zp10|abitur)[^/]*$/i.test(path);
+  const aufgabenVon = m => m.pages.filter(p => !istPruefung(p.path))
+    .flatMap(p => p.exercises.filter(counts).map(e => ({ id: e.id, path: p.path })));
+  const warFalsch = a => { const r = state.ex[a.id]; return !!(r && r.attempts && !r.solved); };
+  const mischen = l => { for (let i = l.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [l[i], l[k]] = [l[k], l[i]]; } return l; };
+
+  function lernplan() {
+    if (!DE || !course.tracks || !track) return '';
+    const fehler = course.modules.flatMap(aufgabenVon).filter(warFalsch);
+    const aktuell = thema();
+    const teil = (name, titel, inhalt) => `<details class="lp-plan" data-plan="${name}"${planOffen[name] ? ' open' : ''}><summary>${titel}</summary><div>${inhalt}</div></details>`;
+    return teil('thema', `📍 Wir sind gerade bei: <strong>${aktuell ? aktuell.short : 'noch nichts ausgewählt'}</strong>`,
+        `<label>Thema im Unterricht <select class="form-select" data-thema><option value="">– der Reihe nach –</option>${
+          course.modules.map(m => `<option value="${m.id}"${aktuell === m ? ' selected' : ''}>${m.short}</option>`).join('')}</select></label>
+         <p class="lp-muted">Der große Knopf oben führt dich dann direkt zu diesem Thema.</p>`)
+      + teil('arbeit', '📝 Arbeit vorbereiten',
+        `<p>Kreuze an, was drankommt. Du bekommst bis zu ${UEBUNG_ANZAHL} gemischte Aufgaben, zuerst die noch offenen.</p>
+         <div class="lp-plan-themen">${course.modules.map(m => `<label><input type="checkbox" value="${m.id}"${arbeitThemen.has(m.id) ? ' checked' : ''}> ${m.short}</label>`).join('')}</div>
+         <button type="button" class="btn btn-primary btn-sm" data-arbeit${arbeitThemen.size ? '' : ' disabled'}>Übung starten</button>`)
+      + teil('fehler', `🔁 Meine Fehler noch einmal (${fehler.length})`,
+        fehler.length ? `<p>Aufgaben, die du versucht, aber noch nicht gelöst hast.</p><button type="button" class="btn btn-primary btn-sm" data-fehler>Jetzt üben</button>`
+          : '<p>Zurzeit ist nichts offen. Aufgaben mit falscher Antwort sammeln sich hier.</p>');
+  }
+  function bindeLernplan(el) {
+    el.querySelectorAll('.lp-plan').forEach(d => d.addEventListener('toggle', () => { planOffen[d.dataset.plan] = d.open; }));
+    const sel = el.querySelector('[data-thema]');
+    if (sel) sel.addEventListener('change', () => {
+      selection.thema = Object.assign({}, selection.thema, { [track.id]: sel.value });
+      saveSelection();
+      renderDashboard();
+    });
+    el.querySelectorAll('.lp-plan-themen input').forEach(box => box.addEventListener('change', () => {
+      box.checked ? arbeitThemen.add(box.value) : arbeitThemen.delete(box.value);
+      el.querySelector('[data-arbeit]').disabled = !arbeitThemen.size;
+    }));
+    const arbeit = el.querySelector('[data-arbeit]');
+    if (arbeit) arbeit.addEventListener('click', () => {
+      // reihum aus jedem Thema; je Thema erst früher Falsches, dann Offenes, dann Gelöstes
+      const rang = a => warFalsch(a) ? 0 : isSolved(a.id) ? 2 : 1;
+      const stapel = course.modules.filter(m => arbeitThemen.has(m.id)).map(m => mischen(aufgabenVon(m)).sort((a, b) => rang(a) - rang(b)));
+      const liste = [];
+      while (liste.length < UEBUNG_ANZAHL && stapel.some(s => s.length)) for (const s of stapel) if (s.length && liste.length < UEBUNG_ANZAHL) liste.push(s.shift());
+      starteUebung(liste, 'Arbeit vorbereiten');
+    });
+    const fehler = el.querySelector('[data-fehler]');
+    if (fehler) fehler.addEventListener('click', () => starteUebung(course.modules.flatMap(aufgabenVon).filter(warFalsch).slice(0, 30), 'Meine Fehler'));
+  }
+
+  const leseUebung = () => { try { return JSON.parse(sessionStorage.getItem(UEBUNG_KEY)); } catch (e) { return null; } };
+  const merkeUebung = u => { try { u ? sessionStorage.setItem(UEBUNG_KEY, JSON.stringify(u)) : sessionStorage.removeItem(UEBUNG_KEY); } catch (e) { /* egal */ } };
+  function starteUebung(liste, name) {
+    if (!liste.length) return;
+    merkeUebung({ name, liste, i: 0, zurueck: here });
+    location.href = url(liste[0].path);
+  }
+  // Leiste unten auf der Lektionsseite, solange eine Übung läuft
+  function zeigeUebung() {
+    const u = leseUebung();
+    document.querySelectorAll('.lp-uebung').forEach(x => x.remove());
+    const a = u && u.liste[u.i];
+    if (!a || a.path !== here) return;
+    const bar = document.createElement('div');
+    bar.className = 'lp-uebung';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', u.name);
+    const letzte = u.i === u.liste.length - 1;
+    bar.innerHTML = `<span><strong>${u.name}</strong> · Aufgabe ${u.i + 1} von ${u.liste.length}</span>
+      <button type="button" class="btn btn-sm btn-outline-primary" data-zu="-1"${u.i ? '' : ' disabled'}>Zurück</button>
+      <button type="button" class="btn btn-sm btn-primary" data-zu="1">${letzte ? 'Fertig' : 'Nächste →'}</button>
+      <button type="button" class="btn-close" aria-label="Übung beenden"></button>`;
+    document.body.appendChild(bar);
+    bar.querySelector('.btn-close').addEventListener('click', () => { merkeUebung(null); bar.remove(); });
+    bar.querySelectorAll('[data-zu]').forEach(b => b.addEventListener('click', () => {
+      u.i += +b.dataset.zu;
+      if (u.i >= u.liste.length) { merkeUebung(null); location.href = url(u.zurueck); return; }
+      merkeUebung(u);
+      if (u.liste[u.i].path === here) zeigeUebung(); else location.href = url(u.liste[u.i].path);
+    }));
+    const zelle = cells.find(c => c.id === a.id);
+    if (!zelle) return;
+    const etappe = etappen.find(e => e.cells.includes(zelle));
+    if (etappe) etappeSetzen(etappe, true);
+    const karte = zelle.el.closest('.lp-aufgabe') || zelle.el;
+    document.querySelectorAll('.lp-uebung-ziel').forEach(x => x.classList.remove('lp-uebung-ziel'));
+    karte.classList.add('lp-uebung-ziel');
+    setTimeout(() => karte.scrollIntoView({ block: 'center' }), 600);   // erst wenn Formeln gesetzt sind
+  }
+
   // Module eines Bereichs: Grundlagen zuerst, dann Themenfelder mit Überschrift
   function moduleList(modules) {
     const basics = modules.filter(m => m.basics), rest = modules.filter(m => !m.basics);
@@ -2115,6 +2212,7 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       }
       checkAchievements(false);
       refreshAll();
+      zeigeUebung();
     })
     .catch(err => console.warn('[lernpfad] course.json konnte nicht geladen werden', err));
 
