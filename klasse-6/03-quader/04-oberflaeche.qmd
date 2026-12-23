@@ -14,6 +14,18 @@ Ein Quader hat drei Paare gleicher Rechtecke:
 $O = 2 \cdot (l \cdot b + l \cdot h + b \cdot h)$
 :::
 
+<!-- bild:geo-1 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 205" width="494" role="img" aria-label="Quader mit Kanten a, b, c und daneben sein Netz; gegenüberliegende Rechtecke haben dieselbe Farbe"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="14,140 84,140 84,94 14,94" fill="#e7ecfb" stroke="#2b3648" stroke-width="2.5" stroke-linejoin="round"/><polygon points="84,140 109.5,114.5 109.5,68.5 84,94" fill="#ffe3d3" stroke="#2b3648" stroke-width="2.5" stroke-linejoin="round"/><polygon points="14,94 84,94 109.5,68.5 39.5,68.5" fill="#d8f0dc" stroke="#2b3648" stroke-width="2.5" stroke-linejoin="round"/><line x1="14" y1="140" x2="39.5" y2="114.5" stroke="#2b3648" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="39.5" y1="114.5" x2="109.5" y2="114.5" stroke="#2b3648" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="39.5" y1="114.5" x2="39.5" y2="68.5" stroke="#2b3648" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><text x="49" y="158" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="3" y="117" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">b</text><text x="106" y="130" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">c</text><polygon points="150,71 214,71 214,117 150,117" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="214,71 260,71 260,117 214,117" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="260,71 324,71 324,117 260,117" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="324,71 370,71 370,117 324,117" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="150,25 214,25 214,71 150,71" fill="#d8f0dc" stroke="#2b8a3e" stroke-width="2.5" stroke-linejoin="round"/><polygon points="150,117 214,117 214,163 150,163" fill="#d8f0dc" stroke="#2b8a3e" stroke-width="2.5" stroke-linejoin="round"/><text x="182" y="176" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><text x="139" y="94" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">b</text><text x="139" y="48" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">c</text></g></svg>
+```
+
+Gleiche Farbe heißt gleich groß: Die Oberfläche besteht aus drei Paaren von Rechtecken.
+:::
+
+<!-- /bild:geo-1 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Oberfläche eines Quaders"}
@@ -149,6 +161,18 @@ Wie oft kommt jede Fläche am Quader vor?
 Ein Würfel hat $6$ gleiche Quadrate: $O = 6 \cdot a \cdot a = 6\,a^2$.
 :::
 
+<!-- bild:geo-2 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 190" width="494" role="img" aria-label="Würfel und daneben sein Netz aus sechs gleich großen Quadraten"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="25,140 103,140 103,62 25,62" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="103,140 130.6,112.4 130.6,34.4 103,62" fill="#cfd9ff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="25,62 103,62 130.6,34.4 52.6,34.4" fill="#fff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><line x1="25" y1="140" x2="52.6" y2="112.4" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="52.6" y1="112.4" x2="130.6" y2="112.4" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><line x1="52.6" y1="112.4" x2="52.6" y2="34.4" stroke="#3b5bdb" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/><text x="64" y="158" font-size="15" fill="#2b3648" text-anchor="middle" dominant-baseline="middle" font-style="italic">a</text><polygon points="180,68 225,68 225,113 180,113" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="225,68 270,68 270,113 225,113" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="270,68 315,68 315,113 270,113" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="315,68 360,68 360,113 315,113" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="180,23 225,23 225,68 180,68" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/><polygon points="180,113 225,113 225,158 180,158" fill="#ffe3d3" stroke="#e8590c" stroke-width="2" stroke-linejoin="round"/><text x="202" y="135" font-size="13" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">a · a</text></g></svg>
+```
+
+Aufgeklappt besteht der Würfel aus sechs gleichen Quadraten.
+:::
+
+<!-- /bild:geo-2 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Würfel mit Kante 4 cm"}
@@ -256,6 +280,18 @@ Teile zuerst durch die Anzahl der Flächen. Dann suchst du die Seitenlänge eine
 ## 3 · Sachaufgaben zur Oberfläche
 
 Manchmal fehlt eine Fläche: Eine Kiste ist oben offen, ein Zimmer hat keinen Anstrich auf dem Boden. Dann **zählst du nur die Flächen, die wirklich da sind**.
+
+<!-- bild:geo-3 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 195" width="494" role="img" aria-label="Oben offene Kiste neben ihrem Netz aus nur fünf Rechtecken, der Deckel fehlt gestrichelt"><g font-family="inherit" font-size="15" fill="#2b3648"><path d="M30 75H130V155H30Z" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M130 75L158 47V127L130 155Z" fill="#cfd9ff" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 75L58 47H158L130 75Z" fill="#8ea4e8" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="230,75 310,75 310,125 230,125" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="230,35 310,35 310,75 230,75" fill="#d8f0dc" stroke="#2b8a3e" stroke-width="2.5" stroke-linejoin="round"/><polygon points="230,125 310,125 310,165 230,165" fill="#d8f0dc" stroke="#2b8a3e" stroke-width="2.5" stroke-linejoin="round"/><polygon points="190,75 230,75 230,125 190,125" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><polygon points="310,75 350,75 350,125 310,125" fill="#ffe3d3" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><text x="270" y="100" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">Boden</text><text x="270" y="183" font-size="13" fill="#868e96" text-anchor="middle" dominant-baseline="middle">kein Deckel</text><text x="94" y="180" font-size="13" fill="#2b3648" text-anchor="middle" dominant-baseline="middle">oben offen</text></g></svg>
+```
+
+Überlege vor dem Rechnen, welche Flächen wirklich da sind. Hier sind es nur fünf.
+:::
+
+<!-- /bild:geo-3 -->
 
 ### Vorgemacht
 

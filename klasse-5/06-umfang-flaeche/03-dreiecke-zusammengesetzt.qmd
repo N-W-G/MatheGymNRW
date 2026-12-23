@@ -285,6 +285,18 @@ Was passiert, wenn du die Treppe doppelt hinlegst?
 
 Manchmal ist es leichter, die Figur zu einem großen Rechteck zu **ergänzen** und das, was fehlt, **abzuziehen**.
 
+<!-- bild:geo-3 -->
+
+::: {.lp-bild}
+```{=html}
+<svg viewBox="0 0 380 205" width="494" role="img" aria-label="Ein Rechteck, dem oben rechts eine Ecke fehlt; die fehlende Ecke ist gestrichelt ergänzt"><g font-family="inherit" font-size="15" fill="#2b3648"><polygon points="60,40 210,40 210,100 320,100 320,180 60,180" fill="#e7ecfb" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round"/><polygon points="210,40 320,40 320,100 210,100" fill="#ffe3d3" stroke="#e8590c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/><text x="160" y="140" font-size="15" fill="#3b5bdb" text-anchor="middle" dominant-baseline="middle" font-weight="600">gesucht</text><text x="265" y="70" font-size="15" fill="#e8590c" text-anchor="middle" dominant-baseline="middle" font-weight="600">fehlt</text></g></svg>
+```
+
+Gesucht = großes Rechteck minus fehlende Ecke.
+:::
+
+<!-- /bild:geo-3 -->
+
 ### Vorgemacht
 
 ::: {.schrittweise titel="Ecke abgeschnitten"}
