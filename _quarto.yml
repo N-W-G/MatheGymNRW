@@ -753,6 +753,7 @@ format:
 
 filters:
   - zufall          # vor lernpfad: macht aus #| zufall: einen Aufgaben-Pool + Lösung je Variante
+  - scripts/klammer.lua   # „a) …“ nicht als Liste „a.“ darstellen
   - loesungsweg     # vor lernpfad und ctm-assessment: Lösungswege (.weg-hand/.weg-tr/.weg-python)
   - lernpfad        # vor ctm-assessment (siehe _extensions/lernpfad/_extension.yml)
   - lernbausteine

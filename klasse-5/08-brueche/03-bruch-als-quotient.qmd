@@ -558,11 +558,11 @@ Erst ausrechnen, wie viel Saft im Kanister ist, dann verteilen.
 #|   t = 5..20
 #|   bedingung: z < n
 #|   bedingung: ggT(z, n) == 1
-Ein Rabatt von $\frac{ {{z}} }{ {{n}} }$ des Preises sind ${{z*t}}\,€$. Wie hoch war der Preis ohne Rabatt?
+Ein Rabatt von $\frac{ {{z}} }{ {{n}} }$ des Preises sind ${{z*t}}$ €. Wie hoch war der Preis ohne Rabatt?
 
 Preis: _[{{n*t}}] €
 #| loesung
-$\frac{1}{ {{n}} }$ sind ${{z*t}} : {{z}} = {{t}}$ €, ganzer Preis: ${{n*t}}\,€$.
+$\frac{1}{ {{n}} }$ sind ${{z*t}} : {{z}} = {{t}}$ €, ganzer Preis: ${{n*t}}$ €.
 ```
 
 ::: {.hint}

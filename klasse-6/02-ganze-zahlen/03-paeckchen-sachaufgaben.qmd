@@ -280,13 +280,13 @@ Wärmer: nach rechts. Kälter: nach links.
 #|   s = {1, -1}
 #|   w = s == 1 and "eingezahlt" or "abgebucht"
 #|   n = {"Noah", "Lea", "Aylin", "Ben"}
-Der Kontostand von {{n}} ist ${{z}}\,€$. Es werden ${{d}}\,€$ {{w}}. Wie hoch ist der Kontostand danach?
+Der Kontostand von {{n}} ist ${{z}}$ €. Es werden ${{d}}$ € {{w}}. Wie hoch ist der Kontostand danach?
 
 _[{{z+s*d}}] €
 #| loesung
 „{{w}}“: Der Kontostand {{s == 1 and "steigt" or "sinkt"}}.
 
-${{z}} {{s == 1 and "+" or "-"}} {{d}} = {{z+s*d}}$, der Kontostand ist danach ${{z+s*d}}\,€$.
+${{z}} {{s == 1 and "+" or "-"}} {{d}} = {{z+s*d}}$, der Kontostand ist danach ${{z+s*d}}$ €.
 ```
 
 ::: {.hint}
@@ -353,13 +353,13 @@ Rechne zwei Schritte nacheinander. Das Ergebnis vom ersten Schritt ist der Start
 #|   bedingung: k - a < 0
 #|   bedingung: k - a - b + c < 0
 #|   n = {"Lea", "Noah", "Aylin", "Emil"}
-{{n}} startet mit ${{k}}\,€$ auf dem Konto. Dann gibt es drei Buchungen: ${{a}}\,€$ für Kinokarten (abgebucht), ${{b}}\,€$ Handyguthaben (abgebucht) und ${{c}}\,€$ Taschengeld (eingezahlt).
+{{n}} startet mit ${{k}}$ € auf dem Konto. Dann gibt es drei Buchungen: ${{a}}$ € für Kinokarten (abgebucht), ${{b}}$ € Handyguthaben (abgebucht) und ${{c}}$ € Taschengeld (eingezahlt).
 
 Kontostand am Schluss: _[{{k-a-b+c}}] € Schulden: _[{{a+b-c-k}}] €
 #| loesung
 ${{k}} - {{a}} = {{k-a}}$, dann ${{k-a}} - {{b}} = {{k-a-b}}$, dann ${{k-a-b}} + {{c}} = {{k-a-b+c}}$.
 
-Der Kontostand ist ${{k-a-b+c}}\,€$, die Schulden sind der Betrag: ${{a+b-c-k}}\,€$.
+Der Kontostand ist ${{k-a-b+c}}$ €, die Schulden sind der Betrag: ${{a+b-c-k}}$ €.
 ```
 
 ::: {.hint}

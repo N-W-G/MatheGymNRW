@@ -63,7 +63,7 @@ Am Anfang spart A die hohe Grundgebühr, aber jede Stunde ist teurer. Irgendwann
 #|   m1 = {4, 5, 6}
 #|   b2 = {10, 12, 15}
 #|   m2 = {1, 2, 3}
-Ein Fahrradverleih bietet zwei Tarife für $x$ Stunden an. **Tarif A:** ${{b1}}\,€$ Grundgebühr und ${{m1}}\,€$ pro Stunde. **Tarif B:** ${{b2}}\,€$ Grundgebühr und ${{m2}}\,€$ pro Stunde.
+Ein Fahrradverleih bietet zwei Tarife für $x$ Stunden an. **Tarif A:** ${{b1}}$ € Grundgebühr und ${{m1}}$ € pro Stunde. **Tarif B:** ${{b2}}$ € Grundgebühr und ${{m2}}$ € pro Stunde.
 
 $A(x) =$ __[{{m1}}*x + {{b1}}]
 $B(x) =$ __[{{m2}}*x + {{b2}}]
@@ -79,7 +79,7 @@ Die Grundgebühr zahlst du immer, der Preis pro Stunde wird mit der Stundenzahl 
 
 ```{math-exercise}
 #| label: k8-lin-an-2
-#| field-labels: Kosten A, Kosten B, günstiger (1 = A, 2 = B)
+#| field-labels: Kosten A, Kosten B, günstiger (1 = A; 2 = B)
 #| zufall: |
 #|   b1 = {2, 5}
 #|   m1 = {0.2, 0.3}
@@ -89,7 +89,7 @@ Die Grundgebühr zahlst du immer, der Preis pro Stunde wird mit der Stundenzahl 
 #|   a = m1*g + b1
 #|   b = m2*g + b2
 #|   bedingung: a != b
-Ein Druckservice berechnet für ${{g}}$ Gramm Material: **Tarif A** mit ${{b1}}\,€$ Grundgebühr und ${{m1}}\,€$ je Gramm, **Tarif B** mit ${{b2}}\,€$ Grundgebühr und ${{m2}}\,€$ je Gramm.
+Ein Druckservice berechnet für ${{g}}$ Gramm Material: **Tarif A** mit ${{b1}}$ € Grundgebühr und ${{m1}}$ € je Gramm, **Tarif B** mit ${{b2}}$ € Grundgebühr und ${{m2}}$ € je Gramm.
 
 Kosten bei Tarif A: _[{{a}}] €
 Kosten bei Tarif B: _[{{b}}] €
@@ -114,7 +114,7 @@ Setze die Grammzahl in beide Funktionen ein und vergleiche die Ergebnisse.
 #|   b1 = {0, 5}
 #|   m1 = m2 + d
 #|   b2 = b1 + d*x0
-Eine Kletterhalle bietet an: **Tarif Flex** mit ${{b1}}\,€$ Grundgebühr und ${{m1}}\,€$ je Besuch, **Tarif Fan** mit ${{b2}}\,€$ Grundgebühr und ${{m2}}\,€$ je Besuch. Bei wie vielen Besuchen sind beide Tarife gleich teuer, und was kostet es dann?
+Eine Kletterhalle bietet an: **Tarif Flex** mit ${{b1}}$ € Grundgebühr und ${{m1}}$ € je Besuch, **Tarif Fan** mit ${{b2}}$ € Grundgebühr und ${{m2}}$ € je Besuch. Bei wie vielen Besuchen sind beide Tarife gleich teuer, und was kostet es dann?
 
 Anzahl Besuche: _[{{x0}}]
 Kosten dann: _[{{m1*x0+b1}}] €
@@ -136,7 +136,7 @@ Gleich teuer heißt: Beide Funktionsterme sind gleich. Löse die Gleichung nach 
 #|   m = {5, 6, 8}
 #|   x0 = 3..7
 #|   bud = b + m*x0
-Ein Kanu-Verleih verlangt ${{b}}\,€$ Grundgebühr und ${{m}}\,€$ pro Stunde. Wie viele Stunden kannst du für ${{bud}}\,€$ höchstens ausleihen?
+Ein Kanu-Verleih verlangt ${{b}}$ € Grundgebühr und ${{m}}$ € pro Stunde. Wie viele Stunden kannst du für ${{bud}}$ € höchstens ausleihen?
 
 Höchstens _[{{x0}}] Stunden
 #| loesung
@@ -158,7 +158,7 @@ Setze die Kostenfunktion gleich dem Budget und löse nach $x$.
 #|   x0 = 3..8
 #|   m1 = m2 + d
 #|   b2 = d*x0
-Ein Spiele-Dienst hat zwei Modelle. **Einzelkäufe:** ${{m1}}\,€$ pro Monat. **Abo:** ${{b2}}\,€$ Startgebühr und ${{m2}}\,€$ pro Monat. Nach wie vielen Monaten ist das Abo **echt günstiger** als die Einzelkäufe? Gib die kleinste ganze Monatszahl an.
+Ein Spiele-Dienst hat zwei Modelle. **Einzelkäufe:** ${{m1}}$ € pro Monat. **Abo:** ${{b2}}$ € Startgebühr und ${{m2}}$ € pro Monat. Nach wie vielen Monaten ist das Abo **echt günstiger** als die Einzelkäufe? Gib die kleinste ganze Monatszahl an.
 
 Nach _[{{x0+1}}] Monaten
 #| loesung
@@ -211,7 +211,7 @@ $h(t) = 3t + 20$, also $h(10) = 50$ cm.
 ```{math-exercise}
 #| label: k8-lin-an-7
 #| field-labels: Wochen
-Lea hat $35\,€$ im Sparschwein und spart jede Woche $5\,€$. Nach wie vielen Wochen hat sie $80\,€$?
+Lea hat $35$ € im Sparschwein und spart jede Woche $5$ €. Nach wie vielen Wochen hat sie $80$ €?
 
 Nach _[9] Wochen
 ```
@@ -229,7 +229,7 @@ $5x + 35 = 80$ führt zu $5x = 45$, also $x = 9$.
 ```{math-exercise}
 #| label: k8-lin-an-8
 #| field-labels: Grundpreis, Preis je km, Preis für 12 km
-Ein Lieferdienst berechnet eine Grundpauschale plus einen festen Preis je km. Für $5$ km zahlt man $11{,}50\,€$, für $10$ km $19\,€$.
+Ein Lieferdienst berechnet eine Grundpauschale plus einen festen Preis je km. Für $5$ km zahlt man $11{,}50$ €, für $10$ km $19$ €.
 
 Preis je km: _[1.5] €
 Grundpreis: _[4] €

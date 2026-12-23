@@ -48,11 +48,11 @@ $6\,€ : 4 = 1{,}50\,€$.
 #|   n = {4, 5, 6, 8}
 #|   p = 2..6
 #|   t = n*p
-An der Pizzatheke kosten ${{n}}$ gleiche Stücke zusammen ${{t}}\,€$. Was kostet ein Stück?
+An der Pizzatheke kosten ${{n}}$ gleiche Stücke zusammen ${{t}}$ €. Was kostet ein Stück?
 
 Ein Stück: _[{{p}}] €
 #| loesung
-${{t}} : {{n}} = {{p}}$. Ein Stück kostet ${{p}}\,€$.
+${{t}} : {{n}} = {{p}}$. Ein Stück kostet ${{p}}$ €.
 ```
 
 ::: {.hint}
@@ -87,11 +87,11 @@ Eine Menge auf mehrere gleiche Stücke verteilt – das ist eine Division.
 #|   n = {4, 5, 6, 8}
 #|   p = 0.5..3.5 schritt 0.5
 #|   t = n*p
-${{n}}$ Brezeln kosten zusammen ${{t|2}}\,€$. Was kostet eine Brezel?
+${{n}}$ Brezeln kosten zusammen ${{t|2}}$ €. Was kostet eine Brezel?
 
 Eine Brezel: _[{{p}}] €
 #| loesung
-${{t|2}} : {{n}} = {{p|2}}$. Eine Brezel kostet ${{p|2}}\,€$.
+${{t|2}} : {{n}} = {{p|2}}$. Eine Brezel kostet ${{p|2}}$ €.
 ```
 
 ::: {.hint}
@@ -106,11 +106,11 @@ Das Ergebnis kann Cent enthalten. Gib es mit Punkt oder Komma ein, z. B. 1,50.
 #|   n = {20, 24, 25, 30}
 #|   p = 12..25
 #|   t = n*p
-Der Eintritt in den Freizeitpark kostet für die ganze Klasse ${{t}}\,€$. Alle ${{n}}$ Kinder zahlen gleich viel. Wie viel zahlt jedes Kind?
+Der Eintritt in den Freizeitpark kostet für die ganze Klasse ${{t}}$ €. Alle ${{n}}$ Kinder zahlen gleich viel. Wie viel zahlt jedes Kind?
 
 Pro Kind: _[{{p}}] €
 #| loesung
-${{t}} : {{n}} = {{p}}$. Jedes Kind zahlt ${{p}}\,€$.
+${{t}} : {{n}} = {{p}}$. Jedes Kind zahlt ${{p}}$ €.
 ```
 
 ::: {.hint}
@@ -129,11 +129,11 @@ Gesamtkosten durch die Zahl der Kinder.
 #|   pb = {0.5, 0.75, 1, 1.25, 1.5}
 #|   bedingung: pa != pb
 #| field-labels: Packung
-Packung A hat ${{a1}}$ Buntstifte und kostet ${{a1*pa|2}}\,€$. Packung B hat ${{a2}}$ Buntstifte und kostet ${{a2*pb|2}}\,€$. Bei welcher Packung ist ein Stift günstiger? Schreibe *A* oder *B*.
+Packung A hat ${{a1}}$ Buntstifte und kostet ${{a1*pa|2}}$ €. Packung B hat ${{a2}}$ Buntstifte und kostet ${{a2*pb|2}}$ €. Bei welcher Packung ist ein Stift günstiger? Schreibe *A* oder *B*.
 
 günstiger bei: __[{{pa < pb and "A" or "B"}}]
 #| loesung
-Packung A: ${{a1*pa|2}} : {{a1}} = {{pa|2}}\,€$ pro Stift. Packung B: ${{a2*pb|2}} : {{a2}} = {{pb|2}}\,€$ pro Stift. Günstiger ist {{pa < pb and "A" or "B"}}.
+Packung A: ${{a1*pa|2}} : {{a1}} = {{pa|2}}$ € pro Stift. Packung B: ${{a2*pb|2}} : {{a2}} = {{pb|2}}$ € pro Stift. Günstiger ist {{pa < pb and "A" or "B"}}.
 ```
 
 ::: {.hint}
@@ -190,11 +190,11 @@ $20 : 5 = 4\,€$, $8 \cdot 4 = 32\,€$.
 #|   p = 2..9
 #|   m = 7..12
 #|   t = n*p
-${{n}}\,\text{kg}$ Äpfel kosten ${{t}}\,€$. Wie viel kosten ${{m}}\,\text{kg}$?
+${{n}}\,\text{kg}$ Äpfel kosten ${{t}}$ €. Wie viel kosten ${{m}}\,\text{kg}$?
 
 ${{m}}\,\text{kg}$: _[{{m*p}}] €
 #| loesung
-${{t}} : {{n}} = {{p}}$, also $1\,\text{kg} = {{p}}\,€$. ${{m}} \cdot {{p}} = {{m*p}}$. Die Äpfel kosten ${{m*p}}\,€$.
+${{t}} : {{n}} = {{p}}$, also $1\,\text{kg} = {{p}}$ €. ${{m}} \cdot {{p}} = {{m*p}}$. Die Äpfel kosten ${{m*p}}$ €.
 ```
 
 ::: {.hint}
@@ -297,12 +297,12 @@ $7 \cdot 1{,}50 = 10{,}50\,€$.
 #|   m = {7, 8, 9, 10}
 #|   t = n*p
 #| field-labels: richtiger Preis, Lea zu wenig
-${{n}}$ Eintrittskarten fürs Museum kosten ${{t}}\,€$. Lea denkt: „${{m-n}}$ Karten mehr, also ${{m-n}}\,€$ mehr“, und rechnet ${{t+m-n}}\,€$ für ${{m}}$ Karten. Das stimmt nicht. Wie viel kosten ${{m}}$ Karten wirklich? Wie viel Euro hat Lea zu wenig gerechnet?
+${{n}}$ Eintrittskarten fürs Museum kosten ${{t}}$ €. Lea denkt: „${{m-n}}$ Karten mehr, also ${{m-n}}$ € mehr“, und rechnet ${{t+m-n}}$ € für ${{m}}$ Karten. Das stimmt nicht. Wie viel kosten ${{m}}$ Karten wirklich? Wie viel Euro hat Lea zu wenig gerechnet?
 
 richtiger Preis: _[{{m*p}}] €
 Lea zu wenig: _[{{m*p - (t+m-n)}}] €
 #| loesung
-Eine Karte kostet ${{t}} : {{n}} = {{p}}\,€$, also kosten ${{m}}$ Karten ${{m}} \cdot {{p}} = {{m*p}}\,€$. Lea hat ${{t+m-n}}\,€$ gerechnet, das sind ${{m*p - (t+m-n)}}\,€$ zu wenig: Jede zusätzliche Karte kostet ${{p}}\,€$, nicht $1\,€$.
+Eine Karte kostet ${{t}} : {{n}} = {{p}}$ €, also kosten ${{m}}$ Karten ${{m}} \cdot {{p}} = {{m*p}}$ €. Lea hat ${{t+m-n}}$ € gerechnet, das sind ${{m*p - (t+m-n)}}$ € zu wenig: Jede zusätzliche Karte kostet ${{p}}$ €, nicht $1$ €.
 ```
 
 ::: {.hint}
@@ -347,11 +347,11 @@ Man bekommt $9$ Karten. **Probe:** $9 \cdot 8 = 72$ ✓
 #|   m = 6..10
 #|   t = n*p
 #|   s = m*p
-${{n}}$ Tüten Fruchtgummi kosten ${{t}}\,€$. Wie viele Tüten bekommt Aylin für ${{s}}\,€$?
+${{n}}$ Tüten Fruchtgummi kosten ${{t}}$ €. Wie viele Tüten bekommt Aylin für ${{s}}$ €?
 
 Tüten: _[{{m}}]
 #| loesung
-${{t}} : {{n}} = {{p}}$, eine Tüte kostet ${{p}}\,€$. ${{s}} : {{p}} = {{m}}$. Sie bekommt ${{m}}$ Tüten.
+${{t}} : {{n}} = {{p}}$, eine Tüte kostet ${{p}}$ €. ${{s}} : {{p}} = {{m}}$. Sie bekommt ${{m}}$ Tüten.
 ```
 
 ::: {.hint}
@@ -406,11 +406,11 @@ $15 \cdot 10 = 150$ Seiten; $120 : 15 = 8$ Minuten.
 #|   c = 8..14
 #|   t = n*r
 #|   s = c*r
-Ben spart jede Woche gleich viel. Nach ${{n}}$ Wochen hat er ${{t}}\,€$ im Sparschwein. Nach wie vielen Wochen hat er ${{s}}\,€$?
+Ben spart jede Woche gleich viel. Nach ${{n}}$ Wochen hat er ${{t}}$ € im Sparschwein. Nach wie vielen Wochen hat er ${{s}}$ €?
 
 Wochen: _[{{c}}]
 #| loesung
-${{t}} : {{n}} = {{r}}$, also spart er ${{r}}\,€$ pro Woche. ${{s}} : {{r}} = {{c}}$. Nach ${{c}}$ Wochen.
+${{t}} : {{n}} = {{r}}$, also spart er ${{r}}$ € pro Woche. ${{s}} : {{r}} = {{c}}$. Nach ${{c}}$ Wochen.
 ```
 
 ::: {.hint}
@@ -430,12 +430,12 @@ Wie viel spart Ben in einer Woche?
 #|   t = n*p
 #|   s = m*p + z
 #| field-labels: Päckchen, Rest
-${{n}}$ Päckchen Sammelkarten kosten ${{t}}\,€$. Lea hat ${{s}}\,€$. Wie viele ganze Päckchen kann sie kaufen, und wie viel Geld bleibt übrig?
+${{n}}$ Päckchen Sammelkarten kosten ${{t}}$ €. Lea hat ${{s}}$ €. Wie viele ganze Päckchen kann sie kaufen, und wie viel Geld bleibt übrig?
 
 Päckchen: _[{{m}}]
 Rest: _[{{z}}] €
 #| loesung
-${{t}} : {{n}} = {{p}}$, ein Päckchen kostet ${{p}}\,€$. ${{s}} : {{p}} = {{m}}$ Rest ${{z}}$. Sie kauft ${{m}}$ Päckchen, ${{z}}\,€$ bleiben übrig.
+${{t}} : {{n}} = {{p}}$, ein Päckchen kostet ${{p}}$ €. ${{s}} : {{p}} = {{m}}$ Rest ${{z}}$. Sie kauft ${{m}}$ Päckchen, ${{z}}$ € bleiben übrig.
 ```
 
 ::: {.hint}
@@ -519,11 +519,11 @@ Lies genau: Was ist gegeben, was ist gesucht?
 #|   k = 4..8
 #|   t = n*p
 #| field-labels: zusammen
-${{n}}$ Brötchen kosten ${{t|2}}\,€$. Mia kauft ${{m}}$ Brötchen, Ben kauft ${{k}}$ Brötchen. Wie viel zahlen die beiden zusammen?
+${{n}}$ Brötchen kosten ${{t|2}}$ €. Mia kauft ${{m}}$ Brötchen, Ben kauft ${{k}}$ Brötchen. Wie viel zahlen die beiden zusammen?
 
 zusammen: _[{{(m+k)*p}}] €
 #| loesung
-${{t|2}} : {{n}} = {{p|2}}$, ein Brötchen kostet ${{p|2}}\,€$. Zusammen ${{m}} + {{k}} = {{m+k}}$ Brötchen: ${{m+k}} \cdot {{p|2}} = {{(m+k)*p|2}}\,€$.
+${{t|2}} : {{n}} = {{p|2}}$, ein Brötchen kostet ${{p|2}}$ €. Zusammen ${{m}} + {{k}} = {{m+k}}$ Brötchen: ${{m+k}} \cdot {{p|2}} = {{(m+k)*p|2}}$ €.
 ```
 
 ::: {.hint}
@@ -541,11 +541,11 @@ Lies genau: Wer kauft wie viel?
 #|   z = {20, 50}
 #|   bedingung: m*p < z
 #|   t = n*p
-Auf dem Flohmarkt kosten ${{n}}$ Aufkleber-Bögen ${{t}}\,€$. Aylin kauft ${{m}}$ Bögen und bezahlt mit einem ${{z}}$-Euro-Schein. Wie viel Wechselgeld bekommt sie?
+Auf dem Flohmarkt kosten ${{n}}$ Aufkleber-Bögen ${{t}}$ €. Aylin kauft ${{m}}$ Bögen und bezahlt mit einem ${{z}}$-Euro-Schein. Wie viel Wechselgeld bekommt sie?
 
 Wechselgeld: _[{{z - m*p}}] €
 #| loesung
-${{t}} : {{n}} = {{p}}\,€$ pro Bogen. ${{m}} \cdot {{p}} = {{m*p}}\,€$. ${{z}} - {{m*p}} = {{z - m*p}}\,€$ Wechselgeld.
+${{t}} : {{n}} = {{p}}$ € pro Bogen. ${{m}} \cdot {{p}} = {{m*p}}$ €. ${{z}} - {{m*p}} = {{z - m*p}}$ € Wechselgeld.
 ```
 
 ::: {.hint}
@@ -562,11 +562,11 @@ Lies genau: Was wird am Ende gefragt?
 #|   n = 2..4
 #|   m = 5..8
 #|   t = g + n*p
-In der Kletterhalle zahlt man einmalig ${{g}}\,€$ für die Gurtmiete und für jeden Eintritt denselben Preis. Für ${{n}}$ Besuche zahlt Noah insgesamt ${{t}}\,€$. Wie viel zahlt er für ${{m}}$ Besuche?
+In der Kletterhalle zahlt man einmalig ${{g}}$ € für die Gurtmiete und für jeden Eintritt denselben Preis. Für ${{n}}$ Besuche zahlt Noah insgesamt ${{t}}$ €. Wie viel zahlt er für ${{m}}$ Besuche?
 
 ${{m}}$ Besuche: _[{{g+m*p}}] €
 #| loesung
-Ohne Schuhe: ${{t}} - {{g}} = {{n*p}}\,€$ für ${{n}}$ Besuche, also ${{p}}\,€$ pro Besuch. ${{m}} \cdot {{p}} = {{m*p}}$, dazu ${{g}}\,€$ für die Gurtmiete: ${{g+m*p}}\,€$.
+Ohne Schuhe: ${{t}} - {{g}} = {{n*p}}$ € für ${{n}}$ Besuche, also ${{p}}$ € pro Besuch. ${{m}} \cdot {{p}} = {{m*p}}$, dazu ${{g}}$ € für die Gurtmiete: ${{g+m*p}}$ €.
 ```
 
 ::: {.hint}
@@ -583,11 +583,11 @@ Ziehe zuerst ab, was nur einmal gezahlt wird.
 #|   n = 3..5
 #|   m = 6..9
 #|   t = g + n*p
-Im Ferienlager zahlt man einmalig ${{g}}\,€$ Anmeldegebühr und für jeden Tag denselben Preis. Für ${{n}}$ Tage zahlt Mia insgesamt ${{t}}\,€$. Wie viel zahlt sie für ${{m}}$ Tage?
+Im Ferienlager zahlt man einmalig ${{g}}$ € Anmeldegebühr und für jeden Tag denselben Preis. Für ${{n}}$ Tage zahlt Mia insgesamt ${{t}}$ €. Wie viel zahlt sie für ${{m}}$ Tage?
 
 ${{m}}$ Tage: _[{{g+m*p}}] €
 #| loesung
-Ohne Gebühr: ${{t}} - {{g}} = {{n*p}}\,€$ für ${{n}}$ Tage, also ${{p}}\,€$ pro Tag. ${{m}} \cdot {{p}} = {{m*p}}$, dazu ${{g}}\,€$ Gebühr: ${{g+m*p}}\,€$.
+Ohne Gebühr: ${{t}} - {{g}} = {{n*p}}$ € für ${{n}}$ Tage, also ${{p}}$ € pro Tag. ${{m}} \cdot {{p}} = {{m*p}}$, dazu ${{g}}$ € Gebühr: ${{g+m*p}}$ €.
 ```
 
 ::: {.hint}

@@ -408,4 +408,5 @@ kbd { background: #f1f3f5; color: #343a40; border: 1px solid #ced4da; border-bot
 .page-navigation .nav-page { min-width: 0; }
 .page-navigation .pagination-link, .page-navigation .nav-page-text { white-space: normal; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 main mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.quarto-secondary-nav a.flex-grow-1, .quarto-secondary-nav-title { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .math-exercise-question input.math-input { max-width: 100%; box-sizing: border-box; }

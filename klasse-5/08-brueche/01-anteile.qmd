@@ -255,11 +255,11 @@ Für „keine AG“ zählst du erst, wie viele Kinder in keiner AG sind.
 #| field-labels: Anteil
 #| zufall: |
 #|   p = {150, 200, 250, 300}
-Mia hat $5\,€$. Ein Eis kostet ${{p}}$ Cent. Welcher Anteil ihres Geldes ist das?
+Mia hat $5$ €. Ein Eis kostet ${{p}}$ Cent. Welcher Anteil ihres Geldes ist das?
 
 Anteil: _[{{p}}/500]
 #| loesung
-$5\,€ = 500$ Cent. Das Eis ist $\frac{ {{p}} }{500}$ ihres Geldes.
+$5$ € $= 500$ Cent. Das Eis ist $\frac{ {{p}} }{500}$ ihres Geldes.
 ```
 
 ::: {.hint}

@@ -94,13 +94,13 @@ Teile die Änderung: erst bis zur $0$, dann den Rest.
 #|   d = 40..150
 #|   bedingung: d > -z
 #|   n = {"Aylin", "Noah", "Lea", "Ben"}
-Auf {{n}}s Konto steht ein Kontostand von ${{z}}\,€$ (Schulden). Dann werden ${{d}}\,€$ eingezahlt. Wie hoch ist der Kontostand jetzt?
+Auf {{n}}s Konto steht ein Kontostand von ${{z}}$ € (Schulden). Dann werden ${{d}}$ € eingezahlt. Wie hoch ist der Kontostand jetzt?
 
 _[{{z+d}}] €
 #| loesung
-Zuerst gleichen ${{-z}}\,€$ die Schulden aus. Es bleiben ${{d}} - {{-z}} = {{d+z}}$ Euro übrig.
+Zuerst gleichen ${{-z}}$ € die Schulden aus. Es bleiben ${{d}} - {{-z}} = {{d+z}}$ Euro übrig.
 
-${{z}} + {{d}} = {{z+d}}$, der Kontostand ist jetzt ${{z+d}}\,€$.
+${{z}} + {{d}} = {{z+d}}$, der Kontostand ist jetzt ${{z+d}}$ €.
 ```
 
 ::: {.hint}
@@ -227,13 +227,13 @@ Von einer negativen Zahl aus nach links wird die Zahl noch kleiner.
 #|   d = 25..160
 #|   bedingung: d > z
 #|   n = {"Ben", "Aylin", "Emil", "Lea"}
-{{n}} hat ${{z}}\,€$ auf dem Konto. Dann werden ${{d}}\,€$ abgebucht. Wie hoch ist der Kontostand danach?
+{{n}} hat ${{z}}$ € auf dem Konto. Dann werden ${{d}}$ € abgebucht. Wie hoch ist der Kontostand danach?
 
 _[{{z-d}}] €
 #| loesung
-Erst werden die ${{z}}\,€$ aufgebraucht, danach fehlen noch ${{d}} - {{z}} = {{d-z}}$ Euro.
+Erst werden die ${{z}}$ € aufgebraucht, danach fehlen noch ${{d}} - {{z}} = {{d-z}}$ Euro.
 
-${{z}} - {{d}} = {{z-d}}$, der Kontostand ist ${{z-d}}\,€$ (Schulden).
+${{z}} - {{d}} = {{z-d}}$, der Kontostand ist ${{z-d}}$ € (Schulden).
 ```
 
 ::: {.hint}
@@ -270,13 +270,13 @@ Das Erdgeschoss ist Ebene $0$. Nach unten fahren heißt abziehen.
 #|   z = 3..14
 #|   e = -14..-2
 #|   n = {"Lea", "Ben", "Aylin"}
-Bei {{n}} stand der Kontostand bei ${{z}}\,€$. Nach einer Abbuchung ist er ${{e}}\,€$. Wie viel Euro wurden abgebucht?
+Bei {{n}} stand der Kontostand bei ${{z}}$ €. Nach einer Abbuchung ist er ${{e}}$ €. Wie viel Euro wurden abgebucht?
 
 _[{{z-e}}] €
 #| loesung
 Der Weg von ${{z}}$ nach ${{e}}$ führt nach links: ${{z}}$ Schritte bis zur $0$ und ${{-e}}$ weiter.
 
-${{z}} + {{-e}} = {{z-e}}$, es wurden ${{z-e}}\,€$ abgebucht.
+${{z}} + {{-e}} = {{z-e}}$, es wurden ${{z-e}}$ € abgebucht.
 
 Probe: ${{z}} - {{z-e}} = {{e}}$.
 ```

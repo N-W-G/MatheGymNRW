@@ -44,11 +44,11 @@ $190 = 40 \cdot 3 + b$, also $b = 70$. Modell: $f(x) = 40x + 70$.
 #| zufall: |
 #|   b = 2..6
 #|   m = 3..9
-Startgebühr ${{b}}\,€$, jede Stunde ${{m}}\,€$.
+Startgebühr ${{b}}$ €, jede Stunde ${{m}}$ €.
 
 $m =$ _[{{m}}] $\qquad b =$ _[{{b}}]
 #| loesung
-$f(x) = {{m}}x + {{b}}$: pro Stunde kommen ${{m}}\,€$ dazu, ${{b}}\,€$ fallen am Anfang an.
+$f(x) = {{m}}x + {{b}}$: pro Stunde kommen ${{m}}$ € dazu, ${{b}}$ € fallen am Anfang an.
 ```
 
 ::: {.hint}
@@ -213,11 +213,11 @@ $f(t) = a \cdot 2^t$
 #|   q = 1 + p/100
 #|   w = a*q^t
 #|   e = floor(w + 0.5)
-Startkapital ${{a}}\,€$, ${{p}}\,\%$ Zinsen pro Jahr, ${{t}}$ Jahre.
+Startkapital ${{a}}$ €, ${{p}}\,\%$ Zinsen pro Jahr, ${{t}}$ Jahre.
 
 _[{{e}}] €
 #| loesung
-$f({{t}}) = {{a}} \cdot {{q}}^{ {{t}} } \approx {{e}}\,€$
+$f({{t}}) = {{a}} \cdot {{q}}^{ {{t}} } \approx {{e}}$ €
 ```
 
 ::: {.hint}

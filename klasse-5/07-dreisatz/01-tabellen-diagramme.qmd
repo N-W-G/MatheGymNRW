@@ -139,13 +139,13 @@ $12$, $3$, $15$.
 #|   a = {2, 4, 6}
 #|   t = a*p
 #| field-labels: doppelt so viele, halb so viele, dreimal so viele
-${{a}}$ Luftballons kosten ${{t|2}}\,€$. Wie viel kosten doppelt so viele, wie viel halb so viele, wie viel dreimal so viele Luftballons?
+${{a}}$ Luftballons kosten ${{t|2}}$ €. Wie viel kosten doppelt so viele, wie viel halb so viele, wie viel dreimal so viele Luftballons?
 
 ${{2*a}}$ Luftballons: _[{{2*t}}] €
 ${{a/2}}$ Luftballons: _[{{t/2}}] €
 ${{3*a}}$ Luftballons: _[{{3*t}}] €
 #| loesung
-Doppelt so viele: $2 \cdot {{t|2}} = {{2*t|2}}\,€$. Halb so viele: ${{t|2}} : 2 = {{t/2|2}}\,€$. Dreimal so viele: $3 \cdot {{t|2}} = {{3*t|2}}\,€$.
+Doppelt so viele: $2 \cdot {{t|2}} = {{2*t|2}}$ €. Halb so viele: ${{t|2}} : 2 = {{t/2|2}}$ €. Dreimal so viele: $3 \cdot {{t|2}} = {{3*t|2}}$ €.
 ```
 
 ::: {.hint}
@@ -160,12 +160,12 @@ Doppelt, halb, dreimal: Was passiert jeweils mit dem Preis?
 #| zufall: |
 #|   p = {1.5, 2, 2.5, 3}
 #| field-labels: 4 Fahrten, 9 Fahrten
-Eine Fahrt im Kettenkarussell kostet ${{p|2}}\,€$. Wie viel zahlt Aylin für ${{4}}$ Fahrten, wie viel für ${{9}}$ Fahrten?
+Eine Fahrt im Kettenkarussell kostet ${{p|2}}$ €. Wie viel zahlt Aylin für ${{4}}$ Fahrten, wie viel für ${{9}}$ Fahrten?
 
 4 Fahrten: _[{{4*p}}] €
 9 Fahrten: _[{{9*p}}] €
 #| loesung
-$4 \cdot {{p|2}} = {{4*p|2}}\,€$ und $9 \cdot {{p|2}} = {{9*p|2}}\,€$.
+$4 \cdot {{p|2}} = {{4*p|2}}$ € und $9 \cdot {{p|2}} = {{9*p|2}}$ €.
 ```
 
 ::: {.hint}
@@ -209,11 +209,11 @@ Nein: $2 \cdot 10 = 20 \neq 14$. Die Ausrüstung zahlst du nur einmal.
 #|   g = 2..5
 #|   p = 3..6
 #|   k = 2..5
-Beim Minigolf kostet der Schläger einmalig ${{g}}\,€$, dazu ${{p}}\,€$ pro Runde. Wie viel kostet es bei ${{k}}$ Runden?
+Beim Minigolf kostet der Schläger einmalig ${{g}}$ €, dazu ${{p}}$ € pro Runde. Wie viel kostet es bei ${{k}}$ Runden?
 
 Gesamt: _[{{g+p*k}}] €
 #| loesung
-${{g}} + {{k}} \cdot {{p}} = {{g}} + {{k*p}} = {{g+p*k}}\,€$.
+${{g}} + {{k}} \cdot {{p}} = {{g}} + {{k*p}} = {{g+p*k}}$ €.
 ```
 
 ::: {.hint}
@@ -244,7 +244,7 @@ $4 + 10 = 14\,€$ und $4 + 20 = 24\,€$.
 #| mode: string_ci
 #| field-labels: doppelt so teuer?, doppelter Preis wäre, wirklicher Preis
 doppelt so teuer? __[nein]
-Doppelt so viel wie $14\,€$ wäre: _[28] €
+Doppelt so viel wie $14$ € wäre: _[28] €
 Die Fahrt über $10\,\text{km}$ kostet wirklich: _[24] €
 ```
 
@@ -265,12 +265,12 @@ Nein: $2 \cdot 14 = 28 \neq 24$. Die Grundgebühr zahlt man nur einmal, deshalb 
 #|   p = {7, 8, 9, 10}
 #|   k = 2..4
 #| field-labels: k Pizzen, 2k Pizzen
-Der Lieferdienst verlangt ${{g}}\,€$ Lieferkosten für die ganze Bestellung, jede Pizza kostet ${{p}}\,€$. Wie viel zahlt man für ${{k}}$ Pizzen, wie viel für ${{2*k}}$ Pizzen?
+Der Lieferdienst verlangt ${{g}}$ € Lieferkosten für die ganze Bestellung, jede Pizza kostet ${{p}}$ €. Wie viel zahlt man für ${{k}}$ Pizzen, wie viel für ${{2*k}}$ Pizzen?
 
 ${{k}}$ Pizzen: _[{{g+k*p}}] €
 ${{2*k}}$ Pizzen: _[{{g+2*k*p}}] €
 #| loesung
-${{g}} + {{k}} \cdot {{p}} = {{g+k*p}}\,€$ und ${{g}} + {{2*k}} \cdot {{p}} = {{g+2*k*p}}\,€$.
+${{g}} + {{k}} \cdot {{p}} = {{g+k*p}}$ € und ${{g}} + {{2*k}} \cdot {{p}} = {{g+2*k*p}}$ €.
 Doppelt so viele Pizzen kosten *nicht* doppelt so viel, weil die Lieferung nur einmal bezahlt wird.
 ```
 
@@ -287,12 +287,12 @@ Die Lieferkosten zählen nur einmal, die Pizzen mehrmals.
 #|   p = 2..5
 #|   k = 3..6
 #| field-labels: richtiger Preis, Unterschied
-Beim Bowling kostet die Schuhmiete einmalig ${{g}}\,€$, dazu ${{p}}\,€$ pro Spiel. Ben sagt: „${{k}}$ Spiele kosten ${{g+k*p}}\,€$, also kosten ${{2*k}}$ Spiele das Doppelte, nämlich ${{2*(g+k*p)}}\,€$.“ Das stimmt nicht! Wie viel kosten ${{2*k}}$ Spiele wirklich, und um wie viel Euro hat sich Ben verrechnet?
+Beim Bowling kostet die Schuhmiete einmalig ${{g}}$ €, dazu ${{p}}$ € pro Spiel. Ben sagt: „${{k}}$ Spiele kosten ${{g+k*p}}$ €, also kosten ${{2*k}}$ Spiele das Doppelte, nämlich ${{2*(g+k*p)}}$ €.“ Das stimmt nicht! Wie viel kosten ${{2*k}}$ Spiele wirklich, und um wie viel Euro hat sich Ben verrechnet?
 
 richtiger Preis: _[{{g+2*k*p}}] €
 Bens Fehler: _[{{g}}] €
 #| loesung
-Wirklich: ${{g}} + {{2*k}} \cdot {{p}} = {{g+2*k*p}}\,€$. Ben hat ${{2*(g+k*p)}}\,€$ gerechnet, also ${{g}}\,€$ zu viel: Er hat die Schuhmiete zweimal gezahlt.
+Wirklich: ${{g}} + {{2*k}} \cdot {{p}} = {{g+2*k*p}}$ €. Ben hat ${{2*(g+k*p)}}$ € gerechnet, also ${{g}}$ € zu viel: Er hat die Schuhmiete zweimal gezahlt.
 ```
 
 ::: {.hint}

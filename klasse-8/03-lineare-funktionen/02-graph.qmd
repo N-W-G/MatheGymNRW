@@ -127,7 +127,7 @@ K(x) = m*x + b | m = 2, b = 4
 #|   b = {2, 4, 6}
 #|   x0 = 6..12
 #|   y = m*x0 + b
-Ein Verleih berechnet für einen E-Roller $K(x) = {{m}}x + {{b}}$ (Euro, $x$ in Minuten). Zeichne den Graphen im Plotter (stelle $m$ und $b$ passend ein) und lies ab: Nach wie vielen Minuten sind ${{y}}\,€$ erreicht?
+Ein Verleih berechnet für einen E-Roller $K(x) = {{m}}x + {{b}}$ (Euro, $x$ in Minuten). Zeichne den Graphen im Plotter (stelle $m$ und $b$ passend ein) und lies ab: Nach wie vielen Minuten sind ${{y}}$ € erreicht?
 
 $x =$ _[{{x0}}] Minuten
 #| loesung
@@ -670,12 +670,12 @@ Setze $f(x)$ gleich dem gegebenen $y$-Wert und löse nach $x$ auf.
 #|   x0 = {20, 30, 40}
 #|   z = {1, 2, 3}
 #|   y = m*x0 + 1
-Ein E-Roller kostet $K(x) = {{m}}x + 1$ Euro bei $x$ Minuten. Auf der Abrechnung steht für ${{x0}}$ Minuten ein Preis von ${{y+z}}\,€$.
+Ein E-Roller kostet $K(x) = {{m}}x + 1$ Euro bei $x$ Minuten. Auf der Abrechnung steht für ${{x0}}$ Minuten ein Preis von ${{y+z}}$ €.
 
 Richtiger Preis: _[{{y}}] €
 Zu viel berechnet: _[{{z}}] €
 #| loesung
-$K({{x0}}) = {{m}} \cdot {{x0}} + 1 = {{y}}$. Berechnet wurden ${{y+z}}\,€$, das sind ${{z}}\,€$ zu viel. Der Punkt $({{x0}} \mid {{y+z}})$ liegt **nicht** auf dem Graphen.
+$K({{x0}}) = {{m}} \cdot {{x0}} + 1 = {{y}}$. Berechnet wurden ${{y+z}}$ €, das sind ${{z}}$ € zu viel. Der Punkt $({{x0}} \mid {{y+z}})$ liegt **nicht** auf dem Graphen.
 ```
 
 ::: {.hint}

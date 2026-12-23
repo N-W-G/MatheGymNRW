@@ -46,11 +46,11 @@ Teilst du $36$ Karten in $4$ gleich große Stapel, ist jeder Stapel ein Viertel.
 #|   n = {2, 3, 4, 5, 10}
 #|   k = 2..15
 #|   g = n*k
-Berechne $\frac{1}{ {{n}} }$ von ${{g}}\,€$.
+Berechne $\frac{1}{ {{n}} }$ von ${{g}}$ €.
 
 Ergebnis: _[{{k}}] €
 #| loesung
-${{g}} : {{n}} = {{k}}$, also ${{k}}\,€$.
+${{g}} : {{n}} = {{k}}$, also ${{k}}$ €.
 ```
 
 ::: {.hint}
@@ -146,11 +146,11 @@ Beide Anteile gehören zum ursprünglichen Haufen – rechne jeden einzeln.
 #|   n = {3, 4, 5, 6, 8}
 #|   k = 3..12
 #|   g = n*k
-Tom rechnet: „$\frac{1}{ {{n}} }$ von ${{g}}\,€$ sind ${{g*n}}\,€$.“ Das ist falsch. Was ist richtig?
+Tom rechnet: „$\frac{1}{ {{n}} }$ von ${{g}}$ € sind ${{g*n}}$ €.“ Das ist falsch. Was ist richtig?
 
 richtig: _[{{k}}] €
 #| loesung
-Tom hat mit dem Nenner malgenommen. Richtig ist teilen: ${{g}} : {{n}} = {{k}}$, also ${{k}}\,€$.
+Tom hat mit dem Nenner malgenommen. Richtig ist teilen: ${{g}} : {{n}} = {{k}}$, also ${{k}}$ €.
 ```
 
 ::: {.hint}
@@ -165,7 +165,7 @@ Ein Teil des Ganzen ist immer kleiner als das Ganze.
 #|   a = {3, 4, 5}
 #|   k = 3..6
 #|   g = a*k*2
-Emil hat ${{g}}\,€$. Für das Kino gibt er $\frac{1}{ {{a}} }$ davon aus. Wie viel Geld bleibt ihm?
+Emil hat ${{g}}$ €. Für das Kino gibt er $\frac{1}{ {{a}} }$ davon aus. Wie viel Geld bleibt ihm?
 
 Rest: _[{{g-g//a}}] €
 #| loesung
@@ -206,11 +206,11 @@ $8 \cdot 3 = 24$. Also $\frac35$ von $40\,\text{m}$ sind $24\,\text{m}$.
 #|   k = 2..12
 #|   g = n*k
 #|   bedingung: z < n
-Berechne $\frac{ {{z}} }{ {{n}} }$ von ${{g}}\,€$.
+Berechne $\frac{ {{z}} }{ {{n}} }$ von ${{g}}$ €.
 
 Ergebnis: _[{{k*z}}] €
 #| loesung
-$\frac{1}{ {{n}} }$: ${{g}} : {{n}} = {{k}}$. Mal ${{z}}$: ${{k}} \cdot {{z}} = {{k*z}}$. Also ${{k*z}}\,€$.
+$\frac{1}{ {{n}} }$: ${{g}} : {{n}} = {{k}}$. Mal ${{z}}$: ${{k}} \cdot {{z}} = {{k*z}}$. Also ${{k*z}}$ €.
 ```
 
 ::: {.hint}
@@ -307,12 +307,12 @@ a) $1\,000 : 5 \cdot 2 = 400\,\text{m}$ b) $2\,000 : 10 \cdot 3 = 600\,\text{g}$
 #|   k = 50..90
 #|   p = n*k
 #|   bedingung: z*2 <= n
-Ein Fahrrad kostet ${{p}}\,€$. Im Ausverkauf gibt es $\frac{ {{z}} }{ {{n}} }$ Rabatt. Wie viel spart man, und was kostet das Rad dann?
+Ein Fahrrad kostet ${{p}}$ €. Im Ausverkauf gibt es $\frac{ {{z}} }{ {{n}} }$ Rabatt. Wie viel spart man, und was kostet das Rad dann?
 
 Ersparnis: _[{{k*z}}] €
 neuer Preis: _[{{p-k*z}}] €
 #| loesung
-${{p}} : {{n}} = {{k}}$, mal ${{z}}$: ${{k*z}}\,€$ gespart. Neuer Preis: ${{p}} - {{k*z}} = {{p-k*z}}\,€$.
+${{p}} : {{n}} = {{k}}$, mal ${{z}}$: ${{k*z}}$ € gespart. Neuer Preis: ${{p}} - {{k*z}} = {{p-k*z}}$ €.
 ```
 
 ::: {.hint}
@@ -329,7 +329,7 @@ Rabatt ist ein Bruchteil des **alten** Preises.
 #|   b = {3, 6}
 #|   k = 2..6
 #|   g = a*b*k
-Tom hat ${{g}}\,€$. Er gibt $\frac{1}{ {{a}} }$ für ein Buch und $\frac{1}{ {{b}} }$ fürs Kino aus. Wie viel Geld bleibt ihm?
+Tom hat ${{g}}$ €. Er gibt $\frac{1}{ {{a}} }$ für ein Buch und $\frac{1}{ {{b}} }$ fürs Kino aus. Wie viel Geld bleibt ihm?
 
 Rest: _[{{g-g//a-g//b}}] €
 #| loesung
@@ -456,7 +456,7 @@ Zuerst das Teilstück zu einem einzelnen Bruchteil bestimmen.
 #|   z = 2..4
 #|   t = 15..30
 #|   bedingung: z < n
-Emil spart für ein Skateboard. Er hat schon $\frac{ {{z}} }{ {{n}} }$ des Preises zusammen, das sind ${{z*t}}\,€$. Wie teuer ist das Skateboard?
+Emil spart für ein Skateboard. Er hat schon $\frac{ {{z}} }{ {{n}} }$ des Preises zusammen, das sind ${{z*t}}$ €. Wie teuer ist das Skateboard?
 
 Preis: _[{{n*t}}] €
 #| loesung
@@ -498,11 +498,11 @@ Das Ganze besteht aus $n$ gleichen Teilen. Wie viele davon fehlen noch?
 #|   z = 1..3
 #|   t = 5..20
 #|   bedingung: z < n - 1
-Aylin gibt $\frac{ {{z}} }{ {{n}} }$ ihres Taschengelds für Konzertkarten aus. Danach hat sie noch ${{(n-z)*t}}\,€$. Wie viel Taschengeld hatte sie am Anfang?
+Aylin gibt $\frac{ {{z}} }{ {{n}} }$ ihres Taschengelds für Konzertkarten aus. Danach hat sie noch ${{(n-z)*t}}$ €. Wie viel Taschengeld hatte sie am Anfang?
 
 Anfang: _[{{n*t}}] €
 #| loesung
-Übrig sind $\frac{ {{n-z}} }{ {{n}} }$, das sind ${{(n-z)*t}}\,€$. $\frac{1}{ {{n}} }$ sind ${{(n-z)*t}} : {{n-z}} = {{t}}$ €. Anfang: ${{n}} \cdot {{t}} = {{n*t}}\,€$.
+Übrig sind $\frac{ {{n-z}} }{ {{n}} }$, das sind ${{(n-z)*t}}$ €. $\frac{1}{ {{n}} }$ sind ${{(n-z)*t}} : {{n-z}} = {{t}}$ €. Anfang: ${{n}} \cdot {{t}} = {{n*t}}$ €.
 ```
 
 ::: {.hint}

@@ -429,7 +429,7 @@ Die Grundgebühr zahlst du immer, egal wie weit du fährst – sie ist die Zahl 
 #| zufall: |
 #|   b = {10, 20, 30}
 #|   m = {15, 20, 25, 30}
-Ein Fitnessstudio verlangt einmalig ${{b}}\,€$ Anmeldegebühr und danach ${{m}}\,€$ pro Monat. Gib die Kosten $K(x)$ nach $x$ Monaten an.
+Ein Fitnessstudio verlangt einmalig ${{b}}$ € Anmeldegebühr und danach ${{m}}$ € pro Monat. Gib die Kosten $K(x)$ nach $x$ Monaten an.
 
 $K(x) =$ __[{{m}}*x + {{b}}]
 #| loesung
@@ -454,7 +454,7 @@ Grundpreis: _[{{b}}] €
 Preis pro Kilometer: _[{{m}}] €
 Kosten für 8 km: _[{{m*8+b}}] €
 #| loesung
-Die Zahl ohne $x$ ist der Grundpreis (${{b}}\,€$), die Zahl vor $x$ der Preis pro km (${{m}}\,€$). $K(8) = {{m}} \cdot 8 + {{b}} = {{m*8+b}}$.
+Die Zahl ohne $x$ ist der Grundpreis (${{b}}$ €), die Zahl vor $x$ der Preis pro km (${{m}}$ €). $K(8) = {{m}} \cdot 8 + {{b}} = {{m*8+b}}$.
 ```
 
 ::: {.hint}
@@ -467,7 +467,7 @@ Deute $m$ und $b$ wie in der Merkbox: $b$ ist der Anfangswert, $m$ die Änderung
 #| label: k8-lin-mb-4
 #| vars: x
 #| field-labels: K(x), 120 min
-Ein Handytarif kostet $8\,€$ Grundgebühr und $0{,}10\,€$ pro Minute. Gib die Funktion $K(x)$ für die Kosten bei $x$ Minuten an und berechne die Kosten für 120 Minuten.
+Ein Handytarif kostet $8$ € Grundgebühr und $0{,}10$ € pro Minute. Gib die Funktion $K(x)$ für die Kosten bei $x$ Minuten an und berechne die Kosten für 120 Minuten.
 
 $K(x) =$ __[0.1*x + 8]
 120 min: _[20] €

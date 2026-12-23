@@ -22,6 +22,15 @@
   }
   boxes.forEach(setup);
 
+  // Text aus Attributen (frage, titel): $…$ als Formel setzen
+  function setzeText(el, text) {
+    el.textContent = text.replace(/\$([^$]+)\$/g, '\\($1\\)');
+    if (!text.includes('$')) return;
+    const mj = window.MathJax;
+    if (mj && mj.typesetPromise) mj.typesetPromise([el]).catch(() => {});
+    else window.addEventListener('load', () => window.MathJax?.startup?.promise?.then(() => window.MathJax.typesetPromise([el])), { once: true });
+  }
+
   function setup(box) {
     if (box.dataset.swReady) return;
     box.dataset.swReady = '1';
@@ -46,7 +55,7 @@
       const head = document.createElement('div');
       head.className = 'sw-head';
       head.innerHTML = `<span class="sw-label">👣 ${T.label}</span>${box.dataset.titel ? `<span class="sw-title"></span>` : ''}`;
-      if (box.dataset.titel) head.querySelector('.sw-title').textContent = box.dataset.titel;
+      if (box.dataset.titel) setzeText(head.querySelector('.sw-title'), box.dataset.titel);
       box.prepend(head);
     }
     const list = document.createElement('ol');
@@ -105,7 +114,7 @@
       bar.classList.toggle('sw-done', done);
       const nextQ = !done && items[shown].dataset.frage;
       frage.hidden = !nextQ;
-      if (nextQ) frage.querySelector('span').textContent = nextQ;
+      if (nextQ) setzeText(frage.querySelector('span'), nextQ);
     }
     bar.querySelector('.sw-next').addEventListener('click', () => {
       shown++;
