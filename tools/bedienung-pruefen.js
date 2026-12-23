@@ -6,6 +6,8 @@ o.sichtbar=Math.round(document.querySelectorAll('.lp-etappe')[3].getBoundingClie
 const c=document.querySelector('.lp-aufgabe .math-exercise-cell'),i=c.querySelector('input[data-answer]');i.value=i.dataset.answer;i.dispatchEvent(new Event('input',{bubbles:true}));c.querySelector('.lp-quick-check').click();
 for(let k=0;k<600&&!c.classList.contains('lp-solved');k++)await w(50);
 o.geloest=c.classList.contains('lp-solved');o.stand=document.querySelector('.lp-etappe-stand').textContent;
+// „Neue Zahlen“ fragt bei eingetragener Antwort nach (confirm); das würde den Testbrowser anhalten
+o.rueckfrage=[];window.confirm=m=>{o.rueckfrage.push(m);return true};
 const z=c.querySelector('.math-exercise-question').textContent;c.querySelector('.math-pool-reload').click();await w(700);o.neueZahlen=z!==c.querySelector('.math-exercise-question').textContent;o.knopfNochDa=!!c.querySelector('.lp-quick-check');
 const hg=()=>getComputedStyle(document.body).backgroundColor;const h1=hg();document.querySelector('a[href$="#hell-dunkel"]').click();await w(800);o.dunkel=[h1,hg()];
 o.menue=[...document.querySelectorAll('.lp-menu .dropdown-text')].map(e=>e.textContent).slice(-4);

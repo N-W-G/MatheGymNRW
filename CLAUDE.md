@@ -42,7 +42,7 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 - **Hell = Bootswatch „Morph“, ausdrücklicher Wunsch von Noah: nicht ersetzen.** `theme/hell.scss` (Morph-Farben),
   `theme/dunkel.scss` (eigenes Nachtblau), Gemeinsames in `theme/custom.scss`. Farben immer als `--lp-*`-Variable in
   **beiden** Dateien. Erweiterungs-CSS lädt nach dem Theme: Überschreibungen brauchen `body` davor.
-- Schrift Figtree liegt in `theme/schrift/`. **Keine Google Fonts** (`$web-font-path: false`), sonst stimmt `datenschutz.qmd`
+- Schriften Inter und JetBrains Mono liegen in `theme/schrift/` (wie bei Python/LaTeX). **Keine Google Fonts** (`$web-font-path: false`), sonst stimmt `datenschutz.qmd`
   nicht mehr. Neue externe Dienste oder Speicher-Einträge immer dort nachtragen.
 - Farbe je Inhaltsfeld: `data-feld` aus `inhaltsfeld:` (`feldVon` in `lernpfad.js`), Farben `--f-<feld>`/`--f-<feld>-bg`.
 - Aufgabenkarte `.lp-aufgabe`: `setupKarten` fasst `**Aufgabe N** ★`, Text, Zelle und Hilfen zusammen. Der Absatz muss mit
@@ -239,4 +239,6 @@ Der Checker (`_extensions/ctm-checkers/`, Wheel + eingebettete Kopie in `ctm-che
 
 - `WAIT=7000 node tools/headless-check.mjs <url> tools/loesungen-pruefen.js` – trägt alle Musterlösungen einer Lektion ein, erwartet „Richtig“.
 - `… tools/test-pruefen.js` – füllt einen Test (`.lp-test`) mit den Lösungen, gibt ab (beide Rückfragen), erwartet 100 %.
+- `… tools/bedienung-pruefen.js` (auf `klasse-5/04-rechnen/02-schriftlich-multiplizieren.html`): Etappen, Sprungziele, „Neue Zahlen“, Hell/Dunkel.
+- Vor dem Test prüfen, ob der Port frei ist (andere Sitzungen nutzen 8771 auch), und `git add -A` nie während `quarto render`.
 - Gerundete Ergebnisse brauchen `#| tolerance:` (absolut oder „1%“), sonst wird nur exakt akzeptiert.

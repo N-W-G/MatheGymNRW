@@ -280,18 +280,3 @@ Details: `CLAUDE.md`, Abschnitt „Gestaltung“.
 
 **Offen: Bilder in Wellen.** Pilot `klasse-12/04-integral` (8 Bilder) fertig. Rund 195 weitere Lektionen haben laut Textsuche
 weder Bild noch Plotter. Erst Noahs Urteil zum Pilot, dann zuerst Geometrie, Funktionen und Analysis.
-
-### Übergabe (falls die Sitzung abbricht) – hier weitermachen
-
-Alles liegt auf dem Branch **`gestaltung-2`** (lokal, **nicht** gemergt, **nicht** gepusht; live ist noch der alte Stand).
-Den Branch `gestaltung` **nicht** mergen: Er enthält versehentlich Render-Zwischendateien (nie `git add -A`, während
-`quarto render` läuft).
-Vor dem Mergen fehlt noch:
-
-1. `quarto render` (ganze Seite) ohne Fehler, danach `python tools/native-pruefen.py` = 0 Fehler.
-2. Server: `python -m http.server 8771 -d _site`, dann `WAIT=7000 node tools/headless-check.mjs <url> <skript>`:
-   - `tools/bedienung-pruefen.js` auf `klasse-5/04-rechnen/02-schriftlich-multiplizieren.html` (Etappen, Aufgabe, Dunkelschalter)
-   - `tools/loesungen-pruefen.js` auf `klasse-12/04-integral/02-flaechen.html`, `tools/test-pruefen.js` auf einem Test (100 %)
-3. Sichtprüfung nach dem Feinschliff: dunkles Theme (Kasten „Überleg zuerst selbst“, Test-Hinweis, Rechenblöcke lesbar?),
-   Kopfzeile bei 390 px, Startseite, Fußzeile (Datenschutz/Impressum nicht vom Nachschlagen-Knopf verdeckt).
-4. Mergen nach `main`, pushen, dann diesen Abschnitt löschen.
