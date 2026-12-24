@@ -51,6 +51,19 @@ document.addEventListener('DOMContentLoaded', function () {
   var z = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   var wahl = function (l) { return l[z(0, l.length - 1)]; };
   var k = function (x) { return String(x).replace('.', ',').replace('-', '−'); };
+  var spalte = function (v) { return '\\begin{pmatrix}' + v.join('\\\\') + '\\end{pmatrix}'; };
+  // MathJax nur laden, wenn eine Frage es braucht; bis dahin (oder offline) steht die Textform da
+  var mathe;
+  var ladeMathe = function () {
+    return mathe || (mathe = new Promise(function (ok, nein) {
+      window.MathJax = window.MathJax || { startup: { typeset: false } };
+      var skript = document.createElement('script');
+      skript.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';
+      skript.onload = function () { window.MathJax.startup.promise.then(ok, nein); };
+      skript.onerror = nein;
+      document.head.appendChild(skript);
+    }));
+  };
   // Das Niveau ist eine Zahl von 0 bis 7: ganzer Teil = Stufe, Rest = wie weit darin
   var PLUS = 1 / 3, PLUS_SERIE = 1 / 2, MINUS = 1 / 2, SERIE_SCHNELL = 5;
   var STUFEN = [
@@ -68,13 +81,13 @@ document.addEventListener('DOMContentLoaded', function () {
       ['Lineare Funktionen', 'klasse-8/03-lineare-funktionen', function () { var m = wahl([-3, -2, 2, 3, 4]), x = z(1, 4), y = z(1, 6); return ['Steigung durch (' + x + ' | ' + y + ') und (' + (x + 2) + ' | ' + k(y + 2 * m) + ') = ?', m, 'Steigung = Unterschied der y-Werte durch Unterschied der x-Werte.']; }] ] },
     { name: 'Klasse 9', arten: [
       ['Satz des Pythagoras', 'klasse-9/01-pythagoras', function () { var t = wahl([[3, 4, 5], [5, 12, 13], [8, 15, 17]]), f = z(1, 3); return ['Katheten ' + t[0] * f + ' und ' + t[1] * f + '. Hypotenuse = ?', t[2] * f, 'c² = a² + b², danach die Wurzel ziehen.']; }],
-      ['Potenzen', 'klasse-9/07-potenzen', function () { var a = z(2, 5), n = z(2, 4), m = z(2, 4); return [a + '^' + (n + m) + ' : ' + a + '^' + m + ' = ?', Math.pow(a, n), 'Gleiche Basis: die Hochzahlen voneinander abziehen.']; }] ] },
+      ['Potenzen', 'klasse-9/07-potenzen', function () { var a = z(2, 5), n = z(2, 4), m = z(2, 4); return [a + '^' + (n + m) + ' : ' + a + '^' + m + ' = ?', Math.pow(a, n), 'Gleiche Basis: die Hochzahlen voneinander abziehen.', a + '^{' + (n + m) + '} : ' + a + '^{' + m + '} = \\,?']; }] ] },
     { name: 'Klasse 10', arten: [
-      ['Exponentialfunktionen', 'klasse-10/02-exponentialfunktionen', function () { var b = wahl([2, 3, 5]), x = z(2, b === 2 ? 7 : 4); return [b + '^x = ' + Math.pow(b, x) + ',  x = ?', x, 'Wie oft musst du ' + b + ' mit sich selbst malnehmen?']; }],
+      ['Exponentialfunktionen', 'klasse-10/02-exponentialfunktionen', function () { var b = wahl([2, 3, 5]), x = z(2, b === 2 ? 7 : 4); return [b + '^x = ' + Math.pow(b, x) + ',  x = ?', x, 'Wie oft musst du ' + b + ' mit sich selbst malnehmen?', b + '^x = ' + Math.pow(b, x) + ',\\quad x = \\,?']; }],
       ['Trigonometrie', 'klasse-10/03-trigonometrie', function () { var f = z(2, 9) * 2; return ['sin(30°) · ' + f + ' = ?', f / 2, 'sin(30°) ist genau ein Halb.']; }] ] },
     { name: 'Oberstufe', arten: [
       ['Ableitung', 'klasse-11/04-ableitung', function () { var a = z(2, 5), x = z(2, 4); return ['f(x) = ' + a + 'x³,  f′(' + x + ') = ?', 3 * a * x * x, 'Erst ableiten: Hochzahl nach vorne, dann um 1 verkleinern.']; }],
-      ['Skalarprodukt', 'klasse-12', function () { var v = [z(-3, 5), z(-3, 5), z(1, 5)], w = [z(1, 5), z(-3, 5), z(-3, 5)]; return ['(' + v.map(k).join(' | ') + ') · (' + w.map(k).join(' | ') + ') = ?', v[0] * w[0] + v[1] * w[1] + v[2] * w[2], 'Stelle für Stelle malnehmen, dann alles addieren.']; }] ] }
+      ['Skalarprodukt', 'klasse-12', function () { var v = [z(-3, 5), z(-3, 5), z(1, 5)], w = [z(1, 5), z(-3, 5), z(-3, 5)]; return ['(' + v.map(k).join(' | ') + ') · (' + w.map(k).join(' | ') + ') = ?', v[0] * w[0] + v[1] * w[1] + v[2] * w[2], 'Stelle für Stelle malnehmen, dann alles addieren.', spalte(v) + ' \\cdot ' + spalte(w) + ' = \\,?']; }] ] }
   ];
 
   var el = function (id) { return document.getElementById(id); };
@@ -89,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function () {
     s.niveau = Math.max(0, Math.min(STUFEN.length - 1, kl - 6));
   }
   var stufeVonNiveau = function () { return Math.min(STUFEN.length - 1, Math.floor(s.niveau + 1e-6)); };
-  var jetzt, art, stufe, fehler = 0;
+  var jetzt, art, stufe, fehler = 0, ohneLeichte = 0;
 
   function zeichne() {
     var hier = stufeVonNiveau();
@@ -110,17 +123,33 @@ document.addEventListener('DOMContentLoaded', function () {
       '   🔥 ' + s.serie + ' in Folge' + (s.beste ? ' · Rekord ' + s.beste : '');
   }
   function merke() { if (speicher) speicher.set(s); }
-  // Zufällig: meist auf dem eigenen Niveau, ab und zu eine Stufe leichter oder schwerer
+  // Zufällig: meist auf dem eigenen Niveau, oft genug eine oder zwei Stufen leichter (spätestens
+  // jede fünfte Aufgabe), selten eine schwerer
   function neu() {
     var w = Math.random();
-    stufe = Math.max(0, Math.min(STUFEN.length - 1, stufeVonNiveau() + (w < .2 ? -1 : w > .85 ? 1 : 0)));
+    var schritt = ohneLeichte >= 4 ? -z(1, 2) : w < .12 ? -2 : w < .3 ? -1 : w > .9 ? 1 : 0;
+    ohneLeichte = schritt < 0 ? 0 : ohneLeichte + 1;
+    stufe = Math.max(0, Math.min(STUFEN.length - 1, stufeVonNiveau() + schritt));
     var letzte = art;
     do { art = wahl(STUFEN[stufe].arten); } while (art === letzte);
     jetzt = art[2]();
     fehler = 0;
     andere.hidden = true;
     frage.textContent = jetzt[0];
+    frage.dataset.text = jetzt[0];
     feld.value = '';
+    if (jetzt[3]) {
+      var diese = jetzt;
+      ladeMathe().then(function () {
+        return window.MathJax.tex2svgPromise(diese[3], { display: false });
+      }).then(function (bild) {
+        if (jetzt !== diese) return;
+        if (!document.getElementById('MJX-SVG-styles')) document.head.appendChild(window.MathJax.svgStylesheet());
+        bild.setAttribute('aria-label', diese[0]);
+        frage.textContent = '';
+        frage.appendChild(bild);
+      }).catch(function () { /* Textform bleibt stehen */ });
+    }
   }
   function zahl(t) {
     t = t.replace(/\s/g, '').replace(/^[a-z]=/i, '').replace(',', '.').replace('−', '-');
@@ -147,7 +176,9 @@ document.addEventListener('DOMContentLoaded', function () {
       var vorher = stufeVonNiveau();
       s.serie++;
       s.beste = Math.max(s.beste, s.serie);
-      s.niveau = Math.min(STUFEN.length, s.niveau + (s.serie >= SERIE_SCHNELL ? PLUS_SERIE : PLUS));
+      var gewinn = s.serie >= SERIE_SCHNELL ? PLUS_SERIE : PLUS;
+      if (stufe < vorher) gewinn /= 2;   // leichtere Aufgaben zählen halb
+      s.niveau = Math.min(STUFEN.length, s.niveau + gewinn);
       STUFEN.forEach(function (st, i) { if (s.niveau >= i + 1 - 1e-6 && s.geschafft.indexOf(i) < 0) s.geschafft = s.geschafft.concat(i); });
       if (stufeVonNiveau() > vorher) extra = ' 🎉 Ab jetzt wird es schwerer.';
     }

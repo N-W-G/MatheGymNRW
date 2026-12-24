@@ -48,7 +48,8 @@ Quarto-**Website** (GitHub Pages) zum Mathe-Üben für das Gymnasium NRW (G9), K
 - `ctm-libs/locales/*.js` sind lokal auf „du“ umgestellt (bei Paket-Updates erneut machen).
 - Offene Liste dazu: `berichte/schuelersicht-23-12.md`.
 - **Startseiten-Quiz** (`index.qmd`): sieben Stufen (`STUFEN`, je Art `[Thema, Pfad, Erzeuger]`), Niveau 0–7 passt sich an (richtig beim ersten
-  Versuch +⅓, ab 5er-Serie +½, falsch −½), Aufgaben zufällig um das Niveau; keine XP. Stand in `state.quiz` über `window.LpQuiz`, Erfolge `quiz-serie`/`quiz-stufe`.
+  Versuch +⅓, ab 5er-Serie +½, falsch −½), Aufgaben zufällig um das Niveau (spätestens jede fünfte 1–2 Stufen
+  leichter, zählt halb; Vektoren/Potenzen per MathJax, lazy); keine XP. Stand in `state.quiz` über `window.LpQuiz`, Erfolge `quiz-serie`/`quiz-stufe`.
 
 ## Gestaltung (Stand 23.12.2026)
 
