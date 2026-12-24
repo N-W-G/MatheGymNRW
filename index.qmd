@@ -51,7 +51,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var z = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   var wahl = function (l) { return l[z(0, l.length - 1)]; };
   var k = function (x) { return String(x).replace('.', ',').replace('-', '−'); };
-  var JE_STUFE = 3;
+  // Das Niveau ist eine Zahl von 0 bis 7: ganzer Teil = Stufe, Rest = wie weit darin
+  var PLUS = 1 / 3, PLUS_SERIE = 1 / 2, MINUS = 1 / 2, SERIE_SCHNELL = 5;
   var STUFEN = [
     { name: 'Klasse 5', arten: [
       ['Einmaleins', 'klasse-5/04-rechnen', function () { var a = z(3, 9), b = z(12, 19); return [a + ' · ' + b + ' = ?', a * b, 'Rechne ' + a + ' · 10 und ' + a + ' · ' + (b - 10) + ', dann zusammenzählen.']; }],
@@ -79,37 +80,42 @@ document.addEventListener('DOMContentLoaded', function () {
   var el = function (id) { return document.getElementById(id); };
   var frage = el('probe-frage'), feld = el('probe-feld'), aus = el('probe-antwort'), leiste = el('probe-stufen'), stand = el('probe-stand'), andere = el('probe-andere');
   var speicher = window.LpQuiz;
-  var s = Object.assign({ stufe: null, treffer: 0, serie: 0, beste: 0, geschafft: [] }, speicher && speicher.get());
-  if (s.stufe === null) {   // Neue: passend zur gewählten Klasse einsteigen, sonst vorn
+  var s = Object.assign({ niveau: null, serie: 0, beste: 0, geschafft: [] }, speicher && speicher.get());
+  if (s.niveau === null && s.stufe != null) s.niveau = s.stufe + (s.treffer || 0) / 3;   // früherer Stand
+  delete s.stufe; delete s.treffer;
+  if (s.niveau === null) {   // Neue: passend zur gewählten Klasse einsteigen, sonst vorn
     var kl = 5;
     try { kl = +String((JSON.parse(localStorage.getItem('lernpfad:mathe-nrw:auswahl')) || {}).track || '').replace(/\D/g, '') || 5; } catch (e) { /* vorn */ }
-    s.stufe = Math.max(0, Math.min(STUFEN.length - 1, kl - 6));
+    s.niveau = Math.max(0, Math.min(STUFEN.length - 1, kl - 6));
   }
-  var jetzt, art, fehler = 0, nr = 0;
+  var stufeVonNiveau = function () { return Math.min(STUFEN.length - 1, Math.floor(s.niveau + 1e-6)); };
+  var jetzt, art, stufe, fehler = 0;
 
   function zeichne() {
+    var hier = stufeVonNiveau();
     leiste.textContent = '';
     STUFEN.forEach(function (st, i) {
-      var fertig = s.geschafft.indexOf(i) >= 0;
-      var anteil = fertig ? 100 : (i === s.stufe ? s.treffer / JE_STUFE * 100 : 0);
+      var fertig = s.niveau >= i + 1 - 1e-6;
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = (i === s.stufe ? 'aktiv' : '') + (fertig ? ' fertig' : '');
-      b.title = st.name + (fertig ? ' (geschafft)' : '');
+      b.className = (i === hier ? 'aktiv' : '') + (fertig ? ' fertig' : '');
+      b.title = 'Niveau ' + st.name;
       b.setAttribute('aria-label', b.title);
-      b.setAttribute('aria-pressed', String(i === s.stufe));
-      b.innerHTML = '<span style="width:' + anteil + '%"></span>';
-      b.addEventListener('click', function () { s.stufe = i; s.treffer = 0; merke(); zeichne(); neu(); aus.textContent = ''; });
+      b.setAttribute('aria-pressed', String(i === hier));
+      b.innerHTML = '<span style="width:' + Math.round(Math.max(0, Math.min(1, s.niveau - i)) * 100) + '%"></span>';
+      b.addEventListener('click', function () { s.niveau = i; merke(); zeichne(); neu(); aus.textContent = ''; });
       leiste.appendChild(b);
     });
-    var st = STUFEN[s.stufe];
-    stand.textContent = st.name + (s.geschafft.indexOf(s.stufe) >= 0 ? ' · geschafft ✓' : ' · ' + s.treffer + ' von ' + JE_STUFE) +
+    stand.textContent = 'Dein Niveau: ' + (s.niveau >= STUFEN.length - 1e-6 ? 'ganz oben 🏆' : STUFEN[hier].name) +
       '   🔥 ' + s.serie + ' in Folge' + (s.beste ? ' · Rekord ' + s.beste : '');
   }
   function merke() { if (speicher) speicher.set(s); }
+  // Zufällig: meist auf dem eigenen Niveau, ab und zu eine Stufe leichter oder schwerer
   function neu() {
-    var st = STUFEN[s.stufe];
-    art = st.arten[nr++ % st.arten.length];
+    var w = Math.random();
+    stufe = Math.max(0, Math.min(STUFEN.length - 1, stufeVonNiveau() + (w < .2 ? -1 : w > .85 ? 1 : 0)));
+    var letzte = art;
+    do { art = wahl(STUFEN[stufe].arten); } while (art === letzte);
     jetzt = art[2]();
     fehler = 0;
     andere.hidden = true;
@@ -126,24 +132,24 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!feld.value.trim()) return;
     feld.focus();
     if (Math.abs(zahl(feld.value) - jetzt[1]) > 1e-9 || isNaN(zahl(feld.value))) {
-      fehler++;
-      s.serie = 0;
-      merke(); zeichne();
-      aus.textContent = 'Noch nicht. Tipp: ' + jetzt[2];
+      var vor = stufeVonNiveau();
+      if (!fehler++) {   // nur der erste Fehlversuch macht es leichter
+        s.niveau = Math.max(0, s.niveau - MINUS);
+        s.serie = 0;
+        merke(); zeichne();
+      }
+      aus.textContent = 'Noch nicht. Tipp: ' + jetzt[2] + (stufeVonNiveau() < vor ? ' Danach wird es etwas leichter.' : '');
       andere.hidden = fehler < 2;
       return;
     }
-    var name = STUFEN[s.stufe].name, thema = art[0], pfad = art[1], extra = fehler ? ' Für Balken und Serie zählt der erste Versuch.' : '';
-    if (!fehler) {   // Balken und Serie zählen nur Treffer beim ersten Versuch
+    var name = STUFEN[stufe].name, thema = art[0], pfad = art[1], extra = '';
+    if (!fehler) {   // Niveau und Serie steigen nur bei Treffern im ersten Versuch
+      var vorher = stufeVonNiveau();
       s.serie++;
       s.beste = Math.max(s.beste, s.serie);
-      if (s.geschafft.indexOf(s.stufe) < 0 && ++s.treffer >= JE_STUFE) {
-        s.geschafft = s.geschafft.concat(s.stufe);
-        s.treffer = 0;
-        if (s.geschafft.length === STUFEN.length) extra = ' 🏆 Alle Stufen geschafft!';
-        else if (s.stufe < STUFEN.length - 1) { s.stufe++; extra = ' 🎉 Stufe geschafft, weiter mit ' + STUFEN[s.stufe].name + '.'; }
-        else extra = ' 🎉 Stufe geschafft!';
-      }
+      s.niveau = Math.min(STUFEN.length, s.niveau + (s.serie >= SERIE_SCHNELL ? PLUS_SERIE : PLUS));
+      STUFEN.forEach(function (st, i) { if (s.niveau >= i + 1 - 1e-6 && s.geschafft.indexOf(i) < 0) s.geschafft = s.geschafft.concat(i); });
+      if (stufeVonNiveau() > vorher) extra = ' 🎉 Ab jetzt wird es schwerer.';
     }
     merke(); zeichne(); neu();
     aus.textContent = '✓ Richtig! Das war Niveau ' + name + ': ' + thema + '.' + extra + ' ';
