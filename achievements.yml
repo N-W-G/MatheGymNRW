@@ -8,6 +8,8 @@
 #   comeback: n        eine Aufgabe nach mind. n Fehlversuchen doch gelöst
 #   streak: n          an n Tagen in Folge geübt
 #   xp: n              n XP gesammelt
+#   quiz-serie: n      im Startseiten-Quiz n Aufgaben in Folge richtig
+#   quiz-stufe: n      im Startseiten-Quiz n Stufen geschafft
 #   hour: [von, bis]   eine Aufgabe zwischen von:00 und bis:00 Uhr gelöst
 #   module-start: <klasse/modul>  mindestens eine Aufgabe eines Moduls gelöst
 #   tests: n           n verschiedene Tests (Klassenarbeiten) geschrieben
@@ -235,3 +237,45 @@
   title: "Raumdenker"
   description: "Schließe 3 Themenfelder aus der Analytischen Geometrie komplett ab."
   rule: { field: [Analytische Geometrie, 3] }
+
+- id: quiz-serie-3
+  icon: "🎯"
+  title: "Dreierpack"
+  description: "Beantworte im Quiz auf der Startseite 3 Aufgaben in Folge richtig."
+  rule: { quiz-serie: 3 }
+
+- id: quiz-serie-5
+  icon: "⚡"
+  title: "Lauf"
+  description: "5 Quizaufgaben in Folge richtig."
+  rule: { quiz-serie: 5 }
+
+- id: quiz-serie-10
+  icon: "🚀"
+  title: "Nicht zu stoppen"
+  description: "10 Quizaufgaben in Folge richtig."
+  rule: { quiz-serie: 10 }
+
+- id: quiz-serie-20
+  icon: "👑"
+  title: "Kopfrechenkönig"
+  description: "20 Quizaufgaben in Folge richtig."
+  rule: { quiz-serie: 20 }
+
+- id: quiz-stufe-1
+  icon: "🪜"
+  title: "Erste Sprosse"
+  description: "Schaffe eine Stufe im Quiz."
+  rule: { quiz-stufe: 1 }
+
+- id: quiz-stufe-4
+  icon: "🧗"
+  title: "Halb oben"
+  description: "Schaffe vier Stufen im Quiz."
+  rule: { quiz-stufe: 4 }
+
+- id: quiz-stufe-7
+  icon: "🏔️"
+  title: "Gipfel"
+  description: "Schaffe alle sieben Stufen im Quiz."
+  rule: { quiz-stufe: 7 }

@@ -317,6 +317,8 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       case 'comeback': return s.maxComeback >= arg;
       case 'streak': return s.streak >= arg;
       case 'xp': return s.xp >= arg;
+      case 'quiz-serie': return ((state.quiz || {}).beste || 0) >= arg;
+      case 'quiz-stufe': return ((state.quiz || {}).geschafft || []).length >= arg;
       case 'module': { const c = count(group('modules', arg)); return c.total > 0 && c.done === c.total; }
       case 'practice': { const c = count(group('practice', arg)); return c.total > 0 && c.done === c.total; }
       case 'all-modules': { const c = count(s.allPages); return c.total > 0 && c.done === c.total; }
@@ -338,6 +340,11 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
       default: return false;
     }
   }
+  // Quiz auf der Startseite: Stand im Lernstand, zählt nur für eigene Erfolge (keine XP)
+  window.LpQuiz = {
+    get: () => state.quiz,
+    set: (q) => { state.quiz = Object.assign({}, q); save(); checkAchievements(true); }
+  };
   function checkAchievements(announce) {
     if (!course) return;
     const s = stats();
@@ -1420,6 +1427,10 @@ if (typeof window !== 'undefined' && !window.qpyodideCoiSettled) window.qpyodide
     for (const [id, t] of Object.entries(o.tests || {})) {
       const m = state.tests[id];
       if (!m || !m.best || (t.best && t.best.pct > m.best.pct)) state.tests[id] = Object.assign({}, m, t, { n: Math.max(t.n || 0, m && m.n || 0) });
+    }
+    if (o.quiz) {
+      const q = state.quiz || {};
+      state.quiz = Object.assign({}, o.quiz, q, { beste: Math.max(q.beste || 0, o.quiz.beste || 0), geschafft: [...new Set([...(q.geschafft || []), ...(o.quiz.geschafft || [])])] });
     }
     for (const [id, t] of Object.entries(o.achievements || {})) if (!state.achievements[id] || t < state.achievements[id]) state.achievements[id] = t;
     save(); checkAchievements(false); refreshAll();

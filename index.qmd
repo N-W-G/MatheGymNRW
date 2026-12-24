@@ -33,36 +33,129 @@ include-in-header:
   </div>
   <div class="start-probe">
     <div class="start-probe-kopf"><span id="lp-figur"></span><span>Probier’s gleich aus</span></div>
+    <div class="start-probe-stufen" id="probe-stufen" role="group" aria-label="Stufe wählen"></div>
+    <p class="start-probe-stand" id="probe-stand"></p>
     <div class="start-probe-frage" id="probe-frage" aria-live="polite"></div>
     <form id="probe-form" autocomplete="off">
       <input id="probe-feld" inputmode="text" aria-label="Deine Antwort" placeholder="Deine Antwort">
       <button class="btn btn-primary" type="submit">Prüfen</button>
     </form>
     <p class="start-probe-antwort" id="probe-antwort" role="status"></p>
+    <button type="button" class="btn btn-sm btn-outline-primary" id="probe-andere" hidden>Andere Aufgabe</button>
   </div>
 </div>
 <script>
-// Kleine Kostprobe ohne Python: rein im Browser, zählt nicht für den Fortschritt.
-// Jede Art liefert [Frage, Lösung, Tipp].
-(function () {
+// Kostprobe mit Stufen: rein im Browser ausgerechnet, gibt keine XP. Stand und Erfolge
+// liegen beim Lernstand (window.LpQuiz aus lernpfad.js). Jede Art liefert [Frage, Lösung, Tipp].
+document.addEventListener('DOMContentLoaded', function () {
   var z = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
-  var arten = [
-    function () { var a = z(3, 9), b = z(12, 19); return [a + ' · ' + b + ' = ?', a * b, 'Rechne ' + a + ' · 10 und ' + a + ' · ' + (b - 10) + ', dann zusammenzählen.']; },
-    function () { var x = z(3, 12), b = z(2, 9); return ['2x + ' + b + ' = ' + (2 * x + b) + ',  x = ?', x, 'Erst ' + b + ' abziehen, dann durch 2 teilen.']; },
-    function () { var p = z(1, 4) * 5, g = z(2, 9) * 20; return [p + ' % von ' + g + ' = ?', p * g / 100, '1 % sind ' + String(g / 100).replace('.', ',') + '. Und ' + p + ' %?']; }
+  var wahl = function (l) { return l[z(0, l.length - 1)]; };
+  var k = function (x) { return String(x).replace('.', ',').replace('-', '−'); };
+  var JE_STUFE = 3;
+  var STUFEN = [
+    { name: 'Klasse 5', arten: [
+      ['Einmaleins', 'klasse-5/04-rechnen', function () { var a = z(3, 9), b = z(12, 19); return [a + ' · ' + b + ' = ?', a * b, 'Rechne ' + a + ' · 10 und ' + a + ' · ' + (b - 10) + ', dann zusammenzählen.']; }],
+      ['Punkt vor Strich', 'klasse-5/04-rechnen', function () { var a = z(12, 40), b = z(3, 9), c = z(3, 9); return [a + ' + ' + b + ' · ' + c + ' = ?', a + b * c, 'Zuerst ' + b + ' · ' + c + ', dann ' + a + ' dazu.']; }] ] },
+    { name: 'Klasse 6', arten: [
+      ['Brüche', 'klasse-6/07-multiplizieren', function () { var n = wahl([3, 4, 5, 8]), t = z(2, n - 1), g = n * z(4, 12); return [t + '/' + n + ' von ' + g + ' = ?', g / n * t, 'Erst ' + g + ' : ' + n + ', dann mal ' + t + '.']; }],
+      ['Ganze Zahlen', 'klasse-6/02-ganze-zahlen', function () { var a = z(3, 12), b = z(a + 2, 25); return ['−' + b + ' + ' + a + ' = ?', a - b, 'Vom Minus aus ' + a + ' Schritte nach rechts auf der Zahlengeraden.']; }] ] },
+    { name: 'Klasse 7', arten: [
+      ['Prozentrechnung', 'klasse-7/02-prozente', function () { var p = z(1, 7) * 5, g = z(2, 15) * 20; return [p + ' % von ' + g + ' = ?', p * g / 100, '1 % sind ' + k(g / 100) + '. Und ' + p + ' %?']; }],
+      ['Gleichungen', 'klasse-7/06-gleichungen', function () { var a = z(2, 6), x = z(3, 12), b = z(2, 15); return [a + 'x + ' + b + ' = ' + (a * x + b) + ',  x = ?', x, 'Erst ' + b + ' abziehen, dann durch ' + a + ' teilen.']; }] ] },
+    { name: 'Klasse 8', arten: [
+      ['Gleichungen mit x auf beiden Seiten', 'klasse-7/06-gleichungen', function () { var c = z(2, 4), a = c + z(1, 4), x = z(2, 9), d = z(1, 12), b = (a - c) * x - d; return [a + 'x ' + (b < 0 ? '+ ' + -b : '− ' + b) + ' = ' + c + 'x + ' + d + ',  x = ?', x, 'Zuerst auf beiden Seiten ' + c + 'x abziehen.']; }],
+      ['Lineare Funktionen', 'klasse-8/03-lineare-funktionen', function () { var m = wahl([-3, -2, 2, 3, 4]), x = z(1, 4), y = z(1, 6); return ['Steigung durch (' + x + ' | ' + y + ') und (' + (x + 2) + ' | ' + k(y + 2 * m) + ') = ?', m, 'Steigung = Unterschied der y-Werte durch Unterschied der x-Werte.']; }] ] },
+    { name: 'Klasse 9', arten: [
+      ['Satz des Pythagoras', 'klasse-9/01-pythagoras', function () { var t = wahl([[3, 4, 5], [5, 12, 13], [8, 15, 17]]), f = z(1, 3); return ['Katheten ' + t[0] * f + ' und ' + t[1] * f + '. Hypotenuse = ?', t[2] * f, 'c² = a² + b², danach die Wurzel ziehen.']; }],
+      ['Potenzen', 'klasse-9/07-potenzen', function () { var a = z(2, 5), n = z(2, 4), m = z(2, 4); return [a + '^' + (n + m) + ' : ' + a + '^' + m + ' = ?', Math.pow(a, n), 'Gleiche Basis: die Hochzahlen voneinander abziehen.']; }] ] },
+    { name: 'Klasse 10', arten: [
+      ['Exponentialfunktionen', 'klasse-10/02-exponentialfunktionen', function () { var b = wahl([2, 3, 5]), x = z(2, b === 2 ? 7 : 4); return [b + '^x = ' + Math.pow(b, x) + ',  x = ?', x, 'Wie oft musst du ' + b + ' mit sich selbst malnehmen?']; }],
+      ['Trigonometrie', 'klasse-10/03-trigonometrie', function () { var f = z(2, 9) * 2; return ['sin(30°) · ' + f + ' = ?', f / 2, 'sin(30°) ist genau ein Halb.']; }] ] },
+    { name: 'Oberstufe', arten: [
+      ['Ableitung', 'klasse-11/04-ableitung', function () { var a = z(2, 5), x = z(2, 4); return ['f(x) = ' + a + 'x³,  f′(' + x + ') = ?', 3 * a * x * x, 'Erst ableiten: Hochzahl nach vorne, dann um 1 verkleinern.']; }],
+      ['Skalarprodukt', 'klasse-12', function () { var v = [z(-3, 5), z(-3, 5), z(1, 5)], w = [z(1, 5), z(-3, 5), z(-3, 5)]; return ['(' + v.map(k).join(' | ') + ') · (' + w.map(k).join(' | ') + ') = ?', v[0] * w[0] + v[1] * w[1] + v[2] * w[2], 'Stelle für Stelle malnehmen, dann alles addieren.']; }] ] }
   ];
-  var nr = 0, jetzt, frage = document.getElementById('probe-frage'), feld = document.getElementById('probe-feld'), aus = document.getElementById('probe-antwort');
-  var neu = function () { jetzt = arten[nr++ % arten.length](); frage.textContent = jetzt[0]; };
-  neu();
-  document.getElementById('probe-form').addEventListener('submit', function (e) {
+
+  var el = function (id) { return document.getElementById(id); };
+  var frage = el('probe-frage'), feld = el('probe-feld'), aus = el('probe-antwort'), leiste = el('probe-stufen'), stand = el('probe-stand'), andere = el('probe-andere');
+  var speicher = window.LpQuiz;
+  var s = Object.assign({ stufe: null, treffer: 0, serie: 0, beste: 0, geschafft: [] }, speicher && speicher.get());
+  if (s.stufe === null) {   // Neue: passend zur gewählten Klasse einsteigen, sonst vorn
+    var kl = 5;
+    try { kl = +String((JSON.parse(localStorage.getItem('lernpfad:mathe-nrw:auswahl')) || {}).track || '').replace(/\D/g, '') || 5; } catch (e) { /* vorn */ }
+    s.stufe = Math.max(0, Math.min(STUFEN.length - 1, kl - 6));
+  }
+  var jetzt, art, fehler = 0, nr = 0;
+
+  function zeichne() {
+    leiste.textContent = '';
+    STUFEN.forEach(function (st, i) {
+      var fertig = s.geschafft.indexOf(i) >= 0;
+      var anteil = fertig ? 100 : (i === s.stufe ? s.treffer / JE_STUFE * 100 : 0);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = (i === s.stufe ? 'aktiv' : '') + (fertig ? ' fertig' : '');
+      b.title = st.name + (fertig ? ' (geschafft)' : '');
+      b.setAttribute('aria-label', b.title);
+      b.setAttribute('aria-pressed', String(i === s.stufe));
+      b.innerHTML = '<span style="width:' + anteil + '%"></span>';
+      b.addEventListener('click', function () { s.stufe = i; s.treffer = 0; merke(); zeichne(); neu(); aus.textContent = ''; });
+      leiste.appendChild(b);
+    });
+    var st = STUFEN[s.stufe];
+    stand.textContent = st.name + (s.geschafft.indexOf(s.stufe) >= 0 ? ' · geschafft ✓' : ' · ' + s.treffer + ' von ' + JE_STUFE) +
+      '   🔥 ' + s.serie + ' in Folge' + (s.beste ? ' · Rekord ' + s.beste : '');
+  }
+  function merke() { if (speicher) speicher.set(s); }
+  function neu() {
+    var st = STUFEN[s.stufe];
+    art = st.arten[nr++ % st.arten.length];
+    jetzt = art[2]();
+    fehler = 0;
+    andere.hidden = true;
+    frage.textContent = jetzt[0];
+    feld.value = '';
+  }
+  function zahl(t) {
+    t = t.replace(/\s/g, '').replace(/^[a-z]=/i, '').replace(',', '.').replace('−', '-');
+    var b = t.match(/^(-?\d+)\/(\d+)$/);
+    return b ? b[1] / b[2] : t === '' ? NaN : Number(t);
+  }
+  el('probe-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var t = feld.value.replace(/\s/g, '').replace(',', '.');
-    if (!t) return;
-    if (Number(t) === jetzt[1]) { aus.textContent = '✓ Richtig! Hier kommt die nächste.'; feld.value = ''; neu(); }
-    else aus.textContent = 'Noch nicht. Tipp: ' + jetzt[2];
+    if (!feld.value.trim()) return;
     feld.focus();
+    if (Math.abs(zahl(feld.value) - jetzt[1]) > 1e-9 || isNaN(zahl(feld.value))) {
+      fehler++;
+      s.serie = 0;
+      merke(); zeichne();
+      aus.textContent = 'Noch nicht. Tipp: ' + jetzt[2];
+      andere.hidden = fehler < 2;
+      return;
+    }
+    var name = STUFEN[s.stufe].name, thema = art[0], pfad = art[1], extra = fehler ? ' Für Balken und Serie zählt der erste Versuch.' : '';
+    if (!fehler) {   // Balken und Serie zählen nur Treffer beim ersten Versuch
+      s.serie++;
+      s.beste = Math.max(s.beste, s.serie);
+      if (s.geschafft.indexOf(s.stufe) < 0 && ++s.treffer >= JE_STUFE) {
+        s.geschafft = s.geschafft.concat(s.stufe);
+        s.treffer = 0;
+        if (s.geschafft.length === STUFEN.length) extra = ' 🏆 Alle Stufen geschafft!';
+        else if (s.stufe < STUFEN.length - 1) { s.stufe++; extra = ' 🎉 Stufe geschafft, weiter mit ' + STUFEN[s.stufe].name + '.'; }
+        else extra = ' 🎉 Stufe geschafft!';
+      }
+    }
+    merke(); zeichne(); neu();
+    aus.textContent = '✓ Richtig! Das war Niveau ' + name + ': ' + thema + '.' + extra + ' ';
+    var a = document.createElement('a');
+    a.href = pfad + '/index.html';
+    a.textContent = 'Dazu üben →';
+    aus.appendChild(a);
   });
-})();
+  andere.addEventListener('click', function () { neu(); aus.textContent = ''; feld.focus(); });
+  zeichne();
+  neu();
+});
 </script>
 ```
 
